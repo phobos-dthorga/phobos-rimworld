@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** design only; nothing built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 (frost loss) and the almanac's AL1 to AL3 and AL5 built (Radio 0.379.0, Framework 0.581.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026)); AL4, AL6, the almanac's book and every other row not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -259,6 +259,43 @@ flowchart LR
 4. **CI**: needs WF1's frost in the history it prices from.
 5. **CC**: grows as Chemistry grows.
 6. **ST**: waits for ships that really sail (WB48).
+
+## As built: frost and the almanac (10 Dec 2026)
+
+The owner asked for #1 and #2 of the agent's suggestions, "step-wise if necessary". Built: **WF1** and **AL1 to AL3, AL5**. Not yet: the
+almanac's **book item** (the owner's answer "a Ledger page and a book": the Ledger page is built, the book is the next step), AL4 (the year
+on the air, beyond the radio log's line) and AL6 (the year's picture).
+
+**WF1, frost loss** [C, the game's rule; A, the rest]:
+- **The game's own rule, read in its code** (RimWorld 1.7, `Plant.LeaflessTemperatureThresh` and `Plant.MakeLeafless`): a plant goes leafless,
+  and a crop dies, below its least growing temperature less a figure spread evenly from 10 to 18 per plant; the ordinary crop's least is 0 C.
+  A map's night runs up to 7 below the day (`GenTemperature.OffsetFromSunCycle`). So a day's frost kills the share of the crop whose line its
+  night's low (the day's figure less 7) passed: none above -3 C by day, all below -11 C. These are `frostKillWarmest`, `frostKillColdest`,
+  `nightDrop` in `EconomyFigures`: the game's figures, not tuning. **Simplified** [A]: the day's figure is the tile's sampled one, the night's
+  low is that less 7, and a crop sown in an earlier quadrum is not counted.
+- **What it kills**: the share of what the town grew this quadrum (`EconomyQuadrum.Day`), which must grow again.
+- **The first replay showed the flaw** [measured, PG19, 77 quadrums]: frosts at the edges of every growing season read as hard times every
+  spring and autumn: the world in recession **47 of 77 quadrums** (4 without frost).
+- **So each town knows its own seasons** [A]: the share of its growth it usually loses to frost in each quadrum of the year
+  (`EconomyPlace.frostUsual`, learned at `frostLearn` 0.25 a year, the first of each taken as usual) is given back to its harvest before it is
+  judged. Only a frost worse than usual counts against it, and a milder one for it. Cause `Frost` when the frost beyond the usual is at least
+  half of the harvest's shortfall.
+
+| frostLearn | Towns: boom / recession, of town-quadrums | World recession quadrums | World's longest |
+| --- | --- | --- | --- |
+| No frost (before) | 1.3% / 4.0% | 4 | 1 |
+| 0.1 | 1.6% / 4.8% | 27 | 5 |
+| **0.25 (chosen)** | **1.6% / 4.6%** | **7** | **3** (in the second year, while towns learn) |
+| 0.5 | 1.7% / 4.6% | 11 | 3 |
+
+Frost is now the commonest cause of a lean harvest: 316 town-quadrums, against 141 for other poor harvests. **The replay runs every day**
+(kit 1.230.0's `rimworld-save climate --daily`, and the season of each quadrum), so `tools/EconomyReplay` runs the rule's own `Day`.
+
+**The almanac** [A, within the owner's answers]: `AlmanacRule` gathers a year a quadrum at a time from what every town's turn gave (its gap,
+the silver above or below its usual, its cause, its boom so far), names it by the cause that moved the most silver either way (a year whose
+largest cause moved under 0.5 in 100 of the world's output is **Quiet Fields**), and keeps the last 20. The Ledger's **Almanac** page lists
+the years and tells the chosen one; **Rename** uses the game's rename window. Saved: one line a year, about 300 bytes [sum], so about 6 KB
+for 20 years. A year told whole is a line on the radio log and a message. **Cost**: a list of the towns' figures once a quadrum, nothing more.
 
 ## How a session picks one up
 

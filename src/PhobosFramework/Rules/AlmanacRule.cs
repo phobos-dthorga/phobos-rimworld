@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>One place's quadrum as the almanac hears of it: who, whether the colony had heard of it, how far from its usual, and why.</summary>
+public readonly record struct AlmanacPlace(string Key, string Name, bool Heard, double Gap, double Lost, EconomyCause Cause, int BoomRun);
+
+/// <summary>A town or faction named in the year's almanac: who, whether heard of, in which quadrum of the year (0 to 3), its figure and its cause.</summary>
+public sealed record AlmanacMention(string Name, bool Heard, int Quadrum, double Figure, EconomyCause Cause);
+
+/// <summary>
+/// One game year of the living economy, as its almanac tells it (AL1, AL2, AL5; docs/development/living-economy-next.md). Gathered a quadrum at a time
+/// by <see cref="AlmanacRule.Note"/> and named at the year's end by <see cref="AlmanacRule.Name"/>. Saved as one readable line.
+/// </summary>
+public sealed class AlmanacYear
+{
+    public int year;
+    /// <summary>The quadrums noted so far, 0 to 4; the year is closed at 4.</summary>
+    public int quadrums;
+    /// <summary>What the rule named the year by (None: a quiet year), and the player's own name for it, if they gave one (the owner's card: renamable).</summary>
+    public EconomyCause name;
+    public string rename = "";
+    /// <summary>Output above (+) or below (-) the usual, in silver, summed over every town-quadrum by its cause: what names the year.</summary>
+    public readonly double[] weights = new double[Enum.GetValues(typeof(EconomyCause)).Length];
+    /// <summary>The world's quadrums in hard times and in good; the world's output summed over the year.</summary>
+    public int worldHard, worldGood;
+    public double worldOutput;
+    public AlmanacMention? worst, best, longestBoom;
+    /// <summary>Factions whose times turned, oldest first, each with the verdict it turned to as its figure.</summary>
+    public readonly List<AlmanacMention> turned = new();
+    public int fallen, frostTowns, nuclearTowns;
+
+    public string Title => rename.Length > 0 ? rename : name.ToString();
+
+    public string ToLine()
+    {
+        var line = new StringBuilder();
+        line.Append(year.ToString(CultureInfo.InvariantCulture)).Append('|').Append(quadrums).Append('|').Append((int)name).Append('|').Append(Clean(rename));
+        line.Append('|').Append(string.Join(";", weights.Select(N)));
+        line.Append('|').Append(worldHard).Append(';').Append(worldGood).Append(';').Append(N(worldOutput)).Append(';').Append(fallen).Append(';')
+            .Append(frostTowns).Append(';').Append(nuclearTowns);
+        line.Append('|').Append(Mention(worst)).Append('|').Append(Mention(best)).Append('|').Append(Mention(longestBoom));
+        line.Append('|').Append(string.Join("^", turned.Select(Mention)));
+        return line.ToString();
+    }
+
+    public static AlmanacYear? Parse(string? line)
+    {
+        if (string.IsNullOrWhiteSpace(line)) return null;
+        string[] f = line!.Split('|');
+        if (f.Length < 10 || !int.TryParse(f[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int year)) return null;
+        var y = new AlmanacYear { year = year, quadrums = Math.Clamp(I(f[1]), 0, AlmanacRule.QuadrumsAYear), rename = f[3] };
+        y.name = (EconomyCause)Math.Clamp(I(f[2]), 0, y.weights.Length - 1);
+        string[] w = f[4].Split(';');
+        for (int i = 0; i < Math.Min(w.Length, y.weights.Length); i++) y.weights[i] = D(w[i]);
+        string[] s = f[5].Split(';');
+        if (s.Length >= 6) (y.worldHard, y.worldGood, y.worldOutput, y.fallen, y.frostTowns, y.nuclearTowns) = (I(s[0]), I(s[1]), D(s[2]), I(s[3]), I(s[4]), I(s[5]));
+        (y.worst, y.best, y.longestBoom) = (ReadMention(f[6]), ReadMention(f[7]), ReadMention(f[8]));
+        foreach (string each in f[9].Split('^'))
+            if (ReadMention(each) is { } turned) y.turned.Add(turned);
+        return y;
+    }
+
+    static string Mention(AlmanacMention? m) => m == null ? "" : string.Join(";", Clean(m.Name), m.Heard ? "1" : "0", m.Quadrum.ToString(CultureInfo.InvariantCulture), N(m.Figure), ((int)m.Cause).ToString(CultureInfo.InvariantCulture));
+
+    static AlmanacMention? ReadMention(string text)
+    {
+        string[] p = text.Split(';');
+        return p.Length < 5 || p[0].Length == 0 ? null
+            : new AlmanacMention(p[0], p[1] == "1", I(p[2]), D(p[3]), (EconomyCause)Math.Clamp(I(p[4]), 0, Enum.GetValues(typeof(EconomyCause)).Length - 1));
+    }
+
+    /// <summary>A name kept in a line: the line's own marks taken out.</summary>
+    static string Clean(string text) => text.Replace('|', '/').Replace(';', ',').Replace('^', ' ');
+
+    static string N(double value) => Math.Round(value, 3).ToString("0.###", CultureInfo.InvariantCulture);
+    static int I(string text) => int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
+    static double D(string text) => double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ? value : 0;
+}
+
+/// <summary>
+/// The almanac's arithmetic, game-free (AL1, AL2; docs/development/living-economy-next.md, the owner's answers of 10 Dec 2026). <b>No dice</b>: every line
+/// is a measured figure, and the year is named by the cause that moved the most silver, world-wide. Ties go to the earlier cause in the enum's order.
+/// </summary>
+public static class AlmanacRule
+{
+    public const int QuadrumsAYear = 4;
+    /// <summary>Years kept (the owner's answer: the last 20).</summary>
+    public const int YearsKept = 20;
+    /// <summary>A year whose largest cause moved less than this share of the world's output is a quiet year [A].</summary>
+    public const double QuietShare = 0.005;
+
+    /// <summary>
+    /// One quadrum of the year noted: the world's verdict and output, every town measured (its gap and the silver it lost or gained against its usual,
+    /// by cause), the factions that turned, and towns fallen and struck. The places' heard flags are kept, so a far town the colony never heard of is
+    /// told as one (AL5).
+    /// </summary>
+    public static void Note(AlmanacYear y, EconomyVerdict world, double worldOutput, IEnumerable<AlmanacPlace> towns,
+        IEnumerable<(string Name, bool Heard, EconomyVerdict To)> turned, int fallen)
+    {
+        int q = y.quadrums;
+        if (world == EconomyVerdict.Recession) y.worldHard++;
+        else if (world == EconomyVerdict.Boom) y.worldGood++;
+        y.worldOutput += Math.Max(0, worldOutput);
+        foreach (AlmanacPlace town in towns)
+        {
+            if (town.Cause != EconomyCause.None) y.weights[(int)town.Cause] += town.Lost;
+            if (town.Cause == EconomyCause.Frost) y.frostTowns++;
+            if (town.Cause == EconomyCause.Nuclear) y.nuclearTowns++;
+            if (y.worst == null || town.Gap < y.worst.Figure) y.worst = new(town.Name, town.Heard, q, town.Gap, town.Cause);
+            if (y.best == null || town.Gap > y.best.Figure) y.best = new(town.Name, town.Heard, q, town.Gap, town.Cause);
+            if (town.BoomRun > 0 && (y.longestBoom == null || town.BoomRun > y.longestBoom.Figure))
+                y.longestBoom = new(town.Name, town.Heard, q, town.BoomRun, town.Cause);
+        }
+        foreach ((string name, bool heard, EconomyVerdict to) in turned) y.turned.Add(new(name, heard, q, (int)to, EconomyCause.None));
+        y.fallen += Math.Max(0, fallen);
+        y.quadrums = Math.Min(QuadrumsAYear, q + 1);
+        if (y.quadrums == QuadrumsAYear) y.name = Name(y);
+    }
+
+    /// <summary>The cause the year is named by: the one that moved the most silver either way, or None for a quiet year.</summary>
+    public static EconomyCause Name(AlmanacYear y)
+    {
+        int found = 0;
+        for (int i = 1; i < y.weights.Length; i++)
+            if (Math.Abs(y.weights[i]) > Math.Abs(y.weights[found]) || found == 0 && y.weights[i] != 0) found = i;
+        return found == 0 || Math.Abs(y.weights[found]) < QuietShare * Math.Max(1.0, y.worldOutput) ? EconomyCause.None : (EconomyCause)found;
+    }
+
+    /// <summary>A closed year added to the kept ones, newest last, the oldest let go past <see cref="YearsKept"/>.</summary>
+    public static void Keep(List<AlmanacYear> years, AlmanacYear closed)
+    {
+        years.Add(closed);
+        while (years.Count > YearsKept) years.RemoveAt(0);
+    }
+}

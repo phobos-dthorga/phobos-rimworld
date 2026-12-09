@@ -1984,6 +1984,8 @@
       "The letter has a line on how times are in the town": [{"key": "radio.economy-heard"}],
       "the week's market report": [{"key": "radio.economy-report"}]
     }},
+    "2199": [{"key": "radio.economy-frost"}],
+    "2200": [{"key": "radio.almanac-year"}],
     "2166": [{"key": "radio.credit-union", "variant": "frozen", "detail": "*besieged*"}],
     "2172": {"parts": {
       "orders carried by Morse or digital": [{"key": "radio.crewless-flight-hf"}]

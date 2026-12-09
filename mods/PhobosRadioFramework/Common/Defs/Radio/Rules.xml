@@ -629,6 +629,12 @@
       <tradeQuadrums>2</tradeQuadrums>
       <worldRecessionShare>0.07</worldRecessionShare>
       <worldBoomShare>0.07</worldBoomShare>
+      <!-- Frost (WF1): the game's own rule, not tuning: a crop dies below its own line, spread from -10 to -18 C, and nights run 7 below the day. -->
+      <frostKillWarmest>-10</frostKillWarmest>
+      <frostKillColdest>-18</frostKillColdest>
+      <nightDrop>7</nightDrop>
+      <!-- How fast a town learns its usual frost for each quadrum of the year (WF1): the agent's figure, tuned by the replay tool. -->
+      <frostLearn>0.25</frostLearn>
       <hardshipPerTenthBelow>0.3</hardshipPerTenthBelow>
       <hardshipPerTenthAbove>0.15</hardshipPerTenthAbove>
       <hardshipFactionRecession>0.1</hardshipFactionRecession>

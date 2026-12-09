@@ -34,6 +34,63 @@ public class EconomyRuleTests
     }
 
     [Fact]
+    public void AFrostKillsAsTheGameDoes()
+    {
+        // The game's rule: each crop dies below its own line, spread from -10 to -18 C; nights run 7 below the day's mean.
+        Assert.Equal(0f, EconomyRule.FrostKill(-3f, F));
+        Assert.Equal(0.5f, EconomyRule.FrostKill(-7f, F), 5);
+        Assert.Equal(1f, EconomyRule.FrostKill(-11f, F));
+        Assert.Equal(0f, EconomyRule.FrostKill(20f, F));
+    }
+
+    [Fact]
+    public void AKillingFrostTakesTheCropGrownSoFar()
+    {
+        var q = new EconomyQuadrum();
+        for (int i = 0; i < 10; i++) q.Day(20f, 20f, F);
+        Assert.Equal(10, q.realGrowth, 5);
+        // A night at -14 C kills half the standing crop; the day itself grows nothing.
+        q.Day(20f, -7f, F);
+        Assert.Equal(5, q.realGrowth, 5);
+        Assert.Equal(5, q.frostLost, 5);
+        for (int i = 0; i < 4; i++) q.Day(20f, 20f, F);
+        Assert.Equal(EconomyCause.Frost, EconomyRule.MainCause(q, 100, 90, F));
+        // Kept through a save, and cleared at the quadrum's turn.
+        var place = new EconomyPlace { key = "t1" };
+        place.now.Day(20f, 20f, F);
+        place.now.Day(20f, -11f, F);
+        Assert.Equal(1, EconomyPlace.Parse(place.ToLine())!.now.frostLost, 3);
+        q.Clear();
+        Assert.Equal(0, q.frostLost);
+    }
+
+    [Fact]
+    public void AFrostThatComesEverySpringIsTheSeason()
+    {
+        // Each spring the same frost kills half the crop: the first is the town's usual, so neither year loses the half to it.
+        var place = new EconomyPlace { key = "t1" };
+        for (int year = 0; year < 2; year++)
+        {
+            for (int i = 0; i < 10; i++) place.now.Day(20f, 20f, F);
+            place.now.Day(20f, -7f, F);
+            for (int i = 0; i < 4; i++) place.now.Day(20f, 20f, F);
+            place.now.blight = place.now.days;
+            place.LearnFrost(0, F);
+            // Only the frost night's own cold day is short: 14 of 15 days' growth.
+            Assert.Equal(14f / 15f, place.now.HarvestShare(F), 3);
+            place.now.Clear();
+        }
+        // A spring with no frost at all is a good one, against that usual.
+        for (int i = 0; i < 15; i++) place.now.Day(20f, 20f, F);
+        place.now.blight = place.now.days;
+        place.LearnFrost(0, F);
+        Assert.True(place.now.HarvestShare(F) > 1.2f);
+        // Another quadrum of the year has its own usual, and the usual is kept through a save.
+        Assert.Equal(1, EconomyPlace.Parse(place.ToLine())!.frostKnown);
+        Assert.Equal(place.frostUsual[0], EconomyPlace.Parse(place.ToLine())!.frostUsual[0], 3);
+    }
+
+    [Fact]
     public void AHarvestNeedsARealGrowingSeason()
     {
         // Under 3 of a quadrum's 15 full growing days on the seasonal curve: mild weather is no bumper harvest, and a cold snap no failure.

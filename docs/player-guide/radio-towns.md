@@ -225,7 +225,10 @@ output is worked out from:
 
 That output is set against **its usual** (the average of its last two years). **Well above its usual is a boom; falling
 for two quadrums by more than a little, or well below, is hard times.** Where the growing season is too short to matter, the weather
-does not count, and a town's trade is counted over two quadrums so one caravan more or fewer changes little. A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
+does not count, and a town's trade is counted over two quadrums so one caravan more or fewer changes little.
+**A killing frost takes a town's crops** as the game's own frost kills yours (each crop dies somewhere between -10 and -18 C at night), but
+**each town knows its own seasons**: the frost it has every spring is the season, so only a frost worse than usual is hard on it, and a mild
+spring is good for it. A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
 Each faction's towns are summed, and the whole world's. **The world is also in hard times when towns making a fair share of all the
 world's output are**, and booming likewise, so trouble that spreads is felt everywhere. Climbing back to the usual after a disaster
 is a recovery, not a boom.
@@ -238,6 +241,11 @@ is a recovery, not a boom.
 small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written
 below. **You hear of a town** from the week's market report on your radio (towns near you that your radio hears), from a news letter you
 ask it for, or by trading with it. A town heard of long ago says how old its news is.
+
+**The Ledger's Almanac page** tells each year once it is over (and the year so far): its name, from what moved the towns most (**the Year of
+the Long Frost**, of the Burning Roads, of Plenty, or Quiet Fields when little did), the world's good and hard quadrums, the hardest-hit and
+best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or conquest. A town you never
+heard from is a far-off town. **Rename** gives a year your own name for it; leave it empty for its own back. The last 20 years are kept.
 
 Settings: **A living economy**, on; **Show every town's economy**, off.
 

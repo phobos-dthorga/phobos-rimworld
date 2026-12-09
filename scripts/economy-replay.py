@@ -141,7 +141,7 @@ def build_inputs(climate, lines, route_rows, save_name):
     compared, agree = check(towns, saved)
     notes = [
         'Harvests are the only measure a save can give for its whole past: the tile\'s real temperatures against its season\'s, a '
-        'sample a day at the hour the game samples each town. **Not in it**: past volcanic winters and toxic fallout, pollution, '
+        'sample a day at the hour the game samples each town, each day through the rule\'s own Day, so a killing frost counts. **Not in it**: past volcanic winters and toxic fallout, pollution, '
         'wars, hits from the air, raids, changes of owner and the colony\'s own trades, none of which a save keeps a history of. '
         'A kept history (--keep, then --inputs) can be given them by hand.',
         'Every town counts the rules\' people for a town of unknown size, so a faction\'s and the world\'s sums weigh every town alike.',
@@ -157,16 +157,19 @@ def build_inputs(climate, lines, route_rows, save_name):
               else 'nothing to compare: the save holds no growth sums for few enough days']]
     return {
         'facts': facts, 'notes': notes, 'periods': [quadrum['label'] for quadrum in periods],
+        'seasons': [quadrum['index'] % 4 for quadrum in periods],
         'places': [{'key': keys[place['id']], 'name': place['name'], 'group': place['factionName'] or place['factionDef'],
                     'measures': {'realGrowth': place['real'][:len(periods)], 'ordinaryGrowth': place['season'][:len(periods)],
-                                 'days': place['days'][:len(periods)]}} for place in towns],
+                                 'days': place['days'][:len(periods)],
+                                 **({'daily': place['daily'][:len(periods)]} if 'daily' in place else {})}} for place in towns],
         'arrivals': events,
         'check': {'compared': compared, 'agree': agree},
     }
 
 
 def inputs(save=None):
-    climate = _save(['climate', '--hour', 'own', '--days', str(CHECK_DAYS)], save)
+    # Every day, so the rule's own Day runs over the whole past, frost and all (WF1).
+    climate = _save(['climate', '--hour', 'own', '--days', str(CHECK_DAYS), '--daily'], save)
     lines = [row[0] for row in _rows(_save(['sql', ECONOMY_LINES, '--top', '100000'], save))]
     route_rows = _rows(_save(['sql', ROUTE_VALUES, '--top', '100000'], save))
     return build_inputs(climate, lines, route_rows, climate['data'].get('save', save or ''))

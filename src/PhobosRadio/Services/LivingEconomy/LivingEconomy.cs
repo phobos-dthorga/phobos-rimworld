@@ -24,6 +24,11 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     Dictionary<string, EconomyPlace> places = new();
     List<string> lines = new();
     int quadrum = -1;
+    // The almanac (AL1 to AL3): the closed years, newest last, and the year being gathered. Saved as one line a year.
+    List<AlmanacYear> almanac = new();
+    AlmanacYear? almanacNow;
+    List<string> almanacLines = new();
+    string almanacNowLine = "";
 
     /// <summary>Raised whenever figures a window shows change, so it rebuilds only then. Not saved.</summary>
     public int Version { get; private set; }
@@ -58,6 +63,35 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
 
     internal void Forget(string key) => places.Remove(key);
 
+    /// <summary>The almanac's closed years, newest last (the owner's answer: the last 20 kept).</summary>
+    public IReadOnlyList<AlmanacYear> Almanac => almanac;
+
+    /// <summary>The year being gathered, if a quadrum of it has closed.</summary>
+    public AlmanacYear? AlmanacNow => almanacNow is { quadrums: > 0 } ? almanacNow : null;
+
+    /// <summary>The game year a quadrum counted from the world's start falls in.</summary>
+    public static int YearOf(int quadrum) => GenDate.Year((long)quadrum * GenDate.TicksPerQuadrum, 0f);
+
+    /// <summary>The almanac's year for a quadrum: the one being gathered, or a new one begun at that quadrum of its year.</summary>
+    internal AlmanacYear AlmanacFor(int quadrum)
+    {
+        int year = YearOf(quadrum);
+        if (almanacNow == null || almanacNow.year != year)
+        {
+            if (almanacNow is { quadrums: > 0 }) AlmanacRule.Keep(almanac, almanacNow);
+            almanacNow = new AlmanacYear { year = year, quadrums = (int)GenDate.Quadrum((long)quadrum * GenDate.TicksPerQuadrum, 0f) };
+        }
+        return almanacNow;
+    }
+
+    /// <summary>The year is told whole: kept, and a new one gathered from the next quadrum.</summary>
+    internal void CloseYear()
+    {
+        if (almanacNow == null) return;
+        AlmanacRule.Keep(almanac, almanacNow);
+        almanacNow = null;
+    }
+
     public override void GameComponentTick()
     {
         if (Verse.Find.TickManager.TicksGame % GenDate.TicksPerHour != 0 || !RadioMod.Settings.livingEconomy) return;
@@ -80,13 +114,22 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         if (Scribe.mode == LoadSaveMode.Saving) lines = places.Values.Select(static place => place.ToLine()).ToList();
         Scribe_Values.Look(ref quadrum, "PhobosEconomy_Quadrum", -1);
         Scribe_Collections.Look(ref lines!, "PhobosEconomy_Places", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            almanacLines = almanac.Select(static year => year.ToLine()).ToList();
+            almanacNowLine = almanacNow?.ToLine() ?? "";
+        }
+        Scribe_Collections.Look(ref almanacLines!, "PhobosEconomy_Almanac", LookMode.Value);
+        Scribe_Values.Look(ref almanacNowLine, "PhobosEconomy_AlmanacNow", "");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             places = new Dictionary<string, EconomyPlace>();
             foreach (string line in lines ?? new List<string>())
                 if (EconomyPlace.Parse(line) is { } place) places[place.key] = place;
+            almanac = (almanacLines ?? new List<string>()).Select(AlmanacYear.Parse).OfType<AlmanacYear>().ToList();
+            almanacNow = AlmanacYear.Parse(almanacNowLine);
         }
-        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit) lines = new List<string>();
+        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit) (lines, almanacLines, almanacNowLine) = (new List<string>(), new List<string>(), "");
     }
 }
 
@@ -174,9 +217,7 @@ public static class LivingEconomy
         float ordinary = GenTemperature.GetTemperatureFromSeasonAtTile(abs, tile);
         float real = ordinary + Verse.Find.World.tileTemperatures.OffsetFromDailyRandomVariation(tile, abs) + offset;
         EconomyQuadrum q = place.now;
-        q.realGrowth += EconomyRule.Growth(real);
-        q.ordinaryGrowth += EconomyRule.Growth(ordinary);
-        q.days++;
+        q.Day(ordinary, real, F);
         q.blight += Blight();
         q.pollution = Verse.Find.WorldGrid[tile]?.pollution ?? 0f;
         if (AtWar(town.Faction)) q.warDays++;
@@ -191,6 +232,7 @@ public static class LivingEconomy
             PlanetTile at = store.tiles[gone];
             store.tiles.Remove(gone);
             store.Forget("t" + gone);
+            store.AlmanacFor(store.Quadrum < 0 ? GameComponent_PhobosEconomy.QuadrumNow : store.Quadrum).fallen++;
             foreach (Settlement near in Verse.Find.WorldObjects.Settlements)
                 if (Counts(near) && WorldPlaces.TilesApart(near.Tile, at) <= F.neighbourTiles) store.Place(KeyOf(near)).now.neighboursFallen++;
         }
@@ -266,38 +308,93 @@ public static class LivingEconomy
         var spill = new Dictionary<int, double>();
         var factions = new Dictionary<Faction, double>();
         double world = 0, hard = 0, good = 0;
+        var told = new List<AlmanacPlace>();
+        // Which quadrum of the year just closed, so each town sets its frost against its usual for the season (WF1).
+        int season = (int)GenDate.Quadrum((long)store.Quadrum * GenDate.TicksPerQuadrum, 0f);
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
         {
             if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
             // The town's own sums are the rule's (EconomyPlace.Turn), which the tuning replay tool runs too.
-            double output = place.Turn(TownKinds.Of(town)?.People ?? f.peopleUnknown, f, spill);
+            double output = place.Turn(TownKinds.Of(town)?.People ?? f.peopleUnknown, f, spill, season);
             factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
             world += output;
             if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
             else if (place.run.Verdict == EconomyVerdict.Boom) good += output;
+            told.Add(Told(town, place, f));
+            if (place.causes.Count > 0 && place.causes[place.causes.Count - 1] == EconomyCause.Frost && Seen.Wants("radio.economy-frost", null))
+                Seen.Note("radio.economy-frost", null, town.LabelCap);
         }
         // A town's loss reaches its partners next quadrum, never back to where it came from in this one.
         foreach (KeyValuePair<int, double> each in spill)
             if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
+        var turned = new List<(string, bool, EconomyVerdict)>();
         foreach (KeyValuePair<Faction, double> each in factions)
-            Close(store.Place(KeyOf(each.Key)), each.Value, each.Key.Name, f);
+            if (Close(store.Place(KeyOf(each.Key)), each.Value, each.Key.Name, f) is { } to) turned.Add((each.Key.Name, true, to));
         // The world also turns by breadth: the shares of its output made in towns in hard times and in a boom.
         if (factions.Count > 0) Close(store.Place(GameComponent_PhobosEconomy.WorldKey), world, null, f, world > 0 ? hard / world : 0, world > 0 ? good / world : 0);
+        // The almanac's quadrum (AL1): what it told, kept for the year; the year told whole at its last quadrum's turn.
+        if (factions.Count > 0)
+        {
+            AlmanacYear year = store.AlmanacFor(store.Quadrum);
+            AlmanacRule.Note(year, World?.run.Verdict ?? EconomyVerdict.Normal, world, told, turned, 0);
+            if (year.quadrums >= AlmanacRule.QuadrumsAYear) YearTold(store, year);
+        }
         if (Seen.Wants("radio.economy-quadrum", null))
             Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
     }
 
-    static void Close(EconomyPlace place, double output, string? faction, EconomyFigures f, double hard = -1, double good = -1)
+    /// <summary>A town's quadrum as the almanac hears of it: its gap and the silver above or below its usual, its cause, and how long it has boomed.</summary>
+    static AlmanacPlace Told(Settlement town, EconomyPlace place, EconomyFigures f)
+    {
+        double trend = place.Trend(f);
+        int boom = 0;
+        for (int i = place.verdicts.Count - 1; i >= 0 && place.verdicts[i] == EconomyVerdict.Boom; i--) boom++;
+        return new AlmanacPlace(KeyOf(town), town.LabelCap, Known(town), place.Gap(f), place.Output - trend,
+            place.causes.Count > 0 ? place.causes[place.causes.Count - 1] : EconomyCause.None, boom);
+    }
+
+    /// <summary>A year told whole (AL2, AL4): kept, and said on the radio log and in a message, by the name its largest cause gave it.</summary>
+    static void YearTold(GameComponent_PhobosEconomy store, AlmanacYear year)
+    {
+        store.CloseYear();
+        string text = "PhobosAlmanac_YearTold".Translate(year.year.Named("YEAR"), YearName(year).Named("NAME")).Resolve();
+        RadioLog.Add(RadioLogKind.World, text);
+        Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("radio.almanac-year", null))
+            Seen.Note("radio.almanac-year", null, year.name.ToString(), null, new[] { new KeyValuePair<string, double>("year", year.year) });
+    }
+
+    /// <summary>A year's name as the almanac gives it: the player's own, or the rule's from its largest cause.</summary>
+    public static string YearName(AlmanacYear year) => year.rename.Length > 0 ? year.rename : year.name switch
+    {
+        EconomyCause.PoorHarvest => "PhobosAlmanac_NamePoorHarvest".Translate().Resolve(),
+        EconomyCause.GoodHarvest => "PhobosAlmanac_NameGoodHarvest".Translate().Resolve(),
+        EconomyCause.TradeUp => "PhobosAlmanac_NameTradeUp".Translate().Resolve(),
+        EconomyCause.TradeDown => "PhobosAlmanac_NameTradeDown".Translate().Resolve(),
+        EconomyCause.Robbed => "PhobosAlmanac_NameRobbed".Translate().Resolve(),
+        EconomyCause.Hit => "PhobosAlmanac_NameHit".Translate().Resolve(),
+        EconomyCause.NewOwner => "PhobosAlmanac_NameNewOwner".Translate().Resolve(),
+        EconomyCause.Nuclear => "PhobosAlmanac_NameNuclear".Translate().Resolve(),
+        EconomyCause.PeopleLost => "PhobosAlmanac_NamePeopleLost".Translate().Resolve(),
+        EconomyCause.War => "PhobosAlmanac_NameWar".Translate().Resolve(),
+        EconomyCause.Spill => "PhobosAlmanac_NameSpill".Translate().Resolve(),
+        EconomyCause.Frost => "PhobosAlmanac_NameFrost".Translate().Resolve(),
+        _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
+    };
+
+    /// <summary>Closes a faction's or the world's quadrum; the verdict it turned to, when it turned.</summary>
+    static EconomyVerdict? Close(EconomyPlace place, double output, string? faction, EconomyFigures f, double hard = -1, double good = -1)
     {
         EconomyVerdict was = place.run.Verdict;
         if (hard >= 0) place.CloseWorld(output, hard, good, f.historyQuadrums, f);
         else place.Close(output, EconomyCause.None, f.historyQuadrums, f);
-        if (place.outputs.Count < 2 || place.run.Verdict == was) return;
+        if (place.outputs.Count < 2 || place.run.Verdict == was) return null;
         string verdict = VerdictLabel(place.run.Verdict);
         string text = faction == null ? "PhobosEconomy_WorldTurned".Translate(verdict.Named("VERDICT")).Resolve()
             : "PhobosEconomy_FactionTurned".Translate(faction.Named("FACTION"), verdict.Named("VERDICT")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
         if (faction == null) Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
+        return place.run.Verdict;
     }
 
     // ---- EC3 and EC5: what reads it ----
@@ -407,6 +504,7 @@ public static class LivingEconomy
         EconomyCause.PeopleLost => "PhobosEconomy_CausePeopleLost".Translate().Resolve(),
         EconomyCause.War => "PhobosEconomy_CauseWar".Translate().Resolve(),
         EconomyCause.Spill => "PhobosEconomy_CauseSpill".Translate().Resolve(),
+        EconomyCause.Frost => "PhobosEconomy_CauseFrost".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }

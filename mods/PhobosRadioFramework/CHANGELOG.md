@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.379.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A killing frost takes a town's crops, as the game kills them.** A crop dies of cold below a line of its own, somewhere between -10
+  and -18 C, and nights run 7 below the day, as the game's own plants do; a frost now kills that share of what a town grew this quadrum,
+  which must grow again. **Each town knows its own seasons**: the frost it usually has in each quadrum of the year is the season, not
+  hard times, so only a frost worse than usual counts against its harvest, and a mild spring for it. Frost is a cause of its own in the
+  Ledger ("a killing frost"). Replayed over a whole game, frost is now the commonest cause of a lean harvest, and the world turns on the
+  weather alone about as often as before.
+- **The almanac.** The Ledger has an Almanac page: each year of the world's economy, named by what moved its towns most (the Year of the
+  Long Frost, of the Burning Roads, of Plenty), and told in the figures it was measured by: the world's good and hard quadrums, the
+  hardest-hit and best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or
+  conquest. A town the colony never heard from is told as a far-off town. **Rename** gives a year a name of your own; an empty name gives
+  back its own. The last 20 years are kept, and a year told whole is said on the radio log.
+
+### Save compatibility
+
+- Safe to update mid-game. Frost counts from the next day's samples, and each town's first frost of each quadrum of the year is taken as
+  its usual. The almanac begins with the quadrum in progress, so its first year may be told in part.
+
 ## [0.378.1] - 2026-12-10 - Draft
 
 ### Fixed

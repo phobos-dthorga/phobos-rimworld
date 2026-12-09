@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.581.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **The living economy's rules count frost, and tell a year.** EconomyRule.FrostKill gives the share of a standing crop a day's frost
+  kills, by the game's own rule (each plant's line spread from -10 to -18 C, nights 7 below the day, as figures of EconomyFigures);
+  EconomyQuadrum.Day takes a day's temperatures, frost first; EconomyPlace.LearnFrost sets a quadrum's frost against the town's usual
+  for that quadrum of the year; Frost is a new EconomyCause. The new, game-free AlmanacRule gathers a year a quadrum at a time, names it
+  by the cause that moved the most silver, and keeps the last 20 (AlmanacYear, one saved line a year).
+
 ## [0.580.0] - 2026-12-10 - Draft
 
 ### Added

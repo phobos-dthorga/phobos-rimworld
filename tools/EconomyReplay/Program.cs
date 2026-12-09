@@ -91,9 +91,19 @@ public static class Program
             foreach (Town town in towns)
             {
                 EconomyQuadrum q = town.Place.now;
-                q.realGrowth = At(town, "realGrowth", period, 0);
-                q.ordinaryGrowth = At(town, "ordinaryGrowth", period, 0);
-                q.days = (int)At(town, "days", period, 0);
+                // Daily temperatures where the history has them: each day through the rule's own Day, frost and all (LivingEconomy.Sample); else the
+                // quadrum's growth sums, which know no frost.
+                if (town.Measures["daily"] is JsonArray daily && period < daily.Count && daily[period] is JsonArray days)
+                    foreach (JsonNode? day in days)
+                    {
+                        if (day is JsonArray pair && pair.Count >= 2) q.Day(pair[0]!.GetValue<float>(), pair[1]!.GetValue<float>(), figures);
+                    }
+                else
+                {
+                    q.realGrowth = At(town, "realGrowth", period, 0);
+                    q.ordinaryGrowth = At(town, "ordinaryGrowth", period, 0);
+                    q.days = (int)At(town, "days", period, 0);
+                }
                 q.blight = At(town, "blight", period, q.days);
                 q.pollution = (float)At(town, "pollution", period, 0);
                 q.trade += At(town, "trade", period, 0);
@@ -136,7 +146,7 @@ public static class Program
                     town.Causes.Add(0);
                     continue;
                 }
-                double output = place.Turn((int)At(town, "people", period, figures.peopleUnknown), figures, spill);
+                double output = place.Turn((int)At(town, "people", period, figures.peopleUnknown), figures, spill, Season(inputs, period));
                 sums[town.Group] = (sums.TryGetValue(town.Group, out double sum) ? sum : 0) + output;
                 all += output;
                 if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
@@ -207,6 +217,10 @@ public static class Program
             sum.States.Add(-1);
         }
     }
+
+    /// <summary>Which quadrum of the year a period is (0 to 3), from the history's <c>seasons</c>; -1 where it has none.</summary>
+    static int Season(JsonNode? inputs, int period) =>
+        inputs?["seasons"] is JsonArray seasons && period < seasons.Count && seasons[period] is { } item ? item.GetValue<int>() : -1;
 
     /// <summary>A measure's value in a period: a list gives one a period, a number stands for every period, and a missing one is the fallback.</summary>
     static double At(Town town, string measure, int period, double fallback)

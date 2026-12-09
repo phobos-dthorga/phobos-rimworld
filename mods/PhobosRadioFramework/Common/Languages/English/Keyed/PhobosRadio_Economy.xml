@@ -25,6 +25,7 @@
   <PhobosEconomy_CauseNuclear>a nuclear strike</PhobosEconomy_CauseNuclear>
   <PhobosEconomy_CausePeopleLost>people lost to a beaten raid</PhobosEconomy_CausePeopleLost>
   <PhobosEconomy_CauseWar>war</PhobosEconomy_CauseWar>
+  <PhobosEconomy_CauseFrost>a killing frost</PhobosEconomy_CauseFrost>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -53,6 +54,42 @@
   <PhobosLedger_EconomyLast>Last quadrum</PhobosLedger_EconomyLast>
   <PhobosLedger_EconomyAgo>{QUADRUMS} quadrums ago</PhobosLedger_EconomyAgo>
   <PhobosLedger_EconomyWhy>{WHEN}: {VERDICT}, {GAP} against the usual, from {CAUSE}.</PhobosLedger_EconomyWhy>
+
+  <!-- The almanac (AL1 to AL5): each year of the economy, named by what moved it most and told in measured lines. -->
+  <PhobosLedger_ViewAlmanac>Almanac</PhobosLedger_ViewAlmanac>
+  <PhobosLedger_ViewAlmanacTip>Each year of the world's economy, named by what moved it most, and told in the figures it was measured by.</PhobosLedger_ViewAlmanacTip>
+  <PhobosAlmanac_None>No year has been told yet: the almanac begins once a quadrum of the living economy has closed.</PhobosAlmanac_None>
+  <PhobosAlmanac_SoFar>(so far)</PhobosAlmanac_SoFar>
+  <PhobosAlmanac_Title>The Year of {NAME} ({YEAR})</PhobosAlmanac_Title>
+  <PhobosAlmanac_Rename>Rename</PhobosAlmanac_Rename>
+  <PhobosAlmanac_RenameTip>Give this year a name of your own. Leave it empty to give back the name its largest cause gave it.</PhobosAlmanac_RenameTip>
+  <PhobosAlmanac_YearTold>The year {YEAR} is told: the Year of {NAME}. Read it in the Ledger's almanac.</PhobosAlmanac_YearTold>
+  <PhobosAlmanac_NamePoorHarvest>the Lean Harvest</PhobosAlmanac_NamePoorHarvest>
+  <PhobosAlmanac_NameGoodHarvest>Plenty</PhobosAlmanac_NameGoodHarvest>
+  <PhobosAlmanac_NameTradeUp>Full Markets</PhobosAlmanac_NameTradeUp>
+  <PhobosAlmanac_NameTradeDown>Empty Markets</PhobosAlmanac_NameTradeDown>
+  <PhobosAlmanac_NameRobbed>the Burning Roads</PhobosAlmanac_NameRobbed>
+  <PhobosAlmanac_NameHit>Fire from the Sky</PhobosAlmanac_NameHit>
+  <PhobosAlmanac_NameNewOwner>New Banners</PhobosAlmanac_NameNewOwner>
+  <PhobosAlmanac_NameNuclear>the Ashen Sky</PhobosAlmanac_NameNuclear>
+  <PhobosAlmanac_NamePeopleLost>Mourning</PhobosAlmanac_NamePeopleLost>
+  <PhobosAlmanac_NameWar>the War</PhobosAlmanac_NameWar>
+  <PhobosAlmanac_NameSpill>Hard Neighbours</PhobosAlmanac_NameSpill>
+  <PhobosAlmanac_NameFrost>the Long Frost</PhobosAlmanac_NameFrost>
+  <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
+  <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
+  <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>
+  <PhobosAlmanac_MovedPart>{CAUSE}, {SILVER} silver {WAY}</PhobosAlmanac_MovedPart>
+  <PhobosAlmanac_Lost>lost</PhobosAlmanac_Lost>
+  <PhobosAlmanac_Gained>gained</PhobosAlmanac_Gained>
+  <PhobosAlmanac_Worst>Hardest hit: {TOWN}, {GAP} against its usual in {QUADRUM}, from {CAUSE}.</PhobosAlmanac_Worst>
+  <PhobosAlmanac_Best>Best off: {TOWN}, {GAP} against its usual in {QUADRUM}, from {CAUSE}.</PhobosAlmanac_Best>
+  <PhobosAlmanac_Boom>Longest boom: {TOWN}, {COUNT} quadrums running by {QUADRUM}.</PhobosAlmanac_Boom>
+  <PhobosAlmanac_Turned>{FACTION} turned to {VERDICT} in {QUADRUM}.</PhobosAlmanac_Turned>
+  <PhobosAlmanac_Frost>A killing frost took the crops of a town {COUNT} times.</PhobosAlmanac_Frost>
+  <PhobosAlmanac_Nuclear>Nuclear fire struck a town {COUNT} times.</PhobosAlmanac_Nuclear>
+  <PhobosAlmanac_Fallen>{COUNT} towns fell.</PhobosAlmanac_Fallen>
+  <PhobosAlmanac_FarTown>a far-off town the colony never heard from</PhobosAlmanac_FarTown>
 
   <!-- The credit union. -->
   <PhobosRadioBank_FrozenBesieged>{TOWN} is besieged: struck lately, at war, and no traders getting through. Its credit union deals with nobody until the roads open.</PhobosRadioBank_FrozenBesieged>

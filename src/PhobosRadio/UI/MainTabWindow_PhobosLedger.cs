@@ -59,6 +59,8 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
         new(ViewLoans, "PhobosLedger_ViewLoans".Translate().Resolve(), "PhobosLedger_ViewLoansTip".Translate().Resolve()),
         // Radio 0.367.0 (EC6): the living economy.
         new(ViewEconomy, "PhobosLedger_ViewEconomy".Translate().Resolve(), "PhobosLedger_ViewEconomyTip".Translate().Resolve()),
+        // The almanac (AL3): the economy's years, each named and told.
+        new(ViewAlmanac, "PhobosLedger_ViewAlmanac".Translate().Resolve(), "PhobosLedger_ViewAlmanacTip".Translate().Resolve()),
     };
 
     protected override void DrawBody(Rect inRect)
@@ -73,6 +75,11 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
         var rest = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
         IReadOnlyList<CreditUnionAccount> accounts = CreditUnion.Accounts;
         // The economy's page needs no account, and is the only page with the credit unions switched off.
+        if (view == ViewAlmanac)
+        {
+            DrawAlmanac(rest);
+            return;
+        }
         if (view == ViewEconomy || !RadioMod.Settings.creditUnions)
         {
             DrawEconomy(rest);

@@ -29,6 +29,8 @@ public enum EconomyCause
     PeopleLost,
     War,
     Spill,
+    /// <summary>A killing frost took the standing crop (WF1).</summary>
+    Frost,
 }
 
 /// <summary>
@@ -64,6 +66,14 @@ public sealed class EconomyFigures
     /// 2026, "also by breadth": the world's own sum hardly moves, as one town's weather offsets another's). It stays until the share is back below
     /// half the line. 0 turns either off. The shares are the agent's, tuned by the replay tool.</summary>
     public float worldRecessionShare = 0.07f, worldBoomShare = 0.07f;
+    /// <summary>Frost (WF1, docs/development/living-economy-next.md), the game's own rule: a crop dies of cold below a line of its own, spread evenly
+    /// from its least growing temperature less 10 to less 18 (RimWorld's Plant.LeaflessTemperatureThresh; the ordinary crop's least is 0), and a
+    /// day's night runs this far below the day's mean (GenTemperature.OffsetFromSunCycle, 7 either way). Figures of the game, not tuning.</summary>
+    public float frostKillWarmest = -10f, frostKillColdest = -18f, nightDrop = 7f;
+    /// <summary>How fast a town learns its usual frost for each quadrum of the year: the share of the gap to this year's loss it moves by (about
+    /// four years' memory). A frost that comes every spring is the season, not hard times; only one worse than usual counts against the harvest,
+    /// and one milder for it. The agent's figure, tuned by the replay tool.</summary>
+    public float frostLearn = 0.25f;
     /// <summary>Hardship for the loans: the rise for each tenth of output below trend, and the fall for each tenth above (1.3 at -10%, 0.85 at +10%).</summary>
     public float hardshipPerTenthBelow = 0.3f, hardshipPerTenthAbove = 0.15f;
     /// <summary>Hardship's change for the town's faction in recession or boom.</summary>
@@ -124,6 +134,18 @@ public static class EconomyRule
         float share = ordinaryGrowth <= 0.0 || ordinaryGrowth < least ? 1f : (float)(realGrowth / ordinaryGrowth);
         share *= Math.Clamp(float.IsNaN(blight) ? 1f : blight, 0f, 1f) * (1f - 0.5f * Math.Clamp(float.IsNaN(pollution) ? 0f : pollution, 0f, 1f));
         return Math.Clamp(share, f.harvestLeast, f.harvestMost);
+    }
+
+    /// <summary>
+    /// The share of a standing crop a day's frost kills (WF1): its night's low is the day's mean less <see cref="EconomyFigures.nightDrop"/>, and each
+    /// plant dies below its own line, spread evenly from <see cref="EconomyFigures.frostKillWarmest"/> to <see cref="EconomyFigures.frostKillColdest"/>
+    /// (the game's rule), so the share is how far the low reaches into that spread. 0 for a mild night.
+    /// </summary>
+    public static float FrostKill(float mean, EconomyFigures f)
+    {
+        float low = mean - f.nightDrop, spread = f.frostKillWarmest - f.frostKillColdest;
+        if (float.IsNaN(low) || low >= f.frostKillWarmest) return 0f;
+        return spread <= 0f ? 1f : Math.Clamp((f.frostKillWarmest - low) / spread, 0f, 1f);
     }
 
     /// <summary>What damage takes from a quadrum's output, 0 to the most, summed from what happened.</summary>
@@ -236,7 +258,9 @@ public static class EconomyRule
         if (q.warDays >= QuadrumDays / 2) return EconomyCause.War;
         if (q.peopleLost > 0) return EconomyCause.PeopleLost;
         if (q.robbed > 0 && q.robbed >= q.trade * 0.25) return EconomyCause.Robbed;
-        if (q.HarvestShare(f) is var share && share < 1f - f.causeHarvest) return EconomyCause.PoorHarvest;
+        if (q.HarvestShare(f) is var share && share < 1f - f.causeHarvest)
+            return q.frostLost - q.frostUsual > 0 && q.frostLost - q.frostUsual >= 0.5 * (q.ordinaryGrowth - q.realGrowth - q.frostUsual)
+                ? EconomyCause.Frost : EconomyCause.PoorHarvest;
         if (share > 1f + f.causeHarvest) return EconomyCause.GoodHarvest;
         double scale = Math.Max(1.0, Math.Max(lastOutput, output));
         if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
@@ -251,6 +275,11 @@ public sealed class EconomyQuadrum
 {
     /// <summary>Growth summed over the days measured: in the temperatures the tile really had, and on its ordinary curve.</summary>
     public double realGrowth, ordinaryGrowth;
+    /// <summary>Growth killed by frost this quadrum, already taken off <see cref="realGrowth"/> (WF1).</summary>
+    public double frostLost;
+    /// <summary>The growth this town usually loses to frost in this quadrum of the year, given back to the harvest before it is judged, so only a frost
+    /// worse than usual counts against it. Set at the quadrum's turn from <see cref="EconomyPlace.frostUsual"/>; never saved.</summary>
+    public double frostUsual;
     /// <summary>The days measured, the world's blight factor summed over them, and the tile's pollution last seen.</summary>
     public int days;
     public double blight;
@@ -260,13 +289,33 @@ public sealed class EconomyQuadrum
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
-    public float HarvestShare(EconomyFigures f) => EconomyRule.HarvestShare(realGrowth, ordinaryGrowth, days, days > 0 ? (float)(blight / days) : 1f, pollution, f);
+    /// <summary>
+    /// One day measured: the frost of its night first kills its share of the crop grown so far this quadrum (WF1; the crop is sown again, so what
+    /// grew is lost, and a crop sown in an earlier quadrum is not counted, a simplification), then the day's growth in the temperature the tile
+    /// really had and on its seasonal curve alone. Both in degrees: <paramref name="ordinary"/> the season's, <paramref name="real"/> with the
+    /// day's own weather.
+    /// </summary>
+    public void Day(float ordinary, float real, EconomyFigures f)
+    {
+        float killed = EconomyRule.FrostKill(real, f);
+        if (killed > 0f && realGrowth > 0)
+        {
+            double lost = realGrowth * killed;
+            realGrowth -= lost;
+            frostLost += lost;
+        }
+        realGrowth += EconomyRule.Growth(real);
+        ordinaryGrowth += EconomyRule.Growth(ordinary);
+        days++;
+    }
+
+    public float HarvestShare(EconomyFigures f) => EconomyRule.HarvestShare(realGrowth + frostUsual, ordinaryGrowth, days, days > 0 ? (float)(blight / days) : 1f, pollution, f);
 
     public float Damage(EconomyFigures f) => EconomyRule.Damage(hits, newOwner, nuclear, peopleLost, warDays, neighboursFallen, f);
 
     public void Clear()
     {
-        (realGrowth, ordinaryGrowth, days, blight, pollution) = (0, 0, 0, 0, 0);
+        (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual) = (0, 0, 0, 0, 0, 0, 0);
         (trade, robbed, spill, tradeChange) = (0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
@@ -295,6 +344,10 @@ public sealed class EconomyPlace
     /// place was measured in.</summary>
     public double lastTrade, tradeBefore;
     public int firstQuadrum = -1;
+    /// <summary>The share of its ordinary growth this town usually loses to frost in each quadrum of the year (WF1), and which of the four it has
+    /// seen yet (a bit each): learned from its own seasons, so the first of each counts as usual.</summary>
+    public readonly float[] frostUsual = new float[4];
+    public int frostKnown;
 
     public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
 
@@ -361,9 +414,10 @@ public sealed class EconomyPlace
     /// the quadrum being gathered is cleared and its partners' trade halved. Returns the output. The game's turn and the replay tool both call it,
     /// so neither holds a copy.
     /// </summary>
-    public double Turn(int people, EconomyFigures f, IDictionary<int, double> spill)
+    public double Turn(int people, EconomyFigures f, IDictionary<int, double> spill, int season = -1)
     {
         EconomyQuadrum q = now;
+        LearnFrost(season, f);
         double moved = q.trade - q.robbed;
         bool two = f.tradeQuadrums >= 2 && outputs.Count > 0;
         // What the output counts as trade, and what the last quadrum's counted: the first quadrum has only itself, the second only one before it.
@@ -382,6 +436,26 @@ public sealed class EconomyPlace
         foreach (int id in partners.Keys.ToList())
             if ((partners[id] *= 0.5) < 0.5) partners.Remove(id);
         return output;
+    }
+
+    /// <summary>
+    /// The quadrum's frost set against the town's usual for this quadrum of the year (0 to 3; -1 for none known): the usual loss is given back to the
+    /// harvest before it is judged, then the usual moves towards this year's by <see cref="EconomyFigures.frostLearn"/>. The first of each quadrum is
+    /// its own usual, so a town new to the economy, or a save new to frost, reads its first frosts as the season.
+    /// </summary>
+    public void LearnFrost(int season, EconomyFigures f)
+    {
+        EconomyQuadrum q = now;
+        if (season is < 0 or > 3 || q.ordinaryGrowth <= 0) return;
+        float lost = (float)Math.Clamp(q.frostLost / q.ordinaryGrowth, 0.0, 1.0);
+        int bit = 1 << season;
+        if ((frostKnown & bit) == 0)
+        {
+            frostUsual[season] = lost;
+            frostKnown |= bit;
+        }
+        q.frostUsual = Math.Min(frostUsual[season] * q.ordinaryGrowth, q.ordinaryGrowth);
+        frostUsual[season] += (lost - frostUsual[season]) * Math.Clamp(f.frostLearn, 0f, 1f);
     }
 
     /// <summary>The trend each kept output was set against: the average of the outputs before it that are still kept (the first against itself).</summary>
@@ -410,13 +484,14 @@ public sealed class EconomyPlace
         line.Append('|').Append(string.Join(";", outputs.Select(N)));
         line.Append('|').Append(string.Join(";", causes.Select(static c => ((int)c).ToString(CultureInfo.InvariantCulture))));
         line.Append('|').Append(G(q.realGrowth)).Append(';').Append(G(q.ordinaryGrowth)).Append(';').Append(q.days).Append(';').Append(N(q.blight)).Append(';')
-            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture));
+            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture)).Append(';').Append(G(q.frostLost));
         line.Append('|').Append(N(q.trade)).Append(';').Append(N(q.robbed)).Append(';').Append(N(q.spill)).Append(';').Append(N(lastTrade)).Append(';').Append(N(tradeBefore));
         line.Append('|').Append(q.hits).Append(';').Append(q.peopleLost).Append(';').Append(q.warDays).Append(';').Append(q.neighboursFallen).Append(';')
             .Append(q.newOwner ? 1 : 0).Append(';').Append(q.nuclear ? 1 : 0);
         line.Append('|').Append(lastHit).Append(';').Append(lastArrival).Append(';').Append(heardTo).Append(';').Append(firstQuadrum);
         line.Append('|').Append(string.Join(";", partners.Where(static p => p.Value >= 0.5).Select(static p => p.Key.ToString(CultureInfo.InvariantCulture) + "=" + N(p.Value))));
         line.Append('|').Append(string.Concat(verdicts.Select(static v => (char)('0' + (int)v))));
+        line.Append('|').Append(frostKnown).Append(';').Append(string.Join(";", frostUsual.Select(static u => G(u))));
         return line.ToString();
     }
 
@@ -431,11 +506,12 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Spill)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Frost)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
         if (Part(4) is { Length: >= 5 } h) (q.realGrowth, q.ordinaryGrowth, q.days, q.blight, q.pollution) = (D(h[0]), D(h[1]), I(h[2]), D(h[3]), (float)D(h[4]));
+        if (Part(4) is { Length: >= 6 } hf) q.frostLost = D(hf[5]);
         // A line from before trade was averaged has no trade before the last: the last stands for it, so no change is read into the load.
         if (Part(5) is { Length: >= 4 } t)
             (q.trade, q.robbed, q.spill, place.lastTrade, place.tradeBefore) = (D(t[0]), D(t[1]), D(t[2]), D(t[3]), D(t.Length > 4 ? t[4] : t[3]));
@@ -449,6 +525,11 @@ public sealed class EconomyPlace
         if (fields.Length > 9) place.verdicts.AddRange(fields[9].Where(static c => c is >= '0' and <= '2').Select(static c => (EconomyVerdict)(c - '0')));
         while (place.verdicts.Count < place.outputs.Count) place.verdicts.Insert(0, EconomyVerdict.Normal);
         while (place.verdicts.Count > place.outputs.Count) place.verdicts.RemoveAt(0);
+        if (Part(10) is { Length: >= 5 } u)
+        {
+            place.frostKnown = I(u[0]) & 15;
+            for (int i = 0; i < 4; i++) place.frostUsual[i] = (float)Math.Clamp(D(u[i + 1]), 0, 1);
+        }
         return place;
     }
 }
