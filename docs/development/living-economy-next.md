@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** design only; nothing built.
+**Status (10 Dec 2026):** design only; nothing built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -46,6 +46,36 @@ checked before a figure is used.
 | Town money and trade | `src/PhobosRadio/Services/TownSavings.cs`, `TownHappenings.cs`, `src/PhobosFramework/Mail/MailTies.cs` | Savings, events a town remembers, closeness |
 | Traffic | `src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs` | Trade that really moved |
 | The sea | `src/PhobosFramework/Rules/SeaRule.cs` (WB1) | Waves at any place and hour |
+
+## The owner's answers (10 Dec 2026)
+
+Answered on the Decisions page, all 14 [O]. **Three differ from the agent's lean** (marked ⚠); a session building that row follows
+the answer, not the [A] text further down.
+
+| Question | Answer [O] | Agent's lean |
+| --- | --- | --- |
+| How the station's skill limits a forecast | **Both**: a reach in time for towns, WX1's draw kept for the colony's own maps | Same |
+| How a town pays for a forecast | ⚠ **A flat yearly fee**: steady silver, whatever the year brings | A share of the measured saving |
+| Forecasts replace MA33's frost roll | **Yes**, when forecasts are built | Same |
+| Where the almanac lives | **A Ledger page and a book item** | Same |
+| Almanac years kept | ⚠ **The last 20** | All |
+| Who names the year | **Our rule, and the player may rename it** | Same |
+| How a contract's request arrives | **A letter that answers back** (our mail) | Same |
+| Supplying one side of a war | **Costs goodwill only for war goods** | Same |
+| Powder chemicals | **Wait for our own** (CH11, CH13) | Same |
+| When sea trade starts | **After ships that call (WB48)** | Same |
+| Other factions' coastal ships (ST4) | **Yes, a design of their own**, as a living-region row | Same |
+| Who can be insured first | ⚠ **Both the colony and towns, at once** | The colony only |
+| What the colony's policy measures | **Its tile's harvest share**, as towns' is | Same |
+| Premium margin | **0.25**, tuned with the replay tool | Same |
+
+**What the three changes mean for a build** [A]:
+- **A flat fee** still must be honest: a town signs up only while forecasts have measurably saved it something over the past
+  years (the measured saving decides whether it keeps paying, not how much), and a station whose forecasts saved nothing loses
+  the contract at renewal. The fee is set once a year from the town's size and means.
+- **20 years kept**: the oldest year is dropped when a 21st is written; the book item a colonist holds keeps its own text.
+- **Towns insured too**: a town buys cover from the credit union in good times, from its vault; a payout in a bad year goes into
+  its vault, so the insurance shows in its recovery. Premiums from the replay's measured risk for each town, the 0.25 margin on top.
 
 ## Weather forecasts as a trade good (WF)
 
