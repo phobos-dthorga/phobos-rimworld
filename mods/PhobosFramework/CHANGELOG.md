@@ -6,6 +6,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.582.0] - 2026-12-10 - Draft
 
+### Added
+
+- **Aircraft kept off the ground can attack a town and land on open ground** (the owner's report: the C-17 Globemaster III could
+  reach only camps, home and quest sites). Aircraft made never to travel the world map on the ground, among them the C-17 and
+  Vanilla Vehicles Expanded's Warbird and Smuggler, may attack a hostile town, landing at its edge, in its centre or where you
+  choose, and may land on open ground and wait there until they take off again. A new setting, on by default: Aircraft kept off
+  the ground may attack and land.
+
+### Fixed
+
+- **An aircraft that cannot go somewhere says why.** A world-map destination with nothing to do there was refused with only the
+  reject sound; the pointer now gives the reason (mountains or water, too soon to go back, or nothing it can do there).
+
+### Save compatibility
+
+- Safe. Nothing new is saved beyond the new setting.
+
 ### For modders
 
 - **An almanac year keeps its picture.** AlmanacYear holds the world's output, its usual and its verdict for each quadrum of the year

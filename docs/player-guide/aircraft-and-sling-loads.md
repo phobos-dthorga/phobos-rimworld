@@ -154,6 +154,21 @@ says when it is not the aircraft's best, and why:
 
 - **In flight its systems keep running**: the cab heated or cooled, the battery charged, wear and faults in the air.
 - **Select it in flight** to see how many more tiles its fuel flies; zoom out for the amber circle.
+- **Where an aircraft cannot go, the text beside the mouse says why** (mountains or water, a place left too lately, nothing it can do
+  there), rather than the click only making a sound.
+
+### Aircraft kept off the ground (the C-17, the Warbird, the Smuggler)
+
+Some authors make their aircraft so they never travel the world map on the ground. Vehicle Framework then offers them no attack on a
+town and no landing on open ground. **D'thorga gives both back**:
+
+- **At another faction's town**: attack it, landing at its **edge**, in its **centre**, or **where you choose**.
+- **On open ground**: **Land here and wait**. It stands there as a caravan that cannot drive; take off again to move on, or make camp.
+- Quest sites, camps, your colony and friendly towns worked already and are unchanged. Not over mountains or water.
+- **Aircraft kept off the ground may attack and land** (aircraft settings, on) turns it off.
+
+**The C-17 carries vehicles in a hold of its own**: loaded with **Load inside**, they do not show in the cargo or passenger lists, and
+nothing comes out on landing. Press **Unload cargo** and they roll out into the marked area behind the tail.
 
 ### Holding station
 

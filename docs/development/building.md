@@ -132,7 +132,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 37 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 132 | 20 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 133 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-280 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+281 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -259,7 +259,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 132 patched methods, 20 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 133 patched methods, 20 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -289,6 +289,7 @@ Every HarmonyPatch attribute was read.
 | `CompUpgradeTree.PrerequisitesMet` | postfix | `Service/UpgradeAnyOf.cs`, `Service/UpgradeResearch.cs` |
 | `CompUpgradeTree.ResetUnlock` | prefix, finalizer | `Service/UpgradePricing.cs` |
 | `CompVehicleLauncher.CanLaunchWithCargoCapacity` | postfix | `Flight/FlightJourneys.cs`, `Service/Patches.cs`, `Sling/SlingPatches.cs` |
+| `CompVehicleLauncher.CanTarget` | postfix | `Flight/AircraftDestinations.cs` |
 | `CompVehicleLauncher.FlightSpeed (getter)` | postfix | `Flight/FlightJourneys.cs`, `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FuelConsumptionWorldMultiplier (getter)` | postfix | `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.Launch` | prefix | `Flight/EnemySkies.cs`, `Flight/FlightJourneys.cs` |
@@ -318,7 +319,7 @@ Every HarmonyPatch attribute was read.
 | `JobGiver_GetFood.TryGiveJob` | postfix | `Visits/VisitReasons.cs` |
 | `JobGiver_GetRest.TryGiveJob` | postfix | `Cabins/DeckTents.cs`, `Camp/BunkSleep.cs`, `Visits/VisitReasons.cs` |
 | `JobGiver_SeekSafeTemperature.TryGiveJob` | postfix | `Visits/VisitReasons.cs` |
-| `LaunchProtocol.GetArrivalOptions` | postfix | `Airdrop/AirdropArrival.cs` |
+| `LaunchProtocol.GetArrivalOptions` | postfix | `Airdrop/AirdropArrival.cs`, `Flight/AircraftDestinations.cs` |
 | `LordJob_FormAndSendVehicles.DetermineLeadVehicle` | postfix | `Hitch/CaravanForming.cs` |
 | `MainTabWindow_Research.PostOpen` | postfix | `Service/SetAsideResearchPatches.cs` |
 | `MapTemperature.OutdoorTemp (getter)` | postfix | `Cabins/DeckTents.cs` |

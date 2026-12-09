@@ -1252,5 +1252,15 @@
 
 With nobody aboard, it goes quiet by itself when an enemy radar tracks it. Switch it back on to keep it on the air from then on.</PhobosEmissionControl_DescCrewless>
   <PhobosEmissionControl_WhyNot>{VEHICLE} is keeping quiet: its radar is off the air.</PhobosEmissionControl_WhyNot>
+  <PhobosVehicleSystems_SettingAircraftLandAnywhere>Aircraft kept off the ground may attack and land</PhobosVehicleSystems_SettingAircraftLandAnywhere>
+  <PhobosVehicleSystems_SettingAircraftLandAnywhereDesc>On by default. Some aircraft are made so they never travel the world map on the ground, among them the C-17 Globemaster III and Vanilla Vehicles Expanded's Warbird and Smuggler. Without this, they cannot attack a town or land on open ground from the world map. With it on, they can: at a town, choose to land at its edge, in its centre or where you pick; on open ground, they land and wait there until they take off again. Off, they work as their authors made them.</PhobosVehicleSystems_SettingAircraftLandAnywhereDesc>
+  <PhobosVehicleSystems_DestinationAttackPick>Attack {PLACE}, landing where you choose</PhobosVehicleSystems_DestinationAttackPick>
+  <PhobosVehicleSystems_DestinationAttackEdge>Attack {PLACE}, landing at its edge</PhobosVehicleSystems_DestinationAttackEdge>
+  <PhobosVehicleSystems_DestinationAttackCentre>Attack {PLACE}, landing in its centre</PhobosVehicleSystems_DestinationAttackCentre>
+  <PhobosVehicleSystems_DestinationLandHere>Land here and wait (take off again to move on)</PhobosVehicleSystems_DestinationLandHere>
+  <PhobosVehicleSystems_DestinationNoGround>{VEHICLE} cannot set down here: the ground is mountains or water.</PhobosVehicleSystems_DestinationNoGround>
+  <PhobosVehicleSystems_DestinationTooSoon>{VEHICLE} cannot go back to {PLACE} so soon after leaving it.</PhobosVehicleSystems_DestinationTooSoon>
+  <PhobosVehicleSystems_DestinationNoOpenGround>{VEHICLE} cannot land on open ground. It can land where you have a map open, at a place on the map, or visit a friendly town.</PhobosVehicleSystems_DestinationNoOpenGround>
+  <PhobosVehicleSystems_DestinationNothing>{VEHICLE} has nothing it can do at {PLACE}.</PhobosVehicleSystems_DestinationNothing>
   <PhobosEmissionControl_WentQuiet>An enemy radar is tracking {VEHICLE}. With nobody aboard, it has switched its own radar off the air so it cannot be heard.</PhobosEmissionControl_WentQuiet>
 </LanguageData>

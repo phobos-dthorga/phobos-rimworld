@@ -274,6 +274,10 @@ public class VehicleSystemsSettings : ModSettings
     /// (Framework 0.160.0; owner, 18 Nov 2026: a setting, off by default). Off, they fly as their authors made them. Live, for a helicopter
     /// on the ground; one in the air finishes its flight first.</summary>
     public bool stockHelicoptersFly;
+    /// <summary>An aircraft whose author closed every tile to it (the C-17, Vanilla Vehicles Expanded's Warbird and Smuggler) may still attack a
+    /// town and land on open ground from the world map (Framework 0.582.0; the owner's card of 10 Dec 2026, "Add the choices"). Its risk is low
+    /// (choices only the player orders), so on by default. Off, those aircraft keep their authors' rule. Live.</summary>
+    public bool aircraftLandAnywhere = true;
     /// <summary>Whose cargo hook the Chinook, Caracal and Griffon (Transport Helicopters, by potemkinvillager; the Griffon since Framework
     /// 0.491.1, the owner's card of 6 Dec 2026) carry: ours, which lifts a vehicle; their
     /// author's, which carries cargo nets; or both (Framework 0.398.0; the owner's answer of 1 Dec 2026: a setting, ours only by default). Read
@@ -478,6 +482,7 @@ public class VehicleSystemsSettings : ModSettings
         "shockSpall" => shockSpall,
         "raidersArriveByAir" => raidersArriveByAir,
         "stockHelicoptersFly" => stockHelicoptersFly,
+        "aircraftLandAnywhere" => aircraftLandAnywhere,
         "airdropLandingRisk" => airdropLandingRisk,
         "airdropCrewInside" => airdropCrewInside,
         "airdropPackerSkill" => airdropPackerSkill,
@@ -590,6 +595,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref shockSpall, "PhobosVehicleSystems_ShockSpall", true);
         Scribe_Values.Look(ref raidersArriveByAir, "PhobosVehicleSystems_RaidersArriveByAir", true);
         Scribe_Values.Look(ref stockHelicoptersFly, "PhobosVehicleSystems_StockHelicoptersFly", false);
+        Scribe_Values.Look(ref aircraftLandAnywhere, "PhobosVehicleSystems_AircraftLandAnywhere", true);
         Scribe_Values.Look(ref transportHeliHook, "PhobosVehicleSystems_TransportHeliHook", OursOrTheirs.Ours);
         Scribe_Values.Look(ref transportHeliSearchlight, "PhobosVehicleSystems_TransportHeliSearchlight", OursOrTheirs.Ours);
         Scribe_Values.Look(ref airdropLandingRisk, "PhobosVehicleSystems_AirdropLandingRisk", true);
@@ -822,6 +828,7 @@ public class VehicleSystemsMod : SettingsBookMod
         if (Settings.supplyRunLostLink != SupplyRunLostLink.Hold) report.On("crewless supply runs out of reach: " + Settings.supplyRunLostLink + " (setting)");
         if (!Settings.raidersArriveByAir) report.Off("raiders arriving by aircraft", "off (setting)");
         if (Settings.stockHelicoptersFly) report.On("stock helicopters flying over the map (setting)");
+        if (!Settings.aircraftLandAnywhere) report.Off("attacks and landings for aircraft their authors keep off the ground", "off (setting)");
         if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
         {
             if (Settings.transportHeliHook != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook, Caracal and Griffon hooks: " + Settings.transportHeliHook + " (setting)");
@@ -992,6 +999,8 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingAircraftLandAnywhere".Translate(), ref s.aircraftLandAnywhere, d.aircraftLandAnywhere,
+            "PhobosVehicleSystems_SettingAircraftLandAnywhereDesc".Translate());
         if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
         {
             var choices = (VehicleSystemsSettings.OursOrTheirs[])System.Enum.GetValues(typeof(VehicleSystemsSettings.OursOrTheirs));
