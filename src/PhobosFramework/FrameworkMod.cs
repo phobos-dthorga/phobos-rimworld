@@ -267,7 +267,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.574.0";
+    public const string ModVersion = "0.575.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -332,6 +332,15 @@ public class FrameworkMod : SettingsBookMod
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
+        // Framework 0.575.0: the air-defence settings, asked by the Vehicle Framework tie-in's questions (the coverage check).
+        Setup.SetupSettings.Tick("framework.aircraftShotAt", this, () => "PhobosFramework_SettingAircraftShotAt".Translate(),
+            () => "PhobosFramework_SettingAircraftShotAtDesc".Translate(), () => Settings.aircraftShotAt, v => Settings.aircraftShotAt = v, Defaults.aircraftShotAt);
+        Setup.SetupSettings.Tick("framework.crewlessIgnoreDefences", this, () => "PhobosFramework_SettingCrewlessIgnoreDefences".Translate(),
+            () => "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate(), () => Settings.crewlessIgnoreDefences, v => Settings.crewlessIgnoreDefences = v,
+            Defaults.crewlessIgnoreDefences);
+        Setup.SetupSettings.Choice("framework.crewlessRiskPercent", this, () => "PhobosFramework_SettingCrewlessRisk".Translate(),
+            () => "PhobosFramework_SettingCrewlessRiskDesc".Translate(), () => Settings.crewlessRiskPercent, v => Settings.crewlessRiskPercent = v,
+            Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices, percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")));
     }
 
     static void LogLoaded()

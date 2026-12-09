@@ -719,6 +719,22 @@ public class VehicleSystemsMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("vehicles.displayMode", this, () => "PhobosFramework_SettingDisplayMode".Translate(), null,
             () => Settings.displayMode, x => Settings.displayMode = x, Defaults.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosFramework_DisplayMode" + x).Translate());
+        // Framework 0.575.0: travel speeds and crewless runs, asked in Vehicles and travel (the coverage check).
+        Tick("vehicles.realWorldSpeeds", "PhobosVehicleSystems_SettingRealWorldSpeeds", () => Settings.realWorldSpeeds, x => Settings.realWorldSpeeds = x,
+            Defaults.realWorldSpeeds);
+        Tick("vehicles.crewlessFlightLink", "PhobosVehicleSettings_CrewlessFlightLink", () => Settings.crewlessFlightLink, x => Settings.crewlessFlightLink = x,
+            Defaults.crewlessFlightLink);
+        Phobos.Framework.Setup.SetupSettings.Choice("vehicles.crewlessLoiterHours", this, () => "PhobosVehicleSettings_CrewlessLoiter".Translate(),
+            () => "PhobosVehicleSettings_CrewlessLoiterDesc".Translate(), () => Settings.crewlessLoiterHours, x => Settings.crewlessLoiterHours = x,
+            Defaults.crewlessLoiterHours, VehicleSystemsSettings.CrewlessLoiterChoices,
+            hours => "PhobosVehicleSettings_CrewlessLoiterOption".Translate(hours.ToString("0.#").Named("HOURS")));
+        Phobos.Framework.Setup.SetupSettings.Choice("vehicles.supplyRunRadio", this, () => "PhobosVehicleSettings_SupplyRunRadio".Translate(),
+            () => "PhobosVehicleSettings_SupplyRunRadioDesc".Translate(), () => Settings.supplyRunRadio, x => Settings.supplyRunRadio = x, Defaults.supplyRunRadio,
+            (SupplyRunRadio[])System.Enum.GetValues(typeof(SupplyRunRadio)), x => ("PhobosVehicleSettings_SupplyRunRadio" + x).Translate());
+        Phobos.Framework.Setup.SetupSettings.Choice("vehicles.supplyRunLostLink", this, () => "PhobosVehicleSettings_SupplyRunLostLink".Translate(),
+            () => "PhobosVehicleSettings_SupplyRunLostLinkDesc".Translate(), () => Settings.supplyRunLostLink, x => Settings.supplyRunLostLink = x,
+            Defaults.supplyRunLostLink, (SupplyRunLostLink[])System.Enum.GetValues(typeof(SupplyRunLostLink)),
+            x => ("PhobosVehicleSettings_SupplyRunLostLink" + x).Translate());
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>

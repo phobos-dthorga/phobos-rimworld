@@ -1,0 +1,9 @@
+{
+  "_about": "Settings registered for the setup wizard that no question asks, each with the reason it stays in the settings window only. tests/test_setup_coverage.py fails when a registered setting is neither asked nor listed here, so a new setting gets its question or its reason in the change that adds it. The four below are the agent's choices of 10 Dec 2026, for the owner to revise (docs/development/first-load-setup-wizard.md).",
+  "settingsWindowOnly": {
+    "radio.strongSignalsSpoilTelevision": "A small mood touch near a strong station; nothing a player plans a colony around.",
+    "radio.mostTherapy": "Which counselling a link carries is a detail of care mail, found once a colonist needs it.",
+    "radio.mailBusy": "A performance knob for slower computers; the wizard's questions are about play, and its default suits most.",
+    "radio.followTownOwners": "Matters only with a mod that lets factions conquer towns, and only reports what that mod did."
+  }
+}

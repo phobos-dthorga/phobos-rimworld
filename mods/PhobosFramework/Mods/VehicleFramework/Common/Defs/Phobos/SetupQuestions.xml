@@ -81,4 +81,125 @@
       </li>
     </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Framework 0.575.0: travel speeds, air defences and crewless runs (the coverage check; registered in VehicleSystemsMod.RegisterSetup
+       and FrameworkMod.RegisterSetup). The styles leave every default as it was; only Harsh turns air defences on. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleRealSpeeds</defName>
+    <label>Should aircraft fly at their real speeds between places?</label>
+    <description>On, an aircraft crosses the world map at its real cruising speed, about 446 km/h for the Osprey, and burns fuel to match, so how far it flies on a tank stays the same. Off, it flies as fast as its author made it, several times faster.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>20</order>
+    <setting>vehicles.realWorldSpeeds</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_AircraftShotAt</defName>
+    <label>Should enemy air defences fire at your aircraft?</label>
+    <description>Larger enemy towns have missiles that fire at an aircraft flying within reach on the world map. You are asked before it goes near the ones you know of. A hit can bring it down with everybody aboard.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>30</order>
+    <risk>high</risk>
+    <setting>framework.aircraftShotAt</setting>
+    <harsh>true</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_CrewlessRisk</defName>
+    <label>How much risk should an aircraft with nobody aboard take?</label>
+    <description>Nobody is aboard to answer before a risky flight, so it goes by this. It stays while the chance of a hit from air defences you know of on its next leg is more than this, and flies on once the way is clear.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>31</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_AircraftShotAt</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>careful</key>
+        <label>Hardly any</label>
+        <description>It flies on only when the chance of a hit is 1% or less.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>framework.crewlessIgnoreDefences</setting><value>false</value></li>
+          <li><setting>framework.crewlessRiskPercent</setting><value>1</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>small</key>
+        <label>A small risk</label>
+        <description>It flies on when the chance of a hit is 5% or less.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>framework.crewlessIgnoreDefences</setting><value>false</value></li>
+          <li><setting>framework.crewlessRiskPercent</setting><value>5</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>real</key>
+        <label>A real risk</label>
+        <description>It flies on when the chance of a hit is 25% or less.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>framework.crewlessIgnoreDefences</setting><value>false</value></li>
+          <li><setting>framework.crewlessRiskPercent</setting><value>25</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>any</key>
+        <label>Fly on regardless</label>
+        <description>It flies its round whatever air defences lie on the way, and a message says when it flies into them.</description>
+        <sets>
+          <li><setting>framework.crewlessIgnoreDefences</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_CrewlessFlightLink</defName>
+    <label>Should aircraft with nobody aboard need a radio link home?</label>
+    <description>On, it takes its orders by radio and keeps to its round only while its radios reach home, straight or through a relay. Lost, it circles a while, then flies home. Off, it flies its round whatever its radios reach.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>40</order>
+    <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
+    <setting>vehicles.crewlessFlightLink</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_CrewlessLoiter</defName>
+    <label>How long should it circle when it loses the link?</label>
+    <description>It circles where it is, waiting for the link to come back, before it gives up and flies home. Its fuel can cut this short.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>41</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_CrewlessFlightLink</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <setting>vehicles.crewlessLoiterHours</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_SupplyRunRadio</defName>
+    <label>How much radio reach should a supply truck with nobody aboard need?</label>
+    <description>A crewless supply truck is driven by radio. All the way: every mile must stay in reach of home, so relays decide how far your supply runs stretch. To set off and at stops: it drives itself between stops.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>50</order>
+    <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
+    <setting>vehicles.supplyRunRadio</setting>
+    <gentle>StartAndStops</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_SupplyRunLostLink</defName>
+    <label>What should a supply truck do when it drives out of reach?</label>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>51</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_SupplyRunRadio</question><answers><li>AllTheWay</li></answers></li>
+    </whenAnswers>
+    <setting>vehicles.supplyRunLostLink</setting>
+    <gentle>CarryOn</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

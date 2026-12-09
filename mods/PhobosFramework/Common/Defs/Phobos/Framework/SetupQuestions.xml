@@ -105,4 +105,13 @@
     <order>70</order>
     <setting>framework.rainSoaksFields</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FrameworkMarkWhatIsNew</defName>
+    <label>Should our windows mark what changed since you last looked?</label>
+    <description>A small yellow dot beside a row that says something different from when you last had that window or tab open. Hold the mouse over the row to read what it said before.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>60</order>
+    <setting>framework.markWhatIsNew</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

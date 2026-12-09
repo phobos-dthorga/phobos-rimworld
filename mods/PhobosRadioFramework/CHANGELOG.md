@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.376.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The setup wizard asks about the rest of the radio.** Settings that belong together share one question, so it stays short: how
+  busy the world around you is, whether colonists use their radios by themselves, how much warning you get, how your missile
+  batteries meet a raid from the air, whether others listen in on you, and whether batteries and links feel the cold and the
+  weather. A new Trade and towns step asks about ordering and production orders, saving ambushed couriers, banking, a living
+  economy and research with friendly towns. Questions about Ideology's and Anomaly's broadcasts appear only with those expansions.
+  The Standard answers are the settings as they were; four small settings stay in the settings window only.
+
 ## [0.375.0] - 2026-12-10 - Draft
 
 ### Changed

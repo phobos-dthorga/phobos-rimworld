@@ -3,7 +3,7 @@
 **Status (10 Dec 2026):** round two built in D'thorga Framework 0.571.0: questions by topic, chosen by the mods it finds and by earlier
 answers, after one play style and a list of what we found ([round two](#round-two-questions-from-what-it-finds-10-dec-2026)); test rows
 732 to 734 and 2183 to 2185. Tie-in lines only where they matter (the owner's word, 10 Dec 2026): 44 lines,
-built in 0.574.0. Still to come: a coverage check that every registered setting is asked, and questions for the settings not asked yet. Round one, a page per mod, was built in 0.362.0 (28 Nov
+built in 0.574.0. Every registered setting is asked or kept to the settings window with a reason, held by a check (Framework 0.575.0, Radio 0.376.0): 96 settings, 92 asked. Still to come: pictures of each step. Round one, a page per mod, was built in 0.362.0 (28 Nov
 2026), on the owner's six answers ([answers](#the-owners-answers-28-nov-2026)); [as built](#as-built-framework-03620) says what it did.
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps the wizard's history.
@@ -226,11 +226,33 @@ settings are among the questions still to add (below).
    D'thorga Medical, whose model its radiation needs. `tests/test_setup_tie_ins.py` checks that every line's mods are in the register
    and that **every fault we fix has a line**; which other tie-ins change how a mod plays stays a judgement, made in the change that
    adds the tie-in.
-2. **A coverage check** (`tests/test_setup_coverage.py`): every registered setting is set by a question or listed, with a reason, as
-   settings-window-only; every setting needing a restart is registered; no setting is set by two questions.
-3. **Questions for what is built and not asked yet**: rescue on the road (on, high risk, the owner's word of 9 Dec 2026), a living
-   economy (Trade and towns), marking what is new, real aircraft speeds, the crewless aircraft settings, overheard mail, and the
-   Radio's other settings, grouped where they belong together; RimPacts following ours once that tie-in is built.
+2. **A coverage check: built** (Framework 0.575.0, 10 Dec 2026). `tests/test_setup_coverage.py` reads every `Tick` or `Choice`
+   registration in the C# and every setting the questions name: each registered setting is asked, or listed in
+   `config/setup-coverage.json` with the reason it stays in the settings window; each named setting is registered; no setting is set
+   by two questions. It fails the gate [A]. **Not built**: the check that every setting needing a restart is registered. The settings
+   windows mark their restart rows (`restart: true`), but a row names its setting only by a translated label, so tying one to a
+   setting ID needs more than a pattern [A]. Of today's restart rows, Which vehicles and Parts for building are asked; the others stay
+   in the settings window: writing patched Defs (a dev aid), each vehicle kind's own tick (Which vehicles covers them), transport
+   helicopters' hook and searchlight, electric lightning, and keeping Vehicle Framework's own health tab.
+3. **Questions for what was not asked: built** (Framework 0.575.0, Radio 0.376.0). 96 settings are registered, 92 asked. Eight were
+   registered for it: real aircraft speeds, enemy air defences firing at your aircraft, the crewless pair (ignore air defences, most
+   risk), the crewless radio link and how long it circles, and the supply truck's reach and what it does out of reach. "Overheard
+   mail" is the Radio's **Enemies may read plain mail**, asked under Others listening in. **The groups are the agent's [A]**, each
+   Standard answer the settings' defaults, so a Standard player keeps every setting as it was:
+   - *Radio and the wider world*: how busy the world is (flights, traders on the road, towns' radios changing, missiles between
+     factions: Still, Quiet, Standard, Lively), how towns' radios differ, every town's radios known, colonists use their radios by
+     themselves (seven settings), warnings (four; Harsh drops the word-of-mouth warnings), air defence against inbound raids, others
+     listening in (six, graded moderate; Harsh turns them all on), batteries and links in the weather (three), the console needing
+     reach (Harsh on), telescope research (Harsh a trickle), the telescope radar's two settings, answering a signal from the stars,
+     strangers writing, and Ideology's and Anomaly's broadcasts, each only with its expansion.
+   - *Trade and towns* (its first questions): trading by radio (four settings), saving ambushed couriers (high risk, on, the owner's
+     word of 9 Dec 2026), banking (three), a living economy, and research together, with going quiet as its follow-up.
+   - *Vehicles and travel*: real speeds, air defences (high risk, Harsh on), then the crewless risk only for a player who turns them
+     on; the crewless link, then its circling time; the supply truck's reach, then what it does when out of reach. The link and the
+     truck questions show only with the Radio.
+   - *Before you start*: marking what changed.
+   **Kept to the settings window [A]**: strong signals spoiling television, the most a counsellor sends, how busy the mail is (a
+   performance knob), and following towns that change hands (only with a conquest mod). RimPacts following ours waits for that tie-in.
 4. **Pictures of each step** for the owner to look at without playing (KitPictures, a `setup` set), on the owner's word.
 
 ### What a next game would need, round two

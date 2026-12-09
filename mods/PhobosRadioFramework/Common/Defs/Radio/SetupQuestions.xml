@@ -91,4 +91,516 @@
     <order>50</order>
     <setting>radio.orbitalHomesCircle</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Radio 0.376.0: every other setting the Radio registers, asked here or listed in config/setup-coverage.json with its reason
+       (tests/test_setup_coverage.py). Settings that belong together share one question, so the wizard stays short. Each Standard answer
+       holds the settings' defaults; the groups and the Gentle and Harsh answers are the agent's choices, for the owner to revise. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioWorldOnAir</defName>
+    <label>How busy should the world around you be?</label>
+    <description>Other factions' aircraft and trading parties pass through your part of the world, towns' radios come and go with storms and good years, and factions at war fire missiles at each other's towns, never at you. Your radar and radios follow it all.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>60</order>
+    <answers>
+      <li>
+        <key>still</key>
+        <label>Still</label>
+        <description>No flights, no traders on the roads, towns' radios change only by what you do, and no missiles between factions.</description>
+        <sets>
+          <li><setting>radio.skyTraffic</setting><value>None</value></li>
+          <li><setting>radio.groundTraffic</setting><value>None</value></li>
+          <li><setting>radio.townChanges</setting><value>Never</value></li>
+          <li><setting>radio.skyCrossfire</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>quiet</key>
+        <label>Quiet</label>
+        <description>A few flights and traders, towns' radios seldom change, and no missiles between factions.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>radio.skyTraffic</setting><value>Few</value></li>
+          <li><setting>radio.groundTraffic</setting><value>Few</value></li>
+          <li><setting>radio.townChanges</setting><value>Seldom</value></li>
+          <li><setting>radio.skyCrossfire</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>Standard</label>
+        <description>Some flights and a few traders, towns' radios sometimes change, and factions at war now and then exchange missiles.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.skyTraffic</setting><value>Some</value></li>
+          <li><setting>radio.groundTraffic</setting><value>Few</value></li>
+          <li><setting>radio.townChanges</setting><value>Sometimes</value></li>
+          <li><setting>radio.skyCrossfire</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>lively</key>
+        <label>Lively</label>
+        <description>Many flights, more traders on the roads, towns' radios often change, and factions at war exchange missiles.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>radio.skyTraffic</setting><value>Many</value></li>
+          <li><setting>radio.groundTraffic</setting><value>Some</value></li>
+          <li><setting>radio.townChanges</setting><value>Often</value></li>
+          <li><setting>radio.skyCrossfire</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioTownMix</defName>
+    <label>How much should towns' radios differ?</label>
+    <description>Whether each town has radios of its own kind: one only VHF, another HF, a harbour a marine set, a small village perhaps only a receiver. A faction's main town always has everything.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>61</order>
+    <setting>radio.townRadioMix</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioTownsKnown</defName>
+    <label>Should you know every town's radios from the start?</label>
+    <description>On, every town's card on the world map shows all it has on the air. Off, the card fills in as you hear a town or talk with it, and as friends, visitors and your caravans tell of it.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>62</order>
+    <setting>radio.townRadiosKnown</setting>
+    <gentle>true</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioColonistsAct</defName>
+    <label>Should colonists use their radios by themselves?</label>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>70</order>
+    <answers>
+      <li>
+        <key>all</key>
+        <label>Yes, in everything</label>
+        <description>They chat and keep each other company, check in twice a day, go to a colonist who calls for help, take cover when raiders are sighted, keep the radio and radar watch, call a vehicle for a load, and take the calls of trucks and aircraft with nobody aboard.</description>
+        <styles><li>gentle</li><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.talkOnAir</setting><value>true</value></li>
+          <li><setting>radio.rollCall</setting><value>true</value></li>
+          <li><setting>radio.helpCallsSendHelp</setting><value>true</value></li>
+          <li><setting>radio.sightingsTakeCover</setting><value>true</value></li>
+          <li><setting>radio.watchForEveryone</setting><value>true</value></li>
+          <li><setting>radio.callForLoad</setting><value>true</value></li>
+          <li><setting>radio.tradeByRadio</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>talk</key>
+        <label>They talk, you give the orders</label>
+        <description>They chat and check in twice a day, but nobody leaves their work for a call, takes cover or takes up a watch unless you tell them.</description>
+        <sets>
+          <li><setting>radio.talkOnAir</setting><value>true</value></li>
+          <li><setting>radio.rollCall</setting><value>true</value></li>
+          <li><setting>radio.helpCallsSendHelp</setting><value>false</value></li>
+          <li><setting>radio.sightingsTakeCover</setting><value>false</value></li>
+          <li><setting>radio.watchForEveryone</setting><value>false</value></li>
+          <li><setting>radio.callForLoad</setting><value>false</value></li>
+          <li><setting>radio.tradeByRadio</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>none</key>
+        <label>No</label>
+        <description>Radios carry what you tell them to, and nothing more. Calls for help and sightings are still heard and you are told.</description>
+        <sets>
+          <li><setting>radio.talkOnAir</setting><value>false</value></li>
+          <li><setting>radio.rollCall</setting><value>false</value></li>
+          <li><setting>radio.helpCallsSendHelp</setting><value>false</value></li>
+          <li><setting>radio.sightingsTakeCover</setting><value>false</value></li>
+          <li><setting>radio.watchForEveryone</setting><value>false</value></li>
+          <li><setting>radio.callForLoad</setting><value>false</value></li>
+          <li><setting>radio.tradeByRadio</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioWarnings</defName>
+    <label>How much warning should you get of what is coming?</label>
+    <description>Warnings never change what comes; they give you a few hours to get ready.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>80</order>
+    <answers>
+      <li>
+        <key>all</key>
+        <label>Every warning</label>
+        <description>Raiders' radios can be overheard, neighbours call ahead of cold snaps, flares and visitors, traders call before they arrive, and travellers who saw raiders on the road may tell you in person.</description>
+        <styles><li>gentle</li><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.overhearRaiders</setting><value>true</value></li>
+          <li><setting>radio.forewarnings</setting><value>true</value></li>
+          <li><setting>radio.traderCallsAhead</setting><value>true</value></li>
+          <li><setting>radio.wordOfMouthRaidWarnings</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>radio</key>
+        <label>Only by radio</label>
+        <description>As above, but nobody warns you in person: what your radios do not hear comes unannounced.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>radio.overhearRaiders</setting><value>true</value></li>
+          <li><setting>radio.forewarnings</setting><value>true</value></li>
+          <li><setting>radio.traderCallsAhead</setting><value>true</value></li>
+          <li><setting>radio.wordOfMouthRaidWarnings</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>none</key>
+        <label>None of these</label>
+        <description>Everything comes as the game sends it. Allies' raid warnings and radar are asked about separately.</description>
+        <sets>
+          <li><setting>radio.overhearRaiders</setting><value>false</value></li>
+          <li><setting>radio.forewarnings</setting><value>false</value></li>
+          <li><setting>radio.traderCallsAhead</setting><value>false</value></li>
+          <li><setting>radio.wordOfMouthRaidWarnings</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioAirDefence</defName>
+    <label>How should your missile batteries meet a raid from the air?</label>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>90</order>
+    <answers>
+      <li>
+        <key>colony</key>
+        <label>Only over the colony</label>
+        <description>Batteries fire only at what is already over the colony.</description>
+        <sets>
+          <li><setting>radio.airDefenceEngagesInbound</setting><value>false</value></li>
+          <li><setting>radio.airDefenceFiresAtUnidentified</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>identified</key>
+        <label>Out on the way, once identified</label>
+        <description>While a radar holds a raid back, batteries fire at it as it comes in reach, once the radar has made out that it is hostile. Each hit means fewer raiders, and a raid cut down far enough turns back. It spends missiles.</description>
+        <styles><li>gentle</li><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.airDefenceEngagesInbound</setting><value>true</value></li>
+          <li><setting>radio.airDefenceFiresAtUnidentified</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>atOnce</key>
+        <label>Out on the way, at once</label>
+        <description>As above, but batteries fire at anything hostile at once, without waiting for the radar. They never fire at friends or neutrals.</description>
+        <sets>
+          <li><setting>radio.airDefenceEngagesInbound</setting><value>true</value></li>
+          <li><setting>radio.airDefenceFiresAtUnidentified</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioListeners</defName>
+    <label>Should others listen in on you?</label>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>100</order>
+    <risk>moderate</risk>
+    <answers>
+      <li>
+        <key>nobody</key>
+        <label>No</label>
+        <description>What you send stays yours: nobody hunts your jammers, radars or stations, nobody reads your mail, every letter is what it says, and prisoners cannot call their people.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>radio.jammersCanBeFound</setting><value>false</value></li>
+          <li><setting>radio.alliesResentJamming</setting><value>false</value></li>
+          <li><setting>radio.emittersCanBeFound</setting><value>false</value></li>
+          <li><setting>radio.enemiesReadMail</setting><value>false</value></li>
+          <li><setting>radio.falseLetters</setting><value>false</value></li>
+          <li><setting>radio.prisonerCalls</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>jammers</key>
+        <label>Only your jammers</label>
+        <description>Hostile towns take bearings on a jammer while it sends, and their next raid makes for it first; friendly towns it drowns take offence.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.jammersCanBeFound</setting><value>true</value></li>
+          <li><setting>radio.alliesResentJamming</setting><value>true</value></li>
+          <li><setting>radio.emittersCanBeFound</setting><value>false</value></li>
+          <li><setting>radio.enemiesReadMail</setting><value>false</value></li>
+          <li><setting>radio.falseLetters</setting><value>false</value></li>
+          <li><setting>radio.prisonerCalls</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>everything</key>
+        <label>Yes, everything</label>
+        <description>As above, and enemies also hunt your radars and stations while they send, may read your plain mail and act on it, send false letters to lure you out, and a prisoner who gets hold of a hand-held may call their people to come for them.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>radio.jammersCanBeFound</setting><value>true</value></li>
+          <li><setting>radio.alliesResentJamming</setting><value>true</value></li>
+          <li><setting>radio.emittersCanBeFound</setting><value>true</value></li>
+          <li><setting>radio.enemiesReadMail</setting><value>true</value></li>
+          <li><setting>radio.falseLetters</setting><value>true</value></li>
+          <li><setting>radio.prisonerCalls</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioWear</defName>
+    <label>Should batteries and links feel the cold and the weather?</label>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>110</order>
+    <answers>
+      <li>
+        <key>yes</key>
+        <label>Yes</label>
+        <description>A lead-acid station battery wears when drawn deep or left run down, and freezes and cracks left run down in the cold. Rain slows microwave links and can cut the higher bands.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.stationBatteriesWear</setting><value>true</value></li>
+          <li><setting>radio.stationBatteriesFreeze</setting><value>true</value></li>
+          <li><setting>radio.rainFadesMicrowave</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>no</key>
+        <label>No</label>
+        <description>Station batteries never wear or freeze, and every link runs as if the air were dry and clear.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>radio.stationBatteriesWear</setting><value>false</value></li>
+          <li><setting>radio.stationBatteriesFreeze</setting><value>false</value></li>
+          <li><setting>radio.rainFadesMicrowave</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioConsoleReach</defName>
+    <label>Should the comms console reach only factions your radios reach?</label>
+    <description>On, the comms console lists only the factions your stations reach, through relays and, with HF, by the sky when a band is open to them. Off, it calls every faction as usual. Passing ships are not affected.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>111</order>
+    <setting>radio.consoleNeedsReach</setting>
+    <harsh>true</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioTelescopeResearch</defName>
+    <label>How much should huge telescopes help your research?</label>
+    <description>A huge radio telescope's tapes and finds help the project in hand. Strong: each tape helps, and a first of its kind finishes half the project. A trickle: a quarter of that.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>120</order>
+    <setting>radio.telescopeResearch</setting>
+    <harsh>Trickle</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioRadarSeesRocks</defName>
+    <label>Should a telescope's radar warn of what falls from the sky?</label>
+    <description>While a huge telescope's radar watches, meteorites and other things that fall are held back until their warning has run.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>121</order>
+    <setting>radio.radarSeesRocks</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioRadarShowsGravship</defName>
+    <label>Should a telescope's radar make your gravship easier to find?</label>
+    <description>While a huge telescope's radar watches, its ship is seen more each hour, as with a scanner aboard.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>122</order>
+    <setting>radio.radarShowsGravship</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioOddSignalDanger</defName>
+    <label>Should answering a signal from the stars bring visitors?</label>
+    <description>Somebody may come, friendly or not, some days after you answer a signal that is not natural. A warning says so before you answer.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>123</order>
+    <setting>radio.oddSignalDanger</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioStrangersWrite</defName>
+    <label>Should strangers write to you?</label>
+    <description>Now and then somebody you have never heard of writes: a prince with silver to move, a newsletter, a parent whose child is ill. Most is nonsense and some is true, and it reads the same. Silver is lost only if you send it.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>130</order>
+    <setting>radio.strangersWrite</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioPropaganda</defName>
+    <label>Should other faiths' stations broadcast to your colonists?</label>
+    <description>Factions whose beliefs are not yours broadcast in the evening, and colonists in radio touch who hear them slowly lose certainty in their own. A jammer or a broadcast evening of your own keeps it from them.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>131</order>
+    <whenMods><li>ludeon.rimworld.ideology</li></whenMods>
+    <setting>radio.propagandaOnAir</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioStrangeSignals</defName>
+    <label>Should strange signals come in at night?</label>
+    <description>Now and then, at 02:00, a colonist listening hears something that should not be there: a numbers station on a channel nobody uses, or a call from a radio operator who died. Mood only, but unsettling.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>132</order>
+    <whenMods><li>ludeon.rimworld.anomaly</li></whenMods>
+    <setting>radio.strangeSignals</setting>
+    <harsh>true</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Trade and towns -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeTowns</defName>
+    <label>How much should friendly towns trade with you by radio?</label>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>10</order>
+    <answers>
+      <li>
+        <key>all</key>
+        <label>As much as they like</label>
+        <description>You order goods from towns on a call, towns send you production orders, they remember what you buy and count you a regular, and traders on the road ask for help.</description>
+        <styles><li>gentle</li><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.townGoods</setting><value>true</value></li>
+          <li><setting>radio.townOrders</setting><value>true</value></li>
+          <li><setting>radio.marketsRemember</setting><value>true</value></li>
+          <li><setting>radio.traderHelpOnRoad</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>ask</key>
+        <label>Only what you ask for</label>
+        <description>You order goods from towns on a call; they send no orders of their own, keep no memory of your buying, and ask nothing of you on the road.</description>
+        <sets>
+          <li><setting>radio.townGoods</setting><value>true</value></li>
+          <li><setting>radio.townOrders</setting><value>false</value></li>
+          <li><setting>radio.marketsRemember</setting><value>false</value></li>
+          <li><setting>radio.traderHelpOnRoad</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>none</key>
+        <label>Not at all</label>
+        <description>Trade happens only when caravans meet, as in the game.</description>
+        <sets>
+          <li><setting>radio.townGoods</setting><value>false</value></li>
+          <li><setting>radio.townOrders</setting><value>false</value></li>
+          <li><setting>radio.marketsRemember</setting><value>false</value></li>
+          <li><setting>radio.traderHelpOnRoad</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeCouriers</defName>
+    <label>Should you be able to save couriers ambushed on the road?</label>
+    <description>When the caravan or truck bringing what you ordered is attacked and your radios hear its town, the town calls for help. Get a caravan there in time to save the couriers and the goods. Colonists you send can be hurt or killed. Off, the order is simply lost.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>20</order>
+    <risk>high</risk>
+    <setting>radio.saveAmbushedCouriers</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeBanking</defName>
+    <label>Should towns offer you banking?</label>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>30</order>
+    <answers>
+      <li>
+        <key>full</key>
+        <label>Savings, loans and collectors</label>
+        <description>Keep silver in a friendly town's credit union, out of raiders' reach, and borrow from it with daily interest. A loan left unpaid for months brings the lender's collectors to your door.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.creditUnions</setting><value>true</value></li>
+          <li><setting>radio.creditUnionLoans</setting><value>true</value></li>
+          <li><setting>radio.debtCollectors</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>noCollectors</key>
+        <label>Savings and loans, no collectors</label>
+        <description>As above, but an unpaid loan costs only goodwill and the town's trust; nobody comes to collect.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>radio.creditUnions</setting><value>true</value></li>
+          <li><setting>radio.creditUnionLoans</setting><value>true</value></li>
+          <li><setting>radio.debtCollectors</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>none</key>
+        <label>No banking</label>
+        <description>Silver stays in your colony.</description>
+        <sets>
+          <li><setting>radio.creditUnions</setting><value>false</value></li>
+          <li><setting>radio.creditUnionLoans</setting><value>false</value></li>
+          <li><setting>radio.debtCollectors</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeLivingEconomy</defName>
+    <label>Should towns have good times and hard times?</label>
+    <description>Every town's trade, harvest and troubles are counted, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>40</order>
+    <setting>radio.livingEconomy</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeJointResearch</defName>
+    <label>Should you be able to research together with friendly towns?</label>
+    <description>Share a research project with a friendly town's researcher: your people's work goes to them as papers, by radio, satellite, a visit or a case sent by road, and their notes come back worth a part of it. In return they ask for something small.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>50</order>
+    <setting>radio.jointResearch</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeJointGoingQuiet</defName>
+    <label>Should a town close the file if you go quiet?</label>
+    <description>A town you share research with writes when it has heard nothing from you for a while. If it still hears nothing, it closes the file: the project is yours alone again, and you lose a little goodwill. Towns with no radio wait twice as long.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>51</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_TradeJointResearch</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <setting>radio.jointGoingQuiet</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

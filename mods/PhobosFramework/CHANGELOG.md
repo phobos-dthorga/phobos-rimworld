@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.575.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The setup wizard asks about aircraft and crewless runs.** Under Vehicles and travel it now asks whether aircraft fly at their real
+  speeds, whether enemy air defences fire at your aircraft (and, if so, how much risk one with nobody aboard takes), whether crewless
+  aircraft need a radio link home and how long they circle without one, and how much radio reach a crewless supply truck needs and
+  what it does out of reach. Before you start, it asks whether our windows mark what changed. Every answer is the setting you already
+  had unless you change it, and only the Harsh style turns air defences on.
+- **For modders: every setting the wizard offers is asked.** A setting registered for the wizard that no question names, and is not
+  listed with a reason as settings-window only, now fails the checks, so no promise that the wizard offers a switch goes unkept.
+
 ## [0.574.0] - 2026-12-10 - Draft
 
 ### Changed

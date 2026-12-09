@@ -1,0 +1,84 @@
+"""Every setting registered for the setup wizard is asked by a question, or listed with a reason (Framework 0.575.0).
+
+The wizard asks only what its PhobosSetupQuestionDefs name, so a setting registered with SetupSettings.Tick or Choice and named by no
+question is a promise nobody keeps: "the wizard offers the switch" while it never does. This holds the two together
+(docs/development/first-load-setup-wizard.md; failing the gate is the agent's default, for the owner to revise):
+
+- every registered setting is set by some question, or listed in config/setup-coverage.json's settingsWindowOnly with its reason;
+- every setting a question names is registered, and every listed one is registered and asked by no question;
+- no setting is set by two questions, which would each undo the other's answer.
+
+Settings are read from the C#: the first argument of a Tick or Choice call (SetupSettings' own, and each mod's Tick helper around it).
+"""
+import json
+import re
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+COVERAGE = ROOT / 'config' / 'setup-coverage.json'
+
+REGISTERED = re.compile(r'\b(?:Tick|Choice)(?:<[^>()]*>)?\(\s*"([a-z]+\.[A-Za-z]+)"')
+QUESTION = re.compile(r'<Phobos\.Framework\.Setup\.PhobosSetupQuestionDef>(.*?)</Phobos\.Framework\.Setup\.PhobosSetupQuestionDef>', re.S)
+DEF_NAME = re.compile(r'<defName>\s*(\S+?)\s*</defName>')
+SETTING = re.compile(r'<setting>\s*(\S+?)\s*</setting>')
+
+
+def registered():
+    """{setting id: the files that register it}."""
+    found = defaultdict(set)
+    for path in (ROOT / 'src').rglob('*.cs'):
+        text = path.read_text(encoding='utf-8')
+        if 'SetupSettings' not in text:
+            continue
+        for sid in REGISTERED.findall(text):
+            found[sid].add(path.relative_to(ROOT).as_posix())
+    return found
+
+
+def asked():
+    """{setting id: the questions that set it}."""
+    found = defaultdict(set)
+    for path in (ROOT / 'mods').rglob('*.xml'):
+        text = path.read_text(encoding='utf-8')
+        for body in QUESTION.findall(text):
+            name = DEF_NAME.search(body)
+            for sid in SETTING.findall(body):
+                found[sid].add(name.group(1) if name else path.name)
+    return found
+
+
+class SetupCoverageTests(unittest.TestCase):
+    def setUp(self):
+        self.registered = registered()
+        self.asked = asked()
+        self.listed = json.loads(COVERAGE.read_text(encoding='utf-8'))['settingsWindowOnly']
+
+    def test_reader_finds_the_settings(self):
+        # A reader that finds nothing would pass every other test.
+        self.assertGreater(len(self.registered), 50)
+        self.assertGreater(len(self.asked), 50)
+
+    def test_every_registered_setting_is_asked_or_listed(self):
+        missing = sorted(s for s in self.registered if s not in self.asked and s not in self.listed)
+        self.assertEqual([], missing, 'a setting is registered for the wizard but no question asks it: add a question, or list it '
+                                      'in config/setup-coverage.json with the reason it stays in the settings window')
+
+    def test_every_asked_setting_is_registered(self):
+        unknown = sorted(f'{s} ({", ".join(sorted(q))})' for s, q in self.asked.items() if s not in self.registered)
+        self.assertEqual([], unknown, 'a question names a setting no SetupSettings.Tick or Choice registers')
+
+    def test_listed_settings_are_registered_and_unasked(self):
+        stale = sorted(s for s in self.listed if s not in self.registered or s in self.asked)
+        self.assertEqual([], stale, 'config/setup-coverage.json lists a setting that is asked by a question, or no longer registered')
+        blank = sorted(s for s, why in self.listed.items() if not str(why).strip())
+        self.assertEqual([], blank, 'every setting kept to the settings window says why')
+
+    def test_no_setting_is_set_by_two_questions(self):
+        twice = sorted(f'{s}: {", ".join(sorted(q))}' for s, q in self.asked.items() if len(q) > 1)
+        self.assertEqual([], twice, 'two questions set one setting, so the later answer undoes the earlier')
+
+
+if __name__ == '__main__':
+    unittest.main()
