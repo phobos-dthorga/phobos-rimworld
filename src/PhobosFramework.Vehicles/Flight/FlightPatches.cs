@@ -18,20 +18,40 @@ namespace Phobos.VehicleSystems;
 // method every pawn calls each tick.
 
 /// <summary>
-/// Where an aircraft in the air is drawn: its true position, on the Skyfaller layer over buildings, people and smoke and under the weather.
+/// The height an aircraft of ours in the air is drawn at (Framework 0.578.2): above the fog of unseen cells and a mountain's darkness, which
+/// otherwise covered an Osprey flying over a mountain in grey squares, and so above the weather too; below the map's edge.
+/// </summary>
+public static class SkyDrawing
+{
+    public static readonly float InSkyAltitude = AltitudeLayer.Darkness.AltitudeFor(0.5f);
+}
+
+/// <summary>
+/// Vehicle Framework draws an aircraft taking off or landing from its skyfaller's root, on the Skyfaller layer under the fog and darkness;
+/// for an aircraft of ours (one with our flight comp) the root is raised to <see cref="SkyDrawing.InSkyAltitude"/>. A postfix.
+/// </summary>
+[HarmonyPatch(typeof(VehicleSkyfaller), "RootPos", MethodType.Getter)]
+public static class Patch_VehicleSkyfaller_RootPos_Sky
+{
+    public static void Postfix(VehicleSkyfaller __instance, ref Vector3 __result)
+    {
+        if (__instance.vehicle?.GetComp<CompPhobosFlight>() != null) __result.y = SkyDrawing.InSkyAltitude;
+    }
+}
+
+/// <summary>
+/// Where an aircraft in the air is drawn: its true position, at <see cref="SkyDrawing.InSkyAltitude"/>, over buildings, people, smoke, fog and darkness.
 /// Vehicle Framework's drawn position springs toward the cell's centre and would trail a moving aircraft, and its height offset is applied
 /// unevenly to the body, turrets and seat pawns; everything drawn or aimed reads this one figure, so all agree (finding 1). A postfix.
 /// </summary>
 [HarmonyPatch(typeof(VehicleDrawTracker), nameof(VehicleDrawTracker.DrawPos), MethodType.Getter)]
 public static class Patch_VehicleDrawTracker_DrawPos_Flight
 {
-    static readonly float SkyfallerAltitude = AltitudeLayer.Skyfaller.AltitudeFor();
-
     public static void Postfix(VehiclePawn ___vehicle, ref Vector3 __result)
     {
         if (!FlightRegistry.Any || FlightRegistry.Get(___vehicle) is not { } flight) return;
         Vector3 centre = flight.TrueCenter;
-        __result = new Vector3(centre.x, flight.Climb > 0f ? SkyfallerAltitude : __result.y, centre.z);
+        __result = new Vector3(centre.x, flight.Climb > 0f ? SkyDrawing.InSkyAltitude : __result.y, centre.z);
     }
 }
 

@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.578.2] - 2026-12-10 - Draft
+
+### Fixed
+
+- **Aircraft in the air are drawn above the fog and a mountain's darkness.** An Osprey flying out over a mountain was covered in grey
+  squares wherever the cells beneath had never been seen, during its own flight and Vehicle Framework's take-off and landing. Ours now
+  draw above them, which also puts them above rain and snow.
+
 ## [0.578.1] - 2026-12-10 - Draft
 
 ### Fixed
