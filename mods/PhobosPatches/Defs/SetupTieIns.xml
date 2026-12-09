@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What D'thorga Patches does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the
+       ones that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their
+       mod, change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). One line per other mod, joining
+       what several tie-in folders do to it. A line shows only while every mod it names is loaded; each was read against its code
+       (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md; tests/test_setup_tie_ins.py holds a fault fix to
+       its line. -->
+
+  <!-- Mods/HarrierVtol, Mods/AircraftRearm, Mods/AircraftMunitions -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesHarrier</defName>
+    <description>Its jet is built from a shell and separate parts, rearms one kind of ammunition at a time, may fly sorties over your own maps with fuel for the way back, and refuses a pad landing too heavy to hover. With Combat Extended, its bombs are built from parts at their real weight.</description>
+    <packageIds><li>potemkinvillager.av8bharrier</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <!-- Mods/CloseAirSupport, Mods/AircraftRearm, Mods/AircraftMunitions -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesCloseAirSupport</defName>
+    <description>Its A-10 and Su-25 are built from a shell and separate parts, rearm one kind of ammunition at a time, and may fly sorties over your own maps with fuel for the way back. With Combat Extended, their bombs are built from parts at their real weight.</description>
+    <packageIds><li>potemkinvillager.CloseAirSupport</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <!-- Mods/EA6BProwler, Mods/AircraftRearm, Mods/AircraftMunitions -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesProwler</defName>
+    <description>Its jet is built from a shell and separate parts, rearms one kind of ammunition at a time, dodges by its avionics with a chaff and flares button, and its jamming also blinds other factions' vehicle radar. With Combat Extended, its HARM missiles and jamming pods are built from parts at their real weight.</description>
+    <packageIds><li>potemkinvillager.ea6bprowler</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <!-- Mods/HindHelicopter, Mods/AircraftRearm -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesHind</defName>
+    <description>Its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Shturm missiles are built from parts at their real weight.</description>
+    <packageIds><li>potemkinvillager.mi24hindhelicopter</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <!-- Mods/MongooseHelicopter, Mods/AircraftRearm -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesMongoose</defName>
+    <description>Its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Hellfire missiles are built around a seeker head, at their real weight.</description>
+    <packageIds><li>potemkinvillager.mongooseattackhelicopter</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesBlackHawk</defName>
+    <description>Its Black Hawk is built from a bare shell plus engines, rotors, gearboxes, avionics and other parts made separately.</description>
+    <packageIds><li>z3nt3.uh60blackhawk</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesGlobemaster</defName>
+    <description>Its C-17 is built from a bare shell plus engines, landing gear, avionics and other parts made separately, and no longer costs chemfuel.</description>
+    <packageIds><li>z3nt3.c17globemaster</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesTransportHelicopters</defName>
+    <description>Its helicopters are built from a bare shell plus engines, rotors, avionics and other parts made separately.</description>
+    <packageIds><li>potemkinvillager.transporthelicopters</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesVehicleFramework</defName>
+    <description>Its vehicles no longer keep fires that can never go out, a vehicle saved while firing is no longer lost with its crew, and its repairs show a progress bar.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesCombatExtended</defName>
+    <description>Its turrets stuck "already reloading" are freed, colonists left holding a grenade go back to their own gun, and its antigrain mortar shell gives a radiation dose.</description>
+    <packageIds><li>CETeam.CombatExtended</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesIrbm</defName>
+    <description>Its strategic blasts play out over several moments instead of freezing the game, and its warheads strike with heat, fallout and radiation, which roofs cut. With Combat Extended, its close-in guns also shoot down shells and aircraft.</description>
+    <packageIds><li>kazepsi.irbm</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesDeserters</defName>
+    <description>Its remote antigrain charge gives everyone near the blast a radiation dose.</description>
+    <packageIds><li>OskarPotocki.VFE.Deserters</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesGravship2</defName>
+    <description>Its antigrain warpod gives everyone near the blast a radiation dose.</description>
+    <packageIds><li>vanillaexpanded.gravship2</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesChangzheng</defName>
+    <description>Its nuclear boiler, blowing up with fuel aboard, gives a radiation dose and days of fallout downwind.</description>
+    <packageIds><li>ChangzhengCoop.Power</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesRimatomics</defName>
+    <description>Its nuclear strikes on a map give a radiation dose and fallout scaled by their yield.</description>
+    <packageIds><li>Dubwise.Rimatomics</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <!-- Only with D'thorga Medical: the dose goes through its radiation model, and Legion's own corrosion runs without it. -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesDmsLegion</defName>
+    <description>Its nuclear strike gives a radiation dose by distance, cut by roofs, rock and vehicle hulls, instead of a corrosion that kills everyone on the map.</description>
+    <packageIds><li>Srxf.DeadManSwitch.Legion</li><li>PhobosDthorga.Medical</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesRimPacts</defName>
+    <description>Its world war quest shows the time left, and allied assaults no longer spend hours beating on vehicles with nobody aboard.</description>
+    <packageIds><li>wowgag.RimPacts</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesVisitSettlements</defName>
+    <description>Its visited settlement maps stay open while a battle is on, and its food drops no longer flood the log with errors.</description>
+    <packageIds><li>ninagoblin.visitsettlements</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesClassical</defName>
+    <description>Its scorpion raids saved mid-raid load with their orders, instead of every raider standing frozen.</description>
+    <packageIds><li>OskarPotocki.VFE.Classical</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesNiceResearchTab</defName>
+    <description>Its research window no longer breaks with an error every frame.</description>
+    <packageIds><li>andromeda.niceresearchtab</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesApexMechanoids</defName>
+    <description>Its check for a mech's repair station looks only at repair stations, not every building, which saves time in big bases.</description>
+    <packageIds><li>Mortis.ApexMechanoids</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesBiotech</defName>
+    <description>If you turn it on in our settings, mech rechargers draw power by the size of the mech charging, not one flat figure.</description>
+    <packageIds><li>ludeon.rimworld.biotech</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesOutposts</defName>
+    <description>Its outposts cannot be founded from a caravan carrying a vehicle, which could leave the outpost empty and lose the caravan.</description>
+    <packageIds><li>OskarPotocki.VanillaFactionsExpanded.Core</li><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+</Defs>

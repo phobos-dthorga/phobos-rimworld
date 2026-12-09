@@ -4,6 +4,13 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard no longer has a line about Dubs Bad Hygiene**: the hydrogen cell's water from the plumbing is an addition, kept
+  in the README.
+
 ## [0.2.0] - 2026-12-10 - Draft
 
 ### Changed

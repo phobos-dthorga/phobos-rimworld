@@ -5,6 +5,12 @@ yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard no longer has a line about Dubs Bad Hygiene**: the tap on its plumbing is what this mod is for, kept in the README.
+
 ## [0.4.0] - 2026-12-10 - Draft
 
 ### Changed

@@ -5,6 +5,12 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard says what this mod changes in The Dead Man's Switch and Vanilla Chemfuel Expanded**, one line for each.
+
 ## [0.18.0] - 2026-12-10 - Draft
 
 ### Changed

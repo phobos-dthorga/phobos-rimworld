@@ -6,7 +6,7 @@ Make fertiliser from stone, wood, water and air, in machines worked out from the
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.2.0, built 10 December 2026 for House D'thorga.
+Version 0.2.1, built 10 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

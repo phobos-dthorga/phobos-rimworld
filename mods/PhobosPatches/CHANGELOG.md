@@ -6,6 +6,14 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.62.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard says what this mod changes in each mod you have**, one line for each: the faults it fixes (Vehicle Framework,
+  Combat Extended, Visit Settlements, Classical, Nice Research Tab, Apex Mechanoids, RimPacts, InterRim Ballistic Missile), the aircraft
+  built from parts, and the radiation from other mods' nuclear and antigrain weapons.
+
 ## [0.61.3] - 2026-12-10 - Draft
 
 ### Changed

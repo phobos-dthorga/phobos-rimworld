@@ -1,11 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What D'thorga Vehicles does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
-       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
-       loaded. The register of tie-ins is docs/development/tie-in-register.md. -->
+  <!-- What D'thorga Vehicles does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the ones
+       that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their mod,
+       change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). A line shows only while every mod it
+       names is loaded; each was read against its code (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md. -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_VehiclesOthersMatch</defName>
     <description>Other mods' vehicles you already drive get the systems that match what they really are, such as a diesel truck or a jet.</description>
     <packageIds><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehiclesCloseAirSupport</defName>
+    <description>Its A-10 and Su-25 start as their early versions, with later engines, flare dispensers and avionics as upgrades, and enemy jets may come already refitted.</description>
+    <packageIds><li>potemkinvillager.CloseAirSupport</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehiclesTrains</defName>
+    <description>Its steam locomotives must raise steam before they move, hours from cold, but an EMP never stalls them.</description>
+    <packageIds><li>princeofpluto.vehicles.trains</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehiclesVehicleRaid</defName>
+    <description>When its mod presets load at start-up, its outlander and pirate raids, settlements, outposts and ambushes can bring our armed vehicles and those of other vehicle mods; its Auto-fill leaves our work vehicles out.</description>
+    <packageIds><li>gabrieel1482.raidvehicleframework</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

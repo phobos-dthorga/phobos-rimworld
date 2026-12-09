@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.574.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard names only the other mods that matter.** What we found shows a line for another author's mod only where we fix a
+  fault in it, change how it plays, or step back for it, rather than every tie-in, so a player is not buried in detail. Two new lines:
+  Vehicles at Work's trips and The Dead Man's Switch - Expedition's air defences.
+
 ## [0.573.2] - 2026-12-10 - Draft
 
 ### Fixed

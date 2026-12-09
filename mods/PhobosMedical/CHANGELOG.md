@@ -6,6 +6,13 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard says how this mod works with More Injuries, Search and Rescue, Useful Marks and Combat Extended**, one line for
+  each, and no longer lists the piped-oxygen equipment Vanilla Gravship Expanded brings: that is an addition, kept in the README.
+
 ## [0.49.0] - 2026-12-10 - Draft
 
 ### Changed

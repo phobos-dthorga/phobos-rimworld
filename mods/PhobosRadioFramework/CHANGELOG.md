@@ -5,6 +5,13 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.375.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard says what jamming and radar do to other mods**: The Dead Man's Switch's uplinks cannot call for help through
+  jamming, and InterRim Ballistic Missile's missiles our radars see count as detected.
+
 ## [0.374.0] - 2026-12-10 - Draft
 
 ### Added

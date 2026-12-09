@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What D'thorga Vehicle Systems does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
-       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
-       loaded. The register of tie-ins is docs/development/tie-in-register.md. The parts lines follow VehicleSystems/PartSupplies.xml, the one
-       table that both building and repairs draw from; the "Parts for building" question chooses whether other mods' parts are used. -->
+  <!-- What D'thorga Vehicle Systems does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the ones
+       that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their mod,
+       change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). A line shows only while every mod it
+       names is loaded; each was read against its code (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md. -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_VehicleSystemsEveryVehicle</defName>
     <description>Every vehicle, from any mod, gets real systems: how it drives, uses fuel, wears and is repaired all change, unless you keep them to D'thorga vehicles.</description>
@@ -32,5 +32,17 @@
     <defName>PhobosTieIn_FrameworkGravshipOxygen</defName>
     <description>Its oxygen canisters go into the oxygen stores our vehicles and buildings are built with, in place of ours.</description>
     <packageIds><li>vanillaexpanded.gravship</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehicleSystemsAtWork</defName>
+    <description>Its trips skip vehicles unfit to drive and say why, park vehicles in their depot bays and stop clear of fires; its Drive work takes the place of ours.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li><li>shengchipangxieyaotuke.vehiclesatwork</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehicleSystemsDmseAirDefence</defName>
+    <description>Its air defences see and fire on aircraft flying over the world map, you are warned before flying into them, and aircraft stay grounded at a base whose alarm has tripped.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li><li>Aoba.DeadManSwitch.Expedition</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

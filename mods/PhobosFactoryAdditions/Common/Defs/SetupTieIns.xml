@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What D'thorga Factory Additions does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
-       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
-       loaded. The register of tie-ins is docs/development/tie-in-register.md. -->
+  <!-- What D'thorga Factory Additions does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the ones
+       that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their mod,
+       change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). A line shows only while every mod it
+       names is loaded; each was read against its code (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md. -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_FactoryVfeBatches</defName>
     <description>Its machines never destroy a finished batch, and every storage building has a switch for whether its belts may take from it.</description>
     <packageIds><li>VanillaExpanded.VFEFactory</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FactoryDmsHoppers</defName>
+    <description>Its automatic benches draw from factory hoppers, and its feed hopper feeds factory belts and machines, taking only what its storage settings allow.</description>
+    <packageIds><li>aoba.deadmanswitch.core</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FactoryChemfuelRepair</defName>
+    <description>Its chemfuel tap feeds factory belts and machines, and astrofuel is made from piped chemfuel, even where a clash with Combat Extended had skipped those steps.</description>
+    <packageIds><li>VanillaExpanded.VChemfuelE</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

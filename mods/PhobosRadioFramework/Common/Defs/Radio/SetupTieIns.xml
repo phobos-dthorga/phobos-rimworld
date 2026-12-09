@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What D'thorga Radio Framework does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the ones
+       that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their mod,
+       change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). A line shows only while every mod it
+       names is loaded; each was read against its code (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md. -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioDmsUplinks</defName>
+    <description>Its reinforcement and fire support uplinks cannot call for help while radio jamming drowns them; they call at the next alarm once it clears.</description>
+    <packageIds><li>Aoba.DeadManSwitch.Core</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioIrbm</defName>
+    <description>Its enemy missiles that our radars see count as detected, so they show on the world map early, with name and speed once identified.</description>
+    <packageIds><li>kazepsi.irbm</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+</Defs>

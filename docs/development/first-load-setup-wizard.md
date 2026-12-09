@@ -2,8 +2,8 @@
 
 **Status (10 Dec 2026):** round two built in D'thorga Framework 0.571.0: questions by topic, chosen by the mods it finds and by earlier
 answers, after one play style and a list of what we found ([round two](#round-two-questions-from-what-it-finds-10-dec-2026)); test rows
-732 to 734 and 2183 to 2185. Still to come: a line for every tie-in (about 113, with a gate check), a coverage check that every
-registered setting is asked, and questions for the settings not asked yet. Round one, a page per mod, was built in 0.362.0 (28 Nov
+732 to 734 and 2183 to 2185. Tie-in lines only where they matter (the owner's word, 10 Dec 2026): 44 lines,
+built in 0.574.0. Still to come: a coverage check that every registered setting is asked, and questions for the settings not asked yet. Round one, a page per mod, was built in 0.362.0 (28 Nov
 2026), on the owner's six answers ([answers](#the-owners-answers-28-nov-2026)); [as built](#as-built-framework-03620) says what it did.
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps the wizard's history.
@@ -168,6 +168,15 @@ Every choice was the agent's lean.
 | 3 | What we found | **Every tie-in, one plain line**, grouped under our mod, folded by default | Only tie-ins with a choice or a stand-down. No list, questions only |
 | 4 | A mod added later | **Reopen with only what it brings**: its card, lines and questions | A note on the main menu with a button. Nothing automatic |
 
+**Answer 3 asked again, after the count** (10 Dec 2026, by card): with about 110 lines to write, many alike ("aircraft loadouts"),
+the owner first kept every tie-in, then changed it the same day to **only the ones that matter** (the agent's lean): "otherwise
+we'll be doing a huge dump of info on the player". Also offered: every tie-in, as chosen; none, dropping the list.
+
+**A tie-in has a line when it does one of three things** [A, the agent's reading of "the ones that matter"]: **we fix a fault in
+their mod**; **we change how their mod plays** (what it costs, what it does, what it risks); or **ours steps back for theirs**.
+What only adds to theirs in a way a player would expect (loadouts for its vehicles, a bill for its goods, tanker contents) has
+no line; the READMEs and the player guide keep it.
+
 The six other sessions open on 10 Dec 2026 were asked what they were about to build; none touches the wizard's files, and their
 settings are among the questions still to add (below).
 
@@ -208,11 +217,15 @@ settings are among the questions still to add (below).
 
 ### Still to come
 
-1. **A line for every tie-in** (owner's answer 3): about 113, written from [the tie-in register](tie-in-register.md), each in the
-   tie-in's own `Mods/<Other>/` folder; `tests/test_tie_in_register.py` then checks every conditional folder has a line and every
-   line's mods are in the register. Built so far: Vehicle Systems (every vehicle, and the parts from RimThunder, Vanilla Vehicles
-   Expanded, Rimefeller and Vanilla Gravship Expanded), Vehicles, Medical, Farming, Chemistry, Factory Additions and Water Tap.
-   D'thorga Patches lost its free-text line, and gets its lines in this step.
+1. **Tie-in lines, only the ones that matter: built** (Framework 0.574.0 and five mods, 10 Dec 2026). 44 lines, each read against
+   its code: Patches 23 (its fault fixes, the aircraft built from parts, the radiation from other mods' weapons), Vehicle Systems 7,
+   Medical 4, Vehicles 4, Factory Additions 3, Radio 2 and Farming 1. **One line per other mod** [A]:
+   where several of our tie-in folders touch one mod (the Harrier's cost, rearming and bombs), their line joins them. Lines live in
+   one `SetupTieIns.xml` per mod of ours, not in each tie-in folder [A]: the wizard checks the mods are loaded itself. Three lines
+   were taken back as additions (Chemistry's and Water Tap's plumbing, Medical's oxygen equipment). Legion's line shows only with
+   D'thorga Medical, whose model its radiation needs. `tests/test_setup_tie_ins.py` checks that every line's mods are in the register
+   and that **every fault we fix has a line**; which other tie-ins change how a mod plays stays a judgement, made in the change that
+   adds the tie-in.
 2. **A coverage check** (`tests/test_setup_coverage.py`): every registered setting is set by a question or listed, with a reason, as
    settings-window-only; every setting needing a restart is registered; no setting is set by two questions.
 3. **Questions for what is built and not asked yet**: rescue on the road (on, high risk, the owner's word of 9 Dec 2026), a living
@@ -220,7 +233,7 @@ settings are among the questions still to add (below).
    Radio's other settings, grouped where they belong together; RimPacts following ours once that tie-in is built.
 4. **Pictures of each step** for the owner to look at without playing (KitPictures, a `setup` set), on the owner's word.
 
-### What a next game would need
+### What a next game would need, round two
 
 The question format, the pathway and style rules (`SetupRule`) and the tie-in lines are game-free data and code. A next game needs its
 own window, its own way to read and write a setting by ID, its own list of loaded mods by ID, and its own first-start moment, as in

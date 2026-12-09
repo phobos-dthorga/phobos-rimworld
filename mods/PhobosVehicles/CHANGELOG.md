@@ -4,6 +4,12 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.151.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard says what this mod changes in Close Air Support, Trains of the Rim and VehicleRaid Framework**, one line for each.
+
 ## [0.150.0] - 2026-12-10 - Draft
 
 ### Changed

@@ -1,11 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What D'thorga Medical does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
-       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
-       loaded. The register of tie-ins is docs/development/tie-in-register.md. -->
+  <!-- What D'thorga Medical does with other authors' mods, one plain line each, for the setup wizard's "What we found" step. Only the ones
+       that matter (the owner, 10 Dec 2026: "otherwise we'll be doing a huge dump of info on the player"): we fix a fault in their mod,
+       change how it plays, or step back for it (docs/development/first-load-setup-wizard.md). A line shows only while every mod it
+       names is loaded; each was read against its code (10 Dec 2026). The register of tie-ins is docs/development/tie-in-register.md. -->
   <Phobos.Framework.Setup.PhobosTieInDef>
-    <defName>PhobosTieIn_MedicalGravship</defName>
-    <description>The piped-oxygen equipment: a hyperbaric chamber, an electrolyser, a bedside stand, a trolley and a field kit.</description>
-    <packageIds><li>vanillaexpanded.gravship</li></packageIds>
+    <defName>PhobosTieIn_MedicalUsefulMarks</defName>
+    <description>Its marks beside a colonist's name show our triage tags, and our own tag overlay steps aside for them.</description>
+    <packageIds><li>Andromeda.UsefulMarks</li></packageIds>
+    <standsDown>true</standsDown>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_MedicalSearchAndRescue</defName>
+    <description>Its field responders also use our hand-held medical kits, and leave a far patient to a nearer helper.</description>
+    <packageIds><li>ch4acko3.searchandrescue</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_MedicalMoreInjuries</defName>
+    <description>Its injuries join our care: smoke and a closing airway cause its hypoxia, oxygen treats it, a needle eases its collapsed lung, and its autoinjector is never given by itself.</description>
+    <packageIds><li>Th3Fr3d.ExtendedInjuries</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_MedicalCombatExtended</defName>
+    <description>Its smoke inhalation is treated with oxygen and a nebuliser, and its incendiary burns as small, deep burns.</description>
+    <packageIds><li>CETeam.CombatExtended</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>
