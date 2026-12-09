@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T04:59:59Z",
+ "checked": "2026-12-09T01:50:25Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -269,7 +269,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/aaa6bd8c",
    "member": "CompUpgradeTree.upgrades",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1817",
+   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1823",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-412: Add upgrade research prerequisite check.  Require research prerequisites to all be"
   },
