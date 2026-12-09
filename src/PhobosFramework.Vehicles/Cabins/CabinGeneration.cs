@@ -17,7 +17,9 @@ public static class CabinGeneration
 
 /// <summary>
 /// Lays out a walk-in cabin from its plan: a metal floor under a roof over every cell, and the seats, litters, tanks and way out where the
-/// plan puts them. The map's edge is the cabin's wall, so no wall is built. Seats face the aisle; litters lie along the cabin.
+/// plan puts them. Seats face the aisle; litters lie along the cabin. Since Framework 0.573.1 the plan stands inside the cabin's own wall
+/// (<see cref="CabinLayoutRule.MapSide"/>): with the map's edge as its wall, the game took the cabin for open ground, so its litters could
+/// never be for prisoners, and its 3-wide map was too narrow for the camera, which shook.
 /// </summary>
 public class GenStep_PhobosVehicleCabin : GenStep
 {
@@ -34,11 +36,17 @@ public class GenStep_PhobosVehicleCabin : GenStep
             map.terrainGrid.SetTerrain(cell, floor);
             map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed);
         }
+        int marginX = CabinLayoutRule.Margin(plan.Width), marginZ = CabinLayoutRule.Margin(plan.Length);
+        var inside = new CellRect(marginX, marginZ, plan.Width, plan.Length);
+        foreach (IntVec3 cell in map.AllCells)
+        {
+            if (!inside.Contains(cell)) Place(VehicleCabinDefOf.PhobosCabinWall, cell, map, Rot4.North);
+        }
         for (int x = 0; x < plan.Width; x++)
         {
             for (int z = 0; z < plan.Length; z++)
             {
-                var cell = new IntVec3(x, 0, z);
+                var cell = new IntVec3(x + marginX, 0, z + marginZ);
                 switch (plan.Cells[x, z])
                 {
                     case CabinCell.Seat:

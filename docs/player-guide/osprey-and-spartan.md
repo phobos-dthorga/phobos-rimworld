@@ -59,8 +59,8 @@ exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 ### The cabin, ropes and hoist
 
 - **A walk-in cabin** (setting **Walk-in cabins**, on): right-click the Osprey with colonists selected and choose **Go into the
-  cabin**, or right-click a downed colonist to **carry them in**. **Seats and cabin hold the same 24 people**, and nobody leaves in
-  the air. With the **litter kit**, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; with a ferry tank, 8
+  cabin**, or right-click a downed colonist to **carry them in**; a downed enemy is **captured** into it, onto a litter for
+  prisoners. **Seats and cabin hold the same 24 people**, and nobody leaves in the air. With the **litter kit**, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; with a ferry tank, 8
   seats.
 - **Fast-rope bar**: hovering steadily, **Rope down** puts everyone in a passenger's or crew chief's seat down two ropes onto the
   ground behind the ramp. **Stop** sends nobody more.

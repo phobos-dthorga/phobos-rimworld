@@ -2024,6 +2024,11 @@
       "searching": [{"key": "flight.scout", "variant": "searching"}],
       "turned home, saying what it found": [{"key": "flight.scout", "variant": "done"}]
     }},
+    "2190": {"parts": {
+      "a downed enemy captured onto a litter": [{"key": "vehicles.cabin-laid", "variant": "captured"}],
+      "our prisoner laid on a litter": [{"key": "vehicles.cabin-laid", "variant": "prisoner"}],
+      "one of ours still laid as before": [{"key": "vehicles.cabin-laid", "variant": "rescued"}]
+    }},
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

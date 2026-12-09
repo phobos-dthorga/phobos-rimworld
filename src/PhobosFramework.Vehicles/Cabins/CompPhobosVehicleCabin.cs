@@ -130,6 +130,7 @@ public static class VehicleCabinDefOf
     public static ThingDef PhobosCabinBedRoomy = null!;
     public static ThingDef PhobosCabinTank = null!;
     public static ThingDef PhobosCabinWayOut = null!;
+    public static ThingDef PhobosCabinWall = null!;
 
     static VehicleCabinDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(VehicleCabinDefOf));
 }

@@ -51,6 +51,44 @@ public class CabinLayoutRuleTests
     }
 }
 
+/// <summary>Framework 0.573.1: a cabin's map is its plan with a wall round it, never too narrow for the game's camera.</summary>
+public class CabinMapSideTests
+{
+    [Fact]
+    public void TheOspreysThreeWideCabinGetsAWallEachSide()
+    {
+        Assert.Equal(5, CabinLayoutRule.MapSide(3));
+        Assert.Equal(1, CabinLayoutRule.Margin(3));
+    }
+
+    [Fact]
+    public void ALongCabinGetsAWallAtEachEnd()
+    {
+        Assert.Equal(15, CabinLayoutRule.MapSide(13));
+        Assert.Equal(1, CabinLayoutRule.Margin(13));
+    }
+
+    [Fact]
+    public void ANarrowPlanIsNeverBelowWhatTheCameraNeeds()
+    {
+        // The game's camera keeps 2 cells from every edge: a side under 4 leaves it nowhere to rest, so it shakes.
+        for (int side = 1; side <= 20; side++) Assert.True(CabinLayoutRule.MapSide(side) >= CabinLayoutRule.CameraMinMapSide);
+        Assert.Equal(4, CabinLayoutRule.MapSide(1));
+        Assert.Equal(1, CabinLayoutRule.Margin(1));
+    }
+
+    [Fact]
+    public void ThePlanAlwaysHasAWallOnBothSides()
+    {
+        for (int side = 1; side <= 20; side++)
+        {
+            int low = CabinLayoutRule.Margin(side);
+            int high = CabinLayoutRule.MapSide(side) - side - low;
+            Assert.True(low >= 1 && high >= 1, $"side {side}: {low} and {high}");
+        }
+    }
+}
+
 /// <summary>Framework 0.211.1: seats and cabin share one limit.</summary>
 public class CabinRoomRuleTests
 {

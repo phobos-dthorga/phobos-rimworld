@@ -122,13 +122,19 @@
   <PhobosVehicleSystems_SettingAltitudeHypoxia>Crews feel thin air when oxygen fails at height</PhobosVehicleSystems_SettingAltitudeHypoxia>
   <!-- Walk-in cabins (Framework, vehicle cabins). {VEHICLE}: the vehicle; {PAWN}: a person; {REASON}: why not, a sentence. -->
   <PhobosVehicleSystems_SettingVehicleCabins>Walk-in cabins</PhobosVehicleSystems_SettingVehicleCabins>
-  <PhobosVehicleSystems_SettingVehicleCabinsDesc>On by default. Colonists can walk into a vehicle's cabin (the Osprey's) to wait, rest or tend the wounded, on the ground or in flight, and carry a downed colonist in or out. While anyone is inside, the cabin is a small extra map; empty, it costs nothing. Off: nobody is offered the cabin, and anyone already inside can still leave.</PhobosVehicleSystems_SettingVehicleCabinsDesc>
+  <PhobosVehicleSystems_SettingVehicleCabinsDesc>On by default. Colonists can walk into a vehicle's cabin (the Osprey's) to wait, rest or tend the wounded, on the ground or in flight, and carry a downed person in or out: a downed enemy carried in is captured, onto a litter for prisoners. While anyone is inside, the cabin is a small extra map; empty, it costs nothing. Off: nobody is offered the cabin, and anyone already inside can still leave.</PhobosVehicleSystems_SettingVehicleCabinsDesc>
   <PhobosCabin_Enter>Go into the {VEHICLE}'s cabin</PhobosCabin_Enter>
   <PhobosCabin_CannotEnter>Cannot go into the {VEHICLE}'s cabin: {REASON}</PhobosCabin_CannotEnter>
   <PhobosCabin_Leave>Leave the cabin, out beside the {VEHICLE}</PhobosCabin_Leave>
   <PhobosCabin_CannotLeave>Cannot leave the cabin: {REASON}</PhobosCabin_CannotLeave>
   <PhobosCabin_CarryIn>Carry {PAWN} into the {VEHICLE}'s cabin</PhobosCabin_CarryIn>
   <PhobosCabin_CannotCarryIn>Cannot carry {PAWN} into the {VEHICLE}'s cabin: {REASON}</PhobosCabin_CannotCarryIn>
+  <PhobosCabin_CaptureIn>Capture {PAWN}: carry them into the {VEHICLE}'s cabin</PhobosCabin_CaptureIn>
+  <PhobosCabin_SetDown>{PAWN} was set down inside the cabin: {REASON}</PhobosCabin_SetDown>
+  <PhobosCabin_NoFreeLitter>no litter in it is free.</PhobosCabin_NoFreeLitter>
+  <PhobosCabin_LittersHeldByOurs>our own people lie on its litters. As in any room, the cabin's litters are all for prisoners or none are, so carry our people out first.</PhobosCabin_LittersHeldByOurs>
+  <PhobosCabin_OpenToOutside>the cabin has no wall of its own yet, so it cannot hold prisoners. Once everyone has left it, it opens again with its wall.</PhobosCabin_OpenToOutside>
+  <PhobosCabin_LitterRefused>no litter will take {PAWN}. Check their medical care in their Health tab.</PhobosCabin_LitterRefused>
   <PhobosCabin_CarryOut>Carry {PAWN} out of the cabin</PhobosCabin_CarryOut>
   <PhobosCabin_CannotCarryOut>Cannot carry {PAWN} out: {REASON}</PhobosCabin_CannotCarryOut>
   <PhobosCabin_NoPath>there is no way to reach it.</PhobosCabin_NoPath>

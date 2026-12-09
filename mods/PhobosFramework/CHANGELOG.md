@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.573.1] - 2026-12-10 - Draft
+
+### Fixed
+
+- **The Osprey's cabin no longer shakes the view.** The cabin's little map was only 3 cells wide, too narrow for the game's camera,
+  which keeps 2 cells from every edge and so jumped between two places every frame. The cabin now has its own wall, one cell round it,
+  and its map is never narrower than the camera needs.
+- **Prisoners carried into a cabin are laid on a litter, not left by the door.** With the map's edge as its wall the game took the
+  cabin for open ground, which can never be a prison cell, so a prisoner had no litter. Inside its own wall it is a room: a prisoner
+  goes to a litter for prisoners, a downed enemy is captured onto one (the order now reads Capture), and a slave goes to one for
+  slaves. The cabin's litters turn to prisoners' all together, as beds do in any prison cell, and only while none holds one of our
+  own people; otherwise the person is set down with the reason. A drafted colonist lays them down too.
+
+### Save compatibility
+
+- Safe to add to a running colony. A cabin already open keeps its old shape, and still shakes and holds no prisoners, until everyone
+  has left it; it then closes and opens again with its wall the next time someone goes in.
+
 ## [0.573.0] - 2026-12-10 - Draft
 
 ### Added

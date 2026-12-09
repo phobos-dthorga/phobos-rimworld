@@ -153,7 +153,12 @@ awning); the rear tent takes either. Sizes are in `Rules/CampLayoutRule.cs`.
 
 - **A walk-in cabin** is a pocket map built from rows in the vehicle's Def: `S` seat, `L`/`l` litter, `B`/`b` bed, `T` tank, `E`
   way out, `.` floor (`Rules/CabinLayoutRule.cs`). The Osprey is the only vehicle with one; its layout changes with its ferry
-  tank and litter fittings.
+  tank and litter fittings. Its own wall stands one cell round the layout, never under 4 cells a side (`CabinLayoutRule.MapSide`, Framework
+  0.573.1): with the map's edge as its wall the game took it for open ground, so its litters could never be for prisoners, and the
+  3-wide map was too narrow for the camera, which keeps 2 cells from each edge and shook.
+- **A downed person carried in is laid as the game's own orders lay them**: a colonist or guest rescued, our prisoner to a litter for
+  prisoners, a downed enemy captured onto one, a slave to one for slaves. For a prisoner every litter turns at once, as beds do in
+  any prison cell, and only while none holds or belongs to anyone else; otherwise they are set down with the reason.
 - **Colonists walk in** (60 ticks) to wait, rest or tend the wounded, on the ground or in flight. Hungry ones eat from the
   vehicle's cargo by the caravan's rules. Idle colonists walk out; an empty cabin closes, and leftovers are set down outside.
 - **A walk-in cabin shares one limit with the passenger seats**; a deck tent does not. A destroyed vehicle puts everyone out.

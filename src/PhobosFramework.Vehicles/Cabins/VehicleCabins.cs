@@ -96,9 +96,12 @@ public static class VehicleCabins
         CabinGeneration.Plan = layout.Plan;
         try
         {
-            Map map = PocketMapUtility.GeneratePocketMap(new IntVec3(layout.Plan.Width, 1, layout.Plan.Length), VehicleCabinDefOf.PhobosVehicleCabinMap,
-                null, vehicle.Map);
+            // The plan with its wall round it (Framework 0.573.1): a closed room, and wide enough for the game's camera.
+            var size = new IntVec3(Phobos.Framework.Vehicles.Rules.CabinLayoutRule.MapSide(layout.Plan.Width), 1,
+                Phobos.Framework.Vehicles.Rules.CabinLayoutRule.MapSide(layout.Plan.Length));
+            Map map = PocketMapUtility.GeneratePocketMap(size, VehicleCabinDefOf.PhobosVehicleCabinMap, null, vehicle.Map);
             comp.SetCabin(map);
+            HoldAir(map);
             // A deck tent is noted apart, so its opening is never taken for a cabin's (Framework 0.217.0).
             if (comp.Props.deckTent)
             {
@@ -154,17 +157,119 @@ public static class VehicleCabins
         return true;
     }
 
-    /// <summary>Someone carrying a downed person has come through: they lay them on a free bed there (a litter in the cabin, a bed at home),
-    /// or set them down where they stand.</summary>
+    /// <summary>How a carried person is taken to a bed, as the game's own orders take them.</summary>
+    public enum CarriedAs
+    {
+        /// <summary>One of ours, or a guest: rescued to a bed for colonists.</summary>
+        Rescued,
+        /// <summary>Already our prisoner: taken to a bed for prisoners.</summary>
+        Prisoner,
+        /// <summary>A downed enemy: captured, as the game's Capture order does, on a bed for prisoners.</summary>
+        Captured,
+        /// <summary>Our slave: rescued to a bed for slaves.</summary>
+        Slave,
+    }
+
+    /// <summary>How a downed person carried into or out of a cabin is to be laid down (Framework 0.573.1).</summary>
+    public static CarriedAs As(Pawn patient)
+    {
+        if (patient.IsPrisonerOfColony) return CarriedAs.Prisoner;
+        if (patient.IsSlaveOfColony) return CarriedAs.Slave;
+        if (patient.Faction != Faction.OfPlayer && patient.HostileTo(Faction.OfPlayer) && patient.CanBeCaptured()) return CarriedAs.Captured;
+        return CarriedAs.Rescued;
+    }
+
+    /// <summary>
+    /// Someone carrying a downed person has come through: they lay them on a free bed there of the kind the game gives them (a litter in the
+    /// cabin, a bed at home), or set them down where they stand and say why. Since Framework 0.573.1 a prisoner or a downed enemy goes to a
+    /// litter for prisoners, captured on the way as by the game's own Capture order, and a slave to one for slaves; before, the game found
+    /// them no bed and they were left by the door. A drafted carrier lays them down too, as the game's own orders do drafted.
+    /// </summary>
     public static void SettleCarried(Pawn carrier)
     {
         if (carrier.carryTracker?.CarriedThing is not Pawn patient) return;
-        Building_Bed? bed = RestUtility.FindBedFor(patient, carrier, checkSocialProperness: false);
+        CarriedAs kind = As(patient);
+        GuestStatus? status = kind switch
+        {
+            CarriedAs.Prisoner or CarriedAs.Captured => GuestStatus.Prisoner,
+            CarriedAs.Slave => GuestStatus.Slave,
+            _ => null,
+        };
+        Building_Bed? bed = RestUtility.FindBedFor(patient, carrier, checkSocialProperness: false, guestStatus: status);
+        string? why = null;
+        if (bed == null && status != null && WayOut(carrier.Map) != null) bed = LittersFor(carrier.Map, patient, carrier, status.Value, out why);
         carrier.carryTracker.TryDropCarriedThing(carrier.Position, ThingPlaceMode.Near, out Thing _);
-        if (bed == null || carrier.Drafted) return;
-        Job rescue = JobMaker.MakeJob(JobDefOf.Rescue, patient, bed);
-        rescue.count = 1;
-        carrier.jobs.TryTakeOrderedJob(rescue, JobTag.Misc);
+        if (bed == null)
+        {
+            if (WayOut(carrier.Map) != null)
+                Messages.Message("PhobosCabin_SetDown".Translate(patient.LabelShort.Named("PAWN"), (why ?? "PhobosCabin_NoFreeLitter".Translate().Resolve()).Named("REASON")),
+                    patient, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        JobDef job = kind switch
+        {
+            CarriedAs.Captured => JobDefOf.Capture,
+            CarriedAs.Prisoner => JobDefOf.TakeWoundedPrisonerToBed,
+            _ => JobDefOf.Rescue,
+        };
+        Job take = JobMaker.MakeJob(job, patient, bed);
+        take.count = 1;
+        carrier.jobs.TryTakeOrderedJob(take, JobTag.Misc);
+        if (Seen.Wants("vehicles.cabin-laid", carrier)) Seen.Note("vehicles.cabin-laid", carrier, variant: kind.ToString().ToLowerInvariant());
+    }
+
+    /// <summary>
+    /// Turns a cabin's litters to the kind a prisoner or a slave needs, as the player would with a litter's own button, and gives back the one
+    /// to use; null, with why, where it cannot (Framework 0.573.1). For prisoners the game makes every bed in a prison cell a prisoner's, so all
+    /// the cabin's litters turn together, and only while none holds or belongs to anyone else: our own patients are never turned out. For a
+    /// slave one free litter turns.
+    /// </summary>
+    static Building_Bed? LittersFor(Map cabin, Pawn patient, Pawn carrier, GuestStatus status, out string? why)
+    {
+        why = null;
+        List<Building_Bed> litters = cabin.listerThings.ThingsOfDef(VehicleCabinDefOf.PhobosCabinLitter).OfType<Building_Bed>().ToList();
+        Building_Bed? free = litters.FirstOrDefault(static litter => litter.AnyUnoccupiedSleepingSlot && litter.OwnersForReading.Count == 0);
+        if (free == null) return null;
+        if (status == GuestStatus.Slave)
+        {
+            free.ForOwnerType = BedOwnerType.Slave;
+        }
+        else
+        {
+            if (litters.Any(litter => litter.CurOccupants.Concat(litter.OwnersForReading).Any(static pawn => !pawn.IsPrisonerOfColony)))
+            {
+                why = "PhobosCabin_LittersHeldByOurs".Translate().Resolve();
+                return null;
+            }
+            Room? room = free.GetRoom();
+            // A cabin opened before Framework 0.573.1 has no wall of its own until everyone has left it and it opens again.
+            if (room == null || !Building_Bed.RoomCanBePrisonCell(room))
+            {
+                why = "PhobosCabin_OpenToOutside".Translate().Resolve();
+                return null;
+            }
+            foreach (Building_Bed litter in litters) litter.ForOwnerType = BedOwnerType.Prisoner;
+            // As the game's own bed button does after turning them, so the cabin becomes a prison cell at once.
+            free.GetDistrict()?.Notify_RoomShapeOrContainedBedsChanged();
+            room.Notify_RoomShapeChanged();
+        }
+        Building_Bed? bed = RestUtility.FindBedFor(patient, carrier, checkSocialProperness: false, guestStatus: status);
+        // The game's own bed rules still say no (their medical care set to none, for one): say so rather than "no free litter".
+        if (bed == null) why = "PhobosCabin_LitterRefused".Translate(patient.LabelShort.Named("PAWN")).Resolve();
+        return bed;
+    }
+
+    /// <summary>
+    /// Keeps a cabin's air at its map's outdoor figure, which is the vehicle's cab air (Framework 0.573.1). With the map's edge as its wall the
+    /// game took the cabin for open ground and gave it that figure at once; inside its own wall it is a room, which would drift there slowly.
+    /// </summary>
+    static void HoldAir(Map cabin)
+    {
+        float air = cabin.mapTemperature.OutdoorTemp;
+        foreach (Room room in cabin.regionGrid.AllRooms)
+        {
+            if (!room.UsesOutdoorTemperature) room.Temperature = air;
+        }
     }
 
     /// <summary>
@@ -177,6 +282,7 @@ public static class VehicleCabins
         if (comp.Cabin is not { } cabin) return;
         VehiclePawn vehicle = comp.Vehicle;
         Feed(vehicle, cabin);
+        HoldAir(cabin);
         // A deck tent's people ride aboard once the vehicle is in a caravan (Framework 0.219.0).
         if (comp.Props.deckTent && !vehicle.Spawned && vehicle.GetVehicleCaravan() is { } caravan)
         {

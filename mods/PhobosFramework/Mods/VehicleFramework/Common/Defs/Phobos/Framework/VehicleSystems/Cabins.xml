@@ -3,7 +3,7 @@
   <!--
     Walk-in cabins (Framework, vehicle cabins; owner, 22 Nov 2026; docs/development/vehicle-cabins.md): a vehicle's cabin is a small pocket map,
     the game's own (in every copy, DLC or not), made when the first person goes in and removed once nobody is inside and the vehicle stands
-    on a map. Its edge is the cabin's wall, so no wall is built. The seat, litter and way out are our own pictures (the owner's picks of
+    on a map. Since Framework 0.573.1 its own wall stands one cell round the layout (PhobosCabinWall, below). The seat, litter and way out are our own pictures (the owner's picks of
     25 Nov 2026, Framework 0.280.1), the bunks our swag and the tanks our ferry tank fitting's. The temperature below, 21 degrees C, is only the fallback: since Framework 0.230.0 a cabin
     takes its vehicle's cab temperature where the vehicle's Cabin system works one out (DeckTentAir).
   -->
@@ -214,6 +214,42 @@
         <glowColor>(240,225,200,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+
+  <!--
+    The cabin's own wall (Framework 0.573.1), one cell round the layout. With the map's edge as its wall the game took the cabin for open
+    ground: its litters could never be for prisoners, and its 3-wide map was too narrow for the camera, which shook. Drawn with the game's
+    own smooth wall picture, by path (nothing of the game's is shipped), in a steel grey.
+  -->
+  <ThingDef ParentName="PhobosCabinFixtureBase">
+    <defName>PhobosCabinWall</defName>
+    <label>cabin wall</label>
+    <description>The vehicle's hull around its cabin.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/Wall</texPath>
+      <graphicClass>Graphic_Appearances</graphicClass>
+      <linkType>CornerFiller</linkType>
+      <linkFlags>
+        <li>Wall</li>
+      </linkFlags>
+      <color>(112,118,124)</color>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <holdsRoof>true</holdsRoof>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tickerType>Never</tickerType>
+    <building>
+      <isWall>true</isWall>
+    </building>
   </ThingDef>
 
   <JobDef>

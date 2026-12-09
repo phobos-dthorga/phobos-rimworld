@@ -110,6 +110,22 @@ public static class CabinLayoutRule
         return plan;
     }
 
+    /// <summary>
+    /// The fewest cells along each side of a cabin's map (Framework 0.573.1). The game's camera keeps 2 cells from every edge of a map, so on a
+    /// map narrower than 4 it has nowhere to rest and jumps between two places every frame: the Osprey's 3-wide cabin shook the view.
+    /// </summary>
+    public const int CameraMinMapSide = 4;
+
+    /// <summary>
+    /// How many cells a cabin's map has along one side, for a plan that many cells long (Framework 0.573.1): the plan, a wall on each side, and
+    /// never fewer than the camera needs. The wall makes the cabin a closed room of its own, as the game needs for a prison cell; with the map's
+    /// edge as its wall it was open to the outside, so its litters could never be for prisoners.
+    /// </summary>
+    public static int MapSide(int planSide) => System.Math.Max(planSide + 2, CameraMinMapSide);
+
+    /// <summary>How many cells of wall stand before the plan on the low side of one axis; the high side takes the rest.</summary>
+    public static int Margin(int planSide) => (MapSide(planSide) - planSide) / 2;
+
     /// <summary>The places a cabin holds people: its seats, its litters and its beds.</summary>
     public static int Places(CabinPlan plan) => Count(plan, CabinCell.Seat) + Count(plan, CabinCell.LitterFoot) + Count(plan, CabinCell.BedFoot);
 

@@ -164,7 +164,11 @@ public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider_
                 yield return new FloatMenuOption("PhobosCabin_CannotCarryIn".Translate(patient, name, why.Named("REASON")), null);
                 continue;
             }
-            yield return new FloatMenuOption("PhobosCabin_CarryIn".Translate(patient, name), () =>
+            // A downed enemy is captured on the way in, as by the game's own Capture order, and the order says so (Framework 0.573.1).
+            TaggedString label = VehicleCabins.As(clickedPawn) == VehicleCabins.CarriedAs.Captured
+                ? "PhobosCabin_CaptureIn".Translate(patient, name)
+                : "PhobosCabin_CarryIn".Translate(patient, name);
+            yield return new FloatMenuOption(label, () =>
             {
                 Job job = JobMaker.MakeJob(VehicleCabinDefOf.PhobosVehicleSystems_EnterCabin, vehicle, clickedPawn);
                 job.count = 1;
