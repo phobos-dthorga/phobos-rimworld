@@ -10,7 +10,7 @@
     <ModFolder>PhobosRadioFramework</ModFolder>
     <TieInFolder>Mods/CombatExtended/</TieInFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.378.0</Version>
+    <Version>0.378.1</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

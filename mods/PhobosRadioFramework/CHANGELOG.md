@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.378.1] - 2026-12-10 - Draft
+
+### Fixed
+
+- **A found radio's log gives a stash quest that reads properly.** The item-stash quest it pointed to was made without a home map,
+  so its description began "ERR:" with its place and value left as unfilled codes. It is now made for the
+  finder's home; with no home to make it for, the log is a message instead. A quest already made this way keeps its broken text.
+
 ## [0.378.0] - 2026-12-10 - Draft
 
 ### Balance

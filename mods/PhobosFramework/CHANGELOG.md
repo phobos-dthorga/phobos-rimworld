@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.578.1] - 2026-12-10 - Draft
+
+### Fixed
+
+- **No flood of battery messages after loading a save.** Every vehicle whose battery was low enough to keep its radios and kits off
+  for the engine's start sent "...are off, to keep enough in its battery to start the engine" a moment after the save loaded, though
+  nothing had changed. It now says so only when loads newly go off.
+
 ## [0.578.0] - 2026-12-10 - Draft
 
 ### Changed

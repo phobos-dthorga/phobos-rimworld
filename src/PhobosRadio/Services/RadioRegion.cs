@@ -3,6 +3,7 @@ using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework.Kit;
 using RimWorld;
+using RimWorld.QuestGen;
 using RimWorld.Planet;
 using Verse;
 
@@ -222,13 +223,24 @@ public static class RadioFoundRadios
         QuestScriptDef? script = DefDatabase<QuestScriptDef>.GetNamedSilentFail("OpportunitySite_ItemStash");
         string text = "PhobosRadioFound_Log".Translate(finder.LabelShort.Named("FINDER")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
-        if (script == null)
+        // Radio 0.378.1: the stash quest names "the map" in its text, so it gets the finder's home and a slate the game checks first;
+        // made from threat points alone, its description read "ERR:" with [map_definite] and [itemStashContentsValue] unfilled.
+        Map? home = finder.MapHeld is { IsPlayerHome: true } held ? held : Find.AnyPlayerHomeMap;
+        string discovery = "PhobosRadioFound_Discovery".Translate(finder.LabelShort.Named("FINDER")).Resolve();
+        var slate = new RimWorld.QuestGen.Slate();
+        if (home != null)
+        {
+            slate.Set("points", StorytellerUtility.DefaultThreatPointsNow(home));
+            slate.Set("map", home);
+            slate.Set("discoveryMethod", discovery);
+        }
+        if (script == null || home == null || !script.CanRun(slate, home))
         {
             Messages.Message(text, new LookTargets(finder), MessageTypeDefOf.NeutralEvent, historical: false);
             return;
         }
-        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(script, StorytellerUtility.DefaultThreatPointsNow(Find.World));
-        QuestUtility.SendLetterQuestAvailable(quest, "PhobosRadioFound_Discovery".Translate(finder.LabelShort.Named("FINDER")).Resolve());
+        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(script, slate);
+        QuestUtility.SendLetterQuestAvailable(quest, discovery);
         if (Seen.Wants("radio.found-read", finder)) Seen.Note("radio.found-read", finder, quest.name);
     }
 }

@@ -2235,6 +2235,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         keptForStartBefore = keptForStartLoads.Count > 0;
         if (!keptForStartLookedOnce)
         {
+            // Framework 0.578.1: the loads are counted before UpdateStartReserve fills startHeld (never saved), so at the first look
+            // after a load nothing is counted yet; a held reserve counts as kept here, or every low vehicle told it on the second look.
+            keptForStartBefore |= startHeld.Count > 0;
             keptForStartLookedOnce = true;
             return;
         }
