@@ -6,6 +6,22 @@ namespace Phobos.Framework.Rules.Tests;
 public class ElectricsRuleTests
 {
     [Fact]
+    public void ARunningEngineWithAWorkingGeneratorOrAGridCarriesTheLoads()
+    {
+        Assert.True(ElectricsRule.SupplyCarries(true, 1, false));
+        Assert.True(ElectricsRule.SupplyCarries(false, 0, true));
+        Assert.True(ElectricsRule.SupplyCarries(true, ElectricsRule.GeneratorLost, false));
+    }
+
+    [Fact]
+    public void AStoppedEngineOrALostGeneratorLeavesTheLoadsOnTheBattery()
+    {
+        Assert.False(ElectricsRule.SupplyCarries(false, 1, false));
+        Assert.False(ElectricsRule.SupplyCarries(true, 0, false));
+        Assert.False(ElectricsRule.SupplyCarries(true, ElectricsRule.GeneratorLost * 0.5, false));
+    }
+
+    [Fact]
     public void NothingIsShedWithTheEngineStopped()
     {
         Assert.Equal(0, ElectricsRule.ShedDepth(false, 0, 0.1, true, 3, 6));

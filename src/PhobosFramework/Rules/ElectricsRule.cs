@@ -45,6 +45,19 @@ public static class ElectricsRule
     /// trickle charge does not flick them on and off.</summary>
     public const double FlatRecoveryFactor = 2;
 
+    /// <summary>Whether the engine is turning a working generator: running, with the generator's share at or above the lost line.</summary>
+    public static bool GeneratorCarries(bool engineRunning, double generator, double generatorLost = GeneratorLost) =>
+        engineRunning && generator >= generatorLost;
+
+    /// <summary>
+    /// Whether something other than the battery carries the loads now (Framework 0.573.2): a grid, or the engine turning a working generator.
+    /// While it does, the battery is not running flat, so the start and charge reserves hold nothing out: before, a load they put out on a
+    /// cold reading stayed out under a running engine for good, because a full battery never reads as charging (the C-17, 10 Dec 2026).
+    /// When the generator cannot keep up, <see cref="ShedDepth"/> sheds instead.
+    /// </summary>
+    public static bool SupplyCarries(bool engineRunning, double generator, bool gridCarries, double generatorLost = GeneratorLost) =>
+        gridCarries || GeneratorCarries(engineRunning, generator, generatorLost);
+
     /// <summary>
     /// Whether a vehicle's loads have power now (Framework 0.129.1; docs/development/vehicle-engine-loads.md, check C1): with no battery,
     /// a grid carrying them, or the engine turning a working generator, always; otherwise only while the battery holds charge. A battery
@@ -59,8 +72,8 @@ public static class ElectricsRule
         bool poweredBefore, double generatorLost = GeneratorLost, double recoveryFactor = FlatRecoveryFactor, bool generatorOnly = false)
     {
         if (gridCarries) return true;
-        if (!hasBattery) return !generatorOnly || (engineRunning && generator >= generatorLost);
-        if (engineRunning && generator >= generatorLost) return true;
+        if (!hasBattery) return !generatorOnly || GeneratorCarries(engineRunning, generator, generatorLost);
+        if (GeneratorCarries(engineRunning, generator, generatorLost)) return true;
         return charge >= (poweredBefore ? flatBelow : flatBelow * recoveryFactor);
     }
 

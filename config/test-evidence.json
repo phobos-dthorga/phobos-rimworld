@@ -2019,6 +2019,8 @@
       "turned in flight": [{"key": "aircraft.threat-round", "variant": "in flight"}]
     }},
     "2187": ["radio.crewless-link-heard"],
+    "2191": ["vehicles.reserve-carried"],
+    "2192": ["airdrop.stock-refused-why"],
     "2188": {"parts": {
       "ordered": [{"key": "flight.scout", "variant": "ordered"}],
       "searching": [{"key": "flight.scout", "variant": "searching"}],

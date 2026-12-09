@@ -26,8 +26,8 @@ The rest of looking after vehicles has chapters of its own:
    **Motor pool**. Our parts, service kits and booster packs are made only there.
 3. **Make a jump-start kit or a booster pack before you need one, and carry one in every caravan.** A flat battery is the
    commonest way to be stranded. A parked vehicle switches its lights, radios and comforts off, a few at a time, before its battery is
-   too low to start the engine (the Systems tab says "off to keep enough to start the engine"), and they come back once it charges; a
-   load you switch back on stays on, and may run it flat.
+   too low to start the engine (the Systems tab says "off to keep enough to start the engine"), and they come back once it charges, or
+   as soon as its engine runs or it is plugged in; a load you switch back on stays on, and may run it flat.
 4. **Service when it is due, keep the kits in stock, and park somewhere warm in winter.** Services start by themselves, but they
    wait for kits made at the parts bench. Parts fail more often once a service is due, and far more once it is overdue.
 5. **Before removing D'thorga Framework or Vehicle Framework from a colony that used the systems, press the removal button.** Load

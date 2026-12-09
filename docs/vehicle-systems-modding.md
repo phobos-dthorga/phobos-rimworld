@@ -190,7 +190,8 @@ draws `amps` while its conditions hold, and the electrical system adds them up a
   flat with the generator lost. The shipped comforts (the air conditioner, the cab stereo, the reading light) take 1, shed first.
 - **The charge reserve keeps a parked vehicle startable** (Framework 0.563.0). Whether the engine runs or not, every load with a
   `shedOrder` of 1 or more that draws on the starting battery goes out in rank order as the starting power falls toward the top of its
-  "barely enough to start" stage, the last rank out before it gets there, and comes back once charging lifts it again
+  "barely enough to start" stage, the last rank out before it gets there, and comes back once charging lifts it again, or at once while
+  a grid or the running engine's working generator carries the loads (Framework 0.573.2, `ElectricsRule.SupplyCarries`)
   (`ChargeReserveRule`, in D'thorga Framework's core, game-free; the band and margin are the rules Def's `reserveHeadroom` and
   `reserveRecoveryMargin`). Electrics with no starter that refuses a start keep `reserveFloorCharge` of the charge instead. **So a rank is
   all a load of yours needs**; `startReserve` still works for a load that must go out at the line itself.
@@ -292,7 +293,8 @@ by itself. Shipped ranks, for matching yours (examples, not every load):
 **Keeping the start.** `startReserve` names a quantity (the shipped loads use `startingPower`). The line is read from that quantity's own
 stages, never a figure on the load: the top of the stage just above the highest stage whose effects refuse a start (`Effect_RefuseDraft`),
 which is the electrical system's "barely enough to start" band. The load goes out as the reading falls below that line, and comes back
-only once the battery is charging and the reading is past the line again, so a warming day alone does not bring it back. A message names
+only once the battery is charging and the reading is past the line again, so a warming day alone does not bring it back; while a grid or
+the running engine's working generator carries the loads, it is never held (Framework 0.573.2). A message names
 the loads kept out. With a house battery fitted, a `campLoad` is never held. A quantity with no stage refusing a start gives no line, and
 the load is never held.
 

@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.573.2] - 2026-12-10 - Draft
+
+### Fixed
+
+- **Loads stayed off under a running engine.** A vehicle's lights, radios, heaters and other loads put out to keep enough in the
+  battery to start the engine (often on a cold reading, such as an aircraft at cruising height) stayed out for good once its engine
+  ran, because a full battery never counts as charging. Now nothing is held out while the running engine's generator or a grid carries
+  the loads; a generator that cannot keep up still sheds loads as before.
+- **An aircraft set to airdrop said nothing when it could not drop.** With other authors' aircraft on D'thorga airdrops, a C-17 in its
+  airdrop mode with nothing to drop refused every place on the world map with only a sound. It now offers one choice that says why, and
+  that its mode must be point-to-point to fly there and land.
+
 ## [0.573.1] - 2026-12-10 - Draft
 
 ### Fixed

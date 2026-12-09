@@ -224,10 +224,22 @@ public static class Patch_GetArrivalOptions_Airdrop
         List<ArrivalOption> ours = Options(vehicle, target).ToList();
         if (ext.stockModeComp != null)
         {
-            __result = ours;
+            // Framework 0.573.2: never a silent refusal. With none of ours here, the one choice says why, and how to fly there instead
+            // (the C-17 in its airdrop mode, empty, 10 Dec 2026: every click on the world map was refused with no word).
+            __result = ours.Count > 0 ? ours : new List<ArrivalOption> { Refused(vehicle) };
             return;
         }
         if (ours.Count > 0) __result = __result.Concat(ours).ToList();
+    }
+
+    /// <summary>The one choice an aircraft in another author's airdrop mode is given where it cannot drop: picking it says why.</summary>
+    static ArrivalOption Refused(VehiclePawn vehicle)
+    {
+        string why = Airdrop.Refusal(vehicle, out _) ?? "PhobosAirdrop_RefuseNoDropHere".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        Seen.Note("airdrop.stock-refused-why", vehicle, variant: vehicle.def.defName);
+        return new ArrivalOption("PhobosAirdrop_OptionRefused".Translate(), _ =>
+            Messages.Message("PhobosAirdrop_MsgStockModeRefused".Translate(why.Named("WHY")).Resolve(), vehicle, MessageTypeDefOf.RejectInput,
+                historical: false));
     }
 
     static IEnumerable<ArrivalOption> Options(VehiclePawn vehicle, GlobalTargetInfo target)

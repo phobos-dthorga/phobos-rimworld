@@ -90,6 +90,9 @@
   <PhobosAirdrop_MsgConvoyOut>{CONVOY} is out of radio reach of home, so it cannot talk a drop in. {WHY}</PhobosAirdrop_MsgConvoyOut>
   <PhobosAirdrop_MsgIntoConvoy>{VEHICLE} dropped to {CONVOY}, guided in by radio: {PEOPLE} people, {BUNDLES} bundles and {VEHICLES} vehicles joined it.</PhobosAirdrop_MsgIntoConvoy>
   <PhobosAirdrop_OptionOnTile>Airdrop here (people form a caravan; cargo alone waits at a depot)</PhobosAirdrop_OptionOnTile>
+  <PhobosAirdrop_OptionRefused>Airdrop (not possible: see why)</PhobosAirdrop_OptionRefused>
+  <PhobosAirdrop_RefuseNoDropHere>{VEHICLE} cannot drop on this place.</PhobosAirdrop_RefuseNoDropHere>
+  <PhobosAirdrop_MsgStockModeRefused>{WHY} While it is set to airdrop it can only fly drops; switch its mode to point-to-point to fly there and land.</PhobosAirdrop_MsgStockModeRefused>
 
   <!-- The hold -->
   <PhobosHold_Load>Load into hold</PhobosHold_Load>

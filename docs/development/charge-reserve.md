@@ -16,7 +16,11 @@ failing; a parked vehicle's loads ran the battery down "by the player's choice",
   `tests/PhobosFramework.Rules.Tests`). Given a reading, a floor worth keeping, a band above it and the loads' ranks, it says how many ranks
   are out: rank 1 at the top of the band, the last rank before the floor. Out stays out until the store charges back a margin past where it
   went out. It knows nothing of vehicles, so a building's battery, or another game, can use it as it is.
-- **Vehicles**: every load with a `shedOrder` of 1 or more on the starting battery takes part, parked or running. The reading is the
+- **Vehicles**: every load with a `shedOrder` of 1 or more on the starting battery takes part, parked, or running with its generator
+  lost. **While a grid or the running engine's working generator carries the loads, neither reserve holds anything** (Framework
+  0.573.2, `ElectricsRule.SupplyCarries`): the battery is not running flat then, and a load put out on a cold reading had stayed out
+  for good, since a full battery never reads as charging (the owner's C-17 in flight, 10 Dec 2026). A generator that cannot keep up
+  is the alternator shedding's to answer. The reading is the
   starting power, and the floor the top of its "barely enough to start" stage (the same line `startReserve` uses); electrics with no starter
   that refuses a start read the charge against `reserveFloorCharge`. Camp loads on a house battery keep their own cut-off.
 - **Shown and said**: the Systems tab reads "off to keep enough to start the engine" (or "off to keep the battery from running flat"), and

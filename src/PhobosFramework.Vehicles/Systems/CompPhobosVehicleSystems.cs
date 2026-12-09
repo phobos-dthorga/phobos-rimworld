@@ -2126,9 +2126,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     bool KeptForLife(ElectricalLoadSpec load) => load.keepWhileAboard && Vehicle != null && Vehicle.AllPawnsAboard.Any();
 
-    void UpdateChargeReserve(bool charging)
+    void UpdateChargeReserve(bool charging, bool carried)
     {
-        int ranks = shedRanks ?? 0;
+        int ranks = carried ? 0 : shedRanks ?? 0;
         double reading = double.NaN, floor = double.NaN;
         ReserveOnCharge = false;
         if (ranks > 0 && TryGetQuantity("startingPower", out float starting) && !double.IsNaN(StartLine("startingPower")))
@@ -2211,16 +2211,21 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     void UpdateStartReserve()
     {
         bool charging = Electrics.Trend is ElectricalTrend.Charging or ElectricalTrend.ChargingFromGrid;
+        // Framework 0.573.2: while a grid or the engine's working generator carries the loads, the battery is not running flat, so neither
+        // reserve holds anything out (ElectricsRule.SupplyCarries); a generator that cannot keep up is UpdateShedding's to answer.
+        bool carried = ElectricsRule.SupplyCarries(EngineRunning, GeneratorShare(), GridCarriesLoads, Rules.shedGeneratorLost);
+        if (carried && (startHeld.Count > 0 || ReserveDepth > 0) && Vehicle?.Faction == Faction.OfPlayer)
+            Seen.Note("vehicles.reserve-carried", Vehicle, EngineRunning ? "engine" : "grid");
         IReadOnlyList<ElectricalLoadSpec> loads = Loads;
         for (int i = 0; i < loads.Count; i++)
         {
             if (loads[i].startReserve is not { } quantity) continue;
-            bool held = TryGetQuantity(quantity, out float reading)
+            bool held = !carried && TryGetQuantity(quantity, out float reading)
                 && StartReserveRule.Held(OnHouseBattery(loads[i]), reading, StartLine(quantity), charging, startHeld.Contains(quantity));
             if (held) startHeld.Add(quantity);
             else startHeld.Remove(quantity);
         }
-        UpdateChargeReserve(charging);
+        UpdateChargeReserve(charging, carried);
     }
 
     /// <summary>One message when wanted loads go out to keep the start, for the player's vehicles; none at the first look after a load.</summary>
