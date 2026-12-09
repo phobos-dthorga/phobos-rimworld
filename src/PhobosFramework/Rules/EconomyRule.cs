@@ -60,6 +60,10 @@ public sealed class EconomyFigures
     /// <summary>How many quadrums a town's trade is averaged over, 1 or 2 (two: the owner's card of 10 Dec 2026, since a weekly run comes two or
     /// three times a quadrum by the calendar alone).</summary>
     public int tradeQuadrums = 2;
+    /// <summary>The world is in hard times, or booming, also when towns making this share of the world's output are (the owner's card of 10 Dec
+    /// 2026, "also by breadth": the world's own sum hardly moves, as one town's weather offsets another's). It stays until the share is back below
+    /// half the line. 0 turns either off. The shares are the agent's, tuned by the replay tool.</summary>
+    public float worldRecessionShare = 0.07f, worldBoomShare = 0.07f;
     /// <summary>Hardship for the loans: the rise for each tenth of output below trend, and the fall for each tenth above (1.3 at -10%, 0.85 at +10%).</summary>
     public float hardshipPerTenthBelow = 0.3f, hardshipPerTenthAbove = 0.15f;
     /// <summary>Hardship's change for the town's faction in recession or boom.</summary>
@@ -154,22 +158,37 @@ public static class EconomyRule
 
     /// <summary>
     /// The next verdict from this quadrum's gap and whether output fell from the last. A recession: the gap below its line, or output falling quadrums
-    /// running; a boom: the gap above its line quadrums running. <b>Leaving</b> either needs the gap back halfway to zero, so it does not flicker. A
-    /// recession's test comes first.
+    /// running; a boom: the gap above its line quadrums running, measured by <paramref name="highGap"/> where given (against the usual in ordinary
+    /// times, so a recovery is not a boom). <b>Leaving</b> either needs the gap back halfway to zero, so it does not flicker. A recession's test
+    /// comes first.
     /// </summary>
-    public static VerdictRun Step(VerdictRun was, double gap, bool fell, EconomyFigures f)
+    public static VerdictRun Step(VerdictRun was, double gap, bool fell, EconomyFigures f, double? highGap = null)
     {
-        int fallRun = fell ? was.FallRun + 1 : 0, highRun = gap > f.boomGap ? was.HighRun + 1 : 0;
+        double high = highGap ?? gap;
+        int fallRun = fell ? was.FallRun + 1 : 0, highRun = high > f.boomGap ? was.HighRun + 1 : 0;
         bool recession = gap < f.recessionGap || fallRun >= f.recessionRun, boom = highRun >= f.boomRun;
         EconomyVerdict verdict = was.Verdict switch
         {
             _ when recession => EconomyVerdict.Recession,
             EconomyVerdict.Recession => gap < f.recessionGap / 2 ? EconomyVerdict.Recession : boom ? EconomyVerdict.Boom : EconomyVerdict.Normal,
             _ when boom => EconomyVerdict.Boom,
-            EconomyVerdict.Boom => gap > f.boomGap / 2 ? EconomyVerdict.Boom : EconomyVerdict.Normal,
+            EconomyVerdict.Boom => high > f.boomGap / 2 ? EconomyVerdict.Boom : EconomyVerdict.Normal,
             _ => EconomyVerdict.Normal,
         };
         return new VerdictRun(verdict, fallRun, highRun);
+    }
+
+    /// <summary>
+    /// The world's verdict by breadth: the verdict its own output gives, made hard times where towns making <paramref name="hard"/> of the world's
+    /// output are in hard times, or a boom where <paramref name="good"/> of it booms (hard times first). Once in either, it holds while the share
+    /// stays at half its line or more, so it does not flicker.
+    /// </summary>
+    public static EconomyVerdict Breadth(EconomyVerdict byOutput, EconomyVerdict was, double hard, double good, EconomyFigures f)
+    {
+        static bool Wide(double share, float line, bool held) => line > 0f && (share >= line || held && share >= line / 2);
+        if (byOutput == EconomyVerdict.Recession || Wide(hard, f.worldRecessionShare, was == EconomyVerdict.Recession)) return EconomyVerdict.Recession;
+        if (byOutput == EconomyVerdict.Boom || Wide(good, f.worldBoomShare, was == EconomyVerdict.Boom)) return EconomyVerdict.Boom;
+        return byOutput;
     }
 
     /// <summary>
@@ -286,19 +305,54 @@ public sealed class EconomyPlace
 
     public double Gap(EconomyFigures f) => EconomyRule.Gap(Output, Trend(f));
 
+    /// <summary>
+    /// The usual in ordinary times, for the next output: the average of the last kept outputs, up to the trend's length, leaving out quadrums spent
+    /// in hard times; the plain trend where every one was. A boom is measured against it, so climbing back after a disaster reads as recovery, not
+    /// as a boom (found replaying a volcanic winter, 10 Dec 2026: most towns "boomed" for most of two years after it).
+    /// </summary>
+    public double OrdinaryTrend(EconomyFigures f)
+    {
+        int count = 0;
+        double sum = 0;
+        for (int i = outputs.Count - 1; i >= 0 && i >= outputs.Count - Math.Max(1, f.trendQuadrums); i--)
+        {
+            if (i < verdicts.Count && verdicts[i] == EconomyVerdict.Recession) continue;
+            sum += outputs[i];
+            count++;
+        }
+        return count > 0 ? sum / count : EconomyRule.Trend(outputs, f);
+    }
+
     /// <summary>Adds a quadrum's output and cause, keeping at most <paramref name="keep"/>, and steps the verdict.</summary>
     public void Close(double output, EconomyCause cause, int keep, EconomyFigures f)
     {
         // A fall is measured against the trend this output is set against: the outputs kept before it.
         bool fell = outputs.Count > 0 && EconomyRule.Fell(Output, output, EconomyRule.Trend(outputs, f), f);
+        // Taken before this output is added, while the kept outputs and their verdicts still line up.
+        double ordinary = OrdinaryTrend(f);
         outputs.Add(output);
         causes.Add(cause);
         while (outputs.Count > Math.Max(1, keep)) outputs.RemoveAt(0);
         while (causes.Count > outputs.Count) causes.RemoveAt(0);
         // The first quadrum starts the trend at its own output: no history before it is invented.
-        run = outputs.Count == 1 && verdicts.Count == 0 ? new VerdictRun(EconomyVerdict.Normal, 0, 0) : EconomyRule.Step(run, Gap(f), fell, f);
+        run = outputs.Count == 1 && verdicts.Count == 0 ? new VerdictRun(EconomyVerdict.Normal, 0, 0)
+            : EconomyRule.Step(run, Gap(f), fell, f, EconomyRule.Gap(output, ordinary));
         verdicts.Add(run.Verdict);
         while (verdicts.Count > outputs.Count) verdicts.RemoveAt(0);
+    }
+
+    /// <summary>
+    /// The world's quadrum ends: its output closed as any place's, then its verdict made by breadth (<see cref="EconomyRule.Breadth"/>) from the
+    /// shares of the world's output made in towns in hard times and in a boom.
+    /// </summary>
+    public void CloseWorld(double output, double hard, double good, int keep, EconomyFigures f)
+    {
+        EconomyVerdict was = run.Verdict;
+        Close(output, EconomyCause.None, keep, f);
+        EconomyVerdict wide = EconomyRule.Breadth(run.Verdict, was, hard, good, f);
+        if (wide == run.Verdict) return;
+        run = run with { Verdict = wide };
+        verdicts[verdicts.Count - 1] = wide;
     }
 
     /// <summary>

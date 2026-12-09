@@ -121,7 +121,7 @@ public static class Program
             // The quadrum's turn, in LivingEconomy.Turn's order.
             var spill = new Dictionary<int, double>();
             var sums = new Dictionary<string, double>();
-            double all = 0;
+            double all = 0, hard = 0, good = 0;
             bool any = false;
             foreach (Town town in towns)
             {
@@ -139,6 +139,8 @@ public static class Program
                 double output = place.Turn((int)At(town, "people", period, figures.peopleUnknown), figures, spill);
                 sums[town.Group] = (sums.TryGetValue(town.Group, out double sum) ? sum : 0) + output;
                 all += output;
+                if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
+                else if (place.run.Verdict == EconomyVerdict.Boom) good += output;
                 any = true;
                 town.Values.Add(output);
                 town.Trends.Add(place.Trend(figures));
@@ -152,7 +154,7 @@ public static class Program
                 Close(group, each.Value, period, figures);
             }
             foreach (Sum group in groups.Values) Pad(group, period);
-            if (any) Close(world, all, period, figures);
+            if (any) Close(world, all, period, figures, all > 0 ? hard / all : 0, all > 0 ? good / all : 0);
             Pad(world, period);
             // The loans' hardship (LivingEconomy.Hardship): 1 until the town has two quadrums measured.
             foreach (Town town in towns)
@@ -184,11 +186,12 @@ public static class Program
         return 0;
     }
 
-    /// <summary>A faction's or the world's quadrum (LivingEconomy.Close, without its news).</summary>
-    static void Close(Sum sum, double output, int period, EconomyFigures f)
+    /// <summary>A faction's or the world's quadrum (LivingEconomy.Close, without its news); the world's by breadth too, given its shares.</summary>
+    static void Close(Sum sum, double output, int period, EconomyFigures f, double hard = -1, double good = -1)
     {
         Pad(sum, period - 1);
-        sum.Place.Close(output, EconomyCause.None, f.historyQuadrums, f);
+        if (hard >= 0) sum.Place.CloseWorld(output, hard, good, f.historyQuadrums, f);
+        else sum.Place.Close(output, EconomyCause.None, f.historyQuadrums, f);
         sum.Values.Add(output);
         sum.Trends.Add(sum.Place.Trend(f));
         sum.States.Add((int)sum.Place.run.Verdict);

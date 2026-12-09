@@ -3,7 +3,8 @@
 **Status (10 Dec 2026):** slice 1 is built (EC1 to EC7, EC20 in full; Radio 0.367.0, Framework 0.566.0): every town measured, verdicts,
 hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). **The tuning replay
 tool is built** (10 Dec 2026, [below](#the-tuning-replay-tool-built-10-dec-2026)); its first run's findings have the owner's
-answers, **built the same day** (Framework 0.577.0, Radio 0.377.0: [what they changed](#the-four-answers-built-10-dec-2026)). Not built yet: slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
+answers, **built the same day** (Framework 0.577.0, Radio 0.377.0: [what they changed](#the-four-answers-built-10-dec-2026)), and the world
+also turns by breadth (Framework 0.578.0, Radio 0.378.0: [the world by breadth](#the-world-by-breadth-built-10-dec-2026)). Not built yet: slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
 handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer. **Slice 2's RimPacts
 check is done** (10 Dec 2026, its 10 Dec build) with four more cards answered: [read and decided](#slice-2-rimpacts-read-again-10-dec-2026).
 
@@ -142,6 +143,10 @@ Worked out for each town, each faction (its towns summed), the region round each
 | **Recession** | Output fell two quadrums running, each fall at least 1 in 100 of the trend (the least size: the owner's card of 10 Dec 2026), or the gap is below -4 in 100 | "Two quarters of falling output" is a common rule of thumb; the US NBER's dating committee instead judges a broad, lasting fall. From general knowledge; not checked against a source for this record |
 | **Boom** | The gap above +5 in 100 (two quadrums running until the owner's card of 10 Dec 2026: one, the recession's test mirrored) | Output well above its trend |
 | **Normal** | Otherwise. **Leaving** a verdict needs the gap back halfway to zero (hysteresis), so a verdict does not flicker | |
+
+**Two changes of 10 Dec 2026** ([the world by breadth](#the-world-by-breadth-built-10-dec-2026)): the **world** is also in hard times, or
+booming, when towns making more than 7 in 100 of its output are; and a **boom** is measured against the usual in ordinary times, leaving out
+quadrums spent in hard times, so climbing back after a disaster is not a boom.
 
 ### Several levels deep, with damping
 
@@ -422,15 +427,58 @@ for both; "before" is the new code with the four figures set to the old rule, wh
 - **The world never leaves Normal on harvests alone** [measured]. 469 towns' weather averages out: the world's sum stays within
   half of one in 100 of its trend through all 77 quadrums. So with these rules a world recession or boom comes only from what
   moves many towns at once: a volcanic winter or toxic fallout (every harvest), a war, strikes, trade lost. A save keeps none of
-  those for its past, so the replay cannot show one. **This matters for slice 2**: RimPacts' World War waits on recessions, and
-  ours will be rare and each from a cause a player can name. Whether the world should also turn on how many towns are in hard
-  times is an open question for the owner (`config/decisions.json`, `economy-world-verdict`).
+  those for its past, so the replay cannot show one. **This mattered for slice 2**: RimPacts' World War waits on recessions, so
+  the owner answered that the world turns by breadth too ([next](#the-world-by-breadth-built-10-dec-2026)).
 - **Some towns still swing, honestly** [measured]: about a dozen with a real but short growing season change state 35 to 44 times
   in 77 quadrums (Lipusmepolis 44, output from 11% below to 18% above its trend). Their harvests truly vary that much; this is
   the "marginal land is boom and bust" the third card's last option described, now only where a season is real.
 - **One extra weekly run can still tip a new town** [C]: with under two years of history the trend is short, so a run more in one
   quadrum lifts it enough that the two quiet quadrums after read as a fall. In the replay it happens to no town after its first
   two years.
+
+### The world by breadth (built 10 Dec 2026)
+
+Framework 0.578.0, Radio 0.378.0. **The owner's card** (10 Dec 2026, asked by the slice 2 session, which uses the world verdict for
+RimPacts), the chosen option first [O]:
+
+- **Chosen: also by breadth.** The world is in hard times when a set share of its towns or factions are, and booming likewise. Still
+  honest data; the share is tuned with the replay tool so the world turns now and then, and RimPacts World Wars stay possible after
+  real widespread hardship.
+- Keep the world's own output (this session's lean): RimPacts' economy and its World War trigger go quiet until something huge happens.
+- Finer lines for the world (about 1 in 100): follows small weather swings again.
+- Keep, but recessions stop counting for World Wars (would have reversed the owner's earlier card 1).
+
+**As built** [A, the agent's choices within the card]:
+
+- **The share is of the world's output, not a count of towns**: towns making more than `worldRecessionShare` (0.07) of the world's
+  output in hard times put the world in hard times; `worldBoomShare` (0.07) likewise for a boom. A great city in trouble weighs more
+  than a hamlet. Once in, the world holds while the share stays at half the line. The world's own output still decides when it says more
+  (`EconomyRule.Breadth`, `EconomyPlace.CloseWorld`). Towns, not factions: factions are few and very unequal (16 here, from 6 to 75 towns).
+- **A boom is measured against the usual in ordinary times** (`EconomyPlace.OrdinaryTrend`). Found while tuning: replaying a volcanic
+  winter, most towns read as booming for most of two years after it, because the lean quadrums pulled down their two-year usual and an
+  ordinary harvest then stood more than 5 in 100 above it. Leaving the quadrums spent in hard times out of the usual for the boom test
+  ends that; hard times still use the plain trend.
+
+**Tuning** [measured: PG19's history of 10 Dec, 469 towns, 77 quadrums]. The weather alone puts 1 to 9 in 100 of towns in hard times
+each quadrum, highest every Aprimay. Three staged troubles were added to the same history by hand (`--inputs`), at quadrum 40; each is an
+approximation, labelled so: a volcanic winter (every harvest cut to 60 in 100 for two quadrums, about 7 C colder), toxic fallout (every
+harvest halved for one quadrum) and a great war (the two largest factions, 143 of 469 towns, at war four quadrums and each town struck once
+a quadrum).
+
+| The line | Weather only | Volcanic winter | Toxic fallout | Great war |
+| --- | --- | --- | --- | --- |
+| 0.06 | 24 quadrums, 12 times, longest 3 | 26, longest 3 | 25, longest 3 | 29, longest 5 |
+| **0.07 (chosen)** | **4 quadrums, 4 times, each 1** | **6, longest 2** | **5, each 1** | **9, longest 5** |
+| 0.08 | 2, each 1 | 4, longest 2 | 3, each 1 | 7, longest 5 |
+| 0.10 | none | 2, longest 2 | 1, 1 | 4, longest 4 |
+
+**Why 0.07**: the world turns now and then on weather alone (4 times in 77 quadrums, about once in five game years) but never for the
+3 quadrums or more a RimPacts World War needs; a war that really spreads holds it in hard times for as long as the war and one quadrum
+more. 0.06 turns 12 times in the same 19 game years, once for 3 quadrums; 0.10 never turns on weather.
+
+**Before and after on PG19's own history** (no staged trouble): the world's hard times 0 of 77 quadrums before (Framework 0.577.0), 4
+after, each one quadrum long, never a boom; towns' booms 1.6 to 1.3 in 100 town-quadrums (the boom fix), hard times unchanged at 4.0;
+changes of state a town 7.3 to 6.9.
 
 ## The owner's cards (9 Dec 2026)
 

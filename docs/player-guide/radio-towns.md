@@ -226,7 +226,9 @@ output is worked out from:
 That output is set against **its usual** (the average of its last two years). **Well above its usual is a boom; falling
 for two quadrums by more than a little, or well below, is hard times.** Where the growing season is too short to matter, the weather
 does not count, and a town's trade is counted over two quadrums so one caravan more or fewer changes little. A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
-Each faction's towns are summed, and the whole world's.
+Each faction's towns are summed, and the whole world's. **The world is also in hard times when towns making a fair share of all the
+world's output are**, and booming likewise, so trouble that spreads is felt everywhere. Climbing back to the usual after a disaster
+is a recovery, not a boom.
 
 - **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.
 - **A besieged town** (its people at war, struck from the air in the last ten days, and no traders through for ten) **freezes its credit

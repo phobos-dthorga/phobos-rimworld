@@ -627,6 +627,8 @@
       <boomRun>1</boomRun>
       <growingDaysLeast>3</growingDaysLeast>
       <tradeQuadrums>2</tradeQuadrums>
+      <worldRecessionShare>0.07</worldRecessionShare>
+      <worldBoomShare>0.07</worldBoomShare>
       <hardshipPerTenthBelow>0.3</hardshipPerTenthBelow>
       <hardshipPerTenthAbove>0.15</hardshipPerTenthAbove>
       <hardshipFactionRecession>0.1</hardshipFactionRecession>

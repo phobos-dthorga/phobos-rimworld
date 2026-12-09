@@ -265,7 +265,7 @@ public static class LivingEconomy
         EconomyFigures f = F;
         var spill = new Dictionary<int, double>();
         var factions = new Dictionary<Faction, double>();
-        double world = 0;
+        double world = 0, hard = 0, good = 0;
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
         {
             if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
@@ -273,21 +273,25 @@ public static class LivingEconomy
             double output = place.Turn(TownKinds.Of(town)?.People ?? f.peopleUnknown, f, spill);
             factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
             world += output;
+            if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
+            else if (place.run.Verdict == EconomyVerdict.Boom) good += output;
         }
         // A town's loss reaches its partners next quadrum, never back to where it came from in this one.
         foreach (KeyValuePair<int, double> each in spill)
             if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
         foreach (KeyValuePair<Faction, double> each in factions)
             Close(store.Place(KeyOf(each.Key)), each.Value, each.Key.Name, f);
-        if (factions.Count > 0) Close(store.Place(GameComponent_PhobosEconomy.WorldKey), world, null, f);
+        // The world also turns by breadth: the shares of its output made in towns in hard times and in a boom.
+        if (factions.Count > 0) Close(store.Place(GameComponent_PhobosEconomy.WorldKey), world, null, f, world > 0 ? hard / world : 0, world > 0 ? good / world : 0);
         if (Seen.Wants("radio.economy-quadrum", null))
             Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
     }
 
-    static void Close(EconomyPlace place, double output, string? faction, EconomyFigures f)
+    static void Close(EconomyPlace place, double output, string? faction, EconomyFigures f, double hard = -1, double good = -1)
     {
         EconomyVerdict was = place.run.Verdict;
-        place.Close(output, EconomyCause.None, f.historyQuadrums, f);
+        if (hard >= 0) place.CloseWorld(output, hard, good, f.historyQuadrums, f);
+        else place.Close(output, EconomyCause.None, f.historyQuadrums, f);
         if (place.outputs.Count < 2 || place.run.Verdict == was) return;
         string verdict = VerdictLabel(place.run.Verdict);
         string text = faction == null ? "PhobosEconomy_WorldTurned".Translate(verdict.Named("VERDICT")).Resolve()

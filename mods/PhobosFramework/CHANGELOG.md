@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.578.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **For modders: the world's economy also turns by breadth.** The world is in hard times, or booming, when towns making a set share of its
+  output are (two new figures), not only when its own sum moves, since one town's weather offsets another's. A boom is now measured
+  against the usual in ordinary times, so climbing back after a disaster no longer reads as a boom.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.577.0] - 2026-12-10 - Draft
 
 ### Changed

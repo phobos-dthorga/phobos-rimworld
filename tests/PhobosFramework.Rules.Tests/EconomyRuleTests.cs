@@ -126,6 +126,57 @@ public class EconomyRuleTests
     }
 
     [Fact]
+    public void TheWorldAlsoTurnsByBreadth()
+    {
+        // Its own output ordinary, but towns making over 7 in 100 of it in hard times: hard times for the world.
+        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.071, 0, F));
+        Assert.Equal(EconomyVerdict.Normal, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.06, 0, F));
+        // Once in, it holds while the share stays at half the line.
+        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Recession, 0.04, 0, F));
+        Assert.Equal(EconomyVerdict.Normal, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Recession, 0.03, 0, F));
+        // Booming likewise; hard times first.
+        Assert.Equal(EconomyVerdict.Boom, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0, 0.08, F));
+        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.08, 0.08, F));
+        // The world's own output still decides when it says more.
+        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Recession, EconomyVerdict.Normal, 0, 0, F));
+        // A line of 0 turns breadth off.
+        Assert.Equal(EconomyVerdict.Normal, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.9, 0.9, new EconomyFigures { worldRecessionShare = 0f, worldBoomShare = 0f }));
+        // Closed through the world's place: the verdict it keeps and the one it shows agree.
+        var world = new EconomyPlace { key = "w" };
+        world.CloseWorld(1000, 0, 0, 40, F);
+        world.CloseWorld(1000, 0.2, 0, 40, F);
+        Assert.Equal(EconomyVerdict.Recession, world.run.Verdict);
+        Assert.Equal(EconomyVerdict.Recession, world.verdicts[world.verdicts.Count - 1]);
+        world.CloseWorld(1000, 0.05, 0, 40, F);
+        Assert.Equal(EconomyVerdict.Recession, world.run.Verdict);
+        world.CloseWorld(1000, 0.01, 0, 40, F);
+        Assert.Equal(EconomyVerdict.Normal, world.run.Verdict);
+    }
+
+    [Fact]
+    public void ClimbingBackAfterADisasterIsNotABoom()
+    {
+        var town = new EconomyPlace { key = "t1" };
+        for (int i = 0; i < 8; i++) town.Close(1000, EconomyCause.None, 8, F);
+        // A volcanic winter: two lean quadrums, hard times.
+        town.Close(700, EconomyCause.PoorHarvest, 8, F);
+        town.Close(700, EconomyCause.PoorHarvest, 8, F);
+        Assert.Equal(EconomyVerdict.Recession, town.run.Verdict);
+        // Back to its ordinary 1000: above the two-year trend the lean quadrums pulled down, but no boom.
+        town.Close(1000, EconomyCause.None, 8, F);
+        Assert.True(town.Gap(F) > F.boomGap);
+        Assert.Equal(EconomyVerdict.Normal, town.run.Verdict);
+        for (int i = 0; i < 6; i++)
+        {
+            town.Close(1000, EconomyCause.None, 8, F);
+            Assert.Equal(EconomyVerdict.Normal, town.run.Verdict);
+        }
+        // A real boom, above its ordinary times, still is one.
+        town.Close(1100, EconomyCause.GoodHarvest, 8, F);
+        Assert.Equal(EconomyVerdict.Boom, town.run.Verdict);
+    }
+
+    [Fact]
     public void ATownsTradeIsAveragedOverTwoQuadrums()
     {
         // A weekly run comes 2 or 3 times a quadrum by the calendar alone: 300 or 450 silver against 500 from 50 people.

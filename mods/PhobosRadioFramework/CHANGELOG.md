@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.378.0] - 2026-12-10 - Draft
+
+### Balance
+
+- **Hard times that spread reach the whole world.** The world is now in hard times when towns making more than 7 in 100 of its output
+  are, and booming likewise, holding until that share falls below half. Replayed over a whole game, the world turns on the weather
+  alone about once in five years, for one quadrum; a war across a third of the world keeps it in hard times for as long as the war.
+- **Recovering is not booming.** After a volcanic winter or a war, a town back at its ordinary output no longer reads as booming for
+  the next two years: a boom is measured against its usual in ordinary times.
+
+### Save compatibility
+
+- Safe to update mid-game. The new rules apply from the next quadrum's end.
+
 ## [0.377.0] - 2026-12-10 - Draft
 
 ### Balance
