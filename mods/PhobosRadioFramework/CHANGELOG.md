@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.372.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A vehicle's radar is jammed as a radar station is** (UA27). On a map with a hostile jammer, a vehicle's or aircraft's radar now sees
+  only what is near: the nearer the jammer, the less it sees, and a stronger radar sees through farther. Its scope says how far it still
+  sees. Before, a jammer on the map did nothing to it.
+- **A flying radar sees the rain over the world map** (UA11). An aircraft's weather radar now gives the rain beneath it in flight, the same
+  rain the radio links feel there, where before it could not tell; heavy rain shortens what it sees, as on a map.
+
 ## [0.371.0] - 2026-12-10 - Draft
 
 ### Added

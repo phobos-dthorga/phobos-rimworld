@@ -27,7 +27,14 @@ vehicle; quiet, `CarriedRadars.Transmitting` is false, the one place the hearing
 so the aircraft is neither heard nor sees by radar; direction finding and the warning receiver listen on. A crewless aircraft goes quiet by
 itself when its warning receiver hears a hostile radar track or lock on [A], unless the player switched it back on, which then holds. **Links
 are not quieted**: the control and picture links are no emitters yet, so "orders only on call" waits for UA26, which makes them so. A quiet
-scouting mission is the player's switch thrown before it leaves; no mission order of its own [A]).
+scouting mission is the player's switch thrown before it leaves; no mission order of its own [A]); UA27's second half and UA11's first
+(Radio 0.372.0: a carried radar on a map takes `RadarJamming.ThroughMetres`, the radar stations' burn-through sum with its own power and
+gain as resistance, as a cap on every reach, and its scope says so; and over the world map it takes `BackboneWeather.Falling` for the tile
+beneath, the links' made-up rain from the place's yearly rainfall, where before it had none. **Not built, candidly**: UA27's drone radar
+sizes wait for a drone of ours (UA19, later): any Def can already set `radarSquareMetres`, so nothing is missing for it but the drone.
+UA11's "missions avoid heavy rain" waits for a rule in which rain harms or slows an aircraft; with none, avoiding it would only lengthen
+the flight. Jamming over the world map, away from any map, is not modelled for a carried radar.) **UA12 already stood**: every aircraft's
+transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it.
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).

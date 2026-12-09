@@ -27,10 +27,13 @@ public sealed class CarriedRadarPicture
     public DevicePlace Place = DevicePlace.Nowhere;
     /// <summary>Which way it looked, in degrees from north: the vehicle's heading.</summary>
     public float HeadingDegrees;
-    /// <summary>The rain where it is, in mm an hour, or null where it cannot tell (over the world map, away from any map).</summary>
+    /// <summary>The rain where it is, in mm an hour: its map's, or over the world map the tile's beneath (UA11); null where it has no place.</summary>
     public float? RainMmPerHour;
     /// <summary>The farthest it would see a fighter of 5 m² at its own height, in metres: the scope's scale.</summary>
     public double FighterMetres;
+    /// <summary>How far it still sees through a hostile jammer on its map (UA27, Radio 0.372.0: the burn-through sum, as the colony's radars'),
+    /// in metres; infinite where none jams it.</summary>
+    public double ThroughMetres = double.PositiveInfinity;
 
     internal int lookedTick = -999999;
     internal Vector3? lastAt;
@@ -101,8 +104,16 @@ public static class CarriedRadarPictures
         picture.Contacts.Clear();
         DevicePlace place = CarriedRadars.Place(vehicle, radar);
         picture.Place = place;
-        picture.RainMmPerHour = place.map != null ? BackboneWeather.RainRateOn(place.map) * rules.radarRainMmPerHourPerRainRate : null;
-        if (!place.Valid) return;
+        if (!place.Valid)
+        {
+            picture.RainMmPerHour = null;
+            return;
+        }
+        // UA11 (Radio 0.372.0): over the world map, the rain the links' weather makes up for the tile beneath (BackboneWeather); snow counts dry.
+        picture.RainMmPerHour = place.map != null ? BackboneWeather.RainRateOn(place.map) * rules.radarRainMmPerHourPerRainRate
+            : BackboneWeather.Falling(place.tile, rules) is var falling && !falling.Freezing ? (float)falling.Mm : 0f;
+        if (place.map == null && picture.RainMmPerHour > 0.05f && Seen.Wants("radio.carried-radar-world-rain", vehicle))
+            Seen.Note("radio.carried-radar-world-rain", vehicle, values: new List<KeyValuePair<string, double>> { new("mm", picture.RainMmPerHour.Value) });
         AerialVehicleInFlight? flight = VehicleDevices.FlightOf(vehicle);
         Vector3 here = flight != null ? flight.DrawPos : Find.WorldGrid.GetTileCenter(place.tile);
         if (place.OnMap) picture.HeadingDegrees = vehicle.FullRotation.AsAngle;
@@ -110,7 +121,12 @@ public static class CarriedRadarPictures
         picture.lastAt = here;
         double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(radar.peakWatts);
         double rain = picture.RainMmPerHour ?? 0.0;
-        picture.FighterMetres = Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules);
+        // UA27: a hostile jammer on its map drowns all but what is near, as it does a radar station's (RadarJamming, RD5).
+        picture.ThroughMetres = place.OnMap ? RadarJamming.ThroughMetres(vehicle, RadarJamming.Resistance(vehicle, radar.peakWatts, radar.gainDbi))
+            : double.PositiveInfinity;
+        if (!double.IsPositiveInfinity(picture.ThroughMetres) && Seen.Wants("radio.carried-radar-burn-through", vehicle))
+            Seen.Note("radio.carried-radar-burn-through", vehicle, values: new List<KeyValuePair<string, double>> { new("metres", picture.ThroughMetres) });
+        picture.FighterMetres = Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules, picture.ThroughMetres);
         if (!CarriedRadars.Transmitting(vehicle)) return;
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
@@ -121,7 +137,7 @@ public static class CarriedRadarPictures
                 : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(place.tile, target.Tile));
             if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
             double metres = tiles * rules.radarMetresPerWorldTile;
-            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules)) continue;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
             if (MapComponent_PhobosRadar.Shadowed(place.tile, target.Tile, place.heightMetres, target.HeightMetres, metres, rules)) continue;
             if (!picture.firstSeen.ContainsKey(target.Key)) picture.firstSeen[target.Key] = now;
             RadarIdentity identity = target.Civil ? MapComponent_PhobosRadar.Standing(target.Faction)
@@ -169,7 +185,7 @@ public static class CarriedRadarPictures
             double metres = tiles * rules.radarMetresPerWorldTile;
             double size = caravan is VehicleCaravan ? ConvoySquareMetres : OnFootSquareMetres;
             double above = place.heightMetres + System.Math.Max(0.0, radarGround - TileAir.ElevationMetres(caravan.Tile));
-            if (metres > Reach(radar, peak, floor, size, GroundTargetMetres, above, rain, rules)) continue;
+            if (metres > Reach(radar, peak, floor, size, GroundTargetMetres, above, rain, rules, picture.ThroughMetres)) continue;
             if (metres > 0.0 && MapComponent_PhobosRadar.Shadowed(place.tile, caravan.Tile, place.heightMetres, GroundTargetMetres, metres, rules)) continue;
             Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
             float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
@@ -211,7 +227,7 @@ public static class CarriedRadarPictures
                 || !convoy.VehiclesListForReading.Exists(v => v.VehicleDef.type == VehicleType.Sea)) continue;
             float tiles = place.tile == caravan.Tile ? 0f : Find.WorldGrid.ApproxDistanceInTiles(place.tile, caravan.Tile);
             double metres = tiles * rules.radarMetresPerWorldTile;
-            if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules)) continue;
+            if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
             Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
             float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
             if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;
@@ -256,7 +272,7 @@ public static class CarriedRadarPictures
             float bearing = (Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f;
             if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
             double metres = offset.magnitude * metresPerCell;
-            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules)) continue;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
             if (!picture.firstSeen.ContainsKey(target.Thing)) picture.firstSeen[target.Thing] = now;
             RadarIdentity identity = MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Thing], null, rules);
             picture.Contacts.Add(new RadarContact
@@ -325,7 +341,7 @@ public static class CarriedRadarPictures
 
     /// <summary>How far it sees a target of this size at this height, in metres: the sum, clutter, rain, the horizon and its own limit.</summary>
     static double Reach(CarriedRadarExtension radar, double peakDbm, double floorDbm, double squareMetres, double targetMetres, double radarMetres,
-        double rainMmPerHour, RadioRulesDef rules)
+        double rainMmPerHour, RadioRulesDef rules, double throughMetres)
     {
         // Looking down on it, or at anything low, its echo is among the ground's, unless the set tells a moving echo from it.
         bool clutter = !radar.tellsMoving && (targetMetres < radarMetres || targetMetres < rules.radarClutterMetres);
@@ -333,6 +349,7 @@ public static class CarriedRadarPictures
         double clear = RadarRule.DetectionRangeMetres(peakDbm, radar.gainDbi, radar.megahertz, squareMetres, floorDbm, needed);
         double wet = RadarRule.RangeInRainMetres(clear, radar.megahertz, rainMmPerHour, rules.radarRainCellKm * 1000.0);
         double seen = RadarRule.SeenRangeMetres(wet, radarMetres, targetMetres);
+        seen = System.Math.Min(seen, throughMetres);
         return radar.aircraftMetres > 0f ? System.Math.Min(seen, radar.aircraftMetres) : seen;
     }
 }

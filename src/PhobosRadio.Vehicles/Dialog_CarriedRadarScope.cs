@@ -57,6 +57,9 @@ public class Dialog_CarriedRadarScope : KitPanel
         if (radar.showsRain)
             state += "\n" + (picture.RainMmPerHour is not { } rain ? "PhobosCarriedRadar_RainUnknown".Translate().Resolve()
                 : rain > 0.05f ? "PhobosCarriedRadar_Rain".Translate(rain.ToString("0.#").Named("MM")).Resolve() : "PhobosCarriedRadar_NoRain".Translate().Resolve());
+        // UA27: a hostile jammer on its map leaves it only what is near.
+        if (why == null && !double.IsPositiveInfinity(picture.ThroughMetres))
+            state += "\n" + "PhobosCarriedRadar_Jammed".Translate(RadioUnits.Distance(picture.ThroughMetres).Named("DISTANCE")).Resolve();
         using (new TextBlock(why != null ? KitColours.Quiet : Color.white)) Widgets.Label(header, state);
 
         float size = Mathf.Min(ScopeSize, inRect.height - HeaderHeight);

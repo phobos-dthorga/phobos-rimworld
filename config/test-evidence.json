@@ -2005,6 +2005,8 @@
     "2178": ["vehicles.cargo-moved"],
     "2179": [{"key": "flight.terrain-following", "expect": {"metres": ">= 60"}}],
     "2180": {"parts": {
+    "2181": [{"key": "radio.carried-radar-burn-through", "expect": {"metres": ">= 0"}}],
+    "2182": [{"key": "radio.carried-radar-world-rain", "expect": {"mm": "> 0"}}],
       "switched quiet": [{"key": "aircraft.emission-control", "variant": "quiet"}],
       "quiet by itself": [{"key": "aircraft.emission-control", "variant": "by itself"}],
       "back on the air": [{"key": "aircraft.emission-control", "variant": "on"}]
