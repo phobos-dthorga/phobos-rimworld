@@ -7,6 +7,7 @@ using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI;
 
 namespace Phobos.Radio.UI;
 
@@ -33,11 +34,29 @@ public static class RadioCallDialog
     /// <summary>What the faction said back, and the end of the call: for a tie-in's options too.</summary>
     public static DiaNode ReplyNode(string text) => Reply(text);
 
-    public static void Open(Pawn negotiator, Faction faction, FactionDoctorLink link)
+    /// <summary>Opens the call. <paramref name="hungUp"/> runs when the player closes it: whatever kept the line open ends then, not at a
+    /// later game tick, so a paused game never sees a call the player already hung up (Radio 0.362.1).</summary>
+    public static void Open(Pawn negotiator, Faction faction, FactionDoctorLink link, System.Action? hungUp = null)
     {
-        Find.WindowStack.Add(new Dialog_Negotiation(negotiator, faction,
+        var dialog = new Dialog_Negotiation(negotiator, faction,
             // Radio 0.138.0 (HP4): a hostile faction has its own talk.
-            faction.HostileTo(Faction.OfPlayer) ? ParleyDialog.Root(negotiator, faction, link) : Root(negotiator, faction, link), radioMode: true));
+            faction.HostileTo(Faction.OfPlayer) ? ParleyDialog.Root(negotiator, faction, link) : Root(negotiator, faction, link), radioMode: true);
+        dialog.closeAction = (System.Action?)dialog.closeAction + hungUp + (() => Closed++);
+        Find.WindowStack.Add(dialog);
+    }
+
+    /// <summary>How many calls the player has closed this session: the calls window reads its rows again when it changes, paused or not.</summary>
+    public static int Closed { get; private set; }
+
+    /// <summary>Opens a call made by a job at a desk or a vehicle: closing the call ends that job, so the caller is off the line at once.</summary>
+    public static void OpenForJob(JobDriver driver, Faction faction, FactionDoctorLink link)
+    {
+        Job job = driver.job;
+        Pawn pawn = driver.pawn;
+        Open(pawn, faction, link, () =>
+        {
+            if (pawn.CurJob == job && !pawn.Destroyed) pawn.jobs.EndCurrentJob(JobCondition.Succeeded);
+        });
     }
 
     static DiaNode Root(Pawn negotiator, Faction faction, FactionDoctorLink link)

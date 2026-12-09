@@ -174,6 +174,12 @@ public static class RadioCallsOnTheGo
         End(call, done: false, why: null);
     }
 
+    /// <summary>Ends this call quietly, as done, if it is still going: the player closed its window (Radio 0.362.1).</summary>
+    public static void Finish(RadioCallOnTheGo call)
+    {
+        if (calls.Contains(call)) End(call, done: true, why: null);
+    }
+
     /// <summary>Ends this colonist's call quietly, as done: its owner ended it (advice the carer finished).</summary>
     public static void Release(Pawn pawn)
     {
@@ -453,7 +459,7 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
         RadioCallSetup.Begin(caller, link);
         if (RadioCallSetup.WaitTicks(link, start) <= 0)
         {
-            UI.RadioCallDialog.Open(caller, link.Faction, link);
+            UI.RadioCallDialog.Open(caller, link.Faction, link, () => RadioCallsOnTheGo.Finish(this));
             return;
         }
         opened = false;
@@ -470,7 +476,7 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
         if (opened || Link() is not { } link || RadioCallSetup.WaitTicks(link, start) > 0) return;
         opened = true;
         end = Find.TickManager.TicksGame + OnTheLineTicks;
-        UI.RadioCallDialog.Open(caller, link.Faction, link);
+        UI.RadioCallDialog.Open(caller, link.Faction, link, () => RadioCallsOnTheGo.Finish(this));
     }
 
     protected internal override void Ended(bool done) { }

@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.362.1] - 2026-12-09 - Draft
+
+### Fixed
+
+- **Hanging up frees the caller at once.** Closing a call to a faction now ends it there and then, even with the game paused: the
+  caller leaves the radio desk or the vehicle's radio, a call on a hand-held ends, and the Radio calls window shows them free
+  straight away. Before, they stayed on the line until the game ran on.
+- **A vehicle parked at a camp counts the camp as its home** for calls, as the rest of the radio has since 0.362.0.
+
 ## [0.362.0] - 2026-12-09 - Draft
 
 ### Changed

@@ -56,7 +56,7 @@ public sealed class Window_RadioCalls : KitPanel
     readonly Dictionary<Faction, MailMapWay> wayOf = new();
     IReadOnlyList<HfBoardBand> pips = Array.Empty<HfBoardBand>();
     bool hf;
-    int readTick = -99999, netVersion = -1, rowsVersion;
+    int readTick = -99999, netVersion = -1, rowsVersion, closedSeen = -1;
     Faction? chosen, hovered;
 
     Window_RadioCalls(CompRadio station, Pawn? caller)
@@ -123,8 +123,9 @@ public sealed class Window_RadioCalls : KitPanel
         int now = Find.TickManager.TicksGame;
         if (home == null) return;
         int version = RadioNet.For(home).Version;
-        if (now - readTick < ReadTicks && now >= readTick && version == netVersion) return;
-        (readTick, netVersion) = (now, version);
+        // A call closed since the last read (Radio 0.362.1): its caller is free now, even with the game paused.
+        if (now - readTick < ReadTicks && now >= readTick && version == netVersion && RadioCallDialog.Closed == closedSeen) return;
+        (readTick, netVersion, closedSeen) = (now, version, RadioCallDialog.Closed);
         if (onTheGo != null)
         {
             // On the go: where they call from and the station that carries it can change as they walk.

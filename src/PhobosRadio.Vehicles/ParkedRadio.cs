@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using Phobos.Radio.Work;
@@ -52,7 +53,7 @@ public static class ParkedRadio
         VehicleHfSetDef? set = VehicleHf.SetOf(vehicle);
         var origin = new Origin(vehicle, vehicle.Map, set, set == null ? null : VehicleHf.AntennaOf(vehicle), Voices(vehicle), SatelliteDome.On(vehicle),
             VehicleHf.Moving(vehicle));
-        return new CallSite(from, origin, vehicle.Map.Tile, vehicle, () => Ends(vehicle), people) { Home = vehicle.Map.IsPlayerHome ? vehicle.Map : null };
+        return new CallSite(from, origin, vehicle.Map.Tile, vehicle, () => Ends(vehicle), people) { Home = WorldPlaces.PlayersPlace(vehicle.Map) ? vehicle.Map : null };
     }
 
     /// <summary>Which voice radios work now, as bits: the kit's, the dual-band, the aviation and the marine.</summary>
@@ -149,7 +150,7 @@ public class JobDriver_PhobosCallFactionAtVehicle : JobDriver
         {
             if (Link() is not { } link) return;
             AwayCalls.Note(ParkedRadio.Beside(Vehicle!, pawn), link);
-            RadioCallDialog.Open(pawn, link.Faction, link);
+            RadioCallDialog.OpenForJob(this, link.Faction, link);
         }, null, ToilCompleteMode.Delay);
         call.defaultDuration = FactionCallOnTheGo.OnTheLineTicks;
         yield return call;
