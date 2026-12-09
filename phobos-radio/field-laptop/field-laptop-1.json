@@ -1,0 +1,51 @@
+{
+  "file": "field-laptop-1.png",
+  "sha256": "3fa812cc9060a91827c6fc8d68af564def45d59dcf294e6cce8e6266b1f614f9",
+  "date": "2026-12-10T02:26:27",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a rugged field laptop lying open and flat, seen from straight above, so both halves lie side by side: the upper half is a dark screen glowing a soft dim green with a few plain horizontal lines of light, framed in a thick olive-drab rubber bumper with rounded corner guards; the lower half is the keyboard, a neat grid of small dark grey square keys with a small touchpad below them, in the same olive-drab case. A short coiled black cable runs from one side of the case. Sturdy, worn a little at the corners, practical military kit rather than an office computer.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand marks, icons or pictures on the screen or anywhere. No hands, people, ground, scenery or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/laptop-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 367,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 303
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2123
+  },
+  "cost_usd": 0.0547,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 33.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+      "sha256": "f533c814d5067863be8a086bd45fb168dfc3bf801dfe66f62bf33cb5cd984c32",
+      "role": "our approved radio item from the same game: match its outline weight, shading, muted military colours and finish only; draw a completely different object"
+    }
+  ]
+}
