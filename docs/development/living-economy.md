@@ -3,7 +3,8 @@
 **Status (10 Dec 2026):** slice 1 is built (EC1 to EC7, EC20 in full; Radio 0.367.0, Framework 0.566.0): every town measured, verdicts,
 hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). Not built
 yet: the tuning replay tool, slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
-handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer.
+handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer. **Slice 2's RimPacts
+check is done** (10 Dec 2026, its 10 Dec build) with four more cards answered: [read and decided](#slice-2-rimpacts-read-again-10-dec-2026).
 
 **Where it came from:** the owner, 9 Dec 2026, answering the loan-interest card of [MD18](mail-and-data-connections.md#a-living-economy-the-owners-direction-9-dec-2026-not-designed-yet):
 "Daily interest and I want to implement, eventually, a reasonably realistic economy as part of the living world mechanism we are developing
@@ -110,7 +111,7 @@ The owner's rule [O]: honest data wherever possible; an exception needs a strong
 | The weather of towns far from any map | **Not ours to keep or drop**: the game works out every tile's temperature, with its own day-to-day variation, without a map [C] | That is the world's weather. We read it as data and add nothing. The game simulates no storms or rain off a map, so **the economy uses no off-map storms at all**, rather than inventing them |
 | What people say about the economy (radio reports, two towns that disagree) | **No dice** [A] | Reports differ by **what each place has seen and how old its news is**: a far town hears late. That is honest and needs no draw |
 | A new save, or this mod added to a running one | **No dice** [A] | Every town starts on its trend, from what the save holds that day. It has no history before; it is not invented |
-| RimPacts' and VTE's own draws | **Theirs** | Where a tie lets our measured state stand in for their roll, the cards ask whether it should |
+| RimPacts' and VTE's own draws | **Theirs** | Where a tie lets our measured state stand in for their roll, the cards ask whether it should. **RimPacts' economy roll and every world-event roll are to go** (cards of 9 and 10 Dec 2026), its colony events included: [slice 2](#slice-2-rimpacts-read-again-10-dec-2026) |
 | Our existing living-region draws: storms on masts (LR3), random trips (LR32), the week a run does not come (LR36, 5 in 100), a flight that does not come (LR9) | **To change when next touched** | The shared rule reaches them ([card 3](#the-owners-cards-9-dec-2026)): each is made honest, or given its strong reason, when its row is next worked on, with the living region's record. Trips can follow real demand once the economy exists (EC12) |
 
 ## How it works
@@ -227,6 +228,12 @@ flowchart LR
 The economy changes prices, loans, savings, traders and words. **It never sends, sizes, brings forward or cancels a threat** (`src/AGENTS.md`).
 Hard times do not breed raids here: that would be a second storyteller. The one precedent for a threat with a cause, MD18's debt collectors,
 needed the owner's word, a setting and the storyteller's own raid; nothing here asks for another.
+
+**One exception, on the owner's word** (card 3 of 10 Dec 2026, [slice 2](#slice-2-rimpacts-read-again-10-dec-2026)): **RimPacts' own colony
+world events** (blight with plague, drought, meteors, ruined prices, and its boons) are fired from causes measured on the colony's own ground
+instead of RimPacts' dice. These are RimPacts' events, not the storyteller's raids, and the threats are RimPacts' own; ours only decides
+when a real cause is there. Its setting and risk grade are slice 2's design, for the owner. Separately, our measured recessions now count
+towards RimPacts' World War trigger (card 1); **starting a World War stays RimPacts' choice**.
 
 ## What a next game would need
 
@@ -383,3 +390,103 @@ D'thorga Companion's Decisions page)
 
 **For when slice 1 is near**: the [A] figures (weights, the Boom and Recession thresholds, the hardship span), tuned with the replay tool
 first.
+
+## Slice 2: RimPacts read again (10 Dec 2026)
+
+Read for EC11 and EC13 before building, as the build handoff asks, in **RimPacts' build of 10 Dec 2026** (it updated that morning; kept in the
+archive the same day with `assembly-archive.py snapshot`), with `query-code.py` on the kit's decompile of it. Everything here is [C] unless
+marked.
+
+**What that update changed** (`assembly-archive.py compare RimPacts.dll --back 1`, against 7 Dec): 53 added, 4 removed, 38 new bodies, all
+in aid, marriage, legions and vehicle arrivals. **No economy or world-event member changed.** Two callers changed: `WorldComponentTick` gains
+`AidExitStuckTick250`, and `ProcessDynamicsQuarter` gains a peace factor (`N6LgPeaceMult`); neither touches the economy.
+
+### Its economy, as read
+
+- **The state**: `RptEconomyState` (Normal 0, Boom 1, Recession 2), saved as the int `economyState` with `economyQuartersInState`
+  (`ExposeEcoExpo`).
+- **The quarter**: `EconomyQuarterTick` (private). It returns at once while `WorldWarFreezesEconomy()` is true (`wwActive`; it also counts
+  `wwEcoFrozenQuarters`, read only by a log line). From Normal, `Rand.Value` below 0.2 is Boom and below 0.4 Recession. From Boom or Recession,
+  `Rand.Chance(EconomyRecoverChance())` returns to Normal (its setting `ecoRecoverChance`, 0.4, plus 0.1 a quarter in the state, at most 0.9).
+  **It never goes from Boom straight to Recession, or back.** On a turn it writes the state, zeroes the count, calls
+  `WorldWarNoteEconomyQuarter`, `SendEconomyLetter(next)` and adds chronicle kind 8 (`Rpt_Chron_EcoShift`). It runs from `QuarterlyCheck`, or,
+  when RimPacts spreads its quarter events out (`SpreadNow`), from `FireQuarterEvent` kind 20 on a day within the quarter.
+- **What everything reads: the `Economy` property, which returns Normal whenever `WorldWarActive`**, whatever is saved. Its readers:
+  `EcoPriceOffset`, `EcoTraderSilverMult`, `EcoTradeFreqMult`, `EcoTributeMult`, `EcoRouteRiskMult`, `EcoRouteIncomeMult`,
+  `EcoCourtEventMult`, `TradeExUpgradeBlock`, `EffectiveCompanyLevel`, its window line, tooltips and trade tab. **So writing the saved state
+  alone does nothing during a World War.**
+- **The World War trigger waits on recessions**: `WorldWarCanTrigger` and `WorldWarPlayerCanStart` need `wwRecessionPeakQuarters` to reach
+  `WorldWarRequiredRecessionQuarters` (2 plus the next round's number), beside a puppet at industrial tech or above, two great powers, the
+  years passed, its setting on and no aftermath running. The peak rises in `WorldWarNoteEconomyQuarter` while `Economy` is Recession, and
+  `WorldWarClearLedgers` zeroes it.
+
+### Its world events, as read
+
+- **`TryWorldEvent(ticks)`**, from quarter event kind 1, stops during a World War (`WorldWarStops`), on its 40-day cooldown, while a court
+  event is pending, when the player is hegemon, or on **`Rand.Chance(WorldEventChance)`** (its setting, 25 in 100). Then
+  **`PickWorldEventKind`**, weighted dice. Then, with its setting `enableWorldEventPlayer` on, after the first year, on **`Rand.Chance(0.3)`**
+  and with a home map, `FirePlayerWorldEvent(kind)`; otherwise `FireWorldEvent(kind, null)`, which picks **a random faction** (visible,
+  listed, not hostile, not a puppet, not orbital, no event of its own running).
+- **`FireWorldEvent(int kind, Faction target)` is public and takes its faction**: the event lasts 15 days, the cooldown 40, then the power
+  change, a golden age's +8 goodwill, a plague's `OnFactionPlagued`, its letters or relief letters, chronicle kind 6. **EC13 can call it with
+  the faction the cause belongs to** and keep all of that as RimPacts wrote it.
+- **`FirePlayerWorldEvent(int kind)` acts on `Find.AnyPlayerHomeMap`**: 0 a harvest boost, 1 an ore strike, 2 a tech boost, 3 a golden age;
+  4 blight and plague, with friendly aid; 5 a drought of 7 days (Odyssey's `Drought`; without it, a faction's event instead); 6 economic
+  ruin for 7 days (buying x1.5, selling x0.5), with aid; 7 a disaster (meteors), with aid.
+- **The eight kinds** (`RptTuning.WorldEvents`: weight; tone; power; market): 0 good harvest (12; good; 0; food -12 in 100), 1 ore find
+  (10; good; +3; raw -12), 2 specialty (8; good; +8; its specialty x0.85), 3 golden age (10; good; 0; luxury -10), 4 plague (12; bad; -8),
+  5 famine (12; bad; -4; food +15), 6 price crash (10; bad; -6; all goods -15), 7 raw shortage (10; bad; -6; raw +10). The names are the 9 Dec
+  list's, matched to the table by order and effect [A]; check them against its Keyed text before a letter of ours names one.
+
+### The patch surface [A, for the build]
+
+| Piece | Member, by name | How |
+| --- | --- | --- |
+| EC11, the quarter | `WorldComponent_RimPacts.EconomyQuarterTick` | **A prefix that takes its place**: the next state from our world verdict, any state to any other (Boom to Recession in one quarter where ours measures it), then the rest as RimPacts does it (the count, `WorldWarNoteEconomyQuarter`, `SendEconomyLetter`, the chronicle). Runs during a World War too. The handoff preferred a transpiler on its two `Rand` calls, but that can neither pass the war's freeze nor go from Boom to Recession; the method is 40 lines, and `upstream.py` watches it |
+| EC11, in war | `WorldComponent_RimPacts.Economy` (its getter) | A postfix: during a World War, the saved state instead of Normal |
+| EC13, factions' events | `TryWorldEvent` | A prefix that stands its dice down; at our quadrum's turn our causes call `FireWorldEvent(kind, faction)`. Its cooldown, World War stop, pending court event and hegemon checks are kept: they pace letters, they are not dice |
+| EC13, the colony's events | `FirePlayerWorldEvent` | Called by causes measured on the colony's own ground (card 3 below) |
+| Fields | `economyState`, `economyQuartersInState`, `wwActive`, `worldEventCooldownUntilTick`, `courtEventPendingKind`, `playerHegemon` | Read or written by name, listed for `check-targets.py` |
+
+Each stands down with one log line when a member is missing, as `TelescopeMarket`'s `OptionalTie` and `VteBanks` do.
+
+### The owner's cards (10 Dec 2026)
+
+Asked by question cards after this read; each card as put, the chosen option first. [O]
+
+**1. RimPacts' World War waits on recessions; once ours sets its state, ours decides when one becomes possible.**
+
+- **Chosen: ours counts.** Our real recessions feed RimPacts' own rule; RimPacts still decides whether a war starts, by its other
+  conditions. We never start one.
+- Recessions stop counting: patch RimPacts so its World War no longer waits on recessions.
+- Ours counts, behind a setting that starts off until seen in play.
+
+**2. During a World War its `Economy` reads Normal; "war included" means patching it too.**
+
+- **Chosen: effects apply in war.** Our verdict sets the state and its effects work during the war (a recession: traders' silver x0.6,
+  visits x0.65, prices -8 in 100), the war's own price stages on top. The owner's world is in a World War now, so it applies at once.
+- State set, effects wait: written during the war, felt only once it ends; RimPacts' window shows Normal until then.
+
+**3. About 30 in 100 of its world events (after year one) hit the colony itself.**
+
+- **Chosen: from real causes too**: fired only from causes measured on the colony's own ground. **The owner's word overrides the
+  storyteller rule for these** ([the storyteller](#the-storyteller)).
+- Leave them to RimPacts (the agent's lean): only factions' events become honest; the colony's stay its dice, with the storyteller rule as
+  the strong reason, its own setting able to switch them off.
+- Never fire them while ours drives: that cancels a source of threats, which the storyteller rule also forbids.
+
+**4. Three kinds have no measured cause yet: an ore find, a specialty, a plague.**
+
+- **Chosen: add the measures in slice 2**: designed now (sickness, mining, specialties) and built with it. A bigger slice.
+- Not fired yet (the agent's lean): no cause, no event, until something measured can cause them.
+- Keep RimPacts' dice for those three, with the reason written here.
+
+### What slice 2 still needs designed, by cards, before it is built [A]
+
+- **The three new measures** (card 4), for towns and for the colony: what a town's sickness, mining and specialty are made of, from what the
+  game holds about a town that has no map.
+- **The colony's causes for each of the eight kinds** (card 3): its own harvest (its fields, and its tile's growth as a town's), its
+  trade, its sickness, and what counts as a disaster's cause; and how often at most, since RimPacts' 40-day cooldown stays.
+- **The colony events' setting and risk grade** (`mods/AGENTS.md`): what it is called, its default, and the grade, on the owner's word.
+- **When a faction's event fires**: the thresholds for each cause (a famine: how far below trend, for how many quadrums), tuned with the
+  replay tool.
