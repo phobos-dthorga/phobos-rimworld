@@ -1,0 +1,240 @@
+# The living economy: five new directions (10 Dec 2026)
+
+**Status (10 Dec 2026):** design only; nothing built.
+
+**Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
+the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
+implement". [O] Nothing here has the owner's go to build; each direction waits for its questions to be answered first.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read
+in our code or the game's, with the file named; **[measured]** from a tool run on a save; **[gen]** general knowledge, unsourced, to be
+checked before a figure is used.
+
+## Read this first
+
+- **Honest data, never dice** [O, the shared rule in `external/phobos-modkit/rules/designs.md`]. Every effect below comes from a measured
+  cause. **Gotcha: MA33's "frost sent on" rolls today** [C]: `WeatherByRadio.FrostForeseen` saves a town's crop with
+  `Rand.Chance(FrostSaveOdds * share)` (`src/PhobosRadio/Services/WeatherByRadio.cs`, 50 in 100 straight downwind). WF replaces that roll
+  with the economy's own measure; it is the "existing dice follow the rule when next touched" case.
+- **Gotcha: the economy's harvest has no frost in it yet** [C]. `EconomyRule.Growth` and `HarvestShare`
+  (`src/PhobosFramework/Rules/EconomyRule.cs`) count growing temperature only: a killing frost costs a day's growth and nothing more. A
+  warning cannot save what is not measured, so **WF1 (frost loss) comes before any forecast is sold**.
+- **A town's temperature ahead is exactly knowable** [C]: the game's tile temperature is its seasonal curve plus a day-to-day swing worked
+  out from the tile and the time (`TileTemperaturesComp`), and the replay tool already recomputes it for every past day. **What is not
+  knowable off a map**: rain, storms and cold snaps (the game simulates no weather off a map). So **forecasts sold to towns are about
+  temperature and frost only** [A]; rain forecasts stay on the colony's own maps.
+- **The storyteller rule** (`src/AGENTS.md`): none of the five sends, sizes, brings forward or cancels a threat. Chemical contracts to towns
+  at war (CC) sell goods; they never start, lengthen or end a war.
+- **No value from nothing** (MD18's balance rule): insurance premiums (CI) and forecast fees (WF) are priced so the colony cannot farm them
+  for a profit above the vanilla economy's returns.
+- **Radio: performance first** (`src/PhobosRadio/AGENTS.md`): every row below states its cost; nothing runs per tick; work happens on a day,
+  a quadrum, a year or an event, over towns the economy already visits.
+- **Every game from the start** (the shared rule): each idea's sums are game-free rules in `src/PhobosFramework/Rules/` beside
+  `EconomyRule`, tested with xUnit; RimWorld's tiles, Defs and letters stay in adapters.
+- **Owner questions are listed per idea** for `config/decisions.json`; a session answers them there before building.
+
+## What every idea reads [C]
+
+| Piece | Where | What the ideas take from it |
+| --- | --- | --- |
+| Town measures and turns | `src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs` (`Hourly`, `Sample`, `Turn`, `Heard`, `Weekly`, `NewsLines`) | A town's day, its quadrum, whether it is heard |
+| The rules | `src/PhobosFramework/Rules/EconomyRule.cs` (`EconomyFigures`, `EconomyQuadrum`, `EconomyPlace`, `EconomyCause`) | Output, trend, gap, verdicts, causes, partners' shares |
+| The figures | `RadioRulesDef.economy` (`Rules.xml`) | Every [A] figure is a field there |
+| Forecasts | `src/PhobosFramework/Rules/ForecastRule.cs` (`Skills`, `Best`, `Chart`, `Neighbour`), `src/PhobosFramework/Forecasts/` (`FrostWarning.Foreseen`, `MapComponent_PhobosForecast`) | A station's skill for each distance ahead |
+| Weather by radio | `src/PhobosRadio/Services/WeatherByRadio.cs` (MA33), `PrevailingWindRule` | Who is upwind and downwind; the HF chart |
+| Credit union | `src/PhobosRadio/Services/CreditUnion.cs`, `CreditUnion.Loans.cs`, `CreditUnionMail.cs`, `src/PhobosFramework/Rules/LoanRule.cs` | Accounts, vaults, statements by mail, hardship |
+| Town money and trade | `src/PhobosRadio/Services/TownSavings.cs`, `TownHappenings.cs`, `src/PhobosFramework/Mail/MailTies.cs` | Savings, events a town remembers, closeness |
+| Traffic | `src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs` | Trade that really moved |
+| The sea | `src/PhobosFramework/Rules/SeaRule.cs` (WB1) | Waves at any place and hour |
+
+## Weather forecasts as a trade good (WF)
+
+**The idea:** the colony sells frost forecasts to farming towns by radio. A town warned in time loses less of its harvest, **only if the
+forecast was right**; the economy measures what was saved, and the town pays in silver or goodwill. [A]
+
+**Four questions.** **Lets** a colony with a good station earn from it, and be needed. **Stops** nothing. **Changes** what a weather station,
+balloons and an HF set are worth to a trading colony. **Noticed by** the towns warned (their harvest, goodwill, closeness), the Ledger
+(a "frost saved" cause), the radio log, and the forecaster's name (WX17).
+
+### How it works
+
+1. **The truth** [C]: for each town, the game's own temperature at its tile, for any hour ahead (seasonal curve + `OffsetFromDailyRandomVariation`
+   + world conditions active now). A frost is a low below the kill line of the usual crop (the game's default plant, lowest growth 0 °C; the
+   weather station's frost rule, `ForecastRule.FrostShare`).
+2. **What the colony can see**: its station's skill for that distance ahead, scaled by how far the town is from the station and how straight
+   upwind the station's own help lies [A]. **Without dice** [A, owner question WF-a]: a skill becomes a **horizon**, not a chance. A forecast
+   sees every frost up to its horizon (for example a full station: a day ahead at the town's own tile within 10 tiles; halved past 25 tiles),
+   and nothing beyond. A temperature forecast for a far tile cannot be "wrong" in the game's terms, so **wrongness comes from the horizon
+   and from world conditions that start after it was sent** (a volcanic winter beginning tonight): a promised calm night that froze.
+3. **Sending it** costs a radio contact by the ordinary link sum: no path, no forecast.
+4. **What it saves** (WF1, WF3): a frost day costs a town a share of the quadrum's harvest; a warned frost costs less.
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| WF1 | **Frost loss in the harvest** [A]: a growing-season day whose low is under the kill line takes a share of the quadrum's harvest (e.g. 0.15 of the quadrum's expected growth per frost night, capped) in `EconomyQuadrum`, a new cause `Frost` | **Changes** a cold spring from "slow" to "lost". **Noticed by** the Ledger's causes, the replay tool (which can measure it over a save's past at once) | One more comparison in `Sample` per town a day | None by itself; it moves verdicts, so **re-run `economy-replay.py`** before shipping |
+| WF2 | **The forecast service**: a town of the colony's ties that farms (harvest share mattered in the last 8 quadrums) can subscribe by letter; the colony's station forecasts its tile each evening | **Lets** a trading colony sell skill. **Noticed by** the town's operator | One temperature sum per subscriber an evening, only for homes with a station | None |
+| WF3 | **Warned frost costs less** [A: a warned frost night costs half of WF1's share], **only for frosts inside the horizon**. Replaces MA33's `Rand.Chance` with this measure | **Stops** a lucky roll from saving a crop no one saw coming. **Noticed by** the town (a remembered happening, `TownHappenings`) | Per frost, per subscriber | None |
+| WF4 | **Payment from what was saved**: at the quadrum's turn, the silver the warnings saved (WF1's share × the town's harvest part of output) is measured; the town pays a share of it [A: one third], from its savings, or goodwill if it cannot | **Changes** a forecast from a favour into a trade. **Noticed by** the credit union (paid into an account), the town's savings | Once a quadrum a subscriber | Low |
+| WF5 | **Trust by record**: a town keeps the colony's forecasts against what came (hits, misses, calm nights promised that froze). A miss lowers what it pays and, after several, it cancels | **Changes** a careless operator's standing. **Noticed by** the town, WX17's forecaster's name, the social log | A few saved counts a tie | Low: lost income and a little goodwill, shown on the Ledger |
+| WF6 | **Reach is the radio's**: a subscriber out of reach that evening gets no forecast and pays nothing for the night | **Changes** why an HF set and a mast matter | The link sum, already kept | None |
+
+**New:** a `ForecastTradeRule` (game-free: horizon from skill and distance, saved silver, payment, trust), a subscriber list on mail ties,
+the `Frost` cause. **Cost:** an evening pass over subscribers (a handful), a frost check folded into `Sample`. **Save:** a few numbers per
+subscriber on its tie (`MailFactsRule.Long`, as `frostAt` is). **A next game needs:** places with a temperature it can compute ahead, a
+crop's kill line, and a way to reach them.
+
+**Questions for the owner:**
+
+| Id | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| WF-a | How does skill limit a town forecast? | A horizon, no dice · WX1's thread-loss draw, as on the colony's map · Both: horizon for towns, draw for the colony's own weather | **Horizon for towns, WX1 kept for maps**: temperature off a map is fully computed, so a draw would add dice where the game holds the data |
+| WF-b | How is a forecast paid? | A share of the measured saving · A flat yearly fee · Goodwill only | **A share of the saving**: it is honest, and a bad year for forecasting pays little |
+| WF-c | Does WF3 replace MA33's roll now? | Yes, when WF is built · Leave MA33 as it is | **Yes**: the shared rule asks dice to go when next touched |
+
+## A yearly almanac (AL)
+
+**The idea:** each game year, the world's measured story is written up: a named year ("The Year of the Long Frost"), the worst-hit towns,
+the longest boom, wars and their cost. **Every line points to its measured cause.** [A]
+
+**Four questions.** **Lets** a player read their world's past as a story, and look up when a town last starved. **Stops** nothing.
+**Changes** what the economy's history is for: told, not only graphed. **Noticed by** the Ledger, the radio station's news, the colony's
+bookshelf (an item), towns that trade almanacs.
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| AL1 | **The year's facts**: at the year's last quadrum turn, from the economy's saved history (40 quadrums): the deepest gap, the longest run of each verdict, causes counted by kind, towns fallen, wars' days, nuclear strikes | **Noticed by** AL2 to AL4 | One pass over saved history, once a game year | None |
+| AL2 | **The name of the year** [A]: from the largest cause world-wide by measured output lost or gained ("of the Long Frost", "of the Burning Roads" for robbed trade, "of Plenty"). A rule table, no dice; ties broken by a fixed order | **Lets** a player say "that was the frost year" | Trivial | None |
+| AL3 | **The almanac page**: a Ledger page by year, each line clickable to the town and quadrum that caused it; and a book item on the colony's shelf, readable, made at the year's end if a home has a radio desk heard from the region [A] | **Noticed by** readers (a small joy of reading, as books already give) | Drawn only while open | None |
+| AL4 | **The year on the air**: the radio station's region news ([E. with your own station](living-region.md#e-with-your-own-station), [the broadcast station](radio-broadcast-station.md)) reads the year's summary; the weather almanac (WX11) supplies the colony's own climate lines | **Noticed by** listeners | One letter, once a year | None |
+| AL5 | **Only what was heard**: towns the colony never heard of appear as "a town to the north" (EC6's listening rule); world and faction lines are public | **Stops** the almanac from knowing more than the colony | As EC6 | None |
+| AL6 | **Pictures** ([how things changed](history-views.md)): the year's strip of output with its bands, drawn with `PhobosWidgets.PeriodGraph` | **Lets** the story be seen | As EC6 | None |
+
+**New:** an `AlmanacRule` (game-free: facts to ranked lines and a name) and a year record saved per year. **Cost:** once a game year.
+**Save:** about 1 KB a year [A, to measure], kept for the colony's life or capped (question AL-b). **A next game needs:** a year, places, and
+the economy's history.
+
+| Id | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| AL-a | Where does the almanac live? | A Ledger page only · A book item too · A letter at year's end too | **Ledger page and a book**: the book gives it a place in the colony; a letter each year may be noise |
+| AL-b | How many years are kept? | All · The last 20 · The last 10 | **All**: about 1 KB a year is small, and the oldest years are the story |
+| AL-c | Who names the year? | A rule table of ours · The player may rename it | **The rule, renamable**: honest by default, the player's book after |
+
+## Chemical contracts (CC)
+
+**The idea:** towns at war or rebuilding after a strike ask for chemicals and supplies. Their demand comes from measured damage and war
+days; the asks go on the radio net; a delivery measurably helps the town recover. [A]
+
+**What we can make today** [C]: D'thorga Chemistry makes **quicklime, urea, ammonia, hydrogen and soda ash**
+(`mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/`). **No sulphur, saltpetre or nitric acid exists in our mods**: they are CH11 and CH13 of
+[the chemistry record](chemistry.md#what-comes-after-recorded-later-slices), not built; CH13 is high risk, its setting off. The game gives
+**medicine** and **chemfuel**; Rimefeller and Vanilla Chemfuel Expanded add more. **Asks are matched by what a good does, not by name** [A]:
+"fertiliser" accepts urea or any mod's fertiliser.
+
+**Four questions.** **Lets** a chemistry colony matter to a world at war and to towns after a disaster. **Stops** nothing. **Changes** what the
+lime kiln and urea works are for. **Noticed by** the town (recovery, goodwill, closeness), its faction, the Ledger ("supplies from the
+colony" as a cause), the radio net, and the other side of the war (CC5).
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| CC1 | **Need from measured damage** [A]: a town's needs by kind from its quadrum: hits and a nuclear strike → medicine and lime (mortar, rebuilding); a poor harvest → fertiliser; war days → medicine, fuel, and later powder chemicals | **Noticed by** CC2 | Once a quadrum, from `EconomyQuadrum` | None |
+| CC2 | **The ask on the net**: a town's need over a threshold is said on the trade net with quantities, a deadline and a price [A: market value × the town's hardship, held to 0.8-1.5] | **Noticed by** the radio operator | A line on the weekly report | None |
+| CC3 | **Delivery** by any way the colony has: caravan, MD17's truck, a courier, a ship (ST) | **Changes** where caravans go | As those ways | Low: the road is as dangerous as always |
+| CC4 | **Recovery, measured** [A]: delivered value lowers the town's damage next quadrum (a share, capped), shown as a cause `Supplied` | **Lets** a player see that their lime rebuilt Tarn Hollow | One sum at the turn | None |
+| CC5 | **The other side notices**: supplying one side of a war (RimPacts' wars where present) costs goodwill with its enemy [A: small, per delivery] | **Changes** neutrality into a choice | One goodwill call | Low: a goodwill loss, said before you accept |
+| CC6 | **Powder chemicals** (sulphur, saltpetre) join the list **only once CH11/CH13 exist** and behind CH13's own setting | **Changes** war supply into a heavier choice | — | High where explosives are stored: CH13's setting, off |
+
+**New:** a `ContractRule` (game-free: needs from damage and war, price from hardship, recovery from delivered value), a quest-like ask kept on
+the town. **Cost:** once a quadrum over towns with damage (a few dozen at most). **Save:** an open ask per town, a few dozen bytes. **A next
+game needs:** places with damage, a list of goods by use, and a way to deliver.
+
+| Id | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| CC-a | How is an ask shown? | A line on the trade net only · A RimWorld quest · A letter that answers back (MA) | **A letter that answers back**: our mail already does deadlines and replies |
+| CC-b | Does supplying one side of a war cost goodwill with the other? | Yes, small · Only for war goods · No | **Only for war goods**: medicine and lime for the hurt should not make enemies |
+| CC-c | Should asks wait for CH11/CH13 to include powder? | Wait · Use other mods' sulphur now | **Wait**: our own chain first, then match others' by effect |
+
+## Coastal trade by sea (ST)
+
+**The idea:** the economy's spill between trading partners (EC4) also runs along coasts. A port in trouble reaches the next port by ship.
+Builds on [working boats](working-boats.md): ships that call (WB48 to WB51,
+[part eleven](working-boats.md#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb57)), traders by sea and the harbour. [A]
+
+**Gotcha: what exists** [C]: only the sea's sums are built (`SeaRule`, WB1; `SeakeepingRule`, WB2; `QuaysideRule`, WB45); no NPC ship
+moves on the world map, and the economy's partners come from land traffic and the colony's trades. **ST must not invent sea trade**: it
+counts only ships that really sailed (ours, callers, or a future NPC shipping row).
+
+**Four questions.** **Lets** a coastal colony feel a far port's famine, and see the sea as a trade route. **Stops** a port from being cut off
+from trade that crosses water. **Changes** where a harbour is worth building. **Noticed by** port towns, the harbour board (WB32), the
+Ledger (spill "by sea"), the radio's marine calls.
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| ST1 | **Ports, measured** [A]: a town is a port if its tile is coastal by the game's own grid and (with Odyssey) it has a harbour mutator; checked once per town | **Noticed by** ST2 | Once per town, kept | None |
+| ST2 | **Sea partners**: a ship that really sailed between two ports adds to their partner shares as land trade does (`EconomyPlace.partners`), so EC4's spill follows them | **Lets** a storm-bound port hurt its partners | On each real arrival | None |
+| ST3 | **The sea decides**: a quadrum of waves above callers' limits (WB1 at the port's tile) lowers what arrived, measured from ships that turned back | **Changes** a stormy winter into a quiet market | Per turned-back call | None |
+| ST4 | **NPC coasters** [A, its own design, later]: ports' traffic as world objects at sea, like LR32's ground traffic, by EC12's demand | **Lets** the radar and marine radio see shipping | As ground traffic | Low; taken ships are WB52's choice |
+
+**New:** a port flag on towns, sea arrivals counted in `LivingEconomy`. **Cost:** none until ships sail; then per arrival. **Save:** a bit per
+town. **A next game needs:** places with a coast and ships that really move between them.
+
+| Id | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| ST-a | When should ST start? | After WB48 callers are built · Now, counting only the colony's own boats · With NPC coasters (ST4) | **After WB48**: before then almost nothing sails, so it would measure nothing |
+| ST-b | Do NPC coasters (ST4) get a design? | Yes, as a living-region row · No, callers are enough | **Yes**: the coast should be as alive as the roads |
+
+## Crop insurance from the credit union (CI)
+
+**The idea:** a town, or the colony, pays a premium priced from its own measured climate history; a bad harvest pays out. A gentler first
+step toward the stock market (EC14). [A]
+
+**The balance rule** [O, MD18's]: **no loop that makes value from nothing**. Premiums are priced at the measured expected loss plus a
+margin, so over years the insured pays more than it gets, as real insurance; the union's reserve is the town's vault, and **a union can
+fail to pay in full** in a world-wide bad year (CI4).
+
+**Four questions.** **Lets** a farming colony smooth a bad year, and a town survive one. **Stops** nothing. **Changes** what a credit-union
+account is for. **Noticed by** the credit union (premiums in, payouts out, the vault), the Ledger, the town's hardship (EC3: a paid-out town
+recovers sooner), statements by mail.
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| CI1 | **Risk from the place's own past** [A]: the share of past quadrums with a harvest share below a line, and the mean loss in those, from the economy's saved history; for a new save, from the replay tool's method (the tile's past temperature recomputed, as `economy-replay.py` does) | **Stops** a flat premium everywhere | Once per policy a year | None |
+| CI2 | **The premium**: expected loss × (1 + margin) [A: margin 0.25], paid quarterly from an account (`CreditUnion`) | **Changes** an account's use | Once a quadrum per policy | Low: money out, shown first |
+| CI3 | **The payout**: at the quadrum turn, a harvest share below the line pays the measured shortfall × the cover, from the town's vault, by statement letter | **Lets** a bad year be survived | At the turn | None |
+| CI4 | **A union under strain**: if many policies pay at once and the vault is short, it pays a share and says so | **Stops** insurance from being a free tap | At the turn | Low: a part payment, warned in the terms |
+| CI5 | **Towns insure each other** [A, later]: a town's own policy with its union, paid from its savings; a paid-out town's damage recovers faster | **Noticed by** the town's verdicts | At the turn | None |
+
+**New:** an `InsuranceRule` (game-free: risk from history, premium, payout, the share paid) and a policy on accounts. **Cost:** once a quadrum
+per policy. **Save:** a policy line on an account. **A next game needs:** places with a harvest history and a bank of some kind.
+
+| Id | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| CI-a | Who can be insured first? | The colony only · Towns too · Both from the start | **The colony only**: the smallest slice that tests the rule, towns next |
+| CI-b | What does the colony's own policy measure? | The colony's real harvest on its maps · Its tile's harvest share, as towns' · Both | **Its tile's share**: the same rule as towns, and a player cannot game it by planting less |
+| CI-c | What margin? | 0.25 · 0.1 · Set by the town's hardship | **0.25**, tuned with the replay tool: returns stay below vanilla's |
+
+## Suggested build order [A]
+
+```mermaid
+flowchart LR
+  WF1[WF1 frost loss] --> WF[WF2-WF6 forecasts]
+  WF1 --> CI[CI insurance]
+  AL[AL almanac] --> AL4[AL4 on the air]
+  CC[CC contracts]
+  ST[ST sea trade, after WB48]
+```
+
+1. **WF1 alone**, with a replay run: it changes verdicts, so it is tuned first.
+2. **AL**: reads only what exists; cheap and a story at once.
+3. **WF2 to WF6**: needs WF1.
+4. **CI**: needs WF1's frost in the history it prices from.
+5. **CC**: grows as Chemistry grows.
+6. **ST**: waits for ships that really sail (WB48).
+
+## How a session picks one up
+
+1. **Read this record**, [the living economy](living-economy.md) and the records each idea names.
+2. **Answer its owner questions first**: they are in `config/decisions.json`; read the answers with
+   `python -m phobos_modkit decisions list --root .` and act on them.
+3. **Claim it**: `python -m phobos_modkit claims take "living economy WF" --by <session>`; release once committed.
+4. Build the game-free rule with its tests first, then the adapter; **re-run `python scripts/economy-replay.py`** for anything that moves
+   verdicts; state its cost; update this record's status line in the same commit.
