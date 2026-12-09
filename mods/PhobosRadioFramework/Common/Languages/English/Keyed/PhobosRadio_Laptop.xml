@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The field laptop (Radio 0.364.0; docs/development/radio-pocket-computers.md, slice 1). -->
+  <PhobosRadioLaptop_Open>Open the mail</PhobosRadioLaptop_Open>
+  <PhobosRadioLaptop_OpenDesc>{PAWN} opens the field laptop and works the colony's mail here, by the radio they wear or carry: read what has come, write letters, and ask towns for their prices. Where a radio station works here, the mail opens at the station instead.</PhobosRadioLaptop_OpenDesc>
+  <PhobosRadioLaptop_OpenCaravanDesc>The field laptop makes a mail desk of the caravan's radios, once the caravan stops and makes camp.</PhobosRadioLaptop_OpenCaravanDesc>
+  <PhobosRadioLaptop_MakeCamp>Make camp first: the laptop needs a place to set up, with its radio beside it.</PhobosRadioLaptop_MakeCamp>
+  <PhobosRadioLaptop_NoLaptop>Nobody here carries a field laptop.</PhobosRadioLaptop_NoLaptop>
+  <PhobosRadioLaptop_NotAtPlace>The laptop only works the mail at one of the colony's places: a home, or a camp.</PhobosRadioLaptop_NotAtPlace>
+  <PhobosRadioLaptop_NotAble>{PAWN} cannot work a laptop now: they need to be awake, on their feet and able to use their hands.</PhobosRadioLaptop_NotAble>
+  <PhobosRadioLaptop_NoRadio>{PAWN} has no radio to send by. Give them a hand-held or a manpack to wear or carry.</PhobosRadioLaptop_NoRadio>
+  <PhobosRadioLaptop_Low>{PAWN}'s field laptop is running low: about {HOURS} h of use left. Set it down beside anything powered to charge it.</PhobosRadioLaptop_Low>
+  <PhobosRadioLaptop_Shut>{PAWN}'s field laptop shut itself to keep enough charge to start again. The mail on its way keeps going by radio. Set the laptop down beside anything powered to charge it.</PhobosRadioLaptop_Shut>
+</LanguageData>

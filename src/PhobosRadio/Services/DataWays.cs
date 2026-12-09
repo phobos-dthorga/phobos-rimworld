@@ -128,7 +128,7 @@ public static class DataWays
 
     /// <summary>A home's stations' ends that could send data now: with power, a data modem, and a band wide enough for one.</summary>
     static List<RelayNode> EndsOf(Map map, bool called) => ends.Get((map, called), static key =>
-        (key.Called ? FactionDoctors.CallEnds(key.Home) : FactionDoctors.StationEnds(key.Home)).Where(CarriesData).ToList());
+        FactionDoctors.MailEnds(key.Home, key.Called).Where(CarriesData).ToList());
 
     /// <summary>Whether a place could send data on, or take it in: a data modem, and a band that is not HF, whose channels are too narrow for one.</summary>
     static bool CarriesData(RelayNode node) => RadioData.HasFastModem(node.End) && node.End.Bands.Any(band => band.path != BandPath.Hf);

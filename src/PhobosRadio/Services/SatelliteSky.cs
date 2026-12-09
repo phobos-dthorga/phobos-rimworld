@@ -45,7 +45,7 @@ public static class SatelliteSky
 {
     const int HomeKeepTicks = WorldObject_PhobosSatellite.LookTicks, TownKeepTicks = 2500, FiguresKeepTicks = 60000;
 
-    static readonly TickCache<(Map Home, ThingDef Radio, double Height), List<HomeSky>> homeLinks = new(HomeKeepTicks, 64);
+    static readonly TickCache<(Map Home, ThingDef Radio, double Height, int Laptops), List<HomeSky>> homeLinks = new(HomeKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home), HomeSky?> homeBest = new(HomeKeepTicks, 64);
     static readonly TickCache<(Thing Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Channels, double Share), SkyFigures> figures = new(FiguresKeepTicks, 1024);
@@ -279,12 +279,13 @@ public static class SatelliteSky
     /// in orbit, across the gap between the orbits, with no ionosphere or antenna pattern by height (Radio 0.258.0 [simplification]).
     /// </summary>
     static List<HomeSky> HomeLinks(WorldObject_PhobosSatellite satellite, Map home) =>
-        satellite.MailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, LinkMetres(home, satellite.HeightMetres)), static key =>
+        satellite.MailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, LinkMetres(home, satellite.HeightMetres), LaptopDesks.Version), static key =>
         {
             var links = new List<HomeSky>();
             if (SettlementRadios.EndFor(key.Radio) is not { } far) return links;
             bool up = SpacePath.InSpace(key.Home.Tile);
-            foreach (RelayNode end in FactionDoctors.StationEnds(key.Home))
+            // Radio 0.364.0: or, where no station works, a laptop desk's radios.
+            foreach (RelayNode end in FactionDoctors.MailEnds(key.Home, called: false))
                 if (DataChannels.Empty(end.End.Thing).Any
                     && (up ? LinkBudgetService.EvaluateCrosslink(end, far, key.Height, RadioRulesDef.Current) : LinkBudgetService.EvaluateOverhead(end, far, key.Height, RadioRulesDef.Current)) is { } link
                     && Of(link, end, byHeight: !up) is { } sky)

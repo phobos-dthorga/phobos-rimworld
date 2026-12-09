@@ -1,6 +1,6 @@
 # A laptop, a pocket terminal and a mobile phone (4 Dec 2026)
 
-**Status (6 Dec 2026):** **the four faults of letters to friends are built** (Radio Framework 0.255.0, Framework 0.500.0; [as built](#the-four-faults-as-built-6-dec-2026)). **No device is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. The three questions on [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026) are answered, each as the agent leaned.
+**Status (10 Dec 2026):** **slice 1, the laptop, is built** (Radio Framework 0.364.0, Framework 0.565.0; [as built](#slice-1-as-built-10-dec-2026)), with its paid picture. The four faults of letters to friends were built on 6 Dec (Radio Framework 0.255.0, Framework 0.500.0; [as built](#the-four-faults-as-built-6-dec-2026)). The pocket terminal and the phone are not built; each waits for the owner's word. The owner's four answers are in ([below](#the-owners-answers)), and the two cards of 10 Dec are in [slice 1, as built](#slice-1-as-built-10-dec-2026).
 
 **Where it came from:** with the go for [radio mail's fourth slice](radio-mail.md#slice-4-as-built) the owner wrote: "Maybe we could introduce a laptop and/or mobile phone (or PDA?) into the game too. I've been mulling that over for sometime now." [O]
 
@@ -181,6 +181,47 @@ pair already looked at each hour. Not measured.
 - **A device shut in a pack costs nothing**, as [below](#cost). A terminal is asked only when a message is for its owner.
 - **Measured, never assumed**: a recording with `scripts/perf.py` once built, asked of the owner first.
 
+## Slice 1, as built (10 Dec 2026)
+
+The owner, 10 Dec 2026: "Can you get started on #1" (the laptop). **[O]**
+
+### The owner's two cards (10 Dec 2026)
+
+| | Question | Offered | The owner's answer |
+| --- | --- | --- | --- |
+| 1 | How does a laptop work for a caravan? | **At camp** (the agent's lean) · On the move too (a rework of the mail, where every letter belongs to a home with a map) · Camp now, move later | **At camp** |
+| 2 | Buy the laptop's picture? | **Yes, up to US$0.30** (the agent's lean) · Not yet | **Yes**; two tries cost US$0.11, and the owner picked try 2 |
+
+So **a caravan on the move is no desk**: its button stays in view, greyed, saying to make camp. Camping is the base game's own (`Camp`, a
+`WorldObjectDef` of Ludeon's), and since Radio 0.362.0 a camp is a full radio place (`WorldPlaces.PlayersPlace`). That answers this
+record's one real risk ("whether mail can belong to a caravan"): it never has to, because at camp the caravan has a map.
+
+### What was built
+
+| Row | As built | Figure [A] |
+| --- | --- | --- |
+| PT1 | **Field laptop** (`PhobosRadio_Laptop`): made at the fabrication bench after Fabrication and local radio; Crafting 6, Intellectual 4. Carried in a colonist's inventory. Its button, Open the mail, is on the colonist (D'thorga Framework's `PawnCommands`, as for a hand-held carried in a pack) | 2 kg; 15 steel, 10 plasteel, 4 components; 9,000 work |
+| PT2 | **A laptop desk** (`LaptopDesks`): at a place of the player's with no working station, a colonist who is awake, on their feet and has hands, carrying a laptop with charge and wearing or carrying a radio, makes a desk. Its radios are the mail's ends (`FactionDoctors.MailEnds`, used by data radio, HF and the satellites), built the same way as a caravan's (`CaravanRadios.EndsFrom`, shared). `SatelliteMail.HasStation` counts the desk. Where a station works, the station is the desk and the button opens the mail there. The laptop is the screen: once written, mail goes by the radio's modem, so it keeps going while the laptop is shut | The colonist with the most radios is the desk |
+| PT3 | **Battery**: D'thorga Framework's `CompPhobosCarriedBattery` and game-free `CarriedBatteryRule`, with tests. Drawn on only while the mail window is open at the laptop desk. Warns once below its warning share; at its floor it shuts, the window closes and a message says why (the shared rule, "stored charge is never flattened by surprise"). Charges while set down beside anything on a power net with power | 36 h of use; 4 h to charge; warns at 20 %; shuts at 5 % |
+| PT8, half | **Typing needs neither hearing nor speech**: the desk asks for hands, not talk | |
+
+**Simplifications [A]**: charging takes nothing from the net (a laptop draws tens of watts); a laptop's radios on the map count from
+the map's tile as a caravan's do, with no walls between them and the sky; the HF desk job (somebody sitting at a station for HF's
+hours) stays with stations, since nobody sits at a carried radio. **Not built in this slice**: charging in a running vehicle or by a
+folding solar panel (PT3's other two ways), and reading or writing from bed (PT4, slice 3).
+
+**Relays**: data radio from a camp goes through the relays that carry data, as a station's mail does
+([radio advice and relays, Relays](radio-advice-and-relays.md#relays)); a hand-held reaches home only near it, so a far camp leans on one.
+
+**Pictures**: the laptop's own (`Things/Laptop.png`, record beside it under `assets/records/`), which its button uses too.
+
+**Tests**: rows 2161 (the desk at camp, the caravan's greyed button) and 2162 (the battery), each with seen-in-play notes
+(`radio.laptop.opened`, `radio.laptop.drawn`, `radio.laptop.shut`).
+
+**Cost**: nothing while no laptop is carried or the window is shut. A place with no station is looked over once a rare tick, only when
+something asks for its desk (its free colonists' inventories and worn clothes), and kept that long. While the window is open at a
+laptop, one battery draw every 250 ticks. Not measured yet: a recording with `scripts/perf.py`, asked of the owner first.
+
 ## Cost
 
 - **Nothing runs for a thing that is shut in a pack.** A laptop is worked out when its window is open, a terminal when a message is for its owner.
@@ -216,6 +257,7 @@ pair already looked at each hour. Not measured.
 - **[O]** By the answers: the laptop first; a network of masts with a satellite phone beside it, whichever serves best; the terminal in the pack; batteries in both.
 - **[O]** (6 Dec 2026) That PDAs, laptops and phones would help letters reach outside the colony, each where it offers something the others do not.
 - **[O]** (6 Dec 2026, on the Decisions page) A letter by hand at any table or desk; PT9 one correspondence with frenemy notes; the devices' contact mostly outside the colony.
+- **[O]** (10 Dec 2026, by card) A caravan's laptop works at camp; the laptop's picture bought, try 2 picked.
 - **[A]** Every row, figure, name and default; the rest of the order; the reading of the owner's save of 6 Dec 2026, and the leans of its three decisions.
 
 ## Sources

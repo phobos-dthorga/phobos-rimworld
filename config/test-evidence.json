@@ -1969,6 +1969,13 @@
     }},
     "482": ["vehicles.kept-for-start"],
     "2160": ["vehicles.charge-reserve", "vehicles.reserve-kept-for-life"],
+    "2161": {"parts": {
+      "opened at a laptop": [{"key": "radio.laptop.opened", "variant": "laptop"}]
+    }},
+    "2162": {"parts": {
+      "drawn while open": [{"key": "radio.laptop.drawn"}],
+      "shut before flat": [{"key": "radio.laptop.shut"}]
+    }},
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

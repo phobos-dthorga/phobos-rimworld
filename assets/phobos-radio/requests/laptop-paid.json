@@ -1,0 +1,25 @@
+[
+ {
+  "name": "field-laptop",
+  "title": "Field laptop",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+    "role": "our approved radio item from the same game: match its outline weight, shading, muted military colours and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_Laptop, an item lying in a stockpile or on a table (docs/development/radio-pocket-computers.md, PT1)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png (the ThingDef's texPath already points there)",
+   "size": "one cell, drawn at 1.0; 128 by 128 px",
+   "why": "an item seen in the world gets paid art (owner's rule); the owner's go of 10 Dec 2026, up to US$0.30"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a rugged field laptop lying open and flat, seen from straight above, so both halves lie side by side: the upper half is a dark screen glowing a soft dim green with a few plain horizontal lines of light, framed in a thick olive-drab rubber bumper with rounded corner guards; the lower half is the keyboard, a neat grid of small dark grey square keys with a small touchpad below them, in the same olive-drab case. A short coiled black cable runs from one side of the case. Sturdy, worn a little at the corners, practical military kit rather than an office computer.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand marks, icons or pictures on the screen or anywhere. No hands, people, ground, scenery or shadow outside the object."
+ }
+]

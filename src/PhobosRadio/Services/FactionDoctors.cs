@@ -293,6 +293,13 @@ public static class FactionDoctors
     }
 
     /// <summary>
+    /// The ends mail goes by at a place (Radio 0.364.0): its stations', and where none works, a laptop desk's radios (<see cref="LaptopDesks"/>).
+    /// Only the mail's ways ask this; calls, help and talk stay with stations.
+    /// </summary>
+    public static List<RelayNode> MailEnds(Map map, bool called) =>
+        called ? CallEnds(map) is { Count: > 0 } calls ? calls : LaptopDesks.Ends(map) : StationEnds(map) is { Count: > 0 } ends ? ends : LaptopDesks.Ends(map);
+
+    /// <summary>
     /// The same ends for a call the colony makes or answers (Radio 0.137.0): a beam is counted as turned to whoever it is weighed against, as the
     /// operator turns it for the call (<see cref="RadioEndpoint.Steered"/>). Kept a rare tick.
     /// </summary>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The laptop (Radio 0.364.0; docs/development/radio-pocket-computers.md, slice 1, PT1 to PT3). A colonist carries it in their inventory; at a place of
+    the player's with no working station (a camp above all) it makes a mail desk of the radios they wear or carry. Its battery is D'thorga Framework's,
+    charged when it is set down beside anything with power. Mass, cost, work and battery figures are authored [A], for the owner to revise.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_Laptop</defName>
+    <label>field laptop</label>
+    <description>A rugged laptop in a hard case, made to be carried. With a radio beside it, worn or in the pack, it is a whole mail desk: wherever a colonist carrying one makes camp, they can read the colony's mail, write letters and ask towns for their prices, as at a radio station. The radio does the sending, so mail on its way keeps going while the laptop is shut.\n\nIts battery gives about a day and a half of use, and it warns before it runs low. Set it down beside a power conduit or anything powered to charge it. Typing needs neither hearing nor speech, so anyone with steady hands can work it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Laptop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>2</Mass>
+      <MarketValue>420</MarketValue>
+      <WorkToMake>9000</WorkToMake>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Fabrication</li>
+        <li>PhobosRadio_LocalRadio</li>
+      </researchPrerequisites>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+        <Intellectual>4</Intellectual>
+      </skillRequirements>
+      <displayPriority>320</displayPriority>
+    </recipeMaker>
+    <thingCategories>
+      <li>Items</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <comps>
+      <li Class="Phobos.Radio.Services.CompProperties_PhobosLaptop" />
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosCarriedBattery">
+        <hoursOfUse>36</hoursOfUse>
+        <hoursToCharge>4</hoursToCharge>
+        <warnShare>0.2</warnShare>
+        <floorShare>0.05</floorShare>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.565.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **A battery for a carried thing: CompProperties_PhobosCarriedBattery**, with its game-free CarriedBatteryRule. The owning mod says
+  when the thing is in use; the battery charges while the thing lies beside anything on a power net with power, warns at warnShare and
+  will not run at floorShare, under the shared rule that stored charge is never flattened by surprise. Its figures are hoursOfUse,
+  hoursToCharge, warnShare and floorShare; the Def needs tickerType Rare to charge. D'thorga Radio Framework 0.364.0's field laptop is
+  its first user.
+
 ## [0.564.0] - 2026-12-09 - Draft
 
 ### For modders

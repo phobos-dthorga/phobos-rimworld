@@ -60,6 +60,9 @@ public sealed partial class Window_RadioMail : KitPanel
 
     protected override Vector2 WantedSize => new(1200f, 940f);
 
+    /// <summary>The place whose mail is open: a laptop's battery is drawn on while it is (Radio 0.364.0, <see cref="LaptopDesks.Look"/>).</summary>
+    internal Map Home => home;
+
     /// <summary>The station's button.</summary>
     public static Command_Action Button(Map home) => new()
     {

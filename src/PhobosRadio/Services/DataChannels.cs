@@ -51,7 +51,8 @@ public static class DataChannels
     public static DataRoom Now(Thing station, bool besidesData = false)
     {
         var choice = RadioMod.Settings.dataSpeed;
-        if (choice == DataSpeedChoice.Fixed || station.MapHeld is not { } map) return Empty(station);
+        // Radio 0.364.0: a radio somebody carries (a laptop desk's) keeps no station's ledger, so its own channels are all it has.
+        if (choice == DataSpeedChoice.Fixed || station.MapHeld is not { } map || station.TryGetComp<CompRadio>() is { Props.isStation: false }) return Empty(station);
         StationChannels channels = RadioNet.For(map).ChannelsOf(station);
         double quietest = 0;
         foreach (KindLedger kind in channels.Kinds)

@@ -43,11 +43,31 @@ public static class CaravanRadios
     /// </summary>
     public static List<RelayNode> Ends(Caravan caravan, bool atRest)
     {
+        if (caravan.Faction != Faction.OfPlayer || !caravan.PawnsListForReading.Exists(Able)) return new List<RelayNode>();
+        // Packed in the caravan's goods: someone able takes it out to call (the owner's card: "Worn or packed").
+        return EndsFrom(GearOf(caravan), caravan.Tile, caravan.LabelCap, caravan, atRest);
+    }
+
+    static IEnumerable<Thing> GearOf(Caravan caravan)
+    {
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (!Able(pawn) || pawn.apparel == null) continue;
+            foreach (Apparel worn in pawn.apparel.WornApparel) yield return worn;
+        }
+        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) yield return item;
+    }
+
+    /// <summary>
+    /// The ends a set of carried gear calls from, worn first and then packed, as <see cref="Ends(Caravan, bool)"/> gives them; shared since Radio 0.364.0 with a
+    /// laptop's desk (<see cref="LaptopDesks"/>), whose carrier's own radios are its ends. <paramref name="owner"/> is whose ends they are (a caravan, a home's map).
+    /// </summary>
+    internal static List<RelayNode> EndsFrom(IEnumerable<Thing> gear, PlanetTile tile, string label, object owner, bool atRest)
+    {
         var nodes = new List<RelayNode>();
-        if (caravan.Faction != Faction.OfPlayer || !caravan.PawnsListForReading.Exists(Able)) return nodes;
         var radios = new List<CompRadio>();
         SkyGear? beam = null;
-        void Look(Thing thing)
+        foreach (Thing thing in gear)
         {
             if (thing.TryGetComp<CompRadio>() is { } radio)
             {
@@ -55,24 +75,17 @@ public static class CaravanRadios
             }
             else if (atRest && HandSkyGear.Beam(thing) is { } found && (beam == null || found.GainDbi > beam.Value.GainDbi)) beam = found;
         }
-        foreach (Pawn pawn in caravan.PawnsListForReading)
-        {
-            if (!Able(pawn) || pawn.apparel == null) continue;
-            foreach (Apparel worn in pawn.apparel.WornApparel) Look(worn);
-        }
-        // Packed in the caravan's goods: someone able takes it out to call (the owner's card: "Worn or packed").
-        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) Look(item);
         if (radios.Count == 0) return nodes;
         // Worn before packed where two are as powerful: the order is kept.
         radios = radios.OrderByDescending(radio => radio.Props.transmitPowerWatts).ToList();
-        double site = RelayNode.SiteOf(caravan.Tile);
+        double site = RelayNode.SiteOf(tile);
         for (int i = 0; i < radios.Count; i++)
         {
             CompRadio radio = radios[i];
-            SkyGear? gear = atRest ? HandSkyGear.Own(radio.Props) : null;
-            if (gear == null && beam != null && HandSkyGear.TakesBeam(radio.Props)) (gear, beam) = (beam, null);
-            if (gear == null && Outdone(radios, i)) continue;
-            nodes.Add(new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio).PointAtSky(gear), caravan.Tile, caravan.LabelCap, caravan, SiteMetres: site));
+            SkyGear? gearAt = atRest ? HandSkyGear.Own(radio.Props) : null;
+            if (gearAt == null && beam != null && HandSkyGear.TakesBeam(radio.Props)) (gearAt, beam) = (beam, null);
+            if (gearAt == null && Outdone(radios, i)) continue;
+            nodes.Add(new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio).PointAtSky(gearAt), tile, label, owner, SiteMetres: site));
         }
         return nodes;
     }
@@ -150,12 +163,12 @@ public static class CaravanRadios
     public static bool Worn(CompRadio radio) => radio.parent is Apparel { Wearer: not null };
 
     /// <summary>A person of the player's who can use a radio: not downed, and able to talk.</summary>
-    static bool Able(Pawn pawn) =>
+    internal static bool Able(Pawn pawn) =>
         pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike && !pawn.Dead && !pawn.Downed
         && RadioUsers.Talks(pawn);
 
     /// <summary>Whether a radio is one a person holds and can call with: never a station, never a pawn's built-in.</summary>
-    static bool Counts(CompRadio radio) =>
+    internal static bool Counts(CompRadio radio) =>
         radio.parent.def.race == null && radio.Props is { isStation: false, mode: not null, transmitPowerWatts: > 0, bands.Count: > 0 };
 
     /// <summary>Keeps the better of the two: a hand-held (worn radio, never a station, never a pawn's built-in), the most power, then the highest.</summary>

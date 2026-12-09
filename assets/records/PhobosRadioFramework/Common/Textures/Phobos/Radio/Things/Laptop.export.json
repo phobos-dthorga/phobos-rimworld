@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+  "source": "assets/phobos-radio/generated/field-laptop/field-laptop-2.png",
+  "source_sha256": "9812458fcb1d0741702d81e6caf83a2063e7718b562b565c1d143ee14eba93f0",
+  "target_sha256": "845057ef952ea0381a49e1e2fdc897cfce35c5e76bd2bf6e0efc6c04cf0abd33",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "9812458fcb1d0741702d81e6caf83a2063e7718b562b565c1d143ee14eba93f0",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-10T02:30:11",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

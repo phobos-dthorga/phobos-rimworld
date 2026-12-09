@@ -94,7 +94,7 @@ public static class HfMail
         // Radio 0.249.0 (docs/development/radio-from-orbit.md): HF mail crosses by the sky, which a home in orbit is above.
         if (SpacePath.InSpace(place.Tile)) return NoEnds;
         if (place is MapParent { HasMap: true } home && SatelliteMail.OwnHome(home))
-            return ends.Get((home.Map, desk), static key => (key.Desk ? FactionDoctors.CallEnds(key.Home) : FactionDoctors.StationEnds(key.Home)).Where(Has).ToList());
+            return ends.Get((home.Map, desk), static key => FactionDoctors.MailEnds(key.Home, key.Desk).Where(Has).ToList());
         var found = new List<RelayNode>();
         if (place is Settlement { Destroyed: false } town && SettlementRadios.EndOf(town) is { } set && Has(set)) found.Add(set);
         return found;
@@ -103,8 +103,8 @@ public static class HfMail
     /// <summary>Whether a place can send and take mail by HF.</summary>
     public static bool Has(WorldObject place) => Ends(place, desk: false).Count > 0;
 
-    /// <summary>The stations of a home that could: where somebody sits to work the mail.</summary>
-    public static IEnumerable<Thing> Desks(Map home) => Ends(home.Parent, desk: false).Select(end => end.End.Thing).Distinct();
+    /// <summary>The stations of a home that could: where somebody sits to work the mail. Never a laptop desk's carried radio (Radio 0.364.0), which nobody sits at.</summary>
+    public static IEnumerable<Thing> Desks(Map home) => Ends(home.Parent, desk: false).Select(end => end.End.Thing).Where(static thing => thing.Spawned).Distinct();
 
     /// <summary>Whether any home could.</summary>
     public static bool AnyHomeSends => Find.Maps.Any(map => WorldPlaces.PlayersPlace(map) && Has(map.Parent));

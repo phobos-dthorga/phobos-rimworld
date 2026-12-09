@@ -362,8 +362,11 @@ public static class SatelliteMail
     /// <summary>Whether a home is joined to a place with no satellite: by microwave, or by data radio.</summary>
     public static bool Joined(Map home, MapParent? far) => Way(home, far) != null || RadioWay(home, far) != null;
 
+    /// <summary>Whether a map has a desk to work the mail at: a station with power, or (Radio 0.364.0) a colonist with a laptop and a radio (<see cref="LaptopDesks"/>).</summary>
+    public static bool HasStation(Map map) => StationWorks(map) || LaptopDesks.At(map) != null;
+
     /// <summary>Whether a map has a station with power.</summary>
-    public static bool HasStation(Map map)
+    public static bool StationWorks(Map map)
     {
         foreach (CompRadio station in RadioNet.For(map).Stations)
             if (RadioFlare.Works(station.parent)) return true;
@@ -1391,6 +1394,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         if (now % SatelliteMail.LookTicks == 131)
         {
             SatelliteMail.Look();
+            // Radio 0.364.0: the laptop the mail window is open at, if it is open at one.
+            LaptopDesks.Look();
             // Radio 0.185.0: the telescopes in orbit, after the mail, as both count the same stations' channels.
             SkySurvey.Look();
         }

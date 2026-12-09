@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A caravan's laptop on the move (Radio 0.364.0): its button stays in view, greyed, saying to make camp. The game's Caravan Def has no comps list of its
+       own, so one is added first unless another mod (D'thorga Framework's vehicle part, among others) already has. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorldObjectDef[defName="Caravan"]/comps</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/WorldObjectDef[defName="Caravan"]</xpath>
+      <value>
+        <comps />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Caravan"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>Phobos.Radio.UI.WorldObjectComp_PhobosLaptop</compClass>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.364.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A field laptop: the colony's mail, wherever you make camp** (your cards of 10 Dec 2026: the laptop first, its desk at camp). Make
+  one at the fabrication bench once fabrication and local radio are researched, and put it in a colonist's inventory with a hand-held
+  or manpack. At a camp, or any place of yours with no working radio station, that colonist's Open the mail button opens the whole mail
+  window there: read what came, write letters, ask towns ahead for their prices. The mail goes by their own radio, as it would by a
+  station's, and keeps going while the laptop is shut. A caravan on the move shows the button greyed, saying to make camp.
+- **Typing needs neither hearing nor speech**, so a colonist who cannot talk can work the laptop's mail.
+- **Its battery lasts about a day and a half of use** and is drawn on only while the mail window is open at it. It warns when low, and
+  near empty it shuts itself, closing the window with a message, to keep enough charge to start again. Set it down beside a power
+  conduit or anything powered and it charges in about four hours.
+
 ## [0.363.0] - 2026-12-09 - Draft
 
 ### Added

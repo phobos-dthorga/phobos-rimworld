@@ -312,6 +312,10 @@ one patient stands beside advice by call, by the same rule.
 **And by its slice 5** ([the world writes](radio-mail.md#slice-5-as-built), Radio 0.196.0): what towns, people you have met and strangers write comes by the same, and so do your answers.
 **And by its slice 6** ([eyes on the mail](radio-mail.md#slice-6-as-built), Radio 0.197.0): a hop by VHF, UHF, HF or satellite may be overheard by enemies, with a setting that is off at first; a hop by microwave never is, which is one more reason to build a chain of relays.
 **Leaned on by the over-the-horizon radar** ([its slices 1 and 2](radio-over-the-horizon.md#slices-1-and-2-as-built), Radio 0.200.0): its two sites are built on the relay mast's own class, so they take dishes, masts for data and mailboxes, wear and are raided by the same setting, and send their picture home through the same relays.
+**Leaned on by the field laptop** ([slice 1 as built](radio-pocket-computers.md#slice-1-as-built-10-dec-2026), Radio 0.364.0): a camp's laptop
+desk sends its mail by data radio through the relays that carry data, as a station does, from its carrier's hand-held or manpack. It needs
+nothing new of them; a camp far from home will often need one.
+
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([built in 0.199.0](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.
