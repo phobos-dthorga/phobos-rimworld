@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.569.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Terrain following** (UA10). An aircraft with a terrain-following radar switched on flies each leg about 60 m over its highest ground,
+  under the height where enemy radars lose it against the hills. The thicker air low down changes its speed and fuel as any height does:
+  a jet or a propeller aircraft goes slower and burns more for each tile, a helicopter burns less. Its flight readout says why it flies low.
+
+### Fixed
+
+- **Enemy air defences judged an aircraft's height over the sea, not over the ground.** Over high ground a plane looked higher to them
+  than it was, so it was seen sooner and the ground's clutter never hid it. Every radar now reads its height over the ground beneath.
+
+### For modders
+
+- An electrical load's new followsTerrain marks a terrain-following radar: while it is fitted and switched on, legs are flown at
+  CruiseRule.TerrainFollowingMetres over their ground (CruiseLimit.Low). AirCombat.MetresOverGround gives an aircraft's height over a
+  tile's ground, for anything that asks.
+
 ## [0.568.0] - 2026-12-10 - Draft
 
 ### Added

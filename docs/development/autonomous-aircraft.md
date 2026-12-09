@@ -16,7 +16,12 @@ ends home when the charge leaves the world map, or on the hold's bingo; it warns
 and moving convoys its own radar sees within 4 tiles of the charge [A], through the sensor seam, UA1's first reader for contacts; an
 escort with no radar, or with it off, warns of nothing. A player's order, like a hold, so a crewless escort's link is not judged under it,
 as UA4 leaves a player's hold alone. UA2's motion still waits for a reader: the warning needs no heading. Other factions do not escort.
-The relays it leans on: [radio advice and relays](radio-advice-and-relays.md#relays)).
+The relays it leans on: [radio advice and relays](radio-advice-and-relays.md#relays)); and from step 5, UA10 (Framework 0.569.0, Vehicles
+0.149.0: a load marked `followsTerrain`, the Osprey's terrain radar, now a switch off by default [A], flies each leg at
+`CruiseRule.TerrainFollowingMetres`, 60 m [A], over its highest ground, `CruiseLimit.Low`, under the 100 m clutter line; the speed and fuel
+follow from the height as any leg's, so a propeller or jet pays and a rotor gains. Read at each leg, so a switch in flight holds from the
+next. **Found while building it**: enemy air defences took a leg's height, which is over the sea, as height over the ground; every radar now
+reads `AirCombat.MetresOverGround`. Night and weather at full speed still wait for their own rule. The radar still emits, for UA9 and UA26).
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).

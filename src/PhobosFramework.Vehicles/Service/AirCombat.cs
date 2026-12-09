@@ -173,6 +173,20 @@ public static class AirCombat
         return spec.cruiseMetres;
     }
 
+    /// <summary>
+    /// The height it flies over the ground of a tile, metres (UA10, Framework 0.569.0): where the cruising height between tiles governs it, the
+    /// leg's height less that tile's ground, since a leg's height is over the sea; else its track's own figure, which is over the ground already,
+    /// low without oxygen. One place for every reader: enemy radars, our radars, the flight's radios and its jammer pods. Before it, the
+    /// enemy's radars took the leg's height over the sea as height over the ground, and the others took a track's figure less the ground.
+    /// </summary>
+    public static double MetresOverGround(VehiclePawn? vehicle, PlanetTile tile)
+    {
+        if (CruiseHeight.Current(vehicle) is { } leg) return Math.Max(0.0, leg.HeightMetres - Phobos.Framework.WorldMap.TileAir.ElevationMetres(tile));
+        AirTrackSpec spec = Track(vehicle);
+        if (CruiseHeight.FollowsTerrain(vehicle)) return Math.Min(spec.lowCruiseMetres, CruiseRule.TerrainFollowingMetres);
+        return FliesLow(vehicle) ? spec.lowCruiseMetres : spec.cruiseMetres;
+    }
+
     // ---- Countermeasures (A16) ----
 
     /// <summary>The dispensers' magazine (Framework 0.180.0), settled at its first look: a save's cargo cartridges moved in, another faction's

@@ -32,7 +32,7 @@ public sealed class AircraftRadarTargets : IRadarTargetSource, IMapRadarTargetSo
             PlanetTile tile = FlightPlace.TileUnder(flight);
             if (!tile.Valid) continue;
             AirTrackSpec spec = AirCombat.Track(vehicle);
-            double height = System.Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, spec, out _) - TileAir.ElevationMetres(tile));
+            double height = AirCombat.MetresOverGround(vehicle, tile);
             into.Add(new RadarTarget(flight, tile, height, spec.RadarSquareMetres, vehicle.Faction, vehicle.LabelShortCap, RadarContactKind.Aircraft, true)
             {
                 // Radio 0.245.0 (slice 34 of the 6 Dec 2026 round): a transponder answering everyone is known at first sight, whosever it is.

@@ -38,7 +38,7 @@ public static class FlightRadio
         bool holding = HoldStation.Holding(flight);
         PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : FlightPlace.TileUnder(flight);
         if (!tile.Valid) return (tile, 0, true, true);
-        double metres = Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - TileAir.ElevationMetres(tile));
+        double metres = AirCombat.MetresOverGround(vehicle, tile);
         return (tile, metres, true, !holding);
     }
 

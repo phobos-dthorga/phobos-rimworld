@@ -959,6 +959,7 @@
   <PhobosVehicleSystems_CruiseWhyCeiling>its engines cannot climb higher at its weight</PhobosVehicleSystems_CruiseWhyCeiling>
   <PhobosVehicleSystems_CruiseWhyOxygen>someone aboard has no oxygen</PhobosVehicleSystems_CruiseWhyOxygen>
   <PhobosVehicleSystems_CruiseWhyGround>it must climb over high ground</PhobosVehicleSystems_CruiseWhyGround>
+  <PhobosVehicleSystems_CruiseWhyLow>it follows the ground low under its terrain radar</PhobosVehicleSystems_CruiseWhyLow>
   <PhobosVehicleSystems_CruisePlainCostly>The {VEHICLE} will fly this stretch away from its best height, because {WHY}: slower or thirstier than usual.</PhobosVehicleSystems_CruisePlainCostly>
   <PhobosVehicleSystems_CruisePlainFine>The {VEHICLE} will fly this stretch away from its best height, because {WHY}, at little cost.</PhobosVehicleSystems_CruisePlainFine>
   <PhobosVehicleSystems_CruiseFigures>The {VEHICLE} will fly this stretch at {METRES} m, because {WHY}: {FUEL} of its usual fuel over the same ground, at {SPEED} of its speed.</PhobosVehicleSystems_CruiseFigures>

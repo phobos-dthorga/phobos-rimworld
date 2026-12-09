@@ -1098,10 +1098,17 @@
         <when Class="Phobos.VehicleSystems.When_EngineRunning" />
       </li>
       <li>
+        <!-- UA10 (D'thorga Vehicles with Framework 0.569.0): a switch, off by default. Switched on, the Osprey follows the ground low, about
+             60 m over the highest ground of each leg [A], under an enemy radar's clutter line; the thicker air low down changes its speed
+             and fuel as the cruising height between tiles says. The radar still emits while it runs. -->
         <name>terrainRadar</name>
         <label>terrain-following radar</label>
-        <description>The radar in the nose, sweeping the ground ahead.</description>
+        <description>The radar in the nose, sweeping the ground ahead. Switched on, the aircraft flies low and follows the ground, where enemy radars lose it against the hills. Low down the air is thicker, so it flies slower and burns more fuel for each tile.</description>
         <amps>20</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <followsTerrain>true</followsTerrain>
+        <iconPath>Phobos/Vehicles/Osprey/Upgrades/TerrainRadar</iconPath>
         <shedOrder>3</shedOrder>
         <available Class="Phobos.VehicleSystems.When_StatAbove">
           <stat>Phobos_TerrainRadar</stat>

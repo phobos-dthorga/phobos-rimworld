@@ -26,6 +26,8 @@ public enum CruiseLimit
     Ground,
     /// <summary>The highest ground on the leg, with its clearance, is above what the engines can climb to.</summary>
     Refused,
+    /// <summary>Following the ground low, under a terrain-following radar (UA10): the height over the highest ground on the leg.</summary>
+    Low,
 }
 
 /// <summary>What an aircraft that has lost an engine partway along a leg does.</summary>
@@ -88,6 +90,15 @@ public static class CruiseRule
     /// <summary>Highest a leg is ever flown, metres: the top of the troposphere, where the standard atmosphere's formula stops holding.
     /// A published ceiling above it is read as this.</summary>
     public const double HighestMetres = AirRule.TroposphereTopMetres;
+
+    /// <summary>Height a terrain-following radar holds over the ground, metres (UA10): about 200 ft, a common low-level setting, under the
+    /// 100 m where an enemy radar loses an aircraft in the clutter of the ground. Authored, unverified against any one aircraft's manual.</summary>
+    public const double TerrainFollowingMetres = 60;
+
+    /// <summary>The height a leg is flown at when following the ground: its highest ground of any kind plus
+    /// <see cref="TerrainFollowingMetres"/> (each NaN or below the sea for none).</summary>
+    public static double FollowingFloor(double highestMetres, double highestMountainousMetres) =>
+        Math.Max(0, Math.Max(Clean(highestMetres), Clean(highestMountainousMetres))) + TerrainFollowingMetres;
 
     /// <summary>The clearance kept above ground of this kind.</summary>
     public static double Clearance(bool mountainous) => mountainous ? MountainClearanceMetres : ClearanceMetres;
@@ -189,10 +200,11 @@ public static class CruiseRule
 
     /// <summary>
     /// One leg. <paramref name="oxygenLineMetres"/> is NaN when nobody aboard needs it (oxygen for all, a pressurised cabin, nobody
-    /// breathing). <paramref name="floorMetres"/> is the ground plus its clearance (<see cref="Floor"/>).
+    /// breathing). <paramref name="floorMetres"/> is the ground plus its clearance (<see cref="Floor"/>), or with <paramref name="low"/>
+    /// the ground plus a terrain-following radar's height (<see cref="FollowingFloor"/>), which the leg is then flown at.
     /// </summary>
     public static CruiseLeg Leg(CruiseLift lift, double designMetres, double publishedCeilingMetres, double weightShare, double engineShare,
-        double oxygenLineMetres, double floorMetres)
+        double oxygenLineMetres, double floorMetres, bool low = false)
     {
         double ceiling = CeilingNow(publishedCeilingMetres, weightShare, engineShare);
         double height = Math.Min(Math.Max(0, designMetres), HighestMetres);
@@ -213,6 +225,11 @@ public static class CruiseRule
             // finds itself on anyway (an engine lost on the way).
             height = Math.Min(floorMetres, HighestMetres);
             limit = CruiseLimit.Refused;
+        }
+        else if (low)
+        {
+            height = floorMetres;
+            limit = CruiseLimit.Low;
         }
         else if (height < floorMetres)
         {

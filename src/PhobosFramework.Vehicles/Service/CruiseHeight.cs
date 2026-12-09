@@ -82,7 +82,11 @@ public static class CruiseHeight
     const int MaxGroundEntries = 256;
 
     /// <summary>The height a leg must be flown at to clear its ground, metres; NaN where the leg cannot be walked (a tile off the surface).</summary>
-    public static double Floor(PlanetTile from, PlanetTile to)
+    public static double Floor(PlanetTile from, PlanetTile to) => Floor(from, to, low: false);
+
+    /// <summary>The same, or with <paramref name="low"/> the height a terrain-following radar holds over that ground (UA10,
+    /// <see cref="CruiseRule.FollowingFloor"/>).</summary>
+    public static double Floor(PlanetTile from, PlanetTile to, bool low)
     {
         if (Find.World != groundWorld)
         {
@@ -96,22 +100,41 @@ public static class CruiseHeight
             found = (highest, mountains, read);
             ground[(from, to)] = found;
         }
-        return found.read ? CruiseRule.Floor(found.highest, found.mountains) : double.NaN;
+        if (!found.read) return double.NaN;
+        return low ? CruiseRule.FollowingFloor(found.highest, found.mountains) : CruiseRule.Floor(found.highest, found.mountains);
+    }
+
+    /// <summary>
+    /// Whether the aircraft follows the ground low (UA10, Framework 0.569.0): a load of its marked as following the terrain (the Osprey's
+    /// terrain radar) is fitted and switched on. Read at each leg, so a switch thrown in flight holds from the next leg.
+    /// </summary>
+    public static bool FollowsTerrain(VehiclePawn? vehicle)
+    {
+        if (vehicle?.GetComp<CompPhobosVehicleSystems>() is not { } comp) return false;
+        foreach (ElectricalLoadSpec load in comp.Loads)
+            if (load.followsTerrain && comp.LoadSwitchedOn(load.name)) return true;
+        return false;
     }
 
     /// <summary>One leg for this aircraft as it is now (weight, engines, people aboard), or null when the rule does not govern it or the leg
     /// cannot be walked.</summary>
-    public static CruiseLeg? Leg(VehiclePawn vehicle, PlanetTile from, PlanetTile to, double fuelBurnedBefore = 0) =>
-        LegOver(vehicle, Floor(from, to), fuelBurnedBefore);
+    public static CruiseLeg? Leg(VehiclePawn vehicle, PlanetTile from, PlanetTile to, double fuelBurnedBefore = 0)
+    {
+        bool low = FollowsTerrain(vehicle);
+        CruiseLeg? leg = LegOver(vehicle, Floor(from, to, low), fuelBurnedBefore, low);
+        if (leg is { Limit: CruiseLimit.Low } flown && Seen.Wants("flight.terrain-following", vehicle))
+            Seen.Note("flight.terrain-following", vehicle, values: new List<KeyValuePair<string, double>> { new("metres", flown.HeightMetres) });
+        return leg;
+    }
 
     /// <summary>A leg over ground that asks this height (ground and clearance), for this aircraft as it is now; null when the rule does not
     /// govern it or the height is unknown.</summary>
-    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0)
+    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0, bool low = false)
     {
         if (Spec(vehicle, out Powertrain? train) is not { } spec || train == null || double.IsNaN(floor)) return null;
         double mass = Math.Max(1, train.MassKg() - Math.Max(0, fuelBurnedBefore) * train.FuelKgPerUnit);
         double share = mass / Math.Max(1, train.MaxGrossKg());
-        return CruiseRule.Leg(spec.lift, spec.designMetres, spec.ceilingMetres, share, train.WorkingEngineShare, OxygenLine(vehicle, spec), floor);
+        return CruiseRule.Leg(spec.lift, spec.designMetres, spec.ceilingMetres, share, train.WorkingEngineShare, OxygenLine(vehicle, spec), floor, low);
     }
 
     /// <summary>The kilograms this aircraft must shed to fly a refused leg, or NaN when no weight would do (it must route round).</summary>
@@ -209,8 +232,9 @@ public static class CruiseHeight
         int here = CruiseRule.TileAlong(Transition != null ? Transition(flight) : 0f, legTiles.Count);
         TileAir.Highest(legTiles, here, legTiles.Count - 1, out float aheadHigh, out float aheadMountains);
         TileAir.Highest(legTiles, 0, here, out float backHigh, out float backMountains);
-        CruiseLeg? ahead = LegOver(vehicle, CruiseRule.Floor(aheadHigh, aheadMountains));
-        CruiseLeg? back = LegOver(vehicle, CruiseRule.Floor(backHigh, backMountains));
+        bool low = FollowsTerrain(vehicle);
+        CruiseLeg? ahead = LegOver(vehicle, low ? CruiseRule.FollowingFloor(aheadHigh, aheadMountains) : CruiseRule.Floor(aheadHigh, aheadMountains), 0, low);
+        CruiseLeg? back = LegOver(vehicle, low ? CruiseRule.FollowingFloor(backHigh, backMountains) : CruiseRule.Floor(backHigh, backMountains), 0, low);
         if (ahead is not { } onward) return;
         bool canSetDown = CargoRefuel.NoLandingReason(from) == null;
         CruiseTurn turn = Settings.showOnly ? CruiseTurn.FlyOn : CruiseRule.AfterEngineLost(onward.Flyable, back?.Flyable == true, canSetDown);
@@ -276,6 +300,7 @@ public static class CruiseHeight
         {
             CruiseLimit.Ceiling => "PhobosVehicleSystems_CruiseWhyCeiling".Translate().Resolve(),
             CruiseLimit.Oxygen => "PhobosVehicleSystems_CruiseWhyOxygen".Translate().Resolve(),
+            CruiseLimit.Low => "PhobosVehicleSystems_CruiseWhyLow".Translate().Resolve(),
             _ => "PhobosVehicleSystems_CruiseWhyGround".Translate().Resolve(),
         };
         if (mode == DisplayMode.Plain)

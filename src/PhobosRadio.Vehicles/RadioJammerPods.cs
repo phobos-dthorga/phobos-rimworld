@@ -52,7 +52,7 @@ public static class RadioJammerPods
             bool holding = HoldStation.Holding(flight);
             PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : FlightPlace.TileUnder(flight);
             if (!tile.Valid) continue;
-            double heightMetres = System.Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - TileAir.ElevationMetres(tile));
+            double heightMetres = AirCombat.MetresOverGround(vehicle, tile);
             var variant = holding ? "holding" : "transit";
             if (Seen.Wants("radio.jam-pod", vehicle, variant))
                 Seen.Note("radio.jam-pod", vehicle, heightMetres.ToString("0") + " m over the ground", variant);

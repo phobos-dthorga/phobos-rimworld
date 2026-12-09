@@ -5,6 +5,13 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.370.0] - 2026-12-10 - Draft
+
+### Fixed
+
+- **An aircraft's radar, radio and jammer reach take its height over the ground from one place** (with D'thorga Framework 0.569.0), so
+  they agree with the enemy's air defences, and an aircraft flying low under its terrain radar is low to all of them.
+
 ## [0.369.0] - 2026-12-10 - Draft
 
 ### Fixed

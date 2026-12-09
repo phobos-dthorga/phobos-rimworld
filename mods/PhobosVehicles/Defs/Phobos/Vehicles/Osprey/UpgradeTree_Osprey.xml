@@ -150,13 +150,13 @@
       </graphicOverlays>
     </li>
     <li>
-      <!-- The Air Force version's terrain-following radar [S], in a fuller nose. Its draw is the avionics rule's radar figure (20 A); what it
-           lets the aircraft do, fly at full speed at night and in weather, waits for a night-and-weather rule for every aircraft (owner's
-           choice of 19 Nov 2026: the node now, its effect later). -->
+      <!-- The Air Force version's terrain-following radar [S], in a fuller nose. Its draw is the avionics rule's radar figure (20 A). Its
+           switch flies the aircraft low over the ground (UA10, Framework 0.569.0: the Osprey's terrainRadar load); flying at full speed at
+           night and in weather still waits for a night-and-weather rule for every aircraft (owner's choice of 19 Nov 2026). -->
       <key>TerrainRadar</key>
       <label>Terrain-following radar</label>
       <displayLabel>true</displayLabel>
-      <description>A terrain-following radar in a fuller nose. It draws power while the engines run.</description>
+      <description>A terrain-following radar in a fuller nose. Switched on, it flies the aircraft low over the ground, under enemy radars. It draws power while it runs.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/TerrainRadar</icon>
       <work>3500</work>
       <gridCoordinate>(7, 2)</gridCoordinate>

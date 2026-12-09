@@ -4,6 +4,14 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.149.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The Osprey's terrain-following radar flies it low** (UA10, with D'thorga Framework 0.569.0). The radar is now a switch in its Systems
+  tab, off at first. Switched on, the Osprey follows the ground about 60 m up, where enemy radars lose it against the hills; it flies
+  slower and burns more fuel for each tile down there, and the radar still draws power and can be heard.
+
 ## [0.148.0] - 2026-12-09 - Draft
 
 ### Changed

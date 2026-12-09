@@ -151,4 +151,31 @@ public class CruiseRuleTests
         Assert.Equal(leg.FuelFactor / leg.SpeedFactor, leg.FuelPerDistance, 9);
         Assert.Equal(1, CruiseLeg.AsAuthored(1000).FuelPerDistance, 9);
     }
+
+    [Fact]
+    public void FollowingTheGroundHoldsSixtyMetresOverItsHighestPoint()
+    {
+        Assert.Equal(60, CruiseRule.FollowingFloor(double.NaN, double.NaN), 9);
+        Assert.Equal(1060, CruiseRule.FollowingFloor(1000, double.NaN), 9);
+        Assert.Equal(3060, CruiseRule.FollowingFloor(1000, 3000), 9);
+        Assert.Equal(60, CruiseRule.FollowingFloor(-50, double.NaN), 9);
+    }
+
+    [Fact]
+    public void ALowLegIsFlownAtItsFollowingFloor()
+    {
+        CruiseLeg low = CruiseRule.Leg(CruiseLift.Rotor, 4600, 7620, 1, 1, NoOxygenLine, CruiseRule.FollowingFloor(500, double.NaN), low: true);
+        Assert.Equal(CruiseLimit.Low, low.Limit);
+        Assert.Equal(560, low.HeightMetres, 9);
+        CruiseLeg high = CruiseRule.Leg(CruiseLift.Rotor, 4600, 7620, 1, 1, NoOxygenLine, CruiseRule.Floor(500, double.NaN));
+        // Thicker air low down: a rotor burns less there.
+        Assert.True(low.FuelFactor < high.FuelFactor);
+    }
+
+    [Fact]
+    public void GroundAboveTheCeilingIsStillRefusedWhenFollowingIt()
+    {
+        CruiseLeg leg = CruiseRule.Leg(CruiseLift.Jet, 7000, 3000, 1, 1, NoOxygenLine, CruiseRule.FollowingFloor(4000, double.NaN), low: true);
+        Assert.Equal(CruiseLimit.Refused, leg.Limit);
+    }
 }

@@ -97,8 +97,7 @@ public static class VehicleDevices
     };
 
     /// <summary>Its cruising height over a tile's plain, in metres.</summary>
-    static double CruiseMetresOver(VehiclePawn vehicle, PlanetTile tile) =>
-        AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - TileAir.ElevationMetres(tile);
+    static double CruiseMetresOver(VehiclePawn vehicle, PlanetTile tile) => AirCombat.MetresOverGround(vehicle, tile);
 
     /// <summary>Whether the fitting granting this device is on a standing part and its feed is met now (its load running, where it has one).</summary>
     public static bool Works(VehiclePawn vehicle, string grant) => Feeds.Works(vehicle, grant);

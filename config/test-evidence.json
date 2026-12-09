@@ -2003,6 +2003,7 @@
     "2176": ["vehicles.idle-to-charge"],
     "2177": ["vehicles.reform-cargo-asked"],
     "2178": ["vehicles.cargo-moved"],
+    "2179": [{"key": "flight.terrain-following", "expect": {"metres": ">= 60"}}],
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

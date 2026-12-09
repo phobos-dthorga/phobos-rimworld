@@ -677,6 +677,10 @@ public class ElectricalLoadSpec
     [MustTranslate] public string standbyLabel = "";
     /// <summary>The same while the load switches itself (<see cref="autoOn"/>), which waits for more. Empty: <see cref="standbyLabel"/>.</summary>
     [MustTranslate] public string autoStandbyLabel = "";
+    /// <summary>The aircraft follows the ground low while this load is fitted and switched on (UA10, Framework 0.569.0: a terrain-following
+    /// radar). Each leg is then flown at <c>CruiseRule.TerrainFollowingMetres</c> over its highest ground, under an enemy radar's clutter
+    /// line, with what the thicker air does to its speed and fuel.</summary>
+    public bool followsTerrain;
 }
 
 public enum AvionicsAmps
