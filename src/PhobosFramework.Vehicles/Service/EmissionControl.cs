@@ -11,8 +11,8 @@ namespace Phobos.VehicleSystems;
 /// Emission control (UA9, Framework 0.570.0; docs/development/autonomous-aircraft.md): a vehicle of the player's told to go quiet keeps its radar
 /// from transmitting, so enemy sites no longer hear it (<see cref="CarriedRadars.Transmitting"/>, the one place every reader asks), while what
 /// only listens (direction finding, the warning receiver) carries on. A crewless aircraft goes quiet by itself when a hostile radar tracks it
-/// [A]; once the player has switched it back on by hand, it keeps radiating until told to go quiet again. Its control link is no emitter yet
-/// (UA26), so going quiet changes nothing on it.
+/// [A]; once the player has switched it back on by hand, it keeps radiating until told to go quiet again. Since the Radio's UA26 a crewless
+/// aircraft's control link is heard too while it answers home; quiet, it only listens for orders, so it keeps its link and is not heard.
 /// <para>Cost: one dictionary look in <see cref="Quiet"/>, empty until the player uses it.</para>
 /// </summary>
 public static class EmissionControl

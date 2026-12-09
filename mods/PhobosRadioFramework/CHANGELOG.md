@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.374.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A crewless aircraft's radio can be heard** (UA26, with D'thorga Framework 0.572.0). While an aircraft flying with nobody aboard is in
+  touch with home, its radio answers every order, and enemy listening sites hear it as they hear a carried radar: they warn their missile
+  sites and send an aircraft to look. Told to go quiet, it only listens, keeping its orders. The setting "Other factions hear our carried
+  radars" now covers this too; its description says so.
+
 ## [0.373.0] - 2026-12-10 - Draft
 
 ### Changed

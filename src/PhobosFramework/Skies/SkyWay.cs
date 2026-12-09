@@ -107,6 +107,10 @@ public sealed class SkyWay
         return at;
     }
 
+    /// <summary>The tile beneath its turning place, where it goes round by one (UA6, Framework 0.572.0), for a flight that needs tiles to fly
+    /// through; invalid on a straight way.</summary>
+    public PlanetTile ViaTile => Via is { } turn && Known && radians > 0.0 ? TileAt(SkyRule.Angle(points[0], turn) / radians) : PlanetTile.Invalid;
+
     /// <summary>The tile beneath it at this share of the way.</summary>
     public PlanetTile TileAt(double share)
     {

@@ -35,7 +35,18 @@ sizes wait for a drone of ours (UA19, later): any Def can already set `radarSqua
 UA11's "missions avoid heavy rain" waits for a rule in which rain harms or slows an aircraft; with none, avoiding it would only lengthen
 the flight. Jamming over the world map, away from any map, is not modelled for a carried radar.) **UA12 already stood**: every aircraft's
 transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it. **UA8's picture is queued** (10 Dec 2026): the heat camera turret's paid request, `assets/phobos-framework/requests/heat-camera-paid.json`, two tries,
-waits in `config/art.json` for the owner to run and pick; the turret is built once its picture is picked.
+waits in `config/art.json` for the owner to run and pick; the turret is built once its picture is picked. Step 6 (the owner's yes of 10 Dec
+2026 to the order UA6, UA26, UA15 and the agent's leans): UA6 (Framework 0.572.0: `ThreatRoutes`, the dispatches' own `Skies.Round`, now
+with a filter so a player's aircraft weighs only known sites that are no friend's; the margin kept is each site's own missile reach, nothing
+added [O]; the turn is `SkyWay.ViaTile`, flown as a two-tile flight. A crewless round chooses by `ThreatPolicyRule.Choose`: round where one
+is found, its fuel allows (the straight burn made longer by the detour's share, with the rounds' margin) and it is within the risk, even when
+straight would be allowed [O]; else straight within the risk; else it waits. In flight, a crewless aircraft turns when its warning receiver
+first hears a site track it, toward its next place, keeping the rest of its path; a hold is left alone. A crewed aircraft's box before a
+one-leg launch offers Go round as a third button. Not planned again further than one turn, and never round sites the colony does not know); UA26 (Radio 0.374.0: a crewless aircraft in flight
+whose link carries orders is heard by `CarriedRadarHearing`'s own sum, the radar sites' listening reach, horizon and high ground [O: no new
+figure], with its own message, the same warning and the same sortie; Go quiet makes it only listen, keeping the link [A], and a pulse-tripped
+set is silent. Under the existing setting "Other factions hear our carried radars", its description widened. Not yet heard: a crewless
+convoy's link on the ground, and links heard by an enemy's direction finding on a map rather than its sites).
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).

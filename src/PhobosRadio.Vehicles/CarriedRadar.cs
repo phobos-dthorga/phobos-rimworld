@@ -414,16 +414,32 @@ public static class CarriedRadarHearing
         lastTick = now;
         if (now % LookTicks != 0 || !RadioMod.Settings.carriedRadarHeard || !WorldComponent_PhobosSkies.InUse) return;
         if (WorldComponent_PhobosSkies.Current is not { } skies) return;
-        // Radio 0.257.0: from the one list of radars that transmit, which holds the convoys' raised masts too.
-        List<VehiclePawn> transmitting = CarriedRadarFleet.Transmitting();
-        if (transmitting.Count == 0) return;
         IReadOnlyList<SkySite> sites = skies.Sites;
         RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (VehiclePawn vehicle in transmitting)
+        // Radio 0.257.0: from the one list of radars that transmit, which holds the convoys' raised masts too.
+        foreach (VehiclePawn vehicle in CarriedRadarFleet.Transmitting())
         {
             if (CarriedRadars.Of(vehicle) is not { } radar) continue;
             DevicePlace place = CarriedRadars.Place(vehicle, radar);
-            if (!place.Valid) continue;
+            if (place.Valid) Hear(skies, sites, vehicle, place, link: false, rules);
+        }
+        // UA26 (Radio 0.374.0): a crewless aircraft's control link is on the air too, its replies going home all the while it is in touch,
+        // and heard by the same sum [the agent's lean, taken by the owner on 10 Dec 2026: no new figure]. Quiet, it only listens for orders.
+        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
+        {
+            if (thing is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer) continue;
+            if (!FlightRadio.Crewless(vehicle) || EmissionControl.Quiet(vehicle) || RadioPulse.Tripped(vehicle)) continue;
+            if (FlightRadio.Of(flight) is not { CarriesOrders: true }) continue;
+            DevicePlace place = VehicleDevices.PlaceOf(vehicle, 0f);
+            if (place.Valid) Hear(skies, sites, vehicle, place, link: true, rules);
+        }
+    }
+
+    /// <summary>Whether an enemy site hears this vehicle transmit from where it is, by the radar sites' listening sum; a site that hears it warns
+    /// its faction, sends an aircraft to look, and the player is told what was heard.</summary>
+    static void Hear(WorldComponent_PhobosSkies skies, IReadOnlyList<SkySite> sites, VehiclePawn vehicle, DevicePlace place, bool link, RadioRulesDef rules)
+    {
+        {
             foreach (SkySite site in sites)
             {
                 if (site.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) continue;
@@ -434,9 +450,12 @@ public static class CarriedRadarHearing
                 if (metres > RadarRule.SeenRangeMetres(listensTiles * rules.radarMetresPerWorldTile, place.heightMetres, SkyRule.AntennaMetres)) continue;
                 if (MapComponent_PhobosRadar.Shadowed(site.Tile, place.tile, SkyRule.AntennaMetres, place.heightMetres, metres, rules)) continue;
                 if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
-                if (Seen.Wants("radio.carried-radar-heard", vehicle))
+                if (link && Seen.Wants("radio.crewless-link-heard", vehicle))
+                    Seen.Note("radio.crewless-link-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
+                else if (!link && Seen.Wants("radio.carried-radar-heard", vehicle))
                     Seen.Note("radio.carried-radar-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
-                string text = "PhobosCarriedRadar_Heard".Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"), HeardHours.Named("HOURS")).Resolve();
+                string text = (link ? "PhobosCrewlessLink_Heard" : "PhobosCarriedRadar_Heard").Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"),
+                    HeardHours.Named("HOURS")).Resolve();
                 // Radio 0.259.0 (RMV9): and its faction sends an aircraft to look.
                 if (CarriedRadarSorties.Send(site, faction, vehicle, place)) text += " " + "PhobosCarriedRadar_SortieSent".Translate(faction.Name.Named("FACTION")).Resolve();
                 Messages.Message(text,

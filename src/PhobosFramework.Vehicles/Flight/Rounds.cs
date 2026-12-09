@@ -5,6 +5,7 @@ using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using SmashTools.Targeting;
@@ -396,7 +397,7 @@ public sealed class CompPhobosRound : VehicleComp
         }
         // UA5: with nobody aboard to answer the box before a risky launch, its policy decides here, before it leaves.
         if (crewless && ThreatRefusal(next) is { } threat) return threat;
-        if (Vehicle.CompFueledTravel is { } fuel)
+        if (Vehicle.CompFueledTravel is { } fuel && turn == null)
         {
             float needed = launcher.FuelNeededToLaunchAtDist(next.tile);
             if (!RoundRule.HasFuelFor(fuel.Fuel, needed))
@@ -408,15 +409,32 @@ public sealed class CompPhobosRound : VehicleComp
 
     static readonly List<SkyThreat> threats = new();
 
+    /// <summary>The tile its next leg turns at to go round known fire (UA6), from the leave check to the launch; never saved, as both happen at once.</summary>
+    PlanetTile? turn;
+
     /// <summary>Why a crewless round stays for known sites on its next leg, or null when it goes (saying so when it flies into fire). The risk it
-    /// takes is the player's setting (Framework 0.542.0).</summary>
+    /// takes is the player's setting (Framework 0.542.0); since 0.571.0 (UA6) it goes round where a way round is clearly safer and its fuel
+    /// allows (<see cref="ThreatPolicyRule.Choose"/>), the turn kept for <see cref="Fly"/>.</summary>
     string? ThreatRefusal(RoundStop next)
     {
+        turn = null;
         PlanetTile from = Vehicle.Spawned ? Vehicle.Map.Tile : Vehicle.GetCaravan()?.Tile ?? PlanetTile.Invalid;
         if (!from.Valid) return null;
         double chance = EnemySkies.KnownRisk(Vehicle, from, new[] { next.tile }, threats);
         FrameworkSettings settings = FrameworkMod.Settings;
-        if (!ThreatPolicyRule.Goes(chance, settings.crewlessRiskPercent, settings.crewlessIgnoreDefences, Skies.WorthSaying))
+        Detour? way = chance >= Skies.WorthSaying && !settings.crewlessIgnoreDefences ? ThreatRoutes.Find(Vehicle, from, next.tile) : null;
+        bool fuel = way is { } detour && ThreatRoutes.FuelFor(Vehicle, WorldPlaces.TilesApart(from, next.tile), detour);
+        ThreatChoice choice = ThreatPolicyRule.Choose(chance, way?.Round ?? double.NaN, fuel, settings.crewlessRiskPercent, settings.crewlessIgnoreDefences, Skies.WorthSaying);
+        if (choice == ThreatChoice.Round && way is { } round)
+        {
+            turn = round.Turn;
+            if (Seen.Wants("aircraft.threat-round", Vehicle, "before leaving"))
+                Seen.Note("aircraft.threat-round", Vehicle, variant: "before leaving", values: new List<KeyValuePair<string, double>> { new("straight", round.Straight), new("round", round.Round) });
+            Messages.Message("PhobosThreatRoute_Round".Translate(Vehicle.LabelShort.Named("VEHICLE"), next.Label.Named("PLACE"), SkyRule.Percent(round.Straight).Named("BEFORE"),
+                SkyRule.Percent(round.Round).Named("AFTER")).Resolve(), Vehicle, MessageTypeDefOf.CautionInput, false);
+            return null;
+        }
+        if (choice == ThreatChoice.Wait)
         {
             if (Seen.Wants("aircraft.unattended-refused", Vehicle)) Seen.Note("aircraft.unattended-refused", Vehicle, SkyRule.Percent(chance) + "%");
             return "PhobosRound_WaitThreat".Translate(SkyRule.Percent(chance).Named("CHANCE"), next.Label.Named("PLACE"), EnemySkies.ThreatLines(threats).Named("THREATS")).Resolve();
@@ -441,7 +459,9 @@ public sealed class CompPhobosRound : VehicleComp
     {
         RoundStop stop = stops[next];
         var data = new TargetData<GlobalTargetInfo>();
-        data.targets.Add(new GlobalTargetInfo(stop.tile));
+        // UA6: round known fire through its turn, where the leave check found one.
+        foreach (PlanetTile tile in ThreatRoutes.Through(turn, stop.tile)) data.targets.Add(new GlobalTargetInfo(tile));
+        turn = null;
         IArrivalAction action = ArrivalFor(stop);
         at = next;
         link = FlightLink.Linked;

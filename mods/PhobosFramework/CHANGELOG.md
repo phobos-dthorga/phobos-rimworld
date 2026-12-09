@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.572.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Routes round known air defences** (UA6). An aircraft flying itself with nobody aboard now takes a way round the enemy air defences
+  your colony knows of, through one turning place, wherever that is clearly safer and it carries the fuel for the longer way. It does so
+  even when going straight would be within the risk you allow, and waits only when no way round is safe enough. When an enemy radar tracks
+  it on the way, it turns round the defences it has just learnt of. With a crew aboard, the question before a risky flight offers Go round,
+  with its chance. Only sites you know of count; with "ignore air defences" on, it flies straight as before.
+
 ## [0.571.0] - 2026-12-10 - Draft
 
 ### Changed

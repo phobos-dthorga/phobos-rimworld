@@ -97,4 +97,9 @@ Turn it on for a flight through neutral skies, and off again over enemy ground.<
   <PhobosEnemySky_Hit>The {VEHICLE} was hit by {SITE}.</PhobosEnemySky_Hit>
   <PhobosEnemySky_Missed>{SITE} fired at the {VEHICLE} and missed.</PhobosEnemySky_Missed>
   <PhobosEnemySky_Lured>{SITE} fired at the {VEHICLE}: its chaff and flares drew the missile off.</PhobosEnemySky_Lured>
+
+  <!-- Routes round known fire (UA6, Framework 0.572.0) -->
+  <PhobosThreatRoute_GoRound>Go round ({CHANCE}%)</PhobosThreatRoute_GoRound>
+  <PhobosThreatRoute_Round>With nobody aboard, {VEHICLE} takes a way round to {PLACE}: the known air defences on the straight way give a {BEFORE}% chance of being hit, the way round {AFTER}%.</PhobosThreatRoute_Round>
+  <PhobosThreatRoute_TurnedInFlight>An enemy radar is tracking {VEHICLE}. With nobody aboard, it turns round the air defences it knows of: a {BEFORE}% chance of being hit straight on, {AFTER}% the way round.</PhobosThreatRoute_TurnedInFlight>
 </LanguageData>

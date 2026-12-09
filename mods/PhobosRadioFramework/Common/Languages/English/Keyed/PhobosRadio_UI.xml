@@ -239,4 +239,5 @@
   <PhobosCarriedRadar_SortieSent>{FACTION} is sending an aircraft to look there: move on before it comes.</PhobosCarriedRadar_SortieSent>
   <PhobosCarriedRadar_SortieFound>An aircraft of {FACTION} has found {VEHICLE}. Their missile sites are ready for it for another {HOURS} hours.</PhobosCarriedRadar_SortieFound>
   <PhobosCarriedRadar_Heard>{SITE} heard {VEHICLE}'s radar. Their missile sites are ready for it for the next {HOURS} hours: switch the radar to standby to stay quiet.</PhobosCarriedRadar_Heard>
+  <PhobosCrewlessLink_Heard>{SITE} heard the radio of {VEHICLE}, flying with nobody aboard, as it answered home. Their missile sites are ready for it for the next {HOURS} hours: tell it to go quiet and it will only listen for orders.</PhobosCrewlessLink_Heard>
 </LanguageData>

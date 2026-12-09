@@ -84,9 +84,12 @@ public static class Skies
     }
 
     /// <summary>The safest way round by one place, where that is clearly safer than straight across; else null. Of two as safe, the shorter.</summary>
-    public static SkyWay? Round(SkyWay straight, double share)
+    /// <param name="counts">Which threats are weighed (UA6, Framework 0.572.0): a player's aircraft steers round only the sites the colony knows
+    /// of, never by what it cannot know. Null: all of them, as for another faction's flight.</param>
+    public static SkyWay? Round(SkyWay straight, double share, Func<SkyThreat, bool>? counts = null)
     {
-        double worst = Chance(Along(straight, share));
+        double ChanceOf(SkyWay way) => counts == null ? Chance(Along(way, share)) : Chance(Along(way, share).Where(counts));
+        double worst = ChanceOf(straight);
         if (!straight.Known || worst <= 0.0) return null;
         SkyWay? best = null;
         double least = worst;
@@ -98,7 +101,7 @@ public static class Skies
             foreach (double side in new[] { off, -off })
             {
                 var way = new SkyWay(straight.Traveller, straight.From, straight.To, SkyRule.Beside(from, to, side));
-                double chance = Chance(Along(way, share));
+                double chance = ChanceOf(way);
                 if (chance > least - (best == null ? 0.0 : 0.005)) continue;
                 best = way;
                 least = chance;

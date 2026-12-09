@@ -97,6 +97,8 @@ public static class EnemySkies
                 {
                     AirCombat.Heard(flight, AirCombat.Warning.Tracked, site.Place);
                     skies.Learn(site, "heard", say: true);
+                    // UA6: with nobody aboard, it turns round the fire it now knows of, where it can.
+                    ThreatRoutes.Tracked(flight, vehicle);
                 }
             }
             bool nearest = share < 0.999 || tiles <= reach * Inside;
@@ -189,9 +191,10 @@ public static class EnemySkies
 
     /// <summary>
     /// Asks before an aircraft goes where sites the player knows of may fire at it. True when it may go now; otherwise a yes sends it. With
-    /// nobody aboard there is nobody to ask (UA5): it goes, its round having weighed the threat by its policy before it left.
+    /// nobody aboard there is nobody to ask (UA5): it goes, its round having weighed the threat by its policy before it left. For one leg with a
+    /// clearly safer way round that its fuel allows, the box offers that too (UA6), sending it through the turn.
     /// </summary>
-    internal static bool Confirm(VehiclePawn? vehicle, PlanetTile from, TargetData<GlobalTargetInfo> targets, Action relaunch)
+    internal static bool Confirm(VehiclePawn? vehicle, PlanetTile from, TargetData<GlobalTargetInfo> targets, Action<TargetData<GlobalTargetInfo>> relaunch)
     {
         if (!On || vehicle?.Faction != Faction.OfPlayer || targets.targets is not { Count: > 0 } stops || WorldComponent_PhobosSkies.Current == null) return true;
         if (!RemoteControl.CrewDrives(vehicle))
@@ -206,13 +209,28 @@ public static class EnemySkies
         if (chance < Skies.WorthSaying) return true;
         if (Seen.Wants("aircraft.enemy-sky-asked", vehicle)) Seen.Note("aircraft.enemy-sky-asked", vehicle, SkyRule.Percent(chance) + "%");
         string lines = ThreatLines(threats);
-        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosEnemySky_Confirm".Translate(vehicle.LabelShort.Named("VEHICLE"), lines.Named("THREATS"), SkyRule.Percent(chance).Named("CHANCE")).Resolve(), () =>
+        void Go(TargetData<GlobalTargetInfo> way)
         {
             cleared = vehicle;
             clearedFor = last;
             clearedTick = Find.TickManager.TicksGame;
-            relaunch();
-        }));
+            relaunch(way);
+        }
+        Dialog_MessageBox box = Dialog_MessageBox.CreateConfirmation("PhobosEnemySky_Confirm".Translate(vehicle.LabelShort.Named("VEHICLE"), lines.Named("THREATS"),
+            SkyRule.Percent(chance).Named("CHANCE")).Resolve(), () => Go(targets));
+        if (stops.Count == 1 && ThreatRoutes.Find(vehicle, from, last) is { } detour && ThreatRoutes.FuelFor(vehicle, WorldPlaces.TilesApart(from, last), detour))
+        {
+            var round = new TargetData<GlobalTargetInfo>();
+            foreach (PlanetTile tile in ThreatRoutes.Through(detour.Turn, last)) round.targets.Add(new GlobalTargetInfo(tile));
+            box.buttonCText = "PhobosThreatRoute_GoRound".Translate(SkyRule.Percent(detour.Round).Named("CHANCE")).Resolve();
+            box.buttonCAction = () =>
+            {
+                if (Seen.Wants("aircraft.threat-round", vehicle, "asked"))
+                    Seen.Note("aircraft.threat-round", vehicle, variant: "asked", values: new List<KeyValuePair<string, double>> { new("straight", detour.Straight), new("round", detour.Round) });
+                Go(round);
+            };
+        }
+        Find.WindowStack.Add(box);
         return false;
     }
 }
@@ -222,7 +240,7 @@ public static class EnemySkies
 public static class EnemySkiesFromMap
 {
     public static bool Prefix(CompVehicleLauncher __instance, TargetData<GlobalTargetInfo> targetData, IArrivalAction arrivalAction) =>
-        !__instance.Vehicle.Spawned || EnemySkies.Confirm(__instance.Vehicle, __instance.Vehicle.Map.Tile, targetData, () => __instance.Launch(targetData, arrivalAction));
+        !__instance.Vehicle.Spawned || EnemySkies.Confirm(__instance.Vehicle, __instance.Vehicle.Map.Tile, targetData, way => __instance.Launch(way, arrivalAction));
 }
 
 /// <summary>The same when one already in flight is sent somewhere new.</summary>
@@ -231,7 +249,7 @@ public static class EnemySkiesInFlight
 {
     public static bool Prefix(AerialVehicleInFlight __instance, TargetData<GlobalTargetInfo> targetData, IArrivalAction arrivalAction) =>
         __instance.Faction != Faction.OfPlayer
-        || EnemySkies.Confirm(__instance.Vehicle, FlightPlace.TileUnder(__instance) is { Valid: true } here ? here : __instance.Tile, targetData, () => __instance.Launch(targetData, arrivalAction));
+        || EnemySkies.Confirm(__instance.Vehicle, FlightPlace.TileUnder(__instance) is { Valid: true } here ? here : __instance.Tile, targetData, way => __instance.Launch(way, arrivalAction));
 }
 
 /// <summary>The same for a take-off from a convoy on the road.</summary>
@@ -239,5 +257,5 @@ public static class EnemySkiesInFlight
 public static class EnemySkiesFromCaravan
 {
     public static bool Prefix(VehicleCaravan __instance, TargetData<GlobalTargetInfo> targetData, IArrivalAction arrivalAction) =>
-        EnemySkies.Confirm(__instance.VehiclesListForReading.FirstOrDefault(static v => v.CompVehicleLauncher != null), __instance.Tile, targetData, () => __instance.Launch(targetData, arrivalAction));
+        EnemySkies.Confirm(__instance.VehiclesListForReading.FirstOrDefault(static v => v.CompVehicleLauncher != null), __instance.Tile, targetData, way => __instance.Launch(way, arrivalAction));
 }

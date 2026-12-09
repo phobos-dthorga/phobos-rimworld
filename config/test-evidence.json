@@ -2013,6 +2013,12 @@
     "2182": [{"key": "radio.carried-radar-world-rain", "expect": {"mm": "> 0"}}],
     "2183": [{"key": "framework.setup-wizard", "variant": "preset", "detail": "PhobosSetupQ_FarmingSoilRules*"}],
     "2185": [{"key": "framework.setup-wizard", "variant": "opened", "detail": "new questions or mods"}],
+    "2186": {"parts": {
+      "round before leaving": [{"key": "aircraft.threat-round", "variant": "before leaving"}],
+      "round when asked": [{"key": "aircraft.threat-round", "variant": "asked"}],
+      "turned in flight": [{"key": "aircraft.threat-round", "variant": "in flight"}]
+    }},
+    "2187": ["radio.crewless-link-heard"],
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]
