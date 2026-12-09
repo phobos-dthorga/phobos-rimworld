@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.152.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The harbour board** (Motor pool; working boats, WB32 and WB47): shows the sea outside now, the worst of the next 12 hours, and how
+  that would suit each of your boats on the map. Its signal mast reads 24 hours ahead and its powered display two days, and either
+  warns the colony of a coming gale. Needs D'thorga Framework 0.580.0.
+- **The mooring post** (WB16 and WB46): placed facing the water, it draws the berth it holds, green where a hull could lie and red
+  where something is in the way. A timber pile holds a hull 5 cells long; the cast-iron bollard, 11. Tying boats to it comes next.
+
+### Save compatibility
+
+- Safe to add and to remove: the buildings keep nothing but their upgrades.
+
 ## [0.151.0] - 2026-12-10 - Draft
 
 ### Changed

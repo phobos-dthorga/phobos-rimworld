@@ -27,6 +27,14 @@ public class BuildingUpgradeRuleTests
         Assert.Equal(UpgradeRefusal.Research, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: false, anotherOrder: false));
 
     [Fact]
+    public void OneThatFillsTheSamePlaceComesOffFirst()
+    {
+        Assert.Equal(UpgradeRefusal.InPlaceOf, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: false, researched: false, anotherOrder: false, rivalFitted: true));
+        Assert.Equal(UpgradeRefusal.Busy, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: true, rivalFitted: true));
+        Assert.Equal(UpgradeRefusal.None, BuildingUpgradeRule.CanOrder(fitted: false, prerequisiteFitted: true, researched: true, anotherOrder: false));
+    }
+
+    [Fact]
     public void AnUpgradeAnotherBuildsOnStaysOn() =>
         Assert.Equal(UpgradeRemoveRefusal.Needed, BuildingUpgradeRule.CanRemove(fitted: true, anotherFittedNeedsIt: true, anotherOrder: false));
 

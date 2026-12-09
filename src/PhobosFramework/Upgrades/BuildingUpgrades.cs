@@ -24,12 +24,14 @@ public static class BuildingUpgrades
     /// <summary>Why this upgrade cannot be ordered now, in the player's words, or null.</summary>
     public static string? Refusal(CompPhobosBuildingUpgrades comp, PhobosBuildingUpgradeDef def)
     {
+        PhobosBuildingUpgradeDef? rival = comp.Fitted.FirstOrDefault(def.Rival);
         UpgradeRefusal refusal = BuildingUpgradeRule.CanOrder(comp.Has(def), def.prerequisite == null || comp.Has(def.prerequisite), def.Researched,
-            comp.Ordered != null);
+            comp.Ordered != null, rival != null);
         return refusal switch
         {
             UpgradeRefusal.Fitted => "PhobosUpgrade_RefuseFitted".Translate(def.label.Named("UPGRADE")).Resolve(),
             UpgradeRefusal.Busy => "PhobosUpgrade_RefuseBusy".Translate(comp.Ordered!.label.Named("UPGRADE")).Resolve(),
+            UpgradeRefusal.InPlaceOf => "PhobosUpgrade_RefuseInPlaceOf".Translate(rival!.label.Named("OTHER"), def.label.Named("UPGRADE")).Resolve(),
             UpgradeRefusal.NeedsFirst => "PhobosUpgrade_RefuseNeedsFirst".Translate(def.prerequisite!.label.Named("FIRST")).Resolve(),
             UpgradeRefusal.Research => "PhobosUpgrade_RefuseResearch".Translate(def.researchPrerequisite!.label.Named("RESEARCH")).Resolve(),
             _ => null,

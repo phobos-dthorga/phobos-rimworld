@@ -123,4 +123,45 @@ public class SeaRuleTests
     [InlineData(19, 8)]
     [InlineData(40, 12)]
     public void TheBeaufortScale(double speed, int force) => Assert.Equal(force, SeaRule.Beaufort(speed));
+
+    static readonly SeaPlace Open = new(-38, 146, 0.2, Array.Empty<double>(), false);
+
+    [Fact]
+    public void AnHourAtAPlaceIsTheSumsTogether()
+    {
+        var sea = new SeaWindPattern(11);
+        SeaHour hour = SeaRule.At(sea, Open, 500);
+        Assert.Equal(sea.At(-38, 146, 500, 0.2), hour.Wind);
+        Assert.Equal(SeaRule.WaveHeight(sea.At(-38, 146, 500, 0.2).Speed, sea.At(-38, 146, 494, 0.2).Speed, sea.At(-38, 146, 488, 0.2).Speed, false, false), hour.Waves, 9);
+        Assert.Equal(SeaRule.State(hour.Waves), hour.State);
+        Assert.Equal(SeaRule.Beaufort(hour.Wind.Speed), hour.Force);
+    }
+
+    [Fact]
+    public void LandAllRoundAndALakeKeepTheWavesDown()
+    {
+        var sea = new SeaWindPattern(11);
+        var ringed = Open with { LandBearings = Enumerable.Range(0, 6).Select(i => i * 60.0).ToArray() };
+        for (int hour = 0; hour < 24 * 30; hour += 7)
+        {
+            Assert.Equal(SeaRule.At(sea, Open, hour).Waves * SeaRule.ShelteredShare, SeaRule.At(sea, ringed, hour).Waves, 9);
+            Assert.True(SeaRule.At(sea, Open with { Lake = true }, hour).Waves <= SeaRule.LakeHighest);
+        }
+    }
+
+    [Fact]
+    public void TheWorstAheadIsTheRoughestHourLookedAt()
+    {
+        var sea = new SeaWindPattern(23);
+        for (int start = 0; start < 24 * 60; start += 31)
+        {
+            SeaHour worst = SeaRule.Worst(sea, Open, start, 24, 3);
+            double roughest = Enumerable.Range(0, 9).Max(i => SeaRule.At(sea, Open, start + i * 3).Waves);
+            Assert.Equal(roughest, worst.Waves, 9);
+            Assert.InRange(worst.Hour, start, start + 24);
+        }
+        // The last hour counts even when the step does not land on it, and nothing ahead is the hour now.
+        Assert.True(SeaRule.Worst(sea, Open, 100, 10, 4).Waves >= SeaRule.At(sea, Open, 110).Waves);
+        Assert.Equal(SeaRule.At(sea, Open, 100), SeaRule.Worst(sea, Open, 100, 0, 3));
+    }
 }

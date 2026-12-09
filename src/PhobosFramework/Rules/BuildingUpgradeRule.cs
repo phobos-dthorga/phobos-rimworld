@@ -15,6 +15,8 @@ public enum UpgradeRefusal
     Research,
     /// <summary>Another upgrade is being fitted or taken off: one piece of work at a time on a building.</summary>
     Busy,
+    /// <summary>An upgrade that fills the same place is fitted (Framework 0.580.0): that one comes off first.</summary>
+    InPlaceOf,
 }
 
 /// <summary>Why a fitted upgrade cannot be taken off now.</summary>
@@ -35,10 +37,11 @@ public enum UpgradeRemoveRefusal
 public static class BuildingUpgradeRule
 {
     /// <summary>Whether an upgrade can be ordered: the first refusal that applies, in the order a player would want to hear them.</summary>
-    public static UpgradeRefusal CanOrder(bool fitted, bool prerequisiteFitted, bool researched, bool anotherOrder)
+    public static UpgradeRefusal CanOrder(bool fitted, bool prerequisiteFitted, bool researched, bool anotherOrder, bool rivalFitted = false)
     {
         if (fitted) return UpgradeRefusal.Fitted;
         if (anotherOrder) return UpgradeRefusal.Busy;
+        if (rivalFitted) return UpgradeRefusal.InPlaceOf;
         if (!prerequisiteFitted) return UpgradeRefusal.NeedsFirst;
         if (!researched) return UpgradeRefusal.Research;
         return UpgradeRefusal.None;
