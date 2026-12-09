@@ -735,6 +735,22 @@ public class VehicleSystemsMod : SettingsBookMod
             () => "PhobosVehicleSettings_SupplyRunLostLinkDesc".Translate(), () => Settings.supplyRunLostLink, x => Settings.supplyRunLostLink = x,
             Defaults.supplyRunLostLink, (SupplyRunLostLink[])System.Enum.GetValues(typeof(SupplyRunLostLink)),
             x => ("PhobosVehicleSettings_SupplyRunLostLink" + x).Translate());
+        // Framework 0.576.0: the settings that take effect at the next start, asked up front (the owner's card of 10 Dec 2026, "Ask the
+        // restart ones"). The transport helicopters' pair is asked only with Transport Helicopters, the Lightning only with VVE Tier 3.
+        var oursOrTheirs = (VehicleSystemsSettings.OursOrTheirs[])System.Enum.GetValues(typeof(VehicleSystemsSettings.OursOrTheirs));
+        Phobos.Framework.Setup.SetupSettings.Choice("vehicles.transportHeliHook", this, () => "PhobosVehicleSystems_SettingTransportHeliHook".Translate(),
+            () => "PhobosVehicleSystems_SettingTransportHeliHookDesc".Translate(), () => Settings.transportHeliHook, x => Settings.transportHeliHook = x,
+            Defaults.transportHeliHook, oursOrTheirs, x => ("PhobosVehicleSystems_TransportHeliHook" + x).Translate(), restart: true);
+        Phobos.Framework.Setup.SetupSettings.Choice("vehicles.transportHeliSearchlight", this,
+            () => "PhobosVehicleSystems_SettingTransportHeliSearchlight".Translate(), () => "PhobosVehicleSystems_SettingTransportHeliSearchlightDesc".Translate(),
+            () => Settings.transportHeliSearchlight, x => Settings.transportHeliSearchlight = x, Defaults.transportHeliSearchlight, oursOrTheirs,
+            x => ("PhobosVehicleSystems_TransportHeliSearchlight" + x).Translate(), restart: true);
+        Phobos.Framework.Setup.SetupSettings.Tick("vehicles.electricLightning", this, () => "PhobosVehicleSystems_SettingElectricLightning".Translate(),
+            () => "PhobosVehicleSystems_SettingElectricLightningDesc".Translate(), () => Settings.electricLightning, x => Settings.electricLightning = x,
+            Defaults.electricLightning, restart: true);
+        Phobos.Framework.Setup.SetupSettings.Tick("vehicles.keepVfHealthTab", this, () => "PhobosVehicleSystems_SettingKeepVfHealthTab".Translate(),
+            () => "PhobosVehicleSystems_SettingKeepVfHealthTabDesc".Translate(), () => Settings.keepVehicleFrameworkHealthTab,
+            x => Settings.keepVehicleFrameworkHealthTab = x, Defaults.keepVehicleFrameworkHealthTab, restart: true);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>

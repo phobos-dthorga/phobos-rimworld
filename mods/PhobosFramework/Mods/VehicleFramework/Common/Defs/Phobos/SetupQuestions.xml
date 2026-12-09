@@ -202,4 +202,46 @@
     <setting>vehicles.supplyRunLostLink</setting>
     <gentle>CarryOn</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Framework 0.576.0: settings that take effect at the next start (the owner's card of 10 Dec 2026, "Ask the restart ones").
+       Each keeps its default for every style. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleHeliHook</defName>
+    <label>The Chinook, Caracal and Griffon: whose cargo hook?</label>
+    <description>Ours lifts a vehicle on a sling, fitted on the Fittings tab. Transport Helicopters' own carries a cargo net of goods, or downed people lying on it. Before switching theirs off in a colony, set down any net a helicopter is carrying: one still hanging is lost.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>60</order>
+    <whenMods><li>potemkinvillager.transporthelicopters</li></whenMods>
+    <setting>vehicles.transportHeliHook</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleHeliSearchlight</defName>
+    <label>The Chinook, Caracal and Griffon: whose searchlight?</label>
+    <description>Ours is a searchlight under the nose like every other helicopter's, switched by hand, lighting the ground ahead and drawing on the battery. Transport Helicopters' own is aimed by the co-pilot and dazzles anyone caught in it.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>61</order>
+    <whenMods><li>potemkinvillager.transporthelicopters</li></whenMods>
+    <setting>vehicles.transportHeliSearchlight</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleElectricLightning</defName>
+    <label>Should the Lightning run on batteries?</label>
+    <description>On, the Lightning becomes an electric van: it charges from a powered network with stored energy instead of taking chemfuel, and keeps its range. Lightnings already built keep the chemfuel in their tanks as charge.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>70</order>
+    <whenMods><li>PhobosDthorga.Vehicles</li><li>OskarPotocki.VanillaVehiclesExpandedTier3</li></whenMods>
+    <setting>vehicles.electricLightning</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleHealthTab</defName>
+    <label>Should vehicles keep Vehicle Framework's own Health tab?</label>
+    <description>Off, vehicles with systems get our Health tab in its place: the parts grouped outside and inside, what each does to the vehicle's speed and strength, and the conditions under each. On, Vehicle Framework's own list stays.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>80</order>
+    <setting>vehicles.keepVfHealthTab</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

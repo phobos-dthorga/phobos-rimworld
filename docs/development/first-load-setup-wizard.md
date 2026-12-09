@@ -3,7 +3,7 @@
 **Status (10 Dec 2026):** round two built in D'thorga Framework 0.571.0: questions by topic, chosen by the mods it finds and by earlier
 answers, after one play style and a list of what we found ([round two](#round-two-questions-from-what-it-finds-10-dec-2026)); test rows
 732 to 734 and 2183 to 2185. Tie-in lines only where they matter (the owner's word, 10 Dec 2026): 44 lines,
-built in 0.574.0. Every registered setting is asked or kept to the settings window with a reason, held by a check (Framework 0.575.0, Radio 0.376.0): 96 settings, 92 asked. Still to come: pictures of each step. Round one, a page per mod, was built in 0.362.0 (28 Nov
+built in 0.574.0. Every registered setting is asked or kept to the settings window with a reason, held by a check (Framework 0.575.0 and 0.576.0, Radio 0.376.0): 100 settings, 96 asked. Still to come: pictures of each step. Round one, a page per mod, was built in 0.362.0 (28 Nov
 2026), on the owner's six answers ([answers](#the-owners-answers-28-nov-2026)); [as built](#as-built-framework-03620) says what it did.
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps the wizard's history.
@@ -213,7 +213,20 @@ settings are among the questions still to add (below).
 - **The old presets became answers**: Vehicle Systems' Lighter, Full and Harsher, the Radio's Gentler, Standard and Harsher and
   Farming's Easier, Standard and Harsher are each one question's three answers, tagged gentle, standard and harsh, so nothing a preset
   set is lost. Farming's soil settings, which every preset set alike, became questions of their own.
-- **The coverage check will fail the gate**, not only report (built with the questions still to add).
+- **The coverage check fails the gate**, not only report: the owner's answer, below.
+
+### The owner's answers on coverage (10 Dec 2026, by card)
+
+1. **Settings kept to the settings window: keep all four out** (the agent's lean). Other options offered: ask the mail one too, in a
+   performance question; ask all four.
+2. **The coverage check: fails the gate** (the agent's lean). Other option offered: only report.
+3. **Settings that need a restart: ask them** (the owner's pick; the agent leaned to leaving them out with no check). Built in
+   Framework 0.576.0: transport helicopters' hook and searchlight (only with Transport Helicopters), the Lightning on batteries
+   (only with D'thorga Vehicles and Vanilla Vehicles Expanded - Tier 3) and keeping Vehicle Framework's own Health tab, each keeping
+   its default for every style. Writing patched Defs, a dev aid, stays out. Other options offered: leave them out with no check;
+   ask them and build a gate check that every restart setting is in the wizard.
+4. **Bundled questions: as built** (the agent's lean). Other options offered: split questions of five or more settings; one
+   question per setting.
 
 ### Still to come
 
@@ -231,10 +244,9 @@ settings are among the questions still to add (below).
    `config/setup-coverage.json` with the reason it stays in the settings window; each named setting is registered; no setting is set
    by two questions. It fails the gate [A]. **Not built**: the check that every setting needing a restart is registered. The settings
    windows mark their restart rows (`restart: true`), but a row names its setting only by a translated label, so tying one to a
-   setting ID needs more than a pattern [A]. Of today's restart rows, Which vehicles and Parts for building are asked; the others stay
-   in the settings window: writing patched Defs (a dev aid), each vehicle kind's own tick (Which vehicles covers them), transport
-   helicopters' hook and searchlight, electric lightning, and keeping Vehicle Framework's own health tab.
-3. **Questions for what was not asked: built** (Framework 0.575.0, Radio 0.376.0). 96 settings are registered, 92 asked. Eight were
+   setting ID needs more than a pattern [A]. Every restart row is asked since Framework 0.576.0 (the owner's card, below),
+   except writing patched Defs (a dev aid) and each vehicle kind's own tick (Which vehicles covers them).
+3. **Questions for what was not asked: built** (Framework 0.575.0, Radio 0.376.0). 96 settings were registered then, 92 asked; with the four restart settings of 0.576.0, 100 and 96. Eight were
    registered for it: real aircraft speeds, enemy air defences firing at your aircraft, the crewless pair (ignore air defences, most
    risk), the crewless radio link and how long it circles, and the supply truck's reach and what it does out of reach. "Overheard
    mail" is the Radio's **Enemies may read plain mail**, asked under Others listening in. **The groups are the agent's [A]**, each

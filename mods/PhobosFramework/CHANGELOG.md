@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.576.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The setup wizard asks the settings that wait for a restart.** Before a colony starts it now asks whose cargo hook and searchlight
+  the Chinook, Caracal and Griffon use (with Transport Helicopters), whether the Lightning runs on batteries (with Vanilla Vehicles
+  Expanded - Tier 3), and whether vehicles keep Vehicle Framework's own Health tab. Each answer starts as the setting you have.
+
 ## [0.575.0] - 2026-12-10 - Draft
 
 ### Added
