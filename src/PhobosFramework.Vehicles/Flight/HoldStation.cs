@@ -25,19 +25,35 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
     MapParent? home;
     IntVec3 homeCell = IntVec3.Invalid;
     Rot4 homeRot = Rot4.North;
+    // UA16 (Framework 0.567.0): the convoy or aircraft it escorts, whose tile the hold's centre follows; and whether it escorts at all, kept apart
+    // so an escort whose charge is gone by a load still ends as an escort.
+    WorldObject? charge;
+    bool escorting;
 
     public ArrivalAction_PhobosHoldStation() { }
 
-    public ArrivalAction_PhobosHoldStation(VehiclePawn vehicle, PlanetTile centre, MapParent? home, IntVec3 homeCell, Rot4 homeRot) : base(vehicle)
+    public ArrivalAction_PhobosHoldStation(VehiclePawn vehicle, PlanetTile centre, MapParent? home, IntVec3 homeCell, Rot4 homeRot,
+        WorldObject? charge = null) : base(vehicle)
     {
         this.centre = centre;
         this.home = home;
         this.homeCell = homeCell;
         this.homeRot = homeRot;
+        this.charge = charge;
+        escorting = charge != null;
     }
 
     /// <summary>The tile it holds over.</summary>
     public PlanetTile Centre => centre;
+
+    /// <summary>The convoy or aircraft it escorts, or null (UA16).</summary>
+    public WorldObject? Charge => charge;
+
+    /// <summary>Whether this hold escorts a charge (UA16), even one gone since.</summary>
+    public bool Escorting => escorting;
+
+    /// <summary>Moves the ring's centre to where its charge is now (UA16).</summary>
+    internal void Follow(PlanetTile tile) => centre = tile;
 
     /// <summary>Whether it has reached the tile and is circling it (false on the way there).</summary>
     public bool Holding => holding;
@@ -57,6 +73,13 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         if (AerialVehicle is not { } flight) return;
         HoldStation.TopUp(flight, centre);
         if (!first) return;
+        if (escorting)
+        {
+            Messages.Message("PhobosEscort_MsgEscorting".Translate(vehicle.LabelShort.Named("VEHICLE"), (charge?.LabelCap ?? "").Named("CHARGE")).Resolve(),
+                flight, MessageTypeDefOf.NeutralEvent, historical: false);
+            if (Seen.Wants("flight.escort", vehicle, "with")) Seen.Note("flight.escort", vehicle, charge?.LabelCap ?? "", "with");
+            return;
+        }
         Messages.Message("PhobosHold_MsgHolding".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.NeutralEvent,
             historical: false);
         if (Seen.Wants("flight.hold-station", vehicle, "holding")) Seen.Note("flight.hold-station", vehicle, "over the tile", "holding");
@@ -66,6 +89,7 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
     public void EndHold(AerialVehicleInFlight flight)
     {
         holding = false;
+        if (escorting) EscortWatch.Forget(vehicle);
         if (home is { HasMap: true } && ReturnFlight.EnoughFuel(vehicle, centre, home.Tile))
         {
             IArrivalAction landing = homeCell.IsValid
@@ -86,6 +110,8 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         Scribe_References.Look(ref home, "PhobosHold_Home");
         Scribe_Values.Look(ref homeCell, "PhobosHold_HomeCell", IntVec3.Invalid);
         Scribe_Values.Look(ref homeRot, "PhobosHold_HomeRot", Rot4.North);
+        Scribe_References.Look(ref charge, "PhobosHold_Charge");
+        Scribe_Values.Look(ref escorting, "PhobosHold_Escorting");
     }
 }
 
@@ -166,7 +192,11 @@ public static class HoldStation
     /// </summary>
     public static void Look(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
-        if (Of(flight) is not { Holding: true } hold || !flight.Flying) return;
+        if (Of(flight) is not { } hold || !flight.Flying) return;
+        // UA16: an escort follows its charge first, on the way there too, and ends when it is gone.
+        if (Follow(flight, vehicle, hold)) return;
+        if (hold.Escorting) EscortWatch.Look(flight, vehicle, hold);
+        if (!hold.Holding) return;
         TopUp(flight, hold.Centre);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return;
         float back = hold.Home is { HasMap: true } home ? Find.WorldGrid.ApproxDistanceInTiles(hold.Centre, home.Tile) : 0f;
@@ -176,6 +206,68 @@ public static class HoldStation
         if (Seen.Wants("flight.hold-station", vehicle, "fuel")) Seen.Note("flight.hold-station", vehicle, "turned for home on fuel", "fuel");
         hold.EndHold(flight);
     }
+
+    // ---- Escort (UA16, Framework 0.567.0; docs/development/autonomous-aircraft.md) ----
+
+    /// <summary>How far its charge may move from the ring's centre before the escort turns to follow, in tiles [authored]: a lap's reach, so it
+    /// keeps over the charge without chasing every step.</summary>
+    const float FollowTiles = 1.5f;
+
+    /// <summary>Whether an aircraft may escort this world object: a convoy or another aircraft of the colony's, on the world map now.</summary>
+    public static bool MayEscort(AerialVehicleInFlight flight, WorldObject? target) =>
+        target != null && target != flight && target.Faction == Faction.OfPlayer && target is Caravan or AerialVehicleInFlight && On(target);
+
+    /// <summary>Whether the charge is still on the world map: a convoy that reached a map, or an aircraft that landed, is gone from it.</summary>
+    static bool On(WorldObject? charge) => charge is { Destroyed: false } && Find.WorldObjects.Contains(charge);
+
+    /// <summary>Where the charge is: an aircraft's tile under it, a convoy's tile.</summary>
+    public static PlanetTile TileOf(WorldObject charge) => charge is AerialVehicleInFlight flight ? FlightPlace.TileUnder(flight) : charge.Tile;
+
+    /// <summary>Why this aircraft cannot escort that, or null: not a convoy or aircraft of the colony's, or not the fuel to reach it and come home.</summary>
+    public static string? EscortRefusal(AerialVehicleInFlight flight, VehiclePawn vehicle, WorldObject? target) =>
+        !MayEscort(flight, target) ? "PhobosEscort_NoCharge".Translate().Resolve() : Refusal(flight, vehicle, TileOf(target!));
+
+    /// <summary>Sends the aircraft to escort a convoy or another aircraft, telling the player what it did or why not.</summary>
+    public static void OrderEscort(AerialVehicleInFlight flight, VehiclePawn vehicle, WorldObject? target)
+    {
+        if (EscortRefusal(flight, vehicle, target) is { } refused)
+        {
+            Messages.Message(refused, flight, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        PlanetTile tile = TileOf(target!);
+        var hold = new ArrivalAction_PhobosHoldStation(vehicle, tile, NearestHome(tile), IntVec3.Invalid, Rot4.North, target);
+        flight.OrderFlyToTiles(new List<FlightNode> { new(tile) }, hold);
+        Messages.Message("PhobosEscort_MsgOrdered".Translate(vehicle.LabelShort.Named("VEHICLE"), target!.LabelCap.Named("CHARGE")).Resolve(), flight,
+            MessageTypeDefOf.SilentInput, historical: false);
+        if (Seen.Wants("flight.escort", vehicle, "ordered")) Seen.Note("flight.escort", vehicle, target.LabelCap, "ordered");
+    }
+
+    /// <summary>
+    /// An escort's look (UA16): its charge gone, it turns for home (true); moved past <see cref="FollowTiles"/>, the ring's centre moves to it and the
+    /// aircraft flies there. Cost: one distance per escort each rare look.
+    /// </summary>
+    static bool Follow(AerialVehicleInFlight flight, VehiclePawn vehicle, ArrivalAction_PhobosHoldStation hold)
+    {
+        if (!hold.Escorting) return false;
+        if (!On(hold.Charge))
+        {
+            Messages.Message("PhobosEscort_MsgDone".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.NeutralEvent,
+                historical: false);
+            if (Seen.Wants("flight.escort", vehicle, "done")) Seen.Note("flight.escort", vehicle, "charge gone, turned for home", "done");
+            hold.EndHold(flight);
+            return true;
+        }
+        PlanetTile at = TileOf(hold.Charge!);
+        if (!at.Valid || Find.WorldGrid.ApproxDistanceInTiles(at, hold.Centre) < FollowTiles) return false;
+        hold.Follow(at);
+        flight.OrderFlyToTiles(new List<FlightNode> { new(at) }, hold);
+        if (Seen.Wants("flight.escort", vehicle, "follows")) Seen.Note("flight.escort", vehicle, hold.Charge!.LabelCap, "follows");
+        return false;
+    }
+
+    /// <summary>Whether there is anything of the colony's on the world map this aircraft could escort.</summary>
+    static bool AnyCharge(AerialVehicleInFlight flight) => Find.WorldObjects.AllWorldObjects.Any(each => MayEscort(flight, each));
 
     /// <summary>The player's home colony nearest a tile, or null.</summary>
     internal static MapParent? NearestHome(PlanetTile tile) => Find.Maps
@@ -188,22 +280,43 @@ public static class HoldStation
 
     static Texture2D HoldIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/Circle");
     static Texture2D EndIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/RoundStop");
+    /// <summary>UA16: the escort borrows our Fly to picture until its own is drawn.</summary>
+    static Texture2D EscortIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/FlyTo");
 
     /// <summary>"Hold station over…" while flying and not on a hold; "End hold" while on one.</summary>
     public static IEnumerable<Gizmo> Gizmos(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
         if (!flight.Flying) yield break;
-        if (Of(flight) != null)
+        if (Of(flight) is { } hold)
         {
             yield return new Command_Action
             {
-                defaultLabel = "PhobosHold_GizmoEnd".Translate().Resolve(),
+                defaultLabel = (hold.Escorting ? "PhobosEscort_GizmoEnd" : "PhobosHold_GizmoEnd").Translate().Resolve(),
                 defaultDesc = "PhobosHold_GizmoEndDesc".Translate().Resolve(),
                 icon = EndIcon,
                 action = () => End(flight),
             };
             yield break;
         }
+        // UA16: escort a convoy or another aircraft; greyed, saying why, with nothing of the colony's on the world map to escort.
+        var escort = new Command_Action
+        {
+            defaultLabel = "PhobosEscort_Gizmo".Translate().Resolve(),
+            defaultDesc = "PhobosEscort_GizmoDesc".Translate().Resolve(),
+            icon = EscortIcon,
+            action = () => Find.WorldTargeter.BeginTargeting(target =>
+            {
+                if (!MayEscort(flight, target.WorldObject))
+                {
+                    Messages.Message("PhobosEscort_NoCharge".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
+                    return false;
+                }
+                OrderEscort(flight, vehicle, target.WorldObject);
+                return true;
+            }, canTargetTiles: false, mouseAttachment: EscortIcon),
+        };
+        if (!AnyCharge(flight)) escort.Disable("PhobosEscort_NothingToEscort".Translate().Resolve());
+        yield return escort;
         yield return new Command_Action
         {
             defaultLabel = "PhobosHold_Gizmo".Translate().Resolve(),

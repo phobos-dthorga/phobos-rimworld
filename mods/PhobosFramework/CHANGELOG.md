@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.567.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Escort: an aircraft that follows a convoy or another aircraft** (autonomous aircraft, UA16). An aircraft flying on the world map has
+  a new Escort button: choose one of your convoys or other aircraft, and it flies there and circles over it, following wherever it goes,
+  until its fuel says turn for home or what it guards leaves the world map. With a repeater kit and a radio it is a flying relay over
+  them, so trucks with nobody aboard keep getting their orders far from home. End escort sends it home at once. The button is greyed,
+  saying why, when nothing of yours is out to escort. It borrows the Fly to picture until its own is drawn.
+- **An escort warns of threats near what it guards.** With its radar switched on, it tells you once of each hostile or unknown aircraft,
+  missile or moving convoy its radar sees close to its charge, and which way from it. With no radar, or with it off, it sees nothing to warn
+  of.
+
 ## [0.566.0] - 2026-12-10 - Draft
 
 ### For modders

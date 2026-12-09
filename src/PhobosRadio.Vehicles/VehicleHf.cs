@@ -426,9 +426,10 @@ public static class VehicleHf
     /// The same for an aircraft in flight (Radio 0.95.0; docs/development/radio-vehicle-hf.md, "In flight"; one with a convoy's since 0.139.0): from the
     /// tile under it, through its wire aerial.
     /// </summary>
-    public static ConvoyReach? ReachHome(AerialVehicleInFlight flight, bool sayWhy, bool voiceOnly = false)
+    public static ConvoyReach? ReachHome(AerialVehicleInFlight flight, bool sayWhy, bool voiceOnly = false, bool unmanned = false)
     {
-        if (FlightRadio.HfNode(flight, out VehicleHfSetDef? set, out HfFault why) is { } start) return ReachHome(flight.Vehicle, start, flight.Vehicle, set!, sayWhy, voiceOnly);
+        if (FlightRadio.HfNode(flight, out VehicleHfSetDef? set, out HfFault why) is { } start)
+            return ReachHome(flight.Vehicle, start, flight.Vehicle, set!, sayWhy, voiceOnly, unmanned);
         if (!sayWhy || !Carries(flight.Vehicle)) return null;
         ReachDrawing.Keep(flight.Vehicle, null);
         return new ConvoyReach(false, 0, 0, double.NegativeInfinity, Line(why));

@@ -1985,6 +1985,16 @@
       "the week's market report": [{"key": "radio.economy-report"}]
     }},
     "2166": [{"key": "radio.credit-union", "variant": "frozen", "detail": "*besieged*"}],
+    "2172": {"parts": {
+      "orders carried by Morse or digital": [{"key": "radio.crewless-flight-hf"}]
+    }},
+    "2173": {"parts": {
+      "ordered": [{"key": "flight.escort", "variant": "ordered"}],
+      "over its charge": [{"key": "flight.escort", "variant": "with"}],
+      "follows": [{"key": "flight.escort", "variant": "follows"}],
+      "ends when the charge is gone": [{"key": "flight.escort", "variant": "done"}]
+    }},
+    "2174": ["flight.escort-threat"],
     "2171": {"parts": {
       "a crewless aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewless"}],
       "a crewed aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewed"}]

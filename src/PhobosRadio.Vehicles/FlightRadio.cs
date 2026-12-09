@@ -106,10 +106,19 @@ public static class FlightRadio
     static ConvoyReach? WorkOut(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
         List<RelayNode> starts = VoiceEnds(flight);
-        if (starts.Count == 0) return VehicleHf.ReachHome(flight, sayWhy: true);
-        ConvoyReach reach = HomeReach.Work(vehicle, starts, voiceOnly => VehicleHf.ReachHome(flight, sayWhy: false, voiceOnly), otherwise: null, unmanned: false);
+        // UA23 (Radio 0.368.0): a crewless aircraft's orders go as a crewless convoy's do: Morse or digital on HF, which carry an order whole,
+        // before speech too faint for one. Before, a flight always counted as crewed, so a faint voice way was taken and lost the link.
+        bool unmanned = Crewless(vehicle);
+        if (starts.Count == 0) return VehicleHf.ReachHome(flight, sayWhy: true, unmanned: unmanned);
+        ConvoyReach reach = HomeReach.Work(vehicle, starts, voiceOnly => VehicleHf.ReachHome(flight, sayWhy: false, voiceOnly, unmanned), otherwise: null,
+            unmanned: unmanned);
+        if (unmanned && reach is { InTouch: true } && (reach.Morse || reach.Digital) && Seen.Wants("radio.crewless-flight-hf", vehicle, reach.Morse ? "morse" : "digital"))
+            Seen.Note("radio.crewless-flight-hf", vehicle, reach.MarginDb.ToString("0") + " dB", reach.Morse ? "morse" : "digital");
         return reach;
     }
+
+    /// <summary>Whether nobody aboard flies it, as the lost-link procedure judges it: its orders come by radio alone (UA23).</summary>
+    internal static bool Crewless(VehiclePawn vehicle) => !RemoteControl.CrewDrives(vehicle);
 
     /// <summary>The flight somebody is aboard, or null: asked only of a person on no map and in no caravan.</summary>
     public static AerialVehicleInFlight? FlightOf(Pawn pawn) => pawn.Spawned || pawn.MapHeld != null || pawn.GetVehicle() == null ? null : pawn.GetAerialVehicle();

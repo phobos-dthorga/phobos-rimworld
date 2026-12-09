@@ -249,6 +249,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by autonomous aircraft, step 4** ([UA16 and UA23](autonomous-aircraft.md), Framework 0.567.0 and Radio 0.368.0): an escort is a
+flying relay (EW7) whose hold follows a convoy or another aircraft, so a crewless convoy keeps its orders through it; a crewless aircraft's
+way home goes through these relays, at most three, as a convoy's does. It needs nothing new of them.
+
 **Leaned on by ordering goods from towns** ([MD17 as built](mail-and-data-connections.md#first-slice-as-built-radio-03410-8-dec-2026), Radio
 0.341.0): an order is placed on a call to the town, so the town must be in reach as any call is, relays included. It needs nothing new of them.
 

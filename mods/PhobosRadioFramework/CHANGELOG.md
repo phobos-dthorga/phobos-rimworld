@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.368.0] - 2026-12-10 - Draft
+
+### Fixed
+
+- **A crewless aircraft takes the HF way that carries its orders** (autonomous aircraft, UA23). With nobody flying it, its HF set now
+  tries Morse and digital, which carry an order whole, before speech too faint to carry one, as a crewless convoy's always has. Before,
+  a flight always counted as crewed: a faint voice way was taken, carried no order, and the aircraft lost its link while Morse or digital
+  would have got through. An HF set still needs automatic link to work with nobody aboard.
+
 ## [0.367.0] - 2026-12-10 - Draft
 
 ### Added

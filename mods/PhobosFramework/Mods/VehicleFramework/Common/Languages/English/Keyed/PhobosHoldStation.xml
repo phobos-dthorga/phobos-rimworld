@@ -11,4 +11,17 @@
   <PhobosHold_MsgHolding>The {VEHICLE} is holding station, circling over the place you chose.</PhobosHold_MsgHolding>
   <PhobosHold_MsgFuel>The {VEHICLE} is turning for home: it has the fuel for the way back and little more.</PhobosHold_MsgFuel>
   <PhobosHold_MsgEnded>The {VEHICLE} ends its hold and turns for home.</PhobosHold_MsgEnded>
+
+  <!-- Escort (UA16, Framework 0.567.0; docs/development/autonomous-aircraft.md). Words are the agent's, for the owner to revise. -->
+  <PhobosEscort_Gizmo>Escort...</PhobosEscort_Gizmo>
+  <PhobosEscort_GizmoDesc>Choose one of your convoys or another of your aircraft on the world map. This aircraft flies to it and circles over it, following wherever it goes, for as long as its fuel allows, then turns for home with enough to get back. With a repeater kit and a radio it passes calls on from its height, so vehicles below with nobody aboard keep getting their orders far from home. With its radar switched on, it tells you of hostile or unknown aircraft, missiles and vehicles on the move near what it guards.</PhobosEscort_GizmoDesc>
+  <PhobosEscort_GizmoEnd>End escort</PhobosEscort_GizmoEnd>
+  <PhobosEscort_NoCharge>Choose one of your convoys or another of your aircraft on the world map.</PhobosEscort_NoCharge>
+  <PhobosEscort_NothingToEscort>None of your convoys or other aircraft are out on the world map to escort.</PhobosEscort_NothingToEscort>
+  <PhobosEscort_MsgOrdered>The {VEHICLE} is on its way to escort {CHARGE}.</PhobosEscort_MsgOrdered>
+  <PhobosEscort_MsgEscorting>The {VEHICLE} is over {CHARGE}, circling and following it.</PhobosEscort_MsgEscorting>
+  <PhobosEscort_MsgDone>What the {VEHICLE} was escorting is no longer out on the world map: it turns for home.</PhobosEscort_MsgDone>
+  <PhobosEscort_Threats>The {VEHICLE}, escorting {CHARGE}, sees on its radar:\n{LIST}</PhobosEscort_Threats>
+  <PhobosEscort_ThreatOver>{THREAT}, right over it</PhobosEscort_ThreatOver>
+  <PhobosEscort_ThreatToward>{THREAT}, to its {DIRECTION}</PhobosEscort_ThreatToward>
 </LanguageData>

@@ -6,7 +6,18 @@ falling with distance [A]; a tripped vehicle's voice radios, radar picture and d
 one's link is lost and UA4's procedure flies it; back within a day crewless, within the hour with a crew able to work a radio [A]; the
 flight controls are not tripped [A], so it never falls out of the sky; the game's EMP and the pulse now reach a dual-band-only vehicle.
 **The flare needed nothing**: the radio's own flare (the owner's card of 28 Nov 2026) blacks out only sunlit HF sky paths, so only an
-HF-only link drops). **Every row is to be built** over time, one slice at a
+HF-only link drops); and step 4: UA23 (Radio 0.368.0: what the row asks already stood, relay chains of at most three relays,
+`maxRelayHops`, the flying relay and satellites in a flight's way home; what was missing was the crewless case, now as a crewless convoy's:
+with nobody flying it, Morse and digital on HF, which carry an order whole, come before speech too faint for one. HF stays for orders only by
+physics: an HF set with no automatic link needs someone aboard. Never hands-on or pictures over HF: nothing sends either yet, a rule for
+UA17) and UA16 (Framework 0.567.0: an **Escort** order on an aircraft in flight, a hold whose centre follows a convoy or another aircraft
+of the colony's once it moves 1.5 tiles [A], so the flying relay (EW7) carries the trucks' orders from over them with no new radio code; it
+ends home when the charge leaves the world map, or on the hold's bingo; it warns, once each, of hostile or unidentified aircraft, missiles
+and moving convoys its own radar sees within 4 tiles of the charge [A], through the sensor seam, UA1's first reader for contacts; an
+escort with no radar, or with it off, warns of nothing. A player's order, like a hold, so a crewless escort's link is not judged under it,
+as UA4 leaves a player's hold alone. UA2's motion still waits for a reader: the warning needs no heading. Other factions do not escort.
+The relays it leans on: [radio advice and relays](radio-advice-and-relays.md#relays)).
+**Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).
 
