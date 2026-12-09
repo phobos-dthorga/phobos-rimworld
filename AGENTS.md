@@ -107,6 +107,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Which code and mods lead to a slow method; who waits on a lock; our mods' cost across recordings | `python scripts/perf.py callers`, its report's lock waits, `trend` |
 | Where our own code could cost less, with its file and line | `python scripts/perf.py savings` |
 | How long the game takes to start | `python scripts/startup-impact.py` |
+| What the living economy's figures would have made of a save's whole past, and what a changed figure would | `python scripts/economy-replay.py` (`--set`, `--sweep`) |
 | Which mods are ready for a game version | `python scripts/version-readiness.py` |
 | The settings the owner plays with | `python scripts/mod-settings.py` |
 | The modders' reference site; types with no summary | `python scripts/reference-site.py` |

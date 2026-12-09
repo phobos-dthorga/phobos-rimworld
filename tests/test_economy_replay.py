@@ -1,0 +1,83 @@
+"""scripts/economy-replay.py: the history it hands the living economy's replay (docs/development/living-economy.md). Made-up
+figures only; nothing here reads a save or the game, and the replay itself is tested in phobos-modkit."""
+import importlib.util
+import os
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load(relative, name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, relative))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+replay = load('scripts/economy-replay.py', 'economy_replay')
+
+# A saved line as EconomyPlace.ToLine writes it: key | verdict | outputs | causes | real;ordinary;days;blight;pollution | ...
+LINE = 't7|0;0;0|||1.4;2;2;2;0|0;0;0;0|0;0;0;0;0;0|-1;-1;-1;3||'
+
+
+def place(number, faction_def='Outlander', real=(10.0, 12.0, 3.0), season=(10.0, 12.0, 4.0), days=(15, 15, 4), last=()):
+    return {'id': number, 'name': f'Town {number}', 'factionName': 'The Union', 'factionDef': faction_def, 'real': list(real),
+            'season': list(season), 'days': list(days), 'lastDays': [list(sample) for sample in last]}
+
+
+def climate(places):
+    return {'data': {'save': 'Made up.rws', 'game': {'ticksGame': 34 * 60000, 'gameStartAbsTick': 0, 'firstYear': 5500, 'hour': 'own'},
+                     'quadrums': [{'index': i, 'label': label} for i, label in enumerate(('Aprimay 5500', 'Jugust 5500', 'Septober 5500'))],
+                     'places': places}}
+
+
+class SavedSums(unittest.TestCase):
+    def test_a_towns_sums_are_read_from_its_line(self):
+        self.assertEqual(replay.saved_sums([LINE, 'f3|0;0;0|', 'w|', 'tx|||', '']), {7: (1.4, 2.0, 2)})
+
+    def test_the_check_sets_the_newest_days_against_the_save(self):
+        # [tick, season degrees, real degrees, growth by the season, real growth]: the save's two days are the newest two.
+        samples = [(0, 3, 3, 0.9, 0.9), (1, 6, 4, 1.0, 0.72), (2, 6, 4, 1.0, 0.7)]
+        compared, agree = replay.check([place(7, last=samples), place(8, last=samples), place(9)], {7: (1.4, 2.0, 2), 8: (0.2, 2.0, 2),
+                                                                                                 9: (1.0, 1.0, 2)})
+        # Town 9 has fewer samples than the save has days, so it is left out; town 8 disagrees.
+        self.assertEqual((compared, agree), (2, 1))
+
+
+class Routes(unittest.TestCase):
+    ROWS = [['PhobosRadio_GroundRoutes/li/faction', 'Faction_3'], ['PhobosRadio_GroundRoutes/li/fromTown', 'WorldObject_7'],
+            ['PhobosRadio_GroundRoutes/li/toTown', 'WorldObject_8'], ['PhobosRadio_GroundRoutes/li/due', str(33 * 60000)],
+            ['PhobosRadio_GroundRoutes/li/faction', 'Faction_3'], ['PhobosRadio_GroundRoutes/li/fromTown', 'WorldObject_8'],
+            ['PhobosRadio_GroundRoutes/li/toTown', 'WorldObject_7'], ['PhobosRadio_GroundRoutes/li/due', '5'],
+            ['PhobosRadio_GroundRoutes/li/ended', '99']]
+
+    def test_a_standing_route_is_read_and_an_ended_one_left_out(self):
+        self.assertEqual(replay.routes(self.ROWS), [{'every': 7, 'from': 7, 'to': 8, 'due': 33 * 60000}])
+
+    def test_a_weekly_route_arrives_two_or_three_times_a_quadrum(self):
+        game = {'ticksGame': 34 * 60000, 'gameStartAbsTick': 0}
+        events = replay.arrivals(replay.routes(self.ROWS), {7: 't7', 8: 't8'}, game, 0, 2)
+        # Due on day 33, so it came on days 5, 12, 19 and 26: twice in each of the first two quadrums.
+        self.assertEqual(events, [{'period': 0, 'from': 't7', 'to': 't8', 'count': 2}, {'period': 1, 'from': 't7', 'to': 't8', 'count': 2}])
+        self.assertEqual(replay.arrivals(replay.routes(self.ROWS), {7: 't7'}, game, 0, 2), [], 'both ends must be counted towns')
+
+
+class Inputs(unittest.TestCase):
+    def test_the_history_holds_the_closed_quadrums_of_the_towns_the_game_counts(self):
+        towns = [place(7), place(8), place(1, 'PlayerColony'), place(9)]
+        found = replay.build_inputs(climate(towns), [LINE, LINE.replace('t7|', 't8|')], [], 'Made up.rws')
+        self.assertEqual(found['periods'], ['Aprimay 5500', 'Jugust 5500'], 'the quadrum in progress is not closed')
+        self.assertEqual([p['key'] for p in found['places']], ['t7', 't8'], 'the save\'s own list of towns decides')
+        self.assertEqual(found['places'][0]['measures'], {'realGrowth': [10.0, 12.0], 'ordinaryGrowth': [10.0, 12.0], 'days': [15, 15]})
+        self.assertEqual(found['places'][0]['group'], 'The Union')
+        self.assertIn(['Save', 'Made up.rws'], found['facts'])
+
+    def test_a_save_without_the_economy_counts_every_other_factions_settlement(self):
+        found = replay.build_inputs(climate([place(7), place(1, 'PlayerColony')]), [], [], 'Old.rws')
+        self.assertEqual([p['key'] for p in found['places']], ['t7'])
+        self.assertTrue(any('without the living economy' in note for note in found['notes']))
+        self.assertEqual(found['check'], {'compared': 0, 'agree': 0})
+
+
+if __name__ == '__main__':
+    unittest.main()

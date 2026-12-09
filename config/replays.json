@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first.",
+  "replays": [
+    {
+      "name": "living-economy",
+      "title": "the living economy over a save's whole past",
+      "inputs": ["{python}", "scripts/economy-replay.py", "inputs"],
+      "build": ["dotnet", "build", "tools/EconomyReplay/EconomyReplay.csproj", "--nologo", "-v", "q"],
+      "runner": ["dotnet", "tools/EconomyReplay/bin/net10.0/EconomyReplay.dll"],
+      "place": "town",
+      "period": "quadrum",
+      "group": "faction",
+      "whole": "world"
+    }
+  ]
+}

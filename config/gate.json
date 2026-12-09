@@ -13,6 +13,8 @@
          "run": ["dotnet", "build", "examples/DthorgaIdentityExample/Source/DthorgaIdentityExample.csproj", "--nologo", "-v", "q"]},
         {"name": "build the UI kit example", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
          "run": ["dotnet", "build", "examples/DthorgaUiExample/Source/DthorgaUiExample.csproj", "--nologo", "-v", "q"]},
+        {"name": "build the economy replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
+         "run": ["dotnet", "build", "tools/EconomyReplay/EconomyReplay.csproj", "--nologo", "-v", "q"]},
         {"name": "doc links", "run": ["{python}", "scripts/check-doc-links.py"]},
         {"name": "doc status", "run": ["{python}", "scripts/check-doc-status.py"]},
         {"name": "doc index", "run": ["{python}", "scripts/check-doc-index.py"]},

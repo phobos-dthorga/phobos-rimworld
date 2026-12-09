@@ -1,8 +1,9 @@
 # A living economy (9 Dec 2026)
 
 **Status (10 Dec 2026):** slice 1 is built (EC1 to EC7, EC20 in full; Radio 0.367.0, Framework 0.566.0): every town measured, verdicts,
-hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). Not built
-yet: the tuning replay tool, slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
+hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). **The tuning replay
+tool is built** (10 Dec 2026, [below](#the-tuning-replay-tool-built-10-dec-2026)); its first run's four findings have the owner's
+answers, not built yet. Not built yet: slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
 handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer. **Slice 2's RimPacts
 check is done** (10 Dec 2026, its 10 Dec build) with four more cards answered: [read and decided](#slice-2-rimpacts-read-again-10-dec-2026).
 
@@ -321,6 +322,74 @@ What differs from the design above, and what it chose where the design left it o
 - **Cost** (to measure with `perf.py`, on the owner's word): nothing per tick; each game hour a look at every town's id and two
   temperatures and a few sums for about 20; once a quadrum one pass over the towns, their partners and factions. Saved: one readable line a
   town, faction and the world.
+
+## The tuning replay tool (built 10 Dec 2026)
+
+**`python scripts/economy-replay.py`** runs the real rules over a save's whole past and says what they would have made of it. It
+starts no game. The owner's go: "Go ahead with the replay tool" (10 Dec 2026). [O]
+
+- **What it replays** [C]: every town's harvest since the game began. RimWorld seeds a tile's day-to-day weather by the tile's
+  number alone (`TileTemperaturesComp`: never the world's seed), so every past day's temperature can be worked out again exactly,
+  and with it the growth sums `LivingEconomy.Sample` would have gathered, a sample a day at each town's own hour.
+- **Checked against the game** [measured]: PG19 held each town's growth sums for the quadrum in progress. For all 469 towns the
+  tool's sums for the same days agree with the save's, to the one decimal place the save keeps. Every report repeats this check.
+- **The rules are not written a second time**: `tools/EconomyReplay` compiles `EconomyRule.cs` straight from `src/`, as the rule
+  tests do, and takes any figure of `EconomyFigures` by name (`--set recessionGap=-0.08`, `--sweep boomRun=1,2`).
+- **One second copy remains, and is marked** [A]: the quadrum's turn itself (`LivingEconomy.Turn`: summing, spill to partners,
+  factions and the world) reads the game's towns, so the tool's `Program.cs` follows it line for line. **Whoever changes one
+  changes the other.** Gathering the turn's game-free part into `EconomyRule` would remove the copy; it waits for the next change
+  to the turn.
+- **Where it lives**: the game-free part is phobos-modkit's `replay` command (1.227.0; how long each state lasts, 1.228.0) (`external/phobos-modkit/docs/replay.md`) and
+  its `rimworld-save climate` report; this repository adds `config/replays.json`, `scripts/economy-replay.py` (which towns count,
+  the sampling hour, the check) and `tools/EconomyReplay`. **A next game needs** its own two programs and a `config/replays.json`.
+- **What it cannot know** [C]: a save keeps no history of volcanic winters, toxic fallout, pollution, wars, hits, raids, changes
+  of owner or the colony's trades. So the replay is harvests, plus the save's weekly trade routes taken to have always run.
+  `--keep FILE` writes the history and `--inputs FILE` runs one changed by hand, to ask what a hit or a war would do. Every town
+  counts as 50 people, so a faction's sum weighs its towns alike.
+- **Graphs**: the report carries its charts as data, which D'thorga Companion draws; in a console they are tables.
+
+### What the first run showed (PG19, 469 towns, 77 quadrums, the rules' own figures) [measured]
+
+| # | Finding | The figures |
+| --- | --- | --- |
+| F1 | **Half the towns never move.** At 233 of 469 the weather never changes how crops grow: their tiles stay inside 6 to 42 degrees, or too cold to grow at all | 233 never left Normal. This is honest, and it means most of the world is still until trade, war or the colony touches it |
+| F2 | **"Fell two quadrums running" has no least size.** A fall of any size counts, so sums that barely move flicker | The world: Recession in 16 of 77 quadrums, never more than 0.4% below trend, 24 changes of state; it entered a recession 12 times, 9 of them one quadrum long, the longest 3. **How fragile that is**: the owner saved PG19 again a little later the same day, which moved the one trade route's arrival days, and the world's count became 12 of 77 (11 times, the longest 2) with nothing else changed. The Fallen Empire: 14 recessions within 0.2%. With `recessionRun` 3: 4 for the world; 4: 1; without the test: 0, and towns' recessions go from 8.7% to 5.0% of town-quadrums |
+| F3 | **Booms almost never happen.** A boom needs +5% two quadrums running; a recession needs -4% once | 0.3% of town-quadrums in Boom against 8.7% in Recession. With `boomRun` 1: 3.0%. With `boomGap` 0.03: 0.7% |
+| F4 | **Towns at the cold edge flicker.** Their harvest share divides by a season's sum barely over the half growing-day the rule asks, so mild weather reads as up to 3.8 times a harvest (held to 1.5) | Bonna changed state 38 times in 77 quadrums, Evene 36. `harvestMost` 1.25 hardly calms it (10.5 to 10.2 changes a town); 1.0 does (5.1) but ends good harvests |
+| F5 | **A weekly run comes 2 or 3 times a quadrum by the calendar alone** | PG19's one route gave 44 town-quadrums a cause of trade up or down with nothing changed |
+| F6 | **A loaded game loses a little growth**: the saved line keeps the growth sums to one decimal place, so each load rounds them again | 7 of 469 towns were up to 0.09 of a growing day from the exact sum after two days. Three decimals would end it [A]; a small fix, not yet made |
+
+### The owner's cards on the findings (10 Dec 2026)
+
+Asked by question cards; each card as put, the chosen option first. [O] **None is built yet**: each is a change to `EconomyRule`
+(and F5 to the turn), to be replayed before and after.
+
+**1. What "output fell two quadrums running" should need** (F2).
+
+- **Chosen: a least size**: a fall only counts when it is at least a set share of the trend (about 1% each quadrum [A], to tune).
+  Slow real slides still show; rounding noise does not.
+- Three quadrums running: replayed, the world's false recessions drop from 16 to 4; still any size.
+- Drop it, the gap alone: replayed, no false recessions; a slow slide never shows until it is 4% deep.
+- Keep as it is.
+
+**2. How a boom is reached** (F3).
+
+- **Chosen: one quadrum above +5%**: the recession's test, mirrored (`boomRun` 1). Replayed: 3.0% of town-quadrums.
+- +3% two quadrums running: replayed, 0.7%.
+- Keep as it is: booms rare by design.
+
+**3. How a quadrum with almost no growing season counts** (F4).
+
+- **Chosen: it needs a real growing season**: the harvest counts only where the season alone would give at least about 3 of 15
+  full growing days [A, to tune]; below that it reads as ordinary.
+- Cap good harvests at 1.25: replayed, almost no calmer.
+- Keep as it is: marginal land is boom and bust on purpose.
+
+**4. How a weekly run's trade is counted** (F5).
+
+- **Chosen: over two quadrums**: trade is compared over the last 30 days (4 or 5 runs) instead of 15 (2 or 3).
+- By what was due: a run that came is ordinary, one that did not is a loss; the most exact, the most work.
+- Keep as it is.
 
 ## The owner's cards (9 Dec 2026)
 

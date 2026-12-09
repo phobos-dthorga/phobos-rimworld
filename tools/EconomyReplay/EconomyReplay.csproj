@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The living economy's replay (docs/development/living-economy.md, "The tuning replay tool"): a console program that compiles the
+       game-free economy rules straight from src/, as the rule tests do, and runs them over a history handed to it. It needs no RimWorld
+       and ships in no mod. python scripts/economy-replay.py runs it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Phobos.Tools.EconomyReplay</RootNamespace>
+    <OutputPath>bin/</OutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PhobosFramework/Rules/EconomyRule.cs" Link="Rules/EconomyRule.cs" />
+  </ItemGroup>
+</Project>
