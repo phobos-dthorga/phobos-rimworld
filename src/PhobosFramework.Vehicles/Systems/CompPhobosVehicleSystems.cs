@@ -490,6 +490,13 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// <summary>The cab's windows are down (Framework 0.233.0, hotboxing): smoke clears and the cab's air meets the outside faster. Saved.</summary>
     public bool WindowsDown;
 
+    /// <summary>The player's "Idle to charge" switch (Framework 0.568.0, <see cref="ParkedCharging"/>): parked, the engine runs while the battery is low
+    /// or the charge reserve holds anything off. Saved; set through <see cref="ParkedCharging.Set"/>.</summary>
+    public bool IdleToCharge;
+
+    /// <summary>Whether it is idling to charge now, for the start and stop lines' memory. Not saved: after a load it starts again only below the start line.</summary>
+    internal bool ChargingParked;
+
     /// <summary>
     /// Whether colonists may use this vehicle by themselves while it is parked (Framework 0.289.0, people use parked vehicles; the owner's card
     /// of 25 Nov 2026: one switch per vehicle, on). Off keeps its stores for the road. Saved; set through <see cref="VehicleVisits.SetOpen"/>.
@@ -791,6 +798,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // Framework 0.368.0: the part layout this vehicle was saved with; a save from before has none, and reads 0 (PartsOnLoad moves it over).
         Scribe_Values.Look(ref PartLayout, "PhobosVehicleSystems_PartLayout", 0, forceSave: true);
         Scribe_Values.Look(ref WindowsDown, "PhobosVehicleSystems_WindowsDown", false);
+        Scribe_Values.Look(ref IdleToCharge, "PhobosVehicleSystems_IdleToCharge", false);
         Scribe_Values.Look(ref OpenToColony, "PhobosVisit_OpenToColony", true);
         Scribe_Values.Look(ref AircraftJamChoice, "PhobosJam_AircraftChoice", GroundJamMode.Radar);
         Scribe_Values.Look(ref AnswersEveryone, "PhobosVehicleSystems_TransponderEveryone", false);
@@ -1326,6 +1334,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // Framework 0.397.0 (the owner's report of 1 Dec 2026): a halted convoy told to run its engines idles them on the world map, so the
         // air brakes' compressor and the hydraulic pump work without going into the map. Not a trailer (no engine), nor one that will not start.
         bool idling = caravan != null && !caravanMoving && !IsTrailer && StartRefusal == null && CaravanIdling.On(caravan);
+        // Framework 0.568.0: parked on a map with its "Idle to charge" switch on, it idles while its battery needs it (ParkedCharging decides).
+        idling |= !IsTrailer && StartRefusal == null && ParkedCharging.Runs(this, parked: vehicle.Spawned && !drafted && !movingOnMap && !flying);
         EngineRunning = hasFuel && (drafted || caravanMoving || flying || idling);
         EngineRunningRaw = EngineRunning;
         // Framework 0.252.0: an aircraft's engines light in turn from Vehicle Framework's own sign that the engine is on.
@@ -4068,6 +4078,13 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         }
         // Framework 0.252.0: a twin's fuel cross-feed.
         if (SideTanks.Applies) yield return SideTanks.Button();
+        // Framework 0.568.0: a parked vehicle with an engine and a battery may idle to charge it (ParkedCharging).
+        if (Vehicle.Spawned && !IsTrailer && !GeneratorOnly && TryGetQuantity("charge", out _)) yield return ParkedCharging.Toggle(this);
+        // Framework 0.568.0: goods moved between parked vehicles by hand (CargoMoves), and calling it off.
+        if (Vehicle.Spawned && !Vehicle.Drafted && Vehicle.inventory != null)
+        {
+            foreach (Gizmo gizmo in CargoMoveButtons.For(Vehicle)) yield return gizmo;
+        }
         // Slice 29 of the 6 Dec 2026 round (FDP9): the searchlight turned onto a spot or a person, and back ahead.
         if (Vehicle.Spawned && Spot.CanAim)
         {

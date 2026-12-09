@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.369.0] - 2026-12-10 - Draft
+
+### Fixed
+
+- **Radios your people carry reach home from a camp** (your report of 10 Dec 2026). At a camp with no radio station, a colonist's own
+  hand-held or HF manpack now calls home, as it did on the road; before, only a vehicle's radio counted there, so the radio fell silent
+  until the caravan left. The radio button says they call with their own radio, held in the hand.
+- **The radio says why a vehicle's radio is off.** When no radio reaches home, the radio button now gives the vehicle's own reason, such
+  as its battery keeping enough charge to start the engine.
+
+### Changed
+
+- **Vehicle radios are the last thing a low battery switches off**, after the lights, so a parked vehicle keeps its link home longest.
+
 ## [0.368.0] - 2026-12-10 - Draft
 
 ### Fixed

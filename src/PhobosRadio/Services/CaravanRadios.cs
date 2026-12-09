@@ -59,6 +59,24 @@ public static class CaravanRadios
     }
 
     /// <summary>
+    /// The ends one person calls from with what they wear and carry, as a caravan's people would (Radio 0.369.0; the owner's report of 10 Dec 2026: at a
+    /// camp, colonists with hand-helds and an HF manpack reached nobody, though the same radios had worked on the road). For a laptop's desk
+    /// (<see cref="LaptopDesks"/>) and a colonist on a map no station serves (the vehicles tie-in's <c>StandingSets</c>). <paramref name="owner"/> is whose
+    /// ends they are, as for <see cref="EndsFrom"/>.
+    /// </summary>
+    public static List<RelayNode> PersonEnds(Pawn pawn, PlanetTile tile, string label, object owner, bool atRest) =>
+        EndsFrom(GearOn(pawn), tile, label, owner, atRest);
+
+    /// <summary>The radios and antennas a person has: worn, then carried.</summary>
+    static IEnumerable<Thing> GearOn(Pawn pawn)
+    {
+        if (pawn.apparel != null)
+            foreach (Apparel worn in pawn.apparel.WornApparel) yield return worn;
+        if (pawn.inventory != null)
+            foreach (Thing thing in pawn.inventory.innerContainer) yield return thing;
+    }
+
+    /// <summary>
     /// The ends a set of carried gear calls from, worn first and then packed, as <see cref="Ends(Caravan, bool)"/> gives them; shared since Radio 0.364.0 with a
     /// laptop's desk (<see cref="LaptopDesks"/>), whose carrier's own radios are its ends. <paramref name="owner"/> is whose ends they are (a caravan, a home's map).
     /// </summary>

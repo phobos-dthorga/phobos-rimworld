@@ -65,6 +65,7 @@ Read from every job driver in `src/` (7 Dec 2026). "Several" means it lets sever
 | A town's problem in joint research | Radio | Already: researchers at separate benches add to the town's one figure, and stop when it is met |
 | Spreading on a field | Farming | Already: each takes their own cells |
 | Fighting a vehicle fire with extinguishers | Framework (vehicles) | Already: each with their own extinguisher |
+| Moving cargo between parked vehicles | Framework (vehicles) | From the start (0.568.0): each hauler takes a share of the order, counted against the shares others are fetching. Only the player's vehicles: an order is the player's, from the Move cargo window |
 
 ### Still to switch over
 

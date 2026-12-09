@@ -28,6 +28,8 @@ public enum SkySetFault
 /// hand-pointed beam on a hand-held, which takes both hands. Never under a roof. Such a colonist is a gateway of their own, as a dual-band vehicle is one for
 /// others (<see cref="CrossBand"/>); <see cref="ConvoyRemoteReach.GatewayOf"/> chooses between the two.
 /// Since Radio 0.183.0 (SG12) an ordinary hand-held is one too while a satellite with a great dish works: in the open, walking or at work, with nothing to point.
+/// Since Radio 0.369.0 any radio they wear or carry is one, held in the hand, where it reaches home straight or through relays as it did from their caravan
+/// (<see cref="Held"/>): an HF manpack, or a hand-held within a relay's reach.
 /// <para>Cost: nothing runs on its own but <see cref="Refresh"/>, every 250 ticks on a map that is not a home: a look over each colonist's gear, and for one
 /// who has any, the relay search from their radio, kept as a vehicle's is. Saves nothing.</para>
 /// </summary>
@@ -45,11 +47,11 @@ public static class StandingSets
     /// <summary>As last worked out, while fresh; never searches.</summary>
     public static CrossBand.Gateway? Kept(Pawn pawn) => kept.TryGet(pawn, out CrossBand.Gateway? held, KeepTicks * 2) ? held : null;
 
-    /// <summary>Whether a colonist on this map carries something to point at the sky.</summary>
+    /// <summary>Whether a colonist on this map carries something to point at the sky, or (Radio 0.369.0) last reached home with a radio in the hand.</summary>
     public static bool AnyOn(Map map)
     {
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-            if (Carried(pawn, out _) != null || Plain(pawn) != null) return true;
+            if (Carried(pawn, out _) != null || Plain(pawn) != null || Kept(pawn) is { Carried: true }) return true;
         return false;
     }
 
@@ -108,11 +110,37 @@ public static class StandingSets
 
     static CrossBand.Gateway? Search(Pawn pawn)
     {
-        if (!pawn.Spawned || !RadioUsers.Able(pawn, hear: false) || Use(pawn) is not { Radio: { } radio, Gear: var gear } || RadioNet.For(pawn.Map).ServedBy(pawn) != null) return null;
-        RadioEndpoint end = RadioEndpoint.BuiltIn(radio.parent, pawn.Position, radio).PointAtSky(gear);
-        // Their own radio: nothing stands between them and it, so the whole margin is the way home's.
-        return new CrossBand.Gateway(pawn, double.PositiveInfinity,
-            new RelayNode(end, pawn.Map.Tile, pawn.LabelShort, pawn, SiteMetres: RelayNode.SiteOf(pawn.Map.Tile)));
+        if (!pawn.Spawned || !RadioUsers.Able(pawn, hear: false) || RadioNet.For(pawn.Map).ServedBy(pawn) != null) return null;
+        CrossBand.Gateway? sky = null;
+        if (Use(pawn) is { Radio: { } radio, Gear: var gear })
+        {
+            RadioEndpoint end = RadioEndpoint.BuiltIn(radio.parent, pawn.Position, radio).PointAtSky(gear);
+            // Their own radio: nothing stands between them and it, so the whole margin is the way home's.
+            sky = new CrossBand.Gateway(pawn, double.PositiveInfinity,
+                new RelayNode(end, pawn.Map.Tile, pawn.LabelShort, pawn, SiteMetres: RelayNode.SiteOf(pawn.Map.Tile)));
+            if (ConvoyReachSource.ChainHome(new[] { sky.WorldEnd }, null, pawn) != null) return sky;
+        }
+        return Held(pawn) ?? sky;
+    }
+
+    /// <summary>
+    /// This person's way home by what they wear and carry, held in the hand, as their caravan called home before it made camp (Radio 0.369.0; the owner's
+    /// report of 10 Dec 2026: at a camp, colonists with hand-helds and an HF manpack reached nobody once the vehicles' batteries ran low, though the same
+    /// radios had worked on the road): the end that reaches a home of the player's with the most to spare, straight or through relays, or null. Nothing is
+    /// pointed at the sky here; <see cref="Use"/> does that, with its rules for roofs and walking.
+    /// <para>Cost: one relay search for each radio of a different kind the person has (one or two), when <see cref="For"/>'s kept answer is stale.</para>
+    /// </summary>
+    static CrossBand.Gateway? Held(Pawn pawn)
+    {
+        RelayNode? best = null;
+        double bestMargin = double.NegativeInfinity;
+        foreach (RelayNode end in CaravanRadios.PersonEnds(pawn, pawn.Map.Tile, pawn.LabelShort, pawn, atRest: false))
+        {
+            if (ConvoyReachSource.ChainHome(new[] { end }, null, pawn) is not { } home || home.MarginDb <= bestMargin) continue;
+            best = end;
+            bestMargin = home.MarginDb;
+        }
+        return best == null ? null : new CrossBand.Gateway(pawn, double.PositiveInfinity, best) { Carried = true };
     }
 
     /// <summary>Keeps the answers fresh on a map of the player's that is not a home: called by <see cref="MapComponent_PhobosCrossBand"/>.</summary>
@@ -121,7 +149,13 @@ public static class StandingSets
         if (map.IsPlayerHome) return;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
-            if (Use(pawn) is not { Radio: { } radio, Gear: var gear } || For(pawn) is not { } gateway || ConvoyRemoteReach.FirstHome(gateway) is not { } home) continue;
+            if (For(pawn) is not { } gateway || ConvoyRemoteReach.FirstHome(gateway) is not { } home) continue;
+            if (gateway.Carried)
+            {
+                if (Seen.Wants("radio.carried-at-camp", pawn)) Seen.Note("radio.carried-at-camp", pawn, gateway.WorldEnd.End.Thing.LabelNoCount + " to " + home.Home.Parent.Label);
+                continue;
+            }
+            if (Use(pawn) is not { Radio: { } radio, Gear: var gear }) continue;
             string how = gear == null ? "handheld" : radio.Props.skyAtRest ? "manpack" : "beam";
             if (Seen.Wants("radio.sky-standing", pawn, how)) Seen.Note("radio.sky-standing", pawn, home.MarginDb.ToString("0") + " dB", how);
         }
@@ -132,10 +166,14 @@ public static class StandingSets
     public static string? Line(Pawn pawn)
     {
         if (!pawn.Spawned || pawn.Map.IsPlayerHome) return null;
+        // Radio 0.369.0: their own radio in the hand reaches home, so nothing they would point at the sky is waited for.
+        if (Kept(pawn) is { Carried: true } held && ConvoyRemoteReach.KeptFirstHome(held) is { } reached)
+            return "PhobosRadioSky_CarriedReaches".Translate(pawn.LabelShort.Named("PAWN"), held.WorldEnd.End.Thing.LabelNoCount.Named("RADIO"),
+                reached.Home.Parent.LabelCap.Named("HOME"), LinkText.OutcomeLabel(RadioRulesDef.Current.MarginBands.Classify(reached.MarginDb)).Named("OUTCOME")).Resolve();
         (CompRadio? radio, SkyGear? gear, SkySetFault fault) = Use(pawn);
         switch (fault)
         {
-            case SkySetFault.NoGear: return null;
+            case SkySetFault.NoGear: return VehicleWhy(pawn.Map);
             case SkySetFault.Walking: return "PhobosRadioSky_StandStill".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
             case SkySetFault.UnderRoof: return "PhobosRadioSky_PersonUnderRoof".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
             case SkySetFault.HandsBusy: return "PhobosRadioSky_HandsBusy".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
@@ -146,12 +184,27 @@ public static class StandingSets
             return Kept(pawn) is { } own && ConvoyRemoteReach.KeptFirstHome(own) is { } heard
                 ? "PhobosRadioSky_HandheldReaches".Translate(pawn.LabelShort.Named("PAWN"), heard.Home.Parent.LabelCap.Named("HOME"),
                     LinkText.OutcomeLabel(RadioRulesDef.Current.MarginBands.Classify(heard.MarginDb)).Named("OUTCOME")).Resolve()
-                : null;
+                : VehicleWhy(pawn.Map);
         if (Kept(pawn) is not { } gateway) return "PhobosRadioSky_SettingUp".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return ConvoyRemoteReach.KeptFirstHome(gateway) is { } home
             ? "PhobosRadioSky_ReachesHome".Translate(home.Home.Parent.LabelCap.Named("HOME"),
                 LinkText.OutcomeLabel(RadioRulesDef.Current.MarginBands.Classify(home.MarginDb)).Named("OUTCOME")).Resolve()
             : "PhobosRadioSky_NobodyUp".Translate().Resolve();
+    }
+
+    /// <summary>
+    /// Why the dual-band radio of a vehicle of the player's here cannot pass calls on now, in the vehicle systems' words, or null when none is out
+    /// (Radio 0.369.0; the owner's report of 10 Dec 2026: at a camp the hand-helds fell silent with nothing to say that the vehicles' batteries were low,
+    /// their radios off to keep enough charge to start). Only while the radio button is drawn: one look over the faction's pawns on the map.
+    /// </summary>
+    static string? VehicleWhy(Map map)
+    {
+        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        {
+            if (pawn is not global::Vehicles.VehiclePawn vehicle || CrossBand.Fitted(vehicle)) continue;
+            if (Phobos.VehicleSystems.Feeds.WhyNot(vehicle, CrossBand.Grant, "PhobosRadio_DualBandWhat".Translate().Resolve()) is { } why) return why;
+        }
+        return null;
     }
 }
 

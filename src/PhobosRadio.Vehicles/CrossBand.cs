@@ -33,6 +33,8 @@ public static class CrossBand
     public sealed record Gateway(Pawn Carrier, double MapMarginDb, RelayNode WorldEnd)
     {
         public VehiclePawn? Vehicle => Carrier as VehiclePawn;
+        /// <summary>A person's own worn or carried radio, held in the hand (Radio 0.369.0: <see cref="StandingSets"/>), rather than a vehicle or what they point at the sky.</summary>
+        public bool Carried { get; init; }
     }
 
     static readonly Phobos.Framework.Persistence.TickCache<Pawn, Gateway?> kept = new(KeepTicks, 256);

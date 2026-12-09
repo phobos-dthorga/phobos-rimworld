@@ -243,6 +243,8 @@
   <!-- What feeds a fitting (Framework 0.115.0, W4). {WHAT} is the fitting in words ("the winch"). -->
   <PhobosFeeds_EngineOff>{VEHICLE}'s engine must be running for {WHAT} to work.</PhobosFeeds_EngineOff>
   <PhobosFeeds_NoPower>{VEHICLE} has no power for {WHAT}: the battery is flat, or the load has been shed. Run the engine to charge it.</PhobosFeeds_NoPower>
+  <PhobosFeeds_KeptForStart>{VEHICLE}'s battery is low, so {WHAT} is off to keep enough charge to start the engine. Run the engine to charge it, or switch {WHAT} back on in the vehicle's Systems tab (the battery may then run too low to start).</PhobosFeeds_KeptForStart>
+  <PhobosFeeds_KeptForCharge>{VEHICLE}'s battery is low, so {WHAT} is off to keep the battery from running flat. Charge it, or switch {WHAT} back on in the vehicle's Systems tab (the battery may then run flat).</PhobosFeeds_KeptForCharge>
   <PhobosFeeds_Short>{VEHICLE} has too little {SUPPLY} for {WHAT}.</PhobosFeeds_Short>
   <!-- Framework 0.396.0: a fitting carried on a part that has been shot away or broken. -->
   <PhobosFeeds_PartDown>On {VEHICLE}, {WHAT} is damaged beyond use: repair the part it is fitted to.</PhobosFeeds_PartDown>
@@ -454,6 +456,21 @@
   <PhobosVehicleSystems_CaravanRunEnginesSelfLine>With nobody aboard, it is running its engine to keep its battery and brakes ready.</PhobosVehicleSystems_CaravanRunEnginesSelfLine>
   <PhobosVehicleSystems_CaravanRunEnginesLine>Engines running while it stands.</PhobosVehicleSystems_CaravanRunEnginesLine>
   <PhobosVehicleSystems_CaravanRunEnginesSetOff>{CARAVAN} has set off: its engines ran until nothing held it back.</PhobosVehicleSystems_CaravanRunEnginesSetOff>
+  <PhobosVehicleSystems_IdleToCharge>Idle to charge</PhobosVehicleSystems_IdleToCharge>
+  <PhobosVehicleSystems_IdleToChargeDesc>While {VEHICLE} stands parked, start its engine whenever its battery runs low, or whenever the battery has had to switch things off (its radios, lights or fridge), and let it idle until the battery is half full again. Fuel burns at idle while it runs. Nobody needs to be aboard.</PhobosVehicleSystems_IdleToChargeDesc>
+  <PhobosVehicleSystems_IdleToChargeNoStart>The engine will not start: {WHY}</PhobosVehicleSystems_IdleToChargeNoStart>
+  <PhobosCargoMove_Title>Move cargo between vehicles</PhobosCargoMove_Title>
+  <PhobosCargoMove_Hint>Pick two parked vehicles with the buttons, then how much goes each way. Your haulers carry it across, several at once.</PhobosCargoMove_Hint>
+  <PhobosCargoMove_Confirm>Move it</PhobosCargoMove_Confirm>
+  <PhobosCargoMove_Ordered>Haulers will move the chosen goods between {FIRST} and {SECOND}.</PhobosCargoMove_Ordered>
+  <PhobosCargoMove_Cancelled>Stopped moving goods into and out of {VEHICLE}. Anything already in someone's hands is still put away.</PhobosCargoMove_Cancelled>
+  <PhobosCargoMove_Button>Move cargo</PhobosCargoMove_Button>
+  <PhobosCargoMove_ButtonDesc>Move goods between {VEHICLE} and another parked vehicle here. Your haulers take them out of one and put them into the other, several at once. Forming a caravan never does this: it puts goods wherever there is most room.</PhobosCargoMove_ButtonDesc>
+  <PhobosCargoMove_NoPartner>There is no other parked vehicle here to move goods to or from.</PhobosCargoMove_NoPartner>
+  <PhobosCargoMove_Stop>Stop moving cargo</PhobosCargoMove_Stop>
+  <PhobosCargoMove_StopDesc>Call off the goods still waiting to be moved into or out of {VEHICLE}.</PhobosCargoMove_StopDesc>
+  <PhobosReformCargo_Line>{GOODS} x{COUNT}, in {VEHICLE}</PhobosReformCargo_Line>
+  <PhobosReformCargo_Question>These goods in your vehicles are not ticked to go with the caravan. They will be set down on the ground here, and lost if this place is left with nobody in it:\n\n{GOODS}\n\nForming a caravan does not choose which vehicle carries what: it puts goods wherever there is most room. To move goods from one vehicle into another, go back and use Move cargo on a parked vehicle.\n\nLeave without them?</PhobosReformCargo_Question>
   <PhobosVehicleSystems_CaravanCapExplanation>{VEHICLE} held to {CAP} of its speed by its engine or the ground</PhobosVehicleSystems_CaravanCapExplanation>
 
   <!-- Tuning in Vehicle Framework's per-vehicle settings window (settings text, so it may name things plainly) -->

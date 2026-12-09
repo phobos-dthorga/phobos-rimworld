@@ -31,7 +31,7 @@
         <label>HF rack set</label>
         <description>The HF rack set. With power and an antenna, the vehicle can reach an HF station at home.</description>
         <amps>4</amps>
-        <shedOrder>4</shedOrder>
+        <shedOrder>7</shedOrder>
         <iconPath>Phobos/Radio/Fittings/HfRackSet</iconPath>
         <ampsInputs>
           <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
@@ -63,7 +63,7 @@
         <label>HF mobile set</label>
         <description>The HF mobile set. With power and an antenna, the vehicle can reach an HF station at home.</description>
         <amps>3</amps>
-        <shedOrder>4</shedOrder>
+        <shedOrder>7</shedOrder>
         <iconPath>Phobos/Radio/Fittings/HfMobileSet</iconPath>
         <ampsInputs>
           <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
@@ -95,7 +95,7 @@
         <label>HF compact all-mode set</label>
         <description>The HF compact set. With power and an antenna, the vehicle can reach an HF station at home.</description>
         <amps>2.5</amps>
-        <shedOrder>4</shedOrder>
+        <shedOrder>7</shedOrder>
         <iconPath>Phobos/Radio/Fittings/HfCompactSet</iconPath>
         <ampsInputs>
           <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />

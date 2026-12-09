@@ -73,21 +73,21 @@ public class Dialog_PhobosTownCargo : KitDialog
         if (Widgets.ButtonText(new Rect(inRect.x + half + 10f, top, half, PickHeight), OtherLabel)) Pick(isFirst: false);
         top += PickHeight + 6f;
 
-        List<TownCargoMove> moves = Moves();
+        List<TownCargoMove> moves = CargoWindowParts.Moves(there, back);
         float footer = 36f + 6f + LineHeight * 3f;
         var outer = new Rect(inRect.x, top, inRect.width, inRect.yMax - footer - top);
         var view = new Rect(0f, 0f, outer.width - 16f, viewHeight);
         Widgets.BeginScrollView(outer, ref scroll, view);
         float y = 0f;
-        if (second != null) y = Side(y, view.width, there, first.LabelShortCap, OtherLabel) + 6f;
-        y = Side(y, view.width, back, OtherLabel, first.LabelShortCap);
+        if (second != null) y = CargoWindowParts.Side(y, view.width, there, first.LabelShortCap, OtherLabel) + 6f;
+        y = CargoWindowParts.Side(y, view.width, back, OtherLabel, first.LabelShortCap);
         Widgets.EndScrollView();
         viewHeight = y + 8f;
 
         float line = inRect.yMax - footer + 2f;
         float given = moves.Where(m => !m.back).Sum(m => m.Kilograms), gained = moves.Where(m => m.back).Sum(m => m.Kilograms);
-        LoadLine(new Rect(inRect.x, line, inRect.width, LineHeight), first, gained - given);
-        if (second != null) LoadLine(new Rect(inRect.x, line + LineHeight, inRect.width, LineHeight), second, given - gained);
+        CargoWindowParts.LoadLine(new Rect(inRect.x, line, inRect.width, LineHeight), first, gained - given);
+        if (second != null) CargoWindowParts.LoadLine(new Rect(inRect.x, line + LineHeight, inRect.width, LineHeight), second, given - gained);
         if (moves.Count > 0)
             Widgets.Label(new Rect(inRect.x, line + LineHeight * 2f, inRect.width, LineHeight),
                 "PhobosTownHelp_CargoTime".Translate(TownHelp.HoursText(TownHelpRule.CargoHours(given + gained)).Named("TIME")));
@@ -102,50 +102,6 @@ public class Dialog_PhobosTownCargo : KitDialog
         {
             TownHelp.OrderCargo(town, first, second, Depot, moves);
             Close();
-        }
-    }
-
-    /// <summary>One way's goods, with buttons for all of them and none.</summary>
-    static float Side(float y, float width, List<TransferableOneWay> items, string from, string to)
-    {
-        float below = TransferRows.Section(y, width, "PhobosTownHelp_CargoWay".Translate(from.Named("FROM"), to.Named("TO")));
-        if (items.Count > 0)
-        {
-            if (Widgets.ButtonText(new Rect(width - 170f, y + 1f, 80f, TransferRows.HeaderHeight - 4f), "PhobosTownHelp_All".Translate())) foreach (TransferableOneWay item in items) item.AdjustTo(item.MaxCount);
-            if (Widgets.ButtonText(new Rect(width - 84f, y + 1f, 80f, TransferRows.HeaderHeight - 4f), "PhobosTownHelp_None".Translate())) foreach (TransferableOneWay item in items) item.AdjustTo(0);
-        }
-        return TransferRows.Draw(below, width, items, "PhobosTownHelp_CargoEmpty".Translate(from.Named("FROM")));
-    }
-
-    static void LoadLine(Rect rect, VehiclePawn vehicle, float change)
-    {
-        float capacity = vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity);
-        float after = capacity - TownTrade.RoomIn(vehicle) + change;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, after > capacity + TownHelpRule.Slack ? PhobosWidgets.Caution : Color.white))
-            Widgets.Label(rect, "PhobosTownHelp_CargoLoad".Translate(vehicle.LabelShortCap.Named("VEHICLE"), after.ToStringMass().Named("LOAD"), capacity.ToStringMass().Named("CAPACITY")));
-    }
-
-    /// <summary>What is chosen, stack by stack, as the game's transfers take from a row.</summary>
-    List<TownCargoMove> Moves()
-    {
-        var moves = new List<TownCargoMove>();
-        Collect(there, isBack: false);
-        Collect(back, isBack: true);
-        return moves;
-
-        void Collect(List<TransferableOneWay> items, bool isBack)
-        {
-            foreach (TransferableOneWay item in items)
-            {
-                int left = item.CountToTransfer;
-                foreach (Thing thing in item.things)
-                {
-                    if (left <= 0) break;
-                    int count = Mathf.Min(left, thing.stackCount);
-                    moves.Add(new TownCargoMove { thing = thing, count = count, back = isBack });
-                    left -= count;
-                }
-            }
         }
     }
 

@@ -28,7 +28,7 @@
         <label>dual-band radio</label>
         <description>The dual-band radio. With power, colonists' hand-helds on this map talk home through the vehicle.</description>
         <amps>2</amps>
-        <shedOrder>4</shedOrder>
+        <shedOrder>7</shedOrder>
         <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
         <!-- Framework 0.344.0 / Radio 0.37.1 (the fittings audit): authored at 12 V, so it draws half the amps on a 24 V vehicle,
              the same watts; before, it drew the 12 V amps at any voltage. -->

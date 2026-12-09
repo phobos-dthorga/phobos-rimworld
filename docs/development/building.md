@@ -132,7 +132,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 37 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 130 | 20 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 131 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-278 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+279 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -259,7 +259,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 130 patched methods, 20 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 131 patched methods, 20 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -297,6 +297,7 @@ Every HarmonyPatch attribute was read.
 | `DeepResourceGrid.AnyActiveDeepScannersOnMap` | postfix | `Service/Patches.cs` |
 | `Dialog_FormCaravan.DaysWorthOfFood (getter)` | prefix, postfix | `Hitch/TowedLarder.cs` |
 | `Dialog_FormCaravan.DoWindowContents` | prefix | `Hitch/CaravanForming.cs` |
+| `Dialog_FormCaravan.TrySend` | prefix | `Service/ReformCargo.cs` |
 | `Explosion.StartExplosion` | postfix | `Service/GlassBlastPatch.cs` |
 | `Ext_Vehicles.TryDropAllOutsideVehicle` | prefix | `Flight/FlightPatches.cs` |
 | `Ext_Vehicles.TryDropOutsideVehicle` | prefix | `Flight/FlightPatches.cs` |

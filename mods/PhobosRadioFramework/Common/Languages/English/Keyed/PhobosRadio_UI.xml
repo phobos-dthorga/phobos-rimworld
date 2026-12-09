@@ -157,6 +157,7 @@
   <PhobosRadio_VehicleWhyOutOfReach>No working radio station can hear it: it is out of reach, too much stands in the way, or the station has lost its power.</PhobosRadio_VehicleWhyOutOfReach>
   <!-- Radio 0.116.0: the kit in a sentence that says why it does not work ("the battery is flat"). -->
   <PhobosRadio_RemoteKitWhat>the remote control kit</PhobosRadio_RemoteKitWhat>
+  <PhobosRadio_DualBandWhat>the dual-band radio</PhobosRadio_DualBandWhat>
   <PhobosRadio_TurretFiresAlone>Fires at enemies by itself, with nobody watching.</PhobosRadio_TurretFiresAlone>
 
   <!-- A convoy's reach home on the world map (Radio 0.21.0) -->

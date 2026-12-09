@@ -2000,6 +2000,9 @@
       "a crewed aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewed"}]
     }},
     "2175": ["radio.carried-at-camp"],
+    "2176": ["vehicles.idle-to-charge"],
+    "2177": ["vehicles.reform-cargo-asked"],
+    "2178": ["vehicles.cargo-moved"],
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

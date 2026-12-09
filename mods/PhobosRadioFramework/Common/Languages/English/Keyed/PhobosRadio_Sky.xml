@@ -29,6 +29,7 @@
   <PhobosRadioSky_ReachesHome>The antenna is pointed at the sky. Through it, {HOME} is in reach: {OUTCOME}.</PhobosRadioSky_ReachesHome>
   <PhobosRadioSky_HandheldUnderRoof>A roof is over {PAWN}: in the open, the satellite with the great dish could hear the hand-held.</PhobosRadioSky_HandheldUnderRoof>
   <PhobosRadioSky_HandheldReaches>The satellite with the great dish hears {PAWN}'s hand-held as it is. Through it, {HOME} is in reach: {OUTCOME}.</PhobosRadioSky_HandheldReaches>
+  <PhobosRadioSky_CarriedReaches>{PAWN} calls home with their own {RADIO}, held in the hand: {HOME} is in reach, {OUTCOME}.</PhobosRadioSky_CarriedReaches>
   <PhobosRadioSky_StopToSetUp>You carry an antenna for the sky: stop to set it up.</PhobosRadioSky_StopToSetUp>
   <!-- The satellite dome or the flat satellite antenna, on a vehicle's own line. -->
   <PhobosRadioSky_DomeWorks>{ANTENNA}: looks at the sky for the dual-band radio.</PhobosRadioSky_DomeWorks>

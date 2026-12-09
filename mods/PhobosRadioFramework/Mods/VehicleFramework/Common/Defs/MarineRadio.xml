@@ -26,7 +26,7 @@
         <label>marine radio</label>
         <description>The marine radio. With power, the boat can be in touch with a station that works the marine band.</description>
         <amps>2</amps>
-        <shedOrder>4</shedOrder>
+        <shedOrder>7</shedOrder>
         <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
         <ampsInputs>
           <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />

@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.568.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Move cargo between parked vehicles** (your card of 10 Dec 2026). A parked vehicle's new Move cargo button opens a window: pick the
+  other vehicle, choose goods each way, and your haulers carry them across, several at once. Each vehicle's load after the move is shown,
+  and an order that would overload one is refused. Stop moving cargo calls the rest off.
+- **Idle to charge** (your card of 10 Dec 2026). A switch on a parked vehicle: its engine starts when the battery runs low, or when the
+  battery has switched things off, and idles until the battery is about half full. Fuel burns at idle.
+
+### Fixed
+
+- **Asked before a caravan leaves vehicle cargo behind** (your report of 10 Dec 2026: forming a caravan at a camp to move goods from a
+  HEMTT to an Osprey lost the HEMTT's load). When a caravan forms again to leave a place, goods in a vehicle that are not ticked to go
+  are set down on the ground and lost with the place. The game now names them and asks first, and points to Move cargo, since forming a
+  caravan puts goods wherever there is most room rather than in the vehicle you meant.
+- **A system the battery switched off says why.** A fitting held off by the charge reserve now says the battery is keeping enough charge
+  to start the engine (or to stay off flat), and how to get it back, rather than only that it has no power.
+
+### Save compatibility
+
+- Safe to add. Idle to charge and goods waiting to be moved are saved; a save without this version starts with none.
+
 ## [0.567.0] - 2026-12-10 - Draft
 
 ### Added

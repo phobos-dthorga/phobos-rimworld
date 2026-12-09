@@ -507,6 +507,30 @@
     <casualInterruptible>true</casualInterruptible>
   </JobDef>
 
+  <!--
+    Moving goods between parked vehicles (Framework 0.568.0; docs/development/many-hands.md): the player picks the goods in the Move cargo
+    window, and haulers carry them, each taking a share of the order, so several work at one order at once. Just above the service supplies.
+  -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_MoveCargo</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosMoveCargo</driverClass>
+    <reportString>moving cargo from TargetA to TargetB.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_MoveCargo</defName>
+    <label>move cargo between vehicles</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosMoveCargo</giverClass>
+    <workType>Hauling</workType>
+    <verb>move cargo from</verb>
+    <gerund>moving cargo from</gerund>
+    <priorityInType>26</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <!-- A jump-start, ordered from the flat vehicle's menu: leads from a donor vehicle near it. -->
   <JobDef>
     <defName>PhobosVehicleSystems_JumpStart</defName>

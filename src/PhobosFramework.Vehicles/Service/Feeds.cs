@@ -35,6 +35,10 @@ public static class Feeds
         if (shortfall == FeedShortfall.None) return null;
         if (Seen.On) Seen.Note("vehicles.feed-refused." + (feed!.load ?? feed.quantity ?? "engine"), comp!.Vehicle, shortfall.ToString());
         string vehicle = comp!.Vehicle.LabelShort;
+        // Framework 0.568.0 (the owner's report of 10 Dec 2026: a camp's radios went silent with nothing to say why): the charge reserve holds
+        // the load to keep the battery able to start the engine, or from running flat; that is said, with what to do.
+        if (shortfall == FeedShortfall.NoPower && feed!.load != null && comp.KeptForStartWhy(feed.load) != null)
+            return (comp.ReserveOnCharge ? "PhobosFeeds_KeptForCharge" : "PhobosFeeds_KeptForStart").Translate(what.Named("WHAT"), vehicle.Named("VEHICLE")).Resolve();
         return shortfall switch
         {
             FeedShortfall.EngineOff => "PhobosFeeds_EngineOff".Translate(what.Named("WHAT"), vehicle.Named("VEHICLE")).Resolve(),

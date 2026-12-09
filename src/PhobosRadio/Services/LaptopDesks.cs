@@ -59,7 +59,7 @@ public static class LaptopDesks
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             if (!Able(pawn) || Carried(pawn) is not { } laptop || laptop.Battery is { MayRun: false }) continue;
-            List<RelayNode> ends = CaravanRadios.EndsFrom(Gear(pawn), map.Tile, map.Parent.LabelCap, map, atRest: true);
+            List<RelayNode> ends = CaravanRadios.PersonEnds(pawn, map.Tile, map.Parent.LabelCap, map, atRest: true);
             if (ends.Count == 0) continue;
             if (found == null || ends.Count > found.Ends.Count) found = new LaptopDesk(pawn, laptop, ends);
         }
@@ -87,15 +87,6 @@ public static class LaptopDesks
         return best;
     }
 
-    /// <summary>The radios a person has: worn, then carried.</summary>
-    static IEnumerable<Thing> Gear(Pawn pawn)
-    {
-        if (pawn.apparel != null)
-            foreach (Apparel worn in pawn.apparel.WornApparel) yield return worn;
-        if (pawn.inventory != null)
-            foreach (Thing thing in pawn.inventory.innerContainer) yield return thing;
-    }
-
     /// <summary>
     /// Why this person's laptop cannot open the mail now, or null. In the order a player would put it right: where they are, whether there is
     /// a station (then the station is the desk), the battery, their hands, a radio.
@@ -107,7 +98,7 @@ public static class LaptopDesks
         if (laptop.Battery is { MayRun: false }) return "PhobosFramework_BatteryFlat".Translate().Resolve();
         if (!Able(pawn)) return "PhobosRadioLaptop_NotAble".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (SatelliteMail.StationWorks(map)) return null;
-        if (CaravanRadios.EndsFrom(Gear(pawn), map.Tile, map.Parent.LabelCap, map, atRest: true).Count == 0)
+        if (CaravanRadios.PersonEnds(pawn, map.Tile, map.Parent.LabelCap, map, atRest: true).Count == 0)
             return "PhobosRadioLaptop_NoRadio".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return null;
     }
