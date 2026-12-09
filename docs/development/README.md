@@ -271,7 +271,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Care, friends and frenemies by mail](radio-care-mail.md) (5 Dec 2026): therapy, tapes, pen pals; CL1-CL44. Built whole (0.227.0), untested.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1, 2, 4 built, untested.
-- [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares; EC1 to EC20. Design only.
+- [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

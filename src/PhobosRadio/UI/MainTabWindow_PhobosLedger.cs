@@ -15,7 +15,7 @@ namespace Phobos.Radio.UI;
 /// <summary>The bottom-bar button; its setting hides it without a restart.</summary>
 public class MainButtonWorker_PhobosLedger : MainButtonWorker_ToggleTab
 {
-    public override bool Visible => base.Visible && RadioMod.Settings.creditUnions;
+    public override bool Visible => base.Visible && (RadioMod.Settings.creditUnions || RadioMod.Settings.livingEconomy);
 }
 
 /// <summary>The button's picture: the game's own silver, which always exists, until art of our own is picked.</summary>
@@ -35,7 +35,7 @@ static class LedgerButtonIcon
 /// since) and its last 60 days on a time strip, and a view of where the silver came from as bands. Presentation only, from saved figures:
 /// the rows are rebuilt only when the books change.
 /// </summary>
-public sealed class MainTabWindow_PhobosLedger : KitMainTab
+public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
 {
     const float RowHeight = 58f, Gap = 8f, NameWidth = 220f, BalanceWidth = 200f, StripDays = 60f;
     const string Strip = "PhobosLedger";
@@ -57,6 +57,8 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         new(ViewTransfers, "PhobosLedger_ViewTransfers".Translate().Resolve(), "PhobosLedger_ViewTransfersTip".Translate().Resolve()),
         new(ViewFlow, "PhobosLedger_ViewFlow".Translate().Resolve(), "PhobosLedger_ViewFlowTip".Translate().Resolve()),
         new(ViewLoans, "PhobosLedger_ViewLoans".Translate().Resolve(), "PhobosLedger_ViewLoansTip".Translate().Resolve()),
+        // Radio 0.367.0 (EC6): the living economy.
+        new(ViewEconomy, "PhobosLedger_ViewEconomy".Translate().Resolve(), "PhobosLedger_ViewEconomyTip".Translate().Resolve()),
     };
 
     protected override void DrawBody(Rect inRect)
@@ -70,6 +72,12 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         y += KitViews.Height + Gap;
         var rest = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
         IReadOnlyList<CreditUnionAccount> accounts = CreditUnion.Accounts;
+        // The economy's page needs no account, and is the only page with the credit unions switched off.
+        if (view == ViewEconomy || !RadioMod.Settings.creditUnions)
+        {
+            DrawEconomy(rest);
+            return;
+        }
         if (accounts.Count == 0 && !VteBanks.Ready)
         {
             using (new TextBlock(KitColours.Quiet)) Widgets.Label(rest, "PhobosLedger_None".Translate());

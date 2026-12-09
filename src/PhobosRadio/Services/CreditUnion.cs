@@ -60,8 +60,8 @@ public static partial class CreditUnion
 
     /// <summary>
     /// Why an account is frozen now (MD18 slice C, the owner's card of 9 Dec 2026: "hostile, besieged, or while there's no radio path"), or
-    /// null: no deposits, withdrawals, transfers, payments ahead or dividends while it is, and the account is kept, not lost. Nothing in the
-    /// game marks a town besieged yet, so that part waits for one. "No radio path" is read as no way for mail between the colony and the town.
+    /// null: no deposits, withdrawals, transfers, payments ahead or dividends while it is, and the account is kept, not lost. Besieged is the living
+    /// economy's (Radio 0.367.0, EC5). "No radio path" is read as no way for mail between the colony and the town.
     /// </summary>
     public static string? Frozen(CreditUnionAccount account)
     {
@@ -79,6 +79,7 @@ public static partial class CreditUnion
     {
         if (account.town is not { Destroyed: false } town) return null;
         if (town.Faction is { } faction && faction.HostileTo(Faction.OfPlayer)) return "PhobosRadioBank_FrozenHostile".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (LivingEconomy.Besieged(town)) return "PhobosRadioBank_FrozenBesieged".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (Home(account) is { } home && SatelliteMail.NoWayAtAll(home, town) != null) return "PhobosRadioBank_FrozenNoWay".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return null;
     }

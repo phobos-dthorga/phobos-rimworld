@@ -380,6 +380,11 @@ public class RadioSettings : ModSettings
     public bool debtCollectors = true;
     /// <summary>MD17 #4 (Radio 0.345.0): towns remember what the colony orders. Low risk: on.</summary>
     public bool marketsRemember = true;
+    /// <summary>The living economy (Radio 0.367.0; docs/development/living-economy.md, EC1): every town measured, booms and recessions from what
+    /// happened, never dice; it sets what loans cost. Low risk (dearer loans in hard times, shown before taking): on.</summary>
+    public bool livingEconomy = true;
+    /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
+    public bool economyAllKnown;
 
     /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
@@ -495,6 +500,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref creditUnionLoans, "creditUnionLoans", true);
         Scribe_Values.Look(ref debtCollectors, "debtCollectors", true);
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
+        Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
+        Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -633,6 +640,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.creditUnionLoans", "PhobosRadio_SettingCreditUnionLoans", () => Settings.creditUnionLoans, x => Settings.creditUnionLoans = x, defaults.creditUnionLoans);
         Tick("radio.debtCollectors", "PhobosRadio_SettingDebtCollectors", () => Settings.debtCollectors, x => Settings.debtCollectors = x, defaults.debtCollectors);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
+        Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
@@ -849,6 +857,9 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingCreditUnionLoans".Translate(), ref s.creditUnionLoans, Defaults.creditUnionLoans, "PhobosRadio_SettingCreditUnionLoansDesc".Translate());
         list.Check("PhobosRadio_SettingDebtCollectors".Translate(), ref s.debtCollectors, Defaults.debtCollectors, "PhobosRadio_SettingDebtCollectorsDesc".Translate());
         list.Check("PhobosRadio_SettingMarketsRemember".Translate(), ref s.marketsRemember, Defaults.marketsRemember, "PhobosRadio_SettingMarketsRememberDesc".Translate());
+        // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
+        list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
+        list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

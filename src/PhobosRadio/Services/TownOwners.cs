@@ -48,6 +48,8 @@ public static class TownOwners
             if (standing[held.id] is not { Faction: { } faction } town || faction.loadID == held.owner) continue;
             int before = held.owner;
             held.owner = faction.loadID;
+            // Radio 0.367.0 (EC1): a change of owner is damage to the town's economy, whatever the setting on its radios.
+            if (before >= 0) LivingEconomy.NewOwner(town);
             if (before < 0 || faction.IsPlayer || !RadioMod.Settings.followTownOwners || TownKinds.Of(town) == null) continue;
             NewOwners(town, held, Find.FactionManager.AllFactions.FirstOrDefault(each => each.loadID == before));
         }

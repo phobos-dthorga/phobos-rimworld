@@ -1,0 +1,350 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>How a place's economy stands: ordinary times, a boom, or a recession (docs/development/living-economy.md, EC2).</summary>
+public enum EconomyVerdict
+{
+    Normal,
+    Boom,
+    Recession,
+}
+
+/// <summary>What most moved a place's output in a quadrum, so a player can trace every turn to its cause (the living economy's Graphs section).</summary>
+public enum EconomyCause
+{
+    None,
+    PoorHarvest,
+    GoodHarvest,
+    TradeUp,
+    TradeDown,
+    Robbed,
+    Hit,
+    NewOwner,
+    Nuclear,
+    PeopleLost,
+    War,
+    Spill,
+}
+
+/// <summary>
+/// The living economy's figures, every one the agent's proposal [A] for the owner to tune (docs/development/living-economy.md). A game fills it from
+/// its own rules Def; the defaults here are the record's figures, so a test and a game without the Def agree.
+/// </summary>
+public sealed class EconomyFigures
+{
+    /// <summary>Silver a person makes in a quadrum by crafts and services, whatever the harvest: keeps a town of no farms and no trade from reading zero.</summary>
+    public float basePerPerson = 6f;
+    /// <summary>Silver a person makes in a quadrum from an ordinary harvest; scaled by the harvest share.</summary>
+    public float harvestPerPerson = 4f;
+    /// <summary>How far a harvest share may go above or below the ordinary 1 (a share is real growth against the seasonal curve's).</summary>
+    public float harvestLeast = 0f, harvestMost = 1.5f;
+    /// <summary>How many quadrums the trend averages (two game years), and how many outputs a town keeps.</summary>
+    public int trendQuadrums = 8;
+    /// <summary>A recession: the gap below this, or output falling this many quadrums running.</summary>
+    public float recessionGap = -0.04f;
+    public int recessionRun = 2;
+    /// <summary>A boom: the gap above this for this many quadrums running.</summary>
+    public float boomGap = 0.05f;
+    public int boomRun = 2;
+    /// <summary>Hardship for the loans: the rise for each tenth of output below trend, and the fall for each tenth above (1.3 at -10%, 0.85 at +10%).</summary>
+    public float hardshipPerTenthBelow = 0.3f, hardshipPerTenthAbove = 0.15f;
+    /// <summary>Hardship's change for the town's faction in recession or boom.</summary>
+    public float hardshipFactionRecession = 0.1f, hardshipFactionBoom = -0.05f;
+    /// <summary>What hardship is held to, inside the loans' own 0.25 to 4.</summary>
+    public float hardshipLeast = 0.7f, hardshipMost = 1.5f;
+    /// <summary>The part of a town's gap, in silver, it passes to a partner by that partner's share of its trade, a quadrum late (below 1: damping).</summary>
+    public float spillShare = 0.5f;
+    /// <summary>What each kind of damage takes from a quadrum's output: a hit from the air, a change of owner, a nuclear strike, each person lost,
+    /// each day at war, each neighbour fallen. Summed and held to <see cref="damageMost"/>.</summary>
+    public float damagePerHit = 0.05f, damageNewOwner = 0.3f, damageNuclear = 0.5f, damagePerPersonLost = 0.01f, damagePerWarDay = 0.002f, damagePerNeighbourFallen = 0.05f;
+    public float damageMost = 0.9f;
+    /// <summary>Besieged (EC5): at war, hit within this many days, and nothing arrived for this many though its runs were due.</summary>
+    public int besiegedHitDays = 10, besiegedQuietDays = 10;
+    /// <summary>A harvest share this far from 1 is named as the quadrum's cause; trade this share of output away from the last quadrum's likewise.</summary>
+    public float causeHarvest = 0.15f, causeTrade = 0.1f;
+    /// <summary>Silver a trading party's arrival counts as trade, for the town it left and the town it reached.</summary>
+    public float arrivalSilver = 150f;
+    /// <summary>People counted for a town whose size is not known.</summary>
+    public int peopleUnknown = 50;
+    /// <summary>How many quadrums a faction and the world keep (ten game years).</summary>
+    public int historyQuadrums = 40;
+    /// <summary>How near a fallen town must be, in world tiles, to count as a neighbour fallen.</summary>
+    public float neighbourTiles = 12f;
+}
+
+/// <summary>A verdict and the runs that lead to the next one.</summary>
+public readonly record struct VerdictRun(EconomyVerdict Verdict, int FallRun, int HighRun);
+
+/// <summary>
+/// The living economy's arithmetic, game-free (docs/development/living-economy.md, EC1 to EC5, from the owner's direction of 9 Dec 2026: booms and
+/// recessions from honest data, never dice). <b>No randomness anywhere</b>: every input is a fact the game holds, every sum a fixed rule. A place's
+/// <b>output</b> is set against its own <b>trend</b> (the average of its last quadrums); the <b>gap</b> between them decides its verdict, with
+/// hysteresis so a verdict does not flicker; hardship for loans, and the spill to trading partners, follow from the gap.
+/// </summary>
+public static class EconomyRule
+{
+    /// <summary>Days in a quadrum: the economy's quarter.</summary>
+    public const int QuadrumDays = 15;
+
+    /// <summary>A plant's growth at a temperature, as the game's own default plant grows (0 below 0 C and above 58 C, whole from 6 to 42 C).</summary>
+    public static float Growth(float celsius, float least = 0f, float leastBest = 6f, float mostBest = 42f, float most = 58f)
+    {
+        if (float.IsNaN(celsius) || celsius <= least || celsius >= most) return 0f;
+        if (celsius < leastBest) return (celsius - least) / (leastBest - least);
+        if (celsius > mostBest) return (most - celsius) / (most - mostBest);
+        return 1f;
+    }
+
+    /// <summary>
+    /// The quadrum's harvest share: growth in the temperatures the tile really had, against growth on its ordinary seasonal curve, less by world-wide
+    /// blights (a factor, 1 for none) and the tile's pollution (0 to 1, halving at the worst). A tile where nothing grows in an ordinary quadrum has no
+    /// harvest to fail: 1.
+    /// </summary>
+    public static float HarvestShare(double realGrowth, double ordinaryGrowth, float blight, float pollution, EconomyFigures f)
+    {
+        float share = ordinaryGrowth < 0.5 ? 1f : (float)(realGrowth / ordinaryGrowth);
+        share *= Math.Clamp(float.IsNaN(blight) ? 1f : blight, 0f, 1f) * (1f - 0.5f * Math.Clamp(float.IsNaN(pollution) ? 0f : pollution, 0f, 1f));
+        return Math.Clamp(share, f.harvestLeast, f.harvestMost);
+    }
+
+    /// <summary>What damage takes from a quadrum's output, 0 to the most, summed from what happened.</summary>
+    public static float Damage(int hits, bool newOwner, bool nuclear, int peopleLost, int warDays, int neighboursFallen, EconomyFigures f) =>
+        Math.Clamp(Math.Max(0, hits) * f.damagePerHit + (newOwner ? f.damageNewOwner : 0f) + (nuclear ? f.damageNuclear : 0f)
+            + Math.Max(0, peopleLost) * f.damagePerPersonLost + Math.Clamp(warDays, 0, QuadrumDays) * f.damagePerWarDay
+            + Math.Max(0, neighboursFallen) * f.damagePerNeighbourFallen, 0f, f.damageMost);
+
+    /// <summary>
+    /// A quadrum's output in silver: people at their crafts and their harvest, plus the trade that really moved through the town (robbed goods already
+    /// taken off, a partner's spill added), all less the damage. Never below nothing.
+    /// </summary>
+    public static double Output(int people, float harvestShare, double trade, float damage, EconomyFigures f) =>
+        Math.Max(0.0, (Math.Max(0, people) * (f.basePerPerson + f.harvestPerPerson * harvestShare) + trade) * (1.0 - Math.Clamp(damage, 0f, 1f)));
+
+    /// <summary>The trend: the average of the outputs kept, newest last, up to the trend's length; 0 with none.</summary>
+    public static double Trend(IReadOnlyList<double> outputs, EconomyFigures f)
+    {
+        int count = Math.Min(outputs.Count, Math.Max(1, f.trendQuadrums));
+        if (count == 0) return 0.0;
+        double sum = 0;
+        for (int i = outputs.Count - count; i < outputs.Count; i++) sum += outputs[i];
+        return sum / count;
+    }
+
+    /// <summary>Output against trend as a share: -0.1 is a tenth below. 0 with no trend yet.</summary>
+    public static double Gap(double output, double trend) => trend <= 0.0 ? 0.0 : output / trend - 1.0;
+
+    /// <summary>
+    /// The next verdict from this quadrum's gap and whether output fell from the last. A recession: the gap below its line, or output falling quadrums
+    /// running; a boom: the gap above its line quadrums running. <b>Leaving</b> either needs the gap back halfway to zero, so it does not flicker. A
+    /// recession's test comes first.
+    /// </summary>
+    public static VerdictRun Step(VerdictRun was, double gap, bool fell, EconomyFigures f)
+    {
+        int fallRun = fell ? was.FallRun + 1 : 0, highRun = gap > f.boomGap ? was.HighRun + 1 : 0;
+        bool recession = gap < f.recessionGap || fallRun >= f.recessionRun, boom = highRun >= f.boomRun;
+        EconomyVerdict verdict = was.Verdict switch
+        {
+            _ when recession => EconomyVerdict.Recession,
+            EconomyVerdict.Recession => gap < f.recessionGap / 2 ? EconomyVerdict.Recession : boom ? EconomyVerdict.Boom : EconomyVerdict.Normal,
+            _ when boom => EconomyVerdict.Boom,
+            EconomyVerdict.Boom => gap > f.boomGap / 2 ? EconomyVerdict.Boom : EconomyVerdict.Normal,
+            _ => EconomyVerdict.Normal,
+        };
+        return new VerdictRun(verdict, fallRun, highRun);
+    }
+
+    /// <summary>
+    /// The loans' hardship for a town (EC3): 1 in ordinary times, above 1 in hard ones. From its gap (about 1.3 at a tenth below trend, 0.85 a tenth
+    /// above) and its faction's verdict, held to its span.
+    /// </summary>
+    public static float Hardship(double gap, EconomyVerdict faction, EconomyFigures f)
+    {
+        double tenths = gap * 10.0;
+        double hardship = 1.0 + (tenths < 0 ? -tenths * f.hardshipPerTenthBelow : -tenths * f.hardshipPerTenthAbove);
+        hardship += faction switch
+        {
+            EconomyVerdict.Recession => f.hardshipFactionRecession,
+            EconomyVerdict.Boom => f.hardshipFactionBoom,
+            _ => 0f,
+        };
+        return (float)Math.Clamp(double.IsNaN(hardship) ? 1.0 : hardship, f.hardshipLeast, f.hardshipMost);
+    }
+
+    /// <summary>
+    /// What a town's gap passes to one partner next quadrum (EC4): its output's distance from trend, in silver, by the share of its trade that partner
+    /// had, times the damping share. Negative in hard times (it buys less), positive in good. Never more than the partner's own trade with it.
+    /// </summary>
+    public static double Spill(double output, double trend, double partnerShare, double partnerTrade, EconomyFigures f)
+    {
+        if (trend <= 0.0 || partnerShare <= 0.0) return 0.0;
+        double spill = (output - trend) * Math.Clamp(partnerShare, 0.0, 1.0) * Math.Clamp(f.spillShare, 0f, 0.99f);
+        double cap = Math.Max(0.0, partnerTrade);
+        return Math.Clamp(spill, -cap, cap);
+    }
+
+    /// <summary>
+    /// Besieged (EC5): its faction really at war, hit within the days set, and nothing arrived for as many days though its runs were due. Ages in days;
+    /// a negative age is "never".
+    /// </summary>
+    public static bool Besieged(bool atWar, int daysSinceHit, int daysSinceArrival, bool runsDue, EconomyFigures f) =>
+        atWar && daysSinceHit >= 0 && daysSinceHit <= f.besiegedHitDays && runsDue && (daysSinceArrival < 0 || daysSinceArrival >= f.besiegedQuietDays);
+
+    /// <summary>What most moved a quadrum's output, in a fixed order of weight: a strike, a new owner, hits, war, people lost, robbery, the harvest, trade, spill.</summary>
+    public static EconomyCause MainCause(EconomyQuadrum q, double lastOutput, double output, EconomyFigures f)
+    {
+        if (q.nuclear) return EconomyCause.Nuclear;
+        if (q.newOwner) return EconomyCause.NewOwner;
+        if (q.hits > 0) return EconomyCause.Hit;
+        if (q.warDays >= QuadrumDays / 2) return EconomyCause.War;
+        if (q.peopleLost > 0) return EconomyCause.PeopleLost;
+        if (q.robbed > 0 && q.robbed >= q.trade * 0.25) return EconomyCause.Robbed;
+        if (q.HarvestShare(f) is var share && share < 1f - f.causeHarvest) return EconomyCause.PoorHarvest;
+        if (share > 1f + f.causeHarvest) return EconomyCause.GoodHarvest;
+        double scale = Math.Max(1.0, Math.Max(lastOutput, output));
+        if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
+        if (q.tradeChange >= f.causeTrade * scale) return EconomyCause.TradeUp;
+        if (q.tradeChange <= -f.causeTrade * scale) return EconomyCause.TradeDown;
+        return EconomyCause.None;
+    }
+}
+
+/// <summary>What happened to a town in the quadrum so far: the measures, gathered day by day and as events happen (EC1).</summary>
+public sealed class EconomyQuadrum
+{
+    /// <summary>Growth summed over the days measured: in the temperatures the tile really had, and on its ordinary curve.</summary>
+    public double realGrowth, ordinaryGrowth;
+    /// <summary>The days measured, the world's blight factor summed over them, and the tile's pollution last seen.</summary>
+    public int days;
+    public double blight;
+    public float pollution;
+    /// <summary>Trade that arrived, in silver; robbed, in silver; the spill from partners last quadrum; the trade's change from the last quadrum (set at the turn).</summary>
+    public double trade, robbed, spill, tradeChange;
+    public int hits, peopleLost, warDays, neighboursFallen;
+    public bool newOwner, nuclear;
+
+    public float HarvestShare(EconomyFigures f) => EconomyRule.HarvestShare(realGrowth, ordinaryGrowth, days > 0 ? (float)(blight / days) : 1f, pollution, f);
+
+    public float Damage(EconomyFigures f) => EconomyRule.Damage(hits, newOwner, nuclear, peopleLost, warDays, neighboursFallen, f);
+
+    public void Clear()
+    {
+        (realGrowth, ordinaryGrowth, days, blight, pollution) = (0, 0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange) = (0, 0, 0, 0);
+        (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
+    }
+}
+
+/// <summary>
+/// One place in the living economy: a town, a faction or the world. Its kept outputs (newest last) and their causes, its verdict and runs; for a town,
+/// the quadrum being gathered, its trading partners and when it was last hit, last reached and last heard of. Saved as <b>one readable line</b>
+/// (the living region's choice): <see cref="ToLine"/> and <see cref="Parse"/>.
+/// </summary>
+public sealed class EconomyPlace
+{
+    /// <summary>The place's key: "t" and a town's id, "f" and a faction's id, or "w" for the world.</summary>
+    public string key = "";
+    public readonly List<double> outputs = new();
+    public readonly List<EconomyCause> causes = new();
+    /// <summary>The verdict reached at each kept output, so a graph shows what was decided then.</summary>
+    public readonly List<EconomyVerdict> verdicts = new();
+    public VerdictRun run;
+    public readonly EconomyQuadrum now = new();
+    /// <summary>Trade with each partner town by its id, in silver, halved at each quadrum's turn (so it reads about the last two quadrums).</summary>
+    public readonly Dictionary<int, double> partners = new();
+    /// <summary>Ticks of the last hit, the last arrival, and the quadrum up to which the colony has heard its figures (-1: never).</summary>
+    public int lastHit = -1, lastArrival = -1, heardTo = -1;
+    /// <summary>The last quadrum's trade, to tell its change; and the first quadrum this place was measured in.</summary>
+    public double lastTrade;
+    public int firstQuadrum = -1;
+
+    public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
+
+    /// <summary>The output before this quadrum's, or the same with only one.</summary>
+    public double LastOutput => outputs.Count > 1 ? outputs[outputs.Count - 2] : Output;
+
+    public double Trend(EconomyFigures f) => EconomyRule.Trend(outputs.Count > 1 ? outputs.GetRange(0, outputs.Count - 1) : outputs, f);
+
+    public double Gap(EconomyFigures f) => EconomyRule.Gap(Output, Trend(f));
+
+    /// <summary>Adds a quadrum's output and cause, keeping at most <paramref name="keep"/>, and steps the verdict.</summary>
+    public void Close(double output, EconomyCause cause, int keep, EconomyFigures f)
+    {
+        bool fell = outputs.Count > 0 && output < Output;
+        outputs.Add(output);
+        causes.Add(cause);
+        while (outputs.Count > Math.Max(1, keep)) outputs.RemoveAt(0);
+        while (causes.Count > outputs.Count) causes.RemoveAt(0);
+        // The first quadrum starts the trend at its own output: no history before it is invented.
+        run = outputs.Count == 1 && verdicts.Count == 0 ? new VerdictRun(EconomyVerdict.Normal, 0, 0) : EconomyRule.Step(run, Gap(f), fell, f);
+        verdicts.Add(run.Verdict);
+        while (verdicts.Count > outputs.Count) verdicts.RemoveAt(0);
+    }
+
+    /// <summary>The trend each kept output was set against: the average of the outputs before it that are still kept (the first against itself).</summary>
+    public List<double> Trends(EconomyFigures f)
+    {
+        var trends = new List<double>(outputs.Count);
+        for (int i = 0; i < outputs.Count; i++) trends.Add(i == 0 ? outputs[0] : EconomyRule.Trend(outputs.GetRange(0, i), f));
+        return trends;
+    }
+
+    static string N(double value) => Math.Round(value, 1, MidpointRounding.AwayFromZero).ToString("0.#", CultureInfo.InvariantCulture);
+
+    static double D(string text) => double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ? value : 0.0;
+
+    static int I(string text) => int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
+
+    /// <summary>The saved line: fields split by '|', lists by ';' (partners as id=silver). Readable, about 100 bytes a town.</summary>
+    public string ToLine()
+    {
+        var q = now;
+        var line = new StringBuilder(key);
+        line.Append('|').Append((int)run.Verdict).Append(';').Append(run.FallRun).Append(';').Append(run.HighRun);
+        line.Append('|').Append(string.Join(";", outputs.Select(N)));
+        line.Append('|').Append(string.Join(";", causes.Select(static c => ((int)c).ToString(CultureInfo.InvariantCulture))));
+        line.Append('|').Append(N(q.realGrowth)).Append(';').Append(N(q.ordinaryGrowth)).Append(';').Append(q.days).Append(';').Append(N(q.blight)).Append(';')
+            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture));
+        line.Append('|').Append(N(q.trade)).Append(';').Append(N(q.robbed)).Append(';').Append(N(q.spill)).Append(';').Append(N(lastTrade));
+        line.Append('|').Append(q.hits).Append(';').Append(q.peopleLost).Append(';').Append(q.warDays).Append(';').Append(q.neighboursFallen).Append(';')
+            .Append(q.newOwner ? 1 : 0).Append(';').Append(q.nuclear ? 1 : 0);
+        line.Append('|').Append(lastHit).Append(';').Append(lastArrival).Append(';').Append(heardTo).Append(';').Append(firstQuadrum);
+        line.Append('|').Append(string.Join(";", partners.Where(static p => p.Value >= 0.5).Select(static p => p.Key.ToString(CultureInfo.InvariantCulture) + "=" + N(p.Value))));
+        line.Append('|').Append(string.Concat(verdicts.Select(static v => (char)('0' + (int)v))));
+        return line.ToString();
+    }
+
+    /// <summary>Reads a saved line; null for one that cannot be read. Fields a line lacks keep their defaults, so an older line still loads.</summary>
+    public static EconomyPlace? Parse(string? line)
+    {
+        if (string.IsNullOrWhiteSpace(line)) return null;
+        string[] fields = line!.Split('|');
+        if (fields[0].Length == 0) return null;
+        var place = new EconomyPlace { key = fields[0] };
+        string[] Part(int index) => index < fields.Length && fields[index].Length > 0 ? fields[index].Split(';') : Array.Empty<string>();
+        string[] run = Part(1);
+        if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
+        place.outputs.AddRange(Part(2).Select(D));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Spill)));
+        while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
+        while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
+        var q = place.now;
+        if (Part(4) is { Length: >= 5 } h) (q.realGrowth, q.ordinaryGrowth, q.days, q.blight, q.pollution) = (D(h[0]), D(h[1]), I(h[2]), D(h[3]), (float)D(h[4]));
+        if (Part(5) is { Length: >= 4 } t) (q.trade, q.robbed, q.spill, place.lastTrade) = (D(t[0]), D(t[1]), D(t[2]), D(t[3]));
+        if (Part(6) is { Length: >= 6 } d) (q.hits, q.peopleLost, q.warDays, q.neighboursFallen, q.newOwner, q.nuclear) = (I(d[0]), I(d[1]), I(d[2]), I(d[3]), d[4] == "1", d[5] == "1");
+        if (Part(7) is { Length: >= 4 } a) (place.lastHit, place.lastArrival, place.heardTo, place.firstQuadrum) = (I(a[0]), I(a[1]), I(a[2]), I(a[3]));
+        foreach (string pair in Part(8))
+        {
+            int at = pair.IndexOf('=');
+            if (at > 0) place.partners[I(pair.Substring(0, at))] = D(pair.Substring(at + 1));
+        }
+        if (fields.Length > 9) place.verdicts.AddRange(fields[9].Where(static c => c is >= '0' and <= '2').Select(static c => (EconomyVerdict)(c - '0')));
+        while (place.verdicts.Count < place.outputs.Count) place.verdicts.Insert(0, EconomyVerdict.Normal);
+        while (place.verdicts.Count > place.outputs.Count) place.verdicts.RemoveAt(0);
+        return place;
+    }
+}

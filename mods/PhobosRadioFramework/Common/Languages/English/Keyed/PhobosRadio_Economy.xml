@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The living economy (Radio 0.367.0; docs/development/living-economy.md, slice 1). -->
+
+  <!-- Settings. -->
+  <PhobosRadio_SettingLivingEconomy>A living economy</PhobosRadio_SettingLivingEconomy>
+  <PhobosRadio_SettingLivingEconomyDesc>Every town's trade, harvest and troubles are counted, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page.</PhobosRadio_SettingLivingEconomyDesc>
+  <PhobosRadio_SettingEconomyAllKnown>Show every town's economy</PhobosRadio_SettingEconomyAllKnown>
+  <PhobosRadio_SettingEconomyAllKnownDesc>Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with.</PhobosRadio_SettingEconomyAllKnownDesc>
+
+  <!-- Verdicts. -->
+  <PhobosEconomy_Normal>ordinary times</PhobosEconomy_Normal>
+  <PhobosEconomy_Boom>a boom</PhobosEconomy_Boom>
+  <PhobosEconomy_Recession>hard times</PhobosEconomy_Recession>
+
+  <!-- What moved a place's output in a season. -->
+  <PhobosEconomy_CauseNone>nothing out of the ordinary</PhobosEconomy_CauseNone>
+  <PhobosEconomy_CausePoorHarvest>a poor harvest</PhobosEconomy_CausePoorHarvest>
+  <PhobosEconomy_CauseGoodHarvest>a good harvest</PhobosEconomy_CauseGoodHarvest>
+  <PhobosEconomy_CauseTradeUp>more trade</PhobosEconomy_CauseTradeUp>
+  <PhobosEconomy_CauseTradeDown>less trade</PhobosEconomy_CauseTradeDown>
+  <PhobosEconomy_CauseRobbed>traders robbed on the road</PhobosEconomy_CauseRobbed>
+  <PhobosEconomy_CauseHit>strikes from the air</PhobosEconomy_CauseHit>
+  <PhobosEconomy_CauseNewOwner>a change of rulers</PhobosEconomy_CauseNewOwner>
+  <PhobosEconomy_CauseNuclear>a nuclear strike</PhobosEconomy_CauseNuclear>
+  <PhobosEconomy_CausePeopleLost>people lost to a beaten raid</PhobosEconomy_CausePeopleLost>
+  <PhobosEconomy_CauseWar>war</PhobosEconomy_CauseWar>
+  <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
+
+  <!-- News on the radio and by letter. -->
+  <PhobosEconomy_WorldTurned>Word on the trade nets: across the world it is {VERDICT} now.</PhobosEconomy_WorldTurned>
+  <PhobosEconomy_FactionTurned>Word on the trade nets: it is {VERDICT} now among {FACTION}.</PhobosEconomy_FactionTurned>
+  <PhobosEconomy_NewsLine>Times here: {VERDICT}, {GAP} against our usual, mostly from {CAUSE}.</PhobosEconomy_NewsLine>
+  <PhobosEconomy_Report>The week's market report on the radio. Hard times: {HARD}. Good times: {GOOD}. Across the world: {WORLD}.</PhobosEconomy_Report>
+  <PhobosEconomy_ReportQuiet>The week's market report on the radio: ordinary times in every town heard. Across the world: {WORLD}.</PhobosEconomy_ReportQuiet>
+  <PhobosEconomy_ReportNone>none</PhobosEconomy_ReportNone>
+
+  <!-- The Ledger's Economy page. -->
+  <PhobosLedger_ViewEconomy>Economy</PhobosLedger_ViewEconomy>
+  <PhobosLedger_ViewEconomyTip>How the world, each faction and the towns you have heard of are faring, and why.</PhobosLedger_ViewEconomyTip>
+  <PhobosLedger_EconomyOff>The living economy is switched off.</PhobosLedger_EconomyOff>
+  <PhobosLedger_EconomyNone>Nothing is known yet. Towns' fortunes are first counted at the end of the quadrum.</PhobosLedger_EconomyNone>
+  <PhobosLedger_EconomyHidden>{COUNT} more towns not yet heard of. Their news comes by radio, by letter, or from trading with them.</PhobosLedger_EconomyHidden>
+  <PhobosLedger_EconomyWorld>The whole world</PhobosLedger_EconomyWorld>
+  <PhobosLedger_EconomyRowTip>Show {NAME} below, quadrum by quadrum.</PhobosLedger_EconomyRowTip>
+  <PhobosLedger_EconomyNow>Now {VERDICT}: {OUTPUT} silver made last quadrum, against {TREND} usually.</PhobosLedger_EconomyNow>
+  <PhobosLedger_EconomyOld>Heard {QUADRUMS} quadrums ago.</PhobosLedger_EconomyOld>
+  <PhobosLedger_EconomyLoans>Its credit union's loans cost {HARDSHIP} times the usual, and late payers are pressed that much sooner.</PhobosLedger_EconomyLoans>
+  <PhobosLedger_EconomyBesieged>Besieged: its credit union deals with nobody now.</PhobosLedger_EconomyBesieged>
+  <PhobosLedger_EconomyOutput>Made</PhobosLedger_EconomyOutput>
+  <PhobosLedger_EconomyTrend>Usual</PhobosLedger_EconomyTrend>
+  <PhobosLedger_EconomyQuadrum>Quadrum</PhobosLedger_EconomyQuadrum>
+  <PhobosLedger_EconomyLast>Last quadrum</PhobosLedger_EconomyLast>
+  <PhobosLedger_EconomyAgo>{QUADRUMS} quadrums ago</PhobosLedger_EconomyAgo>
+  <PhobosLedger_EconomyWhy>{WHEN}: {VERDICT}, {GAP} against the usual, from {CAUSE}.</PhobosLedger_EconomyWhy>
+
+  <!-- The credit union. -->
+  <PhobosRadioBank_FrozenBesieged>{TOWN} is besieged: struck lately, at war, and no traders getting through. Its credit union deals with nobody until the roads open.</PhobosRadioBank_FrozenBesieged>
+</LanguageData>

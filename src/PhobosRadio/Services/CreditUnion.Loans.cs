@@ -32,8 +32,8 @@ public static partial class CreditUnion
 
     public static IReadOnlyList<CreditUnionLoan> Loans => Store?.Loans ?? (IReadOnlyList<CreditUnionLoan>)System.Array.Empty<CreditUnionLoan>();
 
-    /// <summary>The economy's view of a town, for every loan sum: 1 until the living economy is designed (the seam the design keeps for it).</summary>
-    public static float Mood(Settlement? town) => 1f;
+    /// <summary>The economy's view of a town, for every loan sum: the living economy's hardship for it (Radio 0.367.0, EC3), above 1 in hard times.</summary>
+    public static float Mood(Settlement? town) => LivingEconomy.Hardship(town);
 
     public static CreditUnionLoan? LoanOf(Faction? faction) => faction == null ? null : Loans.FirstOrDefault(loan => loan.faction == faction);
 

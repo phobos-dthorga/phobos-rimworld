@@ -254,6 +254,8 @@ public static class GroundTraffic
     internal static void Attacked(WorldObject_PhobosRoadTraveller party, Caravan caravan)
     {
         Faction victim = party.Faction;
+        // Radio 0.367.0 (EC1): what it carried is lost to its town.
+        LivingEconomy.Robbed(party);
         int loss = Rules.groundTrafficFriendsGoodwill;
         var told = new List<string>();
         foreach (Faction friend in Find.FactionManager.AllFactionsListForReading)

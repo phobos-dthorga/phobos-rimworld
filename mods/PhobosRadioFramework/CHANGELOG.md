@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.367.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A living economy: every town's good and hard times come from what really happened there** (the living economy's slice 1, EC1 to
+  EC7). Each quadrum a town's output is counted from its people, the harvest its own ground really had in that quadrum's weather, the
+  trade that reached it, and what hurt it (strikes from the air, a change of rulers, people lost, war, a fallen neighbour), then set
+  against its usual. Well above its usual for two quadrums is a boom; falling, or well below, is hard times. Its trading partners feel
+  it a quadrum later. Never chance: every turn has a cause you can trace.
+- **The Ledger's Economy page**: the world, each faction and the towns you have heard of, with a graph of each over the quadrums, its
+  booms and hard times shaded and named, and what moved it each quadrum.
+- **Found out by listening**: a town's figures show once your radio hears it in the week's market report, a news letter tells of it,
+  or you trade with it. News letters gain a line on how times are there.
+- **Settings: A living economy** (on) and **Show every town's economy** (off), in the radio's trade settings.
+
+### Changed
+
+- **A town's loans follow its times**: dearer, smaller and pressed sooner when late in hard times; cheaper in a boom.
+- **A besieged town's credit union deals with nobody** while it lasts: at war, struck within ten days, and no traders through for ten.
+- **The Ledger shows with the credit unions switched off**, for its Economy page.
+
+### Save compatibility
+
+- Safe to add to a running save: every town starts on its own usual from the day it is first counted, with no history invented.
+
 ## [0.366.0] - 2026-12-10 - Draft
 
 ### Added

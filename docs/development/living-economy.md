@@ -1,7 +1,9 @@
 # A living economy (9 Dec 2026)
 
-**Status (9 Dec 2026):** design only; nothing is built, by the owner's card ("Design only for now"). Ten cards answered
-[below](#the-owners-cards-9-dec-2026). Each slice waits for the owner's word.
+**Status (10 Dec 2026):** slice 1 is built (EC1 to EC7, EC20 in full; Radio 0.367.0, Framework 0.566.0): every town measured, verdicts,
+hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). Not built
+yet: the tuning replay tool, slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
+handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer.
 
 **Where it came from:** the owner, 9 Dec 2026, answering the loan-interest card of [MD18](mail-and-data-connections.md#a-living-economy-the-owners-direction-9-dec-2026-not-designed-yet):
 "Daily interest and I want to implement, eventually, a reasonably realistic economy as part of the living world mechanism we are developing
@@ -282,6 +284,37 @@ The agent's answer:
 5. **A stock market**: EC14.
 6. **VTE, when switched on**: EC15. **Moving from RimPacts** (EC19) when the owner asks for the migration.
 
+## As built: slice 1 (10 Dec 2026)
+
+What differs from the design above, and what it chose where the design left it open [A, agent choices for the owner to revise]:
+
+- **Where it lives**: the rules are `EconomyRule` and `EconomyPlace` in `src/PhobosFramework/Rules/EconomyRule.cs` (15 xUnit tests); the
+  measures and what reads them are `src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs`; every figure is in `RadioRulesDef.economy`
+  (`Rules.xml`), its defaults the record's.
+- **Harvest**: each day a town's tile is sampled at its hour (a 24th of the towns each game hour). Its real temperature is the game's own:
+  the seasonal curve, plus the tile's day-to-day variation (`TileTemperaturesComp.OffsetFromDailyRandomVariation`, the game's Perlin
+  weather, read as data), plus world-wide conditions' temperature offsets (a volcanic winter). Growth follows the game's default plant
+  (nothing below 0 C or above 58 C, whole from 6 to 42 C). The harvest share is growth in those temperatures against growth on the
+  seasonal curve alone, so seasons never read as a recession. Toxic fallout halves it; the tile's pollution lowers it.
+- **Trade**: a trading party's arrival counts **150 silver** [A] for the town it left and the one it reached (parties carry no goods
+  value of their own); a robbed party's 150 is lost to its town; the colony's trades count at their value. **Partners' shares are halved
+  at each quadrum's turn**, so they read about the last two quadrums.
+- **Money is shown nowhere yet and not summed into output**: a town's savings and vault grow from its output (EC10), so summing them in
+  would count it twice.
+- **War days count only where RimPacts lists real wars**: without it, every faction is hostile to raiders all the time, which says nothing
+  of an economy, so war shows only through the hits.
+- **A nuclear strike** counts for a town on the burst's tile or the next.
+- **The quadrum is the game's own** (`TicksAbs / TicksPerQuadrum`), so it turns with the game's calendar.
+- **The region round each home** has no verdict of its own yet: the Ledger lists heard-of towns nearest a home first.
+- **Found out by listening**: a town is heard when the week's market report reaches a home's radio (midday of every seventh day; each town
+  near a home whose radio a home hears, by the ordinary link sum), when its news letter is delivered, or when the colony trades with it. The
+  Ledger shows its figures up to the quadrum it was heard in, and says how old they are. The radio station's region news is not built yet.
+- **Graphs**: `PhobosWidgets.PeriodGraph` (quadrums on the axis, Boom and Recession as bands with their word, causes as marks) and a
+  `Sparkline` for plain lists, in the Framework's UI kit. **The UI kit's gallery pictures are now stale**; retaking them needs the owner's word.
+- **Cost** (to measure with `perf.py`, on the owner's word): nothing per tick; each game hour a look at every town's id and two
+  temperatures and a few sums for about 20; once a quadrum one pass over the towns, their partners and factions. Saved: one readable line a
+  town, faction and the world.
+
 ## The owner's cards (9 Dec 2026)
 
 Asked by question cards; each card as put, the chosen option first. [O]
@@ -307,7 +340,7 @@ Asked by question cards; each card as put, the chosen option first. [O]
 
 **4. What next.**
 
-- **Chosen: design only for now.**
+- **Chosen: design only for now**, then, the same day, **all of it, slice by slice** (the build handoff; status line above).
 - Go for slice 1 (measure and tell).
 - Slices 1 and 2 together.
 

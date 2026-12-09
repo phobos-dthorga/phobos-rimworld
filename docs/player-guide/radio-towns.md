@@ -212,6 +212,32 @@ since), its last 60 days on a strip, and where the silver came from. Click an ac
 
 Setting: **Town credit unions**, on.
 
+## Good times and hard times: the living economy
+
+**Every town's fortunes are counted from what really happened to it, never from chance.** At the end of each quadrum (15 days) a town's
+output is worked out from:
+
+- **Its people**, by the size of the town.
+- **Its harvest**: how well crops grew in the weather its own ground really had that quadrum, against an ordinary year there. A cold
+  spring there really was cold; toxic fallout halves it; pollution lowers it.
+- **Its trade**: traders that reached it, your own trades with it, less traders robbed on the road.
+- **What hurt it**: strikes from the air, a change of rulers, people lost to a beaten raid, war, a nuclear strike, a neighbour fallen.
+
+That output is set against **its usual** (the average of its last two years). **Well above its usual for two quadrums is a boom; falling
+for two quadrums, or well below, is hard times.** A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
+Each faction's towns are summed, and the whole world's.
+
+- **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.
+- **A besieged town** (its people at war, struck from the air in the last ten days, and no traders through for ten) **freezes its credit
+  union** until the roads open.
+
+**The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
+small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written
+below. **You hear of a town** from the week's market report on your radio (towns near you that your radio hears), from a news letter you
+ask it for, or by trading with it. A town heard of long ago says how old its news is.
+
+Settings: **A living economy**, on; **Show every town's economy**, off.
+
 ## When a trader calls ahead
 
 **A trader caravan from a town that keeps radios calls a few hours before it arrives**, whether the storyteller sends it or you asked for it.

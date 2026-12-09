@@ -151,6 +151,8 @@ public static class TownSavings
     /// <summary>A trade with a town ended, with this much changing hands either way.</summary>
     internal static void Traded(Settlement town, double value, bool away)
     {
+        // Radio 0.367.0 (EC1): the trade counts for the town's economy, whatever its radios.
+        LivingEconomy.Traded(town, value);
         double silver = value * (away ? Rules.tradeShare : Rules.visitorShare);
         if (silver < 0.5 || !TownRadios.MayChange(town)) return;
         Put(town, TownRadios.Held(town), silver, ours: true);

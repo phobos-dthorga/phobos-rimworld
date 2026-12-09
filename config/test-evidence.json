@@ -1976,10 +1976,20 @@
       "drawn while open": [{"key": "radio.laptop.drawn"}],
       "shut before flat": [{"key": "radio.laptop.shut"}]
     }},
+    "2163": {"parts": {
+      "Every row shows its times": [{"key": "radio.economy-quadrum"}],
+      "Trade with a town": [{"key": "radio.economy-measured", "variant": "traded"}]
+    }},
+    "2164": {"parts": {
+      "The letter has a line on how times are in the town": [{"key": "radio.economy-heard"}],
+      "the week's market report": [{"key": "radio.economy-report"}]
+    }},
+    "2166": [{"key": "radio.credit-union", "variant": "frozen", "detail": "*besieged*"}],
     "2171": {"parts": {
       "a crewless aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewless"}],
       "a crewed aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewed"}]
     }},
+    "2175": ["radio.carried-at-camp"],
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

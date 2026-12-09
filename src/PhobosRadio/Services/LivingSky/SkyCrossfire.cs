@@ -50,7 +50,12 @@ public sealed class SkyExchange : IExposable
     internal void Over(SkyFlight flight)
     {
         if (!Comes(flight)) return;
-        if (flight.lostShare >= 1f) hits++;
+        if (flight.lostShare >= 1f)
+        {
+            hits++;
+            // Radio 0.367.0 (EC1): a hit is damage to the town's economy.
+            LivingEconomy.Hit(target);
+        }
         else if (flight.plotted) stopped++;
         if (--left <= 0 && over < 0) SkyCrossfire.IsOver(this);
     }

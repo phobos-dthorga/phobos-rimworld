@@ -1,3 +1,4 @@
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using System.Collections.Generic;
 using Verse;
@@ -1388,6 +1389,8 @@ public class RadioRulesDef : Def
     public float creditUnionLoanYearly = 0.12f;
     public float creditUnionLoanFamiliarShare = 0.25f, creditUnionLoanTrustedShare = 0.5f;
     public int creditUnionLoanGoodwillLeast = 5, creditUnionLoanGoodwillMost = 15;
+    /// <summary>The living economy's figures (Radio 0.367.0; docs/development/living-economy.md), every one the agent's [A] for the owner to tune.</summary>
+    public EconomyFigures economy = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

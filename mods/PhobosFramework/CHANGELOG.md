@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.566.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **EconomyRule: a living economy's arithmetic, game-free** (D'thorga Radio Framework 0.367.0's living economy is its first user):
+  output against an 8-quadrum trend, Boom and Recession with hysteresis, hardship for loans, spill between trading partners, a besieged
+  test, and the cause of each quadrum; EconomyPlace keeps a place as one readable saved line. No dice: every figure is an input.
+- **PhobosWidgets.PeriodGraph**: lines over periods (quadrums, years) instead of hours, with shaded bands that carry their word (so a
+  boom and a recession are told apart without colour) and marks saying their cause; and **Sparkline** for a plain list of values.
+
 ## [0.565.0] - 2026-12-10 - Draft
 
 ### For modders

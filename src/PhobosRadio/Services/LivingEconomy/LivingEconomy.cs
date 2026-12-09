@@ -1,0 +1,433 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Health;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// The living economy's store (Radio 0.367.0; docs/development/living-economy.md, slice 1, EC1 to EC7 and EC20): every town measured, a 24th of them
+/// each game hour, and once a quadrum every town's output set against its trend, then each faction's and the world's. <b>No dice anywhere</b>: the
+/// owner's rule, "Honest data, not dice".
+/// <para>Cost: nothing per tick. Once a game hour, a look at every town's id and a sample for the 24th whose hour it is (two temperatures and a few
+/// sums each; about 20 in the owner's world). Once a quadrum, one pass over the towns, then their factions. Events (a trade, an arrival, a hit) add a
+/// figure where our code already sees them. Saved: one readable line a town, faction and the world (about 100 bytes a town).</para>
+/// </summary>
+public sealed class GameComponent_PhobosEconomy : GameComponent
+{
+    public const string WorldKey = "w";
+
+    Dictionary<string, EconomyPlace> places = new();
+    List<string> lines = new();
+    int quadrum = -1;
+
+    /// <summary>Raised whenever figures a window shows change, so it rebuilds only then. Not saved.</summary>
+    public int Version { get; private set; }
+
+    /// <summary>The tile of each town measured this session, by id: where a fallen town's neighbours are. Not saved; filled again within a day.</summary>
+    internal readonly Dictionary<int, PlanetTile> tiles = new();
+
+    public GameComponent_PhobosEconomy(Game game)
+    {
+    }
+
+    public static GameComponent_PhobosEconomy? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosEconomy>();
+
+    public IReadOnlyDictionary<string, EconomyPlace> Places => places;
+
+    /// <summary>The quadrum now, counted from the world's start: the economy's quarter, at the game's own quadrum turns.</summary>
+    public static int QuadrumNow => Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum;
+
+    public int Quadrum => quadrum;
+
+    internal void Changed() => Version++;
+
+    internal EconomyPlace? Get(string key) => places.TryGetValue(key, out EconomyPlace? place) ? place : null;
+
+    internal EconomyPlace Place(string key)
+    {
+        if (places.TryGetValue(key, out EconomyPlace? place)) return place;
+        place = new EconomyPlace { key = key, firstQuadrum = quadrum };
+        places[key] = place;
+        return place;
+    }
+
+    internal void Forget(string key) => places.Remove(key);
+
+    public override void GameComponentTick()
+    {
+        if (Verse.Find.TickManager.TicksGame % GenDate.TicksPerHour != 0 || !RadioMod.Settings.livingEconomy) return;
+        int now = QuadrumNow;
+        if (quadrum < 0) quadrum = now;
+        else if (now != quadrum)
+        {
+            LivingEconomy.Turn(this);
+            quadrum = now;
+            Changed();
+        }
+        LivingEconomy.Hourly(this);
+        // The weekly market report on the trade net (EC7), at midday of every seventh day.
+        if (GenDate.DaysPassed % 7 == 0 && Verse.Find.TickManager.TicksGame / GenDate.TicksPerHour % GenDate.HoursPerDay == 12) LivingEconomy.Weekly();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        if (Scribe.mode == LoadSaveMode.Saving) lines = places.Values.Select(static place => place.ToLine()).ToList();
+        Scribe_Values.Look(ref quadrum, "PhobosEconomy_Quadrum", -1);
+        Scribe_Collections.Look(ref lines!, "PhobosEconomy_Places", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            places = new Dictionary<string, EconomyPlace>();
+            foreach (string line in lines ?? new List<string>())
+                if (EconomyPlace.Parse(line) is { } place) places[place.key] = place;
+        }
+        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit) lines = new List<string>();
+    }
+}
+
+/// <summary>
+/// The living economy's measures and what reads them (Radio 0.367.0, slice 1): the measures (EC1), the quadrum's verdicts (EC2), hardship for the
+/// loans (EC3), spill between partners (EC4), besieged (EC5), and what the colony has found out by listening (EC6, EC7: the owner's card 9).
+/// </summary>
+public static class LivingEconomy
+{
+    static EconomyFigures F => RadioRulesDef.Current.economy;
+
+    static GameComponent_PhobosEconomy? Store => RadioMod.Settings.livingEconomy ? GameComponent_PhobosEconomy.Current : null;
+
+    public static string KeyOf(Settlement town) => "t" + town.ID;
+
+    public static string KeyOf(Faction faction) => "f" + faction.loadID;
+
+    /// <summary>Whether a town has an economy of its own here: a people's town on the surface, not the colony's.</summary>
+    public static bool Counts(Settlement? town) => town is { Destroyed: false } && town.Faction is { IsPlayer: false, defeated: false } faction
+        && faction.def.humanlikeFaction && WorldPlaces.OnSurface(town.Tile);
+
+    public static EconomyPlace? Of(Settlement? town) => town != null && Store is { } store ? store.Get(KeyOf(town)) : null;
+
+    public static EconomyPlace? Of(Faction? faction) => faction != null && Store is { } store ? store.Get(KeyOf(faction)) : null;
+
+    public static EconomyPlace? World => Store?.Get(GameComponent_PhobosEconomy.WorldKey);
+
+    static EconomyPlace? Measured(Settlement? town) => Counts(town) && Store is { } store ? store.Place(KeyOf(town!)) : null;
+
+    // ---- EC1: the measures ----
+
+    static int blightHour = -1;
+    static float blight = 1f;
+    static readonly Dictionary<Faction, (int Day, bool War)> wars = new();
+
+    /// <summary>The world's blight on crops this hour: toxic fallout halves what grows [A]. A volcanic winter is in the temperatures already.</summary>
+    static float Blight()
+    {
+        int hour = Verse.Find.TickManager.TicksGame / GenDate.TicksPerHour;
+        if (hour == blightHour) return blight;
+        blightHour = hour;
+        blight = Verse.Find.World.gameConditionManager.ConditionIsActive(GameConditionDefOf.ToxicFallout) ? 0.5f : 1f;
+        return blight;
+    }
+
+    /// <summary>
+    /// Whether a faction is at war today, kept for the day. Only where another mod lists real wars (RimPacts): without one, being hostile to raiders
+    /// is every faction's lot, so it says nothing of an economy, and war shows in the hits instead.
+    /// </summary>
+    static bool AtWar(Faction faction)
+    {
+        int day = GenDate.DaysPassed;
+        if (wars.TryGetValue(faction, out var kept) && kept.Day == day) return kept.War;
+        bool war = FactionWars.Listed && Verse.Find.FactionManager.AllFactionsListForReading.Any(other => other != faction && !other.IsPlayer && !other.defeated && FactionWars.AtWar(faction, other));
+        wars[faction] = (day, war);
+        return war;
+    }
+
+    /// <summary>The hour's measures: the 24th of the towns whose hour it is gives its day's sample; at the day's first hour, fallen towns are noticed.</summary>
+    internal static void Hourly(GameComponent_PhobosEconomy store)
+    {
+        int hour = Verse.Find.TickManager.TicksGame / GenDate.TicksPerHour % GenDate.HoursPerDay;
+        int abs = Verse.Find.TickManager.TicksAbs;
+        // World-wide conditions (a volcanic winter) as the game offsets a map's temperature by them; off a map it holds no other weather.
+        float offset = Verse.Find.World.gameConditionManager.ActiveConditions.Sum(static condition => condition.TemperatureOffset());
+        int sampled = 0;
+        foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
+        {
+            if (town.ID % GenDate.HoursPerDay != hour || !Counts(town)) continue;
+            Sample(store.Place(KeyOf(town)), town, abs, offset);
+            store.tiles[town.ID] = town.Tile;
+            sampled++;
+        }
+        if (hour == 0) Fallen(store);
+        if (sampled > 0) store.Changed();
+    }
+
+    /// <summary>
+    /// One day of a town: growth in the temperature its tile really had (the game's seasonal curve, its day-to-day variation and the world's conditions)
+    /// against growth on the seasonal curve alone; the world's blight; the tile's pollution; a day at war where wars are listed.
+    /// </summary>
+    static void Sample(EconomyPlace place, Settlement town, int abs, float offset)
+    {
+        PlanetTile tile = town.Tile;
+        float ordinary = GenTemperature.GetTemperatureFromSeasonAtTile(abs, tile);
+        float real = ordinary + Verse.Find.World.tileTemperatures.OffsetFromDailyRandomVariation(tile, abs) + offset;
+        EconomyQuadrum q = place.now;
+        q.realGrowth += EconomyRule.Growth(real);
+        q.ordinaryGrowth += EconomyRule.Growth(ordinary);
+        q.days++;
+        q.blight += Blight();
+        q.pollution = Verse.Find.WorldGrid[tile]?.pollution ?? 0f;
+        if (AtWar(town.Faction)) q.warDays++;
+    }
+
+    /// <summary>Towns that are gone since yesterday: their places are forgotten, and their neighbours count one fallen this quadrum.</summary>
+    static void Fallen(GameComponent_PhobosEconomy store)
+    {
+        var standing = new HashSet<int>(Verse.Find.WorldObjects.Settlements.Where(Counts).Select(static town => town.ID));
+        foreach (int gone in store.tiles.Keys.Where(id => !standing.Contains(id)).ToList())
+        {
+            PlanetTile at = store.tiles[gone];
+            store.tiles.Remove(gone);
+            store.Forget("t" + gone);
+            foreach (Settlement near in Verse.Find.WorldObjects.Settlements)
+                if (Counts(near) && WorldPlaces.TilesApart(near.Tile, at) <= F.neighbourTiles) store.Place(KeyOf(near)).now.neighboursFallen++;
+        }
+    }
+
+    /// <summary>A party of a town's reached another (LR32 to LR36): trade for both, and each the other's partner.</summary>
+    internal static void Arrived(WorldObject_PhobosRoadTraveller party)
+    {
+        if (Measured(party.from) is not { } from || Measured(party.to) is not { } to) return;
+        double silver = F.arrivalSilver;
+        from.now.trade += silver;
+        to.now.trade += silver;
+        from.partners[party.to!.ID] = from.partners.TryGetValue(party.to.ID, out double a) ? a + silver : silver;
+        to.partners[party.from!.ID] = to.partners.TryGetValue(party.from.ID, out double b) ? b + silver : silver;
+        to.lastArrival = Verse.Find.TickManager.TicksGame;
+        if (Seen.Wants("radio.economy-measured", null, "arrived")) Seen.Note("radio.economy-measured", null, party.fromName + " to " + party.toName, "arrived");
+    }
+
+    /// <summary>A party was robbed on the road (LR37): its town lost what it carried.</summary>
+    internal static void Robbed(WorldObject_PhobosRoadTraveller party)
+    {
+        if (Measured(party.from) is not { } from) return;
+        from.now.robbed += F.arrivalSilver;
+        if (Seen.Wants("radio.economy-measured", null, "robbed")) Seen.Note("radio.economy-measured", null, party.fromName, "robbed");
+    }
+
+    /// <summary>The colony traded with a town, there or with its visiting trader (LR29's figure): trade for the town, and the colony hears how it fares.</summary>
+    internal static void Traded(Settlement town, double value)
+    {
+        if (Measured(town) is not { } place || value <= 0) return;
+        place.now.trade += value;
+        Heard(town);
+        if (Seen.Wants("radio.economy-measured", null, "traded")) Seen.Note("radio.economy-measured", null, town.LabelCap, "traded", new[] { new KeyValuePair<string, double>("silver", value) });
+    }
+
+    /// <summary>Something came down on a town from the air (LR11).</summary>
+    internal static void Hit(Settlement? town)
+    {
+        if (Measured(town) is not { } place) return;
+        place.now.hits++;
+        place.lastHit = Verse.Find.TickManager.TicksGame;
+    }
+
+    /// <summary>A town is another faction's now (LR30).</summary>
+    internal static void NewOwner(Settlement town)
+    {
+        if (Measured(town) is { } place) place.now.newOwner = true;
+    }
+
+    /// <summary>A beaten raid cost a town its people (LM3).</summary>
+    internal static void Lost(Settlement town, int people)
+    {
+        if (Measured(town) is { } place && people > 0) place.now.peopleLost += people;
+    }
+
+    /// <summary>A nuclear burst over a tile: a town on it, or next to it, is struck.</summary>
+    internal static void Burst(PlanetTile tile, PhobosSkyBlackout sky, string source)
+    {
+        if (Store == null || !tile.Valid) return;
+        foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
+            if (Counts(town) && WorldPlaces.TilesApart(town.Tile, tile) <= 1f) Store.Place(KeyOf(town)).now.nuclear = true;
+    }
+
+    // ---- EC2 and EC4: the quadrum's turn ----
+
+    /// <summary>
+    /// The quadrum ends: each town's output is summed and set against its trend, its verdict stepped, and its gap passed to its partners for next
+    /// quadrum; then each faction's towns are summed, and the world's. A verdict that changes for a faction or the world is public news.
+    /// </summary>
+    internal static void Turn(GameComponent_PhobosEconomy store)
+    {
+        EconomyFigures f = F;
+        var spill = new Dictionary<int, double>();
+        var factions = new Dictionary<Faction, double>();
+        double world = 0;
+        foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
+        {
+            if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
+            EconomyQuadrum q = place.now;
+            int people = TownKinds.Of(town)?.People ?? f.peopleUnknown;
+            double moved = q.trade - q.robbed;
+            q.tradeChange = place.outputs.Count == 0 ? 0 : moved - place.lastTrade;
+            double output = EconomyRule.Output(people, q.days > 0 ? q.HarvestShare(f) : 1f, moved + q.spill, q.Damage(f), f);
+            EconomyCause cause = EconomyRule.MainCause(q, place.Output, output, f);
+            place.Close(output, cause, f.trendQuadrums, f);
+            double trend = place.Trend(f), all = place.partners.Values.Sum();
+            if (all > 0)
+                foreach (KeyValuePair<int, double> partner in place.partners)
+                    spill[partner.Key] = (spill.TryGetValue(partner.Key, out double had) ? had : 0) + EconomyRule.Spill(output, trend, partner.Value / all, partner.Value, f);
+            place.lastTrade = moved;
+            q.Clear();
+            foreach (int id in place.partners.Keys.ToList())
+                if ((place.partners[id] *= 0.5) < 0.5) place.partners.Remove(id);
+            factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
+            world += output;
+        }
+        // A town's loss reaches its partners next quadrum, never back to where it came from in this one.
+        foreach (KeyValuePair<int, double> each in spill)
+            if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
+        foreach (KeyValuePair<Faction, double> each in factions)
+            Close(store.Place(KeyOf(each.Key)), each.Value, each.Key.Name, f);
+        if (factions.Count > 0) Close(store.Place(GameComponent_PhobosEconomy.WorldKey), world, null, f);
+        if (Seen.Wants("radio.economy-quadrum", null))
+            Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
+    }
+
+    static void Close(EconomyPlace place, double output, string? faction, EconomyFigures f)
+    {
+        EconomyVerdict was = place.run.Verdict;
+        place.Close(output, EconomyCause.None, f.historyQuadrums, f);
+        if (place.outputs.Count < 2 || place.run.Verdict == was) return;
+        string verdict = VerdictLabel(place.run.Verdict);
+        string text = faction == null ? "PhobosEconomy_WorldTurned".Translate(verdict.Named("VERDICT")).Resolve()
+            : "PhobosEconomy_FactionTurned".Translate(faction.Named("FACTION"), verdict.Named("VERDICT")).Resolve();
+        RadioLog.Add(RadioLogKind.World, text);
+        if (faction == null) Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    // ---- EC3 and EC5: what reads it ----
+
+    /// <summary>The loans' hardship for a town (EC3): 1 until the town has two quadrums measured, or with the economy switched off.</summary>
+    public static float Hardship(Settlement? town)
+    {
+        if (Of(town) is not { outputs.Count: >= 2 } place) return 1f;
+        return EconomyRule.Hardship(place.Gap(F), Of(town!.Faction)?.run.Verdict ?? EconomyVerdict.Normal, F);
+    }
+
+    /// <summary>
+    /// Whether a town is besieged (EC5): its faction at war, hit within days, and nothing arrived for as long though a weekly run to it is due (the
+    /// ground traffic's runs). A town no run goes to cannot be judged so, and is not.
+    /// </summary>
+    public static bool Besieged(Settlement? town)
+    {
+        if (Of(town) is not { } place || town!.Faction is not { } faction) return false;
+        int now = Verse.Find.TickManager.TicksGame;
+        bool war = Verse.Find.FactionManager.AllFactionsListForReading.Any(other => other != faction && !other.IsPlayer && !other.defeated && FactionWars.AtWar(faction, other));
+        bool runs = GameComponent_PhobosGroundTraffic.Current?.Routes.Any(route => route.ended < 0 && route.toTown == town) == true;
+        int Days(int tick) => tick < 0 ? -1 : (now - tick) / GenDate.TicksPerDay;
+        return EconomyRule.Besieged(war, Days(place.lastHit), Days(place.lastArrival), runs, F);
+    }
+
+    // ---- EC6 and EC7: found out by listening ----
+
+    /// <summary>Whether the colony knows a town's figures: heard on its radio, told in a letter or by a trader, or every town by the setting.</summary>
+    public static bool Known(Settlement town) => RadioMod.Settings.economyAllKnown || Of(town) is { heardTo: >= 0 };
+
+    /// <summary>How many of a town's kept outputs the colony knows: those closed before it last heard, or all by the setting.</summary>
+    public static int KnownCount(EconomyPlace place)
+    {
+        if (RadioMod.Settings.economyAllKnown) return place.outputs.Count;
+        if (place.heardTo < 0 || GameComponent_PhobosEconomy.Current is not { } store) return 0;
+        return System.Math.Max(0, place.outputs.Count - System.Math.Max(0, store.Quadrum - place.heardTo));
+    }
+
+    /// <summary>The colony heard how a town fares, now.</summary>
+    internal static void Heard(Settlement town)
+    {
+        if (Of(town) is not { } place || Store is not { } store || place.heardTo == store.Quadrum) return;
+        place.heardTo = store.Quadrum;
+        store.Changed();
+        if (Seen.Wants("radio.economy-heard", null)) Seen.Note("radio.economy-heard", null, town.LabelCap);
+    }
+
+    /// <summary>A news letter's line on how the town fares (EC7), once it has a quadrum measured. The letter's delivery marks it heard.</summary>
+    internal static void NewsLines(Settlement town, List<string> lines)
+    {
+        if (Of(town) is not { outputs.Count: >= 1 } place) return;
+        lines.Add("PhobosEconomy_NewsLine".Translate(VerdictLabel(place.run.Verdict).Named("VERDICT"), GapText(place.Gap(F)).Named("GAP"),
+            CauseText(place.causes[place.causes.Count - 1]).Named("CAUSE")).Resolve());
+    }
+
+    /// <summary>
+    /// The weekly market report on the trade net (EC7): each town near a home whose radio a home hears reports how it fares, and the report is a line of
+    /// the radio log. A far town is not heard, and its news comes only by letter or trader. Cost: once a week, one link sum a town near a home.
+    /// </summary>
+    internal static void Weekly()
+    {
+        if (Store is not { } store) return;
+        List<PlanetTile> homes = SkyPlans.Homes();
+        if (homes.Count == 0) return;
+        var hard = new List<string>();
+        var good = new List<string>();
+        foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
+        {
+            if (!Counts(town) || store.Get(KeyOf(town)) is not { outputs.Count: >= 1 } place || town.Faction.HostileTo(Faction.OfPlayer)
+                || !homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= SkyHearing.FarthestTiles)) continue;
+            if (SettlementRadios.EndOf(town) is not { } end || TownOwners.HomeHearing(end) == null) continue;
+            Heard(town);
+            if (place.run.Verdict == EconomyVerdict.Recession) hard.Add(town.LabelCap);
+            else if (place.run.Verdict == EconomyVerdict.Boom) good.Add(town.LabelCap);
+        }
+        string world = VerdictLabel(World?.run.Verdict ?? EconomyVerdict.Normal);
+        string text = hard.Count + good.Count == 0
+            ? "PhobosEconomy_ReportQuiet".Translate(world.Named("WORLD")).Resolve()
+            : "PhobosEconomy_Report".Translate((hard.Count == 0 ? "PhobosEconomy_ReportNone".Translate().Resolve() : hard.ToCommaList(useAnd: true)).Named("HARD"),
+                (good.Count == 0 ? "PhobosEconomy_ReportNone".Translate().Resolve() : good.ToCommaList(useAnd: true)).Named("GOOD"), world.Named("WORLD")).Resolve();
+        RadioLog.Add(RadioLogKind.World, text);
+        if (Seen.Wants("radio.economy-report", null))
+            Seen.Note("radio.economy-report", null, text, null, new[] { new KeyValuePair<string, double>("hard", hard.Count), new KeyValuePair<string, double>("good", good.Count) });
+    }
+
+    // ---- Words ----
+
+    public static string VerdictLabel(EconomyVerdict verdict) => verdict switch
+    {
+        EconomyVerdict.Boom => "PhobosEconomy_Boom".Translate().Resolve(),
+        EconomyVerdict.Recession => "PhobosEconomy_Recession".Translate().Resolve(),
+        _ => "PhobosEconomy_Normal".Translate().Resolve(),
+    };
+
+    public static string GapText(double gap) => (gap >= 0 ? "+" : "") + (gap * 100).ToString("0.#") + "%";
+
+    public static string CauseText(EconomyCause cause) => cause switch
+    {
+        EconomyCause.PoorHarvest => "PhobosEconomy_CausePoorHarvest".Translate().Resolve(),
+        EconomyCause.GoodHarvest => "PhobosEconomy_CauseGoodHarvest".Translate().Resolve(),
+        EconomyCause.TradeUp => "PhobosEconomy_CauseTradeUp".Translate().Resolve(),
+        EconomyCause.TradeDown => "PhobosEconomy_CauseTradeDown".Translate().Resolve(),
+        EconomyCause.Robbed => "PhobosEconomy_CauseRobbed".Translate().Resolve(),
+        EconomyCause.Hit => "PhobosEconomy_CauseHit".Translate().Resolve(),
+        EconomyCause.NewOwner => "PhobosEconomy_CauseNewOwner".Translate().Resolve(),
+        EconomyCause.Nuclear => "PhobosEconomy_CauseNuclear".Translate().Resolve(),
+        EconomyCause.PeopleLost => "PhobosEconomy_CausePeopleLost".Translate().Resolve(),
+        EconomyCause.War => "PhobosEconomy_CauseWar".Translate().Resolve(),
+        EconomyCause.Spill => "PhobosEconomy_CauseSpill".Translate().Resolve(),
+        _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
+    };
+}
+
+/// <summary>Hears of what the economy counts from elsewhere, once at start-up: arrivals on the road, beaten raids' losses, nuclear bursts.</summary>
+[StaticConstructorOnStartup]
+public static class LivingEconomyStartup
+{
+    static LivingEconomyStartup()
+    {
+        RoadTravellers.Arrived += LivingEconomy.Arrived;
+        TownLosses.Lost += LivingEconomy.Lost;
+        SkyBlackouts.Happened += LivingEconomy.Burst;
+    }
+}

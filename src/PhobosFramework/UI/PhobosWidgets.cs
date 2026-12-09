@@ -306,6 +306,106 @@ public static class PhobosWidgets
         }
     }
 
+    /// <summary>
+    /// A bare line of plain values, oldest first, over the rect's whole width, scaled to min..max (Framework 0.566.0, the living economy's rows): as
+    /// <see cref="Sparkline(Rect, HistoryRing, float, float, Color)"/>, for figures kept as a list (a town's quadrums) rather than a ring. Draws on
+    /// repaint only; records nothing.
+    /// </summary>
+    public static void Sparkline(Rect rect, IReadOnlyList<float> values, float min, float max, Color colour)
+    {
+        if (values.Count < 2 || Event.current.type != EventType.Repaint) return;
+        Widgets.DrawBoxSolid(rect, GaugeBackground);
+        float span = Mathf.Abs(max - min) < 1e-6f ? 1e-6f : max - min;
+        Vector2 previous = default;
+        for (int i = 0; i < values.Count; i++)
+        {
+            var point = new Vector2(rect.x + rect.width * i / (values.Count - 1), rect.yMax - 1f - (rect.height - 2f) * Mathf.Clamp01((values[i] - min) / span));
+            if (i > 0) Widgets.DrawLine(previous, point, colour, 1f);
+            previous = point;
+        }
+    }
+
+    /// <summary>A stretch of a period graph shaded behind its lines, from one period to another (both counted from the oldest, 0), with a word saying
+    /// what it is, so it is told apart without its colour.</summary>
+    public readonly struct GraphBand
+    {
+        public readonly int From, To;
+        public readonly Color Colour;
+        public readonly string Label;
+
+        public GraphBand(int from, int to, Color colour, string label)
+        {
+            From = from;
+            To = to;
+            Colour = colour;
+            Label = label;
+        }
+    }
+
+    /// <summary>
+    /// Lines over periods rather than hours (Framework 0.566.0, the living economy: "an economy's story is told over years"): each series' samples,
+    /// oldest first, one a period, the newest at 0; shaded bands behind them with their words at the top (Boom and Recession told apart by word as well
+    /// as colour); marks above, each saying its cause where the pointer rests. <paramref name="periodLabel"/> names the axis ("Season"). All series are
+    /// expected to have <paramref name="periods"/> samples. Draws on repaint only; records nothing.
+    /// </summary>
+    public static void PeriodGraph(Rect rect, IReadOnlyList<GraphSeries> series, IReadOnlyList<GraphBand>? bands, float min, float max, int periods, string periodLabel,
+        string unit = "", List<CurveMark>? marks = null)
+    {
+        const float LegendHeight = 18f;
+        if (Event.current.type != EventType.Repaint || periods < 2) return;
+        var curves = new List<SimpleCurveDrawInfo>();
+        string valueFormat = GraphValueFormat(unit);
+        float x = rect.x;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft))
+        {
+            foreach (GraphSeries line in series)
+            {
+                if (line.Samples.Count < 2) continue;
+                var curve = new SimpleCurve();
+                int count = line.Samples.Count;
+                for (int i = 0; i < count; i++) curve.Add(new CurvePoint(i - (count - 1), line.Samples[i]), sort: false);
+                curves.Add(new SimpleCurveDrawInfo { curve = curve, color = line.Colour, label = line.Label, valueFormat = valueFormat });
+                float width = Text.CalcSize(line.Label).x + 18f;
+                Widgets.DrawBoxSolid(new Rect(x, rect.y + 6f, 10f, 6f), line.Colour);
+                Widgets.Label(new Rect(x + 13f, rect.y, width, LegendHeight), line.Label);
+                x += width + 6f;
+            }
+        }
+        if (curves.Count == 0) return;
+        var graph = new Rect(rect.x, rect.y + LegendHeight, rect.width, rect.height - LegendHeight);
+        if (marks is { Count: 0 }) marks = null;
+        int span = periods - 1;
+        DrawGraphPanel(graph, span, marks != null);
+        if (bands != null)
+        {
+            float top = marks != null ? GraphMarksHeight : 0f;
+            var plot = new Rect(graph.x + GraphLabelsWidth, graph.y + top, graph.width - GraphLabelsWidth, graph.height - GraphLabelsHeight - top);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperCenter))
+            {
+                foreach (GraphBand band in bands)
+                {
+                    // A band covers its periods' points and half a period either side, held to the plot.
+                    float left = Mathf.Max(plot.x, plot.x + plot.width * (band.From - 0.5f) / span), right = Mathf.Min(plot.xMax, plot.x + plot.width * (band.To + 0.5f) / span);
+                    if (right <= left) continue;
+                    var shade = new Rect(left, plot.y, right - left, plot.height);
+                    Widgets.DrawBoxSolid(shade, band.Colour);
+                    if (shade.width >= Text.CalcSize(band.Label).x + 4f)
+                    {
+                        Color before = GUI.color;
+                        GUI.color = new Color(1f, 1f, 1f, 0.75f);
+                        Widgets.Label(shade, band.Label);
+                        GUI.color = before;
+                    }
+                }
+            }
+        }
+        SimpleCurveDrawerStyle style = GraphStyle(min, max, span);
+        style.FixedSection = new FloatRange(-span, 0f);
+        style.MeasureLabelsXCount = Mathf.Min(GraphHourLabels, span);
+        style.LabelX = periodLabel;
+        SimpleCurveDrawer.DrawCurves(graph, curves, style, marks);
+    }
+
     /// <summary>A tachometer as a bar: fill against the redline, green to the rated speed and red past it.</summary>
     public static void Tachometer(Rect rect, float rpm, float rated, float redlineShare = 1.1f, string? label = null, string? figure = null)
     {
