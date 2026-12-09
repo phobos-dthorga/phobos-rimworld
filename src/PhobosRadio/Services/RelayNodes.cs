@@ -67,7 +67,7 @@ public static class RelayNodes
     public static List<RelayNode> HomeEnds(Map? only = null)
     {
         var ends = new List<RelayNode>();
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && (only == null || m == only)))
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && (only == null || m == only)))
         {
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
@@ -345,7 +345,7 @@ public sealed class HomeStationRelaySource : IRelaySource
         if (Find.Maps == null) yield break;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (RadioUpgrades.Figure(station.parent, RadioUpgrades.Repeater, 0f) < 1f) continue;

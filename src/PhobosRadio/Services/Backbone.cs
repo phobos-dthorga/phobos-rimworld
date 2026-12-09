@@ -261,7 +261,7 @@ public static class Backbone
     public static IEnumerable<WorldObject> Places()
     {
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && map.Parent != null) yield return map.Parent;
+            if (WorldPlaces.PlayersPlace(map) && map.Parent != null) yield return map.Parent;
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
             if (place is IDishSite && place.Faction is null or { IsPlayer: true } && !place.Destroyed) yield return place;
     }

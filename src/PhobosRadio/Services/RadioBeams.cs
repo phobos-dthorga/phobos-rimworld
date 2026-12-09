@@ -1,4 +1,5 @@
 using RimWorld.Planet;
+using Phobos.Framework.WorldMap;
 using Verse;
 
 namespace Phobos.Radio.Services;
@@ -16,7 +17,7 @@ public static class RadioBeams
         if (!from.Valid || !far.Valid) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || map.Tile != from) continue;
+            if (!WorldPlaces.PlayersPlace(map) || map.Tile != from) continue;
             foreach (Building building in map.listerBuildings.allBuildingsColonist)
                 if (building.TryGetComp<CompYagi>() is { } yagi) yagi.Hear(far, marginDb);
         }

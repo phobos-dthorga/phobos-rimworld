@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.359.1] - 2026-12-09 - Draft
+
+### Fixed
+
+- **Radios at a camp stay on the air** (your report of 9 Dec 2026). Once a caravan made camp, every radio there fell silent: nobody
+  could reach the colony, a relay, a satellite or a town, though the same radios had worked on the road. The game never counts a camp
+  as one of your homes, and the radio only looked for homes, while the people there were no longer a caravan either. Now a camp,
+  or any other place your faction holds, counts for radio contact, reach, relays, dishes, data links, satellite mail and moonbounce,
+  just as a home does. What truly means home is unchanged: mail is delivered, visitors come and debts are collected at your homes only.
+  Break camp in an older save and nothing is lost; the fix needs no conversion.
+
 ## [0.359.0] - 2026-12-09 - Draft
 
 ### Added

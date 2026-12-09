@@ -99,7 +99,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public MapParent? Far => otherHome ?? town;
 
     /// <summary>The other home's map while it stands, for a piece between two homes.</summary>
-    public Map? FarMap => otherHome is { HasMap: true } there && there.Map.IsPlayerHome ? there.Map : null;
+    public Map? FarMap => otherHome is { HasMap: true } there && WorldPlaces.PlayersPlace(there.Map) ? there.Map : null;
 
     /// <summary>The colony it belongs to, while it stands; a home that has moved on (a gravship) leaves its mail to any other with a station.</summary>
     public Map? HomeMap => SatelliteMail.HomeOf(home, otherHome);
@@ -290,7 +290,7 @@ public static class SatelliteMail
         if (home is { HasMap: true }) return home.Map;
         Map? other = null;
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && map.Parent != besides && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
+            if (WorldPlaces.PlayersPlace(map) && map.Parent != besides && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
         return other;
     }
 
@@ -378,11 +378,11 @@ public static class SatelliteMail
     // ---- Sending ----
 
     /// <summary>Whether a place is a home of the colony's that stands now.</summary>
-    public static bool OwnHome(MapParent far) => far is { HasMap: true } && far.Map.IsPlayerHome;
+    public static bool OwnHome(MapParent far) => far is { HasMap: true } && WorldPlaces.PlayersPlace(far.Map);
 
     /// <summary>The colony's other homes, on the ground or in orbit (Radio 0.249.0), by name: whether anything can reach them is for <see cref="Refusal"/> to say.</summary>
     public static List<MapParent> Homes(Map home) =>
-        Find.Maps.Where(map => map != home && map.IsPlayerHome && map.Parent != null).Select(map => map.Parent).OrderBy(there => there.Label).ToList();
+        Find.Maps.Where(map => map != home && WorldPlaces.PlayersPlace(map) && map.Parent != null).Select(map => map.Parent).OrderBy(there => there.Label).ToList();
 
     /// <summary>The kinds that can go to such a place: a town has its own, another home has its own.</summary>
     public static IEnumerable<SatelliteMailDef> KindsFor(MapParent far)

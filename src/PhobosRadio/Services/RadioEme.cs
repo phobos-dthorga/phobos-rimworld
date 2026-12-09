@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -82,7 +83,7 @@ public static class RadioEme
     private static List<EmeLink> Work(Map map, RadioRulesDef rules)
     {
         var best = new Dictionary<(object Far, bool FromHome), EmeLink>();
-        if (!map.IsPlayerHome || RadioDigital.Mode is not { } digital) return new List<EmeLink>();
+        if (!WorldPlaces.PlayersPlace(map) || RadioDigital.Mode is not { } digital) return new List<EmeLink>();
         List<RelayNode> nears = NearEnds(map, rules);
         // Radio 0.193.0 (HT12): a valley's dish, worked from home over its link, from where it stands itself.
         nears.AddRange(Outpost_PhobosValley.BounceEnds(map));
@@ -98,7 +99,7 @@ public static class RadioEme
         }
         foreach (Map other in Find.Maps)
         {
-            if (other == map || !other.IsPlayerHome) continue;
+            if (other == map || !WorldPlaces.PlayersPlace(other)) continue;
             foreach (RelayNode end in NearEnds(other, rules)) fars.Add((end, null, other));
         }
         foreach (EmeReflector reflector in Reflectors(rules))

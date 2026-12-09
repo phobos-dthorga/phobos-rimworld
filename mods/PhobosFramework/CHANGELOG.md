@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.564.0] - 2026-12-09 - Draft
+
+### For modders
+
+- **WorldPlaces.PlayersPlace: whether a map is a place of the player's**, a home or a place their faction holds, such as Odyssey's
+  camp, which the game never counts as a home. For what should work wherever the player has set up; ask the game's IsPlayerHome for what
+  truly means home. D'thorga Radio Framework 0.359.1 is its first user, for radios at a camp.
+
 ## [0.563.0] - 2026-12-09 - Draft
 
 ### Added

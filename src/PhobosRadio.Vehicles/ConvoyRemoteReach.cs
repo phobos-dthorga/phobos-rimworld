@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -38,7 +39,7 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
         if (first != null) yield return new RemoteHome(reach.MarginDb, first, reach.Morse, reach.Digital);
         // Radio 0.40.0: by Morse there are no relays, so no other colony is reached through one; nor by digital (Radio 0.89.0).
         if (reach.Morse || reach.Digital) yield break;
-        foreach (Map colony in Find.Maps.Where(map => map.IsPlayerHome && map != first).ToList())
+        foreach (Map colony in Find.Maps.Where(map => WorldPlaces.PlayersPlace(map) && map != first).ToList())
         {
             double? margin = convoy != null ? ConvoyReachSource.MarginTo(convoy, colony)
                 : FlightRadio.VoiceEnds(flight!) is { Count: > 0 } starts ? ConvoyReachSource.ChainHome(starts, colony, (flight!.Vehicle, colony))?.MarginDb : null;
@@ -114,7 +115,7 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
         if (GatewayOf(pawn) is not { } gateway) yield break;
         if (FirstHome(gateway) is not { } first) yield break;
         yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, first.MarginDb), first.Home);
-        foreach (Map colony in Find.Maps.Where(map => map.IsPlayerHome && map != first.Home).ToList())
+        foreach (Map colony in Find.Maps.Where(map => WorldPlaces.PlayersPlace(map) && map != first.Home).ToList())
         {
             if (ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, colony, (gateway.Carrier, colony)) is { } other)
                 yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, other.MarginDb), colony);

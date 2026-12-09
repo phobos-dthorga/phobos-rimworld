@@ -378,7 +378,7 @@ public static class WorldCover
         if (Find.Maps == null) return homes;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || map.Parent == null || !OnSurface(map.Tile)) continue;
+            if (!WorldPlaces.PlayersPlace(map) || map.Parent == null || !OnSurface(map.Tile)) continue;
             List<RelayNode> ends = FactionDoctors.StationEnds(map);
             if (ends.Count > 0) homes.Add(new WorldCoverSite(map.Parent, ends));
         }
@@ -707,7 +707,7 @@ public static class WorldCover
         {
             WorldObject_PhobosRelayMast => true,
             Outpost_PhobosRelayPost post => post.Faction is { IsPlayer: true },
-            MapParent { HasMap: true } home => home.Map.IsPlayerHome && RadioNet.For(home.Map).Stations.Count > 0,
+            MapParent { HasMap: true } home => WorldPlaces.PlayersPlace(home.Map) && RadioNet.For(home.Map).Stations.Count > 0,
             _ => false,
         };
 

@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Physics;
@@ -321,7 +322,7 @@ public static class VehicleHf
         (RelayNode, LinkEvaluation)? best = null;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             double site = RelayNode.SiteOf(map.Tile);
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {

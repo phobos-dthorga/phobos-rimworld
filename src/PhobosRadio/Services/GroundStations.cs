@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Upgrades;
@@ -220,7 +221,7 @@ public static class GroundStations
     {
         (Map?, BackboneWay?) best = (null, null);
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && map.Parent != null && Backbone.Fastest((WorldObject)site, map.Parent) is { Worth: > 0 } way && (best.Item2 == null || way.Worth > best.Item2.Worth))
+            if (WorldPlaces.PlayersPlace(map) && map.Parent != null && Backbone.Fastest((WorldObject)site, map.Parent) is { Worth: > 0 } way && (best.Item2 == null || way.Worth > best.Item2.Worth))
                 best = (map, way);
         return best;
     }

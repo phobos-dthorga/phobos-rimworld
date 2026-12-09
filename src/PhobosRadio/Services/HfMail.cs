@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Persistence;
@@ -106,7 +107,7 @@ public static class HfMail
     public static IEnumerable<Thing> Desks(Map home) => Ends(home.Parent, desk: false).Select(end => end.End.Thing).Distinct();
 
     /// <summary>Whether any home could.</summary>
-    public static bool AnyHomeSends => Find.Maps.Any(map => map.IsPlayerHome && Has(map.Parent));
+    public static bool AnyHomeSends => Find.Maps.Any(map => WorldPlaces.PlayersPlace(map) && Has(map.Parent));
 
     /// <summary>How it would run between two places now, with the sky, the noise and the beams as they are.</summary>
     public static HfHour Now(WorldObject from, WorldObject to, bool desk) =>

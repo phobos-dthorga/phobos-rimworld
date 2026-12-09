@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
@@ -177,6 +178,6 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (parent.Spawned && parent.Faction is { IsPlayer: true } && parent.Map.IsPlayerHome) yield return BackboneButtons.Open(parent.Map.Parent);
+        if (parent.Spawned && parent.Faction is { IsPlayer: true } && WorldPlaces.PlayersPlace(parent.Map)) yield return BackboneButtons.Open(parent.Map.Parent);
     }
 }

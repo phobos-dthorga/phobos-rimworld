@@ -192,7 +192,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         RelayNode start = starts[0];
         RelayNode? best = null;
         double bestMargin = double.NegativeInfinity, bestMetres = 0;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
         {
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
@@ -239,7 +239,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             SiteMetres: RelayNode.SiteOf(convoy.Tile));
         RelayNode? best = null;
         double bestMargin = double.NegativeInfinity, bestMetres = 0;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
         {
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {

@@ -26,6 +26,15 @@ public static class WorldPlaces
     public static bool OnSurface(PlanetTile tile) => tile.Valid && tile.LayerDef != null && !tile.LayerDef.isSpace;
 
     /// <summary>
+    /// Whether a map is a place of the player's (Framework 0.564.0, the owner's report of 9 Dec 2026: every radio at a camp fell silent once
+    /// camp was made): a home, or a map whose world object the player's faction holds, such as Odyssey's camp, which the game never counts as
+    /// a home (<see cref="Map.IsPlayerHome"/> says no). For what works wherever the player has set up (radio contact, reach, relays); what
+    /// truly means home (mail delivery, visitors, debts, letters) still asks <see cref="Map.IsPlayerHome"/>. Two field reads, nothing kept.
+    /// </summary>
+    public static bool PlayersPlace(Map? map) =>
+        map != null && (map.IsPlayerHome || !map.IsPocketMap && map.Parent != null && map.ParentFaction is { IsPlayer: true });
+
+    /// <summary>
     /// How many tiles apart two places are, or infinity when they lie on different layers or either is unknown (Framework 0.393.1). The
     /// game measures both tiles on the first one's layer, so a pair across layers is out of range there (an error each time, the Radio
     /// Framework's 2,033 in four minutes from an orbital home) or silently wrong. Infinity keeps a "within so many tiles" test and a

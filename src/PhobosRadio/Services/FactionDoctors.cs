@@ -320,7 +320,7 @@ public static class FactionDoctors
             if (!Talks(faction)) continue;
             foreach (Map map in Find.Maps)
             {
-                if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count == 0) continue;
+                if (!WorldPlaces.PlayersPlace(map) || RadioNet.For(map).Stations.Count == 0) continue;
                 // Radio 0.178.0: and its faint line where it has no better, so that no list of every faction has them all to look for at once.
                 if (WorkOut((map, faction, AskFor.Talk, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current) == null && SpeechLines.ByWords)
                     WorkOut((map, faction, AskFor.Talk, ReachBy.Faint), map.Tile, CallEnds(map), RadioRulesDef.Current);

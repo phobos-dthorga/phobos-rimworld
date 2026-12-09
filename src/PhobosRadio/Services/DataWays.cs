@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Persistence;
@@ -76,7 +77,7 @@ public static class DataWays
     }
 
     /// <summary>Whether any home has a station that could send data: with one, the mail window is offered (Radio 0.175.0: to towns too, so one home is enough).</summary>
-    public static bool AnyHomeSends => sends.Get(0, static _ => Find.Maps.Any(map => map.IsPlayerHome && EndsOf(map, called: false).Count > 0));
+    public static bool AnyHomeSends => sends.Get(0, static _ => Find.Maps.Any(map => WorldPlaces.PlayersPlace(map) && EndsOf(map, called: false).Count > 0));
 
     /// <summary>
     /// The fastest way from a home to another home or to a town, or null when no radio way carries data. The way starts at <paramref name="home"/>.
@@ -84,7 +85,7 @@ public static class DataWays
     /// </summary>
     public static DataRadioWay? Between(Map home, WorldObject far, bool called = false)
     {
-        bool town = far is not MapParent { HasMap: true, Map.IsPlayerHome: true };
+        bool town = !(far is MapParent { HasMap: true } ours && WorldPlaces.PlayersPlace(ours.Map));
         List<RelayNode> here = EndsOf(home, called: town && called);
         if (here.Count == 0) return null;
         List<RelayNode> there;
@@ -118,8 +119,8 @@ public static class DataWays
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         if (SpacePath.GroundTilesApart(a.Tile, b.Tile, rules) > rules.factionSearchTiles) return 0;
-        if (a is MapParent { HasMap: true, Map.IsPlayerHome: true } home) return Between(home.Map, b)?.Slower ?? 0;
-        if (b is MapParent { HasMap: true, Map.IsPlayerHome: true } there) return Between(there.Map, a)?.Slower ?? 0;
+        if (a is MapParent { HasMap: true } home && WorldPlaces.PlayersPlace(home.Map)) return Between(home.Map, b)?.Slower ?? 0;
+        if (b is MapParent { HasMap: true } there && WorldPlaces.PlayersPlace(there.Map)) return Between(there.Map, a)?.Slower ?? 0;
         return between.Get((System.Math.Min(a.ID, b.ID), System.Math.Max(a.ID, b.ID), RadioMod.Settings.dataSpeed), _ =>
             EndOf(a) is { } first && EndOf(b) is { } second && LinkBudgetService.EvaluateWorld(first, second, rules) is { Band.path: not BandPath.Hf } link && OverAir(link) is var (forth, back)
                 ? DataWayRule.Hop(forth, back) ?? 0 : 0);
