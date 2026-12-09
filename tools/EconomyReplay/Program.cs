@@ -14,9 +14,9 @@ namespace Phobos.Tools.EconomyReplay;
 /// phobos-modkit's <c>replay</c> command (its docs/replay.md gives the JSON in and out). Standard input: <c>{"figures": {name: value}, "inputs":
 /// {"periods": [...], "places": [...], "arrivals": [...], "robberies": [...]}}</c>; standard output: every place's output, trend, verdict and cause
 /// for each quadrum, each group's (a faction's) and the whole world's.
-/// <para><b>The quadrum's turn here follows <c>LivingEconomy.Turn</c> in the radio mod, line for line</b>: that method reads the game's towns, so it
-/// cannot be compiled here. Whoever changes one changes the other; gathering the game-free part of the turn into <see cref="EconomyRule"/> would
-/// remove this second copy (noted in docs/development/living-economy.md).</para>
+/// <para>A town's own turn is the rule's (<see cref="EconomyPlace.Turn"/>), as the game runs it. What stays here is the order <c>LivingEconomy.Turn</c>
+/// in the radio mod keeps around it (towns, then their spill, then factions, then the world), which reads the game's towns there and the
+/// history here: a change to that order is made in both.</para>
 /// </summary>
 public static class Program
 {
@@ -118,7 +118,7 @@ public static class Program
             foreach ((string from, string _, int count) in robberies[period])
                 if (byKey.TryGetValue(from, out Town? a)) a.Place.now.robbed += figures.arrivalSilver * count;
 
-            // The quadrum's turn (LivingEconomy.Turn).
+            // The quadrum's turn, in LivingEconomy.Turn's order.
             var spill = new Dictionary<int, double>();
             var sums = new Dictionary<string, double>();
             double all = 0;
@@ -136,27 +136,14 @@ public static class Program
                     town.Causes.Add(0);
                     continue;
                 }
-                int people = (int)At(town, "people", period, figures.peopleUnknown);
-                double moved = q.trade - q.robbed;
-                q.tradeChange = place.outputs.Count == 0 ? 0 : moved - place.lastTrade;
-                double output = EconomyRule.Output(people, q.days > 0 ? q.HarvestShare(figures) : 1f, moved + q.spill, q.Damage(figures), figures);
-                EconomyCause cause = EconomyRule.MainCause(q, place.Output, output, figures);
-                place.Close(output, cause, figures.trendQuadrums, figures);
-                double trend = place.Trend(figures), partnersSum = place.partners.Values.Sum();
-                if (partnersSum > 0)
-                    foreach (KeyValuePair<int, double> partner in place.partners)
-                        spill[partner.Key] = (spill.TryGetValue(partner.Key, out double had) ? had : 0) + EconomyRule.Spill(output, trend, partner.Value / partnersSum, partner.Value, figures);
-                place.lastTrade = moved;
-                q.Clear();
-                foreach (int id in place.partners.Keys.ToList())
-                    if ((place.partners[id] *= 0.5) < 0.5) place.partners.Remove(id);
+                double output = place.Turn((int)At(town, "people", period, figures.peopleUnknown), figures, spill);
                 sums[town.Group] = (sums.TryGetValue(town.Group, out double sum) ? sum : 0) + output;
                 all += output;
                 any = true;
                 town.Values.Add(output);
-                town.Trends.Add(trend);
+                town.Trends.Add(place.Trend(figures));
                 town.States.Add((int)place.run.Verdict);
-                town.Causes.Add((int)cause);
+                town.Causes.Add((int)place.causes[place.causes.Count - 1]);
             }
             foreach (KeyValuePair<int, double> each in spill) towns[each.Key].Place.now.spill += each.Value;
             foreach (KeyValuePair<string, double> each in sums)

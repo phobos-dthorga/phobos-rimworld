@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.377.0] - 2026-12-10 - Draft
+
+### Balance
+
+- **Good and hard times follow real changes, not noise.** Replayed over a whole game's history, the old rules read the world as in hard
+  times in 12 of 77 quadrums on harvests that barely moved, and towns at the edge of the cold flickered between good and hard times
+  every few quadrums. Now a fall must be at least 1 in 100 of a town's usual to count, a boom comes after one quadrum more than 5 in
+  100 above the usual, the weather counts only where at least 3 of a quadrum's 15 days would be full growing days, and a town's trade
+  is counted over two quadrums, so one caravan more or fewer changes little. Booms are about five times as common and hard times
+  half as common; a whole world now turns only on something that touches many towns at once, such as a volcanic winter or a war.
+
+### Save compatibility
+
+- Safe to update mid-game. Verdicts already reached stay; the new rules apply from the next quadrum's end.
+
 ## [0.376.0] - 2026-12-10 - Draft
 
 ### Added

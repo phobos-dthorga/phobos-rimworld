@@ -23,14 +23,30 @@ public class EconomyRuleTests
     [Fact]
     public void AHarvestIsRealGrowthAgainstTheOrdinary()
     {
-        Assert.Equal(1f, EconomyRule.HarvestShare(10, 10, 1f, 0f, F), 5);
-        Assert.Equal(0.5f, EconomyRule.HarvestShare(5, 10, 1f, 0f, F), 5);
+        Assert.Equal(1f, EconomyRule.HarvestShare(10, 10, 15, 1f, 0f, F), 5);
+        Assert.Equal(0.5f, EconomyRule.HarvestShare(5, 10, 15, 1f, 0f, F), 5);
         // A blight and pollution both lower it; the worst pollution halves it.
-        Assert.Equal(0.25f, EconomyRule.HarvestShare(10, 10, 0.5f, 1f, F), 5);
+        Assert.Equal(0.25f, EconomyRule.HarvestShare(10, 10, 15, 0.5f, 1f, F), 5);
         // Nothing grows there in an ordinary quadrum: no harvest to fail.
-        Assert.Equal(1f, EconomyRule.HarvestShare(0, 0, 1f, 0f, F));
+        Assert.Equal(1f, EconomyRule.HarvestShare(0, 0, 15, 1f, 0f, F));
         // Held to its span.
-        Assert.Equal(1.5f, EconomyRule.HarvestShare(30, 10, 1f, 0f, F));
+        Assert.Equal(1.5f, EconomyRule.HarvestShare(30, 10, 15, 1f, 0f, F));
+    }
+
+    [Fact]
+    public void AHarvestNeedsARealGrowingSeason()
+    {
+        // Under 3 of a quadrum's 15 full growing days on the seasonal curve: mild weather is no bumper harvest, and a cold snap no failure.
+        Assert.Equal(1f, EconomyRule.HarvestShare(4, 2.9, 15, 1f, 0f, F));
+        Assert.Equal(1f, EconomyRule.HarvestShare(0, 2.9, 15, 1f, 0f, F));
+        Assert.Equal(0.5f, EconomyRule.HarvestShare(1.5, 3, 15, 1f, 0f, F), 5);
+        // Part of a quadrum measured: the season is judged by the share of the days there were.
+        Assert.Equal(0.5f, EconomyRule.HarvestShare(0.5, 1, 5, 1f, 0f, F), 5);
+        Assert.Equal(1f, EconomyRule.HarvestShare(0.4, 0.9, 5, 1f, 0f, F));
+        // A blight still counts where the season is too short to judge the weather.
+        Assert.Equal(0.5f, EconomyRule.HarvestShare(4, 2.9, 15, 0.5f, 0f, F), 5);
+        // The figure decides: with none, any season counts.
+        Assert.Equal(1.5f, EconomyRule.HarvestShare(4, 2, 15, 1f, 0f, new EconomyFigures { growingDaysLeast = 0f }));
     }
 
     [Fact]
@@ -76,12 +92,89 @@ public class EconomyRuleTests
     }
 
     [Fact]
-    public void ABoomNeedsTwoHighQuadrums()
+    public void AFallCountsOnlyFromALeastSize()
+    {
+        // Against a trend of 1000 a fall must be 10 or more.
+        Assert.False(EconomyRule.Fell(1000, 995, 1000, F));
+        Assert.True(EconomyRule.Fell(1000, 990, 1000, F));
+        Assert.False(EconomyRule.Fell(1000, 1005, 1000, F));
+        Assert.True(EconomyRule.Fell(1000, 999, 1000, new EconomyFigures { fallLeast = 0f }));
+        // A sum that barely moves never reads as a recession, however long it drifts down.
+        var drift = new EconomyPlace { key = "w" };
+        for (int i = 0; i < 12; i++) drift.Close(100000 - i * 100, EconomyCause.None, 40, F);
+        Assert.Equal(EconomyVerdict.Normal, drift.run.Verdict);
+        // A slow real slide still shows: 1.5% a quadrum, twice running, before the gap is 4% deep.
+        var slide = new EconomyPlace { key = "f1" };
+        slide.Close(1000, EconomyCause.None, 40, F);
+        slide.Close(985, EconomyCause.None, 40, F);
+        Assert.Equal(EconomyVerdict.Normal, slide.run.Verdict);
+        slide.Close(970, EconomyCause.None, 40, F);
+        Assert.Equal(EconomyVerdict.Recession, slide.run.Verdict);
+    }
+
+    [Fact]
+    public void ABoomNeedsOneHighQuadrum()
     {
         var normal = new VerdictRun(EconomyVerdict.Normal, 0, 0);
-        VerdictRun once = EconomyRule.Step(normal, 0.06, false, F);
+        Assert.Equal(EconomyVerdict.Normal, EconomyRule.Step(normal, 0.04, false, F).Verdict);
+        Assert.Equal(EconomyVerdict.Boom, EconomyRule.Step(normal, 0.06, false, F).Verdict);
+        // The figure decides: with two asked, one high quadrum is not yet a boom.
+        var two = new EconomyFigures { boomRun = 2 };
+        VerdictRun once = EconomyRule.Step(normal, 0.06, false, two);
         Assert.Equal(EconomyVerdict.Normal, once.Verdict);
-        Assert.Equal(EconomyVerdict.Boom, EconomyRule.Step(once, 0.06, false, F).Verdict);
+        Assert.Equal(EconomyVerdict.Boom, EconomyRule.Step(once, 0.06, false, two).Verdict);
+    }
+
+    [Fact]
+    public void ATownsTradeIsAveragedOverTwoQuadrums()
+    {
+        // A weekly run comes 2 or 3 times a quadrum by the calendar alone: 300 or 450 silver against 500 from 50 people.
+        var town = new EconomyPlace { key = "t1" };
+        var spill = new Dictionary<int, double>();
+        double Quadrum(double trade)
+        {
+            town.now.realGrowth = town.now.ordinaryGrowth = 10;
+            town.now.days = 15;
+            town.now.blight = 15;
+            town.now.trade = trade;
+            return town.Turn(50, F, spill);
+        }
+        // Two game years of two runs a quadrum, so the trend is settled.
+        for (int i = 0; i < 8; i++) Assert.Equal(800.0, Quadrum(300), 3);
+        // The third run moves the output by half of itself, and is not named as the quadrum's cause.
+        Assert.Equal(875.0, Quadrum(450), 3);
+        Assert.Equal(EconomyCause.None, town.causes[town.causes.Count - 1]);
+        Assert.Equal(875.0, Quadrum(300), 3);
+        Assert.Equal(EconomyCause.None, town.causes[town.causes.Count - 1]);
+        Assert.Equal(800.0, Quadrum(300), 3);
+        Assert.Equal((300.0, 300.0), (town.lastTrade, town.tradeBefore));
+        Assert.Equal(0, town.now.days);
+        Assert.Equal(EconomyVerdict.Normal, town.run.Verdict);
+        // Trade that truly doubles is still named.
+        Quadrum(900);
+        Assert.Equal(EconomyCause.TradeUp, town.causes[town.causes.Count - 1]);
+        // Counted a quadrum at a time, the third run alone is the whole of itself.
+        var one = new EconomyFigures { tradeQuadrums = 1 };
+        var single = new EconomyPlace { key = "t2" };
+        single.now.trade = 300;
+        single.Turn(50, one, spill);
+        single.now.trade = 450;
+        Assert.Equal(950.0, single.Turn(50, one, spill), 3);
+    }
+
+    [Fact]
+    public void ATownPassesItsGapToItsPartners()
+    {
+        var town = new EconomyPlace { key = "t1" };
+        var spill = new Dictionary<int, double>();
+        town.Turn(100, F, spill);
+        Assert.Empty(spill);
+        town.partners[7] = 200;
+        town.now.hits = 4;
+        // 1000 by its people, a fifth lost to four hits: 200 below trend, half of it passed to its one partner.
+        Assert.Equal(800.0, town.Turn(100, F, spill), 3);
+        Assert.Equal(-100.0, spill[7], 3);
+        Assert.Equal(100.0, town.partners[7]);
     }
 
     [Fact]
@@ -94,6 +187,8 @@ public class EconomyRuleTests
         var boom = new VerdictRun(EconomyVerdict.Boom, 0, 0);
         Assert.Equal(EconomyVerdict.Boom, EconomyRule.Step(boom, 0.03, false, F).Verdict);
         Assert.Equal(EconomyVerdict.Normal, EconomyRule.Step(boom, 0.02, false, F).Verdict);
+        // Out of a recession straight into a boom, where the gap swings that far.
+        Assert.Equal(EconomyVerdict.Boom, EconomyRule.Step(recession, 0.06, false, F).Verdict);
         // A boom can end in a recession at once.
         Assert.Equal(EconomyVerdict.Recession, EconomyRule.Step(boom, -0.06, true, F).Verdict);
     }
@@ -170,7 +265,7 @@ public class EconomyRuleTests
     [Fact]
     public void ASavedLineReadsBackAsItWas()
     {
-        var place = new EconomyPlace { key = "t42", lastHit = 120, lastArrival = 300, heardTo = 7, firstQuadrum = 2, lastTrade = 55.5 };
+        var place = new EconomyPlace { key = "t42", lastHit = 120, lastArrival = 300, heardTo = 7, firstQuadrum = 2, lastTrade = 55.5, tradeBefore = 20 };
         place.Close(1000, EconomyCause.None, 8, F);
         place.Close(850, EconomyCause.Robbed, 8, F);
         place.now.realGrowth = 7.25;
@@ -193,7 +288,8 @@ public class EconomyRuleTests
         Assert.Equal(new List<double> { 1000, 850 }, back.outputs);
         Assert.Equal(new List<EconomyCause> { EconomyCause.None, EconomyCause.Robbed }, back.causes);
         Assert.Equal(new List<EconomyVerdict> { EconomyVerdict.Normal, EconomyVerdict.Recession }, back.verdicts);
-        Assert.Equal(7.3, back.now.realGrowth, 5);
+        // Growth sums keep three places, so loading a game does not round a town's harvest again.
+        Assert.Equal(7.25, back.now.realGrowth, 5);
         Assert.Equal(6, back.now.days);
         Assert.Equal(0.25f, back.now.pollution, 5);
         Assert.Equal(-12.5, back.now.spill, 5);
@@ -202,6 +298,7 @@ public class EconomyRuleTests
         Assert.False(back.now.nuclear);
         Assert.Equal((120, 300, 7, 2), (back.lastHit, back.lastArrival, back.heardTo, back.firstQuadrum));
         Assert.Equal(55.5, back.lastTrade, 5);
+        Assert.Equal(20.0, back.tradeBefore, 5);
         // Partners under half a silver are not kept.
         Assert.Single(back.partners);
         Assert.Equal(80.0, back.partners[7]);
@@ -218,5 +315,8 @@ public class EconomyRuleTests
         Assert.Equal(2, old.causes.Count);
         Assert.Equal(-1, old.lastHit);
         Assert.Equal(2, old.verdicts.Count);
+        // A line saved before trade was averaged: the last quadrum's trade stands for the one before it.
+        EconomyPlace older = EconomyPlace.Parse("t5|0;0;0|100;90|0;0|1;1;15;15;0|10;0;0;40")!;
+        Assert.Equal((40.0, 40.0), (older.lastTrade, older.tradeBefore));
     }
 }

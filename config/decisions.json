@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "economy-world-verdict",
+      "question": "Should the world's economy also turn on how many towns are in hard times, not only on the whole world's output?",
+      "context": "Replayed over PG19's 77 quadrums with the four rule changes of 10 Dec, the world never leaves ordinary times on harvests alone: 469 towns' weather averages out to within half of one in 100. A world recession then needs something that moves many towns at once (a volcanic winter, toxic fallout, a war, strikes, lost trade). RimPacts' World War waits on our world recessions (slice 2).",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep it: the world's own output",
+          "detail": "World recessions are rare and each has a cause you can name; quiet worlds stay quiet"
+        },
+        {
+          "id": "breadth",
+          "label": "Also by breadth",
+          "detail": "The world is in hard times when a set share of its towns or factions are (say a quarter), and booming likewise; turns more often"
+        },
+        {
+          "id": "finer",
+          "label": "Finer lines for the world",
+          "detail": "The world turns at a smaller gap than a town does (say 1 in 100); simple, but it would follow small weather swings again"
+        }
+      ],
+      "lean": "keep",
+      "why": "It is the honest reading, and slice 2's new measures (ore finds, specialities, plagues) will add real shared causes. Breadth is the next best if play shows the world too still.",
+      "from": "docs/development/living-economy.md",
+      "asked": "2026-12-10"
+    }
+  ]
 }

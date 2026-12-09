@@ -622,8 +622,11 @@
       <trendQuadrums>8</trendQuadrums>
       <recessionGap>-0.04</recessionGap>
       <recessionRun>2</recessionRun>
+      <fallLeast>0.01</fallLeast>
       <boomGap>0.05</boomGap>
-      <boomRun>2</boomRun>
+      <boomRun>1</boomRun>
+      <growingDaysLeast>3</growingDaysLeast>
+      <tradeQuadrums>2</tradeQuadrums>
       <hardshipPerTenthBelow>0.3</hardshipPerTenthBelow>
       <hardshipPerTenthAbove>0.15</hardshipPerTenthAbove>
       <hardshipFactionRecession>0.1</hardshipFactionRecession>

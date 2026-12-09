@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.577.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **For modders: the living economy's verdicts are calmer and fairer.** A fall now counts towards hard times only when it is at least a
+  set share of the usual, a boom needs one quadrum well above the usual instead of two, the weather counts only where a real growing
+  season exists, and trade can be counted over two quadrums. Each is a new figure of the economy's rules (the least fall, the least
+  growing days, the quadrums trade is counted over) beside the old ones. A town's whole quadrum is now one rule call, so other tools
+  run exactly what the game runs.
+
+### Save compatibility
+
+- Safe. A town's saved line keeps one more figure (the trade of the quadrum before last) and its growth sums to three decimal places;
+  an older line loads as before.
+
 ## [0.576.0] - 2026-12-10 - Draft
 
 ### Added

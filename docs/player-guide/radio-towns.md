@@ -223,8 +223,9 @@ output is worked out from:
 - **Its trade**: traders that reached it, your own trades with it, less traders robbed on the road.
 - **What hurt it**: strikes from the air, a change of rulers, people lost to a beaten raid, war, a nuclear strike, a neighbour fallen.
 
-That output is set against **its usual** (the average of its last two years). **Well above its usual for two quadrums is a boom; falling
-for two quadrums, or well below, is hard times.** A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
+That output is set against **its usual** (the average of its last two years). **Well above its usual is a boom; falling
+for two quadrums by more than a little, or well below, is hard times.** Where the growing season is too short to matter, the weather
+does not count, and a town's trade is counted over two quadrums so one caravan more or fewer changes little. A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
 Each faction's towns are summed, and the whole world's.
 
 - **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.

@@ -2,8 +2,8 @@
 
 **Status (10 Dec 2026):** slice 1 is built (EC1 to EC7, EC20 in full; Radio 0.367.0, Framework 0.566.0): every town measured, verdicts,
 hardship to loans, spill, besieged, the Ledger's Economy page and the radio's reports, [as built](#as-built-slice-1-10-dec-2026). **The tuning replay
-tool is built** (10 Dec 2026, [below](#the-tuning-replay-tool-built-10-dec-2026)); its first run's four findings have the owner's
-answers, not built yet. Not built yet: slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
+tool is built** (10 Dec 2026, [below](#the-tuning-replay-tool-built-10-dec-2026)); its first run's findings have the owner's
+answers, **built the same day** (Framework 0.577.0, Radio 0.377.0: [what they changed](#the-four-answers-built-10-dec-2026)). Not built yet: slices 2 to 6. **The owner's go for all six slices, in order** (9 Dec 2026, the build handoff: "Can I get a
 handoff for another session to get started on implementing all this, please?"), replacing card 4's first answer. **Slice 2's RimPacts
 check is done** (10 Dec 2026, its 10 Dec build) with four more cards answered: [read and decided](#slice-2-rimpacts-read-again-10-dec-2026).
 
@@ -139,8 +139,8 @@ Worked out for each town, each faction (its towns summed), the region round each
 
 | Verdict | When [A] | Real-world grounding |
 | --- | --- | --- |
-| **Recession** | Output fell two quadrums running, or the gap is below -4 in 100 | "Two quarters of falling output" is a common rule of thumb; the US NBER's dating committee instead judges a broad, lasting fall. From general knowledge; not checked against a source for this record |
-| **Boom** | The gap above +5 in 100 for two quadrums running | Output well above its trend for a while |
+| **Recession** | Output fell two quadrums running, each fall at least 1 in 100 of the trend (the least size: the owner's card of 10 Dec 2026), or the gap is below -4 in 100 | "Two quarters of falling output" is a common rule of thumb; the US NBER's dating committee instead judges a broad, lasting fall. From general knowledge; not checked against a source for this record |
+| **Boom** | The gap above +5 in 100 (two quadrums running until the owner's card of 10 Dec 2026: one, the recession's test mirrored) | Output well above its trend |
 | **Normal** | Otherwise. **Leaving** a verdict needs the gap back halfway to zero (hysteresis), so a verdict does not flicker | |
 
 ### Several levels deep, with damping
@@ -335,10 +335,9 @@ starts no game. The owner's go: "Go ahead with the replay tool" (10 Dec 2026). [
   tool's sums for the same days agree with the save's, to the one decimal place the save keeps. Every report repeats this check.
 - **The rules are not written a second time**: `tools/EconomyReplay` compiles `EconomyRule.cs` straight from `src/`, as the rule
   tests do, and takes any figure of `EconomyFigures` by name (`--set recessionGap=-0.08`, `--sweep boomRun=1,2`).
-- **One second copy remains, and is marked** [A]: the quadrum's turn itself (`LivingEconomy.Turn`: summing, spill to partners,
-  factions and the world) reads the game's towns, so the tool's `Program.cs` follows it line for line. **Whoever changes one
-  changes the other.** Gathering the turn's game-free part into `EconomyRule` would remove the copy; it waits for the next change
-  to the turn.
+- **A town's turn is the rule's own** (Framework 0.577.0): `EconomyPlace.Turn` sums a town's quadrum, steps its verdict and works
+  out its spill, and both the game (`LivingEconomy.Turn`) and the tool call it. What the tool's `Program.cs` still follows by hand
+  is only the order round it: towns, then their spill, then factions, then the world. **A change to that order is made in both.**
 - **Where it lives**: the game-free part is phobos-modkit's `replay` command (1.227.0; how long each state lasts, 1.228.0) (`external/phobos-modkit/docs/replay.md`) and
   its `rimworld-save climate` report; this repository adds `config/replays.json`, `scripts/economy-replay.py` (which towns count,
   the sampling hour, the check) and `tools/EconomyReplay`. **A next game needs** its own two programs and a `config/replays.json`.
@@ -361,8 +360,8 @@ starts no game. The owner's go: "Go ahead with the replay tool" (10 Dec 2026). [
 
 ### The owner's cards on the findings (10 Dec 2026)
 
-Asked by question cards; each card as put, the chosen option first. [O] **None is built yet**: each is a change to `EconomyRule`
-(and F5 to the turn), to be replayed before and after.
+Asked by question cards; each card as put, the chosen option first. [O] **All four are built** (Framework 0.577.0, Radio 0.377.0),
+replayed before and after: [what they changed](#the-four-answers-built-10-dec-2026).
 
 **1. What "output fell two quadrums running" should need** (F2).
 
@@ -390,6 +389,48 @@ Asked by question cards; each card as put, the chosen option first. [O] **None i
 - **Chosen: over two quadrums**: trade is compared over the last 30 days (4 or 5 runs) instead of 15 (2 or 3).
 - By what was due: a run that came is ordinary, one that did not is a loss; the most exact, the most work.
 - Keep as it is.
+
+### The four answers, built (10 Dec 2026)
+
+Framework 0.577.0 and Radio 0.377.0, on the word the owner gave the slice 2 session by card the same day (that this session builds
+them now). Each is a figure of `EconomyFigures`, in `Rules.xml`, so the replay tool sweeps it.
+
+| Card | As built | The figure |
+| --- | --- | --- |
+| 1 | A fall counts only when output dropped by at least a share of the trend it is set against (`EconomyRule.Fell`) | `fallLeast` 0.01 [A]. Replayed at 0.005, 0.01, 0.02 and 0.03: the world reads the same at all four, and towns' recessions go 5.0%, 4.0%, 3.1%, 2.8% of town-quadrums. 1% kept |
+| 2 | A boom after one quadrum above the line | `boomRun` 1 [O] |
+| 3 | The harvest counts only where the seasonal curve alone gives enough growing days that quadrum; below it the weather reads as ordinary. Blight and pollution still count. For part of a quadrum, the days are scaled to the days measured | `growingDaysLeast` 3 of 15 [A]. Replayed at 2, 3, 4 and 5: changes of state a town 8.1, 7.3, 6.2, 4.8; booms 1.9%, 1.6%, 1.2%, 0.8%. 3 kept: higher calms more only by taking harvests away from more towns |
+| 4 | A town's output counts its trade as the average of this quadrum's and the last, and "more trade" or "less trade" is told from that average's change. The first quadrum counts its own alone | `tradeQuadrums` 2 [O] (1 is the old way). The saved line keeps the trade of the quadrum before last; an older line takes the last quadrum's for it |
+| F6 | Growth sums are saved to three decimal places, not one [A: the agent's fix, no card] | - |
+
+**Before and after** [measured: `economy-replay.py` on PG19's history of 10 Dec, 469 towns, 77 quadrums, the same gathered inputs
+for both; "before" is the new code with the four figures set to the old rule, which gives the old code's counts]:
+
+| | Before | After |
+| --- | --- | --- |
+| The world: Recession quadrums of 77 | 12 (11 times: ten of one quadrum, one of two) | **0** |
+| The world: Boom quadrums of 77 | 0 | **0** |
+| The world's furthest from its trend | -0.4% to +0.6% | -0.3% to +0.5% |
+| Factions that ever leave Normal | 15 of 16 | 2 of 16 (Ryūmon Protectorate: 5 Boom, 8 Recession; Filth Toxers: 2 Recession) |
+| Towns' quadrums: Normal / Boom / Recession | 90.9% / 0.3% / 8.8% | 94.4% / 1.6% / 4.0% |
+| Towns' booms: times, usual length, longest | 40, 2, 7 | 513, 1, 7 |
+| Towns' recessions: times, usual length, longest | 2,462, 1, 8 | 1,266, 1, 8 |
+| Changes of state a town | 10.5 | 7.3 |
+| Towns that never leave Normal | 233 | 248 |
+| Town-quadrums whose cause is trade | 44 | 2 |
+
+- **The world never leaves Normal on harvests alone** [measured]. 469 towns' weather averages out: the world's sum stays within
+  half of one in 100 of its trend through all 77 quadrums. So with these rules a world recession or boom comes only from what
+  moves many towns at once: a volcanic winter or toxic fallout (every harvest), a war, strikes, trade lost. A save keeps none of
+  those for its past, so the replay cannot show one. **This matters for slice 2**: RimPacts' World War waits on recessions, and
+  ours will be rare and each from a cause a player can name. Whether the world should also turn on how many towns are in hard
+  times is an open question for the owner (`config/decisions.json`, `economy-world-verdict`).
+- **Some towns still swing, honestly** [measured]: about a dozen with a real but short growing season change state 35 to 44 times
+  in 77 quadrums (Lipusmepolis 44, output from 11% below to 18% above its trend). Their harvests truly vary that much; this is
+  the "marginal land is boom and bust" the third card's last option described, now only where a season is real.
+- **One extra weekly run can still tip a new town** [C]: with under two years of history the trend is short, so a run more in one
+  quadrum lifts it enough that the two quiet quadrums after read as a fall. In the replay it happens to no town after its first
+  two years.
 
 ## The owner's cards (9 Dec 2026)
 

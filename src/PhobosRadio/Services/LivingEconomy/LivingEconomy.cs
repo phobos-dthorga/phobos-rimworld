@@ -269,21 +269,8 @@ public static class LivingEconomy
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
         {
             if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
-            EconomyQuadrum q = place.now;
-            int people = TownKinds.Of(town)?.People ?? f.peopleUnknown;
-            double moved = q.trade - q.robbed;
-            q.tradeChange = place.outputs.Count == 0 ? 0 : moved - place.lastTrade;
-            double output = EconomyRule.Output(people, q.days > 0 ? q.HarvestShare(f) : 1f, moved + q.spill, q.Damage(f), f);
-            EconomyCause cause = EconomyRule.MainCause(q, place.Output, output, f);
-            place.Close(output, cause, f.trendQuadrums, f);
-            double trend = place.Trend(f), all = place.partners.Values.Sum();
-            if (all > 0)
-                foreach (KeyValuePair<int, double> partner in place.partners)
-                    spill[partner.Key] = (spill.TryGetValue(partner.Key, out double had) ? had : 0) + EconomyRule.Spill(output, trend, partner.Value / all, partner.Value, f);
-            place.lastTrade = moved;
-            q.Clear();
-            foreach (int id in place.partners.Keys.ToList())
-                if ((place.partners[id] *= 0.5) < 0.5) place.partners.Remove(id);
+            // The town's own sums are the rule's (EconomyPlace.Turn), which the tuning replay tool runs too.
+            double output = place.Turn(TownKinds.Of(town)?.People ?? f.peopleUnknown, f, spill);
             factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
             world += output;
         }
