@@ -163,6 +163,13 @@ turns for the nearest colony of yours and says so. **End hold** sends it home at
 - **Why**: with the **repeater kit** and a radio it is a **flying relay** for your convoys ([radio](radio-convoys.md#how-far-it-reaches)).
 - It burns as in cruise (a simplification), and the order is refused without the fuel to get there, hold a little and get home.
 
+**Scout round...** is a hold for searching: it circles a **wide ring two tiles out** and, on turning home, says how many enemy
+air-defence sites were found while it searched. **End scouting** sends it home at once.
+
+- **With nobody aboard it goes quiet as it is sent**: radar and radio silent, so it is not heard. A **direction-finding set** aboard
+  then finds a site it hears from two places on the ring and puts it on the world map.
+- **To search the sea**, switch its radar back on: its picture goes home again, but it can be heard.
+
 ### Refuelling on the way
 
 1. Load the fuel it burns into its cargo.

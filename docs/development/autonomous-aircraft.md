@@ -46,7 +46,15 @@ one-leg launch offers Go round as a third button. Not planned again further than
 whose link carries orders is heard by `CarriedRadarHearing`'s own sum, the radar sites' listening reach, horizon and high ground [O: no new
 figure], with its own message, the same warning and the same sortie; Go quiet makes it only listen, keeping the link [A], and a pulse-tripped
 set is silent. Under the existing setting "Other factions hear our carried radars", its description widened. Not yet heard: a crewless
-convoy's link on the ground, and links heard by an enemy's direction finding on a map rather than its sites).
+convoy's link on the ground, and links heard by an enemy's direction finding on a map rather than its sites); UA15 (Framework 0.573.0: a
+Scout round order on an aircraft in flight, a hold whose ring is `HoldStation.ScoutRings` = 2 tiles out [A], laid in compass order round the
+centre, the way home counted from the ring's far side. A crewless scout goes quiet as it is sent [O: quiet from take-off], unless the player
+had kept its radar on; a crewed one keeps its radar as it was. It searches with what already stood: a direction-finding set fixes a site from
+two places on the ring (`DirectionFinding`, `skies.Learn`), the warning receiver tells a bearing, and with its radar switched back on the
+sea search and the picture home work as before (`CarriedSentPicture`, `seesVessels`). On turning home it says how many sites the colony came
+to know while it searched, by it or anyone [A: a count of known sites, not a tally of its own fixes]. Not built: a fix that waits for the
+link home before the colony knows it, and a scout ordered from the ground before take-off; it is ordered in flight, as a hold is).
+**Step 6 is done.**
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.573.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Scout round a place** (UA15). An aircraft in flight has a new Scout round button: it flies to the place you choose and circles a
+  wide ring two tiles out, searching, until its fuel says turn for home. With nobody aboard it goes quiet as it is sent and searches by
+  listening: a direction-finding set aboard finds an air-defence site it hears from two places on the ring and puts it on the world
+  map. Switch its radar back on to search the sea and send the picture home. On turning home it says how many sites were found while
+  it searched. Its button has its own picture, drawn by script.
+
+### Save compatibility
+
+- Safe to add to a running colony: a scout's hold saves two more values with its flight, and an older save's holds stay plain holds.
+
 ## [0.572.0] - 2026-12-10 - Draft
 
 ### Added

@@ -24,4 +24,13 @@
   <PhobosEscort_Threats>The {VEHICLE}, escorting {CHARGE}, sees on its radar:\n{LIST}</PhobosEscort_Threats>
   <PhobosEscort_ThreatOver>{THREAT}, right over it</PhobosEscort_ThreatOver>
   <PhobosEscort_ThreatToward>{THREAT}, to its {DIRECTION}</PhobosEscort_ThreatToward>
+
+  <!-- UA15: scouting the world map. -->
+  <PhobosScout_Gizmo>Scout round...</PhobosScout_Gizmo>
+  <PhobosScout_GizmoDesc>Choose a place on the world map. The aircraft flies there and circles a wide ring {RINGS} tiles out, searching, for as long as its fuel allows, then turns for home with enough to get back.\n\nWith nobody aboard it goes quiet as it is sent, its radar and radio silent, and searches by listening: a direction-finding set aboard finds an air-defence site it hears from two places on the ring and puts it on the world map, and a warning receiver tells you which way one lies. Switch its radar back on to search the sea and send the picture home, at the risk of being heard.</PhobosScout_GizmoDesc>
+  <PhobosScout_GizmoEnd>End scouting</PhobosScout_GizmoEnd>
+  <PhobosScout_MsgOrdered>The {VEHICLE} is on its way to scout.</PhobosScout_MsgOrdered>
+  <PhobosScout_MsgOrderedQuiet>The {VEHICLE} is on its way to scout, gone quiet to search by listening.</PhobosScout_MsgOrderedQuiet>
+  <PhobosScout_MsgSearching>The {VEHICLE} is scouting, circling wide over the place you chose.</PhobosScout_MsgSearching>
+  <PhobosScout_MsgDone>The {VEHICLE} has finished scouting. Air-defence sites found while it searched: {COUNT}.</PhobosScout_MsgDone>
 </LanguageData>

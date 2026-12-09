@@ -6,6 +6,7 @@ using UnityEngine;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.Skies;
 using Phobos.Framework.Vehicles.Rules;
 
 namespace Phobos.VehicleSystems;
@@ -29,11 +30,15 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
     // so an escort whose charge is gone by a load still ends as an escort.
     WorldObject? charge;
     bool escorting;
+    // UA15 (Framework 0.573.0): a scout's hold, circling a wider ring to search, and how many air-defence sites the colony knew of when it
+    // was ordered, so it can say on turning home how many it found.
+    bool scouting;
+    int knownAtStart;
 
     public ArrivalAction_PhobosHoldStation() { }
 
     public ArrivalAction_PhobosHoldStation(VehiclePawn vehicle, PlanetTile centre, MapParent? home, IntVec3 homeCell, Rot4 homeRot,
-        WorldObject? charge = null) : base(vehicle)
+        WorldObject? charge = null, bool scouting = false) : base(vehicle)
     {
         this.centre = centre;
         this.home = home;
@@ -41,7 +46,15 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         this.homeRot = homeRot;
         this.charge = charge;
         escorting = charge != null;
+        this.scouting = scouting;
+        if (scouting) knownAtStart = HoldStation.KnownSites();
     }
+
+    /// <summary>Whether this hold is a scout's search (UA15).</summary>
+    public bool Scouting => scouting;
+
+    /// <summary>How many tiles out from the centre it circles: a scout's wider search ring, or the tile's neighbours.</summary>
+    public int Rings => scouting ? HoldStation.ScoutRings : 1;
 
     /// <summary>The tile it holds over.</summary>
     public PlanetTile Centre => centre;
@@ -71,8 +84,15 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         bool first = !holding;
         holding = true;
         if (AerialVehicle is not { } flight) return;
-        HoldStation.TopUp(flight, centre);
+        HoldStation.TopUp(flight, centre, Rings);
         if (!first) return;
+        if (scouting)
+        {
+            Messages.Message("PhobosScout_MsgSearching".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.NeutralEvent,
+                historical: false);
+            if (Seen.Wants("flight.scout", vehicle, "searching")) Seen.Note("flight.scout", vehicle, "searching the ring", "searching");
+            return;
+        }
         if (escorting)
         {
             Messages.Message("PhobosEscort_MsgEscorting".Translate(vehicle.LabelShort.Named("VEHICLE"), (charge?.LabelCap ?? "").Named("CHARGE")).Resolve(),
@@ -90,6 +110,7 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
     {
         holding = false;
         if (escorting) EscortWatch.Forget(vehicle);
+        if (scouting) HoldStation.ScoutDone(flight, vehicle, knownAtStart);
         if (home is { HasMap: true } && ReturnFlight.EnoughFuel(vehicle, centre, home.Tile))
         {
             IArrivalAction landing = homeCell.IsValid
@@ -112,6 +133,8 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
         Scribe_Values.Look(ref homeRot, "PhobosHold_HomeRot", Rot4.North);
         Scribe_References.Look(ref charge, "PhobosHold_Charge");
         Scribe_Values.Look(ref escorting, "PhobosHold_Escorting");
+        Scribe_Values.Look(ref scouting, "PhobosHold_Scouting");
+        Scribe_Values.Look(ref knownAtStart, "PhobosHold_KnownAtStart");
     }
 }
 
@@ -130,6 +153,14 @@ public static class HoldStation
     const int KeepAhead = 7;
 
     static readonly List<PlanetTile> ring = new();
+    static readonly List<PlanetTile> inner = new();
+    static readonly List<PlanetTile> next = new();
+
+    /// <summary>
+    /// How many tiles out a scout circles (UA15) [authored]: two, a ring of about a dozen tiles, wide enough that its direction-finding set takes
+    /// bearings from well-spaced places (two crossing at <c>DirectionFinding.MinCrossDegrees</c> or more fix a site) while each lap stays short.
+    /// </summary>
+    public const int ScoutRings = 2;
 
     /// <summary>The hold a flight is on, or null.</summary>
     public static ArrivalAction_PhobosHoldStation? Of(AerialVehicleInFlight flight) =>
@@ -138,25 +169,55 @@ public static class HoldStation
     /// <summary>Whether this aircraft is circling over its tile now (false on the way there, or not on a hold).</summary>
     public static bool Holding(AerialVehicleInFlight flight) => Of(flight) is { Holding: true } && flight.Flying;
 
-    /// <summary>Adds a lap of the tile's neighbours to the path while fewer than a few nodes are left.</summary>
-    public static void TopUp(AerialVehicleInFlight flight, PlanetTile centre)
+    /// <summary>
+    /// Adds a lap to the path while fewer than a few nodes are left: the tiles <paramref name="rings"/> steps out from the centre (its neighbours
+    /// for one), in compass order round it so the lap is a circle and not a zigzag.
+    /// </summary>
+    public static void TopUp(AerialVehicleInFlight flight, PlanetTile centre, int rings = 1)
     {
         if (flight.flightPath == null || flight.flightPath.Count >= KeepAhead || !centre.Valid) return;
-        ring.Clear();
-        Find.WorldGrid.GetTileNeighbors(centre, ring);
+        RingOf(centre, rings);
         if (ring.Count == 0) ring.Add(centre);
         foreach (PlanetTile tile in ring) flight.flightPath.AddNode(tile);
     }
 
+    /// <summary>Fills <see cref="ring"/> with the tiles exactly <paramref name="rings"/> steps from the centre, in compass order round it.</summary>
+    static void RingOf(PlanetTile centre, int rings)
+    {
+        ring.Clear();
+        Find.WorldGrid.GetTileNeighbors(centre, ring);
+        if (rings <= 1) return;
+        inner.Clear();
+        inner.Add(centre);
+        for (int step = 1; step < rings; step++)
+        {
+            next.Clear();
+            foreach (PlanetTile tile in ring)
+            {
+                int before = next.Count;
+                Find.WorldGrid.GetTileNeighbors(tile, next);
+                for (int i = next.Count - 1; i >= before; i--)
+                    if (inner.Contains(next[i]) || ring.Contains(next[i]) || next.IndexOf(next[i]) < i) next.RemoveAt(i);
+            }
+            inner.AddRange(ring);
+            ring.Clear();
+            ring.AddRange(next);
+        }
+        ring.Sort((a, b) => Find.WorldGrid.GetHeadingFromTo(centre, a).CompareTo(Find.WorldGrid.GetHeadingFromTo(centre, b)));
+    }
+
     /// <summary>Why this aircraft cannot hold over that tile now, or null: the fuel to get there, hold a little and get home.</summary>
-    public static string? Refusal(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile tile)
+    public static string? Refusal(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile tile) => Refusal(flight, vehicle, tile, 1);
+
+    /// <summary>The same for a ring <paramref name="rings"/> tiles out: the way home counted from its far side.</summary>
+    static string? Refusal(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile tile, int rings)
     {
         if (!tile.Valid) return "PhobosHold_NoTile".Translate().Resolve();
         PlanetTile here = FlightPlace.TileUnder(flight);
         MapParent? home = NearestHome(tile);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return null;
         float there = Find.WorldGrid.ApproxDistanceInTiles(here, tile);
-        float back = home != null ? Find.WorldGrid.ApproxDistanceInTiles(tile, home.Tile) : 0f;
+        float back = home != null ? Find.WorldGrid.ApproxDistanceInTiles(tile, home.Tile) + (rings - 1) : 0f;
         float burn = launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(there + back));
         return BingoRule.Hold.Enough(fuel.Fuel, burn) ? null : "PhobosHold_NoFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
@@ -197,14 +258,59 @@ public static class HoldStation
         if (Follow(flight, vehicle, hold)) return;
         if (hold.Escorting) EscortWatch.Look(flight, vehicle, hold);
         if (!hold.Holding) return;
-        TopUp(flight, hold.Centre);
+        TopUp(flight, hold.Centre, hold.Rings);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return;
-        float back = hold.Home is { HasMap: true } home ? Find.WorldGrid.ApproxDistanceInTiles(hold.Centre, home.Tile) : 0f;
+        // UA15: a scout may be on the far side of its wider ring when it turns, so that much more is kept for the way back.
+        float back = hold.Home is { HasMap: true } home ? Find.WorldGrid.ApproxDistanceInTiles(hold.Centre, home.Tile) + (hold.Rings - 1) : 0f;
         if (!BingoRule.Hold.Bingo(fuel.Fuel, launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(back)))) return;
         Messages.Message("PhobosHold_MsgFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.CautionInput,
             historical: false);
         if (Seen.Wants("flight.hold-station", vehicle, "fuel")) Seen.Note("flight.hold-station", vehicle, "turned for home on fuel", "fuel");
         hold.EndHold(flight);
+    }
+
+    // ---- Scout (UA15, Framework 0.573.0; docs/development/autonomous-aircraft.md) ----
+
+    /// <summary>
+    /// Sends the aircraft to scout round a tile (UA15): a hold whose ring is <see cref="ScoutRings"/> tiles out, so it searches a wider patch. With
+    /// nobody aboard it goes quiet as it is sent (the agent's lean, taken by the owner on 10 Dec 2026: a crewless scout flies quiet from take-off),
+    /// so it searches by listening: its direction-finding set fixes a radar it hears from two places on the ring, and its warning receiver tells of
+    /// one. The player may switch its radar back on, to search the sea with a radar that sees vessels and send the picture home. A crewed aircraft
+    /// keeps its radar as the crew left it.
+    /// </summary>
+    public static void OrderScout(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile tile)
+    {
+        if (Refusal(flight, vehicle, tile, ScoutRings) is { } refused)
+        {
+            Messages.Message(refused, flight, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        var hold = new ArrivalAction_PhobosHoldStation(vehicle, tile, NearestHome(tile), IntVec3.Invalid, Rot4.North, scouting: true);
+        flight.OrderFlyToTiles(new List<FlightNode> { new(tile) }, hold);
+        bool quiet = vehicle.Faction == Faction.OfPlayer && !RemoteControl.CrewDrives(vehicle) && !EmissionControl.Quiet(vehicle) && !EmissionControl.KeptOn(vehicle);
+        if (quiet) EmissionControl.Set(vehicle, true);
+        Messages.Message((quiet ? "PhobosScout_MsgOrderedQuiet" : "PhobosScout_MsgOrdered").Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight,
+            MessageTypeDefOf.SilentInput, historical: false);
+        if (Seen.Wants("flight.scout", vehicle, "ordered")) Seen.Note("flight.scout", vehicle, quiet ? "ordered, gone quiet" : "ordered", "ordered");
+    }
+
+    /// <summary>How many air-defence sites the colony knows of now (none without the skies).</summary>
+    internal static int KnownSites()
+    {
+        if (WorldComponent_PhobosSkies.Current is not { } skies) return 0;
+        int known = 0;
+        foreach (SkySite site in skies.Sites) if (site.Known) known++;
+        return known;
+    }
+
+    /// <summary>A scout turning for home says how many sites the colony has come to know of while it searched (by it or anyone else).</summary>
+    internal static void ScoutDone(AerialVehicleInFlight flight, VehiclePawn vehicle, int knownAtStart)
+    {
+        int found = System.Math.Max(0, KnownSites() - knownAtStart);
+        Messages.Message("PhobosScout_MsgDone".Translate(vehicle.LabelShort.Named("VEHICLE"), found.Named("COUNT")).Resolve(), flight,
+            found > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("flight.scout", vehicle, "done"))
+            Seen.Note("flight.scout", vehicle, found + " sites found", "done", new[] { new KeyValuePair<string, double>("found", found) });
     }
 
     // ---- Escort (UA16, Framework 0.567.0; docs/development/autonomous-aircraft.md) ----
@@ -282,6 +388,8 @@ public static class HoldStation
     static Texture2D EndIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/RoundStop");
     /// <summary>UA16: the escort borrows our Fly to picture until its own is drawn.</summary>
     static Texture2D EscortIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/FlyTo");
+    /// <summary>UA15: the scout's own picture, a search ring with a bearing line (scripts/art/draw_scout_icon.py).</summary>
+    static Texture2D ScoutIcon => SystemIcons.For("Phobos/VehicleSystems/Flight/Scout");
 
     /// <summary>"Hold station over…" while flying and not on a hold; "End hold" while on one.</summary>
     public static IEnumerable<Gizmo> Gizmos(AerialVehicleInFlight flight, VehiclePawn vehicle)
@@ -291,7 +399,7 @@ public static class HoldStation
         {
             yield return new Command_Action
             {
-                defaultLabel = (hold.Escorting ? "PhobosEscort_GizmoEnd" : "PhobosHold_GizmoEnd").Translate().Resolve(),
+                defaultLabel = (hold.Escorting ? "PhobosEscort_GizmoEnd" : hold.Scouting ? "PhobosScout_GizmoEnd" : "PhobosHold_GizmoEnd").Translate().Resolve(),
                 defaultDesc = "PhobosHold_GizmoEndDesc".Translate().Resolve(),
                 icon = EndIcon,
                 action = () => End(flight),
@@ -327,6 +435,17 @@ public static class HoldStation
                 Order(flight, vehicle, target.Tile);
                 return true;
             }, canTargetTiles: true, mouseAttachment: HoldIcon),
+        };
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosScout_Gizmo".Translate().Resolve(),
+            defaultDesc = "PhobosScout_GizmoDesc".Translate(ScoutRings.Named("RINGS")).Resolve(),
+            icon = ScoutIcon,
+            action = () => Find.WorldTargeter.BeginTargeting(target =>
+            {
+                OrderScout(flight, vehicle, target.Tile);
+                return true;
+            }, canTargetTiles: true, mouseAttachment: ScoutIcon),
         };
     }
 }

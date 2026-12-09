@@ -2019,6 +2019,11 @@
       "turned in flight": [{"key": "aircraft.threat-round", "variant": "in flight"}]
     }},
     "2187": ["radio.crewless-link-heard"],
+    "2188": {"parts": {
+      "ordered": [{"key": "flight.scout", "variant": "ordered"}],
+      "searching": [{"key": "flight.scout", "variant": "searching"}],
+      "turned home, saying what it found": [{"key": "flight.scout", "variant": "done"}]
+    }},
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]
