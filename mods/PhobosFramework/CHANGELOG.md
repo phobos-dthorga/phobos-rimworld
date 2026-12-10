@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.590.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Her name and port of registry** (working boats, WB58): each of your boats is registered at the first of your colonies she comes to, and
+  once named, carries her name and port lettered on her stern, such as "Audeamus" over "Amber Eyrie". A harbour board's new **Register a boat
+  here** button makes another colony her port. The board and the mooring post call her by name and port, and a boat of another side is out
+  of her faction's home.
+- **Every boat can be named**, with Vehicle Framework's own rename button, even where a boat's maker switched naming off. Vehicle Framework's
+  own setting for each vehicle still decides.
+- **Lettering for modders**: a small capital font of our own paints words into a picture once, to lay over art (the Lettering helper).
+
+### Save compatibility
+
+- Safe to add. A boat keeps her port in two saved fields; removing D'thorga Framework only loses the port and the lettering.
+
 ## [0.589.0] - 2026-12-10 - Draft
 
 ### Added

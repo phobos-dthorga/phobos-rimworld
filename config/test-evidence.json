@@ -2073,6 +2073,11 @@
       "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
       "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
     }},
+    "2222": {"parts": {
+      "registered at her first colony": [{"key": "vehicles.boat-port.registered", "variant": "first"}],
+      "registered at another": [{"key": "vehicles.boat-port.registered", "variant": "again"}],
+      "lettered": [{"key": "vehicles.boat-name.lettered", "variant": "ours"}]
+    }},
     "2221": {"parts": {
       "clear water": [{"key": "vehicles.mooring-post.waterway", "variant": "clear"}],
       "penned in": [{"key": "vehicles.mooring-post.waterway", "variant": "penned"}]

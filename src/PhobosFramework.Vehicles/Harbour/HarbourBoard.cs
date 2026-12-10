@@ -30,6 +30,7 @@ public class CompProperties_PhobosHarbourBoard : CompProperties
 /// ahead, and how that stands against each of the colony's boats on this map. Its upgrades read further ahead and warn the whole map of a gale. It reads the sea
 /// from <see cref="TileSea"/> once an hour and saves nothing.
 /// </summary>
+[StaticConstructorOnStartup]
 public sealed class CompPhobosHarbourBoard : ThingComp
 {
     /// <summary>The ability the signal mast and the screen give: the gale alert.</summary>
@@ -131,6 +132,33 @@ public sealed class CompPhobosHarbourBoard : ThingComp
         return sea.worst.Force >= SeaRule.GaleForce;
     }
 
+    /// <summary>Register a boat here (Framework 0.590.0; WB58): makes this colony the port of one of its boats on this map. Greyed with its reason away from a
+    /// colony or with no boat here; a boat already registered here is greyed in the list.</summary>
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != Faction.OfPlayer || !parent.Spawned) yield break;
+        Map map = parent.Map;
+        var register = new Command_Action
+        {
+            defaultLabel = "PhobosHarbour_Register".Translate(),
+            defaultDesc = "PhobosHarbour_RegisterDesc".Translate(),
+            icon = RegisterIcon,
+            action = () => Find.WindowStack.Add(new FloatMenu(BoatRegistry.Ours(map).Select(boat =>
+            {
+                AcceptanceReport can = BoatRegistry.CanRegister(boat, map);
+                string label = BoatRegistry.Called(boat);
+                return can ? new FloatMenuOption(label, () => BoatRegistry.Register(boat, map.Parent))
+                    : new FloatMenuOption(label + " (" + can.Reason + ")", null);
+            }).ToList())),
+        };
+        AcceptanceReport here = BoatRegistry.CanRegisterAt(map);
+        if (!here) register.Disable(here.Reason);
+        yield return register;
+    }
+
+    static readonly UnityEngine.Texture2D RegisterIcon = ContentFinder<UnityEngine.Texture2D>.Get("UI/Buttons/Rename");
+
     public override string CompInspectStringExtra()
     {
         if (!parent.Spawned) return "";
@@ -180,7 +208,8 @@ public static class HarbourWords
         double limit = HarbourBoats.Limit(boat);
         SeaFit fit = SeakeepingRule.Fit(worst.Waves, limit);
         // Where she lies, moored or loose (D'thorga Vehicles 0.153.0, Framework 0.583.0; WB16).
-        return "PhobosHarbour_Boat".Translate(boat.LabelShort.Named("BOAT"), limit.ToString("0.#").Named("LIMIT"),
+        // Her name and port (Framework 0.590.0; WB58).
+        return "PhobosHarbour_Boat".Translate(BoatRegistry.Called(boat).Named("BOAT"), limit.ToString("0.#").Named("LIMIT"),
             ("PhobosHarbour_Fit_" + fit).Translate().Named("FIT"), MooringWords.Where(boat).Named("WHERE")).Resolve();
     }
 

@@ -71,4 +71,16 @@
   <PhobosAshore_InspectKept>Left safely: stays until her crew comes back.</PhobosAshore_InspectKept>
   <PhobosAshore_InspectWatched>In the care of {TOWN}: filled and mended, and staying until her crew comes back.</PhobosAshore_InspectWatched>
   <PhobosAshore_InspectWatchedDue>In the care of {TOWN}: its hands will fill and mend her within the day, and she stays until her crew comes back.</PhobosAshore_InspectWatchedDue>
+
+  <!-- Her name and port of registry (Framework 0.590.0): WB58. -->
+  <PhobosHarbour_Called>{BOAT}, out of {PORT}</PhobosHarbour_Called>
+  <PhobosHarbour_MooredFrom>{BOAT}, out of {PORT}, is moored here.</PhobosHarbour_MooredFrom>
+  <PhobosHarbour_PortLine>Port of registry: {PORT}.</PhobosHarbour_PortLine>
+  <PhobosHarbour_NoPortYet>No port of registry yet: she is registered at the first of your colonies she comes to.</PhobosHarbour_NoPortYet>
+  <PhobosHarbour_Register>Register a boat here</PhobosHarbour_Register>
+  <PhobosHarbour_RegisterDesc>Make this colony the port of registry of one of your boats here. Her port is lettered on her stern under her name, once she has a name: give her one with the rename button on her pane.</PhobosHarbour_RegisterDesc>
+  <PhobosHarbour_RegisterNotHome>Only one of your colonies can be a boat's port of registry, and this place is not one.</PhobosHarbour_RegisterNotHome>
+  <PhobosHarbour_RegisterNoBoats>None of your boats is here to register.</PhobosHarbour_RegisterNoBoats>
+  <PhobosHarbour_RegisterAlready>already registered at {PORT}</PhobosHarbour_RegisterAlready>
+  <PhobosHarbour_Registered>{BOAT} is now registered at {PORT}.</PhobosHarbour_Registered>
 </LanguageData>

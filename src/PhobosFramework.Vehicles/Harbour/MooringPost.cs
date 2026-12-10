@@ -228,6 +228,9 @@ public static class MooringWords
         if (Seen.Wants("vehicles.mooring.moored", boat, post.GivesServices ? "services" : "plain"))
             Seen.Note("vehicles.mooring.moored", boat, post.parent.LabelShort, post.GivesServices ? "services" : "plain",
                 values: new[] { new KeyValuePair<string, double>("length", length), new KeyValuePair<string, double>("berth", post.BerthCells) });
+        // Her name and port (Framework 0.590.0; WB58).
+        if (BoatRegistry.PortOf(boat) is { } port)
+            return "PhobosHarbour_MooredFrom".Translate(boat.LabelShort.Named("BOAT"), port.Named("PORT")).Resolve();
         return "PhobosHarbour_Moored".Translate(boat.LabelShort.Named("BOAT")).Resolve();
     }
 

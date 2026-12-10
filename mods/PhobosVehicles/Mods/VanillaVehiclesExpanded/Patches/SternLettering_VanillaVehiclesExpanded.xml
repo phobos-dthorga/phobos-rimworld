@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Where a boat's name and port of registry are lettered over Vanilla Vehicles Expanded's boats (D'thorga Vehicles 0.155.0, Framework 0.590.0;
+    working boats WB58, docs/development/working-boats.md). Their art is the authors' own and is never changed: the lettering is drawn over it.
+    Every figure is AUTHORED, read off their pictures at 128 pixels a cell, in cells from her middle: across, then along (up is positive).
+  -->
+  <!-- The Trawler: a white transom across her stern seen from above, a thin rim of it from the bow side, and a white band low on her hull aft. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Trawler"]</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosSternLetteringExtension">
+        <stern>(0, -2.3)</stern>
+        <sternBox>(1.6, 0.34)</sternBox>
+        <southStern>(0, 2.34)</southStern>
+        <southSternBox>(1.5, 0.2)</southSternBox>
+        <side>(-1.2, -1.02)</side>
+        <sideBox>(2.6, 0.3)</sideBox>
+      </li>
+    </value>
+  </Operation>
+  <!-- The Dinghy: her outboard fills the stern seen from above or below, so she is lettered on her side only, on the white band aft. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Vehicles.VehicleDef[defName="VVE_Dinghy"]</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosSternLetteringExtension">
+        <sternBox>(0, 0)</sternBox>
+        <side>(-0.94, -0.84)</side>
+        <sideBox>(1.8, 0.24)</sideBox>
+      </li>
+    </value>
+  </Operation>
+</Patch>

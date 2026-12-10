@@ -14,8 +14,10 @@ D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings
 - **Turn the post to face the water** while placing it: the berth and the fender are on the side it faces.
 - **Either/or upgrades**: the signal mast or the powered display on the board, and the cast-iron bollard or the steel bollards on the post. To swap
   one for the other, take the first off.
+- **Her stern is lettered only once she has a name**: give her one with the rename button on her pane. Her port is the first of your
+  colonies she comes to; **Register a boat here** on a harbour board moves it.
 - **Safe to add to a save and to remove**: neither building saves anything of its own beyond its upgrades, and mooring is read from where the
-  boats stand.
+  boats stand. A boat keeps her port; removing the mods loses only that and her lettering.
 
 ## The harbour board
 
@@ -65,3 +67,13 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
 - **Leave her with (town)** shows beside a friendly or neutral town on a coast. For **30 silver a boat and the fuel to fill her**, the town's hands
   fill her tanks and mend her within a day, and she stays until you return.
 - Only boats go this way: a convoy with a land vehicle in it says so. Collect her with Vehicle Framework's own command when the crew comes back.
+
+## Her name and port
+
+- **Name her** with the rename button on her pane. Every boat can be named, even ones whose maker switched naming off (Vehicle Framework's own
+  settings still decide, if you change them there).
+- **Her port of registry** is the first of your colonies she comes to, shown on her pane. A camp is never a port. To move her registry, take
+  her to another colony with a harbour board and press **Register a boat here** on the board.
+- **Once named, her name and port are lettered on her stern**, over her picture: across her transom seen from above, low on her side seen
+  from the side. A Trawler carries it both ways; a Dinghy on her side only, as her outboard fills her stern. A boat with no name carries none.
+- The harbour board and the mooring post call her by name and port: "Audeamus, out of Amber Eyrie".

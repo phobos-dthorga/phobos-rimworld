@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.155.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Her name on the Trawler and the Dinghy**: where a boat's name and port go on Vanilla Vehicles Expanded's boats, read off their own
+  pictures and drawn over them: the Trawler's transom and side, and the Dinghy's side, as her outboard fills her stern. Needs D'thorga
+  Framework 0.590.0.
+
+### Save compatibility
+
+- Safe to add and to remove: nothing new is saved.
+
 ## [0.154.0] - 2026-12-10 - Draft
 
 ### Added

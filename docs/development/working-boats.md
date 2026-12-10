@@ -373,12 +373,29 @@ iron and steel bollards** [A, 10 Dec 2026], for the same reason. **A player who 
 ### Her name, and the harbour's book (WB58, WB59)
 
 **The owner, 10 Dec 2026**, of the agent's suggestions after slice 1: "Having your own boat's name from a port of registry though, absolutely! Also a harbourmaster's
-ledger, yes!" Design only; nothing is built.
+ledger, yes!" WB58 is built (Framework 0.590.0, Vehicles 0.155.0; below); WB59 is design only.
 
 | Row | What | How it plays | Four questions | How | Risk |
 | --- | --- | --- | --- | --- | --- |
 | WB58 | **Her name and port of registry** | Each of the colony's boats carries her name and her home port on her stern, lettered by code over her picture (never generated, as with every word laid on art), in her own colour. Her home port is the colony she was registered at, chosen when she is first named and changed by registering her again at another home | **Lets** a boat be somebody: "Audeamus, out of Amber Eyrie". **Stops** nothing. **Changes** how the fleet reads at a glance. **Noticed by** callers and towns, which greet her by name and port; the harbour board's lines; the ledger (WB59); a rescued crew's letter | C#: lettering drawn over the vehicle, as our marks are drawn over others' art, never replacing it. A boat of another side keeps her own name and port, read from her faction's home | None |
 | WB59 | **The harbourmaster's ledger** | A book of the harbour's days, kept by the harbour board: every boat that came in, called, traded, sailed, was fetched, was lost, or was left on a far shore (WB17), with the date, the sea that day, and what she carried | **Lets** the coast have a history the player can read back. **Stops** nothing. **Changes** losses and rescues into entries that stay. **Noticed by** the colony's own records (D'thorga Framework's log, as the Ledger's other pages), and the almanac's year where a coastal town is heard | C#: entries from what really happened, never invented (honest data); a page on the board, and in the colony's Ledger | None |
+
+### Her name, as built (WB58)
+
+Built on 10 Dec 2026 (Framework 0.590.0, Vehicles 0.155.0), from [the slice 2a hand-off](working-boats-2a-handoff.md). The figures are [A].
+
+| Question | As built |
+| --- | --- |
+| **Her name** | Vehicle Framework's own: the game's name on the vehicle, given with its rename button. Both of Vanilla Vehicles Expanded's boats ship with naming off, so every sea vehicle of any mod is made nameable at start-up (`BoatRegistry`); Vehicle Framework's own setting for each vehicle still decides, as the player sets it |
+| **Her port** | The first of the player's colonies she is at (`IsPlayerHome`; a camp packs up, so it is never a port: the agent's default), set when she spawns there: built, bought or come home. **Register a boat here** on a harbour board makes another colony her port, from a list of the colony's boats on that map; greyed with its reason at a camp or with no boat there, and a boat already registered there is greyed in the list. A colony renamed renames her port; one abandoned keeps the name it had |
+| **The lettering** | Her name over her port, in capitals, painted once into a small picture by `PixelLetteringRule` (a five-by-seven font of our own, in the Framework core with tests) and `Lettering`, in her second paint colour ringed dark or light so it reads on any paint. Painted again only when her name or her port's name changes (a reference check as she is drawn); drawn over her picture each frame from the kept picture, never replacing it. A boat with no name carries no lettering: her port alone would read as her name. Accents are dropped; a name in a script the font lacks is not lettered |
+| **Where** | Facing north and south, across her stern; facing east and west and on the diagonals, low on her side aft, turned with her. Read off the art at 128 pixels a cell for the Trawler (transom, the thin rim seen from the bow side, the white band aft) and the Dinghy (side only: her outboard fills her stern), in `PhobosSternLetteringExtension` on D'thorga Vehicles' tie-in; any other boat takes defaults from her drawn size |
+| **Lets · Stops · Changes · Noticed by** | **Lets** a boat be somebody. **Stops** nothing. **Changes** how the fleet reads at a glance. **Noticed by** the harbour board's line ("Audeamus, out of Amber Eyrie, moored: ..."), the mooring post ("..., is moored here."), her own pane, and soon the ledger (WB59) and callers (WB48) |
+| **Other sides' boats** | Lettered the same if they have a name, and out of their faction's home (`IdentityCardWorker.HomeOf`), read once per faction and never saved. They cannot be registered |
+| **Risk** | None, so no setting (designs.md). If the lettering clashes with someone's art, a setting to hide it is the fallback |
+| **Saved** | Two fields on her comp: the port's world object ID and its name when registered |
+| **Cost** | No tick. One reference check and one quad drawn per boat per frame; a few hundred pixels painted on a rename |
+| **For a next game** | The font and its layout are game-free (`PixelLetteringRule`); a next game needs only its own painter (a texture from the ink and halo arrays) and where its boats' sterns are |
 
 ### Mooring, as built (WB16 and WB46)
 
