@@ -6,7 +6,7 @@ she is moored, and a gale warning; the **mooring post** with its cast-iron bolla
 **mooring** a boat stopped on that berth, with quicker loading at the iron and steel bollards (Framework 0.586.0) and the steel bollards bringing her power, water and fuel ([as built](#mooring-as-built-wb16-and-wb46)). **Built as
 sums only:** how the sea slows a boat (`SeakeepingRule`, WB2) and where her goods are put down (`QuaysideRule`, WB45). **Boats left safely ashore** (WB17, Framework 0.587.0), kept until the crew comes back and at a
 friendly coastal town filled and mended for a fee. **Cargo by sea** (WB19, Framework 0.588.0), and the **basin and way out** drawn while a post is placed or selected (WB16, Framework 0.589.0). **Slice 1 is built.** The owner chose not to wait for a Trawler trip (10 Dec 2026: "the
-Trawler is part of Vehicle Framework, a highly tested and looked over framework"), so the trip is now mooring's first test. Nothing past slice 1 is built yet. **Next:** [the hand-off](working-boats-handoff.md).
+Trawler is part of Vehicle Framework, a highly tested and looked over framework"), so the trip is now mooring's first test. Nothing past slice 1 is built yet. **Next:** [the slice 2a hand-off](working-boats-2a-handoff.md).
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
