@@ -338,6 +338,9 @@ public static class VehicleSystems
         // serves the vehicle (ITab_PhobosVehicleSchematic.IsVisible).
         if (!props.trailer && !def.inspectorTabs.Contains(typeof(ITab_PhobosVehicleSchematic))) def.inspectorTabs.Add(typeof(ITab_PhobosVehicleSchematic));
         if (!def.inspectorTabs.Contains(typeof(ITab_VehicleSystems))) def.inspectorTabs.Add(typeof(ITab_VehicleSystems));
+        // The Hold tab (Framework 0.584.0; the owner's card of 10 Dec 2026): every vehicle with a hold, ours or another mod's named by its
+        // airdrop extension or loadout (the C-17's), lists what it carries and unloads one at a time.
+        if (VehicleHolds.HasHold(def, loadout) && !def.inspectorTabs.Contains(typeof(ITab_PhobosHold))) def.inspectorTabs.Add(typeof(ITab_PhobosHold));
         // The logbook (Framework 0.181.0, EM23): the core's tab, shown for the player's vehicles.
         if (!def.inspectorTabs.Contains(typeof(Phobos.Framework.Interface.ITab_PhobosLogbook))) def.inspectorTabs.Add(typeof(Phobos.Framework.Interface.ITab_PhobosLogbook));
         return added;

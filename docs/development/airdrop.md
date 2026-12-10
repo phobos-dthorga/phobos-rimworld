@@ -194,7 +194,8 @@ Read from the decompile `.local/decompiled/C17Globemaster-1.7-2026-11-22` (the i
   through our `GetChildHolders` postfix, weighed as carried load (the C-17's hold read the same way since 0.254.0).
 - **Loading**: a "Load into hold" order on the carrier, then click a vehicle of ours beside its ramp (within a few cells of the back
   of the carrier, **[A]**); it is taken aboard by its driver, who joins the carrier's seats. **Unloading**: "Unload hold" puts each vehicle
-  out behind the ramp, facing away.
+  out behind the ramp, facing away. Since Framework 0.584.0 both orders are on the carrier's Hold tab, which also unloads one vehicle at
+  a time, for the C-17's hold too ([the Hold tab](vehicle-hold-tab.md)).
 - The limits proposed by the read of 18 Nov 2026 (agent defaults then, kept): nobody aboard a held vehicle (crew in the carrier's seats);
   the player's vehicles only; no nesting (nothing slinging, towing, holding or being towed, and no aircraft); a size limit in cells
   (`maxSize`) and a weight limit (`maxKg`).

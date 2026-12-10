@@ -30,8 +30,9 @@ fly, without landing. The design and its sources: [parachute airdrops](../develo
 5. **From the world map**: **Airdrop on** a map, **Airdrop here** on an empty place (people form a caravan; cargo waits at a depot), or
    **Gift by airdrop** to a friendly settlement (cargo only, for goodwill).
 
-**The hold**: an aircraft with one takes a vehicle of yours with **Load into hold**: park it in the cyan area behind the ramp. The
-Osprey's takes one up to 2 by 4 cells and 3,500 kg. **Unload hold** drives it out.
+**The hold**: an aircraft with one has a **Hold** tab. **Load a vehicle** there, then click a vehicle of yours parked in the cyan area
+behind the ramp. The Osprey's takes one up to 2 by 4 cells and 3,500 kg. The tab lists each vehicle aboard with its weight, fuel,
+condition and crew; **Unload** on its row drives that one out, and **Unload all** empties the hold.
 
 ### Landing
 

@@ -1196,14 +1196,16 @@ public static class SlingPlacement
             helicopter.Spawned ? helicopter.VehicleRect() : CellRect.Empty, out found);
 
     /// <summary>The nearest cell to <paramref name="centre"/> where a vehicle of this design fits on open, unroofed, standable ground with
-    /// nobody and nothing solid in the way, clear of <paramref name="avoid"/>.</summary>
-    public static bool TryFindClear(VehicleDef design, Rot4 rotation, Map map, IntVec3 centre, float radius, CellRect avoid, out IntVec3 found)
+    /// nobody and nothing solid in the way, clear of <paramref name="avoid"/>. With <paramref name="underRoof"/>, roofed ground will do too: a
+    /// vehicle driven out of a hold, not one set down from the air (Framework 0.584.0).</summary>
+    public static bool TryFindClear(VehicleDef design, Rot4 rotation, Map map, IntVec3 centre, float radius, CellRect avoid, out IntVec3 found,
+        bool underRoof = false)
     {
         int count = GenRadial.NumCellsInRadius(System.Math.Min(radius, GenRadial.MaxRadialPatternRadius - 1f));
         for (int i = 0; i < count; i++)
         {
             IntVec3 cell = centre + GenRadial.RadialPattern[i];
-            if (!Fits(design, rotation, map, cell, avoid)) continue;
+            if (!Clear(design.VehicleRect(cell, rotation), map, avoid, underRoof)) continue;
             found = cell;
             return true;
         }
@@ -1247,12 +1249,12 @@ public static class SlingPlacement
         // destroyed as it spawned.
         Clear(design.VehicleRect(cell, rotation), map, avoid);
 
-    static bool Clear(CellRect rect, Map map, CellRect avoid)
+    static bool Clear(CellRect rect, Map map, CellRect avoid, bool underRoof = false)
     {
         if (!rect.InBounds(map) || rect.Overlaps(avoid)) return false;
         foreach (IntVec3 c in rect)
         {
-            if (!c.Standable(map) || c.Roofed(map) || c.GetThingList(map).Any(t => t is Pawn || t.def.passability == Traversability.Impassable)) return false;
+            if (!c.Standable(map) || (!underRoof && c.Roofed(map)) || c.GetThingList(map).Any(t => t is Pawn || t.def.passability == Traversability.Impassable)) return false;
         }
         return true;
     }

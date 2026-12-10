@@ -167,8 +167,10 @@ town and no landing on open ground. **D'thorga gives both back**:
 - Quest sites, camps, your colony and friendly towns worked already and are unchanged. Not over mountains or water.
 - **Aircraft kept off the ground may attack and land** (aircraft settings, on) turns it off.
 
-**The C-17 carries vehicles in a hold of its own**: loaded with **Load inside**, they do not show in the cargo or passenger lists, and
-nothing comes out on landing. Press **Unload cargo** and they roll out into the marked area behind the tail.
+**The C-17 carries vehicles in a hold of its own**: loaded with its own **Load inside**, they are not in the Cargo tab, and nothing
+comes out on landing. **Its Hold tab lists them**, with their weight (which the aircraft does carry), fuel, condition and crew:
+**Unload** on a row drives that one out behind the tail, and **Unload all** puts out every vehicle. The C-17's own **Unload cargo**
+still empties everything at once, people and goods too.
 
 ### Holding station
 

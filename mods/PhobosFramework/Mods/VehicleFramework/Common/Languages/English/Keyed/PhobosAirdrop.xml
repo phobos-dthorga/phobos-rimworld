@@ -95,9 +95,7 @@
   <PhobosAirdrop_MsgStockModeRefused>{WHY} While it is set to airdrop it can only fly drops; switch its mode to point-to-point to fly there and land.</PhobosAirdrop_MsgStockModeRefused>
 
   <!-- The hold -->
-  <PhobosHold_Load>Load into hold</PhobosHold_Load>
   <PhobosHold_LoadDesc>Choose a vehicle of yours behind the ramp of {VEHICLE} to take aboard. Its crew rides in the passenger seats. The hold takes vehicles up to {WIDTH} by {LENGTH} cells and {KILOGRAMS} kg in all, but no aircraft, and nothing carrying, towing or holding another vehicle.</PhobosHold_LoadDesc>
-  <PhobosHold_Unload>Unload hold</PhobosHold_Unload>
   <PhobosHold_UnloadDesc>Drive every vehicle in the hold of {VEHICLE} out of the ramp, facing away.</PhobosHold_UnloadDesc>
   <PhobosHold_RefuseNotOnGround>{VEHICLE} must be on the ground.</PhobosHold_RefuseNotOnGround>
   <PhobosHold_RefuseNotOurs>{LOAD} is not one of your vehicles here.</PhobosHold_RefuseNotOurs>
@@ -113,6 +111,25 @@
   <PhobosHold_MsgNoRoom>No room behind the ramp: {COUNT} vehicles stay in the hold of {VEHICLE}.</PhobosHold_MsgNoRoom>
   <PhobosHold_InspectEmpty>Vehicle hold: empty (takes vehicles up to {KILOGRAMS} kg)</PhobosHold_InspectEmpty>
   <PhobosHold_Inspect>Vehicle hold: {VEHICLES} ({KILOGRAMS} of {LIMIT} kg)</PhobosHold_Inspect>
+
+  <!-- The Hold tab (Framework 0.584.0) -->
+  <PhobosHold_Tab>Hold</PhobosHold_Tab>
+  <PhobosHold_TabTitle>The hold of {VEHICLE}</PhobosHold_TabTitle>
+  <PhobosHold_TabWeightOf>Carrying {KILOGRAMS} of {LIMIT} kg.</PhobosHold_TabWeightOf>
+  <PhobosHold_TabWeight>Carrying {KILOGRAMS} kg.</PhobosHold_TabWeight>
+  <PhobosHold_TabCounts>Vehicles in the hold count toward its weight, so it climbs slower and burns more, but they are not listed in the Cargo tab.</PhobosHold_TabCounts>
+  <PhobosHold_TabLoad>Load a vehicle</PhobosHold_TabLoad>
+  <PhobosHold_TabUnloadAll>Unload all</PhobosHold_TabUnloadAll>
+  <PhobosHold_TabOwnLoading>Vehicles go aboard by its own loading order, on its buttons; this tab shows what is aboard and puts vehicles out one at a time.</PhobosHold_TabOwnLoading>
+  <PhobosHold_TabEmpty>No vehicles are aboard {VEHICLE}.</PhobosHold_TabEmpty>
+  <PhobosHold_TabNoFuel>none</PhobosHold_TabNoFuel>
+  <PhobosHold_TabRow>{KILOGRAMS} kg, fuel {FUEL}, condition {CONDITION}, {CREW} aboard</PhobosHold_TabRow>
+  <PhobosHold_TabUnloadOne>Unload</PhobosHold_TabUnloadOne>
+  <PhobosHold_TabUnloadOneDesc>Drive {LOAD} out behind the ramp, facing away. Everything else stays aboard.</PhobosHold_TabUnloadOneDesc>
+  <PhobosHold_TabRowWaits>Nothing can be unloaded now: the reason is beside Unload all.</PhobosHold_TabRowWaits>
+  <PhobosHold_RefuseNotYours>{VEHICLE} is not yours to unload.</PhobosHold_RefuseNotYours>
+  <PhobosHold_MsgNoRoomOne>No room behind the ramp: {LOAD} stays in the hold of {VEHICLE}.</PhobosHold_MsgNoRoomOne>
+  <PhobosHold_MsgUnloaded>{LOAD} drove out of {VEHICLE}.</PhobosHold_MsgUnloaded>
 
   <!-- What another faction sends (Framework 0.448.0) -->
   <PhobosDispatch_HintMarker>Lay a drop zone marker if you want it on a particular spot.</PhobosDispatch_HintMarker>

@@ -70,14 +70,8 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         if (Scribe.mode == LoadSaveMode.PostLoadInit) held ??= new ThingOwner<VehiclePawn>(this);
     }
 
-    /// <summary>The ground behind its ramp: the cell past its back along its facing.</summary>
-    IntVec3 RampCell()
-    {
-        VehiclePawn v = Vehicle;
-        IntVec3 back = v.Rotation.Opposite.FacingCell;
-        int reach = v.VehicleDef.Size.z / 2 + 1;
-        return v.Position + new IntVec3(back.x * reach, 0, back.z * reach);
-    }
+    /// <summary>The ground behind its ramp (<see cref="VehicleHolds.RampCell"/>).</summary>
+    IntVec3 RampCell() => VehicleHolds.RampCell(Vehicle);
 
     // ---- Refusals ----
 
@@ -107,12 +101,15 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         return null;
     }
 
-    /// <summary>Why the hold cannot be emptied now, or null.</summary>
-    public string? UnloadRefusal()
+    /// <summary>Why the hold cannot be emptied now, or null (<see cref="VehicleHolds.UnloadRefusal"/>).</summary>
+    public string? UnloadRefusal() => VehicleHolds.UnloadRefusal(Vehicle);
+
+    /// <summary>Why the Hold tab's "Load a vehicle" cannot start now, or null: a full hold, or one not on the ground.</summary>
+    public string? ChooseRefusal()
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
-        if (held.Count == 0) return "PhobosHold_RefuseEmpty".Translate(who).Resolve();
+        if (held.Count >= Props.slots) return "PhobosHold_RefuseFull".Translate(who).Resolve();
         if (!v.Spawned || FlightRegistry.InAir(v)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
         return null;
     }
@@ -145,30 +142,21 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
     }
 
     /// <summary>Puts every vehicle out behind the ramp, facing away; any that finds no room stays aboard, and it says so.</summary>
-    public void Unload()
+    public void Unload() => VehicleHolds.PutOutAll(Vehicle);
+
+    /// <summary>Starts choosing a vehicle behind the ramp to take aboard (the Hold tab's "Load a vehicle").</summary>
+    public void ChooseLoad()
     {
-        VehiclePawn v = Vehicle;
-        if (UnloadRefusal() is { } refused)
+        if (ChooseRefusal() is { } refused)
         {
-            Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
+            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        int stayed = 0;
-        foreach (VehiclePawn vehicle in held.InnerListForReading.ToList())
-        {
-            if (!PutOut(vehicle, v.Map, RampCell(), v.Rotation.Opposite, v.VehicleRect())) stayed++;
-        }
-        CarriedLoads.Changed(v);
-        if (stayed > 0) Messages.Message("PhobosHold_MsgNoRoom".Translate(stayed.Named("COUNT"), v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.RejectInput, historical: false);
-    }
-
-    bool PutOut(VehiclePawn vehicle, Map map, IntVec3 near, Rot4 rot, CellRect avoid)
-    {
-        if (!SlingPlacement.TryFindClear(vehicle.VehicleDef, rot, map, near, 20f, avoid, out IntVec3 spot)) return false;
-        held.Remove(vehicle);
-        GenSpawn.Spawn(vehicle, spot, map, rot, WipeMode.Vanish);
-        Seen.Note("vehicle.hold", Vehicle, variant: "unloaded");
-        return true;
+        Find.Targeter.BeginTargeting(new TargetingParameters
+            {
+                canTargetPawns = true, canTargetBuildings = false, canTargetLocations = false,
+                validator = t => t.Thing is VehiclePawn other && LoadRefusal(other) == null,
+            }, target => { if (target.Thing is VehiclePawn other) Load(other); });
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
@@ -198,36 +186,7 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         }
     }
 
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        VehiclePawn v = Vehicle;
-        if (v.Faction != Faction.OfPlayer || !v.Spawned) yield break;
-        NamedArgument who = v.LabelShort.Named("VEHICLE");
-        var load = new Command_Action
-        {
-            defaultLabel = "PhobosHold_Load".Translate(),
-            defaultDesc = "PhobosHold_LoadDesc".Translate(who, Props.maxSize.x.Named("WIDTH"), Props.maxSize.z.Named("LENGTH"), Props.maxKg.ToString("0").Named("KILOGRAMS")),
-            icon = SystemIcons.For("Phobos/VehicleSystems/Airdrop/LoadHold"),
-            action = () => Find.Targeter.BeginTargeting(new TargetingParameters
-                {
-                    canTargetPawns = true, canTargetBuildings = false, canTargetLocations = false,
-                    validator = t => t.Thing is VehiclePawn other && LoadRefusal(other) == null,
-                }, target => { if (target.Thing is VehiclePawn other) Load(other); }),
-        };
-        if (held.Count >= Props.slots) load.Disable("PhobosHold_RefuseFull".Translate(who));
-        else if (!v.Spawned || FlightRegistry.InAir(v)) load.Disable("PhobosHold_RefuseNotOnGround".Translate(who));
-        yield return load;
-        var unload = new Command_Action
-        {
-            defaultLabel = "PhobosHold_Unload".Translate(),
-            defaultDesc = "PhobosHold_UnloadDesc".Translate(who),
-            icon = SystemIcons.For("Phobos/VehicleSystems/Airdrop/UnloadHold"),
-            action = Unload,
-        };
-        if (UnloadRefusal() is { } refused) unload.Disable(refused);
-        yield return unload;
-    }
+    // Its Load and Unload orders live on the Hold tab (Framework 0.584.0; the owner's card of 10 Dec 2026, "Move both": the bar was crowded).
 
     /// <summary>Its loading area behind the ramp, drawn while it is selected on the ground (Framework 0.293.0; the C-17's own zone, read 25
     /// Nov 2026): a vehicle reaching into it can be taken aboard.</summary>

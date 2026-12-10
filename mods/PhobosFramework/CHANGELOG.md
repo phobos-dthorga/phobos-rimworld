@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.584.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A Hold tab on every vehicle that carries vehicles** (the owner's ask: a HEMTT in the C-17 could be seen nowhere but one line,
+  and came out only with everything else). The C-17's, the Osprey's and the C-27J's holds list each vehicle aboard with its weight,
+  fuel, condition and crew; Unload on a row drives that one out behind the ramp, and Unload all empties the hold. It says that a
+  held vehicle's weight counts, as it always has, though the Cargo tab does not list it. A carrier in a hangar can unload too.
+
+### Changed
+
+- **Our hold's Load and Unload orders moved from the bar to the Hold tab**, to free the crowded bar (the owner's choice). The C-17's
+  own buttons are left as its author made them.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.583.0] - 2026-12-10 - Draft
 
 ### Added

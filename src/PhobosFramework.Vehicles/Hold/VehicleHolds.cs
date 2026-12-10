@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Vehicles;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// The vehicles a carrier holds, whichever hold keeps them, and the orders that put them out (Framework 0.584.0; the owner's ask of
+/// 10 Dec 2026, after a HEMTT in the C-17 could be seen nowhere but one inspect line and came out only with everything else; the owner's
+/// card the same day, "a whole new tab"; docs/development/vehicle-hold-tab.md). The holds: ours (<see cref="CompPhobosHold"/>), and any
+/// other mod's comp named by the design's airdrop extension (holdComps) or its loadout (heldMassComps), read by name, such as the
+/// C-17's CompC17Airlifter. The Hold tab presents; this decides.
+/// </summary>
+public static class VehicleHolds
+{
+    /// <summary>How far from the ramp a vehicle put out may stand, in cells.</summary>
+    const float PutOutRadius = 20f;
+
+    /// <summary>Whether this design has a hold of any kind, so whether it gets the Hold tab. Read once, at start-up.</summary>
+    public static bool HasHold(ThingDef def, PhobosVehicleLoadoutDef? loadout) =>
+        def.comps.Any(c => c is CompProperties_PhobosHold)
+        || def.GetModExtension<PhobosAirdropExtension>() is { holdComps.Count: > 0 }
+        || loadout is { heldMassComps.Count: > 0 };
+
+    /// <summary>Our own hold on this vehicle, if it has one.</summary>
+    public static CompPhobosHold? Ours(VehiclePawn carrier) => carrier.GetComp<CompPhobosHold>();
+
+    /// <summary>Every holder of vehicles this vehicle has: ours, and other mods' named by its extension or loadout.</summary>
+    static IEnumerable<ThingOwner> Holders(VehiclePawn carrier)
+    {
+        if (Ours(carrier) is { } hold) yield return hold.GetDirectlyHeldThings();
+        List<string>? named = carrier.def.GetModExtension<PhobosAirdropExtension>()?.holdComps;
+        List<string>? weighed = carrier.GetComp<CompPhobosVehicleSystems>()?.Props.loadout?.heldMassComps;
+        if ((named == null || named.Count == 0) && (weighed == null || weighed.Count == 0)) yield break;
+        foreach (ThingComp comp in carrier.AllComps)
+        {
+            if (comp is CompPhobosHold || comp is not IThingHolder holder) continue;
+            string name = comp.GetType().FullName ?? "";
+            if ((named != null && named.Contains(name)) || (weighed != null && weighed.Contains(name)))
+            {
+                if (holder.GetDirectlyHeldThings() is { } owner) yield return owner;
+            }
+        }
+    }
+
+    /// <summary>The vehicles in its holds, in the order they went aboard.</summary>
+    public static IEnumerable<VehiclePawn> Held(VehiclePawn carrier)
+    {
+        foreach (ThingOwner owner in Holders(carrier))
+        {
+            foreach (Thing thing in owner.ToList())
+            {
+                if (thing is VehiclePawn vehicle) yield return vehicle;
+            }
+        }
+    }
+
+    /// <summary>What its holds carry, in kilograms, by the weight a hold's own limit uses.</summary>
+    public static float Kilograms(VehiclePawn carrier) => Held(carrier).Sum(Airdrop.VehicleKg);
+
+    /// <summary>The ground behind its ramp: the cell past its back along its facing.</summary>
+    public static IntVec3 RampCell(VehiclePawn carrier)
+    {
+        IntVec3 back = carrier.Rotation.Opposite.FacingCell;
+        int reach = carrier.VehicleDef.Size.z / 2 + 1;
+        return carrier.Position + new IntVec3(back.x * reach, 0, back.z * reach);
+    }
+
+    /// <summary>Why nothing can be put out of its holds now, or null.</summary>
+    public static string? UnloadRefusal(VehiclePawn carrier)
+    {
+        NamedArgument who = carrier.LabelShort.Named("VEHICLE");
+        if (!Held(carrier).Any()) return "PhobosHold_RefuseEmpty".Translate(who).Resolve();
+        if (!carrier.Spawned || FlightRegistry.InAir(carrier)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
+        if (carrier.Faction != Faction.OfPlayer) return "PhobosHold_RefuseNotYours".Translate(who).Resolve();
+        return null;
+    }
+
+    /// <summary>
+    /// Drives one vehicle out behind the ramp, facing away; true when it went. With <paramref name="say"/>, a refusal or a lack of room is
+    /// told, and so is a vehicle put out.
+    /// </summary>
+    public static bool PutOut(VehiclePawn carrier, VehiclePawn load, bool say = true)
+    {
+        if (UnloadRefusal(carrier) is { } refused)
+        {
+            if (say) Messages.Message(refused, carrier, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+        if (load.holdingOwner == null || !Holders(carrier).Contains(load.holdingOwner)) return false;
+        Map map = carrier.Map;
+        Rot4 facing = carrier.Rotation.Opposite;
+        if (!SlingPlacement.TryFindClear(load.VehicleDef, facing, map, RampCell(carrier), PutOutRadius, carrier.VehicleRect(), out IntVec3 spot, underRoof: true))
+        {
+            if (say) Messages.Message("PhobosHold_MsgNoRoomOne".Translate(load.LabelShort.Named("LOAD"), carrier.LabelShort.Named("VEHICLE")).Resolve(),
+                carrier, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+        load.holdingOwner.Remove(load);
+        GenSpawn.Spawn(load, spot, map, facing, WipeMode.Vanish);
+        CarriedLoads.Changed(carrier);
+        Seen.Note("vehicle.hold", carrier, variant: "unloaded");
+        if (say) Messages.Message("PhobosHold_MsgUnloaded".Translate(load.LabelShort.Named("LOAD"), carrier.LabelShort.Named("VEHICLE")).Resolve(),
+            load, MessageTypeDefOf.SilentInput, historical: false);
+        return true;
+    }
+
+    /// <summary>Drives every vehicle out; any that finds no room stays aboard, and it says how many.</summary>
+    public static void PutOutAll(VehiclePawn carrier)
+    {
+        if (UnloadRefusal(carrier) is { } refused)
+        {
+            Messages.Message(refused, carrier, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        int stayed = 0;
+        foreach (VehiclePawn load in Held(carrier).ToList())
+        {
+            if (!PutOut(carrier, load, say: false)) stayed++;
+        }
+        if (stayed > 0) Messages.Message("PhobosHold_MsgNoRoom".Translate(stayed.Named("COUNT"), carrier.LabelShort.Named("VEHICLE")).Resolve(), carrier,
+            MessageTypeDefOf.RejectInput, historical: false);
+    }
+}

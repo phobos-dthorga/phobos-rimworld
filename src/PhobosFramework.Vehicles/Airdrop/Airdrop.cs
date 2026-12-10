@@ -108,23 +108,8 @@ public static class Airdrop
     public static IEnumerable<Thing> Cargo(VehiclePawn v) =>
         v.inventory.innerContainer.InnerListForReading.Where(t => t is not Pawn && t is not Corpse && !IsChute(t.def));
 
-    /// <summary>The vehicles in its hold: ours (CompPhobosHold) and any other mod's named in the extension.</summary>
-    public static IEnumerable<VehiclePawn> HeldVehicles(VehiclePawn v)
-    {
-        if (v.GetComp<CompPhobosHold>() is { } hold)
-        {
-            foreach (VehiclePawn held in hold.Held) yield return held;
-        }
-        if (v.def.GetModExtension<PhobosAirdropExtension>() is not { holdComps.Count: > 0 } ext) yield break;
-        foreach (ThingComp comp in v.AllComps)
-        {
-            if (comp is not IThingHolder holder || !ext.holdComps.Contains(comp.GetType().FullName ?? "")) continue;
-            foreach (Thing thing in holder.GetDirectlyHeldThings().ToList())
-            {
-                if (thing is VehiclePawn vehicle) yield return vehicle;
-            }
-        }
-    }
+    /// <summary>The vehicles in its hold: ours (CompPhobosHold) and any other mod's named in the extension or loadout (<see cref="VehicleHolds.Held"/>).</summary>
+    public static IEnumerable<VehiclePawn> HeldVehicles(VehiclePawn v) => VehicleHolds.Held(v);
 
     /// <summary>Takes a held vehicle out of whichever holder has it, ready to drop. False when nothing held it.</summary>
     public static bool TakeHeld(VehiclePawn v, VehiclePawn held)
