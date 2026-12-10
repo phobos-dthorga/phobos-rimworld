@@ -79,5 +79,32 @@ class Inputs(unittest.TestCase):
         self.assertEqual(found['check'], {'compared': 0, 'agree': 0})
 
 
+class Own(unittest.TestCase):
+    """The owner's own figures (WI3): a patch of the rules Def's economy block, answered and never written here."""
+
+    def test_a_kept_figure_is_answered_as_a_patch_that_reads_back(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            found = replay.own({'figures': {'frostLearn': 0.5, 'boomGap': 0.08}}, root)
+            self.assertEqual(found['path'], 'own/PhobosRadioFramework/Common/Patches/OwnEconomyFigures.xml')
+            self.assertFalse(os.path.exists(os.path.join(root, 'own')))
+            self.assertIn('PatchOperationConditional', found['text'])
+            self.assertIn('[defName="PhobosRadio_Rules"]/economy/frostLearn</xpath>', found['text'])
+            self.assertEqual(replay.own_figures(found['text']), {'frostLearn': 0.5, 'boomGap': 0.08})
+            path = os.path.join(root, *found['path'].split('/'))
+            os.makedirs(os.path.dirname(path))
+            with open(path, 'w', encoding='utf-8') as file:
+                file.write(found['text'])
+            again = replay.own({'figures': {}, 'remove': ['boomGap']}, root)
+            self.assertEqual(again['figures'], {'frostLearn': 0.5})
+            emptied = replay.own({'remove': ['frostLearn', 'boomGap']}, root)
+            self.assertEqual((emptied['figures'], replay.own_figures(emptied['text'])), ({}, {}))
+            self.assertIn('<Patch>\n</Patch>', emptied['text'])
+
+    def test_a_name_that_is_no_figure_is_refused(self):
+        with self.assertRaises(replay.ReplayInputsError):
+            replay.own({'figures': {'a/b': 1}}, ROOT)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -66,6 +66,10 @@ BACKUPS = ROOT / '.local' / 'deploy-backups'
 GAME_PROCESSES = ('RimWorld.exe', 'RimWorldWin64.exe', 'RimWorldWin.exe', 'RimWorldLinux', 'RimWorldLinux.x86_64',
                   'RimWorldMac')
 SKIPPED_DIRS = ('__pycache__', 'obj', 'bin')
+# The owner's own files, laid over an installed mod at each install and never shipped (living economy WI3, 10 Dec 2026): own/<Mod>/<path>
+# lands at <Mod>/<path>, such as the economy figures the owner kept from D'thorga Companion's what-if page. The folder is git-ignored,
+# and the Workshop's staging copies mods/<Mod> alone, so it never reaches a player.
+OWN = 'own'
 SKIPPED_SUFFIXES = ('.pyc', '.pdb')
 # A file sync's copy of something it could not merge. Beside a mod's real DLL it can load instead of it: the game keeps the first of two assemblies with one name (10 Nov 2026).
 SYNC_CONFLICT = re.compile('_(Download|Upload|Case)Conflict', re.IGNORECASE)
@@ -244,9 +248,22 @@ def check_movable(mods, game, windows=explorer_windows, log=print):
         raise RuntimeError('\n'.join(held_message(target, reason, found) for target, reason in held))
 
 
+def own_files(mod, root=ROOT):
+    """Relative path -> absolute source path of the owner's own files for a mod (own/<mod>), laid over its install."""
+    source = Path(root) / OWN / mod
+    if not source.is_dir():
+        return {}
+    return {path.relative_to(source).as_posix(): path for path in sorted(source.rglob('*'))
+            if path.is_file() and not SYNC_CONFLICT.search(path.name)}
+
+
 def deploy(mod, game, apply, root=ROOT, backups=BACKUPS, running=game_running, log=print):
     """Preview or copy one mod. Returns the number of files that would be, or were, copied."""
     files = package(mod, root, log=log)
+    own = own_files(mod, root)
+    if own:
+        files.update(own)
+        log(f'{mod}: {len(own)} of the owner\'s own files laid over it from {OWN}/{mod}: ' + ', '.join(sorted(own)))
     target = Path(game) / 'Mods' / mod
     assemblies = [rel for rel in files if '/Assemblies/' in rel and rel.endswith('.dll')]
     log(f'{mod}: {len(files)} files -> {target}' + ('' if assemblies else ' (no assembly built: XML only)'))

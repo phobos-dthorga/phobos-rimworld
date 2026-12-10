@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); CC, ST, CI and WI not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); CC, ST and CI not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -402,6 +402,43 @@ On the same handoff, Framework 0.594.0 and Radio 0.386.0. Where it differs from 
 
 **Cost**: once a quadrum, for each town in hard times, a look over the towns of the world for its destinations, and a look over the towns for each
 town out of hard times with people away. **Save**: a few numbers a town that moved, and one line for the door.
+
+## As built: the what-if page (10 Dec 2026)
+
+On the owner's handoff of 10 Dec 2026, in three repositories: phobos-modkit 1.231.0 to 1.231.2, D'thorga Companion 0.170.0 (the plugin
+D'thorga What If 1.0.0, in its `own-plugins/what-if`), and this repository's replay config, `scripts/economy-replay.py own` and
+`scripts/deploy.py`. No mod changed, so no mod version. Where it differs from the rows below:
+
+- **A plugin, game-free** [O: "all of this will be a plugin so that those without this mod don't get confused"]: it shows only the
+  repositories whose `config/replays.json` offers a replay, so a player without the economy, or any repository without a replay, sees
+  nothing to change. Any game with a replay gets the page.
+- **WI1, sliders** [A]: the figures offered are listed in `config/replays.json` (`figures`), each with **round steps** a slider stops at
+  (the owner's "Buttons and round values"), and its least and most are **the range swept over PG19** (below). Twelve are offered: the
+  recession and boom lines and runs, the trend's length, the world's two shares, frostLearn, spillShare, and PL's leaveShare, leaveMost
+  and returnShare. Any other figure still runs by name through the kit. **A run starts on a press** ("Run with these figures"), not on
+  each move: a run takes about 4 seconds from the plugin (two runs of the rule over 78 quadrums and 469 towns), and the Companion allows
+  four requests at once. **The save's past is read once** (about 6 to 18 seconds) and kept in the plugin's own folder, read again by a
+  press when the owner has played on.
+- **WI2, side by side** [A]: the kit's new `replay compare` runs the past twice, at the figures in use (the rule's own with the owner's
+  kept ones) and changed: both runs' share of each state, a line chart a state and one for the world against its trend (in use solid,
+  changed dashed), and a table of each quadrum with the towns that turned and how. The charts are drawn by the page in the theme's colours.
+- **WI3, keep a setting** [A: where it lives]: **the owner's figures are a patch of `PhobosRadio_Rules`'s economy block in
+  `own/PhobosRadioFramework/Common/Patches/OwnEconomyFigures.xml`**, a git-ignored folder in this repository. `scripts/deploy.py` lays
+  `own/<Mod>/` over that mod's install at every install (so it outlives every update), and the Workshop's staging copies `mods/` alone,
+  so it never ships. The patch replaces a figure where the Def has it and adds it where only the code has a default. The plugin's
+  **Keep these figures as mine** is a job: its plan names the file and says, before the owner agrees, when a figure is **outside the
+  swept range**; **Give every figure back to the rule** empties it. `scripts/economy-replay.py own` words the file and writes nothing;
+  the kit's `replay own --write` writes it from a console. **Chosen over the mod settings** because the Companion's jobs write only
+  into repositories, and a figure kept as a file is read by the replay too, so the page's "in use" run is the owner's game.
+- **The sweep that sets the ranges** [measured, PG19, 78 quadrums, 469 towns, the history read at 13:28 on 10 Dec]: every offered figure
+  was swept across its steps. Of town-quadrums in recession, and the world's quadrums in recession: recessionGap -0.02 gives 9.1% and
+  76 of 78 (the world never leaves it), -0.04 (in use) 4.6% and 11, -0.06 3.1% and 0; recessionRun 1 gives 15.7% and 76, 2 (in use)
+  4.6% and 11, 3 3.4% and 0; worldRecessionShare 0.03 gives 76 world quadrums in recession, 0.05 60, 0.07 (in use) 11, 0.1 none;
+  worldBoomShare 0.03 gives 7 world quadrums in a boom, 0.07 (in use) none; trendQuadrums 4 gives 37 world quadrums in recession, 12
+  gives 7. frostLearn, spillShare and PL's three move the world by a few quadrums at most and towns' shares by under a point.
+
+**Cost**: none in the game. **A next game needs** a replay of its own and, for WI3, an `own` program and a way to lay the file over its
+install.
 
 ## Further directions (10 Dec 2026)
 

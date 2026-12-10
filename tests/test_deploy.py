@@ -248,6 +248,18 @@ class DeployTests(unittest.TestCase):
             self.assertEqual('untouched', (Path(game) / 'Mods' / 'ModsConfig.xml').read_text(encoding='utf-8'))
             self.assertEqual([], list(Path(game).glob('Example-deploying-*')))
 
+    def test_the_owners_own_files_are_laid_over_the_install_and_never_packaged(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as game:
+            fake_repo(root)
+            own = Path(root) / deploy.OWN / 'Example' / 'Common' / 'Patches'
+            own.mkdir(parents=True)
+            (own / 'Own.xml').write_text('<Patch />', encoding='utf-8')
+            (Path(game) / 'Mods').mkdir()
+            self.assertNotIn('Common/Patches/Own.xml', deploy.package('Example', root))
+            deploy.deploy('Example', game, apply=True, root=root, running=lambda: False, log=lambda s: None)
+            self.assertEqual('<Patch />', (Path(game) / 'Mods' / 'Example' / 'Common' / 'Patches' / 'Own.xml').read_text(encoding='utf-8'))
+            self.assertEqual({}, deploy.own_files('Other', root))
+
     def test_apply_writes_the_install_record_into_the_installed_copy_only(self):
         with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as game:
             mod = fake_repo(root)

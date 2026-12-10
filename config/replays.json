@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first.",
+  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first. figures are offered as sliders by D'thorga Companion's what-if plugin: their steps are round values [A], and their least and most are the range swept over the owner's save (docs/development/living-economy-next.md, WI). own keeps the owner's chosen figures as a patch laid over the installed Radio (scripts/deploy.py, own/).",
   "replays": [
     {
       "name": "living-economy",
@@ -8,10 +8,25 @@
       "inputs": ["{python}", "scripts/economy-replay.py", "inputs"],
       "build": ["dotnet", "build", "tools/EconomyReplay/EconomyReplay.csproj", "--nologo", "-v", "q"],
       "runner": ["dotnet", "tools/EconomyReplay/bin/net10.0/EconomyReplay.dll"],
+      "own": ["{python}", "scripts/economy-replay.py", "own"],
       "place": "town",
       "period": "quadrum",
       "group": "faction",
-      "whole": "world"
+      "whole": "world",
+      "figures": [
+        {"name": "recessionGap", "label": "Recession line", "about": "How far below its trend a town's output must fall to count against it.", "steps": [-0.02, -0.04, -0.06, -0.08, -0.1]},
+        {"name": "recessionRun", "label": "Quadrums to a recession", "about": "Quadrums in a row below the line before hard times are called.", "steps": [1, 2, 3, 4]},
+        {"name": "boomGap", "label": "Boom line", "about": "How far above its trend a town's output must rise to count towards a boom.", "steps": [0.03, 0.05, 0.08, 0.1]},
+        {"name": "boomRun", "label": "Quadrums to a boom", "about": "Quadrums in a row above the line before good times are called.", "steps": [1, 2, 3]},
+        {"name": "trendQuadrums", "label": "Trend length", "about": "How many quadrums a town's usual is measured over.", "steps": [4, 6, 8, 12]},
+        {"name": "worldRecessionShare", "label": "World in recession at", "about": "The share of towns in hard times that puts the world in a recession.", "steps": [0.03, 0.05, 0.07, 0.1, 0.15]},
+        {"name": "worldBoomShare", "label": "World booming at", "about": "The share of towns in good times that puts the world in a boom.", "steps": [0.03, 0.05, 0.07, 0.1, 0.15]},
+        {"name": "frostLearn", "label": "Frost learning", "about": "How fast a town learns its usual frost for each quadrum of the year.", "steps": [0.1, 0.25, 0.5]},
+        {"name": "spillShare", "label": "Hard times spill over", "about": "How much of a neighbour's fall a town feels.", "steps": [0.25, 0.5, 0.75]},
+        {"name": "leaveShare", "label": "People leaving", "about": "The share leaving a quadrum for each tenth below the usual, times the quadrums lasted.", "steps": [0.005, 0.01, 0.02]},
+        {"name": "leaveMost", "label": "Most leaving a quadrum", "about": "The most of a town's people who leave in one quadrum.", "steps": [0.05, 0.1, 0.2]},
+        {"name": "returnShare", "label": "Coming home", "about": "The share of those hosted elsewhere who come home each quadrum once the hard times end.", "steps": [0.1, 0.25, 0.5]}
+      ]
     }
   ]
 }

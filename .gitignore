@@ -54,3 +54,6 @@ config/picks.json
 
 # Workshop change notes: generated from each changelog by python scripts/workshop.py notes --write (rebuilt before an upload)
 workshop/*/releases/
+
+# The owner's own files, laid over installed mods by scripts/deploy.py and never committed (living economy WI3).
+/own/

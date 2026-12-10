@@ -11,6 +11,7 @@ factions and the world would have been in a boom or a recession, when, and how o
     python scripts/economy-replay.py --keep K:/what-if.json           also keep the history, to change by hand
     python scripts/economy-replay.py --inputs K:/what-if.json         run a kept history: what if a town were hit, or trade grew
     python scripts/economy-replay.py inputs --save PG19               only print the history, as JSON
+    python scripts/economy-replay.py own < asked.json                 the owner's own figures file, as the kit's `replay own` asks
 
 A thin caller for phobos-modkit's `replay` command (the pinned submodule; its guide is docs/replay.md there), which joins this
 script's `inputs` with tools/EconomyReplay, the program that compiles the real rules from src/PhobosFramework/Rules. The rules are
@@ -24,7 +25,9 @@ in ours shows at once.
 import io
 import json
 from pathlib import Path
+import re
 import sys
+from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _modkit  # noqa: E402  (the shared tools' import path)
@@ -175,6 +178,67 @@ def inputs(save=None):
     return build_inputs(climate, lines, route_rows, climate['data'].get('save', save or ''))
 
 
+# The owner's own figures (WI3, 10 Dec 2026): a patch of the rules Def's economy block, laid over the installed Radio by deploy.py from
+# the git-ignored own/ folder at each install, so it outlives every update and never ships. Kept from D'thorga Companion's what-if page
+# through the kit's `replay own`; this answers the file and writes nothing.
+OWN_MOD = 'PhobosRadioFramework'
+OWN_PATH = f'{deploy.OWN}/{OWN_MOD}/Common/Patches/OwnEconomyFigures.xml'
+OWN_ECONOMY = 'Defs/Phobos.Radio.RadioRulesDef[defName="PhobosRadio_Rules"]/economy'
+FIGURE_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9]*$')
+
+
+def own_figures(text):
+    """{name: value} from an own figures file as own_text writes it; {} for none."""
+    if not text.strip():
+        return {}
+    found = {}
+    for value in ElementTree.fromstring(text).iter('value'):
+        for figure in value:
+            try:
+                found[figure.tag] = float(figure.text)
+            except (TypeError, ValueError):
+                continue
+    return found
+
+
+def _number(value):
+    return f'{value:g}'
+
+
+def own_text(figures):
+    """The patch: each figure replaced where the Def has it, added where only the code has a default."""
+    lines = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<!-- The owner\'s own living-economy figures, kept from D\'thorga Companion\'s what-if page (phobos-modkit replay own).',
+             '     Laid over the installed Radio by scripts/deploy.py from own/; never shipped. Remove a figure there to give it back. -->',
+             '<Patch>']
+    for name, value in sorted(figures.items()):
+        lines += ['  <Operation Class="PatchOperationConditional">',
+                  f'    <xpath>{OWN_ECONOMY}/{name}</xpath>',
+                  '    <match Class="PatchOperationReplace">',
+                  f'      <xpath>{OWN_ECONOMY}/{name}</xpath>',
+                  f'      <value><{name}>{_number(value)}</{name}></value>',
+                  '    </match>',
+                  '    <nomatch Class="PatchOperationAdd">',
+                  f'      <xpath>{OWN_ECONOMY}</xpath>',
+                  f'      <value><{name}>{_number(value)}</{name}></value>',
+                  '    </nomatch>',
+                  '  </Operation>']
+    return '\n'.join(lines + ['</Patch>', ''])
+
+
+def own(asked, root=ROOT):
+    """What `replay own` asks: the file with these changes, as {path, figures, text}."""
+    path = Path(root) / OWN_PATH
+    figures = own_figures(path.read_text(encoding='utf-8')) if path.is_file() else {}
+    for name, value in (asked.get('figures') or {}).items():
+        if not FIGURE_NAME.match(str(name)):
+            raise ReplayInputsError(f'{name!r} is not a figure name.')
+        figures[str(name)] = float(value)
+    for name in asked.get('remove') or []:
+        figures.pop(str(name), None)
+    return {'path': OWN_PATH, 'figures': figures, 'text': own_text(figures)}
+
+
 def main(argv=None, out=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
@@ -185,6 +249,13 @@ def main(argv=None, out=None):
     if out is None and hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     out = out or sys.stdout
+    if argv[:1] == ['own']:
+        try:
+            out.write(json.dumps(own(json.loads(sys.stdin.read() or '{}'))) + '\n')
+        except (ReplayInputsError, ValueError, ElementTree.ParseError) as problem:
+            print(problem, file=sys.stderr)
+            return 1
+        return 0
     if argv[:1] == ['inputs']:
         save = argv[argv.index('--save') + 1] if '--save' in argv and argv.index('--save') + 1 < len(argv) else None
         try:
