@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.599.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Passage by sea** (working boats, WB18): a caravan at a friendly town on the coast can **Book passage**. A skipper there takes it by sea to
+  another friendly coastal town, or to a coastal colony of yours, within 120 tiles of sea. The fare depends on the people, the animals, the
+  weight of goods and the distance, and covers meals aboard. The voyage shows on the world map, and **the skipper waits out any sea above
+  2.5 m**. Once landed, your people are a caravan again with everything they took aboard. An inland colony can use the sea with no boat, no
+  harbour and no research. Skippers take no vehicles: a caravan with any is told so.
+
+### For modders
+
+- **New:** SeaRoutes.Between (a way over water between two places), Passages (with a Refusal hook a part can fill), and PassageRule.
+
+### Save compatibility
+
+- Safe to add. A voyage under way is saved with its passengers. **Removing D'thorga Framework while a voyage is under way loses the people aboard**:
+  land them first.
+
 ## [0.598.0] - 2026-12-10 - Draft
 
 ### Added

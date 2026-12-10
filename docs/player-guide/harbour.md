@@ -80,6 +80,18 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   from the side. A Trawler carries it both ways; a Dinghy on her side only, as her outboard fills her stern. A boat with no name carries none.
 - The harbour board and the mooring post call her by name and port: "Audeamus, out of Amber Eyrie".
 
+## Passage by sea
+
+- **No boat needed.** Take a caravan to a friendly town on the coast and press **Book passage**. Pick where to go: another friendly coastal town,
+  or a coastal colony of yours, joined by water.
+- **The fare** depends on how many people and animals there are, the weight of goods and the distance, with meals aboard. It is paid in silver
+  from the caravan.
+- **The voyage shows on the world map.** Nothing aboard is eaten while at sea. **The skipper waits out any sea above 2.5 m**, so a stormy voyage
+  takes longer.
+- Once landed, your people are a caravan again with everything they took.
+- **Skippers take no vehicles**: a caravan with any cannot book.
+- **Removing D'thorga Framework while a voyage is under way loses the people aboard.** Land them first.
+
 ## Ships that call
 
 - Now and then a **friendly town on the coast nearby sends a boat to trade**. She sails in from the map's edge to a free mooring post, ties up,

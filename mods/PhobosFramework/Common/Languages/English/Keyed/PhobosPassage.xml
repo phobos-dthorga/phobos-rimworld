@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Passage by sea (Framework 0.599.0; working boats WB18) -->
+  <PhobosPassage_Command>Book passage</PhobosPassage_Command>
+  <PhobosPassage_CommandDesc>Pay a skipper here to take this caravan by sea to another coastal town, or to a coastal colony of yours. The fare is by the person, the animal, the weight of goods and the distance; meals aboard are in it. The skipper waits out any sea above {WAVES} m.</PhobosPassage_CommandDesc>
+  <PhobosPassage_Option>{TO} ({FACTION}): about {DAYS} days, {FARE} silver</PhobosPassage_Option>
+  <PhobosPassage_TooDear>(you have {HAVE} silver)</PhobosPassage_TooDear>
+  <PhobosPassage_Nowhere>No coastal town within {TILES} tiles of sea is joined to this one by water.</PhobosPassage_Nowhere>
+  <PhobosPassage_Booked>{SKIPPER} takes your people aboard at {FROM} for {FARE} silver, bound for {TO}: about {TIME} in calm water.</PhobosPassage_Booked>
+  <PhobosPassage_Label>passage to {TO}</PhobosPassage_Label>
+  <PhobosPassage_Panel>From {FROM} to {TO}, with {SKIPPER}. {DONE} of the way, about {LEFT} to go in calm water.</PhobosPassage_Panel>
+  <PhobosPassage_Aboard>Aboard: {WHO}.</PhobosPassage_Aboard>
+  <PhobosPassage_WaitingLine>Waiting out the sea: waves {WAVES} m, above the {LIMIT} m the skipper will sail in.</PhobosPassage_WaitingLine>
+  <PhobosPassage_Waiting>{SKIPPER} will not sail on in waves of {WAVES} m, and waits for the sea to go down.</PhobosPassage_Waiting>
+  <PhobosPassage_LandedLabel>Landed at {TO}</PhobosPassage_LandedLabel>
+  <PhobosPassage_Landed>{SKIPPER} has landed your people at {TO}, by sea from {FROM}. They are a caravan again, with everything they took aboard.</PhobosPassage_Landed>
+</LanguageData>

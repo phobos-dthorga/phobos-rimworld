@@ -2088,6 +2088,10 @@
       "gale": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Gale"}]
     }},
     "2227": ["radio.ledger.page"],
+    "2234": {"parts": {
+      "booked": [{"key": "framework.passage", "variant": "booked"}],
+      "landed": [{"key": "framework.passage", "variant": "landed"}]
+    }},
     "2231": {"parts": {
       "coming": [{"key": "vehicles.sea-caller", "variant": "coming"}],
       "tied up": [{"key": "vehicles.sea-caller", "variant": "moored"}],

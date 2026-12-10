@@ -102,4 +102,5 @@
   <PhobosSeaCaller_TooRough>the sea is too rough for her, waves {WAVES} m against the {LIMIT} m she was made for.</PhobosSeaCaller_TooRough>
   <PhobosSeaCaller_NoBerth>no berth here is long and wide enough for her.</PhobosSeaCaller_NoBerth>
   <PhobosSeaCaller_NoWayIn>no berth that holds her is free, with clear water in from the map edge.</PhobosSeaCaller_NoWayIn>
+  <PhobosPassage_NoVehicles>A skipper here takes people, animals and goods, but not vehicles. Leave them behind, or sail them yourself.</PhobosPassage_NoVehicles>
 </LanguageData>

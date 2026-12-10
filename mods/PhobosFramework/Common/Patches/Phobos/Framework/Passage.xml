@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every settlement can offer passage by sea (Framework 0.599.0; working boats WB18): only a friendly coastal town shows the button, to a caravan
+     of the player's there. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Settlement"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.WorldMap.WorldObjectCompProperties_PhobosPassage" />
+    </value>
+  </Operation>
+</Patch>

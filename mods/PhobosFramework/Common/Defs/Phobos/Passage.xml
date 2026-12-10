@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Passage by sea for a caravan with no boat (Framework 0.599.0; working boats WB18, docs/development/working-boats.md). The game's own caravan
+       pictures, in the skipper's side's colour, until a passage icon of our own is made (listed under the record's pictures needed). -->
+  <WorldObjectDef>
+    <defName>PhobosPassage</defName>
+    <label>passage by sea</label>
+    <description>Your people aboard a town's boat, on their way by sea.</description>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosPassage</worldObjectClass>
+    <texture>World/WorldObjects/Caravan</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Caravan</expandingIconTexture>
+    <expandingIconPriority>95</expandingIconPriority>
+    <expandMore>true</expandMore>
+  </WorldObjectDef>
+</Defs>
