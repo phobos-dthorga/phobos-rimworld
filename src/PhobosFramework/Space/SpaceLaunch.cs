@@ -29,8 +29,11 @@ public class PhobosSpacePayload : DefModExtension
 /// <summary>
 /// Putting things in orbit (D'thorga Framework 0.598.0, the satellite kit's SK8 in docs/development/satellite-kit.md). Anything may call
 /// <see cref="Launch{T}"/>; a building launches with <see cref="CompPhobosLauncher"/>. The Framework ships no pad: mods ship the buildings.
+/// <para>Named <c>Orbit</c> since Framework 0.601.0 (the owner's card of 10 Dec 2026; it was <c>SpaceLaunch</c>): not <c>Space</c>, which Unity's own
+/// <c>UnityEngine.Space</c> would make ambiguous in nearly every file. Inside a class derived from <see cref="WorldObject_PhobosSpaceThing"/>, whose
+/// <see cref="WorldObject_PhobosSpaceThing.Orbit"/> property shares the name, write <c>Phobos.Framework.Space.Orbit.Launch</c>.</para>
 /// </summary>
-public static class SpaceLaunch
+public static class Orbit
 {
     /// <summary>
     /// Makes the kind's world object, lets <paramref name="prepare"/> set it up (whatever decides its orbit first), launches it over
@@ -139,7 +142,7 @@ public class CompPhobosLauncher : ThingComp
         Map map = parent.Map;
         parent.TryGetComp<CompRefuelable>().ConsumeFuel(1f);
         TakeLoaded();
-        T thing = SpaceLaunch.Launch<T>(kind, map.Tile, headingRadians, slotDegrees, prepare: one => prepare?.Invoke(one, payload!));
+        T thing = Orbit.Launch<T>(kind, map.Tile, headingRadians, slotDegrees, prepare: one => prepare?.Invoke(one, payload!));
         if (Props.rocket != null) SkyfallerMaker.SpawnSkyfaller(Props.rocket, parent.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(parent.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(parent.TrueCenter(), map, 3f);

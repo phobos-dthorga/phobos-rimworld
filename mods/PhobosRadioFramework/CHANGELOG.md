@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.390.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **Satellites are put in orbit with the satellite kit's Orbit.Launch**, the launch call's new name in D'thorga Framework 0.601.0.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.389.0] - 2026-12-10 - Draft
 
 ### Changed
