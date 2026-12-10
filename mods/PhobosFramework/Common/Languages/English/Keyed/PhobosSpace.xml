@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The satellite kit's launcher part (D'thorga Framework 0.598.0, SK8 in docs/development/satellite-kit.md): why it cannot launch, for a
+       mod that gives no words of its own. -->
+  <PhobosSpace_NoMap>It is not standing anywhere.</PhobosSpace_NoMap>
+  <PhobosSpace_NotOnGround>It must launch from the ground.</PhobosSpace_NotOnGround>
+  <PhobosSpace_NotLoaded>Nothing is loaded. Colonists load it when there is something to launch in stock.</PhobosSpace_NotLoaded>
+  <PhobosSpace_NoPower>It has no power.</PhobosSpace_NoPower>
+  <PhobosSpace_Roofed>It needs open sky: something roofs it over.</PhobosSpace_Roofed>
+</LanguageData>

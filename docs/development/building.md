@@ -130,7 +130,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 38 | 8 | 1 | 0 |
+| `PhobosFramework` | 39 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 133 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -153,7 +153,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 30 | 3 | 0 | 0 |
+| `PhobosRadio` | 29 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
@@ -209,7 +209,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 38 patched methods, 8 by name</summary>
+<details><summary><code>PhobosFramework</code>: 39 patched methods, 8 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -218,6 +218,7 @@ Every HarmonyPatch attribute was read.
 | `Building_Door.GetInspectString` | postfix | `Gases/BadAirPatches.cs` |
 | `Building_Grave.TryAcceptThing` | postfix | `Identity/IdentityPatches.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
+| `CompRefuelable.Refuel` | prefix | `Space/SpaceLaunch.cs` |
 | `Corpse.Destroy` | prefix | `Identity/IdentityPatches.cs` |
 | `Corpse.DynamicDrawPhaseAt` | postfix | `Identity/IdentityPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
@@ -583,14 +584,13 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 30 patched methods, 3 by name</summary>
+<details><summary><code>PhobosRadio</code>: 29 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
 | `Building.GetInspectStringLowPriority` | postfix | `Services/MachineNoiseProfiles.cs` |
 | `Building_CommsConsole.GetCommTargets` | postfix | `Services/ConsoleReach.cs` |
 | `CaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Services/PulsarClock.cs` |
-| `CompRefuelable.Refuel` | prefix | `Space/SatelliteSiloLoadPatch.cs` |
 | `DamageWorker_Stun.Apply` | postfix | `Services/RadioPulseEmpPatch.cs` |
 | `Faction.Notify_MemberExitedMap` | prefix | `Services/PeopleMet.cs` |
 | `FactionGiftUtility.GiveGift` | prefix | `Services/JointSamplesGiftPatch.cs` |

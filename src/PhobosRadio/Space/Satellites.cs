@@ -34,11 +34,9 @@ public class UnfoldingDish
 /// <para>Since Radio 0.388.0 its height and whether it is geostationary are its <see cref="kind"/>'s, a Def of D'thorga Framework's satellite kit
 /// (SK6 in docs/development/satellite-kit.md); none: the low orbit.</para>
 /// </summary>
-public class PhobosSatellitePayload : DefModExtension
+public class PhobosSatellitePayload : PhobosSpacePayload
 {
     public ThingDef? transponder;
-    /// <summary>Its kind of orbit (Radio 0.388.0): none, the low orbit.</summary>
-    public PhobosSpaceKindDef? kind;
     public int channels = 1;
     /// <summary>Whether it passes calls on (Radio 0.144.0): a mail satellite does not.</summary>
     public bool relaysCalls = true;
@@ -54,8 +52,8 @@ public class PhobosSatellitePayload : DefModExtension
     /// <summary>Whether it passes data at all: mail, or a telescope's strips of the sky.</summary>
     public bool CarriesData => mailRadio != null && memoryMegabytes > 0f;
     public bool CarriesMail => CarriesData && telescope == null;
-    /// <summary>Its kind of orbit: its own, or the low orbit.</summary>
-    public PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindLow;
+    /// <summary>Its kind of orbit (Radio 0.388.0; the field is the kit's since 0.389.0): its own, or the low orbit.</summary>
+    public override PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindLow;
     public double MemoryBits => memoryMegabytes * 8e6;
 
     public override IEnumerable<string> ConfigErrors()
@@ -153,12 +151,10 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
     public override double HeightMetres => Kind.heightMetres > 0f ? Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
     public override int LapTicks => Satellites.LapTicks;
 
-    /// <summary>Sets its orbit: straight over the launch tile now, heading the given way; a geostationary one over the equator
-    /// <paramref name="slotDegrees"/> east of the silo's longitude (Radio 0.240.0, SPL13; 0 over the silo's own, as before).</summary>
-    public void Launch(PlanetTile from, float headingRadians, string callSign, ThingDef? payload = null, float slotDegrees = 0f)
+    /// <summary>What it carries and its call sign, set before the kit launches it (Radio 0.389.0, SK8): the payload decides its kind of orbit.</summary>
+    internal void Prepare(string callSign, ThingDef? payload)
     {
         payloadDef = payload;
-        Launch(from, headingRadians, slotDegrees);
         call = callSign;
     }
 
@@ -365,25 +361,19 @@ public static class Satellites
     /// <summary>One lap round the planet now, in ticks, from the setting. Changing it moves every satellite along its path at once.</summary>
     public static int LapTicks => Mathf.Max(1, RadioMod.Settings.satelliteLapMinutes) * GenDate.TicksPerHour / 60;
 
-    /// <summary>Why this silo cannot launch now, or null.</summary>
-    public static string? LaunchRefusal(Building silo)
-    {
-        if (silo.Map is not { } map) return "PhobosRadioSat_NoMap".Translate().Resolve();
-        if (!WorldPlaces.OnSurface(map.Tile)) return "PhobosRadioSat_NotOnGround".Translate().Resolve();
-        if (silo.TryGetComp<CompRefuelable>() is not { } load || load.Fuel < 1f) return "PhobosRadioSat_NotLoaded".Translate().Resolve();
-        if (silo.TryGetComp<CompPowerTrader>() is { PowerOn: false }) return "PhobosRadioSat_NoPower".Translate().Resolve();
-        if (silo.OccupiedRect().Cells.Any(c => c.Roofed(map))) return "PhobosRadioSat_Roofed".Translate().Resolve();
-        return null;
-    }
+    /// <summary>Why this silo cannot launch now, or null: the kit's launcher part asks, in the silo's words (Radio 0.389.0, SK8).</summary>
+    public static string? LaunchRefusal(Building silo) => silo.GetComp<CompSatelliteSilo>()?.Refusal();
 
-    /// <summary>A new satellite over a place, heading a random way unless the planner chose one (Radio 0.240.0, SPL12), with the next call sign.</summary>
+    /// <summary>The next satellite's call sign.</summary>
+    static string NextCall() => "PhobosRadioSat_CallSign".Translate((InOrbit().Count() + 1).Named("NUMBER")).Resolve();
+
+    /// <summary>A new satellite over a place, heading a random way unless the planner chose one (Radio 0.240.0, SPL12), with the next call sign;
+    /// put up by the satellite kit's launch call since Radio 0.389.0 (SK8).</summary>
     internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload, float? headingRadians = null, float slotDegrees = 0f)
     {
-        int number = InOrbit().Count() + 1;
-        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(PhobosSatellitePayload.Of(payload).Kind.worldObject ?? RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
-        sat.Launch(from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload, slotDegrees);
-        Find.WorldObjects.Add(sat);
-        return sat;
+        string call = NextCall();
+        return SpaceLaunch.Launch<WorldObject_PhobosSatellite>(PhobosSatellitePayload.Of(payload).Kind, from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
+            slotDegrees, prepare: sat => sat.Prepare(call, payload));
     }
 
     /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way, or the way a
@@ -395,15 +385,13 @@ public static class Satellites
             Messages.Message(why, silo, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Map map = silo.Map;
-        silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
-        // Radio 0.106.0: the kind of satellite the silo was loaded with.
-        ThingDef payload = silo.GetComp<CompSatelliteSilo>()?.TakeLoaded() ?? RadioSatelliteDefOf.PhobosRadio_Satellite;
-        WorldObject_PhobosSatellite sat = PutInOrbit(map.Tile, payload, headingRadians, slotDegrees);
-        // Radio 0.104.0: the rocket rises out of the silo, straight up.
-        SkyfallerMaker.SpawnSkyfaller(RadioSatelliteDefOf.PhobosRadio_RocketLeaving, silo.Position, map);
-        for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
-        FleckMaker.ThrowLightningGlow(silo.TrueCenter(), map, 3f);
+        // Radio 0.106.0: the kind of satellite the silo was loaded with; since Radio 0.389.0 the satellite kit's launcher part spends it, puts it
+        // in orbit and raises the rocket (Radio 0.104.0) with its smoke (SK8).
+        string call = NextCall();
+        ThingDef payload = RadioSatelliteDefOf.PhobosRadio_Satellite;
+        WorldObject_PhobosSatellite? launched = silo.GetComp<CompSatelliteSilo>().Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
+            slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
+        if (launched is not { } sat) return;
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
             (sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
                 .Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));

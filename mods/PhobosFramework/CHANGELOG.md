@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.598.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Launching, in the satellite kit: a call and a launcher part.** Any mod can put a kind of thing in orbit with one call, and give any
+  building a launcher part, loaded like fuel, that says why it cannot launch and launches. The Framework ships no launch pad; mods ship the
+  buildings. Nothing in play changes, and nothing is added to a tick or a frame. Design: docs/development/satellite-kit.md, SK8.
+
+### For modders
+
+- **New, in Phobos.Framework.Space:** SpaceLaunch.Launch, PhobosSpacePayload (the kind an item becomes), CompPhobosLauncher with
+  CompProperties_PhobosLauncher (rocket, defaultPayload, saveKey), and LaunchBlock. These names may still change until the kit's guide
+  promises them.
+
+### Save compatibility
+
+- Safe for a game in progress: a launcher saves its load under the name its mod gives.
+
 ## [0.597.0] - 2026-12-10 - Draft
 
 ### Added

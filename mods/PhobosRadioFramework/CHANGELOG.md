@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.389.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The launch silo uses D'thorga Framework's launcher part.** Loading, the reasons it cannot launch, the launch and the rocket rising are the
+  satellite kit's now, in the silo's own words, so a launch looks and reads as it did.
+
+### For modders
+
+- **PhobosSatellitePayload and CompSatelliteSilo now derive from the kit's** PhobosSpacePayload and CompPhobosLauncher, keeping their names.
+  The satellite's Launch method is gone: launch with SpaceLaunch.Launch, or Satellites.Launch from a silo.
+
+### Save compatibility
+
+- Safe for a game in progress: a silo keeps its loaded satellite under the same name.
+
 ## [0.388.0] - 2026-12-10 - Draft
 
 ### Changed

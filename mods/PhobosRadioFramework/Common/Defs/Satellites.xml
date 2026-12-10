@@ -619,7 +619,10 @@
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
         <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
       </li>
-      <li Class="Phobos.Radio.CompProperties_SatelliteSilo" />
+      <li Class="Phobos.Radio.CompProperties_SatelliteSilo">
+        <rocket>PhobosRadio_RocketLeaving</rocket>
+        <defaultPayload>PhobosRadio_Satellite</defaultPayload>
+      </li>
     </comps>
   </ThingDef>
 

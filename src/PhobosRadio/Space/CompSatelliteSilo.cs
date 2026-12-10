@@ -1,48 +1,47 @@
 using System.Collections.Generic;
+using Phobos.Framework.Space;
 using Phobos.Radio.Services;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Phobos.Radio;
 
-/// <summary>The launch silo's comp (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, step 2).</summary>
-public class CompProperties_SatelliteSilo : CompProperties
+/// <summary>
+/// The launch silo's comp (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, step 2). Since Radio 0.389.0 it is the satellite kit's
+/// launcher part (SK8 in docs/development/satellite-kit.md), keeping the name its loaded satellite is saved under.
+/// </summary>
+public class CompProperties_SatelliteSilo : CompProperties_PhobosLauncher
 {
-    public CompProperties_SatelliteSilo() => compClass = typeof(CompSatelliteSilo);
+    public CompProperties_SatelliteSilo()
+    {
+        compClass = typeof(CompSatelliteSilo);
+        saveKey = "PhobosSiloLoaded";
+    }
 }
 
 /// <summary>
 /// The silo's Launch satellite button: presentation only, it asks <see cref="Satellites"/> why not, and delegates the launch there.
-/// The satellite is loaded as the silo's fuel (its refuelable comp), so colonists haul it in like any fuel.
+/// The satellite is loaded as the silo's fuel (its refuelable comp), so colonists haul it in like any fuel; the kit's launcher part notes it,
+/// keeps it and launches it.
 /// </summary>
-public class CompSatelliteSilo : ThingComp
+public class CompSatelliteSilo : CompPhobosLauncher
 {
-    /// <summary>The kind of satellite loaded (Radio 0.106.0): the game's refuel keeps only a count, so the patch below notes the item.</summary>
-    ThingDef? loaded;
-
-    /// <summary>Notes the kind of satellite a colonist loads.</summary>
-    public void NoteLoaded(ThingDef item) => loaded = item;
-
-    /// <summary>The kind loaded, taken out as it is launched.</summary>
     /// <summary>The kind loaded now, the plain satellite where none was noted (Radio 0.240.0, for a planned launch).</summary>
-    public ThingDef? LoadedKind => parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f } ? loaded ?? RadioSatelliteDefOf.PhobosRadio_Satellite : null;
+    public ThingDef? LoadedKind => LoadedPayload;
 
-    public ThingDef? TakeLoaded()
-    {
-        ThingDef? kind = loaded;
-        loaded = null;
-        return kind;
-    }
-
-    public override string? CompInspectStringExtra() => loaded != null && parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f }
+    public override string? CompInspectStringExtra() => Noted is { } loaded && parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f }
         ? "PhobosRadioSat_LoadedKind".Translate(loaded.LabelCap.Named("KIND")).Resolve() : null;
 
-    public override void PostExposeData()
+    /// <summary>Why it cannot launch, in the silo's own words.</summary>
+    protected override string Says(LaunchBlock block) => block switch
     {
-        base.PostExposeData();
-        Scribe_Defs.Look(ref loaded, "PhobosSiloLoaded");
-    }
+        LaunchBlock.NoMap => "PhobosRadioSat_NoMap".Translate().Resolve(),
+        LaunchBlock.NotOnGround => "PhobosRadioSat_NotOnGround".Translate().Resolve(),
+        LaunchBlock.NotLoaded => "PhobosRadioSat_NotLoaded".Translate().Resolve(),
+        LaunchBlock.NoPower => "PhobosRadioSat_NoPower".Translate().Resolve(),
+        LaunchBlock.Roofed => "PhobosRadioSat_Roofed".Translate().Resolve(),
+        _ => base.Says(block),
+    };
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {

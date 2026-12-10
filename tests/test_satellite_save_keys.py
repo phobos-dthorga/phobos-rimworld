@@ -88,6 +88,13 @@ class SatelliteSaveKeys(unittest.TestCase):
         self.assertTrue(kinds <= thing_defs, kinds - thing_defs)
         self.assertEqual({'PhobosRadio_Satellite', 'PhobosRadio_SatelliteLinear', 'PhobosRadio_SatelliteGeo', 'PhobosRadio_SatelliteBigDish'}, kinds)
 
+    def test_the_silo_keeps_the_name_its_load_is_saved_under(self):
+        silo = (ROOT / 'src' / 'PhobosRadio' / 'Space' / 'CompSatelliteSilo.cs').read_text(encoding='utf-8')
+        self.assertRegex(silo, r'saveKey\s*=\s*"PhobosSiloLoaded"')
+        launcher = class_body((ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpaceLaunch.cs').read_text(encoding='utf-8'), 'CompPhobosLauncher')
+        self.assertEqual([], LOOK.findall(launcher), 'the kit launcher must save by its saveKey, never a fixed name')
+        self.assertRegex(launcher, r'Scribe_Defs\.Look\(\s*ref\s+loaded\s*,\s*Props\.saveKey\s*\)')
+
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')
         self.assertNotEqual(SAVED, set(LOOK.findall(renamed)) | set(keys_record(renamed, 'SatelliteKeys')))
