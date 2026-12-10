@@ -17,11 +17,14 @@ public sealed class SpaceNeed
     public readonly string Key;
     /// <summary>Whether a thing in orbit serves it now. A dead one never does, whatever this says.</summary>
     public readonly Func<WorldObject_PhobosSpaceThing, bool> Serves;
+    /// <summary>Its name as a player reads it, for a planner's column (Framework 0.606.0); none: a planner shows it in its own way, or not at all.</summary>
+    public readonly Func<string>? Label;
 
-    public SpaceNeed(string key, Func<WorldObject_PhobosSpaceThing, bool> serves)
+    public SpaceNeed(string key, Func<WorldObject_PhobosSpaceThing, bool> serves, Func<string>? label = null)
     {
         Key = key;
         Serves = serves;
+        Label = label;
     }
 }
 
@@ -33,11 +36,12 @@ public static class SpaceNeeds
     /// <summary>Every need registered, in the order they were.</summary>
     public static IReadOnlyList<SpaceNeed> All => needs;
 
-    /// <summary>Registers a need, or gives back the one of that name already registered.</summary>
-    public static SpaceNeed Register(string key, Func<WorldObject_PhobosSpaceThing, bool> serves)
+    /// <summary>Registers a need, or gives back the one of that name already registered. With a <paramref name="label"/>, a planner shows it as a
+    /// column of its own beside every place (Framework 0.606.0, SK10): how many hours a day it is served there, and its longest gap.</summary>
+    public static SpaceNeed Register(string key, Func<WorldObject_PhobosSpaceThing, bool> serves, Func<string>? label = null)
     {
         if (Named(key) is { } known) return known;
-        var need = new SpaceNeed(key, serves);
+        var need = new SpaceNeed(key, serves, label);
         needs.Add(need);
         return need;
     }

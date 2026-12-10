@@ -39,9 +39,13 @@ public class Window_SatellitePlanner : KitPanel
     Vector2 scroll;
     int readTick = -99999;
     string readView = "";
-    readonly List<PlaceCover> places = new();
+    /// <summary>Each place's cover over a day: the satellite kit's (SK10, Radio 0.395.0).</summary>
+    readonly List<SpaceCoverPlace> places = new();
     readonly List<FleetLine> fleet = new();
     List<SatelliteNeed> needs = new();
+    /// <summary>Other mods' needs with a column (Radio 0.395.0, SK10): for each need line, each such need's share of the day served and its longest gap.</summary>
+    readonly List<SpaceNeed> otherNeeds = new();
+    readonly Dictionary<SatelliteNeed, List<(float Covered, float Gap)>> otherCover = new();
     int trialRead = -1;
 
     /// <summary>The place launch windows are sought for (SPL9), and what was found.</summary>
@@ -54,17 +58,6 @@ public class Window_SatellitePlanner : KitPanel
 
     /// <summary>The satellite being tried (SPL8), while the planner is open; null until one is started.</summary>
     public TrialSatellite? Trial { get; private set; }
-
-    sealed class PlaceCover
-    {
-        public string Label = "";
-        public readonly List<KitSpan> All = new();
-        public readonly List<(WorldObject_PhobosSatellite Satellite, List<KitSpan> Spans)> Bars = new();
-        public float Covered, Gap;
-        /// <summary>The trial satellite's bar (SPL8), and the sum with it; null with none.</summary>
-        public List<KitSpan>? Trial;
-        public float CoveredWithTrial, GapWithTrial;
-    }
 
     sealed class FleetLine
     {
@@ -193,41 +186,15 @@ public class Window_SatellitePlanner : KitPanel
     {
         places.Clear();
         foreach (Map map in Find.Maps)
-            if (SatelliteSky.HomeUnder(map)) places.Add(CoverOver(map.Parent.LabelCap, map.Tile, Trial));
+            if (SatelliteSky.HomeUnder(map)) places.Add(SpaceCover.Over(map.Parent.LabelCap, map.Tile, Trial));
         foreach (IGroundSite site in GroundStations.Sites())
-            if (site is WorldObject place) places.Add(CoverOver(place.LabelCap, place.Tile, Trial));
+            if (site is WorldObject place) places.Add(SpaceCover.Over(place.LabelCap, place.Tile, Trial));
         // Radio 0.239.0 (SPL6): the places the player plans for.
         if (WorldComponent_PhobosSatellitePlans.Current is { } plans)
-            foreach (PlannedPlace planned in plans.Places) places.Add(CoverOver(planned.label, planned.tile, Trial));
+            foreach (PlannedPlace planned in plans.Places) places.Add(SpaceCover.Over(planned.label, planned.tile, Trial));
         if (places.Count > 0 && Seen.Wants("radio.satellite-cover"))
             Seen.Note("radio.satellite-cover", null, places[0].Label + ": " + places[0].Covered.ToStringPercent() + " covered", null,
                 new[] { new KeyValuePair<string, double>("places", places.Count), new KeyValuePair<string, double>("covered", places[0].Covered) });
-    }
-
-    /// <summary>Over the next day from now: each satellite's passes over the tile as spans, from its kept day of passes; with a trial satellite,
-    /// its bar too and the sum with it.</summary>
-    static PlaceCover CoverOver(string label, PlanetTile tile, TrialSatellite? trial)
-    {
-        var cover = new PlaceCover { Label = label };
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
-        {
-            if (satellite.Dead || SatelliteSky.Track(satellite, tile) is not { } track) continue;
-            List<KitSpan> spans = SatelliteNeeds.SpansOver(track, SatelliteSky.Clock(satellite), double.NegativeInfinity, SatellitePlannerGlobe.ColourOf(satellite));
-            if (spans.Count == 0) continue;
-            cover.Bars.Add((satellite, spans));
-            cover.All.AddRange(spans.Select(static s => new KitSpan(s.From, s.To, KitColours.Good)));
-        }
-        cover.Covered = KitTimeStrip.Covered(cover.All);
-        cover.Gap = KitTimeStrip.LongestGap(cover.All);
-        if (trial?.Track(tile) is { } ghost)
-        {
-            cover.Trial = SatelliteNeeds.SpansOver(ghost, trial.Clock(Find.TickManager.TicksAbs), 0.0, TrialColour);
-            var with = new List<KitSpan>(cover.All);
-            with.AddRange(cover.Trial);
-            cover.CoveredWithTrial = KitTimeStrip.Covered(with);
-            cover.GapWithTrial = KitTimeStrip.LongestGap(with);
-        }
-        return cover;
     }
 
     void DrawCover(Rect rect)
@@ -246,7 +213,7 @@ public class Window_SatellitePlanner : KitPanel
         var view = new Rect(0f, 0f, list.width - 16f, height);
         Widgets.BeginScrollView(list, ref scroll, view);
         float at = 0f;
-        foreach (PlaceCover place in places)
+        foreach (SpaceCoverPlace place in places)
         {
             float h = PlaceHeight(place);
             if (at + h >= scroll.y && at <= scroll.y + list.height) DrawPlace(new Rect(0f, at, view.width, h), place, stripWidth);
@@ -255,9 +222,9 @@ public class Window_SatellitePlanner : KitPanel
         Widgets.EndScrollView();
     }
 
-    static float PlaceHeight(PlaceCover place) => RowHeight + 6f + System.Math.Max(1, place.Bars.Count + (place.Trial != null ? 1 : 0)) * (KitTimeStrip.Height + StripGap) + 24f;
+    static float PlaceHeight(SpaceCoverPlace place) => RowHeight + 6f + System.Math.Max(1, place.Bars.Count + (place.Trial != null ? 1 : 0)) * (KitTimeStrip.Height + StripGap) + 24f;
 
-    static void DrawPlace(Rect rect, PlaceCover place, float stripWidth)
+    static void DrawPlace(Rect rect, SpaceCoverPlace place, float stripWidth)
     {
         string sum = place.Bars.Count == 0 ? "PhobosSatPlan_CoverNever".Translate().Resolve()
             : "PhobosSatPlan_CoverSum".Translate((place.Covered * 24f).ToString("0.#").Named("HOURS"), (place.Gap * 24f).ToString("0.#").Named("GAP")).Resolve();
@@ -266,7 +233,7 @@ public class Window_SatellitePlanner : KitPanel
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, place.Gap > 0.5f ? KitColours.Caution : KitColours.Quiet))
             Widgets.Label(new Rect(rect.x + 8f, rect.y + RowHeight, LabelWidth - 14f, 40f), sum);
         float y = rect.y + RowHeight + 6f;
-        foreach ((WorldObject_PhobosSatellite satellite, List<KitSpan> spans) in place.Bars)
+        foreach ((WorldObject_PhobosSpaceThing satellite, List<KitSpan> spans) in place.Bars)
         {
             var bar = new Rect(rect.x + LabelWidth, y, stripWidth, KitTimeStrip.Height);
             KitTimeStrip.Draw(bar, spans, -1f, 24 / DivisionHours);
@@ -294,6 +261,14 @@ public class Window_SatellitePlanner : KitPanel
     void ReadNeeds()
     {
         needs = SatelliteNeeds.Read(Trial);
+        // Radio 0.395.0 (SK10): a need another mod registers with the satellite kit, with a name, is a column of its own. None: nothing is worked out.
+        otherNeeds.Clear();
+        otherCover.Clear();
+        foreach (SpaceNeed need in SpaceNeeds.All)
+            if (need.Label != null && need != LaunchWindows.Talk && need != LaunchWindows.Data) otherNeeds.Add(need);
+        if (otherNeeds.Count > 0)
+            foreach (SatelliteNeed line in needs)
+                if (line.Tile.Valid) otherCover[line] = otherNeeds.Select(need => SpaceCover.NeedOver(line.Tile, need)).ToList();
         if (needs.Count > 0 && Seen.Wants("radio.satellite-needs"))
             Seen.Note("radio.satellite-needs", null, needs.Count + " places", null, new[] { new KeyValuePair<string, double>("places", needs.Count) });
         // The needs owed from slice 16 (Radio 0.256.0): towns, aircraft and telescopes, each noted once it is seen.
@@ -308,7 +283,8 @@ public class Window_SatellitePlanner : KitPanel
         y += KitText.Quiet(new Rect(rect.x, y, rect.width - 230f, 60f), "PhobosSatPlan_NeedsNote".Translate()) + 6f;
         if (Widgets.ButtonText(new Rect(rect.xMax - 220f, rect.y, 220f, 28f), "PhobosSatPlan_AddPlace".Translate())) PickPlace();
         var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
-        const float LineHeight = 2f * 20f + 10f;
+        // Each other mod's need adds a line under every place (Radio 0.395.0, SK10).
+        float LineHeight = 2f * 20f + 10f + otherNeeds.Count * 18f;
         var view = new Rect(0f, 0f, list.width - 16f, needs.Count * LineHeight);
         Widgets.BeginScrollView(list, ref scroll, view);
         for (int i = 0; i < needs.Count; i++)
@@ -324,6 +300,11 @@ public class Window_SatellitePlanner : KitPanel
             float x = row.x + 236f;
             if (line.WantsVoice) Need(new Rect(x, row.y + 2f, 250f, 40f), "PhobosSatPlan_NeedVoice", line.Voice, line.VoiceGap, line.VoiceTrial);
             if (line.WantsData) Need(new Rect(x + 256f, row.y + 2f, 250f, 40f), "PhobosSatPlan_NeedData", line.Data, line.DataGap, line.DataTrial);
+            if (otherCover.TryGetValue(line, out List<(float Covered, float Gap)>? others))
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
+                    for (int k = 0; k < others.Count; k++)
+                        Widgets.Label(new Rect(x, row.y + 46f + k * 18f, row.width - x, 18f), "PhobosSatPlan_NeedOther".Translate(otherNeeds[k].Label!().Named("NEED"),
+                            (others[k].Covered * 24f).ToString("0.#").Named("HOURS"), (others[k].Gap * 24f).ToString("0.#").Named("GAP")));
             if (line.Planned is { } planned)
             {
                 var buttons = new Rect(row.x + 8f, row.y + 22f, 220f, 22f);
@@ -549,10 +530,10 @@ public class Window_SatellitePlanner : KitPanel
             var row = new Rect(0f, i * LineHeight, view.width, LineHeight - 4f);
             if (i % 2 == 1) Widgets.DrawLightHighlight(row);
             KitRows.Edge(row, launch.order ? KitColours.Good : KitColours.Quiet);
-            string where = launch.kind is { } kind && PhobosSatellitePayload.Of(kind).Kind.geostationary
+            string where = launch.item is { } kind && PhobosSatellitePayload.Of(kind).Kind.geostationary
                 ? (launch.slotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve() : (launch.slotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(launch.slotDegrees).ToString("0").Named("DEGREES")).Resolve())
                 : "PhobosSatPlan_TrialHeading".Translate(launch.headingDegrees.ToString("0").Named("DEGREES")).Resolve();
-            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, 22f), "PhobosSatPlan_PlanLine".Translate((launch.kind?.LabelCap.ToString() ?? "?").Named("KIND"), (launch.silo?.Map?.Parent?.LabelCap ?? "?").Named("PLACE"), where.Named("WHERE"),
+            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, 22f), "PhobosSatPlan_PlanLine".Translate((launch.item?.LabelCap.ToString() ?? "?").Named("KIND"), (launch.launcher?.Map?.Parent?.LabelCap ?? "?").Named("PLACE"), where.Named("WHERE"),
                 ((launch.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve());
             if (KitRows.Toggle(new Rect(row.x + 8f, row.y + 24f, 200f, 20f), "PhobosSatPlan_Order".Translate(), launch.order, "PhobosSatPlan_OrderTip".Translate())) launch.order = !launch.order;
             if (Widgets.ButtonText(new Rect(row.x + 216f, row.y + 24f, 90f, 20f), "PhobosSatPlan_RemovePlace".Translate())) remove = launch;

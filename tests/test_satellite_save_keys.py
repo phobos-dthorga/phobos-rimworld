@@ -49,6 +49,17 @@ def keys_record(text, field):
     return names
 
 
+def plan_keys(body):
+    """The keys a plans class saves: its own Scribe calls, the names in a keys record it is made with (SavedKeys = new(...)), and the list names it
+    gives (PlacesKey => "...")."""
+    keys = set(LOOK.findall(body))
+    record = re.search(r'SavedKeys\s*=\s*new\s*\(([^)]*)\)', body)
+    if record:
+        keys |= set(re.findall(r'"(\w+)"', record.group(1)))
+    keys |= set(re.findall(r'\b(?:PlacesKey|LaunchesKey)\s*=>\s*"(\w+)"', body))
+    return keys
+
+
 class SatelliteSaveKeys(unittest.TestCase):
     def setUp(self):
         self.radio = RADIO.read_text(encoding='utf-8')
@@ -127,7 +138,13 @@ class SatelliteSaveKeys(unittest.TestCase):
         }
         for name, keys in expected.items():
             self.assertRegex(plans, r'public sealed class ' + name + r'\b', f'{name} must stay, by name, where saves find it')
-            self.assertEqual(keys, set(LOOK.findall(class_body(plans, name))), f'{name} saves other keys than saves hold')
+            self.assertEqual(keys, plan_keys(class_body(plans, name)), f'{name} saves other keys than saves hold')
+        # Since Radio 0.395.0 they are built on the satellite kit's bases (SK10), which save only under the names they are given.
+        bases = (ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpacePlans.cs').read_text(encoding='utf-8')
+        for base in ('SpacePlannedLaunch', 'SpacePlannedPlace', 'WorldComponent_PhobosSpacePlans'):
+            self.assertEqual([], LOOK.findall(class_body(bases, base)), f'the kit\'s {base} must save by the names it is given, never a fixed one')
+        # The lists are of the Radio's own classes, so a save writes no class name for an element, as before.
+        self.assertRegex(plans, r'WorldComponent_PhobosSatellitePlans\s*:\s*WorldComponent_PhobosSpacePlans<PlannedLaunch,\s*PlannedPlace>')
 
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')

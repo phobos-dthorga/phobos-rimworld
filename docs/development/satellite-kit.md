@@ -1,6 +1,6 @@
 # The satellite kit: one satellite layer, open to other modders (10 Dec 2026)
 
-**Status (10 Dec 2026):** SK1 to SK9 built, and SK10 in part (slice 4A). SK1 and SK2 (Radio Framework 0.382.1): the satellite and orbit files are gathered in `src/PhobosRadio/Space/`, held there by the `satellite-layer` code guard. SK3 and SK4 (Framework 0.593.0, Radio 0.385.0): the game-free orbit rules and the kept passes are in D'thorga Framework's `src/PhobosFramework/Space/`. SK5 and SK9 (Framework 0.596.0, Radio 0.387.0): the base for anything in orbit, which Radio's satellite derives from with every saved name kept. SK6 and SK7 (Framework 0.597.0, Radio 0.388.0): kinds of orbit are Defs, and parts are their world object's comps. SK8 (Framework 0.598.0, Radio 0.389.0): the launch call and the launcher part, which the silo is. The owner's four revisions of slice 3 (Framework 0.601.0 to 0.604.0, Radio 0.390.0 to 0.393.0): `Orbit.Launch`, a kind for each satellite item, ageing and the users register in the kit. SK10 slice 4A (Framework 0.605.0, Radio 0.394.0): the planner's trial, launch windows, needs and globe are the kit's; its saved plans, cover page and columns are slice 4B. SK11 to SK14 are research and design. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
+**Status (11 Dec 2026):** SK1 to SK10 built. SK1 and SK2 (Radio Framework 0.382.1): the satellite and orbit files are gathered in `src/PhobosRadio/Space/`, held there by the `satellite-layer` code guard. SK3 and SK4 (Framework 0.593.0, Radio 0.385.0): the game-free orbit rules and the kept passes are in D'thorga Framework's `src/PhobosFramework/Space/`. SK5 and SK9 (Framework 0.596.0, Radio 0.387.0): the base for anything in orbit, which Radio's satellite derives from with every saved name kept. SK6 and SK7 (Framework 0.597.0, Radio 0.388.0): kinds of orbit are Defs, and parts are their world object's comps. SK8 (Framework 0.598.0, Radio 0.389.0): the launch call and the launcher part, which the silo is. The owner's four revisions of slice 3 (Framework 0.601.0 to 0.604.0, Radio 0.390.0 to 0.393.0): `Orbit.Launch`, a kind for each satellite item, ageing and the users register in the kit. SK10 (Framework 0.605.0 and 0.606.0, Radio 0.394.0 and 0.395.0): the planner's trial, launch windows, needs, globe, saved plans and cover page are the kit's. SK11 to SK14 are research and design. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
 are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"It's probably best that given the aforementioned now *as well*, we unify our satellite layer and
@@ -75,7 +75,7 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
 | SK7 | **Built (Framework 0.597.0), as the game's comps; the register stays Radio's [A].** **Parts on a kind**: a kind lists parts (world object comps, the game's own way), each with its own Def data. Radio's relay is one part; a recon camera (RS1 in [recon satellites](recon-satellites.md)) another; a modder's weapon or weather eye another. `SatelliteUsers.Register` becomes the kit's "who uses this" register | **Lets** two mods' parts ride one satellite. **Noticed by**: the satellite's page, which lists its parts | Comps tick only if they ask to; ours do not | None |
 | SK8 | **Built (Framework 0.598.0, Radio 0.389.0).** **Launch is a call and a part.** `Space.Launch(kind, from, heading, slot, faction)` [A] and a launcher comp any building can carry (loaded payload, refusal with its reason, the launch itself). Radio's silo carries it. **The Framework ships no pad** [O, card of 10 Dec 2026: "Kit has the part, mods ship buildings"; not chosen: a plain pad in the Framework; launching stays Radio's] | **Lets** a modder launch without our silo. **Noticed by**: the launch letter, the planner | An event | None |
 | SK9 | **Built in part (Radio 0.387.0): it derives from the base and keeps every name; becoming a kind waits for SK6.** **Radio's satellite becomes a kind, and keeps its name.** `WorldObject_PhobosSatellite` stays in `Phobos.Radio.Services`, now deriving from the kit's base; its Scribe keys are untouched and the base adds none under an old name. Its Def keeps its name and gains a kind. A save from before loads as before; no conversion runs | **Stops** any save breaking. **Noticed by**: nobody | None | **High if done wrongly**: every satellite in a save lost. So: a fixture save with each of the four satellite kinds, loaded by a test before and after, and `python scripts/query-save.py checks` on a copy of the owner's save |
-| SK10 | **Built in part (Framework 0.605.0, Radio 0.394.0): slice 4A, the trial, launch windows, needs and globe; 4B, saved plans, the cover page and columns, is next.** **The planner's geometry pages are the kit's**: globe, cover over a day, launch windows, trial satellites, saved plans, built on the UI kit (`KitGlobe`, `KitTimeStrip`). A mod adds a column or a need through a register; Radio adds talk and data this way | **Lets** every mod's satellites show on one planner. **Stops** two planners. **Noticed by**: the planner | As today: drawn only while open | Low |
+| SK10 | **Built (Framework 0.605.0 and 0.606.0, Radio 0.394.0 and 0.395.0): slice 4A, the trial, launch windows, needs and globe; 4B, saved plans and the cover page.** **The planner's geometry pages are the kit's**: globe, cover over a day, launch windows, trial satellites, saved plans, built on the UI kit (`KitGlobe`, `KitTimeStrip`). A mod adds a column or a need through a register; Radio adds talk and data this way | **Lets** every mod's satellites show on one planner. **Stops** two planners. **Noticed by**: the planner | As today: drawn only while open | Low |
 
 ### How SK3 and SK4 were built (Framework 0.593.0, Radio 0.385.0)
 
@@ -172,8 +172,22 @@ views, words and layout stay the Radio's in 4A; only the pieces under them moved
 - **The UI kit** may now be used by the satellite kit (`tests/test_space_kit_apart.py`), as the record always said the planner would be.
 - **Held by** `tests/test_satellite_save_keys.py`, which now holds the plans' saved names too (the plans component, `PlannedLaunch`'s seven
   keys, `PlannedPlace`'s four), extended before anything moved. Test rows 2243 (the planner) and 2244 (the slice 3 revisions).
-- **4B**: kit bases under the saved plans (their classes and keys stay), the cover page over a day, and a register for a mod's columns on the
-  needs page.
+
+### How SK10 was built, slice 4B (Framework 0.606.0, Radio 0.395.0)
+
+- **Saved plans** are `SpacePlannedLaunch` and `SpacePlannedPlace`, kept by `WorldComponent_PhobosSpacePlans<TLaunch, TPlace>`, which warns
+  before a launch, launches on time through `Orbit.Launch` and drops a plan whose silo or item is gone, as the Radio's did. **Each saves only
+  under the names a mod gives it** (`SpaceLaunchKeys`, `SpacePlaceKeys`, and the two list names), the pattern of `SpaceSaveKeys`: the Radio's
+  `PlannedLaunch`, `PlannedPlace` and `WorldComponent_PhobosSatellitePlans` keep their names and every key, and since the lists are typed as
+  the Radio's own classes a save still writes no class name for an element. The Radio's place keeps its voice and data columns itself.
+  A planned launch's fields are now `item` and `launcher` (they were `kind` and `silo`): no save holds a field's name, only its key.
+- **The cover page** is `SpaceCover`: a place's cover over a day by every mod's things in orbit, with or without the trial, and a need's
+  (`NeedOver`), moved from the planner window with no sum changed; `SatelliteNeeds.SpansOver` forwards to it.
+- **Columns** [A]: rather than a register for columns, a need now carries an optional label (`SpaceNeeds.Register(key, serves, label)`), and the
+  needs page lists every need another mod registers under the Radio's talk and data, with its hours a day and longest gap. A column needs
+  nothing more than a need, so one register serves both.
+- **Held by** `tests/test_satellite_save_keys.py`, which now reads the plans' keys from their key records and list names, and holds that the
+  kit's bases save by no fixed name. Test row 2245.
 
 ## Opened to other modders (SK11 to SK14)
 

@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.606.0] - 2026-12-11 - Draft
+
+### For modders
+
+- **The satellite planner's saved plans and its cover page are the satellite kit's** (SK10, slice 4B): SpacePlannedLaunch and
+  SpacePlannedPlace hold a planned launch and a watched place, and WorldComponent_PhobosSpacePlans keeps them, warns before a launch, and
+  launches on time; each saves only under the names a mod gives it (SpaceLaunchKeys, SpacePlaceKeys), so a mod's saves keep their own. SpaceCover
+  works out a place's cover over a day, with or without a trial, and a need's (SpaceCover.NeedOver). A need may carry a label
+  (SpaceNeeds.Register), and the planner's needs page lists every other mod's need beside the Radio's. The kit's names may still change until
+  they are promised.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.605.0] - 2026-12-10 - Draft
 
 ### For modders

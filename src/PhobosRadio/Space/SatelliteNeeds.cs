@@ -190,24 +190,6 @@ public static class SatelliteNeeds
     /// A track's passes over the next day as spans of it, starting at its clock now (<paramref name="start"/>) and never before its clock reads
     /// <paramref name="earliest"/> (a trial satellite's launch). Moved here from the planner window (Radio 0.256.0).
     /// </summary>
-    public static List<KitSpan> SpansOver(SkyTrack track, double start, double earliest, Color colour)
-    {
-        var spans = new List<KitSpan>();
-        double day = GenDate.TicksPerDay, end = start + day, from = System.Math.Max(start, earliest);
-        if (from >= end) return spans;
-        if (track.Always)
-        {
-            spans.Add(new KitSpan((float)((from - start) / day), 1f, colour));
-            return spans;
-        }
-        double at = from;
-        for (int guard = 0; guard < 256; guard++)
-        {
-            SkyPass pass = track.PassOf(at);
-            if (pass.Rises >= end || pass.Sets <= at) break;
-            spans.Add(new KitSpan((float)((System.Math.Max(pass.Rises, from) - start) / day), (float)((System.Math.Min(pass.Sets, end) - start) / day), colour));
-            at = pass.Sets + 1.0;
-        }
-        return spans;
-    }
+    public static List<KitSpan> SpansOver(SkyTrack track, double start, double earliest, Color colour) =>
+        SpaceCover.SpansOver(track, start, earliest, colour);
 }

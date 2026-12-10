@@ -7,11 +7,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [0.395.0] - 2026-12-11 - Draft
 
+### Changed
+
+- **The satellite planner keeps its plans and shows its cover through D'thorga Framework's satellite kit** (SK10, slice 4B), and looks and plans
+  as before: the same plans in a save, the same warnings and launches on time, the same cover over a day. A need another mod adds to the kit
+  shows on the needs page with its hours a day and longest gap.
+
 ### Fixed
 
 - **Radio jamming stops the Dead Man's Switch uplinks' calls again**, after The Dead Man's Switch's update of 10 December 2026: its
   reinforcement uplink and fire support uplink now call through Fortified Features Framework's own alarm responses, so the tie-in looks for those
   instead. Nothing else of The Dead Man's Switch is touched. Without this, the tie-in could not be built against the updated mod.
+
+### For modders
+
+- **PlannedLaunch, PlannedPlace and WorldComponent_PhobosSatellitePlans derive from the kit's plan bases**, keeping their names and every
+  saved key. A planned launch's item and silo are now the fields item and launcher (they were kind and silo). The cover page's PlaceCover is the
+  kit's SpaceCoverPlace, and SatelliteNeeds.SpansOver forwards to SpaceCover.SpansOver.
 
 ### Save compatibility
 

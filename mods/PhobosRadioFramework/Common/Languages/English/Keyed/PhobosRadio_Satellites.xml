@@ -109,6 +109,8 @@
   <PhobosSatPlan_RemovePlace>Remove</PhobosSatPlan_RemovePlace>
   <PhobosSatPlan_NeedVoice>Talk: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedVoice>
   <PhobosSatPlan_NeedData>Data: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedData>
+  <!-- A need another mod adds through the satellite kit (Radio 0.395.0, SK10): its own name first. -->
+  <PhobosSatPlan_NeedOther>{NEED}: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedOther>
   <PhobosSatPlan_NeedVoiceShort>Talk</PhobosSatPlan_NeedVoiceShort>
   <PhobosSatPlan_NeedDataShort>Data</PhobosSatPlan_NeedDataShort>
   <PhobosSatPlan_NeedWithTrial>With the trial satellite: {HOURS} h</PhobosSatPlan_NeedWithTrial>

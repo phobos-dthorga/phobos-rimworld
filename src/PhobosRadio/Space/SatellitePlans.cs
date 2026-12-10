@@ -72,147 +72,89 @@ public static class LaunchWindows
 }
 
 /// <summary>
-/// A launch the player planned (slice 17 of the 6 Dec 2026 round; SPL11): a kind, a silo, a heading or a geostationary slot, and the window,
-/// kept with the save. A letter comes before the window; with its order on, the silo launches at the window if it is loaded with that kind and
+/// A launch the player planned (slice 17 of the 6 Dec 2026 round; SPL11): a satellite item, a silo, a heading or a geostationary slot, and the
+/// window, kept with the save. A letter comes before the window; with its order on, the silo launches at the window if it is loaded with that kind and
 /// can launch, and otherwise a message says why and the plan waits for the same window the next day.
+/// <para>Since Radio 0.395.0 it is built on the satellite kit's <see cref="SpacePlannedLaunch"/> (SK10), and keeps its name and the names its saves
+/// hold.</para>
 /// </summary>
-public sealed class PlannedLaunch : IExposable
+public sealed class PlannedLaunch : SpacePlannedLaunch
 {
-    public ThingDef? kind;
-    public Building? silo;
-    public float headingDegrees;
-    public float slotDegrees;
-    public long tick;
-    public bool order;
-    public bool lettered;
-
-    public void ExposeData()
-    {
-        Scribe_Defs.Look(ref kind, "PhobosSatLaunch_Kind");
-        Scribe_References.Look(ref silo, "PhobosSatLaunch_Silo");
-        Scribe_Values.Look(ref headingDegrees, "PhobosSatLaunch_Heading");
-        Scribe_Values.Look(ref slotDegrees, "PhobosSatLaunch_Slot");
-        Scribe_Values.Look(ref tick, "PhobosSatLaunch_Tick");
-        Scribe_Values.Look(ref order, "PhobosSatLaunch_Order");
-        Scribe_Values.Look(ref lettered, "PhobosSatLaunch_Lettered");
-    }
+    static readonly SpaceLaunchKeys SavedKeys = new("PhobosSatLaunch_Kind", "PhobosSatLaunch_Silo", "PhobosSatLaunch_Heading", "PhobosSatLaunch_Slot",
+        "PhobosSatLaunch_Tick", "PhobosSatLaunch_Order", "PhobosSatLaunch_Lettered");
+    protected override SpaceLaunchKeys Keys => SavedKeys;
 }
 
-/// <summary>A place the colony plans to need a satellite over (SPL6): a tile picked on the globe and what it will need. The player's own data, saved.</summary>
-public sealed class PlannedPlace : IExposable
+/// <summary>A place the colony plans to need a satellite over (SPL6): a tile picked on the globe and what it will need, talk or data. The player's own
+/// data, saved. Built on the satellite kit's <see cref="SpacePlannedPlace"/> since Radio 0.395.0 (SK10), keeping its name and saved names.</summary>
+public sealed class PlannedPlace : SpacePlannedPlace
 {
-    public PlanetTile tile = PlanetTile.Invalid;
-    public string label = "";
+    static readonly SpacePlaceKeys SavedKeys = new("PhobosSatPlace_Tile", "PhobosSatPlace_Label");
+    protected override SpacePlaceKeys Keys => SavedKeys;
+
     public bool voice = true;
     public bool data;
 
-    public void ExposeData()
+    public override void ExposeData()
     {
-        Scribe_Values.Look(ref tile, "PhobosSatPlace_Tile", PlanetTile.Invalid);
-        Scribe_Values.Look(ref label, "PhobosSatPlace_Label", "");
+        base.ExposeData();
         Scribe_Values.Look(ref voice, "PhobosSatPlace_Voice", true);
         Scribe_Values.Look(ref data, "PhobosSatPlace_Data", false);
     }
 }
 
 /// <summary>
-/// The satellite planner's saved plans (slice 16 of the 6 Dec 2026 round; SPL6): the places the player plans to need a satellite over. Safe to
-/// add to a running save (the game makes it on load); removing the mod leaves only these entries behind, which the game drops.
+/// The satellite planner's saved plans (slice 16 of the 6 Dec 2026 round; SPL6 and SPL11): the places the player plans to need a satellite over, and
+/// the launches planned. Safe to add to a running save (the game makes it on load); removing the mod leaves only these entries behind, which the game
+/// drops. Since Radio 0.395.0 the lists and the look at planned launches are the satellite kit's (<see cref="WorldComponent_PhobosSpacePlans{TLaunch,TPlace}"/>,
+/// SK10); this class keeps its name, its saved names, its letters and messages, and the silo's launch.
 /// </summary>
-public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent
+public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosSpacePlans<PlannedLaunch, PlannedPlace>
 {
-    List<PlannedPlace> places = new();
-    List<PlannedLaunch> launches = new();
-
-    /// <summary>How often planned launches are looked at, in ticks.</summary>
-    const int LookTicks = 250;
-
     public WorldComponent_PhobosSatellitePlans(World world) : base(world) { }
 
-    public IReadOnlyList<PlannedLaunch> Launches => launches;
+    protected override string PlacesKey => "PhobosSatPlan_Places";
+    protected override string LaunchesKey => "PhobosSatPlan_Launches";
+    protected override long WarningTicks => (long)(RadioRulesDef.Current.satelliteWindowLetterHours * GenDate.TicksPerHour);
+
+    public static WorldComponent_PhobosSatellitePlans? Current => Find.World?.GetComponent<WorldComponent_PhobosSatellitePlans>();
 
     /// <summary>Plans the trial satellite's launch at a window (SPL11).</summary>
     public PlannedLaunch Plan(TrialSatellite trial, long tick)
     {
-        var launch = new PlannedLaunch { kind = trial.Kind, silo = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick };
-        launches.Add(launch);
-        launches.SortBy(static l => l.tick);
+        var launch = AddLaunch(new PlannedLaunch { item = trial.Kind, launcher = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick });
         if (Seen.Wants("radio.satellite-plan-added")) Seen.Note("radio.satellite-plan-added", trial.Silo, trial.Kind.label);
         return launch;
     }
 
-    public void Remove(PlannedLaunch launch) => launches.Remove(launch);
+    protected override string PlaceLabel(int number) => "PhobosSatPlan_PlannedLabel".Translate(number.Named("NUMBER")).Resolve();
 
-    /// <summary>
-    /// Looks at the planned launches every <see cref="LookTicks"/>: a letter before each window, and at the window a launch by order, or the
-    /// plan carried to the same window the next day. Cost: nothing with none planned; a short walk of the list otherwise.
-    /// </summary>
-    public override void WorldComponentTick()
+    protected override void Added(PlannedPlace place)
     {
-        if (launches.Count == 0 || Find.TickManager.TicksGame % LookTicks != 0) return;
-        long now = Find.TickManager.TicksAbs;
-        RadioRulesDef rules = RadioRulesDef.Current;
-        for (int i = launches.Count - 1; i >= 0; i--)
-        {
-            PlannedLaunch launch = launches[i];
-            if (launch.silo is not { Spawned: true } silo || launch.kind == null)
-            {
-                Messages.Message("PhobosSatPlan_LaunchGone".Translate(), MessageTypeDefOf.NeutralEvent, false);
-                launches.RemoveAt(i);
-                continue;
-            }
-            if (!launch.lettered && now >= launch.tick - (long)(rules.satelliteWindowLetterHours * GenDate.TicksPerHour))
-            {
-                launch.lettered = true;
-                Find.LetterStack.ReceiveLetter("PhobosSatPlan_WindowLabel".Translate(launch.kind.LabelCap.Named("KIND")),
-                    (launch.order ? "PhobosSatPlan_WindowOrdered" : "PhobosSatPlan_Window").Translate(launch.kind.LabelCap.Named("KIND"), silo.Map.Parent.LabelCap.Named("PLACE"),
-                        ((launch.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")), LetterDefOf.NeutralEvent, silo);
-                if (Seen.Wants("radio.satellite-plan-letter")) Seen.Note("radio.satellite-plan-letter", silo, launch.kind.label);
-            }
-            if (now < launch.tick) continue;
-            if (launch.order)
-            {
-                string? why = Satellites.LaunchRefusal(silo)
-                    ?? (silo.GetComp<CompSatelliteSilo>()?.LoadedKind != launch.kind ? "PhobosSatPlan_WrongKind".Translate(launch.kind.LabelCap.Named("KIND")).Resolve() : null);
-                if (why == null)
-                {
-                    Satellites.Launch(silo, launch.headingDegrees * Mathf.Deg2Rad, launch.slotDegrees);
-                    launches.RemoveAt(i);
-                    if (Seen.Wants("radio.satellite-plan-launch")) Seen.Note("radio.satellite-plan-launch", silo, launch.kind.label);
-                    continue;
-                }
-                Messages.Message("PhobosSatPlan_LaunchHeld".Translate(launch.kind.LabelCap.Named("KIND"), why.Named("WHY")), silo, MessageTypeDefOf.RejectInput, false);
-            }
-            // The same window comes back the next day.
-            launch.tick += GenDate.TicksPerDay;
-            launch.lettered = false;
-        }
+        if (Seen.Wants("radio.satellite-planned-place")) Seen.Note("radio.satellite-planned-place", null, "tile " + place.tile);
     }
 
-    public static WorldComponent_PhobosSatellitePlans? Current => Find.World?.GetComponent<WorldComponent_PhobosSatellitePlans>();
+    protected override void Gone(PlannedLaunch launch) => Messages.Message("PhobosSatPlan_LaunchGone".Translate(), MessageTypeDefOf.NeutralEvent, false);
 
-    public IReadOnlyList<PlannedPlace> Places => places;
-
-    public void Add(PlanetTile tile)
+    protected override void Warn(PlannedLaunch launch, Building silo, long ticksLeft)
     {
-        places.Add(new PlannedPlace { tile = tile, label = "PhobosSatPlan_PlannedLabel".Translate((places.Count + 1).Named("NUMBER")).Resolve() });
-        if (Seen.Wants("radio.satellite-planned-place")) Seen.Note("radio.satellite-planned-place", null, "tile " + tile);
+        Find.LetterStack.ReceiveLetter("PhobosSatPlan_WindowLabel".Translate(launch.item!.LabelCap.Named("KIND")),
+            (launch.order ? "PhobosSatPlan_WindowOrdered" : "PhobosSatPlan_Window").Translate(launch.item.LabelCap.Named("KIND"), silo.Map.Parent.LabelCap.Named("PLACE"),
+                (ticksLeft / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")), LetterDefOf.NeutralEvent, silo);
+        if (Seen.Wants("radio.satellite-plan-letter")) Seen.Note("radio.satellite-plan-letter", silo, launch.item.label);
     }
 
-    public void Remove(PlannedPlace place) => places.Remove(place);
+    protected override string? Refusal(PlannedLaunch launch, Building silo) => Satellites.LaunchRefusal(silo)
+        ?? (silo.GetComp<CompSatelliteSilo>()?.LoadedKind != launch.item ? "PhobosSatPlan_WrongKind".Translate(launch.item!.LabelCap.Named("KIND")).Resolve() : null);
 
-    public override void ExposeData()
+    protected override void LaunchNow(PlannedLaunch launch, Building silo)
     {
-        base.ExposeData();
-        Scribe_Collections.Look(ref places, "PhobosSatPlan_Places", LookMode.Deep);
-        Scribe_Collections.Look(ref launches, "PhobosSatPlan_Launches", LookMode.Deep);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-        {
-            places ??= new List<PlannedPlace>();
-            launches ??= new List<PlannedLaunch>();
-            launches.RemoveAll(static l => l.kind == null);
-        }
+        Satellites.Launch(silo, launch.headingDegrees * Mathf.Deg2Rad, launch.slotDegrees);
+        if (Seen.Wants("radio.satellite-plan-launch")) Seen.Note("radio.satellite-plan-launch", silo, launch.item!.label);
     }
+
+    protected override void Held(PlannedLaunch launch, Building silo, string why) =>
+        Messages.Message("PhobosSatPlan_LaunchHeld".Translate(launch.item!.LabelCap.Named("KIND"), why.Named("WHY")), silo, MessageTypeDefOf.RejectInput, false);
 }
 
 /// <summary>What the planner offers to try (SPL8): every kind of satellite there is, and the colony's silos.</summary>
