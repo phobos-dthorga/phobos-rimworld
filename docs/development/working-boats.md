@@ -6,7 +6,7 @@ she is moored, and a gale warning; the **mooring post** with its cast-iron bolla
 **mooring** a boat stopped on that berth, with the steel bollards bringing her power, water and fuel ([as built](#mooring-as-built-wb16-and-wb46)). **Built as
 sums only:** how the sea slows a boat (`SeakeepingRule`, WB2) and where her goods are put down (`QuaysideRule`, WB45). **Still to come in slice 1:** boats left
 safely ashore (WB17), cargo work (WB19), and WB16's basin and way out drawn when placing. The owner chose not to wait for a Trawler trip (10 Dec 2026: "the
-Trawler is part of Vehicle Framework, a highly tested and looked over framework"), so the trip is now mooring's first test. Nothing past slice 1 is built yet.
+Trawler is part of Vehicle Framework, a highly tested and looked over framework"), so the trip is now mooring's first test. Nothing past slice 1 is built yet. **Next:** [the hand-off](working-boats-handoff.md).
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
