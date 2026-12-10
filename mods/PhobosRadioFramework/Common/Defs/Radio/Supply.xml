@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Supply contracts (Radio 0.392.0; docs/development/living-economy-next.md, CC1 to CC5). A town's ask is a letter that answers back; yes is a promise by mail,
+       kept when goods that do the job come to the town. Labels and days are the agent's [A], for the owner to revise. -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_SupplyOffer</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosSupplyOffer</letterClass>
+  </LetterDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseSupply</defName>
+    <label>supplies to a town</label>
+    <description>Supplies a town asked for after a hard season, kept when goods that do the job come to it by caravan, by radio trade, by drop pod or as a gift.</description>
+    <days>15</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+</Defs>

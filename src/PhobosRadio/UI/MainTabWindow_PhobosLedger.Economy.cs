@@ -170,7 +170,7 @@ public sealed partial class MainTabWindow_PhobosLedger
             var marks = new List<CurveMark>();
             for (int i = 0; i < shown; i++)
                 if (place.causes[i] != EconomyCause.None)
-                    marks.Add(new CurveMark(i - (shown - 1), LivingEconomy.CauseText(place.causes[i]).CapitalizeFirst(), place.causes[i] is EconomyCause.GoodHarvest or EconomyCause.TradeUp ? KitColours.Good : KitColours.Caution));
+                    marks.Add(new CurveMark(i - (shown - 1), LivingEconomy.CauseText(place.causes[i]).CapitalizeFirst(), place.causes[i] is EconomyCause.GoodHarvest or EconomyCause.TradeUp or EconomyCause.Supplied ? KitColours.Good : KitColours.Caution));
             float most = Mathf.Max(1f, Mathf.Max(outputs.Max(), trendLine.Max())) * 1.15f;
             PhobosWidgets.PeriodGraph(new Rect(area.x, y, area.width, graphHeight), new List<PhobosWidgets.GraphSeries>
             {

@@ -204,12 +204,14 @@ public static class TownSavings
     }
 
     /// <summary>What came to a town, thing by thing: one of each kind of set it can use goes up, and the rest counts for what it is worth.</summary>
-    internal static double WithoutSets(Settlement town, IEnumerable<(ThingDef Thing, int Count, float Worth)> things)
+    internal static double WithoutSets(Settlement town, IEnumerable<(ThingDef Thing, int Count, float Worth)> things, bool gift)
     {
         List<(ThingDef Thing, int Count, float Worth)> came = things.ToList();
         SkyCrossfire.Came(town, came);
         // Radio 0.268.0 (MA13): goods promised to it by letter are counted against the promise.
         RadioPromises.Came(town, came);
+        // Radio 0.392.0 (CC3): goods that do what its supply contract asks count towards it, paid for in trade or given.
+        SupplyContracts.Came(town, came, gift);
         double value = 0;
         foreach ((ThingDef thing, int count, float worth) in came) value += worth * (SetCame(town, thing) ? count - 1 : count);
         return value;
@@ -234,7 +236,7 @@ public static class TownSavings
 
     /// <summary>A gift by drop pod, airdrop or supply run, before the game takes it.</summary>
     internal static void FromGift(List<ActiveTransporterInfo> pods, Settlement town) =>
-        Given(town, WithoutSets(town, pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn).Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList()));
+        Given(town, WithoutSets(town, pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn).Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList(), gift: true));
 
     // ---- What its card says, and what gifts are for ----
 
@@ -310,7 +312,7 @@ public static class TownTradePatch
     {
         if (!__result || __state is not { Town.Destroyed: false } deal) return;
         // A set sold to a visitor is their trade goods; one brought to a town goes up there.
-        double value = deal.Away ? TownSavings.WithoutSets(deal.Town, deal.ToThem) : deal.ToThem.Sum(static each => (double)each.Count * each.Worth);
+        double value = deal.Away ? TownSavings.WithoutSets(deal.Town, deal.ToThem, deal.Gift) : deal.ToThem.Sum(static each => (double)each.Count * each.Worth);
         if (deal.Gift) TownSavings.Given(deal.Town, value);
         else TownSavings.Traded(deal.Town, value + deal.ToUs, deal.Away);
     }

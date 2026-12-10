@@ -33,6 +33,7 @@
   <PhobosEconomy_CausePeopleLost>people lost to a beaten raid</PhobosEconomy_CausePeopleLost>
   <PhobosEconomy_CauseWar>war</PhobosEconomy_CauseWar>
   <PhobosEconomy_CauseFrost>a killing frost</PhobosEconomy_CauseFrost>
+  <PhobosEconomy_CauseSupplied>supplies from your colony</PhobosEconomy_CauseSupplied>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -84,6 +85,7 @@
   <PhobosAlmanac_NameWar>the War</PhobosAlmanac_NameWar>
   <PhobosAlmanac_NameSpill>Hard Neighbours</PhobosAlmanac_NameSpill>
   <PhobosAlmanac_NameFrost>the Long Frost</PhobosAlmanac_NameFrost>
+  <PhobosAlmanac_NameSupplied>the Year of the Wagons</PhobosAlmanac_NameSupplied>
   <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
   <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
   <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>
@@ -127,4 +129,6 @@
   <PhobosRadioBank_FrozenBesieged>{TOWN} is besieged: struck lately, at war, and no traders getting through. Its credit union deals with nobody until the roads open.</PhobosRadioBank_FrozenBesieged>
   <PhobosRadio_SettingCropInsurance>Crop insurance</PhobosRadio_SettingCropInsurance>
   <PhobosRadio_SettingCropInsuranceDesc>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger. Needs the living economy.</PhobosRadio_SettingCropInsuranceDesc>
+  <PhobosRadio_SettingSupplyContracts>Supply contracts</PhobosRadio_SettingSupplyContracts>
+  <PhobosRadio_SettingSupplyContractsDesc>After a hard season, towns you have heard of write to ask for medicine, lime, fertiliser or fuel, and pay for it. Each ask is yours to take or leave; what you bring helps them recover. Fuel to a town at war costs a little goodwill with its enemies, and the letter says so first. Needs the living economy.</PhobosRadio_SettingSupplyContractsDesc>
 </LanguageData>

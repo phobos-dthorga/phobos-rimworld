@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); crop insurance, CI1 to CI5, built (Framework 0.602.0, Radio 0.391.0: [as built](#as-built-crop-insurance-10-dec-2026)); CC and ST not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); crop insurance, CI1 to CI5, built (Framework 0.602.0, Radio 0.391.0: [as built](#as-built-crop-insurance-10-dec-2026)); supply contracts, CC1 to CC5, built (Framework 0.603.0, Radio 0.392.0: [as built](#as-built-supply-contracts-10-dec-2026)), CC6 waiting for our own powder chemicals; ST not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -490,6 +490,37 @@ quadrum, and leaving the quadrum after it [A: left so, as the owner's answer put
 | insuranceReserveQuadrums | 4, **8**, 16 | 0.95, **0.89**, 0.78 | 4.8%, **4.8%**, 4.9% | 11, **14**, 15 |
 
 With no floor, 46 quadrums saw a pool short and one town got back 13.75 times what it paid: the floor is what keeps the pools able to pay.
+
+## As built: supply contracts (10 Dec 2026)
+
+CC1 to CC5 in one build, as the owner answered: an ask is a letter that answers back (CC-a), only war goods cost goodwill (CC-b), powder
+waits for our own chemicals (CC-c, so CC6 is left out), goods are matched by what they do, delivery uses the colony's existing ways, and
+a contract never starts, lengthens or ends a war. Test rows 2240 to 2242.
+
+- **The rule** (Framework `Rules/SupplyContractRule.cs`, tested in `SupplyContractRuleTests`) [A, the figures]: a town's needs come from
+  its closing quadrum: medicine 60 a hit, 10 a person lost, 8 a war day and 400 for a nuclear strike; lime 80 a hit and 400 for a strike;
+  fertiliser the harvest's shortfall below the cause line × its people × the silver a person's harvest makes; fuel 15 a war day. It asks
+  for **the largest need at or over 150 silver, held to 1,000**. The price is the worth × the town's hardship, **held to 0.8 to 1.5** (the
+  record's band). **Recovery is half the worth delivered**, up to the ask's worth, counted in the town's next quadrum's output as the cause
+  `Supplied`, last in the enum (Parse clamps to it); the almanac's year name and the Ledger's marks know it.
+- **Who asks** [A]: towns the colony has heard of (`LivingEconomy.Known`), not hostile, with no contract open, read before the quadrum's
+  turn clears it. **At most three a quadrum, the nearest to a home first**, so the letters stay few.
+- **The letter** (`ChoiceLetter_PhobosSupplyOffer`): the need, its worth, 15 days, up to four goods this game has that would do (the
+  cheapest first), and the price; for fuel to a town at war, the enemies and the goodwill. **Yes** makes a promise through Framework Mail
+  (`MailPromises.Make`, def `PhobosRadio_PromiseSupply`), so the mail's deadline and lapse work as for every promise.
+- **Goods by what they do**: medicine is `IsMedicine`; lime and fertiliser are the soil goods' sweeten and feed (`SoilGoods`); fuel is
+  whatever the chemfuel generator's own fuel filter takes. So other mods' goods count without a list.
+- **Delivery** through `TownSavings.WithoutSets`, which already sees a caravan's trades and gifts at a town, trade by radio and drop pods.
+  **Visitors' trades at the colony do not count** [A]: the town's goods never reach it that way. A gift counts towards the contract and
+  is not subtracted from the price; a sale is, since the town already paid for it.
+- **Payment** [A]: to the colony's caravan at the town, else into the colony's account with the town's people (`CreditUnion`, entry kind
+  `Supplied`), else owed, kept on the economy's component and paid daily once a caravan calls or an account exists.
+- **War goods (CC5)**: only fuel, and only where another mod lists wars (`FactionWars`); each enemy loses 3 goodwill [A] when the
+  contract is met, never before.
+- **Setting**: **Supply contracts**, on by default, in the economy part of the Radio Framework's settings.
+
+**The replay** [measured, 10 Dec 2026]: the kept history holds no supplies, and the replay tool does not play the colony, so its figures are
+unchanged by this build (the same as crop insurance's above). The figures are left to play.
 
 ## Further directions (10 Dec 2026)
 

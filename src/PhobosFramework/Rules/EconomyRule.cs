@@ -31,6 +31,8 @@ public enum EconomyCause
     Spill,
     /// <summary>A killing frost took the standing crop (WF1).</summary>
     Frost,
+    /// <summary>Supplies the colony delivered under a contract helped the town recover (CC4). Always last: a saved line clamps its causes to it.</summary>
+    Supplied,
 }
 
 /// <summary>
@@ -124,6 +126,21 @@ public sealed class EconomyFigures
     /// <summary>How many quadrums of harvest shares a place keeps to price its cover from (three game years), and how many it needs before it is
     /// offered any (one game year).</summary>
     public int insuranceHistory = 12, insuranceHistoryLeast = 4;
+    /// <summary>Supply contracts (CC1 to CC5, docs/development/living-economy-next.md): what a quadrum's troubles ask for, in silver of goods. Medicine for
+    /// each strike from the air, each person lost and each day at war; lime for each strike; both for a nuclear strike; fuel for each day at war; and
+    /// fertiliser, the share asked of what a poor harvest's shortfall below the cause's line cost its people. The agent's figures [A].</summary>
+    public float supplyMedicinePerHit = 60f, supplyMedicinePerPersonLost = 10f, supplyMedicinePerWarDay = 8f, supplyLimePerHit = 80f, supplyNuclear = 400f,
+        supplyFuelPerWarDay = 15f, supplyFertiliserShare = 1f;
+    /// <summary>The least worth an ask is made for, and the most one ask may be, in silver.</summary>
+    public float supplyLeast = 150f, supplyMost = 1000f;
+    /// <summary>The band a town's hardship sets the price in (the record: 0.8 to 1.5 of the worth).</summary>
+    public float supplyPriceLeast = 0.8f, supplyPriceMost = 1.5f;
+    /// <summary>The share of what came under a contract that counts in the town's next output as recovery (CC4) [A].</summary>
+    public float supplyRecovery = 0.5f;
+    /// <summary>Days an ask stands, and is due in once taken [A].</summary>
+    public float supplyDays = 15f;
+    /// <summary>Goodwill each faction at war with the town loses with the colony when a war good reaches it (CC5) [A: small].</summary>
+    public int supplyWarGoodwill = 3;
 }
 
 /// <summary>A verdict and the runs that lead to the next one.</summary>
@@ -289,6 +306,7 @@ public static class EconomyRule
                 ? EconomyCause.Frost : EconomyCause.PoorHarvest;
         if (share > 1f + f.causeHarvest) return EconomyCause.GoodHarvest;
         double scale = Math.Max(1.0, Math.Max(lastOutput, output));
+        if (q.supplied >= f.causeTrade * scale) return EconomyCause.Supplied;
         if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
         if (q.tradeChange >= f.causeTrade * scale) return EconomyCause.TradeUp;
         if (q.tradeChange <= -f.causeTrade * scale) return EconomyCause.TradeDown;
@@ -318,6 +336,8 @@ public sealed class EconomyQuadrum
     /// <summary>Crop insurance's silver for this quadrum (CI3, CI5): what the town's policy paid out at the last turn, less the premium it paid then.
     /// Counted in the output as spill is, so a payout shows in the town's recovery.</summary>
     public double cover;
+    /// <summary>What the colony's supplies under a contract are worth to the town's recovery this quadrum (CC4), already the rule's share of what came.</summary>
+    public double supplied;
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
@@ -351,7 +371,7 @@ public sealed class EconomyQuadrum
     public void Clear()
     {
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
-        (trade, robbed, spill, tradeChange, cover) = (0, 0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange, cover, supplied) = (0, 0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
 }
@@ -476,10 +496,10 @@ public sealed class EconomyPlace
         double countedBefore = two && outputs.Count > 1 ? (lastTrade + tradeBefore) / 2 : lastTrade;
         q.tradeChange = outputs.Count == 0 ? 0 : counted - countedBefore;
         float share = q.days > 0 ? q.HarvestShare(f) : 1f;
-        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover, q.Damage(f), f);
+        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover + q.supplied, q.Damage(f), f);
         frostSavedSilver = q.days > 0 && q.frostSaved > 0
             ? Math.Max(0, output - EconomyRule.Output(people, EconomyRule.HarvestShare(q.realGrowth + q.frostUsual - q.frostSaved, q.ordinaryGrowth, q.days,
-                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover, q.Damage(f), f))
+                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover + q.supplied, q.Damage(f), f))
             : 0;
         Close(output, EconomyRule.MainCause(q, Output, output, f), f.trendQuadrums, f);
         KeepShare(q.days > 0 ? share : -1f, f);
@@ -576,6 +596,7 @@ public sealed class EconomyPlace
             line.Append(';').Append(guest.Key.ToString(CultureInfo.InvariantCulture)).Append('=').Append(G(guest.Value));
         line.Append('|').Append(insured ? 1 : 0).Append(';').Append(N(reserve)).Append(';').Append(N(paidIn)).Append(';').Append(N(paidOut)).Append(';').Append(N(q.cover));
         line.Append('|').Append(string.Join(";", shares.Select(static s => G(s))));
+        line.Append('|').Append(N(q.supplied));
         return line.ToString();
     }
 
@@ -590,7 +611,7 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Frost)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Supplied)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
@@ -627,6 +648,8 @@ public sealed class EconomyPlace
         if (Part(12) is { Length: >= 5 } c)
             (place.insured, place.reserve, place.paidIn, place.paidOut, q.cover) = (c[0] == "1", Math.Max(0, D(c[1])), Math.Max(0, D(c[2])), Math.Max(0, D(c[3])), D(c[4]));
         place.shares.AddRange(Part(13).Select(static s => (float)Math.Max(0, D(s))));
+        // Supplies under a contract (CC4), since Framework 0.603.0.
+        if (Part(14) is { Length: >= 1 } s) q.supplied = Math.Max(0, D(s[0]));
         return place;
     }
 }

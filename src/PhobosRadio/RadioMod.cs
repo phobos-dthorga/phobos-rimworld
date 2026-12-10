@@ -391,6 +391,9 @@ public class RadioSettings : ModSettings
     /// <summary>Crop insurance (Radio 0.391.0, CI1 to CI5): towns insure each other's harvests through their faction's pool, and the colony may insure its
     /// own tile's at a credit union. Low risk (towns pay a little in good times and are paid in bad; the colony's policy is its choice): on.</summary>
     public bool cropInsurance = true;
+    /// <summary>Supply contracts (Radio 0.392.0, CC1 to CC5): after a hard quadrum, towns you have heard of ask by letter for medicine, lime, fertiliser or
+    /// fuel. Low risk (each ask is the player's to take or leave; a war good's goodwill cost is said first): on.</summary>
+    public bool supplyContracts = true;
 
     /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
@@ -510,6 +513,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
+        Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -650,6 +654,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
         Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
+        Tick("radio.supplyContracts", "PhobosRadio_SettingSupplyContracts", () => Settings.supplyContracts, x => Settings.supplyContracts = x, defaults.supplyContracts);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
@@ -873,6 +878,8 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.
         list.Check("PhobosRadio_SettingCropInsurance".Translate(), ref s.cropInsurance, Defaults.cropInsurance, "PhobosRadio_SettingCropInsuranceDesc".Translate());
+        // Radio 0.392.0: supply contracts (CC1 to CC5), on.
+        list.Check("PhobosRadio_SettingSupplyContracts".Translate(), ref s.supplyContracts, Defaults.supplyContracts, "PhobosRadio_SettingSupplyContractsDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

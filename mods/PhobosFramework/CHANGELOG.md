@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.603.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **SupplyContractRule, supply contracts' arithmetic** (game-free, in the rules): a town's needs from its closed quadrum (medicine from hits,
+  people lost, war days and a nuclear strike; lime from hits and a strike; fertiliser from a harvest's shortfall; fuel from war days), the
+  one it asks for, its price by hardship, what is still owed after trade, and the recovery a delivery brings. Its figures are new fields of
+  EconomyFigures: supplyMedicinePerHit 60, supplyMedicinePerPersonLost 10, supplyMedicinePerWarDay 8, supplyLimePerHit 80, supplyNuclear 400,
+  supplyFuelPerWarDay 15, supplyFertiliserShare 1, supplyLeast 150, supplyMost 1000, supplyPriceLeast 0.8, supplyPriceMost 1.5,
+  supplyRecovery 0.5, supplyDays 15 and supplyWarGoodwill 3.
+- **A new economy cause, Supplied**, last in EconomyCause, and EconomyQuadrum.supplied, counted in a quadrum's output and saved as the line's
+  fifteenth field.
+
 ## [0.602.0] - 2026-12-10 - Draft
 
 ### For modders

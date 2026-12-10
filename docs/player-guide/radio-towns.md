@@ -254,6 +254,14 @@ is a recovery, not a boom.
 - **Towns insure each other**: after a year of harvests, a town in ordinary or good times joins its people's pool and pays a little each
   quadrum; a town whose harvest fails is paid from it, and recovers sooner. A pool keeps two years of premiums and hands the rest back.
   Setting: **Crop insurance**, on.
+- **Supply contracts** (from Radio Framework 0.392.0): after a hard quadrum, **a town you have heard of may write to ask for medicine,
+  lime, fertiliser or fuel**, with how much silver's worth, **15 days** to bring it, and the price. Say yes and it is a promise in your mail;
+  say no and that is the end of it. At most three towns ask a quadrum, the nearest first. **Any goods that do the job count**: anything that
+  is medicine, lime or fertiliser for fields, fuel a chemfuel generator burns. Bring it by **a caravan's trade or gift at the town, a sale
+  by radio, or drop pods** (what visitors buy at your colony does not count). Once all of it has come, **the town pays what is left after
+  what it paid you in trade**: to your caravan there, into your account with its people, or it owes you. Half its worth helps the town
+  recover the next quadrum. **Fuel to a town at war costs 3 goodwill with each of its enemies**, said in the letter before you choose;
+  medicine and lime never do. Setting: **Supply contracts**, on.
 
 **The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
 small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written

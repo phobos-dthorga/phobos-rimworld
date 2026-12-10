@@ -592,6 +592,15 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeSupplyContracts</defName>
+    <label>Should towns in hard times ask you for supplies?</label>
+    <description>After a hard season, towns you have heard of write to ask for medicine, lime, fertiliser or fuel, and pay for it. Each ask is yours to take or leave. Fuel to a town at war costs a little goodwill with its enemies. Needs good and hard times above.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>42</order>
+    <setting>radio.supplyContracts</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_TradeJointResearch</defName>
     <label>Should you be able to research together with friendly towns?</label>
     <description>Share a research project with a friendly town's researcher: your people's work goes to them as papers, by radio, satellite, a visit or a case sent by road, and their notes come back worth a part of it. In return they ask for something small.</description>

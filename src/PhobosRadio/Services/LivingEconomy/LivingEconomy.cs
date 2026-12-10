@@ -42,6 +42,9 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     readonly Dictionary<int, double> toColony = new();
     int joinedYear = -1, joinedCount;
     string doorLine = "";
+    // Supply contracts (CC): what each town still owes the colony for a contract met, by town id. Saved as one line.
+    readonly Dictionary<int, int> supplyOwed = new();
+    string owedLine = "";
 
     /// <summary>Raised whenever figures a window shows change, so it rebuilds only then. Not saved.</summary>
     public int Version { get; private set; }
@@ -121,6 +124,17 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         (joinedYear, joinedCount) = (year, JoinedIn(year) + 1);
     }
 
+    /// <summary>What towns still owe the colony for supply contracts met (CC3), by town id.</summary>
+    internal IReadOnlyDictionary<int, int> SupplyOwed => supplyOwed;
+
+    /// <summary>A town owes this much more (less, when paid) for a supply contract met.</summary>
+    internal void Owe(int town, int silver)
+    {
+        int now = (supplyOwed.TryGetValue(town, out int had) ? had : 0) + silver;
+        if (now > 0) supplyOwed[town] = now;
+        else supplyOwed.Remove(town);
+    }
+
     /// <summary>A fallen town's people waiting for the door are forgotten with it.</summary>
     internal void ForgetDoor(int town) => toColony.Remove(town);
 
@@ -172,6 +186,9 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         if (Scribe.mode == LoadSaveMode.Saving)
             doorLine = joinedYear + ";" + joinedCount + "|" + string.Join(";", toColony.Select(static w => w.Key + "=" + w.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
         Scribe_Values.Look(ref doorLine, "PhobosEconomy_Door", "");
+        if (Scribe.mode == LoadSaveMode.Saving)
+            owedLine = string.Join(";", supplyOwed.Select(static o => o.Key.ToString(System.Globalization.CultureInfo.InvariantCulture) + "=" + o.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        Scribe_Values.Look(ref owedLine, "PhobosEconomy_SupplyOwed", "");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             places = new Dictionary<string, EconomyPlace>();
@@ -184,9 +201,12 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
             asked.Clear();
             for (int i = 0; i < System.Math.Min(askedTowns?.Count ?? 0, askedYears?.Count ?? 0); i++) asked[askedTowns![i]] = askedYears![i];
             ReadDoor(doorLine ?? "");
+            supplyOwed.Clear();
+            foreach (string pair in (owedLine ?? "").Split(';'))
+                if (pair.Split('=') is [{ } town, { } silver] && int.TryParse(town, out int id) && int.TryParse(silver, out int owed) && owed > 0) supplyOwed[id] = owed;
         }
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
-            (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears, doorLine) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>(), "");
+            (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears, doorLine, owedLine) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>(), "", "");
     }
 
     /// <summary>The door's saved line: "year;count|town=people;...".</summary>
@@ -280,7 +300,12 @@ public static partial class LivingEconomy
         }
         // The colony's own homes, measured as towns are, for its crop insurance (CI1).
         SampleHomes(hour, abs, offset);
-        if (hour == 0) Fallen(store);
+        if (hour == 0)
+        {
+            Fallen(store);
+            // Supply contracts met and not yet paid (CC3): paid once a caravan or an account can take it.
+            SupplyContracts.Daily(store);
+        }
         if (sampled > 0) store.Changed();
     }
 
@@ -391,6 +416,7 @@ public static partial class LivingEconomy
         double world = 0, hard = 0, good = 0;
         var told = new List<AlmanacPlace>();
         var judged = new Dictionary<int, Settlement>();
+        var asks = new List<(Settlement Town, SupplyNeed Need, double Worth)>();
         // Which quadrum of the year just closed, so each town sets its frost against its usual for the season (WF1).
         int season = (int)GenDate.Quadrum((long)store.Quadrum * GenDate.TicksPerQuadrum, 0f);
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
@@ -398,7 +424,10 @@ public static partial class LivingEconomy
             if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
             // The town's own sums are the rule's (EconomyPlace.Turn), which the tuning replay tool runs too.
             // Its people as founded, less those who left and with those it hosts (PL1 to PL3).
-            double output = place.Turn(PeopleLeavingRule.People(place, Born(town, f)), f, spill, season);
+            int people = PeopleLeavingRule.People(place, Born(town, f));
+            // What its quadrum's troubles ask of the colony (CC1), read before the turn clears them.
+            SupplyContracts.Note(town, place, people, asks);
+            double output = place.Turn(people, f, spill, season);
             judged[town.ID] = town;
             factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
             world += output;
@@ -414,6 +443,8 @@ public static partial class LivingEconomy
             if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
         // Crop insurance (CI1 to CI5): the towns' pools pay and take their premiums, then the colony's policies.
         Insure(store, judged, f, season);
+        // Supply contracts (CC2): the nearest towns' asks, each a letter that answers back.
+        SupplyContracts.Ask(asks);
         // People leave towns in long hard times, and come back to towns out of them (PL1 to PL3).
         PeopleMove(store, f, judged);
         var turned = new List<(string, bool, EconomyVerdict)>();
@@ -461,6 +492,7 @@ public static partial class LivingEconomy
         EconomyCause.War => "PhobosAlmanac_NameWar".Translate().Resolve(),
         EconomyCause.Spill => "PhobosAlmanac_NameSpill".Translate().Resolve(),
         EconomyCause.Frost => "PhobosAlmanac_NameFrost".Translate().Resolve(),
+        EconomyCause.Supplied => "PhobosAlmanac_NameSupplied".Translate().Resolve(),
         _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
     };
 
@@ -587,6 +619,7 @@ public static partial class LivingEconomy
         EconomyCause.War => "PhobosEconomy_CauseWar".Translate().Resolve(),
         EconomyCause.Spill => "PhobosEconomy_CauseSpill".Translate().Resolve(),
         EconomyCause.Frost => "PhobosEconomy_CauseFrost".Translate().Resolve(),
+        EconomyCause.Supplied => "PhobosEconomy_CauseSupplied".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }

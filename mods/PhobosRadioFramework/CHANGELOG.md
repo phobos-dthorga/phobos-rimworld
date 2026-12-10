@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.392.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Towns in hard times ask you for supplies.** After a quadrum of raids, losses, war, a nuclear strike or a poor harvest, a town you have
+  heard of may write to ask for medicine, lime, fertiliser or fuel: about how much silver's worth, within 15 days, and what it will pay (the
+  goods' worth by how hard its times are, from 0.8 to 1.5 times). The letter answers back: say yes and it becomes a promise in your mail,
+  say no and nothing more is asked of you. At most three towns ask a quadrum, the nearest first. Any goods that do the job count, by what
+  they do rather than their names: anything that is medicine, any lime or fertiliser for fields, any fuel a chemfuel generator burns.
+- **Bring it any way you like**: a caravan's trade or gift at the town, a sale by radio, or drop pods. Once all of it has come, the town
+  pays what is left after what it already paid you in trade: to your caravan if one is there, else into your account with its people, else
+  it owes you and pays when it can. Half the worth of what you brought counts in the town's next quadrum, so it recovers sooner, and the
+  economy page names your supplies as the cause.
+- **Fuel feeds a war.** Where another mod lists wars between factions, fuel to a town at war costs a little goodwill (3) with each of its
+  enemies, and the letter says so before you choose. Medicine and lime for the hurt cost nothing. A contract never starts, lengthens or
+  ends a war.
+- **A setting: Supply contracts**, on by default, in the economy part of the settings.
+
+### Save compatibility
+
+- Safe to add mid-game: no town asks until a quadrum's turn, and the economy's saved lines gain one field older ones lack.
+
 ## [0.391.0] - 2026-12-10 - Draft
 
 ### Added
