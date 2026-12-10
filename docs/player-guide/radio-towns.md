@@ -244,6 +244,16 @@ is a recovery, not a boom.
 - **A few may come to your door**: a town within reach of one of your homes, and not hostile to you, sends some of its leavers your way. Each
   whole person comes as the game's own wanderer who asks to join, with a letter naming the town they left. **Never as a threat.** The
   setting **People who may come to your door from hard times, a year** caps it (2; 0 for none).
+- **Crop insurance** (from Radio Framework 0.391.0): **Insure** on an account in the Ledger (with a picture of rice) insures your colony's
+  harvest at that town's credit union. Choose the cover with the slider; its text gives **the premium a quadrum**, the line (your land's
+  growing weather at **85% of its usual**), how often your land fell below it and by how much. **Each quadrum's premium is taken in advance**
+  from the account, the first when you take it, and **the cover starts next quadrum**. When a quadrum's growing weather at home falls below
+  the line, the union pays the shortfall on your cover, with a letter; **a town short of silver after a hard season pays only part**. The
+  price comes from your own land's past, worked out from the game's own weather, so there is no wait; it measures the weather, not your
+  fields, so planting less changes nothing. Drop a policy from the same button: the quadrum already paid for stays covered.
+- **Towns insure each other**: after a year of harvests, a town in ordinary or good times joins its people's pool and pays a little each
+  quadrum; a town whose harvest fails is paid from it, and recovers sooner. A pool keeps two years of premiums and hands the rest back.
+  Setting: **Crop insurance**, on.
 
 **The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
 small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written

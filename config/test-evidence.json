@@ -471,6 +471,9 @@
     }},
     "2133": [{"key": "radio.town-goods", "variant": "lost"}],
     "2134": [{"key": "radio.credit-union", "variant": "joined"}],
+    "2237": [{"key": "radio.crop-insurance", "variant": "towns"}],
+    "2238": [{"key": "radio.crop-insurance", "variant": "taken"}],
+    "2239": [{"key": "radio.crop-insurance", "variant": "paid"}, {"key": "radio.crop-insurance", "variant": "paid in part"}],
     "2141": {"parts": {
       "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
       "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]

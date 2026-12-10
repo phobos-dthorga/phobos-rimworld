@@ -26,7 +26,7 @@ public static class Program
         public int Id;
         public JsonObject Measures = new();
         public readonly EconomyPlace Place = new();
-        public readonly List<double> Values = new(), Trends = new(), Hardship = new(), People = new();
+        public readonly List<double> Values = new(), Trends = new(), Hardship = new(), People = new(), Cover = new();
         public readonly List<int> States = new(), Causes = new();
     }
 
@@ -84,6 +84,7 @@ public static class Program
         var world = new Sum { Key = "w", Name = "" };
         var arrivals = Events(inputs["arrivals"], periods);
         var robberies = Events(inputs["robberies"], periods);
+        var insurance = new List<InsuranceTurn>();
 
         for (int period = 0; period < periods; period++)
         {
@@ -159,6 +160,7 @@ public static class Program
                 town.Causes.Add((int)place.causes[place.causes.Count - 1]);
             }
             foreach (KeyValuePair<int, double> each in spill) towns[each.Key].Place.now.spill += each.Value;
+            Insure(towns, groups, period, figures, insurance);
             Move(towns, period, figures);
             foreach (KeyValuePair<string, double> each in sums)
             {
@@ -186,13 +188,25 @@ public static class Program
             ["places"] = new JsonArray(towns.Select(static town => (JsonNode)new JsonObject
             {
                 ["key"] = town.Key, ["values"] = Numbers(town.Values), ["trends"] = Numbers(town.Trends), ["states"] = Whole(town.States),
-                ["causes"] = Whole(town.Causes), ["series"] = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People) },
+                ["causes"] = Whole(town.Causes), ["series"] = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People), ["cover"] = Numbers(town.Cover) },
+                ["insurance"] = new JsonObject { ["insured"] = town.Place.insured, ["paidIn"] = Math.Round(town.Place.paidIn, 1), ["paidOut"] = Math.Round(town.Place.paidOut, 1) },
             }).ToArray()),
             ["groups"] = new JsonArray(groups.Values.OrderBy(static group => group.Key, StringComparer.Ordinal).Select(static group => (JsonNode)new JsonObject
             {
                 ["key"] = group.Key, ["name"] = group.Name, ["values"] = Numbers(group.Values), ["trends"] = Numbers(group.Trends), ["states"] = Whole(group.States),
             }).ToArray()),
             ["whole"] = new JsonObject { ["values"] = Numbers(world.Values), ["trends"] = Numbers(world.Trends), ["states"] = Whole(world.States) },
+            // Crop insurance (CI1 to CI5): every pool's quadrum summed, so a sweep can be held to "no value from nothing".
+            ["insurance"] = new JsonObject
+            {
+                ["premiums"] = Numbers(insurance.Select(static turn => turn.Premiums).ToList()), ["claims"] = Numbers(insurance.Select(static turn => turn.Claims).ToList()),
+                ["paid"] = Numbers(insurance.Select(static turn => turn.Paid).ToList()),
+                ["returned"] = Math.Round(insurance.Sum(static turn => turn.Returned), 1),
+                ["paidIn"] = Math.Round(towns.Sum(static town => town.Place.paidIn), 1), ["paidOut"] = Math.Round(towns.Sum(static town => town.Place.paidOut), 1),
+                ["reserve"] = Math.Round(groups.Values.Sum(static group => group.Place.reserve), 1),
+                ["insured"] = towns.Count(static town => town.Place.insured),
+                ["shortQuadrums"] = insurance.Count(static turn => turn.PaidShare < 1),
+            },
         };
         Console.Out.WriteLine(result.ToJsonString());
         return 0;
@@ -220,6 +234,26 @@ public static class Program
             PeopleLeavingRule.Rebase(town.Place, before[town.Id], after);
             town.People.Add(town.Place.outputs.Count > 0 ? after : double.NaN);
         }
+    }
+
+    /// <summary>
+    /// The towns' crop insurance (LivingEconomy.Insure, CI5), through the rule's own <see cref="InsuranceRule.Towns"/>: each town measured this quadrum,
+    /// its people as founded, insured in its group's pool. The pools are the groups' places, made here when a group has none yet. A period's pools are
+    /// summed into one turn.
+    /// </summary>
+    static void Insure(List<Town> towns, Dictionary<string, Sum> groups, int period, EconomyFigures f, List<InsuranceTurn> turns)
+    {
+        var measured = towns.Where(static town => town.Place.outputs.Count > 0 && town.States.Count > 0 && town.States[^1] >= 0)
+            .Select(town => new InsuredTown(town.Place, PeopleLeavingRule.People(town.Place, (int)At(town, "people", period, f.peopleUnknown)), town.Group)).ToList();
+        EconomyPlace Pool(string key)
+        {
+            if (!groups.TryGetValue(key, out Sum? group)) groups[key] = group = new Sum { Key = key, Name = key };
+            return group.Place;
+        }
+        Dictionary<string, InsuranceTurn> pools = InsuranceRule.Towns(measured, Pool, f);
+        turns.Add(new InsuranceTurn(pools.Values.Sum(static t => t.Premiums), pools.Values.Sum(static t => t.Claims), pools.Values.Sum(static t => t.Paid),
+            pools.Count == 0 ? 1 : pools.Values.Min(static t => t.PaidShare), pools.Values.Sum(static t => t.Returned)));
+        foreach (Town town in towns) town.Cover.Add(town.Place.outputs.Count > 0 ? town.Place.now.cover : double.NaN);
     }
 
     /// <summary>A faction's or the world's quadrum (LivingEconomy.Close, without its news); the world's by breadth too, given its shares.</summary>

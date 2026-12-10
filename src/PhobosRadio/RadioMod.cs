@@ -388,6 +388,9 @@ public class RadioSettings : ModSettings
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
+    /// <summary>Crop insurance (Radio 0.391.0, CI1 to CI5): towns insure each other's harvests through their faction's pool, and the colony may insure its
+    /// own tile's at a credit union. Low risk (towns pay a little in good times and are paid in bad; the colony's policy is its choice): on.</summary>
+    public bool cropInsurance = true;
 
     /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
@@ -506,6 +509,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
+        Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -645,6 +649,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.debtCollectors", "PhobosRadio_SettingDebtCollectors", () => Settings.debtCollectors, x => Settings.debtCollectors = x, defaults.debtCollectors);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
+        Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
@@ -866,6 +871,8 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
+        // Radio 0.391.0: crop insurance (CI1 to CI5), on.
+        list.Check("PhobosRadio_SettingCropInsurance".Translate(), ref s.cropInsurance, Defaults.cropInsurance, "PhobosRadio_SettingCropInsuranceDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

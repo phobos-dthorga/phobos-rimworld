@@ -125,4 +125,6 @@
 
   <!-- The credit union. -->
   <PhobosRadioBank_FrozenBesieged>{TOWN} is besieged: struck lately, at war, and no traders getting through. Its credit union deals with nobody until the roads open.</PhobosRadioBank_FrozenBesieged>
+  <PhobosRadio_SettingCropInsurance>Crop insurance</PhobosRadio_SettingCropInsurance>
+  <PhobosRadio_SettingCropInsuranceDesc>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger. Needs the living economy.</PhobosRadio_SettingCropInsuranceDesc>
 </LanguageData>

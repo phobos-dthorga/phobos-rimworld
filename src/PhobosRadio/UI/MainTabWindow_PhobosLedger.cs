@@ -19,6 +19,13 @@ public class MainButtonWorker_PhobosLedger : MainButtonWorker_ToggleTab
     public override bool Visible => base.Visible && (RadioMod.Settings.creditUnions || RadioMod.Settings.livingEconomy || LedgerPages.AnyShown);
 }
 
+/// <summary>The crop insurance button's picture (CI): the game's own rice, which every game has, else its silver.</summary>
+[StaticConstructorOnStartup]
+static class InsureIcon
+{
+    public static readonly Texture2D? Icon = DefDatabase<ThingDef>.GetNamedSilentFail("RawRice")?.uiIcon ?? ThingDefOf.Silver.uiIcon;
+}
+
 /// <summary>The button's picture: the game's own silver, which always exists, until art of our own is picked.</summary>
 [StaticConstructorOnStartup]
 static class LedgerButtonIcon
@@ -41,7 +48,7 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
     const float RowHeight = 58f, Gap = 8f, NameWidth = 220f, BalanceWidth = 200f, StripDays = 60f;
     const string Strip = "PhobosLedger";
     const string ViewAccounts = "accounts", ViewTransfers = "transfers", ViewFlow = "flow", ViewLoans = "loans";
-    const float TransferButton = 96f, LoanButton = 86f;
+    const float TransferButton = 96f, LoanButton = 86f, InsureButton = 104f;
 
     static readonly Color PaidIn = KitColours.Good, TakenOut = KitColours.Caution, Dividend = new(0.45f, 0.70f, 0.95f), Honoured = KitColours.Bad,
         Transfer = new(0.70f, 0.55f, 0.95f), Unknown = new(1f, 1f, 1f, 0.12f), VteColour = new(0.85f, 0.75f, 0.45f);
@@ -216,9 +223,10 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
                     : "PhobosLedger_AsOf".Translate(account.KnownDate.Named("DATE")).Resolve());
             TooltipHandler.TipRegion(balance, "PhobosLedger_BalanceTip".Translate(account.balance.ToString().Named("BOOKS"), account.share.Named("SHARE")).Resolve());
         }
-        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - LoanButton - 18f, KitTimeStrip.Height);
+        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - LoanButton - InsureButton - 24f, KitTimeStrip.Height);
         DrawTransferButton(new Rect(inner.xMax - TransferButton, inner.y + (inner.height - 28f) / 2f, TransferButton, 28f), account);
         DrawLoanButton(new Rect(inner.xMax - TransferButton - LoanButton - 6f, inner.y + (inner.height - 28f) / 2f, LoanButton, 28f), account);
+        DrawInsureButton(new Rect(inner.xMax - TransferButton - LoanButton - InsureButton - 12f, inner.y + (inner.height - 28f) / 2f, InsureButton, 28f), account);
         KitTimeStrip.Draw(strip, Spans(account), now: 1f, divisions: 4);
         TooltipHandler.TipRegion(strip, "PhobosLedger_StripTip".Translate(((int)StripDays).Named("DAYS")).Resolve());
         if (Widgets.ButtonInvisible(row) && account.town is { Destroyed: false } town)
@@ -246,7 +254,8 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
 
     static Color ColourOf(int kind) => kind switch
     {
-        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid or CreditUnionEntry.LoanRepaid => TakenOut,
+        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid or CreditUnionEntry.LoanRepaid or CreditUnionEntry.Premium => TakenOut,
+        CreditUnionEntry.CoverPaid => Dividend,
         CreditUnionEntry.Loan => KitColours.Caution,
         CreditUnionEntry.TransferOut or CreditUnionEntry.TransferIn or CreditUnionEntry.Refund => Transfer,
         CreditUnionEntry.Dividend => Dividend,
@@ -309,6 +318,44 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
             Find.WindowStack.Add(new Dialog_Slider(amount => "PhobosLedger_LoanAmount".Translate(amount.Named("AMOUNT"), days.Named("DAYS"),
                     LoanRule.OwedOnDueDay(amount, rate, mood, days).Named("DUE")).Resolve(), 1, most,
                 amount => Messages.Message(CreditUnion.TakeLoan(account, amount, days), MessageTypeDefOf.NeutralEvent, historical: false))))).ToList()));
+    }
+
+    /// <summary>
+    /// Crop insurance (Radio 0.391.0, CI1 to CI4): with no policy, the game's own slider for the cover, its terms shown as it moves (the premium a
+    /// quadrum, the line, how often the colony's tile fell below it and by how much, and that a strained union may pay in part); with one, its terms on
+    /// hover and a menu to drop it. One call to <see cref="CreditUnion.TakeCover"/> or <see cref="CreditUnion.DropCover"/>; refused, it says why.
+    /// </summary>
+    static void DrawInsureButton(Rect rect, CreditUnionAccount account)
+    {
+        bool insured = account.cover > 0;
+        string? refused = insured ? null : CreditUnion.CoverRefusal(account);
+        TooltipHandler.TipRegion(rect, insured
+            ? "PhobosLedger_InsuredTip".Translate(CreditUnion.CoverTerms(account, account.cover).Named("TERMS"), account.coverIn.Named("IN"), account.coverOut.Named("OUT")).Resolve()
+            : refused ?? "PhobosLedger_InsureTip".Translate(account.townName.Named("TOWN")).Resolve());
+        bool pressed;
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            pressed = Widgets.ButtonText(rect, "");
+        // Its own picture, the game's rice, which every game has; the game's silver if it were ever missing.
+        if (InsureIcon.Icon is { } icon) GUI.DrawTexture(new Rect(rect.x + 6f, rect.y + 4f, 20f, 20f), icon);
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, refused == null ? Color.white : KitColours.Quiet))
+            Widgets.Label(new Rect(rect.x + 24f, rect.y, rect.width - 26f, rect.height),
+                insured ? "PhobosLedger_Insured".Translate().Resolve() : "PhobosLedger_Insure".Translate().Resolve());
+        if (!pressed) return;
+        if (refused != null)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        if (insured)
+        {
+            Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            {
+                new("PhobosLedger_InsureDrop".Translate().Resolve(), () => Messages.Message(CreditUnion.DropCover(account), MessageTypeDefOf.NeutralEvent, historical: false)),
+            }));
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_Slider(cover => CreditUnion.CoverTerms(account, cover), CreditUnion.CoverLeast, CreditUnion.CoverMost(account),
+            cover => Messages.Message(CreditUnion.TakeCover(account, cover), MessageTypeDefOf.NeutralEvent, historical: false)));
     }
 
     /// <summary>MD18 slice D: open loans, what each owes, its daily interest and due day, a strip of its term (overdue in the caution colour), and Repay.</summary>

@@ -612,6 +612,8 @@
     <creditUnionLoanTrustedShare>0.5</creditUnionLoanTrustedShare>
     <creditUnionLoanGoodwillLeast>5</creditUnionLoanGoodwillLeast>
     <creditUnionLoanGoodwillMost>15</creditUnionLoanGoodwillMost>
+    <!-- Crop insurance (Radio 0.391.0, CI2) [the agent's figure]: the most cover the colony may take at one credit union, a quadrum's harvest in silver. -->
+    <creditUnionCoverMost>2000</creditUnionCoverMost>
     <!-- The living economy (Radio 0.367.0; docs/development/living-economy.md) [authored, the agent's figures for the owner to tune]:
          output is people x (crafts + harvest) + trade, less damage, in silver a quadrum; a verdict from output against its 8-quadrum trend. -->
     <economy>

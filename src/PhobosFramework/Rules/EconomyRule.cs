@@ -109,6 +109,21 @@ public sealed class EconomyFigures
     public int historyQuadrums = 40;
     /// <summary>How near a fallen town must be, in world tiles, to count as a neighbour fallen.</summary>
     public float neighbourTiles = 12f;
+    /// <summary>Crop insurance (CI1 to CI5, docs/development/living-economy-next.md): a harvest share below this line is a loss the policy pays, by the
+    /// shortfall below it. The agent's figure, tuned by the replay tool.</summary>
+    public float insuranceLine = 0.85f;
+    /// <summary>The premium's margin over the measured expected loss (the owner's answer: 0.25, tuned by the replay tool), so over years the insured pays
+    /// more than it gets.</summary>
+    public float insuranceMargin = 0.25f;
+    /// <summary>The least expected loss a premium is priced at, as a shortfall a quadrum: a place whose past knew no bad harvest still pays, so cover
+    /// is never free. The agent's figure.</summary>
+    public float insuranceLeastLoss = 0.005f;
+    /// <summary>How many quadrums of its premiums a towns' pool keeps as its reserve after paying claims; the surplus above goes back to the towns that
+    /// paid it, by their premiums (a mutual's surplus). Two years: the agent's figure, from the replay (without it the reserve only grew).</summary>
+    public int insuranceReserveQuadrums = 8;
+    /// <summary>How many quadrums of harvest shares a place keeps to price its cover from (three game years), and how many it needs before it is
+    /// offered any (one game year).</summary>
+    public int insuranceHistory = 12, insuranceHistoryLeast = 4;
 }
 
 /// <summary>A verdict and the runs that lead to the next one.</summary>
@@ -300,6 +315,9 @@ public sealed class EconomyQuadrum
     public float pollution;
     /// <summary>Trade that arrived, in silver; robbed, in silver; the spill from partners last quadrum; the trade's change from the last quadrum (set at the turn).</summary>
     public double trade, robbed, spill, tradeChange;
+    /// <summary>Crop insurance's silver for this quadrum (CI3, CI5): what the town's policy paid out at the last turn, less the premium it paid then.
+    /// Counted in the output as spill is, so a payout shows in the town's recovery.</summary>
+    public double cover;
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
@@ -333,7 +351,7 @@ public sealed class EconomyQuadrum
     public void Clear()
     {
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
-        (trade, robbed, spill, tradeChange) = (0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange, cover) = (0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
 }
@@ -372,6 +390,15 @@ public sealed class EconomyPlace
     /// (PL2). Its people are those it was founded with, less the first, with the second (<see cref="PeopleLeavingRule.People"/>).</summary>
     public double away;
     public readonly Dictionary<int, double> guests = new();
+    /// <summary>Crop insurance (CI1 to CI5): the harvest shares of the place's last quadrums, newest last, that its cover is priced from; whether a town
+    /// holds a policy; a pool's reserve (on a faction's place: its towns' premiums in, their payouts out); and the silver a policy has paid in and been
+    /// paid out, all told.</summary>
+    public readonly List<float> shares = new();
+    public bool insured;
+    public double reserve, paidIn, paidOut;
+    /// <summary>The harvest share the last turn kept, or -1 where the quadrum had no days measured. Set by <see cref="Turn"/> and
+    /// <see cref="Harvest"/>; never saved, as it is read at that turn.</summary>
+    public float shareNow = -1f;
 
     public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
 
@@ -448,12 +475,14 @@ public sealed class EconomyPlace
         double counted = two ? (moved + lastTrade) / 2 : moved;
         double countedBefore = two && outputs.Count > 1 ? (lastTrade + tradeBefore) / 2 : lastTrade;
         q.tradeChange = outputs.Count == 0 ? 0 : counted - countedBefore;
-        double output = EconomyRule.Output(people, q.days > 0 ? q.HarvestShare(f) : 1f, counted + q.spill, q.Damage(f), f);
+        float share = q.days > 0 ? q.HarvestShare(f) : 1f;
+        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover, q.Damage(f), f);
         frostSavedSilver = q.days > 0 && q.frostSaved > 0
             ? Math.Max(0, output - EconomyRule.Output(people, EconomyRule.HarvestShare(q.realGrowth + q.frostUsual - q.frostSaved, q.ordinaryGrowth, q.days,
-                (float)(q.blight / q.days), q.pollution, f), counted + q.spill, q.Damage(f), f))
+                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover, q.Damage(f), f))
             : 0;
         Close(output, EconomyRule.MainCause(q, Output, output, f), f.trendQuadrums, f);
+        KeepShare(q.days > 0 ? share : -1f, f);
         double trend = Trend(f), all = 0;
         foreach (double value in partners.Values) all += value;
         if (all > 0)
@@ -464,6 +493,28 @@ public sealed class EconomyPlace
         foreach (int id in partners.Keys.ToList())
             if ((partners[id] *= 0.5) < 0.5) partners.Remove(id);
         return output;
+    }
+
+    /// <summary>
+    /// A place with no output of its own closes its quadrum's harvest (CI1: the colony's tile, measured as a town's): its frost set against its usual,
+    /// its harvest share kept for its cover's price, and the quadrum cleared. Returns the share, or -1 with no day measured.
+    /// </summary>
+    public float Harvest(int season, EconomyFigures f)
+    {
+        LearnFrost(season, f);
+        float share = now.days > 0 ? now.HarvestShare(f) : -1f;
+        KeepShare(share, f);
+        now.Clear();
+        return share;
+    }
+
+    /// <summary>Keeps a quadrum's harvest share, at most <see cref="EconomyFigures.insuranceHistory"/>; -1, a quadrum not measured, keeps nothing.</summary>
+    void KeepShare(float share, EconomyFigures f)
+    {
+        shareNow = share;
+        if (share < 0f) return;
+        shares.Add(share);
+        while (shares.Count > Math.Max(1, f.insuranceHistory)) shares.RemoveAt(0);
     }
 
     /// <summary>
@@ -523,6 +574,8 @@ public sealed class EconomyPlace
         line.Append('|').Append(G(away));
         foreach (KeyValuePair<int, double> guest in guests.Where(static g => g.Value > 0))
             line.Append(';').Append(guest.Key.ToString(CultureInfo.InvariantCulture)).Append('=').Append(G(guest.Value));
+        line.Append('|').Append(insured ? 1 : 0).Append(';').Append(N(reserve)).Append(';').Append(N(paidIn)).Append(';').Append(N(paidOut)).Append(';').Append(N(q.cover));
+        line.Append('|').Append(string.Join(";", shares.Select(static s => G(s))));
         return line.ToString();
     }
 
@@ -570,6 +623,10 @@ public sealed class EconomyPlace
             int at = pair.IndexOf('=');
             if (at > 0 && D(pair.Substring(at + 1)) is > 0 and var count) place.guests[I(pair.Substring(0, at))] = count;
         }
+        // Crop insurance (CI1 to CI5), since Framework 0.602.0: the policy, the reserve, what was paid in and out, this quadrum's cover, the shares.
+        if (Part(12) is { Length: >= 5 } c)
+            (place.insured, place.reserve, place.paidIn, place.paidOut, q.cover) = (c[0] == "1", Math.Max(0, D(c[1])), Math.Max(0, D(c[2])), Math.Max(0, D(c[3])), D(c[4]));
+        place.shares.AddRange(Part(13).Select(static s => (float)Math.Max(0, D(s))));
         return place;
     }
 }

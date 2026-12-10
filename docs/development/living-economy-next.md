@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); CC, ST and CI not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); crop insurance, CI1 to CI5, built (Framework 0.602.0, Radio 0.391.0: [as built](#as-built-crop-insurance-10-dec-2026)); CC and ST not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -439,6 +439,57 @@ D'thorga What If 1.0.0, in its `own-plugins/what-if`), and this repository's rep
 
 **Cost**: none in the game. **A next game needs** a replay of its own and, for WI3, an `own` program and a way to lay the file over its
 install.
+
+## As built: crop insurance (10 Dec 2026)
+
+CI1 to CI5 in one build, as the owner answered: the colony and towns both, the colony's policy measuring its tile's harvest share, a margin of
+0.25 tuned with the replay. Test rows 2237 to 2239.
+
+- **The rule** (Framework `Rules/InsuranceRule.cs`, tested in `InsuranceRuleTests`) [C]: a place keeps the harvest shares of its last 12
+  quadrums (`EconomyPlace.shares`). Its **risk** is the share of them below the line, its **mean loss** the shortfall then, and its
+  **expected loss** their product. The **premium** is the cover × the expected loss × 1.25, **never below a floor** of 0.005 of the cover
+  [A]: a place whose past knew no bad harvest still pays, so cover is never free. A **claim** is the cover × the shortfall below the line.
+  A pool short of silver pays every claim by the same share (CI4). A quadrum's premium is priced from the shares **before** it, so a harvest
+  never prices its own claim.
+- **Towns (CI5)** [A]: each faction is one pool, its reserve kept on the faction's economy place. A town joins once it has 4 quadrums of
+  shares and is not in hard times (the owner: "in good times"), and stays. Its cover is its people × the silver an ordinary harvest makes a
+  person (4). What it pays and is paid counts in **its next quadrum's output**, as spill does, so the owner's "a payout goes into its vault,
+  so the cover shows in its recovery" is read as the recovery quadrum's output. The towns have no vault of their own outside an account of
+  ours, so the economy's silver stands for it.
+- **A mutual's surplus** [A, not in the record's design]: the first sweep showed the pools' reserves only growing (166,674 silver held after
+  78 quadrums, towns paid 177,195 and got 10,521 back), silver drained from the towns for good. A pool now keeps 8 quadrums of its premiums
+  and hands what is above that back to the quadrum's payers by their premiums. Only premiums ever come back, so nothing is made from nothing.
+- **The colony (CI1 to CI4)** [A]: its home tiles are measured as towns' are, keyed "c" and the tile's number, sampled at the hour a town on
+  that tile would be. **Decided: in Radio's daily sample, not the planting calendar's map component**, so the colony's share is the towns'
+  own `EconomyQuadrum.Day` sums and needs no second store. The first time a home's place is asked for, **its past 12 quadrums are worked out
+  from the game's own temperatures** (`GenTemperature.GetTemperatureFromSeasonAtTile` and the tile's daily variation for each past day), as the
+  replay tool does from a save; past world conditions (a volcanic winter long gone) are not known, an approximation. So a new policy needs no
+  year's wait.
+- **The colony's premium is paid in advance** [A]: the first when the policy is taken, for the next quadrum, then one at each turn for the
+  quadrum ahead; the cover starts the quadrum after it is taken. Otherwise cover could be taken once a bad quadrum is showing, or dropped
+  before a good one's premium. The premium goes into the town's vault (the union's reserve); a claim is drawn from the vault, then the town's
+  shop silver, and a short town pays part with a letter saying so. A policy lapses with a letter when the premium cannot be taken (the
+  account frozen or short). Cover is at most 2,000 silver [A, `creditUnionCoverMost`] and never more than the town holds. A fallen town's
+  account takes its policy to the faction's next town.
+- **The Ledger's third button**, **Insure** / **Insured**, carries the game's rice as its picture (`RawRice`, the game's silver if missing):
+  the slider's text gives the terms; the tip, when insured, the terms and what was paid in and out; a menu drops it.
+- **Setting**: **Crop insurance**, on by default, in the economy part of the Radio Framework's settings.
+
+**The replay over PG19** [measured, 10 Dec 2026, 469 towns over 78 quadrums, the kept history of 13:28]: with insurance off, 4.6% of town
+quadrums in hard times and 11 of the world's in a recession. With it on at the defaults (line 0.85, margin 0.25, floor 0.005, 8 quadrums'
+reserve): 4.8% and 14; the towns paid 53,072 silver in and got 47,264 back (36,851 of it the pools' surplus handed back), the pools hold
+5,808, and in 6 quadrums a pool could pay only part. 60 towns got back more than they paid in (at most 1.65 times), which is insurance doing
+its work; across every pool, out never exceeded in. The small rise in hard times is the payout coming a quadrum late, into the recovery
+quadrum, and leaving the quadrum after it [A: left so, as the owner's answer puts the payout into the recovery].
+
+| Figure | Values swept | Paid out over paid in | Hard-times quadrums | World recession quadrums |
+| --- | --- | --- | --- | --- |
+| insuranceMargin | 0.1, **0.25**, 0.5 | 0.89 each | 4.8% each | 10, **14**, 14 |
+| insuranceLine | 0.75, **0.85**, 0.9 | 0.89 each | 4.7%, **4.8%**, 5.1% | 8, **14**, 21 |
+| insuranceLeastLoss | 0, **0.005**, 0.01 | 0.91, **0.89**, 0.89 | 4.8% each | 12, **14**, 12 |
+| insuranceReserveQuadrums | 4, **8**, 16 | 0.95, **0.89**, 0.78 | 4.8%, **4.8%**, 4.9% | 11, **14**, 15 |
+
+With no floor, 46 quadrums saw a pool short and one town got back 13.75 times what it paid: the floor is what keeps the pools able to pay.
 
 ## Further directions (10 Dec 2026)
 

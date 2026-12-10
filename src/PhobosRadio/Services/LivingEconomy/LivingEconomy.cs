@@ -278,6 +278,8 @@ public static partial class LivingEconomy
             store.tiles[town.ID] = town.Tile;
             sampled++;
         }
+        // The colony's own homes, measured as towns are, for its crop insurance (CI1).
+        SampleHomes(hour, abs, offset);
         if (hour == 0) Fallen(store);
         if (sampled > 0) store.Changed();
     }
@@ -410,6 +412,8 @@ public static partial class LivingEconomy
         // A town's loss reaches its partners next quadrum, never back to where it came from in this one.
         foreach (KeyValuePair<int, double> each in spill)
             if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
+        // Crop insurance (CI1 to CI5): the towns' pools pay and take their premiums, then the colony's policies.
+        Insure(store, judged, f, season);
         // People leave towns in long hard times, and come back to towns out of them (PL1 to PL3).
         PeopleMove(store, f, judged);
         var turned = new List<(string, bool, EconomyVerdict)>();

@@ -194,4 +194,27 @@
   <PhobosLedger_TransferRow>{FROM} to {TO}: {AMOUNT} silver (fee {FEE})</PhobosLedger_TransferRow>
   <PhobosLedger_TransferComes>Arrives in about {TIME}</PhobosLedger_TransferComes>
   <PhobosLedger_FlowTransfers>Transfers and refunds</PhobosLedger_FlowTransfers>
+
+  <!-- Crop insurance (Radio 0.391.0, CI1 to CI4). -->
+  <PhobosLedger_Insure>Insure</PhobosLedger_Insure>
+  <PhobosLedger_Insured>Insured</PhobosLedger_Insured>
+  <PhobosLedger_InsureTip>Insure your colony's harvest with {TOWN}'s credit union: you pay a premium each quadrum from this account, and when the growing weather on your home's land falls well below its usual, the union pays you part of what was lost. Choose how much to cover; the terms are shown before you take it.</PhobosLedger_InsureTip>
+  <PhobosLedger_InsuredTip>{TERMS}
+
+Paid in premiums so far: {IN} silver. Paid out to you so far: {OUT} silver.
+
+Click to drop the policy.</PhobosLedger_InsuredTip>
+  <PhobosLedger_InsureDrop>Drop the policy (the quadrum already paid for stays covered)</PhobosLedger_InsureDrop>
+  <PhobosLedger_InsureOff>Crop insurance is switched off.</PhobosLedger_InsureOff>
+  <PhobosLedger_InsureNoHome>You have no home on open ground whose harvest could be insured.</PhobosLedger_InsureNoHome>
+  <PhobosLedger_InsureTooNew>The union needs to know {QUADRUMS} quadrums of your land's harvests before it can price cover; it knows {KNOWN}.</PhobosLedger_InsureTooNew>
+  <PhobosLedger_InsureTownPoor>{TOWN} holds too little silver to insure anyone's harvest just now.</PhobosLedger_InsureTownPoor>
+  <PhobosLedger_InsureTerms>Cover {COVER} silver: you pay {PREMIUM} silver each quadrum, the first now, and the cover starts next quadrum. When your land's growing weather falls below {LINE}% of its usual, the union pays that shortfall on your cover. Over the last {QUADRUMS} quadrums your land fell below it {RISK}% of the time, by {LOSS} points on average then. In a year bad for many, {TOWN}'s union may pay only part of a claim.</PhobosLedger_InsureTerms>
+  <PhobosLedger_InsureTaken>Your harvest is insured with {TOWN}'s credit union for {COVER} silver; {PREMIUM} silver paid for the first quadrum.</PhobosLedger_InsureTaken>
+  <PhobosLedger_InsureDropped>Your crop insurance with {TOWN}'s credit union is dropped. The quadrum already paid for stays covered; no more premiums are taken.</PhobosLedger_InsureDropped>
+  <PhobosLedger_InsureLapsedLabel>Crop insurance lapsed at {TOWN}</PhobosLedger_InsureLapsedLabel>
+  <PhobosLedger_InsureLapsed>Your crop insurance with {TOWN}'s credit union has lapsed, as the next quadrum's premium could not be taken: {WHY}</PhobosLedger_InsureLapsed>
+  <PhobosLedger_InsurePaidLabel>Crop insurance paid by {TOWN}</PhobosLedger_InsurePaidLabel>
+  <PhobosLedger_InsurePaid>Your land's harvest came to {SHARE}% of its usual last quadrum. {TOWN}'s credit union has paid {PAID} silver into your account on your crop insurance.</PhobosLedger_InsurePaid>
+  <PhobosLedger_InsurePaidPart>Your land's harvest came to {SHARE}% of its usual last quadrum, and your crop insurance claimed {CLAIM} silver. {TOWN}'s credit union is short of silver after a hard season and has paid only {PAID} into your account.</PhobosLedger_InsurePaidPart>
 </LanguageData>

@@ -1392,6 +1392,9 @@ public class RadioRulesDef : Def
     public float creditUnionLoanYearly = 0.12f;
     public float creditUnionLoanFamiliarShare = 0.25f, creditUnionLoanTrustedShare = 0.5f;
     public int creditUnionLoanGoodwillLeast = 5, creditUnionLoanGoodwillMost = 15;
+    /// <summary>Crop insurance (Radio 0.391.0, CI2) [A]: the most cover the colony may take at one credit union, in silver of a quadrum's harvest; never
+    /// more than the town holds.</summary>
+    public int creditUnionCoverMost = 2000;
     /// <summary>The living economy's figures (Radio 0.367.0; docs/development/living-economy.md), every one the agent's [A] for the owner to tune.</summary>
     public EconomyFigures economy = new();
 

@@ -865,6 +865,9 @@ public static partial class CreditUnion
         {
             var moved = new CreditUnionAccount(Store.NextId(), next, account.tile, Mathf.Min(account.share, honoured)) { home = account.home, lastDividendDay = account.lastDividendDay };
             moved.entries.AddRange(account.entries);
+            // Its crop insurance goes with it (CI): the faction's next union takes the policy on, as it takes the account.
+            (moved.cover, moved.coverPaid, moved.coverFrom, moved.coverPaidThrough, moved.coverIn, moved.coverOut) =
+                (account.cover, account.coverPaid, account.coverFrom, account.coverPaidThrough, account.coverIn, account.coverOut);
             Store.Add(moved);
             PhobosMail.Know(SenderKey(next), SenderName(next));
             Change(moved, honoured, CreditUnionEntry.Honoured);
@@ -894,10 +897,11 @@ public static partial class CreditUnion
 /// <summary>One line in an account's books.</summary>
 public sealed class CreditUnionEntry : IExposable
 {
-    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8, Loan = 9, LoanRepaid = 10;
+    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8, Loan = 9, LoanRepaid = 10,
+        Premium = 11, CoverPaid = 12;
 
     /// <summary>Whether this kind of entry is silver coming into the account.</summary>
-    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan;
+    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan or CoverPaid;
 
     public int tick, amount, kind;
 
@@ -950,6 +954,9 @@ public sealed class CreditUnionAccount : IExposable
     public bool trusted;
     /// <summary>MD18 slice C (Radio 0.348.0): the town's own silver in its credit union, as deposits feed it and withdrawals take it out.</summary>
     public int vault;
+    /// <summary>Crop insurance (Radio 0.391.0, CI1 to CI4): the cover asked for (0: none); the cover the last premium paid for, the first quadrum it
+    /// covers and the last one paid for (-1: none), counted from the world's start; and the silver paid in premiums and out in claims, all told.</summary>
+    public int cover, coverPaid, coverFrom = -1, coverPaidThrough = -1, coverIn, coverOut;
     /// <summary>Why it is frozen, as last worked out, and when (not saved).</summary>
     public string? frozenWhy;
     public int frozenAt = -99999;
@@ -1003,6 +1010,12 @@ public sealed class CreditUnionAccount : IExposable
         Scribe_Values.Look(ref vault, "PhobosVault", -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit && vault < 0) vault = balance;
         Scribe_Values.Look(ref trusted, "PhobosTrusted");
+        Scribe_Values.Look(ref cover, "PhobosCover");
+        Scribe_Values.Look(ref coverPaid, "PhobosCoverPaid");
+        Scribe_Values.Look(ref coverFrom, "PhobosCoverFrom", -1);
+        Scribe_Values.Look(ref coverPaidThrough, "PhobosCoverPaidThrough", -1);
+        Scribe_Values.Look(ref coverIn, "PhobosCoverIn");
+        Scribe_Values.Look(ref coverOut, "PhobosCoverOut");
         Scribe_Collections.Look(ref entries, "PhobosEntries", LookMode.Deep);
         Scribe_Collections.Look(ref onWay, "PhobosOnWay", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

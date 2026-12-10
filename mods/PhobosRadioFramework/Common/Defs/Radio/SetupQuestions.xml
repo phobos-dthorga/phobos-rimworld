@@ -583,6 +583,15 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeCropInsurance</defName>
+    <label>Should harvests be insured?</label>
+    <description>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account. Needs good and hard times above.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>41</order>
+    <setting>radio.cropInsurance</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_TradeJointResearch</defName>
     <label>Should you be able to research together with friendly towns?</label>
     <description>Share a research project with a friendly town's researcher: your people's work goes to them as papers, by radio, satellite, a visit or a case sent by road, and their notes come back worth a part of it. In return they ask for something small.</description>

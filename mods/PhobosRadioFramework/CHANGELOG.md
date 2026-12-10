@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.391.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Crop insurance at the credit unions.** On the Ledger, a new **Insure** button on each account (with a picture of rice) insures your
+  colony's harvest: you choose the cover, read the terms (the premium a quadrum, the line, how often your land fell below it and by how much),
+  and pay each quadrum's premium in advance from the account. When the growing weather on your home's land falls below 85% of its usual, the
+  union pays the shortfall on your cover, with a letter; a town short of silver after a hard season pays only part, and says so. The price comes
+  from your own land's past, worked out from the game's own temperatures from the day you first look, so there is no wait. Dropping a policy
+  keeps the quadrum already paid for covered.
+- **Towns insure each other's harvests.** After a year of harvests, a town in ordinary or good times joins its people's pool; each pays a
+  little a quadrum, priced from its own past, and a town whose harvest fails is paid from the pool, which shows in its recovery the quadrum
+  after. A pool keeps two years of premiums and hands the rest back to the towns that paid it, so no silver is made or lost.
+- **A setting: Crop insurance**, on by default, in the economy part of the settings.
+
+### Save compatibility
+
+- Safe to add mid-game: an account and a town start with no policy, and the economy's saved lines gain two fields older ones lack.
+
 ## [0.390.0] - 2026-12-10 - Draft
 
 ### Fixed

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.602.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **InsuranceRule, crop insurance's arithmetic** (game-free, in the rules): risk from a place's own kept harvest shares, the premium (the expected
+  loss with a 0.25 margin, never below a floor), the claim on a shortfall below a line, the share a short pool pays, and the towns' quadrum of it,
+  which the radio's economy and the replay tool both call. Its figures are new fields of EconomyFigures: insuranceLine 0.85, insuranceMargin
+  0.25, insuranceLeastLoss 0.005, insuranceHistory 12, insuranceHistoryLeast 4 and insuranceReserveQuadrums 8.
+- **EconomyPlace keeps its harvest shares and a policy**: the shares of its last quadrums, whether it is insured, a pool's reserve, what was paid in
+  and out, and a quadrum's insurance silver, which counts in its output as spill does. Harvest closes a place's quadrum with no output of its own
+  (the colony's tile).
+
+### Save compatibility
+
+- Safe: a saved line gains two fields at its end; an older line loads with no policy.
+
 ## [0.601.0] - 2026-12-10 - Draft
 
 ### For modders

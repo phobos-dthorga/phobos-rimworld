@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.390.0, built 10 December 2026 for House D'thorga.
+Version 0.391.0, built 10 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -238,6 +238,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | A living economy | Every town's trade, harvest and troubles are counted each quadrum, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page. Low risk | On |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |
 | People who may come to your door from hard times, a year | When a town near one of your homes has been in hard times for long, some of its people leave, most to the nearest towns of their own people. A few may come to you instead and ask to join, as wanderers do. This sets how many a year at most; 0 sends none. They never come as a threat | 2 |
+| Crop insurance | Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger's **Insure** button. Needs the living economy. Low risk | On |
 | Save ambushed couriers | When the caravan or truck bringing goods you ordered is ambushed, and your radios hear its town, the town calls for help: reach its couriers within about 6 hours and fight beside them to save them and the goods. Colonists sent can be hurt or killed. High risk, on by the owner's word (MD17 #3) | On |
 | Far factions call you | How often a faction far across the planet calls your HF station with news, a trader for nothing or a request for help: never, or about every 5, 10 or 20 days | 10 days |
 | Call hostile factions | Hostile factions with a radio can be called, to ask for peace or pay their raiders to leave; silver is paid only if they agree | On |
