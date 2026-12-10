@@ -1,6 +1,6 @@
 # Data over the radio: bit rate, downloads and uploads (3 Dec 2026)
 
-**Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
+**Status (10 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
 rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
 ([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
 ([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 built in 0.151.0, its dishes in
@@ -24,8 +24,8 @@ owner's hard-core mode, then slice 6. **Joint research with friendly towns** (ro
 **and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
 **and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road;
 **and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord;
-**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)). None is
-tested in game yet; rows DL75, DL76 and DL78 to DL80 wait for the owner to pick from.
+**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); **and every project in a field, with research beyond every town shared by the best**, in 0.382.0 ([as built](#every-project-in-a-field-and-research-beyond-every-town-as-built-radio-framework-03820-10-dec-2026)). Rows
+DL75, DL76 and DL78 to DL80 wait for the owner to pick from.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -1484,6 +1484,49 @@ round; 200 points of Intellectual for each listener; mood +2 for 4 days. The mar
 - **Cost, as built.** A look at the hour, once a game hour for each home. Once in seven days: the list of towns in reach, which is kept anyway; one link sum for each of the station's antennas and each of up to
   24 towns; one run of the grammar for each voice; and one walk over the research projects for each town heard. Its window works out the height of its texts when they change. **Not measured yet.**
 - **Risk** (`designs.md`): none.
+
+## Every project in a field, and research beyond every town, as built (Radio Framework 0.382.0, 10 Dec 2026)
+
+DL82 to DL85, from the owner's report of 10 Dec 2026: joint research on **Vacuum energy** (InterRim Ballistic Missile) was offered by nobody, and "there seems to be missing
+categories and research". Asked for: a scan of their list's research, tie-ins found from it, and vanilla as "just a given", **for any player's mod list** ("if this kind of thing can
+be genericized [...] so for those players with mod sets totally different to ours [...] they can still somehow be supported").
+
+**What the scan found** (agent's one-off reading of the patched Defs of 7 Dec 2026, 656 shareable projects from 405 mods, the game's sorting copied in Python; an
+approximation, and the dev action **Joint research: log every project's field** is the game's own answer):
+
+- **Vacuum energy is marked Archotech by its mod, and no faction in any game is Archotech**: the highest is Ultra (the Empire, the Splinter Empire, RimPacts' Ultra puppets). All
+  nine Archotech projects, every one from IRBM, were refused by every town as "beyond what it knows", and refused rows sink to the bottom of the list. The fields were not the cause.
+- **118 of 656 projects fitted no field** (66 once recipes made from an item's own recipe maker are counted, as the game does). Most unlock nothing of their own (IRBM, Altered
+  Carbon, Glittertech, More Injuries), or are of kinds no field covered: instruments and art, genes and the mind, orbit, strategic weapons.
+- **Some of the game's own research sat oddly**: air conditioning under food, machining under clothing, microelectronics under arms, compact weaponry under medicine.
+
+| Row | As built | Owner's choice (by card, 10 Dec 2026) |
+| --- | --- | --- |
+| DL82 | Four more fields: **genes and the mind**, **strategic weapons**, **arts and music**, **space and orbit**, each data only (`JointFields.xml`). Words they take over leave the older fields (genes and neuro from medicine, statue and sculpt from building, satellite from signals) | "Arts and music, Genes and the mind, Space and orbit, Strategic weapons" |
+| DL83 | **Every project of the game and its expansions is pinned** to a field by name (`projects` on `JointFieldDef`): 124 of them. `scripts/check-research.py` fails the gate when one is unpinned, pinned twice, or a pin is misspelt | "Pinned list + check" |
+| DL84 | **A project that says nothing takes its neighbours' field**: the field most of what it needs and what needs it are in (by pin or their own unlocks, never by their neighbours', so none lean on each other in a ring); then its tab's, where four in ten of the tab's projects share one, so a mixed tab such as the game's main one lends none | "Tree, then tab" |
+| DL85 | **A project above every town in the world** can be shared with the towns of the most advanced factions there are, for **half** their usual share (`jointBeyondShare`, 0.5); other towns still say it is beyond them. "The world" is the factions with a town on this world map, read once a game hour, so it holds for any mod list | "Cap, but slower" |
+
+**After the change** (the same scan): 8 of 656 projects have no field (warcaskets, bronze working, road building, a trash bin, dumpsters, mercenary tactics); **all 21 of IRBM's are
+strategic weapons**, Vacuum energy and Atomic annihilation among them.
+
+**The four questions** (`designs.md`):
+
+- **Lets**: the player share any project their list has with a town good at it, Archotech research included; find modded research in the field a person would look in.
+- **Stops**: nothing new. Towns below the world's best still refuse what is beyond them.
+- **Changes**: which town is worth asking for a project; the most advanced factions' goodwill is now worth more to a colony researching what nobody knows.
+- **Notices outside it**: the towns themselves (a stretching researcher's notes are worth less, and the window says why); the research net, whose calls follow the same fields.
+
+- **The agent's choices, for the owner to revise** [A]: half as the stretching share; four in ten for a tab to lend its field; the new fields' commonality (strategic weapons 0.5, space
+  0.7, genes and the mind 0.8, arts 1.0), their land weights, icons, samples, helper skills, measures and words; which field each of the game's 124 projects is pinned to (for example
+  firefoam and sterile tiles under building, biosculpting under medicine, beam weapons and hunter drones under arms, the AI persona core under signals).
+- **Cost, as built.** Once per game: one more pass over the research projects for who needs whom, and one over a tab's projects the first time it is asked for; every answer is kept, and
+  none is saved. The world's best tech level: one pass over the world's towns at most once a game hour, and only while the joint research window or a round asks. **Not measured yet.**
+- **Risk** (`designs.md`): none. No setting is added.
+
+**A direction, not built (DL86, the owner's of 10 Dec 2026)**: "introduce subterfuge and the like to steal from those that are Archotech, such as the Mech-related factions". Research no
+town can share might instead be **taken**: a hacked mechanoid relay or a captured core read at a bench, a spy among a hostile faction's researchers, signals from an archotech structure
+recorded and worked through. It needs its own design (what is risked, who notices, what a failure costs, its own setting by risk grade) and waits for the owner's word.
 
 ## The cards as put
 

@@ -6,8 +6,12 @@
     A project's field is read from what it unlocks, so research from a mod nobody has looked at finds its own: each thing it unlocks goes by every test below,
     and the field with the most of them has it. A test passes when any one of its lists matches: what kind of thing it is by the game's own flags, a thing
     category it is in (or one above it), the architect tab it is built from, or a word in its name (from the start of a word, so "pump" finds "pumps").
-    Where nothing it unlocks says anything, the words are looked for in the project's own name and its tab's. A project that still says nothing is general,
-    and no town is especially good at it.
+    Where nothing it unlocks says anything, the words are looked for in the project's own name and its tab's. A project that still says nothing takes the
+    field most of its neighbours in the tree are in (what it needs and what needs it), and then its tab's, where at least four in ten of the tab's projects
+    share one (Radio 0.382.0). A project that still has none is general, and no town is especially good at it.
+
+    projects (since 0.382.0) pins research by name, whatever it unlocks: every project of the game and its expansions is pinned, so they are always where
+    a person would look for them (scripts/check-research.py holds this). A modder may pin their own the same way, in a patch.
 
     commonality and the land's weights say how often a town has the field: cold (below freezing on average), hot (above 25 degrees), coast, hills (large or
     more) and fertile (a growing season of most of the year). leastTech is the tech level a town's faction needs.
@@ -22,6 +26,7 @@
     <description>Crops, soil, and the keeping of animals.</description>
     <iconThing>RawPotatoes</iconThing>
     <order>10</order>
+    <projects><li>Cocoa</li><li>Devilstrand</li><li>TreeSowing</li><li>Hydroponics</li><li>Fishing</li></projects>
     <commonality>1.2</commonality>
     <fertile>2</fertile>
     <cold>0.6</cold>
@@ -41,6 +46,7 @@
     <description>Cooking, brewing, and keeping food from spoiling.</description>
     <iconThing>MealFine</iconThing>
     <order>20</order>
+    <projects><li>Brewing</li><li>Pemmican</li><li>PackagedSurvivalMeal</li><li>NutrientPaste</li></projects>
     <hot>1.4</hot>
     <coast>1.4</coast>
     <figure>Bars</figure>
@@ -59,13 +65,14 @@
     <description>Medicines and drugs, surgery, and parts for the body.</description>
     <iconThing>MedicineIndustrial</iconThing>
     <order>30</order>
+    <projects><li>Bionics</li><li>Cryptosleep</li><li>DrugProduction</li><li>GoJuiceProduction</li><li>HospitalBed</li><li>MedicineProduction</li><li>PenoxycylineProduction</li><li>Prosthetics</li><li>PsychiteRefining</li><li>PsychoidBrewing</li><li>VitalsMonitor</li><li>WakeUpProduction</li><li>Deathrest</li><li>FertilityProcedures</li><li>ToxFiltration</li><li>ArtificialMetabolism</li><li>CircadianInfluence</li><li>FleshShaping</li><li>HealingFactors</li><li>MolecularAnalysis</li><li>SkinHardening</li><li>SpecializedLimbs</li><li>VenomSynthesis</li><li>Bioregeneration</li><li>Biosculpting</li></projects>
     <commonality>1.1</commonality>
     <figure>Curve</figure>
     <samples><li>Medicine</li><li>Drugs</li></samples>
     <helperSkill>Medicine</helperSkill>
     <tests>
       <li><kinds><li>Medicine</li><li>Drug</li><li>BodyPart</li><li>Surgery</li></kinds><weight>1.5</weight></li>
-      <li><words><li>hospital</li><li>medic</li><li>surg</li><li>prosthe</li><li>bionic</li><li>vitals</li><li>implant</li><li>neuro</li><li>drug</li><li>vaccin</li><li>blood</li><li>hemogen</li><li>genes</li><li>genetic</li><li>genepack</li><li>xeno</li><li>clinic</li><li>patient</li><li>anaesthe</li><li>dialysis</li><li>ventilator</li></words><weight>1.5</weight></li>
+      <li><words><li>hospital</li><li>medic</li><li>surg</li><li>prosthe</li><li>bionic</li><li>vitals</li><li>implant</li><li>drug</li><li>vaccin</li><li>blood</li><li>hemogen</li><li>xeno</li><li>clinic</li><li>patient</li><li>anaesthe</li><li>dialysis</li><li>ventilator</li></words><weight>1.5</weight></li>
     </tests>
     <measures><li>days to mend</li><li>height of the fever</li><li>patients up and about</li><li>pulse at rest</li></measures>
     <against><li>dose</li><li>hours after treatment</li><li>age of the patient</li><li>days in bed</li></against>
@@ -77,6 +84,7 @@
     <description>Weapons, ammunition, turrets, and what keeps people out.</description>
     <iconThing>Gun_Revolver</iconThing>
     <order>40</order>
+    <projects><li>BlowbackOperation</li><li>ChargedShot</li><li>FoamTurret</li><li>GasOperation</li><li>Greatbow</li><li>GunTurrets</li><li>Gunsmithing</li><li>HeavyTurrets</li><li>IEDs</li><li>LongBlades</li><li>Mortars</li><li>MultibarrelWeapons</li><li>PrecisionRifling</li><li>RecurveBow</li><li>RocketswarmLauncher</li><li>SniperTurret</li><li>SmokepopBelt</li><li>ToxGas</li><li>BeamWeapons</li><li>HunterDrones</li><li>CompactWeaponry</li><li>Gunlink</li><li>TurretPack</li></projects>
     <hills>1.3</hills>
     <figure>Scatter</figure>
     <tests>
@@ -94,6 +102,7 @@
     <description>What people wear, for warmth, for work and for war.</description>
     <iconThing>Apparel_Parka</iconThing>
     <order>50</order>
+    <projects><li>ComplexClothing</li><li>FlakArmor</li><li>PlateArmor</li><li>PoweredArmor</li><li>ReconArmor</li><li>ShieldBelt</li><li>CataphractArmor</li><li>JumpPack</li><li>NobleApparel</li><li>RoyalApparel</li></projects>
     <cold>1.8</cold>
     <figure>Bars</figure>
     <samples><li>Textiles</li></samples>
@@ -111,6 +120,7 @@
     <description>Making power, keeping it, and warming or cooling a place with it.</description>
     <iconThing>WoodFiredGenerator</iconThing>
     <order>60</order>
+    <projects><li>AirConditioning</li><li>Batteries</li><li>Electricity</li><li>GeothermalPower</li><li>PassiveCooler</li><li>SolarPanels</li><li>WatermillGenerator</li><li>ToxifierGenerator</li></projects>
     <leastTech>Industrial</leastTech>
     <cold>1.4</cold>
     <hot>1.2</hot>
@@ -130,6 +140,7 @@
     <description>Workbenches, metals, stone and chemistry: what other things are made from.</description>
     <iconThing>ComponentIndustrial</iconThing>
     <order>70</order>
+    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li></projects>
     <commonality>1.1</commonality>
     <hills>1.8</hills>
     <figure>Scatter</figure>
@@ -150,12 +161,13 @@
     <description>Houses, floors, furniture, water and everything people live with.</description>
     <iconThing>Table2x2c</iconThing>
     <order>80</order>
+    <projects><li>Autodoors</li><li>CarpetMaking</li><li>ColoredLights</li><li>ComplexFurniture</li><li>MoisturePump</li><li>SterileMaterials</li><li>HeavyBridges</li><li>SecurityDoor</li><li>Firefoam</li></projects>
     <figure>Bars</figure>
     <samples><li>StoneBlocks</li><li>ResourcesRaw</li></samples>
     <tests>
       <li><kinds><li>Floor</li></kinds><weight>0.7</weight></li>
       <li><designations><li>Structure</li><li>Floors</li><li>Furniture</li><li>Joy</li><li>Ideology</li></designations><weight>0.9</weight></li>
-      <li><words><li>floor</li><li>wall</li><li>bridge</li><li>door</li><li>furniture</li><li>bed</li><li>plumbing</li><li>toilet</li><li>bath</li><li>shower</li><li>water</li><li>sewage</li><li>carpet</li><li>brick</li><li>concrete</li><li>roof</li><li>tunnel</li><li>pottery</li><li>statue</li><li>sculpt</li></words><weight>0.9</weight></li>
+      <li><words><li>floor</li><li>wall</li><li>bridge</li><li>door</li><li>furniture</li><li>bed</li><li>plumbing</li><li>toilet</li><li>bath</li><li>shower</li><li>water</li><li>sewage</li><li>carpet</li><li>brick</li><li>concrete</li><li>roof</li><li>tunnel</li><li>pottery</li></words><weight>0.9</weight></li>
     </tests>
     <measures><li>load borne</li><li>warmth kept</li><li>years it stands</li><li>days to build</li></measures>
     <against><li>thickness</li><li>stone used</li><li>span</li><li>hands at work</li></against>
@@ -167,6 +179,7 @@
     <description>Vehicles, aircraft, ships, and machines that walk by themselves.</description>
     <iconThing>Chemfuel</iconThing>
     <order>90</order>
+    <projects><li>TransportPod</li><li>BasicMechtech</li><li>StandardMechtech</li><li>HighMechtech</li><li>UltraMechtech</li></projects>
     <leastTech>Industrial</leastTech>
     <coast>1.3</coast>
     <figure>Curve</figure>
@@ -187,13 +200,94 @@
     <description>Radio, radar, sensors, and machines that reckon.</description>
     <iconThing>ComponentSpacer</iconThing>
     <order>100</order>
+    <projects><li>TubeTelevision</li><li>FlatscreenTelevision</li><li>MicroelectronicsBasics</li><li>GroundPenetratingScanner</li><li>LongRangeMineralScanner</li><li>MultiAnalyzer</li><li>ShipComputerCore</li></projects>
     <leastTech>Industrial</leastTech>
     <hills>1.2</hills>
     <figure>Scatter</figure>
     <tests>
-      <li><words><li>radio</li><li>comms</li><li>antenna</li><li>transceiver</li><li>radar</li><li>sensor</li><li>scanner</li><li>console</li><li>computer</li><li>server</li><li>satellite</li><li>microelectronic</li><li>television</li><li>jammer</li><li>beacon</li><li>repeater</li><li>sonar</li><li>hydrophone</li><li>hologra</li><li>research bench</li><li>telescope</li><li>persona</li><li>subcore</li></words><weight>2</weight></li>
+      <li><words><li>radio</li><li>comms</li><li>antenna</li><li>transceiver</li><li>radar</li><li>sensor</li><li>scanner</li><li>console</li><li>computer</li><li>server</li><li>microelectronic</li><li>television</li><li>jammer</li><li>beacon</li><li>repeater</li><li>sonar</li><li>hydrophone</li><li>hologra</li><li>research bench</li><li>telescope</li><li>persona</li><li>subcore</li></words><weight>2</weight></li>
     </tests>
     <measures><li>noise on the line</li><li>range heard</li><li>errors in a thousand</li><li>sums a second</li></measures>
     <against><li>height of the mast</li><li>frequency</li><li>hour of the day</li><li>warmth of the set</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <!--
+    Four more fields (Radio 0.382.0, the owner's choice of 10 Dec 2026), so research from expansions and mods that fits none of the ten above still finds one.
+    Agent-authored, for the owner's review. Their words take care with the start of a word: "psychic", never "psy", which would find psychite; "genes", never
+    "gene", which would find generators; "artwork", never "art", which would find artillery.
+  -->
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldMind</defName>
+    <label>genes and the mind</label>
+    <description>Genes, the brain, psychic powers, and teaching a mind by machine.</description>
+    <iconThing>PsychicSoothePulser</iconThing>
+    <order>35</order>
+    <commonality>0.8</commonality>
+    <leastTech>Industrial</leastTech>
+    <figure>Curve</figure>
+    <samples><li>Medicine</li></samples>
+    <helperSkill>Medicine</helperSkill>
+    <projects><li>GeneProcessor</li><li>Archogenetics</li><li>Xenogermination</li><li>GrowthVats</li><li>NeuralSupercharger</li><li>BrainWiring</li><li>NeuralComputation</li></projects>
+    <tests>
+      <li><categories><li>Genepacks</li><li>Neurotrainers</li></categories><weight>1.6</weight></li>
+      <li><words><li>genes</li><li>genetic</li><li>genepack</li><li>genome</li><li>xenogerm</li><li>xenogen</li><li>archogen</li><li>growth vat</li><li>psychic</li><li>psycast</li><li>psylink</li><li>psytrainer</li><li>psyfocus</li><li>neural</li><li>neuro</li><li>brain</li><li>mind</li><li>skilltrainer</li><li>memory</li><li>telepath</li><li>meditat</li><li>sleeve</li><li>cortical stack</li></words><weight>1.6</weight></li>
+    </tests>
+    <measures><li>share of the genes that took</li><li>focus held</li><li>things remembered</li><li>strength of the pull</li></measures>
+    <against><li>hours under</li><li>age of the subject</li><li>dose</li><li>distance from the source</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldStrategic</defName>
+    <label>strategic weapons</label>
+    <description>Missiles that cross the world, warheads, and weapons that strike from orbit or change the sky.</description>
+    <iconThing>Shell_AntigrainWarhead</iconThing>
+    <order>45</order>
+    <commonality>0.5</commonality>
+    <leastTech>Industrial</leastTech>
+    <hills>1.4</hills>
+    <figure>Scatter</figure>
+    <samples><li>ResourcesRaw</li></samples>
+    <tests>
+      <li><words><li>icbm</li><li>irbm</li><li>ballistic missile</li><li>cruise missile</li><li>warhead</li><li>nuke</li><li>nuclear weapon</li><li>nuclear bomb</li><li>atomic</li><li>thermonuclear</li><li>orbital strike</li><li>orbital bombard</li><li>bombardment</li><li>annihilat</li><li>deterrence</li><li>weather control</li><li>doomsday</li><li>antigrain</li><li>launch silo</li><li>missile silo</li></words><weight>2.2</weight></li>
+    </tests>
+    <measures><li>miss distance</li><li>yield</li><li>share that got through</li><li>time to target</li></measures>
+    <against><li>range</li><li>height at the top of the arc</li><li>weight of the payload</li><li>strength of the wind aloft</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldArts</defName>
+    <label>arts and music</label>
+    <description>Sculpture, painting, instruments and the music played on them, and what makes a place beautiful.</description>
+    <iconThing>SculptureSmall</iconThing>
+    <order>85</order>
+    <figure>Bars</figure>
+    <samples><li>StoneBlocks</li><li>Textiles</li></samples>
+    <projects><li>Harp</li><li>Harpsichord</li><li>Piano</li></projects>
+    <tests>
+      <li><words><li>sculpt</li><li>statue</li><li>artwork</li><li>artful</li><li>art display</li><li>painting</li><li>mural</li><li>tapestry</li><li>music</li><li>instrument</li><li>harp</li><li>piano</li><li>pipe organ</li><li>guitar</li><li>violin</li><li>flute</li><li>lute</li><li>obelisk</li><li>monument</li><li>rug</li><li>gallery</li><li>theatre</li><li>theater</li><li>dance</li><li>choir</li></words><weight>1.2</weight></li>
+    </tests>
+    <measures><li>how many stopped to look</li><li>how long they listened</li><li>beauty of the room</li><li>pieces sold</li></measures>
+    <against><li>hours of work</li><li>hands at work</li><li>size of the piece</li><li>light in the room</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldSpace</defName>
+    <label>space and orbit</label>
+    <description>Starships, gravships, shuttles, satellites, and everything that leaves the ground for good.</description>
+    <iconThing>Ship_SensorCluster</iconThing>
+    <order>95</order>
+    <commonality>0.7</commonality>
+    <leastTech>Industrial</leastTech>
+    <hills>1.2</hills>
+    <figure>Curve</figure>
+    <samples><li>ResourcesRaw</li></samples>
+    <helperSkill>Construction</helperSkill>
+    <projects><li>ShipBasics</li><li>ShipCryptosleep</li><li>ShipEngine</li><li>ShipReactor</li><li>ShipSensorCluster</li><li>BasicGravtech</li><li>StandardGravtech</li><li>AdvancedGravtech</li><li>OrbitalTech</li><li>Shuttles</li></projects>
+    <tests>
+      <li><words><li>orbit</li><li>satellite</li><li>starflight</li><li>starship</li><li>spaceship</li><li>space station</li><li>gravship</li><li>grav engine</li><li>gravcore</li><li>gravfield</li><li>gravtech</li><li>shuttle</li><li>asteroid</li><li>lunar</li><li>hypersonic</li></words><weight>1.5</weight></li>
+    </tests>
+    <measures><li>height reached</li><li>fuel to orbit</li><li>days aloft</li><li>drift off course</li></measures>
+    <against><li>mass at launch</li><li>angle of the climb</li><li>hours since launch</li><li>distance from the planet</li></against>
   </Phobos.Radio.JointFieldDef>
 </Defs>

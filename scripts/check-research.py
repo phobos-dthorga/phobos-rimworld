@@ -116,6 +116,59 @@ def game_research(game):
     return names
 
 
+def game_shareable(game):
+    """The game's and its expansions' projects people research at a bench (a cost, and no knowledge category, as Anomaly's have), or None with no game."""
+    if game is None or not (game / 'Data').is_dir():
+        return None
+    elements, named = [], {}
+    for path in (game / 'Data').glob('*/Defs/**/*.xml'):
+        root = parse(path)
+        if root is None:
+            continue
+        for element in root.findall(PROJECT_TAG):
+            elements.append(element)
+            if element.get('Name'):
+                named[element.get('Name')] = element
+
+    def value(element, tag):
+        for _ in range(20):
+            if element is None:
+                return None
+            if element.find(tag) is not None:
+                return (element.findtext(tag) or '').strip()
+            element = named.get(element.get('ParentName') or '')
+        return None
+
+    return {(element.findtext('defName') or '').strip() for element in elements
+            if element.get('Abstract', '').lower() != 'true' and element.findtext('defName')
+            and float(value(element, 'baseCost') or 0) > 0 and value(element, 'knowledgeCategory') is None}
+
+
+JOINT_FIELDS = Path('PhobosRadioFramework') / 'Common' / 'Defs' / 'Radio' / 'JointFields.xml'
+
+
+def joint_field_errors(mods_dir, shareable):
+    """Every project of the game and its expansions is pinned to one field of joint research, once (Radio 0.382.0, the owner's choice of 10 Dec 2026:
+    vanilla is always a given), and every pin there names one of them, so a misspelt pin is caught."""
+    path = mods_dir / JOINT_FIELDS
+    root = parse(path) if path.is_file() else None
+    if root is None:
+        return [] if not path.is_file() else [f'{JOINT_FIELDS.as_posix()}: does not parse']
+    errors, pinned = [], {}
+    for field in root:
+        name = field.findtext('defName')
+        for li in field.findall('projects/li'):
+            project = (li.text or '').strip()
+            if project in pinned:
+                errors.append(f'joint research: {project} is pinned to both {pinned[project]} and {name}')
+            pinned.setdefault(project, name)
+            if project not in shareable:
+                errors.append(f'joint research: {name} pins {project}, which is not research the game or its expansions define')
+    for project in sorted(shareable - pinned.keys()):
+        errors.append(f'joint research: the game\'s {project} is pinned to no field in {JOINT_FIELDS.as_posix()}')
+    return errors
+
+
 def read_mods(mods_dir):
     """Our XML, parsed: projects, tabs, every (path, root) and every (path, text)."""
     files = []
@@ -295,10 +348,14 @@ def main(argv=None):
     parser.add_argument('--game', help='RimWorld install folder')
     parser.add_argument('--mods', default=str(ROOT / 'mods'), help='folder of mods to check')
     args = parser.parse_args(argv)
-    known = game_research(find_game(args.game))
+    game = find_game(args.game)
+    known = game_research(game)
     if known is None:
-        print('No installed game found: hard requirements were not compared with the game\'s research.')
+        print('No installed game found: hard requirements were not compared with the game\'s research, nor joint research\'s fields with it.')
     errors = check(Path(args.mods), known)
+    shareable = game_shareable(game)
+    if shareable is not None:
+        errors.extend(joint_field_errors(Path(args.mods), shareable))
     for error in errors:
         print(error)
     print(f'{len(errors)} problem(s) in the research tree.')

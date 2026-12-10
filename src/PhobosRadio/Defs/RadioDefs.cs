@@ -622,6 +622,9 @@ public class RadioRulesDef : Def
     public float jointRoadTiles = 60f;
     /// <summary>The highest tech level of project a town with no radio helps with in the fields it is good at; in any other, its own level.</summary>
     public RimWorld.TechLevel jointElderMostTech = RimWorld.TechLevel.Industrial;
+    /// <summary>The part of its usual share a town adds to a project above every town in the world, when it is among the best there are and stretches to help
+    /// (Radio 0.382.0; an agent default, the owner's "cap, but slower").</summary>
+    public float jointBeyondShare = 0.5f;
     /// <summary>What a visitor learns of research in each hour of reading papers out, or notes home.</summary>
     public float jointVisitorLearning = 100f;
     /// <summary>The hours a day somebody is taken to be at the bench, for what a project would gain.</summary>

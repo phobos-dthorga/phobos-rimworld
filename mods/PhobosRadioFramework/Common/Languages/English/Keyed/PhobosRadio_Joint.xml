@@ -62,6 +62,7 @@
   <PhobosRadioJoint_InterestTip>They are taken up with this now, and add a little more to it. That changes with the quadrum.</PhobosRadioJoint_InterestTip>
   <PhobosRadioJoint_FieldNone>In no field of its own.</PhobosRadioJoint_FieldNone>
   <PhobosRadioJoint_FieldGood>Field: {FIELD}. {RESEARCHER}'s town is good at it, so their notes are worth {EXTRA} more of the bench work you send.</PhobosRadioJoint_FieldGood>
+  <PhobosRadioJoint_Stretches>No town anywhere knows this yet. {RESEARCHER}'s town is among the most advanced there are, and will stretch to help, but their notes are worth only {PART} of what they usually would.</PhobosRadioJoint_Stretches>
   <PhobosRadioJoint_FieldOther>Field: {FIELD}. {RESEARCHER} can help with it, but it is not what their town is good at.</PhobosRadioJoint_FieldOther>
 
   <!-- What it waits for. -->

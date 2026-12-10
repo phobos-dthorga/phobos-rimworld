@@ -9,6 +9,7 @@
 - **A town kept waiting 15 days writes to ask; 10 days later it closes the file**, for 3 goodwill. Any work on it starts the days again.
 - **Only your own bench work counts.** Techprints and bought research are never sent.
 - **It pays most on big projects**, and over several with the same researcher.
+- **A project beyond every town in the world** (Archotech research, which no faction knows) **can still be shared with the most advanced towns there are**, but their notes are worth **half** as much. Other towns say it is beyond them.
 
 ## How to begin
 
@@ -39,7 +40,8 @@ Settings (Calling page): **Research together with friendly towns** and **Towns c
 
 **Every town is good at two or three fields.** Select it on the world map, or look under its name in the window. In the list of projects, its own fields come first, with a coloured edge.
 
-- **The fields**: growing, food and drink, medicine, arms, clothing and armour, power and heat, making and materials, building, engines and machines, signals and computing. A project that fits none is **general**.
+- **The fields**: growing, food and drink, medicine, genes and the mind, arms, strategic weapons, clothing and armour, power and heat, making and materials, building, arts and music, engines and machines, space and orbit, signals and computing. A project that fits none is **general**.
+- **Research from other mods finds its field by itself**, from what it unlocks; where it unlocks nothing, from the research before and after it in the tree, and then from its tab. The game's and its expansions' own research is always in the field you would expect.
 - **Land counts.** A cold town is more often good at clothing and heat, a fertile one at growing.
 - **One field is what they are taken up with now.** It changes each quadrum.
 

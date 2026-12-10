@@ -116,6 +116,28 @@ class CheckResearchTests(unittest.TestCase):
     def test_the_shipped_tree_passes_without_a_game(self):
         self.assertEqual([], research.check(Path(ROOT) / 'mods', None))
 
+    def joint_errors(self, fields, shareable):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / research.JOINT_FIELDS
+            path.parent.mkdir(parents=True)
+            path.write_text(f'<Defs>{fields}</Defs>', encoding='utf-8')
+            return research.joint_field_errors(Path(folder), shareable)
+
+    @staticmethod
+    def field(name, *pins):
+        return f'<Phobos.Radio.JointFieldDef><defName>{name}</defName><projects>{"".join(f"<li>{p}</li>" for p in pins)}</projects></Phobos.Radio.JointFieldDef>'
+
+    def test_every_game_project_pinned_once_passes(self):
+        self.assertEqual([], self.joint_errors(self.field('A', 'Machining') + self.field('B', 'Electricity'), GAME))
+
+    def test_a_game_project_with_no_field_is_caught(self):
+        self.assertIn('Electricity is pinned to no field', ' '.join(self.joint_errors(self.field('A', 'Machining'), GAME)))
+
+    def test_a_project_pinned_twice_or_misspelt_is_caught(self):
+        found = ' '.join(self.joint_errors(self.field('A', 'Machining', 'Electricity') + self.field('B', 'Machining', 'Electricty'), GAME))
+        self.assertIn('Machining is pinned to both A and B', found)
+        self.assertIn('B pins Electricty', found)
+
 
 if __name__ == '__main__':
     unittest.main()

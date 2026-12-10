@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.382.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Four more fields of research for joint research.** Genes and the mind, strategic weapons, arts and music, and space and orbit, so research from the expansions and from mods
+  (missiles and warheads, gene work, instruments, gravships) finds a field, and towns good at it. Their words and figures are agent-authored, for the owner's review.
+- **Research beyond every town can be shared with the most advanced towns there are.** A project above every faction with a town in your world, such as Archotech research, which no
+  faction knows, is no longer refused by all of them: the towns of the most advanced factions stretch to help, for half their usual share, and the project's tooltip says so.
+
+### Changed
+
+- **Every project of the game and its expansions is in the field you would expect.** Each is named in its field, so air conditioning is power and heat, not food, and machining is
+  making, not clothing. A project from another mod that unlocks nothing of its own now takes the field of the research before and after it in the tree, then its tab's.
+
+### For modders
+
+- **A field may pin research by name.** JointFieldDef has a projects list, and the dev action that logs every project's field marks how each one came by it.
+
+### Save compatibility
+
+- Safe to add to a game in progress: nothing new is saved.
+
 ## [0.381.0] - 2026-12-10 - Draft
 
 ### Added

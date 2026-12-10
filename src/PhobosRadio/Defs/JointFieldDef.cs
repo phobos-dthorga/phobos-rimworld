@@ -79,6 +79,11 @@ public class JointFieldDef : Def
 {
     /// <summary>How a project is known to be in it: everything the project unlocks goes by every test, and counts with the weight of the best that passes.</summary>
     public List<JointFieldTest> tests = new();
+    /// <summary>
+    /// Research projects, by name, that are in it whatever they unlock (Radio 0.382.0): the game's and its expansions' own, so they are always where a person would
+    /// look for them, and any a modder adds. Names, so one from a mod or an expansion that is not there is no error. A name two fields pin goes to the first in order.
+    /// </summary>
+    [NoTranslate] public List<string> projects = new();
     /// <summary>Where it stands among the others, the lowest first.</summary>
     public int order;
     public ThingDef? iconThing;

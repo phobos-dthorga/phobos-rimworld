@@ -447,9 +447,13 @@ public class Window_JointResearch : KitPanel
         Widgets.EndGroup();
     }
 
-    string FieldText(JointChoice choice) => choice.Field == null ? "PhobosRadioJoint_FieldNone".Translate().Resolve()
+    string FieldText(JointChoice choice) => (choice.Field == null ? "PhobosRadioJoint_FieldNone".Translate().Resolve()
         : (choice.GoodAt ? "PhobosRadioJoint_FieldGood" : "PhobosRadioJoint_FieldOther").Translate(choice.Field.label.Named("FIELD"), person!.Name.Named("RESEARCHER"),
-            JointFields.ExtraFor(town, choice.Project).ToString("P0").Named("EXTRA")).Resolve();
+            JointFields.ExtraFor(town, choice.Project).ToString("P0").Named("EXTRA")).Resolve()) + StretchText(choice.Project);
+
+    /// <summary>For a project above every town in the world: that this researcher stretches to help, and for how much less (Radio 0.382.0).</summary>
+    string StretchText(ResearchProjectDef of) => JointResearch.StretchOf(town, of) is var part && part < 1f
+        ? "\n\n" + "PhobosRadioJoint_Stretches".Translate(person!.Name.Named("RESEARCHER"), part.ToString("P0").Named("PART")).Resolve() : "";
 
     static string CostText(ResearchProjectDef project) =>
         "PhobosRadioJoint_Cost".Translate(Find.ResearchManager.GetProgress(project).ToString("N0").Named("DONE"), project.Cost.ToString("N0").Named("COST")).Resolve();

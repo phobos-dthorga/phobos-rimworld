@@ -104,6 +104,9 @@ Everything is a Def:
   Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
   `commonality`, `cold`, `hot`, `coast`, `hills`, `fertile` and `leastTech` say which towns are good at it; `figure` (`Curve`, `Bars`, `Scatter`), `measures` and `against` are for its papers'
   figures. **To see where every project of your list went**, use the dev action **Joint research: log every project's field**. What a field adds is `fieldShare` and `interestShare` in `jointWork`.
+  **`projects`** (0.382.0) pins research by name to a field, whatever it unlocks: every project of the game and its expansions is pinned, and a mod may pin its own with a patch. A project that
+  neither a pin nor its own unlocks place takes the field most of its neighbours in the tree are in, then its tab's where four in ten of that tab share one; the dev action marks each such project.
+  **A project above every town in the world** (0.382.0) may be shared with the towns of the most advanced factions there are, for `jointBeyondShare` of their share, in `RadioRulesDef`.
 - **What a town asks for in return** (0.165.0) is a `Phobos.Radio.JointAskDef` (`JointAsks.xml`). Its `workerClass` says what counts: `JointAskBench`, `JointAskWatch` (a log: each hour counts
   while a station works and any one of `things`, by defName, has power; with none listed, the station alone), `JointAskWeather`, `JointAskRadar`, `JointAskSoundings`, `JointAskPicture`,
   `JointAskSamples`, or a `JointAskWorker` of your own. **A new kind of log needs no code.** `fields` are those it suits, `leastHoursSaved` the least the notes must have saved for it to be asked,

@@ -282,6 +282,7 @@ public static class JointResearch
         JointPapers.Clear();
         JointInitiative.Clear();
         JointNet.Clear();
+        bestInWorld = (-1, TechLevel.Undefined);
     }
 
     public static void ExposeData()
@@ -330,7 +331,8 @@ public static class JointResearch
 
     static string? ProjectRefusal(ResearchProjectDef project, Map home, Settlement town)
     {
-        if (town.Faction is { } faction && faction.def.techLevel < project.techLevel && !ElderKnows(project, town)) return "PhobosRadioJoint_BeyondThem".Translate(town.Label.Named("TOWN")).Resolve();
+        if (town.Faction is { } faction && faction.def.techLevel < project.techLevel && !ElderKnows(project, town) && !Stretches(project, faction))
+            return "PhobosRadioJoint_BeyondThem".Translate(town.Label.Named("TOWN")).Resolve();
         if (partners.FirstOrDefault(partner => partner.project == project) is { } with)
             return "PhobosRadioJoint_WithAnother".Translate(with.researcher.Named("RESEARCHER"), with.townName.Named("TOWN")).Resolve();
         return BenchFor(project, home) == null ? "PhobosRadioJoint_NoBench".Translate().Resolve() : null;
@@ -339,6 +341,39 @@ public static class JointResearch
     /// <summary>A town with no radio knows its own fields better than its tools would say (Radio 0.168.0, DL70).</summary>
     static bool ElderKnows(ResearchProjectDef project, Settlement town) =>
         JointJourneys.NoRadio(town) && project.techLevel <= RadioRulesDef.Current.jointElderMostTech && JointFields.GoodAt(town, project);
+
+    /// <summary>The highest tech level of any faction with a town in this world, and the game hour it was read in.</summary>
+    static (int Hour, TechLevel Best) bestInWorld = (-1, TechLevel.Undefined);
+
+    /// <summary>The highest tech level of any other faction with a town in this world, read once a game hour (one pass over the towns).</summary>
+    public static TechLevel BestInWorld
+    {
+        get
+        {
+            int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
+            if (bestInWorld.Hour == hour) return bestInWorld.Best;
+            TechLevel best = TechLevel.Undefined;
+            foreach (Settlement each in Find.WorldObjects.Settlements)
+                if (each.Faction is { IsPlayer: false } faction && faction.def.techLevel > best) best = faction.def.techLevel;
+            bestInWorld = (hour, best);
+            return best;
+        }
+    }
+
+    /// <summary>
+    /// Whether a faction's towns stretch to help with a project beyond what they know (Radio 0.382.0; the owner's "cap, but slower", 10 Dec 2026): the project is
+    /// above every town in this world, and this faction's are among the best there are. Archotech research, say, which no faction anywhere knows, can then be done
+    /// with the most advanced towns there are, whatever mods are loaded, for a smaller share (<see cref="RadioRulesDef.jointBeyondShare"/>).
+    /// </summary>
+    public static bool Stretches(ResearchProjectDef? project, Faction? faction) =>
+        project != null && faction != null && project.techLevel > faction.def.techLevel && faction.def.techLevel >= BestInWorld;
+
+    /// <summary>The part of its usual share a town adds to a project: the rules' smaller part where it stretches, else all of it.</summary>
+    public static float StretchOf(Settlement? town, ResearchProjectDef? project) => Stretches(project, town?.Faction) ? RadioRulesDef.Current.jointBeyondShare : 1f;
+
+    /// <summary>What to give the plan as a town's extra so its whole share comes to <paramref name="part"/> of what it would be (the plan takes an extra on top, not a part of the whole).</summary>
+    static double PartOfExtra(double trust, double extra, float part) =>
+        part >= 1f ? extra : JointWorkRule.Share(trust, Figures, extra) * part - JointWorkRule.Share(trust, Figures);
 
     /// <summary>Why nothing can be begun with a town now, whatever the project; or null.</summary>
     public static string? TownRefusal(Map home, Settlement town)
@@ -775,7 +810,12 @@ public static class JointResearch
         ResearchProjectDef? about = round.project;
         float cost = Math.Max(1f, about?.Cost ?? 1f);
         // What they add is by how well they knew the colony when they worked on it.
-        round.worth = round.work * (float)JointWorkRule.Share(partner.Trust, Figures, round.extra + round.bonus);
+        // A town stretching beyond what it knows gives a smaller part of it (Radio 0.382.0).
+        float stretch = StretchOf(partner.town, about);
+        round.worth = round.work * (float)JointWorkRule.Share(partner.Trust, Figures, round.extra + round.bonus) * stretch;
+        if (stretch < 1f && Seen.Wants("radio.joint-stretch"))
+            Seen.Note("radio.joint-stretch", null, partner.townName + ": " + about?.label, null,
+                new[] { new KeyValuePair<string, double>("part", stretch), new KeyValuePair<string, double>("worth", round.worth) });
         round.stage = JointRoundStage.Home;
         partner.sent += Math.Min(1f, round.work / cost);
         bool done = about is { IsFinished: true };
@@ -944,7 +984,8 @@ public static class JointResearch
         // With no mail between the two, it is reckoned with somebody who stays in the town and reads it all out.
         bool mail = !JointJourneys.NoRadio(town) && MailHours(LeastWork(project, JointWay.Mail), project.Cost, home, town) != null;
         return JointWorkRule.Plan(project.Cost, Find.ResearchManager.GetProgress(project), given, partner?.Trust ?? 0f, BestPerHour(home, project), RadioRulesDef.Current.jointBenchHoursADay,
-            work => mail ? MailHours(work, project.Cost, home, town) : JointJourneys.VoiceHours(work, project.Cost), Figures, JointFields.ExtraFor(town, project), mail ? null : MostWork(JointWay.Voice));
+            work => mail ? MailHours(work, project.Cost, home, town) : JointJourneys.VoiceHours(work, project.Cost), Figures,
+            PartOfExtra(partner?.Trust ?? 0f, JointFields.ExtraFor(town, project), StretchOf(town, project)), mail ? null : MostWork(JointWay.Voice));
     }
 
     /// <summary>The hours a round by mail would be away; null when neither data radio nor a satellite joins the two.</summary>

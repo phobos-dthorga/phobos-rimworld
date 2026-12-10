@@ -2003,6 +2003,7 @@
       "its saving counted": [{"key": "radio.forecast-saved", "variant": "subscriber"}],
       "a wrong forecast counted": [{"key": "radio.forecast-missed"}]
     }},
+    "2217": [{"key": "radio.joint-stretch", "expect": {"part": "< 1", "worth": "> 0"}}],
     "2213": [{"key": "framework.held-after-load"}],
     "2214": {"parts": {
       "a warning stage leaves its message to the alert": [{"key": "vehicles.attention-alert"}],
