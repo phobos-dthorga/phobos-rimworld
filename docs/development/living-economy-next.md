@@ -344,7 +344,7 @@ town looks once in a small dictionary. **Save**: one line a subscriber, and the 
 ## Further directions (10 Dec 2026)
 
 Written down on the owner's word ("write the others down"), after a check that none is built and that no other session holds any. **Design
-only.** The owner's questions are on the Decisions page.
+only.** The owner answered its questions the same day: see "The owner's answers" below.
 
 ### A planting calendar from the colony's own frosts (PC)
 
@@ -379,6 +379,15 @@ setting still bounds it.
 | WI3 | **Keep a setting**: a chosen figure written to a patch of the rules Def, as the owner's own | **Changes** tuning from code to play | Once | Low: a figure outside the tested range, warned of |
 
 Kit and Companion work (game-free: every game with a replay gets it), not a mod's.
+
+### The owner's answers (10 Dec 2026, on the Decisions page)
+
+| Question | The owner's answer [O] | What it means for the build |
+| --- | --- | --- |
+| Where the planting calendar shows (PC2) | "The card and the almanac's year. Perhaps we can somehow create a link between that and the Forecast widget too, the one that shows a three day forecast of the weather ... Clicking the forecast widget takes you to or near the Almanac, while preserving the larger, forecast, UI, or much of it anyhow." | The calendar goes on the forecast window and in the almanac's year. A click on the small weather card still opens the forecast window, which keeps most of what it shows and gains a way through to the Ledger's Almanac page (a button or the calendar itself as a link) [A: how the link looks] |
+| Whether people may come to the colony's door (PL2) | "Yes, a few, behind a setting" | PL2 is built with a setting for how many may come, through the game's own joiner and visitor events, never a threat |
+| How many leave (PL1) | "By depth and length" | The share leaving is a figure of the recession's depth and how many quadrums it has lasted: no dice |
+| Whether to start the what-if page (WI1) | "Yes, sliders over my save, but all of this will be a plugin so that those without this mod don't get confused." | WI is a D'thorga Companion plugin over the kit's `replay`, shown only where this repository's economy is present |
 
 ## How a session picks one up
 
