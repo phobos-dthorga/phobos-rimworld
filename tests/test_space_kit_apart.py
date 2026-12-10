@@ -3,7 +3,8 @@
 The owner's card of 10 Dec 2026: the orbit core goes in D'thorga Framework, as a kit folder like the UI kit, and the Radio keeps what is radio.
 The kit lives in ``src/PhobosFramework/Space`` and the namespace ``Phobos.Framework.Space``. It may use the game, the Framework's game-free rules
 (``Phobos.Framework.Rules``, where the vector it shares with the galaxy rules lives), the world helpers (``Phobos.Framework.WorldMap``), the kept
-answers (``Phobos.Framework.Persistence``, for its cache of passes) and the log, and **nothing of the radio**. Its game-free rules
+answers (``Phobos.Framework.Persistence``, for its cache of passes), the UI kit (``Phobos.Framework.Kit``, which itself stands apart: the planner's
+globe is drawn on it since SK10) and the log, and **nothing of the radio**. Its game-free rules
 (``Space/Rules``) use nothing of the game either, since the rule tests compile them with no RimWorld. This test reads the kit's C# as text,
 with the UI kit's test's readers, and refuses:
 
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / 'src' / 'PhobosFramework' / 'Space'
 RULES = KIT / 'Rules'
 ALLOWED = ('Phobos.Framework.Space', 'Phobos.Framework.Rules', 'Phobos.Framework.WorldMap', 'Phobos.Framework.Persistence',
-           'Phobos.Framework.Logging', 'Phobos.Logging')
+           'Phobos.Framework.Kit', 'Phobos.Framework.Logging', 'Phobos.Logging')
 GAME = ('Verse', 'RimWorld', 'UnityEngine', 'HarmonyLib', 'LudeonTK')
 
 
@@ -51,7 +52,7 @@ class SpaceKitApart(unittest.TestCase):
             self.assertTrue(re.search(r'^namespace\s+Phobos\.Framework\.Space\s*;', text, re.M), f'{path.name} is in the kit folder but not its namespace')
             game_free = RULES in path.parents
             problems += [f'{path.relative_to(ROOT).as_posix()}: {offence}' for offence in offences(text, forbidden, game_free)]
-        self.assertEqual([], problems, 'The satellite kit may use only the game, the game-free rules, the world helpers, kept answers and the log:\n'
+        self.assertEqual([], problems, 'The satellite kit may use only the game, the game-free rules, the world helpers, kept answers, the UI kit and the log:\n'
                          + '\n'.join(problems))
 
     def test_the_kit_has_its_rules_and_its_cache(self):

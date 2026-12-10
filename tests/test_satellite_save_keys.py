@@ -114,6 +114,21 @@ class SatelliteSaveKeys(unittest.TestCase):
         geo = {item for item, kind in named.items() if kinds[kind] == 'PhobosRadio_SpaceKindGeoBase'}
         self.assertEqual({'PhobosRadio_SatelliteGeo', 'PhobosRadio_SatelliteBigDish'}, geo)
 
+    def test_the_planners_saved_plans_keep_their_names(self):
+        """SK10: the planner's plans and launches load as before. Their classes stay in the Radio by name, in the namespace saves know (a list
+        saves an element's class when it is not the list's own), and every key is the one saves have held since Radio 0.239.0 and 0.240.0."""
+        plans = (ROOT / 'src' / 'PhobosRadio' / 'Space' / 'SatellitePlans.cs').read_text(encoding='utf-8')
+        self.assertRegex(plans, r'(?m)^namespace\s+Phobos\.Radio\.Services\s*;')
+        expected = {
+            'WorldComponent_PhobosSatellitePlans': {'PhobosSatPlan_Places', 'PhobosSatPlan_Launches'},
+            'PlannedLaunch': {'PhobosSatLaunch_Kind', 'PhobosSatLaunch_Silo', 'PhobosSatLaunch_Heading', 'PhobosSatLaunch_Slot',
+                              'PhobosSatLaunch_Tick', 'PhobosSatLaunch_Order', 'PhobosSatLaunch_Lettered'},
+            'PlannedPlace': {'PhobosSatPlace_Tile', 'PhobosSatPlace_Label', 'PhobosSatPlace_Voice', 'PhobosSatPlace_Data'},
+        }
+        for name, keys in expected.items():
+            self.assertRegex(plans, r'public sealed class ' + name + r'\b', f'{name} must stay, by name, where saves find it')
+            self.assertEqual(keys, set(LOOK.findall(class_body(plans, name))), f'{name} saves other keys than saves hold')
+
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')
         self.assertNotEqual(SAVED, set(LOOK.findall(renamed)) | set(keys_record(renamed, 'SatelliteKeys')))

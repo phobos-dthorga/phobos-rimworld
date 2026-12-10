@@ -12,233 +12,63 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// A satellite tried in the planner before it is built (slice 16 of the 6 Dec 2026 round; SPL8 in docs/development/satellite-planner.md): a
-/// kind, a silo, a heading and a launch time. Its orbit is worked out by the same rules as a real one's (<see cref="SatelliteOrbitRule"/>,
-/// <see cref="SatelliteSky.TrackFor"/>), from the silo's tile at the launch time, so its track and cover are what a launch then would give.
-/// Never saved: it lives while the planner is open [A]; saved plans are SPL11.
+/// satellite item, a silo, a heading and a launch time. Since Radio 0.394.0 its orbit is the satellite kit's <see cref="SpaceTrial"/> (SK10 in
+/// docs/development/satellite-kit.md), worked out by the same rules as a real one's from the silo's tile at the launch time, so its track and cover
+/// are what a launch then would give. This class keeps what is the Radio's: the item, the silo and the radio rules' figures. Never saved: it lives
+/// while the planner is open [A]; saved plans are SPL11.
 /// </summary>
-public sealed class TrialSatellite
+public sealed class TrialSatellite : SpaceTrial
 {
-    /// <summary>How far one press turns the heading, in degrees [authored].</summary>
-    public const float HeadingStep = 15f;
-
     public ThingDef Kind { get; private set; }
     public Building Silo { get; private set; }
-    public float HeadingDegrees { get; private set; }
-    /// <summary>For a geostationary one: how far east of the silo's longitude it stands, in degrees (SPL13).</summary>
-    public float SlotDegrees { get; private set; }
-    /// <summary>When it would launch, in absolute ticks.</summary>
-    public long LaunchTick { get; private set; }
-    /// <summary>Raised each time anything about it changes, so what was worked out from it is worked out again.</summary>
-    public int Version { get; private set; }
-
-    Vec3 u, v;
-    readonly Dictionary<PlanetTile, SkyTrack?> tracks = new();
 
     public TrialSatellite(ThingDef kind, Building silo)
     {
         Kind = kind;
         Silo = silo;
-        LaunchTick = Find.TickManager.TicksAbs;
         Plan();
     }
 
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(Kind);
-    public bool Geostationary => Payload.Kind.geostationary;
-    public double HeightMetres => Payload.Kind.heightMetres > 0f ? Payload.Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
+    public override bool Geostationary => Payload.Kind.geostationary;
+    public override double HeightMetres => Payload.Kind.heightMetres > 0f ? Payload.Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
     public PlanetTile SiloTile => Silo.Map?.Tile ?? PlanetTile.Invalid;
+    public override PlanetTile FromTile => SiloTile;
+    public override int LapTicks => Satellites.LapTicks;
+    public override SpaceSky Sky => SatelliteSky.Sky;
+    public override float SlotReachDegrees => RadioRulesDef.Current.satelliteGeoSlotReachDegrees;
 
     public void SetKind(ThingDef kind) => Change(() => Kind = kind);
     public void SetSilo(Building silo) => Change(() => Silo = silo);
-    public void Turn(float degrees) => Change(() => HeadingDegrees = ((HeadingDegrees + degrees) % 360f + 360f) % 360f);
-    public void SetHeading(float degrees) => Change(() => HeadingDegrees = (degrees % 360f + 360f) % 360f);
-
-    /// <summary>Moves a geostationary slot east or west, within the rules' reach of the silo.</summary>
-    public void Slide(float degrees)
-    {
-        float reach = RadioRulesDef.Current.satelliteGeoSlotReachDegrees;
-        Change(() => SlotDegrees = Mathf.Clamp(SlotDegrees + degrees, -reach, reach));
-    }
-
-    /// <summary>Launches at a moment, keeping the rest (the window search, SPL9).</summary>
-    public void SetLaunch(long ticksAbs) => Change(() => LaunchTick = System.Math.Max(Find.TickManager.TicksAbs, ticksAbs));
-
-    /// <summary>Its orbit's inclination, in degrees (SPL12): never below the silo's latitude.</summary>
-    public float InclinationDegrees => Geostationary ? 0f : (float)(SatelliteOrbitRule.InclinationRadians(u, v) * Mathf.Rad2Deg);
-
-    /// <summary>Moves the launch by whole hours, never before now.</summary>
-    public void Shift(int hours) => Change(() => LaunchTick = System.Math.Max(Find.TickManager.TicksAbs, LaunchTick + (long)hours * GenDate.TicksPerHour));
-
-    /// <summary>Hours from now to the launch, 0 once it is due.</summary>
-    public float HoursAway => Mathf.Max(0f, (LaunchTick - Find.TickManager.TicksAbs) / (float)GenDate.TicksPerHour);
-
-    void Change(System.Action change)
-    {
-        change();
-        Plan();
-    }
-
-    void Plan()
-    {
-        tracks.Clear();
-        Version++;
-        if (!SiloTile.Valid) return;
-        Vector3 over = Find.WorldGrid.GetTileCenter(SiloTile).normalized;
-        (u, v) = SatelliteOrbitRule.Plane(WorldObject_PhobosSatellite.ToVec(over), HeadingDegrees * Mathf.Deg2Rad);
-        // Geostationary: over the equator at the silo's longitude, as a real launch puts it.
-        if (Geostationary) u = WorldObject_PhobosSatellite.ToVec(WorldObject_PhobosSatellite.GeoSlot(over, SlotDegrees));
-    }
-
-    /// <summary>Its clock at an absolute tick: ticks since its launch, below 0 before it.</summary>
-    public double Clock(long ticksAbs) => ticksAbs - LaunchTick;
-
-    /// <summary>Where it would stand at an absolute tick (at its launch point before the launch).</summary>
-    public Vector3 DirectionAt(long ticksAbs)
-    {
-        if (Geostationary) return WorldObject_PhobosSatellite.ToUnity(u);
-        long since = System.Math.Max(0L, ticksAbs - LaunchTick);
-        double phase = SatelliteOrbitRule.Phase(since, Satellites.LapTicks);
-        return WorldObject_PhobosSatellite.ToUnity(SatelliteOrbitRule.Direction(u, v, phase, SatelliteOrbitRule.TurnRadians(since, GenDate.TicksPerDay)));
-    }
-
-    /// <summary>Its way across a tile's sky, worked out once for each version.</summary>
-    public SkyTrack? Track(PlanetTile tile)
-    {
-        bool up = SpacePath.InSpace(tile);
-        if (!tile.Valid || !SiloTile.Valid || !up && !Phobos.Framework.WorldMap.WorldPlaces.OnSurface(tile)) return null;
-        if (tracks.TryGetValue(tile, out SkyTrack? track)) return track;
-        // Radio 0.258.0 (OH3): over a home in orbit, by crosslink, as a real satellite's.
-        return tracks[tile] = up
-            ? SatelliteSky.TrackFromOrbit(tile, Geostationary, WorldObject_PhobosSatellite.ToUnity(u), u, v, HeightMetres, 0.0, Satellites.LapTicks)
-            : SatelliteSky.TrackFor(tile, Geostationary, WorldObject_PhobosSatellite.ToUnity(u), u, v, HeightMetres, 0.0, Satellites.LapTicks);
-    }
 }
 
 /// <summary>
-/// When to launch (slice 17 of the 6 Dec 2026 round; SPL9 in docs/development/satellite-planner.md). A satellite's track over the ground is
-/// fixed by its silo and heading alone: the planet turns under it from its launch, so launching later only moves its passes later in the day.
-/// So a window is about the satellites already up: the time of day whose passes fill the most of a place's gaps. Each day has the same windows.
-/// <para>Cost: when asked only. One track for the heading tried (a day's passes, as for any satellite), then one walk of its passes for each
-/// step through the day (96 at 15 minutes); the best heading tries 24 headings.</para>
+/// When to launch (slice 17 of the 6 Dec 2026 round; SPL9 in docs/development/satellite-planner.md). Since Radio 0.394.0 the search is the satellite
+/// kit's (<see cref="SpaceWindows"/>, its sums <see cref="LaunchWindowRule"/>'s, SK10), and the Radio gives it its two needs: <b>talk</b>, which the
+/// satellites that pass calls on serve, and <b>data</b>, which those that carry mail or a telescope's strips serve.
 /// </summary>
+[StaticConstructorOnStartup]
 public static class LaunchWindows
 {
-    /// <summary>
-    /// One window: when, the hours a day the place would then be covered with its longest gap, and the hours the trial satellite alone would
-    /// cover there (Radio 0.316.0: with the place already covered all day, every window read "24 h, gap 0", and only these tell them apart).
-    /// </summary>
-    public readonly record struct Window(long Tick, float CoveredHours, float GapHours, float OwnHours);
+    /// <summary>Talk: the satellites that pass calls on.</summary>
+    public static readonly SpaceNeed Talk = SpaceNeeds.Register("PhobosRadio_Talk", static thing => thing is WorldObject_PhobosSatellite { Payload.relaysCalls: true });
+    /// <summary>Data: the satellites that carry mail or a telescope's strips.</summary>
+    public static readonly SpaceNeed Data = SpaceNeeds.Register("PhobosRadio_Data", static thing => thing is WorldObject_PhobosSatellite { Payload.CarriesData: true });
 
-    /// <summary>
-    /// What already covers a place, before any launch (Radio 0.316.0; the owner, 7 Dec 2026, saw every window read "24 h, gap 0" over Amber
-    /// Anchorage, which a geostationary satellite covered all day): the hours a day the satellites up now cover it, carrying the same
-    /// (talk or data), and those of them that never set there.
-    /// </summary>
-    public readonly record struct Before(float CoveredHours, IReadOnlyList<string> NeverSet)
-    {
-        /// <summary>Whether it is covered all day already, so a launch can add no hours there.</summary>
-        public bool AllDay => CoveredHours >= 24f - 0.05f;
-    }
+    static LaunchWindows() { }
 
-    /// <summary>What already covers a place for talk or data, before any launch.</summary>
-    public static Before Already(PlanetTile place, bool data)
-    {
-        var never = new List<string>();
-        foreach (WorldObject_PhobosSatellite satellite in Carrying(data))
-            if (SatelliteSky.Track(satellite, place) is { Always: true }) never.Add(satellite.Label);
-        return new Before((float)Phobos.Framework.Rules.SpanRule.Covered(OthersOver(place, data)) * 24f, never);
-    }
+    static SpaceNeed NeedOf(bool data) => data ? Data : Talk;
 
-    /// <summary>
-    /// The best times over the next day to launch the trial satellite for a place, best first, at least an hour apart: by the hours covered
-    /// together with the satellites already up that carry the same (talk or data), then the shorter longest gap, then the more hours the
-    /// trial covers by itself.
-    /// </summary>
-    public static List<Window> For(TrialSatellite trial, PlanetTile place, bool data, int most = 3)
-    {
-        var windows = new List<Window>();
-        if (trial.Track(place) is not { } track) return windows;
-        List<(double, double)> others = OthersOver(place, data);
-        RadioRulesDef rules = RadioRulesDef.Current;
-        int day = GenDate.TicksPerDay, step = System.Math.Max(1, rules.satelliteWindowStepMinutes) * GenDate.TicksPerHour / 60;
-        long now = Find.TickManager.TicksAbs;
-        var all = new List<Window>();
-        for (int at = 0; at < day; at += step)
-        {
-            // Launched "at" ticks from now and up for a long while: its passes over the day from now, as they will stand each day.
-            (float covered, float gap, float own) = With(others, track, day - at);
-            all.Add(new Window(now + at, covered * 24f, gap * 24f, own * 24f));
-        }
-        foreach (Window window in all.OrderByDescending(static w => System.Math.Round(w.CoveredHours, 1)).ThenBy(static w => w.GapHours)
-            .ThenByDescending(static w => System.Math.Round(w.OwnHours, 1)).ThenBy(static w => w.Tick))
-        {
-            if (windows.Any(w => System.Math.Abs(w.Tick - window.Tick) < GenDate.TicksPerHour)) continue;
-            windows.Add(window);
-            if (windows.Count >= most) break;
-        }
-        return windows;
-    }
+    /// <summary>What already covers a place for talk or data, before any launch (Radio 0.316.0).</summary>
+    public static SpaceWindows.Before Already(PlanetTile place, bool data) => SpaceWindows.Already(place, NeedOf(data));
 
-    /// <summary>The heading, in steps of the trial's, that covers the place most, with its best window; the trial is left at that heading.</summary>
-    public static float BestHeading(TrialSatellite trial, PlanetTile place, bool data)
-    {
-        float best = trial.HeadingDegrees, bestHours = -1f, bestGap = float.MaxValue, bestOwn = -1f;
-        for (float heading = 0f; heading < 360f; heading += TrialSatellite.HeadingStep)
-        {
-            trial.SetHeading(heading);
-            if (For(trial, place, data, 1) is not { Count: > 0 } found) continue;
-            Window window = found[0];
-            // Radio 0.316.0: where every heading leaves the place covered alike (covered all day already), the one the trial covers most by itself wins.
-            bool same = System.Math.Abs(window.CoveredHours - bestHours) <= 0.05f;
-            if (window.CoveredHours > bestHours + 0.05f || same && window.GapHours < bestGap - 0.05f
-                || same && System.Math.Abs(window.GapHours - bestGap) <= 0.05f && window.OwnHours > bestOwn + 0.05f)
-                (best, bestHours, bestGap, bestOwn) = (heading, window.CoveredHours, window.GapHours, window.OwnHours);
-        }
-        trial.SetHeading(best);
-        return best;
-    }
+    /// <summary>The best times over the next day to launch the trial satellite for a place, best first, at least an hour apart.</summary>
+    public static List<LaunchWindow> For(TrialSatellite trial, PlanetTile place, bool data, int most = 3) =>
+        SpaceWindows.For(trial, place, NeedOf(data), RadioRulesDef.Current.satelliteWindowStepMinutes, most);
 
-    static IEnumerable<WorldObject_PhobosSatellite> Carrying(bool data) =>
-        Satellites.InOrbit().Where(s => !s.Dead && (data ? s.Payload.CarriesData : s.Payload.relaysCalls));
-
-    static List<(double, double)> OthersOver(PlanetTile place, bool data)
-    {
-        var spans = new List<(double, double)>();
-        double day = GenDate.TicksPerDay;
-        foreach (WorldObject_PhobosSatellite satellite in Carrying(data))
-        {
-            if (SatelliteSky.Track(satellite, place) is not { } track) continue;
-            AddPasses(spans, track, SatelliteSky.Clock(satellite), day);
-        }
-        return spans;
-    }
-
-    static (float Covered, float Gap, float Own) With(List<(double, double)> others, SkyTrack track, double clockNow)
-    {
-        var own = new List<(double, double)>();
-        AddPasses(own, track, clockNow, GenDate.TicksPerDay);
-        var spans = new List<(double, double)>(others);
-        spans.AddRange(own);
-        return ((float)Phobos.Framework.Rules.SpanRule.Covered(spans), (float)Phobos.Framework.Rules.SpanRule.LongestGap(spans),
-            (float)Phobos.Framework.Rules.SpanRule.Covered(own));
-    }
-
-    /// <summary>A track's passes over the day from its clock now, as shares of the day.</summary>
-    static void AddPasses(List<(double, double)> spans, SkyTrack track, double start, double day)
-    {
-        if (track.Always)
-        {
-            spans.Add((0.0, 1.0));
-            return;
-        }
-        double end = start + day, at = start;
-        for (int guard = 0; guard < 256; guard++)
-        {
-            SkyPass pass = track.PassOf(at);
-            if (pass.Rises >= end || pass.Sets <= at) break;
-            spans.Add(((System.Math.Max(pass.Rises, start) - start) / day, (System.Math.Min(pass.Sets, end) - start) / day));
-            at = pass.Sets + 1.0;
-        }
-    }
+    /// <summary>The heading that covers the place most, with its best window; the trial is left at that heading.</summary>
+    public static float BestHeading(TrialSatellite trial, PlanetTile place, bool data) =>
+        SpaceWindows.BestHeading(trial, place, NeedOf(data), RadioRulesDef.Current.satelliteWindowStepMinutes);
 }
 
 /// <summary>

@@ -130,6 +130,17 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     /// <summary>Its orbit as <see cref="SpaceTracks"/> reads it: asked only when a way across a sky is first worked out.</summary>
     public SpaceOrbit Orbit => new(Geostationary, Direction, U, V, HeightMetres, TurnFrom);
 
+    /// <summary>The figures its mod works a sky out by (Framework 0.605.0, SK10): none, and nothing works out its way across a sky, so it shows on
+    /// the planner's globe but in no cover or launch window. The Radio's satellite gives the radio rules'.</summary>
+    public virtual SpaceSky? Sky => null;
+
+    /// <summary>Its clock now: ticks since its launch.</summary>
+    public double Clock => Find.TickManager.TicksAbs - launchedTick;
+
+    /// <summary>Its kept way across a tile's sky, by its <see cref="Sky"/> (Framework 0.605.0, SK10); null when it never stands high enough there,
+    /// or has no sky.</summary>
+    public SkyTrack? TrackOver(PlanetTile tile) => Sky is { } sky ? SpaceTracks.Kept(this, tile, LapTicks, sky, static one => one.Orbit) : null;
+
     /// <summary>
     /// Sets its orbit: straight over the launch tile now, heading the given way (radians from north towards east); a geostationary one over the
     /// equator <paramref name="slotDegrees"/> east of the launch tile's longitude (Radio 0.240.0, SPL13). Whatever decides <see cref="Geostationary"/>

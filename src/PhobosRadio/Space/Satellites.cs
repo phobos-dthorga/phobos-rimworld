@@ -133,6 +133,8 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
     public override string Label => call.NullOrEmpty() ? base.Label : call;
     public override double HeightMetres => Kind.heightMetres > 0f ? Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
     public override int LapTicks => Satellites.LapTicks;
+    /// <summary>The radio rules' sky (Radio 0.394.0): the satellite kit works its way across each place's sky by it (SK10).</summary>
+    public override SpaceSky? Sky => SatelliteSky.Sky;
 
     /// <summary>What it carries and its call sign, set before the kit launches it (Radio 0.389.0, SK8): the payload decides its kind of orbit.</summary>
     internal void Prepare(string callSign, ThingDef? payload)
@@ -290,6 +292,9 @@ public static class RadioSatelliteDefOf
     public static ThingDef PhobosRadio_RocketLeaving = null!;
     public static ThingDef PhobosRadio_Satellite = null!;
     public static PhobosSpaceKindDef PhobosRadio_SpaceKindSatellite = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindMail = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindTelescope = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindGeo = null!;
     public static ResearchProjectDef PhobosRadio_Satellites = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }

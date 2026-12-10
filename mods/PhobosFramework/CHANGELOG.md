@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.605.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **The satellite planner's geometry is the satellite kit's** (SK10, slice 4A): a trial in the planner (SpaceTrial), the launch-window search
+  (SpaceWindows, its sums the game-free LaunchWindowRule), needs a place may have of what is in orbit (SpaceNeeds.Register), and the globe's tracks
+  and footprints of every mod's things in orbit (SpaceGlobe). A thing in orbit gives its Sky, and the kit works its passes out by it (TrackOver).
+  Kinds gain plannerColour and iconPath. Drawn only while a planner is open on its globe, as before. The kit's names may still change until they
+  are promised.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.604.0] - 2026-12-10 - Draft
 
 ### For modders

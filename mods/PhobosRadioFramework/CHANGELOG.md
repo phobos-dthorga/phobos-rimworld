@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.394.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The satellite planner works on D'thorga Framework's satellite kit** (SK10, slice 4A), and looks and plans as before: the same tracks,
+  footprints and colours, and the same launch windows for the same save. The menu of satellites to try now shows each one's picture. It costs
+  nothing while closed, and draws on the world map only while its globe is open.
+
+### For modders
+
+- **TrialSatellite derives from the kit's SpaceTrial, and LaunchWindows wraps the kit's SpaceWindows** with two needs, PhobosRadio_Talk and
+  PhobosRadio_Data; LaunchWindows.Window is now the kit's LaunchWindow. Each satellite kind has its planner colour and its item's picture as its
+  icon.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.393.0] - 2026-12-10 - Draft
 
 ### For modders

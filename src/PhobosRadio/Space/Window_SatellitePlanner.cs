@@ -33,8 +33,8 @@ public class Window_SatellitePlanner : KitPanel
     static readonly string[] ViewKeys = { "globe", "cover", "needs", "trial", "plans", "fleet" };
     /// <summary>How far one press moves a geostationary slot, in degrees [authored].</summary>
     const float SlotStep = 5f;
-    /// <summary>A pale white for the trial satellite, on the strips and the globe.</summary>
-    internal static readonly Color TrialColour = new(1f, 1f, 1f, 0.55f);
+    /// <summary>A pale white for the trial satellite, on the strips and the globe: the satellite kit's (SK10).</summary>
+    internal static readonly Color TrialColour = SpaceGlobe.TrialColour;
     KitView[]? views;
     Vector2 scroll;
     int readTick = -99999;
@@ -47,10 +47,10 @@ public class Window_SatellitePlanner : KitPanel
     /// <summary>The place launch windows are sought for (SPL9), and what was found.</summary>
     PlanetTile windowPlace = PlanetTile.Invalid;
     string windowPlaceLabel = "";
-    List<LaunchWindows.Window> windows = new();
+    List<LaunchWindow> windows = new();
     int windowsFor = -1;
     /// <summary>What already covered the place when the windows were found (Radio 0.316.0).</summary>
-    LaunchWindows.Before windowsBefore;
+    SpaceWindows.Before windowsBefore;
 
     /// <summary>The satellite being tried (SPL8), while the planner is open; null until one is started.</summary>
     public TrialSatellite? Trial { get; private set; }
@@ -394,7 +394,9 @@ public class Window_SatellitePlanner : KitPanel
         TrialSatellite trial = Trial;
         float x = rect.x;
         if (Widgets.ButtonText(new Rect(x, y, 220f, 28f), trial.Kind.LabelCap))
-            Find.WindowStack.Add(new FloatMenu(SatelliteChoices.Kinds().Select(kind => new FloatMenuOption(kind.LabelCap, () => trial.SetKind(kind))).ToList()));
+            // Radio 0.394.0 (SK10): each with its kind's icon, in its planner colour.
+            Find.WindowStack.Add(new FloatMenu(SatelliteChoices.Kinds().Select(kind => new FloatMenuOption(kind.LabelCap, () => trial.SetKind(kind),
+                PhobosSatellitePayload.Of(kind).Kind.Icon, PhobosSatellitePayload.Of(kind).Kind.plannerColour)).ToList()));
         x += 226f;
         if (Widgets.ButtonText(new Rect(x, y, 220f, 28f), "PhobosSatPlan_TrialSilo".Translate((trial.Silo.Map?.Parent?.LabelCap ?? "?").Named("PLACE"))))
             Find.WindowStack.Add(new FloatMenu(silos.Select(silo => new FloatMenuOption(silo.Map.Parent.LabelCap + ": " + silo.LabelCap, () => trial.SetSilo(silo))).ToList()));
@@ -505,7 +507,7 @@ public class Window_SatellitePlanner : KitPanel
                     : "PhobosSatPlan_AlreadyAllDay".Translate(windowPlaceLabel.Named("PLACE")).Resolve();
                 y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), why) + 4f;
             }
-            foreach (LaunchWindows.Window window in windows)
+            foreach (LaunchWindow window in windows)
             {
                 string when = "PhobosSatPlan_WindowLine".Translate(((window.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"),
                     GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"), window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP"),
@@ -632,6 +634,9 @@ public class Window_SatellitePlanner : KitPanel
 /// The planner's globe on the world map (slice 15 of the 6 Dec 2026 round; SPL5): while the planner's globe view is open, each circling
 /// satellite's track over the next two laps, over the turning ground, and every satellite's footprint now (where it stands at least the
 /// rules' least elevation up), in its kind's colour; the homes and far ground stations marked. A click on a satellite itself selects it [A].
+/// <para>Since Radio 0.394.0 the tracks, footprints and the trial satellite are drawn by the satellite kit's <see cref="SpaceGlobe"/> (SK10 in
+/// docs/development/satellite-kit.md), in each kind's planner colour, so another mod's things in orbit are drawn with ours; the Radio marks its
+/// places and keeps its legend.</para>
 /// <para>Cost: nothing while the planner is closed or on another view. Open on the globe, each track's 240 points are worked out every 250
 /// ticks and drawn as short lines each frame; a footprint is 72 short lines.</para>
 /// </summary>
@@ -640,76 +645,30 @@ public static class SatellitePlannerGlobe
     /// <summary>What a satellite is for, by its colour on the planner.</summary>
     public enum Kind { Voice, Mail, Telescope, Geostationary }
 
-    const int PointsPerLap = 120, Laps = 2, RefreshTicks = WorldObject_PhobosSatellite.LookTicks;
-    const float TrackWidth = 0.5f, FootprintWidth = 0.35f;
-
-    static readonly Dictionary<WorldObject_PhobosSatellite, Vector3[]> tracks = new();
-    static int readTick = -99999;
-    static Vector3[] trialPoints = System.Array.Empty<Vector3>();
-    static int trialVersion = -1;
-
-    /// <summary>The trial satellite's track from its launch (or now, once due) over the next laps.</summary>
-    static void ReadTrial(TrialSatellite trial, float radius)
-    {
-        trialVersion = trial.Version;
-        if (trial.Geostationary)
-        {
-            trialPoints = System.Array.Empty<Vector3>();
-            return;
-        }
-        long from = System.Math.Max(Find.TickManager.TicksAbs, trial.LaunchTick);
-        int lap = Satellites.LapTicks;
-        float lifted = radius + KitGlobe.Lift;
-        trialPoints = new Vector3[PointsPerLap * Laps + 1];
-        for (int i = 0; i < trialPoints.Length; i++) trialPoints[i] = trial.DirectionAt(from + (long)i * lap / PointsPerLap) * lifted;
-    }
-
     public static Kind KindOf(WorldObject_PhobosSatellite satellite) =>
         satellite.Geostationary ? Kind.Geostationary : satellite.Payload.telescope != null ? Kind.Telescope : satellite.Payload.CarriesMail ? Kind.Mail : Kind.Voice;
 
-    /// <summary>A kind's colour [A]: the HF rose's own palette, so the radio's world-map pictures agree.</summary>
-    public static Color ColourOf(Kind kind) => kind switch
+    /// <summary>A legend entry's colour: its kind Def's planner colour (Radio 0.394.0; the HF rose's palette before, the same colours).</summary>
+    public static Color ColourOf(Kind kind) => (kind switch
     {
-        Kind.Geostationary => HfRose.ColorOf(8),
-        Kind.Telescope => HfRose.ColorOf(2),
-        Kind.Mail => HfRose.ColorOf(6),
-        _ => HfRose.ColorOf(4),
-    };
+        Kind.Geostationary => RadioSatelliteDefOf.PhobosRadio_SpaceKindGeo,
+        Kind.Telescope => RadioSatelliteDefOf.PhobosRadio_SpaceKindTelescope,
+        Kind.Mail => RadioSatelliteDefOf.PhobosRadio_SpaceKindMail,
+        _ => RadioSatelliteDefOf.PhobosRadio_SpaceKindSatellite,
+    }).plannerColour;
 
-    public static Color ColourOf(WorldObject_PhobosSatellite satellite) => satellite.Dead ? KitColours.Dim : ColourOf(KindOf(satellite));
+    public static Color ColourOf(WorldObject_PhobosSatellite satellite) => SpaceGlobe.ColourOf(satellite);
 
     /// <summary>How far over the ground, from the point beneath it, it stands at least the least elevation up, in metres.</summary>
-    public static double FootprintMetres(WorldObject_PhobosSatellite satellite)
-    {
-        RadioRulesDef rules = RadioRulesDef.Current;
-        return SkyTrack.WidestAngle(rules.orbitPlanetRadiusMetres, satellite.HeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad) * rules.orbitPlanetRadiusMetres;
-    }
+    public static double FootprintMetres(WorldObject_PhobosSatellite satellite) => SpaceGlobe.FootprintMetres(satellite.HeightMetres, SatelliteSky.Sky);
 
     /// <summary>Draws it, from the world map's update, while the planner is open on its globe view.</summary>
     public static void Draw()
     {
-        if (Find.WindowStack.WindowOfType<Window_SatellitePlanner>() is not { ShowsGlobe: true }) return;
-        float radius = Find.WorldGrid.Surface.Radius;
-        int now = Find.TickManager.TicksGame;
-        if (now - readTick >= RefreshTicks || now < readTick) Read(radius);
-        RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
-        {
-            Material material = KitGlobe.LineMaterial(ColourOf(satellite));
-            if (tracks.TryGetValue(satellite, out Vector3[]? points))
-                for (int i = 1; i < points.Length; i++) KitGlobe.Segment(points[i - 1], points[i], material, TrackWidth);
-            float degrees = (float)(FootprintMetres(satellite) / rules.orbitPlanetRadiusMetres * Mathf.Rad2Deg);
-            KitGlobe.Ring(satellite.Direction * radius, degrees, radius, material, FootprintWidth);
-        }
-        // Radio 0.239.0 (SPL8): the trial satellite, pale, from its launch on.
-        if (Find.WindowStack.WindowOfType<Window_SatellitePlanner>()?.Trial is { } trial)
-        {
-            Material ghost = KitGlobe.LineMaterial(Window_SatellitePlanner.TrialColour);
-            if (trial.Version != trialVersion) ReadTrial(trial, radius);
-            for (int i = 1; i < trialPoints.Length; i++) KitGlobe.Segment(trialPoints[i - 1], trialPoints[i], ghost, TrackWidth);
-            KitGlobe.Ring(trial.DirectionAt(System.Math.Max(Find.TickManager.TicksAbs, trial.LaunchTick)) * radius,
-                (float)(SkyTrack.WidestAngle(rules.orbitPlanetRadiusMetres, trial.HeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad) * Mathf.Rad2Deg), radius, ghost, FootprintWidth);
-        }
+        if (Find.WindowStack.WindowOfType<Window_SatellitePlanner>() is not { ShowsGlobe: true } planner) return;
+        // The satellite kit draws every thing in orbit and the trial satellite (SK10).
+        SpaceGlobe.Draw(SatelliteSky.Sky, planner.Trial);
+        if (Seen.Wants("radio.satellite-planner-globe", null, "tracks")) Seen.Note("radio.satellite-planner-globe", null, SpaceGlobe.TracksDrawn + " tracks", "tracks");
         foreach (Map map in Find.Maps)
             if (map.IsPlayerHome) KitGlobe.Mark(Place(map.Parent, KitLabelShow.Always));
         // Radio 0.239.0 (SPL6): the places planned for.
@@ -735,23 +694,4 @@ public static class SatellitePlannerGlobe
         Size = 12f,
         Real = new GlobalTargetInfo(place),
     };
-
-    /// <summary>Each circling satellite's track from now over the next laps, a little above the ground.</summary>
-    static void Read(float radius)
-    {
-        readTick = Find.TickManager.TicksGame;
-        tracks.Clear();
-        trialVersion = -1;
-        long now = Find.TickManager.TicksAbs;
-        int lap = Satellites.LapTicks;
-        float lifted = radius + KitGlobe.Lift;
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
-        {
-            if (!satellite.Moves) continue;
-            var points = new Vector3[PointsPerLap * Laps + 1];
-            for (int i = 0; i < points.Length; i++) points[i] = satellite.DirectionAt(now + (long)i * lap / PointsPerLap) * lifted;
-            tracks[satellite] = points;
-        }
-        if (Seen.Wants("radio.satellite-planner-globe", null, "tracks")) Seen.Note("radio.satellite-planner-globe", null, tracks.Count + " tracks", "tracks");
-    }
 }

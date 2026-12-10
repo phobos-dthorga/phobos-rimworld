@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Space;
@@ -26,6 +27,18 @@ public class PhobosSpaceKindDef : Def
 
     /// <summary>How its battery wears, and what follows (Framework 0.601.0, the owner's card of 10 Dec 2026); none: it never ages.</summary>
     public PhobosSpaceWear? wear;
+
+    /// <summary>Its colour on the planner (Framework 0.605.0, SK10): its tracks, footprints, bars and rows.</summary>
+    public Color plannerColour = Color.white;
+
+    /// <summary>Its icon's texture path (Framework 0.605.0, SK10), shown beside it where the planner offers kinds; none: its world object's icon.</summary>
+    public string? iconPath;
+
+    Texture2D? icon;
+
+    /// <summary>Its icon: <see cref="iconPath"/>'s texture, else its world object's, else a plain white square (never the game's red X).</summary>
+    public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))
+        ?? worldObject?.ExpandingIconTexture ?? BaseContent.WhiteTex;
 
     public override IEnumerable<string> ConfigErrors()
     {

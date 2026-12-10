@@ -687,7 +687,9 @@
 
   <!-- Kinds in orbit: one for each satellite item (Radio 0.390.0, the owner's card of 10 Dec 2026; two, low and geostationary, from Radio 0.388.0;
        SK6 in docs/development/satellite-kit.md). A satellite item names its kind in its payload; none is the communications satellite's. The
-       abstract parents hold each orbit's figures, and how they age, once. All put up the same satellite world object. -->
+       abstract parents hold each orbit's figures, and how they age, once. All put up the same satellite world object. Each has the planner colour
+       its kind of satellite has always had there (Radio 0.390.0: the HF rose's palette; talk green, mail blue, the telescope amber, geostationary
+       violet) and its item's picture as its icon. -->
   <!-- What every satellite of ours shares: what goes up, and how it ages (Radio 0.390.0; the radio rules' figures from Radio 0.107.0, every one
        authored after AO-7's story; an approximation for the shadow). -->
   <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindBase" Abstract="True">
@@ -713,36 +715,48 @@
     <defName>PhobosRadio_SpaceKindSatellite</defName>
     <label>communications satellite</label>
     <description>A communications satellite with an FM repeater. It circles the planet in a low orbit, once a lap.</description>
+    <plannerColour>(0.55, 0.92, 0.38)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/Satellite</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
     <defName>PhobosRadio_SpaceKindLinear</defName>
     <label>linear-transponder satellite</label>
     <description>A communications satellite with a linear transponder. It circles the planet in a low orbit, once a lap.</description>
+    <plannerColour>(0.55, 0.92, 0.38)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteLinear</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
     <defName>PhobosRadio_SpaceKindMail</defName>
     <label>mail satellite</label>
     <description>A satellite that carries mail. It circles the planet in a low orbit, once a lap.</description>
+    <plannerColour>(0.35, 0.85, 1)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteMail</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
     <defName>PhobosRadio_SpaceKindTelescope</defName>
     <label>radio telescope satellite</label>
     <description>A radio telescope. It circles the planet in a low orbit, once a lap.</description>
+    <plannerColour>(1, 0.68, 0.22)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteTelescope</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
     <defName>PhobosRadio_SpaceKindGeo</defName>
     <label>geostationary satellite</label>
     <description>A large communications satellite. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
+    <plannerColour>(0.78, 0.55, 1)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteGeo</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
     <defName>PhobosRadio_SpaceKindBigDish</defName>
     <label>big-dish satellite</label>
     <description>A very large communications satellite with a great dish. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
+    <plannerColour>(0.78, 0.55, 1)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteBigDish</iconPath>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->

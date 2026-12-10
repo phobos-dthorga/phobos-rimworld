@@ -61,8 +61,7 @@ public static class SatelliteSky
     /// The satellite's way across the sky of a tile, or null when it never stands high enough there. A tile in orbit (a home up there) sees it by
     /// crosslink since Radio 0.258.0 (docs/development/radio-from-orbit.md, OH3): <see cref="TrackFromOrbit"/>.
     /// </summary>
-    public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile) =>
-        SpaceTracks.Kept(satellite, tile, Satellites.LapTicks, Sky, static one => one.Orbit);
+    public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile) => satellite.TrackOver(tile);
 
     /// <summary>
     /// The figures the satellite kit works a sky out by, from the rules (Framework 0.593.0, SK4 in docs/development/satellite-kit.md): the kit keeps
