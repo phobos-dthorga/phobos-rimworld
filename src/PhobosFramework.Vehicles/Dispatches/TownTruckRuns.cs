@@ -91,7 +91,11 @@ public static class TownTruckRuns
         new(Mathf.Clamp(c.x, by, map.Size.x - 1 - by), 0, Mathf.Clamp(c.z, by, map.Size.z - 1 - by));
 }
 
-/// <summary>One town truck on a map (Framework 0.553.0, MD17 #2): where it is in its visit. Saved.</summary>
+/// <summary>
+/// One town truck on a map (Framework 0.553.0, MD17 #2): where it is in its visit. Saved. Since Framework 0.595.0 it may be a town's boat calling by sea
+/// (working boats WB48, <see cref="SeaCallers"/>): she sails to a berth instead of driving to a spot, her skipper steps onto the jetty and back, and the
+/// harbourmaster's ledger notes her coming and going.
+/// </summary>
 public sealed class TownTruckRun : IExposable
 {
     public const int Driving = 0, Parked = 1, Leaving = 2;
@@ -106,8 +110,25 @@ public sealed class TownTruckRun : IExposable
     public int since;
     public IntVec3 spot = IntVec3.Invalid;
     public string town = "";
+    /// <summary>A boat calling by sea (WB48), and the silver her skipper carried when she tied up, to tell what was traded (WB49).</summary>
+    public bool bySea;
+    public int silverAtArrival = -1;
+    /// <summary>When her skipper set off back to her, or -1: he is put aboard after an hour rather than stranded.</summary>
+    public int boardingFrom = -1;
 
     Map? Map => vehicle?.MapHeld;
+
+    /// <summary>Sails or drives to this cell (a berth's middle, for a boat). False when she cannot reach it.</summary>
+    internal bool GoTo(IntVec3 cell)
+    {
+        if (vehicle is not { Spawned: true } v || !v.CanReachVehicle(cell, PathEndMode.OnCell, Danger.Deadly, TraverseMode.ByPawn)) return false;
+        spot = cell;
+        if (!v.Drafted) v.ignition.Drafted = true;
+        v.vehiclePather.StartPath(new LocalTargetInfo(cell), PathEndMode.OnCell);
+        stage = Driving;
+        since = Find.TickManager.TicksGame;
+        return true;
+    }
 
     /// <summary>Drives to a free spot near where traders wait. False when it cannot.</summary>
     internal bool DriveToSpot()
@@ -142,6 +163,12 @@ public sealed class TownTruckRun : IExposable
         d.mindState.wantsToTradeWithColony = true;
         d.GetLord()?.Notify_PawnLost(d, PawnLostCondition.Undefined);
         LordMaker.MakeNewLord(d.Faction, new LordJob_DefendPoint(d.Position, wanderRadius: 3f, defendRadius: 6f), v.Map, new[] { d });
+        if (bySea)
+        {
+            silverAtArrival = SeaCallers.Silver(d);
+            SeaCallers.TiedUp(this, v, d);
+            return;
+        }
         Messages.Message("PhobosTownTruck_Parked".Translate(town.Named("TOWN"), d.LabelShort.Named("DRIVER")).Resolve(), new LookTargets(d), MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("vehicles.town-truck", v, "parked")) Seen.Note("vehicles.town-truck", v, town, "parked");
     }
@@ -153,10 +180,14 @@ public sealed class TownTruckRun : IExposable
         if (d.Spawned)
         {
             d.mindState.wantsToTradeWithColony = false;
-            if (d.Position.DistanceTo(v.Position) > Mathf.Max(v.def.size.x, v.def.size.z) + 1f)
+            // A boat's own cells are water: her skipper walks to the dry cell beside her nearest him, and steps aboard from there (WB48).
+            IntVec3 aboard = bySea ? SeaCallers.Gangway(v, d) : v.Position;
+            if (bySea ? !v.OccupiedRect().ExpandedBy(1).Contains(d.Position) : d.Position.DistanceTo(v.Position) > Mathf.Max(v.def.size.x, v.def.size.z) + 1f)
             {
-                if (d.CurJobDef != JobDefOf.Goto) d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, v.Position), JobCondition.InterruptForced);
-                return false;
+                if (d.CurJobDef != JobDefOf.Goto) d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, aboard), JobCondition.InterruptForced);
+                // Nowhere dry beside her, or he cannot get there within the hour: he is put aboard rather than stranded (WB51 is the full way home).
+                if (boardingFrom < 0) boardingFrom = Find.TickManager.TicksGame;
+                if (!bySea || Find.TickManager.TicksGame - boardingFrom < GenDate.TicksPerHour) return false;
             }
             d.GetLord()?.Notify_PawnLost(d, PawnLostCondition.ExitedMap);
             if (!v.TryAddPawn(d)) d.ExitMap(allowedToJoinOrCreateCaravan: false, Rot4.Invalid);
@@ -170,6 +201,7 @@ public sealed class TownTruckRun : IExposable
         since = Find.TickManager.TicksGame;
         if (vehicle is not { Spawned: true } v) return;
         Map map = v.Map;
+        if (bySea) SeaCallers.Sailing(this, v, driver);
         if (!v.Drafted) v.ignition.Drafted = true;
         if (CellFinder.TryFindRandomEdgeCellWith(c => v.CanReachVehicle(c, PathEndMode.OnCell, Danger.Deadly, TraverseMode.ByPawn), map, CellFinder.EdgeRoadChance_Neutral, out IntVec3 edge))
             v.vehiclePather.StartPath(new LocalTargetInfo(edge), PathEndMode.OnCell);
@@ -190,7 +222,7 @@ public sealed class TownTruckRun : IExposable
             case Parked:
                 // The driver fell, or was taken: the truck waits where it is, a story for the player.
                 if (driver is not { Dead: false } d || d.Downed || d.IsPrisoner) return true;
-                if (TownTrucks.StillWanted(owner, key) && now - since < stayTicks) return false;
+                if ((bySea || TownTrucks.StillWanted(owner, key)) && now - since < stayTicks) return false;
                 if (Board()) Leave();
                 return false;
             case Leaving:
@@ -216,6 +248,9 @@ public sealed class TownTruckRun : IExposable
         Scribe_Values.Look(ref since, "PhobosSince");
         Scribe_Values.Look(ref spot, "PhobosSpot", IntVec3.Invalid);
         Scribe_Values.Look(ref town, "PhobosTown", "");
+        Scribe_Values.Look(ref bySea, "PhobosBySea");
+        Scribe_Values.Look(ref silverAtArrival, "PhobosSilverAtArrival", -1);
+        Scribe_Values.Look(ref boardingFrom, "PhobosBoardingFrom", -1);
     }
 }
 

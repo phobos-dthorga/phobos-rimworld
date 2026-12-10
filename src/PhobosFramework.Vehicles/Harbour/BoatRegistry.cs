@@ -70,12 +70,15 @@ public sealed class CompPhobosRegistry : ThingComp
     /// <summary>The post she was moored at at the ledger's last look; only <see cref="GameComponent_PhobosHarbourLedger"/> sets it.</summary>
     public int MooredAt { get => mooredAt; internal set => mooredAt = value; }
 
-    /// <summary>Her port's name now: the colony's own name while it stands, else the name it had. For another side's boat, her faction's home.</summary>
+    /// <summary>
+    /// Her port's name now: the place's own name while it stands, else the name it had. For another side's boat, the town that sent her when one did
+    /// (a caller, WB48), else one of her faction's towns.
+    /// </summary>
     public string? Port
     {
         get
         {
-            if (parent.Faction != Faction.OfPlayer) return OtherPort();
+            if (parent.Faction != Faction.OfPlayer && !Registered) return OtherPort();
             if (!Registered) return null;
             if (!portLooked)
             {

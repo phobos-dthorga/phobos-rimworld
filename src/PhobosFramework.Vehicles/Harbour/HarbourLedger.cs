@@ -88,7 +88,8 @@ public sealed class GameComponent_PhobosHarbourLedger : GameComponent
 public static class HarbourLedger
 {
     public const string CameIn = "PhobosLedger_CameIn", Sailed = "PhobosLedger_Sailed", Ashore = "PhobosLedger_Ashore", Watched = "PhobosLedger_Watched",
-        TookAboard = "PhobosLedger_TookAboard", Delivered = "PhobosLedger_Delivered", GaleWarned = "PhobosLedger_Gale", Lost = "PhobosLedger_Lost";
+        TookAboard = "PhobosLedger_TookAboard", Delivered = "PhobosLedger_Delivered", GaleWarned = "PhobosLedger_Gale", Lost = "PhobosLedger_Lost",
+        Called = "PhobosLedger_Called", Traded = "PhobosLedger_Traded", CallerSailed = "PhobosLedger_CallerSailed", TurnedBack = "PhobosLedger_TurnedBack";
 
     /// <summary>The Ledger page's key.</summary>
     public const string PageKey = "harbour";
@@ -149,6 +150,19 @@ public static class HarbourLedger
 
     /// <summary>A boat of the colony was lost.</summary>
     public static void BoatLost(VehiclePawn boat, PlanetTile tile) => Add(Lost, tile, BoatRegistry.Called(boat), "", SeaWords(tile));
+
+    /// <summary>A friend's boat called and tied up (WB48).</summary>
+    public static void CallerTiedUp(VehiclePawn boat) => Add(Called, boat.Map.Tile, BoatRegistry.Called(boat), "", SeaWords(boat.Map.Tile));
+
+    /// <summary>A friend's boat sailed for home: with what her skipper took in silver, when he took any.</summary>
+    public static void CallerLeft(VehiclePawn boat, int silver)
+    {
+        if (silver != 0) Add(Traded, boat.Map.Tile, BoatRegistry.Called(boat), silver.ToString("+#;-#"), SeaWords(boat.Map.Tile));
+        else Add(CallerSailed, boat.Map.Tile, BoatRegistry.Called(boat), "", SeaWords(boat.Map.Tile));
+    }
+
+    /// <summary>A friend's boat set out to call and turned back, and why.</summary>
+    public static void TurnedBackFrom(PlanetTile tile, string boat, string why) => Add(TurnedBack, tile, boat, why, SeaWords(tile));
 }
 
 /// <summary>The harbourmaster's ledger opened from a harbour board (WB59): kept open while playing, as the forecast is. Presentation only.</summary>

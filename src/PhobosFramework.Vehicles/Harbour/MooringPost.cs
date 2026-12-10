@@ -333,6 +333,19 @@ public static class Waterways
         return (turns, getsOut);
     }
 
+    /// <summary>
+    /// The way in to a post's berth from the map's edge, edge first, for a boat of this length and beam (Framework 0.595.0; WB48): the way out read
+    /// backwards. Null where she has no room to turn or no way out.
+    /// </summary>
+    public static List<IntVec3>? WayIn(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    {
+        (bool canTurn, bool canLeave) = Look(post, facing, length, beam, map);
+        if (!canTurn || !canLeave || way.Count == 0) return null;
+        var cells = new List<IntVec3>(way);
+        cells.Reverse();
+        return cells;
+    }
+
     public static void Draw(IntVec3 post, Rot4 facing, int length, int beam, Map map)
     {
         Look(post, facing, length, beam, map);

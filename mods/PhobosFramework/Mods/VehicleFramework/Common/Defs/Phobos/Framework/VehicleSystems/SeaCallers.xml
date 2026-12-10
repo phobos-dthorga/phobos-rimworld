@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Ships that call (Framework 0.595.0; working boats WB48 and WB49, docs/development/working-boats.md): a coastal friend's boat sails in to a free berth,
+    and her skipper trades on the jetty. Figures [A]: how often it may come, and what her hold carries.
+  -->
+
+  <IncidentDef>
+    <defName>PhobosSeaCaller</defName>
+    <label>a boat calls</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Phobos.VehicleSystems.IncidentWorker_PhobosSeaCaller</workerClass>
+    <baseChance>1.2</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+
+  <!-- Her skipper's goods (WB49): heavy goods first, as a boat brings what a pack animal could not; kept to what her hold carries. -->
+  <TraderKindDef>
+    <defName>PhobosTrader_SeaCaller</defName>
+    <label>coastal trader</label>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>600~1000</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Steel</thingDef>
+        <countRange>400~800</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>WoodLog</thingDef>
+        <countRange>400~900</countRange>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>StoneBlocks</categoryDef>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>300~600</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Chemfuel</thingDef>
+        <countRange>200~400</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentIndustrial</thingDef>
+        <countRange>15~30</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Plasteel</thingDef>
+        <countRange>-40~80</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Cloth</thingDef>
+        <countRange>100~250</countRange>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>FoodRaw</categoryDef>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <totalPriceRange>150~500</totalPriceRange>
+        <excludedCategories>
+          <li>EggsFertilized</li>
+        </excludedCategories>
+      </li>
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Called</defName>
+    <label>a boat called</label>
+    <text>{SUBJECT}: called {PLACE} to trade, and tied up. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Traded</defName>
+    <label>a caller sailed, after trading</label>
+    <text>{SUBJECT}: sailed for home from {PLACE} after trading, her skipper's silver changed by {WHO}. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_CallerSailed</defName>
+    <label>a caller sailed</label>
+    <text>{SUBJECT}: sailed for home from {PLACE}, with no trade done. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_TurnedBack</defName>
+    <label>a caller turned back</label>
+    <text>{SUBJECT}: set out to call {PLACE} and turned back. {WHO} {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+</Defs>

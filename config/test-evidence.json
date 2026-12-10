@@ -2088,6 +2088,19 @@
       "gale": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Gale"}]
     }},
     "2227": ["radio.ledger.page"],
+    "2231": {"parts": {
+      "coming": [{"key": "vehicles.sea-caller", "variant": "coming"}],
+      "tied up": [{"key": "vehicles.sea-caller", "variant": "moored"}],
+      "sailed": [{"key": "vehicles.sea-caller", "variant": "sailed"}],
+      "in the ledger": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Called"}]
+    }},
+    "2232": {"parts": {
+      "traded": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Traded"}]
+    }},
+    "2233": {"parts": {
+      "turned back": [{"key": "vehicles.sea-caller", "variant": "turned back"}],
+      "in the ledger": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_TurnedBack"}]
+    }},
     "2222": {"parts": {
       "registered at her first colony": [{"key": "vehicles.boat-port.registered", "variant": "first"}],
       "registered at another": [{"key": "vehicles.boat-port.registered", "variant": "again"}],

@@ -57,6 +57,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 - Safe for a game in progress: the base saves nothing under names of its own for the Radio's satellites.
 
+## [0.595.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Ships that call** (working boats, WB48 and WB49): now and then a friendly town on the coast nearby sends a boat to trade. She sails in
+  from the map's edge to a free mooring post whose berth holds her, ties up, and her skipper waits on the jetty as a trader. Her goods are
+  heavy ones, steel, timber, stone blocks, chemfuel and parts, kept to what her hold carries; what you buy is put down beside him. After about a
+  day he steps back aboard and she sails out. She is a real boat with her crew and fuel aboard. A colony needs a mooring post for any boat to
+  call. **If no berth here holds her, no water is clear in from the edge, or the sea is rougher than she was made for, she turns back**, and a
+  message and the harbourmaster's ledger say why.
+- **The harbourmaster's ledger keeps the callers**: each boat that called and tied up, sailed home (with the silver her skipper took or paid),
+  or turned back, with her name and town and the sea that day.
+
+### Save compatibility
+
+- Safe to add. A calling boat's visit is saved with the town trucks' visits; removing D'thorga Framework during one leaves her where she is.
+
+
 ## [0.594.0] - 2026-12-10 - Draft
 
 ### Added

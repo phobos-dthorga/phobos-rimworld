@@ -89,8 +89,17 @@
   <PhobosLedger_HarbourGizmo>Harbourmaster's ledger</PhobosLedger_HarbourGizmo>
   <PhobosLedger_HarbourGizmoDesc>Read the book of your harbours' days: every boat of yours that came in or left her berth, was left on a far shore, took cargo aboard or delivered it, or was lost, and every gale a board warned of, with the date and the sea that day.</PhobosLedger_HarbourGizmoDesc>
   <PhobosLedger_HarbourPage>Harbour</PhobosLedger_HarbourPage>
-  <PhobosLedger_HarbourPageTip>The harbourmaster's ledger: your boats' comings and goings, cargo and losses, and the gales warned of.</PhobosLedger_HarbourPageTip>
+  <PhobosLedger_HarbourPageTip>The harbourmaster's ledger: your boats' comings and goings, the boats that call to trade, cargo and losses, and the gales warned of.</PhobosLedger_HarbourPageTip>
   <PhobosLedger_Sea>The sea {STATE}, waves {WAVES} m, wind force {FORCE}.</PhobosLedger_Sea>
   <PhobosLedger_NoSea>No sea lies beside the place to read.</PhobosLedger_NoSea>
   <PhobosLedger_GaleDetail>force {FORCE}, waves {WAVES} m, in about {IN} hours.</PhobosLedger_GaleDetail>
+
+  <!-- Ships that call (WB48, WB49) -->
+  <PhobosSeaCaller_Coming>{BOAT} is coming in to trade, making for a free berth.</PhobosSeaCaller_Coming>
+  <PhobosSeaCaller_Moored>{BOAT} has tied up at the berth. Her skipper, {SKIPPER}, waits on the jetty to trade.</PhobosSeaCaller_Moored>
+  <PhobosSeaCaller_Anchored>{BOAT} has come in as far as she can. Her skipper, {SKIPPER}, has come ashore to trade.</PhobosSeaCaller_Anchored>
+  <PhobosSeaCaller_TurnedBack>{BOAT} set out to call and turned back: {WHY}</PhobosSeaCaller_TurnedBack>
+  <PhobosSeaCaller_TooRough>the sea is too rough for her, waves {WAVES} m against the {LIMIT} m she was made for.</PhobosSeaCaller_TooRough>
+  <PhobosSeaCaller_NoBerth>no berth here is long and wide enough for her.</PhobosSeaCaller_NoBerth>
+  <PhobosSeaCaller_NoWayIn>no berth that holds her is free, with clear water in from the map edge.</PhobosSeaCaller_NoWayIn>
 </LanguageData>

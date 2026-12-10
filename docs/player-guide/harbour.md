@@ -16,6 +16,8 @@ D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings
   one for the other, take the first off.
 - **Her stern is lettered only once she has a name**: give her one with the rename button on her pane. Her port is the first of your
   colonies she comes to; **Register a boat here** on a harbour board moves it.
+- **Boats call only where they can get in**: a free mooring post whose berth is long and wide enough for her, with clear water to the map's edge, and
+  a sea she was made for. Otherwise she turns back, and a message says why.
 - **Safe to add to a save and to remove**: neither building saves anything of its own beyond its upgrades, and mooring is read from where the
   boats stand. A boat keeps her port; removing the mods loses only that and her lettering.
 
@@ -78,10 +80,20 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   from the side. A Trawler carries it both ways; a Dinghy on her side only, as her outboard fills her stern. A boat with no name carries none.
 - The harbour board and the mooring post call her by name and port: "Audeamus, out of Amber Eyrie".
 
+## Ships that call
+
+- Now and then a **friendly town on the coast nearby sends a boat to trade**. She sails in from the map's edge to a free mooring post, ties up,
+  and her skipper waits on the jetty. Talk to him as to any trader: his goods are **heavy ones**, steel, timber, stone blocks, chemfuel and
+  parts, as much as her hold carries. What you buy is put down beside him.
+- After about a day he steps back aboard and she sails out the way she came.
+- **No berth that holds her, no clear water in, or too rough a sea: she turns back.** A message says why, and so does the ledger.
+- She is a real boat of theirs, with her crew and fuel aboard, not a picture of one.
+
 ## The harbourmaster's ledger
 
 - **Harbourmaster's ledger** on any harbour board opens the book of your harbours' days. The same book is the **Harbour** page of the Ledger
   on the bottom bar, once it has its first entry.
 - It writes down what really happened, with the date, the place and the sea that day: each boat of yours that **came in and moored** or **left
-  her berth**, boats **left on a far shore**, cargo by sea **taken aboard** and **delivered**, a **gale** a board warned of, and a boat **lost**.
+  her berth**, boats **left on a far shore**, cargo by sea **taken aboard** and **delivered**, a **gale** a board warned of, a boat **lost**, and the boats that
+  **called**, **sailed for home** or **turned back**.
 - One line when she comes in and one when she leaves: moving about the harbour unmoored writes nothing.
