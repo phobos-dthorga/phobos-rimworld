@@ -83,4 +83,14 @@
   <PhobosHarbour_RegisterNoBoats>None of your boats is here to register.</PhobosHarbour_RegisterNoBoats>
   <PhobosHarbour_RegisterAlready>already registered at {PORT}</PhobosHarbour_RegisterAlready>
   <PhobosHarbour_Registered>{BOAT} is now registered at {PORT}.</PhobosHarbour_Registered>
+
+  <!-- The harbourmaster's ledger (Framework 0.592.0): WB59. -->
+  <PhobosLedger_HarbourTitle>The harbourmaster's ledger</PhobosLedger_HarbourTitle>
+  <PhobosLedger_HarbourGizmo>Harbourmaster's ledger</PhobosLedger_HarbourGizmo>
+  <PhobosLedger_HarbourGizmoDesc>Read the book of your harbours' days: every boat of yours that came in or left her berth, was left on a far shore, took cargo aboard or delivered it, or was lost, and every gale a board warned of, with the date and the sea that day.</PhobosLedger_HarbourGizmoDesc>
+  <PhobosLedger_HarbourPage>Harbour</PhobosLedger_HarbourPage>
+  <PhobosLedger_HarbourPageTip>The harbourmaster's ledger: your boats' comings and goings, cargo and losses, and the gales warned of.</PhobosLedger_HarbourPageTip>
+  <PhobosLedger_Sea>The sea {STATE}, waves {WAVES} m, wind force {FORCE}.</PhobosLedger_Sea>
+  <PhobosLedger_NoSea>No sea lies beside the place to read.</PhobosLedger_NoSea>
+  <PhobosLedger_GaleDetail>force {FORCE}, waves {WAVES} m, in about {IN} hours.</PhobosLedger_GaleDetail>
 </LanguageData>

@@ -77,3 +77,11 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
 - **Once named, her name and port are lettered on her stern**, over her picture: across her transom seen from above, low on her side seen
   from the side. A Trawler carries it both ways; a Dinghy on her side only, as her outboard fills her stern. A boat with no name carries none.
 - The harbour board and the mooring post call her by name and port: "Audeamus, out of Amber Eyrie".
+
+## The harbourmaster's ledger
+
+- **Harbourmaster's ledger** on any harbour board opens the book of your harbours' days. The same book is the **Harbour** page of the Ledger
+  on the bottom bar, once it has its first entry.
+- It writes down what really happened, with the date, the place and the sea that day: each boat of yours that **came in and moored** or **left
+  her berth**, boats **left on a far shore**, cargo by sea **taken aboard** and **delivered**, a **gale** a board warned of, and a boat **lost**.
+- One line when she comes in and one when she leaves: moving about the harbour unmoored writes nothing.

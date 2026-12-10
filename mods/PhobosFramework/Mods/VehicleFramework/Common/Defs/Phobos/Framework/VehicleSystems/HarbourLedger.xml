@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The harbourmaster's ledger (Framework 0.592.0; working boats WB59, docs/development/working-boats.md): the kinds of entry it keeps, written from
+    what really happened. {SUBJECT} is the boat or boats by name and port as they were then, {PLACE} where it happened, {WHO} a town or the goods,
+    and {DETAIL} the sea that day, written as it was.
+  -->
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_CameIn</defName>
+    <label>came in</label>
+    <text>{SUBJECT}: came in and moored {PLACE}. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Sailed</defName>
+    <label>left her berth</label>
+    <text>{SUBJECT}: left her berth {PLACE}. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Ashore</defName>
+    <label>left on a far shore</label>
+    <text>{SUBJECT}: left safely on the shore {PLACE}, until her crew comes back. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Watched</defName>
+    <label>left in a town's care</label>
+    <text>{SUBJECT}: left in the care of {WHO}, {PLACE}, to be filled and mended. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_TookAboard</defName>
+    <label>cargo taken aboard</label>
+    <text>{SUBJECT}: took aboard {WHO} {PLACE}. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Delivered</defName>
+    <label>cargo delivered</label>
+    <text>{SUBJECT}: delivered {WHO} {PLACE}. {DETAIL}</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Gale</defName>
+    <label>gale warned of</label>
+    <text>The harbour board {PLACE} warned of a gale: {DETAIL}</text>
+    <bad>true</bad>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLedger_Lost</defName>
+    <label>lost</label>
+    <text>{SUBJECT}: lost {PLACE}. {DETAIL}</text>
+    <bad>true</bad>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+</Defs>

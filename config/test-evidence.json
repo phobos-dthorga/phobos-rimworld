@@ -2076,6 +2076,15 @@
       "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
       "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
     }},
+    "2226": {"parts": {
+      "came in": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_CameIn"}],
+      "left her berth": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Sailed"}],
+      "left ashore": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Ashore"}],
+      "cargo taken aboard": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_TookAboard"}],
+      "cargo delivered": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Delivered"}],
+      "gale": [{"key": "vehicles.harbour-ledger.entry", "variant": "PhobosLedger_Gale"}]
+    }},
+    "2227": ["radio.ledger.page"],
     "2222": {"parts": {
       "registered at her first colony": [{"key": "vehicles.boat-port.registered", "variant": "first"}],
       "registered at another": [{"key": "vehicles.boat-port.registered", "variant": "again"}],

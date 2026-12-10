@@ -15,7 +15,8 @@ namespace Phobos.Radio.UI;
 /// <summary>The bottom-bar button; its setting hides it without a restart.</summary>
 public class MainButtonWorker_PhobosLedger : MainButtonWorker_ToggleTab
 {
-    public override bool Visible => base.Visible && (RadioMod.Settings.creditUnions || RadioMod.Settings.livingEconomy);
+    // Radio 0.384.0: or a page another part added has something to show (the harbourmaster's ledger, WB59).
+    public override bool Visible => base.Visible && (RadioMod.Settings.creditUnions || RadioMod.Settings.livingEconomy || LedgerPages.AnyShown);
 }
 
 /// <summary>The button's picture: the game's own silver, which always exists, until art of our own is picked.</summary>
@@ -51,7 +52,10 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
 
     protected override Vector2 WantedSize => new(1100f, 600f);
 
-    static List<KitView> Views => new()
+    // With the credit unions and the economy both off, only the pages other parts added are offered (Radio 0.384.0).
+    static List<KitView> Views => PagesAdded(RadioMod.Settings.creditUnions || RadioMod.Settings.livingEconomy ? OwnViews : new());
+
+    static List<KitView> OwnViews => new()
     {
         new(ViewAccounts, "PhobosLedger_ViewAccounts".Translate().Resolve()),
         new(ViewTransfers, "PhobosLedger_ViewTransfers".Translate().Resolve(), "PhobosLedger_ViewTransfersTip".Translate().Resolve()),
@@ -62,6 +66,14 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
         // The almanac (AL3): the economy's years, each named and told.
         new(ViewAlmanac, "PhobosLedger_ViewAlmanac".Translate().Resolve(), "PhobosLedger_ViewAlmanacTip".Translate().Resolve()),
     };
+
+    /// <summary>Radio 0.384.0: the pages other parts added (<see cref="LedgerPages"/>), each once it has something to show.</summary>
+    static List<KitView> PagesAdded(List<KitView> views)
+    {
+        foreach (LedgerPage page in LedgerPages.All)
+            if (page.Shown()) views.Add(new KitView(page.Key, page.Label(), page.Tip()));
+        return views;
+    }
 
     protected override void DrawBody(Rect inRect)
     {
@@ -74,6 +86,13 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
         y += KitViews.Height + Gap;
         var rest = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
         IReadOnlyList<CreditUnionAccount> accounts = CreditUnion.Accounts;
+        // A page another part added draws itself from its own records (Radio 0.384.0).
+        if (LedgerPages.Find(view) is { } added)
+        {
+            added.Draw(rest);
+            if (Seen.Wants("radio.ledger.page", null, added.Key)) Seen.Note("radio.ledger.page", null, added.Key, added.Key);
+            return;
+        }
         // The economy's page needs no account, and is the only page with the credit unions switched off.
         if (view == ViewAlmanac)
         {

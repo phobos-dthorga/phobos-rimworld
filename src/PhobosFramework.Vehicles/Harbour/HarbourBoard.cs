@@ -155,6 +155,14 @@ public sealed class CompPhobosHarbourBoard : ThingComp
         AcceptanceReport here = BoatRegistry.CanRegisterAt(map);
         if (!here) register.Disable(here.Reason);
         yield return register;
+        // The harbourmaster's ledger (Framework 0.592.0; WB59): the colony's harbour days, opened here.
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosLedger_HarbourGizmo".Translate(),
+            defaultDesc = "PhobosLedger_HarbourGizmoDesc".Translate(),
+            icon = parent.def.uiIcon,
+            action = () => Find.WindowStack.Add(new Window_PhobosHarbourLedger()),
+        };
     }
 
     static readonly UnityEngine.Texture2D RegisterIcon = ContentFinder<UnityEngine.Texture2D>.Get("UI/Buttons/Rename");
