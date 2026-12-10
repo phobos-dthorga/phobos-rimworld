@@ -52,6 +52,10 @@
   <PhobosHarbour_StatQuickLoading>Loading a boat at a firm berth</PhobosHarbour_StatQuickLoading>
   <PhobosHarbour_Services>Service box: a power line, water pipe or fuel line run to this post reaches the boat moored here.</PhobosHarbour_Services>
 
+  <!-- The basin and the way out (Framework 0.589.0): WB16. -->
+  <PhobosHarbour_NoBasin>No room to turn: a hull {CELLS} cells long has no clear square of water near the berth to swing round in.</PhobosHarbour_NoBasin>
+  <PhobosHarbour_NoWayOut>No way out: there is no channel {BEAM} cells wide from here to the edge of the map. A boat moored here would be penned in.</PhobosHarbour_NoWayOut>
+
   <!-- Boats left safely on a shore (Framework 0.587.0): WB17. -->
   <PhobosAshore_Gizmo>Leave her safely</PhobosAshore_Gizmo>
   <PhobosAshore_GizmoDesc>Draw the boats up on the shore or anchor them, and go on foot. They stay here, cargo and all, until their crew comes back for them, however long that takes.</PhobosAshore_GizmoDesc>

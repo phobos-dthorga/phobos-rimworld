@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.589.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The basin and the way out** (working boats, WB16): placing or selecting a mooring post now also draws the nearest water its longest hull
+  can turn in and her way out to the map's edge, so a jetty that pens a boat in shows it; the post says when either is missing.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.588.0] - 2026-12-10 - Draft
 
 ### Added

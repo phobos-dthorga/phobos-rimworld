@@ -149,6 +149,13 @@ public sealed class CompPhobosMooringPost : ThingComp
                 values: new[] { new KeyValuePair<string, double>("cells", BerthCells), new KeyValuePair<string, double>("beam", BerthBeam), new KeyValuePair<string, double>("blocked", blocked) });
         var text = new StringBuilder("PhobosHarbour_Berth".Translate(BerthCells.Named("CELLS"), BerthBeam.Named("BEAM")).Resolve());
         if (blocked > 0) text.Append('\n').Append("PhobosHarbour_BerthBlocked".Translate(blocked.Named("COUNT")).Resolve());
+        // WB16: only while selected, so the water is read only when someone looks.
+        if (Find.Selector.IsSelected(parent))
+        {
+            (bool turns, bool getsOut) = Waterways.Look(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
+            if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(BerthCells.Named("CELLS")).Resolve());
+            if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(BerthBeam.Named("BEAM")).Resolve());
+        }
         bool anyone = false;
         CellRect berth = Berth;
         foreach (VehiclePawn boat in Moorings.Boats(parent.Map))
@@ -290,6 +297,82 @@ public static class MooringBerths
         }
         if (open.Count > 0) GenDraw.DrawFieldEdges(open, Color.green);
         if (closed.Count > 0) GenDraw.DrawFieldEdges(closed, Color.red);
+        Waterways.Draw(post, facing, length, beam, map);
+    }
+}
+
+/// <summary>
+/// The basin to turn in and the way out to the map's edge for a post's longest hull (working boats, WB16; Framework 0.589.0), so a jetty that pens
+/// its boat in shows it. <see cref="WaterwayRule"/> decides; this reads the map into its grid and draws. Worked out only while a post is placed or
+/// selected: the map's clearance is kept for a couple of seconds, and a post's way only while the same post, facing and berth are asked about.
+/// </summary>
+public static class Waterways
+{
+    /// <summary>How long a map's clearance is kept before the water is read again, in real seconds [A]: long enough to sweep a ghost over the shore.</summary>
+    const float ClearanceSeconds = 2f;
+
+    static readonly Color BasinColour = new(0.35f, 0.8f, 1f), WayColour = new(1f, 1f, 1f, 0.8f);
+
+    static Map? clearanceMap;
+    static float clearanceAt = -100f;
+    static int[] clearance = System.Array.Empty<int>();
+
+    static (Map? map, IntVec3 post, Rot4 facing, int length, int beam, float at) key;
+    static readonly List<IntVec3> basin = new(), way = new();
+    static bool turns, getsOut;
+
+    /// <summary>What the last ask found: whether she has room to turn and a way out. Read by the post's pane after <see cref="Look"/>.</summary>
+    public static (bool turns, bool getsOut) Look(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    {
+        if (key.map != map || key.post != post || key.facing != facing || key.length != length || key.beam != beam || key.at != clearanceAt
+            || Time.realtimeSinceStartup - clearanceAt > ClearanceSeconds)
+            Work(post, facing, length, beam, map);
+        return (turns, getsOut);
+    }
+
+    public static void Draw(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    {
+        Look(post, facing, length, beam, map);
+        if (basin.Count > 0) GenDraw.DrawFieldEdges(basin, BasinColour);
+        if (way.Count > 0) GenDraw.DrawFieldEdges(way, WayColour);
+    }
+
+    static void ReadClearance(Map map)
+    {
+        int w = map.Size.x, h = map.Size.z;
+        var open = new bool[w * h];
+        for (int z = 0; z < h; z++)
+            for (int x = 0; x < w; x++) open[z * w + x] = MooringBerths.Open(new IntVec3(x, 0, z), map);
+        clearance = WaterwayRule.Clearance(open, w, h);
+        clearanceMap = map;
+        clearanceAt = Time.realtimeSinceStartup;
+    }
+
+    static void Work(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    {
+        if (clearanceMap != map || Time.realtimeSinceStartup - clearanceAt > ClearanceSeconds) ReadClearance(map);
+        key = (map, post, facing, length, beam, clearanceAt);
+        basin.Clear();
+        way.Clear();
+        int w = map.Size.x, h = map.Size.z;
+        var starts = new List<int>();
+        foreach (IntVec3 cell in MooringBerths.Cells(post, facing, length, beam))
+            if (cell.InBounds(map)) starts.Add(cell.z * w + cell.x);
+        int pass = WaterwayRule.Needed(beam), turn = WaterwayRule.Needed(length);
+        int at = WaterwayRule.Basin(clearance, w, h, starts, pass, turn);
+        turns = at >= 0;
+        if (turns)
+        {
+            // The clear square of her length, round the nearest place she can turn.
+            int r = turn - 1;
+            IntVec3 centre = new(at % w, 0, at / w);
+            foreach (IntVec3 cell in CellRect.CenteredOn(centre, r)) if (cell.InBounds(map)) basin.Add(cell);
+        }
+        List<int>? found = WaterwayRule.WayOut(clearance, w, h, turns ? new[] { at } : starts, pass);
+        getsOut = found != null;
+        if (found != null) foreach (int i in found) way.Add(new IntVec3(i % w, 0, i / w));
+        if (Seen.Wants("vehicles.mooring-post.waterway", null, turns && getsOut ? "clear" : "penned"))
+            Seen.Note("vehicles.mooring-post.waterway", null, length + " by " + beam, turns && getsOut ? "clear" : "penned");
     }
 }
 

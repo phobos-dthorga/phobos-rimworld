@@ -40,6 +40,9 @@ builds, travels and passes. Land to windward shelters the water, and a lake neve
   bridge or a building is in the way. Selecting it later draws the same, and its inspect pane counts the red cells.
 - **A boat stopped on the berth is moored**, if the berth holds her. The post's pane names her: moored, passing (still under way), or on the
   berth but too long or too wide, with her size and what the post holds.
+- **The water she needs**, drawn beyond the berth for the post's longest hull: a **blue square** where she has room to turn, and a **white
+  line** from there to the map's edge through water as wide as she is. If either is missing, the post's pane says so: a jetty or a bridge has
+  penned her in.
 - **A fender** hangs on the water side: rope, tyres or rubber, to match the post.
 
 | Look | Holds a hull up to | Needs | What else |

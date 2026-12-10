@@ -1,6 +1,7 @@
 # Hand-off: working boats, the rest of slice 1 (10 Dec 2026)
 
-**Status (10 Dec 2026):** a hand-off for the next session. Built and pushed so far: the sea (`TileSea`), the harbour board, the mooring post with
+**Status (10 Dec 2026):** **done**: all four tasks are built (Framework 0.586.0 to 0.589.0, Vehicles 0.154.0; rows 2215, 2219, 2220, 2221). Kept as the record of what was asked.
+Originally a hand-off for the next session. Built and pushed so far: the sea (`TileSea`), the harbour board, the mooring post with
 its three looks, and mooring itself with the steel bollards' services (Framework 0.583.0, Vehicles 0.153.0, commit 64bcb7858). Not built: the
 four tasks below. The design is [working-boats.md](working-boats.md); this page says what to do next, in what order, and what to know first.
 
