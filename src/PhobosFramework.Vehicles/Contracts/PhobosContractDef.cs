@@ -17,6 +17,8 @@ public enum ContractKind
     WorkOnSite,
     TowVehicle,
     Casualty,
+    /// <summary>Goods the asking town bought from another coastal town, fetched from there by boat (working boats, WB19; Framework 0.588.0).</summary>
+    SeaCargo,
 }
 
 /// <summary>
@@ -53,6 +55,8 @@ public class PhobosContractDef : Def
     /// <summary>Whether it is offered only to a player who owns a vehicle that fits. False: to anyone (the casualty, brought home by any
     /// caravan: the owner's card of 26 Nov 2026).</summary>
     public bool needsVehicle = true;
+    /// <summary>SeaCargo: how far the town the goods are fetched from may lie, in tiles [A].</summary>
+    public IntRange sourceTiles = new(4, 30);
     /// <summary>The asking faction must be at least this advanced (a settlement with no trucks has none to break down).</summary>
     public TechLevel minTechLevel = TechLevel.Undefined;
 
@@ -88,6 +92,12 @@ public class PhobosContractDef : Def
                 break;
             case ContractKind.WorkOnSite when working.NullOrEmpty():
                 yield return "work on site needs its working text";
+                break;
+            case ContractKind.SeaCargo when things.Count == 0:
+                yield return "cargo by sea names no things to carry";
+                break;
+            case ContractKind.SeaCargo when valuePerUnit <= 0f:
+                yield return "cargo by sea needs a valuePerUnit (the freight a thing, in silver)";
                 break;
             case ContractKind.TowVehicle or ContractKind.Casualty when valuePerUnit <= 0f:
                 yield return "a contract at a place on the world map needs a valuePerUnit (its worth, in silver)";

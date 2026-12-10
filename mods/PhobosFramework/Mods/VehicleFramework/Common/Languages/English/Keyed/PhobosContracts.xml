@@ -59,4 +59,14 @@
   <PhobosVehicleSystems_SettingContractSiteDanger>Enemies may wait at contract sites</PhobosVehicleSystems_SettingContractSiteDanger>
   <PhobosVehicleSystems_SettingContractSiteDangerDesc>On: the place where a broken-down vehicle or a hurt traveller waits may hold enemies, mechanoids, turrets or angry animals, as the game's own rescue quests do (only where your storyteller allows violent quests). Off: those places are always quiet. Your people can die there, so it starts off.</PhobosVehicleSystems_SettingContractSiteDangerDesc>
 
+
+  <!-- Cargo by sea (Framework 0.588.0): working boats, WB19. -->
+  <PhobosCargo_Inspect>The goods wait at {SOURCE}: {REQUEST} still to be taken aboard there.</PhobosCargo_Inspect>
+  <PhobosCargo_Collect>Take aboard for {SETTLEMENT}</PhobosCargo_Collect>
+  <PhobosCargo_CollectDesc>Take aboard {REQUEST}, bought by {SETTLEMENT}, and bring them there. The contract runs for {TIME} more.</PhobosCargo_CollectDesc>
+  <PhobosCargo_AllCollected>The goods have all been taken aboard already.</PhobosCargo_AllCollected>
+  <PhobosCargo_NoBoat>The goods go by sea: only a convoy with a boat can take them aboard.</PhobosCargo_NoBoat>
+  <PhobosCargo_NoRoom>The goods weigh {MASS}, and the convoy has room for {ROOM}.</PhobosCargo_NoRoom>
+  <PhobosCargo_Collected>{CARAVAN} took aboard {REQUEST} at {SETTLEMENT}'s order.</PhobosCargo_Collected>
+  <PhobosCargo_NotBrought>{SETTLEMENT} paid for {REQUEST} that were taken aboard and never brought, and thinks the worse of you for it.</PhobosCargo_NotBrought>
 </LanguageData>

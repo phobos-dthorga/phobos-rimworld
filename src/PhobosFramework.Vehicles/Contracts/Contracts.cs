@@ -18,6 +18,8 @@ public sealed class ContractOffer
     public ThingDef? Thing;
     public float Amount;
     public float Value;
+    /// <summary>SeaCargo: the coastal town the goods are fetched from.</summary>
+    public Settlement? Source;
 }
 
 /// <summary>
@@ -40,6 +42,8 @@ public static class Contracts
     /// <summary>Whether this vehicle can do this contract: it carries the comp named, and for a fluid, a tank that can hold it.</summary>
     public static bool Fits(PhobosContractDef def, VehiclePawn vehicle)
     {
+        // WB19: cargo by sea goes in any boat, whoever made her.
+        if (def.kind == ContractKind.SeaCargo) return Moorings.IsBoat(vehicle);
         if (def.vehicleComp != null)
         {
             if (!vehicle.AllComps.Any(c => def.vehicleComp.IsInstanceOfType(c))) return false;
@@ -80,7 +84,7 @@ public static class Contracts
     /// A contract the player could do, chosen by its kind's weight, or null when none fits: no vehicle of the player's can do any kind, or a
     /// fluid's largest tank is too small for one step.
     /// </summary>
-    public static ContractOffer? Pick(bool onSite, Faction? asker)
+    public static ContractOffer? Pick(bool onSite, Faction? asker, Settlement? place = null)
     {
         List<VehiclePawn> fleet = PlayerVehicles().ToList();
         var choices = new List<(ContractOffer offer, float weight)>();
@@ -91,10 +95,12 @@ public static class Contracts
             if (def.kind == ContractKind.TowVehicle && (asker == null || StrandedDesignFor(asker) == null)) continue;
             List<VehiclePawn> fitting = def.needsVehicle ? fleet.Where(v => Fits(def, v)).ToList() : fleet;
             if (def.needsVehicle && fitting.Count == 0) continue;
+            Settlement? source = null;
+            if (def.kind == ContractKind.SeaCargo && (place == null || (source = CargoSource(def, place, fitting)) == null)) continue;
             float amount = ContractRule.Amount(def.amountRange.RandomInRange, def.needsVehicle ? Most(def, fitting) : float.MaxValue, def.step);
             if (amount <= 0f) continue;
             ThingDef? thing = def.things.Count > 0 ? def.things.RandomElement() : null;
-            choices.Add((new ContractOffer { Def = def, Thing = thing, Amount = amount, Value = ContractRule.Value(amount, PerUnit(def, thing)) }, def.selectionWeight));
+            choices.Add((new ContractOffer { Def = def, Thing = thing, Amount = amount, Value = ContractRule.Value(amount, PerUnit(def, thing)), Source = source }, def.selectionWeight));
         }
         return choices.Count == 0 ? null : choices.RandomElementByWeight(c => c.weight).offer;
     }
@@ -288,7 +294,7 @@ public static class Contracts
     }
 
     /// <summary>Whether goods or a fluid are handed over, so they may come in parts.</summary>
-    public static bool IsDelivery(PhobosContractDef def) => def.kind is ContractKind.DeliverFluid or ContractKind.DeliverThings;
+    public static bool IsDelivery(PhobosContractDef def) => def.kind is ContractKind.DeliverFluid or ContractKind.DeliverThings or ContractKind.SeaCargo;
 
     /// <summary>What of a delivery is still to come (Framework 0.415.0: a delivery may be handed over in parts).</summary>
     public static float Left(WorldObjectComp_PhobosContract contract) => ContractRule.Left(contract.amount, contract.done);
@@ -386,7 +392,95 @@ public static class Contracts
             if (Seen.Wants("vehicles.contract-part", null, "thanks"))
                 Seen.Note("vehicles.contract-part", null, given + " for " + contract.parent.Label, "thanks", new[] { new KeyValuePair<string, double>("goodwill", goodwill) });
         }
+        if (contract.def?.kind == ContractKind.SeaCargo) CargoNotBrought(contract);
         contract.Disable();
+    }
+
+    // ---- Cargo by sea (working boats, WB19; Framework 0.588.0) ----
+
+    /// <summary>Goodwill the asking town takes off when goods it bought were collected and never brought, for the whole load [A]; in proportion for
+    /// a part. About what failing the game's own trade request costs, as the town paid for goods it never saw.</summary>
+    public const int CargoLostGoodwill = 15;
+
+    /// <summary>Whether a town lies on a coast or a lake shore.</summary>
+    public static bool OnCoast(Settlement town) => TileSea.WaterFor(town.Tile).Valid;
+
+    /// <summary>
+    /// The town the asking town buys the goods from: another town on a coast, of a faction not hostile to the player, within the Def's tiles, and
+    /// reachable by sea from the asking town's water by one of the player's boats (Vehicle Framework's own world reachability). Null if none.
+    /// </summary>
+    public static Settlement? CargoSource(PhobosContractDef def, Settlement place, List<VehiclePawn> boats)
+    {
+        PlanetTile home = TileSea.WaterFor(place.Tile);
+        if (!home.Valid || boats.Count == 0 || WorldVehiclePathGrid.Instance?.reachability is not { } reach) return null;
+        List<VehicleDef> designs = boats.Select(b => b.VehicleDef).Distinct().ToList();
+        var choices = new List<Settlement>();
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town == place || town.Faction == null || town.Faction == Faction.OfPlayer || town.Faction.HostileTo(Faction.OfPlayer)) continue;
+            float tiles = Find.WorldGrid.ApproxDistanceInTiles(place.Tile, town.Tile);
+            if (tiles < def.sourceTiles.min || tiles > def.sourceTiles.max) continue;
+            PlanetTile water = TileSea.WaterFor(town.Tile);
+            if (!water.Valid || !designs.Any(d => reach.CanReach(d, home, water))) continue;
+            choices.Add(town);
+        }
+        return choices.RandomElementWithFallback();
+    }
+
+    /// <summary>Every open cargo contract whose goods wait at this town.</summary>
+    public static IEnumerable<WorldObjectComp_PhobosContract> CargoWaitingAt(Settlement source)
+    {
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.GetComponent<WorldObjectComp_PhobosContract>() is { Active: true, def.kind: ContractKind.SeaCargo } contract && contract.source == source)
+                yield return contract;
+        }
+    }
+
+    /// <summary>What of the goods is still to be collected.</summary>
+    public static float ToCollect(WorldObjectComp_PhobosContract contract) => ContractRule.Left(contract.amount, contract.collected);
+
+    /// <summary>Why this caravan cannot take the goods aboard here now, in-world, or null: it needs a boat, and room for the load.</summary>
+    public static string? CollectRefusal(WorldObjectComp_PhobosContract contract, Caravan caravan)
+    {
+        if (contract.thing is not { } thing || ToCollect(contract) <= 0f) return "PhobosCargo_AllCollected".Translate().Resolve();
+        if (caravan is not VehicleCaravan convoy || !convoy.VehiclesListForReading.Any(Moorings.IsBoat)) return "PhobosCargo_NoBoat".Translate().Resolve();
+        float mass = ToCollect(contract) * thing.BaseMass;
+        if (caravan.MassUsage + mass > caravan.MassCapacity)
+            return "PhobosCargo_NoRoom".Translate(mass.ToStringMass().Named("MASS"), (caravan.MassCapacity - caravan.MassUsage).ToStringMass().Named("ROOM")).Resolve();
+        return null;
+    }
+
+    /// <summary>Hands the goods to the caravan, made new as the selling town's stock, and says where they go.</summary>
+    public static void Collect(WorldObjectComp_PhobosContract contract, Caravan caravan)
+    {
+        if (contract.thing is not { } def || !contract.Active || CollectRefusal(contract, caravan) != null) return;
+        int count = (int)ToCollect(contract);
+        int left = count;
+        while (left > 0)
+        {
+            Thing stack = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
+            stack.stackCount = System.Math.Min(left, def.stackLimit);
+            left -= stack.stackCount;
+            CaravanInventoryUtility.GiveThing(caravan, stack);
+        }
+        contract.collected += count;
+        string what = Request(contract.def!, def, count);
+        Messages.Message("PhobosCargo_Collected".Translate(caravan.LabelCap.Named("CARAVAN"), what.Named("REQUEST"), contract.parent.LabelCap.Named("SETTLEMENT")),
+            caravan, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("vehicles.cargo-collected", null, contract.def!.defName))
+            Seen.Note("vehicles.cargo-collected", null, what + " for " + contract.parent.Label, contract.def.defName, new[] { new KeyValuePair<string, double>("count", count) });
+    }
+
+    /// <summary>The contract ended with goods collected and never brought: the asking town paid for them, and thinks the worse of the player.</summary>
+    static void CargoNotBrought(WorldObjectComp_PhobosContract contract)
+    {
+        float lost = ContractRule.Left(contract.collected, contract.done);
+        if (lost <= 0f || contract.amount <= 0f || contract.parent.Faction is not { defeated: false } faction || faction.HostileTo(Faction.OfPlayer)) return;
+        int goodwill = (int)System.Math.Ceiling(CargoLostGoodwill * lost / contract.amount);
+        Faction.OfPlayer.TryAffectGoodwillWith(faction, -goodwill, canSendMessage: true, canSendHostilityLetter: true, HistoryEventDefOf.QuestGoodwillReward);
+        Messages.Message("PhobosCargo_NotBrought".Translate(contract.parent.LabelCap.Named("SETTLEMENT"), Request(contract.def!, contract.thing, lost).Named("REQUEST")),
+            contract.parent, MessageTypeDefOf.NegativeEvent, historical: false);
     }
 
     // ---- Work on site ----

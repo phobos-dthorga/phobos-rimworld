@@ -385,4 +385,24 @@
     <text>Worked a contract for {SUBJECT} {PLACE}: {DETAIL}.</text>
   </Phobos.Framework.Persistence.PhobosLogEntryDef>
 
+  <!-- Cargo by sea (working boats, WB19; Framework 0.588.0): a coastal town has bought goods from another coastal town, reachable by sea from its
+       own water, and asks the player's boat to fetch them. Offered only while the player owns a boat. Worth the freight, 3 silver a thing [A],
+       about 300 to 900 silver; the goods themselves are the asking town's. Collected and never brought, they cost goodwill. -->
+  <Phobos.VehicleSystems.PhobosContractDef>
+    <defName>PhobosContract_SeaCargo</defName>
+    <label>cargo by sea</label>
+    <kind>SeaCargo</kind>
+    <things>
+      <li>Steel</li>
+      <li>Cloth</li>
+      <li>WoodLog</li>
+    </things>
+    <amountRange>100~300</amountRange>
+    <step>25</step>
+    <valuePerUnit>3</valuePerUnit>
+    <sourceTiles>4~30</sourceTiles>
+    <request>{AMOUNT} {THING} they have bought, brought by sea</request>
+    <howTo>Sail a boat to {SOURCE}, take the goods aboard there, and bring them here.</howTo>
+  </Phobos.VehicleSystems.PhobosContractDef>
+
 </Defs>

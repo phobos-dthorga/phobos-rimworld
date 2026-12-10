@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.588.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Cargo by sea** (working boats, WB19): a coastal town may ask your boat to fetch goods it bought from another coastal town that your boat
+  can reach. Take them aboard there and bring them back; goods taken and never brought cost goodwill. Offered only while you own a boat.
+
+### Save compatibility
+
+- Safe to add. Finish or let run out a cargo contract before removing D'thorga Framework, as with every contract.
+
 ## [0.587.0] - 2026-12-10 - Draft
 
 ### Added

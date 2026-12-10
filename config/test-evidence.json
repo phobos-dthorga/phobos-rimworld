@@ -2073,6 +2073,10 @@
       "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
       "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
     }},
+    "2220": {"parts": {
+      "offered": [{"key": "vehicles.contract-offered", "variant": "PhobosContract_SeaCargo"}],
+      "taken aboard": [{"key": "vehicles.cargo-collected", "variant": "PhobosContract_SeaCargo", "expect": {"count": ">= 1"}}]
+    }},
     "2219": {"parts": {
       "left alone": [{"key": "vehicles.ashore.left", "variant": "alone"}],
       "left with a town": [{"key": "vehicles.ashore.left", "variant": "watched"}],
