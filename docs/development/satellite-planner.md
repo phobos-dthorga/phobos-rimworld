@@ -16,10 +16,10 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
 
 ## Before you start
 
-- **The satellite viewer today is the passes window** (`Window_SatellitePasses`, `src/PhobosRadio/UI/Window_SatellitePasses.cs`): a
+- **The satellite viewer today is the passes window** (`Window_SatellitePasses`, `src/PhobosRadio/Space/Window_SatellitePasses.cs`): a
   card per satellite and place with a sky arc, the pass's height and length, and data per pass and per day. **No map, no track over the
   ground, no footprint, no choice of orbit.**
-- **The launch heading is random** (`Satellites.PutInOrbit`, `src/PhobosRadio/Services/Satellites.cs:388-395`), though the satellite's
+- **The launch heading is random** (`Satellites.PutInOrbit`, `src/PhobosRadio/Space/Satellites.cs:388-395`), though the satellite's
   own `Launch` already takes a heading.
 - **The planet does not turn under an orbit today** (`SatelliteOrbitRule`, `src/PhobosRadio/Physics/SatelliteOrbitRule.cs:24-28`): a
   satellite's track over the ground is fixed for ever, so a place gets a pass every lap or never. With fixed tracks, *when* you launch

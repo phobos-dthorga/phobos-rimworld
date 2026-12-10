@@ -49,7 +49,7 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 
 ## Step 1: the space path (built, Radio 0.100.0)
 
-- `SpacePath` (`src/PhobosRadio/Services/SpacePath.cs`): between a tile on the surface and one in orbit, the angle at the planet's
+- `SpacePath` (`src/PhobosRadio/Space/SpacePath.cs`): between a tile on the surface and one in orbit, the angle at the planet's
   centre from the two tiles' centres, then `OrbitRule.Reaches` (the minimum elevation) and `OrbitRule.SlantMetres`.
 - `LinkBudgetService.EvaluateWorld` with tiles: across layers, the slant through **free space only** (no ground wave, no plane
   earth, no hills, no horizon loss), HF only from `orbitIonosphereMHz` up. Every relay hop and contact between tiles goes through it.

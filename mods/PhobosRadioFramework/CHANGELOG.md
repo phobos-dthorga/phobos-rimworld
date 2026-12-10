@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.382.1] - 2026-12-10 - Draft
+
+### Changed
+
+- **Satellite and orbit code gathered into one folder.** The satellites, their passes, plans, mail, silo, homes in orbit and the two
+  satellite windows now sit together in the source, the first step of the satellite kit (SK1 and SK2 in
+  docs/development/satellite-kit.md), and a code guard keeps new satellite code there. Nothing in play changes and nothing is added
+  to a tick or a frame: no class, namespace or saved name moved.
+
+### Save compatibility
+
+- Safe for a game in progress: saves name the same classes as before.
+
 ## [0.382.0] - 2026-12-10 - Draft
 
 ### Added

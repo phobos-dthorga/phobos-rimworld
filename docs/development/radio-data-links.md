@@ -94,7 +94,7 @@ code or records**: a search of both returned nothing. What does exist is most of
 | A weak-signal digital mode, 2.5 kHz, decoded 21 dB under the noise [D, S] | `Modes.xml`; `Services/RadioDigital.cs` | It "carries no talk, only a few words at a time": a rule today, an outcome of its speed under this record (row DL47) |
 | Picture swaps, spoiled by the link's margin, sent in a fixed 625 ticks [C] | `Services/RadioSstv.cs`, `Work/Sstv.cs` | A file transfer in all but name |
 | The radar picture shared between colonies over a "data link" [C] | `Services/RadarPicture.cs` | A stream with no speed yet |
-| Satellites: place from the clock, passes listed, kinds, Doppler, tracking, aging [C] | `Physics/OrbitRule.cs`, `SatelliteOrbitRule.cs`, `DopplerRule.cs`, `Services/Satellites.cs`, `SpacePath.cs` | A pass's take can be worked out once, from the clock |
+| Satellites: place from the clock, passes listed, kinds, Doppler, tracking, aging [C] | `Physics/OrbitRule.cs`, `SatelliteOrbitRule.cs`, `DopplerRule.cs`, `Space/Satellites.cs`, `SpacePath.cs` | A pass's take can be worked out once, from the clock |
 | Relay chains: the worst hop decides, three hops at most [C, D] | `Physics/RelayRule.cs`, `Services/RelayNodes.cs`, `maxRelayHops` | A chain's speed is its slowest hop, with no new search |
 | The design's own words | [radio framework design](radio-framework-design.md): "That turns Shannon's limit into the core gameplay choice"; a microwave "Data / video" mode for "Files, camera feeds" | The idea was the owner's from the first day |
 
@@ -806,8 +806,8 @@ DL2 and DL3 (for satellite mail), DL6, DL10 to DL13, DL17 to DL19, DL53 and DL57
 | A satellite's way across a sky | `src/PhobosRadio/Physics/SkyPass.cs`, `SkyTrack` | Game-free and exact: the planet does not turn, so each pass is the last one a lap later. Where it rises, sets and stands highest come from the place's angle off the orbit's plane; no sampling |
 | What a pass carries | `SkyLink` and `SkyFigures`, same file | The link worked out once as if overhead; each moment costs 20 log10 of how much farther it is, and the shift in its signal unless the station tracks it. Summed in steps of at most 10 ticks. Any stretch of time can be asked for, so a pass shorter than a look is never missed |
 | Store and forward | `src/PhobosRadio/Physics/MailRule.cs` | Game-free: five stages there and back, whole pieces only, what is across stays across, one link a place and satellite used in turn, and the finish worked out ahead |
-| Over a home or a town | `Services/SatelliteSky.cs` | The home's best powered antenna; a town's own set through the small beam it points at the sky. The mail, the passes window and the satellite's panel read the same figures |
-| The mail | `Services/SatelliteMail.cs`, `SatelliteMailWorkers.cs`; `SatelliteMailDef`; `Defs/Radio/SatelliteMail.xml` | Letter, picture, scanned book. The satellite that would have the answer home first is chosen by the sum, again once a game hour while a piece waits on the ground |
+| Over a home or a town | `Space/SatelliteSky.cs` | The home's best powered antenna; a town's own set through the small beam it points at the sky. The mail, the passes window and the satellite's panel read the same figures |
+| The mail | `Space/SatelliteMail.cs`, `SatelliteMailWorkers.cs`; `SatelliteMailDef`; `Defs/Radio/SatelliteMail.xml` | Letter, picture, scanned book. The satellite that would have the answer home first is chosen by the sum, again once a game hour while a piece waits on the ground |
 | What carries it | `PhobosSatellitePayload`: `mailRadio`, `memoryMegabytes`, `relaysCalls` | A mail satellite (64 MB, low orbit, no calls); the geostationary satellite as well (256 MB). Voice satellites carry none (DL18) |
 | How it looks | `UI/SkyArc.cs`, `Window_SatellitePasses`, `Window_RadioMail` | The sky over each home by its own daylight, the arc with the satellite moving by the clock, marks running down and up the beam by speed, the speeds beneath with what has gone by filled in |
 
@@ -906,7 +906,7 @@ links and the mail satellites carry it.
 
 | Part | Where | As built |
 | --- | --- | --- |
-| One mail, two kinds of place | `Services/SatelliteMail.cs` | A piece goes to a town or to another home (`otherHome`), in the same list, window, satellites, memories and channels. Both homes' channels are used, each by its own calls |
+| One mail, two kinds of place | `Space/SatelliteMail.cs` | A piece goes to a town or to another home (`otherHome`), in the same list, window, satellites, memories and channels. Both homes' channels are used, each by its own calls |
 | One way, and directly | `Physics/MailRule.cs` | `OneWay`: done once it is down. `AdvanceDirect`: a microwave leg is across once it has left. Tests in `MailRuleTests` |
 | Microwave first | `SatelliteMail.Way`, `ByMicrowave` | The fastest way by links between the two homes, at its slowest link's slower way. Found or lost on the way, a piece changes over; what had not crossed whole starts again. Its beams carry lights for two looks |
 | A copy of a book | `Things/BookCopy.cs` | One Def for every kind: it takes its original's comp figures, so it looks, opens and teaches as that kind does, scaled to the lower quality by the game's own tables. Only plain books (the game's `Book` class exactly), never a quest a book holds |

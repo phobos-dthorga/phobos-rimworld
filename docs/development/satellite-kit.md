@@ -1,6 +1,6 @@
 # The satellite kit: one satellite layer, open to other modders (10 Dec 2026)
 
-**Status (10 Dec 2026):** research and design only; nothing here is built. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
+**Status (10 Dec 2026):** SK1 and SK2 built (Radio Framework 0.382.1): the satellite and orbit files are gathered in `src/PhobosRadio/Space/`, held there by the `satellite-layer` code guard. SK3 to SK14 are research and design. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
 are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"It's probably best that given the aforementioned now *as well*, we unify our satellite layer and
@@ -66,8 +66,8 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
 
 | Row | What | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| SK1 | **One folder in Radio first.** Every satellite and orbit file listed above moves into `src/PhobosRadio/Space/`, namespaces unchanged, so what is to be split is in one place. Nothing behaves differently | **Lets** the next slices be small. **Noticed by**: nobody, by choice; this row is a tidy | None | None |
-| SK2 | **A code guard**: no new satellite or orbit code outside the folder (`config/code-guards.json`) | **Stops** the layer scattering again | The gate | None |
+| SK1 | **Built (Radio Framework 0.382.1).** **One folder in Radio first.** Every satellite and orbit file listed above moves into `src/PhobosRadio/Space/`, namespaces unchanged, so what is to be split is in one place. Nothing behaves differently. Built as 17 files from `Services/`, `Comps/` and `UI/` (the silo's load patch with its comp); the four game-free rules stay in `Physics/` for slice 2 to move straight to the Framework, since the rule tests compile that folder by name [A] | **Lets** the next slices be small. **Noticed by**: nobody, by choice; this row is a tidy | None | None |
+| SK2 | **Built (Radio Framework 0.382.1).** **A code guard**: no new satellite or orbit code outside the folder (`config/code-guards.json`, guard `satellite-layer`; the four game-free rules in `Physics/`, the vehicles' dome and a row of the mail window are its listed exceptions) | **Stops** the layer scattering again | The gate | None |
 | SK3 | **The game-free rules move** to the kit with their tests: the space `OrbitRule` under a new name (`SpaceSightRule` [A]), `SatelliteOrbitRule`, `SkyPass` and `SkyTrack`, `SatelliteLifeRule`, the `Vec3` record. Radio's rules that use them now reference the Framework's | **Lets** any mod do orbit sums. **Noticed by**: nobody | None: the same sums | Low: a moved rule with a slip in it changes every pass. The tests move with it and must pass unchanged |
 | SK4 | **A test that holds the kit apart**, as the UI kit's does: the kit uses nothing of the Framework but its game-free rules, the world helpers it names and the log; and **nothing of radio**. Kept passes (`SatelliteSky.Track`) move here as the kit's cache, keyed as today (satellite, tile, lap), rebuilt only when a satellite is launched or ends, a place is added, or the lap setting changes | **Stops** radio creeping back in | The cache as today: a day's passes worked out once | None |
 | SK5 | **A base for anything in orbit**: `WorldObject_PhobosSpaceThing` [A], holding the orbit, the place now and at a tick, the life, and `ISpaceNode`. It ticks nothing: its place is worked out when asked, as today | **Lets** a modder's satellite, station or wreck be in a real orbit in a few lines. **Noticed by**: the planner's globe, radar that watches orbit | None new | None |

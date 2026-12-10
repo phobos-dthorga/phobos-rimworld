@@ -590,7 +590,7 @@ Every HarmonyPatch attribute was read.
 | `Building.GetInspectStringLowPriority` | postfix | `Services/MachineNoiseProfiles.cs` |
 | `Building_CommsConsole.GetCommTargets` | postfix | `Services/ConsoleReach.cs` |
 | `CaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Services/PulsarClock.cs` |
-| `CompRefuelable.Refuel` | prefix | `Comps/SatelliteSiloLoadPatch.cs` |
+| `CompRefuelable.Refuel` | prefix | `Space/SatelliteSiloLoadPatch.cs` |
 | `DamageWorker_Stun.Apply` | postfix | `Services/RadioPulseEmpPatch.cs` |
 | `Faction.Notify_MemberExitedMap` | prefix | `Services/PeopleMet.cs` |
 | `FactionGiftUtility.GiveGift` | prefix | `Services/JointSamplesGiftPatch.cs` |
@@ -601,9 +601,9 @@ Every HarmonyPatch attribute was read.
 | `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `Services/JammerHunters.cs` |
 | `LearningGiver_Radiotalking.CanDo` | postfix | `Services/RadioSchool.cs` |
 | `LearningGiver_Radiotalking.TryGiveJob` | postfix | `Services/RadioSchool.cs` |
-| `MapParent.GetInspectString` | postfix | `Services/OrbitalHomes.cs` |
+| `MapParent.GetInspectString` | postfix | `Space/OrbitalHomes.cs` |
 | `MarriageCeremonyUtility.Married` | postfix | `Services/LifeNewsPatches.cs` |
-| `PassingShip.Depart` | prefix | `Services/OrbitShips.cs` |
+| `PassingShip.Depart` | prefix | `Space/OrbitShips.cs` |
 | `Pawn.Kill` | postfix | `Services/LifeNewsPatches.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Services/LifeNewsPatches.cs` |
 | `QualityUtility.GenerateQualityCreatedByPawn` | postfix | `Things/WorkedDrawings.cs` |
@@ -616,7 +616,7 @@ Every HarmonyPatch attribute was read.
 | `TradeDeal.TryExecute` | prefix, postfix | `Services/TownSavings.cs` |
 | `TransferableUtility.TransferAsOne` | postfix | `Services/TownGoods.cs` |
 | `Utils.RequirementsStringBase` | postfix | `Services/ValleyTelescope.cs` |
-| `WorldObjectSelectionUtility.HiddenBehindTerrainNow` | postfix | `Services/OrbitWatch.cs` |
+| `WorldObjectSelectionUtility.HiddenBehindTerrainNow` | postfix | `Space/OrbitWatch.cs` |
 | by name in TargetMethod | postfix | `Services/TelescopeTies/TelescopeGravships.cs` |
 | by name in TargetMethod (2 classes) | postfix | `Services/TelescopeTies/TelescopeRite.cs` |
 
