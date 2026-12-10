@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.593.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The satellite kit begins: orbit sums and kept passes for any mod.** The game-free orbit rules move here from the Radio Framework with their
+  tests, unchanged: where a satellite is, when it passes over a place, how far away it is, and how its battery wears. A day's passes for each
+  satellite and place are worked out once and kept here, as the Radio kept them. Nothing in play changes, and nothing is added to a tick or a
+  frame. Design: docs/development/satellite-kit.md, SK3 and SK4.
+
+### For modders
+
+- **New, in the satellite kit (namespace Phobos.Framework.Space):** SpaceSightRule (the Radio's OrbitRule, renamed so the Framework never
+  holds two OrbitRules), SatelliteOrbitRule, SatelliteLifeRule, SkyPass and SkyTrack, and SpaceTracks with SpaceOrbit and SpaceSky for kept
+  passes. Vec3 is now in Phobos.Framework.Rules. These names may still change until the kit's guide promises them.
+
+### Save compatibility
+
+- Safe for a game in progress: nothing here is saved.
+
 ## [0.591.0] - 2026-12-10 - Draft
 
 ### Added

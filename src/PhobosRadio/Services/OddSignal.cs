@@ -7,6 +7,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio.Services;
 

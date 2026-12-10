@@ -1,8 +1,9 @@
 using System;
-using Phobos.Radio.Physics;
 using Xunit;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 
-namespace Phobos.Radio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 public class SatelliteOrbitRuleTests
 {

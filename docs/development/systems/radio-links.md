@@ -164,7 +164,7 @@ relays through its dual-band radio, else its aviation radio, from cruise height 
 
 | Piece | Figure | Where | Status |
 | --- | --- | --- | --- |
-| Geometry | Slant range, elevation, footprint; the ground turns under the orbit | `OrbitRule`, `SatelliteOrbitRule`, `Physics/SkyPass.cs` | Built |
+| Geometry | Slant range, elevation, footprint; the ground turns under the orbit | `SpaceSightRule`, `SatelliteOrbitRule`, `SkyPass.cs`, in D'thorga Framework's satellite kit (`src/PhobosFramework/Space/Rules/`) | Built |
 | Lap | 360 minutes by default (setting `satelliteLapMinutes`, presets) | `RadioMod` | Built |
 | Low orbit | 400 km (`orbitHeightMetres`), mask 5° (`orbitMinElevationDegrees`) | Rules.xml | Built |
 | A pass | At most about 31 min at the default lap (arithmetic, 15.4° footprint) | `SkyPass` | Built |

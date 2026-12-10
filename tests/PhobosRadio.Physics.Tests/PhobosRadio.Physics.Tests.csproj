@@ -18,6 +18,9 @@
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
+    <!-- The satellite kit's game-free rules and the vector they share with the galaxy rules (SK3 in docs/development/satellite-kit.md). -->
+    <Compile Include="../../src/PhobosFramework/Rules/Vec3.cs" Link="Rules/Vec3.cs" />
+    <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

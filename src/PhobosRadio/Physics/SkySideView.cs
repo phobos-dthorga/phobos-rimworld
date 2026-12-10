@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Physics;
 
@@ -51,7 +52,7 @@ public sealed class SkySideView
     public double StraightMetres => Math.Sqrt((B.X - A.X) * (B.X - A.X) + (B.Y - A.Y) * (B.Y - A.Y));
 
     /// <summary>How high the end in space stands above the other's horizon, in radians, below nought past it; not a number between two in space.</summary>
-    public double ElevationRadians => BothUp ? double.NaN : OrbitRule.ElevationRadians(AngleRadians, PlanetRadiusMetres, AUp ? HeightAMetres : HeightBMetres);
+    public double ElevationRadians => BothUp ? double.NaN : SpaceSightRule.ElevationRadians(AngleRadians, PlanetRadiusMetres, AUp ? HeightAMetres : HeightBMetres);
 
     /// <summary>How near the ground the straight line between the two ends comes, in metres; below nought where the planet is in the way.</summary>
     public double LowestMetres

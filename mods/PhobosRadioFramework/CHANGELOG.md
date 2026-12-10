@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.385.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Satellite sums now come from D'thorga Framework's satellite kit.** The orbit rules and the kept passes of each satellite over each place
+  moved there unchanged, so every satellite passes when and where it did. The link's speed through a pass stays here. Nothing is added to a
+  tick or a frame.
+
+### For modders
+
+- **Orbit types moved.** OrbitRule is now SpaceSightRule, and it, SatelliteOrbitRule, SatelliteLifeRule, SkyPass and SkyTrack are in
+  Phobos.Framework.Space; Vec3 is in Phobos.Framework.Rules. SkyModem, SkyLink and SkyFigures stay in Phobos.Radio.Physics.
+
+### Save compatibility
+
+- Safe for a game in progress: nothing moved is saved.
+
 ## [0.383.0] - 2026-12-10 - Draft
 
 ### Added

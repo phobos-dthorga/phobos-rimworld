@@ -21,7 +21,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   ground, no footprint, no choice of orbit.**
 - **The launch heading is random** (`Satellites.PutInOrbit`, `src/PhobosRadio/Space/Satellites.cs:388-395`), though the satellite's
   own `Launch` already takes a heading.
-- **The planet does not turn under an orbit today** (`SatelliteOrbitRule`, `src/PhobosRadio/Physics/SatelliteOrbitRule.cs:24-28`): a
+- **The planet does not turn under an orbit today** (`SatelliteOrbitRule`, `src/PhobosFramework/Space/Rules/SatelliteOrbitRule.cs`): a
   satellite's track over the ground is fixed for ever, so a place gets a pass every lap or never. With fixed tracks, *when* you launch
   barely matters (only the spacing of two satellites on one track); *where the rocket happens to head* decides everything, and the
   player has no say.

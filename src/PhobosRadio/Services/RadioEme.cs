@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
@@ -60,9 +61,9 @@ public static class RadioEme
     private static bool Sees(PlanetTile tile, EmeReflector reflector, RadioRulesDef rules, out double slantMetres, out double elevationRadians)
     {
         double angle = AngleTo(tile, reflector);
-        elevationRadians = OrbitRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
-        slantMetres = OrbitRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
-        return OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad);
+        elevationRadians = SpaceSightRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
+        slantMetres = SpaceSightRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
+        return SpaceSightRule.Reaches(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad);
     }
 
     /// <summary>A home map's ends that can bounce: weak-signal digital, on a band that reaches orbit.</summary>

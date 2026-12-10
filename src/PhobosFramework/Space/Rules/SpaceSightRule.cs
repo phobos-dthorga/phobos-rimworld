@@ -1,12 +1,13 @@
 using System;
 
-namespace Phobos.Radio.Physics;
+namespace Phobos.Framework.Space;
 
 /// <summary>
 /// A ground radar looking at something in orbit (Radio 0.96.0; docs/development/radar-and-air-defence.md, row RD33). Game-free. The radar
 /// stands on a planet of radius R; the object circles at height h above it; the two are an angle apart at the planet's centre.
+/// <para>In D'thorga Framework's satellite kit since 0.593.0 (SK3 in docs/development/satellite-kit.md). It was the Radio's OrbitRule, renamed so the Framework never holds two (its own OrbitRule is an aircraft circling).</para>
 /// </summary>
-public static class OrbitRule
+public static class SpaceSightRule
 {
     /// <summary>The straight-line distance from the radar to the object, in metres: the law of cosines on R, R + h and the angle between.</summary>
     public static double SlantMetres(double angleRadians, double planetRadiusMetres, double heightMetres)

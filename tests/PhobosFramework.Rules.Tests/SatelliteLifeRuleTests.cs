@@ -1,7 +1,7 @@
-using Phobos.Radio.Physics;
 using Xunit;
+using Phobos.Framework.Space;
 
-namespace Phobos.Radio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>Slice 15 of the 6 Dec 2026 round (SPL10): the day a satellite's battery is worn.</summary>
 public class SatelliteLifeRuleTests

@@ -27,7 +27,7 @@ first answer to the radio design's tie-ins "IRBM: its satellites double as commu
 
 ## The figures
 
-All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is Earth's mean radius, 6,371 km.
+All from [SpaceSightRule](../../src/PhobosFramework/Space/Rules/SpaceSightRule.cs) (the Radio's OrbitRule until Framework 0.593.0): the planet is Earth's mean radius, 6,371 km.
 
 | Figure | Value |
 | --- | --- |

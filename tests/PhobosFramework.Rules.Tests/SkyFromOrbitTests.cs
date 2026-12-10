@@ -1,8 +1,9 @@
 using System;
-using Phobos.Radio.Physics;
 using Xunit;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 
-namespace Phobos.Radio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>A satellite as a home in orbit sees it (Radio 0.258.0; docs/development/radio-from-orbit.md, OH3).</summary>
 public class SkyFromOrbitTests

@@ -1,6 +1,7 @@
 using System;
 using Phobos.Radio.Physics;
 using Xunit;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Physics.Tests;
 
@@ -19,7 +20,7 @@ public class SkySideViewTests
     public void TheLineDrawnHasTheLinksOwnDistanceAndElevation(double degrees)
     {
         var view = new SkySideView(Rad(degrees), Earth, 0, Low);
-        Assert.Equal(OrbitRule.SlantMetres(Rad(degrees), Earth, Low), view.StraightMetres, 0);
+        Assert.Equal(SpaceSightRule.SlantMetres(Rad(degrees), Earth, Low), view.StraightMetres, 0);
         // The slope of the line in the picture is the elevation the link is judged by.
         Assert.Equal(view.ElevationRadians, Math.Atan2(view.B.Y - view.A.Y, view.B.X - view.A.X), 6);
     }

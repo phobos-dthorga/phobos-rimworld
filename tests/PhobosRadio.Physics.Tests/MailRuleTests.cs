@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Physics;
 using Xunit;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Physics.Tests;
 

@@ -7,6 +7,8 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
@@ -56,26 +58,24 @@ public static class SatelliteSky
     public static double Clock(WorldObject_PhobosSatellite satellite) => Find.TickManager.TicksAbs - satellite.LaunchedTick;
 
     /// <summary>
-    /// Each satellite's way across each place's sky, kept (Radio 0.235.0, SPL3): with the planet turning, a day's passes are found once and read for
-    /// every later day. A new satellite or place is a new key, and so is a new lap; what is kept is the way alone, so a satellite that dies or
-    /// comes back needs none found again. Kept a day, so one gone from orbit or a place left behind falls out.
-    /// </summary>
-    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Lap), SkyTrack?> tracks = new(GenDate.TicksPerDay, 1024);
-
-    /// <summary>
     /// The satellite's way across the sky of a tile, or null when it never stands high enough there. A tile in orbit (a home up there) sees it by
     /// crosslink since Radio 0.258.0 (docs/development/radio-from-orbit.md, OH3): <see cref="TrackFromOrbit"/>.
     /// </summary>
-    public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile)
+    public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile) =>
+        SpaceTracks.Kept(satellite, tile, Satellites.LapTicks, Sky, static one => one.Orbit);
+
+    /// <summary>
+    /// The figures the satellite kit works a sky out by, from the rules (Framework 0.593.0, SK4 in docs/development/satellite-kit.md): the kit keeps
+    /// each satellite's passes over each place (<see cref="SpaceTracks"/>), which the Radio kept here from 0.235.0 (SPL3).
+    /// </summary>
+    public static SpaceSky Sky
     {
-        if (!tile.Valid || !WorldPlaces.OnSurface(tile) && !SpacePath.InSpace(tile)) return null;
-        return tracks.Get((satellite, tile, Satellites.LapTicks), static key =>
+        get
         {
-            WorldObject_PhobosSatellite satellite = key.Satellite;
-            return SpacePath.InSpace(key.Tile)
-                ? TrackFromOrbit(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap)
-                : TrackFor(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap);
-        });
+            var rules = RadioRulesDef.Current;
+            double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
+            return new SpaceSky(rules.orbitPlanetRadiusMetres, mask, rules.orbitHeightMetres, rules.crosslinkGrazingMetres);
+        }
     }
 
     /// <summary>
@@ -83,15 +83,8 @@ public static class SatelliteSky
     /// turning with the planet as the tile does; a satellite in view while the line between them clears the rules' grazing height. Null when it
     /// never is. A home that circles (OH6, Radio 0.261.0) is still worked out here from its parked tile [simplification].
     /// </summary>
-    public static SkyTrack? TrackFromOrbit(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap)
-    {
-        var rules = RadioRulesDef.Current;
-        Vector3 c = Find.WorldGrid.GetTileCenter(tile).normalized;
-        return geostationary
-            ? SkyTrack.FixedFromOrbit(Vector3.Angle(c, fixedDirection) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, heightMetres, rules.crosslinkGrazingMetres)
-            : SkyTrack.CirclingFromOrbit(new Vec3(c.x, c.y, c.z), u, v, lap, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, heightMetres,
-                rules.crosslinkGrazingMetres, GenDate.TicksPerDay, turnFrom);
-    }
+    public static SkyTrack? TrackFromOrbit(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap) =>
+        SpaceTracks.FromOrbit(tile, new SpaceOrbit(geostationary, fixedDirection, u, v, heightMetres, turnFrom), lap, Sky);
 
     /// <summary>
     /// Whether a satellite may serve a map: a home of the player's, on the ground or in orbit (Radio 0.258.0, OH3; before it, the ground only).
@@ -108,15 +101,8 @@ public static class SatelliteSky
     /// and a planned satellite are one sum): a geostationary one at a fixed angle from the point beneath it, a circling one by its plane over the
     /// turning ground, turning from <paramref name="turnFrom"/> ticks after its launch. Null when it never stands high enough there.
     /// </summary>
-    public static SkyTrack? TrackFor(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap)
-    {
-        var rules = RadioRulesDef.Current;
-        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
-        Vector3 c = Find.WorldGrid.GetTileCenter(tile).normalized;
-        return geostationary
-            ? SkyTrack.Fixed(Vector3.Angle(c, fixedDirection) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, heightMetres, mask)
-            : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), u, v, lap, rules.orbitPlanetRadiusMetres, heightMetres, mask, GenDate.TicksPerDay, turnFrom);
-    }
+    public static SkyTrack? TrackFor(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap) =>
+        SpaceTracks.Over(tile, new SpaceOrbit(geostationary, fixedDirection, u, v, heightMetres, turnFrom), lap, Sky);
 
     /// <summary>What it can carry over a home, by the home's best powered antenna with that station's channels all free (Radio 0.150.0); null when it never
     /// passes, carries no data, or no station can talk to it.</summary>

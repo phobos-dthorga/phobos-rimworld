@@ -4,12 +4,13 @@ using Phobos.Radio.Physics;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
 /// <summary>
 /// Radio between the ground and orbit (Radio 0.100.0; docs/development/radio-orbit-and-satellites.md, step 1). A place on the planet's surface
-/// and one on Odyssey's orbit are a straight line apart, the slant range of <see cref="OrbitRule"/>, open while the one in orbit stands the
+/// and one on Odyssey's orbit are a straight line apart, the slant range of <see cref="SpaceSightRule"/>, open while the one in orbit stands the
 /// rules' minimum elevation above the other's horizon. The path is free space: no ground, hills or horizon loss, and HF only above the
 /// ionosphere's limit. An orbital place stands at the rules' orbit height over its tile, as the game keeps it; since Radio 0.261.0 a home of
 /// the player's circles the planet instead while its setting is on (<see cref="OrbitalHomes"/>, OH6), and every rule here asks
@@ -38,7 +39,7 @@ public static class SpacePath
     public static Vector3 Centre(PlanetTile tile) => OrbitalHomes.DirectionOf(tile) ?? Find.WorldGrid.GetTileCenter(tile).normalized;
 
     /// <summary>Whether a tile is in space (Odyssey's orbit).</summary>
-    public static bool InSpace(PlanetTile tile) => tile.Valid && tile.LayerDef is { isSpace: true };
+    public static bool InSpace(PlanetTile tile) => SpaceTracks.InSpace(tile);
 
     /// <summary>The angle at the planet's centre between two tiles on any layers, in radians.</summary>
     public static double AngleRadians(PlanetTile a, PlanetTile b) =>
@@ -57,9 +58,9 @@ public static class SpacePath
         if (!a.Valid || !b.Valid || InSpace(a) == InSpace(b)) return null;
         double angle = AngleRadians(a, b);
         double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
-        if (!OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, mask)) return null;
-        elevationRadians = OrbitRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
-        return OrbitRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
+        if (!SpaceSightRule.Reaches(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, mask)) return null;
+        elevationRadians = SpaceSightRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
+        return SpaceSightRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
     }
 
     /// <summary>
@@ -109,7 +110,7 @@ public static class SpacePath
     {
         if (footprint.Radius != rules.orbitPlanetRadiusMetres || footprint.Height != rules.orbitHeightMetres || footprint.Mask != rules.orbitMinElevationDegrees)
             footprint = (rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, rules.orbitMinElevationDegrees,
-                System.Math.Cos(OrbitRule.FootprintAngleRadians(rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)));
+                System.Math.Cos(SpaceSightRule.FootprintAngleRadians(rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)));
         return footprint.Cosine;
     }
 
@@ -133,9 +134,9 @@ public static class SpacePath
         double angle = Vector3.Angle(da, db) * Mathf.Deg2Rad;
         if (aUp && bUp) return SatelliteOrbitRule.CrosslinkMetres(angle, r + ha, r + hb, r + rules.crosslinkGrazingMetres);
         double h = aUp ? ha : hb;
-        if (!OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)) return null;
-        elevationRadians = OrbitRule.ElevationRadians(angle, r, h);
-        return OrbitRule.SlantMetres(angle, r, h);
+        if (!SpaceSightRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)) return null;
+        elevationRadians = SpaceSightRule.ElevationRadians(angle, r, h);
+        return SpaceSightRule.SlantMetres(angle, r, h);
     }
 
     /// <summary>

@@ -7,6 +7,8 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
@@ -350,6 +352,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     internal long LaunchedTick => launchedTick;
     /// <summary>When the planet began turning under it, as its own clock counts (ticks since its launch).</summary>
     internal double TurnFrom => turnFromTick - launchedTick;
+    /// <summary>Its orbit as the satellite kit reads it (Framework 0.593.0, SK4): asked only when a way across a sky is first worked out.</summary>
+    internal SpaceOrbit Orbit => new(Geostationary, Direction, U, V, HeightMetres, TurnFrom);
     /// <summary>Where a geostationary satellite stands: over the equator at the silo's longitude, turned <paramref name="slotDegrees"/> east (SPL13).</summary>
     internal static Vector3 GeoSlot(Vector3 over, float slotDegrees)
     {
@@ -486,7 +490,7 @@ public static class Satellites
             if (sat.Geostationary)
             {
                 double angle = Vector3.Angle(c, sat.Direction) * Mathf.Deg2Rad;
-                bool seen = SpacePath.InSpace(map.Tile) ? SatelliteSky.Track(sat, map.Tile) != null : OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
+                bool seen = SpacePath.InSpace(map.Tile) ? SatelliteSky.Track(sat, map.Tile) != null : SpaceSightRule.Reaches(angle, rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
                 lines.Add((seen ? "PhobosRadioSat_PassAlways" : "PhobosRadioSat_PassNeverLow")
                     .Translate(here).Resolve());
                 continue;

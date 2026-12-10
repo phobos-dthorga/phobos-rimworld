@@ -562,17 +562,23 @@
     {
       "id": "satellite-layer",
       "rule": "Satellite and orbit code lives in one folder, so the satellite kit can be split from it: a new type named for satellites or orbits, or one that is a satellite or a thing in space, goes in the Radio's Space folder (the satellite kit, SK2: docs/development/satellite-kit.md).",
-      "use": "src/PhobosRadio/Space/ (until the kit's core moves to D'thorga Framework, SK3 to SK9)",
+      "use": "src/PhobosRadio/Space/, or the satellite kit in D'thorga Framework (src/PhobosFramework/Space/) for what is not radio",
       "pattern": "\\b(?:class|struct|interface|enum|record)\\s+(?:struct\\s+|class\\s+)?(?:(?!SatelliteMail)\\w*Satellite\\w*|\\w*Orbit\\w*|SkyPass|SkyTrack)\\b|\\b(?:class|struct|record)\\s+\\w+(?:<[^>]*>)?(?:\\([^)]*\\))?\\s*:[^{;]*\\b(?:WorldObject_PhobosSatellite|ISpaceNode)\\b",
       "files": ["src/PhobosRadio/**/*.cs", "src/PhobosRadio.*/**/*.cs"],
       "except": [
         {"path": "src/PhobosRadio/Space", "why": "the one place"},
-        {"path": "src/PhobosRadio/Physics/OrbitRule.cs", "why": "a game-free rule, moving to the Framework's kit with its tests in slice 2 (SK3)"},
-        {"path": "src/PhobosRadio/Physics/SatelliteOrbitRule.cs", "why": "a game-free rule, moving to the Framework's kit with its tests in slice 2 (SK3)"},
-        {"path": "src/PhobosRadio/Physics/SatelliteLifeRule.cs", "why": "a game-free rule, moving to the Framework's kit with its tests in slice 2 (SK3)"},
-        {"path": "src/PhobosRadio/Physics/SkyPass.cs", "why": "a game-free rule, split and moving to the Framework's kit in slice 2 (SK3); its bit-rate half stays"},
         {"path": "src/PhobosRadio.Vehicles/SatelliteDome.cs", "why": "the vehicles' tie-in: a vehicle's dome aims radio at satellites, which is radio (the census keeps it in Radio)"},
         {"path": "src/PhobosRadio/UI/Window_RadioMail.UnderWay.cs", "why": "a row of the radio mail window naming the satellite a piece rides on: radio mail, not orbit code"}
+      ]
+    },
+    {
+      "id": "space-tracks",
+      "rule": "A satellite's way across a place's sky is worked out and kept by the satellite kit, so every mod reads the same passes and a day's passes are found once (SK4 in docs/development/satellite-kit.md).",
+      "use": "SpaceTracks.Kept, Over and FromOrbit (src/PhobosFramework/Space/SpaceTracks.cs)",
+      "pattern": "\\bSkyTrack\\.(?:Circling|Fixed|CirclingFromOrbit|FixedFromOrbit)\\s*\\(",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {"path": "src/PhobosFramework/Space", "why": "the one place"}
       ]
     }
   ]

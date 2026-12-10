@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
@@ -22,7 +23,7 @@ namespace Phobos.Radio.Services;
 /// card: flying anywhere stays allowed, and landing discovers the place). The player's own things in orbit are never hidden.
 /// <para>How a radar sees into orbit: from its tile, an object is above the horizon when the angle between them at the planet's centre is
 /// small enough for the orbit's height, and near enough when the straight-line distance is within the radar sum's range for the object's
-/// size (<see cref="OrbitRule"/>). Rain and clutter are left out [simplification].</para>
+/// size (<see cref="SpaceSightRule"/>). Rain and clutter are left out [simplification].</para>
 /// <para>Cost: with both settings off, one flag read wherever the game asks whether a world object is hidden, and nothing else. With one
 /// on: a look every 250 ticks over the orbit's objects (a few dozen) for each surveillance radar (one or two), and two set lookups an
 /// object a frame while the world map is open.</para>
@@ -99,7 +100,7 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
                 PlanetTile home = radar.parent.Map.Tile;
                 if (!home.Valid) continue;
                 double angle = Vector3.Angle(grid.GetTileCenter(home), there) * Mathf.Deg2Rad;
-                if (!OrbitRule.Sees(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, radar.ClearRangeMetres(rules.orbitObjectSquareMetres))) continue;
+                if (!SpaceSightRule.Sees(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, radar.ClearRangeMetres(rules.orbitObjectSquareMetres))) continue;
                 covered.Add(thing.ID);
                 if (discovered.Add(thing.ID)) Found(thing, radar);
                 break;

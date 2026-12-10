@@ -5,6 +5,7 @@ using Phobos.Radio.Physics;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
@@ -86,7 +87,7 @@ public static class SkyMounts
     {
         var rules = RadioRulesDef.Current;
         Vector3 here = Find.WorldGrid.GetTileCenter(tile).normalized;
-        double high = OrbitRule.ElevationRadians(Vector3.Angle(here, direction) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, heightMetres);
+        double high = SpaceSightRule.ElevationRadians(Vector3.Angle(here, direction) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, heightMetres);
         return (Find.WorldGrid.GetHeadingFromTo(here, direction), (float)(high * Mathf.Rad2Deg));
     }
 }

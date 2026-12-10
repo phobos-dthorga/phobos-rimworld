@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Xml.Linq;
 using Xunit;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Physics.Tests;
 
@@ -30,8 +31,8 @@ public class CarriedSkyGearTests
     {
         const double height = 35_786_000;
         double angle = 0;
-        while (OrbitRule.ElevationRadians(angle, Earth, height) > 40 * Math.PI / 180) angle += 0.0005;
-        return Spare(watts, gain, noiseFigure, circular, OrbitRule.SlantMetres(angle, Earth, height), transponder);
+        while (SpaceSightRule.ElevationRadians(angle, Earth, height) > 40 * Math.PI / 180) angle += 0.0005;
+        return Spare(watts, gain, noiseFigure, circular, SpaceSightRule.SlantMetres(angle, Earth, height), transponder);
     }
 
     static XElement Dome => ShippedDefs.Def(ShippedDefs.Load("Mods", "VehicleFramework", "RoadSky", "Defs", "SatelliteDome.xml"), "PhobosFitting_SatelliteDome");
