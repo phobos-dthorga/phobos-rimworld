@@ -114,10 +114,11 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
 - **`PhobosSpaceKindDef`** holds `worldObject` (what goes up; its class must derive from the base), `heightMetres` (0: the launching mod's
   low orbit) and `geostationary`. The base's `Kind` is virtual, and its `Geostationary` reads it. Its icon and planner colour wait for the
   planner's move (SK10), which is the first to read them [A]: no field nothing reads.
-- **The Radio has two kinds, not one a satellite item** [A, for the owner to revise; the owner's card chose kind Defs over an extension]:
-  `PhobosRadio_SpaceKindLow` and `PhobosRadio_SpaceKindGeo`, since the six items fly only two orbits and six Defs would repeat two sets of
-  figures. A payload names its `kind` (none: low); its `heightMetres` and `geostationary` are gone. A satellite saves only its item, so no
-  save changes.
+- **The Radio has one kind for each satellite item** since Radio 0.390.0 [O, the owner's card of 10 Dec 2026: "Six kind Defs, not two";
+  built first as two, `PhobosRadio_SpaceKindLow` and `PhobosRadio_SpaceKindGeo`, in Radio 0.388.0 [A]]: `PhobosRadio_SpaceKindSatellite`,
+  `Linear`, `Mail`, `Telescope`, `Geo` and `BigDish`. Two abstract parents (`PhobosRadio_SpaceKindLowBase`, `PhobosRadio_SpaceKindGeoBase`) hold
+  each orbit's figures once, so nothing is repeated. A payload names its `kind` (none: the communications satellite's); its `heightMetres` and
+  `geostationary` are gone. A satellite saves only its item, so no save changes.
 - **Parts are the kind's world object's comps** (SK7): the game's own way, so a mod adds a part by patching that Def's `comps`, and each part
   keeps its Def data in its comp properties and ticks only if it asks to. No new code was needed for it.
 - **`SatelliteUsers.Register` stays the Radio's** [A]: what it registers is relay nodes, which are radio. A kit register of "who uses this"

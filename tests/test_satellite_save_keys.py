@@ -95,6 +95,22 @@ class SatelliteSaveKeys(unittest.TestCase):
         self.assertEqual([], LOOK.findall(launcher), 'the kit launcher must save by its saveKey, never a fixed name')
         self.assertRegex(launcher, r'Scribe_Defs\.Look\(\s*ref\s+loaded\s*,\s*Props\.saveKey\s*\)')
 
+    def test_each_satellite_item_names_its_own_kind_in_the_orbit_it_flew(self):
+        """Radio 0.390.0, the owner's card: one kind for each satellite item; the two geostationary items still fly geostationary."""
+        defs = ET.parse(DEFS).getroot()
+        kinds = {d.findtext('defName'): d.get('ParentName') for d in defs.iter('Phobos.Framework.Space.PhobosSpaceKindDef') if d.findtext('defName')}
+        named = {}
+        for thing in defs.iter('ThingDef'):
+            for li in thing.iter('li'):
+                if li.get('Class') == 'Phobos.Radio.Services.PhobosSatellitePayload':
+                    named[thing.findtext('defName')] = li.findtext('kind')
+        self.assertEqual(6, len(named))
+        self.assertEqual(len(named), len(set(named.values())), 'each satellite item has a kind of its own')
+        for item, kind in named.items():
+            self.assertIn(kind, kinds, f'{item} names {kind}, which is not defined')
+        geo = {item for item, kind in named.items() if kinds[kind] == 'PhobosRadio_SpaceKindGeoBase'}
+        self.assertEqual({'PhobosRadio_SatelliteGeo', 'PhobosRadio_SatelliteBigDish'}, geo)
+
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')
         self.assertNotEqual(SAVED, set(LOOK.findall(renamed)) | set(keys_record(renamed, 'SatelliteKeys')))
