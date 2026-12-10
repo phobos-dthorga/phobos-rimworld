@@ -107,7 +107,8 @@ public class CarriedSkyGearTests
         XElement Payload(string name) => ShippedDefs.Def(defs, name).Descendants("modExtensions").Single().Element("li")!;
         XElement first = Payload("PhobosRadio_SatelliteGeo"), big = Payload("PhobosRadio_SatelliteBigDish"), dish = big.Element("dish")!;
         foreach (string same in new[] { "transponder", "mailRadio", "channels" }) Assert.Equal(first.Element(same)!.Value, dish.Element(same)!.Value);
-        Assert.Equal(first.Element("heightMetres")!.Value, big.Element("heightMetres")!.Value);
+        // The same orbit: since Radio 0.388.0 named by its kind (SK6 in docs/development/satellite-kit.md).
+        Assert.Equal(first.Element("kind")!.Value, big.Element("kind")!.Value);
         Assert.Equal("0.1", dish.Element("stuckChance")!.Value);
         Assert.EndsWith("~15", dish.Element("opensDays")!.Value);
         // The silo takes it.

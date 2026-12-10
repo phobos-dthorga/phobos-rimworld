@@ -43,8 +43,8 @@ public sealed class TrialSatellite
     }
 
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(Kind);
-    public bool Geostationary => Payload.geostationary;
-    public double HeightMetres => Payload.heightMetres > 0f ? Payload.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
+    public bool Geostationary => Payload.Kind.geostationary;
+    public double HeightMetres => Payload.Kind.heightMetres > 0f ? Payload.Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
     public PlanetTile SiloTile => Silo.Map?.Tile ?? PlanetTile.Invalid;
 
     public void SetKind(ThingDef kind) => Change(() => Kind = kind);

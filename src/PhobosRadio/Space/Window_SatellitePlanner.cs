@@ -547,7 +547,7 @@ public class Window_SatellitePlanner : KitPanel
             var row = new Rect(0f, i * LineHeight, view.width, LineHeight - 4f);
             if (i % 2 == 1) Widgets.DrawLightHighlight(row);
             KitRows.Edge(row, launch.order ? KitColours.Good : KitColours.Quiet);
-            string where = launch.kind is { } kind && PhobosSatellitePayload.Of(kind).geostationary
+            string where = launch.kind is { } kind && PhobosSatellitePayload.Of(kind).Kind.geostationary
                 ? (launch.slotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve() : (launch.slotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(launch.slotDegrees).ToString("0").Named("DEGREES")).Resolve())
                 : "PhobosSatPlan_TrialHeading".Translate(launch.headingDegrees.ToString("0").Named("DEGREES")).Resolve();
             Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, 22f), "PhobosSatPlan_PlanLine".Translate((launch.kind?.LabelCap.ToString() ?? "?").Named("KIND"), (launch.silo?.Map?.Parent?.LabelCap ?? "?").Named("PLACE"), where.Named("WHERE"),

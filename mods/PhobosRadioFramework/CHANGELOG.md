@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.388.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **A satellite's orbit comes from its kind.** The low and geostationary orbits are now two kind Defs of D'thorga Framework's satellite kit,
+  which each satellite item names, so every satellite flies as high as it did and the geostationary ones stay where they were.
+
+### For modders
+
+- **PhobosSatellitePayload lost heightMetres and geostationary**: name a kind instead, with kind (PhobosRadio_SpaceKindLow, the default, or
+  PhobosRadio_SpaceKindGeo), or a PhobosSpaceKindDef of your own.
+
+### Save compatibility
+
+- Safe for a game in progress: a satellite still saves only its item, and its kind comes from the item.
+
 ## [0.387.0] - 2026-12-10 - Draft
 
 ### Changed

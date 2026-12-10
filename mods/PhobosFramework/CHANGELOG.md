@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.597.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Kinds of orbit as Defs, in the satellite kit.** A kind says how high a thing in orbit flies, whether it stays over one point of the
+  equator, and which world object goes up; parts are that world object's comps, so another mod can add one by patching its comps. Nothing
+  in play changes. Design: docs/development/satellite-kit.md, SK6 and SK7.
+
+### For modders
+
+- **New, in Phobos.Framework.Space:** PhobosSpaceKindDef (worldObject, heightMetres, geostationary), and Kind on
+  WorldObject_PhobosSpaceThing, whose Geostationary now reads it. These names may still change until the kit's guide promises them.
+
+### Save compatibility
+
+- Safe for a game in progress: a kind is never saved.
+
 ## [0.596.0] - 2026-12-10 - Draft
 
 ### Added

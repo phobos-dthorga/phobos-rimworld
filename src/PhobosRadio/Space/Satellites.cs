@@ -29,14 +29,16 @@ public class UnfoldingDish
 
 /// <summary>
 /// What a satellite item carries into orbit (Radio 0.106.0; docs/development/radio-orbit-and-satellites.md, slice 4): its repeater, its
-/// height (0 for the rules' low orbit), whether it is geostationary (fixed over the equator), and how many conversations it carries at once, each
-/// a channel in and a channel out (Radio 0.139.0: the number was taken as single channels before, so the first satellite, with one, carried nothing).
+/// kind of orbit, and how many conversations it carries at once, each a channel in and a channel out (Radio 0.139.0: the number was taken as single
+/// channels before, so the first satellite, with one, carried nothing).
+/// <para>Since Radio 0.388.0 its height and whether it is geostationary are its <see cref="kind"/>'s, a Def of D'thorga Framework's satellite kit
+/// (SK6 in docs/development/satellite-kit.md); none: the low orbit.</para>
 /// </summary>
 public class PhobosSatellitePayload : DefModExtension
 {
     public ThingDef? transponder;
-    public float heightMetres;
-    public bool geostationary;
+    /// <summary>Its kind of orbit (Radio 0.388.0): none, the low orbit.</summary>
+    public PhobosSpaceKindDef? kind;
     public int channels = 1;
     /// <summary>Whether it passes calls on (Radio 0.144.0): a mail satellite does not.</summary>
     public bool relaysCalls = true;
@@ -52,6 +54,8 @@ public class PhobosSatellitePayload : DefModExtension
     /// <summary>Whether it passes data at all: mail, or a telescope's strips of the sky.</summary>
     public bool CarriesData => mailRadio != null && memoryMegabytes > 0f;
     public bool CarriesMail => CarriesData && telescope == null;
+    /// <summary>Its kind of orbit: its own, or the low orbit.</summary>
+    public PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindLow;
     public double MemoryBits => memoryMegabytes * 8e6;
 
     public override IEnumerable<string> ConfigErrors()
@@ -141,11 +145,12 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
     public ThingDef Transponder => (DishStuck ? Payload.dish!.transponder : Payload.transponder) ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder;
     /// <summary>The radio that carries its mail now, or null for none.</summary>
     public ThingDef? MailRadio => DishStuck && Payload.mailRadio != null ? Payload.dish!.mailRadio : Payload.mailRadio;
-    public override bool Geostationary => Payload.geostationary;
+    /// <summary>Its kind: its payload's (Radio 0.388.0).</summary>
+    public override PhobosSpaceKindDef Kind => Payload.Kind;
 
     public string Call => call;
     public override string Label => call.NullOrEmpty() ? base.Label : call;
-    public override double HeightMetres => Payload.heightMetres > 0f ? Payload.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
+    public override double HeightMetres => Kind.heightMetres > 0f ? Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
     public override int LapTicks => Satellites.LapTicks;
 
     /// <summary>Sets its orbit: straight over the launch tile now, heading the given way; a geostationary one over the equator
@@ -315,6 +320,7 @@ public static class RadioSatelliteDefOf
     public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
     public static ThingDef PhobosRadio_RocketLeaving = null!;
     public static ThingDef PhobosRadio_Satellite = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindLow = null!;
     public static ResearchProjectDef PhobosRadio_Satellites = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
@@ -374,7 +380,7 @@ public static class Satellites
     internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload, float? headingRadians = null, float slotDegrees = 0f)
     {
         int number = InOrbit().Count() + 1;
-        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
+        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(PhobosSatellitePayload.Of(payload).Kind.worldObject ?? RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
         sat.Launch(from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload, slotDegrees);
         Find.WorldObjects.Add(sat);
         return sat;

@@ -63,8 +63,11 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     /// <summary>One lap round the planet, in ticks, for a circling one. Changing it moves it along its path at once.</summary>
     public abstract int LapTicks { get; }
 
-    /// <summary>Whether it stays over one point of the equator (geostationary). Default: it circles.</summary>
-    public virtual bool Geostationary => false;
+    /// <summary>Its kind (SK6, Framework 0.597.0): its orbit's figures and what it carries. None: a derived class gives them itself.</summary>
+    public virtual PhobosSpaceKindDef? Kind => null;
+
+    /// <summary>Whether it stays over one point of the equator (geostationary): its kind's word; with none, it circles.</summary>
+    public virtual bool Geostationary => Kind?.geostationary ?? false;
 
     /// <summary>Whether it moves across the sky.</summary>
     public bool Moves => !Geostationary;

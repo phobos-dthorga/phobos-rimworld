@@ -237,8 +237,7 @@
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
         <transponder>PhobosRadio_SatelliteTransponderGeo</transponder>
-        <heightMetres>35786000</heightMetres>
-        <geostationary>true</geostationary>
+        <kind>PhobosRadio_SpaceKindGeo</kind>
         <channels>4</channels>
         <!-- Radio 0.144.0 (DL17): mail as well, steadily, for every town over a third of the world [authored: 256 MB]. -->
         <mailRadio>PhobosRadio_SatelliteMailRadioGeo</mailRadio>
@@ -309,8 +308,7 @@
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
         <transponder>PhobosRadio_SatelliteTransponderBigDish</transponder>
-        <heightMetres>35786000</heightMetres>
-        <geostationary>true</geostationary>
+        <kind>PhobosRadio_SpaceKindGeo</kind>
         <channels>12</channels>
         <mailRadio>PhobosRadio_SatelliteMailRadioBigDish</mailRadio>
         <memoryMegabytes>1024</memoryMegabytes>
@@ -679,6 +677,24 @@
       <li><name>dopplerTracking</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Kinds of orbit (Radio 0.388.0; SK6 in docs/development/satellite-kit.md): a satellite item names its kind in its payload; none is the low
+       orbit. Both put up the same satellite world object. -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef>
+    <defName>PhobosRadio_SpaceKindLow</defName>
+    <label>low orbit</label>
+    <description>A low orbit, at the height the radio rules give, circling the planet once a lap.</description>
+    <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef>
+    <defName>PhobosRadio_SpaceKindGeo</defName>
+    <label>geostationary orbit</label>
+    <description>A geostationary orbit, 35,786 km over the equator, where a satellite turns with the planet and stays over one place.</description>
+    <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
+    <heightMetres>35786000</heightMetres>
+    <geostationary>true</geostationary>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->
   <WorldObjectDef>
