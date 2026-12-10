@@ -49,6 +49,8 @@ public sealed class CompPhobosRegistry : ThingComp
     /// <summary>The port's world object ID, or -1 while she has none; and its name when she was registered.</summary>
     int portId = -1;
     string portName = "";
+    /// <summary>The post she was moored at when the harbourmaster's ledger last looked, or -1 (WB59): saved, so a loaded game writes no entry again.</summary>
+    int mooredAt = -1;
 
     // Derived, never saved.
     MapParent? portPlace;
@@ -64,6 +66,9 @@ public sealed class CompPhobosRegistry : ThingComp
     VehiclePawn Boat => (VehiclePawn)parent;
 
     public bool Registered => portId >= 0;
+
+    /// <summary>The post she was moored at at the ledger's last look; only <see cref="GameComponent_PhobosHarbourLedger"/> sets it.</summary>
+    public int MooredAt { get => mooredAt; internal set => mooredAt = value; }
 
     /// <summary>Her port's name now: the colony's own name while it stands, else the name it had. For another side's boat, her faction's home.</summary>
     public string? Port
@@ -118,6 +123,8 @@ public sealed class CompPhobosRegistry : ThingComp
     {
         Lettering.Release(ref picture, ref material);
         painted = false;
+        // She has left the map, so she is no longer at any berth there; the ledger's next look on another map starts afresh.
+        mooredAt = -1;
         base.PostDeSpawn(map, mode);
     }
 
@@ -126,6 +133,7 @@ public sealed class CompPhobosRegistry : ThingComp
         base.PostExposeData();
         Scribe_Values.Look(ref portId, "phobosPortId", -1);
         Scribe_Values.Look(ref portName, "phobosPortName", "");
+        Scribe_Values.Look(ref mooredAt, "phobosMooredAt", -1);
         portName ??= "";
     }
 
@@ -156,6 +164,13 @@ public sealed class CompPhobosRegistry : ThingComp
         string side = parent.Faction == Faction.OfPlayer ? "ours" : "other";
         if (Seen.Wants("vehicles.boat-name.lettered", parent, side))
             Seen.Note("vehicles.boat-name.lettered", parent, shown + (port != null ? ", " + port : ""), side);
+    }
+
+    /// <summary>A boat of the colony lost goes into the harbourmaster's ledger (WB59).</summary>
+    public override void Notify_Killed(Map prevMap, DamageInfo? dinfo = null)
+    {
+        base.Notify_Killed(prevMap, dinfo);
+        if (parent.Faction == Faction.OfPlayer) HarbourLedger.BoatLost(Boat, prevMap?.Tile ?? parent.Tile);
     }
 
     public override string CompInspectStringExtra()

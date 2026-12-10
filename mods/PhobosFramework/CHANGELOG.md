@@ -22,6 +22,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 ### Save compatibility
 
 - Safe for a game in progress: nothing here is saved.
+## [0.592.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The harbourmaster's ledger** (working boats, WB59): a book of your harbours' days, written from what really happened. Each boat of yours
+  that came in and moored or left her berth, boats left on a far shore, sea cargo taken aboard and delivered, a gale a board warned of, and a
+  boat lost, with her name and port, the date and the sea that day. Open it with **Harbourmaster's ledger** on any harbour board, or on the
+  Ledger's new Harbour page. One line when she comes in and one when she leaves, never more.
+- **Ledger pages for modders**: any part can add a page to the colony's Ledger (the LedgerPages hook).
+
+### Save compatibility
+
+- Safe to add. The book is saved with the game, and each boat keeps her last berth; removing D'thorga Framework loses only the book.
 
 ## [0.591.0] - 2026-12-10 - Draft
 

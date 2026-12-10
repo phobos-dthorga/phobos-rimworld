@@ -96,6 +96,8 @@ public static class BoatsAshore
         if (stash.GetComponent<WorldObjectComp_PhobosAshore>() is { } ashore) ashore.Begin(town);
         if (crew != null && !crew.Destroyed && crew.PawnsListForReading.Count == 0) crew.Destroy();
         Seen.Note("vehicles.ashore.left", boats[0], names, town != null ? "watched" : "alone");
+        // The harbourmaster's ledger (Framework 0.592.0; WB59).
+        HarbourLedger.LeftAshore(boats, stash.Tile, town);
         string text = town != null
             ? "PhobosAshore_LeftWatched".Translate(names.Named("BOATS"), town.LabelCap.Named("TOWN"), fee.Named("SILVER")).Resolve()
             : "PhobosAshore_Left".Translate(names.Named("BOATS")).Resolve();

@@ -373,7 +373,7 @@ iron and steel bollards** [A, 10 Dec 2026], for the same reason. **A player who 
 ### Her name, and the harbour's book (WB58, WB59)
 
 **The owner, 10 Dec 2026**, of the agent's suggestions after slice 1: "Having your own boat's name from a port of registry though, absolutely! Also a harbourmaster's
-ledger, yes!" WB58 is built (Framework 0.590.0, Vehicles 0.155.0; below); WB59 is design only.
+ledger, yes!" WB58 is built (Framework 0.590.0, Vehicles 0.155.0; below), and WB59 (Framework 0.592.0, Radio Framework 0.384.0; below).
 
 | Row | What | How it plays | Four questions | How | Risk |
 | --- | --- | --- | --- | --- | --- |
@@ -396,6 +396,23 @@ Built on 10 Dec 2026 (Framework 0.590.0, Vehicles 0.155.0), from [the slice 2a h
 | **Saved** | Two fields on her comp: the port's world object ID and its name when registered |
 | **Cost** | No tick. One reference check and one quad drawn per boat per frame; a few hundred pixels painted on a rename |
 | **For a next game** | The font and its layout are game-free (`PixelLetteringRule`); a next game needs only its own painter (a texture from the ink and halo arrays) and where its boats' sterns are |
+
+### The harbourmaster's ledger, as built (WB59)
+
+Built on 10 Dec 2026 (Framework 0.592.0, Radio Framework 0.384.0). The figures are [A].
+
+| Question | As built |
+| --- | --- |
+| **What it keeps** | One book for the colony, on D'thorga Framework's logbook (`Logbook`, its kinds `PhobosLogEntryDef`s in XML, its cap of 200 entries, oldest first to go): a boat that **came in and moored** or **left her berth** (`Moorings`), boats **left on a far shore** alone or **in a town's care** (`BoatsAshore`), cargo by sea **taken aboard** and **delivered** (`Contracts`, WB19), a **gale** a harbour board warned of, and a boat **lost** |
+| **Each entry** | Her name and port as they were then (WB58), the date, the place (`WorldPlaces.Describe`), and the sea that day written into it (`TileSea.Now`: state, waves, wind force), so a later reading never changes it. Honest data: only what happened is written |
+| **Not flooding it** | A look every 250 ticks over the colony's boats on maps with a mooring post or a harbour board. Her last berth is saved on her, so one entry is written when she comes in and one when she leaves, never per look, and a loaded game writes none again. A gale is one entry until none has been warned of on that map for half a day |
+| **Where it is read** | **Harbourmaster's ledger** on every harbour board opens it, and a **Harbour** page among the colony's Ledger pages (Radio Framework's window) through `LedgerPages`, a Framework-core hook any part can add a page with. The Ledger's button shows once the book has an entry, even with credit unions and the living economy off |
+| **Lets · Stops · Changes · Noticed by** | **Lets** the coast have a history the player can read back. **Stops** nothing. **Changes** losses and rescues into entries that stay. **Noticed by** the colony's own records: the board and the Ledger |
+| **Other sides' boats** | Not yet: callers (WB48) will add "called" and "traded" |
+| **Risk** | None, so no setting |
+| **Saved** | The book with the game; each boat's last berth on her; the last gale tick per map |
+| **Cost** | A modulo each tick and, every 250 ticks, one post lookup per boat on a harbour map: no new per-tick work |
+| **For a next game** | The logbook and `LedgerPages` are generic: a next game needs its own events and its own window for the pages |
 
 ### Mooring, as built (WB16 and WB46)
 

@@ -363,6 +363,8 @@ public static class Contracts
                 stack => doneBy ??= stack.ParentHolder is Pawn_InventoryTracker { pawn: VehiclePawn carrier } ? carrier : null);
         }
         contract.done += now;
+        // Cargo by sea brought in goes into the harbourmaster's ledger (Framework 0.592.0; WB59).
+        if (def.kind == ContractKind.SeaCargo) HarbourLedger.Cargo(delivered: true, caravan, Request(def, contract.thing, now));
         if (Left(contract) <= 0f)
         {
             Done(contract, caravan, doneBy ?? FittingIn(def, caravan));
@@ -468,6 +470,7 @@ public static class Contracts
         string what = Request(contract.def!, def, count);
         Messages.Message("PhobosCargo_Collected".Translate(caravan.LabelCap.Named("CARAVAN"), what.Named("REQUEST"), contract.parent.LabelCap.Named("SETTLEMENT")),
             caravan, MessageTypeDefOf.TaskCompletion, historical: false);
+        HarbourLedger.Cargo(delivered: false, caravan, what);
         if (Seen.Wants("vehicles.cargo-collected", null, contract.def!.defName))
             Seen.Note("vehicles.cargo-collected", null, what + " for " + contract.parent.Label, contract.def.defName, new[] { new KeyValuePair<string, double>("count", count) });
     }

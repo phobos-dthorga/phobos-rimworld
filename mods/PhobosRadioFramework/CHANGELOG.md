@@ -21,6 +21,17 @@ published yet. unless an entry says the owner tested it.
 ### Save compatibility
 
 - Safe for a game in progress: nothing moved is saved.
+## [0.384.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The Ledger shows pages other parts add**, such as D'thorga Framework's Harbour page (the harbourmaster's ledger). The Ledger's button now also
+  shows when only such a page has something in it, with credit unions and the living economy off, and then offers only those pages. Needs
+  D'thorga Framework 0.592.0.
+
+### Save compatibility
+
+- Safe to add and to remove: nothing new is saved.
 
 ## [0.383.0] - 2026-12-10 - Draft
 
