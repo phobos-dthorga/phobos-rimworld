@@ -112,6 +112,11 @@ you meet it.
 A lamp lights on the Dashboard when a system needs attention, as on a real dashboard. **A soft chime sounds when a red one comes
 on.** Rest the mouse on a lamp for the reason.
 
+**Warnings come as one alert, not as messages.** While any of your vehicles has a warning standing (low coolant, fading brakes, a
+weak battery, radios kept off to save the start), the **Vehicles need attention** alert lists it in plain words, at home or on the
+road, until it is put right. Anything that stops or harms a vehicle still sends a message at once too. **For the first hour after
+loading a save**, our messages are kept in History, under Messages, and one line says how many came.
+
 ![The dashboard's warning lamps: check engine, battery, starter, frozen battery, running hot, coolant, fuel, oil level, oil hot, oil pressure, gearbox, tyres, brakes and cab](images/dashboard-lamps.png)
 
 ## Reading the smoke
@@ -305,7 +310,7 @@ road](vehicles-on-the-road.md#refuelling-from-a-chemfuel-pipe).
 - **With the setting off, the headlights button is off until you press it.** Switched on, a vehicle lights the ground ahead of it
   at night, engine running or not, and the light follows it as it drives and turns. People working or fighting there are not
   slowed by the dark.
-- **Lights left on with the engine off run the battery down**, and left on all night they can flatten it. A message warns when the
+- **Lights left on with the engine off run the battery down**, and left on all night they can flatten it. The **Vehicles need attention** alert warns when the
   battery may soon be too weak to start the engine: start it, or switch off the lights and heaters.
 - **Once the battery is flat, everything electrical goes out**, the lights and the night heater included, and a message names what
   went out. It all comes back once the engine runs (jump-start it) or the vehicle is plugged in.

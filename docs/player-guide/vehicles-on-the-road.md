@@ -34,7 +34,7 @@ Framework vehicle from any mod**, with D'thorga Framework. [Back to the guide](R
 - **Grip only matters where grip holds a vehicle back**: hills, mud and towing. A laden truck may crawl or stall in a blizzard or on
   ice that it would pull through in the dry. **All-terrain tyres help** (a family in the fittings window).
 - **Light vehicles and rivers**: a car, buggy or light utility vehicle under 2 tonnes, engine running in a river, can draw water into
-  its engine; a message warns as it enters. **A short crossing is a small gamble; driving along a river is asking for it.** Fit a
+  its engine; the **Vehicles need attention** alert warns while it is in the water. **A short crossing is a small gamble; driving along a river is asking for it.** Fit a
   **snorkel**. Heavier vehicles ford shallow rivers.
 - **Wet brakes**: after water, a vehicle is a little slower until a short drive dries them.
 - **In the dark, with headlights off, a land vehicle goes at 85%**, and its warning lamp says **no lights**. Lamps and lit roads count
@@ -77,7 +77,7 @@ faster. Nothing is ever crashed for it. The Systems tab shows how fit the driver
 
 | Brake temperature | What happens |
 | --- | --- |
-| Past about 260 °C | A message says they are fading, and the caravan slows |
+| Past about 260 °C | The **Vehicles need attention** alert says they are fading, and the caravan slows |
 | Past 400 °C | It crawls down, and the pads wear fast |
 
 - **What helps**: a lighter load; **heavy-duty brakes**; an **exhaust brake** (a diesel fitting that holds back about half the

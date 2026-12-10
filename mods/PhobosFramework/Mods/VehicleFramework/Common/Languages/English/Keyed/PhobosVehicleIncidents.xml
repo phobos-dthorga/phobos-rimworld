@@ -3,6 +3,11 @@
      EM27 and EM21). Agent-authored, held for the owner's review. -->
 <LanguageData>
 
+  <!-- Warnings standing on the player's vehicles, each in its own words (Framework 0.585.0) -->
+  <PhobosVehicleSystems_AttentionAlert>Vehicles need attention</PhobosVehicleSystems_AttentionAlert>
+  <PhobosVehicleSystems_AttentionIntro>These vehicles have something to see to. Each stays listed until it is put right. The Fleet tab shows every vehicle and the one thing each most needs.</PhobosVehicleSystems_AttentionIntro>
+  <PhobosVehicleSystems_AttentionMore>And {COUNT} more: the Fleet tab lists them all.</PhobosVehicleSystems_AttentionMore>
+
   <!-- A cold snap: which parked vehicles would not start -->
   <PhobosVehicleSystems_ColdStartAlert>Vehicles won't start</PhobosVehicleSystems_ColdStartAlert>
   <PhobosVehicleSystems_ColdStartIntro>In this cold, these vehicles would not start if you needed them now. A block heater, a heated garage, a jump-start or a charged battery may get them going; better found out now than when a raid comes.</PhobosVehicleSystems_ColdStartIntro>

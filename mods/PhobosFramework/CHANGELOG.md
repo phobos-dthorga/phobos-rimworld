@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.585.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A quiet first hour after loading a save** (the owner's choice: a load showed nine of our messages at once). For the first in-game
+  hour, messages from our mods that nobody clicked for are kept in History, under Messages, rather than shown. Then one line says
+  how many came, and points to the Fleet tab when vehicles are among them; a single one is simply shown. Threats, and answers to
+  your own orders, always show at once. Other mods' messages are left alone.
+- **A "Vehicles need attention" alert** (the owner's choice). It lists your vehicles, at home and on the road, with each warning
+  standing on them in its own words: low coolant, worn brakes, radios kept off to save the battery for the engine's start, and the
+  like. Each stays listed until it is put right.
+
+### Changed
+
+- **Vehicle warnings no longer come as messages**: the new alert carries them for as long as they stand. Anything that stops or
+  harms a vehicle (a refusal to move, damage, a forced stop) still sends its message at once as well.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.584.0] - 2026-12-10 - Draft
 
 ### Added

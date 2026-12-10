@@ -2003,6 +2003,11 @@
       "its saving counted": [{"key": "radio.forecast-saved", "variant": "subscriber"}],
       "a wrong forecast counted": [{"key": "radio.forecast-missed"}]
     }},
+    "2213": [{"key": "framework.held-after-load"}],
+    "2214": {"parts": {
+      "a warning stage leaves its message to the alert": [{"key": "vehicles.attention-alert"}],
+      "the alert names the vehicle": [{"key": "vehicles.attention-alert-line"}]
+    }},
     "2211": {"parts": {
       "the C-17's hold": [{"key": "vehicle.hold-tab", "variant": "other"}],
       "our hold": [{"key": "vehicle.hold-tab", "variant": "ours"}]

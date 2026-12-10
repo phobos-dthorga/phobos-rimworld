@@ -2228,7 +2228,21 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         UpdateChargeReserve(charging, carried);
     }
 
-    /// <summary>One message when wanted loads go out to keep the start, for the player's vehicles; none at the first look after a load.</summary>
+    /// <summary>The words for the loads kept off to save the start, for the player's vehicle, or null when none are: said by the
+    /// "Vehicles need attention" alert while they stay off (Framework 0.585.0; until then a message when they went off).</summary>
+    public string? KeptForStartText
+    {
+        get
+        {
+            if (keptForStartLoads.Count == 0 || Vehicle?.Faction != Faction.OfPlayer) return null;
+            NamedArgument loads = keptForStartLoads.ToCommaList(useAnd: true).Named("LOADS");
+            return (ReserveOnCharge ? "PhobosVehicleSystems_MsgKeptForCharge".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads)
+                : "PhobosVehicleSystems_MsgKeptForStart".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads)).Resolve();
+        }
+    }
+
+    /// <summary>A seen-in-play note when wanted loads go out to keep the start, for the player's vehicles; none at the first look after a
+    /// load. The alert says it to the player (<see cref="KeptForStartText"/>).</summary>
     void NotifyStartReserve()
     {
         bool was = keptForStartBefore;
@@ -2242,12 +2256,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             return;
         }
         if (was || !keptForStartBefore || Vehicle?.Faction != Faction.OfPlayer) return;
-        string loads = keptForStartLoads.ToCommaList(useAnd: true);
-        Seen.Note("vehicles.kept-for-start", Vehicle, loads);
-        string message = ReserveOnCharge ? "PhobosVehicleSystems_MsgKeptForCharge".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve()
-            : "PhobosVehicleSystems_MsgKeptForStart".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve();
-        VehicleNotices.Send(message,
-            Vehicle, MessageTypeDefOf.CautionInput);
+        if (Seen.Wants("vehicles.kept-for-start", Vehicle)) Seen.Note("vehicles.kept-for-start", Vehicle, keptForStartLoads.ToCommaList(useAnd: true));
     }
 
     /// <summary>Why this vehicle's load of this name is out to keep the start, in the player's words, or null when it is not (for a camp

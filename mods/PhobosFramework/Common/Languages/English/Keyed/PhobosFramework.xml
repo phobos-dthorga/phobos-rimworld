@@ -274,4 +274,8 @@
   <!-- Skill lifts (Framework 0.330.0): someone helping from elsewhere, in a stat's explanation -->
   <PhobosSkillLift_ExplainLift>{REASON}: works as {SKILL} {LEVEL} instead of {OWN}</PhobosSkillLift_ExplainLift>
   <PhobosSkillLift_ExplainSlow>{REASON}: every step is spoken: x{FACTOR}</PhobosSkillLift_ExplainSlow>
+
+  <!-- The quiet hour after a load (Framework 0.585.0): one line for the messages held back in the first hour -->
+  <PhobosFramework_HeldAfterLoad>{COUNT} messages came in during the first hour after loading. Rather than show them all at once, they are kept in History, under Messages.</PhobosFramework_HeldAfterLoad>
+  <PhobosFramework_HeldAfterLoadVehicles>{COUNT} messages came in during the first hour after loading, {VEHICLES} of them about vehicles. Rather than show them all at once, they are kept in History, under Messages, and the Fleet tab shows how each vehicle stands.</PhobosFramework_HeldAfterLoadVehicles>
 </LanguageData>

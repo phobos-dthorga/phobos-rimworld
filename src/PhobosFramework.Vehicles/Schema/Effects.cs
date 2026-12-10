@@ -296,7 +296,9 @@ public class Effect_Fleck : VehicleSystemEffect
     }
 }
 
-/// <summary>A message when the stage starts, at most once in the rules Def's cooldown. Key arguments: {VEHICLE}.</summary>
+/// <summary>A message when the stage starts, at most once in the rules Def's cooldown. Key arguments: {VEHICLE}. Since Framework 0.585.0
+/// a warning stage's words are said by the "Vehicles need attention" alert while it holds instead (<see cref="VehicleAttention"/>); only
+/// a stage that stops or harms the vehicle, or a part condition's, still sends them as a message.</summary>
 public class Effect_Message : VehicleSystemEffect
 {
     public string message = "";
@@ -310,6 +312,11 @@ public class Effect_Message : VehicleSystemEffect
     public override void OnEnter(SystemContext context)
     {
         if (context.Vehicle.Faction != Faction.OfPlayer) return;
+        if (VehicleAttention.StageOf(context.State, this) is { } stage && VehicleAttention.AlertSays(stage))
+        {
+            if (Seen.Wants("vehicles.attention-alert", context.Vehicle, context.StageKey)) Seen.Note("vehicles.attention-alert", context.Vehicle, context.StageKey);
+            return;
+        }
         float cooldown = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().messageCooldownHours;
         if (!context.Comp.MayNotify(context.StageKey, cooldown)) return;
         string key = HotAir.Pick(context, message, hotAirMessage);
@@ -341,10 +348,13 @@ public class Effect_Letter : VehicleSystemEffect
 /// stage's two wordings to use, the plain one or the one blaming the heat around the vehicle.</summary>
 static class HotAir
 {
-    public static string Pick(SystemContext context, string plain, string hotAir)
+    public static string Pick(SystemContext context, string plain, string hotAir) => Pick(context.Comp, plain, hotAir);
+
+    /// <summary>The same choice for a vehicle outside a stage's entry (the attention alert's words, Framework 0.585.0).</summary>
+    public static string Pick(CompPhobosVehicleSystems comp, string plain, string hotAir)
     {
-        if (hotAir.NullOrEmpty() || context.Comp.Ambient <= PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().hotAirCelsius) return plain;
-        if (Seen.Wants("vehicles.hot-air-message", context.Vehicle)) Seen.Note("vehicles.hot-air-message", context.Vehicle, hotAir);
+        if (hotAir.NullOrEmpty() || comp.Ambient <= PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().hotAirCelsius) return plain;
+        if (Seen.Wants("vehicles.hot-air-message", comp.Vehicle)) Seen.Note("vehicles.hot-air-message", comp.Vehicle, hotAir);
         return hotAir;
     }
 }

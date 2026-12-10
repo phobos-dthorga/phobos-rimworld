@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Reflection;
 using HarmonyLib;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
 using Verse;
 
@@ -24,7 +21,6 @@ static class VehicleMessageLevel
 {
     /// <summary>Our vehicle assemblies' names start so (PhobosFramework.Vehicles and its tie-ins).</summary>
     const string OurAssemblies = "PhobosFramework.Vehicles";
-    static readonly Dictionary<Assembly, bool> ours = new();
 
     /// <summary>Messages hidden this session, for the dev action and the seen-in-play note.</summary>
     public static int Hidden { get; private set; }
@@ -42,44 +38,7 @@ static class VehicleMessageLevel
         return false;
     }
 
-    /// <summary>
-    /// Whether our vehicle code posted the message (the first caller past the game's own Messages class), and whether the player asked
-    /// for it: posted during the game's GUI pass (Root.OnGUI on the stack), where every click, gizmo and menu choice runs. Ticks run in
-    /// the game's Update pass, so a message from them is one nobody asked for.
-    /// </summary>
-    static bool PostedByOurCodeUnasked(out bool askedFor)
-    {
-        askedFor = false;
-        bool? caller = null;
-        var trace = new StackTrace(1, false);
-        for (int i = 0; i < trace.FrameCount; i++)
-        {
-            MethodBase? method = trace.GetFrame(i)?.GetMethod();
-            Type? type = method?.DeclaringType;
-            if (type == null) continue;
-            if (caller == null)
-            {
-                if (type == typeof(Messages) || type == typeof(VehicleMessageLevel)) continue;
-                caller = Ours(type.Assembly);
-                if (caller == false) return false;
-                continue;
-            }
-            if (method!.Name == nameof(Root.OnGUI) && typeof(Root).IsAssignableFrom(type))
-            {
-                askedFor = true;
-                break;
-            }
-        }
-        return caller == true;
-    }
-
-    static bool Ours(Assembly assembly)
-    {
-        if (!ours.TryGetValue(assembly, out bool mine))
-        {
-            mine = assembly.GetName().Name?.StartsWith(OurAssemblies, StringComparison.Ordinal) == true;
-            ours[assembly] = mine;
-        }
-        return mine;
-    }
+    /// <summary>Whether our vehicle code posted the message, and whether the player asked for it (the shared
+    /// <see cref="MessageOrigin"/> since Framework 0.585.0).</summary>
+    static bool PostedByOurCodeUnasked(out bool askedFor) => MessageOrigin.PostedBy(OurAssemblies, typeof(VehicleMessageLevel), out _, out askedFor);
 }

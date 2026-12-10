@@ -548,6 +548,16 @@
         {"path": "src/PhobosFramework/Kit/KitGlobe.cs", "why": "the UI kit uses nothing else of the framework (tests: UiKitApart); its globe is read once a frame at most"},
         {"path": "src/PhobosRadio/Services/SatellitePlans.cs", "why": "adopts the kept lookup when the Radio's satellite plans are next touched (existing code adopts a helper when next touched, not in a sweep)"}
       ]
+    },
+    {
+      "id": "message-origin",
+      "rule": "Whether our code posted a message, and whether a click asked for it, is read from the stack in one place.",
+      "use": "MessageOrigin.PostedBy (src/PhobosFramework/UI/MessageOrigin.cs)",
+      "pattern": "nameof\\(\\s*Root\\.OnGUI\\s*\\)",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {"path": "src/PhobosFramework/UI/MessageOrigin.cs", "why": "the one place"}
+      ]
     }
   ]
 }
