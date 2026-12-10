@@ -86,7 +86,7 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   or a coastal colony of yours, joined by water.
 - **The fare** depends on how many people and animals there are, the weight of goods and the distance, with meals aboard. It is paid in silver
   from the caravan.
-- **The voyage shows on the world map.** Nothing aboard is eaten while at sea. **The skipper waits out any sea above 2.5 m**, so a stormy voyage
+- **The voyage shows on the world map**, as the boat the skipper sails. Nothing aboard is eaten while at sea. **The skipper waits out any sea above 2.5 m**, so a stormy voyage
   takes longer.
 - Once landed, your people are a caravan again with everything they took.
 - **Skippers take no vehicles**: a caravan with any cannot book.

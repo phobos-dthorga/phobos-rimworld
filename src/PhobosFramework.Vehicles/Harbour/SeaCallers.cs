@@ -29,8 +29,12 @@ public static class SeaCallers
     public const string TraderKind = "PhobosTrader_SeaCaller";
 
     /// <summary>A sea vehicle that could call: a built boat, not one of the submarines, of a tech her faction has.</summary>
-    static bool CanCall(VehicleDef def, Faction faction) => def.type == VehicleType.Sea && def.buildDef != null && def.techLevel <= faction.def.techLevel
+    static bool CanCall(VehicleDef def, Faction? faction) => def.type == VehicleType.Sea && def.buildDef != null && def.techLevel <= (faction?.def.techLevel ?? TechLevel.Industrial)
         && !def.comps.Exists(static c => c is CompProperties_PhobosSubmersible);
+
+    /// <summary>The boat a side would usually sail: its longest that could call, of a side of this tech or none (the Industrial). Null where none is made.</summary>
+    public static VehicleDef? TypicalBoat(Faction? faction) => DefDatabase<VehicleDef>.AllDefsListForReading
+        .Where(def => CanCall(def, faction)).OrderByDescending(static def => Mathf.Max(def.size.x, def.size.z)).FirstOrDefault();
 
     /// <summary>The towns that could send a boat: of a side not hostile to the colony, on a coast, within reach of this map.</summary>
     static IEnumerable<Settlement> Towns(Map map) => Find.WorldObjects.Settlements.Where(town => town.Faction is { } f && !f.IsPlayer && !f.HostileTo(Faction.OfPlayer)

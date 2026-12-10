@@ -428,7 +428,8 @@ Built on 10 Dec 2026 (Framework 0.599.0), in D'thorga Framework's core, so it ne
 | **Landing** | At the town, a caravan of the player's again (`CaravanMaker`), with a letter. A town gone by then: the dry land beside the last water |
 | **Counted as the colony's** | One Harmony postfix (`PassagePawnsFound`) adds the people aboard to the game's list of those in caravans and transport pods, which its colonist counts and its check that anyone is left read. They do not show on the colonist bar while at sea; the voyage's panel names them |
 | **Vehicles** | Refused, through the `Passages.Refusal` hook D'thorga Vehicles fills: "land vehicles wait for a ferry that can hold one" (WB57) |
-| **Not yet** | Finds on the way (WB4) |
+| **How she looks** | **The owner chose all three ways (10 Dec 2026: "I want to do #1, #2, and #3, as when it would be appropriate for each of them")**: (2) **now** (Framework 0.600.0), the voyage is drawn as the boat her side would sail (`SeaCallers.TypicalBoat`: its longest that could call), in Vehicle Framework's own picture of her side on, through the `Passages.Picture` hook D'thorga Vehicles fills; without it, the game's caravan picture. No picture is shipped or copied: Vehicle Framework's is used where it already lies. (1) **With the next small icons**: a world picture of our own, a small coaster from above, in her side's colours (below, pictures needed). (3) **Once passage and callers share their sailing**: where the voyage ends at a coastal colony of the player's, the town's boat sails in to a free berth and lands them, as a caller does (WB48) |
+| **Not yet** | Finds on the way (WB4); the landing scene, (3) above |
 | **Lets · Stops · Changes · Noticed by** | **Lets** an inland colony use the sea. **Stops** nobody. **Changes** which towns are near. **Noticed by** the town (the fare), and the skipper, by name |
 | **Risk** | As WB8, gentler: the skipper will not sail above his limit. None yet, so no setting |
 | **Saved** | The voyage with its passengers, way and progress. **Removing the mod mid-voyage loses the people aboard** |
@@ -950,7 +951,7 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 | Slice | Pictures |
 | --- | --- |
 | 1 | **Three mooring posts, their three fenders, three harbour boards**: bought, picked by the owner and in D'thorga Vehicles on 4 Dec 2026, used by nothing yet (`assets/phobos-vehicles/requests/harbour-paid.json`; the signal mast again in `harbour-mast-fix-paid.json`, as its first tries read as a cross over a shrine). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
-| 2a, 2b | Small icons: adrift, a find, passage (WB18 uses the game caravan picture until then), a raft. **The life raft and floating planks**, seen on a map |
+| 2a, 2b | Small icons: adrift, a find, passage (the owner's choice: our own, a small coaster from above; until then WB18 borrows the picture of her side's boat), a raft. **The life raft and floating planks**, seen on a map |
 | 3 | **The large workboat** (below). The workshop, sick bay and rescue containers |
 | 4 | The laboratory and radio containers; furniture for her rooms only where the game has none that fits |
 | 5 | **The lighthouse**, lit and unlit; buoys of two colours |

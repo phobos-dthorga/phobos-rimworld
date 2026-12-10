@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.600.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **A voyage by passage is drawn as a boat** (working boats, WB18): on the world map it now shows as the boat the skipper's side would sail,
+  in Vehicle Framework's own picture of her, instead of the caravan marker. With D'thorga Vehicles only; without it, the caravan marker stays.
+  Our own picture for it comes later.
+
+### Save compatibility
+
+- Safe: nothing new is saved.
+
 ## [0.599.0] - 2026-12-10 - Draft
 
 ### Added
