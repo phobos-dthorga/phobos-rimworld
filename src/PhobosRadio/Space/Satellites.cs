@@ -364,8 +364,18 @@ public static class Satellites
     /// <summary>Why this silo cannot launch now, or null: the kit's launcher part asks, in the silo's words (Radio 0.389.0, SK8).</summary>
     public static string? LaunchRefusal(Building silo) => silo.GetComp<CompSatelliteSilo>()?.Refusal();
 
-    /// <summary>The next satellite's call sign.</summary>
-    static string NextCall() => "PhobosRadioSat_CallSign".Translate((InOrbit().Count() + 1).Named("NUMBER")).Resolve();
+    /// <summary>The next satellite's call sign: one more than the number in orbit, or the next after it that no satellite in orbit has (Radio 0.390.0),
+    /// so two never share a name even when one has left orbit. Built and compared as call signs, never read back for a number.</summary>
+    static string NextCall()
+    {
+        List<string> calls = InOrbit().Select(sat => sat.Call).ToList();
+        var used = new HashSet<string>(calls);
+        for (int number = calls.Count + 1; ; number++)
+        {
+            string call = "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve();
+            if (!used.Contains(call)) return call;
+        }
+    }
 
     /// <summary>A new satellite over a place, heading a random way unless the planner chose one (Radio 0.240.0, SPL12), with the next call sign;
     /// put up by the satellite kit's launch call since Radio 0.389.0 (SK8).</summary>

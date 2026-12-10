@@ -7,6 +7,11 @@ published yet. unless an entry says the owner tested it.
 
 ## [0.390.0] - 2026-12-10 - Draft
 
+### Fixed
+
+- **A new satellite never takes a name already in orbit.** It was numbered one more than the satellites in orbit, so if one ever left orbit the
+  next launch could repeat a name; it now skips any name in use.
+
 ### For modders
 
 - **Satellites are put in orbit with the satellite kit's Orbit.Launch**, the launch call's new name in D'thorga Framework 0.601.0.
