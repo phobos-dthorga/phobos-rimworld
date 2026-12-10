@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using HarmonyLib;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -27,6 +26,9 @@ public static class RunScreens
 
     /// <summary>The frames a screen is drawn before its picture is taken, so a window has grown to its size and filled its lists.</summary>
     const int DrawFrames = 6;
+
+    /// <summary>The immediate window's ID the game draws an inspect tab in (<c>InspectTabBase.DoTabGUI</c>); the stack keeps it negated.</summary>
+    const int TabWindowId = 235086;
 
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Runs");
 
@@ -75,12 +77,17 @@ public static class RunScreens
                 Logger.Info("The screen " + screen.Key + " was passed over: " + (why ?? "nothing opened") + ".");
                 continue;
             }
-            for (int i = 0; i < DrawFrames; i++) yield return null;
+            for (int i = 0; i < DrawFrames; i++)
+            {
+                // The game's messages ("Critical alert: ..." as a save loads) sit at the screen's top left, over a tall tab.
+                Messages.Clear();
+                yield return null;
+            }
             yield return new WaitForEndOfFrame();
             try
             {
                 Rect? rect = area();
-                if (rect == null) passed.Add((screen.Key, "it closed before its picture was taken"));
+                if (rect == null) passed.Add((screen.Key, "it was not on the screen when its picture was taken"));
                 else
                 {
                     KitPictures.Save(rect.Value, Path.Combine(folder, screen.Key + ".png"));
@@ -140,8 +147,9 @@ public static class RunScreens
                 why = "what is selected has no " + type.Name;
                 return null;
             }
-            MethodInfo tabRect = AccessTools.PropertyGetter(typeof(InspectTabBase), "TabRect");
-            return () => tabRect.Invoke(tab, null) as Rect?;
+            // The window the tab was drawn in, not its TabRect: another mod may move the tab (UI Rethemed's inspector tabs do), and a
+            // tab the game did not draw has no window, so its picture is passed over rather than taken of the map behind it.
+            return () => Find.WindowStack.Windows.FirstOrDefault(w => w is ImmediateWindow && w.ID == -TabWindowId)?.windowRect;
         }
         if (screen.MainTab.Length > 0)
         {

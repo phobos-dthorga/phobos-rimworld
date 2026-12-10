@@ -142,9 +142,12 @@ public static class KitPictures
     public static void Save(Rect rect, string path)
     {
         float scale = Prefs.UIScale;
-        int x = Mathf.Clamp(Mathf.RoundToInt(rect.x * scale), 0, Screen.width - 1);
-        int top = Mathf.Clamp(Mathf.RoundToInt(rect.y * scale), 0, Screen.height - 1);
-        int w = Mathf.Min(Mathf.RoundToInt(rect.width * scale), Screen.width - x), h = Mathf.Min(Mathf.RoundToInt(rect.height * scale), Screen.height - top);
+        // Framework 0.606.0: each edge is cut to the screen on its own. A window reaching above the screen's top had its top moved down to
+        // the edge with its height kept, so the picture took in what lay below the window (the screens run of 10 Dec 2026).
+        int x = Mathf.Clamp(Mathf.RoundToInt(rect.x * scale), 0, Screen.width);
+        int top = Mathf.Clamp(Mathf.RoundToInt(rect.y * scale), 0, Screen.height);
+        int w = Mathf.Clamp(Mathf.RoundToInt(rect.xMax * scale), 0, Screen.width) - x;
+        int h = Mathf.Clamp(Mathf.RoundToInt(rect.yMax * scale), 0, Screen.height) - top;
         if (w <= 0 || h <= 0) throw new ArgumentException("The area " + rect + " is not on the screen.");
         var picture = new Texture2D(w, h, TextureFormat.RGB24, false);
         try

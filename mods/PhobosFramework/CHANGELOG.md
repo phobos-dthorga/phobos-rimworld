@@ -15,6 +15,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   (SpaceNeeds.Register), and the planner's needs page lists every other mod's need beside the Radio's. The kit's names may still change until
   they are promised.
 
+### Fixed
+
+- **The screens check pictures an inspect tab where it was really drawn**: it read the place the game would put the tab, which another
+  mod may move (UI Rethemed's inspector tabs do), so several tabs came out cut off or shifted. A tab that was not drawn is now passed over,
+  rather than taken as a picture of the map behind it. A window reaching past the screen's edge is cut at that edge, not moved, and the
+  game's messages are cleared before each picture so they no longer cover a tall tab.
+
 ### Save compatibility
 
 - Safe: nothing saved changes.
