@@ -15,6 +15,9 @@ published yet. unless an entry says the owner tested it.
 ### For modders
 
 - **Satellites are put in orbit with the satellite kit's Orbit.Launch**, the launch call's new name in D'thorga Framework 0.601.0.
+- **Each satellite item has its own kind** (the owner's choice): six kind Defs, one for each satellite item, instead of one for the low orbit and
+  one for geostationary. Every satellite still flies where it did. Two abstract parents hold each orbit's figures once. PhobosRadio_SpaceKindLow
+  is gone; a satellite item that names no kind is a communications satellite.
 
 ### Save compatibility
 

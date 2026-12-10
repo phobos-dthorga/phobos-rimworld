@@ -64,6 +64,7 @@
     <!-- Radio 0.106.0: one FM channel, as real FM satellites have (and famously crowded). -->
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindSatellite</kind>
         <transponder>PhobosRadio_SatelliteTransponder</transponder>
         <channels>1</channels>
       </li>
@@ -116,6 +117,7 @@
     </thingCategories>
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindLinear</kind>
         <transponder>PhobosRadio_SatelliteTransponderLinear</transponder>
         <channels>8</channels>
       </li>
@@ -169,6 +171,7 @@
     </thingCategories>
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindMail</kind>
         <relaysCalls>false</relaysCalls>
         <mailRadio>PhobosRadio_SatelliteMailRadio</mailRadio>
         <memoryMegabytes>64</memoryMegabytes>
@@ -308,7 +311,7 @@
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
         <transponder>PhobosRadio_SatelliteTransponderBigDish</transponder>
-        <kind>PhobosRadio_SpaceKindGeo</kind>
+        <kind>PhobosRadio_SpaceKindBigDish</kind>
         <channels>12</channels>
         <mailRadio>PhobosRadio_SatelliteMailRadioBigDish</mailRadio>
         <memoryMegabytes>1024</memoryMegabytes>
@@ -385,6 +388,7 @@
     </thingCategories>
     <modExtensions>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindTelescope</kind>
         <relaysCalls>false</relaysCalls>
         <mailRadio>PhobosRadio_SatelliteMailRadio</mailRadio>
         <!-- Some 43 strips: about eleven days of listening with nobody to send them to. -->
@@ -681,22 +685,53 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
-  <!-- Kinds of orbit (Radio 0.388.0; SK6 in docs/development/satellite-kit.md): a satellite item names its kind in its payload; none is the low
-       orbit. Both put up the same satellite world object. -->
-  <Phobos.Framework.Space.PhobosSpaceKindDef>
-    <defName>PhobosRadio_SpaceKindLow</defName>
-    <label>low orbit</label>
-    <description>A low orbit, at the height the radio rules give, circling the planet once a lap.</description>
+  <!-- Kinds in orbit: one for each satellite item (Radio 0.390.0, the owner's card of 10 Dec 2026; two, low and geostationary, from Radio 0.388.0;
+       SK6 in docs/development/satellite-kit.md). A satellite item names its kind in its payload; none is the communications satellite's. The two
+       abstract parents hold each orbit's figures once. All put up the same satellite world object. -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindLowBase" Abstract="True">
     <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
-  <Phobos.Framework.Space.PhobosSpaceKindDef>
-    <defName>PhobosRadio_SpaceKindGeo</defName>
-    <label>geostationary orbit</label>
-    <description>A geostationary orbit, 35,786 km over the equator, where a satellite turns with the planet and stays over one place.</description>
+  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindGeoBase" Abstract="True">
     <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
     <heightMetres>35786000</heightMetres>
     <geostationary>true</geostationary>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindSatellite</defName>
+    <label>communications satellite</label>
+    <description>A communications satellite with an FM repeater. It circles the planet in a low orbit, once a lap.</description>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindLinear</defName>
+    <label>linear-transponder satellite</label>
+    <description>A communications satellite with a linear transponder. It circles the planet in a low orbit, once a lap.</description>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindMail</defName>
+    <label>mail satellite</label>
+    <description>A satellite that carries mail. It circles the planet in a low orbit, once a lap.</description>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindTelescope</defName>
+    <label>radio telescope satellite</label>
+    <description>A radio telescope. It circles the planet in a low orbit, once a lap.</description>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
+    <defName>PhobosRadio_SpaceKindGeo</defName>
+    <label>geostationary satellite</label>
+    <description>A large communications satellite. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
+    <defName>PhobosRadio_SpaceKindBigDish</defName>
+    <label>big-dish satellite</label>
+    <description>A very large communications satellite with a great dish. It stays over one place, 35,786 km above the equator, turning with the planet.</description>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->

@@ -32,7 +32,7 @@ public class UnfoldingDish
 /// kind of orbit, and how many conversations it carries at once, each a channel in and a channel out (Radio 0.139.0: the number was taken as single
 /// channels before, so the first satellite, with one, carried nothing).
 /// <para>Since Radio 0.388.0 its height and whether it is geostationary are its <see cref="kind"/>'s, a Def of D'thorga Framework's satellite kit
-/// (SK6 in docs/development/satellite-kit.md); none: the low orbit.</para>
+/// (SK6 in docs/development/satellite-kit.md), one kind for each satellite item since Radio 0.390.0; none: the communications satellite's.</para>
 /// </summary>
 public class PhobosSatellitePayload : PhobosSpacePayload
 {
@@ -52,8 +52,8 @@ public class PhobosSatellitePayload : PhobosSpacePayload
     /// <summary>Whether it passes data at all: mail, or a telescope's strips of the sky.</summary>
     public bool CarriesData => mailRadio != null && memoryMegabytes > 0f;
     public bool CarriesMail => CarriesData && telescope == null;
-    /// <summary>Its kind of orbit (Radio 0.388.0; the field is the kit's since 0.389.0): its own, or the low orbit.</summary>
-    public override PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindLow;
+    /// <summary>Its kind (Radio 0.388.0; the field is the kit's since 0.389.0; one for each satellite item since 0.390.0): its own, or the communications satellite's.</summary>
+    public override PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindSatellite;
     public double MemoryBits => memoryMegabytes * 8e6;
 
     public override IEnumerable<string> ConfigErrors()
@@ -316,7 +316,7 @@ public static class RadioSatelliteDefOf
     public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
     public static ThingDef PhobosRadio_RocketLeaving = null!;
     public static ThingDef PhobosRadio_Satellite = null!;
-    public static PhobosSpaceKindDef PhobosRadio_SpaceKindLow = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindSatellite = null!;
     public static ResearchProjectDef PhobosRadio_Satellites = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
