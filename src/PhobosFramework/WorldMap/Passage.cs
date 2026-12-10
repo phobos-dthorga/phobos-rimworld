@@ -60,6 +60,12 @@ public static class Passages
     /// <summary>Why a caravan cannot take passage, from a part that knows more of it (D'thorga Vehicles: land vehicles wait for a ferry that holds one), or null.</summary>
     public static Func<Caravan, string?>? Refusal { get; set; }
 
+    /// <summary>
+    /// The picture of the boat a side would sail, from a part that has boats (D'thorga Vehicles: the Vehicle Framework boat she would be), or null
+    /// for the game's caravan picture. Used until passage has a world picture of its own (the owner's choice, 10 Dec 2026).
+    /// </summary>
+    public static Func<Faction?, Texture2D?>? Picture { get; set; }
+
     static readonly List<WorldObject_PhobosPassage> underWay = new();
     static World? underWayFor;
 
@@ -306,7 +312,30 @@ public class WorldObject_PhobosPassage : WorldObject, IThingHolder
         }
     }
 
-    public override Material Material => MaterialPool.MatFrom(def.texture, ShaderDatabase.WorldOverlayTransparentLit, Faction?.Color ?? Color.white, WorldMaterials.DynamicObjectRenderQueue);
+    Texture2D? boat;
+    Material? boatMaterial;
+    bool boatLooked;
+
+    /// <summary>Her boat's picture, looked up once a load (<see cref="Passages.Picture"/>); null for the game's caravan picture.</summary>
+    Texture2D? Boat
+    {
+        get
+        {
+            if (boatLooked) return boat;
+            boatLooked = true;
+            boat = Passages.Picture?.Invoke(Faction);
+            if (boat != null)
+                boatMaterial = MaterialPool.MatFrom(new MaterialRequest(boat, ShaderDatabase.WorldOverlayTransparentLit, Color.white) { renderQueue = WorldMaterials.DynamicObjectRenderQueue });
+            return boat;
+        }
+    }
+
+    public override Material Material => Boat != null && boatMaterial != null ? boatMaterial
+        : MaterialPool.MatFrom(def.texture, ShaderDatabase.WorldOverlayTransparentLit, Faction?.Color ?? Color.white, WorldMaterials.DynamicObjectRenderQueue);
+
+    public override Texture2D ExpandingIcon => Boat ?? base.ExpandingIcon;
+
+    public override Color ExpandingIconColor => Boat != null ? Color.white : base.ExpandingIconColor;
 
     public override string Label => "PhobosPassage_Label".Translate(toName.Named("TO")).Resolve();
 

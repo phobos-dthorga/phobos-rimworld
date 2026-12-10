@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.601.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **The satellite kit's launch call is now Orbit.Launch** (the owner's choice; it was SpaceLaunch.Launch). Not Space.Launch, which Unity's own
+  Space type makes ambiguous in nearly every file. Inside a class built on WorldObject_PhobosSpaceThing, write it in full, since that class
+  has an Orbit of its own. The kit's names may still change until they are promised.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
+## [0.600.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **A voyage by passage is drawn as a boat** (working boats, WB18): on the world map it now shows as the boat the skipper's side would sail,
+  in Vehicle Framework's own picture of her, instead of the caravan marker. With D'thorga Vehicles only; without it, the caravan marker stays.
+  Our own picture for it comes later.
+
+### Save compatibility
+
+- Safe: nothing new is saved.
+
 ## [0.599.0] - 2026-12-10 - Draft
 
 ### Added

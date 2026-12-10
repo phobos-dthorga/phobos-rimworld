@@ -125,8 +125,10 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
 
 ### How SK8 was built (Framework 0.598.0, Radio 0.389.0)
 
-- **The call** is `SpaceLaunch.Launch<T>(kind, from, heading, slot, faction, prepare)` [A; named so, not `Space.Launch`, since a class
-  called `Space` would hide its own namespace]: it makes the kind's world object, lets `prepare` set what decides its orbit, launches it and
+- **The call** is `Orbit.Launch<T>(kind, from, heading, slot, faction, prepare)` since Framework 0.601.0 [O, the owner's card of 10 Dec 2026:
+  "Orbit.Launch"; built as `SpaceLaunch.Launch`; the owner first chose `Space.Launch`, which does not compile beside Unity's own `Space` type
+  in nearly every file; not chosen: keeping `SpaceLaunch.Launch`]. Inside a class derived from the base, whose `Orbit` property shares the
+  name, it is written in full. It makes the kind's world object, lets `prepare` set what decides its orbit, launches it and
   adds it to the world. The Radio's `PutInOrbit` goes through it.
 - **The part** is `CompPhobosLauncher`: loaded as fuel, the item noted as it goes in (the Radio's load patch, moved to the kit as
   `LauncherLoadPatch`), `Block()` and `Refusal()`, and `Launch<T>`, which spends the load, puts it up and raises the rocket with its smoke.

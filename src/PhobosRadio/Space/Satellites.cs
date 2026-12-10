@@ -372,7 +372,7 @@ public static class Satellites
     internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload, float? headingRadians = null, float slotDegrees = 0f)
     {
         string call = NextCall();
-        return SpaceLaunch.Launch<WorldObject_PhobosSatellite>(PhobosSatellitePayload.Of(payload).Kind, from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
+        return Orbit.Launch<WorldObject_PhobosSatellite>(PhobosSatellitePayload.Of(payload).Kind, from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
             slotDegrees, prepare: sat => sat.Prepare(call, payload));
     }
 
