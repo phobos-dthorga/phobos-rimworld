@@ -370,6 +370,16 @@ as building upgrades?", and of the board, "Upgrades again here too? XD". So both
 [A, 10 Dec 2026]: each takes the board's place in its picture, so D'thorga Framework's building upgrades gained `inPlaceOf` (0.580.0), and the window says which. **So are the
 iron and steel bollards** [A, 10 Dec 2026], for the same reason. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
 
+### Her name, and the harbour's book (WB58, WB59)
+
+**The owner, 10 Dec 2026**, of the agent's suggestions after slice 1: "Having your own boat's name from a port of registry though, absolutely! Also a harbourmaster's
+ledger, yes!" Design only; nothing is built.
+
+| Row | What | How it plays | Four questions | How | Risk |
+| --- | --- | --- | --- | --- | --- |
+| WB58 | **Her name and port of registry** | Each of the colony's boats carries her name and her home port on her stern, lettered by code over her picture (never generated, as with every word laid on art), in her own colour. Her home port is the colony she was registered at, chosen when she is first named and changed by registering her again at another home | **Lets** a boat be somebody: "Audeamus, out of Amber Eyrie". **Stops** nothing. **Changes** how the fleet reads at a glance. **Noticed by** callers and towns, which greet her by name and port; the harbour board's lines; the ledger (WB59); a rescued crew's letter | C#: lettering drawn over the vehicle, as our marks are drawn over others' art, never replacing it. A boat of another side keeps her own name and port, read from her faction's home | None |
+| WB59 | **The harbourmaster's ledger** | A book of the harbour's days, kept by the harbour board: every boat that came in, called, traded, sailed, was fetched, was lost, or was left on a far shore (WB17), with the date, the sea that day, and what she carried | **Lets** the coast have a history the player can read back. **Stops** nothing. **Changes** losses and rescues into entries that stay. **Noticed by** the colony's own records (D'thorga Framework's log, as the Ledger's other pages), and the almanac's year where a coastal town is heard | C#: entries from what really happened, never invented (honest data); a page on the board, and in the colony's Ledger | None |
+
 ### Mooring, as built (WB16 and WB46)
 
 Built on 10 Dec 2026 (Framework 0.583.0, Vehicles 0.153.0), before the owner's first Trawler trip, at the owner's word. The figures are [A].
@@ -768,7 +778,7 @@ kind of ship**. A boat from another mod has none, so she is taken in harbour, or
 | --- | --- |
 | **Ships you walk about on as you sail** | Vehicle Map Framework's ships and RimShips do it, at the cost of a live map for each ship, always. The owner turned that down for submarines for its performance (10 Nov 2026), and for this boat asked for rooms that **can be collapsed at any time** (3 Dec 2026). WB35 is that: no open deck to walk, and nothing running when closed |
 | **Fighting at sea** | Ocean Expansion and Ocean Overhaul's vehicles do it, and it is not the idea here. Our armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off [O]. **Since 4 Dec 2026 a ship can be boarded at sea** [O, WB56]: people on a deck. Guns between boats stay out |
-| **True tides and currents** | One wait for the tide is enough. Real guidance for crossing a river bar is to go in on a rising tide and never on the ebb [S, summary]; a table of tides for each coast would be a chore to read for one decision |
+| **True tides and currents** | One wait for the tide is enough. Real guidance for crossing a river bar is to go in on a rising tide and never on the ebb [S, summary]; a table of tides for each coast would be a chore to read for one decision **The owner agreed, 10 Dec 2026**: "I wouldn't touch on tides yet, because as you said, it's expensive and I don't think we'd gain that much from it, gameplay wise at least" (water cells that come and go with the tide, offered after slice 1) |
 | **Storms that wreck a boat at her mooring** | A loss from an ordinary night, with nothing the player did. "Everything on" is read as the danger of going out, not of staying home [A] |
 | **Raiders arriving by boat on your map** | Vehicle Framework's own switch for raiders is off. A friend's boat at your jetty is WB48, by a way of our own. **A side whose ship you took may be the first to come by sea** (WB55), if that is ever made |
 | **Anything for submarines** | On the back burner, out of view (owner, 20 Nov 2026). WB1 and WB2 skip a submersible by its comp |
@@ -839,7 +849,7 @@ order, for the owner to revise.
 | Slice | Rows | Why here |
 | --- | --- | --- |
 | **1. Harbour and jetty** | WB16, WB17, WB32, WB45, WB46, WB47, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
-| **2a. Passage, what is out there, and ships that call** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24; **WB48, WB49, WB51**, and WB52 for an empty ship | [O] for passage, and for ships that call (card 22). The adventure, with adrift and being fetched as its gentlest trouble. The first callers are traders in the Trawler, so they need no picture. **It starts by trying whether another side's crew can sail in at all** |
+| **2a. Passage, what is out there, and ships that call** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24; **WB48, WB49, WB51**, and WB52 for an empty ship; **WB58 and WB59** [O, 10 Dec 2026], so callers greet her by name and the ledger has days to keep | [O] for passage, and for ships that call (card 22). The adventure, with adrift and being fetched as its gentlest trouble. The first callers are traders in the Trawler, so they need no picture. **It starts by trying whether another side's crew can sail in at all** |
 | **2b. The sea's danger** | WB8, WB10, WB11, WB40, WB41, WB42, WB43 | **On from the start** [O], so the chain arrives whole, in one go |
 | **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and rescue are her first trades |
 | **3b. The coaster, and passengers** | WB30, WB50, WB57 | [O] for both ships carrying them (card 24); its place is [A]. Tourists at last, and cargo ships that look the part |
