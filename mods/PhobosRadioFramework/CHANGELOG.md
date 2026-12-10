@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.395.0] - 2026-12-11 - Draft
+
+### Fixed
+
+- **Radio jamming stops the Dead Man's Switch uplinks' calls again**, after The Dead Man's Switch's update of 10 December 2026: its
+  reinforcement uplink and fire support uplink now call through Fortified Features Framework's own alarm responses, so the tie-in looks for those
+  instead. Nothing else of The Dead Man's Switch is touched. Without this, the tie-in could not be built against the updated mod.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.394.0] - 2026-12-10 - Draft
 
 ### Changed
