@@ -54,12 +54,13 @@ public sealed class VehicleConduits : VehiclePipes.ILink
         || (comp is CompPhobosTrailer && comp.Vehicle.GetComp<CompPhobosTank>() is { Props.needsPumpPower: true } tank
             && (tank.ElectricPump || WaterTreatment.Fitted(tank)));
 
-    static bool CanLay(IntVec3 cell, Map map)
+    /// <summary>Where the conduit may lie: where the ground takes one, or, for a boat served at a post, wherever her ground says (working boats, WB46).</summary>
+    static bool CanLay(IntVec3 cell, Map map, in VehiclePipes.Ground ground)
     {
-        TerrainDef terrain = cell.GetTerrain(map);
-        if (terrain.IsWater) return false;
+        if (!ground.CanLay(cell, map)) return false;
+        if (ground.ServedBy != null) return true;
         TerrainAffordanceDef? needed = Conduit.terrainAffordanceNeeded;
-        return needed == null || terrain.affordances.Contains(needed);
+        return needed == null || cell.GetTerrain(map).affordances.Contains(needed);
     }
 
     public void Update(VehiclePipes.IHost comp)
@@ -73,7 +74,10 @@ public sealed class VehicleConduits : VehiclePipes.ILink
         }
         Map map = comp.Vehicle.Map;
         underlay.Renew(Conduit, MakeConduit);
-        underlay.Fill(comp.Vehicle.OccupiedRect(), map, cell => cell.GetTransmitter(map) != null, MakeConduit, cell => CanLay(cell, map));
+        var ground = new VehiclePipes.Ground(comp.Vehicle);
+        underlay.Fill(ground.Footprint, map, cell => cell.GetTransmitter(map) != null, MakeConduit, cell => CanLay(cell, map, ground));
+        if (ground.ServedBy != null && Seen.Wants("vehicles.mooring.shore-power", comp.Vehicle))
+            Seen.Note("vehicles.mooring.shore-power", comp.Vehicle, ground.ServedBy.parent.LabelShort);
     }
 
     public void Leave(VehiclePipes.IHost comp) => comp.Underlay(Key).Clear();

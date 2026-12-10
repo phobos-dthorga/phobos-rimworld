@@ -1,4 +1,30 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "wb-iron-loading",
+      "question": "The cast-iron bollard was to give quicker loading once mooring came. But Vehicle Framework's loading is people carrying goods aboard, with nothing at a post to speed up. What should the iron bollard give besides its larger berth (11 by 4)?",
+      "options": [
+        {
+          "id": "drop",
+          "label": "Nothing more: the larger berth is its gift",
+          "detail": "The record's promise of quicker loading is struck out"
+        },
+        {
+          "id": "loading-faster",
+          "label": "People loading a boat moored there work faster",
+          "detail": "A Harmony patch on Vehicle Framework's loading job, only beside an iron or steel post; the figure is authored"
+        },
+        {
+          "id": "steadier",
+          "label": "A boat moored there rides out weather that would part a timber pile's lines",
+          "detail": "Waits for the sea to harm anything (WB40); until then it gives nothing more"
+        }
+      ],
+      "lean": "drop",
+      "why": "An upgrade does something real and seen, and the berth already does. Speeding another mod's job by patching it is a lot for a small gain",
+      "from": "docs/development/working-boats.md",
+      "asked": "2026-12-10"
+    }
+  ]
 }

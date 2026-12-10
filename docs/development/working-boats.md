@@ -1,10 +1,12 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
-**Status (10 Dec 2026):** slice 1, the harbour, is part built. **In the game (Framework 0.580.0, Vehicles 0.152.0):** the sea at any place and hour, read
-from the world map (`TileSea`, WB1 whole); the **harbour board** with its signal mast and powered display (WB32, WB47), reading the sea, each boat's limit and a
-gale warning; the **mooring post** with its cast-iron bollard (WB46), drawing the berth it holds (WB16's drawing). **Built as sums only:** how the sea slows a
-boat (`SeakeepingRule`, WB2) and where her goods are put down (`QuaysideRule`, WB45). **Still to come in slice 1, after a Trawler trip in the owner's game:**
-mooring itself, the steel bollards with their services, boats left safely ashore (WB17) and cargo work (WB19). Everything past slice 1 is design only.
+**Status (10 Dec 2026):** slice 1, the harbour, is part built. **In the game (Framework 0.583.0, Vehicles 0.153.0):** the sea at any place and hour, read
+from the world map (`TileSea`, WB1 whole); the **harbour board** with its signal mast and powered display (WB32, WB47), reading the sea, each boat's limit, whether
+she is moored, and a gale warning; the **mooring post** with its cast-iron bollard and steel bollards (WB46), drawing the berth it holds and its fender, and
+**mooring** a boat stopped on that berth, with the steel bollards bringing her power, water and fuel ([as built](#mooring-as-built-wb16-and-wb46)). **Built as
+sums only:** how the sea slows a boat (`SeakeepingRule`, WB2) and where her goods are put down (`QuaysideRule`, WB45). **Still to come in slice 1:** boats left
+safely ashore (WB17), cargo work (WB19), and WB16's basin and way out drawn when placing. The owner chose not to wait for a Trawler trip (10 Dec 2026: "the
+Trawler is part of Vehicle Framework, a highly tested and looked over framework"), so the trip is now mooring's first test. Nothing past slice 1 is built yet.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -357,15 +359,29 @@ as building upgrades?", and of the board, "Upgrades again here too? XD". So both
 
 | # | Step | Picture | What it gives |
 | --- | --- | --- | --- |
-| WB46 | **The mooring post**, as built | A weathered timber pile, with a rope fender | Holds a hull of up to 5 cells long and 2 wide (the Dinghy, the Trawler). Cheap, and needs no research. **Built 10 Dec 2026**: draws its berth while placed and selected |
-| WB46 | **Cast-iron bollard** | A squat iron bollard on a timber base, with old tyres as fenders | Hulls of up to 11 cells long and 4 wide. **Built 10 Dec 2026** (Smithing). Quicker loading waits for mooring: there is no loading at a post yet [A] |
-| WB46 | **Steel bollards and services** | Two steel bollards and a service box, with a rubber fender | Any hull, the 25-cell workboat included; **shore power, water and fuel** from our leads and pipes. **Comes with mooring** [O, 10 Dec 2026, of three options: "With mooring, after the Trawler trip"; also offered: now for the 25-cell berth only, with the service box painted out; now with shore power only]: its picture shows the service box, so it arrives with the services |
+| WB46 | **The mooring post**, as built | A weathered timber pile, with a rope fender | Holds a hull of up to 5 cells long and 2 wide (the Dinghy, the Trawler). Cheap, and needs no research. **Built 10 Dec 2026**: draws its berth while placed and selected, its fender on the water side, and moors a boat stopped on the berth (Vehicles 0.153.0) |
+| WB46 | **Cast-iron bollard** | A squat iron bollard on a timber base, with old tyres as fenders | Hulls of up to 11 cells long and 4 wide. **Built 10 Dec 2026** (Smithing). Quicker loading, still open: Vehicle Framework's loading is people carrying goods aboard, with nothing at a post to speed, so the agent leans to dropping it (`config/decisions.json`, `wb-iron-loading`) |
+| WB46 | **Steel bollards and services** | Two steel bollards and a service box, with a rubber fender | Any hull, the 25-cell workboat included; **shore power, water and fuel** from our leads and pipes. **Comes with mooring** [O, 10 Dec 2026, of three options: "With mooring, after the Trawler trip"; also offered: now for the 25-cell berth only, with the service box painted out; now with shore power only]: its picture shows the service box, so it arrives with the services. **Built 10 Dec 2026** (Vehicles 0.153.0, Framework 0.583.0; Electricity; 25 by 9) in place of the iron bollard |
 | WB47 | **The harbour board**, as built | A chalkboard in a roofed case, with a barometer and a tide clock | The sea now, each boat's limit, who is out and when they are due; the next 12 hours, roughly. **Built 10 Dec 2026**, but for who is out: boats at sea come with sailing |
 | WB47 | **Signal mast** | A white mast with a crossarm over the board. A black cone or ball is hoisted on it when the sea gets up (drawn by code, only while it is true) | The next 24 hours. **Seen by everyone on the map, and by a boat at sea within two tiles**: they know before they leave or come in. **Built 10 Dec 2026** (Complex furniture) as a "Gale coming" alert for the map; the cone and ball wait for their pictures, and boats at sea for sailing |
 | WB47 | **Powered display** | A weatherproof cabinet with a lit screen and a wind gauge. Needs power | The next two days, and a letter when a boat is late. Without power it reads as the board it was. **Built 10 Dec 2026** (Microelectronics, 60 W) with the same gale alert as the mast, in place of the mast; the late-boat letter waits for sailing |
 
-**The fender comes with its post** and is drawn on whichever side the berth lies (with mooring: no fender is drawn yet). **The mast and the display are either/or**
-[A, 10 Dec 2026]: each takes the board's place in its picture, so D'thorga Framework's building upgrades gained `inPlaceOf` (0.580.0), and the window says which. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
+**The fender comes with its post** and is drawn on whichever side the berth lies (Vehicles 0.153.0): rope, tyres or rubber, to match the post. **The mast and the display are either/or**
+[A, 10 Dec 2026]: each takes the board's place in its picture, so D'thorga Framework's building upgrades gained `inPlaceOf` (0.580.0), and the window says which. **So are the
+iron and steel bollards** [A, 10 Dec 2026], for the same reason. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
+
+### Mooring, as built (WB16 and WB46)
+
+Built on 10 Dec 2026 (Framework 0.583.0, Vehicles 0.153.0), before the owner's first Trawler trip, at the owner's word. The figures are [A].
+
+| Question | As built |
+| --- | --- |
+| **When is a boat moored?** | Stopped on any cell of a post's berth, if the berth is as long and as wide as she is, read whichever way round she lies (`MooringRule`, with tests). Tied up anywhere along it, as on a real jetty, not parked on exact cells. Read from where the boats stand, never saved |
+| **What does it give?** | It is named: on the post ("moored here", "passing", or too long or too wide, with the figures) and on the harbour board's line for her. At the **steel bollards**, the colony's runs of power, water and fuel reach her: her pipes and conduits are laid over the water beneath her and across the berth to the post (`VehiclePipes.Ground`), so a run brought to the post joins her as a run touching a parked truck does. Her battery charges and the grid pays; water and fuel come through the same pipe mods as on land |
+| **What does it not do yet?** | Loading and repairs are Vehicle Framework's own, from the cells beside her, and nothing of ours changes them. No weather can hurt a boat yet, so "never lost to weather" (WB16) has nothing to hold back until WB40. The basin and the way out are not drawn while placing (WB16) |
+| **Lets · Stops · Changes · Noticed by** | **Lets** a boat be kept charged, watered and fuelled at home without lifting a can. **Stops** nothing: a boat needs no post. **Changes** where the colony's lines run: to the water's edge. **Noticed by** the board, the post, and the grid that pays for her charge |
+| **Other sides' boats** | A boat of any side stopped on a berth that holds her is moored to it, so a caller (WB48) moors as the colony's own boats do. The services reach only the colony's own boats, as pipes are laid only under the player's vehicles. A raider's boat gains nothing from mooring |
+| **Cost** | The posts on a map are looked over when a vehicle's pipes are looked at (every eight rare ticks) and when a pane is open: no tick of its own |
 
 ### Beside mods that change water (WB45)
 

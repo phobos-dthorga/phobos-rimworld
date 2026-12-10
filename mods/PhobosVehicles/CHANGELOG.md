@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.153.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Boats moor at a mooring post** (working boats, WB16 and WB46): stop a boat anywhere on a post's berth and, if the berth holds her,
+  she is moored; the post and the harbour board say so. Each post draws its fender on the water side. Needs D'thorga Framework 0.583.0.
+- **Steel bollards and services** (a mooring post upgrade, Electricity): hold any hull up to 25 by 9, and a power line, water pipe or
+  fuel line run to the post reaches the boat moored there, as it would a vehicle parked on land.
+
+### Save compatibility
+
+- Safe to add and to remove: mooring is read from where the boats stand, and nothing new is saved.
+
 ## [0.152.0] - 2026-12-10 - Draft
 
 ### Added

@@ -1,15 +1,21 @@
 # The harbour
 
-**A waterfront for your boats: a board that reads the sea, and mooring posts that show the berth they hold.** Part of D'thorga Vehicles,
-with D'thorga Framework and Vehicle Framework. Both buildings are on the **Motor pool** tab. [Back to vehicles on the road](vehicles-on-the-road.md).
+**A waterfront for your boats: a board that reads the sea, and mooring posts that hold a boat and can feed her power, water and fuel.** Part of
+D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings are on the **Motor pool** tab. [Back to vehicles on the road](vehicles-on-the-road.md).
 
 ## Read this first (gotchas)
 
-- **This is the harbour's first step.** Boats cannot be tied to a post yet, and the sea does not slow or harm them yet: both come later.
+- **To moor a boat, stop her anywhere on a post's berth**, if the berth is long and wide enough for her. There is no order to give: the post and
+  the harbour board then say she is moored.
+- **Power, water and fuel need the steel bollards** (Electricity), and a line run to the post: a powered conduit, and plumbing or a fuel line
+  where your mods have them. Then **stop her engine**: her lines are laid only while she is parked with it off, as on land.
+- **The sea does not slow or harm boats yet**: that comes later.
 - **The board needs water beside the map**: a sea or a lake on a neighbouring world tile. Elsewhere it says there is nothing to read.
-- **Turn the post to face the water** while placing it: the berth is drawn on the side it faces.
-- **The signal mast and the powered display are either/or.** To swap one for the other, take the first off.
-- **Safe to add to a save and to remove**: neither building saves anything of its own beyond its upgrades.
+- **Turn the post to face the water** while placing it: the berth and the fender are on the side it faces.
+- **Either/or upgrades**: the signal mast or the powered display on the board, and the cast-iron bollard or the steel bollards on the post. To swap
+  one for the other, take the first off.
+- **Safe to add to a save and to remove**: neither building saves anything of its own beyond its upgrades, and mooring is read from where the
+  boats stand.
 
 ## The harbour board
 
@@ -17,7 +23,7 @@ with D'thorga Framework and Vehicle Framework. Both buildings are on the **Motor
 
 - **The sea now**: how rough (calm as glass to phenomenal), the height of the waves in metres, and the wind's force and where it blows from.
 - **The worst ahead**: the roughest hour within the hours the board reads, and how soon it comes.
-- **Each of your boats on this map**: the waves she was made for, and how the worst ahead would suit her.
+- **Each of your boats on this map**: whether she is moored, the waves she was made for, and how the worst ahead would suit her.
 
 | Look | Reads ahead | Needs | What else |
 | --- | --- | --- | --- |
@@ -32,5 +38,18 @@ builds, travels and passes. Land to windward shelters the water, and a lake neve
 
 - **Placing it** draws its berth on the water it faces: a strip along the shore, **green** where a hull could lie and **red** where land, a
   bridge or a building is in the way. Selecting it later draws the same, and its inspect pane counts the red cells.
-- **As built** (a timber pile) it holds a hull up to **5 cells long and 2 wide**: a dinghy or a trawler.
-- **The cast-iron bollard** (upgrade, Smithing) holds one up to **11 by 4**.
+- **A boat stopped on the berth is moored**, if the berth holds her. The post's pane names her: moored, passing (still under way), or on the
+  berth but too long or too wide, with her size and what the post holds.
+- **A fender** hangs on the water side: rope, tyres or rubber, to match the post.
+
+| Look | Holds a hull up to | Needs | What else |
+| --- | --- | --- | --- |
+| Timber pile, as built | 5 cells long, 2 wide: a dinghy or a trawler | Nothing | |
+| Cast-iron bollard (upgrade) | 11 by 4 | Smithing | |
+| Steel bollards and services (upgrade) | 25 by 9: any hull, the largest workboat included | Electricity | **Power, water and fuel**: a line run to the post reaches the boat moored there |
+
+**How the steel bollards feed her:** while she is moored there with her engine off, her own lines are laid beneath her on the water and across the
+berth to the post. A powered conduit that reaches the post charges her battery, and the grid pays for it as it would for a truck parked on land.
+Plumbing and fuel lines work the same way, where your mods give them. When she sails, it is all taken up.
+
+**Another side's boat** stopped on your berth counts as moored too, but only your own boats are fed.

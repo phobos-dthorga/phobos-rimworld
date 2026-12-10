@@ -1,48 +1,136 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Upgrades;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
+using Vehicles;
 using Verse;
 
 namespace Phobos.VehicleSystems;
 
 /// <summary>The mooring post's berth (working boats, WB16 and WB46; every figure authored [A]): the hull it holds as built. An upgrade's "berthCells" and
-/// "berthBeam" figures hold a longer one.</summary>
+/// "berthBeam" figures hold a longer one, and one granting "PhobosMooringServices" brings a run of power, water or fuel to the boat moored there.</summary>
 public class CompProperties_PhobosMooringPost : CompProperties
 {
     /// <summary>The longest hull, in cells, and her widest beam: as built, the Trawler (2 by 5) and the Dinghy (2 by 4).</summary>
     public int berthCells = 5;
     public int berthBeam = 2;
 
+    /// <summary>The fender drawn on the post's water side as built, and the one each upgrade brings in its place (D'thorga Vehicles 0.153.0).</summary>
+    public string fenderTexPath = "";
+    public List<PhobosMooringFender> fenders = new();
+
+    /// <summary>The fender's size, and how far out from the post's middle it is drawn, in cells [A].</summary>
+    public Vector2 fenderSize = new(2.1f, 0.7f);
+    public float fenderOut = 0.55f;
+
     public CompProperties_PhobosMooringPost() => compClass = typeof(CompPhobosMooringPost);
 }
 
+/// <summary>The fender an upgrade brings: its picture is drawn with the long side along the shore and the rubber at the bottom, facing the water.</summary>
+public class PhobosMooringFender
+{
+    public PhobosBuildingUpgradeDef? with;
+    public string texPath = "";
+
+    [Unsaved] Material? material;
+
+    public Material Material => material ??= MaterialPool.MatFrom(texPath, ShaderDatabase.Cutout);
+}
+
 /// <summary>
-/// A mooring post (D'thorga Vehicles 0.152.0, Framework 0.580.0; docs/development/working-boats.md, WB16 and WB46). This first step draws the berth it holds, on the water
-/// side it faces, and says which of its cells are not open water; mooring a boat to it comes in the next step. Its upgrades hold a longer hull. Saves nothing.
+/// A mooring post (D'thorga Vehicles 0.152.0, Framework 0.580.0; mooring itself 0.153.0 and 0.583.0; docs/development/working-boats.md, WB16 and WB46). It draws the
+/// berth it holds on the water side it faces, and a boat stopped on that berth, if the berth holds her, is moored to it (<see cref="Moorings"/>). Its fender is
+/// drawn on the berth's side. Its upgrades hold a longer hull, and the steel bollards bring the colony's runs of power, water and fuel out to the boat
+/// (<see cref="VehiclePipes.Ground"/>). Saves nothing: who is moored is read from where the boats stand.
 /// </summary>
 public sealed class CompPhobosMooringPost : ThingComp
 {
-    public const string LengthFigure = "berthCells", BeamFigure = "berthBeam";
+    public const string LengthFigure = "berthCells", BeamFigure = "berthBeam", Services = "PhobosMooringServices";
 
     CompPhobosBuildingUpgrades? upgrades;
 
     public CompProperties_PhobosMooringPost Props => (CompProperties_PhobosMooringPost)props;
 
+    public static IReadOnlyList<CompPhobosMooringPost> On(Map map) => MapRegistry<CompPhobosMooringPost>.On(map);
+
     public int BerthCells => (int)(upgrades?.Figure(LengthFigure, Props.berthCells) ?? Props.berthCells);
     public int BerthBeam => (int)(upgrades?.Figure(BeamFigure, Props.berthBeam) ?? Props.berthBeam);
+
+    /// <summary>Whether it brings runs of power, water and fuel to the boat moored there: the steel bollards' service box.</summary>
+    public bool GivesServices => upgrades?.Grants(Services) == true;
+
+    /// <summary>The berth's cells, as one rectangle.</summary>
+    public CellRect Berth => MooringBerths.Rect(parent.Position, parent.Rotation, BerthCells, BerthBeam);
+
+    public MooringFit FitFor(int length, int beam) => MooringRule.Fit(length, beam, BerthCells, BerthBeam);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        MapRegistry<CompPhobosMooringPost>.Add(parent.Map, this);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        // The boats it served take up what they laid over the water at once; their next look lays again what still stands (on land, or at another post).
+        LiftServices(map);
+        MapRegistry<CompPhobosMooringPost>.Remove(map, this);
+        base.PostDeSpawn(map, mode);
+    }
+
+    public override void ReceiveCompSignal(string signal)
+    {
+        base.ReceiveCompSignal(signal);
+        // An upgrade fitted or taken off: the berth or the services may have changed.
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal && parent.Spawned) LiftServices(parent.Map);
+    }
+
+    void LiftServices(Map map)
+    {
+        CellRect berth = Berth;
+        foreach (VehiclePawn boat in Moorings.Boats(map))
+        {
+            if (!boat.OccupiedRect().Overlaps(berth)) continue;
+            if (boat.AllComps.OfType<VehiclePipes.IHost>().FirstOrDefault() is { } host) VehiclePipes.Leave(host);
+        }
     }
 
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
         MooringBerths.Draw(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
+    }
+
+    /// <summary>The fender of what is fitted, on the water side, into the map's mesh with the post: nothing is drawn each frame.</summary>
+    public override void PostPrintOnto(SectionLayer layer)
+    {
+        base.PostPrintOnto(layer);
+        Material? fender = Fender();
+        if (fender == null) return;
+        Rot4 facing = parent.Rotation;
+        Vector3 at = parent.DrawPos + facing.FacingCell.ToVector3() * Props.fenderOut;
+        at.y = parent.DrawPos.y - 0.01f;
+        // Drawn with the rubber at the bottom, which faces the water when the post faces south.
+        Printer_Plane.PrintPlane(layer, at, Props.fenderSize, fender, (facing.AsAngle + 180f) % 360f);
+        if (Seen.Wants("vehicles.mooring-post.fender", parent, fender.mainTexture?.name ?? ""))
+            Seen.Note("vehicles.mooring-post.fender", parent, facing.ToStringHuman(), fender.mainTexture?.name ?? "");
+    }
+
+    Material? Fender()
+    {
+        if (upgrades != null)
+        {
+            foreach (PhobosMooringFender fender in Props.fenders)
+            {
+                if (fender.with != null && upgrades.Fitted.Contains(fender.with)) return fender.Material;
+            }
+        }
+        return Props.fenderTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(Props.fenderTexPath, ShaderDatabase.Cutout);
     }
 
     public override string CompInspectStringExtra()
@@ -52,9 +140,86 @@ public sealed class CompPhobosMooringPost : ThingComp
         if (Seen.Wants("vehicles.mooring-post.berth", parent, BerthCells.ToString()))
             Seen.Note("vehicles.mooring-post.berth", parent, BerthCells + " by " + BerthBeam, BerthCells.ToString(),
                 values: new[] { new KeyValuePair<string, double>("cells", BerthCells), new KeyValuePair<string, double>("beam", BerthBeam), new KeyValuePair<string, double>("blocked", blocked) });
-        string berth = "PhobosHarbour_Berth".Translate(BerthCells.Named("CELLS"), BerthBeam.Named("BEAM")).Resolve();
-        return blocked == 0 ? berth : berth + "\n" + "PhobosHarbour_BerthBlocked".Translate(blocked.Named("COUNT")).Resolve();
+        var text = new StringBuilder("PhobosHarbour_Berth".Translate(BerthCells.Named("CELLS"), BerthBeam.Named("BEAM")).Resolve());
+        if (blocked > 0) text.Append('\n').Append("PhobosHarbour_BerthBlocked".Translate(blocked.Named("COUNT")).Resolve());
+        bool anyone = false;
+        CellRect berth = Berth;
+        foreach (VehiclePawn boat in Moorings.Boats(parent.Map))
+        {
+            if (!boat.OccupiedRect().Overlaps(berth)) continue;
+            anyone = true;
+            text.Append('\n').Append(MooringWords.AtPost(boat, this));
+        }
+        if (!anyone) text.Append('\n').Append("PhobosHarbour_BerthEmpty".Translate().Resolve());
+        if (GivesServices) text.Append('\n').Append("PhobosHarbour_Services".Translate().Resolve());
+        return text.ToString();
     }
+}
+
+/// <summary>
+/// Which boats are moored, and where (working boats, WB16; D'thorga Vehicles 0.153.0, Framework 0.583.0). A boat of any side, stopped on some cell of a post's berth
+/// that holds her, is moored to that post: a caller of another side's moors as the colony's own boats do (WB48). Read from where the boats stand, never saved;
+/// a few posts are looked over at each ask, so it is asked at a vehicle's pipe look and in inspect panes, never each tick.
+/// </summary>
+public static class Moorings
+{
+    public static bool IsBoat(VehiclePawn vehicle) => vehicle.VehicleDef.type == VehicleType.Sea;
+
+    /// <summary>Every boat spawned on the map, of any side.</summary>
+    public static IEnumerable<VehiclePawn> Boats(Map map)
+    {
+        IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            if (pawns[i] is VehiclePawn vehicle && IsBoat(vehicle)) yield return vehicle;
+        }
+    }
+
+    public static (int length, int beam) Hull(VehiclePawn boat) => MooringRule.Hull(boat.VehicleDef.size.x, boat.VehicleDef.size.z);
+
+    public static bool Stopped(VehiclePawn boat) => boat.vehiclePather is not { Moving: true };
+
+    /// <summary>The post she is moored at, or null: she must be a boat, stopped, on its berth, and held by it.</summary>
+    public static CompPhobosMooringPost? PostOf(VehiclePawn vehicle)
+    {
+        if (!vehicle.Spawned || !IsBoat(vehicle)) return null;
+        IReadOnlyList<CompPhobosMooringPost> posts = CompPhobosMooringPost.On(vehicle.Map);
+        if (posts.Count == 0) return null;
+        bool stopped = Stopped(vehicle);
+        (int length, int beam) = Hull(vehicle);
+        CellRect hull = vehicle.OccupiedRect();
+        for (int i = 0; i < posts.Count; i++)
+        {
+            CompPhobosMooringPost post = posts[i];
+            if (MooringRule.Moored(stopped, post.Berth.Overlaps(hull), post.FitFor(length, beam))) return post;
+        }
+        return null;
+    }
+}
+
+/// <summary>The words for a boat at a post, for the post's pane and the harbour board. Presentation only.</summary>
+public static class MooringWords
+{
+    /// <summary>What the boat on this post's berth is doing there: moored, passing, or too large for it.</summary>
+    public static string AtPost(VehiclePawn boat, CompPhobosMooringPost post)
+    {
+        (int length, int beam) = Moorings.Hull(boat);
+        MooringFit fit = post.FitFor(length, beam);
+        if (fit == MooringFit.TooLong)
+            return "PhobosHarbour_TooLong".Translate(boat.LabelShort.Named("BOAT"), length.Named("CELLS"), post.BerthCells.Named("BERTH")).Resolve();
+        if (fit == MooringFit.TooWide)
+            return "PhobosHarbour_TooWide".Translate(boat.LabelShort.Named("BOAT"), beam.Named("BEAM"), post.BerthBeam.Named("BERTH")).Resolve();
+        if (!Moorings.Stopped(boat)) return "PhobosHarbour_Passing".Translate(boat.LabelShort.Named("BOAT")).Resolve();
+        if (Seen.Wants("vehicles.mooring.moored", boat, post.GivesServices ? "services" : "plain"))
+            Seen.Note("vehicles.mooring.moored", boat, post.parent.LabelShort, post.GivesServices ? "services" : "plain",
+                values: new[] { new KeyValuePair<string, double>("length", length), new KeyValuePair<string, double>("berth", post.BerthCells) });
+        return "PhobosHarbour_Moored".Translate(boat.LabelShort.Named("BOAT")).Resolve();
+    }
+
+    /// <summary>The board's word for where a boat of the colony lies: moored, or loose on the water.</summary>
+    public static string Where(VehiclePawn boat) => Moorings.PostOf(boat) != null
+        ? "PhobosHarbour_WhereMoored".Translate().Resolve()
+        : "PhobosHarbour_WhereLoose".Translate().Resolve();
 }
 
 /// <summary>
@@ -75,6 +240,17 @@ public static class MooringBerths
         {
             for (int i = 0; i < length; i++) yield return post + outward * out_ + along * (first + i);
         }
+    }
+
+    /// <summary>The same cells as one rectangle: its two far corners.</summary>
+    public static CellRect Rect(IntVec3 post, Rot4 facing, int length, int beam)
+    {
+        IntVec3 outward = facing.FacingCell;
+        IntVec3 along = facing.Rotated(RotationDirection.Clockwise).FacingCell;
+        int first = -(length - 1) / 2;
+        IntVec3 a = post + outward + along * first;
+        IntVec3 b = post + outward * beam + along * (first + length - 1);
+        return CellRect.FromLimits(Mathf.Min(a.x, b.x), Mathf.Min(a.z, b.z), Mathf.Max(a.x, b.x), Mathf.Max(a.z, b.z));
     }
 
     /// <summary>Whether a boat could lie on this cell now: water with nothing built on it, and no bridge over it.</summary>

@@ -63,6 +63,38 @@ public static class VehiclePipes
         host is CompPhobosVehicleSystems systems && systems.Props.systems.Any(system => system.def.service is { } service
             && Phobos.Framework.Rules.UnderlayRule.ServiceTakesWater(service.waterLitres, service.waterLitresParameter, service.scaledWaterLitresParameter));
 
+    /// <summary>
+    /// Where a parked vehicle lays its pipes: her own footprint, on any ground but water, since the game builds no pipe in water. A boat moored at a post that
+    /// gives services (the steel bollards, D'thorga Vehicles 0.153.0, Framework 0.583.0; working boats, WB46) lays them over the water beneath her too, and across
+    /// her berth to the post, so a run of power, water or fuel brought to the post reaches her. Nothing is laid on the shore beside the post. Worked out once a
+    /// look, never saved.
+    /// </summary>
+    public readonly struct Ground
+    {
+        /// <summary>The cells to lay on: her own, and out to the post when she is served there.</summary>
+        public readonly CellRect Footprint;
+
+        /// <summary>The post serving her, or null: then nothing is laid on water.</summary>
+        public readonly CompPhobosMooringPost? ServedBy;
+
+        readonly CellRect hull, berth;
+        readonly IntVec3 post;
+
+        public Ground(VehiclePawn vehicle)
+        {
+            hull = vehicle.OccupiedRect();
+            ServedBy = Moorings.PostOf(vehicle) is { GivesServices: true } served ? served : null;
+            berth = ServedBy?.Berth ?? CellRect.Empty;
+            post = ServedBy?.parent.Position ?? IntVec3.Invalid;
+            Footprint = ServedBy == null ? hull : hull.Encapsulate(CellRect.SingleCell(post));
+        }
+
+        /// <summary>Whether a piece may go on this cell of the footprint.</summary>
+        public bool CanLay(IntVec3 cell, Map map) => ServedBy == null
+            ? !cell.GetTerrain(map).IsWater
+            : cell == post || hull.Contains(cell) || berth.Contains(cell);
+    }
+
     /// <summary>The vehicle's tank, which says by its contents what it pumps through: on a truck or a trailer alike.</summary>
     public static CompPhobosTank? Tank(IHost host) => host.Vehicle.GetComp<CompPhobosTank>();
 

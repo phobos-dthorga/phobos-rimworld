@@ -179,8 +179,9 @@ public static class HarbourWords
     {
         double limit = HarbourBoats.Limit(boat);
         SeaFit fit = SeakeepingRule.Fit(worst.Waves, limit);
+        // Where she lies, moored or loose (D'thorga Vehicles 0.153.0, Framework 0.583.0; WB16).
         return "PhobosHarbour_Boat".Translate(boat.LabelShort.Named("BOAT"), limit.ToString("0.#").Named("LIMIT"),
-            ("PhobosHarbour_Fit_" + fit).Translate().Named("FIT")).Resolve();
+            ("PhobosHarbour_Fit_" + fit).Translate().Named("FIT"), MooringWords.Where(boat).Named("WHERE")).Resolve();
     }
 
     /// <summary>Where the wind comes from, as one of the eight points of the compass.</summary>

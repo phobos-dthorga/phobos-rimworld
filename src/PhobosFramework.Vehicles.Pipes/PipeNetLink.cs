@@ -165,7 +165,9 @@ public sealed class PipeNetLink : VehiclePipes.ILink, IReservoirPipes
         {
             Map map = comp.Vehicle.Map;
             PipeNetManager? manager = map.GetComponent<PipeNetManager>();
-            CellRect footprint = comp.Vehicle.OccupiedRect();
+            // A boat moored at the steel bollards takes her lines over the water and out to the post (working boats, WB46).
+            var ground = new VehiclePipes.Ground(comp.Vehicle);
+            CellRect footprint = ground.Footprint;
             PipeNetDef? fuelLine = FuelLine(comp, out int unitsPerFuel);
             IEnumerable<PipeNetDef> nets = Nets(comp);
             if (fuelLine != null) nets = nets.Append(fuelLine);
@@ -179,9 +181,11 @@ public sealed class PipeNetLink : VehiclePipes.ILink, IReservoirPipes
                 // Read before laying: only a run that is not ours makes a line worth drawing from.
                 bool touches = underlay.TouchesRun(footprint, map, Piped);
                 wanted.Add(key);
-                underlay.Fill(footprint, map, Piped, () => Make(net), cell => !cell.GetTerrain(map).IsWater);
+                underlay.Fill(footprint, map, Piped, () => Make(net), cell => ground.CanLay(cell, map));
                 if (net != fuelLine || !touches) continue;
                 onFuelLine = true;
+                if (ground.ServedBy != null && Seen.Wants("vehicles.mooring.fuel", comp.Vehicle))
+                    Seen.Note("vehicles.mooring.fuel", comp.Vehicle, ground.ServedBy.parent.LabelShort);
                 Refuel(comp, manager, net, unitsPerFuel);
             }
             // What it has set out: the nets its pieces draw on, beneath all of it (Framework 0.219.0).

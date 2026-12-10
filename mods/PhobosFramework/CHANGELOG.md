@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.583.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Mooring** (working boats, WB16 and WB46): a boat stopped on a mooring post's berth that holds her is moored, for D'thorga Vehicles
+  0.153.0, and the harbour board says which of your boats are. At the steel bollards a moored boat's own pipes and conduits are laid
+  over the water and out to the post, so the colony's power, water and fuel reach her as they reach a parked truck.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.582.0] - 2026-12-10 - Draft
 
 ### Added

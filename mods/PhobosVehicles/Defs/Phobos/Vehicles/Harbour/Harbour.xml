@@ -4,13 +4,14 @@
     The harbour's first two buildings (D'thorga Vehicles 0.152.0, Framework 0.580.0; docs/development/working-boats.md, WB16, WB32, WB46 and WB47): a mooring
     post that shows the berth it holds, and a harbour board that reads the sea. Both take their looks as upgrades (the owner, 4 Dec 2026: "Maybe even as building
     upgrades?" and "Upgrades again here too? XD"). Pictures bought and picked by the owner on 4 Dec 2026 (assets/phobos-vehicles/requests/harbour-paid.json).
-    Every cost, size and figure is authored [A]. The steel bollards wait for mooring, whose shore power, water and fuel their service box shows.
+    Every cost, size and figure is authored [A]. Mooring itself came in D'thorga Vehicles 0.153.0 (Framework 0.583.0): a boat stopped on a berth that holds her is
+    moored, each post draws its fender on the water side, and the steel bollards bring the colony's power, water and fuel out to her, as their service box shows.
   -->
 
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosVehicles_MooringPost</defName>
     <label>mooring post</label>
-    <description>A thick timber pile for tying up a boat, set at the water's edge on a beach, a bank or a bridge. It faces the water, and while it is placed or selected the berth it holds is drawn on the water: green where a hull could lie, red where land, a bridge or something built is in the way. As built it holds a hull up to 5 cells long, enough for a dinghy or a trawler.</description>
+    <description>A thick timber pile for tying up a boat, set at the water's edge on a beach, a bank or a bridge. It faces the water, and while it is placed or selected the berth it holds is drawn on the water: green where a hull could lie, red where land, a bridge or something built is in the way. A boat stopped anywhere on that berth is moored to it, if the berth is long and wide enough for her. As built it holds a hull up to 5 cells long, enough for a dinghy or a trawler.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Vehicles/Harbour/PostTimber</texPath>
@@ -42,6 +43,18 @@
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosMooringPost">
         <berthCells>5</berthCells>
         <berthBeam>2</berthBeam>
+        <!-- The fender comes with its post, drawn on the berth's side; each upgrade brings its own. -->
+        <fenderTexPath>Phobos/Vehicles/Harbour/FenderTimber</fenderTexPath>
+        <fenders>
+          <li>
+            <with>PhobosUpgrade_IronBollard</with>
+            <texPath>Phobos/Vehicles/Harbour/FenderIron</texPath>
+          </li>
+          <li>
+            <with>PhobosUpgrade_SteelBollards</with>
+            <texPath>Phobos/Vehicles/Harbour/FenderSteel</texPath>
+          </li>
+        </fenders>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
@@ -53,6 +66,15 @@
               <li>PhobosUpgrade_IronBollard</li>
             </with>
             <texPath>Phobos/Vehicles/Harbour/PostIron</texPath>
+            <drawSize>(1.3,1.3)</drawSize>
+            <drawOffset>(0,0,0.15)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with>
+              <li>PhobosUpgrade_SteelBollards</li>
+            </with>
+            <texPath>Phobos/Vehicles/Harbour/PostSteel</texPath>
             <drawSize>(1.3,1.3)</drawSize>
             <drawOffset>(0,0,0.15)</drawOffset>
             <replaces>true</replaces>
@@ -83,6 +105,38 @@
       <li>
         <name>berthBeam</name>
         <value>4</value>
+      </li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosUpgrade_SteelBollards</defName>
+    <label>steel bollards and services</label>
+    <description>Two steel bollards on a base plate with a service box between them, and a rubber fender, in place of the post. They hold any hull up to 25 cells long and 9 wide, the largest workboat included. The service box has a power socket and a valve: a power line, water pipe or fuel line run to this post reaches the boat moored here, so she charges, takes water and fills her tank as she would parked on land.</description>
+    <buildings>
+      <li>PhobosVehicles_MooringPost</li>
+    </buildings>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>1800</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>Electricity</researchPrerequisite>
+    <inPlaceOf>
+      <li>PhobosUpgrade_IronBollard</li>
+    </inPlaceOf>
+    <grants>
+      <li>PhobosMooringServices</li>
+    </grants>
+    <figures>
+      <li>
+        <name>berthCells</name>
+        <value>25</value>
+      </li>
+      <li>
+        <name>berthBeam</name>
+        <value>9</value>
       </li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

@@ -2040,6 +2040,20 @@
       "timber pile": [{"key": "vehicles.mooring-post.berth", "variant": "5"}],
       "cast-iron bollard": [{"key": "vehicles.mooring-post.berth", "variant": "11"}]
     }},
+    "2205": {"parts": {
+      "moored at a post": [{"key": "vehicles.mooring.moored", "variant": "plain"}],
+      "moored at the steel bollards": [{"key": "vehicles.mooring.moored", "variant": "services"}]
+    }},
+    "2206": {"parts": {
+      "rope on the timber pile": [{"key": "vehicles.mooring-post.fender", "variant": "FenderTimber"}],
+      "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
+      "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
+    }},
+    "2207": {"parts": {
+      "power": ["vehicles.mooring.shore-power"],
+      "water": ["vehicles.mooring.water"],
+      "fuel": ["vehicles.mooring.fuel"]
+    }},
     "2188": {"parts": {
       "ordered": [{"key": "flight.scout", "variant": "ordered"}],
       "searching": [{"key": "flight.scout", "variant": "searching"}],

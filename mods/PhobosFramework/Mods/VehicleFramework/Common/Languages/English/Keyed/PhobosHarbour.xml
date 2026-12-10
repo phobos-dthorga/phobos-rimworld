@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- The harbour board and the mooring post (Framework 0.580.0): docs/development/working-boats.md, WB16, WB32, WB46 and WB47. -->
+  <!-- The harbour board and the mooring post (Framework 0.580.0; mooring 0.583.0): docs/development/working-boats.md, WB16, WB32, WB46 and WB47. -->
   <PhobosHarbour_NoWater>No sea or lake lies beside this place: there is nothing for the board to read.</PhobosHarbour_NoWater>
   <PhobosHarbour_SeaNow>The sea now: {STATE}, waves {WAVES} m; wind force {FORCE} from the {FROM}.</PhobosHarbour_SeaNow>
   <PhobosHarbour_Ahead>Worst in the next {HOURS} hours: {STATE}, waves {WAVES} m, wind force {FORCE}, in about {IN} hours.</PhobosHarbour_Ahead>
   <PhobosHarbour_ScreenDark>The screen is dark without power: it reads no further ahead than a chalk board.</PhobosHarbour_ScreenDark>
-  <PhobosHarbour_Boat>{BOAT}: made for waves to {LIMIT} m; the worst ahead would be {FIT}.</PhobosHarbour_Boat>
+  <PhobosHarbour_Boat>{BOAT}, {WHERE}: made for waves to {LIMIT} m; the worst ahead would be {FIT}.</PhobosHarbour_Boat>
+  <PhobosHarbour_WhereMoored>moored</PhobosHarbour_WhereMoored>
+  <PhobosHarbour_WhereLoose>not moored</PhobosHarbour_WhereLoose>
 
   <PhobosHarbour_Fit_Easy>easy going</PhobosHarbour_Fit_Easy>
   <PhobosHarbour_Fit_Lively>lively</PhobosHarbour_Fit_Lively>
@@ -38,4 +40,12 @@
 
   <PhobosHarbour_Berth>Berth: a hull up to {CELLS} cells long and {BEAM} wide, drawn on the water it faces.</PhobosHarbour_Berth>
   <PhobosHarbour_BerthBlocked>{COUNT} of the berth's cells are not open water: land, a bridge or something built.</PhobosHarbour_BerthBlocked>
+
+  <!-- Mooring (Framework 0.583.0): WB16 and WB46. -->
+  <PhobosHarbour_BerthEmpty>Nobody is moored here: bring a boat that fits onto the berth and stop her there.</PhobosHarbour_BerthEmpty>
+  <PhobosHarbour_Moored>{BOAT} is moored here.</PhobosHarbour_Moored>
+  <PhobosHarbour_Passing>{BOAT} is passing over the berth, not stopped on it.</PhobosHarbour_Passing>
+  <PhobosHarbour_TooLong>{BOAT} is on the berth but not moored: she is {CELLS} cells long, and this post holds {BERTH}.</PhobosHarbour_TooLong>
+  <PhobosHarbour_TooWide>{BOAT} is on the berth but not moored: she is {BEAM} cells wide, and this post holds {BERTH}.</PhobosHarbour_TooWide>
+  <PhobosHarbour_Services>Service box: a power line, water pipe or fuel line run to this post reaches the boat moored here.</PhobosHarbour_Services>
 </LanguageData>

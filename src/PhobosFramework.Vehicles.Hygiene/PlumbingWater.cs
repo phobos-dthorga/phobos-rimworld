@@ -55,7 +55,9 @@ public sealed class PlumbingLink : VehiclePipes.ILink
             return;
         }
         Map map = comp.Vehicle.Map;
-        CellRect footprint = comp.Vehicle.OccupiedRect();
+        // A boat moored at the steel bollards takes its plumbing over the water and out to the post (working boats, WB46).
+        var ground = new VehiclePipes.Ground(comp.Vehicle);
+        CellRect footprint = ground.Footprint;
         // With a crew water tank, the pipes reach under everything its camp has set out too, so a basin or shower there joins it (Framework 0.232.0).
         if (comp.Vehicle.GetComp<CompPhobosCrewWater>() is { Fitted: true } && comp.Vehicle.GetComp<CompPhobosCamp>() is { IsPitched: true } camp)
         {
@@ -65,8 +67,10 @@ public sealed class PlumbingLink : VehiclePipes.ILink
             }
         }
         underlay.Renew(DubsPipes.Def, DubsPipes.Make);
-        // Plumbing stands on any ground a vehicle can park on but water: the game will not build a pipe in water.
-        underlay.Fill(footprint, map, cell => DubsPipes.IsPiped(cell, map), DubsPipes.Make, cell => !cell.GetTerrain(map).IsWater);
+        // Plumbing stands on any ground a vehicle can park on but water, as the game will not build a pipe in water, unless she is served at a post.
+        underlay.Fill(footprint, map, cell => DubsPipes.IsPiped(cell, map), DubsPipes.Make, cell => ground.CanLay(cell, map));
+        if (ground.ServedBy != null && Seen.Wants("vehicles.mooring.water", comp.Vehicle))
+            Seen.Note("vehicles.mooring.water", comp.Vehicle, ground.ServedBy.parent.LabelShort);
         if (underlay.Changes != before) DubsPipes.Redraw(map, footprint);
     }
 

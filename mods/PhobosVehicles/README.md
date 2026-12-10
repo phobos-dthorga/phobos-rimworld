@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.152.0, built 10 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
+Version 0.153.0, built 10 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
 9 November 2026), the Busbar's size and look (owner, 13 November 2026), the tanker's electric pump, its upgrade tree and its load
 counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a driver, the trucks' upgrade trees, and
 the fuel bowser and flatbed sitting on their drawbars.
@@ -77,7 +77,7 @@ vehicles](../../docs/player-guide/working-vehicles.md) is the front page, with a
 | [X-1 submarine test hull](../../docs/player-guide/submarines.md#the-x-1-test-hull) | 4 x 9 | Dev mode only, for trying out diving; cannot be built |
 
 - **[The harbour](../../docs/player-guide/harbour.md)**: a harbour board that reads the sea and warns of gales, and mooring posts that
-  show the berth they hold, both on the **motor pool** tab. Tying boats to a post comes next.
+  hold a boat stopped on their berth, both on the **motor pool** tab. Steel bollards bring the colony's power, water and fuel out to her.
 - **Each vehicle has its own research on the D'thorga tab**, after **vehicle parts**, and is built from parts in the Architect's
   **motor pool** tab. Its upgrades need the research they name, and cost what D'thorga Framework's fittings and tunes do.
 - **The bulk bunker and the loading chute** (motor pool tab, after the tipper's research), for trucks to tip into and load from.
