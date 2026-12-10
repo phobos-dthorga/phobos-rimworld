@@ -53,3 +53,12 @@ berth to the post. A powered conduit that reaches the post charges her battery, 
 Plumbing and fuel lines work the same way, where your mods give them. When she sails, it is all taken up.
 
 **Another side's boat** stopped on your berth counts as moored too, but only your own boats are fed.
+
+## Leaving a boat on a far shore
+
+- **Leave her safely**, a button on a convoy of boats stopped on water or a coast, leaves them there as a place on the world map, cargo and all,
+  **until their crew comes back**, however long that takes. Vehicle Framework's own Stash button still works as before, and its places still
+  vanish after 15 to 30 days.
+- **Leave her with (town)** shows beside a friendly or neutral town on a coast. For **30 silver a boat and the fuel to fill her**, the town's hands
+  fill her tanks and mend her within a day, and she stays until you return.
+- Only boats go this way: a convoy with a land vehicle in it says so. Collect her with Vehicle Framework's own command when the crew comes back.

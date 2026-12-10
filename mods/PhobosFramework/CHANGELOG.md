@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.587.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Boats left safely on a shore** (working boats, WB17): a convoy of boats can be left on water or a coast until its crew comes back, instead
+  of vanishing after 15 to 30 days. Beside a friendly coastal town, for a small fee, the town also fills and mends them.
+
+### Save compatibility
+
+- Safe to add. A boat already left this way stays put if D'thorga Framework is later removed: her timer stays held.
+
 ## [0.586.0] - 2026-12-10 - Draft
 
 ### Added

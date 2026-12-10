@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Boats left safely on a shore (Framework 0.587.0; working boats, WB17, docs/development/working-boats.md): every Vehicle Framework stash carries
+     our comp, which does nothing unless a crew left their boats with our command. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="StashedVehicle"]/comps</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.WorldObjectCompProperties_PhobosAshore" />
+    </value>
+  </Operation>
+</Patch>
