@@ -40,6 +40,9 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 - **The satellite kit's launch call is now Orbit.Launch** (the owner's choice; it was SpaceLaunch.Launch). Not Space.Launch, which Unity's own
   Space type makes ambiguous in nearly every file. Inside a class built on WorldObject_PhobosSpaceThing, write it in full, since that class
   has an Orbit of its own. The kit's names may still change until they are promised.
+- **Things in orbit can age** (the owner's choice; the satellite kit's): a kind with wear (PhobosSpaceWear) has a battery that wears, may die
+  once worn, and may rarely come back in sunlight only. WorldObject_PhobosSpaceThing holds it, with OnDied, OnRevived and OnWornInShadow for a
+  mod's own letters, and Ages for a mod's setting. SpaceSaveKeys gains Battery and Life.
 
 ### Save compatibility
 

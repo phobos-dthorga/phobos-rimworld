@@ -87,7 +87,7 @@ source; [I] our inference; [code] read in code or Defs, never run; [not read] sa
 | Towns' radios that go silent until mended | `TownDown` (part, from, until, known), `TownHappenings` (a gift, talking them through, own hands; "nothing is lost for good", LR5) | PU12: a pulse is one more way a town's radio goes down |
 | Mail that notes where it went | `MailRoutes` postmarks; satellite mail "lost and sent again" | PU15: held mail notes why it waited |
 | HF mail and data by the hour | `HfMail`'s `HfHour` (speed each way, SNR, band) | PU16: absorption lowers the speed before it shuts |
-| Satellites that fall silent | `WorldObject_PhobosSatellite.Silent`, `SatelliteLife` | PU14: a safe mode for days |
+| Satellites that fall silent | `WorldObject_PhobosSatellite.Silent`, `SpaceLife` (the satellite kit's since Radio 0.390.0) | PU14: a safe mode for days |
 | Relays on the world map | `DataRelays`, relay masts and posts | PU17 |
 
 **A gap worth knowing**: `HfService` ignores the flare when it looks ahead (`aheadTicks == 0 &&`), because a flare cannot be foretold.

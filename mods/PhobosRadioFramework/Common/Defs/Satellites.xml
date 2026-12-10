@@ -686,14 +686,25 @@
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- Kinds in orbit: one for each satellite item (Radio 0.390.0, the owner's card of 10 Dec 2026; two, low and geostationary, from Radio 0.388.0;
-       SK6 in docs/development/satellite-kit.md). A satellite item names its kind in its payload; none is the communications satellite's. The two
-       abstract parents hold each orbit's figures once. All put up the same satellite world object. -->
-  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindLowBase" Abstract="True">
+       SK6 in docs/development/satellite-kit.md). A satellite item names its kind in its payload; none is the communications satellite's. The
+       abstract parents hold each orbit's figures, and how they age, once. All put up the same satellite world object. -->
+  <!-- What every satellite of ours shares: what goes up, and how it ages (Radio 0.390.0; the radio rules' figures from Radio 0.107.0, every one
+       authored after AO-7's story; an approximation for the shadow). -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindBase" Abstract="True">
     <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
+    <wear>
+      <!-- 1/240 a day: about a game year from new to empty. -->
+      <batteryWearPerDay>0.004166667</batteryWearPerDay>
+      <wornBattery>0.5</wornBattery>
+      <deathMeanDays>60</deathMeanDays>
+      <reviveMeanDays>300</reviveMeanDays>
+      <shadowGlow>0.05</shadowGlow>
+    </wear>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
-  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindGeoBase" Abstract="True">
-    <worldObject>PhobosRadio_SatelliteInOrbit</worldObject>
+  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindLowBase" ParentName="PhobosRadio_SpaceKindBase" Abstract="True" />
+
+  <Phobos.Framework.Space.PhobosSpaceKindDef Name="PhobosRadio_SpaceKindGeoBase" ParentName="PhobosRadio_SpaceKindBase" Abstract="True">
     <heightMetres>35786000</heightMetres>
     <geostationary>true</geostationary>
   </Phobos.Framework.Space.PhobosSpaceKindDef>

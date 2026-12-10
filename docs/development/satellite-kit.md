@@ -102,8 +102,13 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
 - **It saves its orbit under the names it is given** (`SpaceSaveKeys`): the kit's own (`PhobosSpaceU` and so on) for anything new, and for
   the Radio's satellite the names saves already hold (`PhobosSatU`, `PhobosSatV`, `PhobosSatLaunched`, `PhobosSatTurnFrom`), in the same order.
   The class's name, namespace and Def are unchanged, so no class family or conversion is needed.
-- **Its life stays the Radio's for now** [A]: the battery, death and revival send the Radio's letters and follow its setting and rules, and no
-  other kind ages yet. It moves to the base when kinds carry wear (SK6) and a second kind wants it.
+- **Its life stays the Radio's for now** [A], until Framework 0.601.0 and Radio 0.390.0, when it moved to the base [O, the owner's card of
+  10 Dec 2026: "Move ageing into the kit"]. A kind's `wear` (`PhobosSpaceWear`: wear a day, the worn share, the mean days to death and to
+  revival, the shadow's glow) makes it age; none, it never does. The base holds the battery and `SpaceLife`, `Worn`, `InShadow`, `Silent` and
+  `WornInDays`, ages each look while `Ages`, and calls `OnDied`, `OnRevived` and `OnWornInShadow`. The Radio's satellite keeps its letters,
+  words and the setting that stops ageing (its `Ages`), and saves battery and life under the names saves hold (`PhobosSatBattery`,
+  `PhobosSatLife`), given to the base as two more `SpaceSaveKeys`. The five figures left the radio rules for the kinds' shared parent
+  (`PhobosRadio_SpaceKindBase`), unchanged.
 - **Held by** `tests/test_satellite_save_keys.py`: the class a save names is still declared and named by the Def; the satellite saves exactly
   the ten keys a save of 10 Dec 2026 held (16 satellites: FM, linear, geostationary and mail); the kit's own names are none of them; and a
   synthetic save of four kinds (FM, linear, geostationary, big dish; `tests/fixtures/satellite-save/`) holds no key the code does not read.

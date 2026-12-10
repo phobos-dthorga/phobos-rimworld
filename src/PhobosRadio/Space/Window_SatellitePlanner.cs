@@ -575,20 +575,20 @@ public class Window_SatellitePlanner : KitPanel
                 line.Worn = "PhobosSatPlan_FleetDead".Translate().Resolve();
                 line.WornInDays = -1.0;
             }
-            else if (!RadioMod.Settings.satellitesAge)
+            else if (!satellite.Ages)
             {
                 line.Worn = "PhobosSatPlan_FleetNoAge".Translate().Resolve();
                 line.WornInDays = double.PositiveInfinity;
             }
             else
             {
-                double days = SatelliteLifeRule.DaysUntilWorn(satellite.Battery, rules.satelliteWornBattery, rules.satelliteBatteryWearPerDay);
+                double days = satellite.WornInDays;
                 line.WornInDays = days;
                 line.Worn = days <= 0.0 ? "PhobosSatPlan_FleetWornNow".Translate().Resolve()
                     : "PhobosSatPlan_FleetWornOn".Translate(GenDate.DateFullStringAt(now + (long)(days * GenDate.TicksPerDay), longLat).Named("DATE"),
                         ((float)days).ToString("0").Named("DAYS")).Resolve();
-                if (satellite.Life == WorldObject_PhobosSatellite.SatelliteLife.Sound)
-                    line.After = "PhobosSatPlan_FleetAfter".Translate(rules.satelliteDeathMeanDays.ToString("0").Named("DAYS")).Resolve();
+                if (satellite.Life == SpaceLife.Sound)
+                    line.After = "PhobosSatPlan_FleetAfter".Translate(satellite.Wear!.deathMeanDays.ToString("0").Named("DAYS")).Resolve();
             }
             fleet.Add(line);
         }
@@ -614,7 +614,7 @@ public class Window_SatellitePlanner : KitPanel
             KitRows.Edge(row, line.WornInDays < 0.0 ? KitColours.Bad : line.WornInDays < 30.0 ? KitColours.Caution : SatellitePlannerGlobe.ColourOf(line.Satellite));
             Widgets.Label(new Rect(row.x + 8f, row.y + 2f, 200f, 20f), line.Satellite.Label + ", " + KindOf(line.Satellite));
             KitRows.ThinBar(new Rect(row.x + 220f, row.y + 9f, 160f, 6f), line.Satellite.Battery,
-                line.Satellite.Battery < RadioRulesDef.Current.satelliteWornBattery ? KitColours.Caution : KitColours.Good);
+                line.Satellite.Worn ? KitColours.Caution : KitColours.Good);
             using (new TextBlock(KitColours.Quiet))
             {
                 Widgets.Label(new Rect(row.x + 390f, row.y + 2f, row.width - 390f, 20f), line.State);

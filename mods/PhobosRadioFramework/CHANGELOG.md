@@ -59,6 +59,10 @@ published yet. unless an entry says the owner tested it.
 - **Each satellite item has its own kind** (the owner's choice): six kind Defs, one for each satellite item, instead of one for the low orbit and
   one for geostationary. Every satellite still flies where it did. Two abstract parents hold each orbit's figures once. PhobosRadio_SpaceKindLow
   is gone; a satellite item that names no kind is a communications satellite.
+- **A satellite's ageing is D'thorga Framework's satellite kit's now** (the owner's choice), so satellites age exactly as before, with the same
+  letters and setting. The five ageing figures left RadioRulesDef (satelliteBatteryWearPerDay, satelliteWornBattery, satelliteDeathMeanDays,
+  satelliteReviveMeanDays, satelliteShadowGlow) for the wear on the satellite kinds' shared parent, PhobosRadio_SpaceKindBase, unchanged.
+  WorldObject_PhobosSatellite.SatelliteLife is now the kit's SpaceLife.
 
 ### Save compatibility
 

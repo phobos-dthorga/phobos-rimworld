@@ -40,10 +40,13 @@ def class_body(text, name):
 
 
 def keys_record(text, field):
-    """The four names a SpaceSaveKeys record is made with: new("U", "V", "Launched", "TurnFrom")."""
-    m = re.search(field + r'\s*=\s*new\s*(?:SpaceSaveKeys)?\(\s*"(\w+)"\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*\)', text)
+    """The six names a SpaceSaveKeys record is made with: new("U", "V", "Launched", "TurnFrom", "Battery", "Life") (four before Framework
+    0.601.0, when the satellite's ageing moved into the kit, saved under the names the record gives)."""
+    m = re.search(field + r'\s*=\s*new\s*(?:SpaceSaveKeys)?\(([^)]*)\)', text)
     assert m, f'no SpaceSaveKeys {field}'
-    return list(m.groups())
+    names = re.findall(r'"(\w+)"', m.group(1))
+    assert len(names) == 6, f'SpaceSaveKeys {field} names {len(names)}, not 6'
+    return names
 
 
 class SatelliteSaveKeys(unittest.TestCase):
@@ -69,7 +72,7 @@ class SatelliteSaveKeys(unittest.TestCase):
     def test_the_kit_saves_its_orbit_only_under_the_names_it_is_given(self):
         base = class_body(self.kit, 'WorldObject_PhobosSpaceThing')
         self.assertEqual([], LOOK.findall(base), 'the kit base must save by SaveKeys, never a fixed name')
-        self.assertEqual(4, len(re.findall(r'Scribe_Values\.Look\(\s*ref\s+\w+\s*,\s*keys\.\w+', base)))
+        self.assertEqual(6, len(re.findall(r'Scribe_Values\.Look\(\s*ref\s+\w+\s*,\s*keys\.\w+', base)))
         self.assertRegex(self.satellite, r'protected override SpaceSaveKeys SaveKeys => SatelliteKeys;')
 
     def test_the_kits_own_names_are_none_of_the_old_ones(self):

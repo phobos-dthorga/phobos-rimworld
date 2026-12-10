@@ -1348,23 +1348,13 @@ public class RadioRulesDef : Def
     public float satelliteSpeedMetresPerSecond = 7670f;
     /// <summary>The most an untracked Doppler shift costs, in dB [authored]: a signal pushed past its channel's edge.</summary>
     public float dopplerLossCapDb = 10f;
-    // Satellites age (Radio 0.107.0, slice 5): every figure authored, after AO-7's story.
-    /// <summary>How much of a satellite's battery wears away a day [authored]: 1/240, so about a game year from new to empty.</summary>
-    public float satelliteBatteryWearPerDay = 1f / 240f;
-    /// <summary>Below this a battery is worn, and its satellite goes quiet in the planet's shadow [authored].</summary>
-    public float satelliteWornBattery = 0.5f;
-    /// <summary>A worn satellite's battery shorts, and it goes dead, about this often on average, in days [authored].</summary>
-    public float satelliteDeathMeanDays = 60f;
-    /// <summary>A dead satellite comes back, in sunlight only, about this rarely on average, in days [authored]: AO-7 took 21 years.</summary>
-    public float satelliteReviveMeanDays = 300f;
+    // How satellites age (Radio 0.107.0) is on their kinds since Radio 0.390.0: the satellite kit's PhobosSpaceWear, in Satellites.xml.
     /// <summary>How far east or west of its silo a geostationary satellite can be put, in degrees of longitude (Radio 0.240.0, SPL13) [authored].</summary>
     public float satelliteGeoSlotReachDegrees = 60f;
     /// <summary>The step the planner's launch-window search takes through a day, in game minutes (Radio 0.240.0, SPL9) [authored].</summary>
     public int satelliteWindowStepMinutes = 15;
     /// <summary>How long before a planned launch window its letter comes, in game hours (Radio 0.240.0, SPL9) [authored].</summary>
     public float satelliteWindowLetterHours = 2f;
-    /// <summary>The sun's glow on the ground beneath, below which a satellite counts as in the planet's shadow [approximation].</summary>
-    public float satelliteShadowGlow = 0.05f;
 
     // The map of the sky in hydrogen (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16 to HL20): every figure authored.
     /// <summary>How long a strip takes to work out at a research bench, in hours, for somebody who researches at the ordinary speed.</summary>

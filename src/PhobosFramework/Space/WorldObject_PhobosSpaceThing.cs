@@ -26,10 +26,10 @@ public interface ISpaceNode
 /// The names a thing in orbit saves its orbit under (D'thorga Framework 0.596.0, SK5 and SK9 in docs/development/satellite-kit.md). The kit's own
 /// are <see cref="Kit"/>; the Radio's satellite keeps the names its saves already hold, so a save from before loads as before.
 /// </summary>
-public sealed record SpaceSaveKeys(string U, string V, string Launched, string TurnFrom)
+public sealed record SpaceSaveKeys(string U, string V, string Launched, string TurnFrom, string Battery, string Life)
 {
     /// <summary>The kit's names, for anything new in orbit.</summary>
-    public static readonly SpaceSaveKeys Kit = new("PhobosSpaceU", "PhobosSpaceV", "PhobosSpaceLaunched", "PhobosSpaceTurnFrom");
+    public static readonly SpaceSaveKeys Kit = new("PhobosSpaceU", "PhobosSpaceV", "PhobosSpaceLaunched", "PhobosSpaceTurnFrom", "PhobosSpaceBattery", "PhobosSpaceLife");
 }
 
 /// <summary>
@@ -39,7 +39,11 @@ public sealed record SpaceSaveKeys(string U, string V, string Launched, string T
 /// it, walked to every <see cref="LookTicks"/>. It needs no Odyssey.
 /// <para>A modder's own: derive from it, give <see cref="HeightMetres"/> and <see cref="LapTicks"/> (and <see cref="Geostationary"/> for one fixed
 /// over the equator), and call <see cref="Launch"/> before adding it to the world. Work done each look goes in <see cref="Look"/>.</para>
-/// <para>Cost: a modulo a tick; every look, a few multiplications and a short walk over neighbouring tiles. Its place is never stepped tick by tick.</para>
+/// <para>It ages when its kind has <see cref="PhobosSpaceKindDef.wear"/> (Framework 0.601.0, the owner's card of 10 Dec 2026; the Radio's until then):
+/// its battery wears each look, a worn one may die, and a dead one may come back in sunlight only. What a mod tells the player of it goes in
+/// <see cref="OnDied"/>, <see cref="OnRevived"/> and <see cref="OnWornInShadow"/>; a mod's setting may stop it with <see cref="Ages"/>.</para>
+/// <para>Cost: a modulo a tick; every look, a few multiplications and a short walk over neighbouring tiles, and while it ages a subtraction and,
+/// worn or dead, one roll. Its place is never stepped tick by tick.</para>
 /// </summary>
 public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
 {
@@ -52,6 +56,10 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     protected long launchedTick;
     /// <summary>When the planet began turning under its orbit, in absolute ticks: its launch, unless a mod's older saves say otherwise.</summary>
     protected long turnFromTick = -1;
+    /// <summary>Its battery's health, 1 new.</summary>
+    protected float battery = 1f;
+    /// <summary>How its life goes.</summary>
+    protected SpaceLife life = SpaceLife.Sound;
     readonly List<PlanetTile> scratch = new();
 
     /// <summary>The names its orbit is saved under. A mod whose saves already hold others overrides it with theirs.</summary>
@@ -71,6 +79,35 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
 
     /// <summary>Whether it moves across the sky.</summary>
     public bool Moves => !Geostationary;
+
+    /// <summary>How it wears: its kind's; none, it never ages.</summary>
+    public PhobosSpaceWear? Wear => Kind?.wear;
+
+    /// <summary>Whether it ages now: its kind wears. A mod whose setting can stop ageing overrides it.</summary>
+    public virtual bool Ages => Wear != null;
+
+    /// <summary>Its battery's health, 1 new.</summary>
+    public float Battery => battery;
+
+    /// <summary>How its life goes.</summary>
+    public SpaceLife Life => life;
+
+    /// <summary>Whether its battery has failed and nothing is heard from it.</summary>
+    public bool Dead => life == SpaceLife.Dead;
+
+    /// <summary>Whether its battery is worn below its kind's share.</summary>
+    public bool Worn => Wear is { } wear && battery < wear.wornBattery;
+
+    /// <summary>Days until its battery is worn: 0 when it is, infinite when it does not wear.</summary>
+    public double WornInDays => Wear is { } wear ? SatelliteLifeRule.DaysUntilWorn(battery, wear.wornBattery, wear.batteryWearPerDay) : double.PositiveInfinity;
+
+    /// <summary>Whether the ground beneath it is in the planet's shadow (a geostationary one is taken to be always in sunlight, a simplification:
+    /// real ones pass through the shadow a few weeks a year). Never, for one whose kind does not wear.</summary>
+    public bool InShadow => !Geostationary && Tile.Valid && Wear is { } wear
+        && GenCelestial.CelestialSunGlow(Tile, Find.TickManager.TicksAbs) < wear.shadowGlow;
+
+    /// <summary>Whether it is silent now: dead; or, back from the dead or worn, in the planet's shadow.</summary>
+    public bool Silent => life == SpaceLife.Dead || ((life == SpaceLife.Revived || Worn) && InShadow);
 
     /// <summary>The unit direction from the planet's centre to it now.</summary>
     public Vector3 Direction => Geostationary ? u : DirectionAt(Find.TickManager.TicksAbs);
@@ -115,6 +152,7 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     {
         base.Tick();
         if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
+        if (Ages) Age();
         Look();
         // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
         Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
@@ -128,8 +166,36 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
         if (here != Tile) Tile = here;
     }
 
-    /// <summary>Work done once a look, before it walks to the tile beneath it. Nothing by default.</summary>
+    /// <summary>Work done once a look, after it ages and before it walks to the tile beneath it. Nothing by default.</summary>
     protected virtual void Look() { }
+
+    /// <summary>Ages it once a look (Radio 0.107.0; the kit's since Framework 0.601.0): the battery wears; a worn one may one day go dead (its battery
+    /// shorts), and a dead one may, rarely, come back working in sunlight only, as AO-7 did in 2002 after 21 years.</summary>
+    void Age()
+    {
+        PhobosSpaceWear wear = Wear!;
+        battery = Mathf.Max(0f, battery - wear.batteryWearPerDay * LookTicks / GenDate.TicksPerDay);
+        if (life == SpaceLife.Sound && battery < wear.wornBattery && Rand.MTBEventOccurs(wear.deathMeanDays, GenDate.TicksPerDay, LookTicks))
+        {
+            life = SpaceLife.Dead;
+            OnDied();
+        }
+        else if (life == SpaceLife.Dead && wear.reviveMeanDays > 0f && Rand.MTBEventOccurs(wear.reviveMeanDays, GenDate.TicksPerDay, LookTicks))
+        {
+            life = SpaceLife.Revived;
+            OnRevived();
+        }
+        else if (life == SpaceLife.Sound && battery < wear.wornBattery && InShadow) OnWornInShadow();
+    }
+
+    /// <summary>Its battery has just shorted, and it is dead. A mod's letter goes here; nothing by default.</summary>
+    protected virtual void OnDied() { }
+
+    /// <summary>It has just come back from the dead, working in sunlight only. Nothing by default.</summary>
+    protected virtual void OnRevived() { }
+
+    /// <summary>A look found it sound but worn, in the planet's shadow (and so silent). Nothing by default; keep it cheap.</summary>
+    protected virtual void OnWornInShadow() { }
 
     /// <summary>Saves its orbit under <see cref="SaveKeys"/>. A derived class saves what is its own after calling this.</summary>
     public override void ExposeData()
@@ -140,6 +206,8 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
         Scribe_Values.Look(ref v, keys.V);
         Scribe_Values.Look(ref launchedTick, keys.Launched);
         Scribe_Values.Look(ref turnFromTick, keys.TurnFrom, -1L);
+        Scribe_Values.Look(ref battery, keys.Battery, 1f);
+        Scribe_Values.Look(ref life, keys.Life, SpaceLife.Sound);
     }
 
     /// <summary>Where a geostationary one stands: over the equator at a place's longitude, turned <paramref name="slotDegrees"/> east (SPL13).</summary>
