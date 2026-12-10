@@ -148,6 +148,7 @@ public sealed partial class MainTabWindow_PhobosLedger
             string loans = "PhobosLedger_EconomyLoans".Translate(LivingEconomy.Hardship(town).ToString("0.00").Named("HARDSHIP")).Resolve();
             if (LivingEconomy.Besieged(town)) loans += " " + "PhobosLedger_EconomyBesieged".Translate().Resolve();
             if (ForecastTrade.LedgerLine(town) is { } forecasts) loans += " " + forecasts;
+            if (LivingEconomy.PeopleLine(town) is { } people) loans += " " + people;
             using (new TextBlock(GameFont.Tiny, KitColours.Quiet)) Widgets.Label(new Rect(area.x, y, area.width, 20f), loans);
             y += 22f;
         }

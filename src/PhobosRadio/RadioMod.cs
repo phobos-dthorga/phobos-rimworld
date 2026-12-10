@@ -385,6 +385,9 @@ public class RadioSettings : ModSettings
     public bool livingEconomy = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
+    /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
+    /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
+    public float peopleToColony = 2f;
 
     /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
@@ -502,6 +505,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
+        Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -860,6 +864,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
         list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
+        list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
+            "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

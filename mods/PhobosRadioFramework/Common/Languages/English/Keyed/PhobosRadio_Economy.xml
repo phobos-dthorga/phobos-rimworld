@@ -7,6 +7,13 @@
   <PhobosRadio_SettingLivingEconomyDesc>Every town's trade, harvest and troubles are counted, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page.</PhobosRadio_SettingLivingEconomyDesc>
   <PhobosRadio_SettingEconomyAllKnown>Show every town's economy</PhobosRadio_SettingEconomyAllKnown>
   <PhobosRadio_SettingEconomyAllKnownDesc>Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with.</PhobosRadio_SettingEconomyAllKnownDesc>
+  <PhobosEconomy_PeopleLeft>{COUNT} people have left {TOWN}, after its long hard times, to wander.</PhobosEconomy_PeopleLeft>
+  <PhobosEconomy_PeopleLeftTo>{COUNT} people have left {TOWN}, after its long hard times, mostly for {TOWNS}.</PhobosEconomy_PeopleLeftTo>
+  <PhobosEconomy_PeopleBack>{COUNT} of {TOWN}'s people have come home, now its hard times are over.</PhobosEconomy_PeopleBack>
+  <PhobosEconomy_PeopleCameLabel>From {TOWN}: {BASELABEL}</PhobosEconomy_PeopleCameLabel>
+  <PhobosEconomy_PeopleCameText>{BASETEXT}\n\nThey come from {TOWN}, which has been in hard times for {QUADRUMS} quadrums; people have been leaving it for better places.</PhobosEconomy_PeopleCameText>
+  <PhobosRadio_SettingPeopleToColony>People who may come to your door from hard times, a year: {COUNT}</PhobosRadio_SettingPeopleToColony>
+  <PhobosRadio_SettingPeopleToColonyDesc>When a town near one of your homes has been in hard times for long, some of its people leave, most to the nearest towns of their own people. A few may come to you instead and ask to join, as wanderers do. This sets how many a year at most; 0 sends none. They never come as a threat.</PhobosRadio_SettingPeopleToColonyDesc>
 
   <!-- Verdicts. -->
   <PhobosEconomy_Normal>ordinary times</PhobosEconomy_Normal>
@@ -46,6 +53,7 @@
   <PhobosLedger_EconomyRowTip>Show {NAME} below, quadrum by quadrum.</PhobosLedger_EconomyRowTip>
   <PhobosLedger_EconomyNow>Now {VERDICT}: {OUTPUT} silver made last quadrum, against {TREND} usually.</PhobosLedger_EconomyNow>
   <PhobosLedger_EconomyOld>Heard {QUADRUMS} quadrums ago.</PhobosLedger_EconomyOld>
+  <PhobosLedger_EconomyPeople>About {PEOPLE} people live there now: {AWAY} of its own have left in hard times, and it has taken in {GUESTS} from other towns.</PhobosLedger_EconomyPeople>
   <PhobosLedger_EconomyLoans>Its credit union's loans cost {HARDSHIP} times the usual, and late payers are pressed that much sooner.</PhobosLedger_EconomyLoans>
   <PhobosLedger_EconomyBesieged>Besieged: its credit union deals with nobody now.</PhobosLedger_EconomyBesieged>
   <PhobosLedger_EconomyOutput>Made</PhobosLedger_EconomyOutput>

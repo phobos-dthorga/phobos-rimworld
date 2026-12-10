@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.386.0] - 2026-12-10 - Draft
+
+### Added
+
+- **People leave long hard times** (living economy, PL1 to PL3): after two quadrums of hard times a town loses some of its people each quadrum,
+  more the deeper and longer it lasts, mostly to the nearest towns of its faction doing better; when its times end, they come home. Your radio
+  log and the Ledger's town page say so. How it works: the player guide's living economy section.
+- **A few may come to your door**: a town near one of your homes, not hostile to you, sends some of its leavers your way, each as the game's own
+  wanderer who asks to join, with a letter naming the town they left. Never as a threat.
+
+### Changed
+
+- **New setting: People who may come to your door from hard times, a year** (2; 0 sends none).
+- A forecast subscriber's yearly fee follows its people now.
+
+### Save compatibility
+
+- Safe to add mid-game: each town's saved line gains who is away and who it hosts, and the economy one line for the door. Towns start with
+  everyone at home.
+
 ## [0.385.0] - 2026-12-10 - Draft
 
 ### Changed

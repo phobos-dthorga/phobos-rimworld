@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.594.0] - 2026-12-10 - Draft
+
+### Added
+
+- **People leaving hard times, as a rule** (PL1 to PL3, for D'thorga Radio Framework's living economy): how many leave a town in long hard
+  times, by how deep and how long, where they go and when they come home, with no dice; a town that shrinks is judged as a smaller town.
+
+### Save compatibility
+
+- Safe. Nothing new is saved by this mod.
+
 ## [0.593.0] - 2026-12-10 - Draft
 
 ### Added

@@ -26,7 +26,7 @@ public static class Program
         public int Id;
         public JsonObject Measures = new();
         public readonly EconomyPlace Place = new();
-        public readonly List<double> Values = new(), Trends = new(), Hardship = new();
+        public readonly List<double> Values = new(), Trends = new(), Hardship = new(), People = new();
         public readonly List<int> States = new(), Causes = new();
     }
 
@@ -146,7 +146,8 @@ public static class Program
                     town.Causes.Add(0);
                     continue;
                 }
-                double output = place.Turn((int)At(town, "people", period, figures.peopleUnknown), figures, spill, Season(inputs, period));
+                // Its people as the history gave them, less those who left and with those it hosts (PL1 to PL3, LivingEconomy.PeopleMove).
+                double output = place.Turn(PeopleLeavingRule.People(place, (int)At(town, "people", period, figures.peopleUnknown)), figures, spill, Season(inputs, period));
                 sums[town.Group] = (sums.TryGetValue(town.Group, out double sum) ? sum : 0) + output;
                 all += output;
                 if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
@@ -158,6 +159,7 @@ public static class Program
                 town.Causes.Add((int)place.causes[place.causes.Count - 1]);
             }
             foreach (KeyValuePair<int, double> each in spill) towns[each.Key].Place.now.spill += each.Value;
+            Move(towns, period, figures);
             foreach (KeyValuePair<string, double> each in sums)
             {
                 if (!groups.TryGetValue(each.Key, out Sum? group)) groups[each.Key] = group = new Sum { Key = each.Key, Name = each.Key };
@@ -184,7 +186,7 @@ public static class Program
             ["places"] = new JsonArray(towns.Select(static town => (JsonNode)new JsonObject
             {
                 ["key"] = town.Key, ["values"] = Numbers(town.Values), ["trends"] = Numbers(town.Trends), ["states"] = Whole(town.States),
-                ["causes"] = Whole(town.Causes), ["series"] = new JsonObject { ["hardship"] = Numbers(town.Hardship) },
+                ["causes"] = Whole(town.Causes), ["series"] = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People) },
             }).ToArray()),
             ["groups"] = new JsonArray(groups.Values.OrderBy(static group => group.Key, StringComparer.Ordinal).Select(static group => (JsonNode)new JsonObject
             {
@@ -194,6 +196,30 @@ public static class Program
         };
         Console.Out.WriteLine(result.ToJsonString());
         return 0;
+    }
+
+    /// <summary>
+    /// People leaving hard times and coming back (LivingEconomy.PeopleMove), through the rule's own Leave, Return and Rebase. The history keeps no town's place,
+    /// so a town's leavers go to every town of its faction in better times alike, not the nearest three by nearness, and none to the colony.
+    /// </summary>
+    static void Move(List<Town> towns, int period, EconomyFigures f)
+    {
+        var places = towns.ToDictionary(static town => town.Id, static town => town.Place);
+        int Born(Town town) => (int)At(town, "people", period, f.peopleUnknown);
+        var before = towns.ToDictionary(static town => town.Id, town => PeopleLeavingRule.People(town.Place, Born(town)));
+        foreach (Town town in towns.Where(static town => town.Place.run.Verdict == EconomyVerdict.Recession && town.Place.outputs.Count > 0))
+        {
+            var to = towns.Where(other => other != town && other.Group == town.Group && other.Place.outputs.Count > 0 && other.Place.run.Verdict != EconomyVerdict.Recession)
+                .Select(static other => new LeavingDestination(other.Id, 1)).ToList();
+            PeopleLeavingRule.Leave(town.Id, town.Place, Born(town), to, places, f);
+        }
+        foreach (Town town in towns) PeopleLeavingRule.Return(town.Id, town.Place, places, f);
+        foreach (Town town in towns)
+        {
+            int after = PeopleLeavingRule.People(town.Place, Born(town));
+            PeopleLeavingRule.Rebase(town.Place, before[town.Id], after);
+            town.People.Add(town.Place.outputs.Count > 0 ? after : double.NaN);
+        }
     }
 
     /// <summary>A faction's or the world's quadrum (LivingEconomy.Close, without its news); the world's by breadth too, given its shares.</summary>

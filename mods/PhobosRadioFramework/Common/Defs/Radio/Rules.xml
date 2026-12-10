@@ -637,6 +637,11 @@
       <frostLearn>0.25</frostLearn>
       <!-- The share of a frost's kill a warning the evening before saves (WF3): the agent's figure, from the design's "a warned frost night costs half". -->
       <frostWarnedSaves>0.5</frostWarnedSaves>
+      <!-- People leaving hard times (PL1 to PL3): the share leaving a quadrum for each tenth below the usual, times the quadrums lasted since recessionRun (at most leaveMost); the share of those hosted elsewhere who come home each quadrum once the times end; and the colony's pull beside a town of their faction at the same distance. The agent's figures; leaveShare tuned by the replay tool (PG19: 27 of 469 towns shrank at some time, the deepest by a tenth, verdicts unchanged). -->
+      <leaveShare>0.01</leaveShare>
+      <leaveMost>0.1</leaveMost>
+      <returnShare>0.25</returnShare>
+      <colonyPull>0.5</colonyPull>
       <hardshipPerTenthBelow>0.3</hardshipPerTenthBelow>
       <hardshipPerTenthAbove>0.15</hardshipPerTenthAbove>
       <hardshipFactionRecession>0.1</hardshipFactionRecession>

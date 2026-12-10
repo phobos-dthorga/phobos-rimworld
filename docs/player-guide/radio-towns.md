@@ -236,6 +236,14 @@ is a recovery, not a boom.
 - **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.
 - **A besieged town** (its people at war, struck from the air in the last ten days, and no traders through for ten) **freezes its credit
   union** until the roads open.
+- **People leave long hard times** (from Radio Framework 0.386.0): once a town has been in hard times for two quadrums, some of its people
+  leave each quadrum, more the deeper and the longer it lasts (about 2 in 100 a quadrum at a fifth below its usual, rising), at most a tenth
+  a quadrum. Most go to the nearest towns of their own faction that are doing better, and the town shrinks: its usual is then a smaller
+  town's, so it is not held in hard times for having fewer people. **When its hard times end, a quarter of those living elsewhere come home
+  each quadrum.** Your radio log says when a town you know of loses people, and when they come back.
+- **A few may come to your door**: a town within reach of one of your homes, and not hostile to you, sends some of its leavers your way. Each
+  whole person comes as the game's own wanderer who asks to join, with a letter naming the town they left. **Never as a threat.** The
+  setting **People who may come to your door from hard times, a year** caps it (2; 0 for none).
 
 **The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
 small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written
@@ -252,7 +260,7 @@ Each year has a graph of the world's output against its usual, its hard and good
 print at a radio desk, with 10 cloth or 6 wood. The almanac is a book: it goes on a shelf and is read for pleasure, and it keeps the year
 as it was printed.
 
-Settings: **A living economy**, on; **Show every town's economy**, off.
+Settings: **A living economy**, on; **Show every town's economy**, off; **People who may come to your door from hard times, a year**, 2.
 
 ## When a trader calls ahead
 

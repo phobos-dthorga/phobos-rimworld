@@ -13,5 +13,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PhobosFramework/Rules/EconomyRule.cs" Link="Rules/EconomyRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PeopleLeavingRule.cs" Link="Rules/PeopleLeavingRule.cs" />
   </ItemGroup>
 </Project>

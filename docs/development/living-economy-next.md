@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); CC, ST, CI and the other [further directions](#further-directions-10-dec-2026) (PL, WI) not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); CC, ST, CI and WI not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -367,6 +367,41 @@ On the owner's handoff of 10 Dec 2026 ("build without asking again"), Framework 
 
 **Cost**: one temperature sum a home a day; sixty once a load for the home's midsummer; the evening look's check is a few comparisons. **Save**: one
 short line a map and the season-year a sowing letter was sent.
+
+## As built: people leaving hard times (10 Dec 2026)
+
+On the same handoff, Framework 0.594.0 and Radio 0.386.0. Where it differs from the rows below:
+
+- **PL1, how many leave** [O: "by depth and length"; A: the figures]: `PeopleLeavingRule.Share` (game-free, tested): none until hard times have
+  lasted `recessionRun` quadrums (2); then `leaveShare` (0.01) for each tenth below the usual, times the quadrums lasted since then, at most
+  `leaveMost` (0.1) a quadrum. A fifth below in the second quadrum: 2 in 100. **No dice**: fractions of people are carried in the place's line
+  (`EconomyPlace.away`, `guests`, a twelfth field) and a town's people are those it was founded with, less those away, with those it hosts.
+- **A town that shrinks is rebased** [A]: its kept outputs are scaled to its new size (`PeopleLeavingRule.Rebase`), so its usual is a smaller
+  town's and its gap reads per head. Without it, leaving would lower output, deepen the gap and send more away: a spiral the design never meant.
+- **Where they go** [A]: the nearest three towns of their faction not in hard times within twice `neighbourTiles` (24 tiles), each drawn by
+  1/(1+tiles); with none, they wander, away for good.
+- **PL2, the colony's door** [O: "a few, behind a setting"; A: how]: the nearest player home within the same reach, for a faction not hostile, draws
+  them with `colonyPull` (0.5) beside a town at the same distance. Its share is kept per town; each whole person comes through the game's own
+  **wanderer joins** incident, fired directly with our lines around the game's own (its `customLetterText` and `{BASETEXT}`), naming the town and how
+  long its hard times have lasted. The Radio setting **People who may come to your door from hard times, a year** caps them (2, agent default;
+  0 for none); those over the cap stay counted for the next year. Never a threat, never the storyteller's choice, and the joiner is the game's own
+  (any faction, as wanderers are). **Not built** [A]: visitors from the town instead of a joiner.
+- **PL3, coming home** [A]: a town out of hard times gets back `returnShare` (0.25) a quadrum of its people hosted elsewhere; the last tenth of a
+  person comes whole. Those gone to the colony or wandering stay gone.
+- **Shown** [A]: a radio-log line when a town the colony knows of loses or regains a person or more; a line on the Ledger's town page with its
+  people now, those away and those it hosts; a forecast subscriber's fee follows its people now.
+- **Replay** [measured, PG19, 78 quadrums, 469 towns, every town counted at 50 people]: the replay runs the same rule (`tools/EconomyReplay`, towns
+  of a faction alike, as a save keeps no town's place). Verdicts are unchanged at every value swept (the rebase), so the figure decides only how
+  much towns move:
+
+| leaveShare | Towns that shrank at some time | The deepest fall | Towns that grew |
+| --- | --- | --- | --- |
+| 0.005 | 17 | 6% | 4 |
+| **0.01 (chosen)** | **27** | **10%** | **4** |
+| 0.02 | 29 | 18% | 15 |
+
+**Cost**: once a quadrum, for each town in hard times, a look over the towns of the world for its destinations, and a look over the towns for each
+town out of hard times with people away. **Save**: a few numbers a town that moved, and one line for the door.
 
 ## Further directions (10 Dec 2026)
 

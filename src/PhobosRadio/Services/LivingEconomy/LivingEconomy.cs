@@ -38,6 +38,10 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     readonly Dictionary<int, int> asked = new();
     List<string> forecastLines = new();
     List<int> askedTowns = new(), askedYears = new();
+    // People for the colony's door (PL2): each town's share not yet come, with fractions, and how many came in which year. Saved as one line.
+    readonly Dictionary<int, double> toColony = new();
+    int joinedYear = -1, joinedCount;
+    string doorLine = "";
 
     /// <summary>Raised whenever figures a window shows change, so it rebuilds only then. Not saved.</summary>
     public int Version { get; private set; }
@@ -100,6 +104,26 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         return almanacNow;
     }
 
+    /// <summary>A town's people bound for the colony's door (PL2), added to what it already had waiting.</summary>
+    internal void ToColony(int town, double people) => toColony[town] = (toColony.TryGetValue(town, out double had) ? had : 0) + people;
+
+    /// <summary>The towns with a whole person or more waiting to come to the colony, most first.</summary>
+    internal IEnumerable<int> Waiting() => toColony.Where(static w => w.Value >= 1).OrderByDescending(static w => w.Value).Select(static w => w.Key);
+
+    /// <summary>How many came to the colony's door in a game year.</summary>
+    internal int JoinedIn(int year) => joinedYear == year ? joinedCount : 0;
+
+    /// <summary>One came from a town: taken from its waiting share and counted against the year.</summary>
+    internal void Joined(int town, int year)
+    {
+        if (toColony.TryGetValue(town, out double had) && (had -= 1) < 1e-6) toColony.Remove(town);
+        else if (had > 0) toColony[town] = had;
+        (joinedYear, joinedCount) = (year, JoinedIn(year) + 1);
+    }
+
+    /// <summary>A fallen town's people waiting for the door are forgotten with it.</summary>
+    internal void ForgetDoor(int town) => toColony.Remove(town);
+
     /// <summary>The year is told whole: kept, and a new one gathered from the next quadrum.</summary>
     internal void CloseYear()
     {
@@ -145,6 +169,9 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         Scribe_Collections.Look(ref forecastLines!, "PhobosEconomy_Forecasts", LookMode.Value);
         Scribe_Collections.Look(ref askedTowns!, "PhobosEconomy_ForecastAskedTowns", LookMode.Value);
         Scribe_Collections.Look(ref askedYears!, "PhobosEconomy_ForecastAskedYears", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.Saving)
+            doorLine = joinedYear + ";" + joinedCount + "|" + string.Join(";", toColony.Select(static w => w.Key + "=" + w.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+        Scribe_Values.Look(ref doorLine, "PhobosEconomy_Door", "");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             places = new Dictionary<string, EconomyPlace>();
@@ -156,9 +183,28 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
             forecasts.AddRange((forecastLines ?? new List<string>()).Select(ForecastSubscription.Parse).OfType<ForecastSubscription>());
             asked.Clear();
             for (int i = 0; i < System.Math.Min(askedTowns?.Count ?? 0, askedYears?.Count ?? 0); i++) asked[askedTowns![i]] = askedYears![i];
+            ReadDoor(doorLine ?? "");
         }
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
-            (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>());
+            (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears, doorLine) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>(), "");
+    }
+
+    /// <summary>The door's saved line: "year;count|town=people;...".</summary>
+    void ReadDoor(string line)
+    {
+        toColony.Clear();
+        (joinedYear, joinedCount) = (-1, 0);
+        string[] parts = line.Split('|');
+        string[] year = parts[0].Split(';');
+        if (year.Length >= 2 && int.TryParse(year[0], out int y) && int.TryParse(year[1], out int c)) (joinedYear, joinedCount) = (y, c);
+        if (parts.Length < 2) return;
+        foreach (string pair in parts[1].Split(';'))
+        {
+            int at = pair.IndexOf('=');
+            if (at > 0 && int.TryParse(pair.Substring(0, at), out int town)
+                && double.TryParse(pair.Substring(at + 1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double people) && people > 0)
+                toColony[town] = people;
+        }
     }
 }
 
@@ -264,6 +310,7 @@ public static partial class LivingEconomy
             PlanetTile at = store.tiles[gone];
             store.tiles.Remove(gone);
             store.Forget("t" + gone);
+            store.ForgetDoor(gone);
             store.AlmanacFor(store.Quadrum < 0 ? GameComponent_PhobosEconomy.QuadrumNow : store.Quadrum).fallen++;
             foreach (Settlement near in Verse.Find.WorldObjects.Settlements)
                 if (Counts(near) && WorldPlaces.TilesApart(near.Tile, at) <= F.neighbourTiles) store.Place(KeyOf(near)).now.neighboursFallen++;
@@ -341,13 +388,16 @@ public static partial class LivingEconomy
         var factions = new Dictionary<Faction, double>();
         double world = 0, hard = 0, good = 0;
         var told = new List<AlmanacPlace>();
+        var judged = new Dictionary<int, Settlement>();
         // Which quadrum of the year just closed, so each town sets its frost against its usual for the season (WF1).
         int season = (int)GenDate.Quadrum((long)store.Quadrum * GenDate.TicksPerQuadrum, 0f);
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
         {
             if (!Counts(town) || store.Get(KeyOf(town)) is not { } place || place.now.days == 0 && place.outputs.Count == 0) continue;
             // The town's own sums are the rule's (EconomyPlace.Turn), which the tuning replay tool runs too.
-            double output = place.Turn(TownKinds.Of(town)?.People ?? f.peopleUnknown, f, spill, season);
+            // Its people as founded, less those who left and with those it hosts (PL1 to PL3).
+            double output = place.Turn(PeopleLeavingRule.People(place, Born(town, f)), f, spill, season);
+            judged[town.ID] = town;
             factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
             world += output;
             if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
@@ -360,6 +410,8 @@ public static partial class LivingEconomy
         // A town's loss reaches its partners next quadrum, never back to where it came from in this one.
         foreach (KeyValuePair<int, double> each in spill)
             if (store.Get("t" + each.Key) is { } partner) partner.now.spill += each.Value;
+        // People leave towns in long hard times, and come back to towns out of them (PL1 to PL3).
+        PeopleMove(store, f, judged);
         var turned = new List<(string, bool, EconomyVerdict)>();
         foreach (KeyValuePair<Faction, double> each in factions)
             if (Close(store.Place(KeyOf(each.Key)), each.Value, each.Key.Name, f) is { } to) turned.Add((each.Key.Name, true, to));

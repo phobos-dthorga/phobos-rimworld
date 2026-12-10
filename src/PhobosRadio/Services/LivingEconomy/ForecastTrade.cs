@@ -212,7 +212,7 @@ public static class ForecastTrade
     /// <summary>The town's fee for a year, from its people and what it has put by (a town whose savings are not kept pays by its people).</summary>
     static int FeeOf(Settlement town)
     {
-        int people = TownKinds.Of(town)?.People ?? 0;
+        int people = TownKinds.Of(town) != null ? LivingEconomy.PeopleOf(town) : 0;
         double savings = TownRadios.HeldOf(town) is { } held ? TownSavings.Now(town, held) : double.MaxValue;
         return ForecastTradeRule.Fee(people, savings);
     }

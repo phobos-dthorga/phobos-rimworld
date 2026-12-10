@@ -77,6 +77,14 @@ public sealed class EconomyFigures
     /// <summary>The share of a frost's kill a town warned of it the evening before saves (WF3): it covers, harvests early or lights smudge pots. The
     /// agent's figure, from the design's "a warned frost night costs half".</summary>
     public float frostWarnedSaves = 0.5f;
+    /// <summary>People leaving hard times (PL1; the owner's answer "by depth and length"): the share of a town's own people who leave in a quadrum for each
+    /// tenth of output below its usual, times the quadrums its hard times have lasted since <see cref="recessionRun"/>; never more than
+    /// <see cref="leaveMost"/> a quadrum. And the share of those hosted elsewhere who come back each quadrum once it is out of hard times (PL3). The
+    /// agent's figures, tuned by the replay tool.</summary>
+    public float leaveShare = 0.01f, leaveMost = 0.1f, returnShare = 0.25f;
+    /// <summary>How strongly the colony draws a town's leavers beside a town of their faction at the same distance (PL2): a stranger's door draws less than
+    /// kin's. The agent's figure; the setting caps how many come a year.</summary>
+    public float colonyPull = 0.5f;
     /// <summary>Hardship for the loans: the rise for each tenth of output below trend, and the fall for each tenth above (1.3 at -10%, 0.85 at +10%).</summary>
     public float hardshipPerTenthBelow = 0.3f, hardshipPerTenthAbove = 0.15f;
     /// <summary>Hardship's change for the town's faction in recession or boom.</summary>
@@ -360,6 +368,10 @@ public sealed class EconomyPlace
     /// <summary>What the last turn's warnings saved the town, in silver of output (WF4): its output against what it would have been with the saved
     /// growth lost. Set by <see cref="Turn"/>; never saved, as it is read at that turn.</summary>
     public double frostSavedSilver;
+    /// <summary>The town's own people living elsewhere, or gone for good (PL1), with fractions; and the people of other towns it hosts, by their town's id
+    /// (PL2). Its people are those it was founded with, less the first, with the second (<see cref="PeopleLeavingRule.People"/>).</summary>
+    public double away;
+    public readonly Dictionary<int, double> guests = new();
 
     public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
 
@@ -508,6 +520,9 @@ public sealed class EconomyPlace
         line.Append('|').Append(string.Join(";", partners.Where(static p => p.Value >= 0.5).Select(static p => p.Key.ToString(CultureInfo.InvariantCulture) + "=" + N(p.Value))));
         line.Append('|').Append(string.Concat(verdicts.Select(static v => (char)('0' + (int)v))));
         line.Append('|').Append(frostKnown).Append(';').Append(string.Join(";", frostUsual.Select(static u => G(u))));
+        line.Append('|').Append(G(away));
+        foreach (KeyValuePair<int, double> guest in guests.Where(static g => g.Value > 0))
+            line.Append(';').Append(guest.Key.ToString(CultureInfo.InvariantCulture)).Append('=').Append(G(guest.Value));
         return line.ToString();
     }
 
@@ -546,6 +561,14 @@ public sealed class EconomyPlace
         {
             place.frostKnown = I(u[0]) & 15;
             for (int i = 0; i < 4; i++) place.frostUsual[i] = (float)Math.Clamp(D(u[i + 1]), 0, 1);
+        }
+        // Who is away and who is hosted (PL1, PL2), since Radio 0.384.0.
+        string[] people = Part(11);
+        if (people.Length > 0) place.away = Math.Max(0, D(people[0]));
+        foreach (string pair in people.Skip(1))
+        {
+            int at = pair.IndexOf('=');
+            if (at > 0 && D(pair.Substring(at + 1)) is > 0 and var count) place.guests[I(pair.Substring(0, at))] = count;
         }
         return place;
     }

@@ -2013,6 +2013,9 @@
       "the C-17's hold": [{"key": "vehicle.hold-tab", "variant": "other"}],
       "our hold": [{"key": "vehicle.hold-tab", "variant": "ours"}]
     }},
+    "2228": [{"key": "radio.economy-people-left"}],
+    "2229": [{"key": "radio.economy-people-back"}],
+    "2230": [{"key": "radio.economy-people-came"}],
     "2223": [{"key": "framework.frost-calendar"}],
     "2224": [{"key": "radio.almanac-from-forecast"}],
     "2225": [{"key": "framework.sow-letter"}],
