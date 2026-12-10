@@ -1,0 +1,110 @@
+# The satellite kit: one satellite layer, open to other modders (10 Dec 2026)
+
+**Status (10 Dec 2026):** research and design only; nothing here is built. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
+are in [the round's page](satellites-and-computers-2026-12-10.md).
+
+The owner, 10 Dec 2026 [O]: **"It's probably best that given the aforementioned now *as well*, we unify our satellite layer and
+create something much like the UI Kit we already have going on, not only for ourselves but other modders out there too."**
+
+The owner's card, the same day [O]: **the orbit core goes in D'thorga Framework**, as a kit folder like the UI kit; the Radio
+Framework keeps what is radio; names a save holds stay as they are.
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs.
+
+## Read this first
+
+- **Nothing a player sees changes in this record.** It is a move and an opening-up. Every slice must leave satellites behaving as
+  they do today; the 935 rule tests that hold the still planet's figures stay green throughout.
+- **A save holds the satellite's class and Def by name.** `WorldObject_PhobosSatellite` is in `Phobos.Radio.Services` [C] and stays
+  there, by name, for ever (SK9). The kit gains a base under it; the class a save names does not move.
+- **Two rules are called `OrbitRule`** [C]: `src/PhobosRadio/Physics/OrbitRule.cs` (space: slant range, horizon, footprint) and
+  `src/PhobosFramework/Rules/OrbitRule.cs` (an aircraft circling). The kit's copy of the space rule takes a new name (SK3), so the
+  Framework never holds two.
+- **The Framework holds no content** ([mod consolidation](mod-consolidation.md)). The kit is code and Def types; every satellite,
+  rocket and silo a player builds ships in a mod. The owner's card of 10 Dec 2026 settles the launcher the same way: the kit has
+  the part, mods ship the buildings (SK8).
+- **The pattern is the UI kit's** [C]: its own folder and namespace, a test that holds it apart
+  (`tests/test_ui_kit_apart.py`), a guide for modders with a worked example the tests keep true (`docs/modding/ui-kit.md`,
+  `examples/DthorgaUiExample`), names promised in `docs/modding/stability.md`, code guards. Record:
+  [the UI kit](ui-kit-2026-12-06.md).
+
+## What there is today: the census
+
+Read from `src/` on 10 Dec 2026 [C]. "Kit" means it moves to the Framework's kit, or gains a base there; "Radio" means it stays.
+
+| Piece | Where it is today | Goes to | Why |
+| --- | --- | --- | --- |
+| Slant range, horizon, elevation, footprint (`OrbitRule`) | `PhobosRadio/Physics` | Kit | Geometry; no radio in it |
+| An orbit's plane, phase, the turning ground, crosslink line of sight (`SatelliteOrbitRule`) | `PhobosRadio/Physics` | Kit | Geometry |
+| A pass, a day's passes over a place (`SkyPass`, `SkyTrack`) | `PhobosRadio/Physics/SkyPass.cs` | Kit | Geometry and time |
+| A link's speed through a pass, a pass's take (`SkyModem`, `SkyLink`, `SkyFigures`, in the same file) | `PhobosRadio/Physics/SkyPass.cs` | Radio | Bit rate is radio; the file is split |
+| Wear and life (`SatelliteLifeRule`) | `PhobosRadio/Physics` | Kit | Any satellite ages |
+| Doppler, the ionosphere, sky antennas (`DopplerRule`, `IonosphereRule`, `SkyAntennaRule`, `SkyAim`) | `PhobosRadio/Physics` | Radio | Radio |
+| A thing in space (`ISpaceNode`) | `PhobosRadio/Services/Satellites.cs` | Kit | The one shared idea already; 11 files use it |
+| The satellite (`WorldObject_PhobosSatellite`): orbit, place, life, and relay, transponder, channels | The same file; 22 files name it | **Split**: a kit base holds orbit, place and life; Radio's class keeps its name and the radio parts | SK5, SK9 |
+| What a satellite carries (`PhobosSatellitePayload`, a `DefModExtension`) | The same file | **Split**: the kit's kind and parts (SK6, SK7); Radio's extension stays as its radio part | Extension in XML |
+| Launch (`Satellites.Launch`, `PutInOrbit`, `LaunchRefusal`; `CompSatelliteSilo`; the rocket) | `Satellites.cs`, `Comps/` | Kit: the call and a launcher part. Radio: its silo and rocket Defs | SK8 |
+| Kept passes for a satellite and a place (`SatelliteSky.Track`) | `PhobosRadio/Services` | Kit: the cache. Radio: `Now`, `Carry`, `WhyNot` (what a link does with a pass) | SK4 |
+| In view, in space, distances (`SpacePath`) | `PhobosRadio/Services` | Kit: `InSpace`, `InView`, `SlantMetres`, `HasSpaceNode`. Radio: `CrossesNow`, `LimitMHz` | Half of it is geometry |
+| Homes in orbit (`OrbitalHomes`) | `PhobosRadio/Services` | Kit | A gravship's orbit is not radio; it keeps its own cache today, and joins the kit's |
+| Orbital things hidden until found (`OrbitWatch`) | `PhobosRadio/Services` | Radio | It is a radar's doing |
+| Passing ships worked by radio (`OrbitShips`) | `PhobosRadio/Services` | Radio | Radio |
+| Who uses a satellite (`SatelliteUsers.Register`) | `PhobosRadio/Services` | Kit | The one register-a-provider hook today; it becomes the kit's |
+| Reaching factions through satellites, mail, needs (`SatelliteReach`, `SatelliteMail`, `SatelliteNeeds`) | `PhobosRadio/Services` | Radio | Radio's uses |
+| Plans, launch windows, trial satellites (`SatellitePlans`) | `PhobosRadio/Services` | Kit: plans and windows. Radio: a need's radio figures | SK10 |
+| The passes window and the planner | `PhobosRadio/UI` | Kit: the pages that are geometry (globe, cover, launch windows). Radio adds its columns | SK10 |
+| The vehicle dome and satellite paths in vehicles' radio | `PhobosRadio.Vehicles` | Radio's tie-in | Radio |
+| The orbit layer in world helpers (`WorldPlaces.SameLayer`, `SkyWay`, `KitGlobe`'s arcs) | `PhobosFramework` | Already there | Used by the kit |
+
+**What cannot be done today** [C]: a mod cannot add a satellite that is not a relay, cannot launch one without our silo, cannot ask
+"when is anything of mine over this tile" without the radio, and cannot draw its own on the planner.
+
+## The kit (SK1 to SK10)
+
+A folder `src/PhobosFramework/Space/`, namespace `Phobos.Framework.Space` [A]. Not `Orbit`: the Framework already has an `OrbitRule`
+that is about aircraft. Not `Skies`: that folder is the game's sky (flights and crash sites).
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| SK1 | **One folder in Radio first.** Every satellite and orbit file listed above moves into `src/PhobosRadio/Space/`, namespaces unchanged, so what is to be split is in one place. Nothing behaves differently | **Lets** the next slices be small. **Noticed by**: nobody, by choice; this row is a tidy | None | None |
+| SK2 | **A code guard**: no new satellite or orbit code outside the folder (`config/code-guards.json`) | **Stops** the layer scattering again | The gate | None |
+| SK3 | **The game-free rules move** to the kit with their tests: the space `OrbitRule` under a new name (`SpaceSightRule` [A]), `SatelliteOrbitRule`, `SkyPass` and `SkyTrack`, `SatelliteLifeRule`, the `Vec3` record. Radio's rules that use them now reference the Framework's | **Lets** any mod do orbit sums. **Noticed by**: nobody | None: the same sums | Low: a moved rule with a slip in it changes every pass. The tests move with it and must pass unchanged |
+| SK4 | **A test that holds the kit apart**, as the UI kit's does: the kit uses nothing of the Framework but its game-free rules, the world helpers it names and the log; and **nothing of radio**. Kept passes (`SatelliteSky.Track`) move here as the kit's cache, keyed as today (satellite, tile, lap), rebuilt only when a satellite is launched or ends, a place is added, or the lap setting changes | **Stops** radio creeping back in | The cache as today: a day's passes worked out once | None |
+| SK5 | **A base for anything in orbit**: `WorldObject_PhobosSpaceThing` [A], holding the orbit, the place now and at a tick, the life, and `ISpaceNode`. It ticks nothing: its place is worked out when asked, as today | **Lets** a modder's satellite, station or wreck be in a real orbit in a few lines. **Noticed by**: the planner's globe, radar that watches orbit | None new | None |
+| SK6 | **Kinds are Defs.** `PhobosSpaceKindDef` [A]: its world object class, height (low, or geostationary), lap or "the setting's", wear, icon, colour on the planner, and its parts. Never told apart by a Def's name in code | **Lets** a new kind in XML. **Stops** nothing. **Changes** how we add our own. **Noticed by**: the planner's list, the reference site's pages | A Def lookup | None |
+| SK7 | **Parts on a kind**: a kind lists parts (world object comps, the game's own way), each with its own Def data. Radio's relay is one part; a recon camera (RS1 in [recon satellites](recon-satellites.md)) another; a modder's weapon or weather eye another. `SatelliteUsers.Register` becomes the kit's "who uses this" register | **Lets** two mods' parts ride one satellite. **Noticed by**: the satellite's page, which lists its parts | Comps tick only if they ask to; ours do not | None |
+| SK8 | **Launch is a call and a part.** `Space.Launch(kind, from, heading, slot, faction)` [A] and a launcher comp any building can carry (loaded payload, refusal with its reason, the launch itself). Radio's silo carries it. **The Framework ships no pad** [O, card of 10 Dec 2026: "Kit has the part, mods ship buildings"; not chosen: a plain pad in the Framework; launching stays Radio's] | **Lets** a modder launch without our silo. **Noticed by**: the launch letter, the planner | An event | None |
+| SK9 | **Radio's satellite becomes a kind, and keeps its name.** `WorldObject_PhobosSatellite` stays in `Phobos.Radio.Services`, now deriving from the kit's base; its Scribe keys are untouched and the base adds none under an old name. Its Def keeps its name and gains a kind. A save from before loads as before; no conversion runs | **Stops** any save breaking. **Noticed by**: nobody | None | **High if done wrongly**: every satellite in a save lost. So: a fixture save with each of the four satellite kinds, loaded by a test before and after, and `python scripts/query-save.py checks` on a copy of the owner's save |
+| SK10 | **The planner's geometry pages are the kit's**: globe, cover over a day, launch windows, trial satellites, saved plans, built on the UI kit (`KitGlobe`, `KitTimeStrip`). A mod adds a column or a need through a register; Radio adds talk and data this way | **Lets** every mod's satellites show on one planner. **Stops** two planners. **Noticed by**: the planner | As today: drawn only while open | Low |
+
+**Where a class must move after all**, the Framework already lets a saved object load as the copy of its class its own mod holds
+(class families, Framework 0.309.0; `docs/modding/stability.md`) [C]. SK9 is written so that it is not needed.
+
+## Opened to other modders (SK11 to SK14)
+
+| Row | What | Notes |
+| --- | --- | --- |
+| SK11 | **A guide**, `docs/modding/satellite-kit.md`: gotchas first, a table of the pieces, a worked example quoted word for word and held true by a test, as `docs/modding/ui-kit.md` is | Linked from `docs/modding/README.md` and `docs/framework-modding.md` |
+| SK12 | **An example mod**, `examples/DthorgaSatelliteExample` [A]: one new kind with one part (say, a beacon that marks the tile beneath it), launched from its own small pad, referencing `PhobosFramework.dll` without shipping it | It is also the proof that the kit needs no radio |
+| SK13 | **Names promised** in `docs/modding/stability.md` from the version that ships SK5 to SK8: public names may gain and never lose; anything replaced stays `[Obsolete]` until the next first-number version | The owner's rule for the UI kit, applied again [A] |
+| SK14 | **The reference site** (`scripts/reference-site.py`) gains the kit's types; the gate already fails an XML-facing type with no summary | Nothing to build beyond the summaries |
+
+Naming, by the brand rule: the kit has no name players see. Modders read "the satellite kit of D'thorga Framework" (and the spelling
+"dthorga" on any public page). Code keeps the `Phobos` prefix.
+
+## The four questions, for the whole kit
+
+It is plumbing, so three answers are "nothing", **on purpose**: it lets the player do nothing new, stops nothing, and changes nothing
+about how they play. **What outside notices** is other authors, and through them the player: one planner, one alert style and one
+set of pass times for every mod's satellites.
+
+## Cost
+
+Nothing is added to a tick or a frame. The kit keeps what Radio keeps today: a day's passes per satellite and place, worked out once.
+**More kinds means more satellites**, and each costs its kept passes for each place that asks. The planner's cost with a large
+fleet is owed a `perf.py` recording already (SPL5); it should be made before SK10 moves the pages, and again after.
+
+## What a next game would need
+
+The game-free rules (SK3) could serve any game with a round world. The base, the Defs, the comps and the planner are RimWorld's. If
+a second game wants orbits, the rules go to phobos-modkit's shared code then, in one move, with their tests.

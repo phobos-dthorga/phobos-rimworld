@@ -1,0 +1,185 @@
+# The computers kit, and heat for any machine (10 Dec 2026)
+
+**Status (10 Dec 2026):** research and design only; nothing here is built. Rows CK1 to CK39 (computers) and MH1 to MH8 (machine
+heat). Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
+A working mock-up of the parts, heat, power and transfer figures is a private page, linked under [the mock-up](#the-mock-up).
+
+The owner, 10 Dec 2026 [O]: **"I wish to create a unified computers and servers kit/framework that other modders can benefit from
+too. At its very basic, it will tie-in closely with our radio framework and allow for downloads, uploads, transfers, storage,
+CPU/GPU resources, RAM, other system components, a more localized network layer, heating/cooling, power usage, etc."**
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [S] a figure
+from a named source; [authored] a gameplay figure of ours; [unverified] from memory, to be checked against its source before it ships.
+
+## Read this first
+
+- **Nothing like this exists in our mods today** [C]: no server, disk, processor, memory, local data network or general machine
+  heat. What exists: the laptop (`LaptopDesks`, `CompPhobosCarriedBattery`), the radio terminal (a software radio's station), and
+  [data over the radio](radio-data-links.md), where a file already has a size and a transfer a speed (DL1, DL2).
+- **The owner's cards** [O]: the kit in D'thorga Framework, our machines in the Radio Framework; slots with fitted parts; all four
+  uses plus culture "for a profit (or even cost)"; "cables, wireless, and power net, all with their advantages and disadvantages";
+  a heat kit for any machine; one mock-up.
+- **Every part's figure is authored.** They are sized against each other and against what is already shipped (a book is 24 MB, a
+  lesson 60 MB, a data modem's top is 48 kbit/s, a microwave link tens of Mbit/s [C: the data links record]).
+- **Nothing here runs every tick.** A machine's figures are worked out when a part is fitted, a job starts or ends, the room's
+  temperature crosses a step, or power changes; a transfer and a job each keep "done so far, speed, last settled", as DL2 does.
+- **Inside a colony, a cable is never the limit; the way out is** (a finding, from the figures below). A close look from a recon
+  satellite (200 MB) crosses a cabled colony in seconds and takes hours to come down from orbit. Wireless and the power net can be
+  the limit, which is their drawback and their interest.
+- **Neighbours on the owner's mod list** [C: the Defs index]: Research Papers (`ResearchServer`), The Dead Man's Switch (server
+  cores), Vanilla Furniture Expanded and its props (computers and server racks as furniture), Vanilla Gravship Expanded (a flight
+  computer). None is a computers framework. Our Def names keep the `Phobos` prefix, so none clashes. **Each is a possible tie-in,
+  never a dependency**; an author's furniture rack could carry our chassis part by a patch of ours, on the owner's word.
+
+## The machine: a chassis with slots (CK1 to CK9)
+
+A machine is a building (or a carried thing: the laptop) with a **chassis part** that lists its slots. Parts are items, made at a
+bench in grades, fitted and swapped by a colonist, as vehicle fittings are. The machine's figures are the sum of its parts.
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK1 | **Chassis.** [authored] Desktop: 1 processor, 1 graphics, 2 memory, 2 storage, 1 network. Server rack: 2, 2, 8, 8, 2. Laptop: fixed parts, one storage slot. A spacer core later | **Lets** the player build a machine for a purpose. **Stops** one machine doing everything. **Changes** a workshop's plan. **Noticed by**: the room (heat, power), the network | Summed when a part changes | None |
+| CK2 | **Processor**: how much work an hour. [authored] plain 100 work units an hour at 65 W; fast 250 at 125 W; spacer 1,000 at 90 W | **Lets** jobs finish sooner. **Noticed by**: every queue | A number | None |
+| CK3 | **Graphics**: multiplies work marked "wide" (pictures, forecasts, models). [authored] card ×4 at 250 W; spacer array ×16 at 400 W; two parts add (two cards, ×8). Does nothing for other work | **Lets** a picture machine be built. **Stops** a graphics card speeding everything. **Noticed by**: recon work-up (RS10 in [recon satellites](recon-satellites.md)) | A number | None |
+| CK4 | **Memory**: a job needs its memory free to run at speed; short of it, it runs at a quarter [authored], and the queue says why. [authored] 8 GB at 3 W; 32 GB at 5 W; spacer 256 GB at 8 W | **Lets** several jobs at once. **Stops** a large job on a small machine running well. **Noticed by**: the queue | A sum when a job starts or ends | None |
+| CK5 | **Storage.** [authored] hard disk 500 GB, 8 W, 100 MB a second, wears; solid-state 250 GB, 3 W, 400 MB a second; tape 2 TB, cheap, 20 MB a second, for archives; spacer crystal 20 TB | **Lets** the colony keep things. **Stops** keeping everything. **Noticed by**: CK13 to CK16 | A sum | None |
+| CK6 | **Network card**: cable, wireless or power-line (CK19 to CK27). A machine may have more than one | **Lets** a machine join a network | None | None |
+| CK7 | **Power supply and cooler.** The supply has a most it can give and an efficiency ([authored] 300 W at 80%; 600 W at 85%; 1,200 W at 90%): **the wall draws parts ÷ efficiency**. The cooler sets how hot the parts run (MH2). A supply too small refuses the last part fitted, with its reason, before it is fitted | **Lets** a cheaper machine be a hotter, hungrier one. **Stops** a rack running on a desktop's supply. **Noticed by**: the power net, the room | A sum | None |
+| CK8 | **Parts wear** by hours run and by heat (twice as fast above the slowing point [authored]). A worn part warns, then slows, then fails; **a failed disk loses what only it held, and there is no setting for it** [O, card of 10 Dec 2026]: "with no need for a setting. Because through research, player's will have the capability to create RAID arrays. But we can reevaluate this question overtime as certain features come and go." Arrays are CK37 | **Lets** upkeep matter. **Stops** a machine being built once and forgotten. **Changes** spares into stock worth keeping. **Noticed by**: an alert before failure, the parts bill | A counter moved when the machine is settled | Moderate for wear; **high for a disk's data lost. The shared rule would give it a setting, off by default; the owner chose none here**, for the reason quoted, to be looked at again as features come and go. The store's page says "one copy only" long before a disk fails (CK16), and a worn disk warns |
+| CK9 | **Fitting, and what the machine draws.** A window on the UI kit: the slots as tiles, each part with what it adds, a refusal beside its button; totals for work, memory, room, draw, heat and temperature. Idle parts draw less ([authored] a third); the machine takes part in standby and load shedding as any machine does (`StandbyPowerRule`, `ChargeReserveRule`, built), and a server shut by shedding says so where the player looks | **Lets** the player see what a part buys before paying. **Noticed by**: the power pages | Drawn while open | None: nothing that keeps someone alive is a computer; if one ever is, it is never shed (the shared rule) |
+
+## Work: jobs and queues (CK10 to CK12)
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK10 | **A job** has work (in work units), memory, whether it is "wide", what it reads and what it writes. It keeps: done so far, speed, last settled. [authored] a recon wide look, 50 units and 2 GB; a close look, 500 units, 8 GB, wide; a day's weather forecast, 200 units, 4 GB, wide; sorting a day's signals log, 80 units, 1 GB, not wide | **Lets** heavy things be done at all. **Stops** them being instant. **Changes** evenings: start the long job before bed. **Noticed by**: the machine's pane, a letter or a quiet message when it ends | Settled when it starts, ends, or its machine's speed changes. Nothing a tick | None |
+| CK11 | **A queue per machine, and shared work.** Jobs wait in order, the player reorders; machines on one network may share a job, each added machine giving less than its whole speed ([authored] nine tenths) | **Lets** a rack room be worth more than one machine. **Noticed by**: the queue page | When a job or machine changes | None |
+| CK12 | **Kinds of job are Defs with a worker**, so a mod adds its own: what it needs, what it makes | **Lets** other authors give their machines work | A Def lookup | None |
+
+## Files, disks and the home server (CK13 to CK18)
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK13 | **A file** is a record: what it is, its size, where it is. What already has a size keeps it [C]: drawings 8 MB, a book 24 MB, a lesson 60 MB, pictures, recon pictures (RS5) | **Lets** data be a thing the colony owns. **Noticed by**: the file list | A record | None |
+| CK14 | **Disks have room.** A file is on a named disk; a full disk refuses, with its reason, and the page says before it fills | **Lets** the player choose what to keep. **Stops** keeping all. **Noticed by**: an alert near full | A sum on change | Low |
+| CK15 | **The home server**: a machine marked as the colony's store. Mail, pictures, lessons and papers live there; desks, laptops and terminals on the network read them; without one, each machine keeps its own, as today | **Lets** one place hold the colony's memory. **Stops** nothing. **Changes** what a fire in one room can cost. **Noticed by**: every screen that lists such things | A lookup | Low |
+| CK16 | **Copies.** A second disk or machine can mirror the store; a tape takes an archive off the network. Copies cost room and time | **Lets** the player insure against CK8. **Noticed by**: the store's page ("one copy only") | A transfer | None |
+| CK17 | **Transfers inside the colony** run at the slowest of: the source disk, each hop of the network, the target disk | **Lets** layout matter. **Noticed by**: the transfer's line, with the one thing it waits for | Settled on change | None |
+| CK18 | **Fetching from another home or a town** is a data-link transfer as built (DL2), ending on a disk here. The server can serve others too: another home fetches a lesson from it | **Lets** homes share one library. **Stops** an instant copy between homes. **Noticed by**: both stations' panes | As DL2 | None |
+
+## The local network (CK19 to CK28)
+
+The owner [O]: **"Cables, wireless, and power net, all with their advantages and disadvantages."**
+
+A network is a graph, as a power net is: rebuilt only when a device is placed, removed, switched or loses power. A transfer's speed
+is its slowest hop.
+
+| | Data cable | Wireless | Power net |
+| --- | --- | --- | --- |
+| **Speed** [authored] | 1 Gbit/s | Up to 54 Mbit/s near, falling with distance and walls | Up to 100 Mbit/s, falling with each noisy machine on the net |
+| **Real scale** [unverified] | Twisted-pair Ethernet, IEEE 802.3: 1 Gbit/s over at most 100 m a run | IEEE 802.11g: 54 Mbit/s in a 20 MHz channel at 2.4 GHz | HomePlug AV: carriers across about 2 to 28 MHz on the mains wiring |
+| **Cost to the player** | Cable for every cell, a switch where runs join | An access point; a card in each machine | An adapter in each machine; nothing laid |
+| **Reach** | 100 cells a run [authored], then a switch | By the radio's own sums: power, antenna, walls, noise | The whole power net; not through a transformer or a battery [A] |
+| **Its gain** | Fast, sure, silent on the air | Laptops, terminals and vehicles join without a wire | No building work at all |
+| **Its drawback** | Can be cut: fire, raiders, a careless demolition | Slower; jammed by a jammer on its band; **overheard** by anyone near with the gear | Slower; **it raises the noise on HF across the colony** |
+| **Radio noise** | None | A little, at 2.4 GHz | A lot, on HF: the reason an operator may forbid it |
+| **Cost to run** | The graph | One link worked out per card and access point, on change | The graph of the power net, already kept |
+
+The power net's drawback is real: mains wiring is not made to carry radio frequencies and radiates what is put on it, across the
+bands amateur operators use; amateur radio societies objected to power-line networking for that reason [unverified: name the
+society and its paper before this is printed for players]. In our terms it is a named device in
+[machine noise](radio-machine-noise.md)'s first layer, with an HF figure.
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK19 | **The network as a graph**, rebuilt on change, per map | The base for the rows below | On change only | None |
+| CK20 | **Data cable**, laid like a power conduit, under walls and floors | **Lets** a fast sure network. **Stops** nothing. **Changes** the colony's building plan. **Noticed by**: raiders who cut it [A, later], fire | The graph | Low |
+| CK21 | **A switch** joins runs and adds ports; unpowered, its runs fall apart | **Lets** a network grow past one run. **Noticed by**: the network page, which shows the break | The graph | None |
+| CK22 | **A wireless access point** on the network; machines and carried devices with a wireless card join it | **Lets** the laptop and the pocket terminal ([pocket computers](radio-pocket-computers.md), PT1, PT6) work anywhere in reach. **Noticed by**: the device's own page | See CK23 | None |
+| CK23 | **Wireless speed is the radio's sum**: the one link budget (the radio's rule) with a short-range emitter, walls as loss, the room's noise. Worked out when a device joins, moves room, or the noise changes by a step; a carried device asks at most every 250 ticks | **Lets** an antenna, a better place for the access point, or a quieter room buy speed. **Stops** a wall of stone being free. **Noticed by**: the link sheet, as any link | One link per device, on change. **A colony with fifty wireless devices needs a recording before this is built** | None |
+| CK24 | **Wireless is on the air**: it is an emitter in the emitter list (GAT5 to GAT7, built), so a jammer on its band stops it, signals listening hears it (RS4), and plain traffic can be read by someone near with the gear, while the setting for that is on | **Stops** wireless being a free cable. **Changes** what goes over it. **Noticed by**: enemies, the spectrum views | Emitters are listed on change | Moderate: mail read by others. It follows the existing setting for plain mail |
+| CK25 | **A power-line adapter** puts a machine on the data network of its power net | **Lets** a far shed's machine join with no cable. **Noticed by**: CK26 | The power net's own graph | None |
+| CK26 | **It is HF noise**: each adapter is a named noise device; the station's noise floor on HF rises while any is in use, and the waterfall shows it | **Stops** it being the easy answer for a radio colony. **Changes** the choice into a real one: lay cable, or lose weak HF contacts. **Noticed by**: every HF contact, the noise page | The noise service, on change | Low: contacts lost, plainly shown, undone by switching it off |
+| CK27 | **Mixing them**: one network may use all three; a router page shows each hop's kind and speed and the slowest hop of any path | **Lets** the player see where their network is slow | Drawn while open | None |
+| CK28 | **The way out**: a radio station, a microwave dish or a satellite modem on the network is its gateway; a machine reaches other homes, towns and satellites through it at the link's real speed. No gateway on the network, no way out | **Lets** any desk in the colony fetch from far away. **Stops** the server room being its own world. **Changes** the radio room into the colony's exchange. **Noticed by**: the station's channels, which data holds as built | As the data links | None |
+
+## What computers are for (CK29 to CK35)
+
+| Row | Use | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK29 | **Research.** A project marked as number work may hand part of itself to a machine as a job; the gain is **modest** [O, card of 10 Dec 2026], and its size and cap are the agent's to propose with the mock-up's figures [A]. The owner's addition: "I think this is somewhere where we could explore large racks of servers, supercomputers, etc." (CK38, CK39). Joint research by data (built) may send the sums to the partner with the better machines | **Lets** a server help the bench. **Stops** nothing. **Noticed by**: the research page, the partner town | A job | Low: balance |
+| CK30 | **Number work.** Jobs that make something the colony reads: a weather forecast (D'thorga Weather), an HF forecast for the week's bands, a satellite plan's cover (SPL7), a recon work-up (RS10), a chemistry or medical model [A, each on its own word] | **Lets** better forecasts be earned, not given. **Changes** what "tomorrow" is worth. **Noticed by**: the forecast pages, which say what made them | A job each | None |
+| CK31 | **Signals work.** A software radio's width follows its processor (the owner, in [autonomous vehicles](autonomous-vehicles.md): "a computer terminal can effectively be a base station with an SDR"); weak-signal digital modes need a machine at the station; recorded spectrum takes room on a disk; direction finding and signals logs (EW12, RS4) are jobs | **Lets** a good machine widen the waterfall and decode what the ear cannot. **Stops** a wide software radio on a plain processor. **Noticed by**: the Waterfall tab | A figure on change | None |
+| CK32 | **Security.** Ciphers for mail and links cost a little work at each end; breaking another's is a long job whose length is honest (key length, their habits) [A, a later record: it touches [electronic warfare](electronic-warfare.md)]; a network with wireless can be entered by someone near (CK24) | **Lets** secrecy be chosen and paid for. **Noticed by**: those who listen | Jobs | Moderate; its own record first |
+| CK33 | **Culture: a store of works.** Films, music, games, books and pictures as files, with real sizes ([authored] a film, about 1.5 GB); colonists use them for recreation at a desk, a laptop or a television on the network; the colony's radio station plays from the music store | **Lets** a small colony have a large library. **Stops** nothing. **Changes** recreation into something bought, made or traded. **Noticed by**: moods, the radio station's listeners | A lookup | None |
+| CK34 | **For a profit** [O]. The colony serves others for pay: an archive towns fetch from, hosting a town's records, processing time sold by the hour, a bulletin board for the region. Earnings follow real use: who can reach us, how fast, how often | **Lets** a server room be a business. **Changes** standing with towns that depend on it. **Noticed by**: the towns, the economy, an outage (they notice, and say so) | Settled daily | Low |
+| CK35 | **Or at a cost** [O]. Works are bought as files and **downloaded at the link's real speed**; a subscription to a town's news or a far archive; another town's processing time hired when ours is short | **Lets** silver buy what the colony cannot make. **Stops** a film arriving in a minute over a slow link. **Noticed by**: the seller | A transfer | None |
+
+A bulletin board reached by packet radio is how amateur operators shared files and mail before the internet reached most homes; it
+is the natural first form of CK34 for this mod [A].
+
+## Arrays of disks, server halls and the supercomputer (CK37 to CK39)
+
+Added from the owner's answers to the second round of cards (10 Dec 2026).
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| CK37 | **Arrays of disks**, by research [O: "through research, player's will have the capability to create RAID arrays"]. A machine's disks may be joined [A]: **mirrored** (two disks hold the same; room of one; either may fail); **striped with a spare's worth of checks** (three or more; room of all but one; any one may fail, and the array runs slowly while a new disk is filled); **striped only** (room and speed of all; any failure loses everything, and the page says so in plain words before it is chosen). Rebuilding onto a new disk is a transfer with a real length | **Lets** the player buy safety with disks. **Stops** nothing. **Changes** a disk's failure from a loss into a chore. **Noticed by**: the store's page ("can lose one disk"), the alert when it runs short of a disk | A sum on change; the rebuild is one transfer | It lowers CK8's risk; striping alone raises it, by the player's own choice |
+| CK38 | **Server halls.** Racks on one network share work (CK11), so many racks are one large machine, limited by what a hall needs: power by the hundred kilowatts, heat that a room's coolers must carry off (MH1), cable and switches, spares for parts that fail every few days at that scale, and people to swap them. A hall's page sums its racks: work an hour, draw, heat, parts near their end | **Lets** a rich colony turn power into answers. **Stops** a hall being cheap to keep: it eats power and parts. **Changes** the colony's power and cooling plan around one room. **Noticed by**: the power net, towns that would hire its time (CK34), a raid that wants it | Summed when a rack changes; nothing a tick however many racks | Low |
+| CK39 | **The supercomputer**: a spacer-tier machine or a hall tuned as one, with the fast links between racks that let nearly all of each added rack count [authored: shared work at 0.98 a rack in place of 0.9]. It opens the largest jobs [A, each its own word]: a season's weather for the region, a full propagation forecast, cipher work (CK32), the heaviest research projects marked as number work (CK29), and, with joint research, a share in a far town's great project | **Lets** the end of the tree be a place, not a bonus. **Stops** nothing. **Changes** what the richest towns want from the colony. **Noticed by**: the research page, towns, the economy | As CK38 | Low |
+
+**On research and big machines** [A]: the gain to an ordinary project stays modest however large the hall, because the cap is on the
+project, not the machine. What a hall or a supercomputer earns is the jobs a small machine could never finish, which is where the
+owner pointed.
+
+## Heat for any machine (MH1 to MH8)
+
+The owner's card [O]: **a heat kit for any machine.** A Framework part (`CompPhobosMachineHeat` [A]) with a game-free rule and
+tests. Computers are its first consumer. Heat goes into rooms through the game's own temperature, as `src/AGENTS.md` requires.
+
+| Row | What | The four questions | Cost | Risk |
+| --- | --- | --- | --- | --- |
+| MH1 | **What a machine draws, it gives off as heat.** All of it: the supply's loss and the parts' work both end as warmth in the room (physics, not a choice). The game's measure of heat for a watt is read from the game's own heater when this is built [unverified: not read in this round] | **Lets** a server room warm a base in winter. **Stops** a rack in a cupboard being free. **Changes** where machines go. **Noticed by**: the room, its people, its crops | Pushed on the comp's rare tick, as our other heat pushes are | Low |
+| MH2 | **The parts run hotter than the room**: part temperature = room temperature + parts' draw × the cooler's figure. [authored] stock fan 0.12 °C a watt; tower cooler 0.08; liquid loop 0.05 | **Lets** a cooler be bought instead of a colder room. **Noticed by**: the machine's page | One product, when the draw or the room's temperature changes by a degree | None |
+| MH3 | **It slows when hot.** [authored] from full speed at 85 °C down to four tenths at 100 °C | **Stops** a hot room being free. **Changes** the summer. **Noticed by**: every job's finish time, which says "slowed by heat" | As MH2 | Low |
+| MH4 | **It shuts down, and can be harmed.** At 100 °C [authored] the machine stops safely and says so; restarting needs it cooler. Harm to parts only by running hot for long (CK8's faster wear), never at once | **Stops** a fire of our making. **Noticed by**: an alert | As MH2 | Moderate: work stops. Warned, never sudden loss |
+| MH5 | **Cooling is the room's.** A cold room, a vent, a cooler: the game's own. A liquid loop may later carry heat to another room or to water (a tie to the pipes tie-ins [A]) | **Lets** waste heat be used: a greenhouse behind the server room | None new | None |
+| MH6 | **Shown.** The machine's pane: draw, heat given off, part temperature, the two limits, and what would fix it | The rule that every rule is visible | Drawn on inspection | None |
+| MH7 | **Computers only at first** [O, card of 10 Dec 2026]; each older machine takes the kit later, one at a time, on the owner's word. Candidates [A]: amplifiers, transmitters at high duty, radars, jammers | **Changes** colonies that work today, so it is asked first | None yet | Moderate |
+| MH8 | **A setting**, "Machines slow and stop when too hot" [A], on by default; off leaves MH1 only (warmth, no slowing) | The shared rule on riskier behaviours | None | None |
+
+**A worked example** [authored figures]: a desktop with a fast processor (125 W), a graphics card (250 W), two 8 GB memory parts
+(6 W), a hard disk (8 W) and a cable card (5 W) draws 394 W in its parts. On an 80% supply the wall gives 493 W, and all 493 W
+warm the room. With the stock fan the parts run 47 °C over the room: 68 °C in a 21 °C room, at full speed; 87 °C in a 40 °C room,
+slowed. A full rack (two fast processors, two graphics cards, eight memory parts, eight disks) draws about 850 W in its parts: on
+the stock fan it would run 102 °C over the room and never start; on a liquid loop, 43 °C over. The mock-up runs these sums.
+
+## The mock-up
+
+A private page that runs this record's figures: fit parts into a chassis, set the room's temperature and the network's kind, and
+read the work an hour, memory, room, draw at the wall, heat, part temperature, and how long the named jobs and transfers take.
+**The page: [Computers kit bench](https://claude.ai/artifact/GsQrc1CqdpUDjHxJzL49Wz)** (private to the owner; to change it, read it back with the artifacts tool's `read_artifact`, slug `8082f83e-e10c-4879-9c48-7e683a793ef3`). Its wireless choices (same room, one wall, far) and its "noisy machines" on the power net (a fifth lost for each) stand in for the radio's own sums [authored]. Its figures are this record's; if
+they are changed there on the owner's word, this record's tables change in the same piece of work.
+
+## Open to other modders (CK36)
+
+| Row | What | Notes |
+| --- | --- | --- |
+| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; comps any building can carry; a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
+
+## Where the code would go
+
+- **Framework, `Computing/`** (the kit): chassis, parts, jobs, files, the network graph, cable and switch logic, the windows on the
+  UI kit. **`Rules/`**: `MachineHeatRule`, `ComputeRule` (work, memory, shared work), `TransferRule` (slowest hop; DL2's sums, which
+  move here from Radio in the same change as their second user), all game-free with tests.
+- **Framework, heat**: `CompPhobosMachineHeat` beside the other power comps.
+- **Radio Framework** (content and radio): the desktop, the rack, the access point, the adapter, the parts as items and their
+  bench; wireless by the link budget; the gateway; the noise devices; the uses that are radio's (CK28, CK31).
+- **Other mods of ours**: Weather's forecast job, Medical's and Chemistry's models, each in its own mod, each on the owner's word.
+- **Settings to come, each told to the owner when built**: "Machines slow and stop when too hot" (MH8). A failed disk's lost data
+  has none, by the owner's choice (CK8).
+
+## What a next game would need
+
+The three rules (heat, work, transfer) are game-free and would serve any game with machines. Rooms, power nets, comps and the bench
+are RimWorld's. A second game brings its own "what is the room's temperature" and "who is on this network".

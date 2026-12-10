@@ -178,6 +178,8 @@ relays through its dual-band radio, else its aviation radio, from cruise height 
 | Satellite dome on a vehicle | 9 dBi circular, NF 3, vehicles of 2,000 kg or more; flat antenna (SG12) for smaller | `PhobosRadio.Vehicles/SatelliteDome.cs` | Built |
 | Satellite planner | SPL1 to SPL13 | [satellite planner](../satellite-planner.md) | Built |
 | Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../radio-from-orbit.md) | Planned |
+| Recon satellites: pictures as files, a live view | RS1 to RS24 | [recon satellites](../recon-satellites.md) | Planned |
+| The orbit core as a Framework kit for modders | SK1 to SK14 | [the satellite kit](../satellite-kit.md) | Planned |
 | Delay over a satellite | about 0.24 s one way through a geostationary relay (up and down, 35,786 km at least each way), about 0.5 s there and back (arithmetic) | none | Planned: UA24 |
 
 ### Jamming on links
