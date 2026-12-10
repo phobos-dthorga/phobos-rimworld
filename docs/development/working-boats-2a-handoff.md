@@ -1,6 +1,6 @@
 # Hand-off: working boats, slice 2a, starting with her name (10 Dec 2026)
 
-**Status (10 Dec 2026):** a hand-off for the next session; nothing of it is built. Slice 1 is built and pushed (Framework 0.583.0 to 0.589.0,
+**Status (10 Dec 2026):** done as far as passage: WB58, WB59, WB48 and WB49, and WB18 are built (Framework 0.590.0 to 0.600.0). **The rest of slice 2a is [its own hand-off](working-boats-2a-rest-handoff.md).** What follows is the hand-off as it was written. Slice 1 is built and pushed (Framework 0.583.0 to 0.589.0,
 Vehicles 0.154.0; [the slice 1 hand-off](working-boats-handoff.md), done). The design is [working-boats.md](working-boats.md); this page says
 what to do next, in what order, and what to know first.
 
