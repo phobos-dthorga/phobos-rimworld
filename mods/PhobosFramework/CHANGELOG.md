@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.604.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **Who uses a thing in orbit is the satellite kit's register now** (the owner's choice; it was the Radio's): SpaceUsers.Register adds a source,
+  SpaceUsers.Of lists every source's users for a thing, the strongest first, kept for one look. A mod's user derives from SpaceUser. The kit's
+  names may still change until they are promised.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.603.0] - 2026-12-10 - Draft
 
 ### For modders

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Space;
 using Phobos.Radio.UI;
 using Verse;
 
@@ -10,43 +11,69 @@ namespace Phobos.Radio.Services;
 /// Who one satellite of the player's serves now (Radio 0.139.0; docs/development/radio-everywhere.md, RV5; the owner's card of 2 Dec 2026, "Show who
 /// it serves"): each home, far ground station, convoy and aircraft in touch with it, with what its best radio has to spare, the best first; and its buttons' path to the
 /// home it hears best. Presentation reads it; it changes nothing and books nothing.
+/// <para>Since Radio 0.393.0 the register of users is D'thorga Framework's satellite kit's (<see cref="SpaceUsers"/>; the owner's card of 10 Dec 2026),
+/// and the Radio is one source in it: the places its radios reach a satellite from. Convoys and aircraft join that source through <see cref="AddPlaces"/>.</para>
 /// <para>Cost: nothing unless a satellite is selected. Then once in 250 ticks, one link budget for each antenna, convoy's radio and aircraft's radio
 /// beneath it.</para>
 /// </summary>
+[StaticConstructorOnStartup]
 public static class SatelliteUsers
 {
-    /// <summary>One place in touch with a satellite: its best end there, the link, and whether it is a home.</summary>
-    public sealed record User(RelayNode End, LinkEvaluation Link, bool Home);
+    /// <summary>One place in touch with a satellite: its best end there, the link, and whether it is a home. Its strength is the link's margin, in dB.</summary>
+    public sealed class User : SpaceUser
+    {
+        public readonly RelayNode End;
+        public readonly LinkEvaluation Link;
 
-    /// <summary>How long a satellite's list is kept, in ticks: its own look at where it stands.</summary>
-    const int KeepTicks = WorldObject_PhobosSatellite.LookTicks;
+        public User(RelayNode end, LinkEvaluation link, bool home) : base(end.Label, home, link.MarginDb)
+        {
+            End = end;
+            Link = link;
+        }
+    }
+
     /// <summary>The most places its panel names (authored): the rest are counted.</summary>
     const int MostNamed = 6;
 
-    static readonly Phobos.Framework.Persistence.TickCache<WorldObject_PhobosSatellite, IReadOnlyList<User>> kept = new(KeepTicks, 32);
-    static readonly List<Func<IEnumerable<IReadOnlyList<RelayNode>>>> sources = new();
+    static readonly List<Func<IEnumerable<IReadOnlyList<RelayNode>>>> places = new();
+
+    static SatelliteUsers() => SpaceUsers.Register(Reached);
 
     /// <summary>Adds places with radios away from home, each as its ends (the vehicles tie-in: convoys and aircraft in flight).</summary>
-    public static void Register(Func<IEnumerable<IReadOnlyList<RelayNode>>> places)
+    public static void AddPlaces(Func<IEnumerable<IReadOnlyList<RelayNode>>> more)
     {
-        if (!sources.Contains(places)) sources.Add(places);
+        if (!places.Contains(more)) places.Add(more);
     }
 
-    /// <summary>Everybody of the player's in touch with this satellite now, the most to spare first.</summary>
-    public static IReadOnlyList<User> Of(WorldObject_PhobosSatellite satellite) => kept.Get(satellite, static sat =>
+    /// <summary>The Radio's source in the kit's register: every place of the player's whose radio reaches this satellite now.</summary>
+    static IEnumerable<SpaceUser> Reached(WorldObject_PhobosSpaceThing thing)
     {
-        var users = new List<User>();
-        if (sat.Node() is not { } node) return users;
+        if (thing is not WorldObject_PhobosSatellite sat || sat.Node() is not { } node) yield break;
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && Best(FactionDoctors.StationEnds(map), node, home: true) is { } home) users.Add(home);
+            if (map.IsPlayerHome && Best(FactionDoctors.StationEnds(map), node, home: true) is { } home) yield return home;
         // Radio 0.181.0: and the far ground stations that microwave links join to one.
         foreach (RelayNode ground in GroundStations.Relays())
-            if (GroundStations.HomeOf((IGroundSite)ground.Owner).Home != null && Best(new[] { ground }, node, home: false) is { } far) users.Add(far);
-        foreach (Func<IEnumerable<IReadOnlyList<RelayNode>>> source in sources)
+            if (GroundStations.HomeOf((IGroundSite)ground.Owner).Home != null && Best(new[] { ground }, node, home: false) is { } far) yield return far;
+        foreach (Func<IEnumerable<IReadOnlyList<RelayNode>>> source in places)
             foreach (IReadOnlyList<RelayNode> place in source())
-                if (Best(place, node, home: false) is { } away) users.Add(away);
-        return users.OrderByDescending(user => user.Link.MarginDb).ToList();
-    });
+                if (Best(place, node, home: false) is { } away) yield return away;
+    }
+
+    static readonly List<User> radioUsers = new();
+    static IReadOnlyList<SpaceUser>? radioUsersFrom;
+
+    /// <summary>Everybody of the player's whose radio is in touch with this satellite now, the most to spare first: the kit's users that are the
+    /// Radio's. Picked out again only when the kit's list is worked out afresh.</summary>
+    public static IReadOnlyList<User> Of(WorldObject_PhobosSatellite satellite)
+    {
+        IReadOnlyList<SpaceUser> all = SpaceUsers.Of(satellite);
+        if (ReferenceEquals(all, radioUsersFrom)) return radioUsers;
+        radioUsers.Clear();
+        foreach (SpaceUser user in all)
+            if (user is User radio) radioUsers.Add(radio);
+        radioUsersFrom = all;
+        return radioUsers;
+    }
 
     static User? Best(IReadOnlyList<RelayNode> ends, RelayNode satellite, bool home)
     {
@@ -89,11 +116,12 @@ public static class SatelliteUsers
     /// <summary>The hop between the home it hears best and the satellite, for the link sheet; laid out again only when its list is worked out afresh.</summary>
     static IReadOnlyList<WorldLinkPath> Paths(WorldObject_PhobosSatellite satellite)
     {
-        IReadOnlyList<User>? users = satellite.Destroyed ? null : Of(satellite);
-        if (ReferenceEquals(users, builtFrom) && users != null) return built;
+        // The kit's list is made anew each time it is worked out, so it tells when to lay the path out again; the Radio's picks from it are not.
+        IReadOnlyList<SpaceUser>? fresh = satellite.Destroyed ? null : SpaceUsers.Of(satellite);
+        if (ReferenceEquals(fresh, builtFrom) && fresh != null) return built;
         built.Clear();
-        builtFrom = users;
-        if (users?.FirstOrDefault(user => user.Home) is { } home && satellite.Node() is { } node) built.Add(WorldLinkPath.For(home.End, node, RadioRulesDef.Current));
+        builtFrom = fresh;
+        if (fresh != null && Of(satellite).FirstOrDefault(user => user.Home) is { } home && satellite.Node() is { } node) built.Add(WorldLinkPath.For(home.End, node, RadioRulesDef.Current));
         return built;
     }
 }

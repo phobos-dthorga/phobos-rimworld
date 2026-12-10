@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.393.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **A satellite's list of who it serves comes through D'thorga Framework's satellite kit** (the owner's choice), so its panel reads as before.
+  SatelliteUsers.Register is now SatelliteUsers.AddPlaces, for places with radios away from home; SatelliteUsers.User is a class built on the
+  kit's SpaceUser.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.392.0] - 2026-12-10 - Draft
 
 ### Added

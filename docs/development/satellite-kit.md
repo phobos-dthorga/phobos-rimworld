@@ -126,8 +126,12 @@ that is about aircraft. Not `Skies`: that folder is the game's sky (flights and 
   `geostationary` are gone. A satellite saves only its item, so no save changes.
 - **Parts are the kind's world object's comps** (SK7): the game's own way, so a mod adds a part by patching that Def's `comps`, and each part
   keeps its Def data in its comp properties and ticks only if it asks to. No new code was needed for it.
-- **`SatelliteUsers.Register` stays the Radio's** [A]: what it registers is relay nodes, which are radio. A kit register of "who uses this"
-  waits for a second user that is not radio.
+- **`SatelliteUsers.Register` stays the Radio's** [A], until Framework 0.604.0 and Radio 0.393.0, when the register became the kit's [O, the
+  owner's card of 10 Dec 2026: "Move users register to kit"]: `SpaceUsers.Register(source)` takes a source that, given a thing in orbit,
+  names the places that use it (`SpaceUser`: a label, whether it is a home, a strength); `SpaceUsers.Of(thing)` gathers every source's, the
+  strongest first, kept a look. The Radio is one source: its homes, far ground stations and the places added with `SatelliteUsers.AddPlaces`
+  (the old `Register`, which the vehicles tie-in calls for convoys and aircraft), each a `SatelliteUsers.User` carrying its link, its margin
+  the strength. The satellite's panel reads only the Radio's users, so it reads as before.
 
 ### How SK8 was built (Framework 0.598.0, Radio 0.389.0)
 

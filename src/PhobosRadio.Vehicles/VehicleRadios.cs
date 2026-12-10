@@ -57,8 +57,8 @@ public static class VehicleRadios
         RelayNodes.Register(new VehicleRelaySource());
         // Radio 0.50.0 (EW7): aircraft in flight with the repeater kit relay from their height, holding station or in transit.
         RelayNodes.Register(new AircraftRelaySource());
-        // Radio 0.139.0 (RV5): a satellite's panel names the convoys and aircraft it hears.
-        SatelliteUsers.Register(AwayPlaces);
+        // Radio 0.139.0 (RV5): a satellite's panel names the convoys and aircraft it hears (through the satellite kit's register since Radio 0.393.0).
+        SatelliteUsers.AddPlaces(AwayPlaces);
         // Radio 0.300.0 (PU5): a running vehicle's radio takes a nuclear burst's pulse.
         RadioPulse.Register(new VehiclePulseTaker());
         // Radio 0.74.0 (radar, RD6 and RD9): aircraft in flight and over a map are radar targets.
