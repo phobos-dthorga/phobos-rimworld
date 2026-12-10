@@ -15,4 +15,10 @@
       <li>{PERSON} still tells how the radio warned {TOWN} of the frost in time, and how the neighbours' fields were black the next morning and theirs were not.</li>
     </lines>
   </Phobos.Radio.PhobosTownEventDef>
+
+  <!-- A town asks for the colony's frost forecasts every evening (Radio 0.381.0; living-economy-next.md, WF2). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_ForecastAsk</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosForecastAsk</letterClass>
+  </LetterDef>
 </Defs>

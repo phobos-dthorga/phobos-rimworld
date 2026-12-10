@@ -1993,6 +1993,24 @@
     "2202": [{"key": "aircraft.destination-refused-why"}],
     "2203": [{"key": "radio.almanac-book"}],
     "2204": [{"key": "radio.almanac-on-air"}],
+    "2208": {"parts": {
+      "the town asks": [{"key": "radio.forecast-asked"}],
+      "the colony says yes and is paid": [{"key": "radio.forecast-taken"}],
+      "a free warning sent": [{"key": "radio.forecast-warned", "variant": "free"}]
+    }},
+    "2209": {"parts": {
+      "a subscriber warned": [{"key": "radio.forecast-warned", "variant": "subscriber"}],
+      "its saving counted": [{"key": "radio.forecast-saved", "variant": "subscriber"}],
+      "a wrong forecast counted": [{"key": "radio.forecast-missed"}]
+    }},
+    "2211": {"parts": {
+      "the C-17's hold": [{"key": "vehicle.hold-tab", "variant": "other"}],
+      "our hold": [{"key": "vehicle.hold-tab", "variant": "ours"}]
+    }},
+    "2210": {"parts": {
+      "renewed and paid": [{"key": "radio.forecast-renewed"}],
+      "ended, and why": [{"key": "radio.forecast-ended"}]
+    }},
     "2166": [{"key": "radio.credit-union", "variant": "frozen", "detail": "*besieged*"}],
     "2172": {"parts": {
       "orders carried by Morse or digital": [{"key": "radio.crewless-flight-hf"}]

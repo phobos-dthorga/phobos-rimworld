@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 (frost loss) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 and 0.380.0, Framework 0.581.0 and 0.582.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; every other row not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; CC, ST, CI and the [further directions](#further-directions-10-dec-2026) not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -311,6 +311,74 @@ for 20 years. A year told whole is a line on the radio log and a message. **Cost
 - **AL6** [A]: `AlmanacYear` keeps the world's output, its usual and its verdict for each quadrum of the year (an eleventh field of its line,
   about 60 bytes more), and the Almanac page draws them with `PhobosWidgets.PeriodGraph`, the bands named as on the Economy page. A year told
   before 0.380.0 has no picture. **Cost**: drawn only while the page is open, on repaint.
+
+## As built: forecasts as a trade (10 Dec 2026)
+
+On the owner's "Go ahead with WF2-WF6" (10 Dec 2026), Radio 0.381.0 and Framework 0.583.0. Where it differs from the rows above:
+
+- **The free word is MA33's, measured** [A, the owner's WF-c]: a frost a home foresees still goes on, free, to friendly towns downwind (MA33),
+  but only where the station sees that town's frost and reaches it; the roll that "saved" a crop is gone. The economy's day halves a warned
+  frost's kill (`frostWarnedSaves` 0.5, in Rules.xml), and `EconomyPlace.Turn` measures the silver it kept (`frostSavedSilver`: the output
+  against what it would have been with that growth lost). The town's thanks (goodwill, the remembered good year, a warmer tie) come at the
+  quadrum's turn, with that figure.
+- **How a town subscribes** [A]: a town the free warnings measurably helped writes once a year at most to ask (a choice letter); yes takes it on from that
+  evening and pays the first year's fee. **The player cannot offer first** [A]: a town asks when it has seen the value; an offer button on the
+  Ties tab is a possible later step.
+- **The horizon** [A, the owner's WF-a]: the hours ahead at which the station's own skill (`ForecastRule.Skill`, the weather station's figures)
+  stays at 0.5 or above: a full station 24, a barometer alone about 7; whole within 10 tiles, half past 25 (`ForecastTradeRule`).
+  The word covers the night before the town's next daily sample, so what was told is held to exactly what the economy measures.
+- **Truth and honest misses** [C, A]: the town's day is worked out ahead from the game's own seasonal curve and day-to-day variation, with the
+  world's conditions as they are that evening; a condition that starts after is the forecast's miss. A frost beyond the horizon is told as a calm
+  night, and counts as a miss when it comes; a night out of reach counts neither way (WF6).
+- **The fee** [O: flat a year; A: its figures]: 1 silver a person, never more than a tenth of what the town has put by (a town whose savings are
+  not kept pays by its people), under 10 paid in goodwill instead (1 a 20 silver, 1 to 8). Paid into the colony's account at the town's
+  credit union, or at another town of its faction; with none, in goodwill. **The fee is not lowered by misses** [A]: the owner chose a steady fee,
+  so the record decides only whether the town goes on.
+- **Renewal** [A, from the owner's answer]: at the year's turn a town ends it after three or more misses that outnumber its hits, or (after its
+  first year) when the forecasts saved it nothing in two years; otherwise it pays the new year's fee.
+- **Not built** [A]: WX17's forecaster's name on the record, and a social log line for a careless operator.
+
+**Cost**: each home's evening look tells its subscribers (a handful), with one link sum and one temperature sum each; the daily sample of every
+town looks once in a small dictionary. **Save**: one line a subscriber, and the year each town last asked.
+
+## Further directions (10 Dec 2026)
+
+Written down on the owner's word ("write the others down"), after a check that none is built and that no other session holds any. **Design
+only.** The owner's questions are on the Decisions page.
+
+### A planting calendar from the colony's own frosts (PC)
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| PC1 | **The colony's own frost seasons** [A]: each home's tile measured as a town's is (WF1's daily frost check), and its usual last spring frost and first autumn frost learned year by year, by date, with `frostLearn` | **Lets** a player sow after the last frost and harvest before the first. **Noticed by** the forecast card | One sample a home a day | None |
+| PC2 | **The calendar shown** on the weather station's card and in the almanac's year: "last frost usually by 9 Aprimay; first by 4 Septober", with this year's against it | **Changes** guessing into knowing. **Noticed by** whoever plans the fields | Drawn while open | None |
+| PC3 | **A letter in spring** [A: optional] when the usual last frost has passed and the forecast sees none ahead: "safe to sow" | **Noticed by** the farmer | Once a year | Low: noise; behind a setting if built |
+
+**Next game needs** a temperature at a place and day, and a crop's kill line. **WX11** (the weather almanac) builds on it.
+
+### People leaving hard times (PL)
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| PL1 | **Leaving, measured** [A]: a town in recession for two quadrums or more loses people by a rule of its depth and length (no dice: the share is a figure; who is chosen is the game's own pawn generation) | **Changes** a long recession into a town that shrinks. **Noticed by** the town's people count, the Ledger | Once a quadrum a town | Low |
+| PL2 | **Where they go**: to the nearest towns of their faction in better times (their people rise), or, a few, to the colony's door as the game's own "wanderer joins" or visitors, **never as a threat** and never chosen for the storyteller | **Lets** a colony take in people a famine drove out. **Noticed by** a letter naming the town they left | As the game's events | Low: more joiners; a setting for how many may come to the colony |
+| PL3 | **Coming back**: when the town recovers, some return (its people rise again) | **Noticed by** the Ledger | Once a quadrum | None |
+
+### What prices remember (note on EC8)
+
+Rather than a row of its own, a note on [EC8](living-economy.md): a price's lean could **fade over two or three quadrums** after the hard or good
+times that caused it, from the town's own kept verdicts, so a town just out of a famine still pays well for food. No dice; EC8's strength
+setting still bounds it.
+
+### A "what if" page in D'thorga Companion (WI)
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| WI1 | **The replay as a page**: the economy's figures as sliders (frostLearn, the world's shares, the boom line), run over the newest save's whole past by the kit's `replay run`, with the result as the history report's graphs | **Lets** the owner tune the economy without a session | A replay run (seconds) a change | None: reads only |
+| WI2 | **Side by side**: the kept run against the changed one, quadrum by quadrum, with what turned | **Noticed by** the owner | As WI1 | None |
+| WI3 | **Keep a setting**: a chosen figure written to a patch of the rules Def, as the owner's own | **Changes** tuning from code to play | Once | Low: a figure outside the tested range, warned of |
+
+Kit and Companion work (game-free: every game with a replay gets it), not a mod's.
 
 ## How a session picks one up
 

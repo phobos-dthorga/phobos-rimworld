@@ -635,6 +635,8 @@
       <nightDrop>7</nightDrop>
       <!-- How fast a town learns its usual frost for each quadrum of the year (WF1): the agent's figure, tuned by the replay tool. -->
       <frostLearn>0.25</frostLearn>
+      <!-- The share of a frost's kill a warning the evening before saves (WF3): the agent's figure, from the design's "a warned frost night costs half". -->
+      <frostWarnedSaves>0.5</frostWarnedSaves>
       <hardshipPerTenthBelow>0.3</hardshipPerTenthBelow>
       <hardshipPerTenthAbove>0.15</hardshipPerTenthAbove>
       <hardshipFactionRecession>0.1</hardshipFactionRecession>

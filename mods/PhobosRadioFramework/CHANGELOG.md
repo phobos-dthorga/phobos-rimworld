@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.381.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Frost forecasts for farming towns.** A home whose weather station reads temperatures now tells each town that takes its forecasts,
+  every evening, whether a frost comes before its next morning. A town warned of a frost loses half of what it would have, and the
+  silver that saved its harvest is measured each quadrum. A station warns only of a frost it sees far enough ahead: a full station sees
+  a day ahead for a town within 10 tiles, and half that past 25. A night your radio cannot reach the town, it hears nothing.
+- **Towns ask for them, and pay a flat fee a year.** When your free warnings to a town downwind have measurably kept part of its
+  harvest, it writes to ask for your forecast every evening, for a fee by its size and means, paid into your account at its credit
+  union, or in goodwill where you have none. Each town keeps a record of your forecasts against what came: at the year's turn it ends
+  them after more wrong than right (three or more), or after two years in which they saved it nothing. The Ledger's Economy page shows
+  each such town's fee, savings and record.
+
+### Changed
+
+- **A frost warning sent on to a town downwind no longer saves its crop by chance.** It now keeps the half of the frost's harvest loss
+  a warning saves, as the living economy measures it, and the town's thanks (goodwill and a warmer tie) come at the quadrum's turn,
+  with the silver it kept. A warning is sent on only if your station sees that town's frost and reaches it. Without the living economy,
+  the warning still goes on, but nothing is measured.
+
+### Save compatibility
+
+- Safe to update mid-game. No town takes your forecasts until one asks; warnings already sent on count from tonight.
+
 ## [0.380.0] - 2026-12-10 - Draft
 
 ### Added

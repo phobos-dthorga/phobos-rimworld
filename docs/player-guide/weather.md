@@ -44,7 +44,14 @@ exists where a map is open.
   readings. **The one upwind counts most**: weather comes with the prevailing wind, from the east near the equator and near the poles, from
   the west between 30° and 60° of latitude. Readings are best a day ahead.
 - **A frost sent on.** When your forecast foresees a frost (from a screen), your operator passes it to the friendly towns downwind that
-  know you. Once a season each, it may save a town's crop: +2 goodwill, and a good year in its news.
+  know you, if your station sees that town's frost and your radio reaches it. A warned town loses half of what the frost would have
+  taken; with the living economy on, at the quadrum's turn it thanks you for the silver it kept (+2 goodwill, and a good year in its news).
+- **Forecasts for a fee.** A town your warnings helped may write to ask for your forecast every evening. Say yes and it pays a flat fee
+  each year, by its size and means: silver into your account at its credit union, or goodwill where you have none. **A station warns only
+  of a frost it sees far enough ahead**: a full station a day ahead for a town within 10 tiles, half that past 25; a barometer alone only
+  a few hours. A night your radio can't reach the town, it hears nothing. The town keeps count: at the year's turn it stops after more
+  wrong forecasts than right (three or more), or two years in which they saved it nothing. The Ledger's Economy page shows each such town's
+  fee, savings and record.
 
 ## Reading the card
 

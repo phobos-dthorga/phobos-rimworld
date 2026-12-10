@@ -373,7 +373,7 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <!-- Radio 0.306.0: the weather chart, neighbours' readings and a frost sent on (docs/development/radio-mail-answers.md, MA33). -->
   <PhobosRadioWeather_Chart>the weather chart by HF from {TOWN}, on {BAND}</PhobosRadioWeather_Chart>
   <PhobosRadioWeather_Readings>the readings of {TOWN}, upwind</PhobosRadioWeather_Readings>
-  <PhobosRadioWeather_FrostSaved>{TOWN} saved its crop from the frost, thanks to the warning {HOME} sent on by radio (+{GOODWILL} goodwill).</PhobosRadioWeather_FrostSaved>
+  <PhobosRadioWeather_FrostSaved>{TOWN} kept {SILVER} silver of its harvest this quadrum that the frost would have taken, thanks to the warnings your radio sent on (+{GOODWILL} goodwill).</PhobosRadioWeather_FrostSaved>
   <!-- Radio 0.307.0: a pass over us (docs/development/radio-mail-answers.md, MA32). -->
   <PhobosRadioPass_Subject>A satellite over {TOWN}?</PhobosRadioPass_Subject>
   <PhobosRadioPass_Words>We hear that {HOME} puts satellites in orbit. Our mail to you waits for hours for one that sees us both, and some days it never comes. Put one over us, and we will hold your mail whatever anyone here says of you, and pay {SILVER} silver toward the launch. We will watch the sky for the next {DAYS} days.</PhobosRadioPass_Words>

@@ -92,6 +92,22 @@
   <PhobosAlmanac_OnAir>On the air from the region's towns, the year {YEAR} told: {TITLE}. {LINES}</PhobosAlmanac_OnAir>
   <PhobosAlmanac_ToPrint>{HOME} has heard enough of the year to write its almanac, {TITLE}.</PhobosAlmanac_ToPrint>
   <PhobosAlmanac_BookWords>The almanac of the year {YEAR}, written at {HOME} from what the radio heard of the region's towns.\n\n{LINES}</PhobosAlmanac_BookWords>
+  <PhobosForecastTrade_Warned>{HOME} warned {TOWN} by radio of a frost before its next morning.</PhobosForecastTrade_Warned>
+  <PhobosForecastTrade_AskLabel>{TOWN} asks for forecasts</PhobosForecastTrade_AskLabel>
+  <PhobosForecastTrade_AskText>{TOWN} writes: your frost warnings kept {SILVER} silver of our harvest this quadrum. Would you send us your forecast every evening? We would pay {FEE} a year, for as long as your forecasts keep saving us something and are mostly right.\n\nYour station must read temperatures, and reach us by radio each evening: a night it cannot reach us, we hear nothing. It warns only of a frost it can see far enough ahead; a better station sees further, and a town further away gets less warning.</PhobosForecastTrade_AskText>
+  <PhobosForecastTrade_Yes>Send them our forecasts</PhobosForecastTrade_Yes>
+  <PhobosForecastTrade_No>Not now</PhobosForecastTrade_No>
+  <PhobosForecastTrade_TownGone>The town is gone.</PhobosForecastTrade_TownGone>
+  <PhobosForecastTrade_NoEconomy>The living economy is off, so no harvest is measured and nothing would be saved.</PhobosForecastTrade_NoEconomy>
+  <PhobosForecastTrade_Already>{TOWN} already takes your forecasts.</PhobosForecastTrade_Already>
+  <PhobosForecastTrade_Taken>{TOWN} takes your frost forecasts from tonight, and paid {PAID} for the year.</PhobosForecastTrade_Taken>
+  <PhobosForecastTrade_Declined>You told {TOWN} not now. It will not ask again this year.</PhobosForecastTrade_Declined>
+  <PhobosForecastTrade_Renewed>{TOWN} keeps taking your frost forecasts: they kept {SAVED} silver of its harvest last year. It paid {PAID} for the new year.</PhobosForecastTrade_Renewed>
+  <PhobosForecastTrade_EndedMisses>{TOWN} no longer takes your frost forecasts: {MISSES} were wrong last year, and only {HITS} right.</PhobosForecastTrade_EndedMisses>
+  <PhobosForecastTrade_EndedNothing>{TOWN} no longer takes your frost forecasts: in two years they saved it nothing.</PhobosForecastTrade_EndedNothing>
+  <PhobosForecastTrade_FeeSilver>{FEE} silver, into your account at its credit union</PhobosForecastTrade_FeeSilver>
+  <PhobosForecastTrade_FeeGoodwill>{GOODWILL} goodwill, having no account of yours to pay into or little put by</PhobosForecastTrade_FeeGoodwill>
+  <PhobosForecastTrade_Ledger>Takes your frost forecasts: {FEE} silver a year; they kept {SAVED} silver of its harvest this year; {HITS} right and {MISSES} wrong.</PhobosForecastTrade_Ledger>
   <PhobosAlmanac_FarTown>a far-off town the colony never heard from</PhobosAlmanac_FarTown>
 
   <!-- The credit union. -->

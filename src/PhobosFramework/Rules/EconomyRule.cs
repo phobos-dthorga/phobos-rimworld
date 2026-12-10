@@ -74,6 +74,9 @@ public sealed class EconomyFigures
     /// four years' memory). A frost that comes every spring is the season, not hard times; only one worse than usual counts against the harvest,
     /// and one milder for it. The agent's figure, tuned by the replay tool.</summary>
     public float frostLearn = 0.25f;
+    /// <summary>The share of a frost's kill a town warned of it the evening before saves (WF3): it covers, harvests early or lights smudge pots. The
+    /// agent's figure, from the design's "a warned frost night costs half".</summary>
+    public float frostWarnedSaves = 0.5f;
     /// <summary>Hardship for the loans: the rise for each tenth of output below trend, and the fall for each tenth above (1.3 at -10%, 0.85 at +10%).</summary>
     public float hardshipPerTenthBelow = 0.3f, hardshipPerTenthAbove = 0.15f;
     /// <summary>Hardship's change for the town's faction in recession or boom.</summary>
@@ -277,6 +280,9 @@ public sealed class EconomyQuadrum
     public double realGrowth, ordinaryGrowth;
     /// <summary>Growth killed by frost this quadrum, already taken off <see cref="realGrowth"/> (WF1).</summary>
     public double frostLost;
+    /// <summary>Growth a warning the evening before saved from frost this quadrum (WF3): kept in <see cref="realGrowth"/>, and counted here so the turn
+    /// can say what the warnings were worth in silver.</summary>
+    public double frostSaved;
     /// <summary>The growth this town usually loses to frost in this quadrum of the year, given back to the harvest before it is judged, so only a frost
     /// worse than usual counts against it. Set at the quadrum's turn from <see cref="EconomyPlace.frostUsual"/>; never saved.</summary>
     public double frostUsual;
@@ -293,20 +299,23 @@ public sealed class EconomyQuadrum
     /// One day measured: the frost of its night first kills its share of the crop grown so far this quadrum (WF1; the crop is sown again, so what
     /// grew is lost, and a crop sown in an earlier quadrum is not counted, a simplification), then the day's growth in the temperature the tile
     /// really had and on its seasonal curve alone. Both in degrees: <paramref name="ordinary"/> the season's, <paramref name="real"/> with the
-    /// day's own weather.
+    /// day's own weather. A town <paramref name="warned"/> of the night's frost loses only part of what it would have (WF3). Returns the share the
+    /// frost would have killed unwarned, 0 for a night without one, so the forecasts can be held to what came.
     /// </summary>
-    public void Day(float ordinary, float real, EconomyFigures f)
+    public float Day(float ordinary, float real, EconomyFigures f, bool warned = false)
     {
         float killed = EconomyRule.FrostKill(real, f);
         if (killed > 0f && realGrowth > 0)
         {
-            double lost = realGrowth * killed;
-            realGrowth -= lost;
-            frostLost += lost;
+            double lost = realGrowth * killed, saved = warned ? lost * Math.Clamp(f.frostWarnedSaves, 0f, 1f) : 0;
+            realGrowth -= lost - saved;
+            frostLost += lost - saved;
+            frostSaved += saved;
         }
         realGrowth += EconomyRule.Growth(real);
         ordinaryGrowth += EconomyRule.Growth(ordinary);
         days++;
+        return killed;
     }
 
     public float HarvestShare(EconomyFigures f) => EconomyRule.HarvestShare(realGrowth + frostUsual, ordinaryGrowth, days, days > 0 ? (float)(blight / days) : 1f, pollution, f);
@@ -315,7 +324,7 @@ public sealed class EconomyQuadrum
 
     public void Clear()
     {
-        (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual) = (0, 0, 0, 0, 0, 0, 0);
+        (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
         (trade, robbed, spill, tradeChange) = (0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
@@ -348,6 +357,9 @@ public sealed class EconomyPlace
     /// seen yet (a bit each): learned from its own seasons, so the first of each counts as usual.</summary>
     public readonly float[] frostUsual = new float[4];
     public int frostKnown;
+    /// <summary>What the last turn's warnings saved the town, in silver of output (WF4): its output against what it would have been with the saved
+    /// growth lost. Set by <see cref="Turn"/>; never saved, as it is read at that turn.</summary>
+    public double frostSavedSilver;
 
     public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
 
@@ -425,6 +437,10 @@ public sealed class EconomyPlace
         double countedBefore = two && outputs.Count > 1 ? (lastTrade + tradeBefore) / 2 : lastTrade;
         q.tradeChange = outputs.Count == 0 ? 0 : counted - countedBefore;
         double output = EconomyRule.Output(people, q.days > 0 ? q.HarvestShare(f) : 1f, counted + q.spill, q.Damage(f), f);
+        frostSavedSilver = q.days > 0 && q.frostSaved > 0
+            ? Math.Max(0, output - EconomyRule.Output(people, EconomyRule.HarvestShare(q.realGrowth + q.frostUsual - q.frostSaved, q.ordinaryGrowth, q.days,
+                (float)(q.blight / q.days), q.pollution, f), counted + q.spill, q.Damage(f), f))
+            : 0;
         Close(output, EconomyRule.MainCause(q, Output, output, f), f.trendQuadrums, f);
         double trend = Trend(f), all = 0;
         foreach (double value in partners.Values) all += value;
@@ -484,7 +500,7 @@ public sealed class EconomyPlace
         line.Append('|').Append(string.Join(";", outputs.Select(N)));
         line.Append('|').Append(string.Join(";", causes.Select(static c => ((int)c).ToString(CultureInfo.InvariantCulture))));
         line.Append('|').Append(G(q.realGrowth)).Append(';').Append(G(q.ordinaryGrowth)).Append(';').Append(q.days).Append(';').Append(N(q.blight)).Append(';')
-            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture)).Append(';').Append(G(q.frostLost));
+            .Append(Math.Round(q.pollution, 2).ToString("0.##", CultureInfo.InvariantCulture)).Append(';').Append(G(q.frostLost)).Append(';').Append(G(q.frostSaved));
         line.Append('|').Append(N(q.trade)).Append(';').Append(N(q.robbed)).Append(';').Append(N(q.spill)).Append(';').Append(N(lastTrade)).Append(';').Append(N(tradeBefore));
         line.Append('|').Append(q.hits).Append(';').Append(q.peopleLost).Append(';').Append(q.warDays).Append(';').Append(q.neighboursFallen).Append(';')
             .Append(q.newOwner ? 1 : 0).Append(';').Append(q.nuclear ? 1 : 0);
@@ -512,6 +528,7 @@ public sealed class EconomyPlace
         var q = place.now;
         if (Part(4) is { Length: >= 5 } h) (q.realGrowth, q.ordinaryGrowth, q.days, q.blight, q.pollution) = (D(h[0]), D(h[1]), I(h[2]), D(h[3]), (float)D(h[4]));
         if (Part(4) is { Length: >= 6 } hf) q.frostLost = D(hf[5]);
+        if (Part(4) is { Length: >= 7 } hs) q.frostSaved = D(hs[6]);
         // A line from before trade was averaged has no trade before the last: the last stands for it, so no change is read into the load.
         if (Part(5) is { Length: >= 4 } t)
             (q.trade, q.robbed, q.spill, place.lastTrade, place.tradeBefore) = (D(t[0]), D(t[1]), D(t[2]), D(t[3]), D(t.Length > 4 ? t[4] : t[3]));

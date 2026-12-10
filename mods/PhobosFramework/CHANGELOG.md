@@ -12,9 +12,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   0.153.0, and the harbour board says which of your boats are. At the steel bollards a moored boat's own pipes and conduits are laid
   over the water and out to the post, so the colony's power, water and fuel reach her as they reach a parked truck.
 
+### For modders
+
+- **Frost forecasts as a trade, game-free.** The new ForecastTradeRule gives a station's horizon from its skill and a town's distance,
+  a town's yearly fee from its size and means, the record of what was told against what came, and when a town ends it;
+  ForecastSubscription is one saved line a town. EconomyQuadrum.Day takes whether the town was warned of the night's frost (a warned frost
+  kills only part, by the new figure frostWarnedSaves) and returns the share the frost would have killed; EconomyPlace.Turn measures what
+  the warnings saved, in silver of output (frostSavedSilver).
+
 ### Save compatibility
 
 - Safe. Nothing new is saved.
+- Frost forecasts: a town's quadrum line gains the growth its warnings saved; a line written before reads as none.
 
 ## [0.582.0] - 2026-12-10 - Draft
 

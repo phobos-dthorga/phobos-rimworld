@@ -35,7 +35,6 @@ public static class WeatherByRadio
     /// <summary>The crop a frost is judged by: the game's usual lowest growing temperature, °C.</summary>
     public const float UsualLowestGrowth = 0f;
     /// <summary>A frost warning's chance of saving a town's crop, straight downwind [A]; the goodwill it brings; how often a town is warned, in days [A].</summary>
-    public const float FrostSaveOdds = 0.5f;
     public const int FrostGoodwill = 2, FrostAgainDays = 15;
     /// <summary>How far downwind a town must lie to be warned, 0 to 1: within 60° of straight downwind [A].</summary>
     public const double DownwindLeast = 0.5;
@@ -118,27 +117,24 @@ public static class WeatherByRadio
         return new ForecastHelp("PhobosRadioWeather_Readings".Translate(town.LabelCap.Named("TOWN")).Resolve(), ForecastRule.Scaled(ForecastRule.Neighbour, best.Share));
     }
 
-    /// <summary>A home's forecast foretells tonight's low: a frost that would harm the usual crop goes on to the towns downwind it knows.</summary>
+    /// <summary>
+    /// A home's evening look (MA33; WF2 to WF6 from Radio 0.381.0): every town that takes the colony's forecasts is told of its night, and a frost that
+    /// would harm the usual crop here goes on, free, to the towns downwind the colony knows, if the station sees and reaches theirs. What a warning
+    /// saved is measured by the living economy at the quadrum's turn (<see cref="ForecastTrade.Saved"/>), never rolled.
+    /// </summary>
     internal static void FrostForeseen(Map map, float low)
     {
+        ForecastTrade.Evening(map);
         if (ForecastRule.FrostShare(low, UsualLowestGrowth) <= 0 || !map.IsPlayerHome || FactionDoctors.CallEnds(map).Count == 0) return;
         long now = Find.TickManager.TicksAbs, again = (long)FrostAgainDays * GenDate.TicksPerDay;
         foreach ((Settlement town, double share) in Neighbours(map, downwind: true).ToList())
         {
-            if (share < DownwindLeast || MailTies.Of(town) is not { } tie) continue;
+            if (share < DownwindLeast || MailTies.Of(town) is not { } tie || ForecastTrade.Of(town) != null) continue;
             long at = MailFactsRule.Long(tie.data, FactFrostAt);
-            if (at != 0 && now - at < again) continue;
+            if (at != 0 && now - at < again || !ForecastTrade.SendOn(town, map)) continue;
             tie.data = MailFactsRule.SetLong(tie.data, FactFrostAt, now);
-            bool saved = Rand.Chance(FrostSaveOdds * (float)share);
-            if (Seen.Wants("radio.frost-sent-on", null, saved ? "saved" : "sent"))
-                Seen.Note("radio.frost-sent-on", null, town.LabelCap + " at " + low.ToString("0") + " C", saved ? "saved" : "sent");
-            if (!saved) continue;
-            TownHappenings.Happen(town, WeatherDefOf.PhobosRadio_PastPlayFrostSaved);
-            town.Faction.TryAffectGoodwillWith(Faction.OfPlayer, FrostGoodwill, canSendMessage: false, canSendHostilityLetter: false);
-            MailTies.Closer(town, null, PhobosMailTieStagesDef.Only.promisePoints);
-            string text = "PhobosRadioWeather_FrostSaved".Translate(town.LabelCap.Named("TOWN"), map.Parent.LabelCap.Named("HOME"), FrostGoodwill.Named("GOODWILL")).Resolve();
-            Messages.Message(text, town, MessageTypeDefOf.PositiveEvent);
-            RadioLog.Add(RadioLogKind.Diplomacy, text);
+            if (Seen.Wants("radio.frost-sent-on", null, "sent"))
+                Seen.Note("radio.frost-sent-on", null, town.LabelCap + " at " + low.ToString("0") + " C", "sent");
         }
     }
 }

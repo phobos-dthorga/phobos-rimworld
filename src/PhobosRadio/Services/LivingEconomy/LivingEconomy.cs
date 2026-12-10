@@ -29,6 +29,13 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     AlmanacYear? almanacNow;
     List<string> almanacLines = new();
     string almanacNowLine = "";
+    // Frost forecasts as a trade (WF2 to WF6): the towns that take them, the word each was last told for its next day (not saved: a day's word is
+    // told again the next evening), and the year each town last asked for them.
+    readonly List<ForecastSubscription> forecasts = new();
+    readonly Dictionary<int, (int At, ForecastTold Told)> told = new();
+    readonly Dictionary<int, int> asked = new();
+    List<string> forecastLines = new();
+    List<int> askedTowns = new(), askedYears = new();
 
     /// <summary>Raised whenever figures a window shows change, so it rebuilds only then. Not saved.</summary>
     public int Version { get; private set; }
@@ -62,6 +69,13 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     }
 
     internal void Forget(string key) => places.Remove(key);
+
+    /// <summary>The towns that take the colony's frost forecasts (WF2).</summary>
+    public List<ForecastSubscription> Forecasts => forecasts;
+
+    internal Dictionary<int, (int At, ForecastTold Told)> Told => told;
+
+    internal Dictionary<int, int> Asked => asked;
 
     /// <summary>The almanac's closed years, newest last (the owner's answer: the last 20 kept).</summary>
     public IReadOnlyList<AlmanacYear> Almanac => almanac;
@@ -121,6 +135,14 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         }
         Scribe_Collections.Look(ref almanacLines!, "PhobosEconomy_Almanac", LookMode.Value);
         Scribe_Values.Look(ref almanacNowLine, "PhobosEconomy_AlmanacNow", "");
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            forecastLines = forecasts.Select(static sub => sub.ToLine()).ToList();
+            (askedTowns, askedYears) = (asked.Keys.ToList(), asked.Values.ToList());
+        }
+        Scribe_Collections.Look(ref forecastLines!, "PhobosEconomy_Forecasts", LookMode.Value);
+        Scribe_Collections.Look(ref askedTowns!, "PhobosEconomy_ForecastAskedTowns", LookMode.Value);
+        Scribe_Collections.Look(ref askedYears!, "PhobosEconomy_ForecastAskedYears", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             places = new Dictionary<string, EconomyPlace>();
@@ -128,8 +150,13 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
                 if (EconomyPlace.Parse(line) is { } place) places[place.key] = place;
             almanac = (almanacLines ?? new List<string>()).Select(AlmanacYear.Parse).OfType<AlmanacYear>().ToList();
             almanacNow = AlmanacYear.Parse(almanacNowLine);
+            forecasts.Clear();
+            forecasts.AddRange((forecastLines ?? new List<string>()).Select(ForecastSubscription.Parse).OfType<ForecastSubscription>());
+            asked.Clear();
+            for (int i = 0; i < System.Math.Min(askedTowns?.Count ?? 0, askedYears?.Count ?? 0); i++) asked[askedTowns![i]] = askedYears![i];
         }
-        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit) (lines, almanacLines, almanacNowLine) = (new List<string>(), new List<string>(), "");
+        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
+            (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>());
     }
 }
 
@@ -139,7 +166,7 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
 /// </summary>
 public static partial class LivingEconomy
 {
-    static EconomyFigures F => RadioRulesDef.Current.economy;
+    internal static EconomyFigures F => RadioRulesDef.Current.economy;
 
     static GameComponent_PhobosEconomy? Store => RadioMod.Settings.livingEconomy ? GameComponent_PhobosEconomy.Current : null;
 
@@ -199,7 +226,7 @@ public static partial class LivingEconomy
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
         {
             if (town.ID % GenDate.HoursPerDay != hour || !Counts(town)) continue;
-            Sample(store.Place(KeyOf(town)), town, abs, offset);
+            Sample(store, store.Place(KeyOf(town)), town, abs, offset);
             store.tiles[town.ID] = town.Tile;
             sampled++;
         }
@@ -211,13 +238,16 @@ public static partial class LivingEconomy
     /// One day of a town: growth in the temperature its tile really had (the game's seasonal curve, its day-to-day variation and the world's conditions)
     /// against growth on the seasonal curve alone; the world's blight; the tile's pollution; a day at war where wars are listed.
     /// </summary>
-    static void Sample(EconomyPlace place, Settlement town, int abs, float offset)
+    static void Sample(GameComponent_PhobosEconomy store, EconomyPlace place, Settlement town, int abs, float offset)
     {
         PlanetTile tile = town.Tile;
         float ordinary = GenTemperature.GetTemperatureFromSeasonAtTile(abs, tile);
         float real = ordinary + Verse.Find.World.tileTemperatures.OffsetFromDailyRandomVariation(tile, abs) + offset;
         EconomyQuadrum q = place.now;
-        q.Day(ordinary, real, F);
+        // The colony's word for this day, if it gave one (WF3): a warned frost costs half; a subscriber's word is held to what came (WF5).
+        ForecastTold word = ForecastTrade.TakeTold(store, town, abs);
+        float killed = q.Day(ordinary, real, F, warned: word == ForecastTold.Frost);
+        if (word != ForecastTold.None) ForecastTrade.Came(store, town, word, killed > 0f);
         q.blight += Blight();
         q.pollution = Verse.Find.WorldGrid[tile]?.pollution ?? 0f;
         if (AtWar(town.Faction)) q.warDays++;
@@ -321,6 +351,7 @@ public static partial class LivingEconomy
             if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
             else if (place.run.Verdict == EconomyVerdict.Boom) good += output;
             told.Add(Told(town, place, f));
+            if (place.frostSavedSilver > 0) ForecastTrade.Saved(store, town, place.frostSavedSilver);
             if (place.causes.Count > 0 && place.causes[place.causes.Count - 1] == EconomyCause.Frost && Seen.Wants("radio.economy-frost", null))
                 Seen.Note("radio.economy-frost", null, town.LabelCap);
         }
@@ -337,7 +368,11 @@ public static partial class LivingEconomy
         {
             AlmanacYear year = store.AlmanacFor(store.Quadrum);
             AlmanacRule.Note(year, World?.run.Verdict ?? EconomyVerdict.Normal, world, told, turned, 0, World?.Trend(f) ?? 0);
-            if (year.quadrums >= AlmanacRule.QuadrumsAYear) YearTold(store, year);
+            if (year.quadrums >= AlmanacRule.QuadrumsAYear)
+            {
+                YearTold(store, year);
+                ForecastTrade.YearTurned(store, year.year);
+            }
         }
         if (Seen.Wants("radio.economy-quadrum", null))
             Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
