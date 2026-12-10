@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T01:50:25Z",
+ "checked": "2026-12-10T06:15:19Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -142,16 +142,6 @@
    "ours": "src/PhobosMedical/Equipment/Patches/MedicalPatches.cs:16",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "Pipenet: stunned by EMP checks"
-  },
-  {
-   "commit": "6aa5dd0d",
-   "date": "2026-11-09",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/6aa5dd0d",
-   "member": "CompResourceStorage.AmountStored",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFramework/Dispatches/GravshipTank.cs:49",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Add configurable pipe net strings"
   },
   {
    "commit": "e88d090e",
