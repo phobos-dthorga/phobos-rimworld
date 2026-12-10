@@ -87,7 +87,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosUpgrade_IronBollard</defName>
     <label>cast-iron bollard</label>
-    <description>A squat cast-iron bollard bolted to a timber base, with turns of heavy rope round its neck, in place of the timber pile. It holds a hull up to 11 cells long and 4 wide, and the berth drawn on the water grows to match.</description>
+    <description>A squat cast-iron bollard bolted to a timber base, with turns of heavy rope round its neck, in place of the timber pile. It holds a hull up to 11 cells long and 4 wide, and the berth drawn on the water grows to match. A boat moored here lies close and steady alongside, so people carrying goods aboard her walk a quarter faster.</description>
     <buildings>
       <li>PhobosVehicles_MooringPost</li>
     </buildings>
@@ -97,6 +97,9 @@
     <work>900</work>
     <constructionSkill>4</constructionSkill>
     <researchPrerequisite>Smithing</researchPrerequisite>
+    <grants>
+      <li>PhobosMooringQuickLoading</li>
+    </grants>
     <figures>
       <li>
         <name>berthCells</name>
@@ -106,13 +109,17 @@
         <name>berthBeam</name>
         <value>4</value>
       </li>
+      <li>
+        <name>loadingSpeed</name>
+        <value>1.25</value>
+      </li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosUpgrade_SteelBollards</defName>
     <label>steel bollards and services</label>
-    <description>Two steel bollards on a base plate with a service box between them, and a rubber fender, in place of the post. They hold any hull up to 25 cells long and 9 wide, the largest workboat included. The service box has a power socket and a valve: a power line, water pipe or fuel line run to this post reaches the boat moored here, so she charges, takes water and fills her tank as she would parked on land.</description>
+    <description>Two steel bollards on a base plate with a service box between them, and a rubber fender, in place of the post. They hold any hull up to 25 cells long and 9 wide, the largest workboat included, and people carrying goods aboard the boat moored here walk a quarter faster, as at the iron bollard. The service box has a power socket and a valve: a power line, water pipe or fuel line run to this post reaches the boat moored here, so she charges, takes water and fills her tank as she would parked on land.</description>
     <buildings>
       <li>PhobosVehicles_MooringPost</li>
     </buildings>
@@ -128,6 +135,7 @@
     </inPlaceOf>
     <grants>
       <li>PhobosMooringServices</li>
+      <li>PhobosMooringQuickLoading</li>
     </grants>
     <figures>
       <li>
@@ -137,6 +145,10 @@
       <li>
         <name>berthBeam</name>
         <value>9</value>
+      </li>
+      <li>
+        <name>loadingSpeed</name>
+        <value>1.25</value>
       </li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

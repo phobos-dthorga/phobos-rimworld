@@ -47,5 +47,8 @@
   <PhobosHarbour_Passing>{BOAT} is passing over the berth, not stopped on it.</PhobosHarbour_Passing>
   <PhobosHarbour_TooLong>{BOAT} is on the berth but not moored: she is {CELLS} cells long, and this post holds {BERTH}.</PhobosHarbour_TooLong>
   <PhobosHarbour_TooWide>{BOAT} is on the berth but not moored: she is {BEAM} cells wide, and this post holds {BERTH}.</PhobosHarbour_TooWide>
+  <!-- Quicker loading at the bollards (Framework 0.586.0): WB46. -->
+  <PhobosHarbour_QuickLoading>Firm berth: people carrying goods aboard the boat moored here walk {SPEED} faster.</PhobosHarbour_QuickLoading>
+  <PhobosHarbour_StatQuickLoading>Loading a boat at a firm berth</PhobosHarbour_StatQuickLoading>
   <PhobosHarbour_Services>Service box: a power line, water pipe or fuel line run to this post reaches the boat moored here.</PhobosHarbour_Services>
 </LanguageData>
