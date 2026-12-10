@@ -13,6 +13,7 @@ using UnityEngine;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Vehicles;
 

@@ -563,7 +563,7 @@
       "id": "satellite-layer",
       "rule": "Satellite and orbit code lives in one folder, so the satellite kit can be split from it: a new type named for satellites or orbits, or one that is a satellite or a thing in space, goes in the Radio's Space folder (the satellite kit, SK2: docs/development/satellite-kit.md).",
       "use": "src/PhobosRadio/Space/, or the satellite kit in D'thorga Framework (src/PhobosFramework/Space/) for what is not radio",
-      "pattern": "\\b(?:class|struct|interface|enum|record)\\s+(?:struct\\s+|class\\s+)?(?:(?!SatelliteMail)\\w*Satellite\\w*|\\w*Orbit\\w*|SkyPass|SkyTrack)\\b|\\b(?:class|struct|record)\\s+\\w+(?:<[^>]*>)?(?:\\([^)]*\\))?\\s*:[^{;]*\\b(?:WorldObject_PhobosSatellite|ISpaceNode)\\b",
+      "pattern": "\\b(?:class|struct|interface|enum|record)\\s+(?:struct\\s+|class\\s+)?(?:(?!SatelliteMail)\\w*Satellite\\w*|\\w*Orbit\\w*|SkyPass|SkyTrack)\\b|\\b(?:class|struct|record)\\s+\\w+(?:<[^>]*>)?(?:\\([^)]*\\))?\\s*:[^{;]*\\b(?:WorldObject_PhobosSatellite|WorldObject_PhobosSpaceThing|ISpaceNode)\\b",
       "files": ["src/PhobosRadio/**/*.cs", "src/PhobosRadio.*/**/*.cs"],
       "except": [
         {"path": "src/PhobosRadio/Space", "why": "the one place"},

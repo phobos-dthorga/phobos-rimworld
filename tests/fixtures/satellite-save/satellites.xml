@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A synthetic piece of a save's world objects: one satellite of each of four kinds, as Radio Framework 0.386.0 wrote them (the keys and the
+     class a real save of 10 Dec 2026 held). tests/test_satellite_save_keys.py holds every later version to reading them as before (SK9 in
+     docs/development/satellite-kit.md). Made by hand; no figure in it is from a real game. -->
+<worldObjects>
+  <li Class="Phobos.Radio.Services.WorldObject_PhobosSatellite">
+    <def>PhobosRadio_SatelliteInOrbit</def>
+    <tile>11733,0</tile>
+    <ID>5349</ID>
+    <tickDelta>119</tickDelta>
+    <faction>null</faction>
+    <creationGameTicks>63726181</creationGameTicks>
+    <PhobosSatU>(0.448136032, 0.752610981, 0.482442498)</PhobosSatU>
+    <PhobosSatV>(-0.378850311, 0.648693442, -0.660052478)</PhobosSatV>
+    <PhobosSatLaunched>64378681</PhobosSatLaunched>
+    <PhobosSatTurnFrom>67384661</PhobosSatTurnFrom>
+    <PhobosSatCall>DO-1</PhobosSatCall>
+    <PhobosSatPayload>PhobosRadio_Satellite</PhobosSatPayload>
+    <PhobosSatBattery>0.891281843</PhobosSatBattery>
+  </li>
+  <li Class="Phobos.Radio.Services.WorldObject_PhobosSatellite">
+    <def>PhobosRadio_SatelliteInOrbit</def>
+    <tile>20511,0</tile>
+    <ID>5350</ID>
+    <tickDelta>92</tickDelta>
+    <faction>null</faction>
+    <creationGameTicks>64000000</creationGameTicks>
+    <PhobosSatU>(0.5, 0.5, 0.707106781)</PhobosSatU>
+    <PhobosSatV>(0.5, -0.8, 0.3)</PhobosSatV>
+    <PhobosSatLaunched>64500000</PhobosSatLaunched>
+    <PhobosSatTurnFrom>67384661</PhobosSatTurnFrom>
+    <PhobosSatCall>DO-2</PhobosSatCall>
+    <PhobosSatPayload>PhobosRadio_SatelliteLinear</PhobosSatPayload>
+    <PhobosSatBattery>0.585160792</PhobosSatBattery>
+    <PhobosSatLife>Dead</PhobosSatLife>
+  </li>
+  <li Class="Phobos.Radio.Services.WorldObject_PhobosSatellite">
+    <def>PhobosRadio_SatelliteInOrbit</def>
+    <tile>96509,0</tile>
+    <ID>5351</ID>
+    <tickDelta>10</tickDelta>
+    <faction>null</faction>
+    <creationGameTicks>65000000</creationGameTicks>
+    <PhobosSatU>(0.680576444, 0, 0.732677042)</PhobosSatU>
+    <PhobosSatV>(0.893964171, -0.378171086, -0.24044694)</PhobosSatV>
+    <PhobosSatLaunched>65100000</PhobosSatLaunched>
+    <PhobosSatTurnFrom>65100000</PhobosSatTurnFrom>
+    <PhobosSatCall>DO-3</PhobosSatCall>
+    <PhobosSatPayload>PhobosRadio_SatelliteGeo</PhobosSatPayload>
+  </li>
+  <li Class="Phobos.Radio.Services.WorldObject_PhobosSatellite">
+    <def>PhobosRadio_SatelliteInOrbit</def>
+    <tile>40000,0</tile>
+    <ID>5352</ID>
+    <tickDelta>40</tickDelta>
+    <faction>null</faction>
+    <creationGameTicks>66000000</creationGameTicks>
+    <PhobosSatU>(0.6, 0, 0.8)</PhobosSatU>
+    <PhobosSatV>(0, 1, 0)</PhobosSatV>
+    <PhobosSatLaunched>66100000</PhobosSatLaunched>
+    <PhobosSatTurnFrom>66100000</PhobosSatTurnFrom>
+    <PhobosSatCall>DO-4</PhobosSatCall>
+    <PhobosSatPayload>PhobosRadio_SatelliteBigDish</PhobosSatPayload>
+    <PhobosSatBattery>0.95</PhobosSatBattery>
+    <PhobosSatLife>Revived</PhobosSatLife>
+    <PhobosSatDishOpens>66500000</PhobosSatDishOpens>
+  </li>
+</worldObjects>

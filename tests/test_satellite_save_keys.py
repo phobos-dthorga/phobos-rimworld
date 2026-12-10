@@ -1,0 +1,97 @@
+"""A satellite in a save loads as before (SK9 in docs/development/satellite-kit.md).
+
+A save holds each satellite by its class's full name and its values by key. Since Radio Framework 0.387.0 the Radio's satellite derives from
+D'thorga Framework's satellite kit (WorldObject_PhobosSpaceThing), which saves its orbit under the names the deriving class gives it. This test
+reads the C# as text and holds, against a synthetic save of four kinds (tests/fixtures/satellite-save/satellites.xml):
+
+- the class a save names is still declared, by that name, in that namespace, and the world object Def still names it;
+- the keys the satellite saves, its own and the kit's under the names it gives, are exactly the keys saves have always held;
+- the kit's own names are none of those, so nothing is saved twice or read under another meaning;
+- every key and every kind in the fixture is one the code reads and one the mod defines.
+"""
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RADIO = ROOT / 'src' / 'PhobosRadio' / 'Space' / 'Satellites.cs'
+KIT = ROOT / 'src' / 'PhobosFramework' / 'Space' / 'WorldObject_PhobosSpaceThing.cs'
+DEFS = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Satellites.xml'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'satellite-save' / 'satellites.xml'
+CLASS = 'Phobos.Radio.Services.WorldObject_PhobosSatellite'
+
+# The keys saves have held since Radio 0.101.0 to 0.235.0, as a save of 10 Dec 2026 showed them. Never to change.
+SAVED = {'PhobosSatU', 'PhobosSatV', 'PhobosSatLaunched', 'PhobosSatTurnFrom', 'PhobosSatCall', 'PhobosSatPayload', 'PhobosSatBattery',
+         'PhobosSatLife', 'PhobosSatDishOpens', 'PhobosSatListening'}
+# What the game's own WorldObject saves.
+GAME = {'def', 'tile', 'ID', 'tickDelta', 'faction', 'creationGameTicks', 'questTags', 'comps'}
+LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
+
+
+def class_body(text, name):
+    start = text.index(f'class {name}')
+    depth, i = 0, text.index('{', start)
+    for j in range(i, len(text)):
+        depth += {'{': 1, '}': -1}.get(text[j], 0)
+        if depth == 0:
+            return text[i:j + 1]
+    raise AssertionError(f'{name} has no end')
+
+
+def keys_record(text, field):
+    """The four names a SpaceSaveKeys record is made with: new("U", "V", "Launched", "TurnFrom")."""
+    m = re.search(field + r'\s*=\s*new\s*(?:SpaceSaveKeys)?\(\s*"(\w+)"\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*\)', text)
+    assert m, f'no SpaceSaveKeys {field}'
+    return list(m.groups())
+
+
+class SatelliteSaveKeys(unittest.TestCase):
+    def setUp(self):
+        self.radio = RADIO.read_text(encoding='utf-8')
+        self.kit = KIT.read_text(encoding='utf-8')
+        self.satellite = class_body(self.radio, 'WorldObject_PhobosSatellite')
+
+    def saved_keys(self):
+        own = set(LOOK.findall(self.satellite))
+        return own | set(keys_record(self.satellite, 'SatelliteKeys'))
+
+    def test_the_class_a_save_names_is_still_there(self):
+        self.assertRegex(self.radio, r'(?m)^namespace\s+Phobos\.Radio\.Services\s*;')
+        self.assertRegex(self.radio, r'public class WorldObject_PhobosSatellite\b')
+        defs = ET.parse(DEFS).getroot()
+        found = [d.findtext('worldObjectClass') for d in defs.iter('WorldObjectDef') if d.findtext('defName') == 'PhobosRadio_SatelliteInOrbit']
+        self.assertEqual([CLASS], found)
+
+    def test_it_saves_exactly_the_keys_saves_hold(self):
+        self.assertEqual(SAVED, self.saved_keys())
+
+    def test_the_kit_saves_its_orbit_only_under_the_names_it_is_given(self):
+        base = class_body(self.kit, 'WorldObject_PhobosSpaceThing')
+        self.assertEqual([], LOOK.findall(base), 'the kit base must save by SaveKeys, never a fixed name')
+        self.assertEqual(4, len(re.findall(r'Scribe_Values\.Look\(\s*ref\s+\w+\s*,\s*keys\.\w+', base)))
+        self.assertRegex(self.satellite, r'protected override SpaceSaveKeys SaveKeys => SatelliteKeys;')
+
+    def test_the_kits_own_names_are_none_of_the_old_ones(self):
+        self.assertFalse(set(keys_record(self.kit, 'Kit')) & SAVED)
+
+    def test_every_satellite_in_the_fixture_is_read(self):
+        thing_defs = {d.findtext('defName') for d in ET.parse(DEFS).getroot() if d.tag == 'ThingDef'}
+        satellites = ET.parse(FIXTURE).getroot().findall('li')
+        self.assertEqual(4, len(satellites))
+        kinds = set()
+        for li in satellites:
+            self.assertEqual(CLASS, li.get('Class'))
+            for child in li:
+                self.assertIn(child.tag, GAME | self.saved_keys(), f'{li.findtext("PhobosSatCall")} holds {child.tag}, which nothing reads')
+            kinds.add(li.findtext('PhobosSatPayload'))
+        self.assertTrue(kinds <= thing_defs, kinds - thing_defs)
+        self.assertEqual({'PhobosRadio_Satellite', 'PhobosRadio_SatelliteLinear', 'PhobosRadio_SatelliteGeo', 'PhobosRadio_SatelliteBigDish'}, kinds)
+
+    def test_the_check_sees_a_renamed_key(self):
+        renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')
+        self.assertNotEqual(SAVED, set(LOOK.findall(renamed)) | set(keys_record(renamed, 'SatelliteKeys')))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.387.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Satellites are built on D'thorga Framework's base for things in orbit.** Their orbit, their place and the walk over the tiles beneath
+  them are the Framework's now; what they carry, their age, their dish and their letters stay here. Every satellite stands, passes and
+  ages as before, and nothing is added to a tick or a frame.
+
+### For modders
+
+- **ISpaceNode moved** to Phobos.Framework.Space. The satellite's class, its namespace and its Def keep their names.
+
+### Save compatibility
+
+- Safe for a game in progress: a satellite saves the same values under the same names, and a save from before loads as before, with no
+  conversion. A test holds the satellite to the names saves hold.
+
 ## [0.386.0] - 2026-12-10 - Draft
 
 ### Added

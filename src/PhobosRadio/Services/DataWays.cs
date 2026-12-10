@@ -7,6 +7,7 @@ using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 

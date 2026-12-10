@@ -8,6 +8,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 

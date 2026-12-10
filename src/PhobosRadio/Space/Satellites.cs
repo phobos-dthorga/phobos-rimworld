@@ -12,17 +12,6 @@ using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 
-/// <summary>Something above the planet that carries radio: a relay node owned by one is measured from its exact place, not its tile.</summary>
-public interface ISpaceNode
-{
-    /// <summary>The unit direction from the planet's centre to it now.</summary>
-    Vector3 Direction { get; }
-    /// <summary>Its height above the ground, in metres.</summary>
-    double HeightMetres { get; }
-    /// <summary>Whether it moves across the sky (a satellite in a low orbit), so its signal shifts by Doppler (Radio 0.106.0).</summary>
-    bool Moves { get; }
-}
-
 /// <summary>
 /// A dish that is folded for launch and opens in orbit (Radio 0.183.0; docs/development/radio-orbit-gear.md, SG12 and SG13): how often it sticks, for how long, and what the
 /// satellite works with until it opens. It always opens in the end.
@@ -89,21 +78,20 @@ public class PhobosSatellitePayload : DefModExtension
 /// <summary>
 /// A satellite of the player's, circling the planet as an FM repeater (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md,
 /// step 2). It stands on the surface tile beneath it, so it needs no Odyssey; its place is worked out from the clock by
-/// <see cref="SatelliteOrbitRule"/> and the tile beneath it walked to every <see cref="LookTicks"/>. Cost: a modulo a tick; every
-/// 250 ticks a few multiplications and a short walk over neighbouring tiles; its pass list only while it is selected.
+/// <see cref="SatelliteOrbitRule"/> and the tile beneath it walked to every <see cref="WorldObject_PhobosSpaceThing.LookTicks"/>. Cost: a modulo a tick;
+/// every 250 ticks a few multiplications and a short walk over neighbouring tiles; its pass list only while it is selected.
+/// <para>Since Radio 0.387.0 its orbit, place and walk are D'thorga Framework's satellite kit's (<see cref="WorldObject_PhobosSpaceThing"/>, SK5), and
+/// this class keeps what is radio. Its name, namespace and every saved name stay as they were, so saves load as before (SK9 in
+/// docs/development/satellite-kit.md). When the planet began turning under its orbit (Radio 0.235.0, SPL1 and SPL4) is its launch; for one
+/// launched before that version, the moment the save was first loaded with it, so each stands where it was and its track moves from then.</para>
 /// </summary>
-public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
+public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
 {
-    public const int LookTicks = 250;
-    Vector3 u, v;
-    long launchedTick;
-    /// <summary>
-    /// When the planet began turning under its orbit, in absolute ticks (Radio 0.235.0, SPL1 and SPL4): its launch; for one launched before that
-    /// version, the moment the save was first loaded with it, so each stands where it was and its track moves from then.
-    /// </summary>
-    long turnFromTick = -1;
+    /// <summary>The names its saves have always held for its orbit (Radio 0.101.0 and 0.235.0): never changed.</summary>
+    static readonly SpaceSaveKeys SatelliteKeys = new("PhobosSatU", "PhobosSatV", "PhobosSatLaunched", "PhobosSatTurnFrom");
+    protected override SpaceSaveKeys SaveKeys => SatelliteKeys;
+
     string call = "";
-    readonly List<PlanetTile> scratch = new();
     string? passCache;
     int passCacheTick = -99999;
     ThingDef? payloadDef;
@@ -153,67 +141,30 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     public ThingDef Transponder => (DishStuck ? Payload.dish!.transponder : Payload.transponder) ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder;
     /// <summary>The radio that carries its mail now, or null for none.</summary>
     public ThingDef? MailRadio => DishStuck && Payload.mailRadio != null ? Payload.dish!.mailRadio : Payload.mailRadio;
-    public bool Geostationary => Payload.geostationary;
-    public bool Moves => !Geostationary;
+    public override bool Geostationary => Payload.geostationary;
 
     public string Call => call;
     public override string Label => call.NullOrEmpty() ? base.Label : call;
-    public double HeightMetres => Payload.heightMetres > 0f ? Payload.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
-
-    public Vector3 Direction
-    {
-        get
-        {
-            // Radio 0.106.0: a geostationary satellite stays over the same point of the equator.
-            if (Geostationary) return u;
-            return DirectionAt(Find.TickManager.TicksAbs);
-        }
-    }
-
-    /// <summary>Where a circling satellite stands at a moment, in absolute ticks, over the turning ground (Radio 0.235.0).</summary>
-    public Vector3 DirectionAt(long ticksAbs)
-    {
-        double phase = SatelliteOrbitRule.Phase(ticksAbs - launchedTick, Satellites.LapTicks);
-        Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase, SatelliteOrbitRule.TurnRadians(ticksAbs - turnFromTick, GenDate.TicksPerDay));
-        return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
-    }
+    public override double HeightMetres => Payload.heightMetres > 0f ? Payload.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
+    public override int LapTicks => Satellites.LapTicks;
 
     /// <summary>Sets its orbit: straight over the launch tile now, heading the given way; a geostationary one over the equator
     /// <paramref name="slotDegrees"/> east of the silo's longitude (Radio 0.240.0, SPL13; 0 over the silo's own, as before).</summary>
     public void Launch(PlanetTile from, float headingRadians, string callSign, ThingDef? payload = null, float slotDegrees = 0f)
     {
         payloadDef = payload;
-        Vector3 over = Find.WorldGrid.GetTileCenter(from).normalized;
-        var (pu, pv) = SatelliteOrbitRule.Plane(ToVec(over), headingRadians);
-        u = ToUnity(pu);
-        v = ToUnity(pv);
-        // Geostationary: over the equator at the silo's longitude (straight over the silo's meridian).
-        if (Geostationary) u = GeoSlot(over, slotDegrees);
-        launchedTick = Find.TickManager.TicksAbs;
-        turnFromTick = launchedTick;
+        Launch(from, headingRadians, slotDegrees);
         call = callSign;
-        Tile = from;
     }
 
     public override Vector3 DrawPos => Direction * Find.WorldGrid.Surface.Radius * (1f + RadioRulesDef.Current.satelliteDrawLift * (Geostationary ? 2.5f : 1f));
 
-    protected override void Tick()
+    /// <summary>Once a look, before the kit walks it to the tile beneath it: the turning letter, its age and its dish.</summary>
+    protected override void Look()
     {
-        base.Tick();
-        if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
         if (Satellites.TurningLetterOwed) Satellites.SendTurningLetter();
         if (RadioMod.Settings.satellitesAge) Age();
         if (DishStuck && (Find.TickManager.TicksAbs >= dishOpensTick || !RadioMod.Settings.satellitesAge)) OpenDish();
-        // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
-        Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
-        PlanetTile here = Tile;
-        for (int step = 0; step < 400; step++)
-        {
-            PlanetTile next = TileAir.StepToward(Find.WorldGrid, here, target, scratch);
-            if (next == here) break;
-            here = next;
-        }
-        if (here != Tile) Tile = here;
     }
 
     /// <summary>
@@ -314,11 +265,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
 
     public override void ExposeData()
     {
+        // The kit saves its orbit first, under this class's own names (SaveKeys), in the order it always has.
         base.ExposeData();
-        Scribe_Values.Look(ref u, "PhobosSatU");
-        Scribe_Values.Look(ref v, "PhobosSatV");
-        Scribe_Values.Look(ref launchedTick, "PhobosSatLaunched");
-        Scribe_Values.Look(ref turnFromTick, "PhobosSatTurnFrom", -1L);
         // Radio 0.235.0 (SPL4): one from before the planet turned starts turning now, where it stands; a letter says so once.
         if (Scribe.mode == LoadSaveMode.PostLoadInit && turnFromTick < 0)
         {
@@ -347,22 +295,6 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         return Silent ? line + " " + "PhobosRadioSat_SilentNow".Translate().Resolve() : line;
     }
 
-    internal Vec3 U => ToVec(u);
-    internal Vec3 V => ToVec(v);
-    internal long LaunchedTick => launchedTick;
-    /// <summary>When the planet began turning under it, as its own clock counts (ticks since its launch).</summary>
-    internal double TurnFrom => turnFromTick - launchedTick;
-    /// <summary>Its orbit as the satellite kit reads it (Framework 0.593.0, SK4): asked only when a way across a sky is first worked out.</summary>
-    internal SpaceOrbit Orbit => new(Geostationary, Direction, U, V, HeightMetres, TurnFrom);
-    /// <summary>Where a geostationary satellite stands: over the equator at the silo's longitude, turned <paramref name="slotDegrees"/> east (SPL13).</summary>
-    internal static Vector3 GeoSlot(Vector3 over, float slotDegrees)
-    {
-        Vector3 under = new Vector3(over.x, 0f, over.z).sqrMagnitude > 1e-6f ? new Vector3(over.x, 0f, over.z).normalized : Vector3.right;
-        return slotDegrees == 0f ? under : ToUnity(SatelliteOrbitRule.Turn(ToVec(under), slotDegrees * Mathf.Deg2Rad));
-    }
-
-    internal static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
-    internal static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
 }
 
 /// <summary>Every satellite of the player's offers its relay (Radio 0.101.0).</summary>

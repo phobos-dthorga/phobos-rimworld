@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Services;
 

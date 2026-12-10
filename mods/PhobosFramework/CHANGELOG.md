@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.596.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A base for anything in orbit, in the satellite kit.** It holds an orbit, works out where the thing is now or at any moment, and keeps it
+  over the right tile, as the Radio's satellites have always done; the Radio's satellites are now built on it. Nothing in play changes, and
+  nothing is added to a tick or a frame. Design: docs/development/satellite-kit.md, SK5.
+
+### For modders
+
+- **New, in Phobos.Framework.Space:** WorldObject_PhobosSpaceThing, the base to derive a satellite, station or wreck from, with Launch,
+  Direction, DirectionAt, Orbit and a Look hook; SpaceSaveKeys, the names it saves its orbit under; and ISpaceNode, moved here from the Radio.
+  These names may still change until the kit's guide promises them.
+
+### Save compatibility
+
+- Safe for a game in progress: the base saves nothing under names of its own for the Radio's satellites.
+
 ## [0.594.0] - 2026-12-10 - Draft
 
 ### Added

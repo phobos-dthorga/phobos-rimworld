@@ -9,6 +9,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.UI;
 
@@ -349,7 +350,7 @@ public class Dialog_WorldLink : KitPanel
             y = KitRows.SectionBar(y, view.width, RadioTextures.SignalFor(hop.Outcome), heading,
                 current.Count > 1 ? "PhobosRadioWorld_HopCount".Translate((i + 1).Named("HOP"), current.Count.Named("HOPS")).Resolve() : null);
             // Radio 0.107.4: a hop from one satellite to another (a crosslink) says so, with its own picture.
-            if (hop.A.Owner is Services.ISpaceNode && hop.B.Owner is Services.ISpaceNode)
+            if (hop.A.Owner is ISpaceNode && hop.B.Owner is ISpaceNode)
             {
                 GUI.DrawTexture(new Rect(0f, y + 1f, 24f, 24f), SatelliteTextures.Crosslink);
                 Widgets.Label(new Rect(30f, y + 3f, view.width - 30f, 24f),

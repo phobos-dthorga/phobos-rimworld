@@ -8,6 +8,7 @@ using Phobos.VehicleSystems;
 using RimWorld.Planet;
 using Vehicles;
 using Verse;
+using Phobos.Framework.Space;
 
 namespace Phobos.Radio.Vehicles;
 
