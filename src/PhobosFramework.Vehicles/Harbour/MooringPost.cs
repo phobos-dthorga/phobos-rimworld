@@ -51,6 +51,10 @@ public sealed class CompPhobosMooringPost : ThingComp
 {
     public const string LengthFigure = "berthCells", BeamFigure = "berthBeam", Services = "PhobosMooringServices";
 
+    /// <summary>The ability the iron and steel bollards grant (the owner's answer to wb-iron-loading, 10 Dec 2026), and the figure on the upgrade
+    /// that says how much faster people carrying goods aboard a boat moored there walk [A].</summary>
+    public const string QuickLoading = "PhobosMooringQuickLoading", LoadingFigure = "loadingSpeed";
+
     CompPhobosBuildingUpgrades? upgrades;
 
     public CompProperties_PhobosMooringPost Props => (CompProperties_PhobosMooringPost)props;
@@ -62,6 +66,9 @@ public sealed class CompPhobosMooringPost : ThingComp
 
     /// <summary>Whether it brings runs of power, water and fuel to the boat moored there: the steel bollards' service box.</summary>
     public bool GivesServices => upgrades?.Grants(Services) == true;
+
+    /// <summary>How much faster people walk while carrying goods aboard a boat moored here: 1 at the timber pile, the upgrade's figure at the bollards.</summary>
+    public float LoadingSpeed => upgrades != null && upgrades.Grants(QuickLoading) ? upgrades.Figure(LoadingFigure, 1f) : 1f;
 
     /// <summary>The berth's cells, as one rectangle.</summary>
     public CellRect Berth => MooringBerths.Rect(parent.Position, parent.Rotation, BerthCells, BerthBeam);
@@ -151,6 +158,7 @@ public sealed class CompPhobosMooringPost : ThingComp
             text.Append('\n').Append(MooringWords.AtPost(boat, this));
         }
         if (!anyone) text.Append('\n').Append("PhobosHarbour_BerthEmpty".Translate().Resolve());
+        if (LoadingSpeed > 1f) text.Append('\n').Append("PhobosHarbour_QuickLoading".Translate((LoadingSpeed - 1f).ToStringPercent().Named("SPEED")).Resolve());
         if (GivesServices) text.Append('\n').Append("PhobosHarbour_Services".Translate().Resolve());
         return text.ToString();
     }

@@ -2072,6 +2072,10 @@
       "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
       "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
     }},
+    "2215": {"parts": {
+      "at the iron bollard": [{"key": "vehicles.mooring.loading", "variant": "iron", "expect": {"speed": "> 1"}}],
+      "at the steel bollards": [{"key": "vehicles.mooring.loading", "variant": "steel", "expect": {"speed": "> 1"}}]
+    }},
     "2207": {"parts": {
       "power": ["vehicles.mooring.shore-power"],
       "water": ["vehicles.mooring.water"],

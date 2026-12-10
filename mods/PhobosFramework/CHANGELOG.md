@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.586.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Quicker loading at the bollards** (working boats, WB46): people carrying goods aboard a boat moored at the cast-iron or steel bollards
+  walk a quarter faster, for D'thorga Vehicles 0.154.0. The post says so, and the move speed explanation names the firm berth.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.585.0] - 2026-12-10 - Draft
 
 ### Added

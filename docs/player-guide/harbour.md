@@ -45,8 +45,8 @@ builds, travels and passes. Land to windward shelters the water, and a lake neve
 | Look | Holds a hull up to | Needs | What else |
 | --- | --- | --- | --- |
 | Timber pile, as built | 5 cells long, 2 wide: a dinghy or a trawler | Nothing | |
-| Cast-iron bollard (upgrade) | 11 by 4 | Smithing | |
-| Steel bollards and services (upgrade) | 25 by 9: any hull, the largest workboat included | Electricity | **Power, water and fuel**: a line run to the post reaches the boat moored there |
+| Cast-iron bollard (upgrade) | 11 by 4 | Smithing | **Quicker loading**: people carrying goods aboard the boat moored there walk a quarter faster |
+| Steel bollards and services (upgrade) | 25 by 9: any hull, the largest workboat included | Electricity | **Power, water and fuel**: a line run to the post reaches the boat moored there. Quicker loading, as at the iron bollard |
 
 **How the steel bollards feed her:** while she is moored there with her engine off, her own lines are laid beneath her on the water and across the
 berth to the post. A powered conduit that reaches the post charges her battery, and the grid pays for it as it would for a truck parked on land.
