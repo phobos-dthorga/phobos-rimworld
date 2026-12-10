@@ -39,6 +39,9 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
     public Pawn? target;
     /// <summary>The faction the target goes back to; while in the player's care it is the player's.</summary>
     public Faction? home;
+    /// <summary>SeaCargo: the coastal town the goods wait at, and how many have been taken aboard there (working boats, WB19).</summary>
+    public Settlement? source;
+    public float collected;
 
     /// <summary>Ticks between the checks on a stranded vehicle in the player's care: a game hour.</summary>
     const int MendedCheckInterval = 2500;
@@ -50,8 +53,10 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
     /// <summary>Whether this is the contract a quest opened here: the same kind, thing and amount.</summary>
     public bool IsFor(PhobosContractDef contract, ThingDef? asked, float units) => def == contract && thing == asked && amount == units;
 
-    public void Begin(PhobosContractDef contract, ThingDef? asked, float units, int ticks, Pawn? waiting = null)
+    public void Begin(PhobosContractDef contract, ThingDef? asked, float units, int ticks, Pawn? waiting = null, Settlement? from = null)
     {
+        source = from;
+        collected = 0f;
         def = contract;
         thing = asked;
         amount = units;
@@ -72,6 +77,8 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
         heldUp = null;
         target = null;
         home = null;
+        source = null;
+        collected = 0f;
     }
 
     public override void CompTick()
@@ -100,6 +107,9 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
         if (Contracts.IsDelivery(def) && done > 0f)
             text.Append('\n').Append("PhobosContract_InspectPart".Translate(Contracts.Request(def, thing, done).Named("REQUEST"),
                 Contracts.Request(def, thing, Contracts.Left(this)).Named("LEFT")).Resolve());
+        if (def.kind == ContractKind.SeaCargo && source != null)
+            text.Append('\n').Append("PhobosCargo_Inspect".Translate(source.LabelCap.Named("SOURCE"),
+                Contracts.Request(def, thing, Contracts.ToCollect(this)).Named("REQUEST")).Resolve());
         if (def.kind == ContractKind.WorkOnSite)
         {
             text.Append('\n').Append("PhobosContract_InspectWork".Translate(done.ToString("0.#").Named("DONE"), amount.ToString("0").Named("HOURS")).Resolve());
@@ -118,6 +128,23 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
 
     public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
     {
+        // WB19: goods bought by another town wait here for a boat. Shown only where some wait (a contract that belongs elsewhere stays hidden).
+        if (parent is Settlement seller && Contracts.AtSettlement(caravan, parent))
+        {
+            foreach (WorldObjectComp_PhobosContract cargo in Contracts.CargoWaitingAt(seller))
+            {
+                var collect = new Command_Action
+                {
+                    defaultLabel = "PhobosCargo_Collect".Translate(cargo.parent.LabelCap.Named("SETTLEMENT")),
+                    defaultDesc = "PhobosCargo_CollectDesc".Translate(Contracts.Request(cargo.def!, cargo.thing, Contracts.ToCollect(cargo)).Named("REQUEST"),
+                        cargo.parent.LabelCap.Named("SETTLEMENT"), Contracts.TimeLeft(cargo).Named("TIME")),
+                    icon = FulfilIcon,
+                    action = () => Contracts.Collect(cargo, caravan),
+                };
+                if (Contracts.CollectRefusal(cargo, caravan) is { } why) collect.Disable(why);
+                yield return collect;
+            }
+        }
         if (!Active || def == null || !Contracts.AtSettlement(caravan, parent)) yield break;
         if (def.OnSite)
         {
@@ -175,5 +202,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
         Scribe_References.Look(ref workCaravan, "PhobosContractWorkCaravan");
         Scribe_References.Look(ref target, "PhobosContractTarget");
         Scribe_References.Look(ref home, "PhobosContractHome");
+        Scribe_References.Look(ref source, "PhobosContractSource");
+        Scribe_Values.Look(ref collected, "PhobosContractCollected", 0f);
     }
 }

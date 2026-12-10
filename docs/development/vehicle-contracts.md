@@ -113,6 +113,7 @@ its name.
 | Ground survey | `PhobosContract_Survey` | Vehicles | Datum survey truck; hand by Intellectual | 12 to 24 hours | 70 silver an hour; 0.2 fuel an hour |
 | Water bore | `PhobosContract_WaterBore` | Vehicles, Dubs Bad Hygiene only | Kelly drill rig; hand by Mining | 18 to 36 hours | 50 silver an hour; 0.6 fuel an hour |
 | Power supply | `PhobosContract_Power` | Vehicles | Busbar generator set; any fit hand | 48 to 96 hours, in 12s, **day and night** | 20 silver an hour; 0.375 fuel an hour (its own full load, 9 a day) |
+| Cargo by sea (WB19) | `PhobosContract_SeaCargo` | Framework | Any boat; offered only by a town on a coast, with goods bought from another coastal town 4 to 30 tiles off that one of the player's boats can reach by sea (Vehicle Framework's world reachability) | 100 to 300 steel, cloth or logs, in 25s, taken aboard at the other town by a convoy with a boat (**Take aboard**), handed over here as any delivery | 3 silver a thing of freight; collected and never brought costs up to 15 goodwill |
 
 **The figures are the agent's**, chosen so a contract is worth about what a trade request asks (its own range, 500 to 2,500 silver, from
 `QuestNode_TradeRequest_GetRequestedThing.BaseValueWantedRange`). Water's worth and a stone chunk's are guesses with no market price

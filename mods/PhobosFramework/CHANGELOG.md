@@ -4,6 +4,50 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.589.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The basin and the way out** (working boats, WB16): placing or selecting a mooring post now also draws the nearest water its longest hull
+  can turn in and her way out to the map's edge, so a jetty that pens a boat in shows it; the post says when either is missing.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
+## [0.588.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Cargo by sea** (working boats, WB19): a coastal town may ask your boat to fetch goods it bought from another coastal town that your boat
+  can reach. Take them aboard there and bring them back; goods taken and never brought cost goodwill. Offered only while you own a boat.
+
+### Save compatibility
+
+- Safe to add. Finish or let run out a cargo contract before removing D'thorga Framework, as with every contract.
+
+## [0.587.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Boats left safely on a shore** (working boats, WB17): a convoy of boats can be left on water or a coast until its crew comes back, instead
+  of vanishing after 15 to 30 days. Beside a friendly coastal town, for a small fee, the town also fills and mends them.
+
+### Save compatibility
+
+- Safe to add. A boat already left this way stays put if D'thorga Framework is later removed: her timer stays held.
+
+## [0.586.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Quicker loading at the bollards** (working boats, WB46): people carrying goods aboard a boat moored at the cast-iron or steel bollards
+  walk a quarter faster, for D'thorga Vehicles 0.154.0. The post says so, and the move speed explanation names the firm berth.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.585.0] - 2026-12-10 - Draft
 
 ### Added

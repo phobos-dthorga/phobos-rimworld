@@ -47,5 +47,28 @@
   <PhobosHarbour_Passing>{BOAT} is passing over the berth, not stopped on it.</PhobosHarbour_Passing>
   <PhobosHarbour_TooLong>{BOAT} is on the berth but not moored: she is {CELLS} cells long, and this post holds {BERTH}.</PhobosHarbour_TooLong>
   <PhobosHarbour_TooWide>{BOAT} is on the berth but not moored: she is {BEAM} cells wide, and this post holds {BERTH}.</PhobosHarbour_TooWide>
+  <!-- Quicker loading at the bollards (Framework 0.586.0): WB46. -->
+  <PhobosHarbour_QuickLoading>Firm berth: people carrying goods aboard the boat moored here walk {SPEED} faster.</PhobosHarbour_QuickLoading>
+  <PhobosHarbour_StatQuickLoading>Loading a boat at a firm berth</PhobosHarbour_StatQuickLoading>
   <PhobosHarbour_Services>Service box: a power line, water pipe or fuel line run to this post reaches the boat moored here.</PhobosHarbour_Services>
+
+  <!-- The basin and the way out (Framework 0.589.0): WB16. -->
+  <PhobosHarbour_NoBasin>No room to turn: a hull {CELLS} cells long has no clear square of water near the berth to swing round in.</PhobosHarbour_NoBasin>
+  <PhobosHarbour_NoWayOut>No way out: there is no channel {BEAM} cells wide from here to the edge of the map. A boat moored here would be penned in.</PhobosHarbour_NoWayOut>
+
+  <!-- Boats left safely on a shore (Framework 0.587.0): WB17. -->
+  <PhobosAshore_Gizmo>Leave her safely</PhobosAshore_Gizmo>
+  <PhobosAshore_GizmoDesc>Draw the boats up on the shore or anchor them, and go on foot. They stay here, cargo and all, until their crew comes back for them, however long that takes.</PhobosAshore_GizmoDesc>
+  <PhobosAshore_GizmoWatched>Leave her with {TOWN}</PhobosAshore_GizmoWatched>
+  <PhobosAshore_GizmoWatchedDesc>Leave the boats here in the care of {TOWN}'s harbour, for {SILVER} silver. They stay until their crew comes back, and the next day the town's hands fill their tanks and mend them. The fee pays for the fuel and the work.</PhobosAshore_GizmoWatchedDesc>
+  <PhobosAshore_Moving>The boats must be stopped first.</PhobosAshore_Moving>
+  <PhobosAshore_NotOnlyBoats>Only boats can be left here this way: leave the other vehicles elsewhere first.</PhobosAshore_NotOnlyBoats>
+  <PhobosAshore_NoWater>There is no shore or open water here to leave a boat at.</PhobosAshore_NoWater>
+  <PhobosAshore_NoSilver>{TOWN} asks {SILVER} silver to watch, fill and mend the boats, and the convoy does not carry that much.</PhobosAshore_NoSilver>
+  <PhobosAshore_Left>{BOATS} left safely on the shore. They will stay until their crew comes back.</PhobosAshore_Left>
+  <PhobosAshore_LeftWatched>{BOATS} left in the care of {TOWN} for {SILVER} silver. They will stay until their crew comes back.</PhobosAshore_LeftWatched>
+  <PhobosAshore_Serviced>The harbour hands of {TOWN} have filled and mended {BOATS}.</PhobosAshore_Serviced>
+  <PhobosAshore_InspectKept>Left safely: stays until her crew comes back.</PhobosAshore_InspectKept>
+  <PhobosAshore_InspectWatched>In the care of {TOWN}: filled and mended, and staying until her crew comes back.</PhobosAshore_InspectWatched>
+  <PhobosAshore_InspectWatchedDue>In the care of {TOWN}: its hands will fill and mend her within the day, and she stays until her crew comes back.</PhobosAshore_InspectWatchedDue>
 </LanguageData>

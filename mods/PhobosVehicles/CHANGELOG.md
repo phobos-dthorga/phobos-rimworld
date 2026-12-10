@@ -4,6 +4,17 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.154.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Quicker loading at the bollards**: the cast-iron bollard and the steel bollards now speed people carrying goods aboard the boat moored
+  there by a quarter, the owner's answer on what the iron bollard should give. Needs D'thorga Framework 0.586.0.
+
+### Save compatibility
+
+- Safe to add and to remove: nothing new is saved.
+
 ## [0.153.0] - 2026-12-10 - Draft
 
 ### Added

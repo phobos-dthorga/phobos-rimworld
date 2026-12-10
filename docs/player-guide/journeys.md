@@ -108,13 +108,16 @@ stationed there mends them from steel and components you bring.
 | A ground survey, 12 to 24 hours | A Datum survey truck, and someone with Intellectual |
 | A water bore, 18 to 36 hours (Dubs Bad Hygiene) | A Kelly drill rig, and someone with Mining |
 | Power, two to four days | A Busbar generator set; it runs day and night |
+| Cargo by sea, 100 to 300 steel, cloth or logs, from a coastal town to another | Any boat: offered only by a town on a coast, while you own a boat |
 
 1. **Accept the quest** and send a caravan before the time runs out.
 2. **A delivery: press Fulfil contract** there. Short of it, **Hand over a part** and bring the rest later with any caravan; if it
    never comes, they keep what you brought and give part of the goodwill.
 3. **Work: press Start the work** and leave the caravan there. The settlement's line counts the hours; the better the hand, the
    faster. **Leaving stops it and keeps what is done.**
-4. It pays the game's usual rewards and **12 goodwill** (at 100, with D'thorga Radio Framework, [a favour owed](radio-towns.md#favours-owed-to-you)).
+4. **Cargo by sea**: sail a convoy with a boat to the town the quest names, press **Take aboard** there, then bring the goods back and
+   press **Fulfil contract**. The goods are the asking town's: taken aboard and never brought, they cost goodwill.
+5. It pays the game's usual rewards and **12 goodwill** (at 100, with D'thorga Radio Framework, [a favour owed](radio-towns.md#favours-owed-to-you)).
 
 **Some contracts wait at a place on the world map**, with 7 to 15 days and the reward by drop pod:
 

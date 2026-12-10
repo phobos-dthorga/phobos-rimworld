@@ -40,16 +40,28 @@ builds, travels and passes. Land to windward shelters the water, and a lake neve
   bridge or a building is in the way. Selecting it later draws the same, and its inspect pane counts the red cells.
 - **A boat stopped on the berth is moored**, if the berth holds her. The post's pane names her: moored, passing (still under way), or on the
   berth but too long or too wide, with her size and what the post holds.
+- **The water she needs**, drawn beyond the berth for the post's longest hull: a **blue square** where she has room to turn, and a **white
+  line** from there to the map's edge through water as wide as she is. If either is missing, the post's pane says so: a jetty or a bridge has
+  penned her in.
 - **A fender** hangs on the water side: rope, tyres or rubber, to match the post.
 
 | Look | Holds a hull up to | Needs | What else |
 | --- | --- | --- | --- |
 | Timber pile, as built | 5 cells long, 2 wide: a dinghy or a trawler | Nothing | |
-| Cast-iron bollard (upgrade) | 11 by 4 | Smithing | |
-| Steel bollards and services (upgrade) | 25 by 9: any hull, the largest workboat included | Electricity | **Power, water and fuel**: a line run to the post reaches the boat moored there |
+| Cast-iron bollard (upgrade) | 11 by 4 | Smithing | **Quicker loading**: people carrying goods aboard the boat moored there walk a quarter faster |
+| Steel bollards and services (upgrade) | 25 by 9: any hull, the largest workboat included | Electricity | **Power, water and fuel**: a line run to the post reaches the boat moored there. Quicker loading, as at the iron bollard |
 
 **How the steel bollards feed her:** while she is moored there with her engine off, her own lines are laid beneath her on the water and across the
 berth to the post. A powered conduit that reaches the post charges her battery, and the grid pays for it as it would for a truck parked on land.
 Plumbing and fuel lines work the same way, where your mods give them. When she sails, it is all taken up.
 
 **Another side's boat** stopped on your berth counts as moored too, but only your own boats are fed.
+
+## Leaving a boat on a far shore
+
+- **Leave her safely**, a button on a convoy of boats stopped on water or a coast, leaves them there as a place on the world map, cargo and all,
+  **until their crew comes back**, however long that takes. Vehicle Framework's own Stash button still works as before, and its places still
+  vanish after 15 to 30 days.
+- **Leave her with (town)** shows beside a friendly or neutral town on a coast. For **30 silver a boat and the fuel to fill her**, the town's hands
+  fill her tanks and mend her within a day, and she stays until you return.
+- Only boats go this way: a convoy with a land vehicle in it says so. Collect her with Vehicle Framework's own command when the crew comes back.

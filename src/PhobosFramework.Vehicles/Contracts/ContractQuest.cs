@@ -32,11 +32,13 @@ public class QuestNode_PhobosContract_Pick : QuestNode
         if (VehicleSystemsMod.Settings.contractFrequency <= 0f) return false;
         Settlement? place = settlement.GetValue(slate);
         if (place?.GetComponent<WorldObjectComp_PhobosContract>() is not { } comp || comp.Active) return false;
-        if (Contracts.Pick(onSite.GetValue(slate), place.Faction) is not { } offer) return false;
+        if (Contracts.Pick(onSite.GetValue(slate), place.Faction, place) is not { } offer) return false;
         slate.Set(storeOfferAs.GetValue(slate), offer);
         slate.Set(storeValueAs.GetValue(slate), offer.Value);
         slate.Set(storeRequestAs.GetValue(slate), Contracts.Request(offer.Def, offer.Thing, offer.Amount));
-        slate.Set(storeHowToAs.GetValue(slate), offer.Def.howTo);
+        // WB19: the town the goods wait at is named in the words on how to do it.
+        string howTo = offer.Source != null ? offer.Def.howTo.Formatted(offer.Source.LabelCap.Named("SOURCE")).Resolve() : offer.Def.howTo;
+        slate.Set(storeHowToAs.GetValue(slate), howTo);
         string timeout = timeoutVar.GetValue(slate);
         if (offer.Def.kind == ContractKind.WorkOnSite && slate.TryGet(timeout, out int ticks) && ticks > 0)
             slate.Set(timeout, ticks + ContractRule.WorkDays(offer.Amount, offer.Def.worksAtNight) * GenDate.TicksPerDay);
@@ -92,6 +94,7 @@ public class QuestNode_PhobosContract_Initiate : QuestNode
             duration = duration.GetValue(slate),
             inSignal = slate.Get<string>("inSignal"),
             target = target.GetValue(slate),
+            source = chosen.Source,
         });
         if (Seen.Wants("vehicles.contract-offered", null, chosen.Def.defName))
             Seen.Note("vehicles.contract-offered", null, chosen.Def.defName + ", " + chosen.Amount + ", worth " + chosen.Value.ToString("0"), chosen.Def.defName);
@@ -109,6 +112,8 @@ public class QuestPart_PhobosContract : QuestPart
     public int duration;
     /// <summary>For a contract at a place on the world map: the stranded vehicle or the casualty, sent home when the quest ends.</summary>
     public Pawn? target;
+    /// <summary>SeaCargo: the coastal town the goods wait at (WB19).</summary>
+    public Settlement? source;
 
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets
     {
@@ -117,6 +122,7 @@ public class QuestPart_PhobosContract : QuestPart
             foreach (GlobalTargetInfo look in base.QuestLookTargets) yield return look;
             if (settlement != null) yield return settlement;
             if (target is { Spawned: true }) yield return target;
+            if (source != null) yield return source;
         }
     }
 
@@ -148,7 +154,7 @@ public class QuestPart_PhobosContract : QuestPart
             VehicleSystemsMod.Logger.Warn(settlement.Label + " already has a contract open; this quest's is not added.");
             return;
         }
-        comp.Begin(def, thing, amount, duration, target);
+        comp.Begin(def, thing, amount, duration, target, source);
     }
 
     /// <summary>The quest is over, however it ended: a target still in the player's care goes back to its own (taken home by its people), and
@@ -178,5 +184,6 @@ public class QuestPart_PhobosContract : QuestPart
         Scribe_Values.Look(ref amount, "PhobosContractAmount", 0f);
         Scribe_Values.Look(ref duration, "PhobosContractDuration", 0);
         Scribe_References.Look(ref target, "PhobosContractTarget");
+        Scribe_References.Look(ref source, "PhobosContractSource");
     }
 }

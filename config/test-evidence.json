@@ -2073,6 +2073,23 @@
       "tyres on the iron bollard": [{"key": "vehicles.mooring-post.fender", "variant": "FenderIron"}],
       "rubber on the steel bollards": [{"key": "vehicles.mooring-post.fender", "variant": "FenderSteel"}]
     }},
+    "2221": {"parts": {
+      "clear water": [{"key": "vehicles.mooring-post.waterway", "variant": "clear"}],
+      "penned in": [{"key": "vehicles.mooring-post.waterway", "variant": "penned"}]
+    }},
+    "2220": {"parts": {
+      "offered": [{"key": "vehicles.contract-offered", "variant": "PhobosContract_SeaCargo"}],
+      "taken aboard": [{"key": "vehicles.cargo-collected", "variant": "PhobosContract_SeaCargo", "expect": {"count": ">= 1"}}]
+    }},
+    "2219": {"parts": {
+      "left alone": [{"key": "vehicles.ashore.left", "variant": "alone"}],
+      "left with a town": [{"key": "vehicles.ashore.left", "variant": "watched"}],
+      "filled and mended": ["vehicles.ashore.serviced"]
+    }},
+    "2215": {"parts": {
+      "at the iron bollard": [{"key": "vehicles.mooring.loading", "variant": "iron", "expect": {"speed": "> 1"}}],
+      "at the steel bollards": [{"key": "vehicles.mooring.loading", "variant": "steel", "expect": {"speed": "> 1"}}]
+    }},
     "2207": {"parts": {
       "power": ["vehicles.mooring.shore-power"],
       "water": ["vehicles.mooring.water"],

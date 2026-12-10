@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Working boats, WB46 (Framework 0.586.0; docs/development/working-boats.md): people carrying goods aboard a boat moored at the iron or steel
+       bollards walk faster. On the game's own move speed stat, so the stat's explanation says why; it acts only on someone loading a moored boat. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+      <value>
+        <li Class="Phobos.VehicleSystems.StatPart_PhobosMooringLoading" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="Phobos.VehicleSystems.StatPart_PhobosMooringLoading" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

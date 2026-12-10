@@ -193,6 +193,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         if (TownHelp.Gizmo(caravan) is { } help) yield return help;
         // Framework 0.199.0: lay a depot here, swap with one, refuel from one (docs/development/vehicle-depots.md).
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
+        // Framework 0.587.0: leave the boats safely on a shore (working boats, WB17).
+        foreach (Gizmo ashore in AshoreGizmos.For(caravan)) yield return ashore;
     }
 
     /// <summary>Framework 0.137.0: the player's caravans top their tanks up from their cargo, at the rare interval, staggered by caravan.</summary>
