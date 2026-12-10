@@ -78,7 +78,8 @@ research or design with nothing built; **living** means kept current by every ch
 - [The Hold tab](vehicle-hold-tab.md) (10 Dec 2026): every vehicle hold in one tab, unloaded one vehicle at a time. Built.
 - [Aircraft destinations](aircraft-destinations.md) (10 Dec 2026): attack and land-here for the C-17 and kin; every refusal says why. Built.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.
-- [Working boats](working-boats.md) (3 Dec 2026): waves, finds, salvage, passage, harbours, callers, a large workboat. Slice 1's sums built, the rest design.
+- [Working boats](working-boats.md) (3 Dec 2026): waves, salvage, passage, harbours, a large workboat. The sea, board and mooring built; the rest design.
+- [Working boats hand-off](working-boats-handoff.md) (10 Dec 2026): the rest of slice 1, in order, for the next session.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
 - [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
 
