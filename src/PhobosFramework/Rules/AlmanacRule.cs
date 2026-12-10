@@ -13,6 +13,12 @@ public readonly record struct AlmanacPlace(string Key, string Name, bool Heard, 
 public sealed record AlmanacMention(string Name, bool Heard, int Quadrum, double Figure, EconomyCause Cause);
 
 /// <summary>
+/// A home's frost calendar as the almanac keeps it at the year's end (PC2): its last whole season-year's last spring frost and first autumn frost, and the usual
+/// of each, as days of the game's year (0 to 59; -1 for none), with the season it usually has and the years learned. Words are written from it at display.
+/// </summary>
+public sealed record AlmanacFrost(string Home, FrostSeason Season, int Spring, int Autumn, int UsualSpring, int UsualAutumn, int SeasonDays, int Years);
+
+/// <summary>
 /// One game year of the living economy, as its almanac tells it (AL1, AL2, AL5; docs/development/living-economy-next.md). Gathered a quadrum at a time
 /// by <see cref="AlmanacRule.Note"/> and named at the year's end by <see cref="AlmanacRule.Name"/>. Saved as one readable line.
 /// </summary>
@@ -39,6 +45,8 @@ public sealed class AlmanacYear
     /// </summary>
     public readonly double[] output = { -1, -1, -1, -1 }, usual = { -1, -1, -1, -1 };
     public readonly EconomyVerdict[] verdicts = new EconomyVerdict[AlmanacRule.QuadrumsAYear];
+    /// <summary>The colony's homes' frost calendars as they stood when the year was told (PC2, Radio 0.383.0): a twelfth field of its line.</summary>
+    public readonly List<AlmanacFrost> frosts = new();
 
     public string Title => rename.Length > 0 ? rename : name.ToString();
 
@@ -52,6 +60,8 @@ public sealed class AlmanacYear
         line.Append('|').Append(Mention(worst)).Append('|').Append(Mention(best)).Append('|').Append(Mention(longestBoom));
         line.Append('|').Append(string.Join("^", turned.Select(Mention)));
         line.Append('|').Append(string.Join(";", output.Select(N).Concat(usual.Select(N)).Concat(verdicts.Select(static v => ((int)v).ToString(CultureInfo.InvariantCulture)))));
+        line.Append('|').Append(string.Join("^", frosts.Select(static f => string.Join(";", Clean(f.Home), (int)f.Season, f.Spring, f.Autumn, f.UsualSpring, f.UsualAutumn,
+            f.SeasonDays, f.Years))));
         return line.ToString();
     }
 
@@ -75,6 +85,12 @@ public sealed class AlmanacYear
             for (int q = 0; q < AlmanacRule.QuadrumsAYear; q++)
                 (y.output[q], y.usual[q], y.verdicts[q]) = (D(p[q]), D(p[AlmanacRule.QuadrumsAYear + q]),
                     (EconomyVerdict)Math.Clamp(I(p[2 * AlmanacRule.QuadrumsAYear + q]), 0, Enum.GetValues(typeof(EconomyVerdict)).Length - 1));
+        // The homes' frost calendars, since Radio 0.383.0.
+        if (f.Length > 11)
+            foreach (string each in f[11].Split('^'))
+                if (each.Split(';') is { Length: >= 8 } h && h[0].Length > 0)
+                    y.frosts.Add(new AlmanacFrost(h[0], (FrostSeason)Math.Clamp(I(h[1]), 0, Enum.GetValues(typeof(FrostSeason)).Length - 1), Day(h[2]), Day(h[3]), Day(h[4]),
+                        Day(h[5]), Math.Max(0, I(h[6])), Math.Max(0, I(h[7]))));
         return y;
     }
 
@@ -91,6 +107,7 @@ public sealed class AlmanacYear
     static string Clean(string text) => text.Replace('|', '/').Replace(';', ',').Replace('^', ' ');
 
     static string N(double value) => Math.Round(value, 3).ToString("0.###", CultureInfo.InvariantCulture);
+    static int Day(string text) => int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int day) && day >= 0 && day < FrostCalendarRule.DaysAYear ? day : -1;
     static int I(string text) => int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
     static double D(string text) => double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ? value : 0;
 }

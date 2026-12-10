@@ -370,6 +370,7 @@ public sealed class MapComponent_PhobosForecast : MapComponent
         if (forecast.Days.Count > 1) coming = new ForecastDay { day = today + 1, chance = (float)forecast.Days[1].Wet, low = forecast.HasTemperature ? forecast.Days[1].Low : ForecastDay.NoLow };
         if (FrameworkMod.Settings.frostWarnings && forecast.HasTemperature) FrostWarning.Give(map, forecast);
         if (forecast.HasTemperature) FrostWarning.Foresee(map, forecast.TonightLow);
+        MapComponent_PhobosFrostCalendar.For(map)?.Evening(forecast);
     }
 
     public override void ExposeData()

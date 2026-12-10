@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Forecasts;
+using Phobos.Radio.UI;
 using Phobos.Framework.Health;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -542,5 +544,9 @@ public static class LivingEconomyStartup
         RoadTravellers.Arrived += LivingEconomy.Arrived;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
+        // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.
+        FrostCalendars.FiguresFrom = static () => LivingEconomy.F;
+        FrostCalendars.Almanac = new AlmanacLink(MainTabWindow_PhobosLedger.OpenAlmanac, AlmanacDefOf.PhobosRadio_AlmanacBook.uiIcon ?? ThingDefOf.Silver.uiIcon,
+            static () => RadioMod.Settings.livingEconomy);
     }
 }

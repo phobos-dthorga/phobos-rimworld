@@ -15,7 +15,7 @@ namespace Phobos.Framework.Forecasts;
 /// </summary>
 public sealed class Window_PhobosForecast : KitPanel
 {
-    const float Gap = 10f, TopHeight = 124f, DayWidth = 132f, LegendHeight = 22f, AxisWidth = 40f, HourHeight = 18f, RecordHeight = 118f;
+    const float Gap = 10f, TopHeight = 124f, DayWidth = 132f, LegendHeight = 22f, AxisWidth = 40f, HourHeight = 18f, RecordHeight = 118f, CalendarHeight = 30f;
 
     readonly Map map;
 
@@ -59,7 +59,10 @@ public sealed class Window_PhobosForecast : KitPanel
         DrawStation(new Rect(x, y, inRect.xMax - x, TopHeight), station, forecast);
         y += TopHeight + Gap;
 
-        float bottom = inRect.yMax - RecordHeight - Gap, graphs = bottom - y - LegendHeight - HourHeight - Gap;
+        // The planting calendar (PC2), between the hours and the record, where the home is measured.
+        string? calendar = FrostCalendars.Line(map);
+        float calendarSpace = calendar != null ? CalendarHeight + Gap : 0f;
+        float bottom = inRect.yMax - RecordHeight - Gap - calendarSpace, graphs = bottom - y - LegendHeight - HourHeight - Gap;
         DrawLegend(new Rect(inRect.x + AxisWidth, y, inRect.width - AxisWidth, LegendHeight), forecast);
         y += LegendHeight;
         float bandsHeight = forecast.HasTemperature ? graphs * 0.52f : graphs;
@@ -67,7 +70,31 @@ public sealed class Window_PhobosForecast : KitPanel
         DrawBands(bands, forecast);
         DrawHours(new Rect(bands.x, bands.yMax, bands.width, HourHeight), bands.y, forecast);
         if (forecast.HasTemperature) DrawTemperature(new Rect(bands.x, bands.yMax + HourHeight + Gap, bands.width, graphs - bandsHeight - 2f), forecast);
+        if (calendar != null) DrawCalendar(new Rect(inRect.x, inRect.yMax - RecordHeight - Gap - CalendarHeight, inRect.width, CalendarHeight), calendar);
         DrawRecord(new Rect(inRect.x, inRect.yMax - RecordHeight, inRect.width, RecordHeight), station);
+    }
+
+    // ---- The planting calendar ----
+
+    /// <summary>The home's frost calendar in a line, and the way through to the almanac where a mod keeps one (PC2).</summary>
+    void DrawCalendar(Rect rect, string line)
+    {
+        Widgets.DrawBoxSolid(rect, ForecastPictures.Panel);
+        Rect inner = rect.ContractedBy(8f, 3f);
+        GUI.DrawTexture(new Rect(inner.x, inner.center.y - 9f, 18f, 18f), ForecastPictures.Frost);
+        inner.xMin += 24f;
+        if (FrostCalendars.Almanac is { } almanac && almanac.Kept())
+        {
+            const float ButtonWidth = 116f;
+            var button = new Rect(inner.xMax - ButtonWidth, inner.y, ButtonWidth, inner.height);
+            inner.xMax = button.x - 8f;
+            bool pressed = Widgets.ButtonText(button, "      " + "PhobosCalendar_ToAlmanac".Translate());
+            GUI.DrawTexture(new Rect(button.x + 5f, button.center.y - 9f, 18f, 18f), almanac.Icon);
+            if (pressed) almanac.Open(map);
+            TooltipHandler.TipRegion(button, "PhobosCalendar_ToAlmanacTip".Translate());
+        }
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft)) Widgets.Label(inner, line);
+        TooltipHandler.TipRegion(inner, "PhobosCalendar_Head".Translate());
     }
 
     // ---- The days ----

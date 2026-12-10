@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; CC, ST, CI and the [further directions](#further-directions-10-dec-2026) not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); CC, ST, CI and the other [further directions](#further-directions-10-dec-2026) (PL, WI) not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -340,6 +340,33 @@ On the owner's "Go ahead with WF2-WF6" (10 Dec 2026), Radio 0.381.0 and Framewor
 
 **Cost**: each home's evening look tells its subscribers (a handful), with one link sum and one temperature sum each; the daily sample of every
 town looks once in a small dictionary. **Save**: one line a subscriber, and the year each town last asked.
+
+## As built: the planting calendar (10 Dec 2026)
+
+On the owner's handoff of 10 Dec 2026 ("build without asking again"), Framework 0.591.0 and Radio 0.383.0. Where it differs from the rows below:
+
+- **Where it lives** [A]: in D'thorga Framework, not the Radio, so the forecast window shows it without the Radio: `FrostCalendarRule` (game-free, in
+  `src/PhobosFramework/Rules/`, tested) and `MapComponent_PhobosFrostCalendar` (`src/PhobosFramework/Forecasts/`), one saved line a map. The Radio gives
+  its economy figures at start-up (`FrostCalendars.FiguresFrom`), so the colony and the towns are measured by the same frost line and `frostLearn`.
+- **PC1, the measure** [C, A]: once a day, a player's place on the surface is measured as a town is (the game's seasonal curve, its day-to-day swing,
+  the world's conditions) **plus the map's own conditions** (a cold snap), and a day is a killing frost when `EconomyRule.FrostKill` gives anything:
+  a day of about -3 C or colder. **Days are counted from the home's midwinter**, half a year from its warmest day on the game's seasonal curve (found once a load, never
+  saved), so a southern home's spring falls in Septober. The last frost before midsummer is the spring's, the first after it the autumn's.
+- **Only a year seen whole is learned** [A]: a half of the year counts only when its measures began within 2 days of its start and ran to its end
+  (`FrostCalendarRule.Slack`), so a colony founded in late spring does not learn a frost-free spring it never saw, and a home left for a year does
+  not learn the year it missed. The first whole year is taken as usual; later ones move it by `frostLearn` (0.25). A year with no spring frost counts
+  as midwinter, one with no autumn frost as the next midwinter: a home that never freezes reads **frost-free**, one that always does **frost all year**.
+- **PC2, where it shows** [O, A]: a line on the weather station's page, between the hours and the record, with an **Almanac** button (the almanac book's
+  own picture) that opens the Ledger at its Almanac page (`FrostCalendars.Almanac`, filled by the Radio; absent without it or with the living economy
+  off). The small card still opens the station's page. Each year the almanac tells keeps every home's last whole season-year and its usual as game
+  dates (a twelfth field of its line, about 30 bytes a home), and its lines say them; a year told before 0.383.0 has none.
+- **PC3, safe to sow** [A: on by default]: at the evening look, once a season-year, when the usual last frost has passed, none has come since, it is still
+  spring, and the station's low for tonight is above the frost line. A letter, behind the Framework setting **Say when it is safe to sow** (on: once a year,
+  and it only tells). It needs a screen that is read, as the frost warning does.
+- **Not built** [A]: the date of the season's first and last frost as marks on the forecast's temperature graph; WX11's climate lines.
+
+**Cost**: one temperature sum a home a day; sixty once a load for the home's midsummer; the evening look's check is a few comparisons. **Save**: one
+short line a map and the season-year a sowing letter was sent.
 
 ## Further directions (10 Dec 2026)
 

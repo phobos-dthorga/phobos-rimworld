@@ -140,6 +140,8 @@ public class FrameworkSettings : ModSettings
     public Forecasts.WeatherCardPlace weatherCard = Forecasts.WeatherCardPlace.TopRight;
     /// <summary>A letter the evening before a frost that would cost crops (Forecasts/FrostWarning, WX12). On by default, agent default: it only tells.</summary>
     public bool frostWarnings = true;
+    /// <summary>A letter once a spring when it is safe to sow (Forecasts/MapComponent_PhobosFrostCalendar, PC3). On by default, agent default: once a year, and it only tells.</summary>
+    public bool sowingLetters = true;
     /// <summary>The game's lookup of a thing's comps without its lock (Patching/CompLookupLock; Framework 0.442.2). On by default: it changes
     /// nothing but the time taken, agent default. Changes at once: its patch goes in and comes out with it.</summary>
     public bool quickCompLookups = true;
@@ -246,6 +248,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref powerLinesTapped, "PhobosFramework_PowerLinesTapped");
         Scribe_Values.Look(ref weatherCard, "PhobosFramework_WeatherCard", Forecasts.WeatherCardPlace.TopRight);
         Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
+        Scribe_Values.Look(ref sowingLetters, "PhobosFramework_SowingLetters", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
         Scribe_Collections.Look(ref setupAnswers, "PhobosFramework_SetupAnswers", LookMode.Value, LookMode.Value);
@@ -267,7 +270,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.590.0";
+    public const string ModVersion = "0.591.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -581,6 +584,7 @@ public class FrameworkMod : SettingsBookMod
                 (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)), place => ("PhobosFramework_WeatherCard" + place).Translate(), null,
                 "PhobosFramework_SettingWeatherCardDesc".Translate());
             list.Check("PhobosFramework_SettingFrostWarnings".Translate(), ref s.frostWarnings, Defaults.frostWarnings, "PhobosFramework_SettingFrostWarningsDesc".Translate());
+            list.Check("PhobosFramework_SettingSowingLetters".Translate(), ref s.sowingLetters, Defaults.sowingLetters, "PhobosFramework_SettingSowingLettersDesc".Translate());
         }
 
         list.Section("PhobosFramework_SectionStandby".Translate());

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.383.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The almanac keeps each home's frost calendar** (planting calendar, PC2): a year told from this version has a line for each home, saying when
+  killing frost last ended and returned there against the usual, and the weather station's page leads to the Almanac page. The colony's frosts are
+  measured by the same figures as the towns'.
+
+### Save compatibility
+
+- Safe. A year's saved line gains one field; years told before keep none.
+
 ## [0.382.1] - 2026-12-10 - Draft
 
 ### Changed

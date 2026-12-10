@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.590.0, built 10 December 2026 for House D'thorga.
+Version 0.591.0, built 10 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -146,6 +146,7 @@ offers to restart). RimWorld saves only what you change.
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
 | General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |
 | General | Warn of frost (shown with the one above) | The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe | On |
+| General | Say when it is safe to sow (shown with the one above) | Once a spring, a letter when the home's usual last killing frost has passed, none has come since, and the weather station sees no frost tonight. It needs a year of the home's own frosts | On |
 | General | Rain soaks open fields | Rain wets the soil crops grow in outdoors within the hour, as it wets the ground under vehicles, and wet soil only ever helps crops. With Dubs Bad Hygiene it fills Dubs' own irrigation (needs its Rain irrigation option on), which Dubs dries; without it, soaked open ground is up to 1.8 times as fertile, falling back as the ground dries. Changes at once | Off |
 | General | Radiation from nuclear blasts | Small nuclear weapons from other mods (InterRim Ballistic Missile's mini-nuke, the nuclear boiler) give a radiation dose at the flash, falling with distance and cut by roofs, stone and rock, with a letter naming who took one; some leave fallout on the ground round the blast and downwind, fading slowly, shown by the fallout overlay (bottom right; with Dubs Rimatomics, once its radiation detectors are researched). Needs D'thorga Medical's radiation model | On |
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |

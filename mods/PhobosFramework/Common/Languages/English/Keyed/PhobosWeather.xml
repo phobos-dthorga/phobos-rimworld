@@ -70,4 +70,21 @@
   <PhobosFramework_WeatherCardOff>Off</PhobosFramework_WeatherCardOff>
   <PhobosFramework_SettingFrostWarnings>Warn of frost</PhobosFramework_SettingFrostWarnings>
   <PhobosFramework_SettingFrostWarningsDesc>The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe. It needs a weather screen that is read in the mornings.</PhobosFramework_SettingFrostWarningsDesc>
+  <PhobosFramework_SettingSowingLetters>Say when it is safe to sow</PhobosFramework_SettingSowingLetters>
+  <PhobosFramework_SettingSowingLettersDesc>Once a spring, a letter when the home's usual last killing frost has passed, none has come since, and the weather station sees no frost tonight. It needs a year of the home's own frosts and a weather screen that is read in the mornings.</PhobosFramework_SettingSowingLettersDesc>
+
+  <PhobosCalendar_Date>{DAY} {QUADRUM}</PhobosCalendar_Date>
+  <PhobosCalendar_Head>Frost calendar</PhobosCalendar_Head>
+  <PhobosCalendar_Learning>Frost calendar: still learning this place's seasons. A whole year of its own frosts is needed, counted from midwinter.</PhobosCalendar_Learning>
+  <PhobosCalendar_Usual>Killing frost usually ends by {SPRING} and returns by {AUTUMN}: {DAYS} days to grow in the open ({YEARS} years kept).</PhobosCalendar_Usual>
+  <PhobosCalendar_FrostFree>No killing frost here in a usual year ({YEARS} years kept).</PhobosCalendar_FrostFree>
+  <PhobosCalendar_AllYear>Killing frost comes all year round here: nothing grows in the open ({YEARS} years kept).</PhobosCalendar_AllYear>
+  <PhobosCalendar_ThisYearBoth>This year the last came on {SPRING}, and the first of autumn on {AUTUMN}.</PhobosCalendar_ThisYearBoth>
+  <PhobosCalendar_ThisYearSpring>This year the last came on {SPRING}.</PhobosCalendar_ThisYearSpring>
+  <PhobosCalendar_ThisYearLatest>This year, the latest so far was on {SPRING}.</PhobosCalendar_ThisYearLatest>
+  <PhobosCalendar_ThisYearAutumn>This year's first of autumn came on {AUTUMN}.</PhobosCalendar_ThisYearAutumn>
+  <PhobosCalendar_ToAlmanac>Almanac</PhobosCalendar_ToAlmanac>
+  <PhobosCalendar_ToAlmanacTip>Open the almanac's years, where each year keeps this calendar as it stood.</PhobosCalendar_ToAlmanacTip>
+  <PhobosCalendar_SowLabel>Safe to sow</PhobosCalendar_SowLabel>
+  <PhobosCalendar_SowText>At {HOME}, killing frost usually ends by {USUAL}, and none has come since. The weather station expects no lower than {LOW} tonight.\n\nWhat is sown in the open now has until about {AUTUMN}, when frost usually returns.</PhobosCalendar_SowText>
 </LanguageData>

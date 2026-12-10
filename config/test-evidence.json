@@ -2013,6 +2013,9 @@
       "the C-17's hold": [{"key": "vehicle.hold-tab", "variant": "other"}],
       "our hold": [{"key": "vehicle.hold-tab", "variant": "ours"}]
     }},
+    "2223": [{"key": "framework.frost-calendar"}],
+    "2224": [{"key": "radio.almanac-from-forecast"}],
+    "2225": [{"key": "framework.sow-letter"}],
     "2210": {"parts": {
       "renewed and paid": [{"key": "radio.forecast-renewed"}],
       "ended, and why": [{"key": "radio.forecast-ended"}]

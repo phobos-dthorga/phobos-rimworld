@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.591.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A frost calendar at every home** (planting calendar, PC1 to PC3): each home learns, a day at a time, when killing frost usually ends in spring
+  and returns in autumn, counted from its own midwinter. The weather station's page shows it as dates with this year's frosts against it, and,
+  with D'thorga Radio Framework's living economy, an Almanac button that opens the Ledger's Almanac page. A letter says once a spring when it is
+  safe to sow. How it works: the player guide's weather chapter.
+
+### Changed
+
+- **New setting: Say when it is safe to sow** (Weather station section, on by default): the spring letter above; off sends none.
+
+### Save compatibility
+
+- Safe to add mid-game: each map saves one short line, and a home starts learning from the day it loads. A whole year must pass from its
+  midwinter before the calendar says anything.
+
 ## [0.590.0] - 2026-12-10 - Draft
 
 ### Added

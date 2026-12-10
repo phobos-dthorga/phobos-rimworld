@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Forecasts;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -51,7 +52,23 @@ public static partial class LivingEconomy
         if (y.frostTowns > 0) lines.Add("PhobosAlmanac_Frost".Translate(y.frostTowns.Named("COUNT")).Resolve());
         if (y.nuclearTowns > 0) lines.Add("PhobosAlmanac_Nuclear".Translate(y.nuclearTowns.Named("COUNT")).Resolve());
         if (y.fallen > 0) lines.Add("PhobosAlmanac_Fallen".Translate(y.fallen.Named("COUNT")).Resolve());
+        foreach (AlmanacFrost frost in y.frosts) lines.Add(FrostLine(frost));
         return lines;
+    }
+
+    /// <summary>A home's frost calendar as the year kept it (PC2): the last whole year's frosts against the usual.</summary>
+    static string FrostLine(AlmanacFrost f)
+    {
+        string Date(int day) => FrostCalendars.DateOfYear(day);
+        string Was(int day, string none) => day >= 0 ? Date(day) : none.Translate().Resolve();
+        return f.Season switch
+        {
+            FrostSeason.FrostFree => "PhobosAlmanac_FrostFree".Translate(f.Home.Named("HOME"), f.Years.Named("YEARS")).Resolve(),
+            FrostSeason.AllYear => "PhobosAlmanac_FrostAllYear".Translate(f.Home.Named("HOME"), f.Years.Named("YEARS")).Resolve(),
+            _ => "PhobosAlmanac_FrostCalendar".Translate(f.Home.Named("HOME"), Was(f.Spring, "PhobosAlmanac_FrostNoSpring").Named("SPRING"),
+                Was(f.Autumn, "PhobosAlmanac_FrostNoAutumn").Named("AUTUMN"), Date(f.UsualSpring).Named("USUALSPRING"), Date(f.UsualAutumn).Named("USUALAUTUMN"),
+                f.SeasonDays.Named("DAYS")).Resolve(),
+        };
     }
 
     /// <summary>
@@ -60,6 +77,10 @@ public static partial class LivingEconomy
     /// </summary>
     static void YearTold(GameComponent_PhobosEconomy store, AlmanacYear year)
     {
+        // Each home's frost calendar as it stands (PC2): its last whole year of frosts and its usual, kept with the year.
+        foreach (Map home in Find.Maps)
+            if (home.IsPlayerHome && MapComponent_PhobosFrostCalendar.For(home) is { Measured: true, Calendar.years: > 0 } calendar)
+                year.frosts.Add(FrostCalendarRule.Kept(home.Parent.LabelCap, calendar.Calendar, calendar.Midsummer));
         store.CloseYear();
         string text = "PhobosAlmanac_YearTold".Translate(year.year.Named("YEAR"), YearName(year).Named("NAME")).Resolve();
         Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);

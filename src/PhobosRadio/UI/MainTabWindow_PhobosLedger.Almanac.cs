@@ -19,6 +19,14 @@ namespace Phobos.Radio.UI;
 public sealed partial class MainTabWindow_PhobosLedger
 {
     const string ViewAlmanac = "almanac";
+
+    /// <summary>Opens the Ledger at its Almanac page (PC2): the forecast window's way through, the owner's "takes you to or near the Almanac".</summary>
+    public static void OpenAlmanac(Map map)
+    {
+        KitViews.Choose(Strip, ViewAlmanac);
+        if (DefDatabase<MainButtonDef>.GetNamedSilentFail("PhobosLedger") is { } tab) Find.MainTabsRoot.SetCurrentTab(tab);
+        if (Seen.Wants("radio.almanac-from-forecast", null)) Seen.Note("radio.almanac-from-forecast", null, map.Parent?.LabelCap);
+    }
     const float AlmanacListWidth = 300f, AlmanacRow = 30f, AlmanacLine = 26f, AlmanacPictureHeight = 200f;
 
     int almanacFor = -1, almanacChosen = -1;
