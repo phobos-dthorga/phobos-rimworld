@@ -130,7 +130,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 40 | 8 | 1 | 0 |
+| `PhobosFramework` | 41 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 133 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-283 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+284 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -209,7 +209,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 40 patched methods, 8 by name</summary>
+<details><summary><code>PhobosFramework</code>: 41 patched methods, 8 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -235,6 +235,7 @@ Every HarmonyPatch attribute was read.
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Messages.Message` | prefix | `UI/HeldAfterLoad.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
+| `OptionListingUtility.DrawOptionListing` | prefix | `News/MainMenuNews.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
 | `Pawn_DuplicateTracker.Notify_PawnKilled` | prefix | `Identity/IdentityPatches.cs` |
 | `Pawn_JobTracker.StartJob` | postfix | `Work/LoopWatch.cs` |

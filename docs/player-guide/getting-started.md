@@ -89,8 +89,8 @@ then asks a few questions by topic, only those about mods you have. When you add
 brings. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga Framework's settings, General) opens all of it again.
 
 **A mod's big news opens on the main menu once**, after the setup wizard, when a mod you have brings some: a new feature, or something to
-do before you carry on with a colony. **Read the news**, beside **Setup and introduction**, shows every mod's news again at any time,
-and **Show a mod's big news when it updates** turns the window off.
+do before you carry on with a colony. **News** on the main menu, and **Read the news** beside **Setup and introduction**, show every
+mod's news again at any time, and **Show a mod's big news when it updates** turns the window off.
 
 Most settings can change at any time; these are awkward to change mid-colony, or worth knowing before your colonists meet them.
 They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting on any page**; a setting

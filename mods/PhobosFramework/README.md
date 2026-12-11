@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.610.0, built 11 December 2026 for House D'thorga.
+Version 0.611.0, built 11 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -138,7 +138,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Most risk a crewless aircraft takes (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies on when the chance of a hit on its next leg is no more than this, and says so; with more it stays, says which sites, and flies on once the way is clear. 1%, 5%, 10%, 25% or 50% | **5%** |
 | General | Air defences sometimes fire at friends by mistake (with one of the two on) | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and so have your own missile batteries when friends fly in. Hold fire rules yours out | **Off** |
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Radio Framework | On |
-| General | Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits for you under **Read the news**, beside **Setup and introduction**, which shows every mod's news at any time | On |
+| General | Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits for you under **News** on the main menu and **Read the news** beside **Setup and introduction**, which show every mod's news at any time | On |
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |
 | General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
 | General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards. As often as your storyteller allows | Off |

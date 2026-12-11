@@ -483,6 +483,7 @@
     "2247": [{"key": "radio.economy-measured", "variant": "stormbound", "expect": {"silver": "> 0"}}],
     "2248": [{"key": "framework.news", "variant": "archive"}],
     "2249": [{"key": "framework.news", "variant": "opened", "detail": "*DthorgaNewsExample_Version110*"}],
+    "2253": [{"key": "framework.news", "variant": "opened", "detail": "*PhobosNews_FrameworkNewsWindow*"}],
     "2141": {"parts": {
       "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
       "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]

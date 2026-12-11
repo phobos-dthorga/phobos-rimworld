@@ -24,15 +24,14 @@ public sealed record NewsPlan(IReadOnlyList<NewsItem> Show, IReadOnlyList<NewsIt
 public static class NewsRule
 {
     /// <summary>
-    /// The plan at start-up. A new install of D'thorga Framework shows nothing and counts everything as seen: the setup wizard welcomes a
-    /// new player, and old news would only bury it. Otherwise each piece of major news not seen at its revision is shown, except that for a
-    /// mod with none of its news seen before (a mod just added), only its newest is shown and the older are counted as seen. Minor news
-    /// never opens by itself and is never counted as seen here: it waits in the archive.
+    /// The plan at start-up: each piece of major news not seen at its revision is shown, except that for a mod with none of its news seen
+    /// before (a mod just added, or every mod on a new install), only its newest is shown and the older are counted as seen. A new player
+    /// so sees each mod's newest news once, after the setup wizard (the owner's card of 11 Dec 2026, N2). Minor news never opens by itself
+    /// and is never counted as seen here: it waits in the archive.
     /// </summary>
-    public static NewsPlan AtStartup(IReadOnlyDictionary<string, int> seen, IEnumerable<NewsItem> items, bool newInstall)
+    public static NewsPlan AtStartup(IReadOnlyDictionary<string, int> seen, IEnumerable<NewsItem> items)
     {
         List<NewsItem> all = items.ToList();
-        if (newInstall) return new NewsPlan(Array.Empty<NewsItem>(), all);
         var show = new List<NewsItem>();
         var quiet = new List<NewsItem>();
         foreach (IGrouping<string, NewsItem> mod in all.Where(i => i.Major).GroupBy(i => i.Mod, StringComparer.OrdinalIgnoreCase))

@@ -1,8 +1,8 @@
 # The news window: big news for our players, open to every modder (11 Dec 2026)
 
-**Status (11 Dec 2026):** built in D'thorga Framework 0.610.0 (NW1 to NW9 below): the Def type, the window, the archive, the setting, the
-example mod and the modders' guide. Framework's own first piece of news is written but **minor**, so it opens for nobody until the owner
-reads it and makes it major (question N1). The names are not promised to modders yet (N4).
+**Status (11 Dec 2026):** built in D'thorga Framework 0.610.0 and 0.611.0 (NW1 to NW10 below): the Def type, the window, the archive, the
+setting, the main menu's News button, the example mod and the modders' guide. Framework's own first news is major, and the names are
+promised to modders, on the owner's cards of 11 Dec 2026. One question is open, N5, on the Decisions page.
 
 ## Read this first
 
@@ -11,7 +11,7 @@ reads it and makes it major (question N1). The names are not promised to modders
   [`examples/DthorgaNewsExample`](../../examples/DthorgaNewsExample/README.md)).
 - **Where to find it**: Options, Mod settings, D'thorga Framework, Setup section: **Read the news**, and the tick **Show a mod's big news
   when it updates** (on).
-- **Every choice below is the agent's default** unless it says otherwise, for the owner to revise. The open questions are at the end.
+- **Every choice below is the agent's default** unless it says otherwise, for the owner to revise. The owner's answers are at the end.
 
 ## The owner's words
 
@@ -36,10 +36,9 @@ tagged text file per mod, shows it on the main menu or on loading a game, and ca
 - **NW1, the Def** (`Phobos.Framework.News.PhobosNewsDef`): headline (`label`), opening paragraph (`description`), `version`, `date`,
   `major`, `revision`, `banner`, `sections` (heading, text, lines) and `links` (label, URL). Its load check refuses one with no headline,
   one that says nothing, an empty section, and a link that is not `http` or `https`.
-- **NW2, what opens by itself** (`NewsRule.AtStartup`, game-free, with tests): major news not read at its revision. **A new install of
-  D'thorga Framework shows none and counts it all as read**, since the setup wizard welcomes a new player; it is new when neither news nor
-  the wizard has ever been seen. **A mod new to the player shows only its newest**, the older counted as read. Minor news never opens by
-  itself.
+- **NW2, what opens by itself** (`NewsRule.AtStartup`, game-free, with tests): major news not read at its revision. **A mod new to the
+  player shows only its newest**, the older counted as read; on a new install every mod is new, so a new player sees each mod's newest,
+  after the wizard (the owner's card, N2; 0.610.0 showed a new player none). Minor news never opens by itself.
 - **NW3, after the wizard**: the window waits while the setup wizard is open and opens as it closes, however it closes.
 - **NW4, only on the main menu**, and never in a game started for one of the tools' runs (GR1's start-up check, GR3's screens, the kit's and
   the wizard's pictures), which want the main menu to themselves.
@@ -51,7 +50,12 @@ tagged text file per mod, shows it on the main menu or on loading a game, and ca
 - **NW7, the archive**: every mod's news, mod by mod in the load order, each mod's newest first, with an **All news** list to go to one.
 - **NW8, the setting**: **Show a mod's big news when it updates**, on. Off, news still waits in the archive. The setup wizard can offer it
   (registered as `framework.showNews`).
-- **NW9, for modders**: the guide, the XML-only example mod with its test, and the gate's check of the example's Defs.
+- **NW9, for modders**: the guide, the XML-only example mod with its test, and the gate's check of the example's Defs. Its names are
+  promised from 0.611.0 (the owner's card, N4).
+- **NW10, the main menu's News button** (0.611.0; the owner's card, N3), under the game's Mods, opening the archive. The game builds its menu
+  as a fresh list each frame with no way in, so a Harmony prefix on `OptionListingUtility.DrawOptionListing` adds it, as UI Rethemed's
+  main bar adds its own after Options; both insert by the game's own labels. Only on the main menu, and nothing is added where another
+  mod has rebuilt the menu without a Mods entry. Text only, as the game's own entries are.
 
 ## The four questions
 
@@ -76,16 +80,18 @@ The rule (`NewsRule`: what opens, what counts as read, the archive's order, vers
 phobos-modkit's shared C# unchanged if another game's library wanted it. What another game needs of its own: its Def or data type, its
 window, where read news is kept, and its main menu's moment to open. Project Zomboid's PhobosLib would write the same three parts in Lua.
 
-## Questions for the owner
+## The owner's answers (11 Dec 2026, by card)
 
-- **N1, Framework's first news**: it is written (the window itself, how it works, where to read it again; agent-authored) and minor. Should
-  it be **major**, so every player sees it once at the next start, and should its words change? Agent's lean: read it first in **Read the
-  news**, then make it major.
-- **N2, a new player**: a new install shows no news, as the setup wizard welcomes them. Or show each mod's newest anyway, after the wizard?
-  Agent's lean: no news, as built: two windows in a row on a first start is too much.
-- **N3, a button on the main menu**: the archive is in D'thorga Framework's settings. A **News** button on the main menu itself needs a
-  Harmony patch of the game's menu. Agent's lean: not yet; the settings button is enough until players ask.
-- **N4, promise the names**: put `PhobosNewsDef` and its fields on the stability page, as the satellite kit's were (SK13)? Agent's lean:
-  yes, once the owner has seen the window in the game.
+Each answer went against the agent's lean, and each is built in 0.611.0.
+
+| Question | Agent's lean | The owner's answer |
+| --- | --- | --- |
+| N1, Framework's first news | Read it first, then make it major | **Make it major now**, as written |
+| N2, a new player | No news at first | **Each mod's newest news, after the wizard** |
+| N3, a button on the main menu | Not yet | **Yes, a News button** (NW10) |
+| N4, promise the names | After the owner sees it in game | **Promise them now** (the stability page) |
+
+## Open
+
 - **N5, screens run**: add the news window to GR3's pictures of our screens, so its look is held to an accepted picture? Agent's lean: yes,
-  as a follow-up.
+  as a follow-up. On the Decisions page (`news-screens`).

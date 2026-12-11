@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.611.0] - 2026-12-11 - Draft
+
+### Added
+
+- **A News button on the main menu**, under Mods, opens every mod's news, as Read the news in D'thorga Framework's settings does.
+
+### Changed
+
+- **D'thorga Framework's own first news now opens by itself, once**, as big news: the news window, how it works, and where to read it
+  again.
+- **A new player sees each mod's newest big news too**, once the setup wizard is finished or skipped, rather than none at first.
+
+### For modders
+
+- **The news window's names are promised from this version**: PhobosNewsDef, PhobosNewsSection and PhobosNewsLink, their XML fields and
+  what they mean (docs/modding/stability.md). NewsRule.AtStartup no longer takes a new-install flag: a new install is every mod new to
+  the player.
+
 ## [0.610.0] - 2026-12-11 - Draft
 
 ### Added

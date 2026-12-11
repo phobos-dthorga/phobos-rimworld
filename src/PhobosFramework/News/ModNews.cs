@@ -28,19 +28,18 @@ public static class ModNews
         new(news.defName, news.modContentPack?.PackageId ?? "", news.modContentPack?.loadOrder ?? int.MaxValue, news.version, news.revision, news.major);
 
     /// <summary>
-    /// At start-up, before the setup wizard looks: counts as read what the rule says need not be shown (everything, on a new install), and
-    /// keeps the rest for <see cref="ShowWaiting"/>. A game started for one of the tools' runs shows nothing, and counts nothing as read.
+    /// At start-up, before the setup wizard looks: counts as read what the rule says need not be shown (a new mod's older news), and keeps
+    /// the rest for <see cref="ShowWaiting"/>. A game started for one of the tools' runs shows nothing, and counts nothing as read.
     /// </summary>
     public static void AtStartup()
     {
         if (StartedForARun()) return;
         List<PhobosNewsDef> all = DefDatabase<PhobosNewsDef>.AllDefsListForReading;
         if (all.Count == 0) return;
-        bool newInstall = Read.Count == 0 && FrameworkMod.Settings.setupSeen.Count == 0;
-        NewsPlan plan = NewsRule.AtStartup(Read, all.Select(ItemOf), newInstall);
+        NewsPlan plan = NewsRule.AtStartup(Read, all.Select(ItemOf));
         foreach (NewsItem quiet in plan.Quiet) Read[quiet.Name] = quiet.Revision;
         if (plan.Quiet.Count > 0) LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
-        if (Logger.DebugEnabled) Logger.Debug("News at start-up: " + plan.Show.Count + " to show, " + plan.Quiet.Count + " counted as read" + (newInstall ? " (a new install)." : "."));
+        if (Logger.DebugEnabled) Logger.Debug("News at start-up: " + plan.Show.Count + " to show, " + plan.Quiet.Count + " counted as read.");
         if (!FrameworkMod.Settings.showNews || plan.Show.Count == 0) return;
         var byName = all.ToDictionary(n => n.defName);
         waiting = plan.Show.Select(i => byName[i.Name]).ToList();

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    D'thorga Framework's own news (Framework 0.610.0; docs/development/mod-news.md). Agent-authored, held for the owner's review: minor, so it
-    waits under "Read the news" and opens by itself for nobody until the owner makes it major. How to write news: docs/modding/news.md.
+    D'thorga Framework's own news (Framework 0.610.0; docs/development/mod-news.md). Agent-authored; major on the owner's card of 11 Dec 2026
+    (N1), so it opens once for every player. How to write news: docs/modding/news.md.
   -->
   <Phobos.Framework.News.PhobosNewsDef>
     <defName>PhobosNews_FrameworkNewsWindow</defName>
@@ -10,7 +10,6 @@
     <description>The D'thorga mods, and any other mod that wishes to, can now bring you their big news in this window: a new feature worth knowing about, or something to do before you carry on with a colony.</description>
     <version>0.610.0</version>
     <date>2026-12-11</date>
-    <major>false</major>
     <sections>
       <li>
         <heading>How it works</heading>

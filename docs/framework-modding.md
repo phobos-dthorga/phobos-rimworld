@@ -1297,7 +1297,7 @@ from a pad of its own. Its names are promised from 0.608.0 ([stability](modding/
 
 Your mod's big news on the main menu, once, in a window of one piece of news to a page, with an archive of every mod's news in D'thorga
 Framework's settings: a `PhobosNewsDef` in XML, with no code. [News for your players](modding/news.md) has every field and an example
-mod with no code at all. Its names are not promised yet ([stability](modding/stability.md)).
+mod with no code at all. Its names are promised from 0.611.0 ([stability](modding/stability.md)).
 
 ## Pictures, fades and progress bars
 

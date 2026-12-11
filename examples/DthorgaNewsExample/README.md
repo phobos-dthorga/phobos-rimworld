@@ -11,8 +11,7 @@ examples are taken from these files.
 - **Rename before you publish**: the `packageId` first, then the `DthorgaNewsExample` prefix on each `defName`. The news window remembers
   what each player has read by `defName`, so **a renamed piece of news shows again** to everybody.
 - **Big news opens once.** To show a piece again after changing it, raise its `revision`; a new version gets a new piece of news.
-- **A player who installs your mod for the first time sees only its newest big news**, and nobody new to D'thorga Framework sees any at
-  first: the setup wizard welcomes them instead.
+- **A player who installs your mod for the first time sees only its newest big news**, after the setup wizard if it opens.
 - **No donation or shop links**: Ludeon's EULA forbids calls to action of any kind in a mod.
 - **Safe to add to and take out of a save at any time.** News is kept in D'thorga Framework's settings, never in a save.
 
@@ -35,4 +34,5 @@ examples are taken from these files.
 - **On the main menu, version 1.1.0's news opens by itself**: your mod's name, the headline, "Version 1.1.0, 2026-12-11", its two
   sections, and a **Source** button that opens the page in your browser.
 - **Restart the game: it does not open again.**
-- **Open Options, Mod settings, D'thorga Framework, and press Read the news**: both pieces are there, newest first, with every other mod's.
+- **Press News on the main menu** (or Read the news in D'thorga Framework's settings): both pieces are there, newest first, with every
+  other mod's.

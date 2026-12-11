@@ -273,12 +273,12 @@ public class FrameworkSettings : ModSettings
 /// breathes, the game's and other mods' gases reused first, and the framework's own additive room gases), the health layer the
 /// medical mods share (who the doctors look after, how dangerous a condition is, per-pawn care choices) and the small helpers the
 /// mods used to repeat, and keeps the game's log going past its message limit. It references no other mod's assembly; it uses
-/// Harmony (since 0.205.0) where the game has no other way in: the Architect's sub-tabs and the loop watch.
+/// Harmony (since 0.205.0) where the game has no other way in: the Architect's sub-tabs, the loop watch and the main menu's News button.
 /// </summary>
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.610.0";
+    public const string ModVersion = "0.611.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 

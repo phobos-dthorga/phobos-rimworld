@@ -20,17 +20,17 @@ public class NewsRuleTests
     static List<string> Names(IEnumerable<NewsItem> items) => items.Select(i => i.Name).ToList();
 
     [Fact]
-    public void ANewInstallShowsNothingAndCountsEverythingAsSeen()
+    public void ANewInstallShowsEachModsNewestAndCountsTheRestAsSeen()
     {
-        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { RadioOld, RadioNew, FrameworkNew }, newInstall: true);
-        Assert.Empty(plan.Show);
-        Assert.Equal(new[] { "RadioOld", "RadioNew", "FrameworkNew" }, Names(plan.Quiet));
+        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { RadioOld, RadioNew, FrameworkNew });
+        Assert.Equal(new[] { "FrameworkNew", "RadioNew" }, Names(plan.Show));
+        Assert.Equal(new[] { "RadioOld" }, Names(plan.Quiet));
     }
 
     [Fact]
     public void AModNewToThePlayerShowsOnlyItsNewest()
     {
-        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { RadioOld, RadioNew }, newInstall: false);
+        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { RadioOld, RadioNew });
         Assert.Equal(new[] { "RadioNew" }, Names(plan.Show));
         Assert.Equal(new[] { "RadioOld" }, Names(plan.Quiet));
     }
@@ -40,7 +40,7 @@ public class NewsRuleTests
     {
         var older = Item("RadioOlder", "Radio", "0.200.0", 2);
         var seen = new Dictionary<string, int> { ["RadioOlder"] = 1 };
-        NewsPlan plan = NewsRule.AtStartup(seen, new[] { older, RadioOld, RadioNew }, newInstall: false);
+        NewsPlan plan = NewsRule.AtStartup(seen, new[] { older, RadioOld, RadioNew });
         Assert.Equal(new[] { "RadioNew", "RadioOld" }, Names(plan.Show));
         Assert.Empty(plan.Quiet);
     }
@@ -49,14 +49,14 @@ public class NewsRuleTests
     public void NewsSeenIsNotShownAgainUntilItsRevisionRises()
     {
         var seen = new Dictionary<string, int> { ["RadioNew"] = 1 };
-        Assert.Empty(NewsRule.AtStartup(seen, new[] { RadioNew }, false).Show);
-        Assert.Equal(new[] { "RadioNew" }, Names(NewsRule.AtStartup(seen, new[] { RadioNew with { Revision = 2 } }, false).Show));
+        Assert.Empty(NewsRule.AtStartup(seen, new[] { RadioNew }).Show);
+        Assert.Equal(new[] { "RadioNew" }, Names(NewsRule.AtStartup(seen, new[] { RadioNew with { Revision = 2 } }).Show));
     }
 
     [Fact]
     public void MinorNewsNeverOpensByItselfAndIsNotCountedAsSeen()
     {
-        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { FrameworkMinor }, newInstall: false);
+        NewsPlan plan = NewsRule.AtStartup(new Dictionary<string, int>(), new[] { FrameworkMinor });
         Assert.Empty(plan.Show);
         Assert.Empty(plan.Quiet);
     }
@@ -66,7 +66,7 @@ public class NewsRuleTests
     {
         var seen = new Dictionary<string, int> { ["RadioOlder"] = 1 };
         var older = Item("RadioOlder", "Radio", "0.200.0", 2);
-        NewsPlan plan = NewsRule.AtStartup(seen, new[] { RadioOld, older, RadioNew, FrameworkNew }, false);
+        NewsPlan plan = NewsRule.AtStartup(seen, new[] { RadioOld, older, RadioNew, FrameworkNew });
         Assert.Equal(new[] { "FrameworkNew", "RadioNew", "RadioOld" }, Names(plan.Show));
     }
 

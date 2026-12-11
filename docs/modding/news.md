@@ -9,13 +9,14 @@ for word from its files. The design is [docs/development/mod-news.md](../develop
 
 ## Read this first (gotchas)
 
-- **Your mod needs D'thorga Framework 0.610.0 or later**, loaded before it, and nothing else: no assembly, no Harmony.
+- **Your mod needs D'thorga Framework 0.610.0 or later**, loaded before it, and nothing else: no assembly, no Harmony. **0.611.0 or later**
+  for a new player to see your news after the setup wizard, and for the News button on the main menu.
 - **News is remembered by `defName`**, in each player's D'thorga Framework settings, never in a save. **Never rename a piece of news**
   once published: everybody would see it again. Give each version's news a `defName` of its own, prefixed with your mod's name.
 - **To show a piece again** after changing what it says, raise its `revision` (it starts at 1).
 - **Who sees what**, so you are not surprised:
-  - A player **new to D'thorga Framework** sees no news at first: the setup wizard welcomes them, and everything there is counted as read.
-  - A player who **adds your mod** to a game they already play sees only **your newest** big news; the older is counted as read.
+  - A player who **adds your mod**, or is **new to D'thorga Framework**, sees only **your newest** big news, after the setup wizard; the
+    older is counted as read.
   - A player who **updates** your mod sees **each piece of your big news they have not read**, newest first.
   - **Minor news** (`<major>false</major>`) never opens by itself. It waits in the archive.
   - The window opens **after the setup wizard closes**, never over it, and only on the main menu: a game started straight into a save
@@ -26,8 +27,8 @@ for word from its files. The design is [docs/development/mod-news.md](../develop
   mods, settings and versions, as a changelog does.
 - **Translating**: every text is a Def's field, translated with `DefInjected` like any other Def's (`label`, `description`, and each
   section's `heading`, `text` and `lines`, each link's `label`).
-- **These names are not promised yet** ([stability](stability.md)): `PhobosNewsDef` and its fields may still be renamed before the
-  first public release, with a "For modders" line in D'thorga Framework's changelog if they are.
+- **These names are promised from Framework 0.611.0** ([stability](stability.md)): `PhobosNewsDef`, `PhobosNewsSection` and
+  `PhobosNewsLink`, their XML fields and what they mean. A field may be added.
 
 ## Your first piece of news
 
@@ -134,7 +135,7 @@ It is one file with nothing to install (Python 3.9 or newer); [your first hour](
 
 ## In the game
 
-- **Read the news**, in Options, Mod settings, D'thorga Framework, opens every mod's news, read or not, mod by mod in the load order and
+- **News**, on the main menu under Mods, and **Read the news**, in Options, Mod settings, D'thorga Framework, open every mod's news, read or not, mod by mod in the load order and
   each mod's newest first. **All news** at the foot lists them all, to go straight to one.
 - **Show a mod's big news when it updates**, in the same place, is on by default.
 - With **Seen in play** on (D'thorga Framework's developer settings), the window notes itself when it opens.
