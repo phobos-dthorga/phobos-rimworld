@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** design only; nothing here is built. Rows MS1 to MS15. The owner answered its five questions on 11 Dec 2026, each the
+**Status (12 Dec 2026):** design only; nothing here is built. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
@@ -147,8 +147,8 @@ flowchart LR
 | MS10 | **One log, one alert** | One machine log; "Machine needs seeing to" covers every building machine | **Lets** a fault be found by reading | C# | None |
 | MS11 | **The building's window** | A card asks: vehicle-style cards, stage words and graphs for every machine, with the painted cutaway only where a painting is bought | **Lets** every machine be read, not only the painted ones | C#, drawn only while open | None |
 | MS12 | **Reactions as one system kind** | `ProcessPlant` runs inside the model as one kind of system | **Lets** a building have a motor and a reaction both | C# | Low: the plant tests hold it |
-| MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model [O, 11 Dec 2026] | As MH1 to MH8 | XML on MS4 | As MH4 |
-| MS14 | **The first machines** | Power and the chipper [O, 11 Dec 2026]: the radioisotope generator, standby batteries and generator sets, with the power-net ledger, and the wood chipper (GZ22): motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
+| MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model [O, 12 Dec 2026] | As MH1 to MH8 | XML on MS4 | As MH4 |
+| MS14 | **The first machines** | Power and the chipper [O, 12 Dec 2026]: the radioisotope generator, standby batteries and generator sets, with the power-net ledger, and the wood chipper (GZ22): motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
 | MS15 | **Measured first** | `PhobosTiming` sections for the machine comp and the ledger; a cost line for each machine kind in this record | **Stops** widening without figures | C# | None |
 
 ## Risk and settings
@@ -218,7 +218,7 @@ listed in [performance savings, round two](performance-savings.md#what-one-syste
 
 ## Answered on the Decisions page
 
-Answered by the owner on the Decisions page, 11 Dec 2026, each the agent's lean. Every option offered is listed.
+Answered by the owner on the Decisions page, 12 Dec 2026, each the agent's lean. Every option offered is listed.
 
 | Question | Options | Answer [O] |
 | --- | --- | --- |

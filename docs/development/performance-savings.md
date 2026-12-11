@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (11 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is listed (R1 to R12 today, U1 to U7 with one systems model) and **not built**.
+**Status (11 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is [built in part](#what-round-two-built-12-dec-2026) (Framework 0.617.1, Radio Framework 0.402.1, Factory Additions 0.19.1: R1, R2, R4, R6, R10, R11, R12), not yet measured; R5 and R7 wait on the Decisions page, R3 on a design; U1 to U7 come with one systems model.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -230,6 +230,26 @@ The vehicles' whole model takes about 0.2 ms a tick today, four times its 0.05 m
 | **U7** | Every machine on the game's rare-tick spread, each kind timed by its own `PhobosTiming` section | No map-wide sweep in one tick, and each kind's cost always visible in a recording |
 
 **U1 and U2 belong in slice 1**, the core move, since that slice rewrites the look anyway; U3 to U5 come with the building comp (slice 2).
+
+### What round two built (12 Dec 2026)
+
+The owner's go of 12 Dec 2026: "Yes, let's proceed", to building R1 to R12 save R7. Each is its own commit; the owner's next recording on the
+same save measures them, against `20261210-054831`.
+
+| # | What became of it | Version |
+| --- | --- | --- |
+| R1 | **Built.** The walk between two tiles is kept for the game (`TileAir.KeptLeg`, at most 4,096 legs); each tile's hills are still read afresh, as another mod may change them in play | Framework 0.617.1, Radio Framework 0.402.1 |
+| R2 | **Built.** `BeltGate` keeps the cells of the storage the pull's prefix acts on, by map and cell | Factory Additions 0.19.1 |
+| R4 | **Built.** The state first, the item count only while Waiting | Factory Additions 0.19.1 |
+| R6 | **Built.** An array by the Def's index; safe from any thread, as an answer is one byte written the same by whoever works it out | Framework 0.617.1 |
+| R10 | **Built.** | Framework 0.617.1 |
+| R11 | **Built otherwise than listed.** The time was in the cargo fridge's reader, which the game runs for every pawn's pack: it asked the vehicle for its systems by the game's search, and now through Vehicle Framework's kept comps (`GetCachedComp`, all of a vehicle's comps, the last found first). The registry's own lookup is left as it was | Framework 0.617.1 |
+| R12 | **Built.** Through `DefComps`, with no lists made | Radio Framework 0.402.1 |
+| R3 | **Not built: it needs a design first**, under the radio's rule that a design states its cost and what makes it run again. A kept link must know when walls, doors, the noise sources or either end's gear change; the noise snapshot already has a signature, the walls and doors have none | |
+| R5 | **Not built: it goes against the owner's rule of 13 Nov 2026** ("pipes and conduits go when the engine starts and come back when it stops"), and Vehicles at Work's vehicles do drive off once started. A card asks | |
+| R7 | **Not built**: a card asks, as players would see it | |
+| R8 | **Not needed**: triage already asks once a recipe in each pass (`TriagePlanner.IngredientsPresent` keeps its answers for the pass); what is left is the game's own search for ingredients | |
+| R9 | **Not built: nothing worth gaining.** An unextended comp already answers from one set lookup; only an extended one asks the runtime too | |
 
 ## Measuring it
 
