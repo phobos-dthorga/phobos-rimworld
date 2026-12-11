@@ -624,16 +624,18 @@ public class Window_SatellitePlanner : KitPanel
 public static class SatellitePlannerGlobe
 {
     /// <summary>What a satellite is for, by its colour on the planner.</summary>
-    public enum Kind { Voice, Mail, Telescope, Geostationary }
+    public enum Kind { Voice, Mail, Telescope, Geostationary, Recon }
 
     public static Kind KindOf(WorldObject_PhobosSatellite satellite) =>
-        satellite.Geostationary ? Kind.Geostationary : satellite.Payload.telescope != null ? Kind.Telescope : satellite.Payload.CarriesMail ? Kind.Mail : Kind.Voice;
+        satellite.Geostationary ? Kind.Geostationary : satellite.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? Kind.Recon : satellite.Payload.telescope != null ? Kind.Telescope : satellite.Payload.CarriesMail ? Kind.Mail : Kind.Voice;
 
     /// <summary>A legend entry's colour: its kind Def's planner colour (Radio 0.394.0; the HF rose's palette before, the same colours).</summary>
     public static Color ColourOf(Kind kind) => (kind switch
     {
         Kind.Geostationary => RadioSatelliteDefOf.PhobosRadio_SpaceKindGeo,
         Kind.Telescope => RadioSatelliteDefOf.PhobosRadio_SpaceKindTelescope,
+        // Radio 0.398.0: the recon satellite's.
+        Kind.Recon => RadioSatelliteDefOf.PhobosRadio_SpaceKindRecon,
         Kind.Mail => RadioSatelliteDefOf.PhobosRadio_SpaceKindMail,
         _ => RadioSatelliteDefOf.PhobosRadio_SpaceKindSatellite,
     }).plannerColour;

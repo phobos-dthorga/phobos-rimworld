@@ -199,7 +199,7 @@ public class Window_SatellitePasses : KitPanel
             }
         }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
-            : (card.Satellite.Payload.telescope != null ? "PhobosRadioSky_PassNote" : card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
+            : (card.Satellite.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_PassNote" : card.Satellite.Payload.telescope != null ? "PhobosRadioSky_PassNote" : card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
         if (card.OnBy != null) note = card.OnBy;
         if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;

@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RADIO = ROOT / 'src' / 'PhobosRadio' / 'Space' / 'Satellites.cs'
 KIT = ROOT / 'src' / 'PhobosFramework' / 'Space' / 'WorldObject_PhobosSpaceThing.cs'
 DEFS = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Satellites.xml'
+RECON_DEFS = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Recon.xml'
+RECON = ROOT / 'src' / 'PhobosRadio' / 'Recon'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'satellite-save' / 'satellites.xml'
 CLASS = 'Phobos.Radio.Services.WorldObject_PhobosSatellite'
 
@@ -76,6 +78,9 @@ class SatelliteSaveKeys(unittest.TestCase):
         defs = ET.parse(DEFS).getroot()
         found = [d.findtext('worldObjectClass') for d in defs.iter('WorldObjectDef') if d.findtext('defName') == 'PhobosRadio_SatelliteInOrbit']
         self.assertEqual([CLASS], found)
+        # Radio 0.398.0: the recon satellite has a world object of its own, for its camera part, of the same class.
+        recon = [d.findtext('worldObjectClass') for d in ET.parse(RECON_DEFS).getroot().iter('WorldObjectDef')]
+        self.assertEqual([CLASS], recon)
 
     def test_it_saves_exactly_the_keys_saves_hold(self):
         self.assertEqual(SAVED, self.saved_keys())
@@ -111,14 +116,14 @@ class SatelliteSaveKeys(unittest.TestCase):
 
     def test_each_satellite_item_names_its_own_kind_in_the_orbit_it_flew(self):
         """Radio 0.390.0, the owner's card: one kind for each satellite item; the two geostationary items still fly geostationary."""
-        defs = ET.parse(DEFS).getroot()
-        kinds = {d.findtext('defName'): d.get('ParentName') for d in defs.iter('Phobos.Framework.Space.PhobosSpaceKindDef') if d.findtext('defName')}
+        roots = [ET.parse(DEFS).getroot(), ET.parse(RECON_DEFS).getroot()]
+        kinds = {d.findtext('defName'): d.get('ParentName') for defs in roots for d in defs.iter('Phobos.Framework.Space.PhobosSpaceKindDef') if d.findtext('defName')}
         named = {}
-        for thing in defs.iter('ThingDef'):
+        for thing in (t for defs in roots for t in defs.iter('ThingDef')):
             for li in thing.iter('li'):
                 if li.get('Class') == 'Phobos.Radio.Services.PhobosSatellitePayload':
                     named[thing.findtext('defName')] = li.findtext('kind')
-        self.assertEqual(6, len(named))
+        self.assertEqual(7, len(named))
         self.assertEqual(len(named), len(set(named.values())), 'each satellite item has a kind of its own')
         for item, kind in named.items():
             self.assertIn(kind, kinds, f'{item} names {kind}, which is not defined')
@@ -145,6 +150,33 @@ class SatelliteSaveKeys(unittest.TestCase):
             self.assertEqual([], LOOK.findall(class_body(bases, base)), f'the kit\'s {base} must save by the names it is given, never a fixed one')
         # The lists are of the Radio's own classes, so a save writes no class name for an element, as before.
         self.assertRegex(plans, r'WorldComponent_PhobosSatellitePlans\s*:\s*WorldComponent_PhobosSpacePlans<PlannedLaunch,\s*PlannedPlace>')
+
+    def test_the_recon_pictures_keep_their_names(self):
+        """Radio 0.398.0 (docs/development/recon-satellites.md, RS6, RS9 and RS11): a recon satellite's pictures and asks are saved with its camera
+        part, and the pictures at home and the marks with the satellite mail's game component. Each class by name in its namespace, each key exactly
+        as first published: never to change."""
+        expected = {
+            ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks'},
+            ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
+                                               'PhobosReconHardship'},
+            ('ReconPicture.cs', 'ReconPicture'): {'PhobosReconId', 'PhobosReconTile', 'PhobosReconPlace', 'PhobosReconTaken', 'PhobosReconLook',
+                                                  'PhobosReconSharpness', 'PhobosReconTasked', 'PhobosReconBy', 'PhobosReconQuickDown', 'PhobosReconDown',
+                                                  'PhobosReconQuick', 'PhobosReconHome', 'PhobosReconSeen'},
+            ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
+            ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
+                                               'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines'},
+            ('ReconPictures.cs', 'ReconPictures'): {'PhobosReconWaiting', 'PhobosReconMarks', 'PhobosReconNextId'},
+        }
+        for (file, name), keys in expected.items():
+            text = (RECON / file).read_text(encoding='utf-8')
+            self.assertRegex(text, r'(?m)^namespace\s+Phobos\.Radio\.Recon\s*;')
+            self.assertEqual(keys, set(LOOK.findall(class_body(text, name))), f'{name} saves other keys than saves hold')
+        # The kinds of thing a picture holds are saved by name: never renamed.
+        rule = (ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'ReconRule.cs').read_text(encoding='utf-8')
+        for name in ('Town', 'Camp', 'Convoy', 'Fight', 'Wreck', 'Ruin', 'Wide', 'Close'):
+            self.assertRegex(rule, r'(?m)^\s+' + name + ',')
+        # The satellite's own keys stay as they were: the camera adds none to it.
+        self.assertEqual(SAVED, self.saved_keys())
 
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')

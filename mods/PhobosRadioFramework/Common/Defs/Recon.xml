@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Radio 0.398.0 (docs/development/recon-satellites.md, RS1 and RS5 to RS9): a recon satellite with a camera, the first new kind on the satellite kit.
+       It pictures what the world holds along its track by day, keeps the pictures in its memory, and sends them down as files over a pass at the
+       link's real speed, their small quick looks first. A researcher reads each one at a research bench. Every figure is authored, for the owner to
+       revise: cost, work, research, the picture sizes (RS5: 20 MB wide, 200 MB close, 0.5 MB quick), the memory (RS6: 2 GB) and the camera's strip. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ReconSatellites</defName>
+    <label>recon satellites</label>
+    <description>Put a camera in orbit. It pictures towns, camps and convoys along its track by day and sends the pictures home as data when it passes over a home whose radio station has a data modem. A researcher reads each picture at a research bench, and what was seen goes on the world map with its date.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Satellites</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>3.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteRecon</defName>
+    <label>recon satellite</label>
+    <description>An earth-watching camera satellite on its transport cradle, its telescope tube capped. In orbit it pictures what lies along its track by day: towns, camps, ruins, convoys and fights. Each picture is a large file, kept in its memory until it passes over a home whose radio station has a data modem, and sent down there at the speed the link allows, a small quick look of each first. A researcher reads the pictures at a research bench, and what was seen goes on the world map with its date. Ask it for a close look of any place, and it takes one the next time it passes over in daylight. It passes on no calls and no mail. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteRecon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>90</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>36000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>70</Plasteel>
+      <Steel>60</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Chemfuel>200</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_ReconSatellites</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindRecon</kind>
+        <relaysCalls>false</relaysCalls>
+        <carriesMail>false</carriesMail>
+        <mailRadio>PhobosRadio_SatelliteReconRadio</mailRadio>
+        <!-- RS6: 2 GB, a hundred wide looks or ten close ones. -->
+        <memoryMegabytes>2000</memoryMegabytes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Its downlink: the mail satellite's bands and modems, with a small steered antenna of 8 dBi (between the mail satellite's 2 and the geostationary
+       one's 13) [authored]. At its best a pass brings down a wide look and many quick looks; a close look takes several passes. A faster microwave
+       downlink with a tracking dish on the ground (RS7) is for a later slice. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteReconRadio</defName>
+    <label>recon satellite downlink</label>
+    <description>The radio and modems aboard a recon satellite, which send its pictures down. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
+        <transmitPowerWatts>10</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>8</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Its kind: a low orbit like the others, its own world object (for its camera part), a planner colour of its own (a pale rose) and its item's picture. -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindRecon</defName>
+    <label>recon satellite</label>
+    <description>A camera satellite. It circles the planet in a low orbit, once a lap, picturing what lies along its track by day.</description>
+    <worldObject>PhobosRadio_ReconSatelliteInOrbit</worldObject>
+    <plannerColour>(1, 0.55, 0.65)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <!-- The recon satellite in orbit: the radio's satellite, as every one of ours is, with the camera as its part (the satellite kit's parts are comps). -->
+  <WorldObjectDef>
+    <defName>PhobosRadio_ReconSatelliteInOrbit</defName>
+    <label>recon satellite</label>
+    <description>A recon satellite of yours in orbit. It pictures what lies along its track by day and sends the pictures down when it passes over a home that can hear it. Ask it for a close look of any place.</description>
+    <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosSatellite</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Phobos/Radio/Satellites/Satellite</expandingIconTexture>
+    <expandingIconPriority>80</expandingIconPriority>
+    <canHaveFaction>false</canHaveFaction>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <comps>
+      <li Class="Phobos.Radio.Recon.WorldObjectCompProperties_ReconCamera">
+        <!-- RS1: a strip two tiles either side of the track; pictures only with the sun up (the game's glow of 0.3, about dawn and dusk). -->
+        <wideHalfTiles>2</wideHalfTiles>
+        <leastSunGlow>0.3</leastSunGlow>
+        <wideMegabytes>20</wideMegabytes>
+        <closeMegabytes>200</closeMegabytes>
+        <quickMegabytes>0.5</quickMegabytes>
+        <wideAgainHours>12</wideAgainHours>
+      </li>
+    </comps>
+  </WorldObjectDef>
+
+  <JobDef>
+    <defName>PhobosRadio_ReadReconPicture</defName>
+    <driverClass>Phobos.Radio.Recon.JobDriver_PhobosReadReconPicture</driverClass>
+    <reportString>reading a satellite picture of {PLACE}.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- RS9: above the game's own research (100) and below the sky's strips (104). -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_ReadReconPicture</defName>
+    <label>read satellite pictures</label>
+    <giverClass>Phobos.Radio.Recon.WorkGiver_PhobosReadReconPicture</giverClass>
+    <workType>Research</workType>
+    <verb>read a satellite picture at</verb>
+    <gerund>reading a satellite picture at</gerund>
+    <priorityInType>103</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

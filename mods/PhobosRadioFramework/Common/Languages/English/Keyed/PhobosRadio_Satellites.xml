@@ -92,6 +92,7 @@
   <PhobosSatPlan_Kind_Mail>Mail and data</PhobosSatPlan_Kind_Mail>
   <PhobosSatPlan_Kind_Telescope>Telescope</PhobosSatPlan_Kind_Telescope>
   <PhobosSatPlan_Kind_Geostationary>Geostationary</PhobosSatPlan_Kind_Geostationary>
+  <PhobosSatPlan_Kind_Recon>Recon</PhobosSatPlan_Kind_Recon>
   <PhobosSatPlan_CoverNote>The next day from now. Each strip is a satellite while it is up; the top strip of each place is all of them together, with the gaps in red.</PhobosSatPlan_CoverNote>
   <PhobosSatPlan_Now>now</PhobosSatPlan_Now>
   <PhobosSatPlan_HoursOn>+{HOURS} h</PhobosSatPlan_HoursOn>

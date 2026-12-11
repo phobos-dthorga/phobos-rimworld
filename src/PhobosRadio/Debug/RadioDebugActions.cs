@@ -220,6 +220,26 @@ public static class RadioDebugActions
         else Log.Message("[PhobosRadio] Select a colonist first.");
     }
 
+    /// <summary>Radio 0.398.0 (docs/development/recon-satellites.md): a recon satellite in orbit over the current map, for testing.</summary>
+    [DebugAction(Category, "Recon: launch a recon satellite here", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void LaunchRecon()
+    {
+        if (Find.CurrentMap is not { } map || DefDatabase<ThingDef>.GetNamedSilentFail("PhobosRadio_SatelliteRecon") is not { } item) return;
+        Log.Message($"[PhobosRadio] {Satellites.PutInOrbit(map.Tile, item).Label} is in orbit.");
+    }
+
+    /// <summary>Radio 0.398.0: every picture aboard every recon satellite is at home at once, for testing.</summary>
+    [DebugAction(Category, "Recon: bring every picture home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void BringReconHome() => Log.Message($"[PhobosRadio] {Recon.ReconPictures.BringHome()} recon picture(s) and quick look(s) came home. With none: no recon satellite has taken any yet.");
+
+    /// <summary>Radio 0.398.0: the selected colonist reads every recon picture at home at once, for testing.</summary>
+    [DebugAction(Category, "Recon: read every picture (selected colonist)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ReadRecon()
+    {
+        if (Find.Selector.SingleSelectedThing is Pawn { IsColonist: true } reader) Log.Message($"[PhobosRadio] {Recon.ReconPictures.ReadAll(reader)} recon picture(s) read.");
+        else Log.Message("[PhobosRadio] Select a colonist first.");
+    }
+
     /// <summary>Radio 0.160.0: gives every joint project the bench work its next round needs, for testing.</summary>
     [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");

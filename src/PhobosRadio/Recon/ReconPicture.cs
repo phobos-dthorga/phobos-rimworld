@@ -1,0 +1,132 @@
+using System.Collections.Generic;
+using Phobos.Radio.Physics;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Recon;
+
+/// <summary>
+/// One thing the world held at a place when a picture was taken (Radio 0.398.0; docs/development/recon-satellites.md, RS1): what kind of thing,
+/// its name and owner as they were then, and a town's siege and hard times. Honest data from the world and the economy, never a roll, never people.
+/// Saved with its picture.
+/// </summary>
+public sealed class ReconSeen : IExposable
+{
+    public ReconSeenKind kind;
+    public string label = "";
+    public string faction = "";
+    /// <summary>The town it was, for the economy's "known" gate (RS12); null for anything else, or once the town is gone.</summary>
+    public Settlement? town;
+    public bool besieged, hardship;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref kind, "PhobosReconKind");
+        Scribe_Values.Look(ref label, "PhobosReconLabel", "");
+        Scribe_Values.Look(ref faction, "PhobosReconFaction", "");
+        Scribe_References.Look(ref town, "PhobosReconTown");
+        Scribe_Values.Look(ref besieged, "PhobosReconBesieged");
+        Scribe_Values.Look(ref hardship, "PhobosReconHardship");
+    }
+}
+
+/// <summary>
+/// A picture a recon satellite took (Radio 0.398.0; RS1, RS5 to RS7): a file with a size, made once as the satellite crossed a place, aboard until
+/// it has come down a real link, then waiting at a home to be read (RS9). Its quick look (the small copy, sent first) comes down on its own and
+/// may be read before the whole. Saved, aboard with its satellite's camera, or at home with the colony's pictures.
+/// </summary>
+public sealed class ReconPicture : IExposable
+{
+    public int id;
+    public PlanetTile tile;
+    /// <summary>The place, in words, when it was taken: the town there, or the ground.</summary>
+    public string place = "";
+    /// <summary>When it was taken, in game ticks.</summary>
+    public int taken;
+    public ReconLook look;
+    /// <summary>Its sharpness (<see cref="ReconRule.Sharpness"/>), worked out when it was taken.</summary>
+    public float sharpness;
+    /// <summary>Whether the player asked for it (a close look): such a picture is never pushed out for room (RS6).</summary>
+    public bool tasked;
+    /// <summary>The satellite that took it, by call sign.</summary>
+    public string by = "";
+    /// <summary>How many bits of its quick look and of the whole are down so far.</summary>
+    public float quickDown, down;
+    /// <summary>At home: whether this is only its quick look, and the home it came to.</summary>
+    public bool quick;
+    public MapParent? home;
+    public List<ReconSeen> seen = new();
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosReconId");
+        Scribe_Values.Look(ref tile, "PhobosReconTile");
+        Scribe_Values.Look(ref place, "PhobosReconPlace", "");
+        Scribe_Values.Look(ref taken, "PhobosReconTaken");
+        Scribe_Values.Look(ref look, "PhobosReconLook");
+        Scribe_Values.Look(ref sharpness, "PhobosReconSharpness");
+        Scribe_Values.Look(ref tasked, "PhobosReconTasked");
+        Scribe_Values.Look(ref by, "PhobosReconBy", "");
+        Scribe_Values.Look(ref quickDown, "PhobosReconQuickDown");
+        Scribe_Values.Look(ref down, "PhobosReconDown");
+        Scribe_Values.Look(ref quick, "PhobosReconQuick");
+        Scribe_References.Look(ref home, "PhobosReconHome");
+        Scribe_Collections.Look(ref seen, "PhobosReconSeen", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        seen ??= new List<ReconSeen>();
+        seen.RemoveAll(one => one == null);
+    }
+
+    /// <summary>The sharpness a reader works from: the whole's, or its quick look's.</summary>
+    public double ReadSharpness => quick ? ReconRule.Quick(sharpness) : sharpness;
+
+    /// <summary>A copy of it as its quick look, for a home.</summary>
+    public ReconPicture QuickCopy(MapParent at) => new()
+    {
+        id = id, tile = tile, place = place, taken = taken, look = look, sharpness = sharpness, tasked = tasked, by = by,
+        quickDown = quickDown, down = 0f, quick = true, home = at, seen = new List<ReconSeen>(seen),
+    };
+}
+
+/// <summary>A close look the player asked a recon satellite for (RS1): the place, and when it was asked. Saved with the camera.</summary>
+public sealed class ReconTask : IExposable
+{
+    public PlanetTile tile;
+    public int asked;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref tile, "PhobosReconTaskTile");
+        Scribe_Values.Look(ref asked, "PhobosReconTaskAsked");
+    }
+}
+
+/// <summary>
+/// What a reading found at a place, as a dated mark on the world map (RS11): the lines found, when the picture was taken and read, and by whom.
+/// One a place, the newest picture's. Saved with the colony's pictures; forgotten once old enough.
+/// </summary>
+public sealed class ReconMark : IExposable
+{
+    public PlanetTile tile;
+    public string place = "";
+    public int taken, read;
+    public string reader = "";
+    /// <summary>The plainest thing found, for its colour; none when nothing was.</summary>
+    public int first = -1;
+    public ReconSeenKind? First => first < 0 ? null : (ReconSeenKind)first;
+    public bool quick;
+    public List<string> lines = new();
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref tile, "PhobosReconMarkTile");
+        Scribe_Values.Look(ref place, "PhobosReconMarkPlace", "");
+        Scribe_Values.Look(ref taken, "PhobosReconMarkTaken");
+        Scribe_Values.Look(ref read, "PhobosReconMarkRead");
+        Scribe_Values.Look(ref reader, "PhobosReconMarkReader", "");
+        Scribe_Values.Look(ref first, "PhobosReconMarkFirst", -1);
+        Scribe_Values.Look(ref quick, "PhobosReconMarkQuick");
+        Scribe_Collections.Look(ref lines, "PhobosReconMarkLines", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) lines ??= new List<string>();
+    }
+}

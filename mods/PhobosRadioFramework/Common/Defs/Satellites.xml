@@ -613,6 +613,7 @@
             <li>PhobosRadio_SatelliteGeo</li>
             <li>PhobosRadio_SatelliteBigDish</li>
             <li>PhobosRadio_SatelliteTelescope</li>
+            <li>PhobosRadio_SatelliteRecon</li>
           </thingDefs>
         </fuelFilter>
         <fuelCapacity>1</fuelCapacity>

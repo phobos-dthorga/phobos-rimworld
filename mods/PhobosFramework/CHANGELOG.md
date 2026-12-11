@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.613.0] - 2026-12-11 - Draft
+
+### For modders
+
+- **A part of a thing in orbit can work once a look.** Derive a world object comp from WorldObjectComp_PhobosSpacePart and the satellite
+  kit's base calls its Look every 250 ticks, after the thing's own, so a part needs no tick of its own. D'thorga Radio Framework's recon
+  camera is the first.
+
 ## [0.612.0] - 2026-12-11 - Draft
 
 ### Added

@@ -48,10 +48,13 @@ public class PhobosSatellitePayload : PhobosSpacePayload
     public UnfoldingDish? dish;
     /// <summary>A radio telescope (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16): it listens to the sky, and its <see cref="mailRadio"/> and memory serve what it hears, never mail.</summary>
     public SkyTelescope? telescope;
+    /// <summary>Whether its mail radio and memory carry the colony's mail (Radio 0.398.0): a recon satellite's carry its own pictures instead
+    /// (docs/development/recon-satellites.md, RS6 and RS7), as a telescope's carry what it hears.</summary>
+    public bool carriesMail = true;
 
     /// <summary>Whether it passes data at all: mail, or a telescope's strips of the sky.</summary>
     public bool CarriesData => mailRadio != null && memoryMegabytes > 0f;
-    public bool CarriesMail => CarriesData && telescope == null;
+    public bool CarriesMail => CarriesData && telescope == null && carriesMail;
     /// <summary>Its kind (Radio 0.388.0; the field is the kit's since 0.389.0; one for each satellite item since 0.390.0): its own, or the communications satellite's.</summary>
     public override PhobosSpaceKindDef Kind => kind ?? RadioSatelliteDefOf.PhobosRadio_SpaceKindSatellite;
     public double MemoryBits => memoryMegabytes * 8e6;
@@ -295,6 +298,7 @@ public static class RadioSatelliteDefOf
     public static PhobosSpaceKindDef PhobosRadio_SpaceKindMail = null!;
     public static PhobosSpaceKindDef PhobosRadio_SpaceKindTelescope = null!;
     public static PhobosSpaceKindDef PhobosRadio_SpaceKindGeo = null!;
+    public static PhobosSpaceKindDef PhobosRadio_SpaceKindRecon = null!;
     public static ResearchProjectDef PhobosRadio_Satellites = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
@@ -381,12 +385,12 @@ public static class Satellites
             slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
         if (launched is not { } sat) return;
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
-            (sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
+            (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_Launched" : sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
                 .Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
         // Radio 0.183.0 (SG13): a big dish sticks now and then, while satellites age.
         if (RadioMod.Settings.satellitesAge && sat.Payload.dish is { } dish && Rand.Chance(dish.stuckChance)) sat.StickDish();
-        string kind = sat.Payload.telescope != null ? "telescope" : sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
+        string kind = sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "recon" : sat.Payload.telescope != null ? "telescope" : sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 

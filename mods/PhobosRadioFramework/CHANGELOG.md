@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.398.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Recon satellites.** A new satellite carries a camera. By day it pictures the towns, camps, ruins, convoys and fights along its track,
+  and each picture is a file kept in its 2 GB memory until it passes over a home whose station has a data modem. There it comes down at the
+  link's real speed, a small quick look of each picture first; a far ground station brings more down. A wide look is about 20 MB, so a good
+  pass brings one down with many quick looks.
+- **Ask for a close look.** Select a recon satellite, or a mark on the world map, to ask for a sharp picture of any place. It is taken on
+  the next daylight pass over it, is never pushed out of the memory, and a letter says when it is home. When the memory is nearly full, the
+  satellite's page and an alert say so before an older picture is lost.
+- **Reading pictures by eye.** A researcher reads each picture at a research bench (Research work, Intellectual): a quick look shows only
+  towns, a wide look camps and convoys too and a town under siege, and only a close look shows a wreck or a town's hard times.
+- **Dated marks on the world map.** What a reading finds stays on the world map as a mark with its age, fading over two months. A town seen
+  in a picture counts as heard of for the living economy from the picture's date.
+- **Pictures down on the satellite planner's needs page**, as a column of its own.
+
+### Save compatibility
+
+- Safe to add to a running game. A recon satellite's pictures and the places asked for are saved with it; the pictures at home and the
+  marks with the colony's satellite mail.
+
 ## [0.397.0] - 2026-12-11 - Draft
 
 ### Added

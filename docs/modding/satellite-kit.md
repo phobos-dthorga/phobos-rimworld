@@ -20,8 +20,9 @@ it, rename it, build it, and see it in the game. Every example below is taken wo
 - **Code never tells kinds apart by name**: it reads a kind's fields (`heightMetres`, `geostationary`, `wear`). Give your own kind
   rather than reusing the Radio's.
 - **A kind's parts are its world object's comps.** Another mod adds a part to your kind by patching that world object Def's `comps`
-  list. A part ticks only if its comp does, and the kit's base already looks every 250 ticks: put your work there (`Look`) or read the
-  base, rather than ticking a comp.
+  list. A part ticks only if its comp does, and the kit's base already looks every 250 ticks: put your work there (`Look`), derive the
+  part from `WorldObjectComp_PhobosSpacePart` (Framework 0.613.0), whose `Look` the base calls after its own, or read the base, rather than
+  ticking a comp.
 - **A launcher is loaded as fuel.** Its building needs a `CompProperties_Refuelable` that takes the payload items, with a capacity of 1
   and a consumption rate of 0. If the comp is missing, the game's config check says so. The kit notes which item a colonist loads.
 - **Launch with `Orbit.Launch`** from anywhere, or `CompPhobosLauncher.Launch` from a building. Inside a class derived from the kit's
@@ -43,6 +44,7 @@ All in the namespace `Phobos.Framework.Space`.
 | `PhobosSpaceKindDef` | A kind of thing in orbit, in XML: its world object, `heightMetres`, `geostationary`, `wear`, `plannerColour`, `iconPath` |
 | `PhobosSpaceWear` | How a kind ages: battery wear a day, the worn share, how often a worn one dies and a dead one comes back |
 | `WorldObject_PhobosSpaceThing` | The base for anything in orbit: give `HeightMetres` and `LapTicks` (or a kind), work in `Look`, and its place, ageing and save are done |
+| `WorldObjectComp_PhobosSpacePart` | A part of a kind (a comp on its world object) whose `Look` the base calls each look, after its own: the Radio's recon camera is one |
 | `SpaceSaveKeys` | The names an orbit is saved under: `Kit` for anything new; a mod whose saves already hold others gives those |
 | `PhobosSpacePayload` | A mod extension on an item: the kind it becomes in orbit |
 | `Orbit.Launch` | Makes a kind's world object, sets it up, launches it over a tile heading one way (or into its geostationary slot), and adds it |

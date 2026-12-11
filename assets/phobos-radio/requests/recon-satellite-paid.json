@@ -1,0 +1,27 @@
+[
+ {
+  "name": "sat-recon-item",
+  "title": "Recon satellite, packed (PhobosRadio_SatelliteRecon)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+    "role": "our approved geostationary satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a DIFFERENT satellite, a camera telescope in place of the round dish"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteRecon, the recon satellite with a camera, ready for launch (docs/development/recon-satellites.md, RS1)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
+   "size": "an item drawn at about 1.6 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service; the owner chose by card on 11 Dec 2026 to run it in the slice that builds the recon satellite (\"Run it now\"), about US$0.12 for two tries"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for an earth-watching camera satellite packed for launch, seen from directly above. Image 1 is our approved satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a DIFFERENT satellite.\n\nSquare canvas. The object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. Seen from above, from the top of the canvas to the bottom: the upper half is a long round telescope tube, matte white with two dark grey rings round it, closed at its top end by a round dark lens cover with a thin bright rim. Below it an eight-sided satellite body wrapped in crinkled silver foil, with a small square dark grey radio panel and a short stubby antenna on it. Two folded dark blue solar panel wings are packed flat along both sides of the body, and a small round engine nozzle is at the bottom end. All of it is strapped onto a long olive-grey steel transport cradle with six lifting eyes, whose rails show along both sides, held by two orange straps.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No dish, no text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

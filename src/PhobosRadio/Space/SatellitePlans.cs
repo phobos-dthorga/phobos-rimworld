@@ -54,6 +54,9 @@ public static class LaunchWindows
     public static readonly SpaceNeed Talk = SpaceNeeds.Register("PhobosRadio_Talk", static thing => thing is WorldObject_PhobosSatellite { Payload.relaysCalls: true });
     /// <summary>Data: the satellites that carry mail or a telescope's strips.</summary>
     public static readonly SpaceNeed Data = SpaceNeeds.Register("PhobosRadio_Data", static thing => thing is WorldObject_PhobosSatellite { Payload.CarriesData: true });
+    /// <summary>Recon pictures down (Radio 0.398.0; docs/development/recon-satellites.md, RS7): served by a recon satellite, with its own column on the needs page.</summary>
+    public static readonly SpaceNeed Pictures = SpaceNeeds.Register("PhobosRadio_ReconPictures",
+        static thing => thing.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null, static () => "PhobosRadioRecon_NeedLabel".Translate().Resolve());
 
     static LaunchWindows() { }
 

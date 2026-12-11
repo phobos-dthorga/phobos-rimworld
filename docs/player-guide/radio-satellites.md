@@ -33,6 +33,7 @@
     satellite sees both them and home. Pick a town as a planned place to see it too.
   - **Each radio telescope in orbit** shows the hours it passes over a home or a ground station to send what it hears, and how many
     days its memory lasts without one.
+  - **Pictures down**: the hours a day a [recon satellite](#recon-pictures) passes over each place to send its pictures.
 - **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
   - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.
@@ -58,9 +59,30 @@
 | **Geostationary** (its own research) | 4 | **Always up** for about a third of the world. Calls, mail, and **aircraft in flight with their own radio**. Too far for a hand-held |
 | **Big-dish** (research **unfolding dishes**) | 12 | Geostationary, and **a plain UHF hand-held reaches it**, with nothing to point. 250 plasteel, 60 gold, 16 components, 12 advanced, 900 chemfuel, Crafting 14. **One launch in ten, its dish sticks** for 3 to 15 days |
 | **Radio telescope** | None | [Maps the galaxy](radio-telescopes.md#a-telescope-in-orbit) |
+| **Recon** (its own research) | None | [Pictures the world](#recon-pictures) along its track by day |
 
 - **Batteries last about a year.** A worn satellite is quiet over the night side, and may go silent for good. Launch another in time.
 - **Satellite tracking** (an upgrade for the desk and terminal) keeps the whole pass clean; without it a satellite low in the sky is a few decibels worse.
+
+## Recon pictures
+
+**A recon satellite pictures what lies along its track by day, and the pictures come home as files over the radio.** Research **recon
+satellites** (after communications satellites), make one at the fabrication bench and launch it from the silo.
+
+- **It pictures by day only**, a strip about two tiles either side of its track: towns, camps, ruins, convoys, ships at sea and
+  fights. It never shows people. A place is pictured again only after half a day.
+- **Each picture is a file in its memory** (2 GB): a wide look is about 20 MB, a close look about 200 MB. **It comes down only over a home
+  whose station has a data modem** (or a far ground station), at the link's real speed: a small **quick look** of each picture (0.5 MB)
+  first, then the whole. A good pass brings down about one wide look and many quick looks.
+- **Ask for a close look**: select the satellite, press **Ask for a close look** and pick a place on the world map. It is taken on the next
+  daylight pass over it and **a letter says when it is home**. A close look takes several passes to come down.
+- **When the memory is nearly full**, its page and an alert say so: the next picture nobody asked for pushes out the oldest such one,
+  unseen. A close look you asked for is never pushed out.
+- **A researcher reads each picture at a research bench** (Research work, Intellectual): a quarter of an hour for a quick look, an hour for
+  a wide look, two for a close one. By eye, a quick look shows towns; a wide look camps, convoys and a town under siege too; only a close
+  look shows a wreck, or whether a town is in hard times.
+- **What was read goes on the world map as a mark with its age**, fading over two months; hover over it, or click it, for what was seen
+  and when. A town in a picture counts as heard of for [the living economy](radio-towns.md#good-times-and-hard-times-the-living-economy) from the picture's date.
 
 ## Antennas for the sky
 

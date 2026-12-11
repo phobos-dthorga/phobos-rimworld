@@ -218,8 +218,8 @@ public static class SkySurvey
     public static void Look()
     {
         if (!flying) return;
-        // The mail starts the count of channels again at its look, but only with mail under way.
-        if (SatelliteMail.Items.Count == 0) DataChannels.Begin();
+        // The mail starts the count of channels again at its look, but only with mail under way: if it did not, this does.
+        DataChannels.BeginLook();
         bool any = false;
         foreach (WorldObject_PhobosSatellite satellite in Telescopes())
         {
@@ -291,28 +291,18 @@ public static class SkySurvey
     }
 
     /// <summary>What a telescope has goes down to a home it is over, in the room that home's calls leave, or by one of its far ground stations.</summary>
-    static void SendDown(WorldObject_PhobosSatellite satellite, SkyTelescope telescope, SkyListening listening)
-    {
-        double clock = SatelliteSky.Clock(satellite), from = clock - SatelliteMail.LookTicks;
-        foreach (Map map in Find.Maps)
+    static void SendDown(WorldObject_PhobosSatellite satellite, SkyTelescope telescope, SkyListening listening) =>
+        // Since Radio 0.398.0 the way down is the satellites' own, shared with the recon cameras.
+        SatelliteSky.SendDown(satellite, () =>
         {
-            if (!SatelliteSky.HomeUnder(map)) continue;
-            // Asked of the sky first, which is cheap: nothing more while it is not up, unless a far ground station may hear it instead.
-            if (Backbone.All.Count == 0 && (SatelliteSky.Track(satellite, map.Tile) is not { } track || track.PassAt(from).Rises > clock)) continue;
-            (SkyFigures? sky, Thing? station, DataRoom room, SkyGround? far) = SatelliteSky.Now(satellite, map);
-            if (sky == null || !room.Any) continue;
             double wanted = 0;
             foreach (SkyStrip strip in listening.aboard) wanted += telescope.StripBits - strip.down;
-            double bits = sky.Carry(from, clock, wanted, down: true).Bits;
-            if (bits <= 0) continue;
-            int until = Find.TickManager.TicksGame + SatelliteMail.LookTicks * 2;
-            SatelliteSky.Carry(satellite, far?.Site is WorldObject site ? site.Tile : map.Tile, until);
-            if (far is { Way: { } way }) Backbone.Carry(way, until);
-            else if (station != null) DataChannels.Note(station, sky.Link.WidthAt(sky.Track, clock, sky.Choice), room, "PhobosRadioSky_Crossing".Translate(satellite.Label.Named("CALL")).Resolve());
+            return wanted;
+        }, () => "PhobosRadioSky_Crossing".Translate(satellite.Label.Named("CALL")).Resolve(), (map, bits) =>
+        {
             Receive(satellite, telescope, listening, map, bits);
-            if (listening.aboard.Count == 0) return;
-        }
-    }
+            return listening.aboard.Count > 0;
+        });
 
     static void Receive(WorldObject_PhobosSatellite satellite, SkyTelescope telescope, SkyListening listening, Map map, double bits)
     {
@@ -480,18 +470,8 @@ public static class SkySurvey
     {
         string text = "PhobosRadioSky_Aboard".Translate(satellite.Listening.aboard.Count.Named("COUNT")).Resolve();
         if (satellite.Silent) return text;
-        (Map Home, int Ticks)? next = null;
-        Map? nearest = null;
-        foreach (Map map in Find.Maps)
-        {
-            if (!SatelliteSky.HomeUnder(map)) continue;
-            nearest ??= map;
-            if (SatelliteSky.Next(satellite, map, down: true) is { } pass && (next == null || pass.Ticks < next.Value.Ticks)) next = (map, pass.Ticks);
-        }
-        if (next is { } at)
-            return text + " " + (at.Ticks <= 0 ? "PhobosRadioSky_DownNow".Translate(at.Home.Parent.Label.Named("HOME"))
-                : "PhobosRadioSky_DownIn".Translate(at.Home.Parent.Label.Named("HOME"), at.Ticks.ToStringTicksToPeriod().Named("TIME"))).Resolve();
-        return nearest == null ? text : text + " " + "PhobosRadioSky_DownNever".Translate(nearest.Parent.Label.Named("HOME"), SatelliteMail.WhyText(satellite, nearest).Named("WHY")).Resolve();
+        string down = SatelliteSky.DownText(satellite);
+        return down.Length == 0 ? text : text + " " + down;
     }
 
     /// <summary>A telescope's two lines for its inspect text.</summary>

@@ -582,6 +582,20 @@ public static partial class LivingEconomy
         if (Seen.Wants("radio.economy-heard", null)) Seen.Note("radio.economy-heard", null, town.LabelCap);
     }
 
+    /// <summary>
+    /// The colony saw a town in a recon picture taken then (Radio 0.398.0; docs/development/recon-satellites.md, RS12): it counts as heard of from the
+    /// picture's date, never later than it was. The quadrum it fell in is counted back from now by whole quadrums, an approximation at a quadrum's turn.
+    /// </summary>
+    internal static void SeenAt(Settlement town, int tick)
+    {
+        if (Of(town) is not { } place || Store is not { } store) return;
+        int quadrum = store.Quadrum - System.Math.Max(0, Verse.Find.TickManager.TicksGame - tick) / GenDate.TicksPerQuadrum;
+        if (place.heardTo >= quadrum) return;
+        place.heardTo = quadrum;
+        store.Changed();
+        if (Seen.Wants("radio.economy-heard", null, "picture")) Seen.Note("radio.economy-heard", null, town.LabelCap, "picture");
+    }
+
     /// <summary>A news letter's line on how the town fares (EC7), once it has a quadrum measured. The letter's delivery marks it heard.</summary>
     internal static void NewsLines(Settlement town, List<string> lines)
     {
