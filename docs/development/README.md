@@ -268,7 +268,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. Research.
 - [Radio from a home in orbit](radio-from-orbit.md) (6 Dec 2026): mail from orbit, live ionosphere, circling home; OH1-OH10. Built but OH7 and OH8.
 - [Satellites and computers: the round](satellites-and-computers-2026-12-10.md) (10 Dec 2026): both rounds of cards, one build order. Research.
-- [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link, a live view, others' satellites; RS1 to RS24. Research.
+- [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. First slice built (Radio 0.398.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): parts, jobs, disks, three networks, heat; CK1 to CK39, MH1 to MH8. Research.
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.

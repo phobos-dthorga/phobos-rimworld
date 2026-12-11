@@ -487,6 +487,22 @@
     "2254": [{"key": "radio.sea-traffic", "variant": "seen"}],
     "2255": [{"key": "radio.economy-measured", "variant": "partners by sea", "expect": {"silver": "> 0"}}],
     "2256": [{"key": "sea.weather", "variant": "weatherbound", "expect": {"waves": "> 0", "limit": "> 0"}}],
+    "2257": {"parts": {
+      "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
+      "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],
+      "old pictures dropped when full": [{"key": "radio.recon-lost"}]
+    }},
+    "2258": {"parts": {
+      "a quick look home": [{"key": "radio.recon-home", "variant": "quick"}],
+      "a whole wide look home": [{"key": "radio.recon-home", "variant": "Wide"}]
+    }},
+    "2259": [{"key": "radio.recon-read"}],
+    "2260": {"parts": {
+      "a close look asked": [{"key": "radio.recon-task"}],
+      "a close look taken": [{"key": "radio.recon-picture", "variant": "Close"}],
+      "a close look home": [{"key": "radio.recon-home", "variant": "Close"}]
+    }},
+    "2261": [{"key": "radio.economy-heard", "variant": "picture"}],
     "2141": {"parts": {
       "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
       "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]

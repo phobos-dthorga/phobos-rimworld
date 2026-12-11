@@ -205,6 +205,49 @@ public static class SatelliteSky
     /// <summary>Data crosses between a satellite and a place until then, for the world map's picture.</summary>
     public static void Carry(WorldObject_PhobosSatellite satellite, PlanetTile tile, int until) => carrying[(satellite, tile)] = until;
 
+    /// <summary>
+    /// What a satellite has aboard goes down over the last look, to each home it is over in the room that home's calls leave, or by one of its far
+    /// ground stations (Radio 0.185.0, the telescope's; shared since Radio 0.398.0 with the recon cameras). <paramref name="wanted"/> is how many
+    /// bits it still has to send; <paramref name="receive"/> takes what came down at a home and says whether anything is left aboard.
+    /// <para>Cost: asked of the sky first, which is cheap: nothing more for a home it is not up over, unless a far ground station may hear it.</para>
+    /// </summary>
+    public static void SendDown(WorldObject_PhobosSatellite satellite, System.Func<double> wanted, System.Func<string> crossing, System.Func<Map, double, bool> receive)
+    {
+        double clock = Clock(satellite), from = clock - SatelliteMail.LookTicks;
+        foreach (Map map in Find.Maps)
+        {
+            if (!HomeUnder(map)) continue;
+            if (Backbone.All.Count == 0 && (Track(satellite, map.Tile) is not { } track || track.PassAt(from).Rises > clock)) continue;
+            (SkyFigures? sky, Thing? station, DataRoom room, SkyGround? far) = Now(satellite, map);
+            if (sky == null || !room.Any) continue;
+            double bits = sky.Carry(from, clock, wanted(), down: true).Bits;
+            if (bits <= 0) continue;
+            int until = Find.TickManager.TicksGame + SatelliteMail.LookTicks * 2;
+            Carry(satellite, far?.Site is WorldObject site ? site.Tile : map.Tile, until);
+            if (far is { Way: { } way }) Backbone.Carry(way, until);
+            else if (station != null) DataChannels.Note(station, sky.Link.WidthAt(sky.Track, clock, sky.Choice), room, crossing());
+            if (!receive(map, bits)) return;
+        }
+    }
+
+    /// <summary>When a satellite can next send down to a home, in a sentence (Radio 0.185.0, the telescope's; shared since Radio 0.398.0): now, in
+    /// so long, or why it cannot. Empty with no home.</summary>
+    public static string DownText(WorldObject_PhobosSatellite satellite)
+    {
+        (Map Home, int Ticks)? next = null;
+        Map? nearest = null;
+        foreach (Map map in Find.Maps)
+        {
+            if (!HomeUnder(map)) continue;
+            nearest ??= map;
+            if (Next(satellite, map, down: true) is { } pass && (next == null || pass.Ticks < next.Value.Ticks)) next = (map, pass.Ticks);
+        }
+        if (next is { } at)
+            return (at.Ticks <= 0 ? "PhobosRadioSky_DownNow".Translate(at.Home.Parent.Label.Named("HOME"))
+                : "PhobosRadioSky_DownIn".Translate(at.Home.Parent.Label.Named("HOME"), at.Ticks.ToStringTicksToPeriod().Named("TIME"))).Resolve();
+        return nearest == null ? "" : "PhobosRadioSky_DownNever".Translate(nearest.Parent.Label.Named("HOME"), SatelliteMail.WhyText(satellite, nearest).Named("WHY")).Resolve();
+    }
+
     /// <summary>The satellites and places data crosses between now.</summary>
     public static IEnumerable<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile)> Carrying()
     {

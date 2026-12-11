@@ -1,6 +1,7 @@
 # Recon satellites (10 Dec 2026)
 
-**Status (10 Dec 2026):** research and design only; nothing here is built. Rows RS1 to RS24. Both rounds of the owner's cards and the build order
+**Status (11 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
+with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)). RS2 to RS4, RS10 and RS13 to RS24 wait for later slices. Rows RS1 to RS24. Both rounds of the owner's cards and the build order
 are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -52,7 +53,7 @@ source before a figure ships.**
 
 | Row | Payload | Real scale | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- | --- |
-| RS1 | **Camera** (seen light). Works by day, through clear sky. Two settings [authored]: a wide look (a strip of tiles either side of the track, coarse) and a close look (one tile, sharp) | The European Space Agency's Sentinel-2 images a strip about 290 km wide at 10 m a pixel; the US Geological Survey's Landsat 8 about 185 km at 30 m [unverified] | **Lets** the player see what is at a far tile without going. **Stops** nothing. **Changes** scouting: plan a look for the next daylight pass. **Noticed by**: the world map's marks, the towns' pages, a letter when a tasked picture arrives | One picture made when the satellite crosses the tile: a read of the world objects at that tile. Nothing a tick | None |
+| RS1 | **Built in part (Radio 0.398.0).** **Camera** (seen light). Works by day, through clear sky. Two settings [authored]: a wide look (a strip of tiles either side of the track, coarse) and a close look (one tile, sharp) | The European Space Agency's Sentinel-2 images a strip about 290 km wide at 10 m a pixel; the US Geological Survey's Landsat 8 about 185 km at 30 m [unverified] | **Lets** the player see what is at a far tile without going. **Stops** nothing. **Changes** scouting: plan a look for the next daylight pass. **Noticed by**: the world map's marks, the towns' pages, a letter when a tasked picture arrives | One picture made when the satellite crosses the tile: a read of the world objects at that tile. Nothing a tick | None |
 | RS2 | **Infra-red**. Works at night; sees heat: fires, running generators and furnaces, crowds, engines | Landsat 8's thermal bands are 100 m a pixel [unverified] | **Lets** night looks, and finding a hidden camp by its heat. **Stops** a raid camp hiding in the dark. **Changes** what "lights out" means. **Noticed by**: marks, the fire alerts of [fire, smoke and bad air](fire-smoke-and-bad-air.md) | As RS1 | None |
 | RS3 | **Radar imaging**. Works through cloud and at night. It transmits, so radar warning gear hears it, and a jammer on its band spoils it | Sentinel-1 is a radar on about 5.4 GHz with a strip about 250 km wide [unverified] | **Lets** looks in any weather, and finding metal (vehicles, ships). **Stops** weather hiding a convoy. **Changes** the jammer's worth: it now hides things from the sky. **Noticed by**: radar warning receivers under the track, jammers ([radio jammers](radio-jammers.md)) | As RS1, plus one emitter in the emitter list while it images | Low |
 | RS4 | **Signals listening**. Takes no picture: it logs who transmits under its track, on which band, how strongly | No single source; the practice is public knowledge, the figures [authored] | **Lets** the player map who is on the air, and feeds direction finding (EW12 in [electronic warfare](electronic-warfare.md)). **Stops** a station that transmits staying unknown. **Changes** radio silence from a mood into a tactic. **Noticed by**: the spectrum views, the world map's marks | A read of the emitter list under the footprint, once a pass | None |
@@ -65,19 +66,19 @@ installed (RS1 and RS2 lose the tile; RS3 does not), smoke over the tile, the su
 
 | Row | What | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| RS5 | **A picture has a size.** [authored] a wide look, about 20 MB a tile; a close look, about 200 MB; a signals log, about 2 MB a pass; a small "quick look" of any picture, about 0.5 MB, sent first | **Lets** the player choose between many coarse pictures and a few sharp ones. **Stops** every tile being watched sharply. **Changes** tasking into a budget. **Noticed by**: the satellite's page, the disks (CK14 in [the computers kit](computers-kit.md)) | A number on a record | None |
-| RS6 | **It waits on board.** The satellite has a memory [authored: 2 GB]; when it is full, the oldest untasked pictures go first, and the page says so before it happens | **Lets** a satellite image the far side of the world and bring it home later. **Stops** endless tasking between downloads. **Changes** where a ground station is worth building. **Noticed by**: the satellite's page ("memory 81% full, next download in 2 h") | A list on the satellite, changed when a picture is made or sent | Low: a picture can be lost unseen. The page and one alert warn before it |
-| RS7 | **It comes down on a pass.** The download runs at the link's real speed through the pass (`SkyFigures.Carry`, `FinishAfter`, built) and carries on over the next pass. A recon satellite's own fast downlink [authored: a microwave band, the built dishes] needs a dish that tracks; a small antenna gets only quick looks | **Lets** a better dish, a second ground station or a far one earn more pictures a day. **Stops** an instant picture. **Changes** the ground station from a mail post into the colony's eye. **Noticed by**: the passes window's take, the planner's needs (SPL6), the station's pane | Settled when a pass starts, ends or the link changes; a pass's take is already worked out once and kept (SPL3) | None |
-| RS8 | **Relays carry it.** By crosslink to a satellite that is over a ground station, or down to a friend's far ground station and on by data link, as mail does today | **Lets** a constellation deliver in minutes, not hours. **Stops** nothing. **Changes** what a geostationary relay is for. **Noticed by**: the link sheet's hops | The existing way-finding, when a download is started | None |
+| RS5 | **Built (Radio 0.398.0)**, the signals log with RS4. **A picture has a size.** [authored] a wide look, about 20 MB a tile; a close look, about 200 MB; a signals log, about 2 MB a pass; a small "quick look" of any picture, about 0.5 MB, sent first | **Lets** the player choose between many coarse pictures and a few sharp ones. **Stops** every tile being watched sharply. **Changes** tasking into a budget. **Noticed by**: the satellite's page, the disks (CK14 in [the computers kit](computers-kit.md)) | A number on a record | None |
+| RS6 | **Built (Radio 0.398.0).** **It waits on board.** The satellite has a memory [authored: 2 GB]; when it is full, the oldest untasked pictures go first, and the page says so before it happens | **Lets** a satellite image the far side of the world and bring it home later. **Stops** endless tasking between downloads. **Changes** where a ground station is worth building. **Noticed by**: the satellite's page ("memory 81% full, next download in 2 h") | A list on the satellite, changed when a picture is made or sent | Low: a picture can be lost unseen. The page and one alert warn before it |
+| RS7 | **Built in part (Radio 0.398.0)**: not the microwave downlink. **It comes down on a pass.** The download runs at the link's real speed through the pass (`SkyFigures.Carry`, `FinishAfter`, built) and carries on over the next pass. A recon satellite's own fast downlink [authored: a microwave band, the built dishes] needs a dish that tracks; a small antenna gets only quick looks | **Lets** a better dish, a second ground station or a far one earn more pictures a day. **Stops** an instant picture. **Changes** the ground station from a mail post into the colony's eye. **Noticed by**: the passes window's take, the planner's needs (SPL6), the station's pane | Settled when a pass starts, ends or the link changes; a pass's take is already worked out once and kept (SPL3) | None |
+| RS8 | **Built in part (Radio 0.398.0)**: far ground stations, not crosslinks. **Relays carry it.** By crosslink to a satellite that is over a ground station, or down to a friend's far ground station and on by data link, as mail does today | **Lets** a constellation deliver in minutes, not hours. **Stops** nothing. **Changes** what a geostationary relay is for. **Noticed by**: the link sheet's hops | The existing way-finding, when a download is started | None |
 
 ## From picture to knowledge (RS9 to RS12)
 
 | Row | What | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| RS9 | **Reading by eye.** A colonist at a desk with the picture reads it: slow, and finds only the plain things (a town, a big camp, a fire). Skill is Intellectual [A] | **Lets** recon work with no computer at all. **Stops** nothing. **Changes** nothing yet. **Noticed by**: a work type's bill, the reader's record | One job | None |
+| RS9 | **Built (Radio 0.398.0).** **Reading by eye.** A colonist at a desk with the picture reads it: slow, and finds only the plain things (a town, a big camp, a fire). Skill is Intellectual [A] | **Lets** recon work with no computer at all. **Stops** nothing. **Changes** nothing yet. **Noticed by**: a work type's bill, the reader's record | One job | None |
 | RS10 | **Working it up on a machine.** A job for a computer (CK10): a picture needs processing work and memory by its size, and a graphics part does it several times faster. The machine finds more: counts, vehicles, **what changed since the last picture of that tile** | **Lets** a colony with a server watch a region, not a tile. **Stops** a small machine keeping up with a busy satellite. **Changes** computers from furniture into the bottleneck. **Noticed by**: the machine's queue, the report | A job settled when it starts, ends or its machine changes | None |
-| RS11 | **Dated marks.** What a picture found goes on the world map as marks with their age, fading as they go stale, the way radar reports by mail do (MA24, built) on the world map kit (`KitGlobe`). A mark can be sent on by mail as a survey package (MD10 in [mail and data connections](mail-and-data-connections.md)) | **Lets** the player act on old news knowingly. **Stops** an old picture passing for a live one. **Changes** how raids, convoys and sieges are met. **Noticed by**: the world map, friends by mail | Marks drawn while they last; none saved beyond the list | None |
-| RS12 | **What is known of towns.** A worked-up picture of a town counts as having heard of it for [the living economy](living-economy.md): its "known" gate (`GameComponent_PhobosEconomy.Known`, the place's `heardTo`) is met by the picture's date, as it is by the radio today. Hardship and siege show as what they are | **Lets** the player follow a town that will not talk. **Stops** nothing. **Changes** who needs to be on speaking terms. **Noticed by**: the town's page, the almanac | One field set when the report is made | None |
+| RS11 | **Built in part (Radio 0.398.0)**: not sent on by mail. **Dated marks.** What a picture found goes on the world map as marks with their age, fading as they go stale, the way radar reports by mail do (MA24, built) on the world map kit (`KitGlobe`). A mark can be sent on by mail as a survey package (MD10 in [mail and data connections](mail-and-data-connections.md)) | **Lets** the player act on old news knowingly. **Stops** an old picture passing for a live one. **Changes** how raids, convoys and sieges are met. **Noticed by**: the world map, friends by mail | Marks drawn while they last; none saved beyond the list | None |
+| RS12 | **Built (Radio 0.398.0).** **What is known of towns.** A worked-up picture of a town counts as having heard of it for [the living economy](living-economy.md): its "known" gate (`GameComponent_PhobosEconomy.Known`, the place's `heardTo`) is met by the picture's date, as it is by the radio today. Hardship and siege show as what they are | **Lets** the player follow a town that will not talk. **Stops** nothing. **Changes** who needs to be on speaking terms. **Noticed by**: the town's page, the almanac | One field set when the report is made | None |
 
 **Maybe the living world too** [O]: yes, by these three doors [A]. RS11 shows the region's ground traffic and flights (LR6, LR32 to
 LR38 in [a living region](living-region.md)); RS12 feeds the economy; RS4 hears the region's radios. The region decides what is
@@ -108,6 +109,46 @@ costs too much, the cheaper form [A] is the age stamp, the noise and the blocks 
 | RS22 | **Hiding from a pass.** Under a roof, under smoke, in darkness (from RS1), with engines and generators cold (from RS2), radios quiet (from RS4), a jammer running (against RS3). Each is the payload's own rule run the other way; nothing new is invented | **Lets** the player deny a picture. **Stops** nothing. **Changes** the colony's day around a pass. **Noticed by**: the watcher's picture | The same read as the picture | None |
 | RS23 | **Shooting one down**, as an optional tie-in: IRBM's anti-satellite missile and our own air defence where a weapon reaches orbit ([air defence tie-ins](air-defence-tie-ins.md), AD6). Never needed for recon to work | **Lets** the player end a watch. **Noticed by**: its owner, as an act of war | An event | High for the owner of the satellite; the weapon is another mod's |
 | RS24 | **A recon satellite wears and ends** as ours do (`SatelliteLifeRule`, setting `satellitesAge`, built), and its close looks use a little manoeuvring fuel [authored] when it is turned off its track | **Stops** one launch serving for ever. **Changes** recon into upkeep. **Noticed by**: the planner's fleet wear (SPL10) | None new | Low, and warned |
+
+## How the first slice was built
+
+Slice 4 of [the round's build order](satellites-and-computers-2026-12-10.md#one-build-order-for-the-sessions-that-build), 11 Dec 2026: Radio
+Framework 0.398.0 and Framework 0.613.0. What differs from the rows above, and the choices made in building it:
+
+- **The recon satellite is the Radio's satellite with a camera part** [A], not a world object of its own: its kind
+  (`PhobosRadio_SpaceKindRecon`) names a world object Def of its own, `PhobosRadio_ReconSatelliteInOrbit`, of the same class
+  (`WorldObject_PhobosSatellite`), whose one part is the camera (`WorldObjectComp_ReconCamera`). So passes, the sky link, ageing, the planner and
+  the silo are what every satellite of ours already has, and the camera is the kit's first part, as SK7 meant parts to be.
+- **The kit gained one piece** (Framework 0.613.0): `WorldObjectComp_PhobosSpacePart`, a part whose `Look` the kit's base calls each look, so a part
+  needs no tick of its own.
+- **The download is the telescope's, shared** [A]: the loop that sends a satellite's data down over the last look (home stations, then far ground
+  stations by microwave) moved into `SatelliteSky.SendDown`, and the telescope and the camera both use it, with the same channel count
+  (`DataChannels.BeginLook`, so neither clears the other's). The recon satellite's downlink is the mail satellite's bands and modems with an 8 dBi
+  antenna [authored]; **the microwave downlink and the tracking dish of RS7 are not built**. At 64 to 400 kbit/s a ten-minute pass carries about 5 to
+  30 MB, so a pass brings one wide look at best, and a close look takes several.
+- **What dims a picture (RS1)**: night (the game's sun glow under 0.3 [A]), the sun's height and how far off the track a tile lies. **Cloud and
+  smoke are not read yet**: D'thorga Weather has no world-scale cloud to ask, and smoke exists only on loaded maps.
+- **What a picture holds** [A]: the world's objects at the tile when it is taken (towns, ruins, camps and other sites, wrecks, road fights and
+  ambushes, caravans, road travellers, coasters and boat voyages), with a town's siege and hard times from the living economy (hardship of 1.15 or
+  more [authored]). Never the player's own homes.
+- **A wide look is taken of a place with something on it** [A], at most once in 12 hours [authored] whatever took or holds the last one, so one town
+  does not fill the memory lap after lap. A close look is taken of the place asked for, things there or not.
+- **The figures of `ReconRule`** [authored]: a close look four times as sharp as a wide one; a quick look a quarter; the strip's edge keeps half
+  the detail, the lowest sun half; plainness 4 for a town, 2 a camp or ruin, 1.5 a fight, 1 a convoy, 0.75 a wreck; a reader by eye needs 1; a
+  siege shows from sharpness 1, hard times from 2; reading takes a quarter of an hour, an hour or two. RS5's sizes and RS6's 2 GB are as the rows
+  give them. The strip is two tiles either side [authored].
+- **Reading by eye** is Research work at a research bench, after the sky's strips (priority 103 [A]); whole pictures before quick looks, oldest
+  first. One mark a place, the newest picture's; it shows two days at full strength, then fades to a quarter and is forgotten at 60 days [authored].
+- **The economy's "known" gate (RS12)** is met at the quadrum the picture was taken in, counted back from now by whole quadrums (an approximation
+  at a quadrum's turn).
+- **Not built here**: sending a mark on by mail as a survey package (RS11, MD10); crosslinks to another satellite (RS8); cloud and smoke (RS1).
+
+**Cost, as built**: nothing a tick. Each 250 ticks, for each recon satellite at work, one walk over the world's objects with a few sums each, and a
+picture for each place it crosses; the download only with pictures aboard and over a home or a far ground station, through the telescope's own
+path. Marks are drawn only while the world map is shown, one a place read. The memory alert is settled at each look.
+
+**What a next game would need**: `ReconRule` is game-free. A next game needs its own reader of what stands at a place, its own link to bring a
+file down, and its own way to mark a place on its map.
 
 ## Where the code would go
 

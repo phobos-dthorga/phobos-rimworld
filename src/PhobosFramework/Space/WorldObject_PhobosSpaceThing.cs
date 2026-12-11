@@ -38,7 +38,8 @@ public sealed record SpaceSaveKeys(string U, string V, string Launched, string T
 /// turning under it), works its place out from the clock with <see cref="SatelliteOrbitRule"/> when asked, and stands on the surface tile beneath
 /// it, walked to every <see cref="LookTicks"/>. It needs no Odyssey.
 /// <para>A modder's own: derive from it, give <see cref="HeightMetres"/> and <see cref="LapTicks"/> (and <see cref="Geostationary"/> for one fixed
-/// over the equator), and call <see cref="Launch"/> before adding it to the world. Work done each look goes in <see cref="Look"/>.</para>
+/// over the equator), and call <see cref="Launch"/> before adding it to the world. Work done each look goes in <see cref="Look"/>, or in a
+/// part's (<see cref="WorldObjectComp_PhobosSpacePart"/>, Framework 0.613.0), which the base calls after its own.</para>
 /// <para>It ages when its kind has <see cref="PhobosSpaceKindDef.wear"/> (Framework 0.601.0, the owner's card of 10 Dec 2026; the Radio's until then):
 /// its battery wears each look, a worn one may die, and a dead one may come back in sunlight only. What a mod tells the player of it goes in
 /// <see cref="OnDied"/>, <see cref="OnRevived"/> and <see cref="OnWornInShadow"/>; a mod's setting may stop it with <see cref="Ages"/>.</para>
@@ -61,6 +62,8 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     /// <summary>How its life goes.</summary>
     protected SpaceLife life = SpaceLife.Sound;
     readonly List<PlanetTile> scratch = new();
+    /// <summary>Its parts that look (Framework 0.613.0), found at its first look; never saved.</summary>
+    List<WorldObjectComp_PhobosSpacePart>? parts;
 
     /// <summary>The names its orbit is saved under. A mod whose saves already hold others overrides it with theirs.</summary>
     protected virtual SpaceSaveKeys SaveKeys => SpaceSaveKeys.Kit;
@@ -165,6 +168,8 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
         if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
         if (Ages) Age();
         Look();
+        parts ??= WorldObjectComp_PhobosSpacePart.Of(this);
+        for (int i = 0; i < parts.Count; i++) parts[i].Look();
         // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
         Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
         PlanetTile here = Tile;

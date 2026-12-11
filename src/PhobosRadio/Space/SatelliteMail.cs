@@ -1381,6 +1381,9 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         HomePrinting.Clear();
         DeskWork.Clear();
         SkySurvey.Clear();
+        // Radio 0.398.0: the recon pictures.
+        Recon.ReconPictures.Clear();
+        Recon.ReconAlert.Clear();
         MailAnswers.Clear();
     }
 
@@ -1398,6 +1401,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
             LaptopDesks.Look();
             // Radio 0.185.0: the telescopes in orbit, after the mail, as both count the same stations' channels.
             SkySurvey.Look();
+            // Radio 0.398.0 (docs/development/recon-satellites.md, RS7): the recon satellites' pictures, after both, on the same stations' channels.
+            Recon.ReconPictures.Look();
         }
         if (now % JointResearch.LookTicks == 407) JointResearch.Look();
     }
@@ -1409,6 +1414,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         HomePrinting.ExposeData();
         DeskWork.ExposeData();
         SkySurvey.ExposeData();
+        // Radio 0.398.0: the recon pictures at home and their marks.
+        Recon.ReconPictures.ExposeData();
         // Radio 0.271.0: towns holding their prices for the colony.
         MailAnswers.ExposeData();
     }

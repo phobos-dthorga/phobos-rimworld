@@ -30,7 +30,20 @@ public static class DataChannels
     public static bool KettleOn(Thing station) => At(station) != null && busy.TryGetValue(station, out var span) && Find.TickManager.TicksGame - span.From >= KettleTicks;
 
     /// <summary>Starts the count again: at every look of the mover's, and at a new game.</summary>
-    public static void Begin() => uses.Clear();
+    public static void Begin()
+    {
+        uses.Clear();
+        begunTick = Find.TickManager?.TicksGame ?? -1;
+    }
+
+    static int begunTick = -1;
+
+    /// <summary>Starts the count again unless something already did at this tick (Radio 0.398.0): for what sends data at the mover's look after
+    /// it, the telescopes and the recon cameras, so the second never clears the first's.</summary>
+    public static void BeginLook()
+    {
+        if (Find.TickManager.TicksGame != begunTick) Begin();
+    }
 
     /// <summary>The data crossing a station now, or null.</summary>
     public static DataUse? At(Thing station) =>
