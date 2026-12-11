@@ -46,10 +46,12 @@ public static class StuckBelts
         return true;
     }
 
-    /// <summary>Resets the belt if it is stuck. Runs every tick for every belt, so the common case is two field reads.</summary>
+    /// <summary>Resets the belt if it is stuck. Runs every tick for every belt, so the common case is one field read: the state first, and
+    /// the item count only for a belt that is Waiting (0.19.1; both were read for every belt before).</summary>
     public static void WakeIfStuck(Building_Conveyor belt)
     {
-        if (!BeltRule.IsStuck(belt.state == Building_Conveyor.ConveyorState.Waiting, belt.innerContainer.Count)) return;
+        if (belt.state != Building_Conveyor.ConveyorState.Waiting) return;
+        if (!BeltRule.IsStuck(true, belt.innerContainer.Count)) return;
         reset!(belt);
         wakes++;
         if (wakes > LoggedWakesPerSession) return;

@@ -14,6 +14,8 @@ No setting is new.
 - **Belts cost less beside a switched-off hopper** (the owner's performance recording of 10 Dec 2026, where a belt's pull took 0.23 ms
   a tick once any hopper anywhere was switched off): the mod now keeps the cells such storage stands on, so a belt beside anything else
   goes straight to VFE Factory's own code. Belts behave exactly as before.
+- **Waking stuck belts costs less** (the same recording: 0.12 ms a tick): every belt's tick now reads only its state, and counts its items
+  only while it is waiting. Stuck belts are woken as before.
 
 ## [0.19.0] - 2026-12-10 - Draft
 
