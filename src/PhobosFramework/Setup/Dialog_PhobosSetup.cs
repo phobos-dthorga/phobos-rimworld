@@ -422,6 +422,13 @@ public class Dialog_PhobosSetup : KitDialog
                 "PhobosFramework_SetupStepOf".Translate((at + 1).Named("STEP"), steps.Count.Named("COUNT")));
     }
 
+    /// <summary>However it closes, the mods' news waiting at start-up shows now (Framework 0.610.0): the wizard comes first.</summary>
+    public override void PostClose()
+    {
+        base.PostClose();
+        News.ModNews.ShowWaiting();
+    }
+
     void FinishAndClose()
     {
         Close();

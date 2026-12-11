@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The news window (Framework 0.610.0; docs/development/mod-news.md). The news itself is each mod's PhobosNewsDef, translated with DefInjected. -->
+  <PhobosFramework_NewsButton>Read the news</PhobosFramework_NewsButton>
+  <PhobosFramework_NewsButtonDesc>Opens every mod's news, read or not: each mod's newest first, one to a page.</PhobosFramework_NewsButtonDesc>
+  <PhobosFramework_SettingShowNews>Show a mod's big news when it updates</PhobosFramework_SettingShowNews>
+  <PhobosFramework_SettingShowNewsDesc>When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits here for you under Read the news.</PhobosFramework_SettingShowNewsDesc>
+  <PhobosNews_None>No mod you have has any news yet.</PhobosNews_None>
+  <PhobosNews_Version>Version {VERSION}</PhobosNews_Version>
+  <PhobosNews_VersionDate>Version {VERSION}, {DATE}</PhobosNews_VersionDate>
+  <PhobosNews_LinkDesc>Opens {URL} in your web browser.</PhobosNews_LinkDesc>
+  <PhobosNews_Previous>Previous</PhobosNews_Previous>
+  <PhobosNews_Next>Next</PhobosNews_Next>
+  <PhobosNews_IsFirst>This is the first page.</PhobosNews_IsFirst>
+  <PhobosNews_IsLast>This is the last page.</PhobosNews_IsLast>
+  <PhobosNews_PageOf>{PAGE} of {COUNT}</PhobosNews_PageOf>
+  <PhobosNews_All>All news</PhobosNews_All>
+  <PhobosNews_AllDesc>Lists every piece of news, to go straight to one.</PhobosNews_AllDesc>
+  <PhobosNews_AllEntry>{MOD}: {HEADLINE} ({VERSION})</PhobosNews_AllEntry>
+</LanguageData>

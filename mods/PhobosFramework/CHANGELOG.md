@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.610.0] - 2026-12-11 - Draft
+
+### Added
+
+- **A news window for the mods you play.** When a mod brings big news, such as a new feature or something to do before you carry on
+  with a colony, it opens by itself on the main menu, once, after the setup wizard: one piece of news to a page, with Previous and Next.
+  Everything waits afterwards under Read the news, beside Setup and introduction in D'thorga Framework's settings, and the new setting
+  Show a mod's big news when it updates (on) turns the window off; the setup wizard asks about it beside the yellow dots. A new install shows none at first, as the setup wizard
+  welcomes you.
+  D'thorga Framework's own first news, written by the agent for the owner's review, waits under Read the news for now.
+
+### For modders
+
+- **Your mod's news, in XML with no code**: a PhobosNewsDef (Phobos.Framework.News) with a headline, version, day, sections, link
+  buttons and an optional banner, else your mod's preview picture. Major news opens once; minor news waits in the archive; raise its
+  revision to show it again. The guide is docs/modding/news.md, with an example mod, examples/DthorgaNewsExample. The names are not
+  promised yet. The rules are NewsRule, game-free, with tests.
+
+### Save compatibility
+
+- Nothing is saved in a colony: what you have read is kept in D'thorga Framework's settings, so it holds across every colony.
+
 ## [0.609.0] - 2026-12-11 - Draft
 
 ### Changed

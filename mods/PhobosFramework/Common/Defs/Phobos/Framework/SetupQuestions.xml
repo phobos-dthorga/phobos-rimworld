@@ -114,4 +114,13 @@
     <order>60</order>
     <setting>framework.markWhatIsNew</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FrameworkShowNews</defName>
+    <label>Should a mod's big news open on the main menu when it updates?</label>
+    <description>Once for each piece of news, such as a new feature or something to do before you carry on with a colony. Either way, Read the news in D'thorga Framework's settings keeps all of it for you.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>61</order>
+    <setting>framework.showNews</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

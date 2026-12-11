@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    D'thorga Framework's own news (Framework 0.610.0; docs/development/mod-news.md). Agent-authored, held for the owner's review: minor, so it
+    waits under "Read the news" and opens by itself for nobody until the owner makes it major. How to write news: docs/modding/news.md.
+  -->
+  <Phobos.Framework.News.PhobosNewsDef>
+    <defName>PhobosNews_FrameworkNewsWindow</defName>
+    <label>news from the mods you play</label>
+    <description>The D'thorga mods, and any other mod that wishes to, can now bring you their big news in this window: a new feature worth knowing about, or something to do before you carry on with a colony.</description>
+    <version>0.610.0</version>
+    <date>2026-12-11</date>
+    <major>false</major>
+    <sections>
+      <li>
+        <heading>How it works</heading>
+        <lines>
+          <li>Big news opens by itself here on the main menu, once, the first time the game starts after a mod brings it.</li>
+          <li>Each page is one piece of news. Previous and Next move between them; the X closes the window.</li>
+          <li>Everything you have read waits for you: open D'thorga Framework's settings and press Read the news.</li>
+          <li>To keep the main menu quiet, untick Show a mod's big news when it updates in the same place. The news still waits there for you.</li>
+        </lines>
+      </li>
+    </sections>
+    <links>
+      <li>
+        <label>Player guide</label>
+        <url>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/README.md</url>
+      </li>
+    </links>
+  </Phobos.Framework.News.PhobosNewsDef>
+</Defs>

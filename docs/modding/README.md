@@ -23,6 +23,8 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
   example mod in [`examples/DthorgaSatelliteExample`](../../examples/DthorgaSatelliteExample/README.md).
 - [The D'thorga UI kit](ui-kit.md): windows, tabs and pages that look and behave like ours, with a gallery of every piece in the game and an
   example mod in [`examples/DthorgaUiExample`](../../examples/DthorgaUiExample/README.md).
+- [News for your players](news.md): your mod's big news on the main menu, once, and in an archive, written in XML with no code; an example mod
+  in [`examples/DthorgaNewsExample`](../../examples/DthorgaNewsExample/README.md).
 - [D'thorga Medical](medical.md): burns, dosing, triage, oxygen machines and patient devices, the save bridge, control lines.
 - [D'thorga Patches](patches.md): the records behind each patch of another author's mod, and the temporary ones.
 - [D'thorga Radio Framework](radio-framework.md): radios, bands, antennas and noisy machines in XML, and the dev actions.

@@ -38,6 +38,7 @@
         {"name": "identity example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaIdentityExample"]},
         {"name": "UI kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaUiExample"]},
         {"name": "satellite kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaSatelliteExample"]},
+        {"name": "news example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaNewsExample"]},
         {"name": "upgrade trees", "run": ["{python}", "scripts/check-upgrade-trees.py"]},
         {"name": "gun labels", "run": ["{python}", "scripts/check-gun-labels.py"]},
         {"name": "declared effects", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "effects", "check", "--root", "../../.."]},

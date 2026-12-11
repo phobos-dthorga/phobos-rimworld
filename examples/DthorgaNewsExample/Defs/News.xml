@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Big news: it opens by itself on the main menu, once, the first time the game starts with it. -->
+  <Phobos.Framework.News.PhobosNewsDef>
+    <defName>DthorgaNewsExample_Version110</defName>
+    <label>boats can now be towed</label>
+    <description>Version 1.1.0 lets any vehicle with a hitch tow a boat on its trailer, to the shore and back.</description>
+    <version>1.1.0</version>
+    <date>2026-12-11</date>
+    <!-- Your own picture across the top, under your mod's Textures folder. Leave it out to show your mod's About/Preview.png. -->
+    <!-- <banner>DthorgaNewsExample/NewsBanner</banner> -->
+    <sections>
+      <li>
+        <heading>New</heading>
+        <lines>
+          <li>A boat trailer, made at a machining table.</li>
+          <li>Drive to the water's edge and the boat slides off by itself.</li>
+        </lines>
+      </li>
+      <li>
+        <heading>Before you carry on with a colony</heading>
+        <text>Boats on a trailer when you update stay where they are. Unload them first if you would rather they were in the water.</text>
+      </li>
+    </sections>
+    <links>
+      <li>
+        <label>Source</label>
+        <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
+      </li>
+    </links>
+  </Phobos.Framework.News.PhobosNewsDef>
+
+  <!-- Smaller news: it waits in the archive, and never opens by itself. -->
+  <Phobos.Framework.News.PhobosNewsDef>
+    <defName>DthorgaNewsExample_Version100</defName>
+    <label>the first version</label>
+    <version>1.0.0</version>
+    <date>2026-12-01</date>
+    <major>false</major>
+    <sections>
+      <li>
+        <text>A first boat, and somewhere to keep it.</text>
+      </li>
+    </sections>
+  </Phobos.Framework.News.PhobosNewsDef>
+</Defs>

@@ -45,6 +45,7 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 
 | Setting | What it does | Default | Page | Section |
 | --- | --- | --- | --- | --- |
+| Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits here for you under Read the news. | On | General | Setup |
 | Where gases come from | The framework reuses gases and effects that already exist, from the game or from other mods, and carries its own only where nothing else does. This setting overrides that. | Automatic | General | Gases |
 | People keep out of smoke and carbon monoxide | On, nobody goes by themself to haul, work, eat or sleep where the smoke or carbon monoxide would harm them, anyone caught in it gets out, and an alert shows those places. A mask or sealed helmet that stops it lets them in. Firefighting, rescue and care go in all the same, and so does anyone you order there. Animals keep out too; insects hold their ground. | On | General | Gases |
 | Fires in closed rooms run out of air | On, a fire in a closed room uses up the air, burns low and can go out. An open door, a vent or a gap in the roof lets in air, and the fire burns on. The room stays full of smoke and carbon monoxide until it is aired. | On | General | Gases |
@@ -229,9 +230,9 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Stored fuel goes stale | Fuel kept in a depot for more than about three months starts to go stale, a hundredth of it each day, as stored petrol and diesel do. Adding fresh fuel freshens it in proportion. The depot's line says how old its fuel is. On by default. | On | Display, sound and stories | Depots |
 | Hostile neighbours find depots | A depot within six tiles of a hostile settlement is found, sooner the closer it is, and everything in it is taken; its vehicles are left empty. The depot's line says when, from the first day. A war that hands a nearby settlement to an enemy counts too. It can take a whole depot at once, so it is off by default. | Off | Display, sound and stories | Depots |
 
-183 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+184 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 
-Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `PhobosFramework_VerboseTopics`, `PhobosFramework_SetupSeen`, `PhobosFramework_SetupAnswers`, `PhobosFramework_SetupStyle`, `PhobosFramework_CorrespondenceSwitches`, `PhobosVehicleSystems_DisabledPackages`, `PhobosVehicleSystems_DisabledKinds`, `PhobosVehicleSystems_DisabledSystems`, `PhobosVehicleSystems_DisplayMode`.
+Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `PhobosFramework_VerboseTopics`, `PhobosFramework_NewsSeen`, `PhobosFramework_SetupSeen`, `PhobosFramework_SetupAnswers`, `PhobosFramework_SetupStyle`, `PhobosFramework_CorrespondenceSwitches`, `PhobosVehicleSystems_DisabledPackages`, `PhobosVehicleSystems_DisabledKinds`, `PhobosVehicleSystems_DisabledSystems`, `PhobosVehicleSystems_DisplayMode`.
 <!-- end generated -->
 
 ## D'thorga Medical

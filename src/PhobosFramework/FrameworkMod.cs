@@ -123,6 +123,9 @@ public class FrameworkSettings : ModSettings
     public bool crewlessIgnoreDefences;
     /// <summary>A small dot on rows that changed since the player last looked (UI/WhatIsNew.cs; the owner's card of 5 Dec 2026: "Yes, a small mark", with a setting to turn it off).</summary>
     public bool markWhatIsNew = true;
+    /// <summary>A mod's major news opens by itself on the main menu, once (News/ModNews; Framework 0.610.0, the owner's request of 11 Dec 2026, "to give major
+    /// news updates to our players"). On by default, agent default: it puts nothing at risk, and news read later waits in the archive.</summary>
+    public bool showNews = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -159,6 +162,8 @@ public class FrameworkSettings : ModSettings
     public Dictionary<string, int> setupSeen = new();
     /// <summary>The setup wizard's answers, by question: so an answer that only leads on is remembered, and a pathway shows as it was left.</summary>
     public Dictionary<string, string> setupAnswers = new();
+    /// <summary>The news read, by Def name, at the revision read (News/ModNews; Framework 0.610.0). Not a setting the window shows.</summary>
+    public Dictionary<string, int> newsSeen = new();
     /// <summary>The play style chosen first in the setup wizard (gentle, standard or harsh; the owner's card of 10 Dec 2026).</summary>
     public string setupStyle = Rules.SetupRule.Standard;
     /// <summary>
@@ -240,6 +245,9 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref crewlessRiskPercent, "PhobosFramework_CrewlessRiskPercent", 5);
         Scribe_Values.Look(ref crewlessIgnoreDefences, "PhobosFramework_CrewlessIgnoreDefences", false);
         Scribe_Values.Look(ref markWhatIsNew, "PhobosFramework_MarkWhatIsNew", true);
+        Scribe_Values.Look(ref showNews, "PhobosFramework_ShowNews", true);
+        Scribe_Collections.Look(ref newsSeen, "PhobosFramework_NewsSeen", LookMode.Value, LookMode.Value);
+        newsSeen ??= new Dictionary<string, int>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -270,7 +278,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.609.0";
+    public const string ModVersion = "0.610.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -299,7 +307,11 @@ public class FrameworkMod : SettingsBookMod
         // Framework 0.362.0: the setup wizard, on the main menu, once per install and again for what is new or changed. Every mod's
         // constructor has run by now, so every setting a question names is registered.
         LongEventHandler.ExecuteWhenFinished(Setup.SetupWizard.CheckPathways);
+        // Framework 0.610.0: the mods' news, worked out before the wizard looks (a new install counts it all as read), and shown once the
+        // wizard is out of the way: now, or as it closes.
+        LongEventHandler.ExecuteWhenFinished(News.ModNews.AtStartup);
         LongEventHandler.ExecuteWhenFinished(Setup.SetupWizard.OpenIfDue);
+        LongEventHandler.ExecuteWhenFinished(News.ModNews.ShowWaiting);
     }
 
     /// <summary>The Framework's settings the setup wizard offers (Framework 0.362.0), with the labels its settings window shows.</summary>
@@ -332,6 +344,8 @@ public class FrameworkMod : SettingsBookMod
             () => Settings.frostWarnings, v => Settings.frostWarnings = v, Defaults.frostWarnings);
         Setup.SetupSettings.Tick("framework.markWhatIsNew", this, () => "PhobosFramework_SettingMarkWhatIsNew".Translate(), () => "PhobosFramework_SettingMarkWhatIsNewDesc".Translate(),
             () => Settings.markWhatIsNew, x => Settings.markWhatIsNew = x, Defaults.markWhatIsNew);
+        Setup.SetupSettings.Tick("framework.showNews", this, () => "PhobosFramework_SettingShowNews".Translate(), () => "PhobosFramework_SettingShowNewsDesc".Translate(),
+            () => Settings.showNews, x => Settings.showNews = x, Defaults.showNews);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -479,6 +493,8 @@ public class FrameworkMod : SettingsBookMod
         // Framework 0.362.0: the setup wizard, every page, at any time.
         list.Section("PhobosFramework_SectionSetup".Translate());
         if (list.Button("PhobosFramework_SetupButton".Translate(), "PhobosFramework_SetupButtonDesc".Translate())) Setup.SetupWizard.OpenAll();
+        if (list.Button("PhobosFramework_NewsButton".Translate(), "PhobosFramework_NewsButtonDesc".Translate())) News.ModNews.OpenArchive();
+        list.Check("PhobosFramework_SettingShowNews".Translate(), ref s.showNews, Defaults.showNews, "PhobosFramework_SettingShowNewsDesc".Translate());
         list.Section("PhobosFramework_SectionGases".Translate());
         list.Radio("PhobosFramework_SettingGasSourceMode".Translate(), ref s.gasSourceMode, Defaults.gasSourceMode,
             (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), mode => ("PhobosFramework_GasSourceMode" + mode).Translate(),

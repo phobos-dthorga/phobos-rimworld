@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A template for your own mod's news in D'thorga Framework's news window (also spelt dthorga). Copy the whole DthorgaNewsExample folder, or only
+  Defs/News.xml into a mod you already have. See README.md beside this folder.
+-->
+<ModMetaData>
+  <!-- Change this first: YourName.YourModName, letters and dots only. Never change it once you have published. -->
+  <packageId>YourName.DthorgaNewsExample</packageId>
+  <name>D'thorga news example (rename me)</name>
+  <author>Your name</author>
+  <modVersion>1.1.0</modVersion>
+  <description>An example mod that brings its players news in the news window of D'thorga Framework (also spelt dthorga), to copy and rename. It has no code: news is written in XML.
+
+- Version 1.1.0's news opens by itself on the main menu, once.
+- Version 1.0.0's waits in the archive, under Read the news in D'thorga Framework's settings.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>PhobosDthorga.Framework</packageId>
+      <displayName>D'thorga Framework</displayName>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>PhobosDthorga.Framework</li>
+  </loadAfter>
+</ModMetaData>
