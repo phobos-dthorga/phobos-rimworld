@@ -28,6 +28,7 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
     public GameComponent_PhobosSeaTraffic(Game game)
     {
         SeaTravellers.Arrived = SeaTraffic.Arrived;
+        SeaTravellers.Weathered = SeaTraffic.Weathered;
     }
 
     public static GameComponent_PhobosSeaTraffic? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosSeaTraffic>();
@@ -104,24 +105,64 @@ public static class SeaTraffic
         return ship;
     }
 
-    /// <summary>Whether a home on the coast, or a caravan of the player's, sees her within a tile (LR41); the first sighting, written down.</summary>
+    /// <summary>
+    /// Whether the colony finds her (LR41): a home on the coast or a caravan of the player's sees her within a tile; a home's radar picture holds her
+    /// (each radar by its own sum, as for the traders on the ground; a marine radar carried at sea tells <see cref="SeenByRadar"/> itself); or a
+    /// home's station hears her on the marine channel, by the ordinary link sum with her port's radios carried aboard [A: the port's own mix, as
+    /// LR34's caravans carry their town's]. The first found, written down.
+    /// </summary>
     internal static void Look(WorldObject_PhobosShip ship)
     {
         PlanetTile tile = ship.Tile;
         float seen = Rules.seaTrafficSeenTiles;
-        if (!Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && WorldPlaces.TilesApart(c.Tile, tile) <= seen)
-            && !Find.Maps.Any(map => map.IsPlayerHome && WorldPlaces.TilesApart(map.Tile, tile) <= seen)) return;
-        ship.foundBy = GameComponent_PhobosGroundTraffic.FoundSeen;
-        RadioLog.Add(RadioLogKind.World, "PhobosRadioSea_Seen".Translate(ship.ShipName.Named("SHIP"), ship.Faction.Name.Named("FACTION"), ship.fromName.Named("FROM"),
-            ship.toName.Named("TO")).Resolve());
-        if (Seen.Wants("radio.sea-traffic", null, GameComponent_PhobosGroundTraffic.FoundSeen))
-            Seen.Note("radio.sea-traffic", null, ship.ShipName + ", " + ship.fromName + " to " + ship.toName, GameComponent_PhobosGroundTraffic.FoundSeen);
+        if (Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && WorldPlaces.TilesApart(c.Tile, tile) <= seen)
+            || Find.Maps.Any(map => map.IsPlayerHome && WorldPlaces.TilesApart(map.Tile, tile) <= seen)) Found(ship, GameComponent_PhobosGroundTraffic.FoundSeen, null);
+        else if (GroundTraffic.OnRadar(ship)) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadar, null);
+        else if (GroundTraffic.Hears(ship) is { } listener) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadio, listener);
+    }
+
+    /// <summary>A marine radar carried at sea holds her on its scope (LR41, RMV5's vessel look): she is found, by radar.</summary>
+    public static void SeenByRadar(WorldObject_PhobosShip ship)
+    {
+        if (!ship.Found) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadar, null);
+    }
+
+    static void Found(WorldObject_PhobosShip ship, string how, Pawn? listener)
+    {
+        ship.foundBy = how;
+        NamedArgument name = ship.ShipName.Named("SHIP"), faction = ship.Faction.Name.Named("FACTION"), from = ship.fromName.Named("FROM"), to = ship.toName.Named("TO");
+        RadioLog.Add(RadioLogKind.World, (how == GameComponent_PhobosGroundTraffic.FoundRadio ? "PhobosRadioSea_Heard".Translate(listener!.LabelShort.Named("LISTENER"), name, faction, from, to)
+            : how == GameComponent_PhobosGroundTraffic.FoundRadar ? "PhobosRadioSea_OnRadar".Translate(name, faction, from, to)
+            : "PhobosRadioSea_Seen".Translate(name, faction, from, to)).Resolve());
+        if (Seen.Wants("radio.sea-traffic", listener, how)) Seen.Note("radio.sea-traffic", listener, ship.ShipName + ", " + ship.fromName + " to " + ship.toName, how);
+    }
+
+    /// <summary>The sea changed a known ship's plans (LR42): a line of the radio log, as the harbour's talk would carry it.</summary>
+    internal static void Weathered(WorldObject_PhobosShip ship, string what)
+    {
+        if (!ship.Found) return;
+        NamedArgument name = ship.ShipName.Named("SHIP"), home = ship.fromName.Named("PORT"), to = ship.toName.Named("TO"),
+            waves = ship.Rough.Waves.ToString("0.0").Named("WAVES");
+        string text = what switch
+        {
+            WorldObject_PhobosShip.LogWeatherbound => "PhobosRadioSea_Weatherbound".Translate(name, home, waves).Resolve(),
+            WorldObject_PhobosShip.LogTurnedBack => "PhobosRadioSea_TurnedBack".Translate(name, home, waves).Resolve(),
+            WorldObject_PhobosShip.LogRanOn => "PhobosRadioSea_RanOn".Translate(name, to, waves).Resolve(),
+            WorldObject_PhobosShip.LogSailed => "PhobosRadioSea_Sailed".Translate(name, home, to).Resolve(),
+            _ => "",
+        };
+        if (text.Length > 0) RadioLog.Add(RadioLogKind.World, text);
     }
 
     /// <summary>She came in to the far port: the radio log says so for a ship the colony knows of. Her trade by sea was counted by the economy already.</summary>
     internal static void Arrived(WorldObject_PhobosShip ship)
     {
         if (!ship.Found) return;
+        if (ship.Homeward)
+        {
+            RadioLog.Add(RadioLogKind.World, "PhobosRadioSea_CameHome".Translate(ship.ShipName.Named("SHIP"), ship.fromName.Named("PORT")).Resolve());
+            return;
+        }
         RadioLog.Add(RadioLogKind.World, "PhobosRadioSea_Arrived".Translate(ship.ShipName.Named("SHIP"), ship.toName.Named("TO"), ship.fromName.Named("FROM")).Resolve());
         if (Seen.Wants("radio.sea-traffic", null, "arrived")) Seen.Note("radio.sea-traffic", null, ship.ShipName + ", " + ship.fromName + " to " + ship.toName, "arrived");
     }
@@ -135,10 +176,43 @@ public static class SeaTraffic
         string known = ship.foundBy switch
         {
             GameComponent_PhobosGroundTraffic.FoundSeen => "PhobosRadioSea_KnownSeen".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundRadar => "PhobosRadioSea_KnownRadar".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundRadio => "PhobosRadioSea_KnownRadio".Translate().Resolve(),
             _ => "PhobosRadioSea_KnownAll".Translate().Resolve(),
         };
         return why + "\n" + known;
     }
+}
+
+/// <summary>
+/// The coasters as the colony's radars meet them (Radio 0.399.0, LR41): a vessel at her tile, by the marine radar's own figures, which every
+/// radar weighs by its own sum, horizon and high ground; of the radars vehicles carry, only a marine radar looks for vessels.
+/// <para>Cost: eight ships at most, a record each, when a radar picture is asked for.</para>
+/// </summary>
+public sealed class SeaTrafficTargets : IRadarTargetSource
+{
+    /// <summary>A boat to a marine radar (slice 22, RMV5) [authored]: 50 m² of echo, its top 4 m above the sea; real small craft are a few to some
+    /// tens of square metres, ships far more. The carried marine radar takes its convoys' figures from here.</summary>
+    public const double SquareMetres = 50.0, HeightMetres = 4.0;
+
+    public void Collect(List<RadarTarget> into)
+    {
+        if (GameComponent_PhobosSeaTraffic.Current is not { Ships.Count: > 0 } traffic) return;
+        foreach (WorldObject_PhobosShip ship in traffic.Ships)
+        {
+            if (ship is not { Destroyed: false } || !ship.Tile.Valid) continue;
+            into.Add(new RadarTarget(ship, ship.Tile, HeightMetres, SquareMetres, ship.Faction, ship.Label, RadarContactKind.Vessel, Transponder: false)
+            {
+                Ordinary = true, Unknown = "PhobosCarriedRadar_UnknownVessel".Translate().Resolve(), At = ship.DrawPos,
+            });
+        }
+    }
+}
+
+[StaticConstructorOnStartup]
+public static class SeaTrafficStartup
+{
+    static SeaTrafficStartup() => RadarTargets.Register(new SeaTrafficTargets());
 }
 
 [DefOf]

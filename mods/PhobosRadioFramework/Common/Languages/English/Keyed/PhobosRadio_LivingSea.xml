@@ -18,4 +18,16 @@
   <PhobosRadioSea_ReasonFriend>Bound for {TO}, to trade with {FRIEND}, who are friends of her side.</PhobosRadioSea_ReasonFriend>
   <PhobosRadioSea_KnownSeen>She was seen from your coast or by a caravan of yours.</PhobosRadioSea_KnownSeen>
   <PhobosRadioSea_KnownAll>Shown because every trader is shown.</PhobosRadioSea_KnownAll>
+
+  <!-- Found by radar and radio (Radio 0.399.0, LR41). -->
+  <PhobosRadioSea_OnRadar>Your radar picked up the coaster {SHIP}, of {FACTION}, at sea, bound from {FROM} to {TO}.</PhobosRadioSea_OnRadar>
+  <PhobosRadioSea_Heard>{LISTENER} heard the coaster {SHIP}, of {FACTION}, on the marine channel, bound from {FROM} to {TO}.</PhobosRadioSea_Heard>
+  <PhobosRadioSea_KnownRadar>Your radar saw her.</PhobosRadioSea_KnownRadar>
+  <PhobosRadioSea_KnownRadio>Your radio heard her on the marine channel.</PhobosRadioSea_KnownRadio>
+  <!-- The sea decides (Radio 0.399.0, LR42). -->
+  <PhobosRadioSea_Weatherbound>The coaster {SHIP} is staying in {PORT} for the weather: {WAVES} m seas ahead.</PhobosRadioSea_Weatherbound>
+  <PhobosRadioSea_TurnedBack>The coaster {SHIP} has turned back for {PORT} in {WAVES} m seas.</PhobosRadioSea_TurnedBack>
+  <PhobosRadioSea_RanOn>The coaster {SHIP} is running on for {TO} before the weather, in {WAVES} m seas.</PhobosRadioSea_RanOn>
+  <PhobosRadioSea_Sailed>The weather has eased: the coaster {SHIP} has sailed from {PORT} for {TO}.</PhobosRadioSea_Sailed>
+  <PhobosRadioSea_CameHome>The coaster {SHIP} came back in to {PORT}.</PhobosRadioSea_CameHome>
 </LanguageData>

@@ -168,7 +168,7 @@ public static class GroundTraffic
     }
 
     /// <summary>Who at home hears this party's radios, by the ordinary link sum (LR34), or null: the town's own radio mix, carried on the road.</summary>
-    static Pawn? Hears(WorldObject_PhobosRoadTraveller party)
+    internal static Pawn? Hears(WorldObject_PhobosRoadTraveller party)
     {
         PlanetTile tile = party.Tile;
         if (party.from is not { } town || !SkyPlans.Homes().Any(home => WorldPlaces.TilesApart(home, tile) <= SkyHearing.FarthestTiles)) return null;
@@ -180,7 +180,7 @@ public static class GroundTraffic
     /// (<see cref="GroundTrafficTargets"/>), so a mast on a hill looks into the next valley and one in a valley sees its own tile at best. Pictures sent home
     /// by a vehicle's radar (RMV4's ground mast) count too.
     /// </summary>
-    static bool OnRadar(WorldObject_PhobosRoadTraveller party) =>
+    internal static bool OnRadar(WorldObject_PhobosRoadTraveller party) =>
         Find.Maps.Any(map => map.IsPlayerHome && MapComponent_PhobosRadar.For(map) is { AnyEyes: true } radar && radar.Contacts().Exists(contact => contact.Key == party));
 
     /// <summary>A found party's talk is listened for once it is this far along its way, so it is not heard as it sets out (authored [A]).</summary>

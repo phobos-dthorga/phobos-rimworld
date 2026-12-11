@@ -72,9 +72,8 @@ public static class CarriedRadarPictures
     /// <summary>What a convoy or caravan on the move is to a ground surveillance radar (slice 21, RMV4) [authored]: its echo in m², a convoy of
     /// vehicles about a truck's, people and animals on foot about a few people's; and its height, in metres, for the horizon.</summary>
     const double ConvoySquareMetres = 10.0, OnFootSquareMetres = 2.0, GroundTargetMetres = 2.5;
-    /// <summary>A boat to a marine radar (slice 22) [authored]: 50 m² of echo, its top 4 m above the sea; real small craft are a few to some
-    /// tens of square metres, ships far more.</summary>
-    const double VesselSquareMetres = 50.0, VesselTargetMetres = 4.0;
+    /// <summary>A boat to a marine radar (slice 22) [authored]: the coasters' own figures (<see cref="SeaTrafficTargets"/>), kept there once.</summary>
+    const double VesselSquareMetres = SeaTrafficTargets.SquareMetres, VesselTargetMetres = SeaTrafficTargets.HeightMetres;
 
     static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
     static readonly PerGame game = new(() => pictures.Clear());
@@ -133,6 +132,8 @@ public static class CarriedRadarPictures
             if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle) continue;
             // Radio 0.357.0 (LR38): traders on the road are for the radars that look at the ground (RMV4's mast), at the mast's own sum.
             if (target.Kind == RadarContactKind.Ground && !radar.seesGround) continue;
+            // Radio 0.399.0 (LR41): coasters at sea are for the marine radar only.
+            if (target.Kind == RadarContactKind.Vessel && !radar.seesVessels) continue;
             (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
                 : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(place.tile, target.Tile));
             if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
@@ -140,6 +141,7 @@ public static class CarriedRadarPictures
             if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
             if (MapComponent_PhobosRadar.Shadowed(place.tile, target.Tile, place.heightMetres, target.HeightMetres, metres, rules)) continue;
             if (!picture.firstSeen.ContainsKey(target.Key)) picture.firstSeen[target.Key] = now;
+            if (target.Key is WorldObject_PhobosShip coaster) SeaTraffic.SeenByRadar(coaster);
             RadarIdentity identity = target.Civil ? MapComponent_PhobosRadar.Standing(target.Faction)
                 : MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Key], null, rules);
             picture.Contacts.Add(new RadarContact
@@ -213,8 +215,9 @@ public static class CarriedRadarPictures
     /// <summary>
     /// Other vessels within its reach over the world map (slice 22, RMV5: the marine radar): every convoy at sea that holds a boat, still or
     /// moving, at its tile's centre, by the same sum as an aircraft. It tells no moving echo from the sea's, so a boat low on the water pays the
-    /// clutter, as a real marine radar's picture does in a swell [A]. No world object of the game's or ours is a ship otherwise, so these are
-    /// the player's and other factions' boat convoys only.
+    /// clutter, as a real marine radar's picture does in a swell [A]. These are
+    /// the player's and other factions' boat convoys here; other factions' coasters (Radio 0.399.0, LR41) come in as targets of their own,
+    /// with the aircraft, and are seen by a marine radar only.
     /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones.</para>
     /// </summary>
     static void Vessels(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,

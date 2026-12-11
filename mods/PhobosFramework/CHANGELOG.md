@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.614.0] - 2026-12-11 - Draft
+
+### Added
+
+- **The sea decides when coasters sail.** Before she sails, and once a day at sea, a coaster reads the worst waves ahead on her lane against
+  what her side's boats are made for. Too rough, and she stays in port, or turns back if her home port is nearer; nearer the far port, she runs
+  on for it. A sheltered harbour (a bay or a fjord with Odyssey) calms its own waters. Her panel and her logbook say which, with the waves and
+  her limit, and each wait or turn back counts for her home port as a ship the storms kept in.
+
+### Save compatibility
+
+- Safe to add to a running game; a coaster already at sea reads the sea at her next look.
+
 ## [0.612.0] - 2026-12-11 - Draft
 
 ### Added

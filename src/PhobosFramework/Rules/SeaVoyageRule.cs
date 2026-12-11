@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>What a coaster does about the sea ahead (Framework 0.614.0; docs/development/living-region.md, LR42).</summary>
+public enum SeaChoice
+{
+    /// <summary>Sail, or keep sailing: the sea ahead is within what she was made for.</summary>
+    Sail,
+    /// <summary>Stay in port until it calms (ST3's "stormbound").</summary>
+    Wait,
+    /// <summary>Caught out nearer her home port: turn back for it (ST3's "stormbound").</summary>
+    TurnBack,
+    /// <summary>Caught out nearer the far port: run on for it, the nearer shelter.</summary>
+    PressOn,
+}
+
+/// <summary>
+/// The sea decides (Framework 0.614.0; docs/development/living-region.md, LR42, feeding the living economy's ST3): before sailing and once a day at
+/// sea, a coaster reads the worst waves ahead on her lane against what her design was made for. Above it, in port she waits; at sea she makes for
+/// the nearer port, back home or on. A sheltered harbour (a bay, a fjord: ST1) calms its own waters, so a reading there is held against a higher
+/// limit. A storm is only ever the weather already there (the sea's own reading); nothing here makes one.
+/// <para>Every figure is authored [A], for the owner to revise.</para>
+/// </summary>
+public static class SeaVoyageRule
+{
+    /// <summary>The highest waves a coaster is made for where the boats' own reading cannot be had, in metres [A]: a coaster's length class
+    /// (the vehicles' SeakeepingRule, category B), written here because the Framework's core cannot see the vehicles' rules.</summary>
+    public const double FallbackLimitMetres = 4.0;
+
+    /// <summary>What a sheltered harbour adds to the limit in its own waters, in metres [A].</summary>
+    public const double ShelteredMetres = 1.0;
+
+    /// <summary>How many places along the lane ahead are read, at most [A]: enough to catch a gale between, few enough to cost little.</summary>
+    public const int MostReadings = 6;
+
+    /// <summary>How far ahead in time she looks, at most, in hours, and how often within it [A].</summary>
+    public const int MostHoursAhead = 48, HoursStep = 6;
+
+    /// <summary>How often a ship waiting in port looks again, and one at sea, in hours [A].</summary>
+    public const int WaitingLookHours = 6, AtSeaLookHours = 24;
+
+    /// <summary>What she does: <paramref name="inPort"/> before she has sailed, <paramref name="tooRough"/> when any reading ahead is above
+    /// its limit, <paramref name="shareDone"/> the share of her lane behind her.</summary>
+    public static SeaChoice Decide(bool inPort, bool tooRough, double shareDone)
+    {
+        if (!tooRough) return SeaChoice.Sail;
+        if (inPort) return SeaChoice.Wait;
+        return shareDone < 0.5 ? SeaChoice.TurnBack : SeaChoice.PressOn;
+    }
+
+    /// <summary>The limit at a place: hers, raised in a sheltered harbour's own waters.</summary>
+    public static double LimitAt(double limit, bool shelteredHere) => limit + (shelteredHere ? ShelteredMetres : 0.0);
+
+    /// <summary>The places along a lane to read, by index: from <paramref name="from"/> to its last, evenly, at most <see cref="MostReadings"/>,
+    /// the first and last always among them.</summary>
+    public static List<int> Readings(int laneCount, int from)
+    {
+        var picked = new List<int>();
+        if (laneCount <= 0) return picked;
+        from = Math.Clamp(from, 0, laneCount - 1);
+        int span = laneCount - 1 - from;
+        int count = Math.Min(MostReadings, span + 1);
+        for (int i = 0; i < count; i++)
+        {
+            int index = count == 1 ? from : from + (int)Math.Round((double)span * i / (count - 1));
+            if (picked.Count == 0 || picked[picked.Count - 1] != index) picked.Add(index);
+        }
+        return picked;
+    }
+
+    /// <summary>The hours ahead to read: the hours left of her trip, at least one step and at most <see cref="MostHoursAhead"/>.</summary>
+    public static int HoursAhead(double hoursLeft) => (int)Math.Clamp(Math.Ceiling(hoursLeft), HoursStep, MostHoursAhead);
+}

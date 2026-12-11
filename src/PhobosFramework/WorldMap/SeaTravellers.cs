@@ -68,8 +68,17 @@ public static class SeaLanes
 /// <summary>Ships at sea between ports (Framework 0.612.0; LR39): what a mod that sends them is told of them.</summary>
 public static class SeaTravellers
 {
-    /// <summary>Told when a ship reaches the port at the end of her lane, after <see cref="SeaTrade.Arrived"/> and before she leaves the map.</summary>
+    /// <summary>Told when a ship reaches the port at the end of her lane, after <see cref="SeaTrade.Arrived"/> and before she leaves the map; one that
+    /// turned back (<see cref="WorldObject_PhobosShip.Homeward"/>) is home again, and raised nothing.</summary>
     public static Action<WorldObject_PhobosShip>? Arrived { get; set; }
+
+    /// <summary>Told when the sea changes a ship's plans (Framework 0.614.0, LR42): one of the ship's <c>Log*</c> keys (weatherbound, sailed,
+    /// turned back, ran on).</summary>
+    public static Action<WorldObject_PhobosShip, string>? Weathered { get; set; }
+
+    /// <summary>The highest waves a ship of this side is made for, in metres, from its typical boat (set by the vehicles' assembly); null, or a
+    /// null answer, takes <see cref="SeaVoyageRule.FallbackLimitMetres"/>.</summary>
+    public static Func<Faction?, double?>? WaveLimit { get; set; }
 
     /// <summary>Puts a ship on the world map in her home port, named, at the start of her lane; null where the lane is too short or the Def is no ship's.</summary>
     public static WorldObject_PhobosShip? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> lane, float tilesPerDay, string reason)
@@ -78,6 +87,8 @@ public static class SeaTravellers
         if (RoadTravellers.Send(def, faction, from, to, lane, tilesPerDay, reason) is not WorldObject_PhobosShip ship) return null;
         ship.Named(SeaTravellerDefOf.PhobosSea_ShipNames);
         ship.Log(WorldObject_PhobosShip.LogSailed, from.LabelCap);
+        // LR42: before she sails, the sea ahead decides whether she waits in port.
+        ship.LookAtSea();
         return ship;
     }
 }
@@ -101,19 +112,26 @@ public sealed class ShipLogLine : IExposable
 /// on the road traveller). She shares the traveller's panel, found-out code and saved form, and adds a ship's own parts: <b>her name</b> and
 /// <b>her home port</b> (the town she sailed from), and <b>her logbook</b>. Her way is a sea lane (<see cref="SeaLanes"/>); reaching the far
 /// port she raises <see cref="SeaTrade.Arrived"/> between the two towns, so the living economy counts it as trade by sea (LR43). No town vehicle
-/// rides with her, and until meeting at sea is built (LR44) a caravan of the player's on her tile can do nothing with her.
+/// rides with her, and until meeting at sea is built (LR44) a caravan of the player's on her tile can do nothing with her. Since Framework 0.614.0
+/// (LR42) the sea decides whether she sails, waits in port or turns back (<see cref="LookAtSea"/>).
 /// <para>Cost: the traveller's own, a few sums every 250 ticks. Saved: her own keys, <c>PhobosSea_*</c>, after the traveller's.</para>
 /// </summary>
 public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 {
     /// <summary>The logbook's kinds of line, as saved keys.</summary>
-    public const string LogSailed = "sailed", LogArrived = "arrived";
+    public const string LogSailed = "sailed", LogArrived = "arrived", LogWeatherbound = "weatherbound", LogTurnedBack = "turned back", LogCameHome = "came home",
+        LogRanOn = "ran on";
 
     /// <summary>The most lines a logbook keeps; the oldest go first (authored [A]: a trip's worth and the last few before it).</summary>
     public const int MostLogLines = 12;
 
     string shipName = "";
     List<ShipLogLine> logbook = new();
+    /// <summary>LR42: waiting in her home port for the sea to go down; turned back for it; when she next reads the sea.</summary>
+    bool weatherbound, homeward;
+    int nextSeaLook;
+    /// <summary>The last reading that was too rough, and her limit there, for her panel and the radio's words.</summary>
+    float roughWaves, roughLimit;
 
     /// <summary>Her name, as painted on her bow.</summary>
     public string ShipName => shipName;
@@ -125,6 +143,92 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     public Settlement? HomePort => from;
 
     protected override bool TakesVehicle => false;
+
+    protected override bool Holding => weatherbound;
+
+    /// <summary>Waiting in her home port for the sea to go down (LR42).</summary>
+    public bool Weatherbound => weatherbound;
+
+    /// <summary>Turned back for the sea, making for her home port (LR42).</summary>
+    public bool Homeward => homeward;
+
+    /// <summary>The waves that held her or turned her back, and her limit there, in metres; 0 before any did.</summary>
+    public (float Waves, float Limit) Rough => (roughWaves, roughLimit);
+
+    /// <summary>The highest waves she was made for, in metres.</summary>
+    public double WaveLimit => SeaTravellers.WaveLimit?.Invoke(Faction) ?? SeaVoyageRule.FallbackLimitMetres;
+
+    protected override void TickInterval(int delta)
+    {
+        if (Find.TickManager.TicksGame >= nextSeaLook) LookAtSea();
+        base.TickInterval(delta);
+    }
+
+    /// <summary>
+    /// The sea decides (LR42): the worst waves ahead on her lane, read at a few places for the hours left of her trip, against her limit, raised in a
+    /// sheltered harbour's own waters. In port she waits; caught out she makes for the nearer port. A wait or a turn back is ST3's "stormbound" for
+    /// her home port (<see cref="SeaTrade.TurnedBack"/>). Cost: at most <see cref="SeaVoyageRule.MostReadings"/> sea readings, every 6 hours in port
+    /// and once a day at sea.
+    /// </summary>
+    internal void LookAtSea()
+    {
+        bool inPort = Step == 0 && !homeward;
+        nextSeaLook = Find.TickManager.TicksGame + (inPort ? SeaVoyageRule.WaitingLookHours : SeaVoyageRule.AtSeaLookHours) * GenDate.TicksPerHour;
+        if (homeward || Way.Count < 2 || from == null) return;
+        bool rough = TooRough();
+        switch (SeaVoyageRule.Decide(inPort, rough, ShareDone))
+        {
+            case SeaChoice.Sail when weatherbound:
+                weatherbound = false;
+                Told(LogSailed, fromName);
+                break;
+            case SeaChoice.Wait when !weatherbound:
+                weatherbound = true;
+                Told(LogWeatherbound, fromName);
+                SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
+                break;
+            case SeaChoice.TurnBack:
+                var back = new List<int>();
+                for (int i = Step; i >= 0; i--) back.Add(Way[i]);
+                homeward = true;
+                Reroute(back);
+                Told(LogTurnedBack, fromName);
+                SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
+                break;
+            case SeaChoice.PressOn:
+                Told(LogRanOn, toName);
+                break;
+        }
+    }
+
+    void Told(string what, string place)
+    {
+        Log(what, place);
+        SeaTravellers.Weathered?.Invoke(this, what);
+        if (Seen.Wants("sea.weather", null, what)) Seen.Note("sea.weather", null, shipName + ": " + what + ", " + roughWaves.ToString("0.0") + " m of " + roughLimit.ToString("0.0"), what,
+            new[] { new KeyValuePair<string, double>("waves", roughWaves), new KeyValuePair<string, double>("limit", roughLimit) });
+    }
+
+    /// <summary>Whether any reading ahead is above her limit there; the worst such is kept for the words.</summary>
+    bool TooRough()
+    {
+        double limit = WaveLimit;
+        bool shelteredFrom = from != null && Ports.Sheltered(from), shelteredTo = to != null && Ports.Sheltered(to);
+        int hours = SeaVoyageRule.HoursAhead(TicksLeft / (double)GenDate.TicksPerHour);
+        bool rough = false;
+        double worstOver = 0;
+        foreach (int index in SeaVoyageRule.Readings(Way.Count, Step))
+        {
+            if (TileSea.WorstAhead(new PlanetTile(Way[index], Tile.Layer), hours, SeaVoyageRule.HoursStep) is not { } sea) continue;
+            bool sheltered = (index <= 1 && shelteredFrom) || (index >= Way.Count - 2 && shelteredTo);
+            double there = SeaVoyageRule.LimitAt(limit, sheltered);
+            if (sea.Waves <= there || sea.Waves - there <= worstOver && rough) continue;
+            rough = true;
+            worstOver = sea.Waves - there;
+            (roughWaves, roughLimit) = ((float)sea.Waves, (float)there);
+        }
+        return rough;
+    }
 
     internal void Named(RulePackDef? names)
     {
@@ -140,6 +244,13 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 
     protected override void ReachedEnd()
     {
+        if (homeward)
+        {
+            // LR42: home again; her turning back was raised when she turned.
+            Log(LogCameHome, fromName);
+            SeaTravellers.Arrived?.Invoke(this);
+            return;
+        }
         Log(LogArrived, toName);
         if (from != null && to != null) SeaTrade.Arrived?.Invoke(from, to, Tile, 0);
         SeaTravellers.Arrived?.Invoke(this);
@@ -153,7 +264,19 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 
     public override string GetInspectString()
     {
-        string text = "PhobosSea_ShipPort".Translate(fromName.Named("PORT")).Resolve() + "\n" + base.GetInspectString();
+        string text = "PhobosSea_ShipPort".Translate(fromName.Named("PORT")).Resolve() + "\n";
+        NamedArgument waves = roughWaves.ToString("0.0").Named("WAVES"), limit = roughLimit.ToString("0.0").Named("LIMIT");
+        if (homeward)
+        {
+            text += "PhobosSea_ShipHomeward".Translate(fromName.Named("PORT"), ShareDone.ToStringPercent().Named("DONE"), TicksLeft.ToStringTicksToPeriod().Named("LEFT"),
+                waves, limit).Resolve();
+            if (Panel?.Invoke(this) is { Length: > 0 } more) text += "\n" + more;
+        }
+        else
+        {
+            text += base.GetInspectString();
+            if (weatherbound) text += "\n" + "PhobosSea_ShipWeatherbound".Translate(fromName.Named("PORT"), waves, limit).Resolve();
+        }
         if (logbook.Count > 0 && LogText(logbook[logbook.Count - 1]) is { Length: > 0 } last) text += "\n" + "PhobosSea_ShipLastLog".Translate(last.Named("LINE")).Resolve();
         return text;
     }
@@ -166,6 +289,10 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         {
             LogSailed => "PhobosSea_LogSailed".Translate(place, ago).Resolve(),
             LogArrived => "PhobosSea_LogArrived".Translate(place, ago).Resolve(),
+            LogWeatherbound => "PhobosSea_LogWeatherbound".Translate(place, ago).Resolve(),
+            LogTurnedBack => "PhobosSea_LogTurnedBack".Translate(place, ago).Resolve(),
+            LogCameHome => "PhobosSea_LogCameHome".Translate(place, ago).Resolve(),
+            LogRanOn => "PhobosSea_LogRanOn".Translate(place, ago).Resolve(),
             _ => "",
         };
     }
@@ -175,6 +302,11 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         base.ExposeData();
         Scribe_Values.Look(ref shipName, "PhobosSea_Name", "");
         Scribe_Collections.Look(ref logbook, "PhobosSea_Logbook", LookMode.Deep);
+        Scribe_Values.Look(ref weatherbound, "PhobosSea_Weatherbound");
+        Scribe_Values.Look(ref homeward, "PhobosSea_Homeward");
+        Scribe_Values.Look(ref nextSeaLook, "PhobosSea_NextSeaLook");
+        Scribe_Values.Look(ref roughWaves, "PhobosSea_RoughWaves");
+        Scribe_Values.Look(ref roughLimit, "PhobosSea_RoughLimit");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) logbook ??= new List<ShipLogLine>();
     }
 }

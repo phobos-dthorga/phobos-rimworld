@@ -150,6 +150,18 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         along = 0f;
     }
 
+    /// <summary>Whether it stays where it is for now (Framework 0.614.0: a ship weatherbound in port, or calling at a jetty).</summary>
+    protected virtual bool Holding => false;
+
+    /// <summary>Gives it a new way from where it is (Framework 0.614.0: a ship turning back), first tile its own; nothing for a way under two tiles.</summary>
+    protected void Reroute(List<int> tiles)
+    {
+        if (tiles.Count < 2) return;
+        way = new List<int>(tiles);
+        step = 0;
+        along = 0f;
+    }
+
     /// <summary>Whether one of its town's vehicles may ride with it (Framework 0.612.0: a ship takes none).</summary>
     protected virtual bool TakesVehicle => true;
 
@@ -175,6 +187,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         base.TickInterval(delta);
         if (Find.TickManager.TicksGame is var now && now < nextStep) return;
         nextStep = now + StepTicks;
+        if (Holding) return;
         // LR37: it waits a while for a caravan of the player's that stopped with it, so the two can meet.
         if (waited < RoadParties.MostWaitTicks && Shown && RoadParties.Met(Tile))
         {

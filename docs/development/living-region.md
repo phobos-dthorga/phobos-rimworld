@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)). LR41's radar and radio, LR42, LR44 and LR45 are next; LR46 waits on its own word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **its second, seen and weathered (LR41 whole, LR42)** (Radio Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)). LR44 and LR45 are next; LR46 waits on its own word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -454,12 +454,13 @@ Row 2156 of the [test list](in-game-test-pass.md).
   line in the log, and the party goes on without it.
 - **Still owed:** a party in trouble that the colony can help (LR37's "to help").
 
-### H. Traffic at sea (11 Dec 2026; LR39 to LR46; LR39, LR40 and LR43 built in Radio 0.397.0)
+### H. Traffic at sea (11 Dec 2026; LR39 to LR46; LR39 to LR43 built in Radio 0.397.0 and 0.399.0)
 
 **Where it came from** [O]: the living economy's coastal trade (ST, `living-economy-next.md`) asked whether other factions' coastal
 ships (ST4) should have a design; the owner answered on 10 Dec 2026: **"Yes, a design of their own, as a living-region row"**, and asked
 for it on 11 Dec 2026. **Slice 1, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with
-Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)); the rest is not. It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
+Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **slice 2, seen and weathered (LR41, LR42)** (Radio
+Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)); the rest is not. It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
 does not need something different. **The owner answered its four questions on 11 Dec 2026**, each with the agent's lean
 ([the answers](#traffic-at-sea-the-owners-answers-11-dec-2026)), and asked for the work to continue the same day ("Handoff, please, for
 another session to continue this work"), read as the go for LR39 to LR45. LR46 waits on its own word.
@@ -578,6 +579,25 @@ was found:
   on a line of sea, in white for the game to tint. An icon, so made locally; a painted one may replace it on the owner's word.
 - **Cost as built**: as written above; nothing per tick. **Not measured yet**: a recording with `scripts/perf.py` on the owner's colony,
   asked for first, is still owed before it is called cheap.
+
+#### Traffic at sea: slice 2 as built (Radio 0.399.0)
+
+**Built 11 Dec 2026** (Radio Framework 0.399.0 with Framework 0.614.0; test row 2256, and row 2254's radar and radio cases). What differs:
+
+- **LR41, the radar**: coasters are radar targets of their own (`SeaTrafficTargets`, kind Vessel), at the marine radar's figures (50 m², 4 m
+  [A]), now kept in one place and read by the carried marine radar too. **A home's radar sees them by its own sum** (a coastal mast sees ships
+  as it sees traders on the road), and of the radars vehicles carry **only a marine radar** does; a carried marine radar that holds one marks
+  her found itself. **The marine channel** is the ground traffic's own listening (`GroundTraffic.Hears`): her port's radio mix carried aboard,
+  by the ordinary link sum [A, as LR34]; a harbour town's mix usually holds a marine set.
+- **LR42, the sea decides**, in Framework core (`SeaVoyageRule`, tested; the ship's `LookAtSea`): the worst waves at up to **6 places** along
+  the lane ahead, for the hours left of her trip (6 to 48, every 6 hours), against her limit. **Her limit is her side's typical boat's**
+  (`SeaCallers.TypicalBoat`, the same as a caller's), passed in by the Vehicles assembly; without it, **4 m** [A]. **In port** she waits and looks
+  again every **6 hours**; **at sea** she looks **once a day**: nearer home she turns back (her lane reversed from where she is), nearer the far port
+  she runs on. **A sheltered harbour adds 1 m** [A] to the limit at its port's own tile and the water beside it. Each wait (once, until she sails)
+  and each turn back raises `SeaTrade.TurnedBack`, ST3's stormbound; a ship turned back raises no arrival when she is home.
+- **Not built**: the harbour board's gale warning naming coasters; "nothing at sea" on the radar is simply an empty scope.
+- **Cost as built**: at most 6 sea readings (each up to 9 hourly sums) a ship every 6 hours in port, once a day at sea; eight ships at most on
+  "many". Still to be measured on the owner's colony, asked for first.
 
 ## Rules it must keep
 

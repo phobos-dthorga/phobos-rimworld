@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.399.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Coasters on the radar and the marine channel.** A home's radar picks up coasters at sea by its own reach, and a marine radar on a boat of
+  yours sees them too; a station at home may hear one on the marine channel, as it hears traders on the road. Either way she shows on the world
+  map from then on.
+- **Storms keep the coasters in.** The radio log tells you when a coaster you know of stays in port for the weather, turns back, runs on before
+  it, or sails once it eases, and her home port's card counts the storms that kept its ships in.
+
 ## [0.397.0] - 2026-12-11 - Draft
 
 ### Added

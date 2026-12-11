@@ -110,10 +110,21 @@ the ground and at sea** (off), **Traders take the game's own way** (off: they ke
 
 **Small trading ships sail between the ports near your colony** (towns on a coast or a lake shore, within about 30 tiles of a home), each to
 another port up to 25 tiles away. They keep to open water and come in at the port. Like the traders on the ground, **you see one only once you
-know of it**: today that is **a home on the coast, or a caravan, within 1 tile of her**.
+know of it**:
+
+| You have | You find out |
+| --- | --- |
+| **A radar** at home | Coasters within its reach over the sea, by its own sum (a mast on the coast sees farthest) |
+| **A marine radar** on a boat of yours, transmitting | Coasters on its scope |
+| **A radio station** and somebody listening | Coasters whose port keeps a radio, heard on the marine channel |
+| **People nearby** (a home on the coast or a caravan) | Coasters within **1 tile** |
 
 - **Click one** to see her name, her home port, where she is bound and why, how far along she is, and the last line of her logbook.
 - **They attack nobody**, and for now you cannot meet one at sea.
+- **The sea decides when they sail.** Too rough ahead for what her side's boats are made for, and she **stays in port**; caught out, she **turns
+  back** if home is nearer, or **runs on** for the far port. A sheltered harbour (a bay or a fjord) is calmer in its own waters. Her panel says
+  why, with the waves and her limit, and the radio log tells you for a ship you know of. Each time the storms keep a ship in, her home port's
+  card on the Ledger counts it.
 - **When she comes in to the far port, the two towns trade by sea**: with the living economy on, each becomes the other's partner across
   the water (the Ledger's economy page says "by sea"), and the radio log tells you if she was one you knew of.
 - **Two ports with no sea lane between them** (more than 60 tiles of water, or none) send no coasters to each other.

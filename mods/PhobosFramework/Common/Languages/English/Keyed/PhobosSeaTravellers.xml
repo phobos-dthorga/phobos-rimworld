@@ -6,4 +6,11 @@
   <PhobosSea_ShipLastLog>Her log: {LINE}</PhobosSea_ShipLastLog>
   <PhobosSea_LogSailed>sailed from {PLACE}, {AGO} ago.</PhobosSea_LogSailed>
   <PhobosSea_LogArrived>came in to {PLACE}, {AGO} ago.</PhobosSea_LogArrived>
+  <!-- The sea decides (Framework 0.614.0, LR42). -->
+  <PhobosSea_ShipWeatherbound>Weatherbound in {PORT}: the sea ahead reaches {WAVES} m, above the {LIMIT} m she was made for.</PhobosSea_ShipWeatherbound>
+  <PhobosSea_ShipHomeward>Turned back for {PORT}, as the sea ahead reached {WAVES} m, above her {LIMIT} m: {DONE} of the way back, about {LEFT} to go.</PhobosSea_ShipHomeward>
+  <PhobosSea_LogWeatherbound>stayed in {PLACE} for the weather, {AGO} ago.</PhobosSea_LogWeatherbound>
+  <PhobosSea_LogTurnedBack>turned back for {PLACE} in rising seas, {AGO} ago.</PhobosSea_LogTurnedBack>
+  <PhobosSea_LogCameHome>came back in to {PLACE}, {AGO} ago.</PhobosSea_LogCameHome>
+  <PhobosSea_LogRanOn>ran on for {PLACE} before the weather, {AGO} ago.</PhobosSea_LogRanOn>
 </LanguageData>

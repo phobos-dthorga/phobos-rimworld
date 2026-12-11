@@ -85,7 +85,7 @@ public static class SeaCallers
     }
 
     /// <summary>The highest waves she was made for, empty, in metres (WB2's reading, as the harbour board gives it).</summary>
-    static double SeaLimit(VehicleDef def) => SeakeepingRule.Limit(SeakeepingRule.ByLength(Mathf.Max(def.size.x, def.size.z)));
+    public static double SeaLimit(VehicleDef def) => SeakeepingRule.Limit(SeakeepingRule.ByLength(Mathf.Max(def.size.x, def.size.z)));
 
     /// <summary>She comes: made, crewed and fuelled, at the map's edge on her way in, with her goods, sailing for the berth. False when she could not.</summary>
     public static bool Come(Map map, Settlement town, VehicleDef def)
@@ -240,9 +240,15 @@ public class IncidentWorker_PhobosSeaCaller : IncidentWorker
     }
 }
 
-/// <summary>Tells the Framework, once at start-up, how to find a caller's home port, so trade with her skipper counts for the town she sailed from (ST2).</summary>
+/// <summary>Tells the Framework, once at start-up, how to find a caller's home port, so trade with her skipper counts for the town she sailed from (ST2),
+/// and what a side's coasters are made for at sea (LR42).</summary>
 [StaticConstructorOnStartup]
 public static class SeaCallerPorts
 {
-    static SeaCallerPorts() => SeaTrade.HomePortOf = SeaCallers.HomePortOf;
+    static SeaCallerPorts()
+    {
+        SeaTrade.HomePortOf = SeaCallers.HomePortOf;
+        // LR42 (Framework 0.614.0): a coaster at sea is held to her side's typical boat's limit, as a caller is.
+        SeaTravellers.WaveLimit = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.SeaLimit(boat) : null;
+    }
 }
