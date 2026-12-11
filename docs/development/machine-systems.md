@@ -1,6 +1,7 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (11 Dec 2026):** design only; nothing here is built. Rows MS1 to MS15. Five questions wait on the Decisions page. The wood chipper
+**Status (12 Dec 2026):** design only; nothing here is built. Rows MS1 to MS15. The owner answered its five questions on 11 Dec 2026, each the
+agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -146,8 +147,8 @@ flowchart LR
 | MS10 | **One log, one alert** | One machine log; "Machine needs seeing to" covers every building machine | **Lets** a fault be found by reading | C# | None |
 | MS11 | **The building's window** | A card asks: vehicle-style cards, stage words and graphs for every machine, with the painted cutaway only where a painting is bought | **Lets** every machine be read, not only the painted ones | C#, drawn only while open | None |
 | MS12 | **Reactions as one system kind** | `ProcessPlant` runs inside the model as one kind of system | **Lets** a building have a motor and a reaction both | C# | Low: the plant tests hold it |
-| MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model (a card asks) | As MH1 to MH8 | XML on MS4 | As MH4 |
-| MS14 | **The first machines** | A card asks which. The wood chipper (GZ22) is among them: motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
+| MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model [O, 11 Dec 2026] | As MH1 to MH8 | XML on MS4 | As MH4 |
+| MS14 | **The first machines** | Power and the chipper [O, 11 Dec 2026]: the radioisotope generator, standby batteries and generator sets, with the power-net ledger, and the wood chipper (GZ22): motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
 | MS15 | **Measured first** | `PhobosTiming` sections for the machine comp and the ledger; a cost line for each machine kind in this record | **Stops** widening without figures | C# | None |
 
 ## Risk and settings
@@ -211,19 +212,21 @@ listed in [performance savings, round two](performance-savings.md#what-one-syste
 | **0. Measure today** | **The vehicles: done**, from the owner's recordings to 10 Dec ([above](#measured-today-recordings-of-30-nov-to-10-dec-2026)). The plants wait for a works in play | A figure for each |
 | **1. The core move** | MS1, MS2, MS3, MS9's joining, MS10's one log. No change a player can see | The vehicle and plant tests pass unchanged; `PhobosFramework.Vehicles.Rules.Tests` compiles the moved files |
 | **2. The building comp** | MS4 to MS8, MS11 | One machine of ours runs on it, measured |
-| **3. The first machines** | MS14, MS13 if chosen, the chipper among them | Each measured, with a cost line here |
+| **3. The first machines** | MS14 (power and the chipper), MS13 | Each measured, with a cost line here |
 | **4. Reactions inside** | MS12: Chemistry's works run as one system kind; one window, log and alert | The plant tests pass unchanged |
 | **5. Then decide** | The owner chooses, with the figures, whether other mods' and the game's buildings follow | The owner's word |
 
-## Questions on the Decisions page
+## Answered on the Decisions page
 
-| Question | Options | The agent's lean, and why |
+Answered by the owner on the Decisions page, 11 Dec 2026, each the agent's lean. Every option offered is listed.
+
+| Question | Options | Answer [O] |
 | --- | --- | --- |
-| **First machines** | Power (the radioisotope generator, standby batteries, generator sets) and the chipper · Radio transmitters and amplifiers · Medical's oxygen maker and autoclaves · The chipper only | **Power and the chipper**: the power-net ledger is what ties every other machine together |
-| **Upgrades** | One effect vocabulary, two thin Def kinds · One Def for fittings and building upgrades · Keep both apart | **One vocabulary, two thin Defs**: the least each side keeps, with saved names kept |
-| **The building's window** | Vehicle-style tab for every machine, painted cutaway where bought · Painted window for all · Tab only | **The first**: every machine readable, paintings where they earn their cost |
-| **Heat for any machine (MH1 to MH8)** | A system of the shared model · Its own comp, as designed | **A system of the model**: one model, not two |
-| **A cost limit before widening** | 0.02 ms a tick on average for all our buildings · 0.05 ms · Measure first, set it after | **Measure first**: a limit set before a measure is a guess |
+| **First machines** (MS14) | Power (the radioisotope generator, standby batteries, generator sets) and the chipper · Radio transmitters and amplifiers · Medical's oxygen maker and autoclaves · The chipper only | **Power and the chipper**: the power-net ledger is what ties every other machine together |
+| **Upgrades** (MS3) | One effect vocabulary, two thin Def kinds · One Def for fittings and building upgrades · Keep both apart | **One vocabulary, two thin Defs**: the least each side keeps, with saved names kept |
+| **The building's window** (MS11) | Vehicle-style tab for every machine, painted cutaway where bought · Painted window for all · Tab only | **A tab for every machine, the painted cutaway where bought** |
+| **Heat for any machine** (MS13, MH1 to MH8) | A system of the shared model · Its own comp, as designed | **A system of the shared model** |
+| **A cost limit before widening** (MS15) | 0.02 ms a tick on average for all our buildings · 0.05 ms · Measure first, set it after | **Measure first, set it after** |
 
 ## What a next game would need
 
