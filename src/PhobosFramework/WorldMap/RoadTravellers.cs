@@ -170,7 +170,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     protected virtual void ReachedEnd() => RoadTravellers.Arrived?.Invoke(this);
 
     /// <summary>Whether it is drawn and can be picked: found out, or every one is shown.</summary>
-    public bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
+    public virtual bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
 
     public bool Found => foundBy.Length > 0;
 

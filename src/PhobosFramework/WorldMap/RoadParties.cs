@@ -70,15 +70,7 @@ public static class RoadParties
     internal static IEnumerable<Gizmo> Gizmos(WorldObject_PhobosRoadTraveller party, Caravan caravan)
     {
         if (!party.Shown || !caravan.IsPlayerControlled) yield break;
-        var trade = new Command_Action
-        {
-            defaultLabel = "PhobosRoad_PartyTrade".Translate(),
-            defaultDesc = "PhobosRoad_PartyTradeDesc".Translate(party.Faction.Name.Named("FACTION")),
-            icon = TradeIcon,
-            action = () => Trade(party, caravan),
-        };
-        if (WhyNoTrade(party, caravan) is { } noTrade) trade.Disable(noTrade);
-        yield return trade;
+        yield return TradeGizmo(party, caravan);
         if (MayAttack?.Invoke() != true || party.Faction == null) yield break;
         var attack = new Command_Action
         {
@@ -90,6 +82,23 @@ public static class RoadParties
         if (WhyNoAttack(party, caravan) is { } noAttack) attack.Disable(noAttack);
         yield return attack;
     }
+
+    /// <summary>The Trade button, greyed with its reason where the caravan cannot trade (Framework 0.615.0: shared with ships met at sea, LR44).</summary>
+    internal static Command_Action TradeGizmo(WorldObject_PhobosRoadTraveller party, Caravan caravan)
+    {
+        var trade = new Command_Action
+        {
+            defaultLabel = "PhobosRoad_PartyTrade".Translate(),
+            defaultDesc = "PhobosRoad_PartyTradeDesc".Translate(party.Faction.Name.Named("FACTION")),
+            icon = TradeIcon,
+            action = () => Trade(party, caravan),
+        };
+        if (WhyNoTrade(party, caravan) is { } noTrade) trade.Disable(noTrade);
+        return trade;
+    }
+
+    /// <summary>The icon of the Attack button, shared with boarding a ship at sea.</summary>
+    internal static Texture2D AttackButton => AttackIcon;
 
     /// <summary>Opens the game's trade window with the party; its goods are made the first time.</summary>
     public static void Trade(WorldObject_PhobosRoadTraveller party, Caravan caravan)

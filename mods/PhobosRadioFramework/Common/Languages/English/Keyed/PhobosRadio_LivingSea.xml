@@ -30,4 +30,6 @@
   <PhobosRadioSea_RanOn>The coaster {SHIP} is running on for {TO} before the weather, in {WAVES} m seas.</PhobosRadioSea_RanOn>
   <PhobosRadioSea_Sailed>The weather has eased: the coaster {SHIP} has sailed from {PORT} for {TO}.</PhobosRadioSea_Sailed>
   <PhobosRadioSea_CameHome>The coaster {SHIP} came back in to {PORT}.</PhobosRadioSea_CameHome>
+  <PhobosRadioSea_BoardedHeard>{CARAVAN} boarded the {FACTION} coaster {SHIP} at sea and took her cargo. The news is on the air.</PhobosRadioSea_BoardedHeard>
+  <PhobosRadioSea_BoardedFriends>{CARAVAN} boarded the {FACTION} coaster {SHIP} at sea and took her cargo. Their allies heard it on the radio: {FRIENDS} each think {GOODWILL} worse of you.</PhobosRadioSea_BoardedFriends>
 </LanguageData>

@@ -13,4 +13,20 @@
   <PhobosSea_LogTurnedBack>turned back for {PLACE} in rising seas, {AGO} ago.</PhobosSea_LogTurnedBack>
   <PhobosSea_LogCameHome>came back in to {PLACE}, {AGO} ago.</PhobosSea_LogCameHome>
   <PhobosSea_LogRanOn>ran on for {PLACE} before the weather, {AGO} ago.</PhobosSea_LogRanOn>
+  <!-- Meeting her at sea, and calling (Framework 0.615.0, LR44, LR45). -->
+  <PhobosSea_LogBoarded>was boarded by {PLACE} and her hold taken, {AGO} ago.</PhobosSea_LogBoarded>
+  <PhobosSea_LogCalled>called at {PLACE}, {AGO} ago.</PhobosSea_LogCalled>
+  <PhobosSea_Board>Board her</PhobosSea_Board>
+  <PhobosSea_BoardDesc>Go alongside {SHIP}, of {FACTION}, and call on her crew to give up their hold. They give up only to far more than their own number. {FACTION} will become hostile at once, as if you had attacked their traders, and their friends may hear of it.</PhobosSea_BoardDesc>
+  <PhobosSea_BoardInPort>{SHIP} is in port: she can be boarded only out on the water.</PhobosSea_BoardInPort>
+  <PhobosSea_BoardEmpty>{SHIP} has been boarded already and carries nothing now.</PhobosSea_BoardEmpty>
+  <PhobosSea_BoardTitle>Alongside {SHIP}</PhobosSea_BoardTitle>
+  <PhobosSea_BoardText>Your boats lie alongside {SHIP}, of {FACTION}. Her crew of {CREW} watch from the rail. You have {ABLE} able to fight; a crew gives up its hold without a fight only to {NEEDED} or more.
+
+If they give up, {FACTION} will be hostile to you, and their friends may hear of it by radio. She sails home empty.</PhobosSea_BoardText>
+  <PhobosSea_BoardTake>Board her and take her hold</PhobosSea_BoardTake>
+  <PhobosSea_BoardTooFew>Her crew would fight: it takes {NEEDED} able to fight, and you have {ABLE}.</PhobosSea_BoardTooFew>
+  <PhobosSea_BoardLeave>Leave her be</PhobosSea_BoardLeave>
+  <PhobosSea_BoardTaken>{SHIP} gave up her hold to {CARAVAN}, and turns for home empty.</PhobosSea_BoardTaken>
+  <PhobosSea_ShipPlundered>Boarded and her hold taken; sailing home to {PORT} empty: {DONE} of the way, about {LEFT} to go.</PhobosSea_ShipPlundered>
 </LanguageData>

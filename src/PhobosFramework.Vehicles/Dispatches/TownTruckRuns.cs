@@ -115,6 +115,17 @@ public sealed class TownTruckRun : IExposable
     public int silverAtArrival = -1;
     /// <summary>When her skipper set off back to her, or -1: he is put aboard after an hour rather than stranded.</summary>
     public int boardingFrom = -1;
+    /// <summary>The coaster from the traffic she is (Framework 0.615.0, LR45), by world object ID, or -1; and whether she sailed away as planned.</summary>
+    public int coasterId = -1;
+    bool left;
+
+    /// <summary>The run is over: a coaster from the traffic goes on along her lane if she sailed away, and is lost to it otherwise (her boat taken,
+    /// sunk, kept, or her skipper fallen).</summary>
+    internal void Ended()
+    {
+        if (coasterId < 0) return;
+        Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>().FirstOrDefault(ship => ship.ID == coasterId)?.EndCall(lost: !left);
+    }
 
     Map? Map => vehicle?.MapHeld;
 
@@ -230,6 +241,7 @@ public sealed class TownTruckRun : IExposable
                     || now - since > TownTruckRuns.DriveLimitTicks)
                 {
                     v.ExitMap(allowedToJoinOrCreateCaravan: false, Rot4.Invalid);
+                    left = true;
                     return true;
                 }
                 return false;
@@ -251,6 +263,7 @@ public sealed class TownTruckRun : IExposable
         Scribe_Values.Look(ref bySea, "PhobosBySea");
         Scribe_Values.Look(ref silverAtArrival, "PhobosSilverAtArrival", -1);
         Scribe_Values.Look(ref boardingFrom, "PhobosBoardingFrom", -1);
+        Scribe_Values.Look(ref coasterId, "PhobosCoasterId", -1);
     }
 }
 
@@ -274,7 +287,11 @@ public class GameComponent_PhobosTownTrucks : GameComponent
     {
         if (runs.Count == 0 || Find.TickManager.TicksGame % LookTicks != 0) return;
         for (int i = runs.Count - 1; i >= 0; i--)
-            if (runs[i].Look()) runs.RemoveAt(i);
+            if (runs[i].Look())
+            {
+                runs[i].Ended();
+                runs.RemoveAt(i);
+            }
     }
 
     public override void ExposeData()

@@ -25,6 +25,8 @@ public static class SeaCallers
     public const float ReachTiles = 40f;
     /// <summary>How long she stays tied up, in hours [A]: about a trade caravan's stay.</summary>
     public static readonly IntRange StayHours = new(18, 30);
+    /// <summary>How near the colony a coaster at sea must be to be the one who calls (LR45) [A]: about a day's sailing.</summary>
+    public const float CoasterReachTiles = 6f;
     /// <summary>The trader her skipper is: heavy goods first (WB49).</summary>
     public const string TraderKind = "PhobosTrader_SeaCaller";
 
@@ -59,36 +61,50 @@ public static class SeaCallers
     }
 
     /// <summary>
+    /// The coaster at sea nearest the colony that could be the one who calls (LR45, the owner's card <c>st4-callers</c>): out on the water within
+    /// <see cref="CoasterReachTiles"/>, sailing (not weatherbound, turned back, boarded or already calling), of a side not hostile to the colony, with
+    /// a home port. Null for none: then a caller is made as before.
+    /// </summary>
+    public static WorldObject_PhobosShip? CoasterNear(Map map) => Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>()
+        .Where(ship => !ship.Destroyed && !ship.Calling && !ship.Weatherbound && !ship.Homeward && ship.Faction is { IsPlayer: false, defeated: false } f
+            && !f.HostileTo(Faction.OfPlayer) && ship.HomePort is { Destroyed: false } && Find.WorldGrid[ship.Tile] is { WaterCovered: true }
+            && WorldPlaces.SameLayer(ship.Tile, map.Tile) && Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile) <= CoasterReachTiles)
+        .OrderBy(ship => Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile)).FirstOrDefault();
+
+    /// <summary>
     /// Who would call and in what, or why she turns back. Null town where no friend is near: then nothing happens at all. A refusal with a town and a
     /// design: she set out and turned back, for that reason; <c>reason</c> is <see cref="SeaTrade.TooRough"/> when the sea turned her back, else null.
+    /// Since Framework 0.615.0 (LR45) a coaster already at sea near the colony is the one who calls, from her own home port, where there is one: the
+    /// storyteller still chose the visit; she only gives it an origin.
     /// </summary>
-    public static (Settlement? town, VehicleDef? def, string? refusal, string? reason) Plan(Map map)
+    public static (Settlement? town, VehicleDef? def, string? refusal, string? reason, WorldObject_PhobosShip? coaster) Plan(Map map)
     {
-        Settlement? town = Towns(map).RandomElementWithFallback();
-        if (town?.Faction is not { } faction) return (null, null, null, null);
+        WorldObject_PhobosShip? coaster = CoasterNear(map);
+        Settlement? town = coaster?.HomePort ?? Towns(map).RandomElementWithFallback();
+        if (town?.Faction is not { } faction) return (null, null, null, null, null);
         // The longest boat of her side's that fits a free berth here, for the biggest hold; else the shortest, to say why she could not.
         List<VehicleDef> designs = DefDatabase<VehicleDef>.AllDefsListForReading.Where(d => CanCall(d, faction)).OrderByDescending(d => Mathf.Max(d.size.x, d.size.z)).ToList();
-        if (designs.Count == 0) return (null, null, null, null);
+        if (designs.Count == 0) return (null, null, null, null, null);
         foreach (VehicleDef def in designs)
         {
             if (Berth(map, def) is null) continue;
             PlanetTile water = TileSea.WaterFor(map.Tile);
             if (water.Valid && TileSea.Now(map.Tile) is { } sea && sea.Waves > SeaLimit(def))
                 return (town, def, "PhobosSeaCaller_TooRough".Translate(sea.Waves.ToString("0.0").Named("WAVES"), SeaLimit(def).ToString("0.#").Named("LIMIT")).Resolve(),
-                    SeaTrade.TooRough);
-            return (town, def, null, null);
+                    SeaTrade.TooRough, coaster);
+            return (town, def, null, null, coaster);
         }
         VehicleDef smallest = designs[designs.Count - 1];
         (int length, int beam) = MooringRule.Hull(smallest.size.x, smallest.size.z);
         bool anyHolds = CompPhobosMooringPost.On(map).Any(p => p.FitFor(length, beam) == MooringFit.Holds);
-        return (town, smallest, (anyHolds ? "PhobosSeaCaller_NoWayIn" : "PhobosSeaCaller_NoBerth").Translate().Resolve(), null);
+        return (town, smallest, (anyHolds ? "PhobosSeaCaller_NoWayIn" : "PhobosSeaCaller_NoBerth").Translate().Resolve(), null, coaster);
     }
 
     /// <summary>The highest waves she was made for, empty, in metres (WB2's reading, as the harbour board gives it).</summary>
     public static double SeaLimit(VehicleDef def) => SeakeepingRule.Limit(SeakeepingRule.ByLength(Mathf.Max(def.size.x, def.size.z)));
 
     /// <summary>She comes: made, crewed and fuelled, at the map's edge on her way in, with her goods, sailing for the berth. False when she could not.</summary>
-    public static bool Come(Map map, Settlement town, VehicleDef def)
+    public static bool Come(Map map, Settlement town, VehicleDef def, WorldObject_PhobosShip? coaster = null)
     {
         if (town.Faction is not { } faction || GameComponent_PhobosTownTrucks.Current is not { } store || Berth(map, def) is not { } berth) return false;
         (int length, int beam) = MooringRule.Hull(def.size.x, def.size.z);
@@ -99,6 +115,8 @@ public static class SeaCallers
         VehiclePawn boat = VehicleSpawner.GenerateVehicle(def, faction);
         // Out of the town that sent her, on her stern and in every line about her.
         BoatRegistry.Of(boat)?.SetPort(town);
+        // LR45: a coaster from the traffic keeps her name, on her bow and in every line about her.
+        if (coaster is { ShipName.Length: > 0 }) boat.Name = new NameSingle(coaster.ShipName);
         RaiderFlight.FuelAndCrew(boat, faction, map);
         Pawn? skipper = boat.AllPawnsAboard.FirstOrDefault(static pawn => pawn.RaceProps.Humanlike);
         if (skipper == null || !boat.HasEnoughOperators)
@@ -121,6 +139,12 @@ public static class SeaCallers
         // The middle of the berth, so she lies along it whichever way round she comes.
         if (!run.GoTo(berth.post.Berth.CenterCell)) run.Park();
         store.Add(run);
+        if (coaster != null)
+        {
+            run.coasterId = coaster.ID;
+            coaster.BeginCall(map.Parent?.LabelCap ?? "");
+            if (Seen.Wants("vehicles.sea-caller", boat, "from traffic")) Seen.Note("vehicles.sea-caller", boat, coaster.ShipName + ", " + town.LabelCap, "from traffic");
+        }
         Messages.Message("PhobosSeaCaller_Coming".Translate(BoatRegistry.Called(boat).Named("BOAT")).Resolve(), boat,
             MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("vehicles.sea-caller", boat, "coming")) Seen.Note("vehicles.sea-caller", boat, town.LabelCap + ", " + def.defName, "coming");
@@ -163,6 +187,9 @@ public static class SeaCallers
             else if (!skipper.inventory.innerContainer.TryAdd(thing)) thing.Destroy();
         }
     }
+
+    /// <summary>The crew a boat of this design sails with: every seat that moves her, as a caller is crewed (<see cref="RaiderFlight.FuelAndCrew"/>).</summary>
+    public static int Crew(VehicleDef def) => def.properties?.roles?.Where(static r => (r.HandlingTypes & HandlingType.Movement) != 0).Sum(static r => r.Slots) ?? 0;
 
     /// <summary>The silver her skipper carries.</summary>
     public static int Silver(Pawn skipper) => skipper.inventory?.innerContainer.TotalStackCountOfDef(ThingDefOf.Silver) ?? 0;
@@ -229,14 +256,14 @@ public class IncidentWorker_PhobosSeaCaller : IncidentWorker
     protected override bool TryExecuteWorker(IncidentParms parms)
     {
         if (parms.target is not Map map) return false;
-        (Settlement? town, VehicleDef? def, string? refusal, string? reason) = SeaCallers.Plan(map);
+        (Settlement? town, VehicleDef? def, string? refusal, string? reason, WorldObject_PhobosShip? coaster) = SeaCallers.Plan(map);
         if (town == null || def == null) return false;
         if (refusal != null)
         {
             SeaCallers.TurnedBack(map, town, def, refusal, reason);
             return true;
         }
-        return SeaCallers.Come(map, town, def);
+        return SeaCallers.Come(map, town, def, coaster);
     }
 }
 
@@ -250,5 +277,7 @@ public static class SeaCallerPorts
         SeaTrade.HomePortOf = SeaCallers.HomePortOf;
         // LR42 (Framework 0.614.0): a coaster at sea is held to her side's typical boat's limit, as a caller is.
         SeaTravellers.WaveLimit = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.SeaLimit(boat) : null;
+        // LR44 (Framework 0.615.0): a coaster's crew is her typical boat's, as a caller's is.
+        SeaMeetings.CrewOf = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.Crew(boat) : null;
     }
 }

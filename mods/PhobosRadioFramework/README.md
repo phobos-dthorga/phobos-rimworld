@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.399.0, built 11 December 2026 for House D'thorga.
+Version 0.400.0, built 11 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -294,7 +294,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Traders on the ground | How many trading parties travel between the towns near you at once: none, few (3), some (6) or many (12). Each shows on the world map once your radio hears it, a radar sees it or your people see it pass. They attack nobody; your caravans can trade with them, or attack them | Few |
 | Show every trader on the ground and at sea | Shows every trading party and coaster, not only those you know of | Off |
 | Traders take the game's own way | Parties take the game's world pathfinder instead of keeping to the roads | Off |
-| Caravans may attack traders on the ground | A caravan stopped with a trading party can attack it as well as trade: their faction becomes hostile at once, and its allies think less of you. Off: trade only | On |
+| Caravans may attack traders on the ground or board them at sea | A caravan stopped with a trading party can attack it as well as trade, and a convoy of your boats beside a coaster can board her: their faction becomes hostile at once, and its allies think less of you. Off: trade only | On |
 | Coasters at sea | How many small trading ships sail between the ports near you at once: none, few (2), some (4) or many (8). Each shows on the world map once your coast or a caravan sees it within a tile. A ship that comes in to another port counts as trade by sea between the two towns. They attack nobody | Few |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | Homes in orbit circle the planet | A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over and its next pass. Off: it stays over the place it parked, always in touch with the ground beneath it | On |

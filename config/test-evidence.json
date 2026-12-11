@@ -487,6 +487,8 @@
     "2254": [{"key": "radio.sea-traffic", "variant": "seen"}],
     "2255": [{"key": "radio.economy-measured", "variant": "partners by sea", "expect": {"silver": "> 0"}}],
     "2256": [{"key": "sea.weather", "variant": "weatherbound", "expect": {"waves": "> 0", "limit": "> 0"}}],
+    "2263": [{"key": "sea.boarded", "expect": {"stacks": "> 0"}}],
+    "2264": [{"key": "vehicles.sea-caller", "variant": "from traffic"}],
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],

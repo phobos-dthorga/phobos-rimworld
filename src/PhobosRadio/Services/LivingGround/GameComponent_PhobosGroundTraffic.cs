@@ -265,11 +265,16 @@ public static class GroundTraffic
             if (friend.TryAffectGoodwillWith(Faction.OfPlayer, -loss, canSendMessage: true, canSendHostilityLetter: true, GroundTrafficDefOf.PhobosRadio_AttackedFriendsTraders))
                 told.Add(friend.Name);
         }
-        string text = (told.Count == 0
-            ? "PhobosRadioGround_AttackedHeard".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"))
-            : "PhobosRadioGround_AttackedFriends".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"), told.ToCommaList(useAnd: true).Named("FRIENDS"), loss.Named("GOODWILL"))).Resolve();
+        // Radio 0.400.0 (LR44): a coaster boarded at sea is told of as a ship, by her name.
+        string text = (party is WorldObject_PhobosShip ship
+            ? told.Count == 0
+                ? "PhobosRadioSea_BoardedHeard".Translate(caravan.LabelCap.Named("CARAVAN"), ship.ShipName.Named("SHIP"), victim.Name.Named("FACTION"))
+                : "PhobosRadioSea_BoardedFriends".Translate(caravan.LabelCap.Named("CARAVAN"), ship.ShipName.Named("SHIP"), victim.Name.Named("FACTION"), told.ToCommaList(useAnd: true).Named("FRIENDS"), loss.Named("GOODWILL"))
+            : told.Count == 0
+                ? "PhobosRadioGround_AttackedHeard".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"))
+                : "PhobosRadioGround_AttackedFriends".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"), told.ToCommaList(useAnd: true).Named("FRIENDS"), loss.Named("GOODWILL"))).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
-        if (Seen.Wants("radio.ground-attack", null, told.Count > 0 ? "friends" : "alone"))
+        if (party is not WorldObject_PhobosShip && Seen.Wants("radio.ground-attack", null, told.Count > 0 ? "friends" : "alone"))
             Seen.Note("radio.ground-attack", null, victim.Name, told.Count > 0 ? "friends" : "alone", new[] { new KeyValuePair<string, double>("friends", told.Count) });
     }
 

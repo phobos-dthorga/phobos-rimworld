@@ -100,6 +100,9 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
 - After about a day he steps back aboard and she sails out the way she came.
 - **No berth that holds her, no clear water in, or too rough a sea: she turns back.** A message says why, and so does the ledger.
 - She is a real boat of theirs, with her crew and fuel aboard, not a picture of one.
+- **With coasters at sea** (Radio Framework), **a coaster already within about 6 tiles is the one who calls**: she comes from her own home port,
+  keeps her name, and leaves the world map while she is at your jetty. Once she sails, she goes on along her lane; if she never leaves (taken,
+  sunk or kept), she is gone from the sea too. With none near, a boat comes from a friendly town as before.
 
 ## The harbourmaster's ledger
 
