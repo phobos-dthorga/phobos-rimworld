@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not yet tested in game or measured.
+**Status (11 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is listed (R1 to R12 today, U1 to U7 with one systems model) and **not built**.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -174,6 +174,62 @@ any slice of the 6 Dec round (Radio 0.234.0 on). So it is the **before** for eve
   (`CareWriters.PlacesFor`) measuring from a home in orbit to towns on the ground. Fixed in Radio 0.247.2, with fourteen more lists
   that put places nearest first, through `WorldPlaces.TilesApart` (infinity across layers). About 60 more calls of the game's measure
   remain in our code; most measure within one layer by construction, and none showed in the log.
+
+## Round two: the recordings of 10 Dec 2026 (11 Dec 2026)
+
+The owner asked on 11 Dec 2026: "Is there any optimizations that can be made, both presently and perhaps, with the planned unification of the
+framework(s)?", and added: "Every little bit makes a difference". **Listed here; none of it is built yet.**
+
+**Read from** the owner's recording `20261210-054831` ("2 x maps, with new living world sim updates, new microwave links"): save PG19, 400 mods,
+301 pawns, 18 ticks a second, 31.65 ms a tick. Tools: `python scripts/perf.py savings`, `compare` against `20261206-085321`, and `callers`.
+
+**Ours has more than doubled since 6 Dec**, in ms a tick: D'thorga Radio Framework from about 0.33 to 0.92 (1.9% to 2.9% of ticking), D'thorga
+Framework from about 0.45 to 0.98 (2.6% to 3.1%). **All our mods: 8.2% of ticking, 2.60 ms a tick**, against 1.14 on 6 Dec. Most of the rise is work
+added since: the radio's links between world tiles (Radio 0.233.0 to 0.369.0) and 91 Framework versions (0.477.0 to 0.568.0). Another save and nine
+more mods, so the comparison is not like for like.
+
+### What could cost less today
+
+"Now" is the row's time in `perf.py savings`, ms a tick on average. "Saves" is the agent's guess [A], for the owner's next recording to measure.
+
+| # | Where | Now | What wastes it | The change | Saves | Mod |
+| --- | --- | --- | --- | --- | --- | --- |
+| **R1** | Links between world tiles (`LinkBudgetService.EvaluateTiles` into `WorldTerrain.Between`) | 0.262 | Each look walks the planet's tiles from one end to the other again (`TileAir.StepToward`, 82%), though the ground never changes in a game | Keep each pair of tiles' ground profile once walked, for the game | about 0.2 | Radio |
+| **R2** | Factory belts' pull (`TryPullFromDirPatch.Prefix`) | 0.234 | While any hopper anywhere is switched off or obeys its filter (the corpse fridge), every belt's every pull finds the building beside it, its comp and its Def's extension (`BeltAccess.StorageBeside` 55%, `RefusesBelts` 20%, `ObeysFilter` 15%) | Keep the cells that hold such storage, counted where `BeltGate` already counts them; a pull then asks one set whether the cell beside it is one | about 0.2 | Factory |
+| **R3** | The radio net's pass (`RadioNet.Recompute`) and its walk through walls (`ObstructionService.Walk`) | 0.241, and part of 0.159 | Once a second every link on the map is worked out afresh, all in one tick, though turrets and stations never move and most wearers have not moved since | Keep a link whose two ends have not moved while nothing has marked the net out of date; spread what is left over a few ticks | 0.1 to 0.2 | Radio |
+| **R4** | Waking stuck belts (`StuckBelts.WakeIfStuck`) | 0.124 | Every belt, every tick, reads both its state and its item count (`BeltRule.IsStuck` takes both as arguments) | Read the state first, the count only while it is Waiting | about 0.1 | Factory |
+| **R5** | Hidden conduits and pipes under parked vehicles (`PipeUnderlay.Clear`) | 0.038 | **Vehicles at Work starts a vehicle by drafting it** (`VF.Ignition`); our vehicle event then takes up all its hidden conduits and pipes through the game's `Destroy`, and lays them again when it parks. Each piece taken up or laid makes the game rebuild that power or pipe net | Take them up only once the vehicle has left its cells: an engine started and stopped in place changes nothing | about 0.04, and fewer net rebuilds | Framework (vehicles) |
+| **R6** | "Does this kind have that comp" (`DefComps.DefComp`) | 0.083 | A concurrent dictionary hashed on every ask | An array by the Def's index | about 0.06 | Framework |
+| **R7** | Lights on standby (`CompPhobosStandby.SetInUse`) | 0.079 | Each light that changes asks the game to redraw its light grid (`CompGlower.UpdateLit`, 53%), as people walk in and out | **The owner's word first**: a light kept on a short while after its room empties would flip less, which players would see | up to 0.05 | Framework |
+| **R8** | Triage's pass (`TriagePlanner.IngredientsPresent`) | 0.068 | Each operation's ingredients searched for again for every patient in the same pass (`RecipeDef.PotentiallyMissingIngredients`) | Ask once a recipe in each pass | about 0.04 | Medical |
+| **R9** | The lookup lock's answer (`CompLookupLock.NothingBuiltOn`) | 0.067 | A set lookup, then the runtime's sealed check, on every comp lookup in the game | One table holding both answers | about 0.02 | Framework |
+| **R10** | Engine sounds (`EngineSound.Tick`) | part of 0.035 | Every tick, a parked vehicle with its engine off works out its silence and sets four sounds off again | Return at once while off and already silent | about 0.01 | Framework (vehicles) |
+| **R11** | A held thing's temperature (`HeldTemperature.TryGet`) | 0.036 | A dictionary look for each ask | Keep the last holder type's answer | about 0.01 | Framework |
+| **R12** | A radio station's buttons while one is selected (`RadioPulse.Stations`) | **5.2% of the frame** outside ticking | Each frame, every colony building on the map is asked for a radio comp (`GetComp`, 70%) to find the stations | Read the net's own list of stations | most of it | Radio |
+
+**Together, about 0.9 to 1.1 ms a tick of our 2.6** [A]: roughly a third of ours, a few percent of the whole tick. The game itself (56%) and other
+mods (InterRim Ballistic Missile's CIWS 8.5%, Combat Extended 6%) stay far larger; these are the part that is ours to cut.
+
+**R5 may also explain the 606 ms stall** [A, a lead, not shown]: that stall was the game rebuilding a power net
+(`PowerNetManager.UpdatePowerNetsAndConnections_First`), and who marked the net is not on the stack. Hidden conduits taken up and laid again as
+Vehicles at Work starts and parks its vehicles would mark it. The recording after R5 will say.
+
+### What one systems model would save
+
+The planned [one systems model for vehicles and buildings](machine-systems.md) can cut what both sides cost as the code moves, the vehicles first.
+The vehicles' whole model takes about 0.2 ms a tick today, four times its 0.05 ms budget (that record's "Measured today").
+
+| # | The saving | Why it saves |
+| --- | --- | --- |
+| **U1** | **A machine at rest costs one comparison**: nothing running, nothing flowing, nothing changed since its last look | Most of the 35 vehicles stand parked most of the time and still run the whole look, about 0.7 ms each. The integrator already catches up the hours missed (up to `maxCatchUpHours`, 24), so a resting machine needs its full look only when something changes, or a few times a day. The largest single saving in the vehicles' model [A] |
+| **U2** | No new objects each look | Each system's context is made afresh for every system on every look today (`new SystemContext`, about twenty places); one kept for each system saves the garbage |
+| **U3** | Each comp and Def extension a machine needs is found once, at spawn | Some are asked for on every use today: the submarine comp inside every input's reading (`Submersibles.CompOf`), the generator set and tank in each conduit update |
+| **U4** | Inputs that read the world are read once a look | Room temperature or part health read by several flows is read once, not once for each |
+| **U5** | One power-net ledger, summed once a net each look | Every machine on a net reads the sum instead of walking the net; it never changes what is joined, so it never causes a rebuild |
+| **U6** | One event log and one history writer | One path to make cheap, instead of the vehicles' and the plants' two |
+| **U7** | Every machine on the game's rare-tick spread, each kind timed by its own `PhobosTiming` section | No map-wide sweep in one tick, and each kind's cost always visible in a recording |
+
+**U1 and U2 belong in slice 1**, the core move, since that slice rewrites the look anyway; U3 to U5 come with the building comp (slice 2).
 
 ## Measuring it
 

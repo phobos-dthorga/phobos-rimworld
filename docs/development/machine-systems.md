@@ -201,6 +201,8 @@ two maps. A recording measures what was on screen at the time; it slows the game
 
 **What this changes in the plan** [A]: slice 1 (the core move) should take the vehicles' look under its budget as it moves, since the look is shared by
 both sides from then on: a vehicle that has not changed since its last look should cost little more than a comparison, as a cold building does.
+The savings the move can make (U1 to U7: a machine at rest costs one comparison, no new objects each look, comps found once at spawn, and more) are
+listed in [performance savings, round two](performance-savings.md#what-one-systems-model-would-save) (11 Dec 2026).
 
 ## An order of work
 
