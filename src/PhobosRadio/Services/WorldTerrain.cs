@@ -12,7 +12,8 @@ namespace Phobos.Radio.Services;
 /// <see cref="TileAir.WalkLeg"/>, the walk a flight uses), reads each one's hills, and asks <see cref="TerrainRule"/> for the edge that
 /// stands furthest into the line between the two aerials. The two ends' own tiles are left out: an aerial stands on its own hill.
 /// <para>Cost: asked only when a link between tiles is worked out. One walk, a neighbour look a step (about seven small sums a tile of
-/// distance), and one sum a tile on the way. Nothing is kept: another mod may change a tile's hills in play, and a link is asked rarely.</para>
+/// distance) the first time for each pair of tiles, and one sum a tile on the way. Since Radio 0.402.1 the walk is kept for the game (links
+/// between tiles came to be asked at every look); the hills are not, as another mod may change a tile's hills in play.</para>
 /// </summary>
 public static class WorldTerrain
 {
@@ -52,13 +53,17 @@ public static class WorldTerrain
     /// reads, as a list (Radio 0.48.0, for the side view of a path). <paramref name="tiles"/>, when given, is filled with the tiles walked,
     /// both ends included, so entry i of the ground is tile i + 1. False, and the ground empty, for the same tile, neighbouring tiles,
     /// tiles on different layers of the planet, or a walk that does not arrive.
+    /// <para>Since Radio 0.402.1 the walk is D'thorga Framework's kept one (<see cref="TileAir.KeptLeg"/>), walked once a game for each pair of
+    /// tiles; each tile's ground is still read afresh, so a mod that changes a tile's hills in play is heard at once.</para>
     /// </summary>
     public static bool Profile(PlanetTile a, PlanetTile b, List<double> groundMetres, List<PlanetTile>? tiles = null)
     {
         groundMetres.Clear();
-        List<PlanetTile> steps = tiles ?? walked;
-        if (a == b || !TileAir.WalkLeg(a, b, steps) || steps.Count < 3) return false;
-        for (int i = 1; i < steps.Count - 1; i++) groundMetres.Add(GroundOf(steps[i]));
+        tiles?.Clear();
+        if (a == b || TileAir.KeptLeg(a, b) is not { } steps) return false;
+        tiles?.AddRange(steps);
+        if (steps.Length < 3) return false;
+        for (int i = 1; i < steps.Length - 1; i++) groundMetres.Add(GroundOf(steps[i]));
         return true;
     }
 }

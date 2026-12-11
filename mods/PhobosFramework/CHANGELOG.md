@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.617.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Fixed
+
+- **A walk between two world tiles is kept once walked** (the owner's performance recording of 10 Dec 2026): a mod asking again for the
+  tiles on the straight way between the same two tiles gets the path at once, for the rest of the game. The Radio Framework's links
+  between tiles use it.
+
 ## [0.617.0] - 2026-12-11 - Draft
 
 ### Added

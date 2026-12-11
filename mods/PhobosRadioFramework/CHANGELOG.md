@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.402.1] - 2026-12-12 - Draft
+
+No setting is new. Needs D'thorga Framework 0.617.1.
+
+### Fixed
+
+- **Links between world tiles cost less** (the owner's performance recording of 10 Dec 2026, where they took 0.26 ms a tick): the way
+  between two tiles is walked once a game, not at every look. Each tile's hills are still read afresh, so links behave exactly as before.
+
 ## [0.402.0] - 2026-12-11 - Draft
 
 ### Added

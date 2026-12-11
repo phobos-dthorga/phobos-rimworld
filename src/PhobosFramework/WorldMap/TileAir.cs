@@ -29,6 +29,34 @@ public static class TileAir
     static readonly List<PlanetTile> neighbours = new();
     static readonly List<PlanetTile> walked = new();
 
+    /// <summary>The most legs <see cref="KeptLeg"/> keeps before it starts afresh (authored): a few hundred links' worth, a few hundred kB.</summary>
+    public const int MostLegsKept = 4096;
+
+    static readonly Dictionary<(PlanetTile From, PlanetTile To), PlanetTile[]?> keptLegs = new();
+    static readonly List<PlanetTile> keptScratch = new();
+    static Game? legsKeptFor;
+
+    /// <summary>
+    /// <see cref="WalkLeg"/>'s tiles, kept for the game once walked (Framework 0.617.1, the owner's recording of 10 Dec 2026: the radio's links
+    /// between world tiles walked the same legs again at every look, 0.26 ms a tick). Only the path is kept: the tiles' centres never move in a
+    /// game, while what stands on a tile is read afresh by the caller. Null where the walk is false. Never change the array returned.
+    /// <para>Cost: one dictionary look once walked; the walk itself the first time.</para>
+    /// </summary>
+    public static PlanetTile[]? KeptLeg(PlanetTile from, PlanetTile to)
+    {
+        if (!ReferenceEquals(legsKeptFor, Current.Game))
+        {
+            keptLegs.Clear();
+            legsKeptFor = Current.Game;
+        }
+        if (keptLegs.TryGetValue((from, to), out PlanetTile[]? kept)) return kept;
+        if (Find.WorldGrid == null) return null;
+        PlanetTile[]? leg = WalkLeg(from, to, keptScratch) ? keptScratch.ToArray() : null;
+        if (keptLegs.Count >= MostLegsKept) keptLegs.Clear();
+        keptLegs[(from, to)] = leg;
+        return leg;
+    }
+
     /// <summary>
     /// The highest ground on a straight leg between two surface tiles (D'thorga Framework 0.141.0, the cruising height between tiles): its
     /// highest tile of any kind and its highest mountainous one (NaN for none), both ends included. False, and nothing read, for a tile off
