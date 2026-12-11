@@ -1,0 +1,51 @@
+{
+  "file": "paper-pulp-vat-1.png",
+  "sha256": "c6750e524d3e023836f464e3a3fa3778a33c45c28ba23ceb5b329663b43d14af",
+  "date": "2026-12-12T09:27:14",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small paper mill's PULP BEATER: a long oval trough where a heavy roll grinds wet wood into pulp. Image 1 is our approved wood chipper of the same farm: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR shapes on it: (1) the largest, filling the left two thirds: a long OVAL TROUGH of dark weathered wooden staves bound by grey steel bands, seen from above like a racetrack, with a straight low dividing wall down its middle, so the trough is a ring channel; the channel is filled with smooth pale grey-cream liquid pulp. (2) On the upper straight of the ring, a heavy rounded steel HOOD over the beater roll, painted muted farm green, with a ring of bolts. (3) A long steel SHAFT runs from under the hood out to the right, ending in a big spoked iron HAND WHEEL with a wooden crank handle, near the right edge. (4) BOTTOM RIGHT: a square empty pad of smooth concrete with nothing on it.\n\nMaterials: dark weathered wood, worn grey steel, muted farm green paint, pale concrete, pale grey-cream pulp.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo motor, logs, chips, paper, fire, glow, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1178,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 474
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2550
+  },
+  "cost_usd": 0.0492,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 37.1,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+      "sha256": "661a83cefef896fe4d159d1671901178037c7d6d0ddafce9b873a007a10d88bb",
+      "role": "our approved wood chipper of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

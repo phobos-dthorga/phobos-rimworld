@@ -1,0 +1,51 @@
+{
+  "file": "paper-vat-motor-1.png",
+  "sha256": "4ad7a8cb8bc89b21d01e1f92a719b7405f55213cf6115e5010d2f57d10d11e37",
+  "date": "2026-12-12T09:27:35",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Show no vertical front or side faces, and no perspective.\n\nCreate an ORIGINAL game sprite of one machine part. Image 1 is our approved wood chipper: match its camera, outline weight, shading, and the look of its ribbed grey electric motor; draw only the part described.\n\nSquare canvas, plain pure white background, one object centred, filling about 80 percent of it: a square grey steel BASE PLATE with a bolt in each corner, and on it a compact ELECTRIC MOTOR lying left to right, a ribbed grey cylinder with a round end cap, its short shaft at the LEFT end joined to a small grey gearbox. A thin black power cable leaves the motor's right end and curls once on the plate.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, labels, logos, lamps, fire, glow or people. No ground, floor or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 976,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 272
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 2425
+  },
+  "cost_usd": 0.0505,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 20.5,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+      "sha256": "661a83cefef896fe4d159d1671901178037c7d6d0ddafce9b873a007a10d88bb",
+      "role": "our approved wood chipper of the same farm, seen from above: match its camera, outline weight, shading and its ribbed grey electric motor's look; draw only a motor on a plate"
+    }
+  ]
+}
