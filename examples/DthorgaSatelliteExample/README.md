@@ -13,7 +13,7 @@ through every part of it, and its examples are taken from these files.
   **Never rename a class once a save holds one**: a beacon in orbit is saved under its class's full name.
 - **Never ship our DLL with your mod.** The project file leaves it out already.
 - **Taking it out of a save** loses any beacon in orbit and any pad, with a line in the log for each; nothing else is touched.
-- **The kit's names may still change** until the stability page promises them ([stability](../../docs/modding/stability.md)).
+- **The kit's names are promised from Framework 0.608.0** ([stability](../../docs/modding/stability.md)).
 
 ## What it shows
 

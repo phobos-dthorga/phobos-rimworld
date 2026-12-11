@@ -1285,13 +1285,13 @@ keep a screen on the screen and catch a drawing fault, one row look, buttons tha
 names are promised from 0.475.0. [The D'thorga UI kit](modding/ui-kit.md) has every piece and a worked example mod; in the game, the
 dev action **Framework: open the UI kit gallery** draws each piece as a sample.
 
-## The satellite kit (Framework 0.596.0 to 0.607.0)
+## The satellite kit (Framework 0.596.0 to 0.608.0)
 
 Things in orbit, in the namespace `Phobos.Framework.Space`: a base for anything that circles the planet or stands over the equator,
 worked out from the clock rather than stepped every tick; kinds of orbit as Defs whose parts are their world object's comps; a launch
 call and a launcher part for a building of yours; and registers for who uses a thing in orbit and for the needs a place has of them. It
 needs no radio. [The D'thorga satellite kit](modding/satellite-kit.md) has every piece and a worked example mod, a beacon launched
-from a pad of its own. Its names may still change until [stability](modding/stability.md) promises them.
+from a pad of its own. Its names are promised from 0.608.0 ([stability](modding/stability.md)).
 
 ## Pictures, fades and progress bars
 

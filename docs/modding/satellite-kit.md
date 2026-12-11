@@ -12,8 +12,8 @@ it, rename it, build it, and see it in the game. Every example below is taken wo
 
 - **Your mod needs D'thorga Framework 0.607.0 or later** (load it after the Framework) and a reference to `PhobosFramework.dll` with
   `Private=false`. **Never ship our DLL with your mod**: the example's project leaves it out already.
-- **The kit's names may still change** until [stability](stability.md) promises them. Anything that is renamed is listed under "For
-  modders" in the Framework's changelog.
+- **The kit's names are promised from Framework 0.608.0**: everything in the namespace `Phobos.Framework.Space` keeps its name and
+  meaning, and anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)).
 - **What a save holds must never change once you publish.** A thing in orbit is saved under its class's full name, so never rename or
   move the class. Its orbit is saved under the kit's own names (`SpaceSaveKeys.Kit`); a launcher's load is saved under its `saveKey`, so
   give yours a name of its own and keep it.

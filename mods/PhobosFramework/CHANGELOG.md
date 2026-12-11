@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.608.0] - 2026-12-11 - Draft
+
+### For modders
+
+- **The satellite kit's names are promised** (SK13, the owner's word of 11 Dec 2026): from this version everything in Phobos.Framework.Space
+  keeps its name and meaning, with the XML names of its kinds, wear, payloads and launchers, and the names it saves under. A base may gain
+  members that need not be overridden; anything replaced stays, marked obsolete, until the next first-number version. The stability page
+  and the guide say so.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.607.0] - 2026-12-11 - Draft
 
 ### For modders
