@@ -13,6 +13,8 @@ No setting is new.
 - **A walk between two world tiles is kept once walked** (the owner's performance recording of 10 Dec 2026): a mod asking again for the
   tiles on the straight way between the same two tiles gets the path at once, for the rest of the game. The Radio Framework's links
   between tiles use it.
+- **Asking whether a kind of thing has a part costs less** (the same recording: 0.08 ms a tick): the answers are kept by the kind's
+  number rather than hashed at every ask. Every mod of ours that looks for radios, belts or machines among many things gains.
 
 ## [0.617.0] - 2026-12-11 - Draft
 
