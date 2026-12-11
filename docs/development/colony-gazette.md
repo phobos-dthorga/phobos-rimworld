@@ -1,8 +1,8 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (11 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner answered seven cards on 11 Dec 2026
-([below](#the-owners-answers-11-dec-2026-by-card)); six questions wait on the Decisions page ([open questions](#open-questions)). Each
-slice waits for the owner's word.
+**Status (11 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner answered seven cards and six questions on the Decisions page on
+11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
+Each slice waits for the owner's word.
 
 **Where it came from:** on 11 Dec 2026 the agent suggested three new directions. One was "a colony gazette": a newspaper printed from the
 world's honest data. The owner chose it for a design record ("we'll work on a design record for #2"). They set aside the agent's first
@@ -37,7 +37,10 @@ setting or settings."
 - **Every issue is kept in the Ledger, so a paper copy is only for reading** [O, card 2]. That is why old copies can be pulped, burnt or
   left to yellow without losing anything: the four ways the owner chose all apply ([old copies](#b-old-copies-never-piles-gz13-to-gz17)).
 - **A real chain, made short** [O, card 7]: a wood chipper, a pulp vat, a paper press. The chipper is **wanted for its own sake too**, so it
-  is built first and can stand alone. With D'thorga Chemistry loaded there is a deeper way to paper: the soda process. It uses soda ash and
+  is built first and can stand alone. **Pulp can be made by hand without it** [O, GZ-a]: at a crafting spot or a suitable crafting
+  station, by default; the chipper and the vat make it faster and with less waste.
+- **Three mods share the chain** [O, GZ-a]: **pulp** as a material in **D'thorga Framework**; the **wood chipper** in **D'thorga Farming**;
+  the **paper press** (and the gazette) in the **Radio Framework**. With D'thorga Chemistry loaded there is a deeper way to paper: the soda process. It uses soda ash and
   lime that Chemistry already makes.
 - **Newsprint yellows because it is mostly ground wood** [chem]. Mechanical pulp keeps the wood's lignin, and lignin darkens in light and air.
   So "copies yellow and crumble" is the honest behaviour of cheap paper, and the chemical way's paper lasts longer.
@@ -85,15 +88,15 @@ Ids GZ1 to GZ31. Every figure is [A] unless marked.
 | GZ1 | **An issue's facts.** Every 5 days, one pass gathers what happened since the last issue, each fact with its cause: the economy's town days, the sky's marks, raids and their end, deeds from the game's records, letters in and out, contests, the weather station's extremes, and births, deaths and arrivals. **The 5-day period is new**: the economy saves by quadrum today, so its day-by-day causes for the period are read from what it keeps for the open quadrum [A, to check in `LivingEconomy`] | **Noticed by** GZ2 to GZ12 | One pass every 5 days | None |
 | GZ2 | **The editor.** A colonist writes the issue at a printer (GZ18 and on). It is a work job of the Intellectual kind (the game's own writing work type, or ours). It takes hours by the issue's length. **Skill decides how many stories fit and how clearly they are told**, not a dice roll for quality: more skill gives more stories and a fuller front page | **Changes** how a writer spends their day | A job, as any bill | None |
 | GZ3 | **The front page.** The largest story by a measured size: lives saved or lost, silver gained or lost, a town fallen or saved. A rule table orders the kinds, with ties broken by a fixed order, as AL2 names a year. **No dice** | **Lets** the player see the week's biggest thing at a glance | Trivial | None |
-| GZ4 | **The paper's name.** The player names it at the first issue. The default is "The <colony name> Gazette", renamable as the almanac's year is ([open](#open-questions) GZ-e) | **Lets** the paper be the colony's own | None | None |
+| GZ4 | **The paper's name** [O, GZ-e]. The player names it at the first issue, with "The <colony name> Gazette" filled in; renamable later, as the almanac's year is | **Lets** the paper be the colony's own | None | None |
 | GZ5 | **What an issue looks like.** Drawn on the UI kit as a newspaper page: the name, date and issue number; the front-page story with the colonist's portrait; then columns for the region, the sky, prices with a small graph (HV's `Sparkline`), letters, and the weather. Each line is clickable to its town, its mark or its letter, as the almanac's are | **Lets** news be read where it is kept | Drawn only while open | None |
-| GZ6 | **The archive.** A Ledger page lists every issue by date, newest first, and opens each as GZ5 draws it. The saved record is the issue's lines with their causes, about 0.5 KB an issue [A, to measure], 12 a year | **Stops** a lost copy from losing the news | ~6 KB a game year | None |
+| GZ6 | **The archive keeps as many years as the almanac** [O, GZ-d as corrected the same day]. A Ledger page lists the kept issues by date, newest first, and opens each as GZ5 draws it. **One setting holds both**: the almanac's "Years the almanac keeps" (default 20, made a player setting on the owner's word of 11 Dec 2026). An issue older than that drops out with its year. The saved record is the issue's lines with their causes, about 0.5 KB an issue [A, to measure] | **Stops** a lost copy from losing the news | ~6 KB a kept year: ~120 KB at the default 20 | None |
 | GZ7 | **Printed copies** [O, card 2]. Items printed in a batch at a printer (GZ18 to GZ21), as many as the bill asks and the paper allows. Each copy carries its issue. Read for recreation as a book is: the almanac's `AlmanacBook` is the pattern. **News is news once**: a reader who has read this issue gains little from it again. A new issue is the fresh read | **Noticed by** readers | The game's own reading job | None |
 | GZ8 | **Front-page pride** [O, card 4]. The colonist the front-page story names gets a good mood for some days ("In the paper"), and their friends a smaller one. Once an issue; it does not stack past the newest. **Only from a copy someone has read, or the issue read on air**: the colony must actually see it | **Noticed by** the named colonist and friends | One thought each issue | None |
 | GZ9 | **Read on the evening air** [O, card 4]. The broadcast evening (RN12) reads the latest issue's front page and region news. Caravans in reach and towns that listen hear it. Later the broadcast station's news hour reads it too | **Noticed by** listeners, and GZ11 | Nothing new: RN12's own | None |
 | GZ10 | **Copies sold to towns** [O, card 4]. A friendly town in radio or trade reach buys copies: a caravan sells them, or a trader buys them. Price is the paper, ink and work, with a small margin. **A town buys at most a few of each issue**, by its size. A copy of an old issue sells for little. A little goodwill for a town that reads you regularly. **Never beats the vanilla economy** (the balance rule) | **Lets** a print shop earn a modest living | At a trade | None |
 | GZ11 | **Towns learn from it** [O, card 4]. A town that bought or heard an issue knows what it printed: your prices and what you said you need. Its next caravan to you leans its goods toward those needs, through the economy's own stock. A town knows only issues it really got (GZ10, GZ9) | **Changes** what traders bring, by what you print | At a caravan's making | None |
-| GZ12 | **Enemies learn too** [A]. A hostile faction that gets a copy knows what it printed: a copy captured from a caravan, or the evening broadcast heard in its reach. What an issue says about your defences and who is away shapes that faction's next raid's timing. **Behind a setting, off** (high risk). **The storyteller rule** (`src/AGENTS.md`): it never sends, sizes or cancels a raid, only *when* a raid the storyteller already chose comes ([open](#open-questions) GZ-f) | **Stops** careless printing in wartime | At a raid's making | **High: off** |
+| GZ12 | **Enemies learn too** [A; what they learn, O, GZ-f]. A hostile faction that gets a copy knows what it printed: a copy captured from a caravan, or the evening broadcast heard in its reach. **Two things**: *when* (who is away, a caravan out, the wall under repair) and *what to target* (what the issue named: a new press, a stockpile of medicine, a prize sold). The raid comes when the issue said the colony was weak, and goes for what it named. **Behind a setting, off** (high risk). **The storyteller rule** (`src/AGENTS.md`): it never sends, sizes or cancels a raid; it shifts only *when* a raid the storyteller already chose comes and *what* its raiders go for | **Stops** careless printing in wartime | At a raid's making | **High: off** |
 
 ### B. Old copies: never piles (GZ13 to GZ17)
 
@@ -127,11 +130,12 @@ bench or bought. **The duplicator's ink and the press's ink are the same item** 
 
 | Row | What | Real basis | In play |
 | --- | --- | --- | --- |
-| GZ22 | **The wood chipper** [O]. Logs in, chips out. **Wanted for its own sake**: the owner has wanted one "for various reasons" (asked in [open](#open-questions) GZ-b). Fuel or powered; loud | A chipper turns logs to chips with little loss [gen] | Wood → wood chips, nearly all the mass. Chips are an item other things can use |
+| GZ22 | **The wood chipper** [O], in **D'thorga Farming** [O, GZ-a]. Logs in, chips out. **Wanted for its own sake**: chips are also **boiler and stove fuel** and **mulch for fields** [O, GZ-b]. Fuel or powered; loud | A chipper turns logs to chips with little loss [gen]. Chips carry about 12.5 GJ a tonne at 30% moisture ([steam research](steam-and-diesel-electric-research.md)); mulch keeps soil moist and cool [gen] | Wood → wood chips, nearly all the mass. Chips burn in fuelled boilers and stoves; spread on a field, they slow its drying (Farming's field care) |
+| GZ22a | **Pulp by hand** [O, GZ-a], **by default**: wood beaten and soaked into pulp at a crafting spot or a suitable crafting station, with no chipper. Slow and wasteful; the chipper and vat are the better way | Paper was first made from fibres beaten by hand [gen] | Wood → less pulp than the vat gives [A: about two thirds], and many hours |
 | GZ23 | **Pulp vat** (mechanical pulp). Chips are ground wet into pulp. Takes old copies too (GZ15) | Mechanical (groundwood) pulping keeps about 90 to 95% of the wood [gen]; it is what newsprint is mostly made of [chem] | Chips + water → pulp, most of the mass. Power or a hand crank |
 | GZ24 | **Paper press.** Pulp is pressed and dried into sheets: **newsprint**, the paper item every printer takes | The water goes out as a press squeezes and as sheets dry [gen] | Pulp → newsprint. Slow drying, faster in a warm room |
 | GZ25 | **Carbon paper and stencils** [A]: small items from newsprint and ink (and wax, which the game has from some mods; else a simplification) | Carbon paper is paper coated with a pigment in wax [gen] | Made at the ink bench |
-| GZ26 | **The chemical way, with D'thorga Chemistry** [O]: the **soda process**. Chips are cooked in caustic soda in a digester. **The caustic soda is made from Chemistry's soda ash and slaked lime**: Na₂CO₃ + Ca(OH)₂ → 2 NaOH + CaCO₃, causticising [chem]. The pulp is stronger and keeps less lignin, so its paper lasts and yellows slowly (GZ17). The waste, **black liquor**, is dissolved lignin with spent soda. It goes into Chemistry's ground and water model if it is let out. It can be burned in a recovery boiler for heat and soda back, as real mills do [chem] | Soda pulping keeps about half the wood as pulp [gen]. Kraft pulping adds sodium sulphide, which Chemistry does not make yet [chem] | **A second recipe, not a replacement**: the simple way stays. Behind a setting ([open](#open-questions) GZ-c) |
+| GZ26 | **The chemical way, with D'thorga Chemistry** [O; its setting, O, GZ-c]: the **soda process**. Chips are cooked in caustic soda in a digester. **The caustic soda is made from Chemistry's soda ash and slaked lime**: Na₂CO₃ + Ca(OH)₂ → 2 NaOH + CaCO₃, causticising [chem]. The pulp is stronger and keeps less lignin, so its paper lasts and yellows slowly (GZ17). The waste, **black liquor**, is dissolved lignin with spent soda. It goes into Chemistry's ground and water model if it is let out. It can be burned in a recovery boiler for heat and soda back, as real mills do [chem] | Soda pulping keeps about half the wood as pulp [gen]. Kraft pulping adds sodium sulphide, which Chemistry does not make yet [chem] | **A second recipe, not a replacement**: the simple way stays. Behind a setting, **on when Chemistry is loaded** |
 
 **The mass balance** (GZ23 and GZ26, [A]): a kilogram of chips gives about 0.9 kg of pulp mechanically, or about 0.5 kg by the soda process.
 The rest of the soda process's mass is in the black liquor, as lignin and other wood matter with the spent soda. Never more paper out than
@@ -152,7 +156,7 @@ the wood could give.
 | Setting [A] | Mod | Risk and why | Default |
 | --- | --- | --- | --- |
 | **"Enemies learn from your newspapers"** (GZ12) | The gazette's mod | **High**: a raid timed to when your fighters are away can cost lives at once, and the player may not see the link between an issue and the raid | **Off** |
-| **The chemical way to paper** (GZ26) | D'thorga Chemistry | Low to moderate: black liquor let out harms ground and water slowly, by Chemistry's own model, which warns | [Open](#open-questions) GZ-c |
+| **"Paper can be made the chemical way"** (GZ26) | D'thorga Chemistry | Low to moderate: black liquor let out harms ground and water slowly, by Chemistry's own model, which warns | **On** [O, GZ-c] |
 
 None of the others puts the player's things or people at risk, so none has its own setting. A yellowed copy loses nothing: the Ledger
 keeps its news.
@@ -162,7 +166,7 @@ keeps its news.
 - **An issue**: one pass over the period's facts every 5 days, about as the almanac's yearly pass but over a shorter span.
 - **Reading, hauling, burning, yellowing**: the game's own jobs and deterioration. **Nothing new runs per tick.**
 - **The rack** marks copies old when a new issue comes out: one pass over copies, every 5 days.
-- **Save**: about 0.5 KB an issue in the Ledger [to measure], 12 a year. Copies on the map are ordinary items.
+- **Save**: about 0.5 KB an issue in the Ledger [to measure], 12 a year, for as many years as the almanac keeps: about 120 KB at the default 20. Copies on the map are ordinary items.
 - **A `perf.py` recording** is asked of the owner only if a slice changes this answer.
 
 ## Where the code goes [A]
@@ -170,21 +174,26 @@ keeps its news.
 - **`GazetteRule`** (game-free, D'thorga Framework `Rules/`, with tests): the period's facts to ranked stories, the front page, the old
   mark, and the slant table (GZ27). As `AlmanacRule` turns a year into lines.
 - **The gazette** (the editor, issues, copies, the Ledger page, reading, the rack, the evening's reading, selling, towns learning): **the
-  Radio Framework**. Its news comes from the radio, and the Ledger and the almanac are there ([open](#open-questions) GZ-a).
-- **The chipper, pulp and paper**: [open](#open-questions) GZ-a. **The chemical way**: D'thorga Chemistry, with patches that load only when
-  the paper's mod is also loaded (the tie-in load-order rule).
+  Radio Framework**. Its news comes from the radio, and the Ledger and the almanac are there, the owner's choice (GZ-a).
+- **Pulp, and pulp by hand** (GZ22a): **D'thorga Framework**, as a material any of our mods can use [O, GZ-a].
+- **The wood chipper** (GZ22) with chips as fuel and mulch: **D'thorga Farming** [O]. **The pulp vat** (GZ23) goes with it, since it takes
+  chips [A].
+- **The paper press** (GZ24), ink and carbon paper: **the Radio Framework**, with the gazette [O].
+- **The chemical way**: D'thorga Chemistry, with patches that load only when the paper's mod is also loaded (the tie-in load-order rule).
 - **The computer printer** (GZ21): a part Def in the computers kit, in the Radio Framework's content, after the kit's slice 5.
 
 ## An order of slices [A]
 
-1. **The chipper alone** (GZ22): wood chips, and whatever other uses the owner picks (GZ-b).
-2. **Paper** (GZ23 to GZ25): pulp vat, paper press, ink, carbon paper.
+1. **The chipper alone** (GZ22): wood chips, as fuel and mulch, in Farming.
+2. **Paper** (GZ22a, GZ23 to GZ25): pulp (by hand by default), the pulp vat, the paper press, ink, carbon paper.
 3. **The colony's paper** (GZ1 to GZ8, GZ13 to GZ18): the editor at a typewriter, issues, the archive, copies, the rack, and all four
    ways of old copies.
 4. **More printing** (GZ19, GZ20, GZ9 to GZ11): the duplicator, the press, the evening air, selling, towns learning.
 5. **The chemical way** (GZ26) and **enemies learning** (GZ12, off).
 6. **The computer printer** (GZ21), after the computers kit's slices 5 and 6.
 7. **The towns' papers** (GZ27 to GZ31).
+
+**Sounds** [O, 11 Dec 2026: "Catalogue now, make when built"]: S248 to S256 in the [sound catalogue](sound-catalogue.md#planned-not-built-sounds-wait-for-the-feature), made locally as the chemistry works' were, each when its machine is built.
 
 **Art needed** (real art before the first test, the owner's rule): the chipper, the pulp vat, the paper press, the typewriter desk, the
 duplicator, the rotary press, the news rack, the ink bench; and as items: chips, pulp, newsprint, ink, carbon paper, a stencil, and a
@@ -209,15 +218,15 @@ Every option offered is here; what was chosen is bold.
 | 6. What grades of printing furniture? | Three grades · Two grades · **Three + computer printer** | **Three + computer printer** (against the agent's lean of three) |
 | 7. What are copies made from? | A small paper step · Wood straight to copies · Use another mod's paper | **A small paper step, plus a wood chipper wanted for its own sake, and a tie-in with D'thorga Chemistry, perhaps behind a setting or settings** (the owner's own answer) |
 
-## Open questions
+## The owner's answers on the Decisions page (11 Dec 2026)
 
-On the Decisions page (`config/decisions.json`), each with the agent's lean.
+Every option offered is here; what was chosen is bold.
 
-| Id | Question | Options | Lean and why |
+| Id | Question | Options | Chosen |
 | --- | --- | --- | --- |
-| GZ-a | Where do the chipper and paper live? | D'thorga Farming · The Radio Framework, with the gazette · A new small mod | **D'thorga Farming**: wood is a crop of the land, and the chipper is wanted beyond newspapers. A radio mod is the wrong home for a chipper |
-| GZ-b | What else should wood chips do? (any) | Boiler and stove fuel · Mulch for fields · Bedding for animals · Only paper for now | **Fuel and mulch**: the steam research already has chips' energy (12.5 GJ a tonne at 30% moisture); mulch fits Farming's field care |
-| GZ-c | The chemical way: behind a setting? | A setting, on when Chemistry is loaded · A setting, off · No setting, it is a second recipe the player chooses | **On when loaded**: by the shared risk rule it is low to moderate, so on; a player who does not want the depth does not build the digester |
-| GZ-d | How many issues does the Ledger keep? | All · The last 5 years · The last year | **All**: about 6 KB a year, and old issues are the colony's story |
-| GZ-e | The paper's name? | The player names it at the first issue · A name of ours, renamable · No name | **The player names it**, with "The <colony> Gazette" filled in |
-| GZ-f | Enemies learning: what can they learn? | Raid timing only · Timing and what to target · Nothing; drop GZ12 | **Timing only**: the storyteller still picks every raid; a paper only says when you are weak |
+| GZ-a | Where do the chipper and paper live? | D'thorga Farming · The Radio Framework, with the gazette · A new small mod | **D'thorga Farming** (the agent's lean), with the owner's note: "The paper press itself should go to Radio Framework, and the concept of Paper Pulp goes to Framework, maybe? Because without the Wood Chipper, players will have the option to make pulp by hand at suitable crafting stations or even the crafting spot, just by default." |
+| GZ-b | What else should wood chips do? (any) | Boiler and stove fuel · Mulch for fields · Bedding for animals · Only paper for now | **Boiler and stove fuel, and mulch for fields** (the agent's lean) |
+| GZ-c | The chemical way: behind a setting? | A setting, on when Chemistry is loaded · A setting, off · No setting | **A setting, on when Chemistry is loaded** (the agent's lean) |
+| GZ-d | How many issues does the Ledger keep? | All · The last 5 years · The last year | **The last year** (against the agent's lean of all). **Corrected by the owner the same day**: "the Almanac and the number of years it is archived for are already a setting as determined by the player. I just thought the setting for newspaper archival years were to now be based off that as well." The almanac's 20 years was a fixed figure in code (`AlmanacRule.YearsKept`, the owner's card of 10 Dec), so on the owner's card it becomes a player setting, and the paper follows it |
+| GZ-e | The paper's name? | The player names it at the first issue · A name of ours, renamable · No name | **The player names it at the first issue** (the agent's lean) |
+| GZ-f | Enemies learning: what can they learn? | Raid timing only · Timing and what to target · Nothing; drop GZ12 | **Timing and what to target** (against the agent's lean of timing only) |
