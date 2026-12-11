@@ -1,0 +1,51 @@
+{
+  "file": "sat-recon-signals-1.png",
+  "sha256": "1b947735baf183ed95ffad543dba32c2031eb41a5f1b2e818c789dbb20127917",
+  "date": "2026-12-11T17:40:18",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite: the same earth-watching camera satellite packed for launch, seen from directly above, now with radio listening gear fitted. Image 1 is our recon satellite on its cradle: draw the SAME satellite in the same layout, size, orientation and style, with one addition only.\n\nSquare canvas. Keep everything Image 1 shows exactly where it is: the object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. From the top of the canvas to the bottom: the upper half is the long round telescope tube, matte white with two dark grey rings round it, closed at its top end by a round dark lens cover with a thin bright rim; below it the eight-sided body wrapped in crinkled silver foil, with its small square dark grey radio panel and short stubby antenna; the two folded dark blue solar panel wings packed flat along both sides of the body; the small round engine nozzle at the bottom end; all of it strapped onto the long olive-grey steel transport cradle with six lifting eyes, its rails showing along both sides, held by the two orange straps.\n\nThe one addition: a cluster of four thin straight whip antennas, dark grey, folded flat along the body side by side; two short spiral corkscrew-shaped antennas, each standing on a little round post on the body; and a small folded mesh dish, closed like a furled umbrella, lying flat beside the body. Everything else is unchanged.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/recon-payloads-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 701,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 445
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2457
+  },
+  "cost_usd": 0.057,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 34.0,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
+      "sha256": "7b02fb1ba03a69488bb369fd2e4c26e97cc4d61bbeb482e07186daf0afabffc1",
+      "role": "our recon satellite on its cradle: draw the SAME satellite in the same layout, size and style, with one addition"
+    }
+  ]
+}

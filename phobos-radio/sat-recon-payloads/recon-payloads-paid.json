@@ -1,0 +1,77 @@
+[
+  {
+    "name": "sat-recon-heat",
+    "title": "Recon satellite with the heat camera fitted (PhobosRadio_SatelliteRecon)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
+        "role": "our recon satellite on its cradle: draw the SAME satellite in the same layout, size and style, with one addition"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteRecon with the heat camera (infra-red) fitted (docs/development/recon-satellites.md, RS2/RS3/RS4)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteReconHeat.png",
+      "size": "an item drawn at about 1.6 cells, as SatelliteRecon.png; requested at 1024, shipped at 256",
+      "why": "an item lying in stockpiles, so the paid service; the owner chose by card on 11 Dec 2026 'One try each' for the three payload looks"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite: the same earth-watching camera satellite packed for launch, seen from directly above, now with an infra-red camera fitted. Image 1 is our recon satellite on its cradle: draw the SAME satellite in the same layout, size, orientation and style, with one addition only.\n\nSquare canvas. Keep everything Image 1 shows exactly where it is: the object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. From the top of the canvas to the bottom: the upper half is the long round telescope tube, matte white with two dark grey rings round it, closed at its top end by a round dark lens cover with a thin bright rim; below it the eight-sided body wrapped in crinkled silver foil, with its small square dark grey radio panel and short stubby antenna; the two folded dark blue solar panel wings packed flat along both sides of the body; the small round engine nozzle at the bottom end; all of it strapped onto the long olive-grey steel transport cradle with six lifting eyes, its rails showing along both sides, held by the two orange straps.\n\nThe one addition: beside the long white telescope tube, lying parallel to it on the cradle, a second tube, shorter and fatter, dark grey, its round top end closed by a gold-coloured lens cover with a dark rim. On the silver body, a flat black panel of thin parallel fins, like a small radiator. Everything else is unchanged.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No dish, no text, no letters, no numbers, no logos, no people, no shadow on the ground."
+  },
+  {
+    "name": "sat-recon-radar",
+    "title": "Recon satellite with the imaging radar fitted (PhobosRadio_SatelliteRecon)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
+        "role": "our recon satellite on its cradle: draw the SAME satellite in the same layout, size and style, with one addition"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteRecon with the imaging radar fitted (docs/development/recon-satellites.md, RS2/RS3/RS4)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteReconRadar.png",
+      "size": "an item drawn at about 1.6 cells, as SatelliteRecon.png; requested at 1024, shipped at 256",
+      "why": "an item lying in stockpiles, so the paid service; the owner chose by card on 11 Dec 2026 'One try each' for the three payload looks"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite: the same earth-watching camera satellite packed for launch, seen from directly above, now with an imaging radar fitted. Image 1 is our recon satellite on its cradle: draw the SAME satellite in the same layout, size, orientation and style, with one addition only.\n\nSquare canvas. Keep everything Image 1 shows exactly where it is: the object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. From the top of the canvas to the bottom: the upper half is the long round telescope tube, matte white with two dark grey rings round it, closed at its top end by a round dark lens cover with a thin bright rim; below it the eight-sided body wrapped in crinkled silver foil, with its small square dark grey radio panel and short stubby antenna; the two folded dark blue solar panel wings packed flat along both sides of the body; the small round engine nozzle at the bottom end; all of it strapped onto the long olive-grey steel transport cradle with six lifting eyes, its rails showing along both sides, held by the two orange straps.\n\nThe one addition: a long flat rectangular panel, dark grey, covered in a neat even grid of small square tiles, folded and strapped flat along one whole long side of the satellite, running from beside the telescope tube down to beside the body, inside the cradle's rails. Everything else is unchanged.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No dish, no text, no letters, no numbers, no logos, no people, no shadow on the ground."
+  },
+  {
+    "name": "sat-recon-signals",
+    "title": "Recon satellite with the signals listener fitted (PhobosRadio_SatelliteRecon)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
+        "role": "our recon satellite on its cradle: draw the SAME satellite in the same layout, size and style, with one addition"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteRecon with the signals listener fitted (docs/development/recon-satellites.md, RS2/RS3/RS4)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteReconSignals.png",
+      "size": "an item drawn at about 1.6 cells, as SatelliteRecon.png; requested at 1024, shipped at 256",
+      "why": "an item lying in stockpiles, so the paid service; the owner chose by card on 11 Dec 2026 'One try each' for the three payload looks"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite: the same earth-watching camera satellite packed for launch, seen from directly above, now with radio listening gear fitted. Image 1 is our recon satellite on its cradle: draw the SAME satellite in the same layout, size, orientation and style, with one addition only.\n\nSquare canvas. Keep everything Image 1 shows exactly where it is: the object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. From the top of the canvas to the bottom: the upper half is the long round telescope tube, matte white with two dark grey rings round it, closed at its top end by a round dark lens cover with a thin bright rim; below it the eight-sided body wrapped in crinkled silver foil, with its small square dark grey radio panel and short stubby antenna; the two folded dark blue solar panel wings packed flat along both sides of the body; the small round engine nozzle at the bottom end; all of it strapped onto the long olive-grey steel transport cradle with six lifting eyes, its rails showing along both sides, held by the two orange straps.\n\nThe one addition: a cluster of four thin straight whip antennas, dark grey, folded flat along the body side by side; two short spiral corkscrew-shaped antennas, each standing on a little round post on the body; and a small folded mesh dish, closed like a furled umbrella, lying flat beside the body. Everything else is unchanged.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+  }
+]
