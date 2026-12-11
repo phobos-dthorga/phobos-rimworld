@@ -19,10 +19,15 @@
           "id": "drawing",
           "label": "A drawing, real when met",
           "detail": "Cheaper, but nothing to ambush or follow until met"
+        },
+        {
+          "id": "ship-class",
+          "label": "A ship class built on the road traveller",
+          "detail": "Shares the traveller's panel, its found-out code and its saved form, and adds a ship's own parts: cargo, name and port, wear, logbook"
         }
       ],
-      "lean": "reuse",
-      "why": "One class, one panel, one save shape and the same found-out code; a ship differs only in her way and her picture",
+      "lean": "ship-class",
+      "why": "Reuse now with room to grow: most later directions (living region H, 'Later directions') need a ship to keep her own cargo, name, wear and logbook, and putting those on the land parties' class gets messy, while changing class later would mean converting saves. A drawing would shut most of them out. (Lean moved from 'reuse' on 11 Dec 2026, once the later directions were listed.)",
       "from": "docs/development/living-region.md",
       "asked": "2026-12-11"
     },

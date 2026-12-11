@@ -499,11 +499,46 @@ becomes a vehicle of WB48's kind, and every rule for other factions' boats (WB52
 - **A sea lane search** may be costly on a large ocean: the 60-tile cap is a guess, to be measured.
 - **How many ships feel right** can only be found in play, as with the roads.
 
+#### Traffic at sea: later directions (11 Dec 2026)
+
+**Ideas only** [A]: written down on the owner's word ("write the list in", 11 Dec 2026), after they asked what coasters could lead to.
+**None is designed or has the owner's go**; each would get rows, a cost and questions of its own before it is built. All of them keep the
+rules above and the shared ones: honest data, never dice; the storyteller's threats stay its own; nothing per tick. **The last column says
+what the coaster has to be for the idea to work** (card `st4-object`): "real" means a world object that keeps her state at sea (any option
+but the drawing); "own parts" means she keeps state a land party has no use for (best served by the ship class built on the road traveller).
+
+| Area | Idea | What it builds on | Needs |
+| --- | --- | --- | --- |
+| Radio | **Marine traffic heard on the world map**: ships call each other and the harbour on the marine channel, so a busy coast is heard, and silence means a gale or a war | LR41's listening, the ordinary link sums | Real |
+| Radio | **Position reports, like AIS**: a ship's name, port and course sent over the radio's data links, seen on a chart without radar | [Data over the radio](radio-data-links.md) | Own parts (name, course) |
+| Radio | **Distress and safety calls**: a ship caught in a real gale calls for help, one that sees a hazard warns; a colony with a good marine station becomes the coast's rescue coordinator | LR46, the marine channel | Real |
+| Radio | **Marine forecasts sold to shipping**: a ship that heard the forecast waits in port instead of turning back, so the colony's station lowers ST3's storm losses, measured from the same wave sums | WF2 to WF6's forecast trade, `TileSea.WorstAhead` | Real |
+| Radar | **Tracks, not dots**: course, speed and next port, from watching her over hours | RMV5's vessel look, LR41 | Real |
+| Radar | **Close-approach warnings** for the colony's own boats on the same lane | LR40's lanes, the boat convoys | Real |
+| Radar | **Lighthouses and coast-watch posts** that see ships, and perhaps let them come in by night; never a change to the waves, which a light cannot make | LR41's coast watch, WB48's way in | Real |
+| Economy | **Real cargo**: a coaster carries what her port has to spare, and a port's prices follow what came in by sea, so a famine across the water shows at your jetty as dearer food | ST2, EC8 (what prices remember) | Own parts (cargo) |
+| Economy | **Marine insurance**: shipping cover priced from a lane's own record of storms and losses | CI's `InsuranceRule`, ST3's turned-back trips | Own parts (cargo) |
+| Economy | **Blockades in war**: where another mod lists wars, an enemy's ships stop calling at a port and its sea trade dries up, measured from what did not arrive; it never starts, lengthens or ends a war | `FactionWars`, ST2 | Real |
+| Economy | **People leaving by sea**: people leaving a town in hard times sail to another port on a real ship | PL1 to PL3 | Real |
+| At sea | **Trade at sea**, as caravans meet on land | LR44 | Real |
+| At sea | **Boarding and piracy**, at a real cost in goodwill, her friends hearing of it by radio | LR44, WB52 to WB56 | Real |
+| At sea | **Salvage and rescue after a real gale**: a wreck, people in the water, cargo washed up; only ever after weather that was already there | LR46, WB14's salvage, LR17 | Own parts (cargo, crew) |
+| At sea | **Escorting a convoy** through dangerous water, for a fee | LR44, the boat convoys | Real |
+| The colony's port | **Harbour dues, fuel and a repair yard**: ships choose your port when it is worth it, and it earns from traffic as well as trade | Mooring posts, the service yard, bollards | Own parts (wear, fuel) |
+| The colony's port | **Pilots**: a colonist who knows the harbour brings a ship in | WB48's way in, the seat and skill helpers | Real |
+| The colony's port | **Your own shipping line**: the colony's boats on lanes it chooses, carrying for towns | WB19's cargo by sea, LR40's lanes | Real |
+| The colony's port | **Passage on real ships**: WB18's passage books a berth on a coaster really sailing, instead of a voyage made for the trip | WB18 | Real |
+| The colony's port | **Mail by sea**: letters and parcels that travel on a real ship, and can be late, lost or held in port by a gale | Radio mail, care mail | Own parts (cargo) |
+| Ships | **Names, her port on the stern, a logbook**: the ones that call often become known ships | WB58's registry, the identity tab | Own parts (name, logbook) |
+| Ships | **Wear and age**: a ship never mended sails less in rough weather and is in the end retired | `SeakeepingRule`, vehicle health | Own parts (wear) |
+| Ships | **Sea ice and icebergs** closing lanes in winter, from the world's real temperatures and Odyssey's tiles | LR40's lanes, ST1's landform reading | Real |
+| Ships | **Fishing boats** that do not trade, working the waters Odyssey already counts fish in | Odyssey's fish populations | Real |
+
 #### Traffic at sea: the questions (11 Dec 2026)
 
 | Card | Question | Options | Lean and why |
 | --- | --- | --- | --- |
-| `st4-object` | What is each coaster in the game? | **The road traveller, reused with a way over water** · A world object of its own for ships · A drawing only, real when met | **Reused**: one class, panel, save shape and found-out code; a ship differs only in her way and her picture |
+| `st4-object` | What is each coaster in the game? | The road traveller, reused with a way over water · A world object of its own for ships · A drawing only, real when met · **A ship class built on the road traveller** (added 11 Dec 2026, on the owner's word) | **A ship class built on the road traveller**: it shares the traveller's panel, found-out code and saved form, and adds a ship's own parts (cargo, name and port, wear, logbook), so most of the [later directions](#traffic-at-sea-later-directions-11-dec-2026) stay open without converting saves later. A drawing would shut most of them out. The lean was "reused" until the later directions were listed |
 | `st4-count` | How many at once? | **Their own setting, few by default** · Counted within the roads' setting · Always few | **Their own setting**: a player with no coast loses nothing; one with a long coast may want more |
 | `st4-board` | May your boats attack or board one they meet, from the start? | **On, under slice 11's "may attack" setting** · Off until WB56's deck map is built · Never | **On, under the same setting**: the owner chose "on by default" for caravans (LR37); a choice in a window stands in until WB56 |
 | `st4-callers` | Should a ship that calls be a coaster already at sea, where one is near? | **Yes, where one is near** · No, callers stay separate | **Yes**: the visit stays the storyteller's; it only gains an origin, and the radar's echo becomes a ship at your jetty |
