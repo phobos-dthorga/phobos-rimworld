@@ -15,6 +15,8 @@ No setting is new.
   between tiles use it.
 - **Asking whether a kind of thing has a part costs less** (the same recording: 0.08 ms a tick): the answers are kept by the kind's
   number rather than hashed at every ask. Every mod of ours that looks for radios, belts or machines among many things gains.
+- **A parked vehicle's quiet engine costs nothing to keep quiet**: its engine sounds were worked out again every tick while off, and now
+  are not until it starts.
 
 ## [0.617.0] - 2026-12-11 - Draft
 

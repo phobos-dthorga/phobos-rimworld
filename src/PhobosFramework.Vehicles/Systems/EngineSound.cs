@@ -70,6 +70,8 @@ public sealed class EngineSound
     {
         VehiclePawn vehicle = comp.Vehicle;
         bool running = comp.EngineRunning && vehicle.Spawned && !(props.silentWhileWorking && comp.WorkTurningEngine);
+        // Framework 0.617.1 (the owner's recording of 10 Dec 2026): a parked vehicle stays silent tick after tick, and its sounds are already off.
+        if (!running && voice == EngineVoice.Silent && double.IsNaN(pitch)) return;
         bool onGround = flight == null || flight.State == FlightState.Ground;
         EngineVoice now = EngineSoundRule.Voice(running, flight?.Climb ?? 0f, onGround && vehicle.vehiclePather?.Moving == true,
             props.aloftSound != null, props.taxiSound != null);
