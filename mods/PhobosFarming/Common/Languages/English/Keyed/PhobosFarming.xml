@@ -87,6 +87,8 @@
   <PhobosFarming_GizmoFeedDesc>Growers spread fertiliser here once the crop is up, and again when it has used what they spread. They take what the Soil tab allows from your stockpiles.\n\nA little goes a long way: 20 kg of urea feeds a thousand squares of rice. Feeding with urea slowly sours the soil.</PhobosFarming_GizmoFeedDesc>
   <PhobosFarming_GizmoLime>Lime the soil</PhobosFarming_GizmoLime>
   <PhobosFarming_GizmoLimeDesc>Growers test this soil every {DAYS} days, and spread lime when the test finds it sour. It needs a soil test kit and quicklime in your stockpiles.\n\nLime works slowly: give it some days before testing again.</PhobosFarming_GizmoLimeDesc>
+  <PhobosFarming_GizmoMulch>Mulch</PhobosFarming_GizmoMulch>
+  <PhobosFarming_GizmoMulchDesc>Growers keep this field covered with wood chips, and top them up when half have rotted away. They take chips from your stockpiles.\n\nThe chips keep the ground from drying out, and as they rot they become humus. While they are fresh they hold back a little nitrogen, which they give back as they rot.\n\nThe field is {COVER} covered now. A full cover adds {ADDS} to a harvest here.</PhobosFarming_GizmoMulchDesc>
   <PhobosFarming_GizmoTest>Test the soil</PhobosFarming_GizmoTest>
   <PhobosFarming_GizmoTestDesc>A grower takes a soil test kit here once and reads how sour the soil is and how much food lies in it. The Soil tab shows what they found.</PhobosFarming_GizmoTestDesc>
 
@@ -106,6 +108,8 @@
   <PhobosFarming_SoilAcidityDesc>A crop does best in soil that is neither sour nor chalky. Wet country is sour, dry country chalky. Lime sweetens sour soil. Every harvest, and urea, sours it a little.</PhobosFarming_SoilAcidityDesc>
   <PhobosFarming_SoilHumus>Humus</PhobosFarming_SoilHumus>
   <PhobosFarming_SoilHumusDesc>Old roots, straw and dung, long rotted: the carbon in the soil. It comes back by itself very slowly, and treated sewage adds to it. The plough burns it off.</PhobosFarming_SoilHumusDesc>
+  <PhobosFarming_SoilMulch>Mulch</PhobosFarming_SoilMulch>
+  <PhobosFarming_SoilMulchDesc>A cover of wood chips keeps the ground from drying out between rains. It earns most in dry country, and nothing where rain is plenty. The chips rot away over a few seasons and become humus.</PhobosFarming_SoilMulchDesc>
 
   <PhobosFarming_SoilUntested>Nobody has tested this soil</PhobosFarming_SoilUntested>
   <PhobosFarming_SoilUntestedWords>A grower with a soil test kit can tell you how sour it is, and how much food lies in it.</PhobosFarming_SoilUntestedWords>
@@ -122,6 +126,7 @@
   <PhobosFarming_SoilHumusFound>The carbon in the soil, by weight. It holds nitrogen against the rain, and keeps the soil from souring fast.</PhobosFarming_SoilHumusFound>
 
   <PhobosFarming_SoilCareHeading>What growers do here</PhobosFarming_SoilCareHeading>
+  <PhobosFarming_SoilCovers>Laid as a cover, to keep the ground from drying out.</PhobosFarming_SoilCovers>
   <PhobosFarming_SoilMaySpread>May spread {GOODS} ({COUNT} in stock)</PhobosFarming_SoilMaySpread>
   <PhobosFarming_SoilHolds>Nitrogen {N}, phosphorus {P}, potassium {K}</PhobosFarming_SoilHolds>
   <PhobosFarming_SoilLimes>Takes up {TIMES} times as much acid as limestone</PhobosFarming_SoilLimes>
@@ -129,7 +134,7 @@
   <PhobosFarming_SoilAwaitsTest>Waiting for a grower with a soil test kit.</PhobosFarming_SoilAwaitsTest>
   <PhobosFarming_SoilLacks>It wants {GOODS}, and you have none.</PhobosFarming_SoilLacks>
   <PhobosFarming_SoilContent>It wants nothing now. A crop is fed once half of the field is up.</PhobosFarming_SoilContent>
-  <PhobosFarming_SoilNoOrders>No orders: turn on feeding or liming above.</PhobosFarming_SoilNoOrders>
+  <PhobosFarming_SoilNoOrders>No orders: turn on feeding, liming or mulch above.</PhobosFarming_SoilNoOrders>
 
   <PhobosFarming_SoilTested>{PAWN} tested the soil of {ZONE}: {ACIDITY}, pH {PH}. The Soil tab has the rest.</PhobosFarming_SoilTested>
   <!-- In a report from another of your homes (Farming 0.10.0), as the people there would write it. -->
@@ -139,4 +144,9 @@
   <PhobosFarming_NoKit>no soil test kit</PhobosFarming_NoKit>
   <PhobosFarming_SpreadingReport>spreading {GOODS} on {ZONE}.</PhobosFarming_SpreadingReport>
   <PhobosFarming_KitUsedUp>{PAWN} has used up a soil test kit.</PhobosFarming_KitUsedUp>
+
+  <!-- The wood chipper (0.14.0) -->
+  <PhobosFarming_ChipperByMotor>Driven by its electric motor.</PhobosFarming_ChipperByMotor>
+  <PhobosFarming_ChipperByEngine>Driven by its engine, on chemfuel.</PhobosFarming_ChipperByEngine>
+  <PhobosFarming_ChipperNoHopper>Its feed rollers wait for a hopper of logs beside it.</PhobosFarming_ChipperNoHopper>
 </LanguageData>

@@ -5,12 +5,16 @@
 art_plan.sheet is [columns, rows] and art_plan.pieces lists the objects left to right, top to bottom: each {"name", "ships_as", "size"} with its longer side in
 pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts them: white outside, and flat magenta spaces, become clear. White shut in by an object
 (a ring's hole) goes too, unless art_plan.white_goods is true, as for things that are white themselves. With "square": true a piece is centred in a square, as the
-game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it. --to writes them all in a folder for looking at, with no records. The master is never changed.
+game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it; "turn" turns the piece that many degrees clockwise (90, 180
+or 270), where it lies on its machine another way than it was drawn. With art_plan.cut "ai" the sheet is cut as the sprite exporter cuts a master, through the
+background AI's masks, for a sheet whose background came out dark rather than white (run clean_backgrounds.py masks first). --to writes them all in a folder for looking at, with no records. The master is never changed.
 """
 import argparse
 import datetime as _dt
 import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +49,18 @@ def objects(picture, columns, rows):
         bounds = Image.fromarray((own[..., 3] >= FAINT).astype(np.uint8) * 255).getbbox()
         found.append(Image.fromarray(own).crop(bounds) if bounds else None)
     return found
+
+
+def ai_cut(source):
+    """The whole sheet as the sprite exporter cuts a master, at its own size: through the background AI's masks, so a dark background goes as a white one does."""
+    with Image.open(source) as master:
+        width, height = master.size
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / 'sheet.png'
+        subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(source), str(out), '--size', str(min(width, height)),
+                        '--aspect', f'{width}:{height}'], check=True, stdout=subprocess.DEVNULL)
+        with Image.open(out) as cut:
+            return cut.convert('RGBA').resize((width, height), Image.LANCZOS) if cut.size != (width, height) else cut.convert('RGBA')
 
 
 def without(part, box):
@@ -82,11 +98,12 @@ def main(argv=None):
     entry = next(e for e in json.loads(request_file.read_text(encoding='utf-8')) if e['name'] == name)
     plan = entry['art_plan']
     source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
-    picture, _ = painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))
+    picture = ai_cut(source) if plan.get('cut') == 'ai' else painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))[0]
     parts = objects(picture, *plan['sheet'])
     if len(plan['pieces']) != len(parts):
         raise SystemExit(f'{name} has {len(parts)} squares and art_plan.pieces names {len(plan["pieces"])}')
     made = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
+    how = "through the background AI's masks" if plan.get('cut') == 'ai' else 'by colour alone'
     for number, (piece, part) in enumerate(zip(plan['pieces'], parts), 1):
         if piece is None or (args.only and args.only != piece['name']):
             continue
@@ -94,6 +111,8 @@ def main(argv=None):
             raise SystemExit(f'square {number} is empty, and should hold {piece["name"]}')
         if piece.get('clear'):
             part = without(part, piece['clear'])
+        if piece.get('turn'):
+            part = part.rotate(-piece['turn'], expand=True)
         picture = sized(part, piece['size'], piece.get('square', False), piece.get('middle', 0.5))
         if args.to:
             args.to.mkdir(parents=True, exist_ok=True)
@@ -104,12 +123,14 @@ def main(argv=None):
         picture.save(target, optimize=True)
         record = {
             'target': piece['ships_as'], 'source': source.relative_to(ROOT).as_posix(), 'source_sha256': ship_picks.sha(source), 'target_sha256': ship_picks.sha(target),
-            'size': list(picture.size), 'square': number, 'date': _dt.datetime.now().isoformat(timespec='seconds'), 'tool': 'cut_sheet.py: one object of a sheet, by colour alone',
+            'size': list(picture.size), 'square': number, 'date': _dt.datetime.now().isoformat(timespec='seconds'), 'tool': f'cut_sheet.py: one object of a sheet, {how}',
         }
         art_paths.record_path(target.with_suffix('.export.json')).write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
         text = ship_picks.record_text(name, pick, entry, request_file.relative_to(ROOT).as_posix(), made, source, target, piece['size'])
         text = text.replace('Exported by `scripts/art/export_sprite.py`', f'Object {number} of its sheet, cut by `scripts/art/cut_sheet.py`').replace(
-            ' after the background AI had looked at the master, by `scripts/art/ship_picks.py`.', ' on its longer side, by colour alone.')
+            ' after the background AI had looked at the master, by `scripts/art/ship_picks.py`.', f' on its longer side, {how}.')
+        if piece.get('turn'):
+            text += f"\nTurned {piece['turn']} degrees clockwise after cutting: {piece.get('turn_why', 'it lies that way on its machine')}.\n"
         base = target.with_suffix('')
         art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
         print('wrote', piece['ships_as'], picture.size)

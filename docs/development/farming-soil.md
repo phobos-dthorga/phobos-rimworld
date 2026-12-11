@@ -1,6 +1,6 @@
 # Soil rules for D'thorga Farming: research and design (19 Nov 2026)
 
-**Status (4 Dec 2026):** [field care](#field-care-as-built-sl3-4-dec-2026) is built, in D'thorga Farming 0.9.0, all but its weeds; the Realistic rules and the moisture ledger are not (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). Nothing here is tested in game. The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **Also built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default.
+**Status (4 Dec 2026):** [field care](#field-care-as-built-sl3-4-dec-2026) is built, in D'thorga Farming 0.9.0, all but its weeds; the Realistic rules and the moisture ledger are not (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). **Mulch is built too** ([mulch as built](#mulch-as-built-farming-0140-12-dec-2026), Farming 0.14.0, 12 Dec 2026). The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **Also built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default.
 
 The owner's words, 19 Nov 2026, asked how deep the soil and crop rules should go: "We offer configurable settings for the player to
 choose from. I'm honest in saying that I tend to be weird one out in enjoying soil chemistry, realistic farming, etc." On moisture:
@@ -284,6 +284,27 @@ Game-free, in `SoilRule` (Framework), every figure in `SoilFigures` with its rea
 
 Each field's soil is saved with the paddock's mark. Added to a running colony, a field starts as its land was found. Turned off, the figures are kept; unmarked, a field keeps them too. Removed, the goods vanish
 and the zones stay.
+
+## Mulch as built (Farming 0.14.0, 12 Dec 2026)
+
+Wood chips from D'thorga Farming's wood chipper (the colony gazette's [GZ22](colony-gazette.md#the-chipper-as-built-gz22-12-dec-2026)) lie on a field as a cover.
+**The owner's answer** (card, 12 Dec 2026) [O]: "Through the soil's own sums, and for regular farming without our soil layers, we need something much more
+generous than just 2.5%." The options offered were: through the soil's own sums; a flat 2.5 % share of the yield (Farming Simulator 25's mulching, above); both.
+
+- **A cover is a soil good's share of its weight that lies on the ground** (`SoilGood.cover`, Framework 0.618.0). Chips are all cover, carry a twentieth of their weight
+  as humus-to-be, and hold a milligram of ready nitrogen for each gram while fresh [A].
+- **Full cover is 400 g a square** [A]: a thin layer, a ninth of a real one's weight as the soil is a ninth, which is one log's chips. Growers top it up when half has
+  rotted (`coverTopUp` 0.5) [A].
+- **It rots by half in 40 days** [A]: real wood chip mulch lasts a year or two [gen], and the soil changes nine times as fast. As it rots, its share of humus goes into
+  the soil's carbon, and the nitrogen it held is given back. The lending is real: what eats wood takes nitrogen from the soil first [gen].
+- **With the soil rules on**, a full cover adds up to **5 %** to a harvest by keeping water in (`coverDryAdds`) [A], scaled by how dry the land is: the whole of it where
+  little of the rain washes through (washing at or below a quarter, `coverDryBelow`), nothing where all of it does. Its humus earns through the humus step as before.
+- **With the soil rules off**, there are no soil sums to go through, so a full cover adds a flat **20 %** (`coverPlainAdds`), the owner's "much more generous" [O, the
+  figure A], on every growing zone. The field keeps a record only once it is mulched.
+- **The Soil tab** shows a Mulch row and switch; the field's button **Mulch** shows how much of the field is covered and what a full cover adds there.
+
+**Agent's choices to revise** [A]: the figures above; mulch chosen after lime and feed, so a grower spreads food before chips; the button offered on every growing zone when
+the rules are off, without the setting **Every growing zone, not paddocks alone**.
 
 ## Realistic (SL4)
 

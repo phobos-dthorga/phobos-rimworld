@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The wood chipper and its chips (Farming 0.14.0; docs/development/colony-gazette.md, GZ22, the owner's cards of 12 Dec 2026). Logs go in on the left and chips
+    come out of the chute, top right: one log makes one unit of chips of the same weight, as chipping keeps all the wood. Chips burn in anything that burns logs
+    (Patches/WoodChips_Fuel.xml) and cover a field as mulch (the Soil tab). Its power, fuel, noise, costs and times are authored [A]:
+    - power, 1.5 kW while it bites: a small electric chipper's motor (general knowledge, not read from a source), scaled to the game's machines;
+    - the engine burns 7 chemfuel a day of work, as the game's chemfuel generator burns for the same power (4.5 a day for 1 kW);
+    - 105 dB at a metre: a wood chipper at work is about 100 to 110 dB(A) up close (general knowledge of chipper noise; WHO and NIOSH set the limits
+      D'thorga Framework's LoudnessRule reads).
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosFarming_WoodChips</defName>
+    <label>wood chips</label>
+    <description>Logs cut into chips by a wood chipper. They burn in anything that burns wood, as well as the logs they came from, and growers spread them on a field as a cover that keeps the ground from drying out and rots into humus. Being small, they rot outside faster than logs.</description>
+    <graphicData>
+      <texPath>Phobos/Farming/Things/WoodChips</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Wood_Drop</soundInteract>
+    <soundDrop>Wood_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <!-- A little under the log's 1.2, so chipping never makes wood worth more to a trader. -->
+      <MarketValue>1.0</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>1.0</Flammability>
+      <!-- Twice the log's 0.5: chips hold water and rot sooner. -->
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <burnableByRecipe>true</burnableByRecipe>
+    <modExtensions>
+      <!-- A cover (Framework 0.618.0, SoilRule): all of it lies on the ground; a twentieth of its weight becomes humus as it rots, as most of the wood's carbon
+           goes back to the air; while fresh it holds a milligram of nitrogen for each gram, given back as it rots. Authored [A]. -->
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <gives>
+          <cover>1</cover>
+          <carbon>0.05</carbon>
+          <holdsNitrogen>0.001</holdsNitrogen>
+        </gives>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosFarming_WoodChipper</defName>
+    <thingClass>Phobos.Farming.Building_PhobosChipper</thingClass>
+    <label>wood chipper</label>
+    <description>A heavy green drum of knives, turned by an electric motor. A colonist feeds logs into the tray and wood chips come out of the chute: fuel for anything that burns wood, and a cover for fields. It is very loud: it wakes sleepers in rooms nearby, and those working close to it are glad when it stops. An engine can be fitted so it runs on chemfuel away from the power lines, and feed rollers so it pulls logs from a hopper beside it with nobody there.</description>
+    <graphicData>
+      <texPath>Phobos/Farming/WoodChipper/WoodChipper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <!-- In front of the feed tray, bottom left. -->
+    <interactionCellOffset>(-1,0,-1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosFarming_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>350</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-10</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <recipes>
+      <li>PhobosFarming_ChipWood</li>
+    </recipes>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Phobos.Farming.CompPhobosChipperPower</compClass>
+        <basePowerConsumption>1500</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <!-- The engine's tank: it holds fuel only while the engine upgrade is fitted (CompPhobosChipperFuel). -->
+      <li Class="CompProperties_Refuelable">
+        <compClass>Phobos.Farming.CompPhobosChipperFuel</compClass>
+        <fuelLabel>engine fuel</fuelLabel>
+        <fuelConsumptionRate>7</fuelConsumptionRate>
+        <fuelCapacity>15</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialFuelPercent>0</initialFuelPercent>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
+        <decibels>105</decibels>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Farming.PhobosChipperExtension">
+        <idleWatts>40</idleWatts>
+        <biteEveryTicks>90</biteEveryTicks>
+        <rollerLogsPerLook>3</rollerLogsPerLook>
+        <rollerRecipe>PhobosFarming_ChipWood</rollerRecipe>
+        <workingSound>PhobosFarming_ChipperRunning</workingSound>
+        <biteSound>PhobosFarming_ChipperBite</biteSound>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <!-- Over the motor's pad, bottom right, covering the electric motor it stands in for. -->
+          <li><with><li>PhobosFarming_UpgradeChipperEngine</li></with><texPath>Phobos/Farming/WoodChipper/Engine</texPath><drawSize>(0.66,0.72)</drawSize><drawOffset>(1.095,0,-0.39)</drawOffset><altitude>0.02</altitude></li>
+          <!-- On the feed tray's floor, its orange safety bar at the tray's mouth. -->
+          <li><with><li>PhobosFarming_UpgradeChipperFeedRollers</li></with><texPath>Phobos/Farming/WoodChipper/FeedRollers</texPath><drawSize>(0.56,0.44)</drawSize><drawOffset>(-0.95,0,-0.18)</drawOffset><altitude>0.02</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The chipper's drive is an electric motor, by role (docs/development/parts-bills.md), as the silo's fan is. -->
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_WoodChipper</defName>
+    <label>wood chipper parts</label>
+    <target>PhobosFarming_WoodChipper</target>
+    <parts>
+      <ElectricMotor>1</ElectricMotor>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+
+  <RecipeDef>
+    <defName>PhobosFarming_ChipWood</defName>
+    <label>chip wood</label>
+    <description>Feeds ten logs through the chipper's knives, making ten units of wood chips of the same weight.</description>
+    <jobString>Chipping wood.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>CutStone</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosFarming_WoodChips>10</PhobosFarming_WoodChips>
+    </products>
+  </RecipeDef>
+
+  <!-- The chipper's bills: the game's own bill work, except that an electric chipper is never sent for fuel (WorkGiver_PhobosChipperBills). Crafting, as
+       the game's other work at a machine is. -->
+  <WorkGiverDef>
+    <defName>PhobosFarming_DoBillsChipWood</defName>
+    <label>chip wood</label>
+    <giverClass>Phobos.Farming.WorkGiver_PhobosChipperBills</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>60</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosFarming_WoodChipper</li>
+    </fixedBillGiverDefs>
+    <verb>chip</verb>
+    <gerund>chipping wood at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- The two upgrades (docs/development/colony-gazette.md, GZ22). Costs and work authored [A]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFarming_UpgradeChipperEngine</defName>
+    <label>chipper engine</label>
+    <description>A small diesel engine on its own skid, with a red fuel tank, fitted in place of the electric motor's drive. The chipper then runs on chemfuel, far from any power line, and draws no power at all. Colonists fill its tank as they fill a generator's.</description>
+    <buildings><li>PhobosFarming_WoodChipper</li></buildings>
+    <costList><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>2000</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>Machining</researchPrerequisite>
+    <grants><li>ChipperEngine</li></grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFarming_UpgradeChipperFeedRollers</defName>
+    <label>feed rollers</label>
+    <description>Two ribbed rollers in the feed tray that grip logs and pull them into the knives. Set a hopper beside the chipper and fill it with logs: the rollers draw them in by themselves while nobody is working at it, and the chips pile up under the chute.</description>
+    <buildings><li>PhobosFarming_WoodChipper</li></buildings>
+    <costList><Steel>40</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <work>1500</work>
+    <constructionSkill>4</constructionSkill>
+    <grants><li>ChipperFeedRollers</li></grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

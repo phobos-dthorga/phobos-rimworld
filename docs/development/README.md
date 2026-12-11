@@ -47,7 +47,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Research gates audit](research-gates-audit-2026-11-17.md) (17 Nov 2026): what is gated and what is not; proposals R1 to R9. Built, bar R5 and R7.
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Round two, 10 Dec (0.571.0).
 - [The news window](mod-news.md) (11 Dec 2026): a mod's big news on the main menu once, an archive, open to every modder in XML; NW1 to NW9. Built (0.610.0).
-- [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened; printers, paper, a wood chipper; GZ1 to GZ31. Design only.
+- [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened; GZ1 to GZ31. The wood chipper (GZ22) is built.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Readable colours](readable-colours.md) (7 Dec 2026): the contrast rule (WCAG 2.2) and five paper standards held to it; RC1 to RC5. RC1 to RC4 built.
 - [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16.

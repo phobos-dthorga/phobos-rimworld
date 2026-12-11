@@ -107,6 +107,8 @@ public class FieldSoil : IExposable
     public bool feed;
     public bool lime;
     public bool testNow;
+    /// <summary>Keep the field mulched (Farming 0.14.0).</summary>
+    public bool mulch;
     /// <summary>Goods not to be spread here.</summary>
     public List<ThingDef> barred = new();
 
@@ -210,12 +212,17 @@ public class FieldSoil : IExposable
         Scribe_Values.Look(ref state.potassiumLeft, "potassiumLeft");
         Scribe_Values.Look(ref state.cut, "cut");
         Scribe_Values.Look(ref state.tilled, "tilled");
+        // Farming 0.14.0: the mulch on the ground, the carbon still in it and the nitrogen it holds.
+        Scribe_Values.Look(ref state.cover, "cover");
+        Scribe_Values.Look(ref state.coverCarbon, "coverCarbon");
+        Scribe_Values.Look(ref state.held, "held");
         Scribe_Values.Look(ref differs, "differs");
         Scribe_Values.Look(ref upTo, "upTo");
         Scribe_Values.Look(ref squares, "squares");
         Scribe_Values.Look(ref feed, "feed");
         Scribe_Values.Look(ref lime, "lime");
         Scribe_Values.Look(ref testNow, "testNow");
+        Scribe_Values.Look(ref mulch, "mulch");
         Scribe_Values.Look(ref limedTick, "limedTick", -1);
         Scribe_Collections.Look(ref barred, "barred", LookMode.Def);
         Scribe_Collections.Look(ref opened, "opened", LookMode.Def, LookMode.Value);

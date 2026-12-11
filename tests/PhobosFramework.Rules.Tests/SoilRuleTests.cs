@@ -253,4 +253,82 @@ public class SoilRuleTests
         SoilRule.Grow(Temperate, s, 200, 50);
         Assert.Equal(4.66, s.nitrogen, 6);
     }
+
+    /// <summary>Wood chips, as Farming's Def gives them: all of them lie as a cover, a twentieth of their weight ends as humus, and each gram takes up a
+    /// thousandth of a gram of nitrogen while it rots.</summary>
+    static readonly SoilGood Chips = new() { cover = 1, carbon = 0.05, holdsNitrogen = 0.001 };
+
+    [Fact]
+    public void ACoverIsSpreadWhenLessThanHalfIsLeftAndBroughtBackToFull()
+    {
+        SoilState s = SoilState.Found(Temperate);
+        Assert.Equal(F.coverFull, SoilRule.CoverWanted(F, s, Chips), 6);
+        SoilRule.Spread(F, s, Chips, SoilRule.CoverWanted(F, s, Chips));
+        Assert.Equal(1, SoilRule.CoverShare(F, s), 6);
+        Assert.Equal(0, SoilRule.CoverWanted(F, s, Chips));
+        // Nothing that is not a cover is ever spread as one.
+        Assert.Equal(0, SoilRule.CoverWanted(F, SoilState.Found(Temperate), Urea));
+    }
+
+    [Fact]
+    public void ACoverRotsAwayAndGivesItsCarbonAsHumus()
+    {
+        SoilState s = SoilState.Found(Temperate);
+        double carbonBefore = s.carbon;
+        SoilRule.Spread(F, s, Chips, F.coverFull);
+        // Its carbon is on top, not yet in the soil.
+        Assert.Equal(carbonBefore, s.carbon, 9);
+        SoilState bare = SoilState.Found(Temperate);
+        SoilRule.Pass(F, Temperate, s, F.coverHalfDays);
+        SoilRule.Pass(F, Temperate, bare, F.coverHalfDays);
+        Assert.Equal(0.5, SoilRule.CoverShare(F, s), 6);
+        // Half of its carbon has reached the soil, beside a field that had none.
+        double half = Chips.carbon * F.coverFull / 2 / (F.soilKilograms * 1000) * 100;
+        Assert.InRange(s.carbon - bare.carbon, half * 0.8, half * 1.001);
+        Assert.Equal(Chips.carbon * F.coverFull / 2, s.coverCarbon, 6);
+    }
+
+    [Fact]
+    public void TheNitrogenACoverTakesIsLentAndComesBack()
+    {
+        SoilState s = SoilState.Found(Temperate);
+        SoilRule.Spread(F, s, Urea, 10);
+        double before = s.nitrogen;
+        SoilRule.Spread(F, s, Chips, F.coverFull);
+        Assert.Equal(before - Chips.holdsNitrogen * F.coverFull, s.nitrogen, 9);
+        Assert.Equal(Chips.holdsNitrogen * F.coverFull, s.held, 9);
+        // It takes only what is there.
+        SoilState bare = SoilState.Found(Temperate);
+        SoilRule.Spread(F, bare, Chips, F.coverFull);
+        Assert.Equal(0, bare.held, 9);
+        Assert.Equal(0, bare.nitrogen, 9);
+        // In a dry land nothing washes away, so all of it comes back as the cover rots.
+        SoilSite dry = SoilRule.Site(F, 200, 25, false);
+        SoilState d = SoilState.Found(dry);
+        SoilRule.Spread(F, d, Urea, 10);
+        SoilRule.Spread(F, d, Chips, F.coverFull);
+        double lent = d.held;
+        SoilRule.Pass(F, dry, d, 1000);
+        Assert.True(d.held < lent * 0.001);
+    }
+
+    [Fact]
+    public void ACoverHelpsMostWhereWaterIsShort()
+    {
+        SoilSite dry = SoilRule.Site(F, 200, 25, false);
+        SoilState d = SoilState.Found(dry), w = SoilState.Found(Temperate);
+        SoilRule.Spread(F, d, Chips, F.coverFull);
+        SoilRule.Spread(F, w, Chips, F.coverFull);
+        Assert.Equal(F.coverDryAdds, SoilRule.Shares(F, dry, d, Rice).Cover, 6);
+        Assert.Equal(0, SoilRule.Shares(F, Temperate, w, Rice).Cover, 6);
+    }
+
+    [Fact]
+    public void WithTheSoilRulesOffAFullCoverAddsItsWholeShare()
+    {
+        SoilState s = SoilState.Found(Temperate);
+        Assert.Equal(1, SoilRule.PlainFactor(F, s), 9);
+        SoilRule.Spread(F, s, Chips, F.coverFull);
+        Assert.Equal(1 + F.coverPlainAdds, SoilRule.PlainFactor(F, s), 6);
+    }
 }

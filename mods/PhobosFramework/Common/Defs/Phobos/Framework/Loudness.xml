@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A loud machine heard by somebody awake above the level ears need protecting from (Framework 0.618.0; CompPhobosLoud, LoudnessRule). A sleeper it reaches gets
+       the game's own "sleep disturbed" instead. Each look while it runs keeps this fresh, so it fades a few hours after the machine stops or they walk away.
+       The mood and how long it lasts are authored [A]. -->
+  <ThoughtDef>
+    <defName>PhobosFramework_DeafeningMachine</defName>
+    <durationDays>0.15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>deafening machinery</label>
+        <description>A machine nearby was so loud that my ears are still ringing.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (11 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slice 1 is built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0, its pictures bought (US$0.15) and its sounds picked. The rest (GZ1 to GZ21, GZ22a to GZ31) is still a design. The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -203,6 +203,41 @@ newspaper with its yellowed look.
 
 A list of the period's facts with their causes (an event log), a reading recreation, items, and the four ways to clear them. The rule is
 game-free: what is RimWorld's is where facts come from, and how reading and deterioration work.
+
+## The chipper as built (GZ22, 12 Dec 2026)
+
+**The owner's answers, by card, 12 Dec 2026** [O], each with every option offered:
+
+| Question | Options offered | The owner's answer |
+| --- | --- | --- |
+| How it is driven | Electric, fuelled upgrade (Recommended) · Electric only · Fuelled only · A tractor's shaft drives it | Electric, fuelled upgrade |
+| How logs go in | Bill first, hopper upgrade (Recommended) · A colonist at a bill only · A hopper only | Bill first, hopper upgrade |
+| Its noise | Loud, and people notice (Recommended) · Loud as a sound only · Quiet | Loud, and people notice |
+| Mulch | Through the soil's own sums · A flat 2.5 % yield share · Both | "Through the soil's own sums, and for regular farming without our soil layers, we need something much more generous than just 2.5%." |
+| Pictures | Yes, up to US$2 · One chipper try, up to US$1.50 · Not yet | One chipper try, up to US$1.50 |
+
+The owner then picked every picture (one try each) and the sounds (running loop try 248, bite try 250) on the Companion's Picks page, 12 Dec 2026.
+
+**What was built** (agent's choices [A] unless marked):
+
+- **The wood chipper**, a 3 by 2 building, not turned, after Electricity, under Architect > D'thorga > Farming. A **Chip wood** bill turns 10 logs into 10 units of chips
+  in 600 ticks of work, unskilled Crafting work; 1.5 kW while it bites, 40 W at rest. One colonist works it: a chipper has one feed tray, so its bills are one pair of
+  hands (the many-hands rule's exception).
+- **Wood chips**: 0.4 kg a unit, as a log, worth 1.0 against the log's 1.2, rotting twice as fast outside. **They burn wherever logs do**: one patch adds them to every
+  fuel list that names logs, the game's and any mod's (123 such lists in the owner's mods on 12 Dec 2026, all on buildings), and one unit burns as long as one log, as
+  it holds the same wood.
+- **The engine upgrade** [O: the fuelled upgrade] (after Machining): the game's own fuel tank, 15 chemfuel, 7 a day of work, as the chemfuel generator burns for the same
+  power. Without the engine the tank asks for nothing and shows nothing, and the chipper's own bill work never sends anyone for fuel (the game's would, for any table
+  with an empty tank). An engine taken off leaves its fuel beside the chipper. Its picture covers the electric motor's pad.
+- **The feed rollers upgrade** [O: the hopper upgrade]: while nobody works at it, the rollers pull 3 logs a look (every 250 ticks) from hoppers beside it and drop the
+  chips under the chute; the hopper's own storage settings say what it holds.
+- **Loud** [O]: D'thorga Framework's new loudness part (`CompPhobosLoud`, `LoudnessRule`), 105 dB at a metre [A; a chipper at work is about 100 to 110 dB(A) up close,
+  gen]. Every 250 ticks while it runs, each colonist or guest within 80 squares hears it less by distance (20 log10 of the metres, 1.5 m a square) and 30 dB when they
+  are in another room [A: one wall counted, however many stand between]; a sleeper who hears 45 dB or more wakes (the WHO's guideline for sleep, 1999), and one awake who hears 85 dB or more gets **deafening machinery**, a mood of
+  −3 for about three and a half hours (NIOSH's exposure limit; the EU's upper action value). Their hearing scales it; deaf people hear nothing.
+- **Mulch** [O]: [farming-soil.md](farming-soil.md#mulch-as-built-farming-0140-12-dec-2026).
+
+**Its later systems** (blades that dull, a motor that wears) come when it joins the [shared systems model](machine-systems.md) as one of its first machines.
 
 ## The owner's answers (11 Dec 2026, by card)
 

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_b.png",
+  "source": "assets/phobos-vehicles/generated/farming-wood-chips/farming-wood-chips-1.png",
+  "source_sha256": "cbf2b4a05c42bfa16d9305ce93e7dbb678dd7214f71897364e5466e09b6bd1d3",
+  "target_sha256": "ae4f5fc521a6b5eae6b10750b4afe1376415ff35b42d4a2861c78a5cdf667b1b",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-12T08:49:23",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

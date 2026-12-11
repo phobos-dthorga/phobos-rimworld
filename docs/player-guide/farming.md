@@ -31,6 +31,10 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
   Expanded or Vanilla Plants Expanded. **The corn header** takes corn and sunflowers. Potatoes, hay and cotton stay for hands for now.
 - **Wheat, barley, oats, rye and sorghum stay for hands**: with Vanilla Cooking Expanded they give flour straight from the plant, which
   no combine pours out. A drill still sows them from bought seed grain.
+- **The wood chipper is very loud.** Sleepers in the rooms near it wake, and colonists working right beside it get a small bad mood.
+  Build it away from bedrooms, or with a wall between: another room hears much less of it.
+- **Mulch works on every growing zone when the Soil rules setting is off**, and adds up to a fifth to a harvest there. With field care on,
+  it is one more step of care on the fields that have a soil, and earns most in dry country.
 - **A combine's tank takes one kind of grain at a time**: pour out what is left of another crop before a harvest.
 - **A full combine needs somewhere to empty**: a chaser bin, a field bin or a grain silo near the paddock. **The silo keeps grain four times
   as long only while its fan has power.** **Empty a bin or silo before taking it down**: it warns you, and saves 40 heaps at most.
@@ -95,3 +99,26 @@ Without Dubs Bad Hygiene nothing feeds phosphorus yet.
 
 **Straw**, where a crop leaves any, lies in heaps where each row ends, as a combine leaves it; fit the **straw chopper** to chop it
 into the field instead. Only straw is chopped: a second product people can eat is always kept.
+
+**The wood chipper and its chips**
+
+1. **Research electricity** and build a **wood chipper** under **Architect > D'thorga > Farming**. It is 3 by 2 cells, and its
+   colonist stands in front of the feed tray, bottom left. It needs 1.5 kW while it works, and a little at rest.
+2. **Add a bill**: **Chip wood** turns 10 logs into 10 units of **wood chips**, which weigh the same. Any colonist with Crafting work
+   does it; no skill is needed.
+3. **Burn the chips** in anything that burns logs: campfires, stoves, wood-fired generators and heaters, the game's and other mods'.
+   One unit of chips burns as long as one log. Chips rot outside faster than logs, so keep them under a roof.
+4. **Upgrades**: the **chipper engine** (after Machining) runs it on chemfuel instead, far from any power line; colonists fill its tank
+   as they fill a generator's. The **feed rollers** pull logs from a **hopper** beside the chipper with nobody at it, and drop the chips
+   under the chute, top right. Fill the hopper's storage with logs.
+5. **Mind the noise.** At work it is as loud as a chainsaw up close. It wakes sleepers nearby, and colonists working beside it are glad
+   when it stops. Another room hears much less of it.
+
+**Mulch**
+
+1. **Select a growing zone and press Mulch** (on its Soil tab too, with field care on). Growers spread wood chips over the field, a log's
+   chips to a square, and top them up when half have rotted away.
+2. **What it gives**: with the Soil rules setting off, a full cover adds a fifth to every harvest on that field. With field care on, it
+   keeps the ground from drying out, which earns most in dry country and nothing where rain is plenty; as the chips rot over a few
+   seasons they become humus. While fresh they hold back a little nitrogen, which they give back as they rot.
+3. **The button's tooltip says how much of the field is covered** and what a full cover adds there.

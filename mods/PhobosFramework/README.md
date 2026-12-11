@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.617.1, built 12 December 2026 for House D'thorga.
+Version 0.618.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -83,6 +83,8 @@ Version 0.617.1, built 12 December 2026 for House D'thorga.
 - **An Identity tab on every person, body and grave**: a row of cards drawn like QSL cards (who they are, who they write to, and
   more from other mods). A stranger's are read once a colonist has looked through their things
   ([identity](../../docs/player-guide/identity.md)).
+- **Loud machines are heard**: a machine of ours that is loud (D'thorga Farming's wood chipper first) wakes sleepers it would wake in
+  life, and gives those working right beside it a small bad mood. Distance and walls take the noise away; deaf people hear none of it.
 - **Sounds**: one **D'thorga sounds volume** for every D'thorga mod. The sounds were made with generative AI on the owner's PC and
   picked by the owner ([how](../../docs/development/sound-generation.md)).
 - **Help with faults**: the game's log turned back on when it stops itself at 10,000 messages, a line when D'thorga code was part

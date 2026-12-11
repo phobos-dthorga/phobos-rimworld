@@ -503,6 +503,13 @@
       "a payload switched off": [{"key": "radio.recon-switch", "variant": "off"}],
       "switched on again": [{"key": "radio.recon-switch", "variant": "on"}]
     }},
+    "2273": [{"key": "farming.chipper-runs", "variant": "electric"}],
+    "2275": [{"key": "farming.mulch-harvest", "variant": "plain"}],
+    "2276": [{"key": "farming.mulch-harvest", "variant": "field care"}],
+    "2277": [{"key": "loud.sleep-broken"}],
+    "2278": [{"key": "loud.deafening"}],
+    "2279": [{"key": "farming.chipper-runs", "variant": "engine"}],
+    "2280": [{"key": "farming.chipper-rolls"}],
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],

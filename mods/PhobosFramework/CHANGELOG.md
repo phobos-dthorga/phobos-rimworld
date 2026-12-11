@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.618.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **A cover on a field's soil** (for D'thorga Farming's mulch, the owner's card of 12 Dec 2026): a good spread on a field may lie
+  on it as a cover. It rots by half in 40 days, turning part of itself into humus, holds back a little nitrogen while fresh and gives
+  it back as it rots, and keeps dry ground moist. Where a field has no soil of ours, a full cover adds a fifth to a harvest. For
+  modders: a soil good's cover and holdsNitrogen.
+- **Loud machines are heard**: a machine with the new loudness part says how loud it is at a metre, and as it runs, people of yours
+  asleep near it wake once it reaches them at 45 dB (the WHO's night guideline), and those awake beside it get a small bad mood,
+  deafening machinery, at 85 dB (where ears need protecting). Being in another room takes off 30 dB, as a wall would; deaf people hear none of it.
+
 ## [0.617.1] - 2026-12-12 - Draft
 
 No setting is new.

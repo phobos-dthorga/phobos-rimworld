@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/FeedRollers.png",
+  "source": "assets/phobos-vehicles/generated/farming-chipper-pieces/farming-chipper-pieces-1.png",
+  "source_sha256": "c41dec511994ba372400aaa6e46b55fda052157e504f385fa860f5b8520eb14a",
+  "target_sha256": "3bef4d2914d1b7782b28b2c312895dcf7715761b44f45da71fee48de6b40e116",
+  "size": [
+    260,
+    205
+  ],
+  "square": 2,
+  "date": "2026-12-12T08:49:19",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

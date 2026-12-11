@@ -18,8 +18,16 @@ public sealed class SoilGood
     public double carbon;
     /// <summary>What it does against acid, beside the same weight of pure limestone (1): quicklime 1.78.</summary>
     public double lime;
+    /// <summary>The share of its weight that lies on the ground as a cover, a mulch, and rots there over months, 0 to 1 (Framework 0.618.0, wood chips). Its
+    /// <see cref="carbon"/> reaches the soil as it rots, not at once.</summary>
+    public double cover;
+    /// <summary>Ready nitrogen a gram of the cover takes up while it rots, grams. What eats wood takes nitrogen from the soil first and gives it back as the cover
+    /// rots away, so it is lent, never lost.</summary>
+    public double holdsNitrogen;
 
     public bool Feeds => nitrogen > 0 || slowNitrogen > 0 || phosphorus > 0 || potassium > 0;
+    /// <summary>Whether it is spread as a cover.</summary>
+    public bool Covers => cover > 0;
     /// <summary>Whether it is spread for the lime in it. Potash takes up acid too, but is spread for its potassium.</summary>
     public bool Sweetens => lime > 0 && !Feeds;
 }
@@ -59,8 +67,10 @@ public readonly struct SoilNeed
 public readonly struct SoilShares
 {
     public readonly double Tilled, Nitrogen, Phosphorus, Potassium, Acidity, Carbon;
+    /// <summary>What a cover adds by keeping water in, on dry land (Framework 0.618.0).</summary>
+    public readonly double Cover;
 
-    public SoilShares(double tilled, double nitrogen, double phosphorus, double potassium, double acidity, double carbon)
+    public SoilShares(double tilled, double nitrogen, double phosphorus, double potassium, double acidity, double carbon, double cover = 0)
     {
         Tilled = tilled;
         Nitrogen = nitrogen;
@@ -68,6 +78,7 @@ public readonly struct SoilShares
         Potassium = potassium;
         Acidity = acidity;
         Carbon = carbon;
+        Cover = cover;
     }
 
     public double Of(SoilNutrient nutrient) => nutrient switch
@@ -78,7 +89,7 @@ public readonly struct SoilShares
     };
 
     /// <summary>What a harvest is multiplied by.</summary>
-    public double Factor => 1 + Tilled + Nitrogen + Phosphorus + Potassium + Acidity + Carbon;
+    public double Factor => 1 + Tilled + Nitrogen + Phosphorus + Potassium + Acidity + Carbon + Cover;
 }
 
 /// <summary>
@@ -149,6 +160,21 @@ public sealed class SoilFigures
     public double limeToPh = 6.2;
     /// <summary>A nutrient is topped up once less than this share of what the crop wants is there, to this share.</summary>
     public double feedBelow = 0.6, feedTo = 1.15;
+
+    // ---- A cover of mulch (Framework 0.618.0) ----
+    /// <summary>A full cover, grams a square: a thin layer of wood chips, a ninth of a real one's weight as the soil is a ninth [A]. One log's chips cover a square.</summary>
+    public double coverFull = 400;
+    /// <summary>Half of a cover has rotted after this many days: wood chips last about a real year on the ground, squeezed as everything else in the soil is [A].</summary>
+    public double coverHalfDays = 40;
+    /// <summary>A cover is topped up once less than this share of a full one is left.</summary>
+    public double coverTopUp = 0.5;
+    /// <summary>What a full cover adds to a harvest by keeping water in the ground, on the driest land [A]. Mulch matters most where water is short.</summary>
+    public double coverDryAdds = 0.05;
+    /// <summary>The rain a year, as a share of a metre, at and below which a cover earns all of its dry-land share; it earns nothing at a metre or more.</summary>
+    public double coverDryBelow = 0.25;
+    /// <summary>What a full cover adds to a harvest where the soil rules are off: one flat share, generous by the owner's word ("much more generous than just
+    /// 2.5%", 12 Dec 2026) [A].</summary>
+    public double coverPlainAdds = 0.20;
 }
 
 /// <summary>What the land gives a field to begin with, and how hard the rain washes it.</summary>
@@ -186,6 +212,10 @@ public sealed class SoilState
     public double cut;
     /// <summary>What the last tilling adds to this crop, until the whole field has been cut.</summary>
     public double tilled;
+    /// <summary>A cover lying on the ground, grams a square, and the carbon in it still to reach the soil as it rots (Framework 0.618.0).</summary>
+    public double cover, coverCarbon;
+    /// <summary>Nitrogen the rotting cover has taken up, grams a square, given back as it rots away.</summary>
+    public double held;
 
     public static SoilState Found(SoilSite site) => new() { ph = site.Ph, carbon = site.Carbon };
 
@@ -258,6 +288,7 @@ public static class SoilRule
     public static void Pass(SoilFigures f, SoilSite site, SoilState s, double days)
     {
         if (days <= 0) return;
+        Rot(f, s, days);
         double wash = Washing(f, site, s), rot = Rate(f.slowHalfDays);
         double kept = Math.Exp(-wash * days), still = Math.Exp(-rot * days);
         double freed = s.slow * (1 - still);
@@ -276,6 +307,33 @@ public static class SoilRule
         s.ph = Math.Clamp(s.ph, f.leastPh, f.mostPh);
         s.carbon = site.Carbon + (s.carbon - site.Carbon) * Math.Exp(-Rate(f.carbonHalfDays) * days);
     }
+
+    /// <summary>A cover rots away (Framework 0.618.0): its carbon goes into the soil as humus and the nitrogen it took up comes back, both in step with it.</summary>
+    static void Rot(SoilFigures f, SoilState s, double days)
+    {
+        if (s.cover <= 0 && s.held <= 0) return;
+        double rotted = 1 - Math.Exp(-Rate(f.coverHalfDays) * days);
+        s.carbon += s.coverCarbon * rotted / (f.soilKilograms * 1000) * 100;
+        s.coverCarbon -= s.coverCarbon * rotted;
+        s.cover -= s.cover * rotted;
+        double back = s.held * rotted;
+        s.held -= back;
+        Give(s, SoilNutrient.Nitrogen, back);
+        if (s.cover < Least) s.cover = s.coverCarbon = 0;
+    }
+
+    /// <summary>How much of a full cover lies on the ground, 0 to 1.</summary>
+    public static double CoverShare(SoilFigures f, SoilState s) => Math.Clamp(s.cover / Math.Max(f.coverFull, Least), 0, 1);
+
+    /// <summary>How dry the land is for a cover's sake, 0 (a metre of rain a year or more) to 1 (<see cref="SoilFigures.coverDryBelow"/> or less).</summary>
+    public static double Dryness(SoilFigures f, SoilSite site) => Math.Clamp((1 - site.Washing) / Math.Max(1 - f.coverDryBelow, Least), 0, 1);
+
+    /// <summary>What a harvest is multiplied by where the soil rules are off and only the cover counts.</summary>
+    public static double PlainFactor(SoilFigures f, SoilState s) => 1 + f.coverPlainAdds * CoverShare(f, s);
+
+    /// <summary>The grams of this to spread on each square to bring the cover back to full. Nothing while more than <see cref="SoilFigures.coverTopUp"/> of it is left.</summary>
+    public static double CoverWanted(SoilFigures f, SoilState s, SoilGood good) =>
+        !good.Covers || CoverShare(f, s) >= f.coverTopUp ? 0 : Math.Max(0, f.coverFull - s.cover) / good.cover;
 
     static void Give(SoilState s, SoilNutrient nutrient, double grams)
     {
@@ -305,7 +363,14 @@ public static class SoilRule
         Give(s, SoilNutrient.Phosphorus, good.phosphorus * grams);
         Give(s, SoilNutrient.Potassium, good.potassium * grams);
         s.slow += good.slowNitrogen * grams;
-        s.carbon += good.carbon * grams / (f.soilKilograms * 1000) * 100;
+        // A cover's share lies on top and gives its carbon as it rots (Rot); the rest is mixed in at once.
+        double covering = Math.Clamp(good.cover, 0, 1) * grams;
+        s.cover += covering;
+        s.coverCarbon += good.carbon * covering;
+        s.carbon += good.carbon * (grams - covering) / (f.soilKilograms * 1000) * 100;
+        double taken = Math.Min(Math.Max(s.nitrogen, 0), good.holdsNitrogen * covering);
+        s.nitrogen -= taken;
+        s.held += taken;
         s.pending += (good.lime - good.nitrogen * f.limestonePerNitrogen) * grams;
     }
 
@@ -325,7 +390,8 @@ public static class SoilRule
         f.phosphorusAdds * Met(s, need, SoilNutrient.Phosphorus),
         f.potassiumAdds * Met(s, need, SoilNutrient.Potassium),
         f.acidityAdds * PhShare(f, s.ph),
-        f.carbonAdds * Math.Clamp((s.carbon - site.Carbon) / Math.Max(f.carbonForAll, Least), 0, 1));
+        f.carbonAdds * Math.Clamp((s.carbon - site.Carbon) / Math.Max(f.carbonForAll, Least), 0, 1),
+        f.coverDryAdds * CoverShare(f, s) * Dryness(f, site));
 
     /// <summary>How much of what the crop wants is there, 0 to 1; nothing for a crop that wants none (a legume and nitrogen).</summary>
     public static double Met(SoilState s, SoilNeed need, SoilNutrient nutrient)
@@ -404,6 +470,9 @@ public static class SoilRule
         s.potassiumLeft *= old;
         s.cut *= old;
         s.tilled *= old;
+        s.cover *= old;
+        s.coverCarbon *= old;
+        s.held *= old;
     }
 
     /// <summary>The grams of this to spread on each square to bring the soil to the pH wanted, counting lime and acid that have not acted yet. Nothing for soil already

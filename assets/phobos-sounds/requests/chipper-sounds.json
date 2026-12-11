@@ -1,0 +1,34 @@
+[
+ {
+  "name": "chipper-running",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   248,
+   249,
+   250
+  ],
+  "loop": true,
+  "prompt": "A heavy steel drum wood chipper idling with nothing in it, heard from several metres away outdoors: a deep, even, fast whirring of a big spinning steel drum and flywheel, with the low steady drone of its motor and a soft rush of air through the chute. Low pitched, steady and unbroken, no wood being cut, no high whine, no voices. Not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S248, the wood chipper running empty (loop), while it works a bill or feeds itself from a hopper (docs/development/colony-gazette.md, GZ22). Candidates only, 12 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S248"
+  }
+ },
+ {
+  "name": "chipper-bite",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   248,
+   249,
+   250
+  ],
+  "loop": false,
+  "prompt": "A log being fed into a spinning drum wood chipper outdoors: the drum's whir drops in pitch as it bites, a hard, rapid crunching and splintering of wood for about a second, then a dry rattle of wood chips blown out of a metal chute onto a pile, and the whir rising back. Low and mid pitched, mellow, no screech, no voices. Not alarming. Length: 3 seconds",
+  "art_plan": {
+   "why": "S249, the wood chipper taking a log: the bite and the chips thrown out, once for each log (docs/development/colony-gazette.md, GZ22). Candidates only, 12 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S249"
+  }
+ }
+]

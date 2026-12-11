@@ -8,7 +8,7 @@
     <AssemblyName>PhobosFramework.Vehicles.Outposts</AssemblyName>
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/VehiclesOutposts/</TieInFolder>
-    <Version>0.617.1</Version>
+    <Version>0.618.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

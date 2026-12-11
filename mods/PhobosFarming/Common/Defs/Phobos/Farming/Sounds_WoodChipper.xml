@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The wood chipper's sounds (Farming 0.14.0; docs/development/sound-catalogue.md, S248 and S249): made locally with Stable Audio 3 and picked by the
+       owner on the Companion's Picks page, 12 Dec 2026; levelled by scripts/art/export_sound.py (assets/phobos-sounds/exports.json). The loop plays while
+       the chipper works, by hand or by its feed rollers; the bite every second and a half of work. -->
+  <SoundDef>
+    <defName>PhobosFarming_ChipperRunning</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Farming/WoodChipper/Running</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>25~70</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>PhobosFarming_ChipperBite</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Farming/WoodChipper/Bite</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>25~70</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

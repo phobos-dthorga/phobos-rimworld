@@ -57,6 +57,7 @@ public class ITab_PhobosSoil : KitTab
         Step(ref y, width, "PhobosFarming_SoilPotassium", shares.Potassium, f.potassiumAdds);
         Step(ref y, width, "PhobosFarming_SoilAcidity", shares.Acidity, f.acidityAdds);
         Step(ref y, width, "PhobosFarming_SoilHumus", shares.Carbon, f.carbonAdds);
+        Step(ref y, width, "PhobosFarming_SoilMulch", shares.Cover, SoilCare.CoverAdds(zone));
         y += 6f;
     }
 
@@ -139,11 +140,16 @@ public class ITab_PhobosSoil : KitTab
     static void Care(Zone_Growing zone, FieldSoil soil, ref float y, float width)
     {
         PhobosWidgets.Section(ref y, Inset, width, "PhobosFarming_SoilCareHeading".Translate().Resolve());
-        float third = (width - 12f) / 3f;
-        if (KitRows.Switch(new Rect(Inset, y, third, 24f), "PhobosFarming_GizmoFeed".Translate(), soil.feed, "PhobosFarming_GizmoFeedDesc".Translate())) SoilCare.SetFeed(zone, !soil.feed);
-        if (KitRows.Switch(new Rect(Inset + third + 6f, y, third, 24f), "PhobosFarming_GizmoLime".Translate(), soil.lime,
+        // Four switches in two rows of two, so each label has room in any language.
+        float half = (width - 6f) / 2f, right = Inset + half + 6f;
+        if (KitRows.Switch(new Rect(Inset, y, half, 24f), "PhobosFarming_GizmoFeed".Translate(), soil.feed, "PhobosFarming_GizmoFeedDesc".Translate())) SoilCare.SetFeed(zone, !soil.feed);
+        if (KitRows.Switch(new Rect(right, y, half, 24f), "PhobosFarming_GizmoLime".Translate(), soil.lime,
             "PhobosFarming_GizmoLimeDesc".Translate(SoilCare.RetestDays.Named("DAYS")))) SoilCare.SetLime(zone, !soil.lime);
-        if (KitRows.Switch(new Rect(Inset + 2f * (third + 6f), y, third, 24f), "PhobosFarming_GizmoTest".Translate(), soil.testNow, "PhobosFarming_GizmoTestDesc".Translate()))
+        y += 28f;
+        if (KitRows.Switch(new Rect(Inset, y, half, 24f), "PhobosFarming_GizmoMulch".Translate(), soil.mulch,
+            "PhobosFarming_GizmoMulchDesc".Translate(SoilCare.CoverOn(zone).ToStringPercent().Named("COVER"), SoilCare.CoverAdds(zone).ToStringPercent().Named("ADDS"))))
+            SoilCare.SetMulch(zone, !soil.mulch);
+        if (KitRows.Switch(new Rect(right, y, half, 24f), "PhobosFarming_GizmoTest".Translate(), soil.testNow, "PhobosFarming_GizmoTestDesc".Translate()))
             SoilCare.SetTestNow(zone, !soil.testNow);
         y += 30f;
         foreach (ThingDef goods in SoilGoods.ByHand)
@@ -172,6 +178,7 @@ public class ITab_PhobosSoil : KitTab
             lines.Add("PhobosFarming_SoilHolds".Translate(Share(good.nitrogen + good.slowNitrogen).Named("N"), Share(good.phosphorus).Named("P"), Share(good.potassium).Named("K")).Resolve());
         }
         if (good.lime > 0) lines.Add("PhobosFarming_SoilLimes".Translate(((float)good.lime).ToString("0.0#").Named("TIMES")).Resolve());
+        if (good.Covers) lines.Add("PhobosFarming_SoilCovers".Translate().Resolve());
         return string.Join("\n", lines);
 
         static string Share(double share) => ((float)share).ToStringPercent("0.#");
@@ -186,6 +193,6 @@ public class ITab_PhobosSoil : KitTab
         }
         if (SoilCare.WantsTest(soil)) return "PhobosFarming_SoilAwaitsTest".Translate().Resolve();
         if (soil.lacks is { } lacks) return "PhobosFarming_SoilLacks".Translate(lacks.label.Named("GOODS")).Resolve();
-        return (soil.feed || soil.lime ? "PhobosFarming_SoilContent" : "PhobosFarming_SoilNoOrders").Translate().Resolve();
+        return (soil.feed || soil.lime || soil.mulch ? "PhobosFarming_SoilContent" : "PhobosFarming_SoilNoOrders").Translate().Resolve();
     }
 }

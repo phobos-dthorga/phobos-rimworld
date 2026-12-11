@@ -4,6 +4,28 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.618.0. No setting is new.
+
+### Added
+
+- **A wood chipper** (the colony gazette's first slice, GZ22, and the owner's cards of 12 Dec 2026), in the Architect's D'thorga tab, under
+  Farming, after Electricity: a 3 by 2 machine that turns 10 logs into 10 units of wood chips at a Chip wood bill, drawing 1.5 kW while
+  it works. It is loud: sleepers near it wake, and those working right beside it get a small bad mood.
+- **Wood chips burn wherever logs do.** Every fuel list that names logs, the game's and any other mod's, takes chips too, and one
+  unit of chips burns as long as one log: chipping keeps all of the wood's weight. Chips rot outside twice as fast as logs.
+- **Mulch**: a Mulch button on growing zones. Growers spread wood chips, a log's chips to a square, and top them up when half have
+  rotted. With the soil rules off it is on every growing zone, and a full cover adds a fifth to a harvest; with field care it goes
+  through the soil's own sums, keeping dry ground moist (up to a twentieth more harvest in dry country) and rotting into humus, while
+  fresh chips hold back a little nitrogen and give it back as they rot. The Soil tab shows its share.
+- **Two upgrades for the chipper**: a chipper engine (after Machining), which runs it on chemfuel away from the power lines, and feed
+  rollers, which pull logs from a hopper beside it with nobody at it.
+
+### Save compatibility
+
+- Safe to add to a running colony. Removing the mod takes wood chips with it, in stockpiles and fires, and every chipper.
+
 ## [0.13.0] - 2026-12-10 - Draft
 
 ### Changed

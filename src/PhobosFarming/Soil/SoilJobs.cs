@@ -33,11 +33,12 @@ public abstract class WorkGiver_PhobosSoil : WorkGiver_Scanner
         List<Zone> zones = map.zoneManager.AllZones;
         for (int i = 0; i < zones.Count; i++)
         {
-            if (zones[i] is Zone_Growing growing && !growing.ContainsStaticFire && SoilCare.Of(growing) is { } soil) yield return (growing, soil);
+            if (zones[i] is Zone_Growing growing && !growing.ContainsStaticFire && SoilCare.Field(growing) is { } soil) yield return (growing, soil);
         }
     }
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => !SoilCare.On || pawn.Map == null || !PotentialWorkCellsGlobal(pawn).Any();
+    // Not skipped with the soil rules off (Farming 0.14.0): a mulched field still wants its mulch; with them off, only fields somebody ordered mulched have a record.
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => pawn.Map == null || !PotentialWorkCellsGlobal(pawn).Any();
 
     protected static bool CanHold(Pawn pawn, IntVec3 spot, bool forced) =>
         !spot.IsForbidden(pawn) && pawn.CanReserve(spot, 1, -1, SoilJobDefOf.PhobosFarming_SoilCare, forced);
@@ -62,7 +63,7 @@ public abstract class WorkGiver_PhobosSoil : WorkGiver_Scanner
     }
 }
 
-/// <summary>Spreads urea, lime or potash over a field, block by block.</summary>
+/// <summary>Spreads urea, lime, potash or mulch over a field, block by block.</summary>
 public class WorkGiver_PhobosSpreadOnField : WorkGiver_PhobosSoil
 {
     /// <summary>How many blocks one walk does at most. Authored [A]: about a day's sowing for one pair of hands, so others join in on a large field.</summary>

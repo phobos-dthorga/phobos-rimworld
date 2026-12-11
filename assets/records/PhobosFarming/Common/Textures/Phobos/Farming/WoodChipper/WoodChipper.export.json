@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+  "source": "assets/phobos-vehicles/generated/farming-chipper-map/farming-chipper-map-1.png",
+  "source_sha256": "0751d2401344be57f4955d5bf3600973f43c8260ebe67c1f62db9f3216c8ebf3",
+  "target_sha256": "661a83cefef896fe4d159d1671901178037c7d6d0ddafce9b873a007a10d88bb",
+  "size": [
+    576,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "0751d2401344be57f4955d5bf3600973f43c8260ebe67c1f62db9f3216c8ebf3",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T08:49:41",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

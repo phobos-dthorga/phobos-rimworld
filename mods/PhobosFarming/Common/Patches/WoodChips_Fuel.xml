@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Wood chips burn wherever logs do (Farming 0.14.0; docs/development/colony-gazette.md, GZ22): every fuel list that names the game's logs, the game's own
+       and any other mod's, gains the chips beside them. One unit of chips is one log's wood, so it gives the same fuel. A list that names chips already is left
+       alone, and a game with nothing that burns logs is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosFarming_WoodChips")]</xpath>
+    <value>
+      <li>PhobosFarming_WoodChips</li>
+    </value>
+  </Operation>
+</Patch>

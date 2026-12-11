@@ -7,7 +7,7 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.13.0, built 10 December 2026 for House D'thorga.
+Version 0.14.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -32,12 +32,14 @@ Version 0.13.0, built 10 December 2026 for House D'thorga.
 - **A full combine needs somewhere to empty**: a chaser bin near the paddock, a field bin or a grain silo. **The silo keeps grain
   four times as long only while its fan has power.** **Empty a bin or silo before taking it down**: full, at most 40 heaps are
   saved, and it warns you first.
+- **The wood chipper is very loud**: it wakes sleepers in rooms near it, and colonists working right beside it get a small bad mood.
+  Build it away from bedrooms; another room hears much less of it.
 - **Settings to decide before you start**: **Hands may help on new paddocks** (off), **A machine's driver can fail a harvest, as
   by hand** (on), **Hands use seed too** (off), **Soil rules** (Field care) and **Every growing zone, not paddocks alone** (off), and, with The Dead Man's Switch - Legion, **Agricultural Frame: hay only from
   straw crops** (on). What each does is under [Settings](#settings).
 - **Safe to add to a running colony.**
-- **Removing it**: paddocks become plain growing zones, and every combine, tractor, implement, chaser bin, field bin and silo
-  vanishes with the mod, with the grain and seed in them. **Empty them first.** Every mod's steps are in [Removing a
+- **Removing it**: paddocks become plain growing zones, and every combine, tractor, implement, chaser bin, field bin, silo and wood
+  chipper vanishes with the mod, with the grain and seed in them, and so do wood chips, in stockpiles and on fields. **Empty them first.** Every mod's steps are in [Removing a
   mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
@@ -54,6 +56,10 @@ How to plough, sow and harvest, step by step, is in the player guide's [Farming 
   it as usual. It goes off as it would in the open.
 - **Field care**: each paddock has a soil with its own acidity, humus and plant food. Growers test it, lime it and feed it by hand for up to three tenths more
   harvest; left alone it gives what the plain game does.
+- **A wood chipper**: logs in, **wood chips** out, one unit of chips for each log. Chips burn in anything that burns logs, the game's
+  and other mods', as long as a log does, and growers spread them as **mulch**: on every growing zone with the soil rules off, a full
+  cover adds a fifth to a harvest; with field care, it keeps dry ground moist and rots into humus. Its engine upgrade runs it on
+  chemfuel, and its feed rollers take logs from a hopper beside it.
 - **Upgrades** on every machine (below).
 
 | Machine | What it is | Holds |
@@ -71,7 +77,7 @@ How to plough, sow and harvest, step by step, is in the player guide's [Farming 
 
 **Upgrades**: liquid tyre ballast and front weights (more grip, a little more fuel), dual rear wheels (more grip on soft ground)
 and the framework's auxiliary fuel tank (drawn as a saddle tank) on the tractors; wing extensions on every implement and a hopper
-extension on the drill; a tank extension and a straw chopper on the combine; a fast auger on the chaser bin. Liquid ballast, the
+extension on the drill; a tank extension and a straw chopper on the combine; a fast auger on the chaser bin; an engine and feed rollers on the wood chipper. Liquid ballast, the
 tank extension, the straw chopper and the fast auger are not drawn on the machine; the rest are.
 
 Every figure is authored, to tune in play.

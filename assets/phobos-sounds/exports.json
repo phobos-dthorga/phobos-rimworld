@@ -2467,6 +2467,30 @@
       "offset_db": -12,
       "volume": 13,
       "why": "The owner's picks on the Companion's Picks page, 5 Dec 2026: \"Use a mix of all three of these, actually! I like them all\", and on the Decisions page, quietly under every hydraulic job. Played in turn by the pump's sustainer, each whole with an overlap, so their loop seams (8 to 9 dB dips on two of them) are never heard. Reference and offset are agent choices: 9 dB under the tipper's rams, so it is a bed under the work's own sounds rather than over them."
+    },
+    {
+      "name": "ChipperRunning",
+      "use": "S248: a wood chipper's drum and motor running, a steady heavy whirr",
+      "picked": "2026-12-12",
+      "candidate": "chipper-running/chipper-running-248.flac",
+      "kind": "loop",
+      "target": "mods/PhobosFarming/Common/Sounds/Phobos/Farming/WoodChipper/Running.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": 4,
+      "volume": 21,
+      "why": "The owner's pick on the Companion's Picks page, 12 Dec 2026. Levelled as the tractors' working engines are, 4 dB over the game's chemfuel generator (agent choice): a chipper at work is about as loud as a tractor under load. Played while the chipper works, by hand or by its feed rollers."
+    },
+    {
+      "name": "ChipperBite",
+      "use": "S249: a wood chipper's knives biting into a log, a loud woody crunch",
+      "picked": "2026-12-12",
+      "candidate": "chipper-bite/chipper-bite-250.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosFarming/Common/Sounds/Phobos/Farming/WoodChipper/Bite.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": 2,
+      "volume": 21,
+      "why": "The owner's pick on the Companion's Picks page, 12 Dec 2026. Levelled as the tractors' working engines are, 4 dB over the game's chemfuel generator (agent choice): a chipper at work is about as loud as a tractor under load. The bite sits 2 dB under the running loop's level (agent choice), so it is heard over the drum without startling, every second and a half of work."
     }
   ]
 }

@@ -364,8 +364,8 @@ what was done about what had been measured on it.
 | S151 | A cargo bundle landing | Airdrops (Framework 0.306.0) | Shipped: the owner's pick, try 152, beside Metal_Drop -3 dB |
 | S152 | A vehicle's drop platform landing | Airdrops (Framework 0.306.0) | Shipped: the owner's pick, try 152, level with Metal_Drop |
 | S127 | Radio phases 2 to 4 (HF static crashes, dish rotator, direction finding, moonbounce) | Back burner | radio-framework-design.md |
-| S248 | Wood chipper running empty (loop) | The colony gazette's chipper, GZ22 (D'thorga Farming) | colony-gazette.md; Stable Audio 3, made when built |
-| S249 | Wood chipper taking a log: the bite and the chips thrown out | GZ22 | colony-gazette.md |
+| S248 | Wood chipper running (loop) | The colony gazette's chipper, GZ22 (D'thorga Farming 0.14.0) | **Shipped, Farming 0.14.0**: try 248, the owner's pick of 12 Dec 2026 on the Companion's Picks page, as `WoodChipper/Running.ogg`, 4 dB over the chemfuel generator as the tractors' working engines; played while it works, by hand or by its feed rollers. colony-gazette.md |
+| S249 | Wood chipper taking a log: the bite and the chips thrown out | GZ22 (Farming 0.14.0) | **Shipped, Farming 0.14.0**: try 250, the owner's pick of 12 Dec 2026 on the Companion's Picks page, as `WoodChipper/Bite.ogg`, 2 dB over the chemfuel generator; every second and a half of work, its pitch varied a little. colony-gazette.md |
 | S250 | Pulp vat grinding wet chips (loop) | GZ23 | colony-gazette.md |
 | S251 | Pulp beaten by hand at a crafting spot | GZ22a (D'thorga Framework) | colony-gazette.md |
 | S252 | Paper press screwed down, water running out | GZ24 (Radio Framework) | colony-gazette.md |

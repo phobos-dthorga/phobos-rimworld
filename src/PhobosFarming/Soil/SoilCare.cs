@@ -62,20 +62,41 @@ public static class SoilCare
     public static FieldSoil? Of(Zone? zone)
     {
         if (zone is not Zone_Growing growing || growing.Map is not { } map || !Covers(growing)) return null;
-        PaddockState state = map.GetComponent<MapComponent_PhobosPaddocks>().Ensure(growing);
+        return Make(map.GetComponent<MapComponent_PhobosPaddocks>().Ensure(growing), growing, map);
+    }
+
+    static FieldSoil Make(PaddockState state, Zone_Growing growing, Map map)
+    {
         if (state.soil != null) return state.soil;
         IntVec3 first = growing.Cells[0];
         float differs = Rand.ValueSeeded(Gen.HashCombineInt(Gen.HashCombineInt(map.Tile.GetHashCode(), first.x / 25), first.z / 25)) * 2f - 1f;
         return state.soil = new FieldSoil(Land(map, differs), differs, growing.Cells.Count);
     }
 
-    /// <summary>The soil under one square, and its zone.</summary>
+    /// <summary>Whether a field may be mulched (Farming 0.14.0): every field the soil rules cover, and with the rules off every growing zone, as the owner asked
+    /// (12 Dec 2026: mulch is for "regular farming without our soil layers" too).</summary>
+    public static bool Mulches(Zone_Growing zone) => zone.Cells.Count > 0 && (On ? Covers(zone) : true);
+
+    /// <summary>
+    /// A field's record for anything the player may order on it: the soil itself while the rules are on, and with them off a record that only its mulch is read
+    /// from. With the rules off one is made only when asked to (<paramref name="make"/>, an order), so a zone nobody mulched keeps nothing.
+    /// </summary>
+    public static FieldSoil? Field(Zone? zone, bool make = false)
+    {
+        if (zone is not Zone_Growing growing || growing.Map is not { } map || !Mulches(growing)) return null;
+        if (On) return Of(growing);
+        MapComponent_PhobosPaddocks paddocks = map.GetComponent<MapComponent_PhobosPaddocks>();
+        if (paddocks.For(growing) is { soil: { } soil }) return soil;
+        return make ? Make(paddocks.Ensure(growing), growing, map) : null;
+    }
+
+    /// <summary>The record of the field under one square, and its zone.</summary>
     public static FieldSoil? At(Map? map, IntVec3 cell, out Zone_Growing? zone)
     {
         zone = null;
-        if (!On || map == null || !cell.InBounds(map)) return null;
+        if (map == null || !cell.InBounds(map)) return null;
         zone = map.zoneManager.ZoneAt(cell) as Zone_Growing;
-        return zone == null ? null : Of(zone);
+        return zone == null ? null : Field(zone);
     }
 
     // ---- The land ----
@@ -121,15 +142,29 @@ public static class SoilCare
     /// <summary>What a plant's harvest is multiplied by: 1 where nothing is cared for, never less.</summary>
     public static float FactorFor(Plant plant)
     {
-        if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil) return 1f;
+        if (!plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil) return 1f;
+        // With the rules off only a mulch counts, at its plain share (Farming 0.14.0).
+        if (!On) return soil.FactorFor(plant.def, () => (float)SoilRule.PlainFactor(Figures, Now(zone!, soil)));
         // Farming 0.12.0 (MA21): a season's advice by post from a town on rich land.
         return soil.FactorFor(plant.def, () => (float)SharesOf(zone!, soil, plant.def).Factor) * (1f + FieldAdvice.Help(plant.Map));
+    }
+
+    /// <summary>Whether a harvest from this plant is more for its field's mulch, for the note that says it was seen (Farming 0.14.0).</summary>
+    static void NoteMulchedHarvest(Plant plant, Zone_Growing zone, FieldSoil soil)
+    {
+        if (!Seen.Wants("farming.mulch-harvest", null, On ? "field care" : "plain")) return;
+        double share = SoilRule.CoverShare(Figures, Now(zone, soil));
+        if (share <= 0.01 || !Seen.On) return;
+        Seen.Note("farming.mulch-harvest", null, zone.label + ", cover " + share.ToString("P0") + ", " + FactorFor(plant).ToString("0.00") + " times the harvest",
+            On ? "field care" : "plain", new[] { new KeyValuePair<string, double>("factor", FactorFor(plant)) });
     }
 
     /// <summary>A ripe plant is being harvested, by hand or machine: it has used what lay under it.</summary>
     public static void Harvested(Plant plant)
     {
-        if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil || !plant.CanYieldNow()) return;
+        if (!plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil || !plant.CanYieldNow()) return;
+        NoteMulchedHarvest(plant, zone!, soil);
+        if (!On) return;
         if (Seen.Wants("farming.soil-harvest", null, plant.def.defName) && FactorFor(plant) is > 1.02f and var factor)
             Seen.Note("farming.soil-harvest", null, zone!.label + ", " + factor.ToString("0.00") + " times the harvest", plant.def.defName);
         SoilRule.Cut(Figures, Now(zone!, soil), NeedOf(plant.def), zone!.Cells.Count);
@@ -169,6 +204,25 @@ public static class SoilCare
         soil.Changed();
     }
 
+    /// <summary>Keep this field mulched, or stop (Farming 0.14.0). The order makes the field's record where the soil rules are off.</summary>
+    public static void SetMulch(Zone_Growing zone, bool on)
+    {
+        if (Field(zone, make: on) is not { } soil) return;
+        soil.mulch = on;
+        if (!on && soil.work is { } work && SoilGoods.Of(work.what) is { Covers: true }) soil.work = null;
+        soil.Changed();
+    }
+
+    /// <summary>How much of a full cover lies on a field, 0 to 1; 0 for a field with no record.</summary>
+    public static float CoverOn(Zone_Growing zone) => Field(zone) is { } soil ? (float)SoilRule.CoverShare(Figures, Now(zone, soil)) : 0f;
+
+    /// <summary>What a full cover adds to a harvest on this field, as a share: the plain share with the rules off, its dry-land share with them on.</summary>
+    public static float CoverAdds(Zone_Growing zone)
+    {
+        if (!On) return (float)Figures.coverPlainAdds;
+        return Field(zone) is { } soil ? (float)(Figures.coverDryAdds * SoilRule.Dryness(Figures, SiteOf(zone, soil))) : 0f;
+    }
+
     public static void SetTestNow(Zone_Growing zone, bool on)
     {
         if (Of(zone) is { } soil) soil.testNow = on;
@@ -194,6 +248,8 @@ public static class SoilCare
         soil.lacks = null;
         if (soil.work is { what: { } under } doing)
         {
+            // Lime or food begun before the soil rules were switched off is left as it is (Farming 0.14.0).
+            if (!On && SoilGoods.Of(under) is not { Covers: true }) return soil.work = null;
             if (now < soil.heldUntil) return doing;
             if (now - doing.lastTick > StuckTicks)
             {
@@ -202,16 +258,19 @@ public static class SoilCare
             }
             return Has(zone.Map, soil, under) ? doing : soil.work = null;
         }
-        if (!soil.feed && !soil.lime) return null;
+        bool lime = On && soil.lime, feed = On && soil.feed;
+        if (!feed && !lime && !soil.mulch) return null;
         SoilState state = Now(zone, soil);
         // Lime by the test alone: the last one found the field sour, and it has had none since.
-        if (soil.lime && soil.reading is { } reading && reading.tick > soil.limedTick && reading.ph < Figures.goodFromPh
+        if (lime && soil.reading is { } reading && reading.tick > soil.limedTick && reading.ph < Figures.goodFromPh
             && Choose(zone, soil, good => SoilRule.LimeWanted(Figures, state, good)) is { } sweeten) return soil.work = sweeten;
-        if (soil.feed && zone.GetPlantDefToGrow() is { } crop && CropUp(zone, crop))
+        if (feed && zone.GetPlantDefToGrow() is { } crop && CropUp(zone, crop))
         {
             SoilNeed need = NeedOf(crop);
             if (Choose(zone, soil, good => SoilRule.FeedWanted(Figures, state, need, good)) is { } food) return soil.work = food;
         }
+        // Mulch last (Farming 0.14.0): it keeps, and lime and food act on this crop.
+        if (soil.mulch && Choose(zone, soil, good => SoilRule.CoverWanted(Figures, state, good)) is { } cover) return soil.work = cover;
         return null;
     }
 
@@ -290,8 +349,8 @@ public static class SoilCare
 
     // ---- The test ----
 
-    public static bool WantsTest(FieldSoil soil) => soil.testNow
-        || (soil.lime && (soil.reading == null || Find.TickManager.TicksGame - soil.reading.tick > RetestDays * GenDate.TicksPerDay));
+    public static bool WantsTest(FieldSoil soil) => On && (soil.testNow
+        || (soil.lime && (soil.reading == null || Find.TickManager.TicksGame - soil.reading.tick > RetestDays * GenDate.TicksPerDay)));
 
     /// <summary>Somebody has tested the field: what they found is written down and said.</summary>
     public static void Tested(Pawn pawn, Zone_Growing zone, FieldSoil soil)

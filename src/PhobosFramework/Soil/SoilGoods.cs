@@ -30,7 +30,7 @@ public class PhobosSoilGoodExtension : DefModExtension
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!gives.Feeds && !gives.Sweetens && gives.carbon <= 0) yield return "a soil good that gives the soil nothing";
+        if (!gives.Feeds && !gives.Sweetens && !gives.Covers && gives.carbon <= 0) yield return "a soil good that gives the soil nothing";
         if (gives.nitrogen + gives.slowNitrogen + gives.phosphorus + gives.potassium + gives.carbon > 1) yield return "a soil good that gives more than it weighs";
     }
 }
