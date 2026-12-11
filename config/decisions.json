@@ -1,4 +1,75 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "ms-first-machines",
+      "question": "Which of our buildings run the shared vehicle-and-building model first?",
+      "context": "One systems model for vehicles and buildings (MS14). The wood chipper is among them whichever is chosen. Each is measured before the next.",
+      "options": [
+        {"id": "power", "label": "Power and the chipper", "detail": "The radioisotope generator, standby batteries and generator sets, with the power-net ledger, plus the chipper"},
+        {"id": "radio", "label": "Radio transmitters and amplifiers", "detail": "With heat for any machine (MH1 to MH8), plus the chipper"},
+        {"id": "medical", "label": "Medical's oxygen maker and autoclaves", "detail": "Plus the chipper"},
+        {"id": "chipper", "label": "The chipper only", "detail": "The smallest first try"}
+      ],
+      "lean": "power",
+      "why": "The power-net ledger is what ties every other machine together, so it is worth building and measuring first",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "ms-upgrades",
+      "question": "How should vehicle fittings and building upgrades share the model?",
+      "context": "Today they are two Def kinds with two sets of effects (PhobosVehicleFittingDef, PhobosBuildingUpgradeDef). Saved names stay either way.",
+      "options": [
+        {"id": "one-vocabulary", "label": "One effect vocabulary, two thin Defs", "detail": "Both change the model's figures in the same words; each keeps its own Def and saved names"},
+        {"id": "one-def", "label": "One Def for both", "detail": "Fittings and building upgrades become one kind, with save conversions"},
+        {"id": "apart", "label": "Keep both apart", "detail": "No change to upgrades"}
+      ],
+      "lean": "one-vocabulary",
+      "why": "The least each side keeps of its own, with nothing a save holds renamed",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "ms-window",
+      "question": "How does the player read a building's systems?",
+      "context": "MS11. Chemistry's works have a painted live cutaway; vehicles have Systems, Health and Dashboard tabs with graphs.",
+      "options": [
+        {"id": "tab-and-cutaway", "label": "A tab for every machine, cutaway where bought", "detail": "Vehicle-style cards, stage words and graphs; the painted cutaway only where a painting is bought"},
+        {"id": "painted", "label": "A painted window for all", "detail": "Every machine waits for its painting"},
+        {"id": "tab", "label": "The tab only", "detail": "No painted cutaways for new machines"}
+      ],
+      "lean": "tab-and-cutaway",
+      "why": "Every machine can be read at once, and paintings go where they earn their cost",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "ms-machine-heat",
+      "question": "Should heat for any machine (MH1 to MH8) be one system of the shared model?",
+      "context": "MS13. MH1 to MH8 were designed on 10 Dec 2026 as their own comp, for computers first.",
+      "options": [
+        {"id": "system", "label": "A system of the shared model", "detail": "Part heat, slowing and shutting down as quantities and stages, shown like any other"},
+        {"id": "own-comp", "label": "Its own comp, as designed", "detail": "MH1 to MH8 stay as written"}
+      ],
+      "lean": "system",
+      "why": "One model, not two",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "ms-cost-limit",
+      "question": "What cost limit should our buildings' systems keep to before anything is widened?",
+      "context": "MS15. The vehicles' whole model has 0.05 ms a tick on average. A guess: fifty machines at a vehicle's cost would be about 0.026 ms a tick.",
+      "options": [
+        {"id": "two-hundredths", "label": "0.02 ms a tick on average", "detail": "For all our buildings together"},
+        {"id": "five-hundredths", "label": "0.05 ms a tick on average", "detail": "The same as the vehicles' whole model"},
+        {"id": "measure-first", "label": "Measure first, set it after", "detail": "Slice 0 and the first machines give the figures"}
+      ],
+      "lean": "measure-first",
+      "why": "A limit set before a measure is a guess",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-11"
+    }
+  ]
 }

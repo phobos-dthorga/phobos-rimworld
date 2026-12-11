@@ -99,7 +99,7 @@ These came out of the sums; none was written for [run].
 | BS11 | **On the map** | The building glows as hot as it is, smokes as it burns, steams as it dries, frosts as it chills; its fan turns only when it works; at night a running kiln lights its yard | **Lets** the works be read from across the map | Our effects and turning parts; small layers | Frame time, measured |
 | BS12 | **Gas pipes** | As [chemistry's CH2](chemistry.md#our-own-gas-pipes-ch2): one pipe, coloured by its gas. Each port is a small store in the plant; a run shares what its stores hold | As CH2 | C#, once every 250 ticks a run | As CH2 |
 | BS13 | **Cold, warm and lit** | A plant keeps its heat and its contents. It must be started, takes hours to warm, and a fire must be lit by somebody | **Stops** switching a works off each night for nothing. **Changes** how a power cut is prepared for: a standby generator is worth its place | In the sums | Low |
-| BS14 | **Our other machines, later** | Anything with heat, gas or parts can become a plant: Medical's oxygen maker, the autoclaves, glass furnaces, a boiler. **None is changed now** | Each on its own merits and the owner's word | XML, mostly | As each |
+| BS14 | **Our other machines, later** | Anything with heat, gas or parts can become a plant: Medical's oxygen maker, the autoclaves, glass furnaces, a boiler. **None is changed now**. Widened on 11 Dec 2026 by [one systems model for vehicles and buildings](machine-systems.md), where these plants become one kind of system | Each on its own merits and the owner's word | XML, mostly | As each |
 
 ## One building, one plant
 
