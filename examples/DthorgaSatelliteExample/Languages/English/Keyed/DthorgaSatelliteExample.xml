@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DthorgaSatelliteExample_Launch>Launch beacon</DthorgaSatelliteExample_Launch>
+  <DthorgaSatelliteExample_LaunchDesc>Launch the loaded beacon into a low orbit. It heads north-east, and circles the planet from then on.</DthorgaSatelliteExample_LaunchDesc>
+  <DthorgaSatelliteExample_Launched>The {BEACON} is in orbit.</DthorgaSatelliteExample_Launched>
+  <DthorgaSatelliteExample_Beneath>Over {GROUND} now.</DthorgaSatelliteExample_Beneath>
+</LanguageData>

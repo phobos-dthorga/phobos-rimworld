@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.607.0] - 2026-12-11 - Draft
+
+### For modders
+
+- **A guide to the satellite kit, and an example mod** (SK11, SK12 and SK14): docs/modding/satellite-kit.md, gotchas first, every piece
+  of the kit, and a beacon launched from a pad of its own, examples/DthorgaSatelliteExample, quoted word for word. The example names
+  nothing of the Radio, which proves the kit needs no radio. The guide is on the modders' reference site, and every type of the kit
+  carries its summary there. The kit's names may still change until they are promised.
+
+### Save compatibility
+
+- Safe: nothing saved changes.
+
 ## [0.606.0] - 2026-12-11 - Draft
 
 ### For modders

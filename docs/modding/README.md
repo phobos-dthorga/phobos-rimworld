@@ -19,6 +19,8 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
 - [D'thorga Farming](farming.md): putting another mod's crop in a class, so a front takes it.
 - [Identity cards](identity-cards.md): a card of your own in everybody's Identity tab, step by step: a Def and a small class, with the painter the QSL cards use, and an
   example mod in [`examples/DthorgaIdentityExample`](../../examples/DthorgaIdentityExample/README.md).
+- [The D'thorga satellite kit](satellite-kit.md): things in orbit of your own, on a real orbit, launched from a pad of yours, with no radio needed, and an
+  example mod in [`examples/DthorgaSatelliteExample`](../../examples/DthorgaSatelliteExample/README.md).
 - [The D'thorga UI kit](ui-kit.md): windows, tabs and pages that look and behave like ours, with a gallery of every piece in the game and an
   example mod in [`examples/DthorgaUiExample`](../../examples/DthorgaUiExample/README.md).
 - [D'thorga Medical](medical.md): burns, dosing, triage, oxygen machines and patient devices, the save bridge, control lines.

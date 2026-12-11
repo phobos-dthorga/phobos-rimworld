@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The beacon as an item: made at a machining table, then loaded into a beacon pad as its fuel. Its payload extension names the kind it
+       becomes in orbit. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>DthorgaSatelliteExample_Beacon</defName>
+    <label>orbital beacon</label>
+    <description>A small beacon to put in orbit from a beacon pad. Up there it circles the planet, and marks the ground beneath it on the world map.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/AIPersonaCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>400</MarketValue>
+      <Mass>5</Mass>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.Space.PhobosSpacePayload">
+        <kind>DthorgaSatelliteExample_BeaconKind</kind>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The pad it launches from. The beacon is its fuel, so colonists haul one in as they refuel anything; the kit's launcher part (here the
+       example's own, derived from it) notes the item and launches it. It needs open sky above it. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DthorgaSatelliteExample_Pad</defName>
+    <label>beacon pad</label>
+    <description>A small pad that launches an orbital beacon. Colonists load a beacon into it; then launch it from the pad's button. It needs open sky above it.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/PodLauncher</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Beacon</fuelLabel>
+        <fuelGizmoLabel>Beacon loaded</fuelGizmoLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>DthorgaSatelliteExample_Beacon</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>1</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="DthorgaSatelliteExample.CompProperties_BeaconPad">
+        <defaultPayload>DthorgaSatelliteExample_Beacon</defaultPayload>
+        <headingDegrees>45</headingDegrees>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,6 +1,6 @@
 # The satellite kit: one satellite layer, open to other modders (10 Dec 2026)
 
-**Status (11 Dec 2026):** SK1 to SK10 built. SK1 and SK2 (Radio Framework 0.382.1): the satellite and orbit files are gathered in `src/PhobosRadio/Space/`, held there by the `satellite-layer` code guard. SK3 and SK4 (Framework 0.593.0, Radio 0.385.0): the game-free orbit rules and the kept passes are in D'thorga Framework's `src/PhobosFramework/Space/`. SK5 and SK9 (Framework 0.596.0, Radio 0.387.0): the base for anything in orbit, which Radio's satellite derives from with every saved name kept. SK6 and SK7 (Framework 0.597.0, Radio 0.388.0): kinds of orbit are Defs, and parts are their world object's comps. SK8 (Framework 0.598.0, Radio 0.389.0): the launch call and the launcher part, which the silo is. The owner's four revisions of slice 3 (Framework 0.601.0 to 0.604.0, Radio 0.390.0 to 0.393.0): `Orbit.Launch`, a kind for each satellite item, ageing and the users register in the kit. SK10 (Framework 0.605.0 and 0.606.0, Radio 0.394.0 and 0.395.0): the planner's trial, launch windows, needs, globe, saved plans and cover page are the kit's. SK11 to SK14 are research and design. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
+**Status (11 Dec 2026):** SK1 to SK12 and SK14 built; SK13 waits for the owner's word. SK1 and SK2 (Radio Framework 0.382.1): the satellite and orbit files are gathered in `src/PhobosRadio/Space/`, held there by the `satellite-layer` code guard. SK3 and SK4 (Framework 0.593.0, Radio 0.385.0): the game-free orbit rules and the kept passes are in D'thorga Framework's `src/PhobosFramework/Space/`. SK5 and SK9 (Framework 0.596.0, Radio 0.387.0): the base for anything in orbit, which Radio's satellite derives from with every saved name kept. SK6 and SK7 (Framework 0.597.0, Radio 0.388.0): kinds of orbit are Defs, and parts are their world object's comps. SK8 (Framework 0.598.0, Radio 0.389.0): the launch call and the launcher part, which the silo is. The owner's four revisions of slice 3 (Framework 0.601.0 to 0.604.0, Radio 0.390.0 to 0.393.0): `Orbit.Launch`, a kind for each satellite item, ageing and the users register in the kit. SK10 (Framework 0.605.0 and 0.606.0, Radio 0.394.0 and 0.395.0): the planner's trial, launch windows, needs, globe, saved plans and cover page are the kit's. SK11, SK12 and SK14 (Framework 0.607.0): the modders' guide, the example mod, and the guide on the reference site. SK13, the promise of the names, is the owner's to give. Rows SK1 to SK14. Both rounds of the owner's cards and the build order
 are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"It's probably best that given the aforementioned now *as well*, we unify our satellite layer and
@@ -193,10 +193,25 @@ views, words and layout stay the Radio's in 4A; only the pieces under them moved
 
 | Row | What | Notes |
 | --- | --- | --- |
-| SK11 | **A guide**, `docs/modding/satellite-kit.md`: gotchas first, a table of the pieces, a worked example quoted word for word and held true by a test, as `docs/modding/ui-kit.md` is | Linked from `docs/modding/README.md` and `docs/framework-modding.md` |
-| SK12 | **An example mod**, `examples/DthorgaSatelliteExample` [A]: one new kind with one part (say, a beacon that marks the tile beneath it), launched from its own small pad, referencing `PhobosFramework.dll` without shipping it | It is also the proof that the kit needs no radio |
+| SK11 | **Built (Framework 0.607.0).** **A guide**, `docs/modding/satellite-kit.md`: gotchas first, a table of the pieces, a worked example quoted word for word and held true by a test, as `docs/modding/ui-kit.md` is | Linked from `docs/modding/README.md` and `docs/framework-modding.md` |
+| SK12 | **Built (Framework 0.607.0).** **An example mod**, `examples/DthorgaSatelliteExample` [A]: one new kind with one part (say, a beacon that marks the tile beneath it), launched from its own small pad, referencing `PhobosFramework.dll` without shipping it | It is also the proof that the kit needs no radio |
 | SK13 | **Names promised** in `docs/modding/stability.md` from the version that ships SK5 to SK8: public names may gain and never lose; anything replaced stays `[Obsolete]` until the next first-number version | The owner's rule for the UI kit, applied again [A] |
-| SK14 | **The reference site** (`scripts/reference-site.py`) gains the kit's types; the gate already fails an XML-facing type with no summary | Nothing to build beyond the summaries |
+| SK14 | **Built (Framework 0.607.0).** **The reference site** (`scripts/reference-site.py`) gains the kit's types; the gate already fails an XML-facing type with no summary | Nothing to build beyond the summaries |
+
+### How SK11, SK12 and SK14 were built (Framework 0.607.0)
+
+- **The guide** is `docs/modding/satellite-kit.md`: gotchas first, a table of every piece, then the example's files whole, each marked
+  with the file it is from. Listed in `docs/modding/README.md`, with a section in `docs/framework-modding.md`.
+- **The example** is `examples/DthorgaSatelliteExample`, as the record proposed [A]: an orbital beacon made at a machining table, loaded
+  into a beacon pad of its own as fuel, launched north-east by the pad's button on the kit's launcher part, and in orbit a kind of its own
+  500 km up with one part, a world object comp that rings the ground beneath it while selected and names it. Its lap is worked out by
+  Kepler's third law with Earth's figures [approximation]. It never ages (its kind has no wear) and gives no sky, so with the Radio
+  loaded it shows on the planner's globe but in no cover or window. Vanilla pictures only. The gate builds it and checks its XML.
+- **Held by** `tests/test_satellite_example.py`: every file the guide quotes is in the example word for word; nothing in it names the
+  Radio, and its project references the Framework alone; the item, kind, world object and classes name each other; the pad takes the
+  beacon as fuel; its load is saved under a name of its own; and every text is written and filled.
+- **The reference site** already read the kit's code; it now lists the guide too (`config/reference-site.json`). Every type of the kit
+  has its summary.
 
 Naming, by the brand rule: the kit has no name players see. Modders read "the satellite kit of D'thorga Framework" (and the spelling
 "dthorga" on any public page). Code keeps the `Phobos` prefix.

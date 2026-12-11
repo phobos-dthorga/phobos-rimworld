@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The beacon's kind in orbit: what goes up (its world object), how high, and how the planner draws it. No wear, so it never ages. -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef>
+    <defName>DthorgaSatelliteExample_BeaconKind</defName>
+    <label>orbital beacon</label>
+    <description>A small beacon in a low orbit, 500 km up.</description>
+    <worldObject>DthorgaSatelliteExample_BeaconInOrbit</worldObject>
+    <heightMetres>500000</heightMetres>
+    <plannerColour>(1, 0.85, 0.3)</plannerColour>
+    <iconPath>Things/Item/Special/AIPersonaCore</iconPath>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <!-- The beacon in orbit, on the world map. Its class derives from the kit's base; its one part, a comp, marks the ground beneath it. -->
+  <WorldObjectDef>
+    <defName>DthorgaSatelliteExample_BeaconInOrbit</defName>
+    <label>orbital beacon</label>
+    <description>An orbital beacon circling the planet. Select it to see the ground beneath it marked.</description>
+    <worldObjectClass>DthorgaSatelliteExample.WorldObject_Beacon</worldObjectClass>
+    <texture>World/WorldObjects/TravelingTransportPods</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/TravelingTransportPods</expandingIconTexture>
+    <expandingIconPriority>70</expandingIconPriority>
+    <canHaveFaction>false</canHaveFaction>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <comps>
+      <li Class="DthorgaSatelliteExample.WorldObjectCompProperties_BeaconMark">
+        <ringTiles>2</ringTiles>
+      </li>
+    </comps>
+  </WorldObjectDef>
+</Defs>
