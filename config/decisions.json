@@ -70,6 +70,79 @@
       "why": "A limit set before a measure is a guess",
       "from": "docs/development/machine-systems.md",
       "asked": "2026-12-11"
+    },
+    {
+      "id": "recon-payload-pictures",
+      "question": "When a recon satellite carries several payloads, how should they take pictures?",
+      "context": "Recon payloads (Radio Framework 0.402.0). Built as: each payload takes its own wide pictures of a place, so carrying more fills the memory faster.",
+      "options": [
+        {
+          "id": "each-its-own",
+          "label": "Each takes its own (as built)",
+          "detail": "More to read, and the memory fills sooner"
+        },
+        {
+          "id": "one-a-pass",
+          "label": "One picture a place a pass",
+          "detail": "The best payload for the hour: camera by day, else heat, else radar"
+        },
+        {
+          "id": "player-picks",
+          "label": "The player picks which are on",
+          "detail": "A switch for each payload on the satellite"
+        }
+      ],
+      "lean": "each-its-own",
+      "why": "Each sense finds different things, and the Sweep already lets the player narrow what is taken",
+      "from": "docs/development/recon-satellites.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "recon-close-look-order",
+      "question": "Which payload takes a close look the player asks for?",
+      "context": "Recon payloads (Radio Framework 0.402.0). Built as: the first that can, the camera by day, else infra-red, else radar.",
+      "options": [
+        {
+          "id": "camera-heat-radar",
+          "label": "Camera, then heat, then radar (as built)",
+          "detail": "The sharpest that can see at the hour"
+        },
+        {
+          "id": "all-that-can",
+          "label": "Every payload that can",
+          "detail": "Several close pictures, more memory and reading"
+        },
+        {
+          "id": "ask-which",
+          "label": "Ask which when ordering",
+          "detail": "One more choice in the order menu"
+        }
+      ],
+      "lean": "camera-heat-radar",
+      "why": "One close picture keeps memory and reading time down; the camera is the sharpest",
+      "from": "docs/development/recon-satellites.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "recon-heard-counts-known",
+      "question": "Should a town the signals receiver hears count as known for the living economy?",
+      "context": "Recon payloads (Radio Framework 0.402.0), RS12. Built as: yes, as a town pictured does.",
+      "options": [
+        {
+          "id": "heard-counts",
+          "label": "Yes, heard counts (as built)",
+          "detail": "Listening finds trading partners too"
+        },
+        {
+          "id": "seen-only",
+          "label": "Only pictures count",
+          "detail": "Listening tells who is there, not what they hold"
+        }
+      ],
+      "lean": "heard-counts",
+      "why": "A town on the air is a town you know exists, and could call",
+      "from": "docs/development/recon-satellites.md",
+      "asked": "2026-12-11"
     }
   ]
 }
