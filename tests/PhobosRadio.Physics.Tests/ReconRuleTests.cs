@@ -87,6 +87,14 @@ public class ReconRuleTests
     }
 
     [Fact]
+    public void ABroaderSweepPicturesMoreOftenAndANarrowerLessOften()
+    {
+        Assert.Equal(1, ReconRule.SweepWidth(ReconSweep.Standard) * ReconRule.SweepWait(ReconSweep.Standard), 6);
+        Assert.True(ReconRule.SweepWidth(ReconSweep.Narrow) < 1 && ReconRule.SweepWait(ReconSweep.Narrow) > 1);
+        Assert.True(ReconRule.SweepWidth(ReconSweep.Broad) > 1 && ReconRule.SweepWait(ReconSweep.Broad) < 1);
+    }
+
+    [Fact]
     public void ThePlaceOffTheTrackIsAShareOfTheHalfWidth()
     {
         Assert.Equal(0.5, ReconRule.OffTrack(0.01, 0.02), 6);

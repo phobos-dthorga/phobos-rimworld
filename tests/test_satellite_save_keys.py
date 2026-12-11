@@ -156,7 +156,7 @@ class SatelliteSaveKeys(unittest.TestCase):
         part, and the pictures at home and the marks with the satellite mail's game component. Each class by name in its namespace, each key exactly
         as first published: never to change."""
         expected = {
-            ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks'},
+            ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks', 'PhobosReconSweep'},
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
                                                'PhobosReconHardship'},
             ('ReconPicture.cs', 'ReconPicture'): {'PhobosReconId', 'PhobosReconTile', 'PhobosReconPlace', 'PhobosReconTaken', 'PhobosReconLook',
@@ -173,7 +173,7 @@ class SatelliteSaveKeys(unittest.TestCase):
             self.assertEqual(keys, set(LOOK.findall(class_body(text, name))), f'{name} saves other keys than saves hold')
         # The kinds of thing a picture holds are saved by name: never renamed.
         rule = (ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'ReconRule.cs').read_text(encoding='utf-8')
-        for name in ('Town', 'Camp', 'Convoy', 'Fight', 'Wreck', 'Ruin', 'Wide', 'Close'):
+        for name in ('Town', 'Camp', 'Convoy', 'Fight', 'Wreck', 'Ruin', 'Wide', 'Close', 'Standard', 'Narrow', 'Broad'):
             self.assertRegex(rule, r'(?m)^\s+' + name + ',')
         # The satellite's own keys stay as they were: the camera adds none to it.
         self.assertEqual(SAVED, self.saved_keys())

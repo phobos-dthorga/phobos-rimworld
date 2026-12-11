@@ -1,7 +1,7 @@
 # Recon satellites (10 Dec 2026)
 
 **Status (11 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
-with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)). RS2 to RS4, RS10 and RS13 to RS24 wait for later slices. Rows RS1 to RS24. Both rounds of the owner's cards and the build order
+with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)). RS2 to RS4, RS10 and RS13 to RS24 wait for later slices; the other payloads come next, then a microwave downlink (the owner's cards, 11 Dec), and each satellite can choose its sweep (Radio Framework 0.399.0). Rows RS1 to RS24. Both rounds of the owner's cards and the build order
 are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -142,6 +142,19 @@ Framework 0.398.0 and Framework 0.613.0. What differs from the rows above, and t
 - **The economy's "known" gate (RS12)** is met at the quadrum the picture was taken in, counted back from now by whole quadrums (an approximation
   at a quadrum's turn).
 - **Not built here**: sending a mark on by mail as a survey package (RS11, MD10); crosslinks to another satellite (RS8); cloud and smoke (RS1).
+
+**The owner's answers on the slice's cards, 11 Dec 2026** [O]:
+
+- **Add a microwave downlink**: the UHF downlink with an 8 dBi antenna stays only until RS7's microwave downlink and tracking dish are built,
+  so pictures come down faster. The camera part, its own world object Def and the 2 GB memory stay.
+- **The picture figures stay, as one of three to choose from** ("Offer the ability to choose from all three, maybe?"): built the same day,
+  in Radio Framework 0.399.0, each satellite's **Sweep** button picks narrow and rare (1 tile, 24 hours), standard (2 tiles, 12 hours, the default) or broad and often
+  (4 tiles, 6 hours); saved with the camera part as `PhobosReconSweep`. A choice for each satellite in orbit, not a mod setting [A], so a
+  player can fly one of each. No pictures under a sun glow of 0.3 in any.
+- **Reading and marks stay**: any research bench, no power; marks fresh 2 days, gone at 60; hard times from 1.15. **"This should tie in with
+  our later servers idea too, for automated readings and the like"**: once the computers kit's servers exist, a server reads pictures
+  without a colonist (a reader that is not by eye, with its own sharpness need).
+- **Next: the other payloads** (RS2 to RS4, RS13 to RS24), before RS10's live view.
 
 **Cost, as built**: nothing a tick. Each 250 ticks, for each recon satellite at work, one walk over the world's objects with a few sums each, and a
 picture for each place it crosses; the download only with pictures aboard and over a home or a far ground station, through the telescope's own
