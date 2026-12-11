@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Fixed
+
+- **Belts cost less beside a switched-off hopper** (the owner's performance recording of 10 Dec 2026, where a belt's pull took 0.23 ms
+  a tick once any hopper anywhere was switched off): the mod now keeps the cells such storage stands on, so a belt beside anything else
+  goes straight to VFE Factory's own code. Belts behave exactly as before.
+
 ## [0.19.0] - 2026-12-10 - Draft
 
 ### Changed

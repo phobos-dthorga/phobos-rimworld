@@ -57,9 +57,9 @@ public static class BeltAccess
     public static void SetBeltsMayTake(CompBeltAccess access, bool value)
     {
         bool counted = access.parent.Spawned;
-        if (counted) BeltGate.Count(access, -1);
+        if (counted) BeltGate.Count(access, -1, access.parent.Map);
         access.BeltsMayTake = value;
-        if (counted) BeltGate.Count(access, 1);
+        if (counted) BeltGate.Count(access, 1, access.parent.Map);
         string key = access.Props.startsOn
             ? (value ? "PhobosFactory_BeltsMayTakeHopperOn" : "PhobosFactory_BeltsMayTakeHopperOff")
             : (value ? "PhobosFactory_BeltsMayTakeOn" : "PhobosFactory_BeltsMayTakeOff");

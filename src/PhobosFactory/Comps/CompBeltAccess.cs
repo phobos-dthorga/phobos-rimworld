@@ -54,13 +54,13 @@ public class CompBeltAccess : ThingComp
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        BeltGate.Count(this, 1);
+        BeltGate.Count(this, 1, parent.Map);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
-        BeltGate.Count(this, -1);
+        BeltGate.Count(this, -1, map);
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

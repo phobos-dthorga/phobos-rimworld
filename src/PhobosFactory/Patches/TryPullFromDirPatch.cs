@@ -19,7 +19,8 @@ namespace Phobos.Factory;
 /// instead (<see cref="BeltAccess.TryTakeFrom"/>); storage at the belt's sides is left alone, so belts can run
 /// past it. VFE Factory's order of sides is kept, so storage behind a belt goes before a hopper at its side.</item>
 /// </list>
-/// Since 0.17.1 both return at once while <see cref="BeltGate"/> counts nothing for them to do, which is most belts in most colonies.
+/// Since 0.17.1 both return at once while <see cref="BeltGate"/> counts nothing for them to do, which is most belts in most colonies;
+/// since 0.19.1 the prefix also returns at once, after one set lookup, beside anything but the storage it acts on.
 /// </summary>
 [HarmonyPatch(typeof(Building_Conveyor), "TryPullFromDir")]
 public static class TryPullFromDirPatch
@@ -27,6 +28,8 @@ public static class TryPullFromDirPatch
     public static bool Prefix(Building_Conveyor __instance, Rot4 dir, ref bool __result)
     {
         if (!BeltGate.PrefixMatters) return true;
+        // 0.19.1: one set lookup for the cell beside, so a belt beside another belt or a hopper left on goes no further.
+        if (__instance.Map is not { } map || !BeltGate.PrefixActsAt(map, __instance.Position + dir.FacingCell)) return true;
         var storage = BeltAccess.StorageBeside(__instance, dir);
         if (storage == null) return true;
         if (BeltAccess.RefusesBelts(storage))
