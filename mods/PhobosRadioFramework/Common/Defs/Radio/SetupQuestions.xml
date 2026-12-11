@@ -99,17 +99,18 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioWorldOnAir</defName>
     <label>How busy should the world around you be?</label>
-    <description>Other factions' aircraft and trading parties pass through your part of the world, towns' radios come and go with storms and good years, and factions at war fire missiles at each other's towns, never at you. Your radar and radios follow it all.</description>
+    <description>Other factions' aircraft, trading parties and coasters pass through your part of the world, towns' radios come and go with storms and good years, and factions at war fire missiles at each other's towns, never at you. Your radar and radios follow it all.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>60</order>
     <answers>
       <li>
         <key>still</key>
         <label>Still</label>
-        <description>No flights, no traders on the roads, towns' radios change only by what you do, and no missiles between factions.</description>
+        <description>No flights, no traders on the roads or ships at sea, towns' radios change only by what you do, and no missiles between factions.</description>
         <sets>
           <li><setting>radio.skyTraffic</setting><value>None</value></li>
           <li><setting>radio.groundTraffic</setting><value>None</value></li>
+          <li><setting>radio.seaTraffic</setting><value>None</value></li>
           <li><setting>radio.townChanges</setting><value>Never</value></li>
           <li><setting>radio.skyCrossfire</setting><value>false</value></li>
         </sets>
@@ -122,6 +123,7 @@
         <sets>
           <li><setting>radio.skyTraffic</setting><value>Few</value></li>
           <li><setting>radio.groundTraffic</setting><value>Few</value></li>
+          <li><setting>radio.seaTraffic</setting><value>Few</value></li>
           <li><setting>radio.townChanges</setting><value>Seldom</value></li>
           <li><setting>radio.skyCrossfire</setting><value>false</value></li>
         </sets>
@@ -135,6 +137,7 @@
         <sets>
           <li><setting>radio.skyTraffic</setting><value>Some</value></li>
           <li><setting>radio.groundTraffic</setting><value>Few</value></li>
+          <li><setting>radio.seaTraffic</setting><value>Few</value></li>
           <li><setting>radio.townChanges</setting><value>Sometimes</value></li>
           <li><setting>radio.skyCrossfire</setting><value>true</value></li>
         </sets>
@@ -147,6 +150,7 @@
         <sets>
           <li><setting>radio.skyTraffic</setting><value>Many</value></li>
           <li><setting>radio.groundTraffic</setting><value>Some</value></li>
+          <li><setting>radio.seaTraffic</setting><value>Some</value></li>
           <li><setting>radio.townChanges</setting><value>Often</value></li>
           <li><setting>radio.skyCrossfire</setting><value>true</value></li>
         </sets>

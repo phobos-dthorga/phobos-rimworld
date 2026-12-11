@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.612.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Coasters: ships at sea on the world map.** A small trading ship can now sail from one port to another along a sea lane that keeps to open
+  water and comes in at the port, drawn in her faction's colour. Click one for her name, her home port, where she is bound and the last line
+  of her logbook. Coming in to the far port, she counts as trade by sea between the two towns. D'thorga Radio Framework sends them.
+
+### Save compatibility
+
+- Safe to add to a running game. A coaster saves her name and logbook beside the trading party's own figures; sea lanes are worked out again
+  after a load and never saved.
+
+### For modders
+
+- **WorldObject_PhobosShip is a ship class built on the road traveller**: SeaTravellers.Send puts one on the world map along a lane from
+  SeaLanes.Between, and her arrival raises SeaTrade.Arrived with both ports. Ships' names come from the PhobosSea_ShipNames rule pack, which
+  another mod may add to.
+
 ## [0.611.1] - 2026-12-11 - Draft
 
 ### Fixed

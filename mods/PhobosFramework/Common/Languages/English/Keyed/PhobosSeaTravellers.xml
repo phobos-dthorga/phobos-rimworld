@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Coasters at sea (Framework 0.612.0, living region LR39). -->
+  <PhobosSea_ShipLabel>{NAME} ({FACTION})</PhobosSea_ShipLabel>
+  <PhobosSea_ShipPort>Out of {PORT}.</PhobosSea_ShipPort>
+  <PhobosSea_ShipLastLog>Her log: {LINE}</PhobosSea_ShipLastLog>
+  <PhobosSea_LogSailed>sailed from {PLACE}, {AGO} ago.</PhobosSea_LogSailed>
+  <PhobosSea_LogArrived>came in to {PLACE}, {AGO} ago.</PhobosSea_LogArrived>
+</LanguageData>

@@ -99,8 +99,8 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadio_GroundTrafficSomeDesc>Up to six on the road at once.</PhobosRadio_GroundTrafficSomeDesc>
   <PhobosRadio_GroundTrafficMany>Many</PhobosRadio_GroundTrafficMany>
   <PhobosRadio_GroundTrafficManyDesc>Up to twelve on the road at once.</PhobosRadio_GroundTrafficManyDesc>
-  <PhobosRadio_SettingGroundTrafficAllKnown>Show every trader on the ground</PhobosRadio_SettingGroundTrafficAllKnown>
-  <PhobosRadio_SettingGroundTrafficAllKnownDesc>Show every trading party on the world map, not only those your radio has heard, a radar has seen or your people have seen pass.</PhobosRadio_SettingGroundTrafficAllKnownDesc>
+  <PhobosRadio_SettingGroundTrafficAllKnown>Show every trader on the ground and at sea</PhobosRadio_SettingGroundTrafficAllKnown>
+  <PhobosRadio_SettingGroundTrafficAllKnownDesc>Show every trading party and coaster on the world map, not only those your radio has heard, a radar has seen or your people have seen pass.</PhobosRadio_SettingGroundTrafficAllKnownDesc>
   <PhobosRadio_SettingGroundTrafficPathfinder>Traders take the game's own way</PhobosRadio_SettingGroundTrafficPathfinder>
   <PhobosRadio_SettingGroundTrafficPathfinderDesc>Trading parties take the way the game's own pathfinder finds, minding hills, rivers and ground, instead of keeping to the roads. Each new trip costs a little more to work out.</PhobosRadio_SettingGroundTrafficPathfinderDesc>
   <PhobosRadio_SettingGroundTrafficAttack>Caravans may attack traders on the ground</PhobosRadio_SettingGroundTrafficAttack>

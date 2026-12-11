@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4, and waits for the owner's answers and word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)). LR41's radar and radio, LR42, LR44 and LR45 are next; LR46 waits on its own word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -454,13 +454,15 @@ Row 2156 of the [test list](in-game-test-pass.md).
   line in the log, and the party goes on without it.
 - **Still owed:** a party in trouble that the colony can help (LR37's "to help").
 
-### H. Traffic at sea (11 Dec 2026; designed only, LR39 to LR46)
+### H. Traffic at sea (11 Dec 2026; LR39 to LR46; LR39, LR40 and LR43 built in Radio 0.397.0)
 
 **Where it came from** [O]: the living economy's coastal trade (ST, `living-economy-next.md`) asked whether other factions' coastal
 ships (ST4) should have a design; the owner answered on 10 Dec 2026: **"Yes, a design of their own, as a living-region row"**, and asked
-for it on 11 Dec 2026. **Nothing here is built.** It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
+for it on 11 Dec 2026. **Slice 1, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with
+Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)); the rest is not. It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
 does not need something different. **The owner answered its four questions on 11 Dec 2026**, each with the agent's lean
-([the answers](#traffic-at-sea-the-owners-answers-11-dec-2026)); it still waits for the owner's word to build.
+([the answers](#traffic-at-sea-the-owners-answers-11-dec-2026)), and asked for the work to continue the same day ("Handoff, please, for
+another session to continue this work"), read as the go for LR39 to LR45. LR46 waits on its own word.
 
 **Why it is needed** [C, read 11 Dec 2026]: no world object of the game's is a ship. The marine radar (RMV5, [radar-on-the-move](radar-on-the-move.md#rmv5-as-built-slice-22-8-dec-2026))
 can only see boat convoys; ships that call ([working boats](working-boats.md), WB48) are made at the colony's map edge out of nothing on the
@@ -546,6 +548,36 @@ The table keeps the questions as they were asked, with the answer in bold.
 | `st4-count` | How many at once? | **Their own setting, few by default** · Counted within the roads' setting · Always few | **Their own setting**: a player with no coast loses nothing; one with a long coast may want more |
 | `st4-board` | May your boats attack or board one they meet, from the start? | **On, under slice 11's "may attack" setting** · Off until WB56's deck map is built · Never | **On, under the same setting**: the owner chose "on by default" for caravans (LR37); a choice in a window stands in until WB56 |
 | `st4-callers` | Should a ship that calls be a coaster already at sea, where one is near? | **Yes, where one is near** · No, callers stay separate | **Yes**: the visit stays the storyteller's; it only gains an origin, and the radar's echo becomes a ship at your jetty |
+
+#### Traffic at sea: slice 1 as built (Radio 0.397.0)
+
+**Built 11 Dec 2026** (Radio Framework 0.397.0 with Framework 0.612.0; test rows 2254 and 2255). What differs from the rows above, and what
+was found:
+
+- **The game draws and moves a world object over water as over land** [C, read in the game's code 11 Dec 2026]: `WorldObject.Draw` and the
+  world objects' holder never look at whether a tile is water, so the unknown in "Limits and unknowns" is settled.
+- **LR39, the ship class**: `WorldObject_PhobosShip` in Framework core (`WorldMap/SeaTravellers.cs`) is built on `WorldObject_PhobosRoadTraveller`,
+  which gained three small hooks (`ReachedEnd`, `MeetingGizmos`, `TakesVehicle`) and read access to its way. Her own parts **in this slice**
+  are her **name** (the rule pack `PhobosSea_ShipNames`, agent-authored, for the owner's review), her **home port** (the town she sailed from)
+  and her **logbook** (twelve lines at most [A]; "sailed" and "came in" so far). **Cargo and wear are not built yet**: nothing would read them
+  until LR42 (wear against her limit) and the later "real cargo"; they are appended to her saved keys when something reads them. No town
+  vehicle rides with her, and a caravan on her tile is offered nothing until LR44.
+- **LR40, the lanes**: `SeaLanes.Between` searches water tiles only, from one port's water (`TileSea.WaterFor`) to the other's, with
+  `SeaLaneRule`'s costs [A]: open water 1, each side of land beside a tile 0.5 more, water under 100 m deep 1 more. A lane is the port's own
+  tile, the water and the far port's tile. More than 60 water tiles, or more than 4,000 tiles looked at, is no lane. Kept per pair of towns
+  for the session, never saved. Tested with a strip of coast in `SeaLaneRuleTests`.
+- **LR39's count and figures** (Radio `RadioRulesDef`, [A]): few 2, some 4, many 8; ports within 30 tiles of a home, to ports within 25;
+  sailing at twice a walking caravan's pace. Their own setting, **Coasters at sea**, few by default (card `st4-count`), in the setup
+  wizard's "How busy should the world around you be?" with the traders on the ground (none, few, few, some).
+- **LR41, in part**: only the **coast watch** is built (a home or a caravan within 1 tile sees her, every two hours). The marine radar and the
+  marine channel come with slice 2. Slice 11's "show them all" setting covers ships, renamed **Show every trader on the ground and at sea**.
+- **LR43**: reaching the far port she raises `SeaTrade.Arrived(from, to, tile, 0)`, so the economy makes the two ports partners by sea with
+  its arrival figure (150 silver) as a road party does; she does **not** raise `RoadTravellers.Arrived`, so nothing is counted twice. The
+  economy's note for it is its own case, "partners by sea", so row 2246 (a caller's trade) is never passed by a coaster.
+- **The world-map picture** is drawn by script beside the radar station's (`assets/phobos-framework/draw_skies.py`): a coaster from the side
+  on a line of sea, in white for the game to tint. An icon, so made locally; a painted one may replace it on the owner's word.
+- **Cost as built**: as written above; nothing per tick. **Not measured yet**: a recording with `scripts/perf.py` on the owner's colony,
+  asked for first, is still owed before it is called cheap.
 
 ## Rules it must keep
 

@@ -1,4 +1,4 @@
-"""Places on the world map from the dangers of the air (docs/development/faction-dispatches.md, FD21 and FD24), drawn by script: a faction's radar station, and where a flight came down.
+"""Places on the world map from the dangers of the air (docs/development/faction-dispatches.md, FD21 and FD24), drawn by script: a faction's radar station, and where a flight came down; and a coaster at sea (living region LR39).
 
     python assets/phobos-framework/draw_skies.py [--out FOLDER] [--sheet PICTURE]
 
@@ -66,13 +66,29 @@ def crash(d):
     shape(d, [(10, 116), (26, 98), (44, 108), (60, 96), (84, 108), (104, 102), (118, 116)], (140, 112, 82))
 
 
+def coaster(d):
+    """A small coaster seen from the side, bow to the right: a hull with a raised bow, a wheelhouse aft, a mast with a derrick, on a line of sea."""
+    shape(d, [(12, 70), (112, 66), (102, 92), (26, 92)], WHITE)
+    stroke(d, [(22, 80), (104, 78)], 4, GREY, outline=0)
+    shape(d, [(22, 70), (22, 46), (50, 46), (50, 70)], WHITE)
+    shape(d, [(26, 46), (26, 36), (46, 36), (46, 46)], GREY)
+    for x in (30, 38):
+        stroke(d, [(x, 54), (x + 4, 54)], 4, DARK, outline=0)
+    stroke(d, [(36, 36), (36, 28)], 4, DARK)
+    stroke(d, [(72, 68), (72, 22)], 5, GREY)
+    stroke(d, [(72, 30), (96, 56)], 4, GREY)
+    shape(d, [(58, 68), (58, 58), (90, 58), (90, 68)], GREY)
+    stroke(d, [(x, 104 + 5 * math.sin(x / 9.0)) for x in range(6, 123, 3)], 5, DARK, outline=3)
+
+
 def make(draw):
     big, d = shapes.canvas()
     draw(d)
     return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
 
 
-PICTURES = {"RadarStation": (station, "a faction's radar station on the world map"), "CrashSite": (crash, "the place on the world map where a flight came down")}
+PICTURES = {"RadarStation": (station, "a faction's radar station on the world map"), "CrashSite": (crash, "the place on the world map where a flight came down"),
+            "Coaster": (coaster, "a coaster at sea between two ports (living region LR39)")}
 
 RECORD = """# {name}
 

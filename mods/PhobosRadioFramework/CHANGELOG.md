@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.397.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Coasters at sea.** Small trading ships now sail between the ports near your colony, each a real ship on the world map with her own name,
+  home port and logbook. You see one once a home on the coast or a caravan of yours is within a tile of her. When she comes in to the other
+  port, the two towns become trading partners by sea, so the Ledger's "partners across the water" fills, and one port's hard times reach
+  the other along the lane.
+- **A setting of their own, Coasters at sea**: none, few (two at once, the default), some (four) or many (eight). The setup wizard's "How busy
+  should the world around you be?" sets it with the traders on the ground.
+
+### Changed
+
+- **Show every trader on the ground and at sea** is the new name of the setting that shows every trading party, as it now shows coasters too.
+
+### Save compatibility
+
+- Safe to add to a running game; coasters start to sail within the hour.
+
 ## [0.396.0] - 2026-12-11 - Draft
 
 ### Added

@@ -324,6 +324,15 @@
     <groundTrafficHurtFelt>0.5</groundTrafficHurtFelt>
     <!-- Meeting them (Radio 0.354.0, LR37), authored [A]. -->
     <groundTrafficFriendsGoodwill>10</groundTrafficFriendsGoodwill>
+    <!-- Traffic at sea (Radio 0.397.0; living region LR39 to LR41) [A]: coasters at once by the setting; ports within this many tiles of a home, trips
+         at most this long; seen within a tile of a home on the coast or a caravan; twice a walking caravan's pace. -->
+    <seaTrafficFew>2</seaTrafficFew>
+    <seaTrafficSome>4</seaTrafficSome>
+    <seaTrafficMany>8</seaTrafficMany>
+    <seaTrafficRegionTiles>30</seaTrafficRegionTiles>
+    <seaTrafficTripTiles>25</seaTrafficTripTiles>
+    <seaTrafficSeenTiles>1</seaTrafficSeenTiles>
+    <seaTrafficPace>2</seaTrafficPace>
     <!-- MD17 #3, rescue on the road (Radio 0.349.0) [authored, from the design of 8 Dec 2026, for the owner to revise]. -->
     <townGoodsRescueHours>6</townGoodsRescueHours>
     <townGoodsLateDays>3</townGoodsLateDays>

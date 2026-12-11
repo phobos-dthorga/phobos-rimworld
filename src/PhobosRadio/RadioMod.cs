@@ -310,6 +310,9 @@ public class RadioSettings : ModSettings
     /// <summary>Whether a caravan of the player's may attack a trading party it meets (Radio 0.354.0; LR37, the owner's card of 9 Dec 2026: on by default).
     /// Moderate risk, by the player's choice only: the party's faction turns hostile and its allies lose goodwill with the colony.</summary>
     public bool groundTrafficAttack = true;
+    /// <summary>How many coasters sail between the ports near the colony, as real ships on the world map (Radio 0.397.0; docs/development/living-region.md,
+    /// LR39; the owner's card st4-count: their own setting, few by default). No risk: they attack nobody.</summary>
+    public Physics.GroundTrafficAmount seaTraffic = Physics.GroundTrafficAmount.Few;
     /// <summary>Whether factions at war with each other exchange missiles and air strikes now and then (LR11). Low risk (a town's radio is down for a while, and never the colony's loss): on, the record's choice.</summary>
     public bool skyCrossfire = true;
 
@@ -495,6 +498,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref groundTrafficAllKnown, "groundTrafficAllKnown");
         Scribe_Values.Look(ref groundTrafficPathfinder, "groundTrafficPathfinder");
         Scribe_Values.Look(ref groundTrafficAttack, "groundTrafficAttack", true);
+        Scribe_Values.Look(ref seaTraffic, "seaTraffic", Physics.GroundTrafficAmount.Few);
         Scribe_Values.Look(ref skyCrossfire, "skyCrossfire", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
@@ -589,6 +593,9 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("radio.groundTraffic", this, () => "PhobosRadio_SettingGroundTraffic".Translate(), () => "PhobosRadio_SettingGroundTrafficDesc".Translate(),
             () => Settings.groundTraffic, x => Settings.groundTraffic = x, defaults.groundTraffic,
             (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)), x => ("PhobosRadio_GroundTraffic" + x).Translate());
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.seaTraffic", this, () => "PhobosRadio_SettingSeaTraffic".Translate(), () => "PhobosRadio_SettingSeaTrafficDesc".Translate(),
+            () => Settings.seaTraffic, x => Settings.seaTraffic = x, defaults.seaTraffic,
+            (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)), x => ("PhobosRadio_SeaTraffic" + x).Translate());
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
@@ -928,6 +935,9 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingGroundTrafficAllKnown".Translate(), ref s.groundTrafficAllKnown, Defaults.groundTrafficAllKnown, "PhobosRadio_SettingGroundTrafficAllKnownDesc".Translate());
         list.Check("PhobosRadio_SettingGroundTrafficPathfinder".Translate(), ref s.groundTrafficPathfinder, Defaults.groundTrafficPathfinder, "PhobosRadio_SettingGroundTrafficPathfinderDesc".Translate());
         list.Check("PhobosRadio_SettingGroundTrafficAttack".Translate(), ref s.groundTrafficAttack, Defaults.groundTrafficAttack, "PhobosRadio_SettingGroundTrafficAttackDesc".Translate());
+        // Radio 0.397.0: traffic at sea (living region section H), its own setting.
+        list.Radio("PhobosRadio_SettingSeaTraffic".Translate(), ref s.seaTraffic, Defaults.seaTraffic, (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)),
+            x => ("PhobosRadio_SeaTraffic" + x).Translate(), x => ("PhobosRadio_SeaTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingSeaTrafficDesc".Translate());
         // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
         list.Section("PhobosRadio_SectionAirDefence".Translate());
         list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,

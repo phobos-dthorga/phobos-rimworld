@@ -115,6 +115,10 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     /// <summary>Who found it out, by the sender's own key; empty while nobody has.</summary>
     public string foundBy = "";
     List<int> way = new();
+    /// <summary>Its way, first tile to last, as tile IDs on its layer (Framework 0.612.0, for a ship's way over water).</summary>
+    protected IReadOnlyList<int> Way => way;
+    /// <summary>The index in its way of the tile it is on.</summary>
+    protected int Step => step;
     /// <summary>
     /// One of its town's vehicles riding with it (Framework 0.561.0, LR38: VehicleRaid Framework's town vehicles, through <see cref="RoadParties.Vehicles"/>),
     /// or null. Chosen when it sets out; named on its panel, a bigger echo to a radar, and parked by its goods in a fight.
@@ -141,10 +145,17 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         (this.from, this.to, fromName, toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to.LabelCap, tilesPerDay, reason);
         way = route.Select(static tile => tile.tileId).ToList();
         trader.Choose(Faction);
-        vehicle = RoadParties.Vehicles?.RideAlong(from);
+        vehicle = TakesVehicle ? RoadParties.Vehicles?.RideAlong(from) : null;
         step = 0;
         along = 0f;
     }
+
+    /// <summary>Whether one of its town's vehicles may ride with it (Framework 0.612.0: a ship takes none).</summary>
+    protected virtual bool TakesVehicle => true;
+
+    /// <summary>It reached the end of its way, before it leaves the map: a party on the ground tells <see cref="RoadTravellers.Arrived"/>; a ship
+    /// tells her own (Framework 0.612.0).</summary>
+    protected virtual void ReachedEnd() => RoadTravellers.Arrived?.Invoke(this);
 
     /// <summary>Whether it is drawn and can be picked: found out, or every one is shown.</summary>
     public bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
@@ -178,15 +189,18 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
             Tile = TileOf(step);
         }
         if (step < way.Count - 1) return;
-        RoadTravellers.Arrived?.Invoke(this);
+        ReachedEnd();
         if (!Destroyed) Destroy();
     }
 
     public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
     {
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
-        foreach (Gizmo gizmo in RoadParties.Gizmos(this, caravan)) yield return gizmo;
+        foreach (Gizmo gizmo in MeetingGizmos(caravan)) yield return gizmo;
     }
+
+    /// <summary>What a caravan of the player's on its tile may do with it: trade or attack, for a party on the ground (LR37).</summary>
+    protected virtual IEnumerable<Gizmo> MeetingGizmos(Caravan caravan) => RoadParties.Gizmos(this, caravan);
 
     public override void Destroy()
     {

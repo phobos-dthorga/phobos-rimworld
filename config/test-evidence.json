@@ -484,6 +484,8 @@
     "2248": [{"key": "framework.news", "variant": "archive"}],
     "2249": [{"key": "framework.news", "variant": "opened", "detail": "*DthorgaNewsExample_Version110*"}],
     "2253": [{"key": "framework.news", "variant": "opened", "detail": "*PhobosNews_FrameworkNewsWindow*"}],
+    "2254": [{"key": "radio.sea-traffic", "variant": "seen"}],
+    "2255": [{"key": "radio.economy-measured", "variant": "partners by sea", "expect": {"silver": "> 0"}}],
     "2141": {"parts": {
       "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
       "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]

@@ -104,7 +104,22 @@ know of it**:
 - **A hurt town sends nobody** for a while, on a run or otherwise.
 
 **Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
-the ground** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground** (on).
+the ground and at sea** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground** (on).
+
+## Coasters at sea
+
+**Small trading ships sail between the ports near your colony** (towns on a coast or a lake shore, within about 30 tiles of a home), each to
+another port up to 25 tiles away. They keep to open water and come in at the port. Like the traders on the ground, **you see one only once you
+know of it**: today that is **a home on the coast, or a caravan, within 1 tile of her**.
+
+- **Click one** to see her name, her home port, where she is bound and why, how far along she is, and the last line of her logbook.
+- **They attack nobody**, and for now you cannot meet one at sea.
+- **When she comes in to the far port, the two towns trade by sea**: with the living economy on, each becomes the other's partner across
+  the water (the Ledger's economy page says "by sea"), and the radio log tells you if she was one you knew of.
+- **Two ports with no sea lane between them** (more than 60 tiles of water, or none) send no coasters to each other.
+
+**Settings** (Radio, under The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the
+ground and at sea** (off), shared with the traders on the ground.
 
 ### Looking back
 

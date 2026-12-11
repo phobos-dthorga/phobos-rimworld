@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Coasters at sea between ports (Framework 0.612.0; living region LR39). A ship class built on the road traveller, drawn by script in white for
+       the game to tint in her faction's colour. SeaTravellers.Send puts one on the world map. -->
+  <WorldObjectDef>
+    <defName>PhobosSea_Coaster</defName>
+    <label>coaster</label>
+    <description>A small trading ship on her way from one port to another.</description>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosShip</worldObjectClass>
+    <texture>Phobos/Framework/World/Coaster</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Phobos/Framework/World/Coaster</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <expandMore>true</expandMore>
+  </WorldObjectDef>
+
+  <!-- Ships' names (agent-authored, 11 Dec 2026, for the owner's review): the plain names working coasters carry. Another mod may add rules. -->
+  <RulePackDef>
+    <defName>PhobosSea_ShipNames</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[colour] [bird]</li>
+        <li>r_name->[good] [thing]</li>
+        <li>r_name->[weather] [thing]</li>
+        <li>r_name->[whole]</li>
+
+        <li>colour->Grey</li>
+        <li>colour->Black</li>
+        <li>colour->White</li>
+        <li>colour->Red</li>
+        <li>colour->Blue</li>
+        <li>colour->Green</li>
+        <li>colour->Silver</li>
+        <li>colour->Amber</li>
+
+        <li>bird->Gull</li>
+        <li>bird->Tern</li>
+        <li>bird->Petrel</li>
+        <li>bird->Albatross</li>
+        <li>bird->Cormorant</li>
+        <li>bird->Heron</li>
+        <li>bird->Gannet</li>
+        <li>bird->Curlew</li>
+
+        <li>good->Good</li>
+        <li>good->Fair</li>
+        <li>good->Steady</li>
+        <li>good->Faithful</li>
+        <li>good->Patient</li>
+        <li>good->Honest</li>
+
+        <li>weather->Morning</li>
+        <li>weather->Evening</li>
+        <li>weather->North</li>
+        <li>weather->South</li>
+        <li>weather->Salt</li>
+        <li>weather->Tide</li>
+
+        <li>thing->Hope</li>
+        <li>thing->Venture</li>
+        <li>thing->Star</li>
+        <li>thing->Wind</li>
+        <li>thing->Harvest</li>
+        <li>thing->Return</li>
+        <li>thing->Endeavour</li>
+        <li>thing->Promise</li>
+
+        <li>whole->Audeamus</li>
+        <li>whole->Margaret Ann</li>
+        <li>whole->Two Brothers</li>
+        <li>whole->Little Sister</li>
+        <li>whole->Coal Barge No. 4</li>
+        <li>whole->Plain Sailing</li>
+        <li>whole->Second Chance</li>
+        <li>whole->Old Reliable</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

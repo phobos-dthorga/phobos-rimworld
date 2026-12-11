@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Traffic at sea (Radio 0.397.0; living region section H, LR39 to LR41 and LR43). -->
+  <PhobosRadio_SettingSeaTraffic>Coasters at sea</PhobosRadio_SettingSeaTraffic>
+  <PhobosRadio_SettingSeaTrafficDesc>Small trading ships sail between the ports near your colony, along the sea lanes, and show on the world map once you know of them: seen from your coast or by a caravan of yours. A ship that comes in to another port counts as trade by sea between the two towns. They attack nobody.</PhobosRadio_SettingSeaTrafficDesc>
+  <PhobosRadio_SeaTrafficNone>None</PhobosRadio_SeaTrafficNone>
+  <PhobosRadio_SeaTrafficNoneDesc>No coasters of ours at sea.</PhobosRadio_SeaTrafficNoneDesc>
+  <PhobosRadio_SeaTrafficFew>Few</PhobosRadio_SeaTrafficFew>
+  <PhobosRadio_SeaTrafficFewDesc>Up to two at sea at once.</PhobosRadio_SeaTrafficFewDesc>
+  <PhobosRadio_SeaTrafficSome>Some</PhobosRadio_SeaTrafficSome>
+  <PhobosRadio_SeaTrafficSomeDesc>Up to four at sea at once.</PhobosRadio_SeaTrafficSomeDesc>
+  <PhobosRadio_SeaTrafficMany>Many</PhobosRadio_SeaTrafficMany>
+  <PhobosRadio_SeaTrafficManyDesc>Up to eight at sea at once.</PhobosRadio_SeaTrafficManyDesc>
+
+  <PhobosRadioSea_Seen>The coaster {SHIP}, of {FACTION}, was seen at sea, bound from {FROM} to {TO}.</PhobosRadioSea_Seen>
+  <PhobosRadioSea_Arrived>The coaster {SHIP} came in to {TO} from {FROM}.</PhobosRadioSea_Arrived>
+  <PhobosRadioSea_ReasonOwn>Carrying goods to {TO}, a port of her own side.</PhobosRadioSea_ReasonOwn>
+  <PhobosRadioSea_ReasonFriend>Bound for {TO}, to trade with {FRIEND}, who are friends of her side.</PhobosRadioSea_ReasonFriend>
+  <PhobosRadioSea_KnownSeen>She was seen from your coast or by a caravan of yours.</PhobosRadioSea_KnownSeen>
+  <PhobosRadioSea_KnownAll>Shown because every trader is shown.</PhobosRadioSea_KnownAll>
+</LanguageData>

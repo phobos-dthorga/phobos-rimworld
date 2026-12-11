@@ -364,8 +364,9 @@ public static partial class LivingEconomy
         double carried = silver > 0 ? silver : F.arrivalSilver;
         EconomyPlace.Partnered(port, from.ID, other, to.ID, carried, bySea: true);
         other.lastArrival = Verse.Find.TickManager.TicksGame;
-        if (Seen.Wants("radio.economy-measured", null, "by sea"))
-            Seen.Note("radio.economy-measured", null, from.LabelCap + " to " + to.LabelCap, "by sea", new[] { new KeyValuePair<string, double>("silver", carried) });
+        // Its own case (Radio 0.397.0): only a coaster between two ports reaches here (LR43), so row 2246's caller trade is never passed by one.
+        if (Seen.Wants("radio.economy-measured", null, "partners by sea"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap + " to " + to.LabelCap, "partners by sea", new[] { new KeyValuePair<string, double>("silver", carried) });
     }
 
     /// <summary>A ship of a port turned back because of the sea (ST3): the trip costs its port what it would have brought. Any other reason counts nothing.</summary>

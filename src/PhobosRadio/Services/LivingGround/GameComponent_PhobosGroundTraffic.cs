@@ -107,7 +107,7 @@ public static class GroundTraffic
     /// <summary>Tiles a day, at a walking caravan's pace as the radio's traders keep it (an approximation: roads and ground do not change it).</summary>
     public static float TilesPerDay => GenDate.TicksPerDay / (CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor);
 
-    static bool Trades(Settlement town) => town is { Destroyed: false } && town.Faction is { IsPlayer: false, defeated: false } faction && faction.def.humanlikeFaction
+    internal static bool Trades(Settlement town) => town is { Destroyed: false } && town.Faction is { IsPlayer: false, defeated: false } faction && faction.def.humanlikeFaction
         && !faction.def.caravanTraderKinds.NullOrEmpty() && WorldPlaces.OnSurface(town.Tile);
 
     /// <summary>Two towns near a home that might trade, and the way between them; null when there are none, or no way. A town hurt sends nobody (LR36).</summary>
@@ -276,6 +276,8 @@ public static class GroundTraffic
     /// <summary>The panel's own lines: why it travels, and how the colony knows of it.</summary>
     internal static string Panel(WorldObject_PhobosRoadTraveller party)
     {
+        // Radio 0.397.0: a ship shares the traveller's panel, in words of the sea (LR39).
+        if (party is WorldObject_PhobosShip ship) return SeaTraffic.Panel(ship);
         string why = party.reason == GameComponent_PhobosGroundTraffic.ReasonWeekly ? "PhobosRadioGround_ReasonWeekly".Translate(party.toName.Named("TO")).Resolve()
             : party.reason == GameComponent_PhobosGroundTraffic.ReasonOwn
             ? "PhobosRadioGround_ReasonOwn".Translate(party.toName.Named("TO")).Resolve()
