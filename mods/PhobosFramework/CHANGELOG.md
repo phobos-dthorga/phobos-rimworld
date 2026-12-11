@@ -17,6 +17,8 @@ No setting is new.
   number rather than hashed at every ask. Every mod of ours that looks for radios, belts or machines among many things gains.
 - **A parked vehicle's quiet engine costs nothing to keep quiet**: its engine sounds were worked out again every tick while off, and now
   are not until it starts.
+- **Held things' temperature is found faster**: the game asks every pawn's pack for a fixed temperature, and the vehicles' cargo fridge
+  now finds the vehicle's systems without a search when it answers.
 
 ## [0.617.0] - 2026-12-11 - Draft
 
