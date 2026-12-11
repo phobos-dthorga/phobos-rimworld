@@ -1,0 +1,51 @@
+{
+  "file": "farming-chipper-map-1.png",
+  "sha256": "0751d2401344be57f4955d5bf3600973f43c8260ebe67c1f62db9f3216c8ebf3",
+  "date": "2026-12-12T08:32:06",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a farm's WOOD CHIPPER, a machine that turns logs into wood chips. Image 1 is our approved grain silo of the same farm: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR shapes on it: (1) LEFT THIRD: a wide open FEED TRAY of grey steel, a flat-floored funnel whose open mouth is at the left edge, nearly as tall as the base, its two side walls narrowing toward the middle; its FLOOR is PLAIN, smooth, empty grey steel with nothing on it. (2) CENTRE, the largest: the heavy rounded DRUM HOUSING seen from above, a big steel cover shaped like a fat rounded rectangle, painted a muted farm green, with a ring of bolts round its rim and one hinged inspection hatch. (3) TOP RIGHT: the DISCHARGE CHUTE, a square steel spout rising from the housing and bending toward the top right corner, its open mouth dark inside. (4) BOTTOM RIGHT: a square pad of concrete with an ELECTRIC MOTOR on it, a ribbed grey cylinder lying left to right, joined to the housing by a long flat belt guard.\n\nMaterials: worn grey steel, muted farm green paint, pale concrete, one small faded safety-orange band on the edge of the feed tray.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo logs, wood, chips, sawdust, fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/farming-chipper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1521,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 497
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2893
+  },
+  "cost_usd": 0.0518,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 36.3,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png",
+      "sha256": "f2b25c20b3feb6a24ea36d750818ff3223cddd295f33d59bd55bc49fc0028b68",
+      "role": "our approved grain silo of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

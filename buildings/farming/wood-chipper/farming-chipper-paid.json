@@ -1,0 +1,118 @@
+[
+  {
+    "name": "farming-chipper-map",
+    "title": "Wood chipper as it stands on the map (PhobosFarming_WoodChipper)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png",
+        "role": "our approved grain silo of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the wood chipper, a 3 by 2 building that is not turned; logs go in on the left, chips come out of the chute (docs/development/colony-gazette.md, GZ22)",
+      "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+      "size": "a 3 by 2 building, about 400 px on its long side in game",
+      "why": "part of D'thorga Farming, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "the engine upgrade is drawn over the motor's pad, bottom right; the feed rollers upgrade over the floor of the feed tray, left"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a farm's WOOD CHIPPER, a machine that turns logs into wood chips. Image 1 is our approved grain silo of the same farm: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR shapes on it: (1) LEFT THIRD: a wide open FEED TRAY of grey steel, a flat-floored funnel whose open mouth is at the left edge, nearly as tall as the base, its two side walls narrowing toward the middle; its FLOOR is PLAIN, smooth, empty grey steel with nothing on it. (2) CENTRE, the largest: the heavy rounded DRUM HOUSING seen from above, a big steel cover shaped like a fat rounded rectangle, painted a muted farm green, with a ring of bolts round its rim and one hinged inspection hatch. (3) TOP RIGHT: the DISCHARGE CHUTE, a square steel spout rising from the housing and bending toward the top right corner, its open mouth dark inside. (4) BOTTOM RIGHT: a square pad of concrete with an ELECTRIC MOTOR on it, a ribbed grey cylinder lying left to right, joined to the housing by a long flat belt guard.\n\nMaterials: worn grey steel, muted farm green paint, pale concrete, one small faded safety-orange band on the edge of the feed tray.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo logs, wood, chips, sawdust, fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  },
+  {
+    "name": "farming-chipper-pieces",
+    "title": "The chipper's two upgrades, seen from above",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png",
+        "role": "our approved grain silo of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the pieces the chipper's two upgrades add on the map, cut apart by script; each must be seen on its machine (mods/AGENTS.md, upgrades and pictures)",
+      "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper",
+      "size": "the engine covers the motor's pad, about one cell; the rollers cover the feed tray's floor, about one cell by two",
+      "why": "part of D'thorga Farming, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "two pieces on one sheet, to spend less; a script cuts them apart",
+      "sheet": [
+        2,
+        1
+      ],
+      "pieces": [
+        {
+          "name": "Engine",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/Engine.png",
+          "size": 160
+        },
+        {
+          "name": "FeedRollers",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/FeedRollers.png",
+          "size": 260,
+          "turn": 90,
+          "turn_why": "the rollers' axles must lie across the feed, so the piece is turned a quarter clockwise on the tray, its orange safety bar at the tray's mouth"
+        }
+      ],
+      "cut": "ai",
+      "cut_why": "the generator drew this sheet on a dark background, not the white it was asked for; it is cut through the background AI's masks"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate ORIGINAL game sprites of two machine parts for a farm's wood chipper. Image 1 is our approved grain silo of the same farm: match its camera, outline weight, shading, steel and concrete only; draw completely different things.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 2 SEPARATE OBJECTS side by side in 2 equal columns. Each object is centred in its own half, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a SQUARE compact DIESEL ENGINE unit seen from above, on its own square steel skid: a boxy engine block with a ribbed rocker cover, a round air filter, a small square red fuel tank with a screw cap in one corner and a short exhaust pipe with a rain cap. RIGHT: a FEED ROLLER frame seen from above, taller than wide: two heavy ribbed steel rollers lying left to right, one above the other, held in a grey steel frame with a small hydraulic motor on one end of each, and a safety bar across the front painted faded safety orange.\n\nMaterials: worn grey steel, dark steel, one small red fuel tank, one faded safety-orange bar.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo logs, wood, chips, fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  },
+  {
+    "name": "farming-wood-chips",
+    "title": "Wood chips, in three sizes of stack",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [],
+    "art_plan": {
+      "item": "wood chips (PhobosFarming_WoodChips), with a small, a middling and a full stack",
+      "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips",
+      "size": "items about 64 px in game; each is near 500 px here",
+      "why": "part of D'thorga Farming, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "three on one sheet, to spend less; exported as _a, _b and _c for a stack",
+      "sheet": [
+        3,
+        1
+      ],
+      "pieces": [
+        {
+          "name": "WoodChips_a",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "WoodChips_b",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "WoodChips_c",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_c.png",
+          "size": 128,
+          "square": true
+        }
+      ],
+      "cut": "ai",
+      "cut_why": "the generator drew this sheet on a dark background, not the white it was asked for; it is cut through the background AI's masks"
+    },
+    "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns in one row. Each object is centred in its own column, fills about 75 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. All three are loose WOOD CHIPS: small flat angular flakes of fresh pale wood, honey and cream coloured with a few darker brown bark flecks, piled loosely. LEFT: a small low scatter of about a dozen chips. MIDDLE: a rounded heap of chips. RIGHT: a large rounded heap of chips, twice as tall as the middle one.\n\nThe chips must read as wood at once when drawn only 64 pixels wide: pale, flaky and angular, never round like grain or seeds, never grey like gravel.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo logs, sacks, boxes, tools, fire, glow, smoke, people, text, letters, numbers, labels or logos. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  }
+]

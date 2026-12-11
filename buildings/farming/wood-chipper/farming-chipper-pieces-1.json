@@ -1,0 +1,51 @@
+{
+  "file": "farming-chipper-pieces-1.png",
+  "sha256": "c41dec511994ba372400aaa6e46b55fda052157e504f385fa860f5b8520eb14a",
+  "date": "2026-12-12T08:32:41",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate ORIGINAL game sprites of two machine parts for a farm's wood chipper. Image 1 is our approved grain silo of the same farm: match its camera, outline weight, shading, steel and concrete only; draw completely different things.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 2 SEPARATE OBJECTS side by side in 2 equal columns. Each object is centred in its own half, fills about 75 percent of it, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a SQUARE compact DIESEL ENGINE unit seen from above, on its own square steel skid: a boxy engine block with a ribbed rocker cover, a round air filter, a small square red fuel tank with a screw cap in one corner and a short exhaust pipe with a rain cap. RIGHT: a FEED ROLLER frame seen from above, taller than wide: two heavy ribbed steel rollers lying left to right, one above the other, held in a grey steel frame with a small hydraulic motor on one end of each, and a safety bar across the front painted faded safety orange.\n\nMaterials: worn grey steel, dark steel, one small red fuel tank, one faded safety-orange bar.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo logs, wood, chips, fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/farming-chipper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1448,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 424
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2820
+  },
+  "cost_usd": 0.0515,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 34.8,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png",
+      "sha256": "f2b25c20b3feb6a24ea36d750818ff3223cddd295f33d59bd55bc49fc0028b68",
+      "role": "our approved grain silo of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
