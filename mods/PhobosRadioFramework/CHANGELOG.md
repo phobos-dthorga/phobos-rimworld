@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.403.0] - 2026-12-12 - Draft
+
+No setting is new. Needs D'thorga Framework 0.617.1.
+
+### Added
+
+- **Switch a recon satellite's payloads on and off.** A recon satellite carrying more than its camera has a Use button for each, its camera
+  included: one switched off takes no pictures or logs and leaves the memory to the others, and a close look you ask for goes to the first
+  switched on that can see at the hour. The owner's choice of 12 Dec 2026.
+
+### Save compatibility
+
+- Safe to add to a running game. A satellite already in orbit starts with everything switched on.
+
 ## [0.402.1] - 2026-12-12 - Draft
 
 No setting is new. Needs D'thorga Framework 0.617.1.

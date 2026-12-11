@@ -1,9 +1,9 @@
 # Recon satellites (10 Dec 2026)
 
-**Status (11 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
+**Status (12 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
 with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)); each satellite can choose its sweep (Radio Framework 0.399.0).
 **The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
-before launch ([how they were built](#how-the-other-payloads-were-built)). Not built: the microwave downlink (RS7, next), RS10, and RS13 to RS24. Rows RS1
+before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0). Not built: the microwave downlink (RS7, next), RS10, and RS13 to RS24. Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -179,8 +179,12 @@ Framework 0.402.0 and Framework 0.617.0. What differs from the rows above, and t
   (`Fitted`, `Has`, `Grants`), each saved under a name of its own.
 - **Its picture changes with what is fitted** [O: "One try each" of the paid service, 11 Dec 2026]: three tries, one for each payload, the radar's
   shown first, then the infra-red camera's, then the receiver's; they wait on the Picks page.
-- **Each payload takes its own pictures** [A], deduplicated by sense, so carrying more fills the memory faster; the Sweep narrows all of them. A
-  close look asked for is taken by the first that can: the camera by day, else infra-red, else radar [A].
+- **Each payload takes its own pictures**, deduplicated by sense, so carrying more fills the memory faster; the Sweep narrows all of them.
+  **The player switches each on or off** (Radio Framework 0.403.0) [O, the owner's card of 12 Dec 2026: "The player picks which are on", over the
+  agent's lean of each taking its own with no switch, and one picture a place a pass]: a button for each sense, the camera's included, shown when
+  the satellite carries more than its camera, with that payload's picture. One switched off takes nothing and keeps nothing; switched on again,
+  it starts at the next place it passes. A close look asked for is taken by the first switched on that can: the camera by day, else infra-red,
+  else radar [O, the same day's card, as built].
 - **The figures** [authored]: heat half the camera's detail and half its sizes (10 MB wide, 100 MB close, 0.25 MB quick); radar three quarters its
   detail and twice its sizes (40, 400, 0.5); both take pictures day and night. Plainness by sense: in heat a town 4, a camp or fight 3, a convoy
   1.5, a wreck 0.5, a ruin 0.25; to radar a town 4, a ruin or wreck 2, a fight 1.5, a camp 1, a convoy 3 with vehicles or boats and 0.5 without.
@@ -191,7 +195,7 @@ Framework 0.402.0 and Framework 0.617.0. What differs from the rows above, and t
   set, or the set a camp's or a party's faction carries, sending its power through 0 dBi toward the satellite [authored], over the slant range and
   free space (`ReconRule.HeardDbm`), logged above -120 dBm, clear from -110, strong from -95 [authored]. Bands above HF only [simplification: from
   orbit most HF turns back off the sky]. A set that sends is heard on any pass [simplification: no schedule of its calls is kept]; one that only
-  listens is not. A town heard counts as heard of for the economy (RS12) [A]. Never the player's own.
+  listens is not. A town heard counts as heard of for the economy (RS12) [O, the owner's card of 12 Dec 2026, as built]. Never the player's own.
 - **Marks** are kept for each place and sense; the map draws one patch a place, in the colour of the newest, and its card lists every sense's.
 - **Not built here**: radar warning receivers hearing the radar, and jammers spoiling it (RS3): nothing over the world map listens for a radar yet,
   and no jammer there works its band; both come with others' satellites (RS22, slice 11). The signals log does not yet feed direction finding (EW12).

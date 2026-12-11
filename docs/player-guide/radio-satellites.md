@@ -100,7 +100,9 @@ satellite may carry all three, and its picture shows the radar first, then the i
 | **Signals receiver** | signals listening | Takes no pictures. Day and night it **logs each town, camp or party on the move whose radio it hears**, eight tiles either side of its track, on which bands (VHF and up; not HF) and how strongly. A log is small and takes a quarter of an hour to read. A town heard counts as heard of |
 
 - **Each payload takes its own pictures**, so a satellite carrying more **fills its memory faster**: the Sweep button narrows all of them.
-- **A close look you ask for** is taken by the camera by day; in the dark, by the infra-red camera or the radar if one is fitted.
+- **A Use button for each payload switches it on or off**, the camera's too; they show once a satellite carries more than its camera. One
+  switched off takes no pictures or logs and leaves the memory to the others; switched on again, it starts at the next place it passes.
+- **A close look you ask for** is taken by the camera by day; in the dark, by the infra-red camera or the radar if one is fitted and switched on.
 - **A place keeps a mark for each kind of picture**, each with its own date; the patch on the map takes the colour of the newest.
 
 ## Antennas for the sky

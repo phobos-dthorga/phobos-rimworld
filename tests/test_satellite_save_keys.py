@@ -163,7 +163,7 @@ class SatelliteSaveKeys(unittest.TestCase):
         part, and the pictures at home and the marks with the satellite mail's game component. Each class by name in its namespace, each key exactly
         as first published: never to change."""
         expected = {
-            ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks', 'PhobosReconSweep'},
+            ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks', 'PhobosReconSweep', 'PhobosReconOff'},
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
                                                'PhobosReconHardship',
                                                # Radio 0.402.0 (RS3, RS4): metal to a radar, and what a signals log heard.

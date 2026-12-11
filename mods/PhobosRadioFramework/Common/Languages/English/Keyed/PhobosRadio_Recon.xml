@@ -6,6 +6,11 @@
   <!-- The satellite's page. -->
   <PhobosRadioRecon_TheCamera>camera</PhobosRadioRecon_TheCamera>
   <PhobosRadioRecon_Carries>Carries its {PAYLOADS}.</PhobosRadioRecon_Carries>
+  <PhobosRadioRecon_OffList>Switched off: {PAYLOADS}.</PhobosRadioRecon_OffList>
+  <PhobosRadioRecon_Use>Use the {PAYLOAD}</PhobosRadioRecon_Use>
+  <PhobosRadioRecon_UseDesc>Switch the {PAYLOAD} on or off. Switched off, it takes no pictures and keeps no logs, leaving the memory to the others; switched on again, it starts at the next place it passes. A close look you ask for is taken by the first one switched on that can see at the hour.</PhobosRadioRecon_UseDesc>
+  <PhobosRadioRecon_SwitchedOn>{SATELLITE} is using its {PAYLOAD} again.</PhobosRadioRecon_SwitchedOn>
+  <PhobosRadioRecon_SwitchedOff>{SATELLITE} has stopped using its {PAYLOAD}.</PhobosRadioRecon_SwitchedOff>
   <PhobosRadioRecon_LaunchedCarries>It carries its {PAYLOADS}.</PhobosRadioRecon_LaunchedCarries>
   <PhobosRadioRecon_AskDark>In the dark, its infra-red camera or imaging radar takes the close look instead, coarser than the camera's.</PhobosRadioRecon_AskDark>
   <PhobosRadioRecon_Memory>Memory {FULL} full: {COUNT} pictures aboard, {CLOSE} of them close looks.</PhobosRadioRecon_Memory>

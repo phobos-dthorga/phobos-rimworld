@@ -100,7 +100,8 @@ public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
 /// A recon satellite's camera (Radio 0.398.0; RS1, RS5, RS6), and since Radio 0.402.0 the payloads fitted to it before launch (RS2 to RS4). Each look of the
 /// satellite kit's base, for the stretch of track it flew since the last: each sense it carries takes a wide look of each place in its strip where the world
 /// holds something worth seeing (the camera only with the sun up; heat and radar day or night), a signals receiver logs each place it hears a station at,
-/// and a close look of any place the player asked for is taken by the first sense that can (the camera by day, else heat, else radar). A picture is a file
+/// and a close look of any place the player asked for is taken by the first sense that can (the camera by day, else heat, else radar). Since Radio 0.403.0
+/// the player switches each sense on or off (the owner's card of 12 Dec 2026, "The player picks which are on"); one switched off takes nothing. A picture is a file
 /// held in the satellite's memory until it comes down (<see cref="ReconPictures"/>); when the memory is full, the oldest pictures nobody asked for go first.
 /// <para>Cost: nothing a tick. Each look, while it works: one walk over the world's objects with a few multiplications each, shared by every sense, and a
 /// picture or a log made for each place a sense crosses; a listen sums one link for each band of a station in its strip. Nothing while it is silent.</para>
@@ -118,6 +119,10 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     Vector3? last;
     /// <summary>The senses it carries: the camera, and the payloads fitted before launch. Worked out at first use; what was fitted never changes in orbit.</summary>
     List<ReconPayloadProps>? working;
+    /// <summary>The senses the player has switched off (Radio 0.403.0). Saved.</summary>
+    List<ReconSense> off = new();
+    /// <summary>The senses carried and switched on, worked out again when a switch moves. Never saved.</summary>
+    List<ReconPayloadProps>? on;
 
     public WorldObjectCompProperties_ReconCamera Props => (WorldObjectCompProperties_ReconCamera)props;
     public WorldObject_PhobosSatellite Satellite => (WorldObject_PhobosSatellite)parent;
@@ -129,8 +134,25 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public IReadOnlyList<ReconPayloadProps> Working => working ??= new[] { Props.Camera }
         .Concat(Props.payloads.Where(payload => payload.upgrade != null && Satellite.Has(payload.upgrade))).ToList();
 
-    /// <summary>Whether it carries a sense that pictures in the dark.</summary>
-    public bool SeesInDark => Working.Any(one => one.Pictures && ReconRule.SeesInDark(one.sense));
+    /// <summary>The senses it carries that are switched on, the camera first: the ones that take pictures and keep logs (Radio 0.403.0).</summary>
+    public IReadOnlyList<ReconPayloadProps> On => on ??= Working.Where(one => !off.Contains(one.sense)).ToList();
+
+    /// <summary>Whether a sense is switched on (any it does not carry reads as on, and takes nothing as it is not carried).</summary>
+    public bool IsOn(ReconSense sense) => !off.Contains(sense);
+
+    /// <summary>Switches a sense it carries on or off (Radio 0.403.0, the owner's card of 12 Dec 2026). A sense switched on again starts at the next place it passes.</summary>
+    public void Switch(ReconSense sense, bool switchOn)
+    {
+        if (switchOn == IsOn(sense)) return;
+        if (switchOn) off.Remove(sense);
+        else off.Add(sense);
+        on = null;
+        string variant = switchOn ? "on" : "off";
+        if (Seen.Wants("radio.recon-switch", null, variant)) Seen.Note("radio.recon-switch", null, Satellite.Label + ", " + sense, variant);
+    }
+
+    /// <summary>Whether it has a sense switched on that pictures in the dark.</summary>
+    public bool SeesInDark => On.Any(one => one.Pictures && ReconRule.SeesInDark(one.sense));
 
     public double QuickBits(ReconPicture picture) => picture.sense == ReconSense.Signals ? 0 : ReconRule.Bits(Props.Of(picture.sense).quickMegabytes);
     public double Bits(ReconPicture picture)
@@ -160,7 +182,9 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Vector3 normal = Vector3.Cross(a, b);
         if (normal.sqrMagnitude < 1e-12f) return;
         normal.Normalize();
-        IReadOnlyList<ReconPayloadProps> senses = Working;
+        // Radio 0.403.0: only the senses switched on; with none, nothing is taken.
+        IReadOnlyList<ReconPayloadProps> senses = On;
+        if (senses.Count == 0) return;
         double widest = 0;
         foreach (ReconPayloadProps one in senses) widest = System.Math.Max(widest, HalfAngle(one));
         int now = Find.TickManager.TicksGame;
@@ -268,6 +292,8 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     {
         var text = new StringBuilder();
         if (Working.Count > 1) text.Append("PhobosRadioRecon_Carries".Translate(Working.Select(one => one.Label).ToCommaList(useAnd: true).Named("PAYLOADS")).Resolve() + "\n");
+        if (Working.Any(one => !IsOn(one.sense)))
+            text.Append("PhobosRadioRecon_OffList".Translate(Working.Where(one => !IsOn(one.sense)).Select(one => one.Label).ToCommaList(useAnd: true).Named("PAYLOADS")).Resolve() + "\n");
         double share = MemoryBits > 0 ? UsedBits / MemoryBits : 0;
         text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), aboard.Count.Named("COUNT"),
             aboard.Count(one => one.look == ReconLook.Close).Named("CLOSE")).Resolve());
@@ -302,6 +328,28 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
             action = () => Find.WindowStack.Add(new FloatMenu(new[] { ReconSweep.Narrow, ReconSweep.Standard, ReconSweep.Broad }
                 .Select(one => new FloatMenuOption(SweepText(one), () => sweep = one)).ToList())),
         };
+        // Radio 0.403.0: a switch for each sense, when it carries more than its camera.
+        if (Working.Count > 1)
+        {
+            foreach (ReconPayloadProps payload in Working)
+            {
+                ReconPayloadProps one = payload;
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "PhobosRadioRecon_Use".Translate(one.Label.Named("PAYLOAD")),
+                    defaultDesc = "PhobosRadioRecon_UseDesc".Translate(one.Label.Named("PAYLOAD")),
+                    icon = ReconPictures.IconOf(one.sense),
+                    isActive = () => IsOn(one.sense),
+                    toggleAction = () =>
+                    {
+                        bool switchOn = !IsOn(one.sense);
+                        Switch(one.sense, switchOn);
+                        Messages.Message((switchOn ? "PhobosRadioRecon_SwitchedOn" : "PhobosRadioRecon_SwitchedOff")
+                            .Translate(Satellite.Label.Named("SATELLITE"), one.Label.Named("PAYLOAD")), MessageTypeDefOf.SilentInput, historical: false);
+                    },
+                };
+            }
+        }
         if (tasks.Count > 0)
             yield return new Command_Action
             {
@@ -330,9 +378,12 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Scribe_Collections.Look(ref aboard, "PhobosReconAboard", LookMode.Deep);
         Scribe_Collections.Look(ref tasks, "PhobosReconTasks", LookMode.Deep);
         Scribe_Values.Look(ref sweep, "PhobosReconSweep", ReconSweep.Standard);
+        Scribe_Collections.Look(ref off, "PhobosReconOff", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         aboard ??= new List<ReconPicture>();
         tasks ??= new List<ReconTask>();
+        off ??= new List<ReconSense>();
+        on = null;
         aboard.RemoveAll(one => one == null);
         tasks.RemoveAll(one => one == null);
     }

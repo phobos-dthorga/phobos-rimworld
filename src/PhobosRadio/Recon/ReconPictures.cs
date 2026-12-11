@@ -34,6 +34,18 @@ public static class ReconPictures
     public const float HardTimes = 1.15f;
 
     public static readonly Texture2D AskIcon = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Satellites/SatelliteRecon");
+    static readonly Texture2D HeatIcon = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Satellites/SatelliteReconHeat");
+    static readonly Texture2D RadarIcon = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Satellites/SatelliteReconRadar");
+    static readonly Texture2D SignalsIcon = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Satellites/SatelliteReconSignals");
+
+    /// <summary>A sense's button picture (Radio 0.403.0): the satellite as it looks with that payload fitted, the camera's for the camera.</summary>
+    public static Texture2D IconOf(ReconSense sense) => sense switch
+    {
+        ReconSense.Heat => HeatIcon,
+        ReconSense.Radar => RadarIcon,
+        ReconSense.Signals => SignalsIcon,
+        _ => AskIcon,
+    };
 
     static List<ReconPicture> waiting = new();
     static List<ReconMark> marks = new();

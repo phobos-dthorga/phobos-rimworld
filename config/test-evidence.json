@@ -499,6 +499,10 @@
       "a station heard": [{"key": "radio.recon-heard"}],
       "a signals log read": [{"key": "radio.recon-read", "variant": "Signals Wide"}]
     }},
+    "2272": {"parts": {
+      "a payload switched off": [{"key": "radio.recon-switch", "variant": "off"}],
+      "switched on again": [{"key": "radio.recon-switch", "variant": "on"}]
+    }},
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],
