@@ -119,8 +119,11 @@ public sealed class AlmanacYear
 public static class AlmanacRule
 {
     public const int QuadrumsAYear = 4;
-    /// <summary>Years kept (the owner's answer: the last 20).</summary>
+    /// <summary>Years kept by default (the owner's answer: the last 20); since Framework 0.616.0 the player's setting chooses, from
+    /// <see cref="YearsKeptPresets"/> (the owner's card of 11 Dec 2026). The colony gazette's archive follows the same number.</summary>
     public const int YearsKept = 20;
+    /// <summary>The years a player may choose to keep [A].</summary>
+    public static readonly int[] YearsKeptPresets = { 10, 20, 40, 100 };
     /// <summary>A year whose largest cause moved less than this share of the world's output is a quiet year [A].</summary>
     public const double QuietShare = 0.005;
 
@@ -162,10 +165,10 @@ public static class AlmanacRule
         return found == 0 || Math.Abs(y.weights[found]) < QuietShare * Math.Max(1.0, y.worldOutput) ? EconomyCause.None : (EconomyCause)found;
     }
 
-    /// <summary>A closed year added to the kept ones, newest last, the oldest let go past <see cref="YearsKept"/>.</summary>
-    public static void Keep(List<AlmanacYear> years, AlmanacYear closed)
+    /// <summary>A closed year added to the kept ones, newest last, the oldest let go past <paramref name="kept"/> years (at least one).</summary>
+    public static void Keep(List<AlmanacYear> years, AlmanacYear closed, int kept = YearsKept)
     {
         years.Add(closed);
-        while (years.Count > YearsKept) years.RemoveAt(0);
+        while (years.Count > Math.Max(1, kept)) years.RemoveAt(0);
     }
 }

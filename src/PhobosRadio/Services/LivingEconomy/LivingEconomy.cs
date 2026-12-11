@@ -101,7 +101,7 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         int year = YearOf(quadrum);
         if (almanacNow == null || almanacNow.year != year)
         {
-            if (almanacNow is { quadrums: > 0 }) AlmanacRule.Keep(almanac, almanacNow);
+            if (almanacNow is { quadrums: > 0 }) AlmanacRule.Keep(almanac, almanacNow, RadioMod.Settings.almanacYears);
             almanacNow = new AlmanacYear { year = year, quadrums = (int)GenDate.Quadrum((long)quadrum * GenDate.TicksPerQuadrum, 0f) };
         }
         return almanacNow;
@@ -142,7 +142,7 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     internal void CloseYear()
     {
         if (almanacNow == null) return;
-        AlmanacRule.Keep(almanac, almanacNow);
+        AlmanacRule.Keep(almanac, almanacNow, RadioMod.Settings.almanacYears);
         almanacNow = null;
     }
 

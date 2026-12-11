@@ -388,6 +388,9 @@ public class RadioSettings : ModSettings
     public bool livingEconomy = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
+    /// <summary>How many years the almanac keeps (Radio 0.401.0; the owner's card of 11 Dec 2026: it was a fixed 20); the colony gazette's
+    /// archive is to follow it (docs/development/colony-gazette.md, GZ6). Fewer years let the oldest go at the next year's end.</summary>
+    public int almanacYears = 20; // AlmanacRule.YearsKept, written out so the settings reference can read it
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
@@ -515,6 +518,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
+        Scribe_Values.Look(ref almanacYears, "almanacYears", 20);
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
@@ -881,6 +885,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
         list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
+        // Radio 0.401.0: the almanac's years, by preset (the owner's card of 11 Dec 2026).
+        list.Radio("PhobosRadio_SettingAlmanacYears".Translate(), ref s.almanacYears, Defaults.almanacYears,
+            Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.

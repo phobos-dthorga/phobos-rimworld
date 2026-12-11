@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.616.0] - 2026-12-11 - Draft
+
+### Added
+
+- **An almanac keeps as many years as asked.** The almanac's rule now takes the number of years to keep, so a mod can offer it as a
+  setting; the Radio Framework does.
+
 ## [0.614.0] - 2026-12-11 - Draft
 
 ### Added

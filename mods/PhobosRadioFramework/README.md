@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.399.0, built 11 December 2026 for House D'thorga.
+Version 0.401.0, built 11 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -236,6 +236,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Debt collectors | A loan left unpaid for months, and heavy for the town, brings the lender's collectors on a visit: pay them from your silver at home, or refuse and lose much of their goodwill. An event of ours on top of the storyteller's own (MD18) | On |
 | Markets remember | Towns remember what you order: a town your orders nearly emptied of something says so on the trade net, towns near it sell that a little dearer for a while, and a town you order from often counts you a regular, with a little off its prices and a call now and then. Low risk (MD17) | On |
 | A living economy | Every town's trade, harvest and troubles are counted each quadrum, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page. Low risk | On |
+| Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |
 | People who may come to your door from hard times, a year | When a town near one of your homes has been in hard times for long, some of its people leave, most to the nearest towns of their own people. A few may come to you instead and ask to join, as wanderers do. This sets how many a year at most; 0 sends none. They never come as a threat | 2 |
 | Crop insurance | Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger's **Insure** button. Needs the living economy. Low risk | On |

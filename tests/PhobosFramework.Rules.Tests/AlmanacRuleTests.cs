@@ -89,4 +89,16 @@ public class AlmanacRuleTests
         Assert.Equal(5505, years[0].year);
         Assert.Equal(5524, years[^1].year);
     }
+
+    [Fact]
+    public void ThePlayersChoiceOfYearsIsKept()
+    {
+        var years = new List<AlmanacYear>();
+        for (int i = 0; i < 25; i++) AlmanacRule.Keep(years, new AlmanacYear { year = 5500 + i }, 10);
+        Assert.Equal(10, years.Count);
+        Assert.Equal(5515, years[0].year);
+        for (int i = 25; i < 80; i++) AlmanacRule.Keep(years, new AlmanacYear { year = 5500 + i }, 40);
+        Assert.Equal(40, years.Count);
+        Assert.Equal(5579, years[^1].year);
+    }
 }

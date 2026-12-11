@@ -7,6 +7,9 @@
   <PhobosRadio_SettingLivingEconomyDesc>Every town's trade, harvest and troubles are counted, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page.</PhobosRadio_SettingLivingEconomyDesc>
   <PhobosRadio_SettingEconomyAllKnown>Show every town's economy</PhobosRadio_SettingEconomyAllKnown>
   <PhobosRadio_SettingEconomyAllKnownDesc>Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with.</PhobosRadio_SettingEconomyAllKnownDesc>
+  <PhobosRadio_SettingAlmanacYears>Years the almanac keeps</PhobosRadio_SettingAlmanacYears>
+  <PhobosRadio_SettingAlmanacYearsDesc>How many years the Ledger's almanac keeps. When you choose fewer, the oldest years are let go at the next year's end; a printed almanac on a shelf keeps its own year.</PhobosRadio_SettingAlmanacYearsDesc>
+  <PhobosRadio_SettingAlmanacYearsN>{YEARS} years</PhobosRadio_SettingAlmanacYearsN>
   <PhobosEconomy_PeopleLeft>{COUNT} people have left {TOWN}, after its long hard times, to wander.</PhobosEconomy_PeopleLeft>
   <PhobosEconomy_PeopleLeftTo>{COUNT} people have left {TOWN}, after its long hard times, mostly for {TOWNS}.</PhobosEconomy_PeopleLeftTo>
   <PhobosEconomy_PeopleBack>{COUNT} of {TOWN}'s people have come home, now its hard times are over.</PhobosEconomy_PeopleBack>

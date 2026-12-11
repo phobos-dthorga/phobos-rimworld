@@ -5,6 +5,13 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.401.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Choose how many years the almanac keeps.** A new setting, Years the almanac keeps, offers 10, 20, 40 or 100 years (20, as before).
+  Choose fewer and the oldest years are let go at the next year's end. The colony newspaper's archive, when it comes, will keep as many.
+
 ## [0.399.0] - 2026-12-11 - Draft
 
 ### Added
