@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.611.1] - 2026-12-11 - Draft
+
+### Fixed
+
+- **The news window counts nothing as read in a game the tools start**, so the run that takes pictures of our screens, which now
+  includes the news window, never uses up the big news waiting for you.
+
 ## [0.611.0] - 2026-12-11 - Draft
 
 ### Added

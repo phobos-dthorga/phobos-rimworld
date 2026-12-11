@@ -2,7 +2,7 @@
 
 **Status (11 Dec 2026):** built in D'thorga Framework 0.610.0 and 0.611.0 (NW1 to NW10 below): the Def type, the window, the archive, the
 setting, the main menu's News button, the example mod and the modders' guide. Framework's own first news is major, and the names are
-promised to modders, on the owner's cards of 11 Dec 2026. One question is open, N5, on the Decisions page.
+promised to modders, on the owner's cards of 11 Dec 2026, and the screens run takes its picture (N5, 0.611.1).
 
 ## Read this first
 
@@ -56,6 +56,8 @@ tagged text file per mod, shows it on the main menu or on loading a game, and ca
   as a fresh list each frame with no way in, so a Harmony prefix on `OptionListingUtility.DrawOptionListing` adds it, as UI Rethemed's
   main bar adds its own after Options; both insert by the game's own labels. Only on the main menu, and nothing is added where another
   mod has rebuilt the menu without a Mods entry. Text only, as the game's own entries are.
+- **NW11, in the screens run** (0.611.1; the owner's word, N5): GR3 opens the archive on its copy of the save and keeps a picture, `news`,
+  in `config/game-runs.json`. In any game the tools start, nothing is counted as read, so the run never uses up the owner's news.
 
 ## The four questions
 
@@ -91,7 +93,5 @@ Each answer went against the agent's lean, and each is built in 0.611.0.
 | N3, a button on the main menu | Not yet | **Yes, a News button** (NW10) |
 | N4, promise the names | After the owner sees it in game | **Promise them now** (the stability page) |
 
-## Open
-
-- **N5, screens run**: add the news window to GR3's pictures of our screens, so its look is held to an accepted picture? Agent's lean: yes,
-  as a follow-up. On the Decisions page (`news-screens`).
+**N5, the screens run** (asked on the Decisions page): the owner's answer, 11 Dec 2026, was "Yes, add it to the screens run", with the
+agent's lean (NW11).

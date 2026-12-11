@@ -1,25 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "news-screens",
-      "question": "Add the news window to the game's pictures of our screens (GR3, N5), so its look is held to an accepted picture?",
-      "options": [
-        {
-          "id": "yes",
-          "label": "Yes, as a follow-up",
-          "detail": "The screens run opens Read the news on its copy of your save and takes a picture of each page, like the other windows"
-        },
-        {
-          "id": "no",
-          "label": "No, it is simple enough",
-          "detail": "Checked by eye in play, through test rows 2248 to 2253"
-        }
-      ],
-      "lean": "yes",
-      "why": "It is the first window every player sees after an update, so a change that breaks its look is worth catching before it ships.",
-      "from": "docs/development/mod-news.md",
-      "asked": "2026-12-11"
-    }
-  ]
+  "decisions": []
 }

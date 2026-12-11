@@ -49,7 +49,8 @@
         {"key": "vehicle-health", "title": "A vehicle's health", "tab": "Phobos.VehicleSystems.ITab_PhobosVehicleHealth", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_PhobosVehicleHealth.cs", "src/PhobosFramework.Vehicles/Presentation/HealthWords.cs"], "docs": "docs/player-guide/images/screens/vehicle-health.png"},
         {"key": "vehicle-schematic", "title": "A vehicle's schematic", "tab": "Phobos.VehicleSystems.ITab_PhobosVehicleSchematic", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_PhobosVehicleSchematic.cs", "src/PhobosFramework.Vehicles/Presentation/Schematic*.cs"], "docs": "docs/player-guide/images/screens/vehicle-schematic.png"},
         {"key": "vehicle-fittings", "title": "A vehicle's fittings", "select": "Phobos.VehicleSystems.CompPhobosVehicleSystems", "open": "Phobos.VehicleSystems.Dialog_PhobosVehicleFittings", "code": ["src/PhobosFramework.Vehicles/Presentation/Dialog_PhobosVehicleFittings.cs", "src/PhobosFramework.Vehicles/Presentation/FittingText.cs"], "docs": "docs/player-guide/images/screens/vehicle-fittings.png"},
-        {"key": "cold-box", "title": "A cold box's contents", "tab": "Phobos.VehicleSystems.ITab_PhobosColdBoxContents", "code": ["src/PhobosFramework.Vehicles/SetOut/Building_PhobosColdBox.cs"], "docs": "docs/player-guide/images/screens/cold-box.png"}
+        {"key": "cold-box", "title": "A cold box's contents", "tab": "Phobos.VehicleSystems.ITab_PhobosColdBoxContents", "code": ["src/PhobosFramework.Vehicles/SetOut/Building_PhobosColdBox.cs"], "docs": "docs/player-guide/images/screens/cold-box.png"},
+        {"key": "news", "title": "The news window", "open": "Phobos.Framework.News.ModNews:OpenArchive", "code": ["src/PhobosFramework/News/*.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/News.xml"], "docs": "docs/player-guide/images/screens/news.png"}
       ]
     }
   ]

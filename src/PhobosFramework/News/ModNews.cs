@@ -75,9 +75,13 @@ public static class ModNews
         if (Seen.Wants("framework.news", variant: "archive")) Seen.Note("framework.news", what: "the archive", variant: "archive");
     }
 
-    /// <summary>Remembers that the player has had this piece of news on screen, at its revision.</summary>
+    /// <summary>
+    /// Remembers that the player has had this piece of news on screen, at its revision. Not in a game started for one of the tools' runs: GR3's
+    /// screens run opens the archive on the owner's own settings, and must not count their news as read.
+    /// </summary>
     public static void MarkRead(PhobosNewsDef news)
     {
+        if (StartedForARun()) return;
         if (Read.TryGetValue(news.defName, out int at) && at >= news.revision) return;
         Read[news.defName] = news.revision;
         LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
