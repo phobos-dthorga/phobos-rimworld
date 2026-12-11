@@ -13,6 +13,8 @@ No setting is new. Needs D'thorga Framework 0.617.1.
 
 - **Links between world tiles cost less** (the owner's performance recording of 10 Dec 2026, where they took 0.26 ms a tick): the way
   between two tiles is walked once a game, not at every look. Each tile's hills are still read afresh, so links behave exactly as before.
+- **A selected station's buttons cost less** (the same recording: 5% of the frame while one was selected): finding the colony's other
+  stations for its "unplug every station" button no longer asks every building for its parts each frame.
 
 ## [0.402.0] - 2026-12-11 - Draft
 

@@ -295,7 +295,28 @@ public static class RadioPulse
         return changed;
     }
 
-    static IEnumerable<CompRadio> Stations(Map map) => map.listerBuildings.allBuildingsColonist.Select(b => b.GetComp<CompRadio>()).OfType<CompRadio>().Where(r => r.Props.isStation);
+    /// <summary>The colony's stations on a map, plugged in or not. Since Radio 0.402.1 through <see cref="Phobos.Framework.DefComps"/>, which answers "no"
+    /// at once for a kind of building with no radio: the station's buttons ask this every frame while one is selected (the owner's recording of 10
+    /// Dec 2026: 5% of the frame, most of it asking every building for its comps).</summary>
+    static IEnumerable<CompRadio> Stations(Map map)
+    {
+        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+        for (int i = 0; i < buildings.Count; i++)
+        {
+            if (Phobos.Framework.DefComps.DefComp<CompRadio>(buildings[i]) is { Props.isStation: true } radio) yield return radio;
+        }
+    }
+
+    /// <summary>Whether any of the colony's stations on a map is plugged in, without making a list.</summary>
+    static bool AnyPluggedIn(Map map)
+    {
+        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+        for (int i = 0; i < buildings.Count; i++)
+        {
+            if (Phobos.Framework.DefComps.DefComp<CompRadio>(buildings[i]) is { Props.isStation: true } radio && !Unplugged(radio.parent)) return true;
+        }
+        return false;
+    }
 
     /// <summary>A station's two buttons: its own antennas, and every station's on the map.</summary>
     public static IEnumerable<Gizmo> Gizmos(CompRadio station)
@@ -316,7 +337,7 @@ public static class RadioPulse
             },
         };
         Map map = thing.Map;
-        bool anyOn = Stations(map).Any(each => !Unplugged(each.parent));
+        bool anyOn = AnyPluggedIn(map);
         yield return new Command_Action
         {
             defaultLabel = (anyOn ? "PhobosRadioPulse_UnplugAll" : "PhobosRadioPulse_PlugAll").Translate(),
