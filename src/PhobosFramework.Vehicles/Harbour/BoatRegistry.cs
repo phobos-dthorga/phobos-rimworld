@@ -80,12 +80,22 @@ public sealed class CompPhobosRegistry : ThingComp
         {
             if (parent.Faction != Faction.OfPlayer && !Registered) return OtherPort();
             if (!Registered) return null;
+            return PortPlace is { } place ? place.Label : portName;
+        }
+    }
+
+    /// <summary>Her port's world object while it stands, else null: the colony she is registered at, or the town that sent a caller (WB48).</summary>
+    public MapParent? PortPlace
+    {
+        get
+        {
+            if (!Registered) return null;
             if (!portLooked)
             {
                 portLooked = true;
                 portPlace = Find.WorldObjects.AllWorldObjects.OfType<MapParent>().FirstOrDefault(o => o.ID == portId);
             }
-            return portPlace is { Destroyed: false } place ? place.Label : portName;
+            return portPlace is { Destroyed: false } place ? place : null;
         }
     }
 

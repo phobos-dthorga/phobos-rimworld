@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.396.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Coastal trade by sea in the living economy.** A town by the sea or a lake is a port, and its card on the Ledger's economy page says so,
+  and whether it has a sheltered harbour (with Odyssey, a bay, an archipelago, a fjord and the like). What you trade with the skipper of a
+  ship that calls now counts for her own home port, marked as trade by sea, and the card shows how much of its trade came by sea this
+  quadrum.
+- **Storms keep the ships in.** When a coastal friend's ship turns back because the sea is too rough for her, her home port loses half of
+  what a trading party brings (75 silver), as the trip was sailed and brought nothing; the card says how many were turned back. A quadrum
+  where that is the largest change is named after it ("storms that kept the ships in"), and a year can be the almanac's Year of Storms. A
+  ship that turns back for want of a berth costs the port nothing: that is your harbour, not its trade.
+- **Partners across the water.** Ships that sail between two ports make them trading partners by sea, so one's hard times reach the other
+  by ship, and the card counts such partners. Nothing sails between towns yet: the coasters still to come (the living region's ST4) will.
+  Until then a port's sea trade is what its ships trade at your jetty.
+
+### Save compatibility
+
+- Safe to add mid-game: the economy's saved lines gain two fields older ones lack.
+
 ## [0.395.0] - 2026-12-11 - Draft
 
 ### Changed

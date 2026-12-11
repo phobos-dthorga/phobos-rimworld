@@ -479,6 +479,8 @@
       "answered": [{"key": "radio.supply-contract", "variant": "taken"}, {"key": "radio.supply-contract", "variant": "declined"}]
     }},
     "2241": [{"key": "radio.supply-contract", "variant": "met"}],
+    "2246": [{"key": "radio.economy-measured", "variant": "by sea", "expect": {"silver": "> 0"}}],
+    "2247": [{"key": "radio.economy-measured", "variant": "stormbound", "expect": {"silver": "> 0"}}],
     "2141": {"parts": {
       "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
       "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]

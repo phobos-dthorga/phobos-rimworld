@@ -34,6 +34,7 @@
   <PhobosEconomy_CauseWar>war</PhobosEconomy_CauseWar>
   <PhobosEconomy_CauseFrost>a killing frost</PhobosEconomy_CauseFrost>
   <PhobosEconomy_CauseSupplied>supplies from your colony</PhobosEconomy_CauseSupplied>
+  <PhobosEconomy_CauseStormbound>storms that kept the ships in</PhobosEconomy_CauseStormbound>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -57,6 +58,11 @@
   <PhobosLedger_EconomyPeople>About {PEOPLE} people live there now: {AWAY} of its own have left in hard times, and it has taken in {GUESTS} from other towns.</PhobosLedger_EconomyPeople>
   <PhobosLedger_EconomyLoans>Its credit union's loans cost {HARDSHIP} times the usual, and late payers are pressed that much sooner.</PhobosLedger_EconomyLoans>
   <PhobosLedger_EconomyBesieged>Besieged: its credit union deals with nobody now.</PhobosLedger_EconomyBesieged>
+  <PhobosLedger_EconomyPort>A port: ships come and go from it.</PhobosLedger_EconomyPort>
+  <PhobosLedger_EconomyHarbour>A port with a sheltered harbour.</PhobosLedger_EconomyHarbour>
+  <PhobosLedger_EconomyBySea>{SHARE} of its trade this quadrum came by sea.</PhobosLedger_EconomyBySea>
+  <PhobosLedger_EconomySeaPartners>{COUNT} of its trading partners are across the water, so their good and hard times reach it by ship.</PhobosLedger_EconomySeaPartners>
+  <PhobosLedger_EconomyStormbound>Storms have turned back {COUNT} of its ships this quadrum, costing it {SILVER} silver of trade.</PhobosLedger_EconomyStormbound>
   <PhobosLedger_EconomyOutput>Made</PhobosLedger_EconomyOutput>
   <PhobosLedger_EconomyTrend>Usual</PhobosLedger_EconomyTrend>
   <PhobosLedger_EconomyQuadrum>Quadrum</PhobosLedger_EconomyQuadrum>
@@ -86,6 +92,7 @@
   <PhobosAlmanac_NameSpill>Hard Neighbours</PhobosAlmanac_NameSpill>
   <PhobosAlmanac_NameFrost>the Long Frost</PhobosAlmanac_NameFrost>
   <PhobosAlmanac_NameSupplied>the Year of the Wagons</PhobosAlmanac_NameSupplied>
+  <PhobosAlmanac_NameStormbound>Storms</PhobosAlmanac_NameStormbound>
   <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
   <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
   <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>

@@ -36,9 +36,9 @@ public static class SeaCallers
     public static VehicleDef? TypicalBoat(Faction? faction) => DefDatabase<VehicleDef>.AllDefsListForReading
         .Where(def => CanCall(def, faction)).OrderByDescending(static def => Mathf.Max(def.size.x, def.size.z)).FirstOrDefault();
 
-    /// <summary>The towns that could send a boat: of a side not hostile to the colony, on a coast, within reach of this map.</summary>
+    /// <summary>The towns that could send a boat: of a side not hostile to the colony, ports (<see cref="Ports.Is"/>), within reach of this map.</summary>
     static IEnumerable<Settlement> Towns(Map map) => Find.WorldObjects.Settlements.Where(town => town.Faction is { } f && !f.IsPlayer && !f.HostileTo(Faction.OfPlayer)
-        && !f.defeated && f.def.humanlikeFaction && TileSea.WaterFor(town.Tile).Valid && Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile) <= ReachTiles);
+        && !f.defeated && f.def.humanlikeFaction && Ports.Is(town) && Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile) <= ReachTiles);
 
     /// <summary>Whether this map has a harbour at all: a mooring post. Without one, no boat is asked to call and none turns back.</summary>
     public static bool HasHarbour(Map map) => CompPhobosMooringPost.On(map).Count > 0;
@@ -60,27 +60,28 @@ public static class SeaCallers
 
     /// <summary>
     /// Who would call and in what, or why she turns back. Null town where no friend is near: then nothing happens at all. A refusal with a town and a
-    /// design: she set out and turned back, for that reason.
+    /// design: she set out and turned back, for that reason; <c>reason</c> is <see cref="SeaTrade.TooRough"/> when the sea turned her back, else null.
     /// </summary>
-    public static (Settlement? town, VehicleDef? def, string? refusal) Plan(Map map)
+    public static (Settlement? town, VehicleDef? def, string? refusal, string? reason) Plan(Map map)
     {
         Settlement? town = Towns(map).RandomElementWithFallback();
-        if (town?.Faction is not { } faction) return (null, null, null);
+        if (town?.Faction is not { } faction) return (null, null, null, null);
         // The longest boat of her side's that fits a free berth here, for the biggest hold; else the shortest, to say why she could not.
         List<VehicleDef> designs = DefDatabase<VehicleDef>.AllDefsListForReading.Where(d => CanCall(d, faction)).OrderByDescending(d => Mathf.Max(d.size.x, d.size.z)).ToList();
-        if (designs.Count == 0) return (null, null, null);
+        if (designs.Count == 0) return (null, null, null, null);
         foreach (VehicleDef def in designs)
         {
             if (Berth(map, def) is null) continue;
             PlanetTile water = TileSea.WaterFor(map.Tile);
             if (water.Valid && TileSea.Now(map.Tile) is { } sea && sea.Waves > SeaLimit(def))
-                return (town, def, "PhobosSeaCaller_TooRough".Translate(sea.Waves.ToString("0.0").Named("WAVES"), SeaLimit(def).ToString("0.#").Named("LIMIT")).Resolve());
-            return (town, def, null);
+                return (town, def, "PhobosSeaCaller_TooRough".Translate(sea.Waves.ToString("0.0").Named("WAVES"), SeaLimit(def).ToString("0.#").Named("LIMIT")).Resolve(),
+                    SeaTrade.TooRough);
+            return (town, def, null, null);
         }
         VehicleDef smallest = designs[designs.Count - 1];
         (int length, int beam) = MooringRule.Hull(smallest.size.x, smallest.size.z);
         bool anyHolds = CompPhobosMooringPost.On(map).Any(p => p.FitFor(length, beam) == MooringFit.Holds);
-        return (town, smallest, (anyHolds ? "PhobosSeaCaller_NoWayIn" : "PhobosSeaCaller_NoBerth").Translate().Resolve());
+        return (town, smallest, (anyHolds ? "PhobosSeaCaller_NoWayIn" : "PhobosSeaCaller_NoBerth").Translate().Resolve(), null);
     }
 
     /// <summary>The highest waves she was made for, empty, in metres (WB2's reading, as the harbour board gives it).</summary>
@@ -126,9 +127,13 @@ public static class SeaCallers
         return true;
     }
 
-    /// <summary>She turned back: a message, and a line in the harbourmaster's ledger.</summary>
-    public static void TurnedBack(Map map, Settlement town, VehicleDef def, string why)
+    /// <summary>
+    /// She turned back: a message, and a line in the harbourmaster's ledger. When the sea turned her (<paramref name="reason"/> is
+    /// <see cref="SeaTrade.TooRough"/>), her port's economy hears of it (ST3); a missing berth is the colony's harbour, never the port's trade.
+    /// </summary>
+    public static void TurnedBack(Map map, Settlement town, VehicleDef def, string why, string? reason)
     {
+        if (reason == SeaTrade.TooRough) SeaTrade.TurnedBack?.Invoke(town, map.Tile, reason);
         string boat = "PhobosHarbour_Called".Translate(def.LabelCap.Named("BOAT"), town.LabelCap.Named("PORT")).Resolve();
         Messages.Message("PhobosSeaCaller_TurnedBack".Translate(boat.Named("BOAT"), why.Named("WHY")).Resolve(), MessageTypeDefOf.NeutralEvent, historical: false);
         HarbourLedger.TurnedBackFrom(map.Tile, boat, why);
@@ -177,8 +182,14 @@ public static class SeaCallers
     {
         int traded = skipper != null && run.silverAtArrival >= 0 ? Silver(skipper) - run.silverAtArrival : 0;
         HarbourLedger.CallerLeft(boat, traded);
+        // Her port's economy hears she traded and sailed (ST2). The trade itself was counted, for her port, when the trade window closed (HomePortOf).
+        if (BoatRegistry.Of(boat)?.PortPlace is Settlement home) SeaTrade.Arrived?.Invoke(home, null, boat.Map?.Tile ?? home.Tile, traded);
         if (Seen.Wants("vehicles.sea-caller", boat, "sailed")) Seen.Note("vehicles.sea-caller", boat, run.town + ", " + traded + " silver", "sailed");
     }
+
+    /// <summary>The town a caller's skipper sailed from, while he is on her run; null for anyone else (ST2: the trade window credits her port).</summary>
+    public static Settlement? HomePortOf(Pawn pawn) =>
+        GameComponent_PhobosTownTrucks.Current?.RunOf(pawn) is { bySea: true, vehicle: { } boat } ? BoatRegistry.Of(boat)?.PortPlace as Settlement : null;
 
     /// <summary>The dry cell beside her nearest her skipper, where he steps aboard; her own cell where there is none.</summary>
     internal static IntVec3 Gangway(VehiclePawn boat, Pawn skipper)
@@ -218,13 +229,20 @@ public class IncidentWorker_PhobosSeaCaller : IncidentWorker
     protected override bool TryExecuteWorker(IncidentParms parms)
     {
         if (parms.target is not Map map) return false;
-        (Settlement? town, VehicleDef? def, string? refusal) = SeaCallers.Plan(map);
+        (Settlement? town, VehicleDef? def, string? refusal, string? reason) = SeaCallers.Plan(map);
         if (town == null || def == null) return false;
         if (refusal != null)
         {
-            SeaCallers.TurnedBack(map, town, def, refusal);
+            SeaCallers.TurnedBack(map, town, def, refusal, reason);
             return true;
         }
         return SeaCallers.Come(map, town, def);
     }
+}
+
+/// <summary>Tells the Framework, once at start-up, how to find a caller's home port, so trade with her skipper counts for the town she sailed from (ST2).</summary>
+[StaticConstructorOnStartup]
+public static class SeaCallerPorts
+{
+    static SeaCallerPorts() => SeaTrade.HomePortOf = SeaCallers.HomePortOf;
 }

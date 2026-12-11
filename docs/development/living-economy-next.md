@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); crop insurance, CI1 to CI5, built (Framework 0.602.0, Radio 0.391.0: [as built](#as-built-crop-insurance-10-dec-2026)); supply contracts, CC1 to CC5, built (Framework 0.603.0, Radio 0.392.0: [as built](#as-built-supply-contracts-10-dec-2026)), CC6 waiting for our own powder chemicals; ST not built: **ships that call (WB48) are built, so ST1 to ST3 can start now** (a handoff, 11 Dec 2026), and ST4 is designed as [living region's section H](living-region.md#h-traffic-at-sea-11-dec-2026-designed-only-lr39-to-lr46). The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 to WF6 (frost loss and forecasts as a trade) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 to 0.381.0, Framework 0.581.0 to 0.583.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026), [forecasts](#as-built-forecasts-as-a-trade-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; the planting calendar, PC1 to PC3, built (Framework 0.591.0, Radio 0.383.0: [as built](#as-built-the-planting-calendar-10-dec-2026)); people leaving hard times, PL1 to PL3, built (Framework 0.594.0, Radio 0.386.0: [as built](#as-built-people-leaving-hard-times-10-dec-2026)); the what-if page, WI1 to WI3, built as D'thorga Companion's plugin D'thorga What If (Companion 0.170.0, kit 1.231.2: [as built](#as-built-the-what-if-page-10-dec-2026)); crop insurance, CI1 to CI5, built (Framework 0.602.0, Radio 0.391.0: [as built](#as-built-crop-insurance-10-dec-2026)); supply contracts, CC1 to CC5, built (Framework 0.603.0, Radio 0.392.0: [as built](#as-built-supply-contracts-10-dec-2026)), CC6 waiting for our own powder chemicals; coastal trade by sea, ST1 to ST3, built (Framework 0.609.0, Radio 0.396.0: [as built](#as-built-coastal-trade-by-sea-11-dec-2026)), and ST4 is designed as [living region's section H](living-region.md#h-traffic-at-sea-11-dec-2026-designed-only-lr39-to-lr46). The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -521,6 +521,57 @@ a contract never starts, lengthens or ends a war. Test rows 2240 to 2242.
 
 **The replay** [measured, 10 Dec 2026]: the kept history holds no supplies, and the replay tool does not play the colony, so its figures are
 unchanged by this build (the same as crop insurance's above). The figures are left to play.
+
+## As built: coastal trade by sea (11 Dec 2026)
+
+ST1 to ST3 in one build, as the owner answered: started after ships that call (WB48) were built, with other factions' coasters (ST4) left to
+their own design, [living region's section H](living-region.md#h-traffic-at-sea-11-dec-2026-designed-only-lr39-to-lr46). Test rows 2246 and
+2247. **ST counts only ships that really sailed**: today that is the callers, who sail only between their port and the colony.
+
+- **ST1, ports** (Framework `WorldMap/Ports.cs`) [C]: a town is a port when `TileSea.WaterFor` finds sea or a lake shore beside its tile, the
+  test ships that call already chose their home towns by. `SeaCallers.Towns` and cargo by sea's `Contracts.OnCoast` now call `Ports.Is`, and a
+  code guard (`port-test`) refuses a new copy of the test. **A sheltered harbour** [A, the handoff's lean, taken]: a port whose tile has a
+  coastal landform. Odyssey's landforms (bay, archipelago, coastal atoll, coastal island, fjord, iceberg, peninsula) all inherit from
+  `BaseCoastMut`, whose `Coast` category the game's plain coast shares; **the parent is read by what it gives its children**, coast sides
+  (`coastSidesRange`), which the plain coast lacks, so no name is listed and another mod's children count. **A port is the coastal test alone**;
+  the harbour changes nothing yet, and is for ST4's coasters, whose wave limit it may raise. The card on the Ledger says which.
+- **Not saved** (`src/AGENTS.md`: derived state is never saved), **overriding the record's "Save: a bit per town"**: whether a town is a port
+  is worked out from its tile, kept for the session in a `TickCache` by town ID, and emptied when a game starts or loads.
+- **ST2, the seam** (Framework `WorldMap/SeaTrade.cs`), as the road's `RoadTravellers.Arrived`: `Arrived(from, to, tile, silver)` (to null for a
+  call at the colony), `TurnedBack(from, tile, reason)` and `HomePortOf(pawn)`. Radio sets the first two beside the road's; the Vehicles
+  assembly sets the third. `SeaCallers.Sailing` raises `Arrived` with her port, from her registry (`CompPhobosRegistry.PortPlace`, the world
+  object `SetPort` was given when she came), so no field was added to a run.
+- **One counting path** [A, the handoff's lean, taken]: **the trade window counts a caller's trade, and marks it by sea**. `TownSavings.TownOf`
+  asks `SeaTrade.HomePortOf` first, so a skipper's trade (and a gift to him) counts for his own port rather than the nearest town of his side,
+  and `LivingEconomy.Traded` adds the same silver to `EconomyQuadrum.bySea`. `Arrived` for a call at the colony then adds nothing, so nothing
+  is counted twice. **The mark uses what the trade window counted** (the goods' worth both ways), not the silver the skipper took in, which
+  `Sailing` passes on and the harbour ledger shows.
+- **Partners by sea**: `EconomyPlace.Partnered` is now the one place a road party or a ship makes two towns partners by the same silver (the
+  road's `Arrived` calls it too). By sea it also counts the silver as trade by sea and marks each the other's partner by sea
+  (`EconomyPlace.seaPartners`, saved, forgotten with the partner), so EC4's spill follows the sea route. **Nothing raises it yet**: callers
+  sail only to the colony, which is no partner in the spill. It is tested in the rules (`SeaTradeRuleTests`) and waits for ST4.
+- **ST3, the sea decides** [A]: `SeaCallers.TurnedBack` raises `SeaTrade.TurnedBack` only when the sea turned her back (`Plan` now returns the
+  reason as a key, `SeaTrade.TooRough`, beside the text players read); a missing berth or way in is the colony's harbour and counts nothing.
+  The port's quadrum counts the trip (`EconomyQuadrum.stormbound`), and each costs its trade `seaTurnedBackShare` × `arrivalSilver` (0.5 ×
+  150 = 75 silver, `EconomyRule.StormLoss`), taken off as robbed goods are, since the trip was sailed and brought nothing. The cause
+  **Stormbound** ("storms that kept the ships in"), last in the enum, names a quadrum where that loss reaches the trade cause line and is the
+  largest of the silver changes (supplies, spill, trade's change); hits, war, people lost, robbery and the harvest still come first. Its almanac
+  year is **the Year of Storms**.
+- **What players see**: a port's card on the Ledger's economy page says it is a port (or has a sheltered harbour), the share of this quadrum's
+  trade by sea, its partners across the water, and the ships the sea turned back with what they cost.
+- **The honest limit**: callers come only to a colony with a harbour, now and then, so ST3 will rarely move a town's verdict until ST4's
+  coasters also turn back. No figure was raised to make it show.
+- **Cost** [measured by reading the code, not a recording]: nothing per tick. One tile test a town, once a session, when it is first asked; work
+  only when a caller trades, sails or turns back; the Ledger's card reads the kept answer.
+- **Saved**: two fields appended to the economy's line (the sixteenth: trade by sea and trips turned back; the seventeenth: the partners by
+  sea). Older lines load with none.
+- **No new setting**: ST rides on the living economy's.
+- **A next game needs** [A]: places with a coast and ships that really move between them, raising the same `SeaTrade` events; the rule's
+  arithmetic is game-free.
+
+**The replay** [measured, 11 Dec 2026, PG20, 469 towns over 78 quadrums]: before and after this build, the same figures (93.0% of town quadrums
+Normal, 2.0% Boom, 5.0% Recession; the world 43 quadrums Normal, 35 in a recession). A save keeps no history of ships, so the replay has none
+to count; the figure `seaTurnedBackShare` is left to play.
 
 ## Further directions (10 Dec 2026)
 

@@ -31,8 +31,11 @@ public enum EconomyCause
     Spill,
     /// <summary>A killing frost took the standing crop (WF1).</summary>
     Frost,
-    /// <summary>Supplies the colony delivered under a contract helped the town recover (CC4). Always last: a saved line clamps its causes to it.</summary>
+    /// <summary>Supplies the colony delivered under a contract helped the town recover (CC4).</summary>
     Supplied,
+    /// <summary>Storms kept the ships in (ST3): trips the sea turned back cost the port what they would have brought. Always last: a saved line clamps
+    /// its causes to it.</summary>
+    Stormbound,
 }
 
 /// <summary>
@@ -141,6 +144,9 @@ public sealed class EconomyFigures
     public float supplyDays = 15f;
     /// <summary>Goodwill each faction at war with the town loses with the colony when a war good reaches it (CC5) [A: small].</summary>
     public int supplyWarGoodwill = 3;
+    /// <summary>What a trip the sea turned back costs its port, as a share of <see cref="arrivalSilver"/> (ST3) [A]: the trip was sailed and paid for,
+    /// and brought nothing.</summary>
+    public float seaTurnedBackShare = 0.5f;
 }
 
 /// <summary>A verdict and the runs that lead to the next one.</summary>
@@ -192,6 +198,9 @@ public static class EconomyRule
     }
 
     /// <summary>What damage takes from a quadrum's output, 0 to the most, summed from what happened.</summary>
+    /// <summary>What trips the sea turned back cost their port (ST3): each <see cref="EconomyFigures.seaTurnedBackShare"/> of an arrival's silver.</summary>
+    public static double StormLoss(int stormbound, EconomyFigures f) => Math.Max(0, stormbound) * Math.Max(0f, f.seaTurnedBackShare) * Math.Max(0f, f.arrivalSilver);
+
     public static float Damage(int hits, bool newOwner, bool nuclear, int peopleLost, int warDays, int neighboursFallen, EconomyFigures f) =>
         Math.Clamp(Math.Max(0, hits) * f.damagePerHit + (newOwner ? f.damageNewOwner : 0f) + (nuclear ? f.damageNuclear : 0f)
             + Math.Max(0, peopleLost) * f.damagePerPersonLost + Math.Clamp(warDays, 0, QuadrumDays) * f.damagePerWarDay
@@ -292,7 +301,8 @@ public static class EconomyRule
     public static bool Besieged(bool atWar, int daysSinceHit, int daysSinceArrival, bool runsDue, EconomyFigures f) =>
         atWar && daysSinceHit >= 0 && daysSinceHit <= f.besiegedHitDays && runsDue && (daysSinceArrival < 0 || daysSinceArrival >= f.besiegedQuietDays);
 
-    /// <summary>What most moved a quadrum's output, in a fixed order of weight: a strike, a new owner, hits, war, people lost, robbery, the harvest, trade, spill.</summary>
+    /// <summary>What most moved a quadrum's output, in a fixed order of weight: a strike, a new owner, hits, war, people lost, robbery, the harvest; then
+    /// ships the sea turned back (ST3) where theirs is the largest silver, supplies, spill and trade.</summary>
     public static EconomyCause MainCause(EconomyQuadrum q, double lastOutput, double output, EconomyFigures f)
     {
         if (q.nuclear) return EconomyCause.Nuclear;
@@ -306,6 +316,9 @@ public static class EconomyRule
                 ? EconomyCause.Frost : EconomyCause.PoorHarvest;
         if (share > 1f + f.causeHarvest) return EconomyCause.GoodHarvest;
         double scale = Math.Max(1.0, Math.Max(lastOutput, output));
+        double storm = q.StormLoss(f);
+        if (storm > 0 && storm >= f.causeTrade * scale && storm >= q.supplied && storm >= Math.Abs(q.spill) && storm >= Math.Abs(q.tradeChange))
+            return EconomyCause.Stormbound;
         if (q.supplied >= f.causeTrade * scale) return EconomyCause.Supplied;
         if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
         if (q.tradeChange >= f.causeTrade * scale) return EconomyCause.TradeUp;
@@ -338,6 +351,10 @@ public sealed class EconomyQuadrum
     public double cover;
     /// <summary>What the colony's supplies under a contract are worth to the town's recovery this quadrum (CC4), already the rule's share of what came.</summary>
     public double supplied;
+    /// <summary>Trade by sea (ST2): the silver of this quadrum's trade that came by ship, a part of <see cref="trade"/> and never added to it again; and
+    /// the trips to or from it the sea turned back (ST3), each costing <see cref="EconomyRule.StormLoss"/>.</summary>
+    public double bySea;
+    public int stormbound;
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
@@ -368,10 +385,16 @@ public sealed class EconomyQuadrum
 
     public float Damage(EconomyFigures f) => EconomyRule.Damage(hits, newOwner, nuclear, peopleLost, warDays, neighboursFallen, f);
 
+    /// <summary>What the trips the sea turned back cost this quadrum's trade (ST3).</summary>
+    public double StormLoss(EconomyFigures f) => EconomyRule.StormLoss(stormbound, f);
+
+    /// <summary>The share of this quadrum's trade so far that came by sea (ST2), 0 to 1.</summary>
+    public double SeaShare => trade > 0 ? Math.Clamp(bySea / trade, 0.0, 1.0) : 0.0;
+
     public void Clear()
     {
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
-        (trade, robbed, spill, tradeChange, cover, supplied) = (0, 0, 0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound) = (0, 0, 0, 0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
 }
@@ -393,6 +416,8 @@ public sealed class EconomyPlace
     public readonly EconomyQuadrum now = new();
     /// <summary>Trade with each partner town by its id, in silver, halved at each quadrum's turn (so it reads about the last two quadrums).</summary>
     public readonly Dictionary<int, double> partners = new();
+    /// <summary>The partners whose trade with it came by sea (ST2), by id: a part of <see cref="partners"/>, forgotten when the partner is.</summary>
+    public readonly HashSet<int> seaPartners = new();
     /// <summary>Ticks of the last hit, the last arrival, and the quadrum up to which the colony has heard its figures (-1: never).</summary>
     public int lastHit = -1, lastArrival = -1, heardTo = -1;
     /// <summary>The last quadrum's trade and the one before it, to average trade over two quadrums and tell its change; and the first quadrum this
@@ -480,6 +505,24 @@ public sealed class EconomyPlace
     }
 
     /// <summary>
+    /// A party or a ship of one town reached another (EC4; ST2 by sea): the same silver is trade for both, and each is the other's partner by it, so
+    /// the spill follows the way the trade really went. By sea, the silver also counts as trade by sea, and each marks the other a partner by sea.
+    /// </summary>
+    public static void Partnered(EconomyPlace from, int fromId, EconomyPlace to, int toId, double silver, bool bySea)
+    {
+        if (silver <= 0) return;
+        from.now.trade += silver;
+        to.now.trade += silver;
+        from.partners[toId] = from.partners.TryGetValue(toId, out double a) ? a + silver : silver;
+        to.partners[fromId] = to.partners.TryGetValue(fromId, out double b) ? b + silver : silver;
+        if (!bySea) return;
+        from.now.bySea += silver;
+        to.now.bySea += silver;
+        from.seaPartners.Add(toId);
+        to.seaPartners.Add(fromId);
+    }
+
+    /// <summary>
     /// A town's quadrum ends (EC2, EC4), the part that needs no game: its trade is averaged over the quadrums set, its output summed and set against
     /// its trend, its verdict stepped, and its gap added to <paramref name="spill"/> for each partner, by the partner's key, for next quadrum; then
     /// the quadrum being gathered is cleared and its partners' trade halved. Returns the output. The game's turn and the replay tool both call it,
@@ -489,7 +532,8 @@ public sealed class EconomyPlace
     {
         EconomyQuadrum q = now;
         LearnFrost(season, f);
-        double moved = q.trade - q.robbed;
+        // Robbed goods, and trips the sea turned back (ST3), are trade that never came.
+        double moved = q.trade - q.robbed - q.StormLoss(f);
         bool two = f.tradeQuadrums >= 2 && outputs.Count > 0;
         // What the output counts as trade, and what the last quadrum's counted: the first quadrum has only itself, the second only one before it.
         double counted = two ? (moved + lastTrade) / 2 : moved;
@@ -511,7 +555,11 @@ public sealed class EconomyPlace
         (tradeBefore, lastTrade) = (lastTrade, moved);
         q.Clear();
         foreach (int id in partners.Keys.ToList())
-            if ((partners[id] *= 0.5) < 0.5) partners.Remove(id);
+            if ((partners[id] *= 0.5) < 0.5)
+            {
+                partners.Remove(id);
+                seaPartners.Remove(id);
+            }
         return output;
     }
 
@@ -597,6 +645,8 @@ public sealed class EconomyPlace
         line.Append('|').Append(insured ? 1 : 0).Append(';').Append(N(reserve)).Append(';').Append(N(paidIn)).Append(';').Append(N(paidOut)).Append(';').Append(N(q.cover));
         line.Append('|').Append(string.Join(";", shares.Select(static s => G(s))));
         line.Append('|').Append(N(q.supplied));
+        line.Append('|').Append(N(q.bySea)).Append(';').Append(q.stormbound);
+        line.Append('|').Append(string.Join(";", seaPartners.Where(partners.ContainsKey).Select(static id => id.ToString(CultureInfo.InvariantCulture))));
         return line.ToString();
     }
 
@@ -611,7 +661,7 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Supplied)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Stormbound)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
@@ -650,6 +700,10 @@ public sealed class EconomyPlace
         place.shares.AddRange(Part(13).Select(static s => (float)Math.Max(0, D(s))));
         // Supplies under a contract (CC4), since Framework 0.603.0.
         if (Part(14) is { Length: >= 1 } s) q.supplied = Math.Max(0, D(s[0]));
+        // Trade by sea and trips the sea turned back (ST2, ST3), and the partners by sea, since Framework 0.609.0.
+        if (Part(15) is { Length: >= 2 } sea) (q.bySea, q.stormbound) = (Math.Max(0, D(sea[0])), Math.Max(0, I(sea[1])));
+        foreach (string id in Part(16))
+            if (place.partners.ContainsKey(I(id))) place.seaPartners.Add(I(id));
         return place;
     }
 }

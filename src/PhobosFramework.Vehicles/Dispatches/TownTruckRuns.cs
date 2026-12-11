@@ -267,6 +267,9 @@ public class GameComponent_PhobosTownTrucks : GameComponent
 
     public void Add(TownTruckRun run) => runs.Add(run);
 
+    /// <summary>The run this pawn drives or skippers, or null.</summary>
+    public TownTruckRun? RunOf(Pawn pawn) => runs.Find(run => run.driver == pawn);
+
     public override void GameComponentTick()
     {
         if (runs.Count == 0 || Find.TickManager.TicksGame % LookTicks != 0) return;

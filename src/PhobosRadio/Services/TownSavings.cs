@@ -148,11 +148,11 @@ public static class TownSavings
 
     // ---- Trade and gifts ----
 
-    /// <summary>A trade with a town ended, with this much changing hands either way.</summary>
-    internal static void Traded(Settlement town, double value, bool away)
+    /// <summary>A trade with a town ended, with this much changing hands either way; <paramref name="bySea"/> with the skipper of one of its ships.</summary>
+    internal static void Traded(Settlement town, double value, bool away, bool bySea = false)
     {
-        // Radio 0.367.0 (EC1): the trade counts for the town's economy, whatever its radios.
-        LivingEconomy.Traded(town, value);
+        // Radio 0.367.0 (EC1): the trade counts for the town's economy, whatever its radios; by sea, it is marked so (ST2).
+        LivingEconomy.Traded(town, value, bySea);
         double silver = value * (away ? Rules.tradeShare : Rules.visitorShare);
         if (silver < 0.5 || !TownRadios.MayChange(town)) return;
         Put(town, TownRadios.Held(town), silver, ours: true);
@@ -219,8 +219,11 @@ public static class TownSavings
 
     internal static ThingDef KindOf(Thing thing) => (thing.GetInnerIfMinified() ?? thing).def;
 
-    /// <summary>The town a trade is with: the one traded in, by hand or by radio; or the nearest of a visiting trader's, who carries it home. Null for a ship, or the player's own.</summary>
-    internal static (Settlement Town, bool Away)? TownOf(ITrader trader)
+    /// <summary>
+    /// The town a trade is with: the one traded in, by hand or by radio; the home port of a ship's skipper who called (ST2, by sea); or the nearest of a
+    /// visiting trader's, who carries it home. Null for a ship in orbit, or the player's own.
+    /// </summary>
+    internal static (Settlement Town, bool Away, bool BySea)? TownOf(ITrader trader)
     {
         Settlement? town = trader switch
         {
@@ -228,10 +231,11 @@ public static class TownSavings
             RemoteTrader remote => remote.Ask.Town,
             _ => null,
         };
-        if (town != null) return town.Faction is { IsPlayer: false } ? (town, true) : null;
-        if (trader is not Pawn { Faction: { IsPlayer: false } faction, MapHeld: { } map }) return null;
+        if (town != null) return town.Faction is { IsPlayer: false } ? (town, true, false) : null;
+        if (trader is not Pawn { Faction: { IsPlayer: false } faction, MapHeld: { } map } pawn) return null;
+        if (SeaTrade.HomePortOf?.Invoke(pawn) is { Destroyed: false, Faction: { IsPlayer: false } } port) return (port, false, true);
         Settlement? nearest = Find.WorldObjects.Settlements.Where(each => each.Faction == faction).OrderBy(each => SpacePath.Apart(map.Tile, each.Tile)).FirstOrDefault();
-        return nearest == null ? null : (nearest, false);
+        return nearest == null ? null : (nearest, false, false);
     }
 
     /// <summary>A gift by drop pod, airdrop or supply run, before the game takes it.</summary>
@@ -290,7 +294,7 @@ public static class TownSavingsLosses
 [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
 public static class TownTradePatch
 {
-    public sealed record Agreed(Settlement Town, bool Away, bool Gift, List<(ThingDef Thing, int Count, float Worth)> ToThem, double ToUs);
+    public sealed record Agreed(Settlement Town, bool Away, bool Gift, List<(ThingDef Thing, int Count, float Worth)> ToThem, double ToUs, bool BySea);
 
     public static void Prefix(TradeDeal __instance, out Agreed? __state)
     {
@@ -305,7 +309,7 @@ public static class TownTradePatch
             if (each.ActionToDo == TradeAction.PlayerSells) toThem.Add((TownSavings.KindOf(each.AnyThing), count, each.BaseMarketValue));
             else toUs += count * each.BaseMarketValue;
         }
-        if (toThem.Count > 0 || toUs > 0) __state = new Agreed(place.Town, place.Away, TradeSession.giftMode, toThem, toUs);
+        if (toThem.Count > 0 || toUs > 0) __state = new Agreed(place.Town, place.Away, TradeSession.giftMode, toThem, toUs, place.BySea);
     }
 
     public static void Postfix(bool __result, Agreed? __state)
@@ -314,6 +318,6 @@ public static class TownTradePatch
         // A set sold to a visitor is their trade goods; one brought to a town goes up there.
         double value = deal.Away ? TownSavings.WithoutSets(deal.Town, deal.ToThem, deal.Gift) : deal.ToThem.Sum(static each => (double)each.Count * each.Worth);
         if (deal.Gift) TownSavings.Given(deal.Town, value);
-        else TownSavings.Traded(deal.Town, value + deal.ToUs, deal.Away);
+        else TownSavings.Traded(deal.Town, value + deal.ToUs, deal.Away, deal.BySea);
     }
 }

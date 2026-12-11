@@ -262,6 +262,13 @@ is a recovery, not a boom.
   what it paid you in trade**: to your caravan there, into your account with its people, or it owes you. Half its worth helps the town
   recover the next quadrum. **Fuel to a town at war costs 3 goodwill with each of its enemies**, said in the letter before you choose;
   medicine and lime never do. Setting: **Supply contracts**, on.
+- **Ports and trade by sea** (from Radio Framework 0.396.0): a town by the sea or a lake is **a port**, and with Odyssey one on a bay, an
+  archipelago, a fjord and the like has **a sheltered harbour**; its card on the economy page says so. **What you trade with the skipper of
+  a ship that calls counts for her own home port**, as trade by sea, and the card says how much of its trade came by sea. **When the sea is
+  too rough for a ship to come in, her port loses half of what a trading party brings (75 silver)**, the trip sailed for nothing; a ship
+  turned back for want of a berth costs it nothing, as that is your harbour. Ports whose ships sail between them become **partners across
+  the water**, so their good and hard times reach each other by ship; no ships sail between towns yet, so for now a port's sea trade is
+  what its ships trade at your jetty.
 
 **The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
 small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written

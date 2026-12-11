@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.609.0] - 2026-12-11 - Draft
+
+### Changed
+
+- **Trade with a calling ship's skipper counts for the port she sailed from.** When a coastal friend's boat calls at your jetty, what you
+  trade with her skipper now counts for her own home town's economy, as trade by sea, rather than for the nearest town of her side. When the
+  sea is too rough for her to come in, her home port's economy loses what the trip would have brought (the living economy's coastal trade
+  by sea, ST1 to ST3; the Radio Framework counts it).
+
+### For modders
+
+- **Ports, which towns are ports** (Phobos.Framework.WorldMap): Ports.Is(town) is true for a town with sea or a lake shore beside its tile,
+  the same test ships that call choose their home towns by, which now use it (cargo by sea's OnCoast too). Ports.Sheltered(town) is true
+  where the tile also has a coastal landform: any coast feature whose parent sets coast sides, so Odyssey's bay, archipelago, fjord and the
+  rest count without a list of names, and so do another mod's children of them. Kept for the session, never saved. A code guard holds the
+  test in one place.
+- **SeaTrade, the seam between ships and the economy** (Phobos.Framework.WorldMap), like RoadTravellers.Arrived: Arrived(from, to, tile,
+  silver) when a ship of a port traded and sailed on (to is null for one that called at the colony), TurnedBack(from, tile, reason) when a
+  ship turned back, raised only for the reason SeaTrade.TooRough, and HomePortOf(pawn), the home port of a skipper trading ashore. Ships
+  that call raise the first two and set the third.
+- **EconomyPlace.Partnered**, the one place a road party or a ship makes two towns partners by the same silver; by sea it also marks the
+  trade as by sea and each town the other's partner by sea (EconomyPlace.seaPartners). Nothing sails between two towns yet: the coasters
+  of the living region's section H (ST4) will.
+- **A new economy cause, Stormbound**, last in EconomyCause, and EconomyQuadrum.bySea and stormbound, saved as the line's sixteenth field,
+  with the partners by sea as its seventeenth. Each trip the sea turned back costs its port seaTurnedBackShare (a new EconomyFigures field,
+  0.5) of arrivalSilver in its trade (EconomyRule.StormLoss); a quadrum where that is the largest silver change is named Stormbound.
+- **CompPhobosRegistry.PortPlace**, a boat's port as its world object while it stands, and GameComponent_PhobosTownTrucks.RunOf(pawn).
+- **SeaCallers.Plan and TurnedBack take the reason as a key** beside the text players read: Plan returns it as a fourth part, and TurnedBack
+  takes it as a fifth argument.
+
+### Save compatibility
+
+- Safe to add mid-game: the economy's saved lines gain two fields older ones lack, and whether a town is a port is worked out again each
+  session.
+
 ## [0.608.0] - 2026-12-11 - Draft
 
 ### For modders

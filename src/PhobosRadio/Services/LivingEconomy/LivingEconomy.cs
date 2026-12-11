@@ -348,13 +348,33 @@ public static partial class LivingEconomy
     internal static void Arrived(WorldObject_PhobosRoadTraveller party)
     {
         if (Measured(party.from) is not { } from || Measured(party.to) is not { } to) return;
-        double silver = F.arrivalSilver;
-        from.now.trade += silver;
-        to.now.trade += silver;
-        from.partners[party.to!.ID] = from.partners.TryGetValue(party.to.ID, out double a) ? a + silver : silver;
-        to.partners[party.from!.ID] = to.partners.TryGetValue(party.from.ID, out double b) ? b + silver : silver;
+        EconomyPlace.Partnered(from, party.from!.ID, to, party.to!.ID, F.arrivalSilver, bySea: false);
         to.lastArrival = Verse.Find.TickManager.TicksGame;
         if (Seen.Wants("radio.economy-measured", null, "arrived")) Seen.Note("radio.economy-measured", null, party.fromName + " to " + party.toName, "arrived");
+    }
+
+    /// <summary>
+    /// A ship of a port traded and sailed on (ST2). To another town: trade for both, each the other's partner by sea, as a road party makes them, so
+    /// the spill follows the sea route (fed by the coasters to come, ST4; a caller sails only to the colony). From the colony (<paramref name="to"/>
+    /// null): nothing more, as her trade was counted for her port, by sea, when the trade window closed.
+    /// </summary>
+    internal static void SeaArrived(Settlement from, Settlement? to, PlanetTile at, double silver)
+    {
+        if (to == null || Measured(from) is not { } port || Measured(to) is not { } other) return;
+        double carried = silver > 0 ? silver : F.arrivalSilver;
+        EconomyPlace.Partnered(port, from.ID, other, to.ID, carried, bySea: true);
+        other.lastArrival = Verse.Find.TickManager.TicksGame;
+        if (Seen.Wants("radio.economy-measured", null, "by sea"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap + " to " + to.LabelCap, "by sea", new[] { new KeyValuePair<string, double>("silver", carried) });
+    }
+
+    /// <summary>A ship of a port turned back because of the sea (ST3): the trip costs its port what it would have brought. Any other reason counts nothing.</summary>
+    internal static void SeaTurnedBack(Settlement from, PlanetTile at, string why)
+    {
+        if (why != SeaTrade.TooRough || Measured(from) is not { } port) return;
+        port.now.stormbound++;
+        if (Seen.Wants("radio.economy-measured", null, "stormbound"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap, "stormbound", new[] { new KeyValuePair<string, double>("silver", EconomyRule.StormLoss(1, F)) });
     }
 
     /// <summary>A party was robbed on the road (LR37): its town lost what it carried.</summary>
@@ -365,12 +385,16 @@ public static partial class LivingEconomy
         if (Seen.Wants("radio.economy-measured", null, "robbed")) Seen.Note("radio.economy-measured", null, party.fromName, "robbed");
     }
 
-    /// <summary>The colony traded with a town, there or with its visiting trader (LR29's figure): trade for the town, and the colony hears how it fares.</summary>
-    internal static void Traded(Settlement town, double value)
+    /// <summary>The colony traded with a town, there or with its visiting trader (LR29's figure): trade for the town, and the colony hears how it fares.
+    /// <paramref name="bySea"/>: with the skipper of one of its ships, so the same silver is also marked as trade by sea (ST2), never counted twice.</summary>
+    internal static void Traded(Settlement town, double value, bool bySea = false)
     {
         if (Measured(town) is not { } place || value <= 0) return;
         place.now.trade += value;
+        if (bySea) place.now.bySea += value;
         Heard(town);
+        if (bySea && Seen.Wants("radio.economy-measured", null, "by sea"))
+            Seen.Note("radio.economy-measured", null, town.LabelCap, "by sea", new[] { new KeyValuePair<string, double>("silver", value) });
         if (Seen.Wants("radio.economy-measured", null, "traded")) Seen.Note("radio.economy-measured", null, town.LabelCap, "traded", new[] { new KeyValuePair<string, double>("silver", value) });
     }
 
@@ -493,6 +517,7 @@ public static partial class LivingEconomy
         EconomyCause.Spill => "PhobosAlmanac_NameSpill".Translate().Resolve(),
         EconomyCause.Frost => "PhobosAlmanac_NameFrost".Translate().Resolve(),
         EconomyCause.Supplied => "PhobosAlmanac_NameSupplied".Translate().Resolve(),
+        EconomyCause.Stormbound => "PhobosAlmanac_NameStormbound".Translate().Resolve(),
         _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
     };
 
@@ -603,6 +628,25 @@ public static partial class LivingEconomy
         _ => "PhobosEconomy_Normal".Translate().Resolve(),
     };
 
+    /// <summary>
+    /// What the sea means to a town (ST1 to ST3), for its card on the Ledger: a port, sheltered or not; its trade by sea and its partners across the water
+    /// this quadrum; the trips the sea turned back. Null for a town that is no port.
+    /// </summary>
+    public static string? SeaLine(Settlement town)
+    {
+        if (!Ports.Is(town)) return null;
+        var parts = new List<string> { (Ports.Sheltered(town) ? "PhobosLedger_EconomyHarbour" : "PhobosLedger_EconomyPort").Translate().Resolve() };
+        if (Of(town) is { } place)
+        {
+            if (place.now.bySea > 0)
+                parts.Add("PhobosLedger_EconomyBySea".Translate(((float)place.now.SeaShare).ToStringPercent().Named("SHARE")).Resolve());
+            if (place.seaPartners.Count > 0) parts.Add("PhobosLedger_EconomySeaPartners".Translate(place.seaPartners.Count.Named("COUNT")).Resolve());
+            if (place.now.stormbound > 0)
+                parts.Add("PhobosLedger_EconomyStormbound".Translate(place.now.stormbound.Named("COUNT"), ((int)place.now.StormLoss(F)).Named("SILVER")).Resolve());
+        }
+        return string.Join(" ", parts);
+    }
+
     public static string GapText(double gap) => (gap >= 0 ? "+" : "") + (gap * 100).ToString("0.#") + "%";
 
     public static string CauseText(EconomyCause cause) => cause switch
@@ -620,6 +664,7 @@ public static partial class LivingEconomy
         EconomyCause.Spill => "PhobosEconomy_CauseSpill".Translate().Resolve(),
         EconomyCause.Frost => "PhobosEconomy_CauseFrost".Translate().Resolve(),
         EconomyCause.Supplied => "PhobosEconomy_CauseSupplied".Translate().Resolve(),
+        EconomyCause.Stormbound => "PhobosEconomy_CauseStormbound".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }
@@ -631,6 +676,9 @@ public static class LivingEconomyStartup
     static LivingEconomyStartup()
     {
         RoadTravellers.Arrived += LivingEconomy.Arrived;
+        // Coastal trade by sea (ST2, ST3): ships that sailed between ports, and trips the sea turned back.
+        SeaTrade.Arrived += LivingEconomy.SeaArrived;
+        SeaTrade.TurnedBack += LivingEconomy.SeaTurnedBack;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
         // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.

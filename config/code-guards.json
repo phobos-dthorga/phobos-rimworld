@@ -580,6 +580,13 @@
       "except": [
         {"path": "src/PhobosFramework/Space", "why": "the one place"}
       ]
+    },
+    {
+      "id": "port-test",
+      "rule": "Whether a town is a port is asked of Ports, so ships that call, cargo by sea and the economy's sea trade never disagree about a coast (ST1 in docs/development/living-economy-next.md).",
+      "use": "Ports.Is (src/PhobosFramework/WorldMap/Ports.cs)",
+      "pattern": "TileSea\\.WaterFor\\(\\s*\\w+\\.Tile\\s*\\)\\.Valid",
+      "files": ["src/**/*.cs"]
     }
   ]
 }

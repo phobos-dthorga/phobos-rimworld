@@ -404,8 +404,8 @@ public static class Contracts
     /// a part. About what failing the game's own trade request costs, as the town paid for goods it never saw.</summary>
     public const int CargoLostGoodwill = 15;
 
-    /// <summary>Whether a town lies on a coast or a lake shore.</summary>
-    public static bool OnCoast(Settlement town) => TileSea.WaterFor(town.Tile).Valid;
+    /// <summary>Whether a town lies on a coast or a lake shore: a port (<see cref="Ports.Is"/>).</summary>
+    public static bool OnCoast(Settlement town) => Ports.Is(town);
 
     /// <summary>
     /// The town the asking town buys the goods from: another town on a coast, of a faction not hostile to the player, within the Def's tiles, and
