@@ -65,6 +65,8 @@ public class CompProperties_PhobosLauncher : CompProperties
     public ThingDef? defaultPayload;
     /// <summary>The name its loaded payload is saved under; a mod whose saves already hold another gives that.</summary>
     public string saveKey = "PhobosLauncherLoaded";
+    /// <summary>The name the parts fitted to its loaded payload are saved under (Framework 0.617.0).</summary>
+    public string fittedSaveKey = "PhobosLauncherLoadedFitted";
 
     public CompProperties_PhobosLauncher() => compClass = typeof(CompPhobosLauncher);
 
@@ -73,7 +75,19 @@ public class CompProperties_PhobosLauncher : CompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (!parentDef.comps.Any(c => c is CompProperties_Refuelable)) yield return "a launcher is loaded as fuel, so it needs a CompProperties_Refuelable";
         if (saveKey.NullOrEmpty()) yield return "a launcher needs a saveKey";
+        if (fittedSaveKey.NullOrEmpty() || fittedSaveKey == saveKey) yield return "a launcher needs a fittedSaveKey of its own";
     }
+}
+
+/// <summary>
+/// A comp on a payload item that names the parts fitted to it before launch (Framework 0.617.0): a launcher with <see cref="CompPhobosLauncher"/>
+/// asks the item's comps as it is loaded, and the thing in orbit keeps their Def names (<see cref="WorldObject_PhobosSpaceThing.Has"/>). The
+/// Framework's building upgrades comp is one, so upgrades fitted to an item go up with it; the kit names nothing of the upgrades itself.
+/// </summary>
+public interface IPhobosFittedParts
+{
+    /// <summary>The parts fitted to it now.</summary>
+    IEnumerable<Def> FittedParts { get; }
 }
 
 /// <summary>
@@ -84,11 +98,32 @@ public class CompProperties_PhobosLauncher : CompProperties
 public class CompPhobosLauncher : ThingComp
 {
     ThingDef? loaded;
+    /// <summary>The Def names of the parts fitted to the item loaded (Framework 0.617.0), which the game's refuel uses up with it.</summary>
+    List<string> loadedFitted = new();
 
     public CompProperties_PhobosLauncher Props => (CompProperties_PhobosLauncher)props;
 
-    /// <summary>Notes the item a colonist loads.</summary>
-    public void NoteLoaded(ThingDef item) => loaded = item;
+    /// <summary>Notes the item a colonist loads, with nothing fitted to it.</summary>
+    public void NoteLoaded(ThingDef item)
+    {
+        loaded = item;
+        loadedFitted = new List<string>();
+    }
+
+    /// <summary>Notes the item a colonist loads, and the parts its comps say are fitted to it (<see cref="IPhobosFittedParts"/>, Framework
+    /// 0.617.0), which go up with it.</summary>
+    public void NoteLoaded(Thing item)
+    {
+        NoteLoaded(item.def);
+        if (item is not ThingWithComps withComps) return;
+        foreach (ThingComp comp in withComps.AllComps)
+            if (comp is IPhobosFittedParts parts)
+                foreach (Def def in parts.FittedParts)
+                    if (def != null && !loadedFitted.Contains(def.defName)) loadedFitted.Add(def.defName);
+    }
+
+    /// <summary>The Def names of the parts fitted to the payload loaded now (Framework 0.617.0); none when nothing is loaded or nothing was fitted.</summary>
+    public IReadOnlyList<string> LoadedFitted => loadedFitted;
 
     /// <summary>The item loaded and noted, or null.</summary>
     protected ThingDef? Noted => loaded;
@@ -101,6 +136,7 @@ public class CompPhobosLauncher : ThingComp
     {
         ThingDef? item = loaded;
         loaded = null;
+        loadedFitted = new List<string>();
         return item;
     }
 
@@ -132,7 +168,8 @@ public class CompPhobosLauncher : ThingComp
     /// <summary>
     /// Launches what is loaded: it is spent from the launcher, goes up as its kind's world object over the launcher's tile, and the rocket rises
     /// with smoke. Null, and nothing spent, when it cannot (<see cref="Refusal"/> says why) or the payload names no kind. Messages and letters
-    /// are the caller's.
+    /// are the caller's. The parts fitted to the payload go up with it (<see cref="WorldObject_PhobosSpaceThing.Fitted"/>, Framework 0.617.0),
+    /// set before <paramref name="prepare"/> runs.
     /// </summary>
     public T? Launch<T>(float headingRadians, float slotDegrees = 0f, Action<T, ThingDef>? prepare = null) where T : WorldObject_PhobosSpaceThing
     {
@@ -140,9 +177,14 @@ public class CompPhobosLauncher : ThingComp
         ThingDef? payload = loaded ?? Props.defaultPayload;
         if (PhobosSpacePayload.KindOf(payload) is not { } kind) return null;
         Map map = parent.Map;
+        List<string> fitted = loadedFitted;
         parent.TryGetComp<CompRefuelable>().ConsumeFuel(1f);
         TakeLoaded();
-        T thing = Orbit.Launch<T>(kind, map.Tile, headingRadians, slotDegrees, prepare: one => prepare?.Invoke(one, payload!));
+        T thing = Orbit.Launch<T>(kind, map.Tile, headingRadians, slotDegrees, prepare: one =>
+        {
+            one.Fit(fitted);
+            prepare?.Invoke(one, payload!);
+        });
         if (Props.rocket != null) SkyfallerMaker.SpawnSkyfaller(Props.rocket, parent.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(parent.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(parent.TrueCenter(), map, 3f);
@@ -153,6 +195,8 @@ public class CompPhobosLauncher : ThingComp
     {
         base.PostExposeData();
         Scribe_Defs.Look(ref loaded, Props.saveKey);
+        Scribe_Collections.Look(ref loadedFitted, Props.fittedSaveKey, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) loadedFitted ??= new List<string>();
     }
 }
 
@@ -167,6 +211,7 @@ public static class LauncherLoadPatch
     public static void Prefix(CompRefuelable __instance, List<Thing> fuelThings)
     {
         if (fuelThings is not { Count: > 0 } || __instance.parent.TryGetComp<CompPhobosLauncher>() is not { } launcher) return;
-        launcher.NoteLoaded(fuelThings[0].def);
+        // Framework 0.617.0: the item itself, so what was fitted to it is noted too.
+        launcher.NoteLoaded(fuelThings[0]);
     }
 }

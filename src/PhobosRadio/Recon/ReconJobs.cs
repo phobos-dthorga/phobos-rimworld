@@ -39,16 +39,20 @@ public class WorkGiver_PhobosReadReconPicture : WorkGiver_Scanner
     public override float GetPriority(Pawn pawn, TargetInfo t) => t.Thing.GetStatValue(StatDefOf.ResearchSpeedFactor);
 }
 
-/// <summary>Reading one picture: a quarter of an hour for a quick look, an hour for a wide look, two for a close one, sooner for a quick researcher.</summary>
+/// <summary>Reading one picture: a quarter of an hour for a quick look, an hour for a wide look, two for a close one, half as long again for radar, a
+/// quarter of an hour for a signals log (<see cref="ReconRule.ReadHours(ReconSense, ReconLook, bool)"/>), sooner for a quick researcher.</summary>
 public class JobDriver_PhobosReadReconPicture : JobDriver_PhobosAtResearchBench
 {
     float done;
 
     ReconPicture? Picture => ReconPictures.ByKey(job.count);
 
-    float Ticks => Picture is { } picture ? Math.Max(1f, (float)ReconRule.ReadHours(picture.look, picture.quick) * GenDate.TicksPerHour) : 1f;
+    float Ticks => Picture is { } picture ? Math.Max(1f, (float)ReconRule.ReadHours(picture.sense, picture.look, picture.quick) * GenDate.TicksPerHour) : 1f;
 
-    public override string GetReport() => job.def.reportString.Formatted((Picture?.place ?? "?").Named("PLACE")).Resolve();
+    /// <summary>What it is reading, by what took it (Radio 0.402.0): a picture, a heat or radar picture, or a signals log.</summary>
+    public override string GetReport() => Picture is { } picture
+        ? ("PhobosRadioRecon_Reading" + picture.sense).Translate(picture.place.Named("PLACE")).Resolve()
+        : job.def.reportString.Formatted("?".Named("PLACE")).Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {

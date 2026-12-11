@@ -489,6 +489,16 @@
     "2256": [{"key": "sea.weather", "variant": "weatherbound", "expect": {"waves": "> 0", "limit": "> 0"}}],
     "2263": [{"key": "sea.boarded", "expect": {"stacks": "> 0"}}],
     "2264": [{"key": "vehicles.sea-caller", "variant": "from traffic"}],
+    "2268": [{"key": "radio.recon-payloads"}],
+    "2269": {"parts": {
+      "a heat picture": [{"key": "radio.recon-picture", "variant": "Heat Wide"}],
+      "a radar picture": [{"key": "radio.recon-picture", "variant": "Radar Wide"}],
+      "a radar picture read": [{"key": "radio.recon-read", "variant": "Radar Wide"}]
+    }},
+    "2270": {"parts": {
+      "a station heard": [{"key": "radio.recon-heard"}],
+      "a signals log read": [{"key": "radio.recon-read", "variant": "Signals Wide"}]
+    }},
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],

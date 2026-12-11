@@ -64,9 +64,35 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     readonly List<PlanetTile> scratch = new();
     /// <summary>Its parts that look (Framework 0.613.0), found at its first look; never saved.</summary>
     List<WorldObjectComp_PhobosSpacePart>? parts;
+    /// <summary>The Def names of the parts fitted to its item before launch (Framework 0.617.0), kept as they were; saved.</summary>
+    List<string> fitted = new();
+
+    /// <summary>
+    /// The Def names of the parts fitted to the item it was launched from (Framework 0.617.0): a launcher with <see cref="CompPhobosLauncher"/>
+    /// notes them as the item is loaded (<see cref="IPhobosFittedParts"/>) and gives them to it at launch, so what a payload carries can be chosen
+    /// on the ground. Its parts ask <see cref="Has"/>; none for one launched another way, or before the kit kept them. Names, not Defs, so the
+    /// kit names nothing of the upgrades, and a part whose mod is removed is simply not had.
+    /// </summary>
+    public IReadOnlyList<string> Fitted => fitted;
+
+    /// <summary>Whether this part was fitted before launch.</summary>
+    public bool Has(Def def) => def != null && fitted.Contains(def.defName);
+
+    /// <summary>Sets the parts fitted before launch, by Def name: called by the launcher before <see cref="Launch"/>, or by a mod launching it
+    /// another way.</summary>
+    public void Fit(IEnumerable<string> defNames)
+    {
+        fitted = new List<string>();
+        foreach (string name in defNames)
+            if (!name.NullOrEmpty() && !fitted.Contains(name)) fitted.Add(name);
+    }
 
     /// <summary>The names its orbit is saved under. A mod whose saves already hold others overrides it with theirs.</summary>
     protected virtual SpaceSaveKeys SaveKeys => SpaceSaveKeys.Kit;
+
+    /// <summary>The name the parts fitted before launch are saved under (Framework 0.617.0; kept out of <see cref="SpaceSaveKeys"/>, whose shape
+    /// is promised). A mod whose saves already hold another overrides it.</summary>
+    protected virtual string FittedSaveKey => "PhobosSpaceFitted";
 
     /// <summary>Its height above the ground, in metres.</summary>
     public abstract double HeightMetres { get; }
@@ -224,6 +250,8 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
         Scribe_Values.Look(ref turnFromTick, keys.TurnFrom, -1L);
         Scribe_Values.Look(ref battery, keys.Battery, 1f);
         Scribe_Values.Look(ref life, keys.Life, SpaceLife.Sound);
+        Scribe_Collections.Look(ref fitted, FittedSaveKey, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) fitted ??= new List<string>();
     }
 
     /// <summary>Where a geostationary one stands: over the equator at a place's longitude, turned <paramref name="slotDegrees"/> east (SPL13).</summary>

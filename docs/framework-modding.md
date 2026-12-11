@@ -228,7 +228,9 @@ mods' parts where installed and always ours.
 
 ## Building upgrades
 
-Since 0.210.0 a placed building can take upgrades a builder fits, in XML alone. Give the building the comp, then write each upgrade:
+Since 0.210.0 a placed building can take upgrades a builder fits, in XML alone. Give the building the comp, then write each upgrade.
+Since 0.617.0 an item can carry the comp too: it takes upgrades while it lies on a home of the player's (an item has no faction, so that
+home stands for one), and keeps them when carried; a satellite's payload takes them up into orbit ([the satellite kit](modding/satellite-kit.md)):
 
 ```xml
 <!-- On the building's ThingDef, in its comps: -->

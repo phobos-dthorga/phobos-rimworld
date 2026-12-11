@@ -25,6 +25,12 @@ it, rename it, build it, and see it in the game. Every example below is taken wo
   ticking a comp.
 - **A launcher is loaded as fuel.** Its building needs a `CompProperties_Refuelable` that takes the payload items, with a capacity of 1
   and a consumption rate of 0. If the comp is missing, the game's config check says so. The kit notes which item a colonist loads.
+- **What is fitted to a payload goes up with it** (Framework 0.617.0). Give the payload item `CompProperties_PhobosBuildingUpgrades` and
+  write `PhobosBuildingUpgradeDef`s naming it ([building upgrades](../framework-modding.md#building-upgrades)): a constructor fits them while
+  the item lies on a home of the player's. The launcher notes them as the item is loaded (saved under its `fittedSaveKey`), and the thing in
+  orbit keeps their Def names: its parts ask `Has(def)`, or read `Fitted`. A mod launching another way calls `Fit` before `Launch`. The
+  launcher learns them from any comp on the item that is an `IPhobosFittedParts`, as the upgrades comp is.
+  The Radio's recon satellite carries its payloads this way.
 - **Launch with `Orbit.Launch`** from anywhere, or `CompPhobosLauncher.Launch` from a building. Inside a class derived from the kit's
   base, whose `Orbit` property shares the name, write `Phobos.Framework.Space.Orbit.Launch`.
 - **Cost**: the base does a modulo a tick, and every 250 ticks a few multiplications and a short walk to the tile beneath it. Its place

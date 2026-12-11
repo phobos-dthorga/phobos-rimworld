@@ -37,9 +37,16 @@ public static class BuildingWorks
         IReadOnlyList<IBuildingWork> all = MapRegistry<IBuildingWork>.On(map);
         for (int i = 0; i < all.Count; i++)
         {
-            if (all[i].Building.Faction == faction) yield return all[i];
+            if (OwnerOf(all[i].Building) == faction) yield return all[i];
         }
     }
+
+    /// <summary>
+    /// Whose a thing taking work is: its own faction; or, for an item, which has none, the player's while it lies on a home of theirs
+    /// (Framework 0.617.0, so an item such as a satellite awaiting launch takes upgrades; docs/development/recon-satellites.md, RS2 to RS4).
+    /// </summary>
+    public static Faction? OwnerOf(Thing thing) =>
+        thing.Faction ?? (thing.def.category == ThingCategory.Item && thing.MapHeld is { IsPlayerHome: true } ? Faction.OfPlayer : null);
 
     /// <summary>The work of this building that wants materials, or that is ready to be done.</summary>
     public static IBuildingWork? At(Thing? building, bool ready)

@@ -18,6 +18,11 @@ public sealed class ReconSeen : IExposable
     /// <summary>The town it was, for the economy's "known" gate (RS12); null for anything else, or once the town is gone.</summary>
     public Settlement? town;
     public bool besieged, hardship;
+    /// <summary>Whether it is made of metal to a radar (Radio 0.402.0, RS3): a convoy with vehicles, a ship or a boat.</summary>
+    public bool metal;
+    /// <summary>In a signals log (Radio 0.402.0, RS4): the bands it was heard on, in words (empty when it was not), and how strongly.</summary>
+    public string heardOn = "";
+    public ReconHeard heard;
 
     public void ExposeData()
     {
@@ -27,6 +32,9 @@ public sealed class ReconSeen : IExposable
         Scribe_References.Look(ref town, "PhobosReconTown");
         Scribe_Values.Look(ref besieged, "PhobosReconBesieged");
         Scribe_Values.Look(ref hardship, "PhobosReconHardship");
+        Scribe_Values.Look(ref metal, "PhobosReconMetal");
+        Scribe_Values.Look(ref heardOn, "PhobosReconHeardOn", "");
+        Scribe_Values.Look(ref heard, "PhobosReconHeard");
     }
 }
 
@@ -44,6 +52,8 @@ public sealed class ReconPicture : IExposable
     /// <summary>When it was taken, in game ticks.</summary>
     public int taken;
     public ReconLook look;
+    /// <summary>What took it (Radio 0.402.0): the camera, or a payload fitted before launch (RS2 to RS4).</summary>
+    public ReconSense sense;
     /// <summary>Its sharpness (<see cref="ReconRule.Sharpness"/>), worked out when it was taken.</summary>
     public float sharpness;
     /// <summary>Whether the player asked for it (a close look): such a picture is never pushed out for room (RS6).</summary>
@@ -64,6 +74,7 @@ public sealed class ReconPicture : IExposable
         Scribe_Values.Look(ref place, "PhobosReconPlace", "");
         Scribe_Values.Look(ref taken, "PhobosReconTaken");
         Scribe_Values.Look(ref look, "PhobosReconLook");
+        Scribe_Values.Look(ref sense, "PhobosReconSense", ReconSense.Light);
         Scribe_Values.Look(ref sharpness, "PhobosReconSharpness");
         Scribe_Values.Look(ref tasked, "PhobosReconTasked");
         Scribe_Values.Look(ref by, "PhobosReconBy", "");
@@ -83,7 +94,7 @@ public sealed class ReconPicture : IExposable
     /// <summary>A copy of it as its quick look, for a home.</summary>
     public ReconPicture QuickCopy(MapParent at) => new()
     {
-        id = id, tile = tile, place = place, taken = taken, look = look, sharpness = sharpness, tasked = tasked, by = by,
+        id = id, tile = tile, place = place, taken = taken, look = look, sense = sense, sharpness = sharpness, tasked = tasked, by = by,
         quickDown = quickDown, down = 0f, quick = true, home = at, seen = new List<ReconSeen>(seen),
     };
 }
@@ -103,11 +114,13 @@ public sealed class ReconTask : IExposable
 
 /// <summary>
 /// What a reading found at a place, as a dated mark on the world map (RS11): the lines found, when the picture was taken and read, and by whom.
-/// One a place, the newest picture's. Saved with the colony's pictures; forgotten once old enough.
+/// One a place and sense, the newest picture's (since Radio 0.402.0: a heat picture's mark does not wipe out a camera's). Saved with the colony's
+/// pictures; forgotten once old enough.
 /// </summary>
 public sealed class ReconMark : IExposable
 {
     public PlanetTile tile;
+    public ReconSense sense;
     public string place = "";
     public int taken, read;
     public string reader = "";
@@ -120,6 +133,7 @@ public sealed class ReconMark : IExposable
     public void ExposeData()
     {
         Scribe_Values.Look(ref tile, "PhobosReconMarkTile");
+        Scribe_Values.Look(ref sense, "PhobosReconMarkSense", ReconSense.Light);
         Scribe_Values.Look(ref place, "PhobosReconMarkPlace", "");
         Scribe_Values.Look(ref taken, "PhobosReconMarkTaken");
         Scribe_Values.Look(ref read, "PhobosReconMarkRead");

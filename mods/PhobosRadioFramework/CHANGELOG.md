@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.402.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Fit payloads to a recon satellite before launch.** Three new research projects unlock an infra-red camera, an imaging radar and a
+  signals receiver, each fitted by a constructor to a recon satellite lying in a stockpile (its Upgrades button), and each changing its
+  picture. They go up with it, and its page and launch letter say what it carries.
+- **Heat and radar pictures, by night as well as by day.** The infra-red camera finds fires, hearths and camps, but not cold ruins; the radar
+  finds walls and metal, so vehicles, ships and boats stand out where people on foot do not. Either takes the close looks you ask for in the
+  dark. Each picture is read at a research bench, like the camera's.
+- **Signals logs.** The receiver takes no pictures: it logs each town, camp or party on the move whose radio it hears from orbit, on which
+  bands and how strongly, worked out from the set's real power and distance. A town heard counts as heard of for the living economy.
+- **A mark for each kind of picture.** A place on the world map keeps what each kind of picture found, each with its own date.
+
+### Save compatibility
+
+- Safe to add to a running game. A recon satellite already in orbit carries its camera alone.
+
 ## [0.401.0] - 2026-12-11 - Draft
 
 ### Added

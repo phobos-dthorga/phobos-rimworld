@@ -18,10 +18,52 @@
     <researchViewY>3.20</researchViewY>
   </ResearchProjectDef>
 
+  <!-- Radio 0.402.0 (docs/development/recon-satellites.md, RS2 to RS4; the owner's card of 11 Dec 2026: the other payloads as upgrades of the recon
+       satellite, fitted before launch). Costs, work, research and every figure are authored, for the owner to revise. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ReconHeat</defName>
+    <label>infra-red imaging</label>
+    <description>A second, cooled camera that sees heat instead of light, to fit to a recon satellite before launch. It pictures by night as well as by day. Fires, hearths and engines stand out in its pictures; a cold ruin hardly shows.</description>
+    <baseCost>1800</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ReconSignals</defName>
+    <label>signals listening</label>
+    <description>A receiver that listens from orbit, to fit to a recon satellite before launch. It takes no pictures: it logs every station it hears under its track, on which bands and how strongly, day and night. A camp that keeps quiet to the eye gives itself away by its radio.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>3.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ReconRadar</defName>
+    <label>imaging radar</label>
+    <description>A radar that pictures the ground from orbit, to fit to a recon satellite before launch. It sees by night as well as by day, and finds metal: vehicles, ships and boats stand out where people on foot do not.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+      <li>PhobosRadio_Radar</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>4.00</researchViewY>
+  </ResearchProjectDef>
+
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteRecon</defName>
     <label>recon satellite</label>
-    <description>An earth-watching camera satellite on its transport cradle, its telescope tube capped. In orbit it pictures what lies along its track by day: towns, camps, ruins, convoys and fights. Each picture is a large file, kept in its memory until it passes over a home whose radio station has a data modem, and sent down there at the speed the link allows, a small quick look of each first. A researcher reads the pictures at a research bench, and what was seen goes on the world map with its date. Ask it for a close look of any place, and it takes one the next time it passes over in daylight. It passes on no calls and no mail. Load it into a launch silo to put it in orbit.</description>
+    <description>An earth-watching camera satellite on its transport cradle, its telescope tube capped. In orbit it pictures what lies along its track by day: towns, camps, ruins, convoys and fights. Each picture is a large file, kept in its memory until it passes over a home whose radio station has a data modem, and sent down there at the speed the link allows, a small quick look of each first. A researcher reads the pictures at a research bench, and what was seen goes on the world map with its date. Ask it for a close look of any place, and it takes one the next time it passes over in daylight. It passes on no calls and no mail. Before it goes up, a constructor can fit it with an infra-red camera, an imaging radar or a signals receiver, once each is researched. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Satellites/SatelliteRecon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -60,7 +102,39 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <!-- Radio 0.402.0 (RS2 to RS4): its payloads are fitted to it as upgrades while it lies on a home of the player's, and go up with it. -->
+    <comps>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
     <modExtensions>
+      <!-- Its picture with a payload fitted: the radar's when it carries one, else the infra-red camera's, else the receiver's. -->
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeReconRadar</li></with>
+            <texPath>Phobos/Radio/Things/Satellites/SatelliteReconRadar</texPath>
+            <drawSize>(1.6,1.6)</drawSize>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeReconHeat</li></with>
+            <without><li>PhobosRadio_UpgradeReconRadar</li></without>
+            <texPath>Phobos/Radio/Things/Satellites/SatelliteReconHeat</texPath>
+            <drawSize>(1.6,1.6)</drawSize>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeReconSignals</li></with>
+            <without>
+              <li>PhobosRadio_UpgradeReconRadar</li>
+              <li>PhobosRadio_UpgradeReconHeat</li>
+            </without>
+            <texPath>Phobos/Radio/Things/Satellites/SatelliteReconSignals</texPath>
+            <drawSize>(1.6,1.6)</drawSize>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
       <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
         <kind>PhobosRadio_SpaceKindRecon</kind>
         <relaysCalls>false</relaysCalls>
@@ -71,6 +145,69 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!-- Radio 0.402.0: the payloads, fitted to the recon satellite before launch (RS2 to RS4). Each weighs what it is made of; costs, work and skill are
+       authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeReconHeat</defName>
+    <label>infra-red camera</label>
+    <description>A second, cooled camera beside the first, which sees heat. It takes its own pictures by night as well as by day, coarser than the camera's: a town's hearths, a camp's fires and a fight's burning show plainly, a column of people less so, and a cold ruin or an old wreck hardly at all. In the dark it takes the close looks you ask for. Its pictures are half the size of the camera's.</description>
+    <buildings>
+      <li>PhobosRadio_SatelliteRecon</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <Gold>5</Gold>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>3000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_ReconHeat</researchPrerequisite>
+    <grants>
+      <li>PhobosRadio.ReconHeat</li>
+    </grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeReconRadar</defName>
+    <label>imaging radar</label>
+    <description>A long flat radar antenna along the satellite's side. It pictures the ground by night as well as by day, through its own signal. Walls and metal stand out to it: towns, ruins, wrecks, and vehicles, ships and boats on the move, where people and animals on foot barely show. Its pictures are large, twice the camera's, and slow to read by eye.</description>
+    <buildings>
+      <li>PhobosRadio_SatelliteRecon</li>
+    </buildings>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <work>5000</work>
+    <constructionSkill>10</constructionSkill>
+    <researchPrerequisite>PhobosRadio_ReconRadar</researchPrerequisite>
+    <grants>
+      <li>PhobosRadio.ReconRadar</li>
+    </grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeReconSignals</defName>
+    <label>signals receiver</label>
+    <description>Antennas and a receiver that listen from orbit. It takes no pictures: day and night it logs each place under its wide track where a station sends on 2 m, 70 cm or the other bands above HF, how strongly it came, and whose it is. A town's radio, and the radios a raiding camp or a party on the move carries, give them away; one that has none, or only listens, stays unheard. Its logs are small, and quick to read.</description>
+    <buildings>
+      <li>PhobosRadio_SatelliteRecon</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>2000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_ReconSignals</researchPrerequisite>
+    <grants>
+      <li>PhobosRadio.ReconSignals</li>
+    </grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- Its downlink: the mail satellite's bands and modems, with a small steered antenna of 8 dBi (between the mail satellite's 2 and the geostationary
        one's 13) [authored]. At its best a pass brings down a wide look and many quick looks; a close look takes several passes. A faster microwave
@@ -129,6 +266,39 @@
         <closeMegabytes>200</closeMegabytes>
         <quickMegabytes>0.5</quickMegabytes>
         <wideAgainHours>12</wideAgainHours>
+        <!-- Radio 0.402.0: the payloads fitted before launch (RS2 to RS4) [authored]. Heat: half the camera's detail, half its sizes (fewer, coarser
+             pixels). Radar: three quarters of its detail, twice its sizes (its raw echoes are large). Signals: no picture; it hears to eight tiles either
+             side, a log of a quarter of a megabyte for each place heard, each place again after six hours, through a station's 0 dBi toward the sky. -->
+        <payloads>
+          <li>
+            <sense>Heat</sense>
+            <upgrade>PhobosRadio_UpgradeReconHeat</upgrade>
+            <share>0.5</share>
+            <wideHalfTiles>2</wideHalfTiles>
+            <wideMegabytes>10</wideMegabytes>
+            <closeMegabytes>100</closeMegabytes>
+            <quickMegabytes>0.25</quickMegabytes>
+            <wideAgainHours>12</wideAgainHours>
+          </li>
+          <li>
+            <sense>Radar</sense>
+            <upgrade>PhobosRadio_UpgradeReconRadar</upgrade>
+            <share>0.75</share>
+            <wideHalfTiles>2</wideHalfTiles>
+            <wideMegabytes>40</wideMegabytes>
+            <closeMegabytes>400</closeMegabytes>
+            <quickMegabytes>0.5</quickMegabytes>
+            <wideAgainHours>12</wideAgainHours>
+          </li>
+          <li>
+            <sense>Signals</sense>
+            <upgrade>PhobosRadio_UpgradeReconSignals</upgrade>
+            <wideHalfTiles>8</wideHalfTiles>
+            <wideMegabytes>0.25</wideMegabytes>
+            <wideAgainHours>6</wideAgainHours>
+            <skyGainDbi>0</skyGainDbi>
+          </li>
+        </payloads>
       </li>
     </comps>
   </WorldObjectDef>

@@ -59,7 +59,7 @@
 | **Geostationary** (its own research) | 4 | **Always up** for about a third of the world. Calls, mail, and **aircraft in flight with their own radio**. Too far for a hand-held |
 | **Big-dish** (research **unfolding dishes**) | 12 | Geostationary, and **a plain UHF hand-held reaches it**, with nothing to point. 250 plasteel, 60 gold, 16 components, 12 advanced, 900 chemfuel, Crafting 14. **One launch in ten, its dish sticks** for 3 to 15 days |
 | **Radio telescope** | None | [Maps the galaxy](radio-telescopes.md#a-telescope-in-orbit) |
-| **Recon** (its own research) | None | [Pictures the world](#recon-pictures) along its track by day |
+| **Recon** (its own research) | None | [Pictures the world](#recon-pictures) along its track by day; [payloads](#payloads-heat-radar-and-listening) for night, metal and radios |
 
 - **Batteries last about a year.** A worn satellite is quiet over the night side, and may go silent for good. Launch another in time.
 - **Satellite tracking** (an upgrade for the desk and terminal) keeps the whole pass clean; without it a satellite low in the sky is a few decibels worse.
@@ -86,6 +86,22 @@ satellites** (after communications satellites), make one at the fabrication benc
   look shows a wreck, or whether a town is in hard times.
 - **What was read goes on the world map as a mark with its age**, fading over two months; hover over it, or click it, for what was seen
   and when. A town in a picture counts as heard of for [the living economy](radio-towns.md#good-times-and-hard-times-the-living-economy) from the picture's date.
+
+### Payloads: heat, radar and listening
+
+**Fit them before launch: once a satellite is in orbit, what it carries is fixed.** Research each one (after recon satellites), then select
+a recon satellite **lying in a stockpile on one of your homes** and press **Upgrades**. A constructor brings the parts and fits it. A
+satellite may carry all three, and its picture shows the radar first, then the infra-red camera, then the receiver.
+
+| Payload | Research | What it does |
+| --- | --- | --- |
+| **Infra-red camera** | infra-red imaging | Pictures **by night as well as by day**, half as sharp as the camera. Fires, hearths and camps stand out; people on the move less so; a cold ruin or an old wreck hardly at all. Shows a town's hard times by its cold hearths |
+| **Imaging radar** | imaging radar (needs radar) | Pictures **by night as well as by day**. Walls and metal stand out: towns, ruins, wrecks, and **vehicles, ships and boats**, where people on foot barely show. Never shows hard times. Its pictures are twice the camera's size and take half as long again to read |
+| **Signals receiver** | signals listening | Takes no pictures. Day and night it **logs each town, camp or party on the move whose radio it hears**, eight tiles either side of its track, on which bands (VHF and up; not HF) and how strongly. A log is small and takes a quarter of an hour to read. A town heard counts as heard of |
+
+- **Each payload takes its own pictures**, so a satellite carrying more **fills its memory faster**: the Sweep button narrows all of them.
+- **A close look you ask for** is taken by the camera by day; in the dark, by the infra-red camera or the radar if one is fitted.
+- **A place keeps a mark for each kind of picture**, each with its own date; the patch on the map takes the colour of the newest.
 
 ## Antennas for the sky
 

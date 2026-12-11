@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Skies;
+using Phobos.Framework.TopUp;
 using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -16,7 +17,8 @@ namespace Phobos.Radio.Recon;
 /// The colony's recon pictures (Radio 0.398.0; docs/development/recon-satellites.md, RS5 to RS9, RS11 and RS12): what the world holds at a place when
 /// a picture is taken, the pictures coming down from each recon satellite over a pass at the link's real speed (their quick looks first), those at
 /// home waiting to be read by eye at a research bench, and the dated marks the readings leave on the world map. A town seen in a picture counts as
-/// heard of for the living economy, from the picture's date.
+/// heard of for the living economy, from the picture's date. Since Radio 0.402.0 the payloads fitted before launch (RS2 to RS4) add heat and radar pictures
+/// and signals logs, each read the same way, and each place keeps a mark for each sense.
 /// <para>What is saved: the pictures at home, the marks and the next picture's number; those aboard are saved with their satellite's camera. Never a
 /// roll: what a picture shows is what the world held, and what a reader finds follows from its sharpness alone (<see cref="ReconRule"/>).</para>
 /// <para>Cost: with no recon satellite up, a flag read every 250 ticks. With one, every 250 ticks a walk over the world's objects for the cameras, and,
@@ -37,9 +39,28 @@ public static class ReconPictures
     static List<ReconMark> marks = new();
     static int nextId = 1;
     static bool flying;
+    /// <summary>The marks by place, newest first, made again only when the marks change (Radio 0.402.0): the map draws one patch a place.</summary>
+    static Dictionary<PlanetTile, List<ReconMark>>? byTile;
 
     public static IReadOnlyList<ReconPicture> Waiting => waiting;
     public static IReadOnlyList<ReconMark> Marks => marks;
+
+    /// <summary>Every place with a mark, and its marks, newest first (one a sense).</summary>
+    public static IReadOnlyDictionary<PlanetTile, List<ReconMark>> MarksByTile
+    {
+        get
+        {
+            if (byTile != null) return byTile;
+            byTile = new Dictionary<PlanetTile, List<ReconMark>>();
+            foreach (ReconMark mark in marks)
+            {
+                if (!byTile.TryGetValue(mark.tile, out List<ReconMark>? at)) byTile[mark.tile] = at = new List<ReconMark>();
+                at.Add(mark);
+            }
+            foreach (List<ReconMark> at in byTile.Values) at.Sort((x, y) => y.taken.CompareTo(x.taken));
+            return byTile;
+        }
+    }
 
     /// <summary>Every recon satellite's camera, working or not.</summary>
     public static IEnumerable<WorldObjectComp_ReconCamera> Cameras()
@@ -52,7 +73,7 @@ public static class ReconPictures
 
     public static void Clear()
     {
-        (waiting, marks, nextId, flying) = (new List<ReconPicture>(), new List<ReconMark>(), 1, false);
+        (waiting, marks, nextId, flying, byTile) = (new List<ReconPicture>(), new List<ReconMark>(), 1, false, null);
     }
 
     public static void ExposeData()
@@ -65,6 +86,7 @@ public static class ReconPictures
         marks ??= new List<ReconMark>();
         waiting.RemoveAll(one => one == null);
         marks.RemoveAll(one => one == null);
+        byTile = null;
         // A save may hold a camera up: the first look finds it.
         flying = true;
     }
@@ -88,13 +110,58 @@ public static class ReconPictures
     internal static ReconSeen? Record(WorldObject thing)
     {
         if (KindOf(thing) is not { } kind) return null;
-        var seen = new ReconSeen { kind = kind, label = thing.LabelCap, faction = thing.Faction?.Name ?? "" };
+        var seen = new ReconSeen { kind = kind, label = thing.LabelCap, faction = thing.Faction?.Name ?? "", metal = Metal(thing) };
         if (thing is Settlement town)
         {
             seen.town = town;
             seen.besieged = LivingEconomy.Besieged(town);
             seen.hardship = LivingEconomy.Hardship(town) >= HardTimes;
         }
+        return seen;
+    }
+
+    /// <summary>Whether a thing on the move is made of metal to a radar (RS3): a ship, a boat voyage, a road party with a vehicle riding along, or a caravan
+    /// with a vehicle in it. Read from what it is, never a roll.</summary>
+    static bool Metal(WorldObject thing) => thing switch
+    {
+        WorldObject_PhobosShip or WorldObject_PhobosPassage => true,
+        WorldObject_PhobosRoadTraveller traveller => traveller.vehicle != null,
+        Caravan caravan => caravan.PawnsListForReading.Any(pawn => TopUps.IsVehicle(pawn)),
+        _ => false,
+    };
+
+    /// <summary>
+    /// What a signals receiver hears of a world object from orbit (Radio 0.402.0, RS4), as a log keeps it: the bands its radio sends on that reach the
+    /// satellite above the weakest it logs, and how strongly the best of them came. A town's radio is its own set (<see cref="SettlementRadios.EndOf"/>);
+    /// a camp's or a party's on the move is the set its faction's raiders carry. Its power and frequency go through free space to the satellite, its antenna
+    /// giving <paramref name="skyGainDbi"/> toward it [authored]. HF is not heard [simplification: from orbit most of it turns back off the sky]. A station
+    /// that sends is heard on any pass over it, as it keeps its watch [simplification: no schedule of its calls is kept]. Null when nothing is heard, never a
+    /// roll; never the player's own.
+    /// </summary>
+    internal static ReconSeen? Listen(WorldObject thing, WorldObject_PhobosSatellite satellite, double angle, float skyGainDbi)
+    {
+        if (KindOf(thing) == null || thing.Faction is not { IsPlayer: false } faction) return null;
+        RadioEndpoint? end = thing is Settlement town ? SettlementRadios.EndOf(town)?.End
+            : SettlementRadios.KitOf(faction.def) is { radio: { } set } ? SettlementRadios.EndFor(set) : null;
+        if (end == null) return null;
+        double radius = RadioRulesDef.Current.orbitPlanetRadiusMetres, height = satellite.HeightMetres;
+        if (!ReconRule.InView(radius, height, angle)) return null;
+        double metres = ReconRule.SlantMetres(radius, height, angle), best = double.NegativeInfinity;
+        var on = new List<string>();
+        foreach (BandDef band in end.Bands)
+        {
+            if (band.path == BandPath.Hf) continue;
+            double dbm = ReconRule.HeardDbm(end.TransmitPowerWatts, skyGainDbi, band.centreMHz, metres);
+            if (ReconRule.Heard(dbm) == null) continue;
+            on.Add(band.ShortLabel);
+            best = System.Math.Max(best, dbm);
+        }
+        if (on.Count == 0 || Record(thing) is not { } seen) return null;
+        seen.heardOn = on.ToCommaList(useAnd: true);
+        seen.heard = ReconRule.Heard(best) ?? ReconHeard.Faint;
+        if (Seen.Wants("radio.recon-heard", null, seen.heard.ToString()))
+            Seen.Note("radio.recon-heard", null, satellite.Label + " heard " + seen.label + " on " + seen.heardOn, seen.heard.ToString(),
+                new[] { new KeyValuePair<string, double>("dbm", best), new KeyValuePair<string, double>("km", metres / 1000.0) });
         return seen;
     }
 
@@ -105,16 +172,16 @@ public static class ReconPictures
         return "PhobosRadioRecon_Ground".Translate(Find.WorldGrid[tile].PrimaryBiome.label.Named("GROUND")).Resolve();
     }
 
-    /// <summary>Whether a place has a picture taken since then: aboard any recon satellite, at home, or behind its mark.</summary>
-    internal static bool PicturedSince(PlanetTile tile, int since)
+    /// <summary>Whether a place has a picture by this sense taken since then: aboard any recon satellite, at home, or behind its mark.</summary>
+    internal static bool PicturedSince(PlanetTile tile, int since, ReconSense sense)
     {
         foreach (ReconMark mark in marks)
-            if (mark.tile == tile && mark.taken >= since) return true;
+            if (mark.tile == tile && mark.sense == sense && mark.taken >= since) return true;
         foreach (ReconPicture picture in waiting)
-            if (picture.tile == tile && picture.taken >= since) return true;
+            if (picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
         foreach (WorldObjectComp_ReconCamera camera in Cameras())
             foreach (ReconPicture picture in camera.Aboard)
-                if (picture.tile == tile && picture.taken >= since) return true;
+                if (picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
         return false;
     }
 
@@ -122,10 +189,13 @@ public static class ReconPictures
     internal static void Taken(WorldObjectComp_ReconCamera camera, ReconPicture picture)
     {
         flying = true;
-        if (Seen.Wants("radio.recon-picture", null, picture.look.ToString()))
-            Seen.Note("radio.recon-picture", null, camera.Satellite.Label + ", " + picture.place, picture.look.ToString(),
+        if (Seen.Wants("radio.recon-picture", null, Variant(picture.sense, picture.look.ToString())))
+            Seen.Note("radio.recon-picture", null, camera.Satellite.Label + ", " + picture.place, Variant(picture.sense, picture.look.ToString()),
                 new[] { new KeyValuePair<string, double>("sharpness", picture.sharpness), new KeyValuePair<string, double>("things", picture.seen.Count) });
     }
+
+    /// <summary>A note's case for a picture: the camera's as before (Wide, Close, quick), another sense's with its name first (Heat Wide).</summary>
+    static string Variant(ReconSense sense, string look) => sense == ReconSense.Light ? look : sense + " " + look;
 
     /// <summary>A close look asked for could not be taken: the memory is full of pictures asked for, or on their way. A message says so.</summary>
     internal static void NoRoom(WorldObjectComp_ReconCamera camera, ReconPicture picture) =>
@@ -168,15 +238,15 @@ public static class ReconPictures
 
     /// <summary>
     /// What came down at a home: every quick look first, oldest first, each a copy at home as soon as it is whole; then the pictures themselves, those
-    /// asked for first, then the oldest. A whole picture leaves the memory and takes its quick look's place at home.
+    /// asked for first, then the oldest. A whole picture leaves the memory and takes its quick look's place at home. A signals log has no quick look.
     /// </summary>
     static void Receive(WorldObjectComp_ReconCamera camera, Map map, double bits)
     {
-        double quickBits = camera.QuickBits;
         foreach (ReconPicture picture in camera.Aboard)
         {
             if (bits <= 0) return;
-            if (picture.quickDown >= quickBits - 1) continue;
+            double quickBits = camera.QuickBits(picture);
+            if (quickBits <= 0 || picture.quickDown >= quickBits - 1) continue;
             double takes = System.Math.Min(bits, quickBits - picture.quickDown);
             picture.quickDown += (float)takes;
             picture.down += (float)takes;
@@ -245,8 +315,9 @@ public static class ReconPictures
     }
 
     /// <summary>
-    /// Somebody has read a picture by eye: what the eye finds at its sharpness becomes the place's mark, dated by the picture, unless a newer picture's
-    /// mark is there; a town found counts as heard of from the picture's date (RS12); a line goes in the radio log.
+    /// Somebody has read a picture by eye: what the eye finds at its sharpness becomes the place's mark for that sense, dated by the picture, unless a newer
+    /// picture's mark by the same sense is there; a town found (or heard on the air, from a signals log) counts as heard of from the picture's date (RS12);
+    /// a line goes in the radio log.
     /// </summary>
     public static void Read(ReconPicture picture, Pawn reader)
     {
@@ -256,36 +327,42 @@ public static class ReconPictures
         ReconSeenKind? first = null;
         foreach (ReconSeen seen in picture.seen.OrderBy(one => one.kind))
         {
-            if (!ReconRule.Finds(seen.kind, sharp)) continue;
+            // A signals log lists what it heard: every line of it is found.
+            if (picture.sense != ReconSense.Signals && !ReconRule.Finds(seen.kind, picture.sense, seen.metal, sharp)) continue;
             first ??= seen.kind;
-            lines.Add(Line(seen, sharp));
+            lines.Add(Line(seen, sharp, picture.sense));
             if (seen.kind == ReconSeenKind.Town && seen.town is { Destroyed: false } town) LivingEconomy.SeenAt(town, picture.taken);
         }
-        ReconMark? mark = marks.FirstOrDefault(one => one.tile == picture.tile);
+        ReconMark? mark = marks.FirstOrDefault(one => one.tile == picture.tile && one.sense == picture.sense);
         if (mark == null || mark.taken < picture.taken || mark.taken == picture.taken && mark.quick && !picture.quick)
         {
-            if (mark == null) marks.Add(mark = new ReconMark { tile = picture.tile });
+            if (mark == null) marks.Add(mark = new ReconMark { tile = picture.tile, sense = picture.sense });
             (mark.place, mark.taken, mark.read, mark.reader, mark.first, mark.quick, mark.lines) =
                 (picture.place, picture.taken, Find.TickManager.TicksGame, reader.LabelShort, first is { } kind ? (int)kind : -1, picture.quick, lines);
+            byTile = null;
         }
         string found = lines.Count == 0 ? "PhobosRadioRecon_FoundNothing".Translate().Resolve() : string.Join("; ", lines);
-        string text = "PhobosRadioRecon_Read".Translate(reader.LabelShort.Named("PAWN"), picture.place.Named("PLACE"),
+        string text = ("PhobosRadioRecon_Read" + picture.sense).Translate(reader.LabelShort.Named("PAWN"), picture.place.Named("PLACE"),
             (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod().Named("AGO"), found.Named("FOUND")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
         Messages.Message(text, new GlobalTargetInfo(picture.tile), MessageTypeDefOf.NeutralEvent);
-        if (Seen.Wants("radio.recon-read", reader, picture.quick ? "quick" : picture.look.ToString()))
-            Seen.Note("radio.recon-read", reader, picture.place + ": " + found, picture.quick ? "quick" : picture.look.ToString(),
+        if (Seen.Wants("radio.recon-read", reader, Variant(picture.sense, picture.quick ? "quick" : picture.look.ToString())))
+            Seen.Note("radio.recon-read", reader, picture.place + ": " + found, Variant(picture.sense, picture.quick ? "quick" : picture.look.ToString()),
                 new[] { new KeyValuePair<string, double>("found", lines.Count) });
     }
 
-    /// <summary>One thing found, in words: what it is, whose, and a town's state where the picture is sharp enough to show it.</summary>
-    static string Line(ReconSeen seen, double sharp)
+    /// <summary>One thing found, in words: what it is, whose, and a town's state where the picture is sharp enough to show it to its sense; from a signals
+    /// log, the bands it was heard on and how strongly.</summary>
+    static string Line(ReconSeen seen, double sharp, ReconSense sense)
     {
         string line = ("PhobosRadioRecon_Seen" + seen.kind).Translate(seen.label.Named("NAME")).Resolve();
         if (seen.faction.Length > 0) line += " " + "PhobosRadioRecon_Whose".Translate(seen.faction.Named("FACTION")).Resolve();
+        if (sense == ReconSense.Signals)
+            return line + ", " + ("PhobosRadioRecon_Heard" + seen.heard).Translate(seen.heardOn.Named("BANDS")).Resolve();
+        if (sense == ReconSense.Radar && seen.metal && seen.kind == ReconSeenKind.Convoy) line += ", " + "PhobosRadioRecon_Metal".Translate().Resolve();
         if (seen.kind != ReconSeenKind.Town) return line;
         if (seen.besieged && ReconRule.ShowsSiege(sharp)) line += " " + "PhobosRadioRecon_Besieged".Translate().Resolve();
-        if (ReconRule.ShowsHardship(sharp)) line += " " + (seen.hardship ? "PhobosRadioRecon_HardTimes" : "PhobosRadioRecon_Ordinary").Translate().Resolve();
+        if (ReconRule.ShowsHardship(sense, sharp)) line += " " + (seen.hardship ? "PhobosRadioRecon_HardTimes" : "PhobosRadioRecon_Ordinary").Translate().Resolve();
         return line;
     }
 
@@ -294,7 +371,7 @@ public static class ReconPictures
     {
         if (marks.Count == 0) return;
         int before = Find.TickManager.TicksGame - Mathf.RoundToInt(ForgetDays * GenDate.TicksPerDay);
-        marks.RemoveAll(mark => mark.taken < before);
+        if (marks.RemoveAll(mark => mark.taken < before) > 0) byTile = null;
     }
 
     /// <summary>How plainly a mark shows: 1 while fresh, then fading to a quarter as it goes stale, until it is forgotten.</summary>

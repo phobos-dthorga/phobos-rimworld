@@ -113,6 +113,13 @@ class SatelliteSaveKeys(unittest.TestCase):
         launcher = class_body((ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpaceLaunch.cs').read_text(encoding='utf-8'), 'CompPhobosLauncher')
         self.assertEqual([], LOOK.findall(launcher), 'the kit launcher must save by its saveKey, never a fixed name')
         self.assertRegex(launcher, r'Scribe_Defs\.Look\(\s*ref\s+loaded\s*,\s*Props\.saveKey\s*\)')
+        # Framework 0.617.0: the upgrades fitted to what is loaded, under their own name, and the same on the thing in orbit.
+        self.assertRegex(launcher, r'Scribe_Collections\.Look\(\s*ref\s+loadedFitted\s*,\s*Props\.fittedSaveKey\s*,')
+        self.assertRegex((ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpaceLaunch.cs').read_text(encoding='utf-8'),
+                         r'public string fittedSaveKey = "PhobosLauncherLoadedFitted";')
+        base = class_body(self.kit, 'WorldObject_PhobosSpaceThing')
+        self.assertRegex(base, r'protected virtual string FittedSaveKey => "PhobosSpaceFitted";')
+        self.assertRegex(base, r'Scribe_Collections\.Look\(\s*ref\s+fitted\s*,\s*FittedSaveKey\s*,')
 
     def test_each_satellite_item_names_its_own_kind_in_the_orbit_it_flew(self):
         """Radio 0.390.0, the owner's card: one kind for each satellite item; the two geostationary items still fly geostationary."""
@@ -158,13 +165,18 @@ class SatelliteSaveKeys(unittest.TestCase):
         expected = {
             ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks', 'PhobosReconSweep'},
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
-                                               'PhobosReconHardship'},
+                                               'PhobosReconHardship',
+                                               # Radio 0.402.0 (RS3, RS4): metal to a radar, and what a signals log heard.
+                                               'PhobosReconMetal', 'PhobosReconHeardOn', 'PhobosReconHeard'},
             ('ReconPicture.cs', 'ReconPicture'): {'PhobosReconId', 'PhobosReconTile', 'PhobosReconPlace', 'PhobosReconTaken', 'PhobosReconLook',
                                                   'PhobosReconSharpness', 'PhobosReconTasked', 'PhobosReconBy', 'PhobosReconQuickDown', 'PhobosReconDown',
-                                                  'PhobosReconQuick', 'PhobosReconHome', 'PhobosReconSeen'},
+                                                  'PhobosReconQuick', 'PhobosReconHome', 'PhobosReconSeen',
+                                                  # Radio 0.402.0: what took it.
+                                                  'PhobosReconSense'},
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
-                                               'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines'},
+                                               'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',
+                                               'PhobosReconMarkSense'},
             ('ReconPictures.cs', 'ReconPictures'): {'PhobosReconWaiting', 'PhobosReconMarks', 'PhobosReconNextId'},
         }
         for (file, name), keys in expected.items():
@@ -173,7 +185,9 @@ class SatelliteSaveKeys(unittest.TestCase):
             self.assertEqual(keys, set(LOOK.findall(class_body(text, name))), f'{name} saves other keys than saves hold')
         # The kinds of thing a picture holds are saved by name: never renamed.
         rule = (ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'ReconRule.cs').read_text(encoding='utf-8')
-        for name in ('Town', 'Camp', 'Convoy', 'Fight', 'Wreck', 'Ruin', 'Wide', 'Close', 'Standard', 'Narrow', 'Broad'):
+        for name in ('Town', 'Camp', 'Convoy', 'Fight', 'Wreck', 'Ruin', 'Wide', 'Close', 'Standard', 'Narrow', 'Broad',
+                     # Radio 0.402.0: the senses and how strongly a station was heard.
+                     'Light', 'Heat', 'Radar', 'Signals', 'Faint', 'Clear', 'Strong'):
             self.assertRegex(rule, r'(?m)^\s+' + name + ',')
         # The satellite's own keys stay as they were: the camera adds none to it.
         self.assertEqual(SAVED, self.saved_keys())

@@ -101,4 +101,73 @@ public class ReconRuleTests
         Assert.Equal(1, ReconRule.OffTrack(0.05, 0.02), 6);
         Assert.Equal(1, ReconRule.OffTrack(0.01, 0), 6);
     }
+
+    // ---- The other payloads (Radio 0.402.0; RS2 to RS4) ----
+
+    [Fact]
+    public void OnlyTheCameraNeedsDaylight()
+    {
+        Assert.False(ReconRule.SeesInDark(ReconSense.Light));
+        Assert.True(ReconRule.SeesInDark(ReconSense.Heat));
+        Assert.True(ReconRule.SeesInDark(ReconSense.Radar));
+        // At night (no light) heat and radar keep their whole share; the camera's figure falls to its low-sun floor.
+        Assert.Equal(0.5, ReconRule.Sharpness(ReconSense.Heat, ReconLook.Wide, 0, 0, 0.5), 6);
+        Assert.Equal(ReconRule.LowSunKeeps, ReconRule.Sharpness(ReconSense.Light, ReconLook.Wide, 0, 0, 1), 6);
+    }
+
+    [Fact]
+    public void HeatFindsACampAndLosesARuin()
+    {
+        // A heat picture half as sharp as the camera's still finds a camp by its fires, where a cold ruin vanishes.
+        Assert.True(ReconRule.Finds(ReconSeenKind.Camp, ReconSense.Heat, false, 0.5));
+        Assert.False(ReconRule.Finds(ReconSeenKind.Ruin, ReconSense.Heat, false, 0.5));
+        Assert.True(ReconRule.Plainness(ReconSeenKind.Camp, ReconSense.Heat, false) > ReconRule.Plainness(ReconSeenKind.Camp));
+    }
+
+    [Fact]
+    public void RadarFindsMetalNotPeopleOnFoot()
+    {
+        Assert.True(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Radar, true, 0.75));
+        Assert.False(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Radar, false, 0.75));
+        // The camera does not tell a column of trucks from one on foot.
+        Assert.Equal(ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, true), ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, false));
+    }
+
+    [Fact]
+    public void HardTimesShowByLightAndHeatButNeverToRadar()
+    {
+        Assert.True(ReconRule.ShowsHardship(ReconSense.Light, 4));
+        Assert.True(ReconRule.ShowsHardship(ReconSense.Heat, 4));
+        Assert.False(ReconRule.ShowsHardship(ReconSense.Radar, 4));
+    }
+
+    [Fact]
+    public void ASlantRangeIsTheHeightOverheadAndLongerOffToTheSide()
+    {
+        const double radius = 6_371_000, height = 500_000;
+        Assert.Equal(height, ReconRule.SlantMetres(radius, height, 0), 3);
+        Assert.True(ReconRule.SlantMetres(radius, height, 0.1) > height);
+        Assert.True(ReconRule.InView(radius, height, 0.1));
+        // About 22 degrees round the planet a 500 km orbit has set.
+        Assert.False(ReconRule.InView(radius, height, 0.4));
+    }
+
+    [Fact]
+    public void AFiveWattSetIsHeardClearlyFromALowOrbit()
+    {
+        // 5 W (37 dBm) through 0 dBi on 440 MHz, 500 km up: free space takes about 139.3 dB, so about -102.3 dBm, a clear signal.
+        double dbm = ReconRule.HeardDbm(5, 0, 440, 500_000);
+        Assert.Equal(-102.3, dbm, 1);
+        Assert.Equal(ReconHeard.Clear, ReconRule.Heard(dbm));
+        Assert.Null(ReconRule.Heard(ReconRule.ListenDbm - 1));
+        Assert.Equal(ReconHeard.Strong, ReconRule.Heard(ReconRule.StrongDbm));
+    }
+
+    [Fact]
+    public void ASignalsLogIsQuickToReadAndRadarSlow()
+    {
+        Assert.Equal(0.25, ReconRule.ReadHours(ReconSense.Signals, ReconLook.Wide, false), 6);
+        Assert.Equal(1.5, ReconRule.ReadHours(ReconSense.Radar, ReconLook.Wide, false), 6);
+        Assert.Equal(ReconRule.ReadHours(ReconLook.Close, false), ReconRule.ReadHours(ReconSense.Heat, ReconLook.Close, false), 6);
+    }
 }

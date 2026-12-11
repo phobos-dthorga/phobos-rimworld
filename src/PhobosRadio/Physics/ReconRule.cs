@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio.Physics;
 
@@ -35,6 +36,30 @@ public enum ReconSeenKind
     Fight,
     Wreck,
     Ruin,
+}
+
+/// <summary>
+/// How a recon satellite senses a place (Radio 0.402.0; docs/development/recon-satellites.md, RS1 to RS4): its camera, and the payloads fitted to it
+/// before launch (the owner's card of 11 Dec 2026: the other payloads as upgrades of the recon satellite). Saved by name with each picture.
+/// </summary>
+public enum ReconSense
+{
+    /// <summary>The camera (RS1): seen light, by day only.</summary>
+    Light,
+    /// <summary>Infra-red (RS2): heat, by day or night.</summary>
+    Heat,
+    /// <summary>Radar imaging (RS3): by day or night, and it finds metal.</summary>
+    Radar,
+    /// <summary>Signals listening (RS4): no picture, a log of who transmits and how strongly.</summary>
+    Signals,
+}
+
+/// <summary>How strongly a station was heard from orbit (RS4) [authored thresholds, <see cref="ReconRule.ClearDbm"/> and <see cref="ReconRule.StrongDbm"/>].</summary>
+public enum ReconHeard
+{
+    Faint,
+    Clear,
+    Strong,
 }
 
 /// <summary>
@@ -78,6 +103,86 @@ public static class ReconRule
         ReconSeenKind.Convoy => 1.0,
         _ => 0.75,
     };
+
+    /// <summary>
+    /// How much of a picture a thing fills to a sense (Radio 0.402.0) [authored]. The camera's are <see cref="Plainness(ReconSeenKind)"/>. In heat
+    /// (RS2) a town's hearths and a camp's or a fight's fires stand out, people on the move less so, and a ruin or a wreck has gone cold. To radar
+    /// (RS3) walls and metal stand out: a town, a ruin, a wreck, and a convoy of vehicles or ships (<paramref name="metal"/>), while tents and people
+    /// on foot barely show. Signals listening takes no picture: what it hears is decided by <see cref="HeardDbm"/>, so nothing is plain to it.
+    /// </summary>
+    public static double Plainness(ReconSeenKind kind, ReconSense sense, bool metal) => sense switch
+    {
+        ReconSense.Heat => kind switch
+        {
+            ReconSeenKind.Town => 4.0,
+            ReconSeenKind.Camp or ReconSeenKind.Fight => 3.0,
+            ReconSeenKind.Convoy => 1.5,
+            ReconSeenKind.Wreck => 0.5,
+            _ => 0.25,
+        },
+        ReconSense.Radar => kind switch
+        {
+            ReconSeenKind.Town => 4.0,
+            ReconSeenKind.Ruin or ReconSeenKind.Wreck => 2.0,
+            ReconSeenKind.Fight => 1.5,
+            ReconSeenKind.Convoy => metal ? 3.0 : 0.5,
+            _ => 1.0,
+        },
+        ReconSense.Signals => 0.0,
+        _ => Plainness(kind),
+    };
+
+    /// <summary>Whether a sense takes pictures in the dark: all but the camera (RS2, RS3; RS4 takes none, but listens day and night).</summary>
+    public static bool SeesInDark(ReconSense sense) => sense != ReconSense.Light;
+
+    /// <summary>Whether a sense takes pictures a reader looks at, and close looks: all but signals listening.</summary>
+    public static bool Pictures(ReconSense sense) => sense != ReconSense.Signals;
+
+    /// <summary>
+    /// A picture's sharpness to a sense (Radio 0.402.0): as <see cref="Sharpness(ReconLook, double, double)"/>, times the sense's own share of the
+    /// camera's detail (from its Def), and in full light always for a sense that needs none.
+    /// </summary>
+    public static double Sharpness(ReconSense sense, ReconLook look, double offTrack, double light, double share) =>
+        share * Sharpness(look, offTrack, SeesInDark(sense) ? 1.0 : light);
+
+    /// <summary>Whether a thing is found by a reader in a picture of this sense and sharpness.</summary>
+    public static bool Finds(ReconSeenKind kind, ReconSense sense, bool metal, double sharpness, double needs = ByEye) =>
+        Plainness(kind, sense, metal) * sharpness >= needs;
+
+    /// <summary>Whether a town's hard times show to a sense: idle fields and empty yards by light, cold hearths in heat; never to radar [authored].</summary>
+    public static bool ShowsHardship(ReconSense sense, double sharpness, double needs = ByEye) =>
+        sense is ReconSense.Light or ReconSense.Heat && ShowsHardship(sharpness, needs);
+
+    // ---- Signals listening (RS4) ----
+
+    /// <summary>The weakest signal a listening satellite logs, in dBm [authored: a narrow voice channel's noise is about -130 dBm, and it wants
+    /// some 10 dB over that to tell a station apart].</summary>
+    public const double ListenDbm = -120.0;
+
+    /// <summary>Above these a station is logged as clear, and as strong [authored].</summary>
+    public const double ClearDbm = -110.0, StrongDbm = -95.0;
+
+    /// <summary>
+    /// The straight line from a satellite <paramref name="heightMetres"/> up to a place <paramref name="angleRadians"/> round the planet from the
+    /// point beneath it, in metres (the law of cosines across the planet's centre).
+    /// </summary>
+    public static double SlantMetres(double planetRadiusMetres, double heightMetres, double angleRadians)
+    {
+        double up = planetRadiusMetres + heightMetres;
+        return Math.Sqrt(Math.Max(0.0, planetRadiusMetres * planetRadiusMetres + up * up - 2.0 * planetRadiusMetres * up * Math.Cos(angleRadians)));
+    }
+
+    /// <summary>Whether a place <paramref name="angleRadians"/> round the planet from beneath a satellite sees it above its horizon.</summary>
+    public static bool InView(double planetRadiusMetres, double heightMetres, double angleRadians) =>
+        Math.Cos(angleRadians) >= planetRadiusMetres / (planetRadiusMetres + heightMetres);
+
+    /// <summary>What a satellite hears of a station sending <paramref name="watts"/> through <paramref name="gainDbi"/> on
+    /// <paramref name="megahertz"/>, from <paramref name="metres"/> away, in dBm: its power, its antenna, and the loss in free space.</summary>
+    public static double HeardDbm(double watts, double gainDbi, double megahertz, double metres) =>
+        10.0 * Math.Log10(Math.Max(1e-9, watts) * 1000.0) + gainDbi - PathLossRule.FreeSpaceDb(metres, megahertz);
+
+    /// <summary>How a level heard reads in the log; null below what is logged.</summary>
+    public static ReconHeard? Heard(double dbm) => dbm < ListenDbm ? null : dbm >= StrongDbm ? ReconHeard.Strong : dbm >= ClearDbm ? ReconHeard.Clear : ReconHeard.Faint;
 
     /// <summary>How much of the light the camera has, 0 to 1: none below the least sun it works in (night, or near it), 1 at full sun.</summary>
     public static double Light(double sunGlow, double leastGlow)
@@ -145,12 +250,21 @@ public static class ReconRule
     public static bool NearlyFull(double usedBits, double capacityBits, double pictureBits, bool anyLosable) =>
         anyLosable && capacityBits - usedBits < pictureBits;
 
-    /// <summary>How long reading a picture by eye takes, in hours [authored]: a quick look a quarter of an hour, a wide look one, a close look two.</summary>
     /// <summary>How much wider a sweep's strip is than the camera's own [authored]: a half for narrow, twice for broad.</summary>
     public static double SweepWidth(ReconSweep sweep) => sweep switch { ReconSweep.Narrow => 0.5, ReconSweep.Broad => 2.0, _ => 1.0 };
 
     /// <summary>How much longer a sweep lets a place be before a wide look again [authored]: twice for narrow, a half for broad.</summary>
     public static double SweepWait(ReconSweep sweep) => 1.0 / SweepWidth(sweep);
 
+    /// <summary>How long reading a picture by eye takes, in hours [authored]: a quick look a quarter of an hour, a wide look one, a close look two.</summary>
     public static double ReadHours(ReconLook look, bool quick) => quick ? 0.25 : look == ReconLook.Close ? 2.0 : 1.0;
+
+    /// <summary>The same for a sense (Radio 0.402.0) [authored]: a radar picture takes half as long again, its shapes being strange to the eye; a
+    /// signals log, a list, a quarter of an hour.</summary>
+    public static double ReadHours(ReconSense sense, ReconLook look, bool quick) => sense switch
+    {
+        ReconSense.Signals => 0.25,
+        ReconSense.Radar => 1.5 * ReadHours(look, quick),
+        _ => ReadHours(look, quick),
+    };
 }

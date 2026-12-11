@@ -1,0 +1,44 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteReconHeat.png",
+  "source": "assets/phobos-radio/generated/sat-recon-heat/sat-recon-heat-1.png",
+  "source_sha256": "6136d95f7f59f6d9ea34e58d45c80d22d35f23d37364985472179ae3dff65f14",
+  "target_sha256": "1ab9f426a68ab17761c8ba266c86dd610ca8807dde26ff6d2e504b7ad33fe437",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "6136d95f7f59f6d9ea34e58d45c80d22d35f23d37364985472179ae3dff65f14",
+  "holes": [
+    [
+      341,
+      51
+    ],
+    [
+      508,
+      51
+    ],
+    [
+      675,
+      51
+    ],
+    [
+      341,
+      960
+    ],
+    [
+      509,
+      960
+    ],
+    [
+      676,
+      960
+    ]
+  ],
+  "white_left": [],
+  "date": "2026-12-11T17:44:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

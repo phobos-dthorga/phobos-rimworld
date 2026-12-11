@@ -12,8 +12,9 @@ namespace Phobos.Radio.Recon;
 
 /// <summary>
 /// What the colony's recon pictures found, as dated marks on the world map (Radio 0.398.0; docs/development/recon-satellites.md, RS11), through the
-/// world map kit: a soft patch over each place read, coloured by the plainest thing found there, fading as it goes stale; its label says how old it
-/// is, and its card and selected pane what was found and when. Presentation only: the marks are <see cref="ReconPictures.Marks"/>.
+/// world map kit: a soft patch over each place read, coloured by the plainest thing its newest mark found there, fading as it goes stale; its label says
+/// how old it is, and its card and selected pane what each sense found and when (Radio 0.402.0: a place keeps a mark for each sense). Presentation only:
+/// the marks are <see cref="ReconPictures.MarksByTile"/>.
 /// <para>Cost: nothing unless the planet is shown. While it is, one mark a place read a frame; the card's text only while the mouse is over it.</para>
 /// </summary>
 public class WorldComponent_PhobosReconMarks : WorldComponent
@@ -23,20 +24,21 @@ public class WorldComponent_PhobosReconMarks : WorldComponent
     public override void WorldComponentUpdate()
     {
         if (!WorldRendererUtility.WorldSelected || ReconPictures.Marks.Count == 0) return;
-        foreach (ReconMark mark in ReconPictures.Marks)
+        foreach ((PlanetTile tile, List<ReconMark> at) in ReconPictures.MarksByTile)
         {
-            if (!mark.tile.Valid) continue;
+            if (!tile.Valid || at.Count == 0) continue;
+            ReconMark mark = at[0];
             Color colour = ColourOf(mark.First);
             colour.a = ReconPictures.Strength(mark);
-            KitGlobe.Mark(new KitGlobeMark(mark, Find.WorldGrid.GetTileCenter(mark.tile), mark.tile)
+            KitGlobe.Mark(new KitGlobeMark(mark, Find.WorldGrid.GetTileCenter(tile), tile)
             {
                 Shape = KitMarkShape.Patch,
                 Tiles = 1.5f,
                 Colour = colour,
                 Label = "PhobosRadioRecon_MarkLabel".Translate(Ago(mark).Named("AGO")).Resolve(),
                 LabelShow = KitLabelShow.OnHover,
-                Hover = () => Text(mark),
-                Selection = new ReconMarkSelection(mark),
+                Hover = () => Text(at),
+                Selection = new ReconMarkSelection(mark, at),
             });
         }
     }
@@ -53,13 +55,18 @@ public class WorldComponent_PhobosReconMarks : WorldComponent
 
     static string Ago(ReconMark mark) => (Find.TickManager.TicksGame - mark.taken).ToStringTicksToPeriod();
 
-    /// <summary>A mark in words: the place, what was found, when it was taken and who read it.</summary>
-    internal static string Text(ReconMark mark)
+    /// <summary>A place's marks in words: the place, then for each sense, newest first, what was found, when it was taken, by what and who read it.</summary>
+    internal static string Text(List<ReconMark> at)
     {
-        var lines = new List<string> { mark.place.CapitalizeFirst() };
-        if (mark.lines.Count == 0) lines.Add("PhobosRadioRecon_FoundNothing".Translate().Resolve());
-        else lines.AddRange(mark.lines.Select(line => "  - " + line));
-        lines.Add((mark.quick ? "PhobosRadioRecon_MarkQuick" : "PhobosRadioRecon_MarkWhole").Translate(Ago(mark).Named("AGO"), mark.reader.Named("PAWN")).Resolve());
+        var lines = new List<string> { at[0].place.CapitalizeFirst() };
+        foreach (ReconMark mark in at)
+        {
+            if (lines.Count > 1) lines.Add("");
+            if (mark.lines.Count == 0) lines.Add("PhobosRadioRecon_FoundNothing".Translate().Resolve());
+            else lines.AddRange(mark.lines.Select(line => "  - " + line));
+            lines.Add((mark.quick ? "PhobosRadioRecon_MarkQuick" : "PhobosRadioRecon_MarkWhole").Translate(Ago(mark).Named("AGO"), mark.reader.Named("PAWN"),
+                ("PhobosRadioRecon_By" + mark.sense).Translate().Named("BY")).Resolve());
+        }
         return string.Join("\n", lines);
     }
 }
@@ -68,10 +75,11 @@ public class WorldComponent_PhobosReconMarks : WorldComponent
 internal sealed class ReconMarkSelection : IKitGlobeSelection
 {
     readonly ReconMark mark;
+    readonly List<ReconMark> at;
 
-    public ReconMarkSelection(ReconMark mark) => this.mark = mark;
+    public ReconMarkSelection(ReconMark mark, List<ReconMark> at) => (this.mark, this.at) = (mark, at);
 
-    public string Inspect() => WorldComponent_PhobosReconMarks.Text(mark);
+    public string Inspect() => WorldComponent_PhobosReconMarks.Text(at);
 
     public IEnumerable<Gizmo> Gizmos()
     {

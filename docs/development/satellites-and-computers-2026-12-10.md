@@ -109,7 +109,7 @@ owner where its record says so. Each waits for the owner's word. The order is th
 | 6 | Files, disks, arrays of disks and the home server; data cable and switch; the radio station as the way out | CK13 to CK21, CK28, CK37 | 5 |
 | 7 | Jobs and number work; recon work-up on a machine; research | CK10 to CK12, CK29, CK30, RS10 | 4, 6 |
 | 7b | Server halls and the supercomputer | CK38, CK39 | 7 |
-| 8 | The other recon payloads: infra-red, radar imaging, signals listening | RS2 to RS4 | 4 |
+| 8 | The other recon payloads: infra-red, radar imaging, signals listening. **Built** (Radio 0.402.0), as upgrades of the recon satellite | RS2 to RS4 | 4 |
 | 9 | Wireless and power-line networking, with their radio noise | CK22 to CK27 | 6 |
 | 10 | The watch and the live view, with the bad-link picture | RS13 to RS18 | 4; a recording first |
 | 11 | Others' satellites, hiding from a pass, shooting one down | RS19 to RS24 | 4 |

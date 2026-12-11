@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.617.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Upgrades on items, and up with a payload.** An item can now take building upgrades while it lies on one of your homes, fitted by a
+  constructor as a building's are, and a launcher notes what was fitted to the payload loaded into it, so the thing it puts in orbit
+  carries the same upgrades. The Radio Framework's recon satellite uses it for its payloads.
+
+### Save compatibility
+
+- Safe to add to a running game. A satellite already in orbit has nothing fitted.
+
 ## [0.616.0] - 2026-12-11 - Draft
 
 ### Added

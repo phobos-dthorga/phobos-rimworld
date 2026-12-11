@@ -1,8 +1,10 @@
 # Recon satellites (10 Dec 2026)
 
 **Status (11 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
-with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)). RS2 to RS4, RS10 and RS13 to RS24 wait for later slices; the other payloads come next, then a microwave downlink (the owner's cards, 11 Dec), and each satellite can choose its sweep (Radio Framework 0.399.0). Rows RS1 to RS24. Both rounds of the owner's cards and the build order
-are in [the round's page](satellites-and-computers-2026-12-10.md).
+with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)); each satellite can choose its sweep (Radio Framework 0.399.0).
+**The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
+before launch ([how they were built](#how-the-other-payloads-were-built)). Not built: the microwave downlink (RS7, next), RS10, and RS13 to RS24. Rows RS1
+to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
 satellite in both code and ideas. Ours though will hook-in to our realistic radio and signals sim and take part of the data, bitrate,
@@ -54,9 +56,9 @@ source before a figure ships.**
 | Row | Payload | Real scale | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- | --- |
 | RS1 | **Built in part (Radio 0.398.0).** **Camera** (seen light). Works by day, through clear sky. Two settings [authored]: a wide look (a strip of tiles either side of the track, coarse) and a close look (one tile, sharp) | The European Space Agency's Sentinel-2 images a strip about 290 km wide at 10 m a pixel; the US Geological Survey's Landsat 8 about 185 km at 30 m [unverified] | **Lets** the player see what is at a far tile without going. **Stops** nothing. **Changes** scouting: plan a look for the next daylight pass. **Noticed by**: the world map's marks, the towns' pages, a letter when a tasked picture arrives | One picture made when the satellite crosses the tile: a read of the world objects at that tile. Nothing a tick | None |
-| RS2 | **Infra-red**. Works at night; sees heat: fires, running generators and furnaces, crowds, engines | Landsat 8's thermal bands are 100 m a pixel [unverified] | **Lets** night looks, and finding a hidden camp by its heat. **Stops** a raid camp hiding in the dark. **Changes** what "lights out" means. **Noticed by**: marks, the fire alerts of [fire, smoke and bad air](fire-smoke-and-bad-air.md) | As RS1 | None |
-| RS3 | **Radar imaging**. Works through cloud and at night. It transmits, so radar warning gear hears it, and a jammer on its band spoils it | Sentinel-1 is a radar on about 5.4 GHz with a strip about 250 km wide [unverified] | **Lets** looks in any weather, and finding metal (vehicles, ships). **Stops** weather hiding a convoy. **Changes** the jammer's worth: it now hides things from the sky. **Noticed by**: radar warning receivers under the track, jammers ([radio jammers](radio-jammers.md)) | As RS1, plus one emitter in the emitter list while it images | Low |
-| RS4 | **Signals listening**. Takes no picture: it logs who transmits under its track, on which band, how strongly | No single source; the practice is public knowledge, the figures [authored] | **Lets** the player map who is on the air, and feeds direction finding (EW12 in [electronic warfare](electronic-warfare.md)). **Stops** a station that transmits staying unknown. **Changes** radio silence from a mood into a tactic. **Noticed by**: the spectrum views, the world map's marks | A read of the emitter list under the footprint, once a pass | None |
+| RS2 | **Built (Radio 0.402.0).** **Infra-red**. Works at night; sees heat: fires, running generators and furnaces, crowds, engines | Landsat 8's thermal bands are 100 m a pixel [unverified] | **Lets** night looks, and finding a hidden camp by its heat. **Stops** a raid camp hiding in the dark. **Changes** what "lights out" means. **Noticed by**: marks, the fire alerts of [fire, smoke and bad air](fire-smoke-and-bad-air.md) | As RS1 | None |
+| RS3 | **Built in part (Radio 0.402.0)**: not heard by radar warning gear, nor spoilt by jammers. **Radar imaging**. Works through cloud and at night. It transmits, so radar warning gear hears it, and a jammer on its band spoils it | Sentinel-1 is a radar on about 5.4 GHz with a strip about 250 km wide [unverified] | **Lets** looks in any weather, and finding metal (vehicles, ships). **Stops** weather hiding a convoy. **Changes** the jammer's worth: it now hides things from the sky. **Noticed by**: radar warning receivers under the track, jammers ([radio jammers](radio-jammers.md)) | As RS1, plus one emitter in the emitter list while it images | Low |
+| RS4 | **Built (Radio 0.402.0)**, not yet feeding direction finding. **Signals listening**. Takes no picture: it logs who transmits under its track, on which band, how strongly | No single source; the practice is public knowledge, the figures [authored] | **Lets** the player map who is on the air, and feeds direction finding (EW12 in [electronic warfare](electronic-warfare.md)). **Stops** a station that transmits staying unknown. **Changes** radio silence from a mood into a tactic. **Noticed by**: the spectrum views, the world map's marks | A read of the emitter list under the footprint, once a pass | None |
 
 **What dims a picture**, all honest data [A]: night (RS1 sees nothing; RS2 does), cloud and rain from D'thorga Weather where it is
 installed (RS1 and RS2 lose the tile; RS3 does not), smoke over the tile, the sun's height, and how far off the track the tile lies
@@ -162,6 +164,44 @@ path. Marks are drawn only while the world map is shown, one a place read. The m
 
 **What a next game would need**: `ReconRule` is game-free. A next game needs its own reader of what stands at a place, its own link to bring a
 file down, and its own way to mark a place on its map.
+
+## How the other payloads were built
+
+Slice 8 of [the round's build order](satellites-and-computers-2026-12-10.md#one-build-order-for-the-sessions-that-build), 11 Dec 2026: Radio
+Framework 0.402.0 and Framework 0.617.0. What differs from the rows above, and the choices made in building it:
+
+- **The payloads are upgrades of the recon satellite, fitted before launch** [O, the owner's card of 11 Dec 2026: "Upgrade the existing one", over
+  three new satellites, the agent's lean, and two payloads a satellite]. Each is a `PhobosBuildingUpgradeDef` on the recon satellite item, with its
+  own research: infra-red imaging (1,800), signals listening (1,500), imaging radar (3,000, after radar) [authored]. A constructor fits it while the
+  item lies on a home; it adds what it is made of to the item's weight. Power aboard is not counted [simplification].
+- **The kit gained what that needs** (Framework 0.617.0): building upgrades on an item (an unowned item on a player's home counts as the player's),
+  a launcher noting what was fitted to the item it is loaded with (the game's refuel uses the item up), and a thing in orbit keeping that list
+  (`Fitted`, `Has`, `Grants`), each saved under a name of its own.
+- **Its picture changes with what is fitted** [O: "One try each" of the paid service, 11 Dec 2026]: three tries, one for each payload, the radar's
+  shown first, then the infra-red camera's, then the receiver's; they wait on the Picks page.
+- **Each payload takes its own pictures** [A], deduplicated by sense, so carrying more fills the memory faster; the Sweep narrows all of them. A
+  close look asked for is taken by the first that can: the camera by day, else infra-red, else radar [A].
+- **The figures** [authored]: heat half the camera's detail and half its sizes (10 MB wide, 100 MB close, 0.25 MB quick); radar three quarters its
+  detail and twice its sizes (40, 400, 0.5); both take pictures day and night. Plainness by sense: in heat a town 4, a camp or fight 3, a convoy
+  1.5, a wreck 0.5, a ruin 0.25; to radar a town 4, a ruin or wreck 2, a fight 1.5, a camp 1, a convoy 3 with vehicles or boats and 0.5 without.
+  Hard times show in light and heat, never to radar. A radar picture takes half as long again to read.
+- **What counts as metal** is read from the thing [A]: a coaster, a boat voyage, a road party with a vehicle riding along, a caravan with a vehicle.
+- **Signals listening (RS4)** [A]: a log of a quarter of a megabyte **for each place heard** (RS5's 2 MB a pass, cut by place so the marks and the
+  reading work as for pictures), each place again after six hours, eight tiles either side. What is heard is worked out, never rolled: a town's own
+  set, or the set a camp's or a party's faction carries, sending its power through 0 dBi toward the satellite [authored], over the slant range and
+  free space (`ReconRule.HeardDbm`), logged above -120 dBm, clear from -110, strong from -95 [authored]. Bands above HF only [simplification: from
+  orbit most HF turns back off the sky]. A set that sends is heard on any pass [simplification: no schedule of its calls is kept]; one that only
+  listens is not. A town heard counts as heard of for the economy (RS12) [A]. Never the player's own.
+- **Marks** are kept for each place and sense; the map draws one patch a place, in the colour of the newest, and its card lists every sense's.
+- **Not built here**: radar warning receivers hearing the radar, and jammers spoiling it (RS3): nothing over the world map listens for a radar yet,
+  and no jammer there works its band; both come with others' satellites (RS22, slice 11). The signals log does not yet feed direction finding (EW12).
+  Cloud is still not read (RS1). The microwave downlink (RS7) is the next piece.
+
+**Cost, as built**: nothing a tick. Each look, one walk over the world's objects shared by every sense the satellite carries, then a few sums for each
+place in each sense's strip; a listen sums one free-space loss for each band of a station in its strip, after the six-hour wait is checked. Marks by
+place are gathered again only when the marks change.
+
+**What a next game would need**: as for the first slice; the senses' rules (`ReconRule`) are game-free, and a next game reads its own transmitters.
 
 ## Where the code would go
 

@@ -1,0 +1,44 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteReconRadar.png",
+  "source": "assets/phobos-radio/generated/sat-recon-radar/sat-recon-radar-1.png",
+  "source_sha256": "abbfe7952ac61b257c0ffb28cad7b64c47cfa3f4d615935100899c35aee49ea2",
+  "target_sha256": "ad183090aa32d4cfcc5efad17535f21ab7c96944feb2b472da0a1a07a220b639",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "abbfe7952ac61b257c0ffb28cad7b64c47cfa3f4d615935100899c35aee49ea2",
+  "holes": [
+    [
+      339,
+      50
+    ],
+    [
+      512,
+      51
+    ],
+    [
+      680,
+      50
+    ],
+    [
+      339,
+      980
+    ],
+    [
+      511,
+      980
+    ],
+    [
+      681,
+      980
+    ]
+  ],
+  "white_left": [],
+  "date": "2026-12-11T17:44:02",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

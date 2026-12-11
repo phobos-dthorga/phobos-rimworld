@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Space;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,7 +13,9 @@ namespace Phobos.Framework.Upgrades;
 /// <summary>Lets a placed building take upgrades (<see cref="PhobosBuildingUpgradeDef"/>s that list it in their <c>buildings</c>): the
 /// player orders one, and a colonist brings its materials and fits it, or takes it off again. Goes on the building's ThingDef with no
 /// fields; the building's own comps then read the abilities and figures the fitted upgrades give (the depot bay's faster pump, the fuel
-/// pump's charging cable).</summary>
+/// pump's charging cable). Since Framework 0.617.0 it goes on an item too: an item lying on a home of the player's takes upgrades as a
+/// building does (<see cref="BuildingWorks.OwnerOf"/>), and keeps them when it is carried, as a packed building does; loaded into a
+/// launcher, they go up with it (<see cref="IPhobosFittedParts"/>).</summary>
 public class CompProperties_PhobosBuildingUpgrades : CompProperties
 {
     public CompProperties_PhobosBuildingUpgrades() => compClass = typeof(CompPhobosBuildingUpgrades);
@@ -24,9 +27,12 @@ public class CompProperties_PhobosBuildingUpgrades : CompProperties
 /// "what does this figure read" from a kept list, so nothing is worked out each tick. Buttons and the window read this and call
 /// <see cref="BuildingUpgrades"/>; nothing here changes the building's state but through it.
 /// </summary>
-public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork
+public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFittedParts
 {
     List<PhobosBuildingUpgradeDef> fitted = new();
+
+    /// <summary>The upgrades fitted, for a launcher that takes this item up (Framework 0.617.0).</summary>
+    IEnumerable<Def> IPhobosFittedParts.FittedParts => fitted;
     PhobosBuildingUpgradeDef? ordered;
     bool removing;
     float workDone;
@@ -258,7 +264,7 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (parent.Faction != Faction.OfPlayer || Available.Count == 0) yield break;
+        if (BuildingWorks.OwnerOf(parent) != Faction.OfPlayer || Available.Count == 0) yield break;
         yield return new Command_Action
         {
             defaultLabel = "PhobosUpgrade_Button".Translate(),

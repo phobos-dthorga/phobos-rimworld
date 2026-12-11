@@ -4,6 +4,10 @@
   <PhobosRadioRecon_Launched>The recon satellite {CALL} is in orbit. By day it pictures the towns, camps and convoys along its track, and sends the pictures down when it passes over a home of yours whose station has a data modem: a small quick look of each first, then the whole.\n\nA researcher reads each picture at a research bench, and what was seen goes on the world map with its date. Select the satellite to ask it for a close look of any place.</PhobosRadioRecon_Launched>
 
   <!-- The satellite's page. -->
+  <PhobosRadioRecon_TheCamera>camera</PhobosRadioRecon_TheCamera>
+  <PhobosRadioRecon_Carries>Carries its {PAYLOADS}.</PhobosRadioRecon_Carries>
+  <PhobosRadioRecon_LaunchedCarries>It carries its {PAYLOADS}.</PhobosRadioRecon_LaunchedCarries>
+  <PhobosRadioRecon_AskDark>In the dark, its infra-red camera or imaging radar takes the close look instead, coarser than the camera's.</PhobosRadioRecon_AskDark>
   <PhobosRadioRecon_Memory>Memory {FULL} full: {COUNT} pictures aboard, {CLOSE} of them close looks.</PhobosRadioRecon_Memory>
   <PhobosRadioRecon_MemoryWarn>Nearly full: the next picture will push out the oldest one nobody asked for.</PhobosRadioRecon_MemoryWarn>
   <PhobosRadioRecon_Asked>Close looks asked for: {COUNT}, each taken on the next daylight pass over it.</PhobosRadioRecon_Asked>
@@ -20,7 +24,14 @@
   <PhobosRadioRecon_Ground>the {GROUND}</PhobosRadioRecon_Ground>
   <PhobosRadioRecon_TaskedHomeLabel>Picture of {PLACE} home</PhobosRadioRecon_TaskedHomeLabel>
   <PhobosRadioRecon_TaskedHome>The close look of {PLACE} you asked for has come down from {CALL} to {HOME}. It was taken {AGO} ago.\n\nA researcher reads it at a research bench, and what is seen goes on the world map.</PhobosRadioRecon_TaskedHome>
-  <PhobosRadioRecon_Read>{PAWN} read the satellite picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_Read>
+  <PhobosRadioRecon_ReadLight>{PAWN} read the satellite picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadLight>
+  <PhobosRadioRecon_ReadHeat>{PAWN} read the heat picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadHeat>
+  <PhobosRadioRecon_ReadRadar>{PAWN} read the radar picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadRadar>
+  <PhobosRadioRecon_ReadSignals>{PAWN} read the signals log of {PLACE}, made {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadSignals>
+  <PhobosRadioRecon_ReadingLight>reading a satellite picture of {PLACE}.</PhobosRadioRecon_ReadingLight>
+  <PhobosRadioRecon_ReadingHeat>reading a heat picture of {PLACE}.</PhobosRadioRecon_ReadingHeat>
+  <PhobosRadioRecon_ReadingRadar>reading a radar picture of {PLACE}.</PhobosRadioRecon_ReadingRadar>
+  <PhobosRadioRecon_ReadingSignals>reading a signals log of {PLACE}.</PhobosRadioRecon_ReadingSignals>
   <PhobosRadioRecon_FoundNothing>nothing an eye could make out</PhobosRadioRecon_FoundNothing>
   <PhobosRadioRecon_SeenTown>the town of {NAME}</PhobosRadioRecon_SeenTown>
   <PhobosRadioRecon_SeenCamp>a camp, {NAME}</PhobosRadioRecon_SeenCamp>
@@ -32,11 +43,19 @@
   <PhobosRadioRecon_Besieged>under siege</PhobosRadioRecon_Besieged>
   <PhobosRadioRecon_HardTimes>in hard times</PhobosRadioRecon_HardTimes>
   <PhobosRadioRecon_Ordinary>in ordinary times</PhobosRadioRecon_Ordinary>
+  <PhobosRadioRecon_Metal>vehicles or boats among them</PhobosRadioRecon_Metal>
+  <PhobosRadioRecon_HeardFaint>heard faintly on {BANDS}</PhobosRadioRecon_HeardFaint>
+  <PhobosRadioRecon_HeardClear>heard clearly on {BANDS}</PhobosRadioRecon_HeardClear>
+  <PhobosRadioRecon_HeardStrong>heard strongly on {BANDS}</PhobosRadioRecon_HeardStrong>
 
   <!-- Marks on the world map. -->
   <PhobosRadioRecon_MarkLabel>Pictured {AGO} ago</PhobosRadioRecon_MarkLabel>
-  <PhobosRadioRecon_MarkQuick>From a quick look taken {AGO} ago, read by {PAWN}.</PhobosRadioRecon_MarkQuick>
-  <PhobosRadioRecon_MarkWhole>From a picture taken {AGO} ago, read by {PAWN}.</PhobosRadioRecon_MarkWhole>
+  <PhobosRadioRecon_MarkQuick>From the quick look of a {BY} taken {AGO} ago, read by {PAWN}.</PhobosRadioRecon_MarkQuick>
+  <PhobosRadioRecon_MarkWhole>From a {BY} taken {AGO} ago, read by {PAWN}.</PhobosRadioRecon_MarkWhole>
+  <PhobosRadioRecon_ByLight>picture</PhobosRadioRecon_ByLight>
+  <PhobosRadioRecon_ByHeat>heat picture</PhobosRadioRecon_ByHeat>
+  <PhobosRadioRecon_ByRadar>radar picture</PhobosRadioRecon_ByRadar>
+  <PhobosRadioRecon_BySignals>signals log</PhobosRadioRecon_BySignals>
   <PhobosRadioRecon_AskHere>Ask for a close look</PhobosRadioRecon_AskHere>
   <PhobosRadioRecon_AskHereDesc>Ask your first working recon satellite for a sharp picture of this place, the next time it passes over in daylight.</PhobosRadioRecon_AskHereDesc>
   <PhobosRadioRecon_NoCamera>No recon satellite of yours is working.</PhobosRadioRecon_NoCamera>

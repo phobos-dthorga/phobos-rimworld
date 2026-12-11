@@ -384,9 +384,15 @@ public static class Satellites
         WorldObject_PhobosSatellite? launched = silo.GetComp<CompSatelliteSilo>().Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
             slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
         if (launched is not { } sat) return;
-        Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
-            (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_Launched" : sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
-                .Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
+        string text = (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_Launched" : sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
+            .Translate(sat.Label.Named("CALL")).Resolve();
+        // Radio 0.402.0 (RS2 to RS4): what was fitted to it before launch.
+        if (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() is { Working.Count: > 1 } camera)
+        {
+            text += "\n\n" + "PhobosRadioRecon_LaunchedCarries".Translate(camera.Working.Select(one => one.Label).ToCommaList(useAnd: true).Named("PAYLOADS")).Resolve();
+            if (Seen.Wants("radio.recon-payloads", silo)) Seen.Note("radio.recon-payloads", silo, sat.Label + ": " + string.Join(", ", camera.Working.Select(one => one.sense)));
+        }
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")), text, LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
         // Radio 0.183.0 (SG13): a big dish sticks now and then, while satellites age.
         if (RadioMod.Settings.satellitesAge && sat.Payload.dish is { } dish && Rand.Chance(dish.stuckChance)) sat.StickDish();

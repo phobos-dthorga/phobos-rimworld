@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Space;
+using Phobos.Framework.Upgrades;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -14,8 +15,35 @@ using Verse;
 namespace Phobos.Radio.Recon;
 
 /// <summary>
-/// A recon satellite's camera, as a part of its kind (Radio 0.398.0; docs/development/recon-satellites.md, RS1, RS5 and RS6): every figure is in
-/// its world object's Def, each authored, for the owner to revise.
+/// One way a recon satellite senses (Radio 0.402.0; docs/development/recon-satellites.md, RS1 to RS4): its camera, or a payload fitted to the satellite
+/// before launch (the owner's card of 11 Dec 2026: the other payloads as upgrades of the recon satellite). Every figure is authored, for the owner to revise.
+/// </summary>
+public class ReconPayloadProps
+{
+    public ReconSense sense = ReconSense.Heat;
+    /// <summary>The upgrade that fits it; none for the camera, which every recon satellite carries.</summary>
+    public PhobosBuildingUpgradeDef? upgrade;
+    /// <summary>Its detail as a share of the camera's, under the track (RS2: thermal bands are coarser than seen light).</summary>
+    public float share = 1f;
+    /// <summary>How many tiles either side of its track it takes in.</summary>
+    public float wideHalfTiles = 2f;
+    /// <summary>A picture's size, in megabytes (RS5): a wide look, a close look, and the quick look sent first of either; for a signals log, the log
+    /// of one place heard (<see cref="wideMegabytes"/>), with no quick look.</summary>
+    public float wideMegabytes = 20f, closeMegabytes = 200f, quickMegabytes = 0.5f;
+    /// <summary>How long a place is let be before it is pictured (or listened to) again, in hours.</summary>
+    public float wideAgainHours = 12f;
+    /// <summary>For listening: what a station's antenna on the ground gives toward a satellite overhead, in dBi (its masts look along the ground).</summary>
+    public float skyGainDbi;
+
+    public bool Pictures => ReconRule.Pictures(sense);
+
+    /// <summary>Its name in the player's words: its upgrade's, or the camera's.</summary>
+    public string Label => upgrade?.label ?? "PhobosRadioRecon_TheCamera".Translate().Resolve();
+}
+
+/// <summary>
+/// A recon satellite's camera, as a part of its kind (Radio 0.398.0; docs/development/recon-satellites.md, RS1, RS5 and RS6), and since Radio 0.402.0 the
+/// payloads that may be fitted beside it (RS2 to RS4): every figure is in its world object's Def, each authored, for the owner to revise.
 /// </summary>
 public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
 {
@@ -27,6 +55,25 @@ public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
     public float wideMegabytes = 20f, closeMegabytes = 200f, quickMegabytes = 0.5f;
     /// <summary>How long a place pictured is let be before a wide look is taken of it again, in hours, so one town does not fill the memory lap after lap.</summary>
     public float wideAgainHours = 12f;
+    /// <summary>The payloads that may be fitted beside the camera before launch (Radio 0.402.0, RS2 to RS4), each by its upgrade.</summary>
+    public List<ReconPayloadProps> payloads = new();
+
+    ReconPayloadProps? camera;
+
+    /// <summary>The camera's own figures, as a payload's.</summary>
+    public ReconPayloadProps Camera => camera ??= new ReconPayloadProps
+    {
+        sense = ReconSense.Light, share = 1f, wideHalfTiles = wideHalfTiles, wideMegabytes = wideMegabytes, closeMegabytes = closeMegabytes,
+        quickMegabytes = quickMegabytes, wideAgainHours = wideAgainHours,
+    };
+
+    /// <summary>The figures of a sense: its payload's, or the camera's for the camera or one no longer in the Def.</summary>
+    public ReconPayloadProps Of(ReconSense sense)
+    {
+        foreach (ReconPayloadProps payload in payloads)
+            if (payload.sense == sense) return payload;
+        return Camera;
+    }
 
     public WorldObjectCompProperties_ReconCamera() => compClass = typeof(WorldObjectComp_ReconCamera);
 
@@ -37,25 +84,40 @@ public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
             yield return "a recon camera needs wideHalfTiles, wideMegabytes, closeMegabytes and quickMegabytes above 0";
         if (quickMegabytes >= wideMegabytes) yield return "a recon camera's quick look must be smaller than its wide look";
         if (!typeof(WorldObject_PhobosSatellite).IsAssignableFrom(parentDef.worldObjectClass)) yield return "a recon camera rides only on a satellite of the radio's";
+        foreach (ReconPayloadProps payload in payloads)
+        {
+            if (payload.sense == ReconSense.Light) yield return "a recon payload cannot be another camera";
+            if (payload.upgrade == null) yield return $"the {payload.sense} payload names no upgrade";
+            if (payloads.Count(other => other.sense == payload.sense) > 1) yield return $"the {payload.sense} payload is listed twice";
+            if (payload.share <= 0f || payload.wideHalfTiles <= 0f || payload.wideMegabytes <= 0f) yield return $"the {payload.sense} payload needs share, wideHalfTiles and wideMegabytes above 0";
+            if (payload.Pictures && (payload.closeMegabytes <= 0f || payload.quickMegabytes <= 0f || payload.quickMegabytes >= payload.wideMegabytes))
+                yield return $"the {payload.sense} payload needs closeMegabytes and quickMegabytes above 0, its quick look smaller than its wide look";
+        }
     }
 }
 
 /// <summary>
-/// A recon satellite's camera (Radio 0.398.0; RS1, RS5, RS6). Each look of the satellite kit's base it takes a wide look of each place along the
-/// stretch of track it flew since the last, where the world holds something worth seeing and the sun is up, and a close look of any place the
-/// player asked for there. A picture is a file held in the satellite's memory until it comes down (<see cref="ReconPictures"/>); when the memory is
-/// full, the oldest pictures nobody asked for go first.
-/// <para>Cost: nothing a tick. Each look, while it works: one walk over the world's objects with a few multiplications each, and a picture made
-/// for each place it crosses. Nothing while it is silent or in the dark.</para>
+/// A recon satellite's camera (Radio 0.398.0; RS1, RS5, RS6), and since Radio 0.402.0 the payloads fitted to it before launch (RS2 to RS4). Each look of the
+/// satellite kit's base, for the stretch of track it flew since the last: each sense it carries takes a wide look of each place in its strip where the world
+/// holds something worth seeing (the camera only with the sun up; heat and radar day or night), a signals receiver logs each place it hears a station at,
+/// and a close look of any place the player asked for is taken by the first sense that can (the camera by day, else heat, else radar). A picture is a file
+/// held in the satellite's memory until it comes down (<see cref="ReconPictures"/>); when the memory is full, the oldest pictures nobody asked for go first.
+/// <para>Cost: nothing a tick. Each look, while it works: one walk over the world's objects with a few multiplications each, shared by every sense, and a
+/// picture or a log made for each place a sense crosses; a listen sums one link for each band of a station in its strip. Nothing while it is silent.</para>
 /// </summary>
 public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
 {
+    /// <summary>A picture's taking: taken, too dark for the sense, nothing worth a log, or no room aboard.</summary>
+    enum Took { Taken, Dark, Nothing, NoRoom }
+
     List<ReconPicture> aboard = new();
     List<ReconTask> tasks = new();
     /// <summary>How it sweeps for wide looks, chosen by the player for this satellite.</summary>
     ReconSweep sweep = ReconSweep.Standard;
     /// <summary>Where it was at the last look; never saved, so its first look after a load only notes where it is.</summary>
     Vector3? last;
+    /// <summary>The senses it carries: the camera, and the payloads fitted before launch. Worked out at first use; what was fitted never changes in orbit.</summary>
+    List<ReconPayloadProps>? working;
 
     public WorldObjectCompProperties_ReconCamera Props => (WorldObjectCompProperties_ReconCamera)props;
     public WorldObject_PhobosSatellite Satellite => (WorldObject_PhobosSatellite)parent;
@@ -63,13 +125,25 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public IReadOnlyList<ReconTask> Tasks => tasks;
     public ReconSweep Sweep => sweep;
 
-    public double QuickBits => ReconRule.Bits(Props.quickMegabytes);
-    public double Bits(ReconPicture picture) => ReconRule.Bits(picture.look == ReconLook.Close ? Props.closeMegabytes : Props.wideMegabytes);
+    /// <summary>The senses it carries, the camera first.</summary>
+    public IReadOnlyList<ReconPayloadProps> Working => working ??= new[] { Props.Camera }
+        .Concat(Props.payloads.Where(payload => payload.upgrade != null && Satellite.Has(payload.upgrade))).ToList();
+
+    /// <summary>Whether it carries a sense that pictures in the dark.</summary>
+    public bool SeesInDark => Working.Any(one => one.Pictures && ReconRule.SeesInDark(one.sense));
+
+    public double QuickBits(ReconPicture picture) => picture.sense == ReconSense.Signals ? 0 : ReconRule.Bits(Props.Of(picture.sense).quickMegabytes);
+    public double Bits(ReconPicture picture)
+    {
+        ReconPayloadProps figures = Props.Of(picture.sense);
+        return ReconRule.Bits(picture.look == ReconLook.Close ? figures.closeMegabytes : figures.wideMegabytes);
+    }
     public double MemoryBits => Satellite.Payload.MemoryBits;
     public double UsedBits => aboard.Sum(picture => Bits(picture) - picture.down);
 
-    /// <summary>The half width of its strip, as an angle at the planet's centre.</summary>
-    double HalfAngle => Props.wideHalfTiles * ReconRule.SweepWidth(sweep) * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
+    /// <summary>The half width of a sense's strip, as an angle at the planet's centre.</summary>
+    double HalfAngle(ReconPayloadProps figures) =>
+        figures.wideHalfTiles * ReconRule.SweepWidth(sweep) * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
 
     public override void Look()
     {
@@ -80,33 +154,55 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Cross(from.Value, now);
     }
 
-    /// <summary>The stretch of track from <paramref name="a"/> to <paramref name="b"/>: a picture of each place on it worth one.</summary>
+    /// <summary>The stretch of track from <paramref name="a"/> to <paramref name="b"/>: a picture or a log of each place on it worth one, by each sense.</summary>
     void Cross(Vector3 a, Vector3 b)
     {
         Vector3 normal = Vector3.Cross(a, b);
         if (normal.sqrMagnitude < 1e-12f) return;
         normal.Normalize();
-        double half = HalfAngle;
+        IReadOnlyList<ReconPayloadProps> senses = Working;
+        double widest = 0;
+        foreach (ReconPayloadProps one in senses) widest = System.Math.Max(widest, HalfAngle(one));
         int now = Find.TickManager.TicksGame;
+        // One walk over the world's objects, kept to the widest strip, for every sense.
         var places = new Dictionary<PlanetTile, (double Off, List<WorldObject> Things)>();
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
         {
             if (ReconPictures.KindOf(thing) == null || !thing.Tile.Valid || !WorldPlaces.OnSurface(thing.Tile)) continue;
-            if (Off(Find.WorldGrid.GetTileCenter(thing.Tile).normalized, a, b, normal) is not { } off || off > half) continue;
+            if (Off(Find.WorldGrid.GetTileCenter(thing.Tile).normalized, a, b, normal) is not { } off || off > widest) continue;
             if (!places.TryGetValue(thing.Tile, out var at)) places[thing.Tile] = at = (off, new List<WorldObject>());
             at.Things.Add(thing);
         }
-        // RS1: a close look of each place asked for on this stretch, things there or not.
+        // RS1 to RS3: a close look of each place asked for on this stretch, things there or not, by the first sense that can take it.
+        HashSet<PlanetTile>? asked = null;
         for (int i = tasks.Count - 1; i >= 0; i--)
         {
             PlanetTile tile = tasks[i].tile;
-            if (Off(Find.WorldGrid.GetTileCenter(tile).normalized, a, b, normal) is not { } off || off > half) continue;
-            if (Take(tile, ReconLook.Close, off / half, places.TryGetValue(tile, out var there) ? there.Things : null, tasked: true)) tasks.RemoveAt(i);
-            places.Remove(tile);
+            if (Off(Find.WorldGrid.GetTileCenter(tile).normalized, a, b, normal) is not { } off) continue;
+            List<WorldObject>? things = places.TryGetValue(tile, out var there) ? there.Things : null;
+            foreach (ReconPayloadProps one in senses)
+            {
+                double half = HalfAngle(one);
+                if (!one.Pictures || off > half) continue;
+                Took took = Take(tile, ReconLook.Close, off / half, off, things, tasked: true, one);
+                if (took == Took.Dark) continue;
+                if (took == Took.Taken) tasks.RemoveAt(i);
+                (asked ??= new HashSet<PlanetTile>()).Add(tile);
+                break;
+            }
         }
-        foreach ((PlanetTile tile, (double off, List<WorldObject> things)) in places)
-            if (!ReconPictures.PicturedSince(tile, now - Mathf.RoundToInt((float)(Props.wideAgainHours * ReconRule.SweepWait(sweep)) * GenDate.TicksPerHour)))
-                Take(tile, ReconLook.Wide, off / half, things, tasked: false);
+        // A wide look (or a log) of each place in each sense's strip that sense has not had for a while.
+        foreach (ReconPayloadProps one in senses)
+        {
+            double half = HalfAngle(one);
+            int since = now - Mathf.RoundToInt((float)(one.wideAgainHours * ReconRule.SweepWait(sweep)) * GenDate.TicksPerHour);
+            foreach ((PlanetTile tile, (double off, List<WorldObject> things)) in places)
+            {
+                if (off > half || one.Pictures && asked?.Contains(tile) == true || ReconPictures.PicturedSince(tile, since, one.sense)) continue;
+                // No room is not the end: a small signals log may fit where a radar picture does not.
+                Take(tile, ReconLook.Wide, off / half, off, things, tasked: false, one);
+            }
+        }
     }
 
     /// <summary>How far a point lies off the stretch of track, as an angle; null when it is not beside this stretch (the next or last covers it).</summary>
@@ -118,34 +214,41 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         return System.Math.Asin(Mathf.Clamp(Mathf.Abs(up), 0f, 1f));
     }
 
-    /// <summary>Takes a picture of a place, if the sun is up and there is room; whether it did.</summary>
-    bool Take(PlanetTile tile, ReconLook look, double offTrack, List<WorldObject>? things, bool tasked)
+    /// <summary>Takes a picture (or a log) of a place by a sense, if it can and there is room.</summary>
+    Took Take(PlanetTile tile, ReconLook look, double offTrack, double angle, List<WorldObject>? things, bool tasked, ReconPayloadProps figures)
     {
-        float glow = GenCelestial.CelestialSunGlow(tile, Find.TickManager.TicksAbs);
-        if (!ReconRule.Lit(glow, Props.leastSunGlow)) return false;
+        double light = 1;
+        if (figures.sense == ReconSense.Light)
+        {
+            float glow = GenCelestial.CelestialSunGlow(tile, Find.TickManager.TicksAbs);
+            if (!ReconRule.Lit(glow, Props.leastSunGlow)) return Took.Dark;
+            light = ReconRule.Light(glow, Props.leastSunGlow);
+        }
         var picture = new ReconPicture
         {
-            id = ReconPictures.NextId(), tile = tile, taken = Find.TickManager.TicksGame, look = look, tasked = tasked, by = Satellite.Label,
-            sharpness = (float)ReconRule.Sharpness(look, offTrack, ReconRule.Light(glow, Props.leastSunGlow)),
+            id = ReconPictures.NextId(), tile = tile, taken = Find.TickManager.TicksGame, look = look, sense = figures.sense, tasked = tasked, by = Satellite.Label,
+            sharpness = figures.Pictures ? (float)ReconRule.Sharpness(figures.sense, look, offTrack, light, figures.share) : 1f,
         };
         if (things != null)
             foreach (WorldObject thing in things)
-                if (ReconPictures.Record(thing) is { } seen) picture.seen.Add(seen);
+                if ((figures.Pictures ? ReconPictures.Record(thing) : ReconPictures.Listen(thing, Satellite, angle, figures.skyGainDbi)) is { } seen) picture.seen.Add(seen);
+        // RS4: a log only where a station was heard.
+        if (!figures.Pictures && picture.seen.Count == 0) return Took.Nothing;
         picture.place = ReconPictures.PlaceText(tile, picture.seen);
         // RS6: room for it, the oldest pictures nobody asked for going first; none, and it is not taken.
         if (ReconRule.MakeRoom(aboard.Select(one => (Bits(one) - one.down, one.tasked, one.quickDown > 0f || one.down > 0f)).ToList(), Bits(picture), MemoryBits) is not { } drop)
         {
             if (tasked) ReconPictures.NoRoom(this, picture);
-            return false;
+            return Took.NoRoom;
         }
         for (int i = drop.Count - 1; i >= 0; i--) aboard.RemoveAt(drop[i]);
         if (drop.Count > 0 && Seen.Wants("radio.recon-lost", null)) Seen.Note("radio.recon-lost", null, Satellite.Label, null, new[] { new KeyValuePair<string, double>("lost", drop.Count) });
         aboard.Add(picture);
         ReconPictures.Taken(this, picture);
-        return true;
+        return Took.Taken;
     }
 
-    /// <summary>Asks for a close look of a place on the next daylight pass over it (RS1).</summary>
+    /// <summary>Asks for a close look of a place on the next pass over it that can take one (RS1): by daylight, or by night with heat or radar fitted.</summary>
     public void Ask(PlanetTile tile)
     {
         if (tasks.Any(task => task.tile == tile)) return;
@@ -164,6 +267,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public override string CompInspectStringExtra()
     {
         var text = new StringBuilder();
+        if (Working.Count > 1) text.Append("PhobosRadioRecon_Carries".Translate(Working.Select(one => one.Label).ToCommaList(useAnd: true).Named("PAYLOADS")).Resolve() + "\n");
         double share = MemoryBits > 0 ? UsedBits / MemoryBits : 0;
         text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), aboard.Count.Named("COUNT"),
             aboard.Count(one => one.look == ReconLook.Close).Named("CLOSE")).Resolve());
@@ -176,10 +280,12 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
 
     public override IEnumerable<Gizmo> GetGizmos()
     {
+        string askDesc = "PhobosRadioRecon_AskDesc".Translate(Props.closeMegabytes.ToString("0").Named("SIZE")).Resolve();
+        if (SeesInDark) askDesc += "\n\n" + "PhobosRadioRecon_AskDark".Translate().Resolve();
         yield return new Command_Action
         {
             defaultLabel = "PhobosRadioRecon_Ask".Translate(),
-            defaultDesc = "PhobosRadioRecon_AskDesc".Translate(Props.closeMegabytes.ToString("0").Named("SIZE")),
+            defaultDesc = askDesc,
             icon = ReconPictures.AskIcon,
             action = () => Find.WorldTargeter.BeginTargeting(target =>
             {
