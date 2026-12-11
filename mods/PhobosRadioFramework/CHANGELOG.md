@@ -21,6 +21,11 @@ published yet. unless an entry says the owner tested it.
   by ship, and the card counts such partners. Nothing sails between towns yet: the coasters still to come (the living region's ST4) will.
   Until then a port's sea trade is what its ships trade at your jetty.
 
+### Fixed
+
+- **A year named for your supplies read "The Year of the Year of the Wagons".** It is now the Year of the Wagons, in the almanac and in
+  the message that tells the year. A year already named keeps its cause, so it reads right too.
+
 ### Save compatibility
 
 - Safe to add mid-game: the economy's saved lines gain two fields older ones lack.
