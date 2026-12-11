@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/PaperPress/PaperPress.png",
+  "source": "assets/phobos-radio/generated/paper-press/paper-press-1.png",
+  "source_sha256": "66fd58317cf66c2ece1039206a7d5ca79359cee721deea009a82850b811115d0",
+  "target_sha256": "0ea75a725cace3294ba53c24a455f95ad4dd1bd18b2315c3a2a571ec9580e519",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "66fd58317cf66c2ece1039206a7d5ca79359cee721deea009a82850b811115d0",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T09:31:54",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

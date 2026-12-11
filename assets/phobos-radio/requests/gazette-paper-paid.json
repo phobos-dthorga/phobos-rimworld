@@ -1,0 +1,152 @@
+[
+ {
+  "name": "paper-pulp-vat",
+  "title": "Pulp vat as it stands on the map (PhobosFarming_PulpVat)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved wood chipper of the same farm, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the pulp vat, a 3 by 2 building that is not turned: a Hollander beater, an oval trough where a cranked roll grinds wet chips into pulp (docs/development/colony-gazette.md, GZ23)",
+   "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/PulpVat.png",
+   "size": "a 3 by 2 building, about 400 px on its long side in game",
+   "why": "part of D'thorga Farming, seen in the game, so the paid service (assets/AGENTS.md); one try, the owner's card of 12 Dec 2026 (up to US$1 for the paper slice)",
+   "note": "the motor upgrade is drawn over the empty pad, bottom right"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small paper mill's PULP BEATER: a long oval trough where a heavy roll grinds wet wood into pulp. Image 1 is our approved wood chipper of the same farm: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR shapes on it: (1) the largest, filling the left two thirds: a long OVAL TROUGH of dark weathered wooden staves bound by grey steel bands, seen from above like a racetrack, with a straight low dividing wall down its middle, so the trough is a ring channel; the channel is filled with smooth pale grey-cream liquid pulp. (2) On the upper straight of the ring, a heavy rounded steel HOOD over the beater roll, painted muted farm green, with a ring of bolts. (3) A long steel SHAFT runs from under the hood out to the right, ending in a big spoked iron HAND WHEEL with a wooden crank handle, near the right edge. (4) BOTTOM RIGHT: a square empty pad of smooth concrete with nothing on it.\n\nMaterials: dark weathered wood, worn grey steel, muted farm green paint, pale concrete, pale grey-cream pulp.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo motor, logs, chips, paper, fire, glow, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "paper-vat-motor",
+  "title": "The pulp vat's motor upgrade, seen from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved wood chipper of the same farm, seen from above: match its camera, outline weight, shading and its ribbed grey electric motor's look; draw only a motor on a plate"
+   }
+  ],
+  "art_plan": {
+   "item": "the motor the vat's upgrade adds, drawn over the empty pad at its bottom right; it must be seen on the machine (mods/AGENTS.md, upgrades and pictures)",
+   "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/Motor.png",
+   "size": "about one cell on the vat",
+   "why": "part of D'thorga Farming, seen in the game, so the paid service (assets/AGENTS.md)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Show no vertical front or side faces, and no perspective.\n\nCreate an ORIGINAL game sprite of one machine part. Image 1 is our approved wood chipper: match its camera, outline weight, shading, and the look of its ribbed grey electric motor; draw only the part described.\n\nSquare canvas, plain pure white background, one object centred, filling about 80 percent of it: a square grey steel BASE PLATE with a bolt in each corner, and on it a compact ELECTRIC MOTOR lying left to right, a ribbed grey cylinder with a round end cap, its short shaft at the LEFT end joined to a small grey gearbox. A thin black power cable leaves the motor's right end and curls once on the plate.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, labels, logos, lamps, fire, glow or people. No ground, floor or shadow outside the object."
+ },
+ {
+  "name": "paper-press",
+  "title": "Paper press as it stands on the map (PhobosRadio_PaperPress)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved wood chipper, seen from above: match its camera, outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the paper press, a 2 by 2 building: a standing screw press that squeezes pulp into wet sheets (docs/development/colony-gazette.md, GZ24)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/PaperPress/PaperPress.png",
+   "size": "a 2 by 2 building, about 256 px in game",
+   "why": "part of the Radio Framework's gazette, seen in the game, so the paid service (assets/AGENTS.md)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of an old hand-turned PAPER PRESS, seen from above. Image 1 is our approved farm machine: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the press filling about 90 percent of it, with the bottom edge as the side people work from. A square low wooden BED of thick dark timbers, with a shallow drip channel round its edge running to a small spout at the bottom. On the bed, a stack of square grey felt blankets. Over it, a heavy timber CROSSBEAM runs left to right between two square wooden posts at the left and right edges. In the middle of the crossbeam, the round top of a big iron SCREW with a long straight iron TURNING BAR through it, lying diagonally across the press.\n\nMaterials: dark oiled timber, black iron, grey felt.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo paper with writing, books, people, text, letters, numbers, logos, lamps, fire, glow or tools. No ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "paper-drying-rack",
+  "title": "Drying rack as it stands on the map (PhobosRadio_DryingRack)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved wood chipper, seen from above: match its camera, outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the drying rack, a 3 by 1 building: wet sheets of paper hang on it to dry, faster in a warm room (docs/development/colony-gazette.md, GZ24)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/DryingRack/DryingRack.png",
+   "size": "a 3 by 1 building, about 384 by 128 px in game",
+   "why": "part of the Radio Framework's gazette, seen in the game, so the paid service (assets/AGENTS.md)",
+   "note": "the rack holds wet sheets as stored items, drawn over it, so the rack itself is drawn empty of sheets in its middle",
+   "aspect": "3:1"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a long wooden DRYING RACK for sheets of paper, seen from above. Image 1 is our approved farm machine: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nWide landscape canvas, plain pure white background, the rack filling about 92 percent of its width and about a third of its height, centred: a long narrow frame, three times as long as it is deep. Four square wooden posts, one at each end and two between them, joined along the top and bottom by long light wooden rails. Between the rails, eight thin taut cords run the length of the rack, side by side. On the cords near each end, a few small wooden clothes pegs. Nothing hangs on the cords.\n\nMaterials: pale sanded wood, dark wooden posts, off-white cord.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo paper, cloth, laundry, people, text, letters, numbers, logos, lamps, fire or glow. No ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "paper-items",
+  "title": "Pulp, wet sheets and newsprint",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_c.png",
+    "role": "our approved wood chips item: match its camera, outline weight and shading only; draw completely different things"
+   }
+  ],
+  "art_plan": {
+   "item": "three items of the paper chain: wood pulp (D'thorga Framework), wet paper sheets and newsprint (the Radio Framework)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Things/WoodPulp.png",
+   "size": "items about 64 px in game; each is near 500 px here",
+   "why": "items lying in stockpiles, so the paid service (assets/AGENTS.md)",
+   "note": "three on one sheet, to spend less; a script cuts them apart",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "WoodPulp",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Things/WoodPulp.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WetPaper",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Paper/WetPaper.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Newsprint",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Paper/Newsprint.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "cut": "ai",
+   "cut_why": "the generator drew this sheet on a dark background, not the white it was asked for; it is cut through the background AI's masks"
+  },
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved wood chips item: match its camera, outline weight and shading only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns in one row. Each object is centred in its own column, fills about 75 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: WOOD PULP: a thick, soft, folded slab of damp pale grey-cream fibrous mush, lumpy and matte, like wet papier-mache, with a few darker damp patches. MIDDLE: WET PAPER: a neat square stack of thin damp sheets, pale grey and slightly translucent, their edges soft and a little wavy, a sheen of wetness on top and a few drops of water beside it. RIGHT: NEWSPRINT: a neat square stack of dry, flat, off-white paper sheets, tied across with brown string in a cross and a bow.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo printing, writing, text, letters, numbers, labels, logos, boxes, sacks, tools, fire, glow, smoke or people. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

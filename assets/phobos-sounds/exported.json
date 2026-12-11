@@ -9218,5 +9218,149 @@
       "cfg": 1.0,
       "prompt": "A log being fed into a spinning drum wood chipper outdoors: the drum's whir drops in pitch as it bites, a hard, rapid crunching and splintering of wood for about a second, then a dry rattle of wood chips blown out of a metal chute onto a pile, and the whir rising back. Low and mid pitched, mellow, no screech, no voices. Not alarming. Length: 3 seconds"
     }
+  },
+  "PulpVatBeating": {
+    "name": "PulpVatBeating",
+    "target": "mods/PhobosFarming/Common/Sounds/Phobos/Farming/PulpVat/Beating.ogg",
+    "sha256": "65a9462dbfcdb351d4426e0f471236d60ab421c890e061ea9c91e442569eaf36",
+    "master_sha256": "7c4816c9ca411fe260a9701eb4d6a2913114a07b05600c5ff249f03767a8c068",
+    "fingerprint": "e419c3d8de61e903dcc6941a198c9c6d7c1a88a53bca3bffad58c596face715a",
+    "date": "2026-12-12",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.5,
+        8.9591
+      ],
+      "loop_match": 0.228,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -16.48 LUFS",
+      "gain_db": 8.7
+    },
+    "reference": {
+      "defName": "Recipe_Smith",
+      "effective": "-34.9 LUFS",
+      "volume": [
+        12.0,
+        12.0
+      ],
+      "distance": [
+        10.0,
+        50.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -28.8,
+      "true_peak": -1.1,
+      "seconds": 7.46,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 252,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A heavy wooden paper beater at work indoors, heard from a few metres away: a big ribbed iron roll turning steadily in a trough of thick wet pulp, a deep rhythmic churning and sloshing of water and fibre, a soft low grinding of the roll against its bedplate, and the slow creak of a turning shaft. Low pitched, wet, steady and unbroken, no voices, no high whine. Not alarming. Length: 10 seconds"
+    }
+  },
+  "PulpByHand": {
+    "name": "PulpByHand",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/Paper/PulpByHand.ogg",
+    "sha256": "0a1d4681295f594b193ee64b1f46b718162ba53736eb04f498a19c56730d3e7e",
+    "master_sha256": "2502f8f10cfe0191a0cf53ef9cec91dd716db41772689a8f01fb0a08812919ce",
+    "fingerprint": "555267ab0ca2fbc82f0f7a847571008ee19b9b116d1ba6241660b0f9faeede2b",
+    "date": "2026-12-12",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -18.48 LUFS",
+      "gain_db": 7.9
+    },
+    "reference": {
+      "defName": "Recipe_Smith",
+      "effective": "-34.9 LUFS",
+      "volume": [
+        12.0,
+        12.0
+      ],
+      "distance": [
+        10.0,
+        50.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -28.2,
+      "true_peak": -1.4,
+      "seconds": 5.55,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 252,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Wet wood fibre being beaten by hand with a wooden mallet in a stone trough outdoors: slow, steady, dull wet thuds about once a second, a soft squelch and slap of soaked pulp, and a little water splashing between blows. Low and mid pitched, mellow, unhurried, no voices, no metal. Not alarming. Length: 8 seconds"
+    }
+  },
+  "PaperPressScrew": {
+    "name": "PaperPressScrew",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Paper/PressScrew.ogg",
+    "sha256": "7ef7afc1eba3e70d5bcb464173d021a9c480ed9c40c19a33f7b0c7b409d76706",
+    "master_sha256": "62862cfcf8f9e40b0f0a7dcf3c6e2d7c46012584fb6b7073ee284200b46bfb82",
+    "fingerprint": "5480fb7d2f711845d68216125ae5089814bbc9369dd574b02ae31242eba259e9",
+    "date": "2026-12-12",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -19.48 LUFS",
+      "gain_db": 9.6
+    },
+    "reference": {
+      "defName": "Recipe_Smith",
+      "effective": "-34.9 LUFS",
+      "volume": [
+        12.0,
+        12.0
+      ],
+      "distance": [
+        10.0,
+        50.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -24.0,
+      "true_peak": -1.0,
+      "seconds": 6.45,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 252,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An old wooden screw press being tightened slowly by hand indoors: the deep creak and groan of timber and a big iron screw turning a little at a time, a soft wooden knock, and a steady trickle and drip of water squeezed out of wet felts running into a channel. Low pitched, slow and calm, no voices, no metal clang. Not alarming. Length: 8 seconds"
+    }
   }
 }

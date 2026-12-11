@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the pulp vat takes its water from the plumbing, and its bills wait without it (Farming 0.15.0; docs/development/colony-gazette.md,
+       GZ23), with hidden pipes of its own beneath it so a run passes through it (the rule for anything that takes water). -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosFarming_PulpVat"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosBillWater">
+        <litresPerHour>20</litresPerHour>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

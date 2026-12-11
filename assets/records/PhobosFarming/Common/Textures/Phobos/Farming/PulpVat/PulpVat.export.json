@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/PulpVat.png",
+  "source": "assets/phobos-radio/generated/paper-pulp-vat/paper-pulp-vat-1.png",
+  "source_sha256": "c6750e524d3e023836f464e3a3fa3778a33c45c28ba23ceb5b329663b43d14af",
+  "target_sha256": "4f9a8dc46580423ab43a9516b53a012b4f83642111efb1b9e6e4e008f1b42bdd",
+  "size": [
+    576,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "c6750e524d3e023836f464e3a3fa3778a33c45c28ba23ceb5b329663b43d14af",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T09:31:50",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

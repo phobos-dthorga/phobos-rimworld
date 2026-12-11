@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Things/WoodPulp.png",
+  "source": "assets/phobos-radio/generated/paper-items/paper-items-1.png",
+  "source_sha256": "b0bb114b60ae88d7649a7ea1f9fd7631862214625f3911531feab8aee6146c6f",
+  "target_sha256": "05362bdbad11ccabcfd9c332b1cf1e42674846ff8e5547eb3315bdbdb6319651",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-12T09:32:09",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

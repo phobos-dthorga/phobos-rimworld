@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Paper for the colony gazette (Radio Framework 0.404.0; docs/development/colony-gazette.md, GZ24, the owner's cards of 12 Dec 2026: "Press, then a drying
+    rack"). D'thorga Framework's wood pulp is pressed into wet sheets at the paper press; the sheets are hung on a drying rack, where they dry by the warmth of
+    the room (D'thorga Framework's DryingRule: about a day in a mild room, faster when warm, never in the rain) and become newsprint, the paper the printers of
+    later slices take. Figures authored [A]:
+    - one unit of each holds one log's fibre, 0.4 kg dry: pulp at about 30 % solids, pressed sheets at about 45 %, newsprint dry; pressing loses a few fines,
+      taken here as none (a simplification);
+    - a unit of newsprint is a tied bundle of about 25 broadsheet sheets, 0.4 kg; it burns as long as a log, as it holds as much wood.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_WetPaper</defName>
+    <label>wet paper</label>
+    <description>Sheets of paper fresh from the press, still damp and soft. Hung on a drying rack they dry into newsprint, in about a day in a mild room and faster where it is warm. Left in a heap they stay wet, and go mouldy in about six days unless kept cold.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Paper/WetPaper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>50</stackLimit>
+    <tickerType>Rare</tickerType>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>1.7</MarketValue>
+      <Mass>0.9</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>3</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosDries">
+        <driesInto>PhobosRadio_Newsprint</driesInto>
+        <hoursInMildRoom>24</hoursInMildRoom>
+      </li>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>6</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_Newsprint</defName>
+    <label>newsprint</label>
+    <description>Bundles of cheap, plain paper made from ground wood, tied with string: what newspapers are printed on. Being mostly wood, it burns wherever logs do, and it yellows and crumbles if left out in the weather.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Paper/Newsprint</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>2.2</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>1.2</Flammability>
+      <DeteriorationRate>3</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <burnableByRecipe>true</burnableByRecipe>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_PaperPress</defName>
+    <label>paper press</label>
+    <description>A heavy timber press with an iron screw. Pulp is spread between felt blankets and the screw turned down on them, squeezing the water out and leaving wet sheets of paper, which then hang on a drying rack until they are dry.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/PaperPress/PaperPress</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>120</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>-2</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Steel>25</Steel>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Wood_Medium</destroySound>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <recipes>
+      <li>PhobosRadio_PressPaper</li>
+    </recipes>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>PhobosRadio_PressPaper</defName>
+    <label>press paper</label>
+    <description>Spreads ten units of wood pulp between felts and screws the press down on them: ten units of wet paper, to hang on a drying rack.</description>
+    <jobString>Pressing paper.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>1200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <soundWorking>PhobosRadio_PaperPressScrew</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosFramework_WoodPulp</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosFramework_WoodPulp</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosRadio_WetPaper>10</PhobosRadio_WetPaper>
+    </products>
+  </RecipeDef>
+
+  <!-- The press's bills: the game's own bill work. One colonist at a time: a press has one screw (the many-hands rule's exception). -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_DoBillsPaperPress</defName>
+    <label>press paper</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>60</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosRadio_PaperPress</li>
+    </fixedBillGiverDefs>
+    <verb>press paper</verb>
+    <gerund>pressing paper at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- The drying rack: storage that takes only wet paper, so haulers fill it by the game's own hauling, as many at once as there are; the dry newsprint it
+       makes is carried off to storage the same way (D'thorga Framework's Building_PhobosDryingRack). Two stacks a cell, as a shelf holds. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_DryingRack</defName>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosDryingRack</thingClass>
+    <label>drying rack</label>
+    <description>A long wooden frame strung with cords, where wet sheets of paper hang to dry into newsprint. They dry in about a day in a mild room, faster in a warm one and slowly in the cold; rain or snow on an unroofed rack keeps them wet. Haulers bring wet paper to it, and take the dry newsprint away.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/DryingRack/DryingRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,1)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Rare</tickerType>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_WetPaper</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_WetPaper</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+      <destroySound>BuildingDestroyed_Wood_Small</destroySound>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+  </ThingDef>
+
+  <!-- S252 (docs/development/sound-catalogue.md): the press's screw creaking down and water running out, played whole and again while the bill is worked,
+       as the game's smithing is. -->
+  <SoundDef>
+    <defName>PhobosRadio_PaperPressScrew</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Paper/PressScrew</clipPath>
+          </li>
+        </grains>
+        <volumeRange>12</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>10~50</distRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>0~0.5</sustainIntervalRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

@@ -85,6 +85,8 @@ def ship(entry: dict, pick: str, request: str, master: Path, size: int, note: st
     # The request's own canvas gives the sprite's shape (28 Nov 2026: a 3:2 board shipped square without it).
     w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
     aspect = f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}'
+    # A building whose shape no canvas the generator offers can hold (a 3 by 1 drying rack, 12 Dec 2026) names its own in art_plan.aspect.
+    aspect = str(entry.get('art_plan', {}).get('aspect') or aspect)
     subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(size), '--aspect', aspect,
                     *extra_arguments(entry, pick)],
                    check=True, stdout=subprocess.DEVNULL)

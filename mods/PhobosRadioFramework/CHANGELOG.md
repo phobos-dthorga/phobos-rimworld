@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.404.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.619.0. No setting is new.
+
+### Added
+
+- **Paper for the colony gazette** (GZ24, the owner's cards of 12 Dec 2026): a paper press, where 10 units of wood pulp become 10 of
+  wet paper, and a drying rack, where haulers hang the wet paper until it dries into newsprint: about a day in a mild room, faster in a
+  warm one, slowly in the cold, and never in the rain. Wet paper left in a heap stays wet and goes mouldy in about six days. Both
+  are in the Architect's D'thorga tab, under Radio, with no research.
+- **Newsprint burns wherever logs do**, one unit as long as a log, as it holds as much wood. The printers that print on it come in a
+  later slice, with ink, carbon paper and stencils, by the owner's choice.
+
+### Save compatibility
+
+- Safe to add to a running colony. Removing the mod takes wet paper, newsprint, presses and racks with it.
+
 ## [0.403.1] - 2026-12-12 - Draft
 
 No setting is new.

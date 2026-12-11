@@ -510,6 +510,22 @@
     "2278": [{"key": "loud.deafening"}],
     "2279": [{"key": "farming.chipper-runs", "variant": "engine"}],
     "2280": [{"key": "farming.chipper-rolls"}],
+    "2283": [{"key": "framework.bill-made", "variant": "PhobosFramework_BeatPulpByHand"}],
+    "2284": {"parts": {
+      "the vat worked": [{"key": "framework.bill-made", "variant": "PhobosFarming_BeatPulp"}],
+      "by the crank": [{"key": "framework.upgrade-motor", "variant": "hand"}]
+    }},
+    "2285": [{"key": "framework.upgrade-motor", "variant": "motor"}],
+    "2286": {"parts": {
+      "water drawn": [{"key": "framework.bill-water", "variant": "drawn"}],
+      "bills wait without it": [{"key": "framework.bill-water", "variant": "waits"}]
+    }},
+    "2287": [{"key": "framework.bill-made", "variant": "PhobosRadio_PressPaper"}],
+    "2288": [{"key": "framework.dried-on-rack", "variant": "mild"}],
+    "2289": {"parts": {
+      "a warm rack": [{"key": "framework.dried-on-rack", "variant": "warm"}],
+      "a cold rack": [{"key": "framework.dried-on-rack", "variant": "cold"}]
+    }},
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],

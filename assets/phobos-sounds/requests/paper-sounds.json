@@ -1,0 +1,38 @@
+[
+ {
+  "name": "pulp-vat-beating",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [251, 252, 253],
+  "loop": true,
+  "prompt": "A heavy wooden paper beater at work indoors, heard from a few metres away: a big ribbed iron roll turning steadily in a trough of thick wet pulp, a deep rhythmic churning and sloshing of water and fibre, a soft low grinding of the roll against its bedplate, and the slow creak of a turning shaft. Low pitched, wet, steady and unbroken, no voices, no high whine. Not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S250, the pulp vat grinding wet chips (loop), while a colonist cranks it or its motor runs (docs/development/colony-gazette.md, GZ23). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S250"
+  }
+ },
+ {
+  "name": "pulp-by-hand",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [251, 252, 253],
+  "loop": true,
+  "prompt": "Wet wood fibre being beaten by hand with a wooden mallet in a stone trough outdoors: slow, steady, dull wet thuds about once a second, a soft squelch and slap of soaked pulp, and a little water splashing between blows. Low and mid pitched, mellow, unhurried, no voices, no metal. Not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S251, pulp beaten by hand at a crafting spot (loop), while the bill is worked (docs/development/colony-gazette.md, GZ22a). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S251"
+  }
+ },
+ {
+  "name": "paper-press-screw",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [251, 252, 253],
+  "loop": true,
+  "prompt": "An old wooden screw press being tightened slowly by hand indoors: the deep creak and groan of timber and a big iron screw turning a little at a time, a soft wooden knock, and a steady trickle and drip of water squeezed out of wet felts running into a channel. Low pitched, slow and calm, no voices, no metal clang. Not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S252, the paper press screwed down, water running out (loop), while a colonist presses sheets (docs/development/colony-gazette.md, GZ24). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S252"
+  }
+ }
+]

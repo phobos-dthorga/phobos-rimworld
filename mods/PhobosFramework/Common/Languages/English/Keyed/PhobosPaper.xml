@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Drying racks and wet things that dry on them (Framework 0.619.0). -->
+  <PhobosFramework_DriesOnRack>{SHARE} dry: it becomes {WHAT} in about {TIME} here.</PhobosFramework_DriesOnRack>
+  <PhobosFramework_DriesWetted>{SHARE} dry: rain or snow falling on the rack keeps it wet.</PhobosFramework_DriesWetted>
+  <PhobosFramework_DriesNeedsRack>{SHARE} dry: it only dries hung on a drying rack, and then becomes {WHAT}.</PhobosFramework_DriesNeedsRack>
+  <PhobosFramework_RackPace>Things hung here dry at {PACE} of the pace of a mild room: warmth dries them faster, cold slower.</PhobosFramework_RackPace>
+  <PhobosFramework_RackWetted>Rain or snow is falling on it: nothing hung here dries until it stops, or until it has a roof.</PhobosFramework_RackWetted>
+  <!-- Hand-worked tables a motor can be fitted to (Framework 0.619.0). -->
+  <PhobosFramework_MotorNone>Worked by hand with its crank. A motor can be fitted to work it faster.</PhobosFramework_MotorNone>
+  <PhobosFramework_MotorDriving>Its motor drives it.</PhobosFramework_MotorDriving>
+  <PhobosFramework_MotorNoPower>Its motor has no power, so it is worked by hand with its crank, more slowly.</PhobosFramework_MotorNoPower>
+  <!-- Work tables that take water from the plumbing (Framework 0.619.0, with Dubs Bad Hygiene). -->
+  <PhobosFramework_BillWaterNoPlumbing>Waits for water: it needs plumbing with a water tower, beneath it or against its side.</PhobosFramework_BillWaterNoPlumbing>
+  <PhobosFramework_BillWaterTowersEmpty>Waits for water: the water towers on its plumbing are empty.</PhobosFramework_BillWaterTowersEmpty>
+  <PhobosFramework_BillWaterFlowing>Water from the plumbing: {LITRES} litres an hour while it is worked.</PhobosFramework_BillWaterFlowing>
+</LanguageData>

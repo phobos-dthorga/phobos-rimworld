@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.619.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **Wood pulp, and pulp beaten by hand** (the colony gazette's paper, GZ22a, the owner's answer of 11 Dec 2026): a damp mush of wood
+  fibre that paper is made from. A Beat pulp by hand bill at the crafting spot or the stonecutter's table turns 10 logs into 6 units,
+  slowly. It goes mouldy in about ten days unless kept cold.
+- **Drying racks dry things by the warmth of the room**: a wet thing hung on a rack dries in its own time in a mild room, faster where
+  it is warm and slowly in the cold, by how much water the air can take up at that warmth; rain or snow on an unroofed rack keeps it
+  wet. The rack is storage, so haulers fill it and carry off what has dried. For modders: a dries part on an item, and a drying rack
+  building class.
+- **A motor upgrade for hand-worked tables**: a table worked by hand at the game's own slower pace can take a motor upgrade that drives
+  it at full pace while it has power, and wants no power at all without it. For modders: an upgrade motor part.
+- **Water for a table's bills, with Dubs Bad Hygiene**: a table can draw water from the plumbing while it is worked, and its bills wait
+  while there is none. For modders: a bill water part, and a work table that can hold its bills back.
+
 ## [0.618.1] - 2026-12-12 - Draft
 
 No setting is new.

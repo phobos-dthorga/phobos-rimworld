@@ -2491,6 +2491,42 @@
       "offset_db": 2,
       "volume": 21,
       "why": "The owner's pick on the Companion's Picks page, 12 Dec 2026. Levelled as the tractors' working engines are, 4 dB over the game's chemfuel generator (agent choice): a chipper at work is about as loud as a tractor under load. The bite sits 2 dB under the running loop's level (agent choice), so it is heard over the drum without startling, every second and a half of work."
+    },
+    {
+      "name": "PulpVatBeating",
+      "use": "S250: a pulp beater's roll churning wet pulp in its trough (loop)",
+      "picked": "2026-12-12",
+      "candidate": "pulp-vat-beating/pulp-vat-beating-252.flac",
+      "kind": "loop",
+      "target": "mods/PhobosFarming/Common/Sounds/Phobos/Farming/PulpVat/Beating.ogg",
+      "reference": "Recipe_Smith",
+      "offset_db": 0,
+      "volume": 12,
+      "why": "Ships until the owner picks on the Companion's Picks page (offered 12 Dec 2026), the try with the fewest measured flags (agent choice). Levelled to the game's smithing at its own volume (agent choice): a workshop machine, far quieter than the chipper. Played while the vat is worked, cranked or by its motor."
+    },
+    {
+      "name": "PulpByHand",
+      "use": "S251: wet pulp beaten with a mallet in a stone trough",
+      "picked": "2026-12-12",
+      "candidate": "pulp-by-hand/pulp-by-hand-252.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/Paper/PulpByHand.ogg",
+      "reference": "Recipe_Smith",
+      "offset_db": -2,
+      "volume": 12,
+      "why": "Ships until the owner picks on the Companion's Picks page (offered 12 Dec 2026), the try with the fewest measured flags (agent choice). Its thuds have quiet between them, so it plays whole and again while the bill is worked, as the game's smithing does, rather than as a loop. 2 dB under the game's smithing (agent choice): wood on wet fibre, not a hammer on iron."
+    },
+    {
+      "name": "PaperPressScrew",
+      "use": "S252: a wooden screw press turned down, water running out",
+      "picked": "2026-12-12",
+      "candidate": "paper-press-screw/paper-press-screw-252.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Paper/PressScrew.ogg",
+      "reference": "Recipe_Smith",
+      "offset_db": -3,
+      "volume": 12,
+      "why": "Ships until the owner picks on the Companion's Picks page (offered 12 Dec 2026), the try with the fewest measured flags (agent choice). Its creaks have quiet between them, so it plays whole and again while the bill is worked, as the game's smithing does. 3 dB under the game's smithing (agent choice): a slow, calm press."
     }
   ]
 }

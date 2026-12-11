@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Newsprint burns wherever logs do (Radio Framework 0.404.0; docs/development/colony-gazette.md, GZ16): every fuel list that names the game's logs gains it
+       beside them. A unit of newsprint holds one log's wood, so it gives the same fuel (paper is about 15 to 17 MJ a kilogram, as wood is; general knowledge).
+       A list that names it already is left alone, and a game with nothing that burns logs is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosRadio_Newsprint")]</xpath>
+    <value>
+      <li>PhobosRadio_Newsprint</li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (12 Dec 2026):** **slice 1 is built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0, its pictures bought (US$0.15) and its sounds picked. The rest (GZ1 to GZ21, GZ22a to GZ31) is still a design. The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slices 1 and 2 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0, its pictures bought (US$0.15) and its sounds picked; and [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0, its pictures bought (US$0.25). GZ25 (carbon paper and stencils) and ink wait for the printers, by the owner's card. The rest (GZ1 to GZ21, GZ25 to GZ31) is still a design. The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -238,6 +238,47 @@ The owner then picked every picture (one try each) and the sounds (running loop 
 - **Mulch** [O]: [farming-soil.md](farming-soil.md#mulch-as-built-farming-0140-12-dec-2026).
 
 **Its later systems** (blades that dull, a motor that wears) come when it joins the [shared systems model](machine-systems.md) as one of its first machines.
+
+## The paper as built (GZ22a, GZ23, GZ24, 12 Dec 2026)
+
+**The owner's answers, by card, 12 Dec 2026** [O], each with every option offered:
+
+| Question | Options offered | The owner's answer |
+| --- | --- | --- |
+| How the pulp vat is driven | Hand crank, motor upgrade (Recommended) · Electric only · Electric, hand crank when unpowered | Hand crank, motor upgrade |
+| How the press dries the sheets | The press holds a batch (Recommended) · Press, then a drying rack · A bill, warmth speeds it | **Press, then a drying rack** (against the agent's lean) |
+| When ink, carbon paper and stencils come | With the printers (Recommended) · All three now · Ink now, the rest later | With the printers |
+| Pictures and sounds | Up to US$1, sounds now (Recommended) · Up to US$1, sounds tonight · Not yet | Up to US$1, sounds now |
+
+RimWorld was open, so the sounds were made on the processor beside the game (`art-run.py --cpu`), as the owner asked for in such cases on
+10 Nov 2026; the pictures cost US$0.25 of the US$1 cap.
+
+**What was built** (agent's choices [A] unless marked):
+
+- **Wood pulp** (D'thorga Framework [O, GZ-a]): a unit holds one log's fibre, 0.4 kg dry, at about 30 % solids, so 1.3 kg. **Beat pulp
+  by hand** at the crafting spot or the stonecutter's table (whose stone and mallets suit it): 10 logs to 6 units in 6000 work, two thirds
+  of the vat's yield [the record's figure]. Wet fibre moulds, so pulp rots in 10 days unless kept cold.
+- **The pulp vat** (D'thorga Farming): a Hollander beater, 3 by 2, no research and no power. **Beat pulp**: 10 chips to 9 pulp [gen:
+  mechanical pulping keeps 90 to 95 % of the wood] in 1500 work. **Cranked by hand** at 40 % of the motor's pace, through the game's own
+  speed for a table worked without power; the **vat motor** upgrade [O] (after Electricity, 750 W) wants power only while fitted, so an
+  unfitted vat on a powered line draws nothing (D'thorga Framework's `CompPhobosUpgradeMotor`, the game's own "wants power" switch). With
+  **Dubs Bad Hygiene** it draws 20 litres an hour of work from the plumbing and its bills wait without water, with its own hidden pipes
+  beneath it (the rule for anything that takes water); in Dubs' lite mode, or without Dubs, water is taken as there.
+- **The paper press** (the Radio Framework [O]): a hand screw press, 2 by 2. **Press paper**: 10 pulp to 10 wet paper in 1200 work.
+  Pressing loses a few fines, taken as none (a simplification). One colonist at a time, as for the chipper and the vat: one screw, one
+  crank (the many-hands rule's exception).
+- **The drying rack** [O]: 3 by 1, storage that takes only wet paper, two stacks a cell, so the game's own haulers fill it, several at
+  once, and carry off the newsprint. Sheets **dry by the warmth there** (D'thorga Framework's `DryingRule`): the pace is the water vapour
+  air can hold (Tetens' formula, over ice below freezing) against a mild 20 °C, so about half at 10 °C, nearly twice at 30 °C, a tenth when
+  frozen, held under four times; **nothing dries in rain or snow** on an unroofed rack. Simplifications: the air's humidity is the same
+  everywhere, and wind and sun are left out. About **24 hours in a mild room** [A]. Progress is kept on the stack, so sheets carried off
+  and hung again go on. Wet paper off a rack never dries, and moulds in six days.
+- **Newsprint**: a tied bundle of about 25 broadsheet sheets, 0.4 kg, a log's fibre. **It burns wherever logs do**, one unit as long as
+  a log [gen: paper is about 15 to 17 MJ a kilogram, as wood is], by the same kind of patch as the chips (GZ16's kindling, early).
+- **Sounds**: S250 (the vat, a loop), S251 (by hand) and S252 (the press). The last two have quiet between their thuds and creaks, so
+  they play whole and again while a bill is worked, as the game's smithing does. Each ships the try with the fewest measured flags until
+  the owner picks on the Picks page.
+- **What a next game would need** (the shared rule): `DryingRule` is game-free; the rest is RimWorld's storage, bills and power.
 
 ## The owner's answers (11 Dec 2026, by card)
 

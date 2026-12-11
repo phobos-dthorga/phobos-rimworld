@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Paper/Newsprint.png",
+  "source": "assets/phobos-radio/generated/paper-items/paper-items-1.png",
+  "source_sha256": "b0bb114b60ae88d7649a7ea1f9fd7631862214625f3911531feab8aee6146c6f",
+  "target_sha256": "5b2f830320844ac490811231b3d85a64d5f941a88571d133bdb87cc229151c86",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-12T09:32:09",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

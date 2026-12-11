@@ -32,6 +32,7 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
 - **Wheat, barley, oats, rye and sorghum stay for hands**: with Vanilla Cooking Expanded they give flour straight from the plant, which
   no combine pours out. A drill still sows them from bought seed grain.
 - **The wood chipper is very loud.** Sleepers in the rooms near it wake, and colonists working right beside it get a small bad mood.
+- **With Dubs Bad Hygiene, the pulp vat needs plumbing with a water tower**, beneath it or against its side; its bills wait without water.
   Build it away from bedrooms, or with a wall between: another room hears much less of it.
 - **Mulch works on every growing zone when the Soil rules setting is off**, and adds up to a fifth to a harvest there. With field care on,
   it is one more step of care on the fields that have a soil, and earns most in dry country.
@@ -122,3 +123,19 @@ into the field instead. Only straw is chopped: a second product people can eat i
    keeps the ground from drying out, which earns most in dry country and nothing where rain is plenty; as the chips rot over a few
    seasons they become humus. While fresh they hold back a little nitrogen, which they give back as they rot.
 3. **The button's tooltip says how much of the field is covered** and what a full cover adds there.
+
+**Pulp and paper** (with D'thorga Framework and the Radio Framework; the colony gazette's paper)
+
+1. **Make wood pulp.** With nothing built, add **Beat pulp by hand** at a **crafting spot** or a **stonecutter's table**: 10 logs make 6
+   units of **wood pulp**, slowly. Better, build a **pulp vat** under **Architect > D'thorga > Farming** (no research, no power): its
+   **Beat pulp** bill grinds 10 units of wood chips into 9 of pulp. A colonist turns its crank; the **vat motor** upgrade (after
+   Electricity) turns it two and a half times as fast while it has power, and the crank takes over when the power goes. With Dubs Bad
+   Hygiene it needs **plumbing with a water tower**, beneath it or against its side, and its bills wait without water.
+2. **Press it.** Build a **paper press** under **Architect > D'thorga > Radio**: **Press paper** turns 10 units of pulp into 10 of
+   **wet paper**.
+3. **Hang it to dry.** Build a **drying rack** (3 by 1). Haulers bring wet paper to it by themselves; it dries into **newsprint** in
+   about a day in a mild room, faster where it is warm, slowly in the cold, and **never in the rain** on an unroofed rack. Select a stack
+   to see how dry it is and how long is left. Haulers take the newsprint to storage.
+4. **Keep it moving.** Pulp goes mouldy in about ten days and wet paper in about six unless kept cold, and wet paper left in a heap
+   never dries.
+5. **Newsprint** burns wherever logs do, a unit as long as a log. The printers that print on it come later.

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The pulp vat (Farming 0.15.0; docs/development/colony-gazette.md, GZ23, the owner's card of 12 Dec 2026: "Hand crank, motor upgrade"). A Hollander beater:
+    an oval trough of wet chips round which a ribbed roll is turned, grinding the wood into pulp. A colonist cranks it from the start, with no power; the motor
+    upgrade drives it at two and a half times the pace while it has power, and the crank takes over when the power goes. With Dubs Bad Hygiene it draws its
+    water from the plumbing (Mods/DubsBadHygiene); without, water is taken as there. Figures authored [A]:
+    - ten units of chips give nine of pulp: mechanical pulping keeps about 90 to 95 % of the wood (general knowledge, the record's figure);
+    - the motor, 750 W, a small beater's (general knowledge, not read from a source); cranked by hand it goes at 40 % of the motor's pace;
+    - 20 litres of water an hour of work, most of a real beater's water being used again (a simplification).
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosFarming_PulpVat</defName>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <label>pulp vat</label>
+    <description>A long oval trough of wooden staves where a heavy ribbed roll, turned by a crank, grinds wet wood chips into pulp for paper. It makes much more pulp than beating logs by hand, and faster. A motor can be fitted to turn the roll while there is power. With plumbing, it takes its water from the pipes.</description>
+    <graphicData>
+      <texPath>Phobos/Farming/PulpVat/PulpVat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <!-- In front of the trough, bottom middle. -->
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosFarming_Architect</designationCategory>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Mass>180</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>-5</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Steel>50</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <!-- The crank: the game's own speed for a table worked without power. -->
+      <unpoweredWorkTableWorkSpeedFactor>0.4</unpoweredWorkTableWorkSpeedFactor>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Wood_Medium</destroySound>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <recipes>
+      <li>PhobosFarming_BeatPulp</li>
+    </recipes>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Phobos.Framework.Power.CompPhobosMotorPower</compClass>
+        <basePowerConsumption>750</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- After the power comp: it switches the power on only while the motor is fitted. -->
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosUpgradeMotor">
+        <grant>VatMotor</grant>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <!-- On the empty concrete pad, bottom right, beside the crank wheel's shaft. -->
+          <li><with><li>PhobosFarming_UpgradeVatMotor</li></with><texPath>Phobos/Farming/PulpVat/Motor</texPath><drawSize>(0.72,0.72)</drawSize><drawOffset>(1.12,0,-0.45)</drawOffset><altitude>0.02</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>PhobosFarming_BeatPulp</defName>
+    <label>beat pulp</label>
+    <description>Grinds ten units of wood chips with water into nine units of wood pulp.</description>
+    <jobString>Beating pulp.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <soundWorking>PhobosFarming_PulpVatBeating</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosFarming_WoodChips</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosFarming_WoodChips</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosFramework_WoodPulp>9</PhobosFramework_WoodPulp>
+    </products>
+  </RecipeDef>
+
+  <!-- The vat's bills: the game's own bill work. One colonist at a time: a vat has one crank (the many-hands rule's exception). -->
+  <WorkGiverDef>
+    <defName>PhobosFarming_DoBillsPulpVat</defName>
+    <label>beat pulp</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>60</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosFarming_PulpVat</li>
+    </fixedBillGiverDefs>
+    <verb>beat pulp</verb>
+    <gerund>beating pulp at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFarming_UpgradeVatMotor</defName>
+    <label>vat motor</label>
+    <description>An electric motor on a steel plate, geared to the beater roll's shaft. While it has power it turns the roll two and a half times as fast as a colonist at the crank; when the power goes, the crank still works.</description>
+    <buildings><li>PhobosFarming_PulpVat</li></buildings>
+    <costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>1500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>Electricity</researchPrerequisite>
+    <grants><li>VatMotor</li></grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- S250 (docs/development/sound-catalogue.md): the beater's roll churning wet pulp, while the vat is worked. -->
+  <SoundDef>
+    <defName>PhobosFarming_PulpVatBeating</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Farming/PulpVat/Beating</clipPath>
+          </li>
+        </grains>
+        <volumeRange>12</volumeRange>
+        <distRange>10~50</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

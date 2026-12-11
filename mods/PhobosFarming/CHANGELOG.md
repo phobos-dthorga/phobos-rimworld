@@ -4,6 +4,24 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.619.0. No setting is new.
+
+### Added
+
+- **A pulp vat** (the colony gazette's paper, GZ23, the owner's cards of 12 Dec 2026), in the Architect's D'thorga tab, under Farming,
+  with no research: an oval trough where a cranked roll grinds 10 units of wood chips into 9 of wood pulp at a Beat pulp bill. It
+  needs no power, and makes half as much again as beating logs by hand, and faster.
+- **A vat motor upgrade** (after Electricity): while it has power it turns the roll two and a half times as fast, drawing 750 W; when the
+  power goes, the crank still works.
+- **With Dubs Bad Hygiene the vat takes its water from the plumbing**, about 20 litres an hour while it is worked, and its bills wait
+  with none; it has its own hidden pipes beneath it, so a pipe run passes through.
+
+### Save compatibility
+
+- Safe to add to a running colony. Removing the mod takes every pulp vat with it.
+
 ## [0.14.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.618.0. No setting is new.

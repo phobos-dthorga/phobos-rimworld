@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.403.1, built 12 December 2026 for House D'thorga.
+Version 0.404.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -96,6 +96,8 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 - **The radar in everyday life**: the last track of something falling, watching the sky for fun, training on the scope, a green
   operator's turkey, and with Anomaly a track that should not be there.
 - **Everyday radio**: doctors bring radios to the sick, and a morning HF band report.
+- **Paper for the colony gazette**: a paper press squeezes wood pulp into wet paper, and a drying rack dries it into newsprint, faster in
+  a warm room and never in the rain. Newsprint burns wherever logs do; the newspapers printed on it come later.
 
 ## Figures
 

@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **113 tie-in folders across ten mods** (recounted 8 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 152 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **114 tie-in folders across ten mods** (recounted 12 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
+  Medical 7, Farming 2, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 153 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -114,6 +114,7 @@ All XML; the code is in the Framework.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | Combat Extended (`ceteam.combatextended`) | The combine's armour in Combat Extended's figures (2 mm, 4 MPa; farm machines stop no bullet) | `Mods/CombatExtended` |
+| Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The pulp vat beats pulp with plumbed water, about 20 litres an hour of work, and lays its pipes beneath it (0.15.0; in Dubs' lite mode it needs none) | `Mods/DubsBadHygiene` |
 
 ## D'thorga Chemistry
 
