@@ -21,8 +21,8 @@ our code on 11 Dec 2026.
   This record widens it.
 - **Nothing a save holds is renamed.** Vehicle Def classes, defNames and saved keys stay as they are; the shared pieces sit beneath them.
 - **Nothing changes for players in the first slice.** It moves code and is held by the tests that already exist.
-- **The cost is measured before anything is widened** [O]. The owner's colony runs at 36 to 50 ticks a second, and the vehicles' full look is
-  already about a third over its limit ([architecture](architecture.md), measured 9 Nov 2026).
+- **The cost is measured before anything is widened** [O]. In the owner's newest recording (10 Dec 2026) the colony ran at 18 ticks a second,
+  and the vehicles' model took about 0.2 ms a tick, **four times its budget** of 0.05 ms ([measured today](#measured-today-recordings-of-30-nov-to-10-dec-2026)).
 
 ## The owner's choices
 
@@ -163,20 +163,50 @@ flowchart LR
 
 | Work | How often | Cost |
 | --- | --- | --- |
-| A machine with stock-and-flow systems | Once every 250 ticks, spread | **To be measured.** A full vehicle's look measured 0.131 ms in the owner's game (9 Nov 2026) |
+| A machine with stock-and-flow systems | Once every 250 ticks, spread | **To be measured.** A vehicle's look took about 0.7 ms in the owner's game (10 Dec 2026; below) |
 | A machine cold and idle | Once every 250 ticks | One comparison |
 | A power-net ledger | Once a look, for each net | A few sums a machine |
 | Chemistry's busiest plant | Once every 250 ticks | 158 µs, measured outside the game |
 | The window | Each frame, only while open | To be measured |
 
-**A guess, not a measure** [A]: fifty machines of ours at a vehicle's cost would be about 6.5 ms every 250 ticks, or about 0.026 ms a tick on average.
-That is half the vehicles' whole budget. So the first machines are few, and measured before any more.
+**A guess, not a measure** [A]: a building's systems should cost far less than a vehicle's, which carry a drivetrain, fuel feeds, oil, cab and flight.
+Even so, fifty machines at a tenth of a vehicle's cost would be about 0.015 ms a tick, and at a vehicle's full cost about 0.15 ms. So the first machines
+are few, and measured before any more.
+
+### Measured today: recordings of 30 Nov to 10 Dec 2026
+
+Read with `python scripts/perf.py` (`report`, `mod`, `compare`, `callers`) from the owner's own recordings; save PG19 for the newest, 400 mods,
+two maps. A recording measures what was on screen at the time; it slows the game a little itself.
+
+| Recording | Ticks a second | Vehicles' look (`CompTickRare`) | Vehicles' every-tick work (`CompTick`) | Vehicles' look, a tick on average |
+| --- | --- | --- | --- | --- |
+| 30 Nov, two maps | 35 | 190 ms in 60 s | none sampled | about 0.09 ms |
+| 6 Dec, after the code was joined | 32 | 136 ms | 30 ms | about 0.07 ms |
+| 10 Dec, before the living-world update | 24 | 111 ms | 42 ms | about 0.08 ms |
+| 10 Dec, after it | 18 | 108 ms | 40 ms | about 0.10 ms |
+
+- **The whole vehicle model took about 0.2 ms a tick** in the newest recording: the look 0.10, every-tick sound and lights 0.04, vehicle events
+  0.04 and the hidden pipes under parked vehicles 0.04 (the last two were near nothing in the recording before). **Four times its 0.05 ms budget**,
+  though only 0.7% of the game's ticking, which took 31.65 ms a tick.
+- **Each vehicle's look costs about 0.7 ms** [A, worked out]: 33 of the player's vehicles and 5 of another faction's stood on the two maps (38, of
+  which 35 carry our systems), each looked at once every 250 ticks. The line in [architecture](architecture.md) is 0.1 ms for a full vehicle. The 9 Nov
+  figure of 0.131 ms was from 12 full and 3 lite vehicles on an older Framework.
+- **Chemistry's works have never been measured in play**: none stands in the save (PG20 holds 4 urea and no works).
+- **All our mods together took 7.9% of ticking**, about 2.5 ms a tick. The largest of ours is the radio net (`RadioNet.Recompute`, relay chains), which
+  rose by 0.29 ms a tick with the living-world update and its microwave links. The largest costs in the game are not ours: the game's own work (56%),
+  InterRim Ballistic Missile's CIWS checking its power every tick (8.5%) and Combat Extended (6%).
+- **The newest recording's longest stall, 606 ms, was the game rebuilding a power net**, 60% the game's own work and 40% Fortified Features
+  Framework's, ours 0.5%. Who marked the net for rebuilding is not on the stack. **The power-net ledger (MS7) must never cause a rebuild**: it reads
+  nets, and never changes what is joined to them.
+
+**What this changes in the plan** [A]: slice 1 (the core move) should take the vehicles' look under its budget as it moves, since the look is shared by
+both sides from then on: a vehicle that has not changed since its last look should cost little more than a comparison, as a cold building does.
 
 ## An order of work
 
 | Slice | What | Done when |
 | --- | --- | --- |
-| **0. Measure today** | The vehicles' and plants' cost in the owner's game, with `perf.py`. **Ask the owner first, and to save first** | A figure for each |
+| **0. Measure today** | **The vehicles: done**, from the owner's recordings to 10 Dec ([above](#measured-today-recordings-of-30-nov-to-10-dec-2026)). The plants wait for a works in play | A figure for each |
 | **1. The core move** | MS1, MS2, MS3, MS9's joining, MS10's one log. No change a player can see | The vehicle and plant tests pass unchanged; `PhobosFramework.Vehicles.Rules.Tests` compiles the moved files |
 | **2. The building comp** | MS4 to MS8, MS11 | One machine of ours runs on it, measured |
 | **3. The first machines** | MS14, MS13 if chosen, the chipper among them | Each measured, with a cost line here |

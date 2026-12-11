@@ -60,7 +60,7 @@
     {
       "id": "ms-cost-limit",
       "question": "What cost limit should our buildings' systems keep to before anything is widened?",
-      "context": "MS15. The vehicles' whole model has 0.05 ms a tick on average. A guess: fifty machines at a vehicle's cost would be about 0.026 ms a tick.",
+      "context": "MS15. The vehicles' whole model has a budget of 0.05 ms a tick, and took about 0.2 ms in your recording of 10 Dec (18 ticks a second, 35 vehicles). A guess: fifty machines at a tenth of a vehicle's cost would be about 0.015 ms a tick.",
       "options": [
         {"id": "two-hundredths", "label": "0.02 ms a tick on average", "detail": "For all our buildings together"},
         {"id": "five-hundredths", "label": "0.05 ms a tick on average", "detail": "The same as the vehicles' whole model"},
