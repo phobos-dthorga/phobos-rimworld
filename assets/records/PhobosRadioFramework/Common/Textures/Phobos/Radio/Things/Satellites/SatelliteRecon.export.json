@@ -1,8 +1,8 @@
 {
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png",
-  "source": "assets/phobos-radio/generated/sat-recon-item/sat-recon-item-1.png",
-  "source_sha256": "e26bf8a8294c87b502619cfb61653e135c3ee7bbff0489fc8625a13675ac7e25",
-  "target_sha256": "7b02fb1ba03a69488bb369fd2e4c26e97cc4d61bbeb482e07186daf0afabffc1",
+  "source": "assets/phobos-radio/generated/sat-recon-item/sat-recon-item-2.png",
+  "source_sha256": "25ae5539f96ccaec49380b74f613bdfa028ddf825dfee0348dfd2998319c2968",
+  "target_sha256": "c4bc61958e52c7427249dd1f7cb31a9c396992b7807d095383d3c6d5bd3583b0",
   "size": [
     256,
     256
@@ -11,9 +11,9 @@
   "soft_edge": 30,
   "all_white": false,
   "silhouette": false,
-  "ai_mask": "e26bf8a8294c87b502619cfb61653e135c3ee7bbff0489fc8625a13675ac7e25",
+  "ai_mask": null,
   "holes": [],
   "white_left": [],
-  "date": "2026-12-11T15:53:58",
+  "date": "2026-12-12T09:11:16",
   "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
 }

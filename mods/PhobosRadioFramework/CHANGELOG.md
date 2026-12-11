@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.403.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **The packed recon satellite has the picture the owner picked** (the Picks page, 12 Dec 2026): the second of the two tries, a camera
+  telescope strapped to its cradle, in place of the first, which had shipped while they chose.
+
 ## [0.403.0] - 2026-12-12 - Draft
 
 No setting is new. Needs D'thorga Framework 0.617.1.
