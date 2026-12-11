@@ -11,6 +11,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 - **An almanac keeps as many years as asked.** The almanac's rule now takes the number of years to keep, so a mod can offer it as a
   setting; the Radio Framework does.
 
+## [0.615.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Meet a coaster at sea.** A convoy of your boats stopped on a coaster's tile can trade with her, as caravans trade with traders on the
+  road, or, where caravans may attack traders, board her. A window weighs her crew against your people able to fight: she gives up her hold
+  only to twice her crew or more. Her hold goes to your convoy, her faction turns hostile, and she sails home empty, her logbook saying who
+  boarded her.
+- **A ship that calls may be a coaster you know.** When a trader's boat calls at your jetty and a coaster is at sea within 6 tiles, she is the
+  one who comes, from her own home port and under her own name; she leaves the world map while she is with you and goes on along her lane
+  afterwards. Taken, sunk or kept, she is gone from the sea.
+
+### Save compatibility
+
+- Safe to add to a running game.
+
 ## [0.614.0] - 2026-12-11 - Draft
 
 ### Added

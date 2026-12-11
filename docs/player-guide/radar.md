@@ -96,7 +96,7 @@ know of it**:
   - **Trade**: the game's own trade window, with their goods.
   - **Attack**: **their faction becomes hostile at once**, as if you had attacked one of their towns, and your caravan fights the party's
     people for what they carry. **Their allies hear of it on the radio** and each think 10 worse of you.
-  - The setting **Caravans may attack traders on the ground** (on) takes the Attack button away.
+  - The setting **Caravans may attack traders on the ground or board them at sea** (on) takes the Attack button away.
 - **Some towns have a weekly run** to another town. Once your people have found two of its parties, **the radio log tells you the run is
   known**, and from then on **it tells you the week it does not come**, and why: something came down on the town from the air, its
   radio is silent, it is still short of people after a raid of theirs you beat, or nobody knows. It tells you when the run is back, and
@@ -104,7 +104,7 @@ know of it**:
 - **A hurt town sends nobody** for a while, on a run or otherwise.
 
 **Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
-the ground and at sea** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground** (on).
+the ground and at sea** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground or board them at sea** (on).
 
 ## Coasters at sea
 
@@ -120,7 +120,14 @@ know of it**:
 | **People nearby** (a home on the coast or a caravan) | Coasters within **1 tile** |
 
 - **Click one** to see her name, her home port, where she is bound and why, how far along she is, and the last line of her logbook.
-- **They attack nobody**, and for now you cannot meet one at sea.
+- **They attack nobody.**
+- **Meet one with a convoy of your boats.** Stop on her tile while she is out on the water and you get two buttons:
+  - **Trade**: the game's own trade window, with her hold.
+  - **Board her**: a window shows her crew (as many as her side's boats carry) against your people able to fight. **Her crew give up only to
+    twice their number or more**; with fewer, the window says how many it takes. If they give up, **her hold is yours**, her faction becomes
+    hostile at once, **their allies hear of it on the radio**, and she sails home empty. **A ship in port cannot be boarded.**
+  - The setting **Caravans may attack traders on the ground or board them at sea** (on) takes the Board button away.
+- **A ship that calls at your jetty may be one of them** ([the harbour](harbour.md#ships-that-call)).
 - **The sea decides when they sail.** Too rough ahead for what her side's boats are made for, and she **stays in port**; caught out, she **turns
   back** if home is nearer, or **runs on** for the far port. A sheltered harbour (a bay or a fjord) is calmer in its own waters. Her panel says
   why, with the waves and her limit, and the radio log tells you for a ship you know of. Each time the storms keep a ship in, her home port's

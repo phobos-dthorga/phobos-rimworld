@@ -43,7 +43,7 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
         if (looks % LookEvery == 0)
         {
             foreach (WorldObject_PhobosShip ship in ships)
-                if (!ship.Found) SeaTraffic.Look(ship);
+                if (!ship.Found && !ship.Calling) SeaTraffic.Look(ship);
         }
         if (ships.Count < SeaTraffic.Most && SeaTraffic.NewTrip() is { } sent) ships.Add(sent);
     }
@@ -200,7 +200,8 @@ public sealed class SeaTrafficTargets : IRadarTargetSource
         if (GameComponent_PhobosSeaTraffic.Current is not { Ships.Count: > 0 } traffic) return;
         foreach (WorldObject_PhobosShip ship in traffic.Ships)
         {
-            if (ship is not { Destroyed: false } || !ship.Tile.Valid) continue;
+            // LR45: a coaster calling at a colony is the boat at its harbour, seen there; she is not a second contact at sea.
+            if (ship is not { Destroyed: false, Calling: false } || !ship.Tile.Valid) continue;
             into.Add(new RadarTarget(ship, ship.Tile, HeightMetres, SquareMetres, ship.Faction, ship.Label, RadarContactKind.Vessel, Transponder: false)
             {
                 Ordinary = true, Unknown = "PhobosCarriedRadar_UnknownVessel".Translate().Resolve(), At = ship.DrawPos,

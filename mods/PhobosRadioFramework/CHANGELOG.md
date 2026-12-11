@@ -12,6 +12,18 @@ published yet. unless an entry says the owner tested it.
 - **Choose how many years the almanac keeps.** A new setting, Years the almanac keeps, offers 10, 20, 40 or 100 years (20, as before).
   Choose fewer and the oldest years are let go at the next year's end. The colony newspaper's archive, when it comes, will keep as many.
 
+## [0.400.0] - 2026-12-11 - Draft
+
+### Added
+
+- **Boarding a coaster is news.** Her allies hear of it on the radio, as for traders attacked on the road, and the radio log names her.
+
+### Changed
+
+- **The setting Caravans may attack traders on the ground is now Caravans may attack traders on the ground or board them at sea**, and covers
+  both; its default stays on.
+- A coaster calling at your jetty is not shown at sea as well: radars and the marine channel leave her be until she sails on.
+
 ## [0.399.0] - 2026-12-11 - Draft
 
 ### Added
