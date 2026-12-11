@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4, and waits for the owner's answers and word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -454,6 +454,60 @@ Row 2156 of the [test list](in-game-test-pass.md).
   line in the log, and the party goes on without it.
 - **Still owed:** a party in trouble that the colony can help (LR37's "to help").
 
+### H. Traffic at sea (11 Dec 2026; designed only, LR39 to LR46)
+
+**Where it came from** [O]: the living economy's coastal trade (ST, `living-economy-next.md`) asked whether other factions' coastal
+ships (ST4) should have a design; the owner answered on 10 Dec 2026: **"Yes, a design of their own, as a living-region row"**, and asked
+for it on 11 Dec 2026. **Nothing here is built.** It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
+does not need something different. The questions are on the Decisions page (`config/decisions.json`, ids `st4-...`); **each row's lean
+stands until the owner answers**.
+
+**Why it is needed** [C, read 11 Dec 2026]: no world object of the game's is a ship. The marine radar (RMV5, [radar-on-the-move](radar-on-the-move.md#rmv5-as-built-slice-22-8-dec-2026))
+can only see boat convoys; ships that call ([working boats](working-boats.md), WB48) are made at the colony's map edge out of nothing on the
+world map; and ST2's town-to-town sea partners have nothing to feed them. Coasters are the missing traffic.
+
+**Four questions.** **Lets** the coast be as alive as the roads: ships seen on the radar, heard on the marine channel, met at sea, and a
+far port's famine reaching yours along the shipping lane. **Stops** a coastal town's trade from being only what crosses land. **Changes**
+where a harbour is worth building, and what a storm season costs a coast. **Noticed by** the marine radar, the radio operator on the
+marine channel, the harbour board, the Ledger's economy page ("by sea"), and the factions whose ships you meet.
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR39 | **Coasters that sail** between ports (ST1's test), each with a reason as LR32's parties have: goods to a port of the same faction, or trade with a friend's. **Each a real world object** [A, as the owner chose for caravans], **the road traveller reused** with a way over water (lean, card `st4-object`): one world object class, one panel, one save shape | **Lets** a ship be watched, met, followed, boarded. **Changes** a coast from places into a lane | One world object each, capped; only ports within **30 tiles [A]** of a home, to ports within **25 tiles [A]**, as slice 11 | Low. A setting for how many: none, **few (default)**, some, many (card `st4-count`) |
+| LR40 | **Sea lanes**, worked out once and kept: a search over water tiles from each port's water tile (`TileSea.WaterFor`), costing more near the shore and over shallow water [A], so a lane keeps to open sea and comes in at the port. Kept for the session by pair of ports, never saved (derived state). A pair with no lane under **60 water tiles [A]** has no coaster | **Changes** which ports are neighbours by sea: across a bay, not round it | One search a pair, a session; capped by the distance | None |
+| LR41 | **Found out, not shown**, as LR34: **the marine radar sees them** (RMV5's vessel look gains coasters as one more source, by its own sum); **the marine channel hears them** (the port's radio mix, carried aboard, by the ordinary link sum, as LR34's caravans); a home on the coast **sees one within 1 tile [A]**. Slice 11's "show them all" setting covers them too [A] | **Lets** a marine radar and a coast watch pay off on the world map | A few marks each, every two hours, as LR34 | None |
+| LR42 | **The sea decides** (feeds ST3): before sailing and once a day at sea, the worst waves ahead on her lane (`TileSea.WorstAhead`) against her limit (`SeakeepingRule`, from her faction's typical boat, `SeaCallers.TypicalBoat`). **Above it she waits in port**, or **turns back** to the nearer port if caught out. A sheltered harbour (an Odyssey coastal mutator, ST1) adds to the limit there [A]. Each wait or turn-back is ST3's "stormbound" | **Changes** a stormy winter into an empty lane and a thin market. **Noticed by** the harbour board's gale warning, the radar (nothing at sea) | A few wave readings a day for each ship | None |
+| LR43 | **What they carry** (feeds ST2): an arrival raises ST2's `SeaTrade.Arrived` between two towns, so they become partners by sea and EC4's spill follows the lane; the Ledger says "by sea". A ship that never arrives (taken, LR44) is the sea's version of LR37's robbed party | **Lets** a famine travel by sea. **Noticed by** the Ledger's economy page | One sum per arrival | None |
+| LR44 | **Meeting them at sea**: the colony's boat convoy on the same tile can **trade** (the game's caravan meeting, as LR37), or **board** her: with WB56 a deck map, without it a choice in a window as WB52's taking. Attacking or taking one costs goodwill with her faction, and her friends hear of it by radio, as LR37 (card `st4-board`) | **Lets** trade or piracy at sea, honestly. **Stops** nothing. **Noticed by** her faction, for good or ill | The game's own caravan meetings where they fit | Moderate, by the player's choice. Slice 11's "may attack" setting covers it [A] |
+| LR45 | **A caller from the traffic**: when the storyteller sends a ship that calls (WB48's incident), a coaster already at sea within reach of the colony **is the one who calls**, leaving her lane for the jetty and going on afterwards; with none near, WB48 makes one as today (card `st4-callers`). The storyteller still chose the visit: this only gives it an origin | **Lets** a ship you watched on the radar be the one at your jetty. **Changes** callers from strangers into traffic | One look over the coasters when the incident fires | None |
+| LR46 | **In trouble at sea** [A, speculative, later]: a coaster caught out in a gale may call for help on the marine channel; your boat may reach her (WB14's salvage, LR17's rescue beats). **Never** a storm of our own making: only the weather that is already there | **Lets** the marine radio matter in a storm | When it happens | Low; on its own word, after LR39 to LR45 |
+
+**Cost, before anything is built** (the radio's performance rule): nothing per tick. Once a game hour, a glance at the coasters (a dozen at
+most, shared with slice 11's cap or its own, card `st4-count`) and at most one new trip, its lane searched once a session; once a day, a
+few wave readings for each at sea; every two hours, each one not yet found is listened and looked for, as LR34. The marine radar's look
+gains the coasters only while its scope is open and it transmits, as now. **To be measured with `scripts/perf.py` on the owner's colony
+before it is called cheap**, asking first.
+
+**Other factions' vehicles** (the vehicles' rule): a coaster is a world object, not a vehicle, until she is met, boarded or calls. Then she
+becomes a vehicle of WB48's kind, and every rule for other factions' boats (WB52 to WB56) applies to her from that moment.
+
+**What a next game needs**: towns on a coast, a way to read the sea at a place (waves), and ships that really move between them.
+
+**Limits and unknowns** [A]:
+- **Whether the game draws and moves a world object over water tiles** as it does a caravan over land is unchecked: `WorldObject_PhobosRoadTraveller`
+  moves along a list of tiles we give it, so it should, but the first build must look before promising it.
+- **A sea lane search** may be costly on a large ocean: the 60-tile cap is a guess, to be measured.
+- **How many ships feel right** can only be found in play, as with the roads.
+
+#### Traffic at sea: the questions (11 Dec 2026)
+
+| Card | Question | Options | Lean and why |
+| --- | --- | --- | --- |
+| `st4-object` | What is each coaster in the game? | **The road traveller, reused with a way over water** · A world object of its own for ships · A drawing only, real when met | **Reused**: one class, panel, save shape and found-out code; a ship differs only in her way and her picture |
+| `st4-count` | How many at once? | **Their own setting, few by default** · Counted within the roads' setting · Always few | **Their own setting**: a player with no coast loses nothing; one with a long coast may want more |
+| `st4-board` | May your boats attack or board one they meet, from the start? | **On, under slice 11's "may attack" setting** · Off until WB56's deck map is built · Never | **On, under the same setting**: the owner chose "on by default" for caravans (LR37); a choice in a window stands in until WB56 |
+| `st4-callers` | Should a ship that calls be a coaster already at sea, where one is near? | **Yes, where one is near** · No, callers stay separate | **Yes**: the visit stays the storyteller's; it only gains an origin, and the radar's echo becomes a ship at your jetty |
+
 ## Rules it must keep
 
 - **Cheap.** The radio's first rule is performance. A flight or a missile of ours is a start, an end and two times, and nothing moves it. Counts have a limit. Nothing is worked out while no radar, radio or window asks.
@@ -501,6 +555,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
 | 11. **Traffic on the ground** (designed 9 Dec 2026; built whole, LR38 last in 0.357.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
+| 12. **Traffic at sea** (designed 11 Dec 2026, waiting for the owner's answers and word) | LR39 to LR45; LR46 on its own word | Coasters as real world objects on sea lanes, found out by the marine radar and the marine channel; the sea's weather deciding; meetings at sea; ships that call drawn from them; the economy's trade by sea fed |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.

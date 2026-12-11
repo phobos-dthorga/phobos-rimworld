@@ -1,4 +1,100 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "st4-object",
+      "question": "Other factions' coastal ships (ST4, LR39): what is each one in the game?",
+      "options": [
+        {
+          "id": "reuse",
+          "label": "The road traveller, reused",
+          "detail": "Slice 11's world object, with a way over water and a ship's picture"
+        },
+        {
+          "id": "own",
+          "label": "A world object of its own",
+          "detail": "A separate class for ships, its own panel and save shape"
+        },
+        {
+          "id": "drawing",
+          "label": "A drawing, real when met",
+          "detail": "Cheaper, but nothing to ambush or follow until met"
+        }
+      ],
+      "lean": "reuse",
+      "why": "One class, one panel, one save shape and the same found-out code; a ship differs only in her way and her picture",
+      "from": "docs/development/living-region.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "st4-count",
+      "question": "How many coastal ships at once (ST4, LR39)?",
+      "options": [
+        {
+          "id": "own",
+          "label": "Their own setting, few by default",
+          "detail": "None, few, some or many, as the roads' setting"
+        },
+        {
+          "id": "shared",
+          "label": "Counted within the roads' setting",
+          "detail": "One cap for caravans and ships together"
+        },
+        {
+          "id": "few",
+          "label": "Always few",
+          "detail": "No setting"
+        }
+      ],
+      "lean": "own",
+      "why": "A player with no coast loses nothing to them; one with a long coast may want more",
+      "from": "docs/development/living-region.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "st4-board",
+      "question": "May your boats attack or board a coastal ship they meet, from the start (ST4, LR44)?",
+      "options": [
+        {
+          "id": "on",
+          "label": "On, under the roads' \"may attack\" setting",
+          "detail": "As you chose for caravans (LR37); a choice in a window until the deck map (WB56)"
+        },
+        {
+          "id": "wait",
+          "label": "Off until the deck map (WB56)",
+          "detail": "Only trade at sea until boarding has its own map"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "Ships at sea are only met to trade"
+        }
+      ],
+      "lean": "on",
+      "why": "You chose on by default for caravans; one setting for both keeps it simple",
+      "from": "docs/development/living-region.md",
+      "asked": "2026-12-11"
+    },
+    {
+      "id": "st4-callers",
+      "question": "Should a ship that calls at your jetty be a coastal ship already at sea, where one is near (ST4, LR45)?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, where one is near",
+          "detail": "She leaves her lane for your jetty; with none near, one is made as today"
+        },
+        {
+          "id": "no",
+          "label": "No, callers stay separate",
+          "detail": "Ships that call are made at the map's edge, as now"
+        }
+      ],
+      "lean": "yes",
+      "why": "The visit stays the storyteller's choice; it only gains an origin, and a ship seen on the radar can be the one at your jetty",
+      "from": "docs/development/living-region.md",
+      "asked": "2026-12-11"
+    }
+  ]
 }
