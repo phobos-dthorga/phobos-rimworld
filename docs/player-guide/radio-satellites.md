@@ -71,6 +71,9 @@ satellites** (after communications satellites), make one at the fabrication benc
 
 - **It pictures by day only**, a strip about two tiles either side of its track: towns, camps, ruins, convoys, ships at sea and
   fights. It never shows people. A place is pictured again only after half a day.
+- **Its Sweep button chooses how widely it looks**: narrow and rare (1 tile either side, a place again after a day), standard (2 tiles,
+  half a day) or broad and often (4 tiles, a quarter of a day). Narrow keeps the memory for close looks; broad marks more of the world
+  but fills the memory faster.
 - **Each picture is a file in its memory** (2 GB): a wide look is about 20 MB, a close look about 200 MB. **It comes down only over a home
   whose station has a data modem** (or a far ground station), at the link's real speed: a small **quick look** of each picture (0.5 MB)
   first, then the whole. A good pass brings down about one wide look and many quick looks.

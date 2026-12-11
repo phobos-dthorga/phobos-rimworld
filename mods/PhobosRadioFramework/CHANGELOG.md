@@ -26,6 +26,9 @@ published yet. unless an entry says the owner tested it.
   map from then on.
 - **Storms keep the coasters in.** The radio log tells you when a coaster you know of stays in port for the weather, turns back, runs on before
   it, or sails once it eases, and her home port's card counts the storms that kept its ships in.
+- **Choose how each recon satellite sweeps.** Its Sweep button offers narrow and rare (1 tile either side, each place again after 24
+  hours), standard (2 tiles, 12 hours) or broad and often (4 tiles, 6 hours). A narrow sweep keeps the memory for close looks; a broad one
+  marks more of the world but needs more passes to bring it all home.
 
 ## [0.398.0] - 2026-12-11 - Draft
 

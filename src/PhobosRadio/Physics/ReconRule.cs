@@ -12,6 +12,20 @@ public enum ReconLook
     Close,
 }
 
+/// <summary>
+/// How a recon satellite sweeps for wide looks, chosen for each satellite in orbit (the owner's card, 11 Dec 2026: "offer the ability to
+/// choose from all three"). Narrow and rare keeps its memory for close looks; broad and often marks more of the world and fills it faster.
+/// </summary>
+public enum ReconSweep
+{
+    /// <summary>The camera's own figures, as its Def gives them.</summary>
+    Standard,
+    /// <summary>Half the strip, a place pictured again after twice as long.</summary>
+    Narrow,
+    /// <summary>Twice the strip, a place pictured again after half as long.</summary>
+    Broad,
+}
+
 /// <summary>What a picture can show at a place no map is loaded for (RS1): what the world holds there, never people.</summary>
 public enum ReconSeenKind
 {
@@ -132,5 +146,11 @@ public static class ReconRule
         anyLosable && capacityBits - usedBits < pictureBits;
 
     /// <summary>How long reading a picture by eye takes, in hours [authored]: a quick look a quarter of an hour, a wide look one, a close look two.</summary>
+    /// <summary>How much wider a sweep's strip is than the camera's own [authored]: a half for narrow, twice for broad.</summary>
+    public static double SweepWidth(ReconSweep sweep) => sweep switch { ReconSweep.Narrow => 0.5, ReconSweep.Broad => 2.0, _ => 1.0 };
+
+    /// <summary>How much longer a sweep lets a place be before a wide look again [authored]: twice for narrow, a half for broad.</summary>
+    public static double SweepWait(ReconSweep sweep) => 1.0 / SweepWidth(sweep);
+
     public static double ReadHours(ReconLook look, bool quick) => quick ? 0.25 : look == ReconLook.Close ? 2.0 : 1.0;
 }

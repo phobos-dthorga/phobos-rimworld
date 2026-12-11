@@ -44,4 +44,10 @@
   <!-- The alert. -->
   <PhobosRadioRecon_AlertLabel>Recon satellite memory nearly full</PhobosRadioRecon_AlertLabel>
   <PhobosRadioRecon_AlertDesc>The memory of {CALLS} is nearly full. The next picture it takes will push out the oldest one nobody asked for, before anyone has seen it.\n\nIts pictures come down when it passes over a home of yours whose radio station has a data modem. A faster link, a second station or a far ground station brings more down each day.</PhobosRadioRecon_AlertDesc>
+  <PhobosRadioRecon_Sweep>Sweep: {SWEEP}</PhobosRadioRecon_Sweep>
+  <PhobosRadioRecon_SweepDesc>Choose how this satellite takes wide looks. A narrow sweep keeps its memory for the close looks you ask for. A broad sweep marks more of the world, but fills its memory faster and needs more passes to bring the pictures home.</PhobosRadioRecon_SweepDesc>
+  <PhobosRadioRecon_SweepOption>{SWEEP}: {TILES} tiles either side, each place again after {HOURS} hours</PhobosRadioRecon_SweepOption>
+  <PhobosRadioRecon_SweepNarrow>narrow and rare</PhobosRadioRecon_SweepNarrow>
+  <PhobosRadioRecon_SweepStandard>standard</PhobosRadioRecon_SweepStandard>
+  <PhobosRadioRecon_SweepBroad>broad and often</PhobosRadioRecon_SweepBroad>
 </LanguageData>

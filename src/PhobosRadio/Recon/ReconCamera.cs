@@ -52,6 +52,8 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
 {
     List<ReconPicture> aboard = new();
     List<ReconTask> tasks = new();
+    /// <summary>How it sweeps for wide looks, chosen by the player for this satellite.</summary>
+    ReconSweep sweep = ReconSweep.Standard;
     /// <summary>Where it was at the last look; never saved, so its first look after a load only notes where it is.</summary>
     Vector3? last;
 
@@ -59,6 +61,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public WorldObject_PhobosSatellite Satellite => (WorldObject_PhobosSatellite)parent;
     public IReadOnlyList<ReconPicture> Aboard => aboard;
     public IReadOnlyList<ReconTask> Tasks => tasks;
+    public ReconSweep Sweep => sweep;
 
     public double QuickBits => ReconRule.Bits(Props.quickMegabytes);
     public double Bits(ReconPicture picture) => ReconRule.Bits(picture.look == ReconLook.Close ? Props.closeMegabytes : Props.wideMegabytes);
@@ -66,7 +69,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public double UsedBits => aboard.Sum(picture => Bits(picture) - picture.down);
 
     /// <summary>The half width of its strip, as an angle at the planet's centre.</summary>
-    double HalfAngle => Props.wideHalfTiles * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
+    double HalfAngle => Props.wideHalfTiles * ReconRule.SweepWidth(sweep) * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
 
     public override void Look()
     {
@@ -102,7 +105,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
             places.Remove(tile);
         }
         foreach ((PlanetTile tile, (double off, List<WorldObject> things)) in places)
-            if (!ReconPictures.PicturedSince(tile, now - Mathf.RoundToInt(Props.wideAgainHours * GenDate.TicksPerHour)))
+            if (!ReconPictures.PicturedSince(tile, now - Mathf.RoundToInt((float)(Props.wideAgainHours * ReconRule.SweepWait(sweep)) * GenDate.TicksPerHour)))
                 Take(tile, ReconLook.Wide, off / half, things, tasked: false);
     }
 
@@ -165,6 +168,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), aboard.Count.Named("COUNT"),
             aboard.Count(one => one.look == ReconLook.Close).Named("CLOSE")).Resolve());
         if (NearlyFull) text.Append(" " + "PhobosRadioRecon_MemoryWarn".Translate().Resolve());
+        text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());
         if (tasks.Count > 0) text.Append("\n" + "PhobosRadioRecon_Asked".Translate(tasks.Count.Named("COUNT")).Resolve());
         if (aboard.Count > 0 && !Satellite.Silent && SatelliteSky.DownText(Satellite) is { Length: > 0 } down) text.Append("\n" + down);
         return text.ToString();
@@ -184,6 +188,14 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                 return true;
             }, canTargetTiles: true, ReconPictures.AskIcon, closeWorldTabWhenFinished: false),
         };
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")),
+            defaultDesc = "PhobosRadioRecon_SweepDesc".Translate(),
+            icon = ReconPictures.AskIcon,
+            action = () => Find.WindowStack.Add(new FloatMenu(new[] { ReconSweep.Narrow, ReconSweep.Standard, ReconSweep.Broad }
+                .Select(one => new FloatMenuOption(SweepText(one), () => sweep = one)).ToList())),
+        };
         if (tasks.Count > 0)
             yield return new Command_Action
             {
@@ -193,6 +205,13 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                 action = ForgetTasks,
             };
     }
+
+    static string SweepLabel(ReconSweep one) => ("PhobosRadioRecon_Sweep" + one).Translate();
+
+    /// <summary>A sweep as the menu offers it: its name, its strip in tiles and how long a place waits.</summary>
+    string SweepText(ReconSweep one) => "PhobosRadioRecon_SweepOption".Translate(SweepLabel(one).Named("SWEEP"),
+        (Props.wideHalfTiles * ReconRule.SweepWidth(one)).ToString("0.#").Named("TILES"),
+        (Props.wideAgainHours * ReconRule.SweepWait(one)).ToString("0").Named("HOURS")).Resolve();
 
     /// <summary>The places asked for, ringed while it is selected.</summary>
     public override void PostDrawExtraSelectionOverlays()
@@ -204,6 +223,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     {
         Scribe_Collections.Look(ref aboard, "PhobosReconAboard", LookMode.Deep);
         Scribe_Collections.Look(ref tasks, "PhobosReconTasks", LookMode.Deep);
+        Scribe_Values.Look(ref sweep, "PhobosReconSweep", ReconSweep.Standard);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         aboard ??= new List<ReconPicture>();
         tasks ??= new List<ReconTask>();
