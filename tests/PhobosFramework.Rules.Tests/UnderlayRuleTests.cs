@@ -6,28 +6,21 @@ namespace Phobos.Framework.Rules.Tests;
 public class UnderlayRuleTests
 {
     [Fact]
-    public void AParkedVehicleWithItsEngineOffLaysItsPieces() =>
-        Assert.True(UnderlayRule.Lays(spawned: true, players: true, moving: false, engineOn: false, setUp: false));
+    public void AParkedVehicleLaysItsPieces() =>
+        Assert.True(UnderlayRule.Lays(spawned: true, players: true, moving: false));
 
-    [Fact]
-    public void StartingTheEngineTakesThemUp() =>
-        Assert.False(UnderlayRule.Lays(spawned: true, players: true, moving: false, engineOn: true, setUp: false));
-
+    // The owner's answer of 12 Dec 2026 (R5): the engine starting where it stands no longer matters; only moving takes them up.
     [Fact]
     public void AMovingVehicleLaysNothing() =>
-        Assert.False(UnderlayRule.Lays(spawned: true, players: true, moving: true, engineOn: false, setUp: false));
-
-    [Fact]
-    public void ASetUpVehicleKeepsItsPiecesWithItsEngineRunning() =>
-        Assert.True(UnderlayRule.Lays(spawned: true, players: true, moving: false, engineOn: true, setUp: true));
+        Assert.False(UnderlayRule.Lays(spawned: true, players: true, moving: true));
 
     [Fact]
     public void AnotherFactionsVehicleLaysNothing() =>
-        Assert.False(UnderlayRule.Lays(spawned: true, players: false, moving: false, engineOn: false, setUp: false));
+        Assert.False(UnderlayRule.Lays(spawned: true, players: false, moving: false));
 
     [Fact]
     public void AVehicleOffTheMapLaysNothing() =>
-        Assert.False(UnderlayRule.Lays(spawned: false, players: true, moving: false, engineOn: false, setUp: false));
+        Assert.False(UnderlayRule.Lays(spawned: false, players: true, moving: false));
 
     [Fact]
     public void AnOldHiddenPieceOnAFreeCellIsAdoptedOnce()

@@ -47,6 +47,8 @@ public class CompPhobosStandby : ThingComp, IThingGlower
     float lastWritten = -1f;
     /// <summary>Another mod sets this building's draw itself: standby power leaves it alone until it is built again.</summary>
     bool standsDown;
+    /// <summary>When a light was last wanted, for its hold after its room empties (StandbyPowerRule.LightStaysOn). Never saved: a light starts lit.</summary>
+    int lastWantedTick = int.MinValue / 2;
 
     public CompProperties_PhobosStandby Props => (CompProperties_PhobosStandby)props;
     public StandbyKind Kind => Props.kind;
@@ -89,6 +91,12 @@ public class CompPhobosStandby : ThingComp, IThingGlower
             if (Logger.DebugEnabled) Logger.Debug(parent.LabelShort + " (" + parent.def.defName + "): its draw is set elsewhere (" + found + " W), left alone");
             SetInUse(true);
             return;
+        }
+        if (Kind == StandbyKind.Light)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (wantInUse) lastWantedTick = now;
+            else wantInUse = inUse && StandbyPowerRule.LightStaysOn(false, now - lastWantedTick);
         }
         SetInUse(wantInUse);
         float draw = StandbyPowerRule.Draw(listed, inUse, Kind, standbyPercent);

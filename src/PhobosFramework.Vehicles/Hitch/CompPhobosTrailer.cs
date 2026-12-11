@@ -85,7 +85,7 @@ public sealed class CompPhobosTrailer : VehicleComp, VehiclePipes.IHost
     public List<KeyValuePair<string, Phobos.Framework.Persistence.PipeUnderlay>> UnderlaysStartingWith(string prefix) => pipes.StartingWith(prefix);
 
     /// <summary>The player's, on a map, not towed: a trailer has no engine, so it is parked whenever nothing pulls it.</summary>
-    public bool ParkedForPipes => Phobos.Framework.Rules.UnderlayRule.Lays(Vehicle.Spawned, Vehicle.Faction == Faction.OfPlayer, TowedBy != null, false, false);
+    public bool ParkedForPipes => Phobos.Framework.Rules.UnderlayRule.Lays(Vehicle.Spawned, Vehicle.Faction == Faction.OfPlayer, TowedBy != null);
 
     /// <summary>A trailer has no fuel tank of its own for a line to fill.</summary>
     public string? PipeFuelLine { get; set; }

@@ -128,7 +128,7 @@ Three settings you may never touch, but should know about:
 
 D'thorga Framework makes idle buildings use less power, and puts indoor lights out when no one is in the room. It is on by default.
 
-- **Lights:** an indoor light goes dark when no one awake is in its room, and comes on within about a second when someone walks in.
+- **Lights:** an indoor light goes dark about ten seconds after no one awake is left in its room, so people passing through do not flick it, and comes on within about a second when someone walks in.
   A sleeping colonist doesn't need it. Outdoor lights and sun lamps stay as they are.
 - **Machines:** a workbench, research bench or television draws its full power only while someone works at it or watches it; a
   turret only while it has a target; a hydroponics basin only while something grows in it; a vitals monitor only while a bed beside

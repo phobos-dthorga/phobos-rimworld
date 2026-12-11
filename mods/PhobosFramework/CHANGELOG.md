@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.618.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **A parked vehicle keeps its hidden pipes and conduits when its engine starts** (the owner's answer of 12 Dec 2026 on the
+  Decisions page): they now go only when it drives off or is towed. Starting an engine where it stands, as Vehicles at Work does each
+  time it sets a vehicle to work, no longer makes the game rebuild the power net it sits on. While the engine runs, the net still
+  gives it no power: its alternator charges it, as before.
+- **A light on standby stays on about ten seconds after its room empties** (the owner's answer of the same day): someone stepping out
+  and back in no longer switches it off and on again.
+
 ## [0.618.0] - 2026-12-12 - Draft
 
 No setting is new.

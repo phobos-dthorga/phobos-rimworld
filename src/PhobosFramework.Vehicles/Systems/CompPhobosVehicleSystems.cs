@@ -2456,19 +2456,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (!Usable) return;
         if (eventDef == VehicleEventDefOf.MoveStart) VehiclePipes.Leave(this);
         else if (eventDef == VehicleEventDefOf.MoveStop) VehiclePipes.Update(this);
-        else if (eventDef == VehicleEventDefOf.IgnitionOn || eventDef == VehicleEventDefOf.IgnitionOff)
-        {
-            // Pipes and conduits go when the engine starts and come back when it stops (owner, 13 Nov 2026): laid once per stop, nothing each tick.
-            ignitionHint = eventDef == VehicleEventDefOf.IgnitionOn;
-            try
-            {
-                VehiclePipes.Update(this);
-            }
-            finally
-            {
-                ignitionHint = null;
-            }
-        }
+        // Starting or stopping the engine where it stands leaves its pipes and conduits as they lie (the owner's answer of 12 Dec 2026, R5): each piece
+        // taken up or laid makes the game rebuild that net, and Vehicles at Work starts a vehicle each time it sets it to work.
         UpdateNow();
         Beams.Update();
         spot?.Update();
@@ -3352,18 +3341,13 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public string? PipeFuelLine { get; set; }
 
     /// <summary>
-    /// Whether its pipes and conduits lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026, UnderlayRule): the player's, standing on a map, not moving,
-    /// with its engine off, or set up for work (its work runs through them while the engine turns it). Framework 0.120.5 (fault-read H5): a
-    /// vehicle on the recovery tow counts as moving, as a towed trailer does. On a trailer this host lays none (Framework 0.133.0): the trailer's
-    /// own comp (CompPhobosTrailer) lays its pipes.
+    /// Whether its pipes and conduits lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026, UnderlayRule): the player's, standing on a map, not moving.
+    /// Framework 0.120.5 (fault-read H5): a vehicle on the recovery tow counts as moving, as a towed trailer does. On a trailer this host lays none
+    /// (Framework 0.133.0): the trailer's own comp (CompPhobosTrailer) lays its pipes. Framework 0.618.1 (the owner's answer of 12 Dec 2026, R5): its
+    /// engine starting no longer takes them up; only moving does.
     /// </summary>
     public bool ParkedForPipes => !IsTrailer && Phobos.Framework.Rules.UnderlayRule.Lays(Vehicle.Spawned, Vehicle.Faction == Faction.OfPlayer,
-        Vehicle.vehiclePather is { Moving: true } || Hitches.Towing(Vehicle) != null, ignitionHint ?? Vehicle.Drafted,
-        // A switched-on power outlet keeps them down while the engine idles to carry the camp (Framework 0.129.0, Y1), as set-up work does.
-        Vehicle.GetComps<CompPhobosSetUp>().Any(setUp => setUp.Deployed) || OutletWanted);
-
-    /// <summary>The engine's state an ignition event is about, while that event is handled: the event may come before the switch itself turns. Never saved.</summary>
-    bool? ignitionHint;
+        Vehicle.vehiclePather is { Moving: true } || Hitches.Towing(Vehicle) != null);
 
     /// <summary>The health of the engine's worst part as a share, or 1 if it has none.</summary>
     public float EngineHealthShare() => PartsOf("Engine").Select(p => p.HealthPercent).DefaultIfEmpty(1f).Min();

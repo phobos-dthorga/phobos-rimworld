@@ -268,7 +268,7 @@ Switch something off, and have the belt replaced.
 
 ### Charging from the grid
 
-Whenever a vehicle of ours stands with its engine off, it lays hidden pieces of the networks it uses across its footprint:
+Whenever a vehicle of ours stands still, it lays hidden pieces of the networks it uses across its footprint:
 plumbing if it takes water, power conduit if it has a battery, and the pipe of any line it uses (a tanker's contents, a chemfuel
 line for its fuel).
 
@@ -279,8 +279,7 @@ line for its fuel).
 - **The grid does so only when it has power to spare** and has switched the vehicle on, and **never while the engine runs**, when
   the engine does the work. A conduit touching only a corner, or a powered machine standing beside it, does not count.
 - **You cannot lay your own conduit under a parked vehicle**: the cells hold its own wiring.
-- **The pieces go the moment its engine starts or it drives off**, and come back when it stops with its engine off. A vehicle set
-  up for work keeps the pipes its work needs. A piece you deconstruct stays gone until the vehicle is parked again, and gives
+- **The pieces go the moment it drives off**, and come back when it stops. Starting its engine where it stands leaves them. A piece you deconstruct stays gone until the vehicle is parked again, and gives
   nothing back.
 - **An autonomous turret with a flat battery and no grid stops** until it has power, unless someone aboard turns it by hand.
 - **A short circuit on the grid reaches a plugged-in vehicle**: its wiring shorts, as a hit on its

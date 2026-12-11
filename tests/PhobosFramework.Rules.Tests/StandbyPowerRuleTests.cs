@@ -80,4 +80,13 @@ public class StandbyPowerRuleTests
             Assert.False(StandbyPowerRule.SweepDue(tick, 0) && StandbyPowerRule.SweepDue(tick, 1));
         }
     }
+
+    // The owner's answer of 12 Dec 2026 (R7): a light stays on briefly after its room empties.
+    [Fact]
+    public void ALightStaysOnBrieflyAfterItsRoomEmpties()
+    {
+        Assert.True(StandbyPowerRule.LightStaysOn(wanted: true, ticksSinceWanted: 100000));
+        Assert.True(StandbyPowerRule.LightStaysOn(wanted: false, ticksSinceWanted: StandbyPowerRule.LightHoldTicks - 1));
+        Assert.False(StandbyPowerRule.LightStaysOn(wanted: false, ticksSinceWanted: StandbyPowerRule.LightHoldTicks));
+    }
 }

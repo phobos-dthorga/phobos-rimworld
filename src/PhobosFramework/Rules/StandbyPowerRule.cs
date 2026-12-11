@@ -78,6 +78,16 @@ public static class StandbyPowerRule
     /// </summary>
     public static bool LightWanted(bool kindOn, bool indoors, bool someoneAwakeInRoom) => !kindOn || !indoors || someoneAwakeInRoom;
 
+    /// <summary>
+    /// How long a light stays on after its room empties, ticks: about 10 seconds at normal speed (Framework 0.618.1; the owner's answer of 12 Dec 2026,
+    /// performance round two R7, "Stay on briefly"). Real motion-sensor lights hold on for the same reason: people passing through no longer flick it, and
+    /// each switch makes the game redraw its light grid.
+    /// </summary>
+    public const int LightHoldTicks = 600;
+
+    /// <summary>Whether a light stays on: while it is wanted, and for <see cref="LightHoldTicks"/> after it last was.</summary>
+    public static bool LightStaysOn(bool wanted, int ticksSinceWanted) => wanted || ticksSinceWanted < LightHoldTicks;
+
     /// <summary>Whether a map looks this tick: once every <see cref="SweepTicks"/>, each map at its own offset so two maps share the load.</summary>
     public static bool SweepDue(int tick, int mapIndex) => Mod(tick + mapIndex * 7, SweepTicks) == 0;
 
