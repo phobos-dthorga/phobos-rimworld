@@ -221,6 +221,7 @@ public static class TownRadios
         if (Scribe.mode == LoadSaveMode.Saving) lines = towns.Values.Select(static town => town.Line()).ToList();
         Scribe_Values.Look(ref drawnFor, "PhobosTownsDrawnFor", TownMixing.Alike);
         Scribe_Collections.Look(ref lines, "PhobosTowns", LookMode.Value);
+        Scribe_Values.Look(ref TownOwners.holdersRead, "PhobosTownsHoldersRead");
         if (Scribe.mode != LoadSaveMode.Saving) Scribe_Collections.Look(ref before201, "PhobosTownRadios", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.Saving) lines = null;
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

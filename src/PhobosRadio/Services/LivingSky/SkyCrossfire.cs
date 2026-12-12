@@ -120,15 +120,15 @@ public static class SkyCrossfire
         List<PlanetTile> homes = SkyPlans.Homes();
         List<Settlement> towns = SkyPlans.Towns(homes);
         List<PhobosSkyTrafficDef> sorts = DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(static def => def.reason is SkyReason.Missile or SkyReason.Strike).ToList();
-        List<Settlement> able = towns.Where(town => sorts.Exists(def => def.Fits(town.Faction))).ToList();
+        List<Settlement> able = towns.Where(town => sorts.Exists(def => def.Fits(SkyPlans.Side(town)!))).ToList();
         for (int i = 0; i < Tries && able.Count > 0; i++)
         {
             Settlement from = able.RandomElement();
-            if (!towns.Where(town => FactionWars.AtWar(from.Faction, town.Faction) && WorldPlaces.TilesApart(from.Tile, town.Tile) >= LeastTiles && !StruckLately(town, now)).TryRandomElement(out Settlement target)) continue;
+            if (!towns.Where(town => FactionWars.AtWar(SkyPlans.Side(from)!, SkyPlans.Side(town)!) && WorldPlaces.TilesApart(from.Tile, town.Tile) >= LeastTiles && !StruckLately(town, now)).TryRandomElement(out Settlement target)) continue;
             float apart = WorldPlaces.TilesApart(from.Tile, target.Tile);
-            if (!sorts.Where(def => def.Fits(from.Faction) && def.longestTiles >= apart).TryRandomElement(out PhobosSkyTrafficDef sort)) continue;
-            SkyCraft craft = SkyCrafts.Pick(sort, from.Faction);
-            var way = new SkyWay(new SkyTraveller(from.Faction, craft.Metres, craft.SquareMetres), from.Tile, target.Tile);
+            if (!sorts.Where(def => def.Fits(SkyPlans.Side(from)!) && def.longestTiles >= apart).TryRandomElement(out PhobosSkyTrafficDef sort)) continue;
+            SkyCraft craft = SkyCrafts.Pick(sort, SkyPlans.Side(from)!);
+            var way = new SkyWay(new SkyTraveller(SkyPlans.Side(from)!, craft.Metres, craft.SquareMetres), from.Tile, target.Tile);
             if (way.Known && SkyPlans.Nearest(way, homes) <= NearTiles) return Send(sky, now, sort, craft, from, target, way);
         }
         return null;
@@ -138,18 +138,18 @@ public static class SkyCrossfire
     {
         var made = new SkyExchange
         {
-            id = sky.NextId(), attacker = from.Faction, defender = target.Faction, from = from, target = target, fromName = from.Label, targetName = target.Label, craft = craft.Label,
-            sent = sort.reason == SkyReason.Strike ? Rand.RangeInclusive(1, 2) : Rand.RangeInclusive(1, from.Faction.def.techLevel >= TechLevel.Spacer ? 4 : 3),
+            id = sky.NextId(), attacker = SkyPlans.Side(from)!, defender = SkyPlans.Side(target)!, from = from, target = target, fromName = from.Label, targetName = target.Label, craft = craft.Label,
+            sent = sort.reason == SkyReason.Strike ? Rand.RangeInclusive(1, 2) : Rand.RangeInclusive(1, SkyPlans.Side(from)!.def.techLevel >= TechLevel.Spacer ? 4 : 3),
         };
         made.left = made.sent;
         sky.Exchanges.Add(made);
-        double stop = SkyExchangeRule.StopChance((int)target.Faction.def.techLevel, (int)from.Faction.def.techLevel);
-        PhobosSkyTrafficDef? up = DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(def => def.reason == SkyReason.Interceptor && def.Fits(target.Faction)).RandomElementWithFallback();
+        double stop = SkyExchangeRule.StopChance((int)SkyPlans.Side(target)!.def.techLevel, (int)SkyPlans.Side(from)!.def.techLevel);
+        PhobosSkyTrafficDef? up = DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(def => def.reason == SkyReason.Interceptor && def.Fits(SkyPlans.Side(target)!)).RandomElementWithFallback();
         int start = now;
         for (int i = 0; i < made.sent; i++)
         {
             start += Rand.Range(120, 300);
-            var flight = new SkyFlight(sky.NextId(), sort, from.Faction, craft, way, from.Label, target.Label, start) { exchange = made.id };
+            var flight = new SkyFlight(sky.NextId(), sort, SkyPlans.Side(from)!, craft, way, from.Label, target.Label, start) { exchange = made.id };
             bool met = up != null && Rand.Chance((float)stop);
             float share = Rand.Range((float)SkyExchangeRule.MetLeast, (float)SkyExchangeRule.MetMost);
             if (met) flight.lostShare = share;
@@ -166,8 +166,8 @@ public static class SkyCrossfire
     {
         int at = comes.start + (int)((comes.end - comes.start) * share);
         var craft = new SkyCraft(def.craft.RandomElement(), (float)comes.MetresAt(at), def.squareMetres);
-        var way = new SkyWay(new SkyTraveller(target.Faction, craft.Metres, craft.SquareMetres), target.Tile, comes.Way.TileAt(share));
-        sky.Add(new SkyFlight(sky.NextId(), def, target.Faction, craft, way, target.Label, "", at - InterceptTicks) { end = at, exchange = comes.exchange });
+        var way = new SkyWay(new SkyTraveller(SkyPlans.Side(target)!, craft.Metres, craft.SquareMetres), target.Tile, comes.Way.TileAt(share));
+        sky.Add(new SkyFlight(sky.NextId(), def, SkyPlans.Side(target)!, craft, way, target.Label, "", at - InterceptTicks) { end = at, exchange = comes.exchange });
     }
 
     // ---- What it did ----
@@ -242,12 +242,12 @@ public static class SkyCrossfire
     static void Plea(SkyExchange exchange, int now)
     {
         // Radio 0.411.0 (CS11): a client of the colony's calls the colony itself, by radio or rider, in place of this plea.
-        if (exchange.target is { Destroyed: false } struck && struck.Faction == exchange.defender && ClientStates.Of(struck.Faction) != null)
+        if (exchange.target is { Destroyed: false } struck && SkyPlans.Side(struck) == exchange.defender && ClientStates.Of(exchange.defender) != null)
         {
             ClientCalls.Struck(struck);
             return;
         }
-        if (exchange.target is not { Destroyed: false } town || town.Faction != exchange.defender || exchange.defender.HostileTo(Faction.OfPlayer) || Heard(exchange.defender, town) is not { } heard) return;
+        if (exchange.target is not { Destroyed: false } town || SkyPlans.Side(town) != exchange.defender || exchange.defender.HostileTo(Faction.OfPlayer) || Heard(exchange.defender, town) is not { } heard) return;
         exchange.Told();
         exchange.pleaUntil = now + PleaDays * GenDate.TicksPerDay;
         string text = "PhobosSkyWar_Plea".Translate(heard.Listener.LabelShort.Named("LISTENER"), town.Label.Named("TOWN"), heard.Town.Label.Named("FROM"), PleaMedicine.Named("COUNT"), PleaDays.Named("DAYS"),
@@ -266,7 +266,7 @@ public static class SkyCrossfire
         if (exchange.medicine < PleaMedicine) return;
         exchange.helped = true;
         TownRadios.Say("PhobosSkyWar_MedicineCame".Translate(town.Label.Named("TOWN")).Resolve(), town, MessageTypeDefOf.PositiveEvent);
-        RadioFavours.Thank(town.Faction, PleaGoodwill, SkyTrafficDefOf.PhobosRadio_SentMedicine);
+        RadioFavours.Thank(exchange.defender, PleaGoodwill, SkyTrafficDefOf.PhobosRadio_SentMedicine);
         if (Seen.Wants("radio.sky-war-news", null, "medicine")) Seen.Note("radio.sky-war-news", null, town.Label, "medicine");
     }
 

@@ -24,6 +24,24 @@ No setting is new.
 - **The gas pipes and the data cable find their runs with one shared walk** (CellGroupsRule), and speeds and sizes of data are worded
   in one place for every mod (DataWords). Nothing a player sees changes.
 
+## [0.635.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Who holds a town, apart from who owns it**: one lookup for every mod of ours, reading the occupier RimPacts' World War writes in
+  its own list, so all our systems agree about an occupied town. Without RimPacts it will answer from a World War of ours.
+- **A saved list of wars of our own**: wars between two factions, the truces that end them, and one World War with its two blocs,
+  their starting towns and the towns each holds of the other's. Once a war of ours has begun, it says who is at war, as RimPacts'
+  list does while RimPacts runs. A World War sets its relations once at each end, keeping each pair's goodwill for the peace, and
+  leaves alone any pair the game would not let change.
+
+### Fixed
+
+- **Air strikes picked their targets by a town's owner**: two places in the air war were missed when occupied towns began counting
+  as their holder's, so a strike could go for a town its own side holds.
+
 ## [0.634.0] - 2026-12-13 - Draft
 
 Two settings are new, on the General page under Missile and rocket launches: **Launch smoke** (default Normal) and **Launch backblasts hurt people** (default on).

@@ -47,8 +47,11 @@ static class SkyPlans
     internal static List<PlanetTile> Homes() => Find.Maps.Where(static map => map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)).Select(static map => map.Tile).ToList();
 
     /// <summary>The other factions' towns in the region.</summary>
-    internal static List<Settlement> Towns(List<PlanetTile> homes) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false, defeated: false } faction && faction.def.humanlikeFaction
+    internal static List<Settlement> Towns(List<PlanetTile> homes) => Find.WorldObjects.Settlements.Where(town => Side(town) is { IsPlayer: false, Hidden: false, defeated: false } faction && faction.def.humanlikeFaction
         && homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= RegionTiles)).ToList();
+
+    /// <summary>Whose a town is in the sky's wars (Radio 0.422.0, WW2): its holder's, the occupier where another faction holds it. One the colony holds is nobody's here.</summary>
+    internal static Faction? Side(Settlement town) => TownHolders.Of(town);
 
     internal static double Nearest(SkyWay way, List<PlanetTile> homes) => homes.Count == 0 ? double.PositiveInfinity : homes.Min(home => way.TilesFrom(home, out _));
 
@@ -57,14 +60,14 @@ static class SkyPlans
         List<PlanetTile> homes = Homes();
         if (homes.Count == 0) return null;
         List<Settlement> towns = Towns(homes);
-        List<Settlement> able = towns.Where(town => def.Fits(town.Faction) && (def.reason != SkyReason.Lost || !town.Faction.HostileTo(Faction.OfPlayer))).ToList();
+        List<Settlement> able = towns.Where(town => def.Fits(Side(town)!) && (def.reason != SkyReason.Lost || !Side(town)!.HostileTo(Faction.OfPlayer))).ToList();
         for (int i = 0; i < Tries && able.Count > 0; i++)
         {
             Settlement from = able.RandomElement();
-            SkyCraft craft = SkyCrafts.Pick(def, from.Faction);
+            SkyCraft craft = SkyCrafts.Pick(def, Side(from)!);
             if (Goal(def, from, towns, homes) is not { } goal) continue;
-            var way = new SkyWay(new SkyTraveller(from.Faction, craft.Metres, craft.SquareMetres), from.Tile, goal.To.Tile, goal.Via);
-            if (way.Known && way.Tiles <= def.longestTiles * 1.1 && Nearest(way, homes) <= NearTiles && !Dangerous(way)) return new SkyPlan(from.Faction, craft, from, goal.To, way);
+            var way = new SkyWay(new SkyTraveller(Side(from)!, craft.Metres, craft.SquareMetres), from.Tile, goal.To.Tile, goal.Via);
+            if (way.Known && way.Tiles <= def.longestTiles * 1.1 && Nearest(way, homes) <= NearTiles && !Dangerous(way)) return new SkyPlan(Side(from)!, craft, from, goal.To, way);
         }
         return null;
     }
@@ -77,7 +80,7 @@ static class SkyPlans
         switch (def.reason)
         {
             case SkyReason.Patrol:
-                Settlement? enemy = towns.Where(town => FactionWars.AtWar(from.Faction, town.Faction)).OrderBy(town => WorldPlaces.TilesApart(from.Tile, town.Tile)).FirstOrDefault();
+                Settlement? enemy = towns.Where(town => FactionWars.AtWar(Side(from)!, Side(town)!)).OrderBy(town => WorldPlaces.TilesApart(from.Tile, town.Tile)).FirstOrDefault();
                 if (enemy == null) return null;
                 float apart = WorldPlaces.TilesApart(from.Tile, enemy.Tile);
                 // To the border between the two, and no further.
@@ -88,7 +91,7 @@ static class SkyPlans
             case SkyReason.Lost:
                 return (from, Beside(homes.MinBy(tile => WorldPlaces.TilesApart(tile, from.Tile)), Rand.Range(1f, 5f)));
             default:
-                return towns.Where(town => town != from && !town.Faction.HostileTo(from.Faction) && WorldPlaces.TilesApart(from.Tile, town.Tile) is var tiles && tiles >= LeastTiles && tiles <= def.longestTiles)
+                return towns.Where(town => town != from && !Side(town)!.HostileTo(Side(from)!) && WorldPlaces.TilesApart(from.Tile, town.Tile) is var tiles && tiles >= LeastTiles && tiles <= def.longestTiles)
                     .TryRandomElement(out Settlement to) ? (to, null) : null;
         }
     }

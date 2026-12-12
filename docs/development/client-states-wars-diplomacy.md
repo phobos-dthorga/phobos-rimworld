@@ -1,14 +1,16 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
-**Status (12 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
+**Status (13 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
 CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
 reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
 [as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
 wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
-**Slice 3, a World War of ours, is designed, not built** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
-[below](#slice-3-a-world-war-of-ours-designed-12-dec-2026)).
+**Slice 3, a World War of ours, is designed** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
+[below](#slice-3-a-world-war-of-ours-designed-12-dec-2026)), **and being built on the owner's word of 13 Dec 2026**: WW2 (who holds a
+town), and WW1, WW3 and WW8 (our war list, blocs and relations, begun and ended from dev actions) are built (Radio Framework 0.422.0,
+Framework 0.635.0); fronts, weariness, peace terms and new World Wars (WW4 to WW7, WW9, WW11, WW12) are not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -401,6 +403,35 @@ Asked by card in the session; all five as the agent leaned [O]. The options as p
 | 3 (WW7) | What happens to occupied towns at peace | **The victor keeps; the player chooses theirs**: the winners' occupiers keep their towns, the losers give back theirs, and never a player settlement: one window lists the player's held towns, each to a client, an ally in the bloc, or given back | **Everyone keeps what they hold**, both sides, with the same window for the player's. **All towns go back** to their pre-war owners; the winners get truces and goodwill only |
 | 4 (WW4, WW12) | Whether and how a new World War begins | **Grows from a war, setting on**: allies (treaties, goodwill 75 or more) and clients drawn in; past 40% of the world's towns it becomes a World War with a prelude; the player joins a side or stays out; setting **World wars may begin**, risk moderate, on | **Grows from a war, setting off** (the player opts in). **Only kept ones for now**: no new World Wars until slice 6 |
 | 5 (MV5) | What "End it" does in the move, now that it would put 42 towns in the player's hands and take Crockett and Toxo from the Protectorate | **A ceasefire; the player chooses theirs**: present lines hold, other factions' occupied towns go to their occupiers, the player's 42 go through WW7's window, and Crockett and Toxo go back to the Protectorate, as a ceasefire its side asks for | **Peace by present score**: the side ahead now (the Red Horizon Bloc, 105 held to 52) counts as the winner under WW7, so the Accord gives back what it holds, Crockett and Toxo included. **Everything goes back** to its pre-war owner, with pre-war goodwill |
+
+### Slice 3 as built
+
+- **WW2, who holds a town** (Framework 0.635.0, Radio Framework 0.422.0; rows 2371, 2372). `TownHolders` in the Framework's `WorldMap/` is the one
+  reader of RimPacts' `wwOccupier` (code guard `town-holder`; the Toxo session's `RimPactsOccupation` now reads through it). Asked by: the
+  economy (a town's war days, its faction's sum, hardship and siege go by its holder; one the colony holds stays its owner's), `TownOwners`
+  (change of hands is a change of holder; a save from before takes each holder quietly on its first day, saved as `PhobosTownsHoldersRead`),
+  the air war (`SkyPlans.Side`: who strikes from and at a town, and who pleas and thanks; a town the colony holds is nobody's there),
+  supply contracts' enemies, and a client's towns (one an enemy holds is left out). The replay tool groups towns by owner, as a save keeps
+  no history of holders. **Not swept**: the many other places that ask a town's owner take the lookup when next touched. Two in the air
+  war's target choice were missed at first and put right with WW1.
+- **WW1, our war list** (Framework 0.635.0). `GameComponent_PhobosWars` in the Framework's `WorldMap/WorldWars.cs` saves wars between two
+  factions (`PhobosWar`: sides, begun, cause, ended, truce end), and at most one World War (`PhobosWorldWar`). It decides nothing:
+  Radio's `WorldWarKeeper` begins and ends wars, and stands down while RimPacts is active. **Agent choice** [A]: our list counts once a war
+  of ours has begun or been carried across (`Keeping`, saved), and for good after, as RimPacts' list counts while it runs, even empty;
+  until then hostility is war. `FactionWars` reads RimPacts' list first, then ours, then hostility; `TownHolders` asks our occupations
+  only where RimPacts' list cannot be read. Ended wars are forgotten when their truce runs out.
+- **WW3, blocs** (Framework 0.635.0, Radio Framework 0.422.0). `PhobosBloc`: a name, a leader, members, and the towns its members held at
+  the outbreak (by `TownHolders`). Radio's `WorldWarKeeper.DrawBlocs` draws two round two leaders from the world's own ties [A]: each
+  leader with every faction allied to it and not to the other (allied to both or neither, it stays out); the colony's client states
+  join the colony's side when it is in one (WW10). For now only the dev action draws blocs; WW4 grows them from a war.
+- **WW8, relations** (Framework 0.635.0; rows 2373, 2374). `WarRelations.Begin` sets every pair of the blocs' members once (-100 across,
+  100 within, as RimPacts; `RadioRulesDef.worldWar`, [A]) and keeps each changed pair's goodwill and standing before;
+  `Restore` gives them back. **Agent choices** [A]: a pair the game would not let change (`CanChangeGoodwillFor`: permanent enemies, no
+  goodwill, a quest's lock, the colony attacking a town of theirs) is left as it is and nothing of it kept, where RimPacts overrides
+  those; a client and the colony keep their own ties, as RimPacts leaves its puppets'. Each change goes through the game's own thresholds
+  and notifications, with no letter; the game's cap on goodwill with the colony is worked out again after.
+- **Dev actions** (Radio Framework 0.422.0): begin a World War round two leaders, end it without terms, and show what our list holds;
+  each refuses while RimPacts is active. The peace with terms (WW7) replaces "without terms" in play.
 
 **Before building** [A]: figures marked [A] above (8 tiles, half again stronger, half the starting towns, two years, 40%, goodwill 75,
 truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. Building slice 3

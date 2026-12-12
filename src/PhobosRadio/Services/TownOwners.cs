@@ -20,7 +20,7 @@ public static class TownOwners
     /// <summary>Whether the places of the towns were looked at since the game was loaded.</summary>
     static bool placed;
 
-    internal static void Clear() => placed = false;
+    internal static void Clear() => (placed, holdersRead) = (false, false);
 
     static void Place(Dictionary<int, TownRadio> towns)
     {
@@ -43,22 +43,38 @@ public static class TownOwners
             RadioMod.Logger.Info(again.Label + " was put up anew in its old place: its radios and what is known of it are kept.");
         }
         Place(towns);
+        // Radio 0.422.0 (WW2): a town's hands are its holder's, the occupier where another faction holds it. A save from before counted owners only, so the
+        // first day takes each town's holder as it is, quietly, rather than telling of every town occupied long ago at once.
+        bool quietly = !holdersRead;
+        holdersRead = true;
+        int adopted = 0;
         foreach (TownRadio held in towns.Values.ToList())
         {
-            if (standing[held.id] is not { Faction: { } faction } town || faction.loadID == held.owner) continue;
+            if (standing[held.id] is not { } town || TownHolders.Of(town) is not { } faction || faction.loadID == held.owner) continue;
             int before = held.owner;
             held.owner = faction.loadID;
+            if (quietly && before >= 0)
+            {
+                adopted++;
+                continue;
+            }
             // Radio 0.367.0 (EC1): a change of owner is damage to the town's economy, whatever the setting on its radios.
             if (before >= 0) LivingEconomy.NewOwner(town);
+            if (before >= 0 && TownHolders.Occupied(town) && Seen.Wants("radio.town-holder", null))
+                Seen.Note("radio.town-holder", null, town.LabelCap + " held by " + faction.Name);
             if (before < 0 || faction.IsPlayer || !RadioMod.Settings.followTownOwners || TownKinds.Of(town) == null) continue;
-            NewOwners(town, held, Find.FactionManager.AllFactions.FirstOrDefault(each => each.loadID == before));
+            NewOwners(town, held, Find.FactionManager.AllFactions.FirstOrDefault(each => each.loadID == before), faction);
         }
+        if (quietly && adopted > 0 && Seen.Wants("radio.town-holders-read", null))
+            Seen.Note("radio.town-holders-read", null, adopted + " towns", values: new[] { new KeyValuePair<string, double>("towns", adopted) });
     }
 
-    /// <summary>A town is another's now.</summary>
-    internal static void NewOwners(Settlement town, TownRadio held, Faction? before)
+    /// <summary>Whether the towns' hands were read as their holders' yet (Radio 0.422.0); saved with the towns' radios.</summary>
+    internal static bool holdersRead;
+
+    /// <summary>A town is another's now: <paramref name="now"/> holds it, as its new owner or as its occupier.</summary>
+    internal static void NewOwners(Settlement town, TownRadio held, Faction? before, Faction now)
     {
-        Faction now = town.Faction;
         bool conquered = before == null || before.defeated || before.HostileTo(now);
         bool known = held.told || held.heard.Count > 0 || TownPast.FirstTalk(town) != null;
         // One that had its faction's whole set, as a main station or the Empire's towns do, keeps all that was in it.

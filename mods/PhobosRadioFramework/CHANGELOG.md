@@ -22,6 +22,30 @@ No setting is new.
 - **The switch's picture** is a paid picture, one try, shipped so the switch has it from the start; you may pick again on the Picks
   page. The cable's pictures are drawn by script, as the coax's are.
 
+## [0.422.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **A town an enemy holds in a World War counts as theirs** (WW2 of replacing RimPacts). RimPacts keeps an occupied town's owner and
+  writes the occupier in a list of its own, so until now the economy, the radio's news of towns changing hands, the air war and client
+  states all saw the pre-war owner of every occupied town (157 in your world). Now an occupied town's output goes to its holder, its
+  news tells who holds it, strikes go by who holds it, and a client's town held by the enemy gives it nothing. Towns occupied before
+  this update are taken as they stand, without a message for each.
+
+### Added
+
+- **A World War of our own can begin and end, for now from dev actions** (WW1, WW3, WW8 and WW10 of replacing RimPacts). Two blocs
+  form from the world's own alliances round two leaders: each leader with every faction allied to it and not to the other, and your
+  client states on your side when you join one. When it begins, factions across the blocs turn hostile and those within turn
+  friendly, once; each pair's goodwill from before is kept and given back at the end. A client and your colony keep their own ties.
+  Nothing of ours runs while RimPacts is active. Fronts, weariness, peace terms and how a war grows into a World War come next.
+
+### For modders
+
+- Three dev actions under Phobos Radio: begin a World War round two leaders, end it without terms, and show what our war list holds.
+
 ## [0.421.0] - 2026-12-13 - Draft
 
 No setting of this mod is new. Two of D'thorga Framework's are: Launch smoke and Launch backblasts hurt people.

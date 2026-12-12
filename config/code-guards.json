@@ -588,6 +588,22 @@
       "use": "Ports.Is (src/PhobosFramework/WorldMap/Ports.cs)",
       "pattern": "TileSea\\.WaterFor\\(\\s*\\w+\\.Tile\\s*\\)\\.Valid",
       "files": ["src/**/*.cs"]
+    },
+    {
+      "id": "town-holder",
+      "rule": "Who holds a town in a World War (RimPacts' list of occupied towns, wwOccupier) is read in one place, so the economy, change of hands, the air war and the client states never disagree about it (WW2 in docs/development/client-states-wars-diplomacy.md).",
+      "use": "TownHolders.Of, TownHolders.OccupierOf or TownHolders.RimPactsLedger (src/PhobosFramework/WorldMap/TownHolders.cs)",
+      "pattern": "\"wwOccupier\"",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "strings": true,
+      "except": [
+        {
+          "path": "src/PhobosFramework/WorldMap/TownHolders.cs",
+          "why": "the one reader itself"
+        }
+      ]
     }
   ]
 }

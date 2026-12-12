@@ -109,7 +109,7 @@ public static class SupplyContracts
     }
 
     /// <summary>The factions at war with a town's people, where another mod lists wars: whom a war good to it would anger (CC5).</summary>
-    public static List<Faction> Enemies(Settlement town) => town.Faction is not { } faction || !FactionWars.Listed ? new List<Faction>()
+    public static List<Faction> Enemies(Settlement town) => TownHolders.OfOthers(town) is not { } faction || !FactionWars.Listed ? new List<Faction>()
         : Find.FactionManager.AllFactionsListForReading.Where(other => other != faction && !other.IsPlayer && !other.defeated && FactionWars.AtWar(faction, other)).ToList();
 
     /// <summary>Why the colony cannot take an ask now; null when it can.</summary>

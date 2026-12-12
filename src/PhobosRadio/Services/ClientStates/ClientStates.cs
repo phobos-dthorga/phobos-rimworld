@@ -47,9 +47,9 @@ public sealed class ClientState : IExposable
 
     public string Name => faction?.Name ?? "?";
 
-    /// <summary>Its towns: every settlement of its faction still standing.</summary>
+    /// <summary>Its towns: every settlement of its faction still standing, less those another faction holds in a war (Radio 0.422.0, WW2).</summary>
     public IEnumerable<Settlement> Towns => faction == null ? Enumerable.Empty<Settlement>()
-        : Find.WorldObjects.Settlements.Where(town => town.Faction == faction && !town.Destroyed);
+        : Find.WorldObjects.Settlements.Where(town => town.Faction == faction && !town.Destroyed && !TownHolders.Occupied(town));
 
     public void ExposeData()
     {

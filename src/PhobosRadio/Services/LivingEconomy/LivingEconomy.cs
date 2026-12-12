@@ -325,7 +325,8 @@ public static partial class LivingEconomy
         if (word != ForecastTold.None) ForecastTrade.Came(store, town, word, killed > 0f);
         q.blight += Blight();
         q.pollution = Verse.Find.WorldGrid[tile]?.pollution ?? 0f;
-        if (AtWar(town.Faction)) q.warDays++;
+        // Framework 0.635.0 (WW2): the war a town is in is its holder's, where another faction holds it.
+        if (TownHolders.OfOthers(town) is { } holder && AtWar(holder)) q.warDays++;
     }
 
     /// <summary>Towns that are gone since yesterday: their places are forgotten, and their neighbours count one fallen this quadrum.</summary>
@@ -469,7 +470,9 @@ public static partial class LivingEconomy
             SupplyContracts.Note(town, place, people, asks);
             double output = place.Turn(people, f, spill, season);
             judged[town.ID] = town;
-            factions[town.Faction] = (factions.TryGetValue(town.Faction, out double sum) ? sum : 0) + output;
+            // An occupied town's output is its holder's (WW2); one the colony holds stays its owner's. The replay tool knows no occupations (its groups are owners).
+            Faction holder = TownHolders.OfOthers(town) ?? town.Faction;
+            factions[holder] = (factions.TryGetValue(holder, out double sum) ? sum : 0) + output;
             world += output;
             if (place.run.Verdict == EconomyVerdict.Recession) hard += output;
             else if (place.run.Verdict == EconomyVerdict.Boom) good += output;
@@ -558,7 +561,7 @@ public static partial class LivingEconomy
     public static float Hardship(Settlement? town)
     {
         if (Of(town) is not { outputs.Count: >= 2 } place) return 1f;
-        return EconomyRule.Hardship(place.Gap(F), Of(town!.Faction)?.run.Verdict ?? EconomyVerdict.Normal, F);
+        return EconomyRule.Hardship(place.Gap(F), Of(TownHolders.OfOthers(town!))?.run.Verdict ?? EconomyVerdict.Normal, F);
     }
 
     /// <summary>
@@ -567,7 +570,7 @@ public static partial class LivingEconomy
     /// </summary>
     public static bool Besieged(Settlement? town)
     {
-        if (Of(town) is not { } place || town!.Faction is not { } faction) return false;
+        if (Of(town) is not { } place || TownHolders.OfOthers(town!) is not { } faction) return false;
         int now = Verse.Find.TickManager.TicksGame;
         bool war = Verse.Find.FactionManager.AllFactionsListForReading.Any(other => other != faction && !other.IsPlayer && !other.defeated && FactionWars.AtWar(faction, other));
         bool runs = GameComponent_PhobosGroundTraffic.Current?.Routes.Any(route => route.ended < 0 && route.toTown == town) == true;
