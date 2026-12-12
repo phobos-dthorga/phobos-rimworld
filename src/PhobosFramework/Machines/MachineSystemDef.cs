@@ -144,6 +144,10 @@ public class MachineSystemWorker
         UpdateDerived(context);
     }
 
+    /// <summary>What this system says the machine waits for or why it does not run, in one line for its inspect text and window (Framework
+    /// 0.631.0: "no power supply fitted"), or null when nothing is wrong. Read only while the machine is inspected.</summary>
+    public virtual string? Line(MachineContext context) => null;
+
     /// <summary>Sets every derived quantity to the product of its inputs.</summary>
     public virtual void UpdateDerived(MachineContext context)
     {

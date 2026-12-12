@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Machines;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -12,21 +13,8 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class VehicleAttention
 {
-    /// <summary>Whether this stage's message is said by the alert while it holds, rather than when it starts.</summary>
-    public static bool AlertSays(StageSpec stage) => stage.notable && !stage.Severe;
-
-    /// <summary>The quantity stage of this system that holds this effect, or null (a part condition's effect, which keeps its message).</summary>
-    public static StageSpec? StageOf(SystemState state, MachineEffect effect)
-    {
-        foreach (QuantitySpec quantity in state.Def.quantities)
-        {
-            foreach (StageSpec stage in quantity.stages)
-            {
-                if (stage.effects.Contains(effect)) return stage;
-            }
-        }
-        return null;
-    }
+    /// <summary>Whether this stage's message is said by the alert while it holds, rather than when it starts (the core's rule since 0.631.0).</summary>
+    public static bool AlertSays(StageSpec stage) => MachineAttention.AlertSays(stage);
 
     /// <summary>What needs seeing to on this vehicle now, a sentence each: its warning stages' messages, then its loads kept off.</summary>
     public static void Troubles(CompPhobosVehicleSystems comp, List<string> into)

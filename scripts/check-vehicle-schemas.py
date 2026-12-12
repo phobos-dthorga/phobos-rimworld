@@ -63,7 +63,8 @@ OUR_CONDITION_PREFIX = 'PhobosVehicleCondition_'  # a condition of another mod's
 OUR_NAMESPACE = 'Phobos.VehicleSystems.'
 SCHEMA_SOURCE = 'src/PhobosFramework.Vehicles/Schema'
 EXTRA_CLASS_SOURCES = ('src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs',  # the flight profile's phase readers
-                       'src/PhobosFramework/Machines/MachineSchema.cs')  # the shared inputs, conditions and effects (Framework 0.625.0)
+                       'src/PhobosFramework/Machines/MachineSchema.cs',  # the shared inputs, conditions and effects (Framework 0.625.0)
+                       'src/PhobosFramework/Machines/MachineNotices.cs')  # the message and letter effects, moved there (Framework 0.631.0)
 CLASS_LINE = re.compile(r'^public (?:abstract )?class (\w+)', re.M)
 KEY_FIELDS = {'message', 'reason', 'label', 'text', 'hotAirMessage', 'hotAirText'}  # fields of effects that hold translation keys
 PARAMETER_FIELDS = ('factorParameter', 'divideByParameter', 'openAboveParameter', 'openBelowParameter', 'scaleByParameter',

@@ -112,7 +112,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
 4. **Upgrades**: the **chipper engine** (after Machining) runs it on chemfuel instead, far from any power line; colonists fill its tank
    as they fill a generator's. The **feed rollers** pull logs from a **hopper** beside the chipper with nobody at it, and drop the chips
    under the chute, top right. Fill the hopper's storage with logs.
-5. **Its blades dull** as wood goes through them, and its inspect text shows how far. Dull, after about 30 hours of chipping, it works
+5. **Its blades dull** as wood goes through them, and its inspect text shows how far; its **Machine** tab graphs the wear and keeps a log. Dull, after about 30 hours of chipping, it works
    at three quarters of its speed, and blunt, after about 45, at half. A builder with Construction 3 comes to sharpen them once they are
    dull, with no materials. To play without it, switch off **Parts of working machines wear** (Options > Mod settings > D'thorga
    Framework > General).

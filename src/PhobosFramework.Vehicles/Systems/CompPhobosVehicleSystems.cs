@@ -125,7 +125,7 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
 /// ticks, which Vehicle Framework calls on every comp) and on the vehicle's own events, catching up on the hours since it last ran.
 /// Draft and move refusals, stat factors, inspect text and gizmos all read the state; the schema's effects change it.
 /// </summary>
-public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost, IMachineStageWatcher
+public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost, IMachineStageWatcher, IMachineNotices
 {
     // ---- The machine host (Framework 0.625.0; docs/development/machine-systems.md, MS3): what the shared inputs, conditions and effects
     // read. Each answers as the comp's own member of that name did before, so nothing a vehicle does changes.
@@ -3558,6 +3558,19 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         foreach (KeyValuePair<VehicleStatDef, float> pair in fresh) statFactors[pair.Key] = pair.Value;
         if (Vehicle?.statHandler == null) return;
         foreach (VehicleStatDef stat in changed) Vehicle.statHandler.MarkStatDirty(stat);
+    }
+
+    // ---- The machine's messages and letters (IMachineNotices: Effect_Message and Effect_Letter in the core since Framework 0.631.0) ----
+
+    float IMachineNotices.MessageCooldownHours => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().messageCooldownHours;
+
+    float IMachineNotices.LetterCooldownHours => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().letterCooldownHours;
+
+    string IMachineNotices.Words(string plain, string hotAir) => HotAir.Pick(this, plain, hotAir);
+
+    void IMachineNotices.SaidByAlert(MachineContext context)
+    {
+        if (Seen.Wants("vehicles.attention-alert", Vehicle, context.StageKey)) Seen.Note("vehicles.attention-alert", Vehicle, context.StageKey);
     }
 
     /// <summary>Whether the comp may send the notice of this key now, and if so marks it sent.</summary>

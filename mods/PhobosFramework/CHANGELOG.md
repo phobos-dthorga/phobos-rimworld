@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.631.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **A tab for every machine of ours**: a building on the shared machine model, the wood chipper first, has a Machine tab with a card
+  for each of its systems: every reading, the stage it is in, its last two days as a graph, what it waits for, and its log. The
+  owner's answer of 12 Dec 2026, "a tab for every machine".
+- **Buildings' machines can carry parts, set their own draw and switch off before the batteries run flat**: parts are items fitted
+  by a builder, each keeping its own wear; a machine can draw what its readings say, stop while a stage says so, and, as batteries
+  on its power line fall, switch itself off in turn and come back once they charge, with a button to keep it on. Nothing uses them
+  until the first computers. For modders: parts by role through a kit a system's worker answers for, a generic parts window, and
+  the message and letter effects for buildings as well as vehicles.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
+### Changed
+
+- **One alert for every machine**: "Machine needs seeing to" now names our buildings' machines too, when a stage stops or harms one
+  or a warning stage has words for it, and when one is off to save its batteries. A vehicle's messages read as before.
+
 ## [0.630.0] - 2026-12-12 - Draft
 
 No setting is new.

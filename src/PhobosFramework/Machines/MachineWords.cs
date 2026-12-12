@@ -23,6 +23,7 @@ public static class MachineWords
         QuantityUnit.Hours => "PhobosVehicleSystems_HoursValue".Translate(value.ToString("0").Named("HOURS")).Resolve(),
         QuantityUnit.CelsiusOffset => OffsetText(value),
         QuantityUnit.OnOff => value >= 0.5 ? "PhobosVehicleSystems_ValueOn".Translate().Resolve() : "PhobosVehicleSystems_ValueOff".Translate().Resolve(),
+        QuantityUnit.Watts => "PhobosFramework_MachineWatts".Translate(value.ToString("0").Named("WATTS")).Resolve(),
         _ => value.ToString("0.##"),
     };
 }

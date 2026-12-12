@@ -222,53 +222,8 @@ public class Effect_Fleck : VehicleSystemEffect
     }
 }
 
-/// <summary>A message when the stage starts, at most once in the rules Def's cooldown. Key arguments: {VEHICLE}. Since Framework 0.585.0
-/// a warning stage's words are said by the "Vehicles need attention" alert while it holds instead (<see cref="VehicleAttention"/>); only
-/// a stage that stops or harms the vehicle, or a part condition's, still sends them as a message.</summary>
-public class Effect_Message : VehicleSystemEffect
-{
-    public string message = "";
-    /// <summary>Framework 0.266.1: said instead when the air around the vehicle is hotter than weather can make it (a fire, a furnace;
-    /// <see cref="PhobosVehicleRulesDef.hotAirCelsius"/>), for a part that heats toward the air. Its own words name the heat as the
-    /// cause; the plain message would blame a descent or hard driving and give the wrong advice. Empty: the plain message.</summary>
-    public string hotAirMessage = "";
-    public MessageTypeDef? type;
-    public override bool Consequential => false;
-
-    public override void OnEnter(SystemContext context)
-    {
-        if (context.Vehicle.Faction != Faction.OfPlayer) return;
-        if (VehicleAttention.StageOf(context.State, this) is { } stage && VehicleAttention.AlertSays(stage))
-        {
-            if (Seen.Wants("vehicles.attention-alert", context.Vehicle, context.StageKey)) Seen.Note("vehicles.attention-alert", context.Vehicle, context.StageKey);
-            return;
-        }
-        float cooldown = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().messageCooldownHours;
-        if (!context.Comp.MayNotify(context.StageKey, cooldown)) return;
-        string key = HotAir.Pick(context, message, hotAirMessage);
-        Messages.Message(key.Translate(context.Vehicle.LabelShort.Named("VEHICLE")), context.Vehicle, type ?? MessageTypeDefOf.NegativeEvent);
-    }
-}
-
-/// <summary>A letter when the stage starts, for the rare and costly (a seized engine). Key arguments: {VEHICLE}.</summary>
-public class Effect_Letter : VehicleSystemEffect
-{
-    public string label = "";
-    public string text = "";
-    /// <summary>Framework 0.266.1: the letter's text when the air around the vehicle is fire-hot, as <see cref="Effect_Message.hotAirMessage"/>.</summary>
-    public string hotAirText = "";
-    public LetterDef? letter;
-
-    public override void OnEnter(SystemContext context)
-    {
-        if (context.Vehicle.Faction != Faction.OfPlayer) return;
-        float cooldown = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().letterCooldownHours;
-        if (!context.Comp.MayNotify(context.StageKey + ":letter", cooldown)) return;
-        NamedArgument vehicle = context.Vehicle.LabelShort.Named("VEHICLE");
-        string body = HotAir.Pick(context, text, hotAirText);
-        Find.LetterStack.ReceiveLetter(label.Translate(vehicle), body.Translate(vehicle), letter ?? LetterDefOf.NegativeEvent, context.Vehicle);
-    }
-}
+// Effect_Message and Effect_Letter moved into the core with Framework 0.631.0 (src/PhobosFramework/Machines/MachineNotices.cs), keeping their
+// names, so a building says what a vehicle does; the vehicle comp answers their questions as IMachineNotices.
 
 /// <summary>Framework 0.266.1 (the owner's fire of 23 Nov 2026: a parked tanker's brakes "faded on the descent" while it burned): which of a
 /// stage's two wordings to use, the plain one or the one blaming the heat around the vehicle.</summary>

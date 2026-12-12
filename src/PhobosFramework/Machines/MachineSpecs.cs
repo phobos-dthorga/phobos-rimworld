@@ -51,6 +51,8 @@ public enum QuantityUnit
     CelsiusOffset,
     /// <summary>A switch that is 0 or 1: shown as off or on.</summary>
     OnOff,
+    /// <summary>Power in watts (Framework 0.631.0: a computer's draw).</summary>
+    Watts,
 }
 
 /// <summary>A range of a quantity with a name and what happens while the quantity is in it.</summary>

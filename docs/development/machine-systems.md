@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); the rest of slice 2 and slices 3 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); the power-net ledger (MS7), noise, and slices 3 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
@@ -144,12 +144,12 @@ flowchart LR
 | MS3 | **The host** | One interface every input and effect reads; the vehicle comp and the building comp each fill it [A] | **Lets** one input serve both | C# | Low |
 | MS4 | **The machine comp** | A comp for our buildings [A, name to choose] running a building's systems once every 250 ticks, spread across ticks. A cold, idle machine costs one comparison | **Lets** any building of ours carry systems in XML | C#, once every 250 ticks | Low |
 | MS5 | **What a building reads** | Power drawn and given, the net's balance, stored charge, fuel in `CompRefuelable`, the room's heat, its switch, whether someone works at it | **Lets** a machine answer to its power, fuel and room | C# inputs | None |
-| MS6 | **What a building does** | Sets its own draw or output, pushes heat and gas, makes noise, slows the work at it, sends a message or letter | **Changes** what a worn or hot machine costs the colony. **Noticed by** the net, the room and its workers | C# effects | Low to moderate: output lost slowly, and warned |
+| MS6 | **What a building does** (built in part: 0.629.0, 0.631.0) | Sets its own draw or output, pushes heat and gas, makes noise, slows the work at it, sends a message or letter | **Changes** what a worn or hot machine costs the colony. **Noticed by** the net, the room and its workers | C# effects | Low to moderate: output lost slowly, and warned |
 | MS7 | **The power-net ledger** | One sum a look for each net, read by every machine on it | **Lets** a battery bank, a generator and a parked truck be one system | C#, one pass a net | Low |
-| MS8 | **Shedding before flat** | The shared rule on stored charge, for our buildings | **Stops** a flat bank by surprise. **Noticed by** the machines' lines and a message | C# | Low: protective |
+| MS8 | **Shedding before flat** (built, 0.631.0) | The shared rule on stored charge, for our buildings | **Stops** a flat bank by surprise. **Noticed by** the machines' lines and a message | C# | Low: protective |
 | MS9 | **One rule for wear and mending** | The vehicles' and the plants' wear rules joined. Under the existing setting "Parts of working machines wear" | **Lets** a machine limp on and be kept going by skill | C# | As today |
-| MS10 | **One log, one alert** | One machine log; "Machine needs seeing to" covers every building machine | **Lets** a fault be found by reading | C# | None |
-| MS11 | **The building's window** | A card asks: vehicle-style cards, stage words and graphs for every machine, with the painted cutaway only where a painting is bought | **Lets** every machine be read, not only the painted ones | C#, drawn only while open | None |
+| MS10 | **One log, one alert** (built, 0.625.0 and 0.631.0) | One machine log; "Machine needs seeing to" covers every building machine | **Lets** a fault be found by reading | C# | None |
+| MS11 | **The building's window** (built, 0.631.0) | A card asks: vehicle-style cards, stage words and graphs for every machine, with the painted cutaway only where a painting is bought | **Lets** every machine be read, not only the painted ones | C#, drawn only while open | None |
 | MS12 | **Reactions as one system kind** | `ProcessPlant` runs inside the model as one kind of system | **Lets** a building have a motor and a reaction both | C# | Low: the plant tests hold it |
 | MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model [O, 12 Dec 2026] | As MH1 to MH8 | XML on MS4 | As MH4 |
 | MS14 | **The first machines** | Power and the chipper [O, 12 Dec 2026]: the radioisotope generator, standby batteries and generator sets, with the power-net ledger, and the wood chipper (GZ22): motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
@@ -269,6 +269,24 @@ flat (MS8), which slice 3's batteries want first; the window for every machine (
 
 **The chipper's figures** [A]: blade wear 2% an hour of chipping; dull from 60% (work at 75%), blunt from 90% (work at 50%); sharpening
 from 60%, 900 work, Construction 3, no materials. The feed rollers pull fewer logs through by the same factor.
+
+## Slice 2, second part, as built (Framework 0.631.0)
+
+Built 12 Dec 2026 from the computers kit's hand-off, since the computers are the first machines that need these ([the computers
+kit](computers-kit.md#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)). **Game-free and for every building machine, never for
+computers alone.** The wood chipper gains only its tab.
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| MS6 | **A building sets its own draw**: `drawQuantity` names a reading in watts, set on the power comp at each full look while it has power, nothing while stopped or shed. `speedQuantity` names a reading from 0 to 1 the work at it goes at, beside `Effect_WorkSpeed`. `Effect_StopMachine` stops it while its stage lasts (Severe). **Messages and letters**: `Effect_Message` and `Effect_Letter` moved into the core with their names, asking the host through `IMachineNotices` (a vehicle keeps its attention alert, hot-air words and rules' cooldowns; a building has one wording and the vehicles' cooldowns, 6 and 48 hours [A]). A unit for watts. Noise waits for the power-line adapter | `BuildingSchema.cs`, `BuildingMachineDefs.cs`, `MachineNotices.cs` |
+| MS8 | **Shedding before flat, in the core**: the shared stored-charge rule for our buildings. A machine that sets its own draw and has a `shedRank` (1 first, 3 last, 0 never [A]) reads its net's batteries once a look and goes out by `ChargeReserveRule` as they fall toward a tenth of their charge [A], back once they charge; its line, the log, one message and the alert say so; the player's button keeps it on. A net with no batteries sheds nothing. It reads nets and never changes what is joined to them | `MachineShedding.cs`, `CompPhobosMachine.cs` |
+| MS10 | **"Machine needs seeing to" covers every building machine**: the plants' alert names a machine while a stage stops or harms it, while a warning stage has message words (said by the alert, not as a message, as vehicles do: `MachineAttention`), or while it is shed | `Alert_PhobosPlantTrouble.cs` |
+| MS11 | **A tab for every machine**, on the UI kit: a card per system (each shown reading, its stage as a pill, a graph of its last two days, kept hourly and not saved), the one thing it waits for, its parts and its log. Given to every building with the machine comp at start-up, so no Def lists it. The painted cutaway stays with the plants that bought one | `ITab_PhobosMachine.cs` |
+| Parts | **Building parts by role** [A, the design]: a `MachinePart` is an item fitted (its Def, its role, its wear from 0 to 1); the host's role questions read them (health is one less its wear, efficiency its share given, wear to a role goes to its most worn part). Which items fit, how many of a role and why one is refused is a kit's own, `IMachinePartKit`, answered by a system's worker. Orders to fit or take out are builders' work (`MachinePartWork`): an item's wear rides in its hit points both ways, and a part worn through is thrown away. Saved under `PhobosMachine_Parts` and `PhobosMachine_PartWork`. A generic parts window (`Dialog_PhobosMachineParts`): totals, slots as tiles, the stores' parts with a refusal beside each button | `MachineParts.cs`, `Dialog_PhobosMachineParts.cs` |
+
+**Not built, and why** [A]: the power-net ledger (MS7): each machine sums its own net's batteries (a few at most) until slice 3's
+batteries and generators make one sum a net worth it. Noise into machine-noise's layers waits for its first building, the power-line
+adapter. The sound and fleck effects stay with the vehicles until a building needs them.
 
 ## Answered on the Decisions page
 

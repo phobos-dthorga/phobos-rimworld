@@ -52,6 +52,8 @@ public static class StandbyKinds
         Type? type = def.thingClass;
         if (def.category != ThingCategory.Building || type == null || !typeof(Building).IsAssignableFrom(type)) return null;
         if (def.HasComp(typeof(CompPhobosStandby))) return null;
+        // A machine of ours that sets its own draw (Framework 0.631.0, MS6) keeps it: its idle draw is its own sum.
+        if (def.GetCompProperties<Machines.CompProperties_PhobosMachine>() is { drawQuantity.Length: > 0 }) return null;
         PhobosStandbyExtension? asked = def.GetModExtension<PhobosStandbyExtension>();
         if (asked != null && asked.never) return null;
         CompProperties_Power? power = def.GetCompProperties<CompProperties_Power>();

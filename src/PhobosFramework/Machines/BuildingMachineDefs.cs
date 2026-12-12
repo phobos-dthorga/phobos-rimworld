@@ -53,6 +53,23 @@ public class CompProperties_PhobosMachine : CompProperties
 {
     public List<PhobosBuildingSystemDef> systems = new();
 
+    /// <summary>
+    /// The reading, in watts, that the building draws from its power net (Framework 0.631.0, MS6: a building sets its own draw). Set at each
+    /// full look while it has power; nothing while it is stopped or shed. Empty: its power comp's own figure, as the game sets it.
+    /// </summary>
+    public string? drawQuantity;
+
+    /// <summary>A reading from 0 to 1 that the work at it goes at, beside the stages' <see cref="Effect_WorkSpeed"/> (Framework 0.631.0): a
+    /// computer slowed by heat. Empty: none.</summary>
+    public string? speedQuantity;
+
+    /// <summary>
+    /// Where it stands when batteries on its net run low (Framework 0.631.0, MS8: "stored charge is never flattened by surprise"): 0 never
+    /// switches itself off (kept for what keeps someone alive or safe); 1 goes first, <see cref="MachineShedding.Ranks"/> last. Read only for
+    /// a building that sets its own draw.
+    /// </summary>
+    public int shedRank;
+
     public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -60,5 +77,18 @@ public class CompProperties_PhobosMachine : CompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (systems.Count == 0) yield return "a machine comp with no systems";
         if (parentDef.tickerType == TickerType.Never) yield return "a machine comp on a building that never ticks: its systems would never run";
+        if (shedRank < 0 || shedRank > MachineShedding.Ranks) yield return "shedRank runs from 0 (never shed) to " + MachineShedding.Ranks;
+        foreach (string? name in new[] { drawQuantity, speedQuantity })
+        {
+            if (name.NullOrEmpty()) continue;
+            bool found = false;
+            foreach (PhobosBuildingSystemDef system in systems) found |= system.QuantityIndex(name!) >= 0;
+            if (!found) yield return "the machine names a reading none of its systems has: " + name;
+        }
+        if (!drawQuantity.NullOrEmpty())
+        {
+            System.Type? power = parentDef.GetCompProperties<CompProperties_Power>()?.compClass;
+            if (power == null || !typeof(CompPowerTrader).IsAssignableFrom(power)) yield return "a machine that sets its own draw needs a power comp that draws (CompPowerTrader)";
+        }
     }
 }

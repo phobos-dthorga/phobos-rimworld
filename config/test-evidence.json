@@ -622,6 +622,7 @@
     "2344": [{"key": "radio.watcher-picture"}],
     "2345": [{"key": "radio.watcher-raid"}],
     "2353": [{"key": "radio.recon-turn"}],
+    "2360": [{"key": "machines.tab"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

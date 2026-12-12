@@ -28,6 +28,15 @@ public interface IBuildingWork
     bool Work(Pawn pawn, float amount);
 }
 
+/// <summary>
+/// Building work that wants to see the item brought before it is used up (Framework 0.631.0): a machine's part keeps the wear its item
+/// carried in its hit points. Read for each stack handed over, before <see cref="IBuildingWork.Brought"/>.
+/// </summary>
+public interface IBuildingWorkReadsItem
+{
+    void Reading(Thing item);
+}
+
 /// <summary>The buildings' work on a map, as the builders' jobs see it.</summary>
 public static class BuildingWorks
 {
@@ -77,6 +86,7 @@ public static class BuildingWorks
             if (now <= 0) continue;
             ThingDef def = carried.def;
             Thing used = carried.SplitOff(now);
+            (all[i] as IBuildingWorkReadsItem)?.Reading(used);
             if (!used.Destroyed) used.Destroy();
             all[i].Brought(def, now);
             moved += now;

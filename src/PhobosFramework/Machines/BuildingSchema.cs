@@ -45,6 +45,21 @@ public class Effect_WorkSpeed : MachineEffect
 }
 
 /// <summary>
+/// While the stage lasts the machine stops (Framework 0.631.0, MS6): it draws nothing from its net and work at it goes at nothing, as a
+/// computer shut down by its own heat. It starts again by itself when the stage ends. With figures only, it stands down.
+/// </summary>
+public class Effect_StopMachine : MachineEffect
+{
+    public override bool Severe => true;
+}
+
+/// <summary>1 while the machine is stopped (by a stage, or switched off to save its net's batteries), else 0 (Framework 0.631.0).</summary>
+public class Input_Stopped : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext { Comp.Stopped: true } ? 1f : 0f;
+}
+
+/// <summary>
 /// A building machine's work speed (Framework 0.629.0): added to the game's work-speed stat for work tables by XML. Acts only on a building
 /// whose machine has a stage slowing it; every other work table is untouched.
 /// </summary>

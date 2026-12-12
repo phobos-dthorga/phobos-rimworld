@@ -19,10 +19,13 @@ namespace Phobos.Framework.Machines;
 /// </summary>
 /// <remarks>
 /// A look comes once every 250 ticks: the game spreads rare-ticking things across them. An idle machine whose readings hold steady rests
-/// (<see cref="MachineRest"/>, shared with vehicles) and costs a few comparisons until something changes. A building has no parts of its
-/// own yet: a part's health or work reads its fallback, and part wear does nothing.
+/// (<see cref="MachineRest"/>, shared with vehicles) and costs a few comparisons until something changes. Since Framework 0.631.0 (slice 2b)
+/// it may also: carry parts by role (<see cref="MachinePart"/>, the kit's <see cref="IMachinePartKit"/> saying which), set its own draw from
+/// a reading (MS6), stop while a stage says so, switch itself off before its net's batteries run flat (MS8, <see cref="MachineShedding"/>),
+/// send its stages' messages and letters (<see cref="IMachineNotices"/>), keep its readings' last two days for its tab's graphs (MS11), and be
+/// named by the "Machine needs seeing to" alert (MS10).
 /// </remarks>
-public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
+public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices
 {
     /// <summary>The longest step the integrator takes, in hours (as the vehicles' default, 1.5 minutes).</summary>
     const double StepHoursUsed = 0.025;
@@ -30,6 +33,11 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
     const double MaxCatchUpHours = 24;
     /// <summary>Lines the log keeps, and how soon the same event again is one line (agent defaults).</summary>
     const int LogLines = 40, LogSameGapTicks = GenDate.TicksPerHour;
+    /// <summary>How long the same message, and the same letter, wait before they are sent again [A: the vehicles' defaults].</summary>
+    const float MessageCooldown = 6f, LetterCooldown = 48f;
+    /// <summary>How many hours of each shown reading the tab's graphs keep [A]: two days, hourly. Not saved: a reading's past is kept only
+    /// while the game runs, so a save holds nothing new.</summary>
+    public const int HistoryHours = 48;
 
     public CompProperties_PhobosMachine Props => (CompProperties_PhobosMachine)props;
 
@@ -42,9 +50,21 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
     int lastWorkedTick = -99999;
     float workedShare;
     float workSpeed = 1f;
+    bool stoppedByStage;
     bool updating;
     readonly MachineRest rest = new();
     MachineService? service;
+    List<MachinePart> parts = new();
+    MachinePartWork? partWork;
+    IMachinePartKit? partKit;
+    bool partKitFound;
+    int shedDepth;
+    bool shed;
+    bool keepOn;
+    bool lastPowered;
+    readonly Dictionary<string, int> lastNotice = new();
+    Dictionary<string, HistoryRing>? history;
+    int lastHistoryHour = -1;
 
     /// <summary>What happened to it: its stages, and its services.</summary>
     public readonly MachineLog<MachineLine> Log = new(LogLines, 0, LogSameGapTicks);
@@ -62,6 +82,13 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         }
     }
 
+    /// <summary>The context a system of this machine is read through (its window's lines), by its place in <see cref="States"/>.</summary>
+    public MachineContext ContextOf(int system)
+    {
+        EnsureStates();
+        return reading[system];
+    }
+
     /// <summary>The service a builder is wanted for, or null.</summary>
     public MachineService? Service => service;
 
@@ -77,13 +104,26 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
 
     public bool SwitchedOn => flick == null || flick.SwitchIsOn;
 
+    /// <summary>Whether it is meant to be running: switched on, and with power where it needs it.</summary>
+    public bool Running => SwitchedOn && (power == null || power.PowerOn);
+
     /// <summary>Its fuel as a share of its tank, or 0 without one.</summary>
     public float FuelShare => fuel is { Props.fuelCapacity: > 0f } ? fuel.Fuel / fuel.Props.fuelCapacity : 0f;
 
     // ---- What a building does (MS6) ----
 
-    /// <summary>How fast work goes at it, from the stages in force (<see cref="Effect_WorkSpeed"/>): 1 at its best.</summary>
+    /// <summary>How fast work goes at it, from the stages in force (<see cref="Effect_WorkSpeed"/>) and its speed reading: 1 at its best,
+    /// nought while it is stopped.</summary>
     public float WorkSpeedFactor => workSpeed;
+
+    /// <summary>Whether it is stopped: by a stage (<see cref="Effect_StopMachine"/>), or switched off to save its net's batteries.</summary>
+    public bool Stopped => stoppedByStage || shed;
+
+    /// <summary>Whether it switched itself off to keep its net's batteries from running flat (MS8).</summary>
+    public bool Shed => shed;
+
+    /// <summary>Whether the player told it to keep running however low the batteries fall (MS8: their order is obeyed, with the warning).</summary>
+    public bool KeepOn => keepOn;
 
     /// <summary>
     /// The building's own code says it was worked at: a tick of a colonist's work, or a span its own machinery did (a chipper's feed
@@ -106,15 +146,32 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         fuel = parent.GetComp<CompRefuelable>();
         flick = parent.GetComp<CompFlickable>();
         EnsureStates();
+        MapRegistry<CompPhobosMachine>.Add(parent.Map, this);
         if (HasServices) MapRegistry<IBuildingWork>.Add(parent.Map, service ??= new MachineService(this));
+        if (PartKit != null) MapRegistry<IBuildingWork>.Add(parent.Map, partWork ??= new MachinePartWork(this));
+        SetDraw();
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
+        MapRegistry<CompPhobosMachine>.Remove(map, this);
+        if (partWork != null) MapRegistry<IBuildingWork>.Remove(map, partWork);
         if (service == null) return;
         MapRegistry<IBuildingWork>.Remove(map, service);
         service.StopWork(map);
+    }
+
+    public override void PostDestroy(DestroyMode mode, Map? previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        // A machine taken down gives back its parts, as a building gives back its materials; one destroyed loses them.
+        if (previousMap == null || mode is not (DestroyMode.Deconstruct or DestroyMode.Cancel or DestroyMode.Refund)) return;
+        foreach (MachinePart part in parts)
+        {
+            if (part.def != null) PutDown(part.def, part.wear, parent.Position, previousMap);
+        }
+        parts.Clear();
     }
 
     bool HasServices
@@ -147,7 +204,10 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         if (!parent.Spawned) return;
         using (PhobosTiming.Measure("machine rare tick"))
         {
-            if (rest.MaySkip(parent, workedTicks == 0, Ambient, fuel?.Fuel ?? 0f)) return;
+            bool powered = PowerOn;
+            bool still = workedTicks == 0 && powered == lastPowered;
+            lastPowered = powered;
+            if (rest.MaySkip(parent, still, Ambient, fuel?.Fuel ?? 0f)) return;
             UpdateNow();
         }
     }
@@ -173,10 +233,10 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
             staging.Add(new BuildingContext(this, state));
         }
         if (lastUpdateTick < 0 && Current.Game != null) lastUpdateTick = Find.TickManager.TicksGame;
-        RecacheWorkSpeed();
+        RecacheStageEffects();
     }
 
-    /// <summary>Catches its systems up to now: flows, stages and their effects, then its service.</summary>
+    /// <summary>Catches its systems up to now: flows, stages and their effects, then its draw, its batteries' watch and its service.</summary>
     public void UpdateNow()
     {
         if (updating || Current.Game == null) return;
@@ -199,9 +259,13 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
                 context.StageFalling = true;
                 MachineStages.Evaluate(states[s], context, (float)hours, true, this);
             }
-            RecacheWorkSpeed();
+            RecacheStageEffects();
+            WatchBatteries();
+            SetDraw();
+            KeepHistory();
             service?.Look();
-            rest.Settle(workedShare <= 0f && (service == null || !service.Wanted), states, hours, parent, Ambient, fuel?.Fuel ?? 0f);
+            bool sideRests = workedShare <= 0f && (service == null || !service.Wanted) && (partWork == null || partWork.orders.Count == 0);
+            rest.Settle(sideRests, states, hours, parent, Ambient, fuel?.Fuel ?? 0f);
         }
         finally
         {
@@ -209,9 +273,11 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         }
     }
 
-    void RecacheWorkSpeed()
+    /// <summary>What the stages in force do to the machine as a whole: its work speed, and whether one stops it.</summary>
+    void RecacheStageEffects()
     {
         float factor = 1f;
+        bool stop = false;
         for (int s = 0; s < states!.Count; s++)
         {
             MachineSystemState state = states[s];
@@ -220,11 +286,238 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
                 if (state.CurrentStage(q) is not { } stage) continue;
                 foreach (MachineEffect effect in stage.effects)
                 {
-                    if (effect is Effect_WorkSpeed speed && effect.Active(reading[s])) factor *= speed.factor;
+                    if (!effect.Active(reading[s])) continue;
+                    if (effect is Effect_WorkSpeed speed) factor *= speed.factor;
+                    else if (effect is Effect_StopMachine) stop = true;
                 }
             }
         }
-        workSpeed = Mathf.Max(0f, factor);
+        stoppedByStage = stop;
+        if (!Props.speedQuantity.NullOrEmpty() && TryGetQuantity(Props.speedQuantity!, out float share)) factor *= Mathf.Clamp01(share);
+        workSpeed = Stopped ? 0f : Mathf.Max(0f, factor);
+    }
+
+    // ---- Its own draw (MS6) and shedding before flat (MS8) ----
+
+    /// <summary>What it draws now, in watts, by its draw reading: nought while stopped or shed; null when it leaves its draw to its power comp.</summary>
+    public float? OwnDraw
+    {
+        get
+        {
+            if (Props.drawQuantity.NullOrEmpty()) return null;
+            if (Stopped || !SwitchedOn) return 0f;
+            return TryGetQuantity(Props.drawQuantity!, out float watts) ? Mathf.Max(0f, watts) : 0f;
+        }
+    }
+
+    /// <summary>Sets the power comp's draw to its own, while it has power (the game sets it again whenever the power comes back).</summary>
+    void SetDraw()
+    {
+        if (power is not { PowerOn: true } || OwnDraw is not { } watts) return;
+        power.PowerOutput = -watts;
+    }
+
+    void WatchBatteries()
+    {
+        bool was = shed;
+        if (Props.shedRank <= 0 || Props.drawQuantity.NullOrEmpty() || keepOn || !SwitchedOn
+            || MachineShedding.Batteries(power?.PowerNet) is not { } batteries)
+        {
+            shedDepth = 0;
+            shed = false;
+        }
+        else
+        {
+            shedDepth = MachineShedding.Depth(batteries.share, batteries.charging, shedDepth);
+            shed = ChargeReserveRule.IsOut(Props.shedRank, shedDepth);
+        }
+        if (shed == was) return;
+        RecacheStageEffects();
+        rest.Break();
+        Log.Record(new MachineLine(Find.TickManager.TicksGame, "", "", shed ? MachineLine.ShedStage : MachineLine.BackStage), Find.TickManager.TicksGame);
+        if (!shed || parent.Faction != Faction.OfPlayer) return;
+        if (MayNotify("shed", MessageCooldown))
+            Messages.Message("PhobosFramework_MachineShedMessage".Translate(parent.LabelShort.Named("MACHINE")), parent, MessageTypeDefOf.CautionInput);
+    }
+
+    /// <summary>The player's order: keep running however low the batteries fall, or let it switch itself off again (MS8).</summary>
+    public void SetKeepOn(bool on)
+    {
+        keepOn = on;
+        rest.Break();
+        UpdateNow();
+    }
+
+    // ---- Parts by role (slice 2b) ----
+
+    /// <summary>The kit that says which parts this machine takes: the first of its systems' workers that answers, or null for none.</summary>
+    public IMachinePartKit? PartKit
+    {
+        get
+        {
+            if (partKitFound) return partKit;
+            partKitFound = true;
+            foreach (PhobosBuildingSystemDef system in Props.systems)
+            {
+                if (system.Worker is IMachinePartKit kit)
+                {
+                    partKit = kit;
+                    break;
+                }
+            }
+            return partKit;
+        }
+    }
+
+    /// <summary>The parts fitted, in the order they went in.</summary>
+    public IReadOnlyList<MachinePart> Parts => parts;
+
+    /// <summary>The orders to fit or take out parts, the first at work; none without a kit.</summary>
+    public IReadOnlyList<MachinePartOrder> PartOrders => partWork?.orders ?? (IReadOnlyList<MachinePartOrder>)System.Array.Empty<MachinePartOrder>();
+
+    /// <summary>The parts as they will be once every order is done: those fitted, less those ordered out, with those ordered in.</summary>
+    public List<ThingDef> PartsAfterOrders()
+    {
+        var after = new List<ThingDef>();
+        foreach (MachinePart part in parts)
+        {
+            if (part.def != null) after.Add(part.def);
+        }
+        foreach (MachinePartOrder order in PartOrders)
+        {
+            if (order.fit != null) after.Add(order.fit);
+            else if (order.takeOut != null) after.Remove(order.takeOut);
+        }
+        return after;
+    }
+
+    /// <summary>Why this item may not be ordered in, or null when it may (the kit's own answer).</summary>
+    public string? FitRefusal(ThingDef item)
+    {
+        if (PartKit is not { } kit) return "PhobosFramework_MachinePartsNone".Translate().Resolve();
+        if (kit.RoleOf(item) == null) return "PhobosFramework_MachinePartNotOne".Translate(item.label.Named("PART")).Resolve();
+        return kit.Refusal(this, item, PartsAfterOrders());
+    }
+
+    /// <summary>Orders an item fitted, if the kit allows it now: a builder brings one and fits it. Returns the refusal, or null once ordered.</summary>
+    public string? OrderFit(ThingDef item)
+    {
+        if (FitRefusal(item) is { } refused) return refused;
+        partWork!.orders.Add(new MachinePartOrder { fit = item, role = PartKit!.RoleOf(item)! });
+        rest.Break();
+        return null;
+    }
+
+    /// <summary>Orders a fitted part taken out: a builder takes it out and puts it down beside the machine.</summary>
+    public void OrderTakeOut(int index)
+    {
+        if (partWork == null || index < 0 || index >= parts.Count || parts[index].def == null) return;
+        partWork.orders.Add(new MachinePartOrder { takeOut = parts[index].def, role = parts[index].role });
+        rest.Break();
+    }
+
+    /// <summary>Drops an order, putting down an item already brought for it.</summary>
+    public void CancelOrder(int index) => partWork?.Cancel(index, parent.MapHeld);
+
+    /// <summary>A builder fitted a part (<see cref="MachinePartWork"/>).</summary>
+    internal void FitPart(ThingDef item, string role, float wear)
+    {
+        parts.Add(new MachinePart(item, role, wear));
+        Log.Record(new MachineLine(Find.TickManager.TicksGame, item.defName, role, MachineLine.FittedStage), Find.TickManager.TicksGame);
+        rest.Break();
+        UpdateNow();
+    }
+
+    /// <summary>A builder took a part out: the most worn of that kind, put down beside the machine with its wear in its hit points.</summary>
+    internal void TakeOutPart(ThingDef item, string role)
+    {
+        int found = -1;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (parts[i].def == item && parts[i].role == role && (found < 0 || parts[i].wear > parts[found].wear)) found = i;
+        }
+        if (found < 0) return;
+        MachinePart part = parts[found];
+        parts.RemoveAt(found);
+        Log.Record(new MachineLine(Find.TickManager.TicksGame, item.defName, role, MachineLine.TakenOutStage), Find.TickManager.TicksGame);
+        PutDownItem(item, part.wear);
+        rest.Break();
+        UpdateNow();
+    }
+
+    /// <summary>Puts an item down beside the machine with this much wear; one worn through is thrown away.</summary>
+    internal void PutDownItem(ThingDef item, float wear)
+    {
+        if (parent.MapHeld is { } map) PutDown(item, wear, parent.PositionHeld, map);
+    }
+
+    static void PutDown(ThingDef item, float wear, IntVec3 at, Map map)
+    {
+        if (wear >= 1f) return;
+        Thing thing = ThingMaker.MakeThing(item, GenStuff.DefaultStuffFor(item));
+        if (thing.def.useHitPoints) thing.HitPoints = Mathf.Max(1, Mathf.RoundToInt(thing.MaxHitPoints * (1f - Mathf.Clamp01(wear))));
+        GenPlace.TryPlaceThing(thing, at, map, ThingPlaceMode.Near);
+    }
+
+    // ---- Graphs (MS11) ----
+
+    /// <summary>The last two days of a shown reading, hourly, or null before its first hour; kept only while the game runs.</summary>
+    public HistoryRing? HistoryOf(MachineSystemState state, int quantity) =>
+        history != null && history.TryGetValue(ValueKey(state, quantity), out HistoryRing? ring) ? ring : null;
+
+    void KeepHistory()
+    {
+        int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
+        if (hour == lastHistoryHour) return;
+        lastHistoryHour = hour;
+        history ??= new Dictionary<string, HistoryRing>();
+        foreach (MachineSystemState state in states!)
+        {
+            for (int q = 0; q < state.values.Length; q++)
+            {
+                if (state.Spec.quantities[q].hidden) continue;
+                string key = ValueKey(state, q);
+                if (!history.TryGetValue(key, out HistoryRing? ring)) history[key] = ring = new HistoryRing(HistoryHours);
+                ring.Push((float)state.values[q]);
+            }
+        }
+    }
+
+    // ---- The alert (MS10) ----
+
+    /// <summary>
+    /// What needs seeing to now, a sentence for each, for "Machine needs seeing to": a stage that stops or harms it; a warning stage that
+    /// says something (its message's words, said by the alert while it holds); being off to save the batteries. A machine switched off by the
+    /// player is left out. Nothing: an empty list.
+    /// </summary>
+    public void Troubles(List<string> into)
+    {
+        if (!SwitchedOn || parent.Faction != Faction.OfPlayer) return;
+        EnsureStates();
+        string label = parent.LabelShort;
+        foreach (MachineSystemState state in states!)
+        {
+            for (int q = 0; q < state.values.Length; q++)
+            {
+                if (state.CurrentStage(q) is not { } stage) continue;
+                string? sentence = null;
+                foreach (MachineEffect effect in stage.effects)
+                {
+                    if (effect is Effect_Message { message: not "" } said)
+                    {
+                        sentence = said.message.Translate(label.Named("VEHICLE"), label.Named("MACHINE")).Resolve();
+                        break;
+                    }
+                }
+                if (sentence == null && stage.Severe)
+                {
+                    string reading = (state.Spec.quantities[q].detailLabel ?? state.Spec.quantities[q].label).CapitalizeFirst();
+                    sentence = "PhobosFramework_MachineTroubleStage".Translate(reading.Named("READING"), stage.label.Named("STAGE")).Resolve();
+                }
+                if (sentence != null && !into.Contains(sentence)) into.Add(sentence);
+            }
+        }
+        if (shed) into.Add("PhobosFramework_MachineShedLine".Translate().Resolve());
     }
 
     void IMachineStageWatcher.StageChanged(MachineSystemState state, int q, StageSpec? old, StageSpec? entered, int index)
@@ -245,6 +538,28 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         Log.Record(new MachineLine(Find.TickManager.TicksGame, state.Spec.defName, state.Spec.quantities[quantity].name, MachineLine.ServicedStage), Find.TickManager.TicksGame);
         rest.Break();
         UpdateNow();
+    }
+
+    // ---- Messages and letters (IMachineNotices) ----
+
+    public bool MayNotify(string key, float cooldownHours)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (lastNotice.TryGetValue(key, out int last) && now - last < cooldownHours * ElapsedRule.TicksPerHour) return false;
+        lastNotice[key] = now;
+        return true;
+    }
+
+    float IMachineNotices.MessageCooldownHours => MessageCooldown;
+
+    float IMachineNotices.LetterCooldownHours => LetterCooldown;
+
+    /// <summary>A building's messages have one wording: heat round it is its room's, not a passing fire's.</summary>
+    string IMachineNotices.Words(string plain, string hotAir) => plain;
+
+    void IMachineNotices.SaidByAlert(MachineContext context)
+    {
+        // Seen in play with the first machine whose warning stages speak (the computers, Framework 0.631.0).
     }
 
     // ---- The host (MS3) ----
@@ -293,10 +608,46 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         return false;
     }
 
-    // A building has no parts of its own yet (machine-systems.md, MS4): a part's health and work read their fallback.
-    float IMachineHost.PartHealthShare(string role, float missing) => missing;
-    float IMachineHost.RoleEfficiency(string role, float missing) => missing;
-    void IMachineHost.WearRole(string role, float amount, float shareOfHealth) { }
+    // A building's parts by role (slice 2b): a role's health is its parts' average soundness, its work their average share given; with none
+    // of the role, the fallback, as a vehicle without such a part reads. Wear to a role is taken from its most worn part, as a share of its
+    // life: a building part has no hit points of its own (the points asked for are a vehicle's).
+    float IMachineHost.PartHealthShare(string role, float missing)
+    {
+        float sum = 0f;
+        int count = 0;
+        foreach (MachinePart part in parts)
+        {
+            if (part.role != role) continue;
+            sum += part.Health;
+            count++;
+        }
+        return count == 0 ? missing : sum / count;
+    }
+
+    float IMachineHost.RoleEfficiency(string role, float missing)
+    {
+        float sum = 0f;
+        int count = 0;
+        foreach (MachinePart part in parts)
+        {
+            if (part.role != role) continue;
+            sum += part.working;
+            count++;
+        }
+        return count == 0 ? missing : sum / count;
+    }
+
+    void IMachineHost.WearRole(string role, float amount, float shareOfHealth)
+    {
+        MachinePart? worst = null;
+        foreach (MachinePart part in parts)
+        {
+            if (part.role == role && (worst == null || part.wear > worst.wear)) worst = part;
+        }
+        if (worst == null || shareOfHealth <= 0f) return;
+        worst.wear = Mathf.Clamp01(worst.wear + shareOfHealth);
+        rest.Break();
+    }
 
     /// <summary>A building's systems read no vehicle setting; a setting named in its XML is off.</summary>
     bool IMachineHost.FlagOn(string setting) => false;
@@ -328,21 +679,46 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
         Scribe_Values.Look(ref workedTicks, "PhobosMachine_WorkedTicks");
         Scribe_Values.Look(ref lastWorkedTick, "PhobosMachine_LastWorked", -99999);
         Scribe_Collections.Look(ref Log.lines, "PhobosMachine_Log", LookMode.Deep);
+        Scribe_Collections.Look(ref parts, "PhobosMachine_Parts", LookMode.Deep);
+        Scribe_Values.Look(ref shedDepth, "PhobosMachine_ShedDepth");
+        Scribe_Values.Look(ref shed, "PhobosMachine_Shed");
+        Scribe_Values.Look(ref keepOn, "PhobosMachine_KeepOn");
         if (HasServices)
         {
             service ??= new MachineService(this);
             Scribe_Deep.Look(ref service, "PhobosMachine_Service", this);
             service ??= new MachineService(this);
         }
+        if (PartKit != null)
+        {
+            partWork ??= new MachinePartWork(this);
+            Scribe_Deep.Look(ref partWork, "PhobosMachine_PartWork", this);
+            partWork ??= new MachinePartWork(this);
+        }
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             savedValues ??= new Dictionary<string, float>();
             Log.lines ??= new List<MachineLine>();
             Log.lines.RemoveAll(line => line == null);
+            parts ??= new List<MachinePart>();
+            // A part whose item a removed mod took with it is dropped, said in the log, never a red error.
+            parts.RemoveAll(part => part?.def == null);
         }
     }
 
     // ---- What the player reads ----
+
+    /// <summary>The one thing it waits for, or why it is not running: switched off to save the batteries, a system's own line, a service.</summary>
+    public string? WaitsFor()
+    {
+        EnsureStates();
+        if (shed) return "PhobosFramework_MachineShedLine".Translate().Resolve();
+        for (int s = 0; s < states!.Count; s++)
+        {
+            if (states[s].Spec.Worker.Line(reading[s]) is { } line) return line;
+        }
+        return service?.Line();
+    }
 
     public override string CompInspectStringExtra()
     {
@@ -359,13 +735,30 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher
                 if (state.CurrentStage(q) is { label.Length: > 0 } stage) text.Append(" (").Append(stage.label).Append(')');
             }
         }
-        if (service?.Line() is { } line)
+        if (WaitsFor() is { } line)
         {
             if (text.Length > 0) text.Append('\n');
             text.Append(line);
         }
         return text.ToString();
     }
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != Faction.OfPlayer || Props.shedRank <= 0 || Props.drawQuantity.NullOrEmpty()) yield break;
+        // The player's order over shedding (MS8): the game's own power-switch picture, as its switches use.
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosFramework_MachineKeepOn".Translate(),
+            defaultDesc = "PhobosFramework_MachineKeepOnDesc".Translate(),
+            icon = KeepOnIcon.Texture,
+            isActive = () => keepOn,
+            toggleAction = () => SetKeepOn(!keepOn),
+        };
+    }
+
+    static readonly CachedTexture KeepOnIcon = new("UI/Commands/DesirePower");
 }
 
 /// <summary>What a building's inputs, conditions and effects read: the shared context, with the building's comp.</summary>
@@ -387,16 +780,25 @@ public static class MachineFiguresOnly
     public static bool On => Source?.Invoke() ?? false;
 }
 
-/// <summary>One line of a building machine's log: a reading entering a stage, or a service done (Framework 0.629.0).</summary>
+/// <summary>One line of a building machine's log: a reading entering a stage, a service done, a part fitted or taken out, or the machine
+/// switching itself off for its batteries and back (Framework 0.629.0; parts and shedding 0.631.0).</summary>
 public sealed class MachineLine : IExposable, IMachineLogLine<MachineLine>
 {
     /// <summary>The stage a line records for a builder's service.</summary>
     public const int ServicedStage = -2;
+    /// <summary>A part fitted: <see cref="system"/> holds the item's defName, <see cref="quantity"/> its role.</summary>
+    public const int FittedStage = -3;
+    /// <summary>A part taken out, as <see cref="FittedStage"/>.</summary>
+    public const int TakenOutStage = -4;
+    /// <summary>Switched itself off to save its net's batteries.</summary>
+    public const int ShedStage = -5;
+    /// <summary>Back on once the batteries charged again.</summary>
+    public const int BackStage = -6;
 
     int tick;
     public string system = "";
     public string quantity = "";
-    /// <summary>The stage entered (-1: none), or <see cref="ServicedStage"/>.</summary>
+    /// <summary>The stage entered (-1: none), or one of the kinds of line above.</summary>
     public int stage;
 
     public MachineLine() { }

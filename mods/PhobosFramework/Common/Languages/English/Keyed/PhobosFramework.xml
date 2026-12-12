@@ -151,12 +151,46 @@
   <PhobosFramework_MachineWorkSpeed>Machine's condition</PhobosFramework_MachineWorkSpeed>
   <PhobosFramework_MachineServiceWanted>A builder is wanted to {WORK}.</PhobosFramework_MachineServiceWanted>
   <PhobosFramework_MachineServiceWaits>A builder is wanted to {WORK}, once {MATERIALS} are brought.</PhobosFramework_MachineServiceWaits>
+  <!-- A building's machine: its tab, parts, log, shedding and the alert's words (Framework 0.631.0). -->
+  <PhobosFramework_MachineTab>Machine</PhobosFramework_MachineTab>
+  <PhobosFramework_MachineNothingShown>Nothing to read here.</PhobosFramework_MachineNothingShown>
+  <PhobosFramework_MachineParts>Parts</PhobosFramework_MachineParts>
+  <PhobosFramework_MachinePartsOpen>Change parts</PhobosFramework_MachinePartsOpen>
+  <PhobosFramework_MachinePartsEmpty>No parts fitted.</PhobosFramework_MachinePartsEmpty>
+  <PhobosFramework_MachinePartWear>{WEAR} worn, giving {WORKING}</PhobosFramework_MachinePartWear>
+  <PhobosFramework_MachineOrderFit>Waiting for a builder to fit: {PART}</PhobosFramework_MachineOrderFit>
+  <PhobosFramework_MachineOrderTakeOut>Waiting for a builder to take out: {PART}</PhobosFramework_MachineOrderTakeOut>
+  <PhobosFramework_MachinePartsTitle>{MACHINE}: parts</PhobosFramework_MachinePartsTitle>
+  <PhobosFramework_MachinePartsStore>Parts in your stores</PhobosFramework_MachinePartsStore>
+  <PhobosFramework_MachinePartsStoreEmpty>No parts for this machine lie where colonists can take them. Parts are made at a bench, or bought.</PhobosFramework_MachinePartsStoreEmpty>
+  <PhobosFramework_MachinePartFit>Fit</PhobosFramework_MachinePartFit>
+  <PhobosFramework_MachinePartTakeOut>Take out</PhobosFramework_MachinePartTakeOut>
+  <PhobosFramework_MachinePartCancel>Cancel</PhobosFramework_MachinePartCancel>
+  <PhobosFramework_MachinePartFree>Free slot</PhobosFramework_MachinePartFree>
+  <PhobosFramework_MachinePartOrdered>Waiting for a builder</PhobosFramework_MachinePartOrdered>
+  <PhobosFramework_MachinePartBrought>Brought, being fitted</PhobosFramework_MachinePartBrought>
+  <PhobosFramework_MachinePartGoingOut>Being taken out</PhobosFramework_MachinePartGoingOut>
+  <PhobosFramework_MachinePartsNone>This machine takes no parts.</PhobosFramework_MachinePartsNone>
+  <PhobosFramework_MachinePartNotOne>This machine has no place for {PART}.</PhobosFramework_MachinePartNotOne>
+  <PhobosFramework_MachineLogFitted>Fitted: {PART}.</PhobosFramework_MachineLogFitted>
+  <PhobosFramework_MachineLogTakenOut>Taken out: {PART}.</PhobosFramework_MachineLogTakenOut>
+  <PhobosFramework_MachineLogShed>Switched itself off to keep the batteries from running flat.</PhobosFramework_MachineLogShed>
+  <PhobosFramework_MachineLogBack>Back on: the batteries are charging again.</PhobosFramework_MachineLogBack>
+  <PhobosFramework_MachineLogServiced>{READING}: put right by a builder.</PhobosFramework_MachineLogServiced>
+  <PhobosFramework_MachineLogStage>{READING}: {STAGE}.</PhobosFramework_MachineLogStage>
+  <PhobosFramework_MachineLogNormal>{READING}: back to normal.</PhobosFramework_MachineLogNormal>
+  <PhobosFramework_MachineTroubleStage>{READING}: {STAGE}.</PhobosFramework_MachineTroubleStage>
+  <PhobosFramework_MachineShedLine>Off to keep the batteries from running flat. It comes back on by itself once they charge again.</PhobosFramework_MachineShedLine>
+  <PhobosFramework_MachineShedMessage>{MACHINE} switched itself off to keep the batteries from running flat.</PhobosFramework_MachineShedMessage>
+  <PhobosFramework_MachineKeepOn>Keep on when batteries are low</PhobosFramework_MachineKeepOn>
+  <PhobosFramework_MachineKeepOnDesc>Keeps this machine running however low the batteries on its power line fall. Off, it switches itself off as the batteries run low, so they are never flattened by surprise, and comes back on once they charge again.</PhobosFramework_MachineKeepOnDesc>
   <!-- A machine's readings, a vehicle's or a building's (moved here from the vehicles' words, Framework 0.629.0). -->
   <PhobosVehicleSystems_OffsetBelow>{DEGREES} below</PhobosVehicleSystems_OffsetBelow>
   <PhobosVehicleSystems_OffsetOver>{DEGREES} over</PhobosVehicleSystems_OffsetOver>
   <PhobosVehicleSystems_ValueOn>on</PhobosVehicleSystems_ValueOn>
   <PhobosVehicleSystems_ValueOff>off</PhobosVehicleSystems_ValueOff>
   <PhobosVehicleSystems_HoursValue>{HOURS} h</PhobosVehicleSystems_HoursValue>
+  <PhobosFramework_MachineWatts>{WATTS} W</PhobosFramework_MachineWatts>
   <PhobosFramework_PlantWearSlow>Slow</PhobosFramework_PlantWearSlow>
   <PhobosFramework_PlantWearNormal>Normal</PhobosFramework_PlantWearNormal>
   <PhobosFramework_PlantWearFast>Fast</PhobosFramework_PlantWearFast>
