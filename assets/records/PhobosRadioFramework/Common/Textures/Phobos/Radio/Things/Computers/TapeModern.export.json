@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/TapeModern.png",
+  "source": "assets/phobos-radio/generated/computer-tape-modern/computer-tape-modern-1.png",
+  "source_sha256": "66e1f3c3fee17e68a51c74b0266c2b5c414f0a8464f84e5898aad3385cb28a1b",
+  "target_sha256": "e27049b64e12d427c5ee21c3e0632c56983bfa61b515e5cf975be0b7b6209fe8",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T22:43:32",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

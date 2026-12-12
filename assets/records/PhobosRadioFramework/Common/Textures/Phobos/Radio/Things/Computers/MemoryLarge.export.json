@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/MemoryLarge.png",
+  "source": "assets/phobos-radio/generated/computer-memory-large/computer-memory-large-1.png",
+  "source_sha256": "c22901773b0183920450a468b95ed441203ce3f3b11cf3aa09bd4b675e810cc3",
+  "target_sha256": "d1dc2807dc1c5a5a0f18f8b19ee35b2bc422656e14c0672c33ff0f1bae40f2ff",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T22:43:28",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

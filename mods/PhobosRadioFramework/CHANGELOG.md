@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.419.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **Desktop computers and server racks, with sixteen parts to fit in them** (your picks on the Picks page). Two research projects
+  after software radio, computers and then servers, open a 2 by 1 desk and a tall server cabinet in the Radio menu, and parts made
+  at the fabrication bench: two processors, a graphics card, two sizes of memory, a hard disk, a solid-state disk, two tape drives, a
+  network card, three power supplies and three coolers. A builder fits the parts from the machine's Machine tab, which shows what each
+  adds first; a computer needs a processor, a power supply and a cooler to start. It draws what its parts draw, warms its room by all
+  of it, wears its parts as it runs, switches itself off before its batteries run flat, and makes a little radio noise like the radio
+  terminal's computer. Until jobs come it sits idle, drawing a third of its parts' draw (your answer of 12 Dec 2026). The costs, work
+  and masses are my figures for you to revise; the parts' figures and lives are the computers record's.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md))
+- **The server rack fills with servers as its parts go in** (your comment on its picture: "alternatives of this where it's at various
+  capacities of being filled"): empty it is a bare cabinet, and each part adds to the servers shown, filling it from the bottom, one
+  server for every three of its 24 slots, all eight when full. The pictures are made from your pick.
+
+### Save compatibility
+
+- Safe to add to a running colony. A computer saves its parts, their wear and its orders with it; removing the mod removes the
+  computers and their parts.
+
 ## [0.418.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

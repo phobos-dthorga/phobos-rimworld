@@ -16,6 +16,8 @@ public class Dialog_PhobosMachineParts : KitDialog
 {
     const float RowHeight = 28f, TileHeight = 54f, ButtonWidth = 90f;
     const int Columns = 4;
+    /// <summary>The height of the machine's picture beside its totals, where it has one [A].</summary>
+    const float PictureHeight = 150f;
     /// <summary>How often the list of parts in the stores is read again, frames [A: about two seconds at sixty a second].</summary>
     const int StoreRefreshFrames = 120;
 
@@ -46,14 +48,26 @@ public class Dialog_PhobosMachineParts : KitDialog
         Widgets.BeginScrollView(body, ref scroll, view);
         float y = 0f;
 
+        // A machine drawn by how full it is shows, beside its totals, the picture its parts will make once every order is done
+        // (Framework 0.633.0: the player sees the picture before the parts go in).
+        float left = 0f, pictureHeight = 0f;
+        if (machine.FillPicture(machine.FillStep(after.Count)) is { } picture)
+        {
+            pictureHeight = PictureHeight;
+            float pictureWidth = pictureHeight * picture.size.x / Mathf.Max(0.01f, picture.size.y);
+            Widgets.DrawTextureFitted(new Rect(0f, y, pictureWidth, pictureHeight), picture.material.mainTexture, 1f);
+            left = pictureWidth + 10f;
+        }
         var totals = new List<(string label, string value)>();
         kit.Totals(machine, after, totals);
+        float totalsHeight = 0f;
         if (totals.Count > 0)
         {
             var tiles = new List<KitTile>();
             foreach ((string label, string value) in totals) tiles.Add(new KitTile(label, value, KitColours.Quiet));
-            y += KitTiles.Grid(new Rect(0f, y, view.width, 0f), tiles, Columns) + 10f;
+            totalsHeight = KitTiles.Grid(new Rect(left, y, view.width - left, 0f), tiles, left > 0f ? Columns - 1 : Columns);
         }
+        if (totalsHeight > 0f || pictureHeight > 0f) y += Mathf.Max(totalsHeight, pictureHeight) + 10f;
 
         foreach (string role in kit.Roles(building))
         {

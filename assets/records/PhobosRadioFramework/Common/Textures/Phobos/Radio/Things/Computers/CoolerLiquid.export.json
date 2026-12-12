@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/CoolerLiquid.png",
+  "source": "assets/phobos-radio/generated/computer-cooler-liquid/computer-cooler-liquid-1.png",
+  "source_sha256": "3087d63d47f62f2f32b7cb6d3d164f2f3e14fcf3e2090f975a9bd8ff05aad410",
+  "target_sha256": "caf2aded9c26def73f40822ce63343c4bb8496f545779711db61fab513e684d1",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0147,
+      "flat": 0.9,
+      "at": [
+        873,
+        642
+      ]
+    }
+  ],
+  "date": "2026-12-12T22:43:41",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

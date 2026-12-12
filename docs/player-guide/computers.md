@@ -1,0 +1,67 @@
+# Computers
+
+*D'thorga Radio Framework, with D'thorga Framework.* A desktop computer and a server rack, built from parts you make and fit yourself.
+
+**Gotchas first**
+
+- **A computer needs at least a processor, a power supply and a cooler** before it starts. A builder fits each part from the
+  machine's **Machine** tab; the parts window shows what each part adds, and refuses one that does not belong, saying why.
+- **Until there is work for computers to do, a running computer sits idle**: it draws about a third of what its parts draw at work.
+  Jobs for computers come in a later version.
+- **All the power a computer draws warms its room.** A full desktop at work warms a room about a quarter as much as a heater; a full
+  server rack about half.
+- **Parts wear as the machine runs**, twice as fast while its chips are hot. A worn part warns at four fifths of its life, slows the
+  machine at nine tenths, and fails at its end. D'thorga Framework's settings **Parts of working machines wear** and **How fast they
+  wear** cover computers too, disks included.
+- **On batteries alone, a computer switches itself off before they run flat**, after lamps and comforts but before what is kept
+  last, and comes back once they charge. Its keep-on button overrules that.
+- **A computer makes a little radio noise**, as the radio terminal's computer does: keep antennas a few cells from it.
+
+## Build one
+
+Research **computers** after software radio for the desktop and the plain parts, then **servers** for the server rack and the better
+parts. The machines are in the Architect's D'thorga tab, under Radio; the parts are made at the fabrication bench and kept under
+**Computer parts** in a stockpile's filter, one to a stack, since each carries its own wear.
+
+<!-- generated: table computers-build -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Thing | Cost | What it is |
+| --- | --- | --- |
+| **Desktop computer** | 40 steel, 2 components | 2 x 1. One processor, one graphics card, two memory, two disks or tapes, one network card, a supply and a cooler |
+| **Server rack** (research servers) | 80 steel, 3 components | 1 x 1, tall. Two processors, two graphics cards, eight memory, eight disks or tapes, two network cards, a supply and a cooler. **It fills with servers as its parts go in** |
+<!-- end generated -->
+
+## The parts
+
+Each part's figures are what it gives at full work. A part's life is the hours it runs; a game year is 1,440 hours.
+
+<!-- generated: table computers-parts -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Thing | Cost | What it gives | Life, hours |
+| --- | --- | --- | --- |
+| **Plain processor** | 3 steel, 2 components | 100 work an hour, 65 W | 14,400 |
+| **Fast processor** (research servers) | 3 steel, 2 gold, 3 components | 250 work an hour, 125 W | 14,400 |
+| **Graphics card** | 8 steel, 3 components | Four times the work on wide jobs (pictures, forecasts, models), 250 W | 8,640 |
+| **Small memory** | 1 steel, 1 component | 8 GB, 3 W | 14,400 |
+| **Large memory** (research servers) | 1 gold, 2 components | 32 GB, 5 W | 14,400 |
+| **Hard disk** | 6 steel, 1 component | 500 GB at 100 MB a second, 8 W | 5,760 |
+| **Solid-state disk** | 2 steel, 2 components | 250 GB at 400 MB a second, 3 W | 8,640 |
+| **Old tape drive** | 10 steel, 1 component | 100 GB at 20 MB a second, 15 W | 7,200 |
+| **Modern tape drive** (research servers) | 10 steel, 3 components | 2 TB at 150 MB a second, 20 W | 7,200 |
+| **Network card** | 1 steel, 1 component | Joins a network of cables once one is laid, 3 W | 14,400 |
+| **Small power supply** | 8 steel, 1 component | Carries 300 W of parts; 80% of what it takes reaches them | 7,200 |
+| **Medium power supply** | 10 steel, 2 components | Carries 600 W; 85% | 8,640 |
+| **Large power supply** (research servers) | 14 steel, 3 components | Carries 1,200 W; 90% | 10,080 |
+| **Stock fan cooler** | 4 steel | Chips 12 °C above the room for every 100 W | 4,320 |
+| **Tower cooler** | 10 steel, 1 component | 8 °C for every 100 W | 8,640 |
+| **Liquid loop cooler** (research servers) | 10 steel, 2 components | 5 °C for every 100 W; its pump draws 5 W | 5,760 |
+<!-- end generated -->
+
+## Heat
+
+A computer's chips run as warm as the room, and more for every watt its parts draw, by its cooler. From 85 °C they slow themselves,
+and at 100 °C the machine shuts down until they would run below 90 °C; D'thorga Framework's setting **Machines slow and stop when too
+hot** switches that off. A disk takes the room's temperature, not the chips', and wears faster only in a room above 50 °C. Idle, as
+computers are until jobs come, a machine seldom gets near any of this.
+
+How it works: [the computers record](../development/computers-kit.md).

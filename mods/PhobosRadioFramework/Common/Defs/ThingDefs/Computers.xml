@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The colony's first computers (Radio 0.419.0; docs/development/computers-kit.md, "The first machines and parts, as planned", CK1 to CK9 and MH1
+    to MH8). Each is a building on D'thorga Framework's shared machine model, carrying the Framework's computer and heat systems in that order (the
+    heat system reads the computer's readings). Its parts are items made at the fabrication bench and fitted by a builder from the Machine tab; what
+    it draws, how hot it runs and how its parts wear are the Framework's rules. Until jobs come (the kit's slice 7) a running computer is idle: the
+    owner's answer of 12 Dec 2026.
+
+    Every part's figures are the record's [authored]; the lives are the record's [A]. Costs, work, masses and hit points are authored here [A], for
+    the owner to revise. The parts bill rule (parts by role) is not used: the roles a computer's shell would take (wiring, a frame) are defined only
+    while Vehicle Framework is loaded, and no other Radio building takes a bill; the shell is its cost list.
+  -->
+
+  <ThingCategoryDef>
+    <defName>PhobosRadio_ComputerParts</defName>
+    <label>computer parts</label>
+    <description>Processors, memory, disks, power supplies and coolers, fitted into a desktop computer or a server rack by a builder.</description>
+    <parent>Manufactured</parent>
+    <iconPath>Phobos/Radio/Things/Computers/ProcessorPlain</iconPath>
+  </ThingCategoryDef>
+
+  <!-- Placed beside software radio, whose computer it grows from; servers after it. Authored costs [A]. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Computers</defName>
+    <label>computers</label>
+    <description>Build desktop computers and the plain parts that go in them: processors, memory, disks, power supplies and coolers. A computer warms the room it stands in, and its parts wear with use.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>2.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Servers</defName>
+    <label>servers</label>
+    <description>Build server racks, which take many more parts than a desktop, and the better parts made for them: fast processors, large memory, modern tape drives, large power supplies and liquid cooling.</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Computers</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- The two machines. Their comps are the same but for the slots and the picture. -->
+  <ThingDef Name="PhobosRadio_ComputerBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <uninstallWork>600</uninstallWork>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <!-- Overwritten by what its parts draw (drawQuantity); this is only the game's figure before its first look. -->
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosComputing_Computer</li>
+          <li>PhobosComputing_Heat</li>
+        </systems>
+        <drawQuantity>computerWallWatts</drawQuantity>
+        <speedQuantity>heatSpeed</speedQuantity>
+        <!-- [A] of three: lights and fridges may stay on longer. -->
+        <shedRank>2</shedRank>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerBase">
+    <defName>PhobosRadio_Desktop</defName>
+    <label>desktop computer</label>
+    <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/Desktop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+      <shadowData>
+        <volume>(1.9,0.4,0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2,1)</size>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0.6</Flammability>
+      <Mass>25</Mass>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosRadio_Computers</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <uiOrder>2112</uiOrder>
+    <modExtensions>
+      <!-- CK1 [authored]: 1 processor, 1 graphics, 2 memory, 2 storage, 1 network; one supply and one cooler. -->
+      <li Class="Phobos.Framework.Computing.PhobosComputerChassisExtension">
+        <processors>1</processors>
+        <graphics>1</graphics>
+        <memory>2</memory>
+        <storage>2</storage>
+        <network>1</network>
+      </li>
+      <!-- Its noise, as the radio terminal's computer [A]: about 20 dB under the limit for home equipment, while it has power. -->
+      <li Class="Phobos.Radio.RadioNoiseExtension">
+        <noiseDbmAt1m>-97</noiseDbmAt1m>
+        <kind>Whistles</kind>
+        <why>its computer</why>
+        <noiseWhen>PowerOn</noiseWhen>
+        <computerNoise>true</computerNoise>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerBase">
+    <defName>PhobosRadio_ServerRack</defName>
+    <label>server rack</label>
+    <description>A tall steel cabinet of servers, with room for two processors, two graphics cards, eight sticks of memory, eight disks or tape drives, two network cards, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in; the cabinet fills with servers as they do. It needs at least a processor, a power supply and a cooler to start.\n\nFull, it draws a great deal of power and all of it ends as heat in its room: give it a cool room. Its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/ServerRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1.6)</drawSize>
+      <drawOffset>(0,0,0.3)</drawOffset>
+      <shadowData>
+        <volume>(0.8,1.2,0.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <blockWind>true</blockWind>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>60</Mass>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosRadio_Servers</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <uiOrder>2113</uiOrder>
+    <modExtensions>
+      <!-- CK1 [authored]: 2 processors, 2 graphics, 8 memory, 8 storage, 2 network; one supply and one cooler. -->
+      <li Class="Phobos.Framework.Computing.PhobosComputerChassisExtension">
+        <processors>2</processors>
+        <graphics>2</graphics>
+        <memory>8</memory>
+        <storage>8</storage>
+        <network>2</network>
+      </li>
+      <!-- Its noise [A]: a rack of servers and their supplies, some 7 dB above one desktop computer, while it has power. -->
+      <li Class="Phobos.Radio.RadioNoiseExtension">
+        <noiseDbmAt1m>-90</noiseDbmAt1m>
+        <kind>Whistles</kind>
+        <why>its servers</why>
+        <noiseWhen>PowerOn</noiseWhen>
+        <computerNoise>true</computerNoise>
+      </li>
+      <!-- Framework 0.633.0: the cabinet shows as many of its eight servers as its parts fill of its 24 slots (the owner's comment on its
+           picture, 12 Dec 2026). The pictures are ServerRackFill0 (bare) to ServerRackFill8, made from the picked one. -->
+      <li Class="Phobos.Framework.Machines.PhobosMachineFillLooksExtension">
+        <texPath>Phobos/Radio/Things/Computers/ServerRackFill</texPath>
+        <steps>8</steps>
+        <drawSize>(1,1.6)</drawSize>
+        <drawOffset>(0,0,0.3)</drawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The parts. Made at the fabrication bench, like the field laptop; one to a stack, since each carries its own wear in its hit points. -->
+  <ThingDef Name="PhobosRadio_ComputerPartBase" ParentName="ResourceBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>330</displayPriority>
+    </recipeMaker>
+    <thingCategories>
+      <li>PhobosRadio_ComputerParts</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartProcessorPlain</defName>
+    <label>plain processor</label>
+    <description>A computer's processor, the chip that does its work: a hundred units of work an hour, drawing 65 watts. It runs hot, so it needs a cooler beside it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/ProcessorPlain</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Processor</role>
+        <watts>65</watts>
+        <workPerHour>100</workPerHour>
+        <lifeHours>14400</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartProcessorFast</defName>
+    <label>fast processor</label>
+    <description>A fast processor: two and a half times the work of a plain one, 250 units an hour, drawing 125 watts. It runs hotter, so give it a good cooler.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/ProcessorFast</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <WorkToMake>3600</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+      <Gold>2</Gold>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Servers</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Processor</role>
+        <watts>125</watts>
+        <workPerHour>250</workPerHour>
+        <lifeHours>14400</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartGraphicsCard</defName>
+    <label>graphics card</label>
+    <description>A card of many small processors working side by side. It does four times the work on wide jobs, such as pictures, forecasts and models, and nothing for other work. It draws 250 watts.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/GraphicsCard</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1</Mass>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>8</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Graphics</role>
+        <watts>250</watts>
+        <wideMultiplier>4</wideMultiplier>
+        <lifeHours>8640</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartMemorySmall</defName>
+    <label>small memory</label>
+    <description>A stick of memory, eight gigabytes, drawing 3 watts. A job runs at speed only with the memory it needs free.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/MemorySmall</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.05</Mass>
+      <WorkToMake>1200</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Memory</role>
+        <watts>3</watts>
+        <memoryGb>8</memoryGb>
+        <lifeHours>14400</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartMemoryLarge</defName>
+    <label>large memory</label>
+    <description>A pair of large memory sticks, thirty-two gigabytes, drawing 5 watts. A job runs at speed only with the memory it needs free.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/MemoryLarge</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList>
+      <Gold>1</Gold>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Servers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Memory</role>
+        <watts>5</watts>
+        <memoryGb>32</memoryGb>
+        <lifeHours>14400</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartHardDisk</defName>
+    <label>hard disk</label>
+    <description>A spinning disk that keeps things: 500 gigabytes, read at 100 megabytes a second, drawing 8 watts. Its moving parts wear sooner than chips do. It takes the room's temperature, not the chips', and only a very hot room wears it faster.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/HardDisk</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.7</Mass>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Storage</role>
+        <watts>8</watts>
+        <storageGb>500</storageGb>
+        <storageMbPerSecond>100</storageMbPerSecond>
+        <lifeHours>5760</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartSolidState</defName>
+    <label>solid-state disk</label>
+    <description>A disk with no moving parts: 250 gigabytes, four times as quick as a hard disk at 400 megabytes a second, drawing only 3 watts. It takes the room's temperature, not the chips'.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/SolidState</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Storage</role>
+        <watts>3</watts>
+        <storageGb>250</storageGb>
+        <storageMbPerSecond>400</storageMbPerSecond>
+        <lifeHours>8640</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartTapeOld</defName>
+    <label>old tape drive</label>
+    <description>A tape drive for archives, with its tape: 100 gigabytes, slow at 20 megabytes a second, drawing 15 watts. Cheap room for things that are kept but seldom read.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/TapeOld</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>3</Mass>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Storage</role>
+        <watts>15</watts>
+        <storageGb>100</storageGb>
+        <storageMbPerSecond>20</storageMbPerSecond>
+        <lifeHours>7200</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartTapeModern</defName>
+    <label>modern tape drive</label>
+    <description>A modern tape drive for archives, with its tape: two terabytes at 150 megabytes a second, drawing 20 watts. The most room a part gives, for things that are kept but seldom read.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/TapeModern</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>2</Mass>
+      <WorkToMake>2800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Servers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Storage</role>
+        <watts>20</watts>
+        <storageGb>2000</storageGb>
+        <storageMbPerSecond>150</storageMbPerSecond>
+        <lifeHours>7200</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartNetworkCard</defName>
+    <label>network card</label>
+    <description>A card with a socket for a network cable, drawing 3 watts. It lets the machine join a network of cables once one is laid.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/NetworkCard</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <WorkToMake>1000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Network</role>
+        <watts>3</watts>
+        <lifeHours>14400</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartSupplySmall</defName>
+    <label>small power supply</label>
+    <description>A power supply for a computer: it carries up to 300 watts of parts, and four fifths of what it takes from the wall reaches them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/SupplySmall</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1.5</Mass>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>8</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Supply</role>
+        <supplyWatts>300</supplyWatts>
+        <supplyEfficiency>0.80</supplyEfficiency>
+        <lifeHours>7200</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartSupplyMedium</defName>
+    <label>medium power supply</label>
+    <description>A power supply for a computer: it carries up to 600 watts of parts, and 85 of every 100 watts it takes from the wall reach them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/SupplyMedium</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>2</Mass>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Supply</role>
+        <supplyWatts>600</supplyWatts>
+        <supplyEfficiency>0.85</supplyEfficiency>
+        <lifeHours>8640</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartSupplyLarge</defName>
+    <label>large power supply</label>
+    <description>A large power supply for a full server: it carries up to 1,200 watts of parts, and nine tenths of what it takes from the wall reaches them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/SupplyLarge</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>3</Mass>
+      <WorkToMake>2800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>14</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Servers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Supply</role>
+        <supplyWatts>1200</supplyWatts>
+        <supplyEfficiency>0.90</supplyEfficiency>
+        <lifeHours>10080</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartCoolerStock</defName>
+    <label>stock fan cooler</label>
+    <description>A plain fan on a block of fins that sits on the processor. Its chips run 12 degrees warmer than the room for every hundred watts the parts draw. Its fan wears out soonest of all the parts.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/CoolerStock</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.4</Mass>
+      <WorkToMake>800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Cooler</role>
+        <coolerCPerWatt>0.12</coolerCPerWatt>
+        <lifeHours>4320</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartCoolerTower</defName>
+    <label>tower cooler</label>
+    <description>A tall stack of fins on heat pipes, with a big slow fan. Its chips run 8 degrees warmer than the room for every hundred watts the parts draw.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/CoolerTower</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1</Mass>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Computers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Cooler</role>
+        <coolerCPerWatt>0.08</coolerCPerWatt>
+        <lifeHours>8640</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ComputerPartBase">
+    <defName>PhobosRadio_PartCoolerLiquid</defName>
+    <label>liquid loop cooler</label>
+    <description>A pump that carries water from a block on the chips to a radiator with two fans. Its chips run only 5 degrees warmer than the room for every hundred watts the parts draw. Its pump draws 5 watts and wears out sooner than fins do.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/CoolerLiquid</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1.5</Mass>
+      <WorkToMake>2800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_Servers</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Cooler</role>
+        <watts>5</watts>
+        <coolerCPerWatt>0.05</coolerCPerWatt>
+        <lifeHours>5760</lifeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

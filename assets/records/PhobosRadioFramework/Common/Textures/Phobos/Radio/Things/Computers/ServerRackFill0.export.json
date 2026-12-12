@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/ServerRackFill0.png",
+  "source": "assets/phobos-radio/generated/computer-server-rack/computer-server-rack-1-fill0.png",
+  "source_sha256": "3026ebf4092b8eb95a47df6a9350386c0e9ee47f9431b3a68a6983bbc44e6524",
+  "target_sha256": "095043dd642a7fec511a7a97347d510e31a3a83e5d765b77d822a203bb1a4ec2",
+  "size": [
+    160,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T22:48:11",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -338,6 +338,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         if (!shed || parent.Faction != Faction.OfPlayer) return;
         if (MayNotify("shed", MessageCooldown))
             Messages.Message("PhobosFramework_MachineShedMessage".Translate(parent.LabelShort.Named("MACHINE")), parent, MessageTypeDefOf.CautionInput);
+        if (Seen.Wants("machines.shed", parent)) Seen.Note("machines.shed", parent, Props.shedRank.ToString());
     }
 
     /// <summary>The player's order: keep running however low the batteries fall, or let it switch itself off again (MS8).</summary>
@@ -424,8 +425,10 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     {
         parts.Add(new MachinePart(item, role, wear));
         Log.Record(new MachineLine(Find.TickManager.TicksGame, item.defName, role, MachineLine.FittedStage), Find.TickManager.TicksGame);
+        if (Seen.Wants("machines.part-fitted", parent, role)) Seen.Note("machines.part-fitted", parent, item.defName, role);
         rest.Break();
         UpdateNow();
+        DrawPartsAgain();
     }
 
     /// <summary>A builder took a part out: the most worn of that kind, put down beside the machine with its wear in its hit points.</summary>
@@ -443,6 +446,50 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         PutDownItem(item, part.wear);
         rest.Break();
         UpdateNow();
+        DrawPartsAgain();
+    }
+
+    // ---- Drawn by how full it is (Framework 0.633.0) ----
+
+    PhobosMachineFillLooksExtension? FillLooks => parent.def.GetModExtension<PhobosMachineFillLooksExtension>();
+
+    /// <summary>How many parts its kit takes in all, across every role; nought without a kit.</summary>
+    public int SlotCount
+    {
+        get
+        {
+            if (PartKit is not { } kit) return 0;
+            int slots = 0;
+            foreach (string role in kit.Roles(parent.def)) slots += kit.SlotsFor(parent.def, role);
+            return slots;
+        }
+    }
+
+    /// <summary>Which of its fill pictures these parts make, or -1 for a machine without them.</summary>
+    public int FillStep(int fitted) => FillLooks is { } looks ? looks.StepFor(fitted, SlotCount) : -1;
+
+    /// <summary>The fill picture for a step, for the parts window; null for a machine without them.</summary>
+    public (Material material, Vector2 size)? FillPicture(int step) =>
+        FillLooks is { } looks && step >= 0 ? (looks.MaterialFor(step), looks.drawSize) : null;
+
+    void DrawPartsAgain()
+    {
+        if (FillLooks != null && parent.Spawned) parent.Map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlagDefOf.Things);
+    }
+
+    /// <summary>A machine drawn by how full it is shows that picture in place of its own.</summary>
+    public override bool DontDrawParent() => FillLooks != null;
+
+    /// <summary>Its fill picture, into the map's mesh with the building: nothing is drawn each frame.</summary>
+    public override void PostPrintOnto(SectionLayer layer)
+    {
+        base.PostPrintOnto(layer);
+        if (FillLooks is not { } looks) return;
+        int step = looks.StepFor(parts.Count, SlotCount);
+        Vector3 at = parent.DrawPos + looks.drawOffset;
+        at.y = parent.DrawPos.y;
+        Printer_Plane.PrintPlane(layer, at, looks.drawSize, looks.MaterialFor(step));
+        if (Seen.Wants("machines.fill-look", parent, step.ToString())) Seen.Note("machines.fill-look", parent, looks.texPath + step, step.ToString());
     }
 
     /// <summary>Puts an item down beside the machine with this much wear; one worn through is thrown away.</summary>
@@ -559,7 +606,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
 
     void IMachineNotices.SaidByAlert(MachineContext context)
     {
-        // Seen in play with the first machine whose warning stages speak (the computers, Framework 0.631.0).
+        if (Seen.Wants("machines.alert-says", parent, context.StageKey)) Seen.Note("machines.alert-says", parent, context.StageKey, context.StageKey);
     }
 
     // ---- The host (MS3) ----
