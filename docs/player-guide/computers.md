@@ -132,6 +132,13 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
 - **Making it rarer, never impossible**: three upgrades on the rack (**shielded lining**, a **dead-man switch** that cuts the rack's power an
   hour after it turns, and a **restraint harness** after the research **Persona restraints**), a network with no radio station on it, and
   the research itself. Keep the rack on its own power line, away from your turrets.
+- **Track prediction** (research, after neural picture analysis): a caravan, convoy or raid that two recon pictures show, some hours
+  apart, is followed by the computer that works up the second. It says **which way it is heading, how fast** (tiles a day), and, where
+  something lies ahead, **where it should arrive and when, give or take**. On a road it follows the road to the first town; a hostile one
+  is followed to the first of your homes ahead. **More pictures, closer together, give a tighter guess.** One heading for your home is a
+  letter (**Track predictions: coming your way**); any other is a quiet line (**Track predictions**). On the world map, a soft patch
+  shows **where it should be now** (orange if it is coming your way, blue otherwise), widening and fading until its arrival time is past.
+  It is worked out from what the pictures showed, never from where the game knows the thing is going, so it can be wrong.
 - **How you hear of it**: each kind of notice has its row on the mail's **Who writes** page, marked **Computers**, where you choose how
   loud it is.
 

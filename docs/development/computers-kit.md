@@ -17,9 +17,9 @@ waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Rad
 [as built](#the-recon-work-up-as-built-radio-framework-0436)), with two of the four far-future research projects (Radio Framework 0.437.0).
 **The persona core analyst is built** (Framework 0.653.0, Radio Framework 0.441.0; [as built](#the-persona-core-analyst-as-built-framework-0653)): a mind
 part role, a rack's mind slot, and the game's persona core as the part. **The rogue persona core is built** (Framework 0.656.0, Radio Framework 0.446.0;
-[as built](#the-rogue-persona-core-as-built-framework-0656)), behind a setting that starts off. **Designed, not built**:
-[track prediction](#track-prediction-designed), from the owner's fourth round of cards. Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third), track prediction and shared work (the rest of slice 7),
+[as built](#the-rogue-persona-core-as-built-framework-0656)), behind a setting that starts off. **Track prediction is built** (Radio
+Framework 0.448.0; [as built](#track-prediction-as-built-radio-framework-0448)), from the owner's fourth round of cards. Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third), shared work (the rest of slice 7),
 a satellite's memory fitted before launch (the owner's answer of 13 Dec 2026, [below](#the-owners-cards-of-13-dec-2026)),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
@@ -327,8 +327,7 @@ they are changed there on the owner's word, this record's tables change in the s
 
 | Row | What | Notes |
 | --- | --- | --- |
-| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; **a computer system on the shared model's machine comp, not a comp of the kit's own**
-(the owner's rule of 12 Dec 2026, [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)); a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
+| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; **a computer system on the shared model's machine comp, not a comp of the kit's own** (the owner's rule of 12 Dec 2026, [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)); a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
 
 ## The owner's cards of 12 Dec 2026
 
@@ -457,10 +456,10 @@ for each act.
 | **The four questions** | **Lets** the player run a mind with care, at a price in watchers and upgrades; **stops** a core being free power; **changes** how a rack room is built (on its own power line, away from turrets, with an air gap) and who works there; **noticed by** the storyteller, the mechanoids, the turrets and doors, the notice layer and the radio log |
 | **Its cost** | **The restraint**: one subtraction at the computer's look (every 250 ticks), only on a rack with a mind. **The watch**: its work giver looks only at the map's buildings of the kinds whose chassis takes a mind (the game's list of things by kind: the server racks), and sums each one's parts. **The incident**: its chance is read only when the storyteller weighs incidents, the same walk. **A seizure**: a walk of the rack's power net once when it starts, and a check of the rack's power at each look while it lasts |
 
-## Track prediction (designed)
+## Track prediction, as built (Radio Framework 0.448)
 
-The fourth far-future project, with the owner's cards above. **Not built.** Everything here is the agent's [A] unless marked, for the owner to
-revise. The rule it keeps: **predict from what was seen** (the owner's "honest data, not dice", and the radio's physics rules), never from the
+The fourth far-future project, with the owner's cards above. **Built in Radio Framework 0.448.0** (rows 2440 to 2442), as designed below,
+except where the next table says. Everything here is the agent's [A] unless marked, for the owner to revise. The rule it keeps: **predict from what was seen** (the owner's "honest data, not dice", and the radio's physics rules), never from the
 game's own record of where a thing is going.
 
 | Piece | Design |
@@ -471,7 +470,19 @@ game's own record of where a thing is going.
 | **The margin** (the owner's words: "a margin that grows with the gap between pictures") | A share of the distance ahead and of the time to arrive: a fifth, and a tenth more for every six hours between the two sightings, divided by the square root of one less than the sightings [authored: a simple model, not a statistical one], so more and closer sightings give a tighter prediction |
 | **How it is told** (the owner's card "A line plus a map patch") | A line in the work-up's notice: heading as a compass point, pace in tiles a day, and the place it would reach and when, give or take. **Two kinds of notice** on [the notice layer](notices.md): **Track predictions: coming your way**, loud by default, when the track heads for one of the player's homes; **Track predictions**, quiet, for every other (the owner's card "Every mover, loud if coming"). On the world map, through the map kit, a **soft patch where it should be now**, as wide as the margin, which widens and fades as the prediction ages and goes at the next sighting or after its arrival time |
 | **The four questions** | **Lets** the player see a raid or a trader coming days off; **stops** a single picture telling where something is going; **changes** how satellites are tasked (a second pass over a road matters); **noticed by** the notice layer, the world map and the radio log |
-| **Its cost** | One dictionary write for each moving thing found in a reading; at the end of a work-up, for each thing with an older sighting, one road walk of at most 60 tiles and one pass over the world's towns. The map patch: nothing unless the planet is shown; then one mark for each live prediction a frame, as the recon marks. Old sightings are pruned once a day |
+| **Its cost** (as built) | One dictionary write for each moving thing found in a reading; at the end of a work-up, for each thing with an older sighting, one road walk of at most 60 tiles and one pass over the world's towns. The map patch: nothing unless the planet is shown; then one mark for each live prediction a frame, as the recon marks. Old sightings are pruned once a day |
+
+**Where the build differs from the design** [A]:
+
+| Piece | As built |
+| --- | --- |
+| **Where it is told** | Each prediction is **its own notice** (of the two kinds) and a radio log line, rather than a line inside the work-up's notice, so its loudness is set apart from the work-up's |
+| **Sightings close together** | Two sightings of one thing less than **an hour** apart [authored] count as one, the newer standing: pictures joined by Picture fusion, or a quick look and its whole picture, give no false pace |
+| **A fork in the road** | At each turn the road tile **farthest from the earlier sighting** is taken [simplification: a guess at a fork] |
+| **Off a road, or no town on it** | The nearest place ahead within the margin and 60 tiles: for a hostile only the colony's homes, for anything else any town or home. A thing that has not moved (under half a tile a day [authored]) gets no prediction |
+| **The patch** | As wide as twice the margin of the distance gone since the last sighting, never under 1.5 tiles [authored]; fading from full to a quarter by its arrival or over two days; gone once its arrival time (plus a fifth) is past, or two days after the last sighting when nothing lies ahead [authored]. Orange when coming the colony's way, blue otherwise |
+| **For testing** | The dev action **Recon: sight every mover now, and predict tracks (selected computer)**: a sighting of every thing on the move now, and a prediction for each seen before, as the selected computer's work-up would make |
+| **Where it lives** | Game-free sums in `TrackRule` (Radio's physics, with tests); the store, the predictions and the patch in `ReconTracks`; the research and the two notice kinds in `Recon.xml` |
 
 ## The data network, as built (Framework 0.637)
 
@@ -517,6 +528,11 @@ its pictures; the full-store setting matters most for satellites, whose memories
 **Still to do in slice 6's second part** [A, the plan]: **what crosses the way out** (CK18, CK28), another home fetching a file from this
 one. Its third part: arrays (CK16, CK37), with the
 failed-disk question put to the owner again.
+
+**CK18 as it stands** [C, the code]: **a file sent from one home to another goes by the home-to-home data mail**
+([radio data links](radio-data-links.md)) and **ends on the receiving home's store**: a print through `HomePrinting`, mail that carries
+a file through `PhobosMail`, each by `DataFiles.Arrive`, so the receiving store's full-store setting applies to it. Nothing here copies a
+file between homes at once. What is still to build is the other way round: another home **fetching** a file from this one's store.
 
 ## Jobs and research help, as built (Framework 0.649)
 
@@ -564,7 +580,7 @@ agent's [A] unless marked.
 | **Picture fusion** | Research after neural picture analysis and recon radar (Spacer, 3,500). **A work-up joins the other pictures of its place on the home's store by other senses** (light, heat, radar; never a signals log), the nearest in time of each within six hours [authored]. A thing counts as shown by the sum of its plainness times sharpness in each picture that holds a thing of the same kind and name (`ReconRule.Fused` [authored: a plain sum, an approximation of joining evidence]), so a convoy too faint in a coarse light picture and in a coarse radar picture alone can show in both. **Each joined picture is read with it**, its mark made, and its own work-up dropped: the join is done in the one job's time [A, a simplification] |
 | **Its cost** | Neural: a faction lookup by name for each thing in a picture, at the end of a job. Fusion: one pass over the waiting pictures at the end of a job. Nothing between jobs |
 | **Seen in play** | `radio.recon-workup-neural` (row 2416); `radio.recon-fused` with the senses joined (row 2417) |
-| **Still to build** | **Persona core analyst**: built in Framework 0.653.0 ([as built](#the-persona-core-analyst-as-built-framework-0653)); its rogue core is [built](#the-rogue-persona-core-as-built-framework-0656) (Framework 0.656.0). **Track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures): [designed](#track-prediction-designed), needing the pictures to keep what moved between them |
+| **Still to build** | **Persona core analyst**: built in Framework 0.653.0 ([as built](#the-persona-core-analyst-as-built-framework-0653)); its rogue core is [built](#the-rogue-persona-core-as-built-framework-0656) (Framework 0.656.0). **Track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures): [built](#track-prediction-as-built-radio-framework-0448) (Radio Framework 0.448.0): pictures now keep the ID of each thing on the move |
 
 ## Where the code would go
 

@@ -240,6 +240,17 @@ public static class RadioDebugActions
         else Log.Message("[PhobosRadio] Select a colonist first.");
     }
 
+    /// <summary>Radio 0.448.0 (track prediction): a sighting of every thing on the move now, and a prediction for each seen before, as the selected
+    /// computer's work-up would make. Press it, let some hours pass, and press it again.</summary>
+    [DebugAction(Category, "Recon: sight every mover now, and predict tracks (selected computer)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void SightMovers()
+    {
+        Thing? computer = Find.Selector.SingleSelectedThing is { } one && one.TryGetComp<Phobos.Framework.Computing.CompPhobosComputerJobs>() != null ? one : null;
+        (int sighted, int predicted) = Recon.ReconTracks.SightAllNow(computer);
+        Log.Message($"[PhobosRadio] {sighted} thing(s) on the move sighted; {predicted} track(s) predicted."
+                    + (computer == null ? " Select a computer to predict tracks as well." : ""));
+    }
+
     /// <summary>Radio 0.160.0: gives every joint project the bench work its next round needs, for testing.</summary>
     [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");

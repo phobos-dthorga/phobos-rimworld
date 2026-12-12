@@ -157,4 +157,27 @@ It holds them while the rack has power. Cut its power (switch it off, or break i
   <PhobosRadioMind_Released>The turrets and doors the persona core in {MACHINE} held are yours again.</PhobosRadioMind_Released>
   <PhobosRadioMind_Signal>A voice on the air answers to no call sign. It came out through {STATION}: the mind that left {MACHINE} is out there, and it is no friend of yours.</PhobosRadioMind_Signal>
   <PhobosRadioMind_SignalNoStation>A voice on the air answers to no call sign: the mind that left {MACHINE} is out there, and it is no friend of yours.</PhobosRadioMind_SignalNoStation>
+
+  <!-- Track prediction (Radio 0.448.0; docs/development/computers-kit.md, "Track prediction"). Words are the agent's [A], for the owner to revise. -->
+  <PhobosRadioTrack_NameWhose>{NAME} of {FACTION}</PhobosRadioTrack_NameWhose>
+  <PhobosRadioTrack_Way0>north</PhobosRadioTrack_Way0>
+  <PhobosRadioTrack_Way1>north-east</PhobosRadioTrack_Way1>
+  <PhobosRadioTrack_Way2>east</PhobosRadioTrack_Way2>
+  <PhobosRadioTrack_Way3>south-east</PhobosRadioTrack_Way3>
+  <PhobosRadioTrack_Way4>south</PhobosRadioTrack_Way4>
+  <PhobosRadioTrack_Way5>south-west</PhobosRadioTrack_Way5>
+  <PhobosRadioTrack_Way6>west</PhobosRadioTrack_Way6>
+  <PhobosRadioTrack_Way7>north-west</PhobosRadioTrack_Way7>
+  <PhobosRadioTrack_Way8>onward</PhobosRadioTrack_Way8>
+  <PhobosRadioTrack_OnRoad>along its road</PhobosRadioTrack_OnRoad>
+  <PhobosRadioTrack_OffRoad>off any road</PhobosRadioTrack_OffRoad>
+  <PhobosRadioTrack_Heading>{NAME} is heading {WAY} {HOW}, at about {PACE} tiles a day.</PhobosRadioTrack_Heading>
+  <PhobosRadioTrack_Reaches>It should reach {GOAL} in about {WHEN}, give or take {GIVE}.</PhobosRadioTrack_Reaches>
+  <PhobosRadioTrack_NoGoal>Nothing ahead of it looks like where it is going.</PhobosRadioTrack_NoGoal>
+  <PhobosRadioTrack_From>{MACHINE} worked this out from {COUNT} sightings over {SPAN}.</PhobosRadioTrack_From>
+  <PhobosRadioTrack_ComingLine>{NAME} is heading for {GOAL}</PhobosRadioTrack_ComingLine>
+  <PhobosRadioTrack_Line>{NAME} is heading {WAY}</PhobosRadioTrack_Line>
+  <PhobosRadioTrack_MarkLabel>{NAME}?</PhobosRadioTrack_MarkLabel>
+  <PhobosRadioTrack_MarkSeen>Where {NAME} should be now, if it kept going. Last seen {AGO} ago.</PhobosRadioTrack_MarkSeen>
+  <PhobosRadioTrack_MarkGoal>Heading for {GOAL}, there in about {WHEN}.</PhobosRadioTrack_MarkGoal>
 </LanguageData>
