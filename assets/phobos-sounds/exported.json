@@ -9449,14 +9449,14 @@
   "GazetteDuplicatorCranking": {
     "name": "GazetteDuplicatorCranking",
     "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Duplicator.ogg",
-    "sha256": "a2e458aa0d67cf1aef0612d53d482234d7d10724d3a04418572cf2c388b70f44",
-    "master_sha256": "9151bb0c03a1681107961842e50ac20d54535e1293fa0d58e200d2973d133c85",
-    "fingerprint": "e13ee93f18338e644ae37eee25edbd8967aebd46dea91de03928f236c56afe7c",
+    "sha256": "f61ad12b573d817cfa38cd20ea3d1fef6237fb3fef8f481f3ca60fc1ebb124b8",
+    "master_sha256": "bcceb1ffe8d9cf4b1b8577f2da649836d292c315d213879d276d0106bcf3296a",
+    "fingerprint": "6fe1e4602ee13a84f8abc335bd82b3c94a6365a17facd143bbe45155655bf79e",
     "date": "2026-12-12",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "levelled_by": "loudness, to -19.48 LUFS",
-      "gain_db": 6.4
+      "gain_db": 2.9
     },
     "reference": {
       "defName": "Recipe_Smith",
@@ -9472,10 +9472,11 @@
       "channels": 1
     },
     "result": {
-      "lufs": -25.7,
-      "true_peak": -0.8,
-      "seconds": 6.1,
+      "lufs": -31.9,
+      "true_peak": -1.4,
+      "seconds": 5.78,
       "flags": [
+        "highs",
         "spiky"
       ],
       "seam_dip_db": null,
@@ -9485,7 +9486,7 @@
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 271,
+      "seed": 272,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "An old hand-cranked office stencil duplicator printing steadily in a quiet room, heard from a couple of metres away: a heavy metal drum turning with a soft rhythmic whirr and clunk at every turn, the slap and swish of a paper sheet fed through and dropping onto a tray, the creak of a crank handle. Mechanical, even, calm, no voices, no music. Not alarming. Length: 8 seconds"
@@ -9494,14 +9495,14 @@
   "GazettePressRunning": {
     "name": "GazettePressRunning",
     "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Press.ogg",
-    "sha256": "993d94bc6ca1e9a7ba7a4a45e33eac4e28dbf02662e0bd2088211ced5984d0a5",
-    "master_sha256": "4918f6096fd24b043a6d3aef336c6b8aabf41aeb1424c4c164a7866ea65af16d",
-    "fingerprint": "46d7222750288de22a54ad289f519497a2f01a49f63a69f9b7b5fb7f56d34507",
+    "sha256": "4722503d3351ce633f9f255c2217dade2814da3885d4dd12b2cd8d0bf27c9576",
+    "master_sha256": "6fe5cf6151296a5ff35365dcc361330b6ca1e72662c726c17a6aad278c12ab1f",
+    "fingerprint": "9dfa02542a8bad0a8abb283ee0d92bd081a99b2007ceb93cc07e32cc51942e62",
     "date": "2026-12-12",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "levelled_by": "loudness, to -17.82 LUFS",
-      "gain_db": 2.5
+      "gain_db": -0.7
     },
     "reference": {
       "defName": "Recipe_Smith",
@@ -9517,9 +9518,9 @@
       "channels": 1
     },
     "result": {
-      "lufs": -18.9,
-      "true_peak": -0.7,
-      "seconds": 6.54,
+      "lufs": -20.5,
+      "true_peak": -1.2,
+      "seconds": 6.06,
       "flags": [],
       "seam_dip_db": null,
       "loop_gap_s": null
@@ -9528,7 +9529,7 @@
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 271,
+      "seed": 273,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "A heavy industrial cylinder printing press running steadily in a print shop, heard from a few metres away: a deep, fast, regular mechanical rumble and clatter of big steel cylinders turning, a quick repeated thump as each sheet is printed, the swish of paper sheets stacking, the hum of an electric motor under it. Loud but even, no voices, no music, no alarms. Length: 8 seconds"

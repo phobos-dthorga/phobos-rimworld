@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.406.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **The duplicator and the press sound as the owner picked** (the Picks page, 12 Dec 2026): try 272 for the duplicator and try 273
+  for the press, in place of the stand-ins. Their pictures were already the owner's picks.
+
 ## [0.406.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.621.0. One setting is new: **The duplicator prints from typed stencils**, on (below). One commit holds the

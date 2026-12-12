@@ -497,8 +497,8 @@ Built in the Radio Framework 0.406.0 with D'thorga Framework 0.621.0, as the des
 - **The motor sits on the plate under the crank** (drawn at 0.3 of a cell), checked laid on the duplicator's picture.
 - **Pictures** (US$0.237, five images, the owner's picks on the Picks page): the duplicator, its motor and the press, and two item
   sheets (lampblack, wax and ink; stencil sheet and stencil), each cut by `scripts/art/cut_sheet.py`.
-- **Sounds** (S254, S255): made on the processor beside the running game, three tries each; the agent's stand-ins (try 271 of each)
-  are shipped until the owner picks on the Picks page.
+- **Sounds** (S254, S255): made on the processor beside the running game, three tries each; the owner picked try 272 for the duplicator and 273
+  for the press (the Picks page, shipped in 0.406.1), in place of the stand-ins (271 of each) of 0.406.0.
 - **Test rows 2306 to 2316**; the duplicator's prints, the press's prints and the bill crew note themselves when seen.
 - **Still a design (4b):** the evening air (GZ9), selling copies with radio subscriptions (GZ10), towns learning your needs and
   prices (GZ11). The relays cross-link waits for GZ9.

@@ -2556,25 +2556,25 @@
       "name": "GazetteDuplicatorCranking",
       "use": "S254: a stencil duplicator's drum cranked by hand, paper fed through and stacked",
       "picked": "2026-12-12",
-      "candidate": "gazette-duplicator/gazette-duplicator-271.flac",
+      "candidate": "gazette-duplicator/gazette-duplicator-272.flac",
       "kind": "oneshot",
       "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Duplicator.ogg",
       "reference": "Recipe_Smith",
       "offset_db": -3,
       "volume": 12,
-      "why": "The agent's stand-in until the owner picks on the Picks page (12 Dec 2026): try 271 of three, the loudest without a clip; its sharp clacks and highs are the drum and the paper, as with the typewriter. Played whole and again while a batch prints, as the game's smithing does. 3 dB under the game's smithing (agent choice): a hand crank and paper, not iron."
+      "why": "The owner's pick on the Companion's Picks page (12 Dec 2026), try 272 of three, in place of the agent's stand-in 271; its sharp clacks and highs are the drum and the paper, as with the typewriter. Played whole and again while a batch prints, as the game's smithing does. 3 dB under the game's smithing (agent choice): a hand crank and paper, not iron."
     },
     {
       "name": "GazettePressRunning",
       "use": "S255: a rotary press running, rollers turning and paper flying through",
       "picked": "2026-12-12",
-      "candidate": "gazette-press/gazette-press-271.flac",
+      "candidate": "gazette-press/gazette-press-273.flac",
       "kind": "oneshot",
       "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Press.ogg",
       "reference": "Recipe_Smith",
       "offset_db": 0,
       "volume": 14,
-      "why": "The agent's stand-in until the owner picks on the Picks page (12 Dec 2026): try 271 of three, one of the two with no flag. Played whole and again while a run prints. At the game's smithing level (agent choice): a powered press is a loud machine, and its building's loudness setting already tells colonists so."
+      "why": "The owner's pick on the Companion's Picks page (12 Dec 2026), try 273 of three, in place of the agent's stand-in 271. Played whole and again while a run prints. At the game's smithing level (agent choice): a powered press is a loud machine, and its building's loudness setting already tells colonists so."
     }
   ]
 }
