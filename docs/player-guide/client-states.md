@@ -21,6 +21,8 @@ asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
 - **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Radio Framework leaves a faction whose type no
   longer exists, and the save may not load.
 - **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
+- **A world war can grow out of a war between neighbours** ([below](#a-world-war)), without RimPacts. **Joining a side makes half the world
+  your enemy.** You get seven days' warning and may stay out; no answer is staying out. The setting is **World wars may begin**, on.
 
 ## Founding a client town
 
@@ -52,6 +54,9 @@ game always does. Until you answer, the town is neither taken nor razed, so answ
 its old faction's. Given to a client, it goes with its people, and a second letter says so. The town's enemies
 thank you as they would for a razed town, and if it was its faction's last, that faction is beaten. On the client's page, **Hand on** gives a town to
 another of your clients once your people have left it.
+
+In a world war of ours, with your colony on a side, the letter also offers **Hold it for** your side, even with no client: see
+[A world war](#a-world-war).
 
 Without a client, or with RimPacts installed, a beaten town is razed as the game always does. **A town your colony razes lowers every client's
 loyalty for two years.**
@@ -140,6 +145,40 @@ caravan's **Bring help**, a gift in its trade window, drop pods, or a vehicle or
 fetch the goods**: its carrier comes to your colony and you hand the goods over from storage, for half the credit. A call left until its time runs
 out is remembered against you. Each answered or ignored call counts for two years.
 
+## A world war
+
+**Only without RimPacts**: with RimPacts installed, its own world war runs and ours stands down.
+
+**How one begins.** Once a quadrum, two factions that are hostile to each other, could ever make peace (not pirates or other sworn
+enemies), and have towns within about 40 tiles of each other count as at war. Their friends are drawn in: a faction with goodwill of 75 or
+more towards one side, or allied to it, joins that side; one friendly to both stays out. When the two sides rule more than two in five of
+the world's towns, **a letter says a world war looms**, and it begins **seven days later**. If the quarrel cools first, a letter says it
+will not come.
+
+**Your part.** The letter asks you to **Join** either side or **Stay out of it**, until the war begins:
+
+- **Join a side**: everyone on the other side becomes hostile to you, and everyone on yours friendly, until the peace. Your client states
+  join with you. A side whose leader is hostile to you will not have you, and its button says so.
+- **Stay out of it**, or leave the letter unanswered: you keep your own friends and enemies.
+
+**The war.** Each quadrum, towns near the front may fall to the side that is stronger there, by its people, its tech, how its economy is
+doing and its towns nearby; an attack in deep winter is weaker. There are no dice. Towns you know by radio tell you when they change
+hands. A town of the other side your people beat may be **held for your side** (it needs the Client states setting on).
+
+**The end.** A side that has lost half of what it held, or had two years of hard times, asks for peace; holding nine in ten of the
+other's towns is total victory; two worn-out sides whose fronts have not moved for a year stop where they stand. After a victory the
+winners keep the towns they hold; after a ceasefire each side keeps what it holds. The two sides then keep a truce for two years, and
+goodwill goes back to what it was before the war.
+
+**Towns your colony holds at the peace** are never your homes: a letter opens a window where each goes to your nearest client state, to
+the nearest ally of your side, or back to its owner, one at a time or all at once. A town where your people still are waits until they
+leave.
+
+**The news.** The coming war, its start and its peace are in the radio log's world news and in your gazette.
+
+**The setting World wars may begin** (Radio Framework settings, after Client states; on). Switched off, no new world war grows by itself;
+one already looming or fought goes on.
+
 ## What is coming
 
-Towns that ask to join, breaking away and independence, and a world war of ours are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Towns that ask to join, breaking away and independence, and the move off RimPacts are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

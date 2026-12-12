@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.641.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **How a war grows into a World War, as rules any mod can use**: who is drawn to a side (goodwill 75 or more, or allies; a faction drawn
+  to both stays out), and when a war is a World War (its two sides rule more than two in five of the world's towns), with a seven-day
+  prelude. Every figure is in the radio rules Def's worldWar.
+
 ## [0.640.0] - 2026-12-13 - Draft
 
 A setting is new: **When a home's store is full** (Options, Mod settings, D'thorga Framework, General, under Machines with working

@@ -2,6 +2,9 @@
 <LanguageData>
   <!-- A World War of ours: its peace, and the towns the colony holds at its end (Radio 0.425.0; docs/development/client-states-wars-diplomacy.md, WW7). -->
 
+  <PhobosRadio_SettingWorldWarsMayBegin>World wars may begin</PhobosRadio_SettingWorldWarsMayBegin>
+  <PhobosRadio_SettingWorldWarsMayBeginDesc>A war between two factions that could ever make peace may draw in their friends, and when the two sides hold more than two in five of the world's towns it becomes a great war. You hear of it days before it begins, and choose to join a side or stay out. Its fronts move by measured strength, and it ends when one side is worn out. Off: no new great war begins, though one already fought goes on to its end. Never while RimPacts is active, which keeps its own.</PhobosRadio_SettingWorldWarsMayBeginDesc>
+
   <PhobosRadioWar_PeaceLabel>Peace: {WINNER} prevails</PhobosRadioWar_PeaceLabel>
   <PhobosRadioWar_PeaceText>The great war is over. {LOSER} has sued for peace, worn out by the towns it lost and the hard years at home, and {WINNER} sets the terms: the winners keep what they hold and the losers give back what they took.\n\n{KEPT} towns pass to those who hold them, and {RETURNED} go back to their owners. The old friendships and grudges from before the war return, and the two sides are at truce for {YEARS} years.</PhobosRadioWar_PeaceText>
   <PhobosRadioWar_CeasefireLabel>Ceasefire</PhobosRadioWar_CeasefireLabel>
@@ -31,4 +34,27 @@
   <PhobosRadioWar_NoAlly>No ally of your side is left to take it.</PhobosRadioWar_NoAlly>
   <PhobosRadioWar_TownBack>{TOWN} is back in {OWNER}'s hands.</PhobosRadioWar_TownBack>
   <PhobosRadioWar_TownHanded>{TOWN} now belongs to {TO}.</PhobosRadioWar_TownHanded>
+
+  <!-- A World War to come (WW4, WW9, WW11) -->
+  <PhobosRadioWar_PreludeLabel>A world war looms</PhobosRadioWar_PreludeLabel>
+  <PhobosRadioWar_PreludeText>The war between {FIRST} and {SECOND} is drawing in their friends and allies. Between them they rule {SHARE} of the world's towns.
+
+In {DAYS} days the world goes to war, one alliance against the other. Their friendships are set aside: everyone on one side is hostile to everyone on the other, and friendly with their own side, until a peace is made.
+
+Your colony may join one side, or stay out of it. If you join a side, its enemies become yours, and your client states follow you into it. If you give no answer before the war begins, your colony stays out.</PhobosRadioWar_PreludeText>
+  <PhobosRadioWar_JoinSide>Join {LEADER}'s side</PhobosRadioWar_JoinSide>
+  <PhobosRadioWar_StayOutAnswer>Stay out of it</PhobosRadioWar_StayOutAnswer>
+  <PhobosRadioWar_JoinHostile>{LEADER} is hostile to your colony, and will not have you on its side.</PhobosRadioWar_JoinHostile>
+  <PhobosRadioWar_NoPrelude>No world war looms now.</PhobosRadioWar_NoPrelude>
+  <PhobosRadioWar_Joined>Your colony will fight on {LEADER}'s side when the war begins.</PhobosRadioWar_Joined>
+  <PhobosRadioWar_StayOut>Your colony will stay out of the war.</PhobosRadioWar_StayOut>
+  <PhobosRadioWar_BlocName>{LEADER}'s alliance</PhobosRadioWar_BlocName>
+  <PhobosRadioWar_BeganLabel>A world war</PhobosRadioWar_BeganLabel>
+  <PhobosRadioWar_BeganText>The world is at war: {FIRST}, {FIRSTCOUNT} factions strong, against {SECOND}, {SECONDCOUNT} strong. Everyone on one side is hostile to everyone on the other until a peace is made.
+
+Each quadrum, towns near the front may fall to the stronger side. A side that loses much of what it held, or has a hard time of it for long, asks for peace.</PhobosRadioWar_BeganText>
+  <PhobosRadioWar_BeganJoined>Your colony fights in {SIDE}. A town of the other side your people defeat may be held for your side.</PhobosRadioWar_BeganJoined>
+  <PhobosRadioWar_BeganOut>Your colony stays out of it, and keeps its own friends and enemies.</PhobosRadioWar_BeganOut>
+  <PhobosRadioWar_CooledLabel>The world war did not come</PhobosRadioWar_CooledLabel>
+  <PhobosRadioWar_CooledText>The quarrel between {FIRST} and {SECOND} has cooled, or one of them is gone. The world war they were drawing everyone into will not come, for now.</PhobosRadioWar_CooledText>
 </LanguageData>

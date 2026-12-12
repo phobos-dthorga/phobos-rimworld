@@ -73,6 +73,14 @@ public static class GazetteWords
             GazetteKind.PartyArrived => "PhobosGazette_PartyArrived".Translate(place),
             GazetteKind.Trade => "PhobosGazette_Trade".Translate(place, Silver(s.Silver).Named("SILVER")),
             GazetteKind.Sky => "PhobosGazette_Sky".Translate(who),
+            GazetteKind.War => s.Key switch
+            {
+                WarStage.Prelude => "PhobosGazette_WarPrelude".Translate(who, what),
+                WarStage.Began => "PhobosGazette_WarBegan".Translate(who, what),
+                WarStage.Peace => "PhobosGazette_WarPeace".Translate(who, what),
+                WarStage.Ceasefire => "PhobosGazette_WarCeasefire".Translate(who, what),
+                _ => "PhobosGazette_WarCooled".Translate(who, what),
+            },
             _ => "PhobosGazette_Deed".Translate(who, what),
         }).Resolve();
     }

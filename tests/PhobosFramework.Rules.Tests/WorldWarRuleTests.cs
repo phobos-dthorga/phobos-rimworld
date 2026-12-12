@@ -179,4 +179,31 @@ public class WorldWarRuleTests
         Assert.True(WorldWarRule.KeptByOccupier(1, WorldWarEnd.Ceasefire));
         Assert.True(WorldWarRule.KeptByOccupier(2, WorldWarEnd.Ceasefire));
     }
+
+    // ---- Growth (WW4) ----
+
+    [Fact]
+    public void FriendsAndAlliesAreDrawnIn()
+    {
+        Assert.True(WorldWarRule.Drawn(F.drawnGoodwill, false, F));
+        Assert.True(WorldWarRule.Drawn(10, true, F));
+        Assert.False(WorldWarRule.Drawn(F.drawnGoodwill - 1, false, F));
+    }
+
+    [Fact]
+    public void OneTornBetweenFriendsStaysOut()
+    {
+        Assert.Equal(0, WorldWarRule.DrawnTo(true, true));
+        Assert.Equal(0, WorldWarRule.DrawnTo(false, false));
+        Assert.Equal(1, WorldWarRule.DrawnTo(true, false));
+        Assert.Equal(2, WorldWarRule.DrawnTo(false, true));
+    }
+
+    [Fact]
+    public void AWarBecomesAWorldWarPastTwoFifthsOfTheWorldsTowns()
+    {
+        Assert.False(WorldWarRule.Grows(40, 100, F));
+        Assert.True(WorldWarRule.Grows(41, 100, F));
+        Assert.False(WorldWarRule.Grows(0, 0, F));
+    }
 }
