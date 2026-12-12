@@ -1,0 +1,62 @@
+using RimWorld;
+using Verse;
+
+// Framework 0.629.0 (docs/development/machine-systems.md, MS5 and MS6): what a building's machine reads and does that a vehicle's has no
+// use for. Each reads the building through its BuildingContext, and stands down (reads 0, holds false, does nothing) on any other host.
+namespace Phobos.Framework.Machines;
+
+/// <summary>The share of the time since the last look it was worked at, 0 to 1: a chipper's blades dull only while wood goes through.</summary>
+public class Input_Worked : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext building ? building.Comp.WorkedShare : 0f;
+}
+
+/// <summary>1 while its power is on, else 0.</summary>
+public class Input_PowerOn : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext { Comp.PowerOn: true } ? 1f : 0f;
+}
+
+/// <summary>Its fuel as a share of its tank, 0 to 1 (0 without a tank).</summary>
+public class Input_Fuel : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext building ? building.Comp.FuelShare : 0f;
+}
+
+/// <summary>Whether it was worked at in the last look's span.</summary>
+public class When_Worked : MachineCondition
+{
+    protected override bool HoldsRaw(MachineContext context) => context is BuildingContext { Comp.WorkingNow: true };
+}
+
+/// <summary>Whether its switch is on (always, without a switch).</summary>
+public class When_SwitchedOn : MachineCondition
+{
+    protected override bool HoldsRaw(MachineContext context) => context is BuildingContext { Comp.SwitchedOn: true };
+}
+
+/// <summary>
+/// While the stage lasts, work at the building goes at this factor of its speed: a chipper's dull blades. Through the game's own work-speed
+/// stat for work tables (<see cref="StatPart_PhobosMachine"/>), so the bill's speed and its explanation agree. With figures only, it stands down.
+/// </summary>
+public class Effect_WorkSpeed : MachineEffect
+{
+    public float factor = 1f;
+}
+
+/// <summary>
+/// A building machine's work speed (Framework 0.629.0): added to the game's work-speed stat for work tables by XML. Acts only on a building
+/// whose machine has a stage slowing it; every other work table is untouched.
+/// </summary>
+public class StatPart_PhobosMachine : StatPart
+{
+    static float Factor(StatRequest req) => req.Thing is ThingWithComps thing && thing.GetComp<CompPhobosMachine>() is { } machine ? machine.WorkSpeedFactor : 1f;
+
+    public override void TransformValue(StatRequest req, ref float val) => val *= Factor(req);
+
+    public override string? ExplanationPart(StatRequest req)
+    {
+        float factor = Factor(req);
+        return factor == 1f ? null : "PhobosFramework_MachineWorkSpeed".Translate() + ": x" + factor.ToStringPercent();
+    }
+}

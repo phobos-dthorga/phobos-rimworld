@@ -7,7 +7,7 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.15.1, built 12 December 2026 for House D'thorga.
+Version 0.16.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -60,7 +60,8 @@ How to plough, sow and harvest, step by step, is in the player guide's [Farming 
 - **A wood chipper**: logs in, **wood chips** out, one unit of chips for each log. Chips burn in anything that burns logs, the game's
   and other mods', as long as a log does, and growers spread them as **mulch**: on every growing zone with the soil rules off, a full
   cover adds a fifth to a harvest; with field care, it keeps dry ground moist and rots into humus. Its engine upgrade runs it on
-  chemfuel, and its feed rollers take logs from a hopper beside it.
+  chemfuel, and its feed rollers take logs from a hopper beside it. Its blades dull as it works, slowing it, until a builder
+  sharpens them.
 - **A pulp vat**: wood chips and water in, **wood pulp** out, 9 units from 10, cranked by hand with no power; its motor upgrade turns it
   faster while there is power. Pulp is the start of paper: the Radio Framework's paper press and drying rack make it into newsprint.
 - **Upgrades** on every machine (below).

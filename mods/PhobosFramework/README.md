@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.628.0, built 12 December 2026 for House D'thorga.
+Version 0.629.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -174,7 +174,7 @@ offers to restart). RimWorld saves only what you change.
 | Page | Setting | What it does | Default |
 | --- | --- | --- | --- |
 | Which vehicles | Every vehicle with a fitting design / Only D'thorga vehicles; a tick per vehicle mod and per kind | Which vehicles get systems. **Needs a restart**; turning vehicles off is safe | Every vehicle, every mod and kind |
-| Systems | Figures only, no consequences | Everything shows; nothing happens to the vehicle | Off |
+| Systems | Figures only, no consequences | Everything shows; nothing happens to the vehicle, nor to the work at a building's machine | Off |
 | Systems | A tick per system (battery, cooling, oil, driver and the rest) | Switch one system off everywhere | All on |
 | Engines and driving | How engines and drivetrains work: Drivetrain off / Drivetrain shown, speeds unchanged / Full drivetrain | Whether engine power and grip slow a vehicle (down to a crawl, never below 15% of its speed) | Full |
 | Engines and driving | Fuel use follows engine load | Laden climbs burn more, empty road runs less, idling about half, and whatever the engine drives costs fuel. At an ordinary cruise the author's rate. Off: the author's flat rate, and working vehicles' own fixed rates | On |

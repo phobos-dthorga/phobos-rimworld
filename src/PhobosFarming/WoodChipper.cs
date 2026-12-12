@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Items;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Sounds;
 using Phobos.Framework.Upgrades;
 using RimWorld;
@@ -57,6 +58,7 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
     CompBreakdownable? breakdown;
     CompFlickable? flick;
     CompPhobosLoud? loud;
+    CompPhobosMachine? machine;
     int lastWorkTick = -99999, lastBiteTick = -99999;
     readonly SustainedSound running = new();
 
@@ -88,6 +90,7 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
         breakdown = GetComp<CompBreakdownable>();
         flick = GetComp<CompFlickable>();
         loud = GetComp<CompPhobosLoud>();
+        machine = GetComp<CompPhobosMachine>();
         fuel?.Sync(dropLeftover: false);
         SyncPower();
     }
@@ -118,6 +121,8 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
         if (EngineFitted) fuel?.Notify_UsedThisTick();
         int now = Find.TickManager.TicksGame;
         Working(now);
+        // Farming 0.16.0: a tick of a colonist's work wears the blades (the shared machine model).
+        machine?.Worked();
         if (now - lastBiteTick >= Figures.biteEveryTicks)
         {
             lastBiteTick = now;
@@ -163,7 +168,8 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
     void Roll()
     {
         if (Figures.rollerRecipe is not { products.Count: > 0 } recipe) return;
-        int left = Figures.rollerLogsPerLook, taken = 0;
+        // Farming 0.16.0: dull blades pull fewer logs through, as they slow a colonist's work (the machine's work speed).
+        int left = Mathf.Max(1, Mathf.RoundToInt(Figures.rollerLogsPerLook * (machine?.WorkSpeedFactor ?? 1f))), taken = 0;
         foreach (Building hopper in Hoppers())
         {
             int spent = Stacks.Spend(hopper.Position.GetThingList(Map).Where(thing => thing.def.category == ThingCategory.Item && recipe.fixedIngredientFilter.Allows(thing)), left);
@@ -180,6 +186,7 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
         GenPlace.TryPlaceThing(chips, ChuteCell.InBounds(Map) ? ChuteCell : Position, Map, ThingPlaceMode.Near);
         if (EngineFitted) fuel?.ConsumeFuel(fuel.Props.fuelConsumptionRate / GenDate.TicksPerDay * GenTicks.TickRareInterval);
         Working(Find.TickManager.TicksGame);
+        machine?.Worked(GenTicks.TickRareInterval);
         Figures.biteSound?.PlayOneShot(new TargetInfo(Position, Map));
         if (Seen.Wants("farming.chipper-rolls", this))
             Seen.Note("farming.chipper-rolls", this, $"{taken} logs to {made} {product.thingDef.label}", EngineFitted ? "engine" : "electric",

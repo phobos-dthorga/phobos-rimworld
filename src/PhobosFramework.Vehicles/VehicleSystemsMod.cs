@@ -677,6 +677,8 @@ public class VehicleSystemsMod : SettingsBookMod
         Settings = GetSettings<VehicleSystemsSettings>();
         // Framework 0.625.0: the shared inputs, conditions and effects check the settings XML names against ours at load.
         MachineFlags.Register(VehicleSystemsSettings.UnknownFlag);
+        // Figures only covers our buildings' machines too (Framework 0.629.0; the owner's card of 12 Dec 2026, "Cover buildings too").
+        MachineFiguresOnly.Source = () => Settings.showOnly;
         AddSettingsPages();
         RegisterSetup();
         // XML patches (PatchOperationPhobosFlag) run after every mod's constructor, so the flags are ready for them.

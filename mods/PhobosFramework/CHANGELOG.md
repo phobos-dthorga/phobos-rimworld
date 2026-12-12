@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.629.0] - 2026-12-12 - Draft
+
+A setting covers more: **Figures only, no consequences** (Options, Mod settings, D'thorga Framework, Systems) now covers our buildings'
+machines too. Its default is unchanged (off).
+
+### Added
+
+- **Our buildings can carry machines**: the systems vehicles run (readings that move, stages that act, a log of what happened) now run
+  in our buildings too, on the building's own look, resting when it stands idle. A building's machine can slow the work done at it,
+  and a builder services it once a reading has gone past a level, by the same builders' work as an upgrade. The wood chipper is the
+  first (D'thorga Farming 0.16.0). For modders: a building names its systems in a machine comp, as a vehicle does, with building inputs
+  for the work done at it, its power and its fuel.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
+### Changed
+
+- **Figures only covers buildings too**: with "Figures only, no consequences" on, a building's machine shows its readings and stages,
+  but never slows the work at it.
+- **One stage walk and one rest for every machine**: how a vehicle's readings enter and leave their stages, and how a parked vehicle
+  rests, moved into the Framework's core so buildings share them. A vehicle reads, warns and rests as before.
 ## [0.628.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
