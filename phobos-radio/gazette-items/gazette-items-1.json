@@ -1,0 +1,51 @@
+{
+  "file": "gazette-items-1.png",
+  "sha256": "03443a21ae5624f702fbb30e7880f7afd1af2c7be0872776124238fcda8e1a64",
+  "date": "2026-12-12T12:11:13",
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved newsprint item: match its camera, outline weight and shading only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns in one row. Each object is centred in its own column, fills about 75 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: A NEWSPAPER: a single folded broadsheet lying flat, crisp off-white paper folded once down the middle, its top page covered with neat narrow columns of tiny grey dashes like lines of type, a wide dark grey band across the top like a masthead, and one small grey square like a picture. MIDDLE: THE SAME NEWSPAPER, OLD: exactly the same folded broadsheet, the same columns and band, but its paper turned deep yellow-brown with age, darker at the edges, a corner curled and a small tear in one edge. RIGHT: CARBON PAPER: a small neat stack of thin square sheets, glossy jet black on top, their edges slightly fanned so the thin black layers show.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, words, numbers, headlines, logos, string, boxes, tools, fire, glow, smoke or people. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-colony-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 444,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 380
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1816
+  },
+  "cost_usd": 0.0436,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 21.7,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Paper/Newsprint.png",
+      "sha256": "5b2f830320844ac490811231b3d85a64d5f941a88571d133bdb87cc229151c86",
+      "role": "our approved newsprint item: match its camera, outline weight and shading only; draw completely different things"
+    }
+  ]
+}

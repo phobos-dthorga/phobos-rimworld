@@ -1,0 +1,51 @@
+{
+  "file": "gazette-file-1.png",
+  "sha256": "9deb5301be0e20f15b39ecb92a1b3a4403246db392e29b45a571ccae2cb04bc4",
+  "date": "2026-12-12T12:21:27",
+  "prompt": "Create an ORIGINAL item sprite for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved newspaper item: match its camera, outline weight and shading only.\n\nSquare canvas, plain pure white background, one object centred, filling about 70 percent of the canvas: a thick BOX FILE lying flat, made of stiff dark green board with a cloth spine, its lid closed, held shut by a black elastic strap with a round metal press-stud. From its open side, the folded edges of a thick bundle of old newspapers stick out a little: many thin layers of yellowed off-white paper.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, words, numbers, labels, logos, string, tools, fire, glow, smoke or people. No ground, floor, slab, frame or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-colony-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 314,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 250
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2070
+  },
+  "cost_usd": 0.0544,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Copy.png",
+      "sha256": "d8b0a0e6e8164aa17ed6e598bbbedaccbaeb156693d964532a048c449663260b",
+      "role": "our approved newspaper item: match its camera, outline weight and shading only; draw a different object"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "gazette-news-rack-1.png",
+  "sha256": "8502f8a36f31278adfb635d507c77f3b14ee4778d9ac83389187cfcc159b55d3",
+  "date": "2026-12-12T12:10:50",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game furniture sprite of a low wooden NEWSPAPER RACK, seen from above. Image 1 is our approved drying rack: match its camera, outline weight, shading and wood only; draw a completely different object.\n\nWide landscape canvas, plain pure white background, the rack filling about 92 percent of its width and about half of its height, centred: a long rectangular low wooden frame TWICE as wide as it is deep, with a thick pale wooden rim. Inside the rim, five narrow sloping slots side by side from left to right, each divided from the next by a thin wooden partition, their floors of darker wood. The slots are EMPTY. Two small brass corner brackets at each end.\n\nMaterials: pale sanded wood, darker wood, a little brass.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo paper, newspapers, books, text, letters, numbers, logos, people, lamps, fire or glow. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-colony-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 659,
+    "input_tokens_details": {
+      "image_tokens": 352,
+      "text_tokens": 307
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2031
+  },
+  "cost_usd": 0.0455,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 23.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/DryingRack/DryingRack.png",
+      "sha256": "d03d34a1a69b8dcd29d551f155135d4c964dc396ca1a46d4d8693f84abde5280",
+      "role": "our approved drying rack of the same newspaper, seen from above: match its camera, outline weight, shading and wood only; draw a completely different object"
+    }
+  ]
+}

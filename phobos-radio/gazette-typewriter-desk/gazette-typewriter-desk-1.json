@@ -1,0 +1,51 @@
+{
+  "file": "gazette-typewriter-desk-1.png",
+  "sha256": "a0dfcc85924e1abca86f4bb96e9127e5f489b88839504be0e2419ecc18058a93",
+  "date": "2026-12-12T12:09:59",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a WRITING DESK WITH A TYPEWRITER, seen from above. Image 1 is our approved paper press of the same newspaper: match its camera, outline weight, shading, timber and iron only; draw a completely different object.\n\nWide landscape canvas, plain pure white background, the desk filling about 92 percent of its width and about half of its height, centred: a long rectangular desk TWICE as wide as it is deep, its top of warm brown polished wood with a darker edge, the bottom edge being the side the typist sits at. On it, from left to right: (1) a neat stack of blank off-white paper sheets; (2) in the middle, a heavy black office TYPEWRITER seen from above: a rectangular body, rows of small round grey keys near the bottom, a long chrome roller bar across its top with a blank white sheet rolled into it, and a small chrome lever at the left end of the bar; (3) a short stack of thin black sheets; (4) at the right, a small tin cup holding two pencils.\n\nMaterials: warm brown wood, black enamelled steel, chrome, off-white paper.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo writing, text, letters, numbers, logos, chair, people, lamps, fire or glow. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-colony-paper-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 968,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 392
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2340
+  },
+  "cost_usd": 0.0477,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 28.0,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/PaperPress/PaperPress.png",
+      "sha256": "0ea75a725cace3294ba53c24a455f95ad4dd1bd18b2315c3a2a571ec9580e519",
+      "role": "our approved paper press of the same newspaper, seen from above: match its camera, outline weight, shading, timber and iron only; draw a completely different object"
+    }
+  ]
+}
