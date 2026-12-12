@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.449.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **RimPacts' wars, truces, treaties and World War can be carried into ours** (the move off RimPacts, its third step, MV4 and MV5; your cards
+  of 13 Dec 2026). Each war goes on from the day it began and each live truce to its end; alliances stay the game's relations, as they are.
+  The World War is carried whole, its blocs, their names and leaders, every occupied town and the goodwill it kept for the peace, and then
+  kept, or ended in a ceasefire on present lines as slice 3's card 5 chose: a client's own towns held by the enemy go back to it, the towns
+  your colony holds wait in one window, and goodwill from before the war comes back. RimPacts' own World War is left empty so it can never
+  end a second time, and from then on our war engine runs. For now it runs from two dev actions for test colonies, after the client's.
+- **Old treaties** on the Ledger's Client states page, once there are any: the colony's treaties from before, kept as a record that binds
+  nobody (your card, "Kept as a record").
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/client-states-wars-diplomacy.md#slice-4-as-built))
+
+### For modders
+
+- RimPactsMove.MoveWars with WorldWarCarry Keep or End, and WarsRefusal; WorldWarKeeper.StandsDown is false once the wars are carried.
+
 ## [0.448.0] - 2026-12-13 - Draft
 
 ### Added
@@ -17,6 +37,22 @@ published yet. unless an entry says the owner tested it.
   the world map a soft patch shows where it should be now, widening and fading until its arrival time is past. It is worked out from what
   the pictures showed, never from where the game knows the thing is going.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#track-prediction-as-built-radio-framework-0448))
+
+## [0.447.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A RimPacts client can become a client state of ours** (the move off RimPacts, its second step, MV2 and MV3; your cards of 13 Dec 2026).
+  RimPacts lets go of it first, so it never takes it back; then it becomes ours at its tier, keeping its name, colour, towns and people.
+  Your colonist governor stays its governor. Barracks and immigration are built in one town a level, the largest first, and the silver of
+  the fortress, arsenal and labour office comes to you by drop pod. Its loyalty is measured as any client's is, its years counted from its
+  oldest town. For now it runs from a dev action for test colonies; the move's own button comes with its last step.
+
+### For modders
+
+- A dev action under Phobos Radio: Moving off RimPacts, move the client now (test).
 
 ## [0.446.0] - 2026-12-13 - Draft
 

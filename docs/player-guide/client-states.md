@@ -199,6 +199,9 @@ What the look lists:
 **Never switch RimPacts off before the move.** Your client state is a faction of RimPacts' own type, and without it the game would most
 likely drop the faction and its towns.
 
+**Old treaties.** Once your treaties have been carried across, **Old treaties** on the Client states page lists them: what each was, with
+whom, when it began and when it would have ended. They bind nobody now.
+
 ## What is coming
 
 Towns that ask to join, breaking away and independence, and the move off RimPacts are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

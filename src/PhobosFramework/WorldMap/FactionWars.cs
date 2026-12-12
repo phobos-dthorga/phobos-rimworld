@@ -14,6 +14,10 @@ namespace Phobos.Framework.WorldMap;
 /// RimPacts' World War is not on its list of wars (Framework 0.651.0): it keeps one war between the two leaders and writes every other member's side in
 /// <c>wwSideByFaction</c> (load ID to side 1 or 2), so two factions on opposite sides of it are at war too. Read in its build of 13 Dec 2026.
 /// </para>
+/// <para>
+/// Once the move off RimPacts has carried its wars into ours (Framework 0.658.0, MV4), ours counts even while RimPacts is still loaded: the move
+/// leaves RimPacts' lists empty, and one system at a time means the one the player moved to.
+/// </para>
 /// </summary>
 public static class FactionWars
 {
@@ -23,11 +27,16 @@ public static class FactionWars
     static FieldInfo? first, second, worldWar, sides;
 
     /// <summary>Whether another mod says who is at war, so that being hostile alone is not enough.</summary>
-    public static bool Listed => List() != null || GameComponent_PhobosWars.Current?.Keeping == true;
+    public static bool Listed => GameComponent_PhobosWars.Current?.Keeping == true || List() != null;
 
     public static bool AtWar(Faction a, Faction b)
     {
         if (a == b) return false;
+        if (GameComponent_PhobosWars.Current is { CarriedFromRimPacts: true } carried)
+        {
+            if (ModsConfigRimPacts() && Seen.Wants("framework.carried-wars-read")) Seen.Note("framework.carried-wars-read", null, a.Name + " and " + b.Name);
+            return carried.AtWar(a, b);
+        }
         if (List() is not { } list) return GameComponent_PhobosWars.Current is { Keeping: true } ours ? ours.AtWar(a, b) : a.HostileTo(b);
         foreach (object pair in list)
         {
@@ -39,13 +48,19 @@ public static class FactionWars
         return across;
     }
 
-    /// <summary>Which side of RimPacts' World War a faction is on, 1 or 2, or null when none is fought or the faction is in neither bloc.</summary>
+    /// <summary>
+    /// Which side of RimPacts' World War a faction is on, 1 or 2, or null when none is fought, the faction is in neither bloc, or the move has carried
+    /// RimPacts' wars into ours.
+    /// </summary>
     public static int? RimPactsWorldWarSide(Faction faction)
     {
-        if (List() == null || worldWar == null || sides == null || OptionalMods.StaticMember(Component, "Instance").value is not { } component) return null;
+        if (GameComponent_PhobosWars.Current?.CarriedFromRimPacts == true || List() == null || worldWar == null || sides == null || OptionalMods.StaticMember(Component, "Instance").value is not { } component) return null;
         if (worldWar.GetValue(component) is not true || sides.GetValue(component) is not IDictionary bySide) return null;
         return bySide.Contains(faction.loadID) && bySide[faction.loadID] is int side && side is 1 or 2 ? side : null;
     }
+
+    /// <summary>Whether RimPacts is still loaded: what the note of ours being read after the move needs, to be evidence.</summary>
+    static bool ModsConfigRimPacts() => OptionalMods.TypeNamed(Component) != null;
 
     static IEnumerable? List()
     {

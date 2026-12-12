@@ -118,6 +118,37 @@ public sealed class PhobosGoodwillBefore : IExposable
 }
 
 /// <summary>
+/// A treaty of the colony's kept as a record (Framework 0.658.0; docs/development/client-states-wars-diplomacy.md, MV4, the owner's card of 13 Dec 2026
+/// "Kept as a record"): what it was, with whom, when it began and when it would have ended, and when it was recorded. Plain facts that decide nothing.
+/// Saved, with no reference to the mod that made it, so it outlives that mod.
+/// </summary>
+public sealed class PhobosTreatyRecord : IExposable
+{
+    /// <summary>Its name as players read it, written once when recorded.</summary>
+    public string label = "";
+    /// <summary>The Def it was in the mod that made it, kept only to tell two of a kind apart; never looked up.</summary>
+    public string kind = "";
+    public Faction? faction;
+    /// <summary>The faction's name when recorded, for a faction since gone.</summary>
+    public string factionName = "";
+    public int began = -1;
+    /// <summary>When it would have ended, or -1 for never.</summary>
+    public int ends = -1;
+    public int recorded = -1;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref label, "label", "");
+        Scribe_Values.Look(ref kind, "kind", "");
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref factionName, "factionName", "");
+        Scribe_Values.Look(ref began, "began", -1);
+        Scribe_Values.Look(ref ends, "ends", -1);
+        Scribe_Values.Look(ref recorded, "recorded", -1);
+    }
+}
+
+/// <summary>
 /// A World War of ours (WW1 to WW3, WW8): its two blocs, when and why it began, the towns each side holds of the other's (WW2's occupations, read
 /// through <see cref="TownHolders"/>), and the goodwill it set aside. Saved.
 /// </summary>
@@ -174,7 +205,9 @@ public sealed class PhobosWorldWar : IExposable
 /// <summary>
 /// The wars of ours (Framework 0.635.0; WW1): wars between two factions, the truces that ended them, and at most one World War. Saved. It decides
 /// nothing by itself: the Radio Framework's war engine begins and ends wars, and stands down while RimPacts keeps its own (one system at a time).
-/// <see cref="FactionWars"/> and <see cref="TownHolders"/> read it only where RimPacts' lists cannot be read.
+/// <see cref="FactionWars"/> and <see cref="TownHolders"/> read it where RimPacts' lists cannot be read, and always once the move has carried RimPacts'
+/// wars across (<see cref="CarriedFromRimPacts"/>, Framework 0.658.0, MV4): from then on ours is the one system, even while RimPacts is still loaded.
+/// It also keeps the record of the colony's treaties the move carried (MV4).
 /// <para>Cost: a question is a walk over a few dozen pairs at most, or two list look-ups for a World War; nothing ticks.</para>
 /// </summary>
 public sealed class GameComponent_PhobosWars : GameComponent
@@ -184,7 +217,8 @@ public sealed class GameComponent_PhobosWars : GameComponent
     readonly Game game;
     List<PhobosWar> wars = new();
     PhobosWorldWar? worldWar;
-    bool keeping;
+    bool keeping, carried;
+    List<PhobosTreatyRecord> treaties = new();
 
     public GameComponent_PhobosWars(Game game)
     {
@@ -211,6 +245,25 @@ public sealed class GameComponent_PhobosWars : GameComponent
     public bool Keeping => keeping;
 
     public IReadOnlyList<PhobosWar> Wars => wars;
+
+    /// <summary>
+    /// Whether the move off RimPacts has carried its wars into ours (MV4): ours then says who is at war and who holds a town, even while RimPacts is
+    /// still loaded, and RimPacts' own lists, left empty by the move, are no longer read. For good once set.
+    /// </summary>
+    public bool CarriedFromRimPacts => carried;
+
+    /// <summary>The colony's treaties kept as a record (MV4), the oldest first.</summary>
+    public IReadOnlyList<PhobosTreatyRecord> Treaties => treaties;
+
+    /// <summary>Marks RimPacts' wars as carried into ours (the move's, MV4): from now on ours is the list that counts.</summary>
+    public void MarkCarriedFromRimPacts()
+    {
+        carried = true;
+        keeping = true;
+    }
+
+    /// <summary>Adds a treaty to the record (MV4).</summary>
+    public void Record(PhobosTreatyRecord treaty) => treaties.Add(treaty);
 
     public PhobosWorldWar? WorldWar => worldWar;
 
@@ -292,8 +345,12 @@ public sealed class GameComponent_PhobosWars : GameComponent
         Scribe_Values.Look(ref keeping, "PhobosWars_Keeping");
         Scribe_Collections.Look(ref wars, "PhobosWars_Wars", LookMode.Deep);
         Scribe_Deep.Look(ref worldWar, "PhobosWars_WorldWar");
+        Scribe_Values.Look(ref carried, "PhobosWars_CarriedFromRimPacts");
+        Scribe_Collections.Look(ref treaties, "PhobosWars_Treaties", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            treaties ??= new List<PhobosTreatyRecord>();
+            treaties.RemoveAll(static each => each == null);
             wars ??= new List<PhobosWar>();
             wars.RemoveAll(static each => each?.a == null || each.b == null);
         }
