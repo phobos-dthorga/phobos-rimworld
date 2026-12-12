@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileLauncher.png",
+  "source": "assets/phobos-radio/generated/satellite-missile-launcher/satellite-missile-launcher-1.png",
+  "source_sha256": "62be4fe8ce615271b6cde40b58607e827d5283df1efc2069d9560d5b5d35467f",
+  "target_sha256": "0b32df9876361bfe59ce83e2c10760c4504ff03d6c1a11a9761cca82094663e7",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "62be4fe8ce615271b6cde40b58607e827d5283df1efc2069d9560d5b5d35467f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-13T00:11:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -195,6 +195,28 @@ class SatelliteSaveKeys(unittest.TestCase):
         # The satellite's own keys stay as they were: the camera adds none to it.
         self.assertEqual(SAVED, self.saved_keys())
 
+    def test_others_satellites_and_the_missile_keep_their_names(self):
+        """Radio 0.413.0 to 0.421.0 (docs/development/recon-satellites.md, RS19 to RS23): others' satellites, their savings, what they pictured, and
+        the missiles fired at them, each class by name in its namespace and each key exactly as first published: never to change. The launch kit's
+        hatch saves two ticks (Framework 0.634.0)."""
+        space = ROOT / 'src' / 'PhobosRadio' / 'Space'
+        expected = {
+            ('Watchers.cs', 'WorldObject_PhobosWatcherSatellite'): {'PhobosWatchNumber'},
+            ('Watchers.cs', 'WatcherSavings'): {'saved', 'savedOn', 'launches'},
+            ('Watchers.cs', 'GameComponent_PhobosWatchers'): {'PhobosWatchFactions', 'PhobosWatchSightings',
+                                                              # Radio 0.421.0: missiles on their way up.
+                                                              'PhobosWatchShots'},
+            ('SatelliteMissile.cs', 'CompSatelliteMissileLauncher'): {'PhobosMissileTarget'},
+            ('SatelliteMissile.cs', 'SatelliteMissileShot'): {'satellite', 'from', 'arrives'},
+        }
+        for (file, name), keys in expected.items():
+            text = (space / file).read_text(encoding='utf-8')
+            self.assertRegex(text, r'(?m)^namespace\s+Phobos\.Radio\.Recon\s*;')
+            self.assertEqual(keys, set(LOOK.findall(class_body(text, name))), f'{name} saves other keys than saves hold')
+        hatch = (ROOT / 'src' / 'PhobosFramework' / 'Launch' / 'CompPhobosHatch.cs').read_text(encoding='utf-8')
+        self.assertRegex(hatch, r'(?m)^namespace\s+Phobos\.Framework\.Launch\s*;')
+        self.assertEqual({'PhobosHatchOpenFrom', 'PhobosHatchShutFrom'}, set(LOOK.findall(class_body(hatch, 'CompPhobosHatch'))))
+
     def test_the_check_sees_a_renamed_key(self):
         renamed = self.satellite.replace('"PhobosSatCall"', '"PhobosSpaceCall"')
         self.assertNotEqual(SAVED, set(LOOK.findall(renamed)) | set(keys_record(renamed, 'SatelliteKeys')))

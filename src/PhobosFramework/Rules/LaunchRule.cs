@@ -1,0 +1,96 @@
+using System;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>How much smoke a launch lays (Framework 0.634.0; docs/development/launch-kit.md, LK3; the owner's card of 12 Dec 2026: "Normal").</summary>
+public enum LaunchSmoke { Low, Normal, High }
+
+/// <summary>
+/// The launch kit's sums (Framework 0.634.0; docs/development/launch-kit.md, LK1 to LK8): the smoke budget, the thrust and climb of a launch, and how a
+/// backblast falls off. Game-free. Every figure is authored [authored], for the owner to revise.
+/// </summary>
+public static class LaunchRule
+{
+    /// <summary>The most puffs one launch lays in a tick: 3, 6 or 10.</summary>
+    public static int PuffsPerTick(LaunchSmoke level) => level switch { LaunchSmoke.Low => 3, LaunchSmoke.High => 10, _ => 6 };
+
+    /// <summary>How long a puff lives, against its look's figure: half, the same, or half again.</summary>
+    public static float LifeFactor(LaunchSmoke level) => level switch { LaunchSmoke.Low => 0.5f, LaunchSmoke.High => 1.5f, _ => 1f };
+
+    /// <summary>The most launch puffs alive on one map at once: 1,500, 3,000 or 5,000.</summary>
+    public static int MapCap(LaunchSmoke level) => level switch { LaunchSmoke.Low => 1500, LaunchSmoke.High => 5000, _ => 3000 };
+
+    /// <summary>
+    /// How hard the map's budget presses now: 0 below 70 % of its cap; 1 from there (puffs live half as long and lie twice as far apart);
+    /// 2 at the cap (one puff a launch a tick).
+    /// </summary>
+    public static int Pressure(int alive, LaunchSmoke level)
+    {
+        int cap = MapCap(level);
+        if (alive >= cap) return 2;
+        return alive >= cap * 0.7f ? 1 : 0;
+    }
+
+    /// <summary>The puffs one launch may lay this tick, under the budget.</summary>
+    public static int PuffsNow(int alive, LaunchSmoke level) => Pressure(alive, level) == 2 ? 1 : PuffsPerTick(level);
+
+    /// <summary>
+    /// How many puffs a one-off burst (a ground cloud, a ring) lays: its look's count scaled as the setting scales a column (half at low,
+    /// half again at high), and a quarter of that at the cap; never fewer than one for a burst that wants any.
+    /// </summary>
+    public static int BurstCount(int wanted, int alive, LaunchSmoke level)
+    {
+        if (wanted <= 0) return 0;
+        int scaled = (int)Math.Round(wanted * LifeFactor(level));
+        if (Pressure(alive, level) == 2) scaled /= 4;
+        return Math.Max(1, scaled);
+    }
+
+    /// <summary>
+    /// The thrust from 0 to 1 a tick after ignition: it climbs over <paramref name="rampTicks"/>; with a booster, it holds full for
+    /// <paramref name="boosterTicks"/> and then falls to <paramref name="sustain"/> over 10 ticks. Before ignition (a negative tick) there is none.
+    /// </summary>
+    public static float Thrust(int ticksSinceIgnition, int rampTicks, int boosterTicks, float sustain)
+    {
+        if (ticksSinceIgnition < 0) return 0f;
+        float thrust = rampTicks <= 0 ? 1f : Math.Min(1f, (ticksSinceIgnition + 1) / (float)rampTicks);
+        if (boosterTicks <= 0 || ticksSinceIgnition < boosterTicks) return thrust;
+        float after = Math.Min(1f, (ticksSinceIgnition - boosterTicks) / 10f);
+        return thrust + (sustain - thrust) * after;
+    }
+
+    /// <summary>Whether a booster has burnt out and fallen away by this tick after ignition.</summary>
+    public static bool BoosterGone(int ticksSinceIgnition, int boosterTicks) => boosterTicks > 0 && ticksSinceIgnition >= boosterTicks;
+
+    /// <summary>
+    /// How high above its start a launch stands, in cells (drawn up the screen as the game draws things rising): under its motor it gains
+    /// speed at <paramref name="accel"/> cells a tick a tick. A cold launch is first thrown up at <paramref name="throwSpeed"/> cells a tick,
+    /// slowing, until it lights at <paramref name="throwTicks"/>.
+    /// </summary>
+    public static float Height(int ticks, float accel, int throwTicks = 0, float throwSpeed = 0f)
+    {
+        if (ticks <= 0) return 0f;
+        if (throwTicks <= 0) return 0.5f * accel * ticks * ticks;
+        int thrown = Math.Min(ticks, throwTicks);
+        // Thrown up, slowing to a third of its speed by ignition.
+        float slowing = throwSpeed * 2f / 3f / throwTicks;
+        float rise = throwSpeed * thrown - 0.5f * slowing * thrown * thrown;
+        int lit = ticks - throwTicks;
+        if (lit <= 0) return rise;
+        float speedAtLight = throwSpeed - slowing * throwTicks;
+        return rise + speedAtLight * lit + 0.5f * accel * lit * lit;
+    }
+
+    /// <summary>How hard a backblast hits at a distance from the launcher, from 1 at its edge to 0 at its radius.</summary>
+    public static float BlastShare(float distanceCells, float radiusCells)
+    {
+        if (radiusCells <= 0f || distanceCells >= radiusCells) return 0f;
+        return Math.Max(0f, 1f - distanceCells / radiusCells);
+    }
+
+    /// <summary>Whether a backblast sets light to flammable things at a distance: within the inner half of its radius, no roll.</summary>
+    public static bool BlastLights(float distanceCells, float radiusCells) => radiusCells > 0f && distanceCells <= radiusCells * 0.5f;
+
+    /// <summary>The spacing between puffs laid along a launch's path, in cells: a share of their size, doubled while the budget presses.</summary>
+    public static float Spacing(float puffSize, float share, int pressure) => Math.Max(0.05f, puffSize * share * (pressure >= 1 ? 2f : 1f));
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Framework 0.634.0: the launch kit's flecks (docs/development/launch-kit.md, LK2). They draw the game's own smoke and glow textures, read at
+       run time (nothing of the game's is shipped); their timing and growth are ours [authored]. A launch sets each puff's life and colour. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>PhobosLaunch_Puff</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>4</solidTime>
+    <fadeOutTime>3</fadeOutTime>
+    <growthRate>0.35</growthRate>
+    <acceleration>(0, 0, 0.04)</acceleration>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>PhobosLaunch_Lit</defName>
+    <graphicData>
+      <texPath>Things/Mote/FireGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>PhobosLaunch_Cloud</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>4</solidTime>
+    <fadeOutTime>3.5</fadeOutTime>
+    <growthRate>0.25</growthRate>
+    <speedPerTime>-0.6~-0.4</speedPerTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>PhobosLaunch_Gas</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>2</solidTime>
+    <fadeOutTime>2</fadeOutTime>
+    <growthRate>0.5</growthRate>
+    <speedPerTime>-1.2~-0.8</speedPerTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>PhobosLaunch_Glow</defName>
+    <graphicData>
+      <texPath>Things/Mote/FireGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.6</solidTime>
+    <fadeOutTime>1</fadeOutTime>
+  </FleckDef>
+
+  <!-- Two looks any mod may name [authored]: a hot launch from a tube, and a cold one thrown from a silo. -->
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosLaunch_HotTube</defName>
+    <start>Hot</start>
+    <ignitionSound>Explosion_Rocket</ignitionSound>
+    <climbSound>Shuttle_Leaving</climbSound>
+    <ignitionShake>0.8</ignitionShake>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosLaunch_ColdSilo</defName>
+    <start>Cold</start>
+    <throwSound>Explosion_Thump</throwSound>
+    <ignitionSound>Explosion_Rocket</ignitionSound>
+    <climbSound>Shuttle_Leaving</climbSound>
+    <throwShake>0.5</throwShake>
+    <ignitionShake>0.6</ignitionShake>
+    <flashSize>3.5</flashSize>
+    <glowSize>7</glowSize>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+</Defs>

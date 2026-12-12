@@ -129,6 +129,34 @@ public class GameComponent_PhobosWatchers : GameComponent
 {
     Dictionary<int, WatcherSavings> factions = new();
     List<WatcherSighting> sightings = new();
+    /// <summary>Missiles on their way up at others' satellites (Radio 0.421.0, RS23's missile).</summary>
+    List<SatelliteMissileShot> shots = new();
+
+    /// <summary>Keeps a missile fired at a satellite, which destroys it when it arrives.</summary>
+    internal void Shoot(WorldObject_PhobosWatcherSatellite satellite, Map from, int arrives) =>
+        shots.Add(new SatelliteMissileShot { satellite = satellite, from = from, arrives = arrives });
+
+    /// <summary>Whether a missile is already on its way up at a satellite.</summary>
+    public bool Shot(WorldObject_PhobosWatcherSatellite satellite) => shots.Any(one => one.satellite == satellite);
+
+    /// <summary>Each missile that arrives destroys its satellite (Radio 0.421.0): no roll. One the satellite left orbit before is spent for nothing.</summary>
+    void Arrivals()
+    {
+        int now = Find.TickManager.TicksGame;
+        for (int i = shots.Count - 1; i >= 0; i--)
+        {
+            SatelliteMissileShot shot = shots[i];
+            if (shot.arrives > now) continue;
+            shots.RemoveAt(i);
+            if (shot.satellite is not { Destroyed: false } satellite) continue;
+            string label = satellite.Label, faction = satellite.Faction?.Name ?? "?";
+            satellite.Destroy();
+            Find.LetterStack.ReceiveLetter("PhobosRadioMissile_HitLabel".Translate(label.Named("SATELLITE")),
+                "PhobosRadioMissile_Hit".Translate(label.Named("SATELLITE"), faction.Named("FACTION"), (shot.from?.Parent?.LabelCap ?? "?").Named("HOME")),
+                LetterDefOf.PositiveEvent, shot.from?.Parent != null ? new GlobalTargetInfo(shot.from.Parent) : GlobalTargetInfo.Invalid);
+            if (Seen.Wants("radio.satellite-missile-hit")) Seen.Note("radio.satellite-missile-hit", null, label + " of " + faction);
+        }
+    }
 
     /// <summary>The pictures others' satellites took of the colony's homes (Radio 0.414.0, RS20): the newest of each faction's of each home.</summary>
     public IReadOnlyList<WatcherSighting> Sightings => sightings;
@@ -148,6 +176,7 @@ public class GameComponent_PhobosWatchers : GameComponent
 
     public override void GameComponentTick()
     {
+        if (shots.Count > 0 && Find.TickManager.TicksGame % 60 == 0) Arrivals();
         if (Find.TickManager.TicksGame % GenDate.TicksPerDay != 1234 || !RadioMod.Settings.othersLaunchSatellites) return;
         Daily();
     }
@@ -182,10 +211,12 @@ public class GameComponent_PhobosWatchers : GameComponent
         Scribe_Collections.Look(ref factions, "PhobosWatchFactions", LookMode.Value, LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.Saving) sightings.RemoveAll(static one => one.map is not { } map || Find.Maps.IndexOf(map) < 0 || one.faction == null);
         Scribe_Collections.Look(ref sightings, "PhobosWatchSightings", LookMode.Deep);
+        Scribe_Collections.Look(ref shots, "PhobosWatchShots", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             factions ??= new Dictionary<int, WatcherSavings>();
             sightings ??= new List<WatcherSighting>();
+            shots ??= new List<SatelliteMissileShot>();
             sightings.RemoveAll(static one => one.map == null || one.faction == null);
         }
     }

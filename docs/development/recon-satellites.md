@@ -6,7 +6,7 @@ with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
 **Others' satellites are built in part** (Radio Framework 0.413.0 and 0.414.0, Framework 0.630.0): RS19 to RS21, and RS22 for their camera
-([how they were built](#how-others-satellites-were-built)). **RS24 is built**: wear by the kind, and fuel for close looks off the track (Radio Framework 0.415.0). **RS23's dazzler is built** (Radio Framework 0.416.0); its missile is to come. Not built: RS10 and RS13 to RS18. Rows RS1
+([how they were built](#how-others-satellites-were-built)). **RS24 is built**: wear by the kind, and fuel for close looks off the track (Radio Framework 0.415.0). **RS23's dazzler is built** (Radio Framework 0.416.0), and its missile (Radio Framework 0.421.0, with the [launch kit](launch-kit.md)). Not built: RS10 and RS13 to RS18. Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -343,4 +343,13 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   sky part's new `variants`, one to each building by its id.
 - **An idea of the owner's for a later round** [O, 12 Dec 2026: "The dish everything sits on could be a basis for other things too"]: the
   steel mounting plate at the focus as a shared base, so other feed-end gear (another band's feed, the preamp or the cooler) is drawn on it.
-- **Still open**: RS23's missile. The passes window and planner show the fast downlink since Radio 0.418.0.
+- **The missile, as built** (Radio Framework 0.421.0) [C]: research `PhobosRadio_SatelliteMissile` (3,000, after recon satellites);
+  the missile is crafted at the fabrication bench (plasteel 40, steel 60, six industrial and two spacer components, chemfuel 150, 24,000
+  work, crafting 8) [authored]; the launcher is 3x3, not under a roof, 200 W, and holds one missile, loaded by haulers. Its button lists
+  every known hostile satellite, each choice it cannot take greyed with its reason (in reach now, at its next pass, too high, never over
+  this home) [A: every button stays in view]; the reach is 1,000 km [authored, about the reach of the real SC-19 class, roughly 865 km
+  (Secure World Foundation)]. "Now" needs the pass to last at least the missile's flight (600 ticks) [authored] (`InterceptRule`). No roll:
+  a missile fired in reach always hits [O: honest data, not dice]. The shot is kept by `GameComponent_PhobosWatchers`, which destroys the
+  satellite when it arrives and sends a letter. The silo upgrade (`PhobosRadio_UpgradeMissileSilo`) swaps the picture and gives the cold
+  launch. Four paid pictures, one high-quality try each (US$0.82 in all).
+- **Still open**: nothing of RS23. The passes window and planner show the fast downlink since Radio 0.418.0.

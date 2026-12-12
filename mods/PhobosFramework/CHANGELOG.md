@@ -9,6 +9,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 - **Who holds a town, apart from who owns it**: one lookup for every mod of ours, reading the occupier RimPacts' World War writes in
   its own list, so all our systems agree about an occupied town. Without RimPacts it will answer from a World War of ours.
 
+## [0.634.0] - 2026-12-13 - Draft
+
+Two settings are new, on the General page under Missile and rocket launches: **Launch smoke** (default Normal) and **Launch backblasts hurt people** (default on).
+
+### Added
+
+- **One launch kit for missiles and rockets** (your answer of 12 Dec 2026: "Kit with the anti-satellite missile first"). A launch
+  rises from its launcher in stages: a hot launch lights in its tube, with a flash, a ground cloud and a column of smoke lit by the
+  flame near the nozzle; a cold launch throws the missile out of its silo on a charge of gas, slows, then lights above the ground with
+  a ring of smoke. The flame grows as the motor comes up to thrust and the smoke trails off as the booster burns out, and nothing is
+  drawn off screen. Several launches on one map follow each other by a moment, never at once. Ideas learnt from watching other mods'
+  launches; all of the code, effects and figures are our own, and they are authored, not measured. D'thorga Radio Framework's
+  anti-satellite missile is the first to use it. For modders: PhobosLaunchLookDef describes a launch, LaunchKit plays one, LaunchRule
+  holds its sums.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md))
+- **Launch smoke can be set to Low, Normal or High** (your answer: Normal). It sets how many smoke puffs a launch lays and how long
+  they last; when a map holds a lot of launch smoke, new launches lay less of it, and past a cap none, so a big salvo never slows the
+  game. Mod settings, D'thorga Framework, General, Missile and rocket launches.
+- **A hatch that slides open for a launch**: a launcher's silo shows two leaves over its shaft that slide apart as the launch begins and
+  shut again a few seconds after, worked out from when they started moving, so they cost nothing while still.
+- **A hot launch's backblast**: fire and hot gas reach the cells around the launcher, inside a radius shown when the launcher is
+  selected. People there are burnt and stunned for a moment, less the further out they stand, and plants and filth in the inner half may catch fire; buildings are not
+  harmed. Ordering a launch warns of anyone inside it first. A cold launch has none. In the same place,
+  **Launch backblasts hurt people** turns the harm off (on by default) and leaves the look.
+
 ## [0.633.1] - 2026-12-13 - Draft
 
 No setting is new.

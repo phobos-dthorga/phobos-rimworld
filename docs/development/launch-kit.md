@@ -1,7 +1,8 @@
 # One launch kit for missiles and rockets (12 Dec 2026)
 
-**Status (12 Dec 2026):** design only; nothing of it is built. Rows LK1 to LK10. Its first user is to be the recon satellites' missile
-(RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)).
+**Status (13 Dec 2026):** LK1 to LK8 are built (Framework 0.634.0), with the recon satellites' anti-satellite missile as the first user
+(Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
+[what was built](#what-was-built-13-dec-2026). Not built: LK9 and LK10, the next slice. Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -82,6 +83,33 @@ be measured with `python scripts/perf.py` on the owner's colony (asked first) be
 
 **What a next game would need**: the look's figures are game-free data and could move to phobos-modkit's rules as a table; the drawer is
 RimWorld's and would be written again for another engine.
+
+## What was built (13 Dec 2026)
+
+Framework 0.634.0 and Radio Framework 0.421.0. Where the build differs from the rows above, it says so.
+
+- **LK1, the look** [C]: `PhobosLaunchLookDef` (`src/PhobosFramework/Launch/PhobosLaunchLookDef.cs`), with its flame, thrust timeline
+  (ramp, booster, sustain), smoke, bursts, the cold launch's throw and plate, shakes and sounds. Two ship
+  (`mods/PhobosFramework/Common/Defs/Phobos/Framework/Launch.xml`): `PhobosLaunch_HotTube` and `PhobosLaunch_ColdSilo`. Every sound is
+  one of the game's own; every figure is [authored]. Its five flecks use the game's smoke and glow textures.
+- **LK2, the drawer** [C]: `MapComponent_PhobosLaunches` (named so in place of `MapComponent_PhobosLaunchFx`, [A]) runs each map's plays
+  (`LaunchPlay`) and draws their flame, body and plate meshes in its update. The smoke is the game's own fleck system, laid only where
+  `GenView.ShouldSpawnMotesAt` says the camera sees it, rather than a drawer of our own [A: the game already batches flecks].
+- **LK3, the budget** [C]: `LaunchRule` (game-free, with tests) counts the map's live launch puffs against a cap (1,500, 3,000 or 5,000 by
+  the setting) and lays fewer from 70 % of it, none at it. The setting **Launch smoke** [O: Normal] is on the Framework's General page,
+  under Missile and rocket launches.
+- **LK4 and LK6, the hot launch and its backblast** [C]: `CompPhobosBackblast` burns and stuns pawns within its radius, less further out,
+  lights plants and filth in its inner half (no roll: a cell is in or out), and never harms buildings. A second setting, **Launch
+  backblasts hurt people** (on) [A: a risky behaviour has its own setting], turns the harm off. Ordering a launch warns of anyone inside.
+- **LK5, the cold launch** [C]: the missile is thrown up at a set speed, slows to a third of it, then lights and climbs (`LaunchRule.Height`),
+  with a gas puff, a shock ring and a falling plate.
+- **LK7, the hatch** [C]: **two leaves that slide apart**, in place of a hinged hatch with open and closed pictures [A: a slide needs one
+  picture and reads clearly from above]. `CompPhobosHatch` has no tick: how open it is follows from the saved ticks it began to open and
+  to shut. The launch waits until it is open. Its leaves are fitted to the silo's picture: 0.8 by 1.6 cells each, shut 0.4 cells either
+  side of the middle, sliding 0.7 out.
+- **LK8, the ripple** [C]: a map's launches start at least 15 ticks apart [A].
+- **Not saved**: a play in flight is lost on a save and load; the missile's hit still comes, as it is kept by the watchers' game component.
+- **Not measured yet**: the cost with `perf.py` on the owner's colony, to be asked for before the Workshop upload.
 
 ## The owner's cards of 12 Dec 2026
 

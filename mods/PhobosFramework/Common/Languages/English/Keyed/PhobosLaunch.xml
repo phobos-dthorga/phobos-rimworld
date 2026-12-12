@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Framework 0.634.0: the launch kit (docs/development/launch-kit.md). -->
+  <PhobosFramework_SectionLaunches>Missile and rocket launches</PhobosFramework_SectionLaunches>
+  <PhobosFramework_SettingLaunchSmoke>Launch smoke</PhobosFramework_SettingLaunchSmoke>
+  <PhobosFramework_SettingLaunchSmokeDesc>How much smoke a missile or rocket leaves as it launches. More smoke makes thicker columns that stay longer, and costs a little more while a launch is on screen.</PhobosFramework_SettingLaunchSmokeDesc>
+  <PhobosFramework_LaunchSmokeLow>Low</PhobosFramework_LaunchSmokeLow>
+  <PhobosFramework_LaunchSmokeNormal>Normal</PhobosFramework_LaunchSmokeNormal>
+  <PhobosFramework_LaunchSmokeHigh>High</PhobosFramework_LaunchSmokeHigh>
+  <PhobosFramework_SettingBackblastHurts>Launch backblasts hurt people</PhobosFramework_SettingBackblastHurts>
+  <PhobosFramework_SettingBackblastHurtsDesc>A missile that lights in its launcher throws flame and hot gas around it. Anyone close is burnt and stunned, less the further away they stand, and plants close by catch fire. Buildings are not harmed. A launcher's reach is drawn around it while it is selected. Off, launches harm no one.</PhobosFramework_SettingBackblastHurtsDesc>
+  <PhobosLaunch_BackblastNote>Its backblast at launch reaches {CELLS} cells around it.</PhobosLaunch_BackblastNote>
+</LanguageData>
