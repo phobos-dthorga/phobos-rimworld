@@ -36,6 +36,13 @@ public static class ClientStates
 
     static ClientStates() => TownKinds.PeopleCounted = static town => Store?.PeopleOf(town);
 
+    /// <summary>The world map draws a town in its owner's colour, kept once worked out: forgotten after its owner changes, so it is drawn again.</summary>
+    internal static void Recolour(Settlement town) => CachedMat(town) = null!;
+
+    /// <summary>The colony's client nearest a town, by its nearest town, or null with none that holds a town.</summary>
+    public static ClientState? NearestClient(Settlement town) => Store?.Clients.Where(static c => c.faction is { defeated: false } && c.Towns.Any())
+        .OrderBy(c => TilesTo(c, town)).FirstOrDefault();
+
     internal static ClientFigures F => RadioRulesDef.Current.clients;
 
     /// <summary>Whether client states are on (the owner's setting).</summary>
@@ -528,16 +535,18 @@ public static class ClientStates
     internal static bool TryTake(Settlement town)
     {
         if (razing || Store is not { } store || RimPactsActive || town.Faction is not { IsPlayer: false } old || town.Map is not { } map || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
-        if (Asked(town)) return true;
+        // A town the colony holds for its side in a World War of ours (WW5) is kept, not razed.
+        if (Asked(town) || TownHolders.OccupierOf(town) is { IsPlayer: true }) return true;
         List<ClientState> takers = Takers(town);
-        if (takers.Count == 0)
+        if (takers.Count == 0 && !WorldWarKeeper.MayHold(town))
         {
             store.Razed.Add(Find.TickManager.TicksGame);
             return false;
         }
         var letter = (ChoiceLetter_PhobosBeatenTown)LetterMaker.MakeLetter(ClientStatesDefOf.PhobosRadio_ClientBeatenTown);
-        letter.Set(town, "PhobosRadioClients_BeatenLabel".Translate(town.LabelCap.Named("TOWN")),
-            "PhobosRadioClients_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), takers[0].Name.Named("CLIENT")).Resolve());
+        letter.Set(town, "PhobosRadioClients_BeatenLabel".Translate(town.LabelCap.Named("TOWN")), takers.Count == 0
+            ? "PhobosRadioWar_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), (WorldWarKeeper.ColonySide?.name ?? "").Named("SIDE")).Resolve()
+            : "PhobosRadioClients_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), takers[0].Name.Named("CLIENT")).Resolve());
         Find.LetterStack.ReceiveLetter(letter);
         if (Seen.Wants("radio.client-beaten-asked", null))
             Seen.Note("radio.client-beaten-asked", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("clients", takers.Count) });
@@ -557,7 +566,7 @@ public static class ClientStates
 
     /// <summary>Whether a beaten town is still waiting for the player's answer: not razed, not taken, and its map still open.</summary>
     public static bool StillBeaten(Settlement? town) => Enabled && town is { Destroyed: false, Map: { } map } && town.Faction is { IsPlayer: false } old
-        && Of(old) == null && SettlementDefeatUtility.IsDefeated(map, old);
+        && Of(old) == null && SettlementDefeatUtility.IsDefeated(map, old) && TownHolders.OccupierOf(town) is not { IsPlayer: true };
 
     /// <summary>Why <paramref name="client"/> cannot take the beaten <paramref name="town"/>, or null.</summary>
     public static string? GiveRefusal(Settlement? town, ClientState client) => !StillBeaten(town) ? "PhobosRadioClients_BeatenGone".Translate().Resolve()
@@ -786,6 +795,8 @@ public class ChoiceLetter_PhobosBeatenTown : ChoiceLetter_PhobosOffer
         get
         {
             if (town == null) yield break;
+            if (WorldWarKeeper.MayHold(town))
+                yield return Answer("PhobosRadioWar_BeatenHold".Translate((WorldWarKeeper.ColonySide?.name ?? "").Named("SIDE")).Resolve(), () => WorldWarKeeper.Hold(town));
             foreach (ClientState client in ClientStates.Takers(town))
                 yield return Answer("PhobosRadioClients_BeatenGive".Translate(client.Name.Named("CLIENT"), ClientStates.TilesTo(client, town).ToString("0").Named("TILES")),
                     () => ClientStates.Give(town, client), ClientStates.GiveRefusal(town, client));
@@ -811,7 +822,7 @@ public static class ClientStatesDefOf
 /// <summary>
 /// A beaten town goes to a client of the colony's instead of being razed (CS4). The game razes it in <see cref="SettlementDefeatUtility.CheckDefeated"/>
 /// and has no extension point there, so a prefix that skips it, recorded reason: the town is not to be razed but kept, as RimPacts does with its own.
-/// Stands down by itself with the setting off, with RimPacts installed (its own patch takes the town), or with no client to take it.
+/// Stands down by itself with the setting off, with RimPacts installed (its own patch takes the town), or with no client to take it and no World War of ours to hold it for (WW5).
 /// </summary>
 [HarmonyPatch(typeof(SettlementDefeatUtility), nameof(SettlementDefeatUtility.CheckDefeated))]
 static class ClientTakesBeatenTown

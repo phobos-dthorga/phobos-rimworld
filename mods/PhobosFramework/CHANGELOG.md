@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.638.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A World War's fronts, weariness and peace, as rules any mod can use**: how strong a town is at a front and when it falls, how a
+  side wears down, how a war ends and what each side keeps. Tried on a real world first: fronts reach 40 tiles, because towns there
+  lie a median 83 tiles from the nearest enemy town and the first guess of 8 found only two fronts.
+- **The saved list of wars keeps what a peace needs**: each side's hardship, when a town last changed hands, how the war ended, and
+  truces between its members.
+
 ## [0.637.0] - 2026-12-13 - Draft
 
 No setting is new.

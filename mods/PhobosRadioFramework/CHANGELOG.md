@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.425.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A World War of ours moves by its fronts, once a quadrum** (WW5 and WW6 of replacing RimPacts). Towns of the two sides within
+  about 40 tiles of each other are fronts. Each is weighed by its people, its tech, its economy and the help of its side's towns
+  nearby, less for an attack in deep winter; a town falls when the side against it is half again as strong, and a siege holds when
+  they are close. No dice. Each side wears down by the towns it has lost and the years its towns spend in hard times: one that has
+  lost half its towns, or had two years of hardship, sues for peace; holding nine in ten of the other's towns is total victory; two
+  worn-out sides whose fronts have not moved for a year stop where they stand.
+- **A World War of ours ends with terms** (WW7). After a victory the winners keep the towns they hold and the losers give theirs
+  back; after a ceasefire each keeps what it holds. The two sides are at truce for two years, and goodwill from before the war returns.
+- **You choose what becomes of the towns your colony holds at the peace** (WW7). A letter opens one window listing them all: each
+  goes to your nearest client state, to the nearest ally of your side, or back to its owner, one at a time or all at once. None becomes
+  a home of yours.
+- **A town you beat in a World War of ours can be held for your side** (WW5), as well as given to a client or razed. It counts as
+  your side's until the peace, when you decide what becomes of it. This needs the Client states setting on.
+
+### For modders
+
+- Three more dev actions under Phobos Radio: weigh a quadrum of the World War now, end it now with its terms, and let the colony hold
+  an enemy town. A World War's figures are on the radio's rules Def, under worldWar.
+
 ## [0.424.0] - 2026-12-13 - Draft
 
 No setting is new.

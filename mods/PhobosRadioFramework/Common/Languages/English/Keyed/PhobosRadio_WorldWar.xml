@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A World War of ours: its peace, and the towns the colony holds at its end (Radio 0.425.0; docs/development/client-states-wars-diplomacy.md, WW7). -->
+
+  <PhobosRadioWar_PeaceLabel>Peace: {WINNER} prevails</PhobosRadioWar_PeaceLabel>
+  <PhobosRadioWar_PeaceText>The great war is over. {LOSER} has sued for peace, worn out by the towns it lost and the hard years at home, and {WINNER} sets the terms: the winners keep what they hold and the losers give back what they took.\n\n{KEPT} towns pass to those who hold them, and {RETURNED} go back to their owners. The old friendships and grudges from before the war return, and the two sides are at truce for {YEARS} years.</PhobosRadioWar_PeaceText>
+  <PhobosRadioWar_CeasefireLabel>Ceasefire</PhobosRadioWar_CeasefireLabel>
+  <PhobosRadioWar_CeasefireText>The great war has stopped where it stood. {FIRST} and {SECOND} are both worn out, and their fronts have not moved for a year, so each keeps what it holds.\n\n{KEPT} towns pass to those who hold them. The old friendships and grudges from before the war return, and the two sides are at truce for {YEARS} years.</PhobosRadioWar_CeasefireText>
+  <PhobosRadioWar_TownsWaiting>Your colony holds {COUNT} towns taken in the war. They are not yours to live in: decide for each whether it goes to one of your client states, to an ally, or back to its owner.</PhobosRadioWar_TownsWaiting>
+  <PhobosRadioWar_Decide>Decide what becomes of them</PhobosRadioWar_Decide>
+
+  <PhobosRadioWar_BeatenText>{TOWN} has fallen to your colony. {OLD} has lost it, and in this war it is yours to dispose of: hold it for {SIDE}, so it counts as your side's until the peace, or raze it as you always could.\n\nThe town waits for your answer, and is neither held nor razed until then. If your people leave it before you answer, it stays as it is, {OLD}'s.</PhobosRadioWar_BeatenText>
+  <PhobosRadioWar_BeatenHold>Hold it for {SIDE}</PhobosRadioWar_BeatenHold>
+  <PhobosRadioWar_Held>Your colony holds {TOWN} for {SIDE}. It stays its owner's in name, and at the peace you decide what becomes of it.</PhobosRadioWar_Held>
+
+  <PhobosRadioWar_TownsTitle>Towns your colony holds</PhobosRadioWar_TownsTitle>
+  <PhobosRadioWar_TownsIntro>The war is over, and your colony still holds {COUNT} towns taken in it. Each goes to your nearest client state, to the nearest ally of your side, or back to its owner. A town where your people still are waits until they leave.</PhobosRadioWar_TownsIntro>
+  <PhobosRadioWar_TownRow>{TOWN} ({OWNER}'s)</PhobosRadioWar_TownRow>
+  <PhobosRadioWar_ToClient>To {TO}</PhobosRadioWar_ToClient>
+  <PhobosRadioWar_ToClientNone>To a client state</PhobosRadioWar_ToClientNone>
+  <PhobosRadioWar_ToAlly>To {TO}</PhobosRadioWar_ToAlly>
+  <PhobosRadioWar_ToAllyNone>To an ally</PhobosRadioWar_ToAllyNone>
+  <PhobosRadioWar_GiveBack>Back to {OWNER}</PhobosRadioWar_GiveBack>
+  <PhobosRadioWar_AllToClients>All to client states</PhobosRadioWar_AllToClients>
+  <PhobosRadioWar_AllToAllies>All to allies</PhobosRadioWar_AllToAllies>
+  <PhobosRadioWar_AllBack>All back to their owners</PhobosRadioWar_AllBack>
+  <PhobosRadioWar_AllSettled>{COUNT} towns have their new rulers. Any left wait for your people to leave them, or for someone to take them.</PhobosRadioWar_AllSettled>
+  <PhobosRadioWar_NoneWaiting>No town waits on your word.</PhobosRadioWar_NoneWaiting>
+  <PhobosRadioWar_TownNotWaiting>{TOWN} no longer waits on your word.</PhobosRadioWar_TownNotWaiting>
+  <PhobosRadioWar_NoClient>Your colony has no client state with a town of its own to take it.</PhobosRadioWar_NoClient>
+  <PhobosRadioWar_NoAlly>No ally of your side is left to take it.</PhobosRadioWar_NoAlly>
+  <PhobosRadioWar_TownBack>{TOWN} is back in {OWNER}'s hands.</PhobosRadioWar_TownBack>
+  <PhobosRadioWar_TownHanded>{TOWN} now belongs to {TO}.</PhobosRadioWar_TownHanded>
+</LanguageData>

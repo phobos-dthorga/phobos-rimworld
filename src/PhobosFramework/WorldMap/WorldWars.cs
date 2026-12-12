@@ -58,6 +58,8 @@ public sealed class PhobosBloc : IExposable
     public Faction? leader;
     public List<Faction> members = new();
     public List<int> startingTowns = new();
+    /// <summary>Quadrums in a row with most of its towns in hard times (WW6).</summary>
+    public int hardRun;
 
     public bool Has(Faction faction) => members.Contains(faction);
 
@@ -79,6 +81,7 @@ public sealed class PhobosBloc : IExposable
         Scribe_References.Look(ref leader, "leader");
         Scribe_Collections.Look(ref members, "members", LookMode.Reference);
         Scribe_Collections.Look(ref startingTowns, "startingTowns", LookMode.Value);
+        Scribe_Values.Look(ref hardRun, "hardRun");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             members ??= new List<Faction>();
@@ -126,6 +129,14 @@ public sealed class PhobosWorldWar : IExposable
     /// <summary>A town's world-object ID to the faction that holds it against its owner.</summary>
     public Dictionary<int, Faction> occupiers = new();
     public List<PhobosGoodwillBefore> before = new();
+    /// <summary>When a town last changed hands in it (WW6's still fronts).</summary>
+    public int lastMoved = -1;
+    /// <summary>How it ended (WW7), once peace is made; the towns the colony holds then wait on the player's word, and the war is over.</summary>
+    public WorldWarEnd end = WorldWarEnd.None;
+    public int peaceMade = -1;
+
+    /// <summary>Whether it is still fought: no peace made.</summary>
+    public bool Fought => peaceMade < 0;
 
     List<int>? occupierKeys;
     List<Faction>? occupierValues;
@@ -135,7 +146,7 @@ public sealed class PhobosWorldWar : IExposable
 
     public PhobosBloc? BlocOf(Faction faction) => SideOf(faction) switch { 1 => first, 2 => second, _ => null };
 
-    public bool Opposed(Faction a, Faction b) => WorldWarRule.Opposed(SideOf(a), SideOf(b));
+    public bool Opposed(Faction a, Faction b) => Fought && WorldWarRule.Opposed(SideOf(a), SideOf(b));
 
     public void ExposeData()
     {
@@ -145,6 +156,9 @@ public sealed class PhobosWorldWar : IExposable
         Scribe_Values.Look(ref cause, "cause", "");
         Scribe_Collections.Look(ref occupiers, "occupiers", LookMode.Value, LookMode.Reference, ref occupierKeys, ref occupierValues);
         Scribe_Collections.Look(ref before, "before", LookMode.Deep);
+        Scribe_Values.Look(ref lastMoved, "lastMoved", -1);
+        Scribe_Values.Look(ref end, "end", WorldWarEnd.None);
+        Scribe_Values.Look(ref peaceMade, "peaceMade", -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             first ??= new PhobosBloc();
@@ -259,6 +273,14 @@ public sealed class GameComponent_PhobosWars : GameComponent
         if (worldWar == null) return;
         if (occupier == null || occupier == town.Faction) worldWar.occupiers.Remove(town.ID);
         else worldWar.occupiers[town.ID] = occupier;
+    }
+
+    /// <summary>A truce between two factions until so many ticks from now (WW7), kept as a war that ended now.</summary>
+    public void Truce(Faction a, Faction b, int now, int truceTicks)
+    {
+        keeping = true;
+        if (wars.FirstOrDefault(each => each.Fought && each.Between(a, b)) is { } fought) End(fought, now, truceTicks);
+        else wars.Add(new PhobosWar(a, b, now, "truce") { ended = now, truceEnds = now + truceTicks });
     }
 
     /// <summary>Ended wars whose truce is over are forgotten; they decide nothing more.</summary>

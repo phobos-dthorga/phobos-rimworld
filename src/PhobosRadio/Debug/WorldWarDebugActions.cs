@@ -2,15 +2,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using LudeonTK;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Radio;
 
 /// <summary>
-/// Dev actions for World Wars of ours (Radio 0.422.0; client-states-wars-diplomacy.md, WW1, WW3, WW8), to try them in a game without RimPacts. These
+/// Dev actions for World Wars of ours (Radio 0.422.0, 0.425.0; client-states-wars-diplomacy.md, WW1, WW3, WW5 to WW8), to try them in a game without RimPacts. These
 /// change the game: save first. Each refuses while RimPacts is active, as the war engine stands down then.
 /// </summary>
 public static class WorldWarDebugActions
@@ -64,6 +66,43 @@ public static class WorldWarDebugActions
         Say(restored < 0 ? "No World War of ours is fought: nothing changed." : "The World War of ours ended; " + restored + " pairs had their goodwill from before it given back.");
     }
 
+    [DebugAction(Category, "Wars: weigh a quadrum of the World War now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void TurnNow()
+    {
+        if (Refused()) return;
+        int held = WorldWarKeeper.Current?.occupiers.Count ?? 0;
+        if (!WorldWarKeeper.TurnNow()) { Say("No World War of ours is fought: nothing changed."); return; }
+        PhobosWorldWar? war = WorldWarKeeper.Current;
+        Say(war == null || !war.Fought ? "The quadrum was weighed, and the war ended: see the letter."
+            : "The quadrum was weighed: " + war.occupiers.Count + " towns are occupied now (" + held + " before).");
+    }
+
+    [DebugAction(Category, "Wars: end the World War now with its terms (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void EndWithTerms()
+    {
+        if (Refused()) return;
+        if (WorldWarKeeper.Fought is not { } war) { Say("No World War of ours is fought: nothing changed."); return; }
+        var options = new List<DebugMenuOption>
+        {
+            new(war.first.name + " wins", DebugMenuOptionMode.Action, () => WorldWarKeeper.EndNow(WorldWarEnd.FirstWins)),
+            new(war.second.name + " wins", DebugMenuOptionMode.Action, () => WorldWarKeeper.EndNow(WorldWarEnd.SecondWins)),
+            new("A ceasefire on present lines", DebugMenuOptionMode.Action, () => WorldWarKeeper.EndNow(WorldWarEnd.Ceasefire)),
+        };
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
+    /// <summary>A town of the other bloc held by the colony, as if it had won it on the town's map, to try the peace's window.</summary>
+    [DebugAction(Category, "Wars: let the colony hold an enemy town (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void HoldTown()
+    {
+        if (Refused()) return;
+        if (WorldWarKeeper.ColonySide == null) { Say("No World War of ours is fought with the colony in a bloc: nothing changed."); return; }
+        var options = Find.WorldObjects.Settlements.Where(WorldWarKeeper.MayHold).OrderBy(static t => t.Label)
+            .Select(static town => new DebugMenuOption(town.Label + " (" + TownHolders.Of(town)?.Name + ")", DebugMenuOptionMode.Action, () => WorldWarKeeper.Hold(town))).ToList();
+        if (options.Count == 0) { Say("No town of the other bloc can be held."); return; }
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void ShowList()
     {
@@ -71,7 +110,10 @@ public static class WorldWarDebugActions
         var text = new StringBuilder();
         text.Append(WorldWarKeeper.StandsDown ? "RimPacts is active, so ours stands down. " : "")
             .Append(store.Keeping ? "Our list says who is at war. " : "Our list is not in use yet: being hostile is being at war. ");
-        if (store.WorldWar is { } war)
+        if (store.WorldWar is { Fought: false } peace)
+            text.Append("World War at peace since tick ").Append(peace.peaceMade).Append(" (").Append(peace.end).Append("); ")
+                .Append(WorldWarKeeper.Waiting().Count).Append(" towns wait on the colony's word. ");
+        else if (store.WorldWar is { } war)
             text.Append("World War since tick ").Append(war.begun).Append(": ").Append(Describe(war.first)).Append(" against ").Append(Describe(war.second))
                 .Append("; ").Append(war.occupiers.Count).Append(" towns occupied, ").Append(war.before.Count).Append(" pairs' goodwill kept. ");
         foreach (PhobosWar each in store.Wars)

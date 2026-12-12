@@ -1,18 +1,34 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using Phobos.Framework;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Radio.Services;
 
+/// <summary>What the colony chooses for a town it holds when a World War ends (WW7).</summary>
+public enum WarTownChoice
+{
+    /// <summary>To the colony's nearest client state.</summary>
+    Client,
+    /// <summary>To the nearest ally of the colony's bloc.</summary>
+    Ally,
+    /// <summary>Back to its owner.</summary>
+    Back,
+}
+
 /// <summary>
-/// The war engine's first part (Radio 0.422.0; docs/development/client-states-wars-diplomacy.md, WW1, WW3, WW8, WW10): begins and ends a World War of
-/// ours on D'thorga Framework's saved list (<see cref="GameComponent_PhobosWars"/>). Fronts, weariness and peace terms (WW5 to WW7) and how a war grows
-/// into a World War (WW4) come after it. <b>It stands down while RimPacts is active</b>: one system at a time, so ours never runs a war while
-/// RimPacts runs one.
-/// <para>Cost: nothing ticks; relations are set once at each end of a war (about 150 pairs for 17 factions).</para>
+/// The war engine (Radio 0.422.0 and 0.425.0; docs/development/client-states-wars-diplomacy.md, WW1, WW3, WW5 to WW8, WW10): begins a World War of
+/// ours on D'thorga Framework's saved list (<see cref="GameComponent_PhobosWars"/>), weighs its fronts and its blocs' weariness once a quadrum, and
+/// makes its peace. How a war grows into a World War (WW4) comes after it. <b>It stands down while RimPacts is active</b>: one system at a time, so
+/// ours never runs a war while RimPacts runs one.
+/// <para>Cost: nothing ticks but a quadrum's turn: one pass over every pair of the towns the blocs hold (about 470 in the owner's world, so about
+/// 220,000 distances, a few milliseconds), and relations once at each end of a war (about 150 pairs for 17 factions).</para>
 /// </summary>
 public static class WorldWarKeeper
 {
@@ -23,8 +39,13 @@ public static class WorldWarKeeper
 
     static GameComponent_PhobosWars? Store => StandsDown ? null : GameComponent_PhobosWars.Current;
 
+    /// <summary>The World War of ours, fought or waiting on the colony's word for its towns, or null.</summary>
+    public static PhobosWorldWar? Current => Store?.WorldWar;
+
     /// <summary>The World War of ours being fought, or null.</summary>
-    public static PhobosWorldWar? Fought => Store?.WorldWar;
+    public static PhobosWorldWar? Fought => Current is { Fought: true } war ? war : null;
+
+    // ---- Beginning (WW3, WW8, WW10) ----
 
     /// <summary>
     /// Two blocs drawn from the world's own ties round two leaders (WW3): each leader with every faction allied to it and not to the other. A faction
@@ -62,9 +83,261 @@ public static class WorldWarKeeper
         return war;
     }
 
+    /// <summary>A client and the colony, its patron, keep the ties that are their own: the war never sets them (WW10).</summary>
+    static bool OwnTies(Faction a, Faction b) => a.IsPlayer && ClientStates.Of(b) != null || b.IsPlayer && ClientStates.Of(a) != null;
+
+    // ---- A quadrum of war (WW5, WW6) ----
+
+    /// <summary>A quadrum of the World War: its fronts weighed, then each bloc's weariness, and the peace where one is worn out.</summary>
+    internal static void Turn()
+    {
+        if (Store is not { } store || store.WorldWar is not { Fought: true } war) return;
+        int now = Find.TickManager.TicksGame;
+        int fell = Fronts(store, war, now);
+        if (fell > 0) war.lastMoved = now;
+        WorldWarEnd end = Measure(war, now);
+        if (end != WorldWarEnd.None) Peace(store, war, end, now);
+    }
+
+    /// <summary>The towns a bloc's member holds, with what the fronts weigh of each; the colony's own homes are never fronts.</summary>
+    static List<(Settlement Town, Faction Holder, FrontTown Front)> FrontTowns(PhobosWorldWar war)
+    {
+        var towns = new List<(Settlement, Faction, FrontTown)>();
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.Faction is not { IsPlayer: false } || TownHolders.Of(town) is not { } holder) continue;
+            int side = war.SideOf(holder);
+            if (side == 0) continue;
+            int people = TownKinds.Of(town)?.People ?? 0;
+            double strength = WorldWarRule.TownStrength(people, (int)holder.def.techLevel, ClientStates.VerdictOf(town), F);
+            towns.Add((town, holder, new FrontTown(side, holder.loadID, strength, town.HasMap)));
+        }
+        return towns;
+    }
+
+    /// <summary>One quadrum's fronts (WW5): every fall weighed on the towns as they stood, then made. How many towns changed hands.</summary>
+    static int Fronts(GameComponent_PhobosWars store, PhobosWorldWar war, int now)
+    {
+        var towns = FrontTowns(war);
+        var fronts = towns.Select(static each => each.Front).ToList();
+        List<FrontFall> falls = WorldWarRule.Fronts(fronts, (a, b) => WorldPlaces.TilesApart(towns[a].Town.Tile, towns[b].Town.Tile),
+            t => WorldSeasons.WinterOnDay(towns[t].Town.Tile, 0), F, out int onFronts);
+        var factions = Find.FactionManager.AllFactionsListForReading.ToDictionary(static f => f.loadID);
+        foreach (FrontFall fall in falls)
+        {
+            Settlement town = towns[fall.Town].Town;
+            if (!factions.TryGetValue(fall.Taker, out Faction? taker)) continue;
+            // Taken back by its owner's own side, it is its owner's again; taken by the other, the taker holds it.
+            store.Occupy(town, war.SideOf(town.Faction) == war.SideOf(taker) ? null : taker);
+            if (Seen.Wants("radio.war-front-fell"))
+                Seen.Note("radio.war-front-fell", null, town.LabelCap + " to " + taker.Name, null,
+                    new[] { new KeyValuePair<string, double>("attack", fall.Attack), new KeyValuePair<string, double>("defence", fall.Defence) });
+        }
+        if (Seen.Wants("radio.war-fronts"))
+            Seen.Note("radio.war-fronts", null, onFronts + " towns on fronts, " + falls.Count + " fell", null,
+                new[] { new KeyValuePair<string, double>("fronts", onFronts), new KeyValuePair<string, double>("fell", falls.Count) });
+        return falls.Count;
+    }
+
+    /// <summary>Each bloc's weariness (WW6), its hardship counted on, and how the war stands.</summary>
+    static WorldWarEnd Measure(PhobosWorldWar war, int now)
+    {
+        var holders = new Dictionary<int, Faction?>();
+        foreach (Settlement town in Find.WorldObjects.Settlements) holders[town.ID] = TownHolders.Of(town);
+        BlocWeariness first = Weariness(war.first, war.second, holders, war), second = Weariness(war.second, war.first, holders, war);
+        int stillFor = (now - (war.lastMoved >= 0 ? war.lastMoved : war.begun)) / GenDate.TicksPerQuadrum;
+        WorldWarEnd end = WorldWarRule.End(first, second, stillFor, F);
+        if (Seen.Wants("radio.war-weariness"))
+            Seen.Note("radio.war-weariness", null, war.first.name + " lost " + first.Lost.ToString("P0") + ", " + war.second.name + " lost " + second.Lost.ToString("P0"),
+                end.ToString(), new[] { new KeyValuePair<string, double>("first", first.Lost), new KeyValuePair<string, double>("second", second.Lost) });
+        return end;
+    }
+
+    static BlocWeariness Weariness(PhobosBloc bloc, PhobosBloc other, Dictionary<int, Faction?> holders, PhobosWorldWar war)
+    {
+        // A starting town gone from the map is counted lost, as it is no longer the bloc's.
+        int lost = bloc.startingTowns.Count(id => !holders.TryGetValue(id, out Faction? holder) || holder != null && other.Has(holder));
+        int taken = other.startingTowns.Count(id => holders.TryGetValue(id, out Faction? holder) && holder != null && bloc.Has(holder));
+        int held = 0, hard = 0;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.Faction is not { IsPlayer: false } || !holders.TryGetValue(town.ID, out Faction? holder) || holder == null || !bloc.Has(holder)) continue;
+            held++;
+            if (ClientStates.VerdictOf(town) < 0) hard++;
+        }
+        bloc.hardRun = WorldWarRule.HardRunAfter(bloc.hardRun, WorldWarRule.Share(hard, held), F);
+        return new BlocWeariness(WorldWarRule.Share(lost, bloc.startingTowns.Count), bloc.hardRun, WorldWarRule.Share(taken, other.startingTowns.Count));
+    }
+
+    // ---- A battle the colony wins (WW5) ----
+
+    /// <summary>The colony's bloc in the World War being fought, or null where it stands in neither.</summary>
+    public static PhobosBloc? ColonySide => Fought is { } war && Faction.OfPlayerSilentFail is { } player ? war.BlocOf(player) : null;
+
+    /// <summary>Whether the colony may hold a town it beat for its side (WW5): a World War of ours is fought, and the town's holder stands in the other bloc.</summary>
+    public static bool MayHold(Settlement town) => Fought is { } war && Faction.OfPlayerSilentFail is { } player && TownHolders.Of(town) is { } holder && war.Opposed(player, holder);
+
     /// <summary>
-    /// Ends the World War of ours with no terms, giving back each pair's goodwill from before it (WW8). The peace with terms is WW7's, built next; until
-    /// then this is the dev action's. How many pairs were given back, or -1 with no war of ours.
+    /// The colony holds a town it beat on its map (WW5): at once, as a front would; it is neither razed nor the colony's home, and at peace the colony
+    /// says what becomes of it (WW7).
+    /// </summary>
+    public static bool Hold(Settlement town)
+    {
+        if (!MayHold(town) || Store is not { } store) return false;
+        store.Occupy(town, Faction.OfPlayer);
+        Messages.Message("PhobosRadioWar_Held".Translate(town.LabelCap.Named("TOWN"), (ColonySide?.name ?? "").Named("SIDE")), town, MessageTypeDefOf.PositiveEvent);
+        if (Seen.Wants("radio.war-town-held")) Seen.Note("radio.war-town-held", null, town.LabelCap);
+        return true;
+    }
+
+    // ---- Peace (WW7) ----
+
+    /// <summary>
+    /// The peace (WW7): the winners keep the towns they hold and the losers give theirs back (in a ceasefire each keeps what it holds); truces between
+    /// the blocs' members; goodwill from before the war given back. A town the colony holds and would keep waits on the colony's word, in one window.
+    /// </summary>
+    static void Peace(GameComponent_PhobosWars store, PhobosWorldWar war, WorldWarEnd end, int now)
+    {
+        var towns = Find.WorldObjects.Settlements.ToDictionary(static town => town.ID);
+        int kept = 0, returned = 0, waiting = 0;
+        var defeated = new List<Faction>();
+        foreach (KeyValuePair<int, Faction> held in war.occupiers.ToList())
+        {
+            if (!towns.TryGetValue(held.Key, out Settlement? town))
+            {
+                war.occupiers.Remove(held.Key);
+                continue;
+            }
+            if (!WorldWarRule.KeptByOccupier(war.SideOf(held.Value), end))
+            {
+                war.occupiers.Remove(held.Key);
+                returned++;
+            }
+            else if (held.Value.IsPlayer) waiting++;
+            else
+            {
+                if (Hand(town, held.Value) is { } beaten) defeated.Add(beaten);
+                war.occupiers.Remove(held.Key);
+                kept++;
+            }
+        }
+        int truceTicks = F.truceDays * GenDate.TicksPerDay;
+        foreach (Faction a in war.first.members.Where(static f => !f.defeated))
+        foreach (Faction b in war.second.members.Where(static f => !f.defeated))
+            store.Truce(a, b, now, truceTicks);
+        int restored = WarRelations.Restore(war);
+        war.end = end;
+        war.peaceMade = now;
+        Tell(war, end, kept, returned, waiting, defeated);
+        if (waiting == 0) store.EndWorldWar();
+        if (Seen.Wants("radio.war-peace", null, end.ToString()))
+            Seen.Note("radio.war-peace", null, end + ": " + kept + " kept, " + returned + " given back, " + waiting + " for the colony", end.ToString(),
+                new[] { new KeyValuePair<string, double>("kept", kept), new KeyValuePair<string, double>("returned", returned),
+                    new KeyValuePair<string, double>("waiting", waiting), new KeyValuePair<string, double>("restored", restored) });
+    }
+
+    /// <summary>A town goes to a new owner for good. Its old owner, if it was its last town, is beaten, and given back.</summary>
+    static Faction? Hand(Settlement town, Faction to)
+    {
+        if (town.Faction is not { } old || old == to) return null;
+        town.SetFaction(to);
+        if (town.Map is { } map)
+            foreach (Thing thing in map.listerThings.AllThings.Where(t => t.Faction == old && t is not Pawn).ToList()) thing.SetFaction(to);
+        ClientStates.Recolour(town);
+        if (old.IsPlayer || old.defeated || Find.WorldObjects.Settlements.Any(s => s.Faction == old)) return null;
+        old.defeated = true;
+        return old;
+    }
+
+    static void Tell(PhobosWorldWar war, WorldWarEnd end, int kept, int returned, int waiting, List<Faction> defeated)
+    {
+        string label, text;
+        PhobosBloc? winner = end switch { WorldWarEnd.FirstWins => war.first, WorldWarEnd.SecondWins => war.second, _ => null };
+        PhobosBloc? loser = end switch { WorldWarEnd.FirstWins => war.second, WorldWarEnd.SecondWins => war.first, _ => null };
+        int years = F.truceDays / GenDate.DaysPerYear;
+        if (winner != null && loser != null)
+        {
+            label = "PhobosRadioWar_PeaceLabel".Translate(winner.name.Named("WINNER"));
+            text = "PhobosRadioWar_PeaceText".Translate(loser.name.Named("LOSER"), winner.name.Named("WINNER"), kept.Named("KEPT"), returned.Named("RETURNED"),
+                years.Named("YEARS"));
+        }
+        else
+        {
+            label = "PhobosRadioWar_CeasefireLabel".Translate();
+            text = "PhobosRadioWar_CeasefireText".Translate(war.first.name.Named("FIRST"), war.second.name.Named("SECOND"), kept.Named("KEPT"), years.Named("YEARS"));
+        }
+        var all = new StringBuilder(text);
+        foreach (Faction beaten in defeated) all.AppendLine().AppendLine().Append("LetterFactionBaseDefeated_FactionDestroyed".Translate(beaten.Name));
+        if (waiting > 0)
+        {
+            all.AppendLine().AppendLine().Append("PhobosRadioWar_TownsWaiting".Translate(waiting.Named("COUNT")));
+            var letter = (ChoiceLetter_PhobosWarTowns)LetterMaker.MakeLetter(WorldWarDefOf.PhobosRadio_WorldWarTowns);
+            letter.Set(label, all.ToString());
+            Find.LetterStack.ReceiveLetter(letter);
+        }
+        else Find.LetterStack.ReceiveLetter(label, all.ToString(), LetterDefOf.NeutralEvent);
+    }
+
+    // ---- The colony's towns at peace (WW7) ----
+
+    /// <summary>The towns the colony holds that wait on its word, since the war's peace.</summary>
+    public static List<Settlement> Waiting()
+    {
+        if (Current is not { Fought: false } war) return new List<Settlement>();
+        return Find.WorldObjects.Settlements.Where(town => war.occupiers.TryGetValue(town.ID, out Faction? occupier) && occupier.IsPlayer).OrderBy(static t => t.Label).ToList();
+    }
+
+    /// <summary>The ally of the colony's bloc nearest a town, by its nearest town: never the colony or one of its clients.</summary>
+    public static Faction? NearestAlly(Settlement town)
+    {
+        if (Current is not { } war || Faction.OfPlayerSilentFail is not { } player || war.BlocOf(player) is not { } bloc) return null;
+        Faction? best = null;
+        float nearest = float.MaxValue;
+        foreach (Settlement other in Find.WorldObjects.Settlements)
+        {
+            if (other.Faction is not { IsPlayer: false, defeated: false } owner || !bloc.Has(owner) || ClientStates.Of(owner) != null) continue;
+            float apart = WorldPlaces.TilesApart(other.Tile, town.Tile);
+            if (apart < nearest) (best, nearest) = (owner, apart);
+        }
+        return best;
+    }
+
+    /// <summary>Why a choice cannot be made for a town now, or null.</summary>
+    public static string? SettleRefusal(Settlement town, WarTownChoice choice) =>
+        !Waiting().Contains(town) ? "PhobosRadioWar_TownNotWaiting".Translate(town.LabelCap.Named("TOWN")).Resolve()
+        : town.HasMap ? "PhobosRadioClients_TownHasMap".Translate(town.LabelCap.Named("TOWN")).Resolve()
+        : choice == WarTownChoice.Client && ClientStates.NearestClient(town) == null ? "PhobosRadioWar_NoClient".Translate().Resolve()
+        : choice == WarTownChoice.Ally && NearestAlly(town) == null ? "PhobosRadioWar_NoAlly".Translate().Resolve()
+        : null;
+
+    /// <summary>The colony's word for a town it holds at peace. Once every town has had its word, the war is over and gone from the list.</summary>
+    public static bool Settle(Settlement town, WarTownChoice choice)
+    {
+        if (SettleRefusal(town, choice) != null || Store is not { WorldWar: { } war } store) return false;
+        Faction? to = choice switch
+        {
+            WarTownChoice.Client => ClientStates.NearestClient(town)?.faction,
+            WarTownChoice.Ally => NearestAlly(town),
+            _ => null,
+        };
+        string old = town.Faction?.Name ?? "";
+        if (to != null) Hand(town, to);
+        war.occupiers.Remove(town.ID);
+        Messages.Message(to == null ? "PhobosRadioWar_TownBack".Translate(town.LabelCap.Named("TOWN"), old.Named("OWNER"))
+            : "PhobosRadioWar_TownHanded".Translate(town.LabelCap.Named("TOWN"), to.Name.Named("TO")), town, MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("radio.war-town-settled", null, choice.ToString())) Seen.Note("radio.war-town-settled", null, town.LabelCap, choice.ToString());
+        if (Waiting().Count == 0) store.EndWorldWar();
+        return true;
+    }
+
+    /// <summary>The colony's word for every waiting town at once; those that cannot take it (a map open, no client) are left waiting. How many were settled.</summary>
+    public static int SettleAll(WarTownChoice choice) => Waiting().Count(town => SettleRefusal(town, choice) == null && Settle(town, choice));
+
+    // ---- For testing ----
+
+    /// <summary>
+    /// Ends the World War of ours with no terms, giving back each pair's goodwill from before it (WW8): the dev action's, to try relations alone.
+    /// How many pairs were given back, or -1 with no war of ours.
     /// </summary>
     public static int EndWithoutTerms()
     {
@@ -74,6 +347,77 @@ public static class WorldWarKeeper
         return restored;
     }
 
-    /// <summary>A client and the colony, its patron, keep the ties that are their own: the war never sets them (WW10).</summary>
-    static bool OwnTies(Faction a, Faction b) => a.IsPlayer && ClientStates.Of(b) != null || b.IsPlayer && ClientStates.Of(a) != null;
+    /// <summary>Ends the World War of ours at once with the end given, terms and all (the dev action's). False with no war of ours being fought.</summary>
+    public static bool EndNow(WorldWarEnd end)
+    {
+        if (Store is not { WorldWar: { Fought: true } war } store) return false;
+        Peace(store, war, end == WorldWarEnd.None ? WorldWarEnd.Ceasefire : end, Find.TickManager.TicksGame);
+        return true;
+    }
+
+    /// <summary>A quadrum of the war now (the dev action's), as it would come at the quadrum's turn.</summary>
+    public static bool TurnNow()
+    {
+        if (Fought == null) return false;
+        Turn();
+        return true;
+    }
+}
+
+/// <summary>Turns the war engine's quadrum (Radio 0.425.0; WW5, WW6). Saved: the quadrum last turned.</summary>
+public sealed class GameComponent_PhobosWarEngine : GameComponent
+{
+    int quadrum = -1;
+
+    public GameComponent_PhobosWarEngine(Game game) { }
+
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 47 || WorldWarKeeper.StandsDown) return;
+        int now = GameComponent_PhobosEconomy.QuadrumNow;
+        if (quadrum < 0) quadrum = now;
+        else if (now != quadrum)
+        {
+            quadrum = now;
+            WorldWarKeeper.Turn();
+        }
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref quadrum, "PhobosWarEngine_Quadrum", -1);
+    }
+}
+
+/// <summary>
+/// The peace's question for the towns the colony holds (WW7): stands while any waits, and opens the window that lists them all. It cannot be
+/// dismissed with a right click, since the towns would only wait. Presentation only: the work is <see cref="WorldWarKeeper.Settle"/>.
+/// </summary>
+public class ChoiceLetter_PhobosWarTowns : ChoiceLetter_PhobosOffer
+{
+    public void Set(string label, string text)
+    {
+        Label = label;
+        Text = text;
+    }
+
+    public override bool CanDismissWithRightClick => false;
+
+    protected override bool StillOpen => WorldWarKeeper.Waiting().Count > 0;
+
+    protected override IEnumerable<DiaOption> Answers
+    {
+        get { yield return Answer("PhobosRadioWar_Decide".Translate(), () => KitWindowOpen(), keepsLetter: true); }
+    }
+
+    static void KitWindowOpen() => KitWindow.Open(new Phobos.Radio.UI.Dialog_PhobosWarTowns());
+}
+
+[DefOf]
+public static class WorldWarDefOf
+{
+    public static LetterDef PhobosRadio_WorldWarTowns = null!;
+
+    static WorldWarDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldWarDefOf));
 }

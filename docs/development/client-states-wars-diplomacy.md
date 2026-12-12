@@ -9,8 +9,9 @@ six as the agent leaned, and the move off RimPacts offers the player a choice to
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
 **Slice 3, a World War of ours, is designed** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
 [below](#slice-3-a-world-war-of-ours-designed-12-dec-2026)), **and being built on the owner's word of 13 Dec 2026**: WW2 (who holds a
-town), and WW1, WW3 and WW8 (our war list, blocs and relations, begun and ended from dev actions) are built (Radio Framework 0.422.0,
-Framework 0.635.0); fronts, weariness, peace terms and new World Wars (WW4 to WW7, WW9, WW11, WW12) are not yet.
+town), WW1, WW3 and WW8 (our war list, blocs and relations; Radio Framework 0.422.0, Framework 0.635.0), and WW5 to WW7 (fronts,
+weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) are built, begun from dev actions; how a war
+grows into a World War, the player's part, the news and the setting (WW4, WW9, WW11, WW12) are not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -432,10 +433,40 @@ Asked by card in the session; all five as the agent leaned [O]. The options as p
   and notifications, with no letter; the game's cap on goodwill with the colony is worked out again after.
 - **Dev actions** (Radio Framework 0.422.0): begin a World War round two leaders, end it without terms, and show what our list holds;
   each refuses while RimPacts is active. The peace with terms (WW7) replaces "without terms" in play.
+- **The figures, tried on the owner's world** (13 Dec 2026, PG21, a scratch run of WW5's rule over the save's real towns, holders and
+  tiles, with town sizes drawn by tech and commonality as `TownKinds` draws them, five draws). **8 tiles was far too short**: the median
+  town lies 83 tiles from the nearest enemy town (a tenth within 25, a tenth beyond 194), and its own side's nearest is 13 away, so 8
+  tiles made 2 fronts and 1 fall a quadrum. **Agent choice** [A]: **40 tiles**, about what a force marches in a quadrum's campaigning,
+  which makes about 93 towns fronts and 10 to 13 falls a quadrum at half again; 25 tiles gave 45 fronts and 5 to 7 falls, 60 gave 175 and
+  13 to 15. RimPacts' war there took about 25 towns a quadrum (158 in 378 days), so ours moves at about half its pace. Half again stayed
+  (twice as strong cut the falls by a fifth to a third). Economy verdicts and winter were left out of the run.
+- **WW5, fronts** (Framework 0.638.0, Radio Framework 0.425.0; row 2375). `WorldWarRule.Fronts` weighs every town a bloc's member holds
+  once a quadrum (`GameComponent_PhobosWarEngine`, hourly check of the economy's quadrum), on the towns as they stood, so no fall leads to
+  another the same quadrum: defence is the town's strength (people by `TownKinds`, a tech weight, the economy's verdict) plus its side's
+  within reach, falling off with distance to none at 40 tiles; attack is the other side's within reach, less up to a quarter in deep
+  winter (the game's winter figure). It falls to the holder that brought most; taken back by its owner's side it is its owner's again.
+  **Agent choices** [A]: a town with its map open never falls that quadrum, though it helps; the colony's own homes are never fronts; tech
+  weights 0.5 (neolithic) to 2.5 (archotech), a boom 1.15 and hard times 0.8. Telling of a fall is `TownOwners`' (WW2): a known town's
+  change of holder comes as news. **A battle the colony wins** (row 2378): the beaten-town question (CS4) offers "Hold it for" the colony's
+  bloc when the town's holder stands in the other, asked even with no client, and a held town is not razed. It needs the Client states
+  setting on, as CS4 does.
+- **WW6, weariness** (row 2375). Measured each quadrum after the fronts: the share of a bloc's starting towns the enemy holds (a starting
+  town gone from the map counts lost [A]), the quadrums in a row with more than half its towns in hard times (`PhobosBloc.hardRun`, saved),
+  and the share of the other's starting towns it holds. Total victory at 90%; a bloc past half lost or eight quadrums of hardship sues for
+  peace, and where both would, the one that lost more gives in [A]; both past a quarter lost or four quadrums of hardship, with no town
+  changing hands for four quadrums, a ceasefire. Every figure [A], on `RadioRulesDef.worldWar`.
+- **WW7, peace** (rows 2376, 2377). Each occupation is settled by `WorldWarRule.KeptByOccupier`: a town kept goes to its occupier for good
+  (`SetFaction`, the things on an open map with it, and an owner left without towns beaten, as the game's own razing does); one given back
+  loses its occupier. Truces of 120 days (two years) between every pair across the blocs; goodwill restored (WW8). **A town the colony
+  holds and would keep waits on its word**: the war is then at peace (`peaceMade`; no longer at war by our list) but stays on the list
+  until each has an answer, and a letter (`ChoiceLetter_PhobosWarTowns`, not dismissed by a right click) opens `Dialog_PhobosWarTowns`:
+  to the nearest client state, the nearest ally of the colony's bloc (never a client), or back, one at a time or all at once. A town with
+  the colony's people on its map waits until they leave [A]. The colony's towns on the losing side go back like any loser's.
+- **The player guide waits for step 4**: until a World War of ours can begin in play (WW4), players meet none of this.
 
 **Before building** [A]: figures marked [A] above (8 tiles, half again stronger, half the starting towns, two years, 40%, goodwill 75,
-truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. Building slice 3
-waits for the owner's word.
+truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. The fronts' figures
+were tried on 13 Dec 2026, and 8 tiles became 40 (as built, above); the rest wait for a run once wars of ours have run in play.
 
 ## An order of slices [A]
 
