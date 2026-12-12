@@ -1,0 +1,51 @@
+{
+  "file": "gazette-rotary-press-1.png",
+  "sha256": "ae6289a08d4bbe46093d21c446b357977397a498a41b2f7853c66ded9e05419a",
+  "date": "2026-12-12T16:32:59",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a heavy industrial CYLINDER PRINTING PRESS, seen from above. Image 1 is our approved small paper press: match its camera, outline weight, shading and iron only; draw a completely different, much larger machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of its width and about 85 percent of its height, centred: a massive rectangular machine one and a half times as wide as it is deep, its frame of dark grey-blue painted cast iron with heavy side walls along the left and right edges. Across the middle, from left wall to right wall, three long parallel horizontal steel ROLLERS and one large polished steel CYLINDER, the cylinder's top darkened with black ink. Along the bottom edge, a wide flat feed board holding a tall neat stack of blank off-white sheets. Along the top edge, a flat delivery table holding a stack of printed off-white sheets with fine grey lines. At the left wall, a row of small round black ink rollers in a shallow trough of black ink. At the right wall, a big round flywheel lying flat beside a boxy grey electric motor, joined by a wide black belt.\n\nMaterials: dark grey-blue painted cast iron, polished steel, black ink, off-white paper, black rubber.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, numbers, logos, dials, screens, people, lamps, fire, glow or smoke. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-printing-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 994,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 418
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2366
+  },
+  "cost_usd": 0.0479,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 31.2,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/PaperPress/PaperPress.png",
+      "sha256": "0ea75a725cace3294ba53c24a455f95ad4dd1bd18b2315c3a2a571ec9580e519",
+      "role": "our approved paper press of the same newspaper, seen from above: match its camera, outline weight, shading and iron only; draw a completely different, much larger machine"
+    }
+  ]
+}

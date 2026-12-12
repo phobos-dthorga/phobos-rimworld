@@ -1,0 +1,51 @@
+{
+  "file": "gazette-duplicator-1.png",
+  "sha256": "f740e834c6f543805a648ea265a49fa07d437447b6155a0e1fadf9fbb286e856",
+  "date": "2026-12-12T16:31:57",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small hand-cranked DRUM PRINTING MACHINE on a low stand, seen from above. Image 1 is our approved coating bench: match its camera, outline weight, shading and steel only; draw a completely different object.\n\nWide landscape canvas, plain pure white background, the machine filling about 92 percent of its width and about half of its height, centred: a long rectangular dark green cast-iron stand TWICE as wide as it is deep, the bottom edge being the side the operator stands at. On it, from left to right: (1) a flat feed tray holding a neat stack of blank off-white sheets; (2) in the middle, a large horizontal CYLINDER DRUM lying across the stand from left to right, painted dark green with polished steel end caps, a thin pale grey waxy sheet wrapped round it; (3) right of the drum, a small flat output tray with a few off-white sheets; (4) at the far right end, a steel CRANK HANDLE: a round hub with a bent arm and a small black wooden grip, and below it a small EMPTY flat steel plate with four bolt holes.\n\nMaterials: dark green painted cast iron, polished steel, off-white paper, a little black.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo writing, text, letters, numbers, logos, motor, cables, people, lamps, fire or glow. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-printing-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 921,
+    "input_tokens_details": {
+      "image_tokens": 512,
+      "text_tokens": 409
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2293
+  },
+  "cost_usd": 0.0473,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 26.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CoatingBench.png",
+      "sha256": "a86cc6ae77517672f8fa4bc06330111fae4eaaed6931e1ce7ab607bfe011035c",
+      "role": "our approved ink and coating bench of the same newspaper, seen from above: match its camera, outline weight, shading and steel only; draw a completely different object"
+    }
+  ]
+}

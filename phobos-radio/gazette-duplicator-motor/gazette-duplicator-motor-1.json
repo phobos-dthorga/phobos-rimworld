@@ -1,0 +1,51 @@
+{
+  "file": "gazette-duplicator-motor-1.png",
+  "sha256": "708f24e6d4ff558b9917bc353c4b1cba74af00c63e7e93ef146a86d812595fd4",
+  "date": "2026-12-12T16:32:27",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of a SMALL ELECTRIC MOTOR, seen from above. Image 1 is our approved motor on another machine: match its camera, outline weight and shading only.\n\nSquare canvas, plain pure white background, one object centred, filling about 70 percent of the canvas: a small square steel base plate with four bolts at its corners; on it a short round motor body lying on its side, painted grey-green, with fine cooling ribs along it; from its left end a short steel shaft with a small round pulley wheel and a thin black belt running off the left edge of the plate; a short black cable leaving the right end.\n\nMaterials: grey-green painted steel, polished steel, black rubber.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo writing, text, letters, numbers, logos, people, sparks, glow or smoke. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/gazette-printing-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 377,
+    "input_tokens_details": {
+      "image_tokens": 100,
+      "text_tokens": 277
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2133
+  },
+  "cost_usd": 0.0549,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.8,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/Motor.png",
+      "sha256": "59f1d13f6b077a76bbfc7d8eed7e928a4a5be9430f47eedae36abf926d827b75",
+      "role": "our approved small motor upgrade on another machine, seen from above: match its camera, outline weight and shading only; draw a smaller, different motor"
+    }
+  ]
+}
