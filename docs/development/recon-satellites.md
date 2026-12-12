@@ -219,7 +219,7 @@ two, so close looks and the watch of RS13 become practical. It **stops** nothing
 before. It **changes** the ground station from a mail post that catches a few pictures a pass into the colony's eye, and gives the satellite dish
 and a station's upgrade a reason beyond mail. **Noticed by**: the satellite's inspect text (which station hears it, how much a pass brings, or what
 is missing), the pictures' letters coming sooner, and the world map's line between the satellite and the home while data crosses. The passes
-window and the planner do not show it yet [A].
+window and the planner show it since Radio 0.418.0 (below).
 
 - **A band for satellites alone** [A]: `PhobosRadio_XBand`, 8,025 to 8,400 MHz, the Earth exploration-satellite service's space-to-Earth band in
   the ITU Radio Regulations [to the agent's knowledge, unverified]. A new `BandDef.skyOnly` keeps it to a hop to or from a satellite: no call along
@@ -231,8 +231,12 @@ window and the planner do not show it yet [A].
   with an aperture efficiency of 55 % gives 45.6 dBi]. The feed is drawn on the dish's turning head, a ribbed horn with its converter in place of the
   plain feed (one paid picture, on the Picks page), and the upgrades' window now draws the head too (`CompSkyMount` as an `IPhobosUpgradePicture`, a
   head part's `with` and `without`), so the feed is seen before it is paid for.
-- **The passes window and the planner** [O: "Yes, in a later slice", the same day]: they are to show what the fast downlink brings beside 70 cm, in a
-  slice of their own.
+- **The passes window and the planner** [O: "Yes, in a later slice", the same day], built in Radio 0.418.0: a home's card in the passes window
+  adds a row for the fast downlink beside the 70 cm take [A: one row of two tiles, "Fast down" for the card's pass, then "Fast down now" while it is
+  up or "Fast down in a day"; the tile's tip names the station], or a note of what the home lacks. Sorting by the most carried takes the more of the
+  two. The planner's needs view gives each home one more line while a satellite with a fast downlink is in orbit [A]: about how much all of them bring
+  in a day and by which station, or what the home lacks, in the caution colour. **Cost**: nothing new a frame. Both windows read their figures when
+  they read afresh (every 250 ticks while open), from `SatelliteSky.Downlink`, whose link is kept a look and whose pass is summed once.
 - **Converted down at the feed** [A]: a new `BandDef.coaxMHz` says the frequency a band travels down the coax at. X-band's is 1,200 MHz [authored],
   as a downconverter at the feed gives it, so 20 m of the plain coax loses about 4.6 dB instead of about 12. Every coax loss goes through it
   (`FeedlineService`, the coax view).
@@ -325,4 +329,4 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   sky part's new `variants`, one to each building by its id.
 - **An idea of the owner's for a later round** [O, 12 Dec 2026: "The dish everything sits on could be a basis for other things too"]: the
   steel mounting plate at the focus as a shared base, so other feed-end gear (another band's feed, the preamp or the cooler) is drawn on it.
-- **Still open**: the passes window and planner showing the fast downlink [O: a later slice]; RS23's missile.
+- **Still open**: RS23's missile. The passes window and planner show the fast downlink since Radio 0.418.0.

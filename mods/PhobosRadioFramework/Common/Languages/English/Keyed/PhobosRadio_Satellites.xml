@@ -104,7 +104,7 @@
   <PhobosSatPlan_CoverSum>{HOURS} h of 24 covered; longest gap {GAP} h</PhobosSatPlan_CoverSum>
   <PhobosSatPlan_CoverNever>No satellite passes here</PhobosSatPlan_CoverNever>
   <!-- Radio 0.239.0 (SPL6, SPL8). -->
-  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that relay calls, and mail and data through those that carry it. A far ground station needs data only. A town you order mail from, and an aircraft in flight, count only the hours one satellite sees both it and home. A radio telescope needs to pass over a home or a ground station to send what it hears. Add a place you plan to settle or reach, or a town, and say what it will need.</PhobosSatPlan_NeedsNote>
+  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that relay calls, and mail and data through those that carry it. A far ground station needs data only. A town you order mail from, and an aircraft in flight, count only the hours one satellite sees both it and home. A radio telescope needs to pass over a home or a ground station to send what it hears. While a recon satellite with a fast downlink is in orbit, each home also shows what it brings down in a day, or what the home lacks to hear it. Add a place you plan to settle or reach, or a town, and say what it will need.</PhobosSatPlan_NeedsNote>
   <PhobosSatPlan_NeedTown>{NAME} (town)</PhobosSatPlan_NeedTown>
   <PhobosSatPlan_NeedAircraft>{NAME} (in flight)</PhobosSatPlan_NeedAircraft>
   <PhobosSatPlan_NeedTelescopeName>{NAME} (telescope)</PhobosSatPlan_NeedTelescopeName>
@@ -117,6 +117,7 @@
   <PhobosSatPlan_NeedData>Data: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedData>
   <!-- A need another mod adds through the satellite kit (Radio 0.395.0, SK10): its own name first. -->
   <PhobosSatPlan_NeedOther>{NEED}: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedOther>
+  <PhobosSatPlan_NeedFast>Fast downlink: about {SIZE} a day, by {STATION}</PhobosSatPlan_NeedFast>
   <PhobosSatPlan_NeedVoiceShort>Talk</PhobosSatPlan_NeedVoiceShort>
   <PhobosSatPlan_NeedDataShort>Data</PhobosSatPlan_NeedDataShort>
   <PhobosSatPlan_NeedWithTrial>With the trial satellite: {HOURS} h</PhobosSatPlan_NeedWithTrial>

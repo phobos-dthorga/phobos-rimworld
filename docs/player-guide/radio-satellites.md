@@ -93,6 +93,9 @@ satellites** (after communications satellites), make one at the fabrication benc
   upgrade and, on its coax, **a base station or radio terminal with the X-band receiver** upgrade (both after Recon satellites research).
 - **With both, its memory empties in a pass or two.** Without them, pictures still come down on 70 cm, a few a pass.
 - **The satellite's inspect text says which station hears it** and about how much a pass brings, or what your home is missing.
+- **The passes window shows it beside the 70 cm take**: a home's card adds **Fast down** (this pass) and **Fast down in a day** (or
+  **Fast down now** while it is up), or says what the home lacks. The planner's **Needs** view shows each home's fast downlink for a day,
+  so you can see where a dish would pay.
 - **X-band only ever links a station with a satellite**: the receiver never carries a call, and the station keeps its other bands as before.
 
 ### Turning off the track

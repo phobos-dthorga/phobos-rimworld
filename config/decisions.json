@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "computers-busy-until-jobs",
-      "question": "Until computers have jobs to run (the kit's slice 7), how much should a running desktop or server rack draw?",
-      "context": "The computer and heat systems are built on the shared machine model (Framework 0.631.0); the desktop and rack come next in D'thorga Radio Framework. CK9 says idle parts draw a third, but a computer is idle only between jobs, and no jobs exist yet. The example desktop draws 464 W at the wall at work and a third of that idle, and warms its room by what it draws.",
-      "options": [
-        {
-          "id": "busy",
-          "label": "Busy all the time while switched on",
-          "detail": "Full draw and full heat whenever it runs: the room warms as it would at work, and heat can slow or stop it, so all of MH1 to MH4 can be seen in play now"
-        },
-        {
-          "id": "idle",
-          "label": "Idle until jobs come",
-          "detail": "A third of the parts' draw, so little heat: it never slows or stops for heat until jobs exist"
-        },
-        {
-          "id": "switch",
-          "label": "A switch on the machine: at work or idle",
-          "detail": "The player chooses per machine; a button on its gizmo bar until jobs replace it"
-        }
-      ],
-      "lean": "busy",
-      "why": "A computer switched on with nothing to do is rare in a colony that built one for a purpose, and it lets the heat rules be seen and tested before jobs exist; jobs will replace it with the real share",
-      "from": "docs/development/computers-kit.md",
-      "asked": "2026-12-12"
-    },
-    {
       "id": "tank-items-barrel-munition-room",
       "question": "Now that a tank counts fecal sludge barrels and FSX or prometheum one item to one unit, how many should a full tank hold?",
       "context": "The owner chose one item to one unit (12 Dec 2026) for wastepacks, barrels and munitions, and 1,000 wastepacks in the Ullage's high-volume tank (3,300), up from 110. Barrels and munitions were left filling the same room as before (Framework 0.632.0, Vehicles 0.156.0): 25 units of room a barrel and 10 an item, so the high-volume tank holds 132 barrels or 330 items. Weight is each item's own: 20 kg a barrel, 0.5 kg an item.",

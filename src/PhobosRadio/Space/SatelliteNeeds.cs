@@ -27,6 +27,13 @@ public sealed class SatelliteNeed
     public float Voice, VoiceGap, Data, DataGap, VoiceTrial = -1f, DataTrial = -1f;
     /// <summary>The longest gap it bears, as a share of the day: a telescope's memory fills after that; 1 for every other.</summary>
     public float GapLimit = 1f;
+    /// <summary>
+    /// For a home, while a satellite in orbit has its own fast downlink (Radio 0.418.0, RS7): what those downlinks bring it in a day and by which
+    /// station, or what it lacks to hear them. Empty for every other line, and while no satellite has one.
+    /// </summary>
+    public string FastDown = "";
+    /// <summary>Whether <see cref="FastDown"/> says the home hears no fast downlink.</summary>
+    public bool FastMissing;
 
     /// <summary>Short of what it wants: talk less than half the day, no data at all, or a gap longer than it bears.</summary>
     public bool Short => WantsVoice && Voice < 0.5f || WantsData && (Data <= 0f || DataGap > GapLimit);
@@ -47,8 +54,14 @@ public static class SatelliteNeeds
     {
         var needs = new List<SatelliteNeed>();
         // Radio 0.258.0 (radio-from-orbit.md, OH3): every home a satellite may serve, a home in orbit too.
+        bool fast = Satellites.InOrbit().Any(static satellite => !satellite.Dead && satellite.DownlinkRadio != null);
         foreach (Map map in Find.Maps)
-            if (SatelliteSky.HomeUnder(map) && map.Parent is { } home) needs.Add(Over(new SatelliteNeed { Label = home.LabelCap, Kind = SatelliteNeedKind.Home, Tile = map.Tile }, trial));
+            if (SatelliteSky.HomeUnder(map) && map.Parent is { } home)
+            {
+                SatelliteNeed line = Over(new SatelliteNeed { Label = home.LabelCap, Kind = SatelliteNeedKind.Home, Tile = map.Tile }, trial);
+                if (fast) FastDown(line, map);
+                needs.Add(line);
+            }
         foreach (IGroundSite site in GroundStations.Sites())
             if (site is WorldObject place) needs.Add(Over(new SatelliteNeed { Label = place.LabelCap, Kind = SatelliteNeedKind.GroundStation, Tile = place.Tile, WantsVoice = false }, trial));
         Towns(needs, trial);
@@ -72,6 +85,26 @@ public static class SatelliteNeeds
         }
         List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialTrack ? SpansOver(trialTrack, trial.Clock(Find.TickManager.TicksAbs), 0.0, Color.white) : null;
         return Sum(line, talk, data, trial, ghost);
+    }
+
+    /// <summary>
+    /// What the fast downlinks of the satellites in orbit bring a home in a day (Radio 0.418.0, RS7), so the planner shows where a dish would earn
+    /// its keep: the sum of each one's day by the station that hears it best, or the gear the home lacks. Read with the needs, every 250 ticks
+    /// while the view is open; each downlink's figures are <see cref="SatelliteSky.Downlink"/>'s, kept there.
+    /// </summary>
+    static void FastDown(SatelliteNeed line, Map home)
+    {
+        double bits = 0, most = 0;
+        Thing? best = null;
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        {
+            if (satellite.Dead || satellite.DownlinkRadio == null || SatelliteSky.Downlink(satellite, home) is not { Sky: { DayDownBits: > 0 } sky, Station: { } station }) continue;
+            bits += sky.DayDownBits;
+            if (sky.DayDownBits > most) (most, best) = (sky.DayDownBits, station);
+        }
+        line.FastMissing = best == null;
+        line.FastDown = best == null ? "PhobosRadioSky_FastDownNone".Translate(line.Label.Named("HOME")).Resolve()
+            : "PhobosSatPlan_NeedFast".Translate(RadioData.Size(bits).Named("SIZE"), best.LabelShort.Named("STATION")).Resolve();
     }
 
     // ---- Two ends that must see one satellite ----

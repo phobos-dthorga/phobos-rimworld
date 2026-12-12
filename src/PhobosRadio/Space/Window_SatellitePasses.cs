@@ -15,11 +15,12 @@ namespace Phobos.Radio.UI;
 /// <summary>
 /// Every satellite of the player's crossing the sky of every home (Radio 0.103.0; redrawn as the sky arc in 0.144.0, docs/development/radio-data-links.md,
 /// DL10, DL11 and DL53): the pass under way or the next one, how high it climbs, and for one that carries mail what the pass carries each way.
+/// Since Radio 0.418.0 (RS7) a recon satellite's own fast downlink has a row of its own beside the 70 cm take, or a note of what the home lacks.
 /// Presentation only: the figures are <see cref="SatelliteSky"/>'s, read again at most every 250 ticks.
 /// </summary>
 public class Window_SatellitePasses : KitPanel
 {
-    const float SkyWidth = 400f, SkyHeight = 176f, SpeedsHeight = 46f, HeaderHeight = 30f, CardGap = 12f, NeverHeight = 22f;
+    const float SkyWidth = 400f, SkyHeight = 176f, SpeedsHeight = 46f, HeaderHeight = 30f, CardGap = 12f, NeverHeight = 22f, FastRowHeight = 44f;
 
     Vector2 scroll;
     readonly List<SkyCard> cards = new();
@@ -68,6 +69,9 @@ public class Window_SatellitePasses : KitPanel
         if (cards.FirstOrDefault(card => card.Figures != null) is { Figures: { } figures } one && Seen.Wants("radio.sky-arc", null, one.Satellite.Geostationary ? "geostationary" : "low"))
             Seen.Note("radio.sky-arc", null, one.Satellite.Label + " over " + one.Place, one.Satellite.Geostationary ? "geostationary" : "low",
                 new[] { new KeyValuePair<string, double>("downMegabytes", figures.DownBits / 8e6), new KeyValuePair<string, double>("upMegabytes", figures.UpBits / 8e6) });
+        if (Seen.Wants("radio.fast-downlink-shown", null, "passes") && cards.FirstOrDefault(card => card.Fast != null) is { Fast: { } fast } heard)
+            Seen.Note("radio.fast-downlink-shown", null, heard.Satellite.Label + " over " + heard.Place + " by " + heard.FastStation, "passes",
+                new[] { new KeyValuePair<string, double>("passMegabytes", fast.DownBits / 8e6), new KeyValuePair<string, double>("dayMegabytes", fast.DayDownBits / 8e6) });
     }
 
     void Add(SkyCard card)
@@ -80,7 +84,8 @@ public class Window_SatellitePasses : KitPanel
     void Sort()
     {
         // Radio 0.235.0: by what a day's passes carry, since with the planet turning they differ.
-        List<SkyCard> sorted = (byTake ? cards.OrderByDescending(card => card.Figures?.DayDownBits ?? -1).ThenBy(card => card.RisesInTicks)
+        // Radio 0.418.0: a card's take is the more of its two ways down, as the pictures go by whichever carries more.
+        List<SkyCard> sorted = (byTake ? cards.OrderByDescending(card => System.Math.Max(card.Figures?.DayDownBits ?? -1, card.Fast?.DayDownBits ?? -1)).ThenBy(card => card.RisesInTicks)
             : cards.OrderBy(card => card.UpNow ? -1 : card.RisesInTicks).ThenByDescending(card => card.Figures?.DownBits ?? -1)).ToList();
         cards.Clear();
         cards.AddRange(sorted);
@@ -138,7 +143,7 @@ public class Window_SatellitePasses : KitPanel
 
     static bool ShowsSpeeds(SkyCard card) => card.Figures != null && !card.Track!.Always;
 
-    static float CardHeight(SkyCard card) => HeaderHeight + SkyHeight + (ShowsSpeeds(card) ? SpeedsHeight + 2f : 0f) + CardGap;
+    static float CardHeight(SkyCard card) => HeaderHeight + SkyHeight + (ShowsSpeeds(card) ? SpeedsHeight + 2f : 0f) + (card.Fast != null ? FastRowHeight : 0f) + CardGap;
 
     static void Card(Rect rect, SkyCard card)
     {
@@ -198,10 +203,24 @@ public class Window_SatellitePasses : KitPanel
                 Tile("PhobosRadioSat_TileDayUp".Translate(), RadioData.Size(figures.DayUpBits), SkyArc.UpColour, "PhobosRadioSat_TileDayTip".Translate());
             }
         }
+        // Radio 0.418.0 (RS7): the satellite's own fast downlink, down only, beside the 70 cm take.
+        if (card.Fast is { } fast)
+        {
+            if (at % 2 == 1) at++;
+            string tip = "PhobosRadioSat_TileFastTip".Translate(card.FastStation!.Named("STATION")).Resolve();
+            Tile("PhobosRadioSat_TileFast".Translate(), RadioData.Size(card.Track.Always ? fast.DownBits : fast.PassAt(clock).Down), SkyArc.DownColour, tip);
+            if (card.UpNow && !card.Satellite.Silent && !card.Track.Always)
+            {
+                double down = fast.SpeedAt(clock).Down;
+                Tile("PhobosRadioSat_TileFastNow".Translate(), down > 0 ? RadioData.Speed(down) : "PhobosRadio_DataNone".Translate().Resolve(), SkyArc.DownColour, tip);
+            }
+            else if (!card.Track.Always) Tile("PhobosRadioSat_TileFastDay".Translate(), RadioData.Size(fast.DayDownBits), SkyArc.DownColour, "PhobosRadioSat_TileDayTip".Translate());
+        }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
             : (card.Satellite.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_PassNote" : card.Satellite.Payload.telescope != null ? "PhobosRadioSky_PassNote" : card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
         if (card.OnBy != null) note = card.OnBy;
         if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
+        if (card.FastMissing) note += " " + "PhobosRadioSky_FastDownNone".Translate(card.Place.Named("HOME")).Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet)) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);
     }

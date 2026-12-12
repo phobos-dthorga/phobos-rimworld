@@ -54,6 +54,9 @@ default; the setup wizard asks it where a mod brings computers). On, a computer'
   vehicles' parts also use) keeps its rate, twice as fast while hot and a disk by its room only past 60 °C, and its ladder of worn,
   slowing and failed is now the computer system's stages, so both wear settings reach a computer's parts, disks included, as the
   owner chose on 12 Dec 2026 until disk arrays are built. Nothing in play used the old rule.
+- **A running computer is idle until jobs come**: switched on with nothing to do, it draws its parts' idle third, so it warms its room
+  a little and never gets hot enough to slow or stop; the parts window's heat and temperature are figured at that draw. The owner's
+  answer of 12 Dec 2026, "Idle until jobs come"; jobs will set the real share.
 
 ## [0.630.0] - 2026-12-12 - Draft
 

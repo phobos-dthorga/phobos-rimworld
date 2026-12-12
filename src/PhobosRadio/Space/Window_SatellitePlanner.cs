@@ -287,6 +287,9 @@ public class Window_SatellitePlanner : KitPanel
                 if (line.Tile.Valid) otherCover[line] = otherNeeds.Select(need => SpaceCover.NeedOver(line.Tile, need)).ToList();
         if (needs.Count > 0 && Seen.Wants("radio.satellite-needs"))
             Seen.Note("radio.satellite-needs", null, needs.Count + " places", null, new[] { new KeyValuePair<string, double>("places", needs.Count) });
+        // Radio 0.418.0 (RS7): a home's fast downlink line, once one is shown.
+        if (Seen.Wants("radio.fast-downlink-shown", null, "planner") && needs.FirstOrDefault(static line => line.FastDown.Length > 0) is { } fast)
+            Seen.Note("radio.fast-downlink-shown", null, fast.Label + ": " + fast.FastDown, "planner");
         // The needs owed from slice 16 (Radio 0.256.0): towns, aircraft and telescopes, each noted once it is seen.
         foreach (SatelliteNeedKind kind in new[] { SatelliteNeedKind.Town, SatelliteNeedKind.Aircraft, SatelliteNeedKind.Telescope })
             if (Seen.Wants("radio.satellite-needs-more", null, kind.ToString()) && needs.Count(line => line.Kind == kind) is > 0 and var count)
@@ -299,8 +302,9 @@ public class Window_SatellitePlanner : KitPanel
         y += KitText.Quiet(new Rect(rect.x, y, rect.width - 230f, 60f), "PhobosSatPlan_NeedsNote".Translate()) + 6f;
         if (Widgets.ButtonText(new Rect(rect.xMax - 220f, rect.y, 220f, 28f), "PhobosSatPlan_AddPlace".Translate())) PickPlace();
         var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
-        // Each other mod's need adds a line under every place (Radio 0.395.0, SK10).
-        float LineHeight = 2f * 20f + 10f + otherNeeds.Count * 18f;
+        // Each other mod's need adds a line under every place (Radio 0.395.0, SK10); a fast downlink one more (Radio 0.418.0, RS7).
+        float fastHeight = needs.Any(static line => line.FastDown.Length > 0) ? 18f : 0f;
+        float LineHeight = 2f * 20f + 10f + fastHeight + otherNeeds.Count * 18f;
         var view = new Rect(0f, 0f, list.width - 16f, needs.Count * LineHeight);
         Widgets.BeginScrollView(list, ref scroll, view);
         for (int i = 0; i < needs.Count; i++)
@@ -316,10 +320,17 @@ public class Window_SatellitePlanner : KitPanel
             float x = row.x + 236f;
             if (line.WantsVoice) Need(new Rect(x, row.y + 2f, 250f, 40f), "PhobosSatPlan_NeedVoice", line.Voice, line.VoiceGap, line.VoiceTrial);
             if (line.WantsData) Need(new Rect(x + 256f, row.y + 2f, 250f, 40f), "PhobosSatPlan_NeedData", line.Data, line.DataGap, line.DataTrial);
+            if (line.FastDown.Length > 0)
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, line.FastMissing ? KitColours.Caution : KitColours.Quiet))
+                {
+                    var fastRect = new Rect(x, row.y + 46f, row.width - x, 18f);
+                    Widgets.Label(fastRect, line.FastDown.Truncate(fastRect.width));
+                    TooltipHandler.TipRegion(fastRect, line.FastDown);
+                }
             if (otherCover.TryGetValue(line, out List<(float Covered, float Gap)>? others))
                 using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
                     for (int k = 0; k < others.Count; k++)
-                        Widgets.Label(new Rect(x, row.y + 46f + k * 18f, row.width - x, 18f), "PhobosSatPlan_NeedOther".Translate(otherNeeds[k].Label!().Named("NEED"),
+                        Widgets.Label(new Rect(x, row.y + 46f + fastHeight + k * 18f, row.width - x, 18f), "PhobosSatPlan_NeedOther".Translate(otherNeeds[k].Label!().Named("NEED"),
                             (others[k].Covered * 24f).ToString("0.#").Named("HOURS"), (others[k].Gap * 24f).ToString("0.#").Named("GAP")));
             if (line.Planned is { } planned)
             {
