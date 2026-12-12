@@ -1,0 +1,27 @@
+[
+  {
+    "name": "computer-data-switch",
+    "title": "Network switch, a 1x1 box that joins data cable (PhobosRadio_DataSwitch)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/Desktop.png",
+        "role": "our approved desktop computer, seen from above: match its style, outline weight and steel palette only; draw a completely different, much smaller object, a network switch box"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_DataSwitch: a network switch, a building 1 by 1 cells (Graphic_Single, no rotation)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/DataSwitch.png",
+      "size": "a 1x1 building drawn at 1 by 1 cells; requested at 1024, shipped at 128 by 128",
+      "why": "in the game world, so the paid route (the owner's rule); one try (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks the card; the Def ships with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of: a small steel network switch box standing on the floor, seen from above: a squat rectangular dark grey steel case, wider than it is deep, with rounded corners and a thin darker rim; along its front edge a neat row of eight small square cable sockets, two of them with short blue cable plugs in them; a small round vent grille on its top, and a row of tiny green status lights beside the sockets. Two short blue cables leave its back edge and stop at the canvas's edge.\n\nSquare canvas, plain pure white background, the object centred and filling about 60 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  }
+]
