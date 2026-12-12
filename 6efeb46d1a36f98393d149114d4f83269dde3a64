@@ -1,0 +1,12 @@
+The message above is wrong: it was reused by mistake from commit 7acc4519e. This commit is:
+
+Radio Framework 0.409.0: a beaten town asks who takes it (CS4; the owner's answer "Ask each time", 12 Dec 2026)
+
+With a client and RimPacts absent, beating a town brings a letter: each
+client that could take it, nearest first, with its distance, or "Raze it",
+which runs the game's own razing. The game's razing waits while the letter
+stands; a town whose map is left before the answer stays its old faction's.
+The letter cannot be right-click dismissed (it would only be asked again).
+
+The cs-beaten-town decision is acted on and removed from
+config/decisions.json. Test row 2336 now covers the letter and the razing.
