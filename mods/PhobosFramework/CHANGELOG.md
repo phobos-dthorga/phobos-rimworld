@@ -4,6 +4,11 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+### Added
+
+- **Who holds a town, apart from who owns it**: one lookup for every mod of ours, reading the occupier RimPacts' World War writes in
+  its own list, so all our systems agree about an occupied town. Without RimPacts it will answer from a World War of ours.
+
 ## [0.633.1] - 2026-12-13 - Draft
 
 No setting is new.

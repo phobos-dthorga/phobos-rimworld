@@ -17,6 +17,8 @@ namespace Phobos.Tools.EconomyReplay;
 /// <para>A town's own turn is the rule's (<see cref="EconomyPlace.Turn"/>), as the game runs it. What stays here is the order <c>LivingEconomy.Turn</c>
 /// in the radio mod keeps around it (towns, then their spill, then factions, then the world), which reads the game's towns there and the
 /// history here: a change to that order is made in both.</para>
+/// <para>One known difference (Framework 0.635.0, WW2): the game adds an occupied town's output to its holder's faction; a save keeps no history of who held
+/// what when, so here each town's group is its owner as saved.</para>
 /// </summary>
 public static class Program
 {

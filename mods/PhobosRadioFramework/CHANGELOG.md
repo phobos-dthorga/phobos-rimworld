@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Changed
+
+- **A town an enemy holds in a World War counts as theirs** (WW2 of replacing RimPacts). RimPacts keeps an occupied town's owner and
+  writes the occupier in a list of its own, so until now the economy, the radio's news of towns changing hands, the air war and client
+  states all saw the pre-war owner of every occupied town (157 in your world). Now an occupied town's output goes to its holder, its
+  news tells who holds it, strikes go by who holds it, and a client's town held by the enemy gives it nothing. Towns occupied before
+  this update are taken as they stand, without a message for each.
+
 ## [0.420.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

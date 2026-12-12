@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using Phobos.Framework;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -26,9 +26,6 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class RimPactsOccupation
 {
-    const string ComponentTypeName = "RimPacts.WorldComponent_RimPacts";
-    const string LedgerField = "wwOccupier";
-
     /// <summary>RimPacts' counter that tells its own caches the ledger changed; it raises it whenever it writes the ledger.</summary>
     const string LedgerVersionField = "wwCountVer";
 
@@ -86,14 +83,8 @@ public static class RimPactsOccupation
         return new Freed(true, people.Count, guards.Count, things.Count);
     }
 
-    /// <summary>RimPacts' ledger, live (writes change RimPacts' own state), or null without RimPacts or when its shape has changed.</summary>
-    static Dictionary<int, int>? Ledger(out WorldComponent? component)
-    {
-        component = null;
-        if (Find.World == null || OptionalMods.TypeNamed(ComponentTypeName) is not { } type) return null;
-        component = Find.World.components.FirstOrDefault(each => type.IsInstanceOfType(each));
-        return component != null && AccessTools.Field(type, LedgerField)?.GetValue(component) is Dictionary<int, int> ledger ? ledger : null;
-    }
+    /// <summary>RimPacts' ledger, live (writes change RimPacts' own state), or null without RimPacts or when its shape has changed: read by the Framework's one reader.</summary>
+    static Dictionary<int, int>? Ledger(out WorldComponent? component) => TownHolders.RimPactsLedger(out component);
 
     static Faction? FactionByLoadId(int id) => Find.FactionManager.AllFactionsListForReading.FirstOrDefault(faction => faction.loadID == id);
 }
