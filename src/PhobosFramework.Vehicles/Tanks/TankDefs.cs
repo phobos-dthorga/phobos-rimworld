@@ -36,6 +36,18 @@ public class PhobosTankContentsDef : Def
     public TankFoodStatus foodStatus = TankFoodStatus.Auto;
     /// <summary>The mass balance: what one unit adds to the vehicle.</summary>
     public float kilogramsPerUnit = 1f;
+    /// <summary>
+    /// How much of a tank's capacity one unit of this load takes (Framework 0.632.0; the owner's choice of 12 Dec 2026, that a load carried as
+    /// items counts one item to one unit). 1 for a fluid counted in the tank's own units; a wastepack takes 3.3, so a 3,300-unit tank holds
+    /// 1,000 of them. The pump moves capacity, so a load that takes more room moves fewer units an hour; leaks, venting and a blast follow
+    /// the room it fills.
+    /// </summary>
+    public float roomPerUnit = 1f;
+    /// <summary>
+    /// What a save from before Framework 0.632.0 counted as one unit of this load: that many of its saved units make one of today's (thirty
+    /// to a wastepack), converted once when the save loads. 1 for a load whose count did not change.
+    /// </summary>
+    public float savedUnitsPerUnit = 1f;
     /// <summary>Burns, and may explode when the tank is destroyed under it.</summary>
     public bool flammable;
     /// <summary>Puts out fires: a helicopter's water bucket may fill from a tank holding it (Framework 0.187.0, EM21). Water.</summary>
@@ -72,6 +84,12 @@ public class PhobosTankContentsDef : Def
 
     public bool Vents => !float.IsNaN(ventsAbove);
 
+    /// <summary>The units of this load a share of a tank's capacity holds.</summary>
+    public float UnitsIn(float room) => Phobos.Framework.Rules.TankRule.UnitsInRoom(room, roomPerUnit);
+
+    /// <summary>The share of a tank's capacity these units fill.</summary>
+    public float RoomOf(float units) => Phobos.Framework.Rules.TankRule.RoomOfUnits(units, roomPerUnit);
+
     /// <summary>The item this load is eaten as, and how many units make one: its item port's thing, when that is food a person may eat for
     /// nutrition (nutrient paste's paste meal; not beer or wort). Null for any other load. A tank's compartments and a building's store
     /// (the Billy's paste tap) both read it (Framework 0.347.0).</summary>
@@ -102,6 +120,8 @@ public class PhobosTankContentsDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (kilogramsPerUnit < 0f) yield return "kilogramsPerUnit is negative";
+        if (roomPerUnit <= 0f) yield return "roomPerUnit must be above zero";
+        if (savedUnitsPerUnit <= 0f) yield return "savedUnitsPerUnit must be above zero";
         if (ports.Count == 0) yield return "no ports: it could never be loaded or unloaded";
         if (float.IsNaN(thickensBelow) != float.IsNaN(thickestAt)) yield return "thickensBelow and thickestAt must be given together";
         if (VehicleSystemsSettings.UnknownFlag(thickensOnlyWithSetting, "thickensOnlyWithSetting") is { } unknown) yield return unknown;

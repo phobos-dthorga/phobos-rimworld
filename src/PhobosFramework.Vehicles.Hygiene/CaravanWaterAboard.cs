@@ -100,7 +100,7 @@ public sealed class WaterAboard : CaravanWater.ISource
                 foreach (TankCompartment compartment in tank.Compartments)
                 {
                     if (compartment.contents != null && Waters.Contains(compartment.contents))
-                        room += System.Math.Max(0f, tank.CompartmentCapacity - compartment.amount);
+                        room += System.Math.Max(0f, tank.CapacityOf(compartment) - compartment.amount);
                 }
             }
             if (carrier.GetComp<CompPhobosCrewWater>() is { } crew) room += System.Math.Max(0f, crew.Capacity - crew.Litres);

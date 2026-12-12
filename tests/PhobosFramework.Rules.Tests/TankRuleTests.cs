@@ -143,6 +143,28 @@ public class TankRuleTests
     public void CompartmentsDivideTheTankEqually(float capacity, int compartments, float expected) =>
         Assert.Equal(expected, TankRule.CompartmentCapacity(capacity, compartments), 3);
 
+    [Theory]
+    [InlineData(3300f, 3.3f, 1000f)]
+    [InlineData(3300f, 1f, 3300f)]
+    [InlineData(3300f, 0f, 3300f)]
+    public void ALoadThatTakesMoreRoomFitsFewerUnits(float room, float roomPerUnit, float expected) =>
+        Assert.Equal(expected, TankRule.UnitsInRoom(room, roomPerUnit), 2);
+
+    [Theory]
+    [InlineData(1000f, 3.3f, 3300f)]
+    [InlineData(104f, 25f, 2600f)]
+    [InlineData(50f, -1f, 50f)]
+    public void UnitsFillTheirShareOfTheTank(float units, float roomPerUnit, float expected) =>
+        Assert.Equal(expected, TankRule.RoomOfUnits(units, roomPerUnit), 2);
+
+    [Theory]
+    [InlineData(3120f, 30f, 104f)]
+    [InlineData(250f, 25f, 10f)]
+    [InlineData(800f, 1f, 800f)]
+    [InlineData(800f, 0f, 800f)]
+    public void AnOldSaveIsCountedInTodaysUnits(float saved, float savedUnitsPerUnit, float expected) =>
+        Assert.Equal(expected, TankRule.FromSavedUnits(saved, savedUnitsPerUnit), 3);
+
     [Fact]
     public void AStrongerLoadHasALargerBlast() => Assert.Equal(16.8f, TankRule.ExplosionRadius(4500f, 4500f, 12f, 1.4f), 3);
 

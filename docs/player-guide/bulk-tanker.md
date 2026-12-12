@@ -51,6 +51,11 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 | Fecal sludge (Dubs Bad Hygiene) | Septic tanks and barrels; the [shower trailer](trailers.md#pintle-shower-trailer)'s waste tank | |
 | Napalm (Rimefeller) | Stacks and barrels | |
 
+**Toxic sludge, fecal sludge, FSX and prometheum are counted in whole items**: the tank reads "104 of 1,000 wastepacks", not
+units of liquid. Each still takes its share of the tank's room: a wastepack 3.3 units, a barrel 25, an FSX or prometheum item 10.
+So the high-volume tank (3,300) holds 1,000 wastepacks (about 6 tonnes), the general tank (3,000) 909, and the insulated tank
+(2,700) 818.
+
 **With Rimefeller**, park it with its engine off against a pipeline, a compartment set to crude oil or chemfuel: it lays hidden
 pipeline beneath itself and pumps to and from Rimefeller's tanks.
 

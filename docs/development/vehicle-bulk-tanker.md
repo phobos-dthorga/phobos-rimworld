@@ -1,6 +1,6 @@
 # The bulk tanker: design (8 Nov 2026)
 
-**Status (2 Dec 2026):** bulk selling built (Framework 0.401.0, [below](#bulk-selling-owners-cards-2-dec-2026-built-in-framework-04010)); first built in D'thorga Framework 0.34.0 and D'thorga Vehicles 0.12.0 (8 Nov 2026), the first vehicle of ours,
+**Status (12 Dec 2026):** loads carried as items counted one item to one unit (Framework 0.632.0, [below](#as-built-loads-counted-as-items-12-dec-2026-dthorga-framework-06320-and-dthorga-vehicles-01560-drafts)); bulk selling built (Framework 0.401.0, [below](#bulk-selling-owners-cards-2-dec-2026-built-in-framework-04010)); first built in D'thorga Framework 0.34.0 and D'thorga Vehicles 0.12.0 (8 Nov 2026), the first vehicle of ours,
 and grown since: the second wave of fluids (Framework 0.35.0, Vehicles 0.13.0), compartments (0.37.0, 0.15.0), bulk buying at a
 settlement (0.38.0, 0.16.0), chemfuel into generators and crude through Rimefeller's pipeline (Framework 0.109.0, Vehicles 0.52.0), and
 an electric pump that runs on the battery with the engine off (Framework 0.116.0, Vehicles 0.57.0), and an upgrade tree that branches
@@ -291,7 +291,8 @@ made generic so other containers can be added, "and perhaps vice versa". The des
   own, which any mod can add in XML (`TankPort` subclasses).
 - **Pumping a store out is opt-in per load** (`holdsLoad`, agent choice): a chemfuel tanker on Load beside a generator would otherwise
   drain it. Only toxic sludge sets it so far.
-- **Units:** the load's `unitsPerItem` (30 units of sludge to a wastepack, the existing agent default) converts both ways through
+- **Units:** the load's `unitsPerItem` (30 units of sludge to a wastepack when this was written; one since Framework 0.632.0, see
+  "Loads counted as items" below) converts both ways through
   `TankRule.UnitsInStore` and `StoreFuelForUnits`, including the game's difficulty multiplier on a store, so nothing is made or lost.
   A refuelable store holds fractions of a pack (the container breaks its waste down by the day), so partial packs move; the item
   slot moves whole packs only.
@@ -303,6 +304,27 @@ made generic so other containers can be added, "and perhaps vice versa". The des
   never pumps from the player's buildings; a captured one, now the player's, works as any other. Nothing ticks: the ports run only
   on the pump's rare tick.
 - **For a next game:** none; this is RimWorld's own store and slot.
+
+## As built: loads counted as items (12 Dec 2026, D'thorga Framework 0.632.0 and D'thorga Vehicles 0.156.0, Drafts)
+
+**Why (owner, 12 Dec 2026):** the tank read "3,120 of 3,300 units of toxic sludge" beside a waste container counting whole packs, and
+the thirty units to a pack made 104 packs look like thousands. Of three ways offered (show packs first, show both, count a pack as one
+unit), **the owner chose one item to one unit**, for wastepacks, Dubs' fecal sludge barrels and Combat Extended's FSX and prometheum.
+
+- **A full tank holds 1,000 wastepacks** (owner's figure, "meet somewhere in the middle" between 110 and 3,300). Each load now says how
+  much of the tank's capacity one unit takes (`roomPerUnit`): a wastepack 3.3, so the Ullage's high-volume tank (3,300) holds 1,000, and its general (3,000) and insulated (2,700) tanks hold 909 and 818, other tanks in
+  proportion. **Barrels and munitions keep the room they took** (agent default, owner to revise): 25 a barrel, 10 an item, so a full
+  tank holds as many of them as before.
+- **Weight is the item's own**, as before: 6 kg a wastepack, 20 kg a barrel, 0.5 kg an FSX or prometheum item. So a full tank of
+  waste is now about 6 tonnes, against 660 kg at 110 packs. Pollution stays the game's six cells a pack.
+- **What follows the room, not the count:** the pump moves capacity (a wastepack's 3.3 a unit, so packs move faster than litres of
+  water, as each takes less room than the thirty units it had), and leaks, venting, a shell hit's loss, spill filth, the blast and the
+  engine's load all follow the share of the tank filled, so nothing there changes for barrels and munitions.
+- **The septic pump** draws Dubs' sewage at 25 to a barrel (`sewagePerUnit`).
+- **Saves:** each compartment notes that it counts in items; one without the note (an older save) is divided once, as it loads, by the
+  load's `savedUnitsPerUnit` (30, 25 and 10), so 3,120 units of sludge become 104 packs.
+- **Other factions' tankers:** unchanged; a raider's tank is converted on load like any other.
+- **For a next game:** none; the rules are `TankRule.UnitsInRoom`, `RoomOfUnits` and `FromSavedUnits`, game-free.
 
 ## Bulk trading and quests (owner's decisions, 9 Nov 2026; not built)
 

@@ -62,7 +62,7 @@ public sealed class Dialog_PhobosBulkOrder : KitDialog
         this.tank = tank;
         this.settlement = settlement;
         this.offer = offer;
-        count = new BulkOrderCount(offer.Sample, BulkOrderRule.MaxItems(tank.Space, offer.Port.unitsPerItem));
+        count = new BulkOrderCount(offer.Sample, BulkOrderRule.MaxItems(tank.SpaceFor(offer.Fluid), offer.Port.unitsPerItem));
     }
 
     protected override Vector2 WantedSize => new(460f, 240f);

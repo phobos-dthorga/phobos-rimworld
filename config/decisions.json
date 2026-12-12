@@ -26,6 +26,32 @@
       "why": "A computer switched on with nothing to do is rare in a colony that built one for a purpose, and it lets the heat rules be seen and tested before jobs exist; jobs will replace it with the real share",
       "from": "docs/development/computers-kit.md",
       "asked": "2026-12-12"
+    },
+    {
+      "id": "tank-items-barrel-munition-room",
+      "question": "Now that a tank counts fecal sludge barrels and FSX or prometheum one item to one unit, how many should a full tank hold?",
+      "context": "The owner chose one item to one unit (12 Dec 2026) for wastepacks, barrels and munitions, and 1,000 wastepacks in the Ullage's high-volume tank (3,300), up from 110. Barrels and munitions were left filling the same room as before (Framework 0.632.0, Vehicles 0.156.0): 25 units of room a barrel and 10 an item, so the high-volume tank holds 132 barrels or 330 items. Weight is each item's own: 20 kg a barrel, 0.5 kg an item.",
+      "options": [
+        {
+          "id": "as-before",
+          "label": "As before: 132 barrels, 330 items",
+          "detail": "Only the count changes; the load, its weight and its blast stay as they were"
+        },
+        {
+          "id": "like-wastepacks",
+          "label": "Raise them as the wastepacks were raised",
+          "detail": "About nine times more, as 110 wastepacks became 1,000: about 1,200 barrels (24 tonnes) or 3,000 items. The pump moves them faster too"
+        },
+        {
+          "id": "own-figures",
+          "label": "Figures of the owner's own",
+          "detail": "Say how many barrels and items a full high-volume tank should hold"
+        }
+      ],
+      "lean": "as-before",
+      "why": "The owner raised the wastepacks' figure on purpose and named no figure for the others; 1,200 barrels would be 24 tonnes on one truck, far past any other load",
+      "from": "docs/development/vehicle-bulk-tanker.md",
+      "asked": "2026-12-12"
     }
   ]
 }

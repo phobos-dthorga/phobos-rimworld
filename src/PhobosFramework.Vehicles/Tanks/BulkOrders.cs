@@ -109,7 +109,7 @@ public static class BulkOrders
             string? refused = tank.CannotHold(offer.Fluid);
             if (refused != null) return refused;
         }
-        if (BulkOrderRule.MaxItems(tank.Space, offer.Port.unitsPerItem) <= 0) return "PhobosVehicleSystems_TankBulkNoRoom".Translate().Resolve();
+        if (BulkOrderRule.MaxItems(tank.SpaceFor(offer.Fluid), offer.Port.unitsPerItem) <= 0) return "PhobosVehicleSystems_TankBulkNoRoom".Translate().Resolve();
         return null;
     }
 
@@ -126,7 +126,7 @@ public static class BulkOrders
         VehiclePawn vehicle = tank.Vehicle;
         string? refused = SettlementRefusal(vehicle, settlement) ?? OfferRefusal(tank, settlement, offer);
         int cost = BulkOrderRule.Cost(offer.PricePerItem, units, offer.Port.unitsPerItem);
-        if (refused == null && units > tank.Space) refused = "PhobosVehicleSystems_TankBulkNoRoom".Translate().Resolve();
+        if (refused == null && units > tank.SpaceFor(offer.Fluid)) refused = "PhobosVehicleSystems_TankBulkNoRoom".Translate().Resolve();
         if (refused == null && Silver(vehicle) < cost) refused = "PhobosVehicleSystems_TankBulkTooDear".Translate().Resolve();
         if (refused != null || vehicle.GetVehicleCaravan() is not { } caravan)
         {

@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- FSX and prometheum, ten units to the item, so a full general tank is 300 items, twelve stacks (agent default, 9 Nov 2026). Prometheum 'ignites on contact with oxygen', so it travels sealed in a pressure vessel and any spill burns. Blast factors and the detonation chance are authored. -->
+  <!-- FSX and prometheum, counted one item to one unit (the owner's choice of 12 Dec 2026). An item takes ten units of the tank's room, as
+       before, so a full tank holds as many items as it did (agent default, 9 Nov 2026); a save from before counted ten units to the item, and
+       is converted once on loading. 0.5 kg an item, the item's own weight. Prometheum 'ignites on contact with oxygen', so it travels
+       sealed in a pressure vessel and any spill burns. Blast factors and the detonation chance are authored; the blast follows the room the
+       load fills, so it is as before. -->
   <Phobos.VehicleSystems.PhobosTankContentsDef>
     <defName>PhobosTank_FSX</defName>
     <label>FSX</label>
     <description>High explosive, in bulk. Drive carefully.</description>
     <phase>Liquid</phase>
     <unitLabel>units</unitLabel>
-    <kilogramsPerUnit>0.05</kilogramsPerUnit>
+    <kilogramsPerUnit>0.5</kilogramsPerUnit>
+    <roomPerUnit>10</roomPerUnit>
+    <savedUnitsPerUnit>10</savedUnitsPerUnit>
     <flammable>true</flammable>
     <spillFilth>Filth_Fuel</spillFilth>
     <detonatesOnHit>0.25</detonatesOnHit>
@@ -16,7 +22,7 @@
     <ports>
       <li Class="Phobos.VehicleSystems.Port_Items">
         <thing>FSX</thing>
-        <unitsPerItem>10</unitsPerItem>
+        <unitsPerItem>1</unitsPerItem>
       </li>
     </ports>
   </Phobos.VehicleSystems.PhobosTankContentsDef>
@@ -26,13 +32,15 @@
     <description>An incendiary that lights itself the moment it meets the air.</description>
     <phase>Gas</phase>
     <unitLabel>units</unitLabel>
-    <kilogramsPerUnit>0.05</kilogramsPerUnit>
+    <kilogramsPerUnit>0.5</kilogramsPerUnit>
+    <roomPerUnit>10</roomPerUnit>
+    <savedUnitsPerUnit>10</savedUnitsPerUnit>
     <flammable>true</flammable>
     <ignitesWhenSpilled>true</ignitesWhenSpilled>
     <ports>
       <li Class="Phobos.VehicleSystems.Port_Items">
         <thing>Prometheum</thing>
-        <unitsPerItem>10</unitsPerItem>
+        <unitsPerItem>1</unitsPerItem>
       </li>
     </ports>
   </Phobos.VehicleSystems.PhobosTankContentsDef>

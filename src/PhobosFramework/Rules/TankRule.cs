@@ -66,7 +66,7 @@ public static class TankRule
 
     /// <summary>
     /// The tank units a building's fuel store stands for (Framework 0.349.0): the game counts a refuelable building's store as items times
-    /// its fuel multiplier, and a tank counts unitsPerItem to the item (thirty units of sludge to a wastepack). Nothing for a broken figure.
+    /// its fuel multiplier, and a tank counts unitsPerItem to the item (one to a wastepack since Framework 0.632.0). Nothing for a broken figure.
     /// </summary>
     public static float UnitsInStore(float storeFuel, float fuelMultiplier, float unitsPerItem) =>
         fuelMultiplier <= 0f || unitsPerItem <= 0f ? 0f : MathF.Max(0f, storeFuel) / fuelMultiplier * unitsPerItem;
@@ -92,6 +92,21 @@ public static class TankRule
 
     /// <summary>How much one of a tank's equal compartments holds. Filled alike, they still add up to the whole tank.</summary>
     public static float CompartmentCapacity(float capacity, int compartments) => capacity / MathF.Max(1, compartments);
+
+    /// <summary>
+    /// The units of a load a share of a tank's capacity holds, when one unit takes this much of it (Framework 0.632.0: a wastepack takes 3.3,
+    /// so 3,300 holds 1,000). A broken figure counts as one.
+    /// </summary>
+    public static float UnitsInRoom(float room, float roomPerUnit) => roomPerUnit > 0f ? room / roomPerUnit : room;
+
+    /// <summary>The share of a tank's capacity these units of a load fill: <see cref="UnitsInRoom"/> turned round.</summary>
+    public static float RoomOfUnits(float units, float roomPerUnit) => roomPerUnit > 0f ? units * roomPerUnit : units;
+
+    /// <summary>
+    /// A saved load counted in an older, smaller unit, in today's units (Framework 0.632.0: thirty saved units to a wastepack). A figure of one
+    /// or less leaves the load as it was.
+    /// </summary>
+    public static float FromSavedUnits(float saved, float savedUnitsPerUnit) => savedUnitsPerUnit > 1f ? saved / savedUnitsPerUnit : saved;
 
     /// <summary>The blast radius of a load, scaling with the cube root of what is aboard: the volume of a blast follows its energy.</summary>
     public static float ExplosionRadius(float amount, float referenceAmount, float referenceRadius, float factor = 1f, float maxRadius = float.MaxValue)

@@ -756,7 +756,7 @@ public sealed class CompPhobosRoute : VehicleComp
     static float LoadOf(CompPhobosTank tank) => tank.Compartments.Sum(c => c.amount);
 
     /// <summary>A compartment set to a contents with room for more of it, while the shell holds a load.</summary>
-    static bool Room(CompPhobosTank tank, TankCompartment c) => c.contents != null && c.amount < tank.CompartmentCapacity - 0.5f && tank.ShellTakesLoad;
+    static bool Room(CompPhobosTank tank, TankCompartment c) => c.contents != null && c.amount < tank.CapacityOf(c) - 0.5f && tank.ShellTakesLoad;
 
     static bool HasRoom(CompPhobosTank tank) => tank.Compartments.Any(c => Room(tank, c));
 

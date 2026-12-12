@@ -40,9 +40,18 @@ public class TankCompartment : IExposable
     /// ingredient ever mixed in stays until the compartment is emptied, as in a vat. Empty for loads that have none.
     /// </summary>
     public List<ThingDef> ingredients = new();
+    /// <summary>The amount is counted in today's units (Framework 0.632.0: a load carried as items, one item to one unit). False only while a
+    /// compartment from an older save loads, until its amount is converted.</summary>
+    bool countedInItems = true;
 
     public bool HasLoad => amount >= EmptyBelow;
     public float Kilograms => contents == null ? 0f : amount * contents.kilogramsPerUnit;
+
+    /// <summary>The units of its load a compartment of this much of the tank's capacity holds.</summary>
+    public float CapacityIn(float room) => contents?.UnitsIn(room) ?? room;
+
+    /// <summary>The share of the tank's capacity its load fills.</summary>
+    public float Room => contents?.RoomOf(amount) ?? amount;
 
     /// <summary>Adds what a load drawn in was made from.</summary>
     public void AddIngredients(IEnumerable<ThingDef>? more)
@@ -74,8 +83,15 @@ public class TankCompartment : IExposable
         Scribe_Values.Look(ref quality, "PhobosTankQuality");
         Scribe_Values.Look(ref treated, "PhobosTankTreated");
         Scribe_Collections.Look(ref ingredients, "PhobosTankIngredients", LookMode.Def);
+        Scribe_Values.Look(ref countedInItems, "PhobosTankItemUnits", false);
         // A fluid whose mod has gone: a load of nothing would break the tank's menus.
         if (Scribe.mode == LoadSaveMode.PostLoadInit && contents == null) amount = 0f;
+        // A save from before Framework 0.632.0 counted a load carried as items in smaller units (thirty to a wastepack): converted once.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && !countedInItems)
+        {
+            if (contents != null) amount = TankRule.FromSavedUnits(amount, contents.savedUnitsPerUnit);
+            countedInItems = true;
+        }
         // A save from before ingredients were kept, or an ingredient whose mod has gone.
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -166,8 +182,16 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     public IReadOnlyList<ThingDef> Ingredients => Selected.ingredients;
     /// <summary>A port adds what a load it drew in was made from.</summary>
     public void AddIngredients(IEnumerable<ThingDef>? more) => Selected.AddIngredients(more);
+    /// <summary>The share of the tank's capacity each compartment has. A load that takes more room a unit fits fewer units in it
+    /// (Framework 0.632.0): ask <see cref="CapacityOf"/> or <see cref="CapacityFor"/> for a load's units.</summary>
     public float CompartmentCapacity => TankRule.CompartmentCapacity(Capacity, Compartments.Count);
-    public float Space => Mathf.Max(0f, CompartmentCapacity - Selected.amount);
+    /// <summary>The units of its load a compartment holds when full.</summary>
+    public float CapacityOf(TankCompartment compartment) => compartment.CapacityIn(CompartmentCapacity);
+    /// <summary>The units of this load one compartment holds when full.</summary>
+    public float CapacityFor(PhobosTankContentsDef fluid) => fluid.UnitsIn(CompartmentCapacity);
+    public float Space => Mathf.Max(0f, CapacityOf(Selected) - Selected.amount);
+    /// <summary>Room for more of this load in the selected compartment, counted in its own units, whether or not it is chosen there yet.</summary>
+    public float SpaceFor(PhobosTankContentsDef fluid) => Mathf.Max(0f, CapacityFor(fluid) - Selected.amount);
     public bool HasLoad => Compartments.Any(c => c.HasLoad);
     public float LoadKilograms => Compartments.Sum(c => c.Kilograms);
 
@@ -190,7 +214,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         {
             TankFitting? fitting = Fitted;
             float capacity = fitting == null ? 0f : Capacity;
-            return capacity <= 0f ? 0f : Compartments.Sum(c => c.amount) / capacity * fitting!.loadWeight;
+            return capacity <= 0f ? 0f : Compartments.Sum(c => c.Room) / capacity * fitting!.loadWeight;
         }
     }
 
@@ -300,7 +324,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     {
         base.PostDraw();
         if (!PumpReady || mode == TankPumpMode.Hold || pumpStatus != null || Fitted == null) return;
-        float capacity = CompartmentCapacity;
+        float capacity = CapacityOf(Selected);
         if (capacity > 0f) Phobos.Framework.Interface.MapProgressBar.DrawOver(Vehicle, Amount / capacity);
     }
 
@@ -359,9 +383,9 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         }
         selected = Mathf.Clamp(selected, 0, compartments.Count - 1);
         SetOnlyContents();
-        float room = CompartmentCapacity;
         foreach (TankCompartment compartment in compartments)
         {
+            float room = CapacityOf(compartment);
             if (room <= 0f || compartment.amount <= room + 0.5f) continue;
             SpillOnGround(compartment.contents, compartment.amount - room);
             compartment.amount = room;
@@ -456,7 +480,8 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
             SpillOnGround(fluid, compartment.amount);
             if (fluid.flammable)
             {
-                burning += compartment.amount;
+                // The blast follows the room the load fills, however it is counted (Framework 0.632.0).
+                burning += compartment.Room;
                 factor = Mathf.Max(factor, fluid.explosionRadiusFactor);
                 damage ??= fluid.explosionDamage;
             }
@@ -475,11 +500,10 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     void Leak()
     {
         float integrity = Vehicle.GetStatValue(TankDefOf.Phobos_TankIntegrity);
-        float room = CompartmentCapacity;
         foreach (TankCompartment compartment in Compartments)
         {
             if (!compartment.HasLoad) continue;
-            float lost = TankRule.Leaked(room, integrity, Props.leakFractionPerHour, HoursPerRareTick, compartment.amount);
+            float lost = TankRule.Leaked(CapacityOf(compartment), integrity, Props.leakFractionPerHour, HoursPerRareTick, compartment.amount);
             if (lost <= 0f) continue;
             leaking = true;
             compartment.amount -= lost;
@@ -507,7 +531,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
                 Rupture();
                 return;
             }
-            compartment.amount = Mathf.Max(0f, compartment.amount - CompartmentCapacity * Props.ventFractionPerHour * HoursPerRareTick);
+            compartment.amount = Mathf.Max(0f, compartment.amount - CapacityOf(compartment) * Props.ventFractionPerHour * HoursPerRareTick);
             if (!compartment.HasLoad) compartment.Clear();
             AfterLoadChange();
             if (!ventWarned)
@@ -743,7 +767,8 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         pumpStatus = BatteryPumpRefusal();
         if (pumpStatus != null) return;
         if (ElectricPump && !Props.needsPumpPower && Vehicle.GetComp<CompPhobosVehicleSystems>() is { EngineRunning: false }) Seen.Note("vehicles.tank-pump-on-battery", Vehicle);
-        float rate = Vehicle.GetStatValue(TankDefOf.Phobos_PumpRate);
+        // The pump moves the tank's capacity: a load that takes more room a unit moves fewer units an hour (Framework 0.632.0).
+        float rate = fluid.UnitsIn(Vehicle.GetStatValue(TankDefOf.Phobos_PumpRate));
         if (mode == TankPumpMode.Load)
         {
             if (!ShellTakesLoad)
@@ -881,7 +906,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         if (fluid == null || !Vehicle.Spawned || units <= 0f) return;
         if (fluid.spillFilth != null)
         {
-            int count = Mathf.Clamp(Mathf.CeilToInt(units / 100f), 1, 6);
+            int count = Mathf.Clamp(Mathf.CeilToInt(fluid.RoomOf(units) / 100f), 1, 6);
             FilthMaker.TryMakeFilth(Vehicle.Position, Vehicle.Map, fluid.spillFilth, count);
         }
         if (fluid.ignitesWhenSpilled) FireUtility.TryStartFireIn(Vehicle.Position, Vehicle.Map, SpillFireSize, Vehicle);
@@ -909,7 +934,8 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
             Rupture();
             return;
         }
-        float lost = Mathf.Min(units, struck.amount);
+        // A hit throws out a share of the tank's capacity, counted in the load's own units (Framework 0.632.0).
+        float lost = Mathf.Min(struck.contents?.UnitsIn(units) ?? units, struck.amount);
         struck.amount -= lost;
         SpillOnGround(struck.contents, lost);
         if (!struck.HasLoad) struck.Clear();
@@ -953,7 +979,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     /// <summary>How much more of this fluid the tank has room for, over every compartment that may take it.</summary>
     public float RoomFor(PhobosTankContentsDef fluid)
     {
-        float each = CompartmentCapacity;
+        float each = CapacityFor(fluid);
         return TakersOf(fluid).Sum(c => Mathf.Max(0f, each - c.amount));
     }
 
@@ -971,7 +997,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     public float PumpFrom(CompPhobosTank source, PhobosTankContentsDef fluid, float most)
     {
         if (source == this || TakeRefusal(fluid) != null) return 0f;
-        float each = CompartmentCapacity, total = 0f;
+        float each = CapacityFor(fluid), total = 0f;
         foreach (TankCompartment into in TakersOf(fluid).ToList())
         {
             // An empty one may no longer take it once another has been filled beside it.
@@ -1081,7 +1107,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     /// <summary>Puts up to this much of a fluid back into compartments holding it or set to it, as far as they have room. Returns what went in.</summary>
     public float PutIn(PhobosTankContentsDef fluid, float most, int quality)
     {
-        float room = CompartmentCapacity;
+        float room = CapacityFor(fluid);
         float put = 0f;
         foreach (TankCompartment compartment in Compartments)
         {
@@ -1229,7 +1255,8 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
 
     string InspectLine(TankCompartment compartment, int index, float room)
     {
-        NamedArgument capacity = room.ToString("N0").Named("CAPACITY");
+        // A load's own units when it is set (a thousand wastepacks); the tank's when nothing is chosen yet.
+        NamedArgument capacity = compartment.CapacityIn(room).ToString("N0").Named("CAPACITY");
         if (Compartments.Count == 1)
         {
             return compartment.contents == null

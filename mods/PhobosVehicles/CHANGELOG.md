@@ -4,6 +4,24 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.156.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.632.0.
+
+### Changed
+
+- **The tanker counts wastepacks, barrels and munitions one by one**: it reads "104 of 1,000 wastepacks", not 3,120 units of sludge.
+  Fecal sludge counts in barrels, and FSX and prometheum in items.
+
+### Balance
+
+- **A tank holds 1,000 wastepacks** in the high-volume tank (909 in the general tank, 818 insulated), up from 110: about 6 tonnes, at
+  the game's own 6 kg a pack. Barrels and munitions fill the same room as before, so a tank holds as many.
+
+### Save compatibility
+
+- A tanker's load is converted once when the save loads: 3,120 units of toxic sludge become 104 wastepacks.
+
 ## [0.155.0] - 2026-12-10 - Draft
 
 ### Added

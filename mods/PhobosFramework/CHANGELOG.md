@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.632.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **A tank counts a load carried as items in whole items**: a tank's readout, its pump, bulk orders and supply runs count toxic sludge,
+  fecal sludge and munitions as packs, barrels and items, not as units of liquid. For modders: a tank's load can say how much of the
+  tank's room one unit takes (roomPerUnit), and the pump, leaks, venting and a blast follow that room; the Dubs septic port's
+  sewagePerUnit sets how much sewage makes one unit.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/vehicle-bulk-tanker.md#as-built-loads-counted-as-items-12-dec-2026-dthorga-framework-06320-and-dthorga-vehicles-01560-drafts))
+
+### Save compatibility
+
+- A tank's load from an older save is converted once as it loads, by the load's savedUnitsPerUnit: nothing is lost or gained.
+
 ## [0.631.0] - 2026-12-12 - Draft
 
 **A new setting**: "Machines slow and stop when too hot" (D'thorga Framework's settings, General, under "How fast they wear"; on by

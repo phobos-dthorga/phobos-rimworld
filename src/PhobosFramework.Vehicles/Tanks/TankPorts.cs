@@ -152,7 +152,7 @@ public class Port_RefuelableBuildings : TankPort
 {
     public ThingDef? thing;
 
-    /// <summary>Tank units to one item in the building's store (thirty units of sludge to a wastepack).</summary>
+    /// <summary>Tank units to one item in the building's store (one to a wastepack since Framework 0.632.0).</summary>
     public float unitsPerItem = 1f;
 
     /// <summary>The buildings keep this item rather than burn it: the hose may pump their store out, and its refusals speak of a load, not a fuel.</summary>
@@ -223,7 +223,7 @@ public class Port_ItemHolds : TankPort
 {
     public ThingDef? thing;
 
-    /// <summary>Tank units to one item (thirty units of sludge to a wastepack).</summary>
+    /// <summary>Tank units to one item (one to a wastepack since Framework 0.632.0).</summary>
     public float unitsPerItem = 1f;
 
     public override float Draw(CompPhobosTank tank, float most, out string? reason)
