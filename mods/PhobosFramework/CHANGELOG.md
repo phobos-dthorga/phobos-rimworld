@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.624.0] - 2026-12-12 - Draft
+
+No setting is new. Nothing a player can build changes.
+
+### Added
+
+- **The computers kit's first rules, and heat for any machine**: what a machine draws at the wall, the heat it gives its room at a real
+  watt's scale, how hot its parts run, when it slows and stops for heat, a computer's figures from its parts, which part may be fitted
+  and why not, and how parts wear, with disks following the room. The desktop and server rack that use them come later. For modders: a
+  computer part and a computer chassis part on a thing, read in XML.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md))
+
 ## [0.623.0] - 2026-12-12 - Draft
 
 No setting is new.

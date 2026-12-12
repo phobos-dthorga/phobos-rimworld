@@ -1,7 +1,13 @@
 # The computers kit, and heat for any machine (10 Dec 2026)
 
-**Status (10 Dec 2026):** research and design only; nothing here is built. Rows CK1 to CK39 (computers) and MH1 to MH8 (machine
-heat). Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
+**Status (12 Dec 2026):** the game-free rules are built (Framework 0.624.0): heat for any machine (`MachineHeatRule`, MH1 to MH4 and
+MH8's switch), a computer's sums and fitting refusals (`ComputerPartsRule`, CK1 to CK7, CK9's idle draw) and part wear (`PartWearRule`,
+CK8), with the two XML extensions a modder puts parts and a chassis in. **No machine, comp, window, setting, picture or part a player
+can build exists yet**: the machines wait for the shared machine model's building layer ([machine-systems.md](machine-systems.md),
+slices 1 and 2), since heat is one system of that model (MS13, the owner's card of 12 Dec 2026). Rows CK1 to CK39 (computers) and MH1
+to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
+[the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
+figures against real sources: [computers-kit-sources.md](computers-kit-sources.md).
 A working mock-up of the parts, heat, power and transfer figures is a private page, linked under [the mock-up](#the-mock-up).
 
 The owner, 10 Dec 2026 [O]: **"I wish to create a unified computers and servers kit/framework that other modders can benefit from
@@ -13,8 +19,17 @@ from a named source; [authored] a gameplay figure of ours; [unverified] from mem
 
 ## Read this first
 
-- **Nothing like this exists in our mods today** [C]: no server, disk, processor, memory, local data network or general machine
-  heat. What exists: the laptop (`LaptopDesks`, `CompPhobosCarriedBattery`), the radio terminal (a software radio's station), and
+- **The order of work, from 12 Dec 2026** [O, card "Rules first, then model"]: the game-free rules first (built, Framework 0.624.0);
+  then the shared machine model's slices 1 and 2; then heat lands as MS13 and the desktop and server rack come with it, in the Radio
+  Framework, with their pictures. **The hand-off of 11 Dec 2026 (`.local/handoff/2026-12-11-computers-kit-slice-5.md`) is out of date
+  on one point**: it builds `CompPhobosMachineHeat` as a comp of its own, which the owner's card of 12 Dec 2026 replaced with a system
+  of the shared model. Its other tasks stand.
+- **A computer's watts are real watts; the game's are not.** The game's heater draws 175 W and heats like a real heater of about 2 kW,
+  so heat is counted at a real watt's scale (MH1, the owner's card of 12 Dec 2026).
+- **Before the first machines**, read [the sources note](computers-kit-sources.md): its rows marked "search excerpt" are not yet
+  checked sources, and none of their figures is printed for players until its page is opened.
+- **Nothing a player can build exists yet** [C]: no server, disk, processor, memory or local data network. What exists: the game-free
+  rules above, the laptop (`LaptopDesks`, `CompPhobosCarriedBattery`), the radio terminal (a software radio's station), and
   [data over the radio](radio-data-links.md), where a file already has a size and a transfer a speed (DL1, DL2).
 - **The owner's cards** [O]: the kit in D'thorga Framework, our machines in the Radio Framework; slots with fitted parts; all four
   uses plus culture "for a profit (or even cost)"; "cables, wireless, and power net, all with their advantages and disadvantages";
@@ -42,10 +57,10 @@ bench in grades, fitted and swapped by a colonist, as vehicle fittings are. The 
 | CK2 | **Processor**: how much work an hour. [authored] plain 100 work units an hour at 65 W; fast 250 at 125 W; spacer 1,000 at 90 W | **Lets** jobs finish sooner. **Noticed by**: every queue | A number | None |
 | CK3 | **Graphics**: multiplies work marked "wide" (pictures, forecasts, models). [authored] card ×4 at 250 W; spacer array ×16 at 400 W; two parts add (two cards, ×8). Does nothing for other work | **Lets** a picture machine be built. **Stops** a graphics card speeding everything. **Noticed by**: recon work-up (RS10 in [recon satellites](recon-satellites.md)) | A number | None |
 | CK4 | **Memory**: a job needs its memory free to run at speed; short of it, it runs at a quarter [authored], and the queue says why. [authored] 8 GB at 3 W; 32 GB at 5 W; spacer 256 GB at 8 W | **Lets** several jobs at once. **Stops** a large job on a small machine running well. **Noticed by**: the queue | A sum when a job starts or ends | None |
-| CK5 | **Storage.** [authored] hard disk 500 GB, 8 W, 100 MB a second, wears; solid-state 250 GB, 3 W, 400 MB a second; tape 2 TB, cheap, 20 MB a second, for archives; spacer crystal 20 TB | **Lets** the colony keep things. **Stops** keeping everything. **Noticed by**: CK13 to CK16 | A sum | None |
+| CK5 | **Storage.** [authored] hard disk 500 GB, 8 W, 100 MB a second, wears; solid-state 250 GB, 3 W, 400 MB a second; **tape in two grades** [O, card of 12 Dec 2026, "Grades of tape"]: an old tape, 100 GB, 20 MB a second, cheap (like LTO-1), and a modern one, 2 TB, 150 MB a second (like LTO-5 and LTO-6: 1.5 TB at 140 MB/s, 2.5 TB at 160 MB/s, [sources](computers-kit-sources.md#3-memory-and-storage-ck4-ck5)), research moving the colony up, both for archives; spacer crystal 20 TB. **A disk takes the room's temperature, not the chips'** (CK8) | **Lets** the colony keep things. **Stops** keeping everything. **Noticed by**: CK13 to CK16 | A sum | None |
 | CK6 | **Network card**: cable, wireless or power-line (CK19 to CK27). A machine may have more than one | **Lets** a machine join a network | None | None |
-| CK7 | **Power supply and cooler.** The supply has a most it can give and an efficiency ([authored] 300 W at 80%; 600 W at 85%; 1,200 W at 90%): **the wall draws parts ÷ efficiency**. The cooler sets how hot the parts run (MH2). A supply too small refuses the last part fitted, with its reason, before it is fitted | **Lets** a cheaper machine be a hotter, hungrier one. **Stops** a rack running on a desktop's supply. **Noticed by**: the power net, the room | A sum | None |
-| CK8 | **Parts wear** by hours run and by heat (twice as fast above the slowing point [authored]). A worn part warns, then slows, then fails; **a failed disk loses what only it held, and there is no setting for it** [O, card of 10 Dec 2026]: "with no need for a setting. Because through research, player's will have the capability to create RAID arrays. But we can reevaluate this question overtime as certain features come and go." Arrays are CK37 | **Lets** upkeep matter. **Stops** a machine being built once and forgotten. **Changes** spares into stock worth keeping. **Noticed by**: an alert before failure, the parts bill | A counter moved when the machine is settled | Moderate for wear; **high for a disk's data lost. The shared rule would give it a setting, off by default; the owner chose none here**, for the reason quoted, to be looked at again as features come and go. The store's page says "one copy only" long before a disk fails (CK16), and a worn disk warns |
+| CK7 | **Built (rules, Framework 0.624.0).** **Power supply and cooler.** The supply has a most it can give and an efficiency ([authored] 300 W at 80%; 600 W at 85%; 1,200 W at 90%; these match the 80 PLUS programme's Standard, Bronze and Gold tiers at half load, [sources](computers-kit-sources.md#1-power-supply-efficiency-ck7)): **the wall draws parts ÷ efficiency**. The cooler sets how hot the parts run (MH2). A supply too small refuses the last part fitted, with its reason, before it is fitted; with no supply yet, the supply that comes last is refused if it cannot carry the parts in (`ComputerPartsRule.Fit`) | **Lets** a cheaper machine be a hotter, hungrier one. **Stops** a rack running on a desktop's supply. **Noticed by**: the power net, the room | A sum | None |
+| CK8 | **Built (rules, Framework 0.624.0; `PartWearRule`).** **Parts wear** by hours run and by heat (twice as fast while hot [authored]: a chip above the slowing point; **a disk only past its makers' 60 °C rating, at the room's temperature plus 10 °C** [O, card of 12 Dec 2026, "Disks follow the room"; the 10 °C is [authored]], since Google's study of 100,000 disks found failures barely rose with heat below that, [sources](computers-kit-sources.md#6-wear-and-heat-ck8)). A worn part warns at 80% of its life, slows to three quarters of what it gives at 90%, and fails at its whole life [A, each share]. A disk never slows its machine. A worn part warns, then slows, then fails; **a failed disk loses what only it held, and there is no setting for it** [O, card of 10 Dec 2026]: "with no need for a setting. Because through research, player's will have the capability to create RAID arrays. But we can reevaluate this question overtime as certain features come and go." Arrays are CK37 | **Lets** upkeep matter. **Stops** a machine being built once and forgotten. **Changes** spares into stock worth keeping. **Noticed by**: an alert before failure, the parts bill | A counter moved when the machine is settled | Moderate for wear; **high for a disk's data lost. The shared rule would give it a setting, off by default; the owner chose none here**, for the reason quoted, to be looked at again as features come and go. The store's page says "one copy only" long before a disk fails (CK16), and a worn disk warns |
 | CK9 | **Fitting, and what the machine draws.** A window on the UI kit: the slots as tiles, each part with what it adds, a refusal beside its button; totals for work, memory, room, draw, heat and temperature. Idle parts draw less ([authored] a third); the machine takes part in standby and load shedding as any machine does (`StandbyPowerRule`, `ChargeReserveRule`, built), and a server shut by shedding says so where the player looks | **Lets** the player see what a part buys before paying. **Noticed by**: the power pages | Drawn while open | None: nothing that keeps someone alive is a computer; if one ever is, it is never shed (the shared rule) |
 
 ## Work: jobs and queues (CK10 to CK12)
@@ -76,8 +91,8 @@ is its slowest hop.
 
 | | Data cable | Wireless | Power net |
 | --- | --- | --- | --- |
-| **Speed** [authored] | 1 Gbit/s | Up to 54 Mbit/s near, falling with distance and walls | Up to 100 Mbit/s, falling with each noisy machine on the net |
-| **Real scale** [unverified] | Twisted-pair Ethernet, IEEE 802.3: 1 Gbit/s over at most 100 m a run | IEEE 802.11g: 54 Mbit/s in a 20 MHz channel at 2.4 GHz | HomePlug AV: carriers across about 2 to 28 MHz on the mains wiring |
+| **Speed** [authored] | 1 Gbit/s | **54 Mbit/s link rate near, about 30 Mbit/s of data, shared by every device on the access point** [O, card of 12 Dec 2026], falling with distance and walls | Up to 100 Mbit/s, falling with each noisy machine on the net |
+| **Real scale** ([sources](computers-kit-sources.md#8-networks-ck19-to-ck27)) | IEEE 802.3ab, 1000BASE-T: 1 Gbit/s over four pairs of Category 5 copper, at most 100 m a run (search excerpt) | IEEE 802.11g: 54 Mbit/s link rate in a 20 MHz channel at 2.4 GHz; about 31 Mbit/s of data at most, shared [unverified: a secondary source] | HomePlug AV: 2 to 28 MHz on the mains wiring; 200 Mbit/s link rate, about 80 Mbit/s in practice (search excerpts) |
 | **Cost to the player** | Cable for every cell, a switch where runs join | An access point; a card in each machine | An adapter in each machine; nothing laid |
 | **Reach** | 100 cells a run [authored], then a switch | By the radio's own sums: power, antenna, walls, noise | The whole power net; not through a transformer or a battery [A] |
 | **Its gain** | Fast, sure, silent on the air | Laptops, terminals and vehicles join without a wire | No building work at all |
@@ -86,8 +101,12 @@ is its slowest hop.
 | **Cost to run** | The graph | One link worked out per card and access point, on change | The graph of the power net, already kept |
 
 The power net's drawback is real: mains wiring is not made to carry radio frequencies and radiates what is put on it, across the
-bands amateur operators use; amateur radio societies objected to power-line networking for that reason [unverified: name the
-society and its paper before this is printed for players]. In our terms it is a named device in
+bands amateur operators use. Amateur radio bodies objected to power-line networking for that reason: the Wireless Institute of
+Australia in its submission to the ACMA's in-home powerline device review (Phil Wait VK2ASD, 12 Apr 2016), and after measuring HF
+"effectively" blocked on 40, 30, 20 and 15 m at the Mt Beauty trial (Nov 2006); the RSGB in its position statement on PLT (8 Feb
+2011); the ARRL in its filings to the FCC ([sources](computers-kit-sources.md#9-power-line-networking-and-hf-interference-ck26)).
+Notching the amateur bands was the remedy each pressed for, so a notched adapter with less noise on them would match the real history
+[A, a later grade]. In our terms it is a named device in
 [machine noise](radio-machine-noise.md)'s first layer, with an HF figure.
 
 | Row | What | The four questions | Cost | Risk |
@@ -134,25 +153,39 @@ owner pointed.
 
 ## Heat for any machine (MH1 to MH8)
 
-The owner's card [O]: **a heat kit for any machine.** A Framework part (`CompPhobosMachineHeat` [A]) with a game-free rule and
-tests. Computers are its first consumer. Heat goes into rooms through the game's own temperature, as `src/AGENTS.md` requires.
+The owner's card [O]: **a heat kit for any machine.** A game-free rule with tests (**built: `MachineHeatRule`, Framework 0.624.0**) and,
+from the owner's card of 12 Dec 2026, **one system of [the shared machine model](machine-systems.md) (MS13)** in place of the comp of its
+own first proposed (`CompPhobosMachineHeat`). Computers are its first consumer. Heat goes into rooms through the game's own temperature,
+as `src/AGENTS.md` requires.
+
+**How the game counts heat** [C, read 12 Dec 2026 with `query-code.py` and the game's Defs]: a heat pusher adds its `heatPerSecond` × 4.17
+to its room on each rare tick (250 ticks), and the room's temperature rises by that over its number of cells (`CompHeatPusher.CompTickRare`,
+`Room.PushHeat`); the heater gives its `energyPerSecond` of 21 the same way, toward its target (`Building_Heater.TickRare`). **The game's
+watts are not real watts**: its heater draws 175 W, 0.12 heat a watt, yet its own powered machines give far less (a 700 W machine 9 heat a
+second, a 350 W one 3, a 250 W one 12: 0.01 to 0.05 a watt). A computer's watts are real-world sizes (a 125 W processor), so the owner
+chose a real watt's scale (card of 12 Dec 2026, below): **the game's heater counts as a real 2,000 W heater** [authored: a common size of
+portable electric heater], **0.0105 heat a watt**. The example desktop's 464 W at the wall gives about 4.9 heat a second, a quarter of the
+heater; a full rack about half of one; a hall of ten racks about five heaters' worth.
 
 | Row | What | The four questions | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| MH1 | **What a machine draws, it gives off as heat.** All of it: the supply's loss and the parts' work both end as warmth in the room (physics, not a choice). The game's measure of heat for a watt is read from the game's own heater when this is built [unverified: not read in this round] | **Lets** a server room warm a base in winter. **Stops** a rack in a cupboard being free. **Changes** where machines go. **Noticed by**: the room, its people, its crops | Pushed on the comp's rare tick, as our other heat pushes are | Low |
-| MH2 | **The parts run hotter than the room**: part temperature = room temperature + parts' draw × the cooler's figure. [authored] stock fan 0.12 °C a watt; tower cooler 0.08; liquid loop 0.05 | **Lets** a cooler be bought instead of a colder room. **Noticed by**: the machine's page | One product, when the draw or the room's temperature changes by a degree | None |
-| MH3 | **It slows when hot.** [authored] from full speed at 85 °C down to four tenths at 100 °C | **Stops** a hot room being free. **Changes** the summer. **Noticed by**: every job's finish time, which says "slowed by heat" | As MH2 | Low |
-| MH4 | **It shuts down, and can be harmed.** At 100 °C [authored] the machine stops safely and says so; restarting needs it cooler. Harm to parts only by running hot for long (CK8's faster wear), never at once | **Stops** a fire of our making. **Noticed by**: an alert | As MH2 | Moderate: work stops. Warned, never sudden loss |
+| MH1 | **Built (rule).** **What a machine draws, it gives off as heat.** All of it: the supply's loss and the parts' work both end as warmth in the room (physics, not a choice; Schneider Electric's White Paper 25 says the same of IT equipment, [sources](computers-kit-sources.md#7-heat-into-a-room-mh1)). At a real watt's scale, 0.0105 heat a watt [O, card of 12 Dec 2026; read above] | **Lets** a server room warm a base in winter. **Stops** a rack in a cupboard being free. **Changes** where machines go. **Noticed by**: the room, its people, its crops | Pushed on the comp's rare tick, as our other heat pushes are | Low |
+| MH2 | **Built (rule).** **The parts run hotter than the room**: part temperature = room temperature + parts' draw × the cooler's figure. [authored] stock fan 0.12 °C a watt; tower cooler 0.08 (Noctua's own figure for its NH-D15 G2 is 0.085); liquid loop 0.05 [unverified: no figure found]. **The stock fan is kept at 0.12 though a real boxed cooler is about 0.29 for one chip** (Intel 324644-004): ours multiplies the whole machine's draw, not one chip's, and at 0.29 the example desktop would run 114 °C over the room and never start; at 0.12 its rise lands near one real chip's [A, kept on the sources note's reading]. Disks take the room's temperature instead (CK8) | **Lets** a cooler be bought instead of a colder room. **Noticed by**: the machine's page | One product, when the draw or the room's temperature changes by a degree | None |
+| MH3 | **Built (rule).** **It slows when hot.** [authored] from full speed at 85 °C down to four tenths at 100 °C, a game margin a little below real chips, which run at full speed to their limit (Intel 100 °C, AMD 95 °C; graphics cards slow at about 92 to 100 °C) | **Stops** a hot room being free. **Changes** the summer. **Noticed by**: every job's finish time, which says "slowed by heat" | As MH2 | Low |
+| MH4 | **Built (rule).** **It shuts down, and can be harmed.** At 100 °C [authored] the machine stops safely and says so; restarting needs its parts below 90 °C [authored, a margin of ten degrees: real chips stay off until they are reset, and no maker publishes a margin], so it does not start and stop with every degree. Harm to parts only by running hot for long (CK8's faster wear), never at once | **Stops** a fire of our making. **Noticed by**: an alert | As MH2 | Moderate: work stops. Warned, never sudden loss |
 | MH5 | **Cooling is the room's.** A cold room, a vent, a cooler: the game's own. A liquid loop may later carry heat to another room or to water (a tie to the pipes tie-ins [A]) | **Lets** waste heat be used: a greenhouse behind the server room | None new | None |
 | MH6 | **Shown.** The machine's pane: draw, heat given off, part temperature, the two limits, and what would fix it | The rule that every rule is visible | Drawn on inspection | None |
 | MH7 | **Computers only at first** [O, card of 10 Dec 2026]; each older machine takes the kit later, one at a time, on the owner's word. Candidates [A]: amplifiers, transmitters at high duty, radars, jammers. MH1 to MH8 become one system of [the shared model](machine-systems.md) [O, the owner's card of 12 Dec 2026] | **Changes** colonies that work today, so it is asked first | None yet | Moderate |
-| MH8 | **A setting**, "Machines slow and stop when too hot" [A], on by default; off leaves MH1 only (warmth, no slowing) | The shared rule on riskier behaviours | None | None |
+| MH8 | **A setting**, "Machines slow and stop when too hot" [A], on by default; off leaves MH1 only (warmth, no slowing). The rule takes the switch (`slowsWhenHot`); **the setting itself is not built yet**, and comes with the first machine | The shared rule on riskier behaviours | None | None |
 
 **A worked example** [authored figures]: a desktop with a fast processor (125 W), a graphics card (250 W), two 8 GB memory parts
-(6 W), a hard disk (8 W) and a cable card (5 W) draws 394 W in its parts. On an 80% supply the wall gives 493 W, and all 493 W
-warm the room. With the stock fan the parts run 47 °C over the room: 68 °C in a 21 °C room, at full speed; 87 °C in a 40 °C room,
-slowed. A full rack (two fast processors, two graphics cards, eight memory parts, eight disks) draws about 850 W in its parts: on
-the stock fan it would run 102 °C over the room and never start; on a liquid loop, 43 °C over. The mock-up runs these sums.
+(6 W), a hard disk (8 W) and a cable card (5 W) draws 394 W in its parts. **On the 600 W supply at 85% the wall gives 464 W**, and all
+464 W warm the room: about 4.9 heat a second at a real watt's scale. (Corrected 12 Dec 2026: this example had put the parts on the 80%
+supply, which gives at most 300 W and would refuse them under CK7; the mock-up always used the 600 W supply.) With the stock fan the
+parts run 47 °C over the room: 68 °C in a 21 °C room, at full speed; 87 °C in a 40 °C room, slowed to 91%; its disk at 50 °C, inside
+its rating. A full rack (two fast processors, two graphics cards, eight memory parts, eight disks, one cable card) draws 843 W in its
+parts: on the stock fan it would run 101 °C over the room and never start; on a liquid loop, 42 °C over. The mock-up runs these sums,
+and `MachineHeatRuleTests` and `ComputerPartsRuleTests` hold the rule to them.
 
 ## The mock-up
 
@@ -167,12 +200,32 @@ they are changed there on the owner's word, this record's tables change in the s
 | --- | --- | --- |
 | CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; comps any building can carry; a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
 
+## The owner's cards of 12 Dec 2026
+
+Asked in the session that built the rules, each card as put: the chosen option first, then the others. The first two set the order of
+work; the other four answered what [the sources note](computers-kit-sources.md) found.
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **Where to start**, since heat had become a system of the shared model (MS13) that is not built | **Rules first, then the model** (the agent's lean): the game-free heat and computer rules, the part and chassis Defs and their tests, in the Framework only; then the shared model's slices 1 and 2; then heat as MS13, with the desktop and rack in Radio. Nothing in play until the third step, and nothing built twice | **The shared model first**: its core move and building part before any computer code; the longest wait, but the vehicles' over-budget look fixed first. **The old hand-off as written**: slice 5 now with a heat comp of its own, folded into the model later; fastest into play, against the card of 12 Dec and building heat twice |
+| **Who checks the real-world figures**, since ChatGPT's note of the 11 Dec hand-off never arrived | **This session researches them** (the agent's lean): [computers-kit-sources.md](computers-kit-sources.md), with named primary sources | **ChatGPT again**, on the hand-off of 11 Dec as written. **Later, before player text**: the figures stay marked until words for players are written |
+| **Heat a watt** (MH1): the game's heater draws 175 W yet heats like a real heater of about 2 kW; our parts' watts are real sizes | **Real proportion** (the agent's lean): the game's heater counts as a real 2,000 W heater, 0.0105 heat a watt; a desktop gives about a quarter of a heater, a full rack about half, a hall of ten racks needs real cooling | **The heater's own scale**: 0.12 heat a watt; a desktop as warm as 2.6 heaters, needing about three coolers in summer; a full rack five heaters. **Real, harsh as a setting**: real proportion by default, the heater's scale as a player setting |
+| **Tape** (CK5): ours held 2 TB at 20 MB/s, 28 hours to fill; real tape of that size runs 140 to 160 MB/s, and 20 MB/s is the first generation's, which held 100 GB | **Grades of tape**: an old tape (100 GB, 20 MB/s, cheap) and a modern one (2 TB, 150 MB/s), research moving the colony up; one more part to draw | **2 TB at 150 MB/s** (the agent's lean): about four hours to fill, a real figure. **Keep 2 TB at 20 MB/s**: slowness on purpose, labelled authored |
+| **Disks and heat** (CK5, CK8): one part temperature put a disk in a hot machine at 85 °C; real disks are rated to 60 °C, sit near the room's temperature, and fail little more with heat below that | **Disks follow the room** (the agent's lean): a disk runs at the room plus a little, wears faster only past its 60 °C rating, and never slows the machine; chips keep the slow-and-stop rule | **One temperature for all**, as first designed, labelled a simplification. **Disks get their own limits**: the parts' temperature with a lower limit of their own, so a hot desktop eats disks before chips; harsher than the studies show |
+| **Wireless speed** (CK22, CK23): 54 Mbit/s is 802.11g's link rate; it moves at most about 31 Mbit/s of data, shared by every device on the access point | **54 link, about 30 data** (the agent's lean): the link sheet shows 54 Mbit/s as the link rate, files move at about 30 Mbit/s, shared | **Keep 54 Mbit/s of data**: simpler, faster than real, labelled authored. **About 30 of data, not shared**: honest for one device, generous for many |
+
 ## Where the code would go
 
-- **Framework, `Computing/`** (the kit): chassis, parts, jobs, files, the network graph, cable and switch logic, the windows on the
-  UI kit. **`Rules/`**: `MachineHeatRule`, `ComputeRule` (work, memory, shared work), `TransferRule` (slowest hop; DL2's sums, which
-  move here from Radio in the same change as their second user), all game-free with tests.
-- **Framework, heat**: `CompPhobosMachineHeat` beside the other power comps.
+- **Built, Framework 0.624.0**: `src/PhobosFramework/Rules/MachineHeatRule.cs` (heat for any machine, with `MachineHeatFigures`);
+  `src/PhobosFramework/Computing/Rules/ComputerPartsRule.cs` (part roles, slots, sums, fitting refusals) and `PartWearRule.cs` (wear,
+  disks by the room); `src/PhobosFramework/Computing/PhobosComputerExtensions.cs` (`PhobosComputerPartExtension` on an item,
+  `PhobosComputerChassisExtension` on a building, read into the rules' figures, with config errors for impossible figures). Tests in
+  `tests/PhobosFramework.Rules.Tests`; `tests/test_computing_kit_apart.py` holds `Computing/` apart from the radio (CK36). **No Def of
+  ours uses the extensions yet**, and the names are not yet promised in `docs/modding/stability.md`.
+- **Framework, `Computing/`** (the kit, to come): the machine's comp on the shared model's building layer, jobs, files, the network
+  graph, cable and switch logic, the windows on the UI kit. **`Rules/`** to come: `ComputeRule` (memory per job, shared work),
+  `TransferRule` (slowest hop; DL2's sums, which move here from Radio in the same change as their second user), game-free with tests.
+- **Framework, heat**: one system of the shared machine model (MS13), not a comp of its own (the owner's card of 12 Dec 2026).
 - **Radio Framework** (content and radio): the desktop, the rack, the access point, the adapter, the parts as items and their
   bench; wireless by the link budget; the gateway; the noise devices; the uses that are radio's (CK28, CK31).
 - **Other mods of ours**: Weather's forecast job, Medical's and Chemistry's models, each in its own mod, each on the owner's word.

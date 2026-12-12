@@ -12,6 +12,8 @@
     <Compile Include="../../src/PhobosFramework/Rules/*.cs" Link="Rules/%(Filename)%(Extension)" />
     <!-- The satellite kit's game-free rules (SK3 in docs/development/satellite-kit.md). -->
     <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
+    <!-- The computers kit's game-free rules (CK1 to CK9 in docs/development/computers-kit.md). -->
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/*.cs" Link="Computing/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

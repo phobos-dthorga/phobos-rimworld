@@ -1,6 +1,6 @@
 # Recon satellites, a satellite kit and a computers kit: the round of 10 Dec 2026
 
-**Status (10 Dec 2026):** research and design only; nothing here is built. This page holds the owner's words, the eight cards with
+**Status (12 Dec 2026):** the satellite kit (slices 1 to 3, 14) and recon's first slices (4, 8) are built; of the computers kit, the game-free rules of slice 5 (Framework 0.624.0), its machines waiting for the shared machine model's building layer (the owner's card of 12 Dec 2026). The rest is design; this page was first written on 10 Dec 2026, before any of it. This page holds the owner's words, the eight cards with
 every option offered (and the six of a second round), how the three records lean on each other, and the one build order across all of them.
 
 The three records:
@@ -105,7 +105,8 @@ owner where its record says so. Each waits for the owner's word. The order is th
 | 2 | The game-free orbit and pass rules move to the Framework's space kit, with the test that holds it apart | SK3, SK4 | 1 |
 | 3 | The world object base, the register of kinds, the launch call; Radio's satellite becomes a kind | SK5 to SK9 | 2 |
 | 4 | Recon: the camera payload, pictures as files, download, dated marks, reading by eye | RS1 to RS9, RS11, RS12 | 3 |
-| 5 | Heat kit with the first machines: chassis, parts, power, heat; a desktop and a server that do nothing yet but run | MH1 to MH8, CK1 to CK9 | Nothing |
+| 5a | **Built** (Framework 0.624.0): the game-free rules of heat, a computer's sums and fitting, part wear, and the XML extensions for parts and a chassis | MH1 to MH4, CK1 to CK9 (rules) | Nothing |
+| 5b | The first machines: a desktop and a server rack that do nothing yet but run, their heat as a system of the shared model (MS13), the setting MH8. **Waits for the shared model's slices 1 and 2** ([machine-systems.md](machine-systems.md); the owner's card of 12 Dec 2026, "Rules first, then model") | MH1 to MH8, CK1 to CK9 | 5a; the shared model's slices 1, 2 |
 | 6 | Files, disks, arrays of disks and the home server; data cable and switch; the radio station as the way out | CK13 to CK21, CK28, CK37 | 5 |
 | 7 | Jobs and number work; recon work-up on a machine; research | CK10 to CK12, CK29, CK30, RS10 | 4, 6 |
 | 7b | Server halls and the supercomputer | CK38, CK39 | 7 |

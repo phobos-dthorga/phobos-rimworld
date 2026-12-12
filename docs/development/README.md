@@ -271,7 +271,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Satellites and computers: the round](satellites-and-computers-2026-12-10.md) (10 Dec 2026): both rounds of cards, one build order. Research.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. First slice and payloads built (Radio 0.402.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
-- [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): parts, jobs, disks, three networks, heat; CK1 to CK39, MH1 to MH8. Research.
+- [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Rules built (Framework 0.624.0); machines wait.
+- [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
