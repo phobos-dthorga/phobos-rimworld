@@ -205,8 +205,8 @@ DU5). What differs from the design above, each the agent's choice [A] unless mar
 - **DU5's pen pals know the copy** as `how==twice`: four agent-authored lines, and first trust 0.3, as a visitor's.
 - **DU7 is added beside the game's own thoughts**, not in place of one: copies have no relations, so the game rarely gives one.
 - **Dev actions**: keep selected bodies' effects now, and duplicate the selected colonist (the game's own duplication).
-- **Art**: the item borrows the game's novel picture; its paid request is `assets/phobos-framework/requests/keepsake-paid.json`, waiting
-  in `config/art.json` for the owner to run.
+- **Art**: two paid pictures from `assets/phobos-framework/requests/keepsake-paid.json`, both picked by the owner (13 Dec 2026: "Use
+  both, some people have #1, others have #2"); the game picks one for each person's effects (Framework 0.633.1).
 
 ## Open questions
 

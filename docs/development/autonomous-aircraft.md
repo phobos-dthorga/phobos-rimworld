@@ -34,8 +34,8 @@ beneath, the links' made-up rain from the place's yearly rainfall, where before 
 sizes wait for a drone of ours (UA19, later): any Def can already set `radarSquareMetres`, so nothing is missing for it but the drone.
 UA11's "missions avoid heavy rain" waits for a rule in which rain harms or slows an aircraft; with none, avoiding it would only lengthen
 the flight. Jamming over the world map, away from any map, is not modelled for a carried radar.) **UA12 already stood**: every aircraft's
-transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it. **UA8's picture is queued** (10 Dec 2026): the heat camera turret's paid request, `assets/phobos-framework/requests/heat-camera-paid.json`, two tries,
-waits in `config/art.json` for the owner to run and pick; the turret is built once its picture is picked. Step 6 (the owner's yes of 10 Dec
+transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it. **UA8's picture is picked** (the owner, 13 Dec 2026: try 2 of the paid request `assets/phobos-framework/requests/heat-camera-paid.json`),
+shipped as `HeatCamera.png` among the fitting overlays (Framework 0.633.1); the turret itself is still to build. Step 6 (the owner's yes of 10 Dec
 2026 to the order UA6, UA26, UA15 and the agent's leans): UA6 (Framework 0.572.0: `ThreatRoutes`, the dispatches' own `Skies.Round`, now
 with a filter so a player's aircraft weighs only known sites that are no friend's; the margin kept is each site's own missile reach, nothing
 added [O]; the turn is `SkyWay.ViaTile`, flown as a two-tile flight. A crewless round chooses by `ThreatPolicyRule.Choose`: round where one

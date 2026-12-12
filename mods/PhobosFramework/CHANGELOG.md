@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.633.1] - 2026-12-13 - Draft
+
+No setting is new.
+
+### Changed
+
+- **Personal effects have their own pictures**: two paid pictures of a worn leather wallet of papers, tied with a cord, picked by the
+  owner, in place of the game's novel. Some people's effects show one and some the other.
+
+### Added
+
+- **The heat camera turret's picture**, the owner's pick, ready among the vehicle fitting overlays for when the turret is built.
+
 ## [0.633.0] - 2026-12-12 - Draft
 
 No setting is new.

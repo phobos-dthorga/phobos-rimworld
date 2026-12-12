@@ -7,7 +7,10 @@
   "quality": "medium",
   "width": 1024,
   "height": 1024,
-  "seeds": [1, 2],
+  "seeds": [
+   1,
+   2
+  ],
   "references": [
    {
     "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
@@ -16,9 +19,14 @@
   ],
   "art_plan": {
    "item": "PhobosIdentity_Effects, a small item lying in a stockpile (docs/development/identity-keepsakes-and-duplicates.md, KS5)",
-   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Identity/PersonalEffects.png, then the ThingDef's texPath moves from the game's novel to it",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Identity/PersonalEffects/PersonalEffectsA.png",
    "size": "one cell, drawn at 0.7; 128 by 128 px",
-   "why": "an item seen in the world gets paid art (owner's rule); until then it borrows the game's novel"
+   "why": "an item seen in the world gets paid art (owner's rule); until then it borrows the game's novel",
+   "ships_tries": {
+    "1": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Identity/PersonalEffects/PersonalEffectsA.png",
+    "2": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Identity/PersonalEffects/PersonalEffectsB.png"
+   },
+   "picked": "both tries (the owner, 13 Dec 2026: \"Use both, some people have #1, others have #2\"), drawn by the game's Graphic_Random"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a dead person's personal effects, gathered together: a worn, folded brown leather wallet lying a little open, with the corners of two or three small plain cards and a folded paper peeking out of it, tied round once with a thin faded cord whose ends trail loose. Plain, worn and quiet, a keepsake rather than a treasure.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, faces, photographs, people, animals or plants on the cards or anywhere. No ground, no scenery and no shadow outside the object."
  }
