@@ -131,6 +131,9 @@ public class FrameworkSettings : ModSettings
     public bool plantPartsWear = true;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
+    /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
+    /// docs/development/computers-kit.md, MH8: on by default [A]). Off, it still warms its room, and never slows or stops for heat.</summary>
+    public bool machinesSlowWhenHot = true;
     /// <summary>Power lines across the world map wear, and storms bring them down (PowerLines/; the owner's card of 4 Dec 2026: on by default).</summary>
     public bool powerLinesWear = true;
     /// <summary>A fallen line may set dry country alight, at a home too (PowerLines/PowerLineDangers; the owner's card of 4 Dec 2026: off by default).</summary>
@@ -250,6 +253,7 @@ public class FrameworkSettings : ModSettings
         newsSeen ??= new Dictionary<string, int>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
+        Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
         Scribe_Values.Look(ref powerLinesCut, "PhobosFramework_PowerLinesCut");
@@ -337,6 +341,8 @@ public class FrameworkMod : SettingsBookMod
             }, Defaults.rainSoaksFields);
         Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
+        Setup.SetupSettings.Tick("framework.machinesSlowWhenHot", this, () => "PhobosFramework_SettingMachinesSlowWhenHot".Translate(),
+            () => "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate(), () => Settings.machinesSlowWhenHot, v => Settings.machinesSlowWhenHot = v, Defaults.machinesSlowWhenHot);
         Setup.SetupSettings.Choice("framework.weatherCard", this, () => "PhobosFramework_SettingWeatherCard".Translate(), () => "PhobosFramework_SettingWeatherCardDesc".Translate(),
             () => Settings.weatherCard, v => Settings.weatherCard = v, Defaults.weatherCard, (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)),
             place => ("PhobosFramework_WeatherCard" + place).Translate());
@@ -526,8 +532,9 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
         list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
 
-        // Only where some mod brings such machines (D'thorga Chemistry), or vehicles, whose wear it covers too (Framework 0.627.0).
-        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0 || OptionalMods.IsActive(OptionalMods.VehicleFramework))
+        // Only where some mod brings such machines (D'thorga Chemistry, or a building on the machine model), or vehicles, whose wear it
+        // covers too (Framework 0.627.0).
+        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0 || OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
         {
             list.Section("PhobosFramework_SectionPlants".Translate());
             list.Check("PhobosFramework_SettingPlantPartsWear".Translate(), ref s.plantPartsWear, Defaults.plantPartsWear, "PhobosFramework_SettingPlantPartsWearDesc".Translate());
@@ -539,6 +546,9 @@ public class FrameworkMod : SettingsBookMod
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
                 list.Outdent();
             }
+            // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
+            if (Machines.MachineKinds.AnyHeat)
+                list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());
         }
 
         list.Section("PhobosFramework_SectionDispatches".Translate());

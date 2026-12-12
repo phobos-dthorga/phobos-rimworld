@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "computers-busy-until-jobs",
+      "question": "Until computers have jobs to run (the kit's slice 7), how much should a running desktop or server rack draw?",
+      "context": "The computer and heat systems are built on the shared machine model (Framework 0.631.0); the desktop and rack come next in D'thorga Radio Framework. CK9 says idle parts draw a third, but a computer is idle only between jobs, and no jobs exist yet. The example desktop draws 464 W at the wall at work and a third of that idle, and warms its room by what it draws.",
+      "options": [
+        {
+          "id": "busy",
+          "label": "Busy all the time while switched on",
+          "detail": "Full draw and full heat whenever it runs: the room warms as it would at work, and heat can slow or stop it, so all of MH1 to MH4 can be seen in play now"
+        },
+        {
+          "id": "idle",
+          "label": "Idle until jobs come",
+          "detail": "A third of the parts' draw, so little heat: it never slows or stops for heat until jobs exist"
+        },
+        {
+          "id": "switch",
+          "label": "A switch on the machine: at work or idle",
+          "detail": "The player chooses per machine; a button on its gizmo bar until jobs replace it"
+        }
+      ],
+      "lean": "busy",
+      "why": "A computer switched on with nothing to do is rare in a colony that built one for a purpose, and it lets the heat rules be seen and tested before jobs exist; jobs will replace it with the real share",
+      "from": "docs/development/computers-kit.md",
+      "asked": "2026-12-12"
+    }
+  ]
 }

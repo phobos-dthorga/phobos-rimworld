@@ -35,6 +35,10 @@ public abstract class PhobosMachineSystemDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (DefWorkers.Problem<MachineSystemWorker>(workerClass) is { } workerProblem) yield return workerProblem;
+        else
+        {
+            foreach (string error in Worker.ConfigErrors(this)) yield return error;
+        }
         var names = new HashSet<string>();
         foreach (QuantitySpec quantity in quantities)
         {
@@ -142,6 +146,12 @@ public class MachineSystemWorker
         }
         SystemIntegrator.Advance(state.values, state.min, state.max, state.samples, state.samples.Count, hours, context.Host.StepHours, state.change);
         UpdateDerived(context);
+    }
+
+    /// <summary>What this system's worker needs of its Def (the readings it sets by name), as load errors (Framework 0.631.0).</summary>
+    public virtual IEnumerable<string> ConfigErrors(PhobosMachineSystemDef spec)
+    {
+        yield break;
     }
 
     /// <summary>What this system says the machine waits for or why it does not run, in one line for its inspect text and window (Framework

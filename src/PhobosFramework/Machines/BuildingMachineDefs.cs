@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.VehicleSystems;
 using RimWorld;
 using Verse;
@@ -46,6 +47,18 @@ public class MachineServiceSpec
     public float work = 600f;
     public int constructionSkill;
     public List<ThingDefCountClass> costList = new();
+}
+
+/// <summary>Whether any building carries machines, or a machine that runs hot (Framework 0.631.0): for the settings window, which shows a
+/// setting only where some mod brings what it governs. Worked out once, after the Defs load.</summary>
+public static class MachineKinds
+{
+    static bool? any, anyHeat;
+
+    public static bool Any => any ??= DefDatabase<ThingDef>.AllDefsListForReading.Any(def => def.GetCompProperties<CompProperties_PhobosMachine>() != null);
+
+    public static bool AnyHeat => anyHeat ??= DefDatabase<ThingDef>.AllDefsListForReading.Any(def =>
+        def.GetCompProperties<CompProperties_PhobosMachine>() is { } machine && machine.systems.Any(system => system.Worker is MachineHeatWorker));
 }
 
 /// <summary>The systems a building of ours carries (Framework 0.628.0, MS4). Name them in XML; the comp runs them.</summary>

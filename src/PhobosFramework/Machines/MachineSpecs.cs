@@ -125,6 +125,9 @@ public class QuantitySpec
     public List<MachineInput>? derivedFrom;
     /// <summary>Hidden quantities work as usual but never appear on the inspect line.</summary>
     public bool hidden;
+    /// <summary>Whether a building's inspect line shows it (Framework 0.631.0): off, it shows on the building's Machine tab only, so a machine
+    /// with many readings keeps its inspect pane short. Vehicles have their own panes and do not read it.</summary>
+    public bool inspectLine = true;
     /// <summary>A hidden quantity whose day is kept and saved all the same (Framework 0.346.0; the owner's yes of 27 Nov 2026), so a
     /// save check can read what a test row depends on: engine load, a body fire, the engine's condition. Engineer mode graphs it.
     /// Shown quantities always keep theirs.</summary>

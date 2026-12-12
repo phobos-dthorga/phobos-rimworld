@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The computers kit (Framework 0.631.0; docs/development/computers-kit.md): a computer's stages, faults, refusals and figures. -->
+  <PhobosComputing_PartWorn>A part of {MACHINE} is worn. Replace it from the Machine tab before it fails.</PhobosComputing_PartWorn>
+  <PhobosComputing_PartSlowing>A part of {MACHINE} is near the end of its life and gives less than it should. Replace it soon.</PhobosComputing_PartSlowing>
+  <PhobosComputing_PartFailed>A part of {MACHINE} has failed. Replace it from the Machine tab.</PhobosComputing_PartFailed>
+  <PhobosComputing_SlowedByHeat>{MACHINE} is slowing itself: its chips are running too hot. A colder room or a better cooler would bring it back to full speed.</PhobosComputing_SlowedByHeat>
+  <PhobosComputing_ShutDownHot>{MACHINE} shut itself down: its chips grew too hot to run safely. It starts again by itself once they would run cooler.</PhobosComputing_ShutDownHot>
+
+  <PhobosComputing_FaultNoSupply>Will not start: no power supply fitted.</PhobosComputing_FaultNoSupply>
+  <PhobosComputing_FaultNoCooler>Will not start: no cooler fitted.</PhobosComputing_FaultNoCooler>
+  <PhobosComputing_FaultNoProcessor>Will not start: no working processor fitted.</PhobosComputing_FaultNoProcessor>
+  <PhobosComputing_FaultSupplyTooSmall>Will not start: its parts draw more than its power supply gives.</PhobosComputing_FaultSupplyTooSmall>
+
+  <PhobosComputing_RefuseNoSlot>No {ROLE} slot is free.</PhobosComputing_RefuseNoSlot>
+  <PhobosComputing_RefuseSupplyTooSmall>The power supply cannot carry {PART} as well. Fit a larger supply first.</PhobosComputing_RefuseSupplyTooSmall>
+  <PhobosComputing_RefuseSupplyTooSmallForParts>{PART} cannot carry the parts already fitted.</PhobosComputing_RefuseSupplyTooSmallForParts>
+
+  <PhobosComputing_AddsProcessor>{WORK} work an hour, {WATTS} W</PhobosComputing_AddsProcessor>
+  <PhobosComputing_AddsGraphics>x{TIMES} on wide work, {WATTS} W</PhobosComputing_AddsGraphics>
+  <PhobosComputing_AddsMemory>{GB} GB, {WATTS} W</PhobosComputing_AddsMemory>
+  <PhobosComputing_AddsStorage>{ROOM} at {SPEED} MB/s, {WATTS} W</PhobosComputing_AddsStorage>
+  <PhobosComputing_AddsNetwork>joins a network, {WATTS} W</PhobosComputing_AddsNetwork>
+  <PhobosComputing_AddsSupply>gives up to {MOST} W, at {EFFICIENCY} efficiency</PhobosComputing_AddsSupply>
+  <PhobosComputing_AddsCooler>parts run {FIGURE} °C over the room for each watt</PhobosComputing_AddsCooler>
+  <PhobosComputing_Gigabytes>{GB} GB</PhobosComputing_Gigabytes>
+  <PhobosComputing_Terabytes>{TB} TB</PhobosComputing_Terabytes>
+
+  <PhobosComputing_RoleProcessor>processor</PhobosComputing_RoleProcessor>
+  <PhobosComputing_RoleGraphics>graphics card</PhobosComputing_RoleGraphics>
+  <PhobosComputing_RoleMemory>memory</PhobosComputing_RoleMemory>
+  <PhobosComputing_RoleStorage>storage</PhobosComputing_RoleStorage>
+  <PhobosComputing_RoleNetwork>network card</PhobosComputing_RoleNetwork>
+  <PhobosComputing_RoleSupply>power supply</PhobosComputing_RoleSupply>
+  <PhobosComputing_RoleCooler>cooler</PhobosComputing_RoleCooler>
+
+  <PhobosComputing_TotalWork>Work an hour</PhobosComputing_TotalWork>
+  <PhobosComputing_TotalWide>On wide work</PhobosComputing_TotalWide>
+  <PhobosComputing_TotalMemory>Memory</PhobosComputing_TotalMemory>
+  <PhobosComputing_TotalStorage>Storage</PhobosComputing_TotalStorage>
+  <PhobosComputing_TotalDraw>Draw at work / idle</PhobosComputing_TotalDraw>
+  <PhobosComputing_DrawBusyIdle>{BUSY} W / {IDLE} W</PhobosComputing_DrawBusyIdle>
+  <PhobosComputing_TotalSupply>Power supply</PhobosComputing_TotalSupply>
+  <PhobosComputing_TotalHeat>Heat given off</PhobosComputing_TotalHeat>
+  <PhobosComputing_TotalPartC>Chips, in this room</PhobosComputing_TotalPartC>
+  <PhobosComputing_TotalFault>Trouble</PhobosComputing_TotalFault>
+</LanguageData>

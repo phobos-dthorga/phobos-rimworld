@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The computers kit's two systems on the shared machine model (Framework 0.631.0; docs/development/computers-kit.md, "On the one systems model",
+    the owner's rule of 12 Dec 2026). A computer is a building whose machine comp carries both, in this order, with the chassis extension that
+    gives its slots: see the guide for modders. Neither names a mod's machine; D'thorga Radio Framework's desktop and server rack are the first.
+
+    PhobosComputing_Computer: its parts' sums (ComputerPartsRule) and their wear (ComputerWearRule). The ladder of a part's life is its stages,
+    written once here [A, each share; CK8]: worn at 80% (the alert warns), slowing at 90% (three quarters of its work), failed at its whole life
+    (nothing). A part's wear follows "Parts of working machines wear" and "How fast they wear".
+
+    PhobosComputing_Heat: heat for the machine (MachineHeatWorker, MachineHeatRule), its three inputs read from the computer's readings. Its figures
+    are the record's [authored]: slowing from 85 °C, four tenths of full speed just short of 100 °C, stopped at 100 °C and started again below 90 °C,
+    at a real watt's heat (MachineHeatFigures.RealHeatPerWatt: 0.0105 of the game's heat a second for each watt, the owner's card).
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosComputing_Computer</defName>
+    <label>computer</label>
+    <workerClass>Phobos.Framework.Computing.ComputerSystemWorker</workerClass>
+    <quantities>
+      <li>
+        <name>computerWallWatts</name>
+        <label>power drawn</label>
+        <description>What the machine draws from its power line while it runs: its parts' draw, and what its power supply loses on the way. All of it ends as heat in the room.</description>
+        <unit>Watts</unit>
+        <min>0</min>
+        <max>100000</max>
+        <startsAt>Empty</startsAt>
+      </li>
+      <li>
+        <name>computerPartsWatts</name>
+        <label>parts' draw</label>
+        <description>What the parts themselves draw while it runs. The parts run hotter than the room by this, times the cooler's figure.</description>
+        <unit>Watts</unit>
+        <min>0</min>
+        <max>100000</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+      </li>
+      <li>
+        <name>computerCooler</name>
+        <label>cooler</label>
+        <hidden>true</hidden>
+        <min>0</min>
+        <max>10</max>
+        <startsAt>Empty</startsAt>
+      </li>
+      <li>
+        <name>computerWork</name>
+        <label>work an hour</label>
+        <description>How much work its processors do in an hour, at full speed. Heat and worn parts take from it.</description>
+        <min>0</min>
+        <max>1000000</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+      </li>
+      <li>
+        <name>computerMemory</name>
+        <label>memory, GB</label>
+        <description>How much memory is fitted, in gigabytes. A job runs at speed only with its memory free.</description>
+        <min>0</min>
+        <max>1000000</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+      </li>
+      <li>
+        <name>computerStorage</name>
+        <label>storage, GB</label>
+        <description>How much room its disks and tapes hold, in gigabytes.</description>
+        <min>0</min>
+        <max>100000000</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+      </li>
+      <li>
+        <name>computerPartWear</name>
+        <wears>Rises</wears>
+        <label>most worn part</label>
+        <detailLabel>its most worn part</detailLabel>
+        <description>How much of its life the most worn part has used. Parts wear while the machine runs, twice as fast while hot; a disk wears fast only in a room above 50 °C. Replace a worn part from the Machine tab before it fails.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.8</from>
+            <to>0.9</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_PartWorn</message>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <to>1</to>
+            <label>slowing</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PartWorking">
+                <factor>0.75</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_PartSlowing</message>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>1</from>
+            <label>failed</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PartWorking">
+                <factor>0</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_PartFailed</message>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosComputing_Heat</defName>
+    <label>heat</label>
+    <workerClass>Phobos.Framework.Machines.MachineHeatWorker</workerClass>
+    <parameters>
+      <slowsFromC>85</slowsFromC>
+      <stopsAtC>100</stopsAtC>
+      <slowestShare>0.4</slowestShare>
+      <restartsBelowC>90</restartsBelowC>
+      <heatPerWatt>0.0105</heatPerWatt>
+    </parameters>
+    <quantities>
+      <li>
+        <name>heatPartsWatts</name>
+        <label>parts' draw</label>
+        <hidden>true</hidden>
+        <min>0</min>
+        <max>100000</max>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>computerPartsWatts</quantity>
+          </li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>heatWallWatts</name>
+        <label>draw at the wall</label>
+        <hidden>true</hidden>
+        <min>0</min>
+        <max>100000</max>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>computerWallWatts</quantity>
+          </li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>heatCoolerCPerWatt</name>
+        <label>cooler</label>
+        <hidden>true</hidden>
+        <min>0</min>
+        <max>10</max>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>computerCooler</quantity>
+          </li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>heatPartC</name>
+        <label>part temperature</label>
+        <description>How hot its chips run: the room's temperature, and more for every watt its parts draw, by its cooler. From 85 °C it slows; at 100 °C it shuts itself down. A colder room or a better cooler keeps it at full speed.</description>
+        <unit>Celsius</unit>
+        <min>-273</min>
+        <max>1000</max>
+        <startsAt>Ambient</startsAt>
+      </li>
+      <li>
+        <name>heatSpeed</name>
+        <label>speed</label>
+        <description>Its share of full speed. Its chips slow themselves from 85 °C, to four tenths of full speed just short of 100 °C.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Full</startsAt>
+        <stages>
+          <li>
+            <from>0.0001</from>
+            <to>0.9999</to>
+            <label>slowed by heat</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_SlowedByHeat</message>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>heatStopped</name>
+        <label>shut down by heat</label>
+        <description>On while its chips have reached 100 °C and it has shut itself down to keep from harm. It starts again by itself once its parts would run below 90 °C.</description>
+        <unit>OnOff</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+        <stages>
+          <li>
+            <from>0.5</from>
+            <label>too hot</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_ShutDownHot</message>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>heatGiven</name>
+        <label>heat given off</label>
+        <description>The heat it puts into its room each second: all of what it draws ends as heat. A desktop at work warms a room about a quarter as much as a heater. Outdoors the weather takes it.</description>
+        <min>0</min>
+        <max>100000</max>
+        <startsAt>Empty</startsAt>
+        <inspectLine>false</inspectLine>
+        <stages>
+          <li>
+            <from>0.0001</from>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_PushHeat">
+                <heatPerSecond>1</heatPerSecond>
+                <scaleBy Class="Phobos.VehicleSystems.Input_Quantity">
+                  <quantity>heatGiven</quantity>
+                </scaleBy>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>heatWarmestRoomC</name>
+        <label>warmest room it runs in</label>
+        <description>The warmest room in which its parts stay short of 100 °C at its present draw. A better cooler, fewer or cooler parts raise it.</description>
+        <unit>Celsius</unit>
+        <min>-273</min>
+        <max>1000</max>
+        <startsAt>Value</startsAt>
+        <startValue>100</startValue>
+        <inspectLine>false</inspectLine>
+      </li>
+    </quantities>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+</Defs>

@@ -6,7 +6,9 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.631.0] - 2026-12-12 - Draft
 
-No setting is new.
+**A new setting**: "Machines slow and stop when too hot" (D'thorga Framework's settings, General, under "How fast they wear"; on by
+default; the setup wizard asks it where a mod brings computers). On, a computer's chips slow themselves from 85 °C and shut it down at
+100 °C, starting again by itself once they would run below 90 °C; off, it still warms its room, and never slows or stops for heat.
 
 ### Added
 
@@ -19,11 +21,23 @@ No setting is new.
   until the first computers. For modders: parts by role through a kit a system's worker answers for, a generic parts window, and
   the message and letter effects for buildings as well as vehicles.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+- **Computers and machine heat on the shared machine model**: a computer is a building on the one systems model, carrying two systems
+  the Framework ships: the computer (its parts' sums: draw, work an hour, memory, room; each part's wear, warned at 80% of its life,
+  slowing at 90% and failed at its whole life, as stages under the two wear settings) and heat (all it draws warms its room; its
+  chips' temperature by its cooler; slowing from 85 °C, shut down at 100 °C and started again below 90 °C), with the parts fitted from
+  the Machine tab's window, which shows what each part adds and the totals before it is fitted, and refuses one beside its button.
+  No machine of ours uses them yet: D'thorga Radio Framework's desktop and server rack come next. For modders: any machine can carry
+  the heat system (MachineHeatWorker), and a system's worker can check its own Def at load.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md))
 
 ### Changed
 
 - **One alert for every machine**: "Machine needs seeing to" now names our buildings' machines too, when a stage stops or harms one
   or a warning stage has words for it, and when one is off to save its batteries. A vehicle's messages read as before.
+- **A computer part's wear is the shared model's**: the kit's wear rule (renamed ComputerWearRule; it was PartWearRule, a name the
+  vehicles' parts also use) keeps its rate, twice as fast while hot and a disk by its room only past 60 °C, and its ladder of worn,
+  slowing and failed is now the computer system's stages, so both wear settings reach a computer's parts, disks included, as the
+  owner chose on 12 Dec 2026 until disk arrays are built. Nothing in play used the old rule.
 
 ## [0.630.0] - 2026-12-12 - Draft
 

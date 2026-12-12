@@ -143,6 +143,8 @@
   <PhobosFramework_SettingSystemSoundsOnOtherVehiclesDesc>The sounds of D'thorga Framework's vehicle systems (a tyre bursting, an engine knocking, coolant boiling, a key turned on a flat battery, the soft chime when a red warning lamp lights) belong to the systems, so they play on any vehicle running them, including other mods' vehicles given our systems. Their engines, doors and weapons always keep their own authors' sounds. Off: only D'thorga's own vehicles play these.</PhobosFramework_SettingSystemSoundsOnOtherVehiclesDesc>
   <PhobosFramework_SettingTopUpMachines>Keep machines and mechanoids topped up</PhobosFramework_SettingTopUpMachines>
   <PhobosFramework_SettingTopUpMachinesDesc>Some machines and mechanoids hold a store of material and only offer a right-click order to fill it, such as a drone platform's steel. With this on, colonists doing hauling work refill such machines by themselves, and an aircraft's chaff and flare dispensers while it is parked, and a mechanitor refills such mechanoids, walking out to them as they do to repair them. They come once the store is short of the level its own fill order fills it to by enough to be worth the walk. The order by hand still works. Off: they are filled by hand only.</PhobosFramework_SettingTopUpMachinesDesc>
+  <PhobosFramework_SettingMachinesSlowWhenHot>Machines slow and stop when too hot</PhobosFramework_SettingMachinesSlowWhenHot>
+  <PhobosFramework_SettingMachinesSlowWhenHotDesc>A computer's chips slow themselves from 85 °C and shut it down at 100 °C, and it starts again by itself once cooler. Off, it still warms its room, but never slows or stops for heat.</PhobosFramework_SettingMachinesSlowWhenHotDesc>
   <PhobosFramework_SettingPlantPartsWear>Parts of working machines wear</PhobosFramework_SettingPlantPartsWear>
   <PhobosFramework_SettingPlantPartsWearDesc>The parts of machines wear as they work. A lime kiln, a hydrogen cell and the like wear their parts, age their catalysts and drift out of adjustment; builders mend them and researchers set them right. A vehicle wears its tread, brake pads, clutch, filters, batteries and turbine, and now and then a worn part breaks; a service puts them right. Off: nothing wears from use, ages or drifts, and nothing breaks from wear. Damage to a building's machine then spares its parts, but a vehicle's hits, fires and hard landings harm it as before. What is worn already stays so until it is mended or serviced.</PhobosFramework_SettingPlantPartsWearDesc>
   <PhobosFramework_SettingPlantWearPace>How fast they wear</PhobosFramework_SettingPlantWearPace>
@@ -190,6 +192,7 @@
   <PhobosVehicleSystems_ValueOn>on</PhobosVehicleSystems_ValueOn>
   <PhobosVehicleSystems_ValueOff>off</PhobosVehicleSystems_ValueOff>
   <PhobosVehicleSystems_HoursValue>{HOURS} h</PhobosVehicleSystems_HoursValue>
+  <PhobosFramework_MachineHeatStopped>Shut down by heat: its parts would run at {PARTS}. It starts again below {RESTART}, in a room cooler than about {ROOM}.</PhobosFramework_MachineHeatStopped>
   <PhobosFramework_MachineWatts>{WATTS} W</PhobosFramework_MachineWatts>
   <PhobosFramework_PlantWearSlow>Slow</PhobosFramework_PlantWearSlow>
   <PhobosFramework_PlantWearNormal>Normal</PhobosFramework_PlantWearNormal>

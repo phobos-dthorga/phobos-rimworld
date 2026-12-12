@@ -2,8 +2,9 @@
 
 The owner's card of 10 Dec 2026: the kit goes in D'thorga Framework, usable without the radio, and our own machines ship in the Radio
 Framework. The kit lives in ``src/PhobosFramework/Computing`` and the namespace ``Phobos.Framework.Computing``. It may use the game, the
-Framework's game-free rules (``Phobos.Framework.Rules``, where heat for any machine lives), the UI kit (``Phobos.Framework.Kit``) and the log,
-and **nothing of the radio**: the radio's parts (wireless by its link budget, the way out, noise) reach the kit through its registers. Its
+Framework's game-free rules (``Phobos.Framework.Rules``, where heat for any machine lives), the UI kit (``Phobos.Framework.Kit``), the log,
+and the shared machine model it runs on (``Phobos.Framework.Machines``, with the model's core types still in ``Phobos.VehicleSystems``: the
+owner's rule of 12 Dec 2026, "MUST make use of the unified, one systems model"), and **nothing of the radio**: the radio's parts (wireless by its link budget, the way out, noise) reach the kit through its registers. Its
 game-free rules (``Computing/Rules``) use nothing of the game either, since the rule tests compile them with no RimWorld. The readers are the
 satellite kit's (``test_space_kit_apart``).
 """
@@ -17,7 +18,8 @@ from test_ui_kit_apart import QUALIFIED, USING, root_namespace_types, strip_comm
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / 'src' / 'PhobosFramework' / 'Computing'
 RULES = KIT / 'Rules'
-ALLOWED = ('Phobos.Framework.Computing', 'Phobos.Framework.Rules', 'Phobos.Framework.Kit', 'Phobos.Framework.Logging', 'Phobos.Logging')
+ALLOWED = ('Phobos.Framework.Computing', 'Phobos.Framework.Rules', 'Phobos.Framework.Kit', 'Phobos.Framework.Logging', 'Phobos.Logging',
+           'Phobos.Framework.Machines', 'Phobos.VehicleSystems')
 
 
 def allowed(name):

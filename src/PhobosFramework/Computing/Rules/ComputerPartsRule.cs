@@ -41,7 +41,7 @@ public readonly record struct PartFigures(
     double CoolerCPerWatt = 0,
     double IdleShare = ComputerPartsRule.DefaultIdleShare);
 
-/// <summary>A part fitted in a machine, and how much of it still works (<see cref="PartWearRule.Working"/>): whole when sound, nought when failed.</summary>
+/// <summary>A part fitted in a machine, and how much of it still works (by its wear's stage, <see cref="Machines.MachinePartStages"/>): whole when sound, nought when failed.</summary>
 public readonly record struct FittedPart(PartFigures Figures, double Working = 1);
 
 /// <summary>

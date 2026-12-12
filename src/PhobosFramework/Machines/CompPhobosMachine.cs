@@ -293,7 +293,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
             }
         }
         stoppedByStage = stop;
-        if (!Props.speedQuantity.NullOrEmpty() && TryGetQuantity(Props.speedQuantity!, out float share)) factor *= Mathf.Clamp01(share);
+        if (!FiguresOnly && !Props.speedQuantity.NullOrEmpty() && TryGetQuantity(Props.speedQuantity!, out float share)) factor *= Mathf.Clamp01(share);
         workSpeed = Stopped ? 0f : Mathf.Max(0f, factor);
     }
 
@@ -729,7 +729,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
             for (int q = 0; q < state.values.Length; q++)
             {
                 QuantitySpec quantity = state.Spec.quantities[q];
-                if (quantity.hidden) continue;
+                if (quantity.hidden || !quantity.inspectLine) continue;
                 if (text.Length > 0) text.Append('\n');
                 text.Append(quantity.label.CapitalizeFirst()).Append(": ").Append(MachineWords.Reading(quantity, state.values[q]));
                 if (state.CurrentStage(q) is { label.Length: > 0 } stage) text.Append(" (").Append(stage.label).Append(')');

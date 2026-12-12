@@ -64,7 +64,7 @@ public class ComputerPartsRuleTests
     public void AWornPartGivesItsShareAndAFailedOneNothing()
     {
         var parts = ExampleDesktop();
-        parts[0] = new FittedPart(FastProcessor, PartWearRule.SlowedWorking);
+        parts[0] = new FittedPart(FastProcessor, 0.75 /* a slowing part's share: its stage's Effect_PartWorking in PhobosComputing_Computer */);
         var slowed = ComputerPartsRule.Sum(parts);
         Assert.Equal(250 * 0.75, slowed.WorkPerHour, 6);
         Assert.Equal(394, slowed.BusyWatts, 6);

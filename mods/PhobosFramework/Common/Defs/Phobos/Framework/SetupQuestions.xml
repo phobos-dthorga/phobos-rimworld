@@ -89,6 +89,20 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MachinesSlowWhenHot</defName>
+    <label>Should computers slow and stop when too hot?</label>
+    <description>A computer's chips slow themselves from 85 °C and shut it down at 100 °C, as real ones do. Either way it warms its room.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>82</order>
+    <gentle>false</gentle>
+    <!-- Only with a mod that brings computers: D'thorga Radio Framework's desktop and server rack are the first (Framework 0.631.0). -->
+    <whenAnyMod>
+      <li>PhobosDthorga.RadioFramework</li>
+    </whenAnyMod>
+    <setting>framework.machinesSlowWhenHot</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_StandbyPower</defName>
     <label>Should idle buildings use less power?</label>
     <description>A workbench, television, turret or powered door draws full power only while in use, and lights in empty rooms dim.</description>

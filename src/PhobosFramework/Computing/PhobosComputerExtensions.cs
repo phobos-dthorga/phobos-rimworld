@@ -8,7 +8,8 @@ namespace Phobos.Framework.Computing;
 /// For modders (Framework 0.624.0; docs/development/computers-kit.md, CK2 to CK8): a computer part, on the item's <c>ThingDef</c>. Give its
 /// <c>role</c> and the figures of that role; the rest are ignored. Watts are its draw at full work; idle it draws <c>idleShare</c> of them.
 /// <c>lifeHours</c> is how long it runs before it fails (nought: it never wears out). The machine that carries parts comes with the next
-/// slice of the kit; until then these figures are read only by the kit's rules (<see cref="ComputerPartsRule"/>, <see cref="PartWearRule"/>).
+/// slice of the kit: the computer system on the shared machine model (<see cref="ComputerSystemWorker"/>) reads them, through the kit's rules
+/// (<see cref="ComputerPartsRule"/>, <see cref="ComputerWearRule"/>).
 /// </summary>
 public class PhobosComputerPartExtension : DefModExtension
 {
