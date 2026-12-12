@@ -1,0 +1,51 @@
+{
+  "file": "heat-camera-turret-1.png",
+  "sha256": "9e71e4a2f3922dfcf1a800af77281aea73ea04936cce4c36e39d0a5d64f5f5e5",
+  "date": "2026-12-12T23:41:55",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nImage 1 is our approved machine seen from above: match its camera, outline weight, shading and finish only.\n\nCreate an ORIGINAL game sprite of: a small round camera ball on a short round collar, seen from straight above, alone.\n\nSquare canvas, plain pure white background. The object centred, filling about 80 percent of it. ONE dominant shape: a ROUND BALL, matte dark grey, sitting in a slightly wider flat round collar of paler grey with a ring of small bolts. On one side of the ball, toward the bottom of the canvas, a flat rectangular window of dark glass with a faint blue sheen, holding two round lenses side by side, one larger than the other, each with a thin bright rim. A few faint panel lines across the ball. Thick near-black outline. Military, aeronautical. Nothing else.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/heat-camera-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 628,
+    "input_tokens_details": {
+      "image_tokens": 324,
+      "text_tokens": 304
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2384
+  },
+  "cost_usd": 0.0568,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.8,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+      "sha256": "a8c19f5080974d6d2b69acccbd569edf4bc52cb7ff6ab6e378554d6b21bfb5bd",
+      "role": "Image 1, our approved machine from the same game seen from straight above: match its camera, thick near-black outline, shading and finish only; draw a completely different object"
+    }
+  ]
+}

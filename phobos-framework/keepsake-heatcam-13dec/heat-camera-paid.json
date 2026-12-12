@@ -1,0 +1,28 @@
+[
+  {
+    "name": "heat-camera-turret",
+    "title": "Heat camera turret, as fitted",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+        "role": "Image 1, our approved machine from the same game seen from straight above: match its camera, thick near-black outline, shading and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "the heat camera turret (UA8 in docs/development/autonomous-aircraft.md), a ball turret under an aircraft's nose that sees people, animals and fires in the dark, drawn on the airframe as an overlay (UA37)",
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Overlays/HeatCamera.png",
+      "size": "drawn about 1 cell across under an Osprey's or a helicopter's nose and scaled per aircraft (FittingPicturePlace.scale), 256 px; requested at 1024",
+      "why": "drawn on the vehicle, so the paid service (the owner's rule); queued early in step 5 of the autonomous-aircraft record so the turret can be built with its picture (the owner's 'whole before first test'). Drawn alone on white and laid on by script"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nImage 1 is our approved machine seen from above: match its camera, outline weight, shading and finish only.\n\nCreate an ORIGINAL game sprite of: a small round camera ball on a short round collar, seen from straight above, alone.\n\nSquare canvas, plain pure white background. The object centred, filling about 80 percent of it. ONE dominant shape: a ROUND BALL, matte dark grey, sitting in a slightly wider flat round collar of paler grey with a ring of small bolts. On one side of the ball, toward the bottom of the canvas, a flat rectangular window of dark glass with a faint blue sheen, holding two round lenses side by side, one larger than the other, each with a thin bright rim. A few faint panel lines across the ball. Thick near-black outline. Military, aeronautical. Nothing else.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  }
+]
