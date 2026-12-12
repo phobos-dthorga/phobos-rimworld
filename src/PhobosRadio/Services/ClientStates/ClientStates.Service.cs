@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using HarmonyLib;
 using Phobos.Framework;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -505,22 +506,78 @@ public static class ClientStates
 
     // ---- Taken in battle (CS4) ----
 
+    // While the player's "Raze it" runs the game's own razing, the prefix stands aside.
+    static bool razing;
+
     /// <summary>
-    /// A town the colony has just beaten goes to its nearest client instead of being razed (CS4), as the game would raze it: the colony's side gets the
-    /// same thanks from the town's enemies, and its faction is beaten if it was its last. Only with the setting on, RimPacts absent, and a client to
-    /// take it. Otherwise a town razed by the colony is counted against the colony's name (CS6). True where it was taken, so the game's razing is skipped.
+    /// A town the colony has just beaten, with a client that could take it (CS4): the player is asked, each time, which client takes it or whether it is
+    /// razed as the game does (the owner's answer of 12 Dec 2026 on Companion's Decisions page, "Ask each time"). Until the letter is answered the game's
+    /// razing waits. Only with the setting on and RimPacts absent. With no client to take it, the game razes it, and a town razed by the colony is counted
+    /// against the colony's name (CS6). True while the razing is to be skipped.
     /// </summary>
     internal static bool TryTake(Settlement town)
     {
-        if (Store is not { } store || RimPactsActive || town.Faction is not { IsPlayer: false } old || town.Map is not { } map || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
-        ClientState? taker = Of(old) == null && old.def.humanlikeFaction
-            ? store.Clients.Where(static c => c.Towns.Any()).OrderBy(c => c.Towns.Min(t => Find.WorldGrid.ApproxDistanceInTiles(t.Tile, town.Tile))).FirstOrDefault()
-            : null;
-        if (taker?.faction is not { } faction)
+        if (razing || Store is not { } store || RimPactsActive || town.Faction is not { IsPlayer: false } old || town.Map is not { } map || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
+        if (Asked(town)) return true;
+        List<ClientState> takers = Takers(town);
+        if (takers.Count == 0)
         {
             store.Razed.Add(Find.TickManager.TicksGame);
             return false;
         }
+        var letter = (ChoiceLetter_PhobosBeatenTown)LetterMaker.MakeLetter(ClientStatesDefOf.PhobosRadio_ClientBeatenTown);
+        letter.Set(town, "PhobosRadioClients_BeatenLabel".Translate(town.LabelCap.Named("TOWN")),
+            "PhobosRadioClients_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), takers[0].Name.Named("CLIENT")).Resolve());
+        Find.LetterStack.ReceiveLetter(letter);
+        if (Seen.Wants("radio.client-beaten-asked", null))
+            Seen.Note("radio.client-beaten-asked", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("clients", takers.Count) });
+        return true;
+    }
+
+    /// <summary>Whether the player is already being asked about <paramref name="town"/>.</summary>
+    static bool Asked(Settlement town) => Find.LetterStack.LettersListForReading.Any(l => l is ChoiceLetter_PhobosBeatenTown asked && asked.Town == town);
+
+    /// <summary>The clients that could take a beaten town, nearest first: none for a client's own town, or a faction of no people.</summary>
+    public static List<ClientState> Takers(Settlement town) => Store is { } store && town.Faction is { } old && Of(old) == null && old.def.humanlikeFaction
+        ? store.Clients.Where(static c => c.faction != null && c.Towns.Any()).OrderBy(c => TilesTo(c, town)).ToList()
+        : new List<ClientState>();
+
+    /// <summary>How far a client's nearest town is from <paramref name="town"/>, in tiles.</summary>
+    public static float TilesTo(ClientState client, Settlement town) => client.Towns.Min(t => Find.WorldGrid.ApproxDistanceInTiles(t.Tile, town.Tile));
+
+    /// <summary>Whether a beaten town is still waiting for the player's answer: not razed, not taken, and its map still open.</summary>
+    public static bool StillBeaten(Settlement? town) => Enabled && town is { Destroyed: false, Map: { } map } && town.Faction is { IsPlayer: false } old
+        && Of(old) == null && SettlementDefeatUtility.IsDefeated(map, old);
+
+    /// <summary>Why <paramref name="client"/> cannot take the beaten <paramref name="town"/>, or null.</summary>
+    public static string? GiveRefusal(Settlement? town, ClientState client) => !StillBeaten(town) ? "PhobosRadioClients_BeatenGone".Translate().Resolve()
+        : client.faction == null || !client.Towns.Any() ? "PhobosRadioClients_BeatenNoClient".Translate(client.Name.Named("CLIENT")).Resolve()
+        : null;
+
+    /// <summary>The player's "Raze it": the game's own razing, run now, and counted against the colony's name (CS6).</summary>
+    public static void Raze(Settlement town)
+    {
+        if (Store is not { } store || !StillBeaten(town)) return;
+        store.Razed.Add(Find.TickManager.TicksGame);
+        razing = true;
+        try
+        {
+            SettlementDefeatUtility.CheckDefeated(town);
+        }
+        finally
+        {
+            razing = false;
+        }
+        if (Seen.Wants("radio.client-beaten-asked", null, "razed")) Seen.Note("radio.client-beaten-asked", null, town.LabelCap, "razed");
+    }
+
+    /// <summary>
+    /// The player's choice of client takes the beaten town, as the game would raze it: the colony's side gets the same thanks from the town's enemies,
+    /// and its faction is beaten if it was its last. True where it was taken.
+    /// </summary>
+    public static bool Give(Settlement town, ClientState taker)
+    {
+        if (Store is not { } store || GiveRefusal(town, taker) != null || town.Faction is not { } old || town.Map is not { } map || taker.faction is not { } faction) return false;
         IdeoUtility.Notify_PlayerRaidedSomeone(map.mapPawns.FreeColonistsSpawned);
         int people = TownKinds.Of(town)?.People ?? F.foundingPeopleLeast;
         bool lastTown = !Find.WorldObjects.Settlements.Any(s => s != town && s.Faction == old);
@@ -681,6 +738,58 @@ public static class ClientStates
         store.Changed();
         if (Seen.Wants("radio.client-grew", null) && store.Clients.Count > 0) Seen.Note("radio.client-grew", null, store.Clients[0].Name);
     }
+}
+
+/// <summary>
+/// Which client takes a beaten town, or whether it is razed as the game does (CS4; the owner's answer "Ask each time", 12 Dec 2026). Each client that
+/// could take it is an answer, nearest first; the question stands while the town is beaten and its map open, and the game's razing waits for it.
+/// It cannot be dismissed with a right click, since a dismissed question would only be asked again. Presentation only: the work is
+/// <see cref="ClientStates.Give"/> and <see cref="ClientStates.Raze"/>.
+/// </summary>
+public class ChoiceLetter_PhobosBeatenTown : ChoiceLetter_PhobosOffer
+{
+    Settlement? town;
+
+    public Settlement? Town => town;
+
+    public void Set(Settlement beaten, string label, string text)
+    {
+        town = beaten;
+        relatedFaction = beaten.Faction;
+        lookTargets = new LookTargets(new GlobalTargetInfo(beaten));
+        Label = label;
+        Text = text;
+    }
+
+    public override bool CanDismissWithRightClick => false;
+
+    protected override bool StillOpen => ClientStates.StillBeaten(town);
+
+    protected override IEnumerable<DiaOption> Answers
+    {
+        get
+        {
+            if (town == null) yield break;
+            foreach (ClientState client in ClientStates.Takers(town))
+                yield return Answer("PhobosRadioClients_BeatenGive".Translate(client.Name.Named("CLIENT"), ClientStates.TilesTo(client, town).ToString("0").Named("TILES")),
+                    () => ClientStates.Give(town, client), ClientStates.GiveRefusal(town, client));
+            yield return Answer("PhobosRadioClients_BeatenRaze".Translate(), () => ClientStates.Raze(town));
+        }
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref town, "PhobosClientBeatenTown");
+    }
+}
+
+[DefOf]
+public static class ClientStatesDefOf
+{
+    public static LetterDef PhobosRadio_ClientBeatenTown = null!;
+
+    static ClientStatesDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ClientStatesDefOf));
 }
 
 /// <summary>

@@ -237,8 +237,8 @@ radio's rules Def, for the owner to tune; the rules are `src/PhobosFramework/Rul
   back and landing rights are not built.
 - **Taken in battle (CS4)**: a prefix on the game's defeat check, which hands the town and its map's buildings to the nearest client and keeps
   the game's thanks from the town's enemies; it stands down with the setting off, RimPacts installed, or no client. Its people are the
-  town's drawn people. **The player chooses afterwards** with **Hand on**, rather than in a letter at the battle's end; a choice to raze
-  instead is a question for the owner (`config/decisions.json`).
+  town's drawn people. **Hand on** gives it to another client afterwards. **Since Radio 0.409.0 a letter asks at the battle's end**, on the
+  owner's answer "Ask each time": which client takes it, or raze it (below).
 - **Tiers (CS8)**: five faction types of ours, `PhobosRadio_ClientTribe` to `PhobosRadio_ClientFederation`, swapped on the live faction. Needs
   [A]: realm 1 town, 30 people, 30 days taught, Smithing; state 2, 120, 90, Electricity; commonwealth 3, 400, 240, Fabrication; federation
   5, 1,000, 600, advanced fabrication. Teaching is a colonist governor's alone: one a day, plus a quarter per Intellectual point. Spacer and
@@ -252,6 +252,14 @@ radio's rules Def, for the owner to tune; the rules are `src/PhobosFramework/Rul
   world's towns (a few hundred) and its own; a quadrum pass for growth. The page reads the daily figures. A recording waits for the owner's
   temporary game.
 - **For a next game** (the shared rule): the rules are game-free; what a next game needs is its own faction types, founding and capture hooks.
+
+
+**CS4 asks since Radio Framework 0.409.0** (the owner's answer to the card *What happens to a beaten town*, 12 Dec 2026: "Ask each
+time", the agent's lean). Beating a town with a client brings a letter: each client that could take it, nearest first, or **Raze it**,
+which runs the game's own razing. The game's razing waits while the letter stands (the town's own tick keeps calling the defeat check, and the
+prefix skips it while a letter for that town is in the stack). Agent's choices, for the owner to revise: the letter cannot be dismissed with a
+right click, since a dismissed question would only be asked again at once; and a town whose map is left before the answer stays its old
+faction's, as if not beaten, rather than being razed or taken unasked.
 
 ## An order of slices [A]
 

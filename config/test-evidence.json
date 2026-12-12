@@ -584,7 +584,7 @@
       "collected": [{"key": "radio.client-handed", "variant": "collected"}],
       "brought": [{"key": "radio.client-handed", "variant": "brought"}]
     }},
-    "2336": [{"key": "radio.client-taken", "expect": {"people": ">= 1"}}],
+    "2336": [{"key": "radio.client-beaten-asked", "expect": {"clients": ">= 1"}}, {"key": "radio.client-taken", "expect": {"people": ">= 1"}}, {"key": "radio.client-beaten-asked", "variant": "razed"}],
     "2337": [{"key": "radio.client-rose"}],
     "2338": {"parts": {
       "grew": [{"key": "radio.client-grew"}],

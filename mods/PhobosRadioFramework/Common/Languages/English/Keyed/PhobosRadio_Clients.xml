@@ -75,6 +75,12 @@
   <PhobosRadioClients_WentHome>{PAWN} has gone home to {CLIENT}.</PhobosRadioClients_WentHome>
 
   <!-- Taken in battle (CS4). -->
+  <PhobosRadioClients_BeatenLabel>{TOWN} beaten: who takes it?</PhobosRadioClients_BeatenLabel>
+  <PhobosRadioClients_BeatenText>{TOWN} has fallen to your colony. {OLD} has lost it, and the town is yours to dispose of: hand it to one of your clients, which takes its people under your protection, or raze it as you always could. {CLIENT} is the nearest.\n\nThe town waits for your answer, and is neither taken nor razed until then. If your people leave it before you answer, it stays as it is, {OLD}'s.</PhobosRadioClients_BeatenText>
+  <PhobosRadioClients_BeatenGive>Give it to {CLIENT} ({TILES} tiles away)</PhobosRadioClients_BeatenGive>
+  <PhobosRadioClients_BeatenRaze>Raze it</PhobosRadioClients_BeatenRaze>
+  <PhobosRadioClients_BeatenGone>The town is no longer beaten and waiting: it was taken, razed, or your people left it.</PhobosRadioClients_BeatenGone>
+  <PhobosRadioClients_BeatenNoClient>{CLIENT} has no town left to take it from.</PhobosRadioClients_BeatenNoClient>
   <PhobosRadioClients_TakenLabel>{TOWN} taken</PhobosRadioClients_TakenLabel>
   <PhobosRadioClients_TakenText>{TOWN} has fallen to your colony. Instead of being razed, it is handed to {CLIENT}, which takes its {PEOPLE} people under your protection. {OLD} has lost it.</PhobosRadioClients_TakenText>
   <PhobosRadioClients_NotAClientTown>It is not one of your clients' towns.</PhobosRadioClients_NotAClientTown>

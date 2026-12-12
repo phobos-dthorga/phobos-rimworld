@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.409.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Changed
+
+- **A beaten town asks who takes it** (CS4; the owner's answer "Ask each time" on Companion's Decisions page, 12 Dec 2026): with a client and
+  RimPacts absent, beating a town brings a letter instead of handing it straight to the nearest client. Each client that could take it is an
+  answer, nearest first, with how far away it is, and **Raze it** razes it as the game does (counted against your name with your clients, as
+  before). Until you answer, the town is neither taken nor razed; leave its map first and it stays its old faction's. The letter cannot be
+  dismissed with a right click, only answered or put off with Later.
+
 ## [0.408.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.623.0. New setting: **Client states** (on).

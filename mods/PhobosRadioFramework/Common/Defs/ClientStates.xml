@@ -83,4 +83,10 @@
     <techLevel>Ultra</techLevel>
     <leaderTitle>president</leaderTitle>
   </FactionDef>
+
+  <!-- Which client takes a beaten town, or whether it is razed (CS4; the owner's answer "Ask each time", 12 Dec 2026). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_ClientBeatenTown</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosBeatenTown</letterClass>
+  </LetterDef>
 </Defs>

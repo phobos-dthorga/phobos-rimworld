@@ -43,7 +43,9 @@ asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
 
 ## Taken in battle
 
-**Beat a town while you have a client, and it is not razed: it goes to your nearest client**, with its people. A letter says so. The town's enemies
+**Beat a town while you have a client, and a letter asks who takes it**: each of your clients that could, nearest first, or **Raze it**, as the
+game always does. Until you answer, the town is neither taken nor razed, so answer before your people leave it: if they leave first, it stays
+its old faction's. Given to a client, it goes with its people, and a second letter says so. The town's enemies
 thank you as they would for a razed town, and if it was its faction's last, that faction is beaten. On the client's page, **Hand on** gives a town to
 another of your clients once your people have left it.
 
