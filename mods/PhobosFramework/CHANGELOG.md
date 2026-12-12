@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.623.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **The client states' rules** (for the Radio Framework 0.408.0): loyalty from its parts, what a client may give, how its people grow, its
+  tiers and what a founding needs, with every figure a ballpark for tuning in play.
+- For modders: a town's people can be counted by another part (a client's towns, founded by a few and grown since), its kind still the one
+  drawn.
+
 ## [0.622.0] - 2026-12-12 - Draft
 
 No setting is new.

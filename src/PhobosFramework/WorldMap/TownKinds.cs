@@ -80,6 +80,12 @@ public static class TownKinds
     /// <summary>The number a town's own draws start from: its own and the world's.</summary>
     public static int SeedOf(Settlement town) => Gen.HashCombineInt(town.ID, Find.World.info.Seed);
 
+    /// <summary>
+    /// Towns whose people another part counts itself (Framework 0.623.0; docs/development/client-states-wars-diplomacy.md, CS2): a client state's towns,
+    /// founded by a few and grown since. Given a town, the people it holds, or null to draw them as for any town. Its kind stays the one drawn.
+    /// </summary>
+    public static Func<Settlement, int?>? PeopleCounted;
+
     /// <summary>What a town is, or null for one of the player's own, one with no owner, and the places of machines and insects.</summary>
     public static TownKind? Of(Settlement town)
     {
@@ -90,10 +96,14 @@ public static class TownKinds
             known.Clear();
         }
         bool land = LandQuality.ShapesTowns;
-        if (known.TryGetValue(town.ID, out var held) && held.Faction == faction.def && held.Tech == faction.def.techLevel && held.Land == land) return held.Kind;
-        TownKind? kind = WorkOut(town, faction, land);
-        known[town.ID] = (faction.def, faction.def.techLevel, land, kind);
-        return kind;
+        TownKind? kind;
+        if (known.TryGetValue(town.ID, out var held) && held.Faction == faction.def && held.Tech == faction.def.techLevel && held.Land == land) kind = held.Kind;
+        else
+        {
+            kind = WorkOut(town, faction, land);
+            known[town.ID] = (faction.def, faction.def.techLevel, land, kind);
+        }
+        return kind != null && PeopleCounted?.Invoke(town) is int people ? kind with { People = people } : kind;
     }
 
     static TownKind? WorkOut(Settlement town, Faction faction, bool land)

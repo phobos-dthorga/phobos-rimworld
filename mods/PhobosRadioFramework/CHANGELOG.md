@@ -5,6 +5,39 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.408.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.623.0. New setting: **Client states** (on).
+
+### Added
+
+- **Client states** (slice 1 of the record to replace RimPacts; the owner's cards of 12 Dec 2026): towns of the colony's own, each client its
+  own faction under the colony's protection. Several may be held. New research **Statecraft** (medieval, 1,200, no prerequisite). The
+  Ledger's new **Client states** page shows each one.
+- **Founding a client town**, two ways (the owner's "both"): a caravan on empty ground presses **Found a client town**, or the Ledger's
+  **Plan a founding** picks a tile and the party, and opens the game's caravan window with the route set; the town is founded when they stop
+  there. At least two people stay for good, with food for 15 days each and 150 pieces of building stuff, used up there. A new client
+  takes the colony's beliefs; a governor may stay as one of the colony's own.
+- **Loyalty, measured**: one figure from 0 to 100, summed each day from what happened (burden, prosperity, kinship, the colony's name,
+  old ties), each part shown with its reason, and a graph over quadrums. Below 20 a client gives nothing.
+- **What can be asked**, both ways (the owner's "both"): goods from what its towns make, up to half a year's output at full loyalty, and
+  up to a tenth of its people; set aside at its town for a caravan's **Collect from the town**, or brought to the colony by its own
+  caravan. People lent can be sent home.
+- **Taken in battle**: with a client and RimPacts absent, a beaten town goes to the nearest client instead of being razed, with the game's
+  own thanks from its enemies. **Hand on** gives a town to another client. A town the colony razes lowers every client's loyalty for two
+  years.
+- **Tiers**: client tribe, realm, state, commonwealth and federation, by towns, people, a governor's teaching and the colony's research.
+  Its people grow each quadrum by the living economy's word on each town. A client with no towns left ends, and its governor comes home.
+
+### Changed
+
+- A visit from far away can now bring goods, handed over as the visitors leave, with the game's own gift letter.
+
+### Save compatibility
+
+- Safe to add to a running colony. **A client is a faction of its own in the save**: with one founded or taken, removing the mod leaves a
+  faction whose type no longer exists, and the save may not load. Try it in a temporary game first.
+
 ## [0.407.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.622.0. No setting is new.

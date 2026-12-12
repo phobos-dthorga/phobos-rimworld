@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, slice 1). -->
+
+  <!-- The ideas of running a state (CS2): the owner's card of 12 Dec 2026, "Medieval, 1,200", with no prerequisite. On the main tab, in the medieval
+       columns beside the game's smithing. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Statecraft</defName>
+    <label>statecraft</label>
+    <description>The ideas of running a state: laws, tithes, envoys and the keeping of records. A caravan can found a client town on empty ground, leaving people and a founding kit of food and building stuff there; towns beaten in battle can be handed to a client instead of razed. Clients grow, give goods and people when asked, and stay loyal for as long as they are treated well.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Medieval</techLevel>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>2.80</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- The client faction types, one a tier (CS8): a client rises through them as it grows and the colony teaches it, its faction's type swapped on the
+       live faction. Never made at world creation or by the game on its own: only the colony founds or takes a client. Agent's choices for the owner to
+       revise: the labels; the tribal and medieval tiers on the game's tribe base, the rest on its outlander base (so a spacer or ultra client's people
+       are still the outlanders' kinds, a simplification until those tiers have people of their own); one colour range for all, D'thorga's reds. -->
+  <FactionDef Name="PhobosRadio_ClientTribalBase" ParentName="TribeBase" Abstract="True">
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <canMakeRandomly>false</canMakeRandomly>
+    <colorSpectrum>
+      <li>(0.78, 0.20, 0.16)</li>
+      <li>(0.93, 0.48, 0.18)</li>
+    </colorSpectrum>
+  </FactionDef>
+
+  <FactionDef Name="PhobosRadio_ClientSettledBase" ParentName="OutlanderFactionBase" Abstract="True">
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <canMakeRandomly>false</canMakeRandomly>
+    <colorSpectrum>
+      <li>(0.78, 0.20, 0.16)</li>
+      <li>(0.93, 0.48, 0.18)</li>
+    </colorSpectrum>
+  </FactionDef>
+
+  <FactionDef ParentName="PhobosRadio_ClientTribalBase">
+    <defName>PhobosRadio_ClientTribe</defName>
+    <label>client tribe</label>
+    <description>A few of your colony's people and those who joined them, under your protection. They hunt, gather and build as a tribe does, and look to you for what they cannot make.</description>
+    <techLevel>Neolithic</techLevel>
+    <leaderTitle>headman</leaderTitle>
+  </FactionDef>
+
+  <FactionDef ParentName="PhobosRadio_ClientTribalBase">
+    <defName>PhobosRadio_ClientRealm</defName>
+    <label>client realm</label>
+    <description>Your client has smiths and stone walls now, and a council that keeps your laws. It still looks to you for protection.</description>
+    <techLevel>Medieval</techLevel>
+    <leaderTitle>steward</leaderTitle>
+  </FactionDef>
+
+  <FactionDef ParentName="PhobosRadio_ClientSettledBase">
+    <defName>PhobosRadio_ClientState</defName>
+    <label>client state</label>
+    <description>Machine shops, power lines and towns of their own: a state in its own right, raised by your colony and under its protection.</description>
+    <techLevel>Industrial</techLevel>
+    <leaderTitle>governor-general</leaderTitle>
+  </FactionDef>
+
+  <FactionDef ParentName="PhobosRadio_ClientSettledBase">
+    <defName>PhobosRadio_ClientCommonwealth</defName>
+    <label>client commonwealth</label>
+    <description>Fabricators, hospitals and many towns, all bound to your colony by old ties and its protection.</description>
+    <techLevel>Spacer</techLevel>
+    <leaderTitle>chancellor</leaderTitle>
+  </FactionDef>
+
+  <FactionDef ParentName="PhobosRadio_ClientSettledBase">
+    <defName>PhobosRadio_ClientFederation</defName>
+    <label>client federation</label>
+    <description>A federation of towns with the best your colony can teach, still under your colony's protection.</description>
+    <techLevel>Ultra</techLevel>
+    <leaderTitle>president</leaderTitle>
+  </FactionDef>
+</Defs>

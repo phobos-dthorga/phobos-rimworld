@@ -1,0 +1,105 @@
+# Client states
+
+**Found towns of your own people out in the world, or take beaten towns for them, and keep them as client states: their own factions under your
+protection, loyal for as long as you treat them well. They grow, rise from tribe to federation as you teach them, and give goods and people when
+asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **Research Statecraft first** (medieval, 1,200, no prerequisite). Until then the caravan button is greyed and says so.
+- **The setting is Client states** (Radio Framework settings), **on**. It is new: **try it in a temporary game first**, not your main colony.
+- **With RimPacts installed, a beaten town is never taken for a client of ours**: RimPacts keeps its own. Founding works with or without it.
+  RimPacts may also treat our clients as factions to war or trade with.
+- **The people who stay to found a town leave your colony for good.** They become the client's people. A governor stays as one of yours, and can
+  be called home.
+- **Founding uses up food and building stuff**: food for 15 days for each who stays, and 150 pieces of anything walls are built of.
+- **Loyalty is measured, never rolled.** Below 20 a client gives nothing. Asking too much, razing towns and hard times lower it.
+- **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Radio Framework leaves a faction whose type no
+  longer exists, and the save may not load.
+- **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
+
+## Founding a client town
+
+**From a caravan**, on empty ground where a town could stand:
+
+1. Stop the caravan and press **Found a client town**.
+2. Tick **Stays** for at least two people. Pick one other as **Governs** if you want a governor of your own (grown, free colonists only).
+3. Choose **A new client state**, or one of your clients for the town to join. Name it, and the town, or leave the town's name blank.
+4. Press **Found the town**. What is still missing is said in words, in the window.
+
+**From the Ledger**, before anyone sets out:
+
+1. On the **Client states** page press **Plan a founding** and pick an empty tile on the world map.
+2. Choose the party as above, then press **Plan, and form the caravan**. The game's caravan window opens with the route set.
+3. Pack the food and building stuff, and send them. **The town is founded as soon as they stop on the tile.** If they arrive short of something, a
+   message says what, once. **Call off** on the page cancels the plan.
+
+| What a founding needs | How much |
+| --- | --- |
+| People who stay | **2** at least |
+| Food | **15 days** for each who stays, at 1.6 nutrition a day: 48 for two |
+| Building stuff | **150** pieces of wood, stone blocks, steel or anything else walls are built of |
+| Research | **Statecraft** |
+
+## Taken in battle
+
+**Beat a town while you have a client, and it is not razed: it goes to your nearest client**, with its people. A letter says so. The town's enemies
+thank you as they would for a razed town, and if it was its faction's last, that faction is beaten. On the client's page, **Hand on** gives a town to
+another of your clients once your people have left it.
+
+Without a client, or with RimPacts installed, a beaten town is razed as the game always does. **A town your colony razes lowers every client's
+loyalty for two years.**
+
+## Loyalty
+
+One figure from 0 to 100, summed each day from what really happened. The page shows each part, with the reason on hover.
+
+| Part | What moves it |
+| --- | --- |
+| Starting point | **50** for every client |
+| Burden | What you asked this year against what its towns make in a year: asking a whole year's output costs **40**. Its people lent count for the work they would have done |
+| Prosperity | Its towns in good times (**+8**) and hard times (**−12**), as a share of its towns, by the living economy's word on each |
+| Kinship | Your colony's beliefs as its own (**+10**), and **+1** for each point of a governor's Social skill |
+| Your name | Its goodwill towards you (**+0.15** a point), and **−5** for each town you razed in two years (**−20** at most) |
+| Old ties | **+3** a year since it was founded, **+15** at most |
+| Protection | Calls for help answered or ignored. Clients do not call yet |
+
+Its loyalty is drawn on a graph, a point each quadrum.
+
+## What you can ask
+
+**Goods from what its towns make, never silver from nothing, and people for as long as you need them.**
+
+| What | How much |
+| --- | --- |
+| Goods in a year | At full loyalty, **half** a year's output in silver; nothing at 20 or below, and in between by loyalty |
+| People at once | At full loyalty, **a tenth** of its people |
+| Brought to you | Its caravan takes about **one hour for each world tile**; a visitor hands the goods over as they leave, and the people join at the edge of the map |
+
+- **Ask for goods** and **Ask for people** on its page. Each sum is **to collect** (set aside at its town nearest your colony; a caravan of yours
+  presses **Collect from the town** there) or **brought to the colony**.
+- **What it gives depends on its tier**: logs, pemmican, leather and herbal medicine at first; steel and cloth from a realm; components and
+  medicine from a state; plasteel from a commonwealth; advanced components from a federation. Its worth is shared evenly between them.
+- **People lent** are listed on its page. **Send home** walks them off your map, or leaves them at a client town their caravan stands at. Those who
+  die are gone from its towns.
+
+## Growing and tiers
+
+- **Its people grow each quadrum**: **2%** in good times, **1%** ordinarily, none in hard times.
+- **A governor of yours teaches it**: one day of teaching a day, and a quarter more for each point of their Intellectual skill.
+- **It rises a tier** when it meets every need of the next. A tier is never lost.
+
+| Tier | Towns | People | Days taught | Your colony knows |
+| --- | --- | --- | --- | --- |
+| Client tribe | Where every client starts | | | |
+| Client realm | 1 | 30 | 30 | Smithing |
+| Client state | 2 | 120 | 90 | Electricity |
+| Client commonwealth | 3 | 400 | 240 | Fabrication |
+| Client federation | 5 | 1,000 | 600 | Advanced fabrication |
+
+**A client with no towns left is no more**: a letter says so, and its governor comes home.
+
+## What is coming
+
+Works in its towns, calls for help, orders that travel by radio or courier, towns that ask to join, breaking away and independence, and a world war
+of ours are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

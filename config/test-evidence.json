@@ -574,6 +574,22 @@
       "the shop had none": [{"key": "radio.gazette-needs-brought", "variant": "none"}]
     }},
     "2325": [{"key": "radio.gazette-plenty-sold"}],
+    "2331": [{"key": "radio.client-founded", "variant": "new", "expect": {"people": ">= 2"}}],
+    "2333": [{"key": "radio.client-plan-founded", "expect": {"people": ">= 2"}}],
+    "2334": {"parts": {
+      "to collect": [{"key": "radio.client-ask", "variant": "collect"}],
+      "to be brought": [{"key": "radio.client-ask", "variant": "bring"}]
+    }},
+    "2335": {"parts": {
+      "collected": [{"key": "radio.client-handed", "variant": "collected"}],
+      "brought": [{"key": "radio.client-handed", "variant": "brought"}]
+    }},
+    "2336": [{"key": "radio.client-taken", "expect": {"people": ">= 1"}}],
+    "2337": [{"key": "radio.client-rose"}],
+    "2338": {"parts": {
+      "grew": [{"key": "radio.client-grew"}],
+      "ended": [{"key": "radio.client-ended"}]
+    }},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
       "brought by a hauler": [{"key": "radio.gazette-filed", "variant": "brought"}]

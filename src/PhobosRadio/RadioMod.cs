@@ -395,6 +395,9 @@ public class RadioSettings : ModSettings
     /// as a setting"): the stencil duplicator prints from a stencil typed at the typewriter desk. Off, it prints the newest issue with none, and the
     /// stencil bills are gone. Read at start-up, so a change takes effect after a restart. On.</summary>
     public bool gazetteStencils = true;
+    /// <summary>Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, slice 1): towns the colony founds or takes, under its
+    /// protection, with a measured loyalty. The owner's card of 12 Dec 2026: a setting to switch them off. On.</summary>
+    public bool clientStates = true;
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
@@ -524,6 +527,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref almanacYears, "almanacYears", 20);
         Scribe_Values.Look(ref gazetteStencils, "gazetteStencils", true);
+        Scribe_Values.Look(ref clientStates, "clientStates", true);
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
@@ -669,6 +673,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.debtCollectors", "PhobosRadio_SettingDebtCollectors", () => Settings.debtCollectors, x => Settings.debtCollectors = x, defaults.debtCollectors);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
+        Tick("radio.clientStates", "PhobosRadio_SettingClientStates", () => Settings.clientStates, x => Settings.clientStates = x, defaults.clientStates);
         Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
         Tick("radio.supplyContracts", "PhobosRadio_SettingSupplyContracts", () => Settings.supplyContracts, x => Settings.supplyContracts = x, defaults.supplyContracts);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
@@ -895,6 +900,8 @@ public class RadioMod : SettingsBookMod
             Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());
         // Radio 0.406.0: the duplicator prints from a typed stencil (GZ19), on; read at start-up.
         list.Check("PhobosRadio_SettingGazetteStencils".Translate(), ref s.gazetteStencils, Defaults.gazetteStencils, "PhobosRadio_SettingGazetteStencilsDesc".Translate());
+        // Radio 0.408.0: client states (slice 1), on (the owner's card of 12 Dec 2026: a setting, for temporary games while they are tried).
+        list.Check("PhobosRadio_SettingClientStates".Translate(), ref s.clientStates, Defaults.clientStates, "PhobosRadio_SettingClientStatesDesc".Translate());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.

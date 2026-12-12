@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
@@ -30,14 +31,15 @@ public static class ComesHere
     /// <summary>They are one of the colony's from now on. False where there is no way in just now.</summary>
     public static bool ToStay(Pawn pawn, Map home) => Arrives(pawn, home, Faction.OfPlayer);
 
-    /// <summary>They come as a guest for a while, as the game's own visitors do, and go home by themselves. False where there is no way in just now.</summary>
-    public static bool ToVisit(Pawn pawn, Map home, int ticks)
+    /// <summary>They come as a guest for a while, as the game's own visitors do, and go home by themselves, handing over <paramref name="gifts"/> as they
+    /// leave (the game's own visitors' gift, with its letter; Radio 0.408.0, a client's goods brought, CS10). False where there is no way in just now.</summary>
+    public static bool ToVisit(Pawn pawn, Map home, int ticks, List<Thing>? gifts = null)
     {
         if (pawn.Faction is not { } faction || faction.HostileTo(Faction.OfPlayer) || !Arrives(pawn, home, null)) return false;
         // Whoever was at rest out in the world has not eaten or slept as the game counts it.
         pawn.needs?.SetInitialLevels();
         if (!RCellFinder.TryFindRandomSpotJustOutsideColony(pawn, out IntVec3 spot)) spot = pawn.Position;
-        LordMaker.MakeNewLord(faction, new LordJob_VisitColony(faction, spot, ticks), home, new[] { pawn });
+        LordMaker.MakeNewLord(faction, new LordJob_VisitColony(faction, spot, ticks) { gifts = gifts }, home, new[] { pawn });
         return true;
     }
 }

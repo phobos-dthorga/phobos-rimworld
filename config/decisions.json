@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "cs-beaten-town",
+      "question": "When you beat a town and have a client state, what should happen to the town?",
+      "context": "Client states, CS4 (Radio Framework 0.408.0). As built, it always goes to your nearest client instead of being razed, and the client's Ledger page can hand it on to another client afterwards. The game would raze it, and some players want that for the loot or to be rid of it.",
+      "options": [
+        {
+          "id": "ask",
+          "label": "Ask each time",
+          "detail": "A letter at the battle's end: give it to your nearest client, to another client, or raze it as the game does"
+        },
+        {
+          "id": "nearest",
+          "label": "Always the nearest client, as built",
+          "detail": "Never razed while you have a client; Hand on afterwards"
+        },
+        {
+          "id": "setting",
+          "label": "A setting",
+          "detail": "Beaten towns go to a client, or are razed, by a setting, the same for every battle"
+        }
+      ],
+      "lean": "ask",
+      "why": "Whether a beaten town is worth keeping is a choice of the moment (its place, its people, who it would anger), and asking costs one letter",
+      "from": "docs/development/client-states-wars-diplomacy.md",
+      "asked": "2026-12-12"
+    }
+  ]
 }

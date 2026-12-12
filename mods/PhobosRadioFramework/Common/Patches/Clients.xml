@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, slice 1): a caravan's "Found a client town", and a client town's
+       buttons for a caravan there. The game's Caravan Def has no comps list of its own, so one is added first unless another mod already has. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorldObjectDef[defName="Caravan"]/comps</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/WorldObjectDef[defName="Caravan"]</xpath>
+      <value>
+        <comps />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Caravan"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>Phobos.Radio.UI.WorldObjectComp_PhobosClientCaravan</compClass>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Settlement"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Radio.UI.WorldObjectCompProperties_PhobosClientTown" />
+    </value>
+  </Operation>
+</Patch>

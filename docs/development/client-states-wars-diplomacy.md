@@ -1,10 +1,11 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
-**Status (12 Dec 2026):** design only; nothing is built. Client states are designed first and in full (CS1 to CS14); moving a save off
-RimPacts is designed with them (MV1 to MV7); wars (WR1 to WR8) and diplomacy (DY1 to DY6) are written as directions, to be designed in
-full once the client states are settled. **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
+**Status (12 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
+CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. Not built: works, calls
+for help and orders that travel (CS9, CS11, CS12), towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
+wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
-of its own (WR8) before that move.
+of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -199,6 +200,58 @@ Asked on the Decisions page; answered in the session: "Otherwise, I agree with y
 | 5, `cs-home` | Which mod holds it? | **The Radio Framework** (the lean), beside the living region and economy it reads |
 | 6, `mv-world-war` | The move during a World War? | **"A choice is presented to the player as to whether preserve or end the world war in the merger"**, in the owner's own words, over both offered options (wait, or a ceasefire). So MV5 asks, and WR8 moves before the move (below) |
 | 7, `cs-governor` | Must a governor be a colonist? | **No: a local leader works, a colonist is better** (the lean; CS5) |
+
+## Slice 1: the owner's answers (12 Dec 2026)
+
+Asked by card in the session, before slice 1 was built ("Go for slice 1, client states of our own" [O]).
+
+| Question | Options offered | Answer |
+| --- | --- | --- |
+| A setting? | On by default; off by default; no setting | **"Create a setting for enabling/disabling client states, temporary if need be, and I'll load temporary games with this while we do tests."** [O] Built on, as **Client states** |
+| How is a town founded? | A caravan's button on empty ground (as the game's own Settle); a window that picks the tile and party, who then travel there | **"Both methods suggested by you ^ ^"** [O] |
+| How do asked goods and people come? | The colony's caravan collects them at the client town; the client's own caravan brings them | **"Both again ^ ^"** [O] |
+| The research? | Medieval, 1,200, no prerequisite (the lean); industrial, after Electricity; none | **"Medieval, 1,200 (Recommended)"** [O]: **Statecraft** |
+
+## Slice 1 as built (Radio Framework 0.408.0)
+
+What differs from the rows above, or settles what they left open. Every figure is the agent's [A] ballpark in `ClientFigures` on the
+radio's rules Def, for the owner to tune; the rules are `src/PhobosFramework/Rules/ClientStateRule.cs`, with 28 tests.
+
+- **Founding (CS2).** At least 2 stay; food for 15 days each at the game's 1.6 nutrition a day; 150 pieces of anything the game builds a
+  wall of. The kit is used up there, never turned into silver. Those who stay leave the colony for the client's faction; a governor stays
+  as the colony's own, kept in the world while they govern. A new client is a faction made as the game makes one, of the lowest tier, with
+  the colony's own primary ideology [A], goodwill raised to 100 with the colony, and the game's 0 with everyone else [A]. Recruits,
+  prisoners who agreed and refugees (CS2's other founders) are not offered yet: colonists only (slaves included).
+- **The Ledger's way** plans the founding (tile, party, governor, client, names), then opens the game's caravan window with its route set;
+  a caravan of the colony's that holds the whole party and stands still on the tile founds it at the next hour, or is told once what is
+  missing.
+- **Loyalty (CS6)** is summed each day from what the game holds now, rather than as saved running parts: base 50; burden −40 for a whole
+  year's output asked (to −80 at twice), each person lent counted as a year of the economy's output a person (40 silver); prosperity +8 and
+  −12 a town by the economy's verdict, as a share; kinship +10 for the same ideology and +1 a governor's Social point; name 0.15 a goodwill
+  point and −5 a town razed in two years (−20 at most); time +3 a year (+15 at most). Protection waits for CS11. **Breaking away (CS7) is
+  not built**: a disloyal client only gives nothing.
+- **Asks (CS10)**: goods (up to half a year's output at full loyalty, nothing at 20 or below) and people (up to a tenth), from the town
+  nearest the colony. Goods are made at hand-over from a per-tier list, shared evenly by value (`ClientStateRule.Split`); people are made as
+  the game makes the faction's members, lent ones joining the colony and counted out of their town. Brought: an hour a world tile, by
+  straight distance [A, a simplification]; a visitor hands the goods over with the game's own gift. Levies of fighters, attacks, holding
+  back and landing rights are not built.
+- **Taken in battle (CS4)**: a prefix on the game's defeat check, which hands the town and its map's buildings to the nearest client and keeps
+  the game's thanks from the town's enemies; it stands down with the setting off, RimPacts installed, or no client. Its people are the
+  town's drawn people. **The player chooses afterwards** with **Hand on**, rather than in a letter at the battle's end; a choice to raze
+  instead is a question for the owner (`config/decisions.json`).
+- **Tiers (CS8)**: five faction types of ours, `PhobosRadio_ClientTribe` to `PhobosRadio_ClientFederation`, swapped on the live faction. Needs
+  [A]: realm 1 town, 30 people, 30 days taught, Smithing; state 2, 120, 90, Electricity; commonwealth 3, 400, 240, Fabrication; federation
+  5, 1,000, 600, advanced fabrication. Teaching is a colonist governor's alone: one a day, plus a quarter per Intellectual point. Spacer and
+  ultra clients still use the outlanders' kinds of people [A, a simplification]. People grow each quadrum, 2%, 1% or none by the
+  economy's verdict for the town.
+- **Its page (CS13)** is a Ledger page (D'thorga Framework's `LedgerPages`), not a window of its own: the list, loyalty by parts with a graph
+  over quadrums, towns, governor, tier and its needs, asks and people lent. Works and wars wait for their slices.
+- **Its end (CS14)**: a client with no towns is dropped from the list at the next day, its governor coming home (it waits while there is no
+  way in). The faction stays in the world, as the game leaves a beaten faction.
+- **Cost, measured by reading, not recorded yet**: nothing per tick; an hourly look at plans and deliveries; a daily pass per client over the
+  world's towns (a few hundred) and its own; a quadrum pass for growth. The page reads the daily figures. A recording waits for the owner's
+  temporary game.
+- **For a next game** (the shared rule): the rules are game-free; what a next game needs is its own faction types, founding and capture hooks.
 
 ## An order of slices [A]
 

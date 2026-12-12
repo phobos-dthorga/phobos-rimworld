@@ -1391,6 +1391,8 @@ public class RadioRulesDef : Def
     public int creditUnionCoverMost = 2000;
     /// <summary>The living economy's figures (Radio 0.367.0; docs/development/living-economy.md), every one the agent's [A] for the owner to tune.</summary>
     public EconomyFigures economy = new();
+    /// <summary>The client states' figures (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md), every one the agent's [A] for the owner to tune.</summary>
+    public ClientFigures clients = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

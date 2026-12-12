@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.407.0, built 12 December 2026 for House D'thorga.
+Version 0.408.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -37,6 +37,8 @@ Version 0.407.0, built 12 December 2026 for House D'thorga.
   fitted finish first, or that work is cancelled. Radar does not pack up.
 - **The HF tables add about 3.3 MB** to the mod.
 - **Safe to add to a running colony.**
+- **Client states are factions of their own in your save**: with any client founded or taken, removing this mod leaves factions whose type
+  no longer exists, and the save may not load. Try them in a temporary game first ([Client states](../../docs/player-guide/client-states.md)).
 - **Safe to remove once you deconstruct every radio building and drop every hand-held.** The first load afterwards shows one harmless
   "could not find class" error, and one more while a rare station or DX expedition is on the air (its world mark; its quest closes by
   itself). **With Vanilla Achievements Expanded**, our eight achievements leave empty cards in the save. Every
@@ -85,6 +87,7 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 | [Radio telescopes](../../docs/player-guide/radio-telescopes.md) | A 13 m dish, a bowl and a whole valley that find pulsars, molecules and galaxies for research, and whose radar sees a meteorite hours or days ahead; a telescope in orbit that maps the galaxy; ties with twelve other mods |
 | [Mail and data](../../docs/player-guide/radio-mail.md) | The inbox and its four grades of urgency; writing to towns and asking them for prices, news and books; the world writing to you; your own people's reports; data speeds by the signal; mail by satellite, HF modem, power line and microwave; books, lessons and letters between your homes; code books, meetings and mailbags; every list searched, ordered and filtered |
 | [Research together](../../docs/player-guide/joint-research.md) | A bench project shared with a town's researcher by mail, radio or a case of papers; papers and folders; the weekly research net |
+| [Client states](../../docs/player-guide/client-states.md) | Towns your people found, or towns you beat, kept as client states under your protection: loyalty measured from how they are treated, goods and people when asked, tiers from tribe to federation, and the Ledger's Client states page (Statecraft research) |
 | [The logbook, cards and pictures](../../docs/player-guide/radio-log.md) | The Log tab and its strip of time; how well you heard everybody over 15 days; QSL cards and awards; DX expeditions and contests; SSTV pictures and prints |
 
 ### Small things the chapters leave out
@@ -248,6 +251,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Debt collectors | A loan left unpaid for months, and heavy for the town, brings the lender's collectors on a visit: pay them from your silver at home, or refuse and lose much of their goodwill. An event of ours on top of the storyteller's own (MD18) | On |
 | Markets remember | Towns remember what you order: a town your orders nearly emptied of something says so on the trade net, towns near it sell that a little dearer for a while, and a town you order from often counts you a regular, with a little off its prices and a call now and then. Low risk (MD17) | On |
 | A living economy | Every town's trade, harvest and troubles are counted each quadrum, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page. Low risk | On |
+| Client states | Towns your colony founds, or takes in battle, become its client states, with a loyalty measured from how they are treated. Off: none can be founded or taken, and those you have stand still. New: try it in a temporary game first. Moderate risk (a client is a faction of its own in your save) | On |
 | Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
 | The duplicator prints from typed stencils | On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints from it. Off: the duplicator prints the newest issue with no stencil, and the stencil bills are not offered. Takes effect after a restart | On |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |

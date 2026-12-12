@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, slice 1). -->
+
+  <PhobosRadio_SettingClientStates>Client states</PhobosRadio_SettingClientStates>
+  <PhobosRadio_SettingClientStatesDesc>Towns the colony founds, or takes in battle, become its client states: their own factions under the colony's protection, with a loyalty measured from how they are treated, never from chance. They grow, rise from tribe to federation as the colony teaches them, and give goods and people when asked. Shown on the Ledger's Client states page. Off: no new client can be founded or taken, and those you have stand still.</PhobosRadio_SettingClientStatesDesc>
+
+  <!-- Founding (CS2). -->
+  <PhobosRadioClients_FoundCommand>Found a client town</PhobosRadioClients_FoundCommand>
+  <PhobosRadioClients_FoundCommandDesc>Leave some of this caravan's people here to found a town of their own, under your colony's protection. At least {COUNT} must stay, with food for {DAYS} days each and {STUFF} pieces of building stuff (wood, stone blocks, steel or anything else walls are built of), which they use up there. Someone can stay to govern it as one of your own.</PhobosRadioClients_FoundCommandDesc>
+  <PhobosRadioClients_NeedsResearch>Needs {RESEARCH} first.</PhobosRadioClients_NeedsResearch>
+  <PhobosRadioClients_Off>Client states are not kept in this world.</PhobosRadioClients_Off>
+  <PhobosRadioClients_GovernorStays>{PAWN} cannot both stay as a settler and govern.</PhobosRadioClients_GovernorStays>
+  <PhobosRadioClients_NoSuchClient>{CLIENT} is not one of your clients any more.</PhobosRadioClients_NoSuchClient>
+  <PhobosRadioClients_ShortPeople>at least {COUNT} must stay</PhobosRadioClients_ShortPeople>
+  <PhobosRadioClients_ShortFood>{NEEDED} nutrition of food for {DAYS} days (the caravan has {HAVE})</PhobosRadioClients_ShortFood>
+  <PhobosRadioClients_ShortMaterial>{NEEDED} pieces of building stuff (the caravan has {HAVE})</PhobosRadioClients_ShortMaterial>
+  <PhobosRadioClients_Short>Still needed: {LACKS}.</PhobosRadioClients_Short>
+  <PhobosRadioClients_UnnamedClient>The new client</PhobosRadioClients_UnnamedClient>
+  <PhobosRadioClients_LocalLeader>a local leader, {LEADER}</PhobosRadioClients_LocalLeader>
+  <PhobosRadioClients_FoundedLabel>{TOWN} founded</PhobosRadioClients_FoundedLabel>
+  <PhobosRadioClients_FoundedNewText>{NAMES} have stayed behind to found {TOWN}, the first town of {CLIENT}. They are your colony's client now: their own people, under your protection. Their governor is {GOVERNOR}.\n\nThe food and building stuff they needed were used up there. Their page in the Ledger shows how loyal they are and why, what they can give, and what lifts them to the next tier.</PhobosRadioClients_FoundedNewText>
+  <PhobosRadioClients_FoundedJoinText>{NAMES} have stayed behind to found {TOWN}, a new town of {CLIENT}. The food and building stuff they needed were used up there.</PhobosRadioClients_FoundedJoinText>
+  <PhobosRadioClients_DialogTitle>Found a client town</PhobosRadioClients_DialogTitle>
+  <PhobosRadioClients_DialogHereIntro>Choose who stays to found the town here (at least {COUNT}), and who governs it, if anyone. Each who stays needs food for {DAYS} days, and the town needs {STUFF} pieces of building stuff, from this caravan.</PhobosRadioClients_DialogHereIntro>
+  <PhobosRadioClients_DialogPlanIntro>Choose who goes to found the town (at least {COUNT}), and who governs it, if anyone. The caravan window opens next with the route set: pack food for {DAYS} days for each who stays, and {STUFF} pieces of building stuff. The town is founded as soon as they stand on the tile.</PhobosRadioClients_DialogPlanIntro>
+  <PhobosRadioClients_Stays>Stays</PhobosRadioClients_Stays>
+  <PhobosRadioClients_Governs>Governs</PhobosRadioClients_Governs>
+  <PhobosRadioClients_GovernorChosen>{PAWN} will govern it as one of your own, and can be called home later.</PhobosRadioClients_GovernorChosen>
+  <PhobosRadioClients_GovernorLocal>Nobody governs from your colony: a local leader takes charge. A governor of your own makes it more loyal (Social) and teaches it faster (Intellectual).</PhobosRadioClients_GovernorLocal>
+  <PhobosRadioClients_Joins>Joins</PhobosRadioClients_Joins>
+  <PhobosRadioClients_NewClient>A new client state</PhobosRadioClients_NewClient>
+  <PhobosRadioClients_ClientName>Its name</PhobosRadioClients_ClientName>
+  <PhobosRadioClients_TownName>The town</PhobosRadioClients_TownName>
+  <PhobosRadioClients_TownNameBlank>Left blank, it is named as the game names towns.</PhobosRadioClients_TownNameBlank>
+  <PhobosRadioClients_ReadyHere>Ready to found the town here.</PhobosRadioClients_ReadyHere>
+  <PhobosRadioClients_ReadyPlan>Ready to plan. The food and building stuff are checked when they reach the tile.</PhobosRadioClients_ReadyPlan>
+  <PhobosRadioClients_FoundButton>Found the town</PhobosRadioClients_FoundButton>
+  <PhobosRadioClients_PlanButton>Plan, and form the caravan</PhobosRadioClients_PlanButton>
+  <PhobosRadioClients_Planned>A founding is planned for {COUNT} settlers. Form their caravan and send it there: the town is founded as soon as they stand on the tile.</PhobosRadioClients_Planned>
+  <PhobosRadioClients_PlanWaits>The founding party has reached its tile, but cannot found the town yet. {WHY}</PhobosRadioClients_PlanWaits>
+
+  <!-- The governor (CS5). -->
+  <PhobosRadioClients_GovernCommand>Leave a governor</PhobosRadioClients_GovernCommand>
+  <PhobosRadioClients_GovernCommandDesc>Leave one of this caravan's people to govern {CLIENT} as one of your own. A governor's Social skill makes the client more loyal, and their Intellectual skill teaches it faster.</PhobosRadioClients_GovernCommandDesc>
+  <PhobosRadioClients_GovernOption>{PAWN} (Social {SOCIAL}, Intellectual {INTELLECTUAL})</PhobosRadioClients_GovernOption>
+  <PhobosRadioClients_HasGovernor>{PAWN} already governs here.</PhobosRadioClients_HasGovernor>
+  <PhobosRadioClients_NobodyToGovern>Nobody in this caravan can govern: it takes a grown, free colonist.</PhobosRadioClients_NobodyToGovern>
+  <PhobosRadioClients_NoGovernor>Nobody of your colony governs here.</PhobosRadioClients_NoGovernor>
+  <PhobosRadioClients_NoHome>Your colony has no home for them to come to.</PhobosRadioClients_NoHome>
+  <PhobosRadioClients_NoWayIn>{PAWN} cannot find a way in to your colony just now.</PhobosRadioClients_NoWayIn>
+  <PhobosRadioClients_GovernorHome>{PAWN} has come home from governing {CLIENT}. Its own leader takes charge there now.</PhobosRadioClients_GovernorHome>
+  <PhobosRadioClients_GovernorDiedLabel>Governor lost</PhobosRadioClients_GovernorDiedLabel>
+  <PhobosRadioClients_GovernorDiedText>{PAWN}, who governed {CLIENT}, has died. Its own leader takes charge until you send someone else.</PhobosRadioClients_GovernorDiedText>
+
+  <!-- Asks (CS10). -->
+  <PhobosRadioClients_NoTowns>It has no towns left.</PhobosRadioClients_NoTowns>
+  <PhobosRadioClients_TooDisloyal>Its loyalty ({LOYALTY}) is too low for it to give anything.</PhobosRadioClients_TooDisloyal>
+  <PhobosRadioClients_NoMoreGoods>It has given all it will this year.</PhobosRadioClients_NoMoreGoods>
+  <PhobosRadioClients_NoMorePeople>It will lend no more of its people now.</PhobosRadioClients_NoMorePeople>
+  <PhobosRadioClients_AskedBring>{CLIENT} will send {WHAT} from {TOWN}. Its caravan should reach your colony in about {DAYS} days.</PhobosRadioClients_AskedBring>
+  <PhobosRadioClients_AskedCollect>{CLIENT} has set aside {WHAT} at {TOWN}, for a caravan of yours to collect.</PhobosRadioClients_AskedCollect>
+  <PhobosRadioClients_WhatGoods>goods worth {SILVER} silver</PhobosRadioClients_WhatGoods>
+  <PhobosRadioClients_WhatPeople>{COUNT} of its people</PhobosRadioClients_WhatPeople>
+  <PhobosRadioClients_WhatBoth>goods worth {SILVER} silver and {COUNT} of its people</PhobosRadioClients_WhatBoth>
+  <PhobosRadioClients_CollectCommand>Collect from the town</PhobosRadioClients_CollectCommand>
+  <PhobosRadioClients_CollectCommandDesc>Take what {CLIENT} set aside here for your colony: {WHAT}.</PhobosRadioClients_CollectCommandDesc>
+  <PhobosRadioClients_CollectNothingDesc>Take what {CLIENT} has set aside here for your colony. Ask for it on the Ledger's Client states page.</PhobosRadioClients_CollectNothingDesc>
+  <PhobosRadioClients_NothingWaiting>Nothing is set aside here.</PhobosRadioClients_NothingWaiting>
+  <PhobosRadioClients_Collected>{CARAVAN} has collected {WHAT} at {TOWN}.</PhobosRadioClients_Collected>
+  <PhobosRadioClients_Arrived>A caravan from {CLIENT} has arrived with what you asked for.</PhobosRadioClients_Arrived>
+  <PhobosRadioClients_LentGone>They are gone.</PhobosRadioClients_LentGone>
+  <PhobosRadioClients_LentNotNow>{PAWN} cannot set off just now.</PhobosRadioClients_LentNotNow>
+  <PhobosRadioClients_LentFarAway>{PAWN} can go home from one of your maps, or from a caravan at one of the client's towns.</PhobosRadioClients_LentFarAway>
+  <PhobosRadioClients_WentHome>{PAWN} has gone home to {CLIENT}.</PhobosRadioClients_WentHome>
+
+  <!-- Taken in battle (CS4). -->
+  <PhobosRadioClients_TakenLabel>{TOWN} taken</PhobosRadioClients_TakenLabel>
+  <PhobosRadioClients_TakenText>{TOWN} has fallen to your colony. Instead of being razed, it is handed to {CLIENT}, which takes its {PEOPLE} people under your protection. {OLD} has lost it.</PhobosRadioClients_TakenText>
+  <PhobosRadioClients_NotAClientTown>It is not one of your clients' towns.</PhobosRadioClients_NotAClientTown>
+  <PhobosRadioClients_SameClient>It already belongs to that client.</PhobosRadioClients_SameClient>
+  <PhobosRadioClients_TownHasMap>Your people are still at {TOWN}: hand it on once they have left.</PhobosRadioClients_TownHasMap>
+  <PhobosRadioClients_HandedOn>{TOWN} now belongs to {CLIENT}.</PhobosRadioClients_HandedOn>
+
+  <!-- Tiers and the end (CS8, CS14). -->
+  <PhobosRadioClients_RoseLabel>{CLIENT} has grown</PhobosRadioClients_RoseLabel>
+  <PhobosRadioClients_RoseText>{CLIENT} was a {WAS}. With its towns and people grown, what your colony has taught it, and what your colony knows, it is a {NOW} now: better armed, better equipped and better at what it makes.</PhobosRadioClients_RoseText>
+  <PhobosRadioClients_EndedLabel>{CLIENT} is no more</PhobosRadioClients_EndedLabel>
+  <PhobosRadioClients_EndedText>{CLIENT} has lost its last town, and is your client no longer. A governor of yours there comes home.</PhobosRadioClients_EndedText>
+
+  <!-- The Ledger's page (CS13). -->
+  <PhobosRadioClients_PageLabel>Client states</PhobosRadioClients_PageLabel>
+  <PhobosRadioClients_PageTip>Your colony's client states: how loyal each is and why, its towns, governor and tier, and what you can ask of it.</PhobosRadioClients_PageTip>
+  <PhobosRadioClients_PlanCommand>Plan a founding</PhobosRadioClients_PlanCommand>
+  <PhobosRadioClients_PlanCommandTip>Pick an empty tile on the world map, then choose who goes to found a client town there. The caravan window opens with the route set.</PhobosRadioClients_PlanCommandTip>
+  <PhobosRadioClients_None>No client states yet. Found one with a caravan on empty ground ("Found a client town"), or plan one above.</PhobosRadioClients_None>
+  <PhobosRadioClients_RowLoyalty>loyalty {LOYALTY}</PhobosRadioClients_RowLoyalty>
+  <PhobosRadioClients_PlanRow>Planned: {COUNT} settlers for {TOWN}</PhobosRadioClients_PlanRow>
+  <PhobosRadioClients_CallOff>Call off</PhobosRadioClients_CallOff>
+  <PhobosRadioClients_CallOffTip>Call this founding off. Nobody is moved: a caravan already on its way carries on.</PhobosRadioClients_CallOffTip>
+  <PhobosRadioClients_Kind>A {KIND}, founded {DATE} by {FOUNDERS}.</PhobosRadioClients_Kind>
+  <PhobosRadioClients_Loyalty>Loyalty {LOYALTY} of {MOST}</PhobosRadioClients_Loyalty>
+  <PhobosRadioClients_PartBase>Starting point {VALUE}</PhobosRadioClients_PartBase>
+  <PhobosRadioClients_PartBaseTip>Where every client's loyalty starts, before what happened moves it.</PhobosRadioClients_PartBaseTip>
+  <PhobosRadioClients_PartProtection>Protection {VALUE}</PhobosRadioClients_PartProtection>
+  <PhobosRadioClients_PartProtectionTip>Calls for help your colony answered, and those it left unanswered, in the last two years.</PhobosRadioClients_PartProtectionTip>
+  <PhobosRadioClients_PartBurden>Burden {VALUE}</PhobosRadioClients_PartBurden>
+  <PhobosRadioClients_PartBurdenTip>What your colony asked of it this year, against what its towns make in a year. Its people lent count for the work they would have done at home.</PhobosRadioClients_PartBurdenTip>
+  <PhobosRadioClients_PartProsperity>Prosperity {VALUE}</PhobosRadioClients_PartProsperity>
+  <PhobosRadioClients_PartProsperityTip>Its towns in good times and in hard times, by the last word on each town's economy.</PhobosRadioClients_PartProsperityTip>
+  <PhobosRadioClients_PartKinship>Kinship {VALUE}</PhobosRadioClients_PartKinship>
+  <PhobosRadioClients_PartKinshipTip>Sharing your colony's beliefs, and a governor of your own with a good Social skill.</PhobosRadioClients_PartKinshipTip>
+  <PhobosRadioClients_PartName>Your name {VALUE}</PhobosRadioClients_PartName>
+  <PhobosRadioClients_PartNameTip>How it thinks of your colony, and the towns your colony razed in the last two years.</PhobosRadioClients_PartNameTip>
+  <PhobosRadioClients_PartTime>Old ties {VALUE}</PhobosRadioClients_PartTime>
+  <PhobosRadioClients_PartTimeTip>The years since it was founded: old ties hold better.</PhobosRadioClients_PartTimeTip>
+  <PhobosRadioClients_GraphLoyalty>Loyalty</PhobosRadioClients_GraphLoyalty>
+  <PhobosRadioClients_GraphQuadrum>Quadrum</PhobosRadioClients_GraphQuadrum>
+  <PhobosRadioClients_GraphSoon>Its loyalty is drawn over time from the second quadrum's end.</PhobosRadioClients_GraphSoon>
+  <PhobosRadioClients_Towns>Towns</PhobosRadioClients_Towns>
+  <PhobosRadioClients_TownRow>{TOWN}: {PEOPLE} people, {TIMES}</PhobosRadioClients_TownRow>
+  <PhobosRadioClients_NotMeasured>times not yet measured</PhobosRadioClients_NotMeasured>
+  <PhobosRadioClients_HandOn>Hand on</PhobosRadioClients_HandOn>
+  <PhobosRadioClients_HandOnTip>Give {TOWN} and its people to another of your clients.</PhobosRadioClients_HandOnTip>
+  <PhobosRadioClients_NoOtherClient>You have no other client to give it to.</PhobosRadioClients_NoOtherClient>
+  <PhobosRadioClients_GovernorHeading>Governor</PhobosRadioClients_GovernorHeading>
+  <PhobosRadioClients_GovernorIs>{PAWN}, of your colony (Social {SOCIAL}, Intellectual {INTELLECTUAL})</PhobosRadioClients_GovernorIs>
+  <PhobosRadioClients_Recall>Call home</PhobosRadioClients_Recall>
+  <PhobosRadioClients_RecallTip>Bring the governor home to your colony. A caravan at one of its towns can leave someone else to govern.</PhobosRadioClients_RecallTip>
+  <PhobosRadioClients_TierHeading>Tier</PhobosRadioClients_TierHeading>
+  <PhobosRadioClients_TierNext>To become a {NEXT}: towns {TOWNS} of {TOWNSNEEDED}, people {PEOPLE} of {PEOPLENEEDED}, days taught by a governor of yours {TAUGHT} of {TAUGHTNEEDED}{RESEARCH}.</PhobosRadioClients_TierNext>
+  <PhobosRadioClients_TierResearch>, and your colony's {RESEARCH} ({STATE})</PhobosRadioClients_TierResearch>
+  <PhobosRadioClients_Done>known</PhobosRadioClients_Done>
+  <PhobosRadioClients_NotYet>not yet</PhobosRadioClients_NotYet>
+  <PhobosRadioClients_TierTop>It has risen as far as a client can.</PhobosRadioClients_TierTop>
+  <PhobosRadioClients_AsksHeading>What you can ask</PhobosRadioClients_AsksHeading>
+  <PhobosRadioClients_AsksNow>Goods worth {SILVER} silver more this year, and {COUNT} of its people now. Its towns made {OUTPUT} silver in the last year; you have asked for {ASKED} this year.</PhobosRadioClients_AsksNow>
+  <PhobosRadioClients_AskGoods>Ask for goods</PhobosRadioClients_AskGoods>
+  <PhobosRadioClients_AskGoodsTip>Goods from what its towns make, never silver from nothing: set aside for a caravan to collect, or brought to your colony by its own caravan. Asking weighs on its loyalty.</PhobosRadioClients_AskGoodsTip>
+  <PhobosRadioClients_AskPeople>Ask for people</PhobosRadioClients_AskPeople>
+  <PhobosRadioClients_AskPeopleTip>Some of its people join your colony for as long as you need them, and can be sent home from the list below. While they are away, their work weighs on its loyalty.</PhobosRadioClients_AskPeopleTip>
+  <PhobosRadioClients_GoodsCollect>{SILVER} silver of goods, to collect</PhobosRadioClients_GoodsCollect>
+  <PhobosRadioClients_GoodsBring>{SILVER} silver of goods, brought to the colony</PhobosRadioClients_GoodsBring>
+  <PhobosRadioClients_PeopleCollect>{COUNT} of its people, to collect</PhobosRadioClients_PeopleCollect>
+  <PhobosRadioClients_PeopleBring>{COUNT} of its people, brought to the colony</PhobosRadioClients_PeopleBring>
+  <PhobosRadioClients_AskOnWay>On its way: {WHAT}, from {TOWN}, in about {DAYS} days.</PhobosRadioClients_AskOnWay>
+  <PhobosRadioClients_AskWaiting>Set aside at {TOWN}: {WHAT}.</PhobosRadioClients_AskWaiting>
+  <PhobosRadioClients_LentHeading>Its people with your colony</PhobosRadioClients_LentHeading>
+  <PhobosRadioClients_SendHome>Send home</PhobosRadioClients_SendHome>
+  <PhobosRadioClients_SendHomeTip>They go home to their town, and their work no longer weighs on its loyalty.</PhobosRadioClients_SendHomeTip>
+</LanguageData>
