@@ -230,7 +230,7 @@ public sealed class VehicleConditions
         StageSpec? current = condition.CurrentStage;
         if (current == null || hours <= 0f) return;
         context.StageKey = StageKey(condition);
-        foreach (VehicleSystemEffect effect in current.effects)
+        foreach (MachineEffect effect in current.effects)
         {
             if (effect.Active(context)) effect.Apply(context, hours);
         }
@@ -241,7 +241,7 @@ public sealed class VehicleConditions
         StageSpec? stage = condition.CurrentStage;
         if (stage == null) return;
         context.StageKey = StageKey(condition);
-        foreach (VehicleSystemEffect effect in stage.effects)
+        foreach (MachineEffect effect in stage.effects)
         {
             if (!effect.Active(context)) continue;
             if (entering) effect.OnEnter(context);

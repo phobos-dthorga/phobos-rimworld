@@ -231,9 +231,9 @@ public class SmallRuleTests
     [Fact]
     public void FailureOddsFollowTheMeanTime()
     {
-        Assert.Equal(0, FailureRule.ChanceIn(0, 100));
-        Assert.Equal(1 - System.Math.Exp(-1), FailureRule.ChanceIn(100, 100), 9);
-        Assert.Equal(1, FailureRule.ChanceIn(1, 0));
+        Assert.Equal(0, WearRule.ChanceIn(0, 100));
+        Assert.Equal(1 - System.Math.Exp(-1), WearRule.ChanceIn(100, 100), 9);
+        Assert.Equal(1, WearRule.ChanceIn(1, 0));
     }
 
     [Fact]

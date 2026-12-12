@@ -16,20 +16,24 @@ namespace Phobos.VehicleSystems;
 /// asks. <c>when</c> limits the effect to a condition. Effects with consequences (damage, refusals, slower vehicles) are skipped when
 /// the player chooses figures only.
 /// </summary>
-public abstract class VehicleSystemEffect
+/// <remarks>Since Framework 0.625.0 a kind of the core's <see cref="MachineEffect"/> (docs/development/machine-systems.md), which carries the
+/// effects any machine has; this adds what only a vehicle's stages do. On a machine that is no vehicle it does nothing.</remarks>
+public abstract class VehicleSystemEffect : MachineEffect
 {
-    public VehicleSystemCondition? when;
+    public sealed override void OnEnter(MachineContext context)
+    {
+        if (context is SystemContext vehicle) OnEnter(vehicle);
+    }
 
-    /// <summary>Whether the effect changes what the vehicle can do. Figures, messages and flecks are not consequences.</summary>
-    public virtual bool Consequential => true;
+    public sealed override void OnExit(MachineContext context)
+    {
+        if (context is SystemContext vehicle) OnExit(vehicle);
+    }
 
-    /// <summary>An effect that reads its own <c>when</c> in its updates (a sound loop, which must stop as soon as <c>when</c> turns false
-    /// mid-stage and start again when it turns true: Framework, the owner's card of 28 Nov 2026). Its OnEnter, Apply and OnExit then run
-    /// whatever <c>when</c> says; the figures-only setting still skips a consequence.</summary>
-    protected virtual bool ReadsOwnWhen => false;
-
-    public bool Active(SystemContext context) =>
-        (!Consequential || !VehicleSystemsMod.Settings.showOnly) && (when == null || ReadsOwnWhen || when.Holds(context));
+    public sealed override void Apply(MachineContext context, float hours)
+    {
+        if (context is SystemContext vehicle) Apply(vehicle, hours);
+    }
 
     public virtual void OnEnter(SystemContext context) { }
     public virtual void OnExit(SystemContext context) { }
@@ -57,34 +61,10 @@ public abstract class VehicleSystemEffect
     public virtual float ChargeFactor => 1f;
 }
 
-/// <summary>
-/// Takes health from a part bound to the role without armour or the part's own reactions: <c>perHour</c> while the stage lasts,
-/// and <c>amount</c> once when it starts or the event fires (a cold start's wear).
-/// </summary>
-public class Effect_DamagePart : VehicleSystemEffect
-{
-    public string role = "";
-    public float perHour;
-    /// <summary>A share of the part's whole health each hour, so a small engine and a big one last the same time.</summary>
-    public float sharePerHour;
-    public float amount;
-    /// <summary>A one-off loss of this share of the part's whole health on entry (Framework 0.106.0: a pump run dry loses 5 %).</summary>
-    public float share;
-
-    public override void OnEnter(SystemContext context)
-    {
-        if (amount > 0f || share > 0f) context.Comp.WearRole(role, amount, share);
-    }
-
-    public override void Apply(SystemContext context, float hours)
-    {
-        if (perHour > 0f || sharePerHour > 0f) context.Comp.WearRole(role, perHour * hours, sharePerHour * hours);
-    }
-}
-
 /// <summary>The vehicle cannot be started; the reason is a translation key with {VEHICLE}.</summary>
 public class Effect_RefuseDraft : VehicleSystemEffect
 {
+    public override bool Severe => true;
     public string reason = "";
     /// <summary>What turning the key sounds like while this refuses (clicks for a flat battery, a crank that dies when cold); a petrol
     /// engine plays <c>soundPetrol</c> when given. Played from the dashboard's key, the one place a start is tried.</summary>
@@ -100,6 +80,7 @@ public class Effect_RefuseDraft : VehicleSystemEffect
 /// <summary>The vehicle can be started but not driven; the reason is a translation key with {VEHICLE}.</summary>
 public class Effect_RefuseMove : VehicleSystemEffect
 {
+    public override bool Severe => true;
     public string reason = "";
     public override string? MoveRefusal(SystemContext context) => reason.Translate(context.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
 }
@@ -192,65 +173,10 @@ public class Effect_StatFactor : VehicleSystemEffect
 /// <summary>Stops the engine: the vehicle is undrafted when the stage starts.</summary>
 public class Effect_ForceUndraft : VehicleSystemEffect
 {
+    public override bool Severe => true;
     public override void OnEnter(SystemContext context)
     {
         if (context.Vehicle.Drafted) context.Vehicle.ignition.Drafted = false;
-    }
-}
-
-/// <summary>
-/// Pushes heat into the room the vehicle stands in through the game's own temperature system, the way a heater does
-/// (heat per second, scaled by the input).
-/// </summary>
-public class Effect_PushHeat : VehicleSystemEffect
-{
-    public float heatPerSecond;
-    public VehicleSystemInput? scaleBy;
-    public override bool Consequential => false;
-
-    public override void Apply(SystemContext context, float hours)
-    {
-        VehiclePawn vehicle = context.Vehicle;
-        if (!vehicle.Spawned) return;
-        float scale = scaleBy?.Evaluate(context) ?? 1f;
-        if (scale <= 0f) return;
-        float seconds = hours * ElapsedRule.TicksPerHour / 60f;
-        GenTemperature.PushHeat(vehicle.Position, vehicle.Map, heatPerSecond * scale * seconds);
-    }
-}
-
-/// <summary>
-/// Puts a gas into the room the vehicle stands in, by its real weight (Framework 0.187.0; docs/development/vehicle-emergent-play.md, EM20:
-/// an engine's carbon monoxide in a closed garage). Grams an hour, scaled by the input, become the framework's room gas through the gas's
-/// molar mass and what its full concentration stands for (GasMassRule). Outdoors, in a doorway or under an open roof the framework loses
-/// it at once, so only a closed room fills. Behind its setting, when one is named; only where the framework carries the gas itself.
-/// D'thorga Medical is what turns breathing it into harm.
-/// </summary>
-public class Effect_PushGas : VehicleSystemEffect, Phobos.Framework.Defs.IConfigChecked
-{
-    public Phobos.Framework.Gases.PhobosGasDef? gas;
-    public float gramsPerHour;
-    public VehicleSystemInput? scaleBy;
-    /// <summary>The settings flag that switches it on (VehicleSystemsSettings.FlagOn); none means always.</summary>
-    public string? setting;
-
-    public string? ConfigError() => VehicleSystemsSettings.UnknownFlag(setting, "Effect_PushGas");
-
-    // A consequence by the owner's choice (28 Nov 2026: poisoned colonists are one), so "figures only" stops the garage filling too.
-
-    public override void Apply(SystemContext context, float hours)
-    {
-        if (gas == null || (setting != null && !VehicleSystemsMod.Settings.FlagOn(setting))) return;
-        VehiclePawn vehicle = context.Vehicle;
-        if (!vehicle.Spawned || Phobos.Framework.Gases.PhobosGases.Source(gas) != Phobos.Framework.Rules.GasSource.Own) return;
-        Room? room = vehicle.Position.GetRoom(vehicle.Map);
-        if (room == null || room.UsesOutdoorTemperature) return;
-        float scale = scaleBy?.Evaluate(context) ?? 1f;
-        if (scale <= 0f) return;
-        double cells = Phobos.Framework.Rules.GasMassRule.CellsFromGrams(gramsPerHour * scale * hours, gas.molarMassGramsPerMole, gas.ppmAtFullConcentration);
-        if (cells <= 0) return;
-        Phobos.Framework.Gases.MapComponent_PhobosRoomGases.For(vehicle.Map)?.AddGas(vehicle.Position, gas, (float)cells);
-        Seen.Note("vehicles.exhaust-indoors", vehicle, gas.defName);
     }
 }
 
@@ -418,43 +344,6 @@ public class Effect_LimitCharge : VehicleSystemEffect
 }
 
 /// <summary>
-/// Changes a quantity of this vehicle (in any system) once, when the stage starts or the event fires: amount, times a parameter,
-/// divided by a parameter, times an input. The starter's draw on the battery is one.
-/// </summary>
-public class Effect_AddQuantity : VehicleSystemEffect
-{
-    public string quantity = "";
-    public float amount;
-    public string? scaleByParameter;
-    public string? divideByParameter;
-    public VehicleSystemInput? scaleBy;
-    public override bool Consequential => false;
-
-    public override void OnEnter(SystemContext context)
-    {
-        float value = amount;
-        if (scaleByParameter != null) value *= context.Parameter(scaleByParameter);
-        if (divideByParameter != null)
-        {
-            float divisor = context.Parameter(divideByParameter);
-            if (divisor == 0f) return;
-            value /= divisor;
-        }
-        if (scaleBy != null) value *= scaleBy.Evaluate(context);
-        context.Comp.AddToQuantity(quantity, value);
-    }
-}
-
-/// <summary>Sets a quantity of this vehicle once, when the stage starts.</summary>
-public class Effect_SetQuantity : VehicleSystemEffect
-{
-    public string quantity = "";
-    public float value;
-    public override bool Consequential => false;
-    public override void OnEnter(SystemContext context) => context.Comp.SetQuantity(quantity, value);
-}
-
-/// <summary>
 /// Gives a part of the role a condition (or adds to the one it has): <c>severity</c> once when the stage starts or the event fires,
 /// <c>perHour</c> while the stage lasts. A cause, not a hit: boiling over warps the cylinder head.
 /// </summary>
@@ -476,15 +365,6 @@ public class Effect_AddCondition : VehicleSystemEffect
     }
 }
 
-/// <summary>Moves a quantity of this vehicle per hour while the stage lasts: a boil-over drains the coolant.</summary>
-public class Effect_RateQuantity : VehicleSystemEffect
-{
-    public string quantity = "";
-    public float perHour;
-    public override bool Consequential => false;
-    public override void Apply(SystemContext context, float hours) => context.Comp.AddToQuantity(quantity, perHour * hours);
-}
-
 /// <summary>
 /// A failure rolled as the game rolls breakdowns (a mean time between failures, in hours while the stage and condition hold): a
 /// part of the role loses a share of its health at once, with a message naming it. Key arguments: {VEHICLE}, {PART}.
@@ -501,14 +381,14 @@ public class Effect_Breakdown : VehicleSystemEffect
     /// engines; generic since 0.248.0). Null: any part of the role.</summary>
     public string? mostWornOf;
     /// <summary>What happens when it breaks, run once (Framework 0.321.0: a tyre's burst of dust and rubber).</summary>
-    public List<VehicleSystemEffect> onBreak = new();
+    public List<MachineEffect> onBreak = new();
 
     public override void Apply(SystemContext context, float hours)
     {
-        if (!Rand.Chance((float)FailureRule.ChanceIn(hours, mtbHours))) return;
+        if (!Rand.Chance((float)WearRule.ChanceIn(hours, mtbHours))) return;
         VehicleComponent? part = (mostWornOf != null ? context.Comp.PartFigures.BreakMostWorn(mostWornOf, healthFraction) : null) ?? context.Comp.BreakRole(role, healthFraction);
         if (part != null) VehicleSystemSounds.PlayOnce(context.Comp, sound);
-        if (part != null) foreach (VehicleSystemEffect effect in onBreak) if (effect.Active(context)) effect.OnEnter(context);
+        if (part != null) foreach (MachineEffect effect in onBreak) if (effect.Active(context)) effect.OnEnter(context);
         if (VehicleSystemsMod.StagesLog.DebugEnabled)
         {
             VehicleSystemsMod.StagesLog.Debug(context.Vehicle.LabelShort + " (" + context.Vehicle.ThingID + ") breakdown rolled on role " + role + " (mean " + mtbHours
@@ -527,6 +407,7 @@ public class Effect_Breakdown : VehicleSystemEffect
 /// </summary>
 public class Effect_Explosion : VehicleSystemEffect
 {
+    public override bool Severe => true;
     public float radius = 5.9f;
     public int damage = 60;
     /// <summary>Armour penetration on the scale in use (the game's, or Combat Extended's MPa); NaN takes the damage's share of

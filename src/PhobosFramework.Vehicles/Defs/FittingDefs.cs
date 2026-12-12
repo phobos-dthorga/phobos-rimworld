@@ -132,7 +132,7 @@ public class PhobosVehicleFittingDef : Def
     /// </summary>
     public string? kitHealthCarries;
     /// <summary>When the grid draw runs (a thermostat: the block heater while the coolant is below its mark). Null: whenever hooked up.</summary>
-    public VehicleSystemCondition? gridWhen;
+    public MachineCondition? gridWhen;
     /// <summary>Only vehicles on one of these loadouts (aircraft service-life upgrades: the Harrier's engine fits only a Harrier). Empty: any.</summary>
     public List<PhobosVehicleLoadoutDef> loadouts = new();
     /// <summary>

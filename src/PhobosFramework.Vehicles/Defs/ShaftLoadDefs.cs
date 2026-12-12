@@ -25,11 +25,11 @@ public class PhobosVehicleShaftLoadDef : Def
     /// nominal cruise, so a cruise still burns the author's rate, and it takes nothing from the power left for driving.</summary>
     public bool baseline;
     /// <summary>Whether this vehicle has it at all (a fan only on a liquid-cooled engine). Null: every vehicle.</summary>
-    public VehicleSystemCondition? available;
+    public MachineCondition? available;
     /// <summary>Whether it is working now. Null: whenever the engine runs.</summary>
-    public VehicleSystemCondition? when;
+    public MachineCondition? when;
     /// <summary>Multiplied together with its size: a fan's engagement by coolant temperature, a pump's condition. Empty: 1.</summary>
-    public List<VehicleSystemInput> inputs = new();
+    public List<MachineInput> inputs = new();
     /// <summary>Where it stands in the Systems tab's list, lowest first.</summary>
     public int order;
 

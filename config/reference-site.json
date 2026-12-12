@@ -187,7 +187,8 @@
     {
       "name": "Vehicle system inputs",
       "bases": [
-        "VehicleSystemInput"
+        "VehicleSystemInput",
+        "MachineInput"
       ],
       "form": "li",
       "container": "inputs",
@@ -196,7 +197,8 @@
     {
       "name": "Vehicle system conditions",
       "bases": [
-        "VehicleSystemCondition"
+        "VehicleSystemCondition",
+        "MachineCondition"
       ],
       "form": "li",
       "element": "when",
@@ -206,7 +208,8 @@
     {
       "name": "Vehicle system effects",
       "bases": [
-        "VehicleSystemEffect"
+        "VehicleSystemEffect",
+        "MachineEffect"
       ],
       "form": "li",
       "container": "effects",

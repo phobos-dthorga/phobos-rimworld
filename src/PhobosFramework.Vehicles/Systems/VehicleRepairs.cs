@@ -663,7 +663,7 @@ public sealed class VehicleRepairs
     {
         StageSpec? stage = condition.CurrentStage;
         if (stage == null) return null;
-        foreach (VehicleSystemEffect effect in stage.effects)
+        foreach (MachineEffect effect in stage.effects)
         {
             if (effect is not Effect_RateQuantity { perHour: < 0f } drain) continue;
             foreach (SystemState state in comp.States)

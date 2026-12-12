@@ -64,6 +64,10 @@ class VehicleSchemaCheckTests(unittest.TestCase):
         schema_source.mkdir(parents=True)
         for name in ('Inputs.cs', 'Effects.cs', 'Conditions.cs'):
             shutil.copy(Path(ROOT, schemas.SCHEMA_SOURCE, name), schema_source / name)
+        # Framework 0.625.0: the shared inputs, conditions and effects live in the core (the one systems model).
+        for extra in schemas.EXTRA_CLASS_SOURCES:
+            (self.root / extra).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(Path(ROOT, extra), self.root / extra)
         self.defs = self.root / 'mods/Test/Common/Defs/Test.xml'
         self.defs.parent.mkdir(parents=True)
         keyed = self.root / 'mods/Test/Common/Languages/English/Keyed/Test.xml'

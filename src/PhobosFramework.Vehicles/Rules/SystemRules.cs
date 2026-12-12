@@ -1,29 +1,6 @@
-using System;
 using System.Collections.Generic;
 
 namespace Phobos.Framework.Vehicles.Rules;
-
-/// <summary>An electrical supply against its demand, in amperes. Game-free.</summary>
-public static class ElectricalBalance
-{
-    /// <summary>What is left over for charging the battery.</summary>
-    public static double Surplus(double supplyAmps, double demandAmps) => Math.Max(0, supplyAmps - demandAmps);
-
-    /// <summary>What the battery has to make up.</summary>
-    public static double Deficit(double supplyAmps, double demandAmps) => Math.Max(0, demandAmps - supplyAmps);
-}
-
-/// <summary>Breakdown odds as the game rolls them: a mean time between failures. Game-free.</summary>
-public static class FailureRule
-{
-    /// <summary>The chance of at least one failure in <paramref name="hours"/> for a mean time between failures in hours.</summary>
-    public static double ChanceIn(double hours, double mtbHours)
-    {
-        if (hours <= 0) return 0;
-        if (mtbHours <= 0) return 1;
-        return 1 - Math.Exp(-hours / mtbHours);
-    }
-}
 
 /// <summary>How much a loadout claims a vehicle: a named vehicle beats a whole mod, which beats a match by what the vehicle does.</summary>
 public enum LoadoutPriority
@@ -64,33 +41,5 @@ public static class LoadoutChoice
             }
         }
         return best;
-    }
-}
-
-/// <summary>A system's parameters: its defaults, then each loadout's overrides in order. Game-free.</summary>
-public static class ParameterRule
-{
-    public static Dictionary<string, double> Resolve(IEnumerable<KeyValuePair<string, double>> defaults,
-        IEnumerable<KeyValuePair<string, double>> overrides, ICollection<string>? unknown = null)
-    {
-        var result = new Dictionary<string, double>(StringComparer.Ordinal);
-        foreach (KeyValuePair<string, double> pair in defaults) result[pair.Key] = pair.Value;
-        foreach (KeyValuePair<string, double> pair in overrides)
-        {
-            if (!result.ContainsKey(pair.Key)) unknown?.Add(pair.Key);
-            result[pair.Key] = pair.Value;
-        }
-        return result;
-    }
-}
-
-/// <summary>What a hit on a part does to a quantity or a condition. Game-free.</summary>
-public static class PartHitMath
-{
-    /// <summary>The amount for this much health lost: so much per point, plus so much per share of the part's whole health.</summary>
-    public static double Amount(double perPoint, double perShare, double healthLost, double maxHealth)
-    {
-        if (healthLost <= 0) return 0;
-        return perPoint * healthLost + (maxHealth > 0 ? perShare * healthLost / maxHealth : 0);
     }
 }

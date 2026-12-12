@@ -257,10 +257,10 @@ public class PlantUpkeepTests
     [Fact]
     public void With_wear_off_nothing_wears_ages_or_drifts()
     {
-        Assert.Equal(0, PlantWearRule.Factor(on: false, pace: 2));
-        Assert.Equal(new[] { 0.5, 1, 2 }, PlantWearRule.Paces.Select(pace => PlantWearRule.Factor(true, pace)));
-        Assert.Equal(1, PlantWearRule.Factor(true, 0));
-        Assert.Equal(2, PlantWearRule.Factor(true, 50));
+        Assert.Equal(0, WearRule.Factor(on: false, pace: 2));
+        Assert.Equal(new[] { 0.5, 1, 2 }, WearRule.Paces.Select(pace => WearRule.Factor(true, pace)));
+        Assert.Equal(1, WearRule.Factor(true, 0));
+        Assert.Equal(2, WearRule.Factor(true, 50));
         foreach (string plant in ShippedPlants.Cares.Keys)
         {
             double[] off = Worn(plant, 0), slow = Worn(plant, 0.5), normal = Worn(plant, 1), fast = Worn(plant, 2);

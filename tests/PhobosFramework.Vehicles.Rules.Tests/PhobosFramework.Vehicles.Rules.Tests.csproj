@@ -19,6 +19,13 @@
     <!-- Framework 0.423.0: the stages and the time since the last look, which buildings with parts use too. -->
     <Compile Include="../../src/PhobosFramework/Rules/StageRule.cs" Link="Rules/StageRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/ElapsedRule.cs" Link="Rules/ElapsedRule.cs" />
+    <!-- Framework 0.625.0 (docs/development/machine-systems.md, slice 1): the integrator and the machine rules moved into the core, shared
+         with buildings; the vehicle rules still build on them. -->
+    <Compile Include="../../src/PhobosFramework/Rules/SystemIntegrator.cs" Link="Rules/SystemIntegrator.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/MachineRules.cs" Link="Rules/MachineRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Phobos.Framework.Rules" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

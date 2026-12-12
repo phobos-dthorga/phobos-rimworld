@@ -675,6 +675,8 @@ public class VehicleSystemsMod : SettingsBookMod
         // Framework 0.482.0 (ACM18): fires where flares land, behind their setting.
         Phobos.Framework.Effects.MapComponent_PhobosFlares.Landed = FlareFires.Landed;
         Settings = GetSettings<VehicleSystemsSettings>();
+        // Framework 0.625.0: the shared inputs, conditions and effects check the settings XML names against ours at load.
+        MachineFlags.Register(VehicleSystemsSettings.UnknownFlag);
         AddSettingsPages();
         RegisterSetup();
         // XML patches (PatchOperationPhobosFlag) run after every mod's constructor, so the flags are ready for them.

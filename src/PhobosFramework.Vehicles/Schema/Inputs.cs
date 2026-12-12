@@ -7,42 +7,16 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// A number a flow or a derived quantity reads from the vehicle or the world. Subclass it in any mod and name it in XML with
-/// Class="Namespace.ClassName". The optional curve maps the raw reading; the factor multiplies the result.
+/// A number a flow or a derived quantity reads from the vehicle itself: its engine, drive, electrics, flight. Subclass it in any mod and name
+/// it in XML with Class="Namespace.ClassName". Since Framework 0.625.0 a kind of the core's <see cref="MachineInput"/> (the one systems model,
+/// docs/development/machine-systems.md), which also carries the inputs any machine has (a constant, a parameter, the air, a quantity). On a
+/// machine that is no vehicle it reads 0.
 /// </summary>
-public abstract class VehicleSystemInput
+public abstract class VehicleSystemInput : MachineInput
 {
-    public SimpleCurve? curve;
-    public float factor = 1f;
-
-    public float Evaluate(SystemContext context)
-    {
-        float value = Raw(context);
-        if (curve != null) value = curve.Evaluate(value);
-        return value * factor;
-    }
+    protected sealed override float Raw(MachineContext context) => context is SystemContext vehicle ? Raw(vehicle) : 0f;
 
     protected abstract float Raw(SystemContext context);
-}
-
-/// <summary>A fixed number.</summary>
-public class Input_Constant : VehicleSystemInput
-{
-    public float value;
-    protected override float Raw(SystemContext context) => value;
-}
-
-/// <summary>One of the system's parameters, after the loadout's overrides.</summary>
-public class Input_Parameter : VehicleSystemInput
-{
-    public string parameter = "";
-    protected override float Raw(SystemContext context) => context.Parameter(parameter);
-}
-
-/// <summary>The temperature around the vehicle in degrees Celsius: its room on a map, the weather on the world map.</summary>
-public class Input_Ambient : VehicleSystemInput
-{
-    protected override float Raw(SystemContext context) => context.Comp.Ambient;
 }
 
 /// <summary>
@@ -523,15 +497,6 @@ public class Input_BatteryTemperature : VehicleSystemInput
     }
 }
 
-/// <summary>The efficiency of the parts bound to a role, averaged, 0 to 1; <c>missing</c> when the vehicle has none.</summary>
-public class Input_PartEfficiency : VehicleSystemInput
-{
-    public string role = "";
-    public float missing = 1f;
-    // Framework 0.131.0: a role that drives something (the drive belt) reads with what it still passes when it slips.
-    protected override float Raw(SystemContext context) => context.Comp.DriveShare(role, missing);
-}
-
 /// <summary>The path cost of the ground under the vehicle: 0 on a road or floor, 2 on soil, 14 in mud or soft sand, more with snow
 /// (crosslink 6). With <c>setting</c> named and switched off by the player, it reads as a road.</summary>
 public class Input_GroundPathCost : VehicleSystemInput, Phobos.Framework.Defs.IConfigChecked
@@ -548,28 +513,6 @@ public class Input_GroundPathCost : VehicleSystemInput, Phobos.Framework.Defs.IC
 public class Input_Fire : VehicleSystemInput
 {
     protected override float Raw(SystemContext context) => context.Comp.FireShare;
-}
-
-/// <summary>How worn a role's parts are: their average share of full health (1 sound), or <c>missing</c> when the vehicle has none.
-/// Unlike <see cref="Input_PartEfficiency"/>, which follows the part's efficiency curve, this is the health itself.</summary>
-public class Input_PartHealth : VehicleSystemInput
-{
-    public string role = "";
-    public float missing = 1f;
-    protected override float Raw(SystemContext context) => context.Comp.PartHealthShare(role, missing);
-}
-
-/// <summary>Another quantity of this vehicle, from this system or any other; <c>fallback</c> when no system has it.</summary>
-public class Input_Quantity : VehicleSystemInput
-{
-    public string quantity = "";
-    public VehicleSystemInput? fallback;
-
-    protected override float Raw(SystemContext context)
-    {
-        if (context.Comp.TryGetQuantity(quantity, out float value)) return value;
-        return fallback?.Evaluate(context) ?? 0f;
-    }
 }
 
 /// <summary>Amperes drawn by the loads that are on now.</summary>
@@ -594,7 +537,7 @@ public class Input_ElectricalBalance : VehicleSystemInput
     public string supplyParameter = "alternatorAmps";
     public string supplyRole = "Alternator";
     /// <summary>Scales the supply: the alternator's output against its rotor speed (nothing below cut-in, full at speed).</summary>
-    public VehicleSystemInput? supplyFactor;
+    public MachineInput? supplyFactor;
     /// <summary>The role that turns the supplier, if any (the drive belt, Framework 0.73.0): its efficiency scales the supply; none reads as sound.</summary>
     public string? drivenByRole;
     /// <summary>Reads the supply's figures in another system (Framework 0.129.0: the house battery charges from the electrical system's
@@ -708,21 +651,6 @@ public class Input_ShorePower : VehicleSystemInput
     protected override float Raw(SystemContext context) => context.Comp.ShorePowered() ? 1f : 0f;
 }
 
-/// <summary>1 when the condition holds, else 0.</summary>
-public class Input_Condition : VehicleSystemInput
-{
-    public VehicleSystemCondition? condition;
-    protected override float Raw(SystemContext context) => condition == null || condition.Holds(context) ? 1f : 0f;
-}
-
-/// <summary>1 when the player's setting of this name is on, else 0 (settings: fuelGelling).</summary>
-public class Input_Setting : VehicleSystemInput, Phobos.Framework.Defs.IConfigChecked
-{
-    public string setting = "";
-    protected override float Raw(SystemContext context) => VehicleSystemsMod.Settings.FlagOn(setting) ? 1f : 0f;
-    public string? ConfigError() => VehicleSystemsSettings.UnknownFlag(setting, "Input_Setting");
-}
-
 /// <summary>How heavily the tank's load sits on the vehicle: how full it is, times what that kind of tank weighs.</summary>
 public class Input_TankLoad : VehicleSystemInput
 {
@@ -737,7 +665,7 @@ public class Input_TankLoad : VehicleSystemInput
 /// </summary>
 public class Input_GeneratorDrive : VehicleSystemInput
 {
-    public VehicleSystemInput? piston;
+    public MachineInput? piston;
     public SimpleCurve? turbineSpool;
 
     protected override float Raw(SystemContext context)

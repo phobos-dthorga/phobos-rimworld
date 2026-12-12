@@ -278,7 +278,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.624.0";
+    public const string ModVersion = "0.625.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -473,7 +473,7 @@ public class FrameworkMod : SettingsBookMod
     /// <summary>Every setting at its default, for the settings pages' changed marks and their reset.</summary>
     static readonly FrameworkSettings Defaults = new();
 
-    static readonly float[] PlantWearPaces = System.Array.ConvertAll(PlantWearRule.Paces, pace => (float)pace);
+    static readonly float[] PlantWearPaces = System.Array.ConvertAll(WearRule.Paces, pace => (float)pace);
 
     protected override SettingsBook Book => SettingsPages;
 

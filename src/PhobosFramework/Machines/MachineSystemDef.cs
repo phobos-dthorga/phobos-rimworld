@@ -1,0 +1,155 @@
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using Phobos.VehicleSystems;
+using Verse;
+
+namespace Phobos.Framework.Machines;
+
+/// <summary>
+/// One kind of machine system, a vehicle's or a building's (Framework 0.625.0; docs/development/machine-systems.md, MS1 and MS2): quantities
+/// moved by flows, and stages with effects. Everything is data, so another mod adds a system or changes one in XML. Each side's own Def
+/// (a vehicle's <c>PhobosVehicleSystemDef</c>) adds what only it has: events, part hits, a service.
+/// </summary>
+public abstract class PhobosMachineSystemDef : Def
+{
+    /// <summary>The class that runs the system; a mod whose system needs maths the XML cannot say names its own.</summary>
+    public System.Type workerClass = typeof(MachineSystemWorker);
+    public ParameterSet parameters = new();
+    public List<QuantitySpec> quantities = new();
+    public List<FlowSpec> flows = new();
+
+    [Unsaved] MachineSystemWorker? worker;
+
+    public MachineSystemWorker Worker => worker ??= DefWorkers.Make<MachineSystemWorker>(workerClass, typeof(MachineSystemWorker));
+
+    public int QuantityIndex(string name)
+    {
+        for (int i = 0; i < quantities.Count; i++)
+        {
+            if (quantities[i].name == name) return i;
+        }
+        return -1;
+    }
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (DefWorkers.Problem<MachineSystemWorker>(workerClass) is { } workerProblem) yield return workerProblem;
+        var names = new HashSet<string>();
+        foreach (QuantitySpec quantity in quantities)
+        {
+            if (quantity.name.NullOrEmpty()) yield return "a quantity has no name";
+            else if (!names.Add(quantity.name)) yield return "two quantities are called " + quantity.name;
+            if (quantity.max < quantity.min) yield return quantity.name + ": max is below min";
+            var from = new List<double>();
+            var to = new List<double>();
+            foreach (StageSpec stage in quantity.stages)
+            {
+                from.Add(stage.from);
+                to.Add(stage.to);
+            }
+            if (!StageRule.Ordered(from, to)) yield return quantity.name + ": stages overlap or are out of order";
+            if (quantity.perPart is { } perPart)
+            {
+                if (perPart.engines == !perPart.role.NullOrEmpty()) yield return quantity.name + ": perPart needs either engines or a role, not both";
+                if (quantity.Derived) yield return quantity.name + ": a derived quantity cannot be kept per part";
+            }
+        }
+        foreach (FlowSpec flow in flows)
+        {
+            if (QuantityIndex(flow.quantity) < 0) yield return "flow " + flow.name + " names no quantity of this system (" + flow.quantity + ")";
+            else if (quantities[QuantityIndex(flow.quantity)].Derived) yield return "flow " + flow.name + " moves a derived quantity";
+            if (flow.kind == FlowKind.Toward && flow.target == null) yield return "flow " + flow.name + " moves toward nothing";
+            foreach (string? parameter in new[] { flow.factorParameter, flow.divideByParameter, flow.openAboveParameter, flow.openBelowParameter })
+            {
+                if (parameter != null && !parameters.values.ContainsKey(parameter)) yield return "flow " + flow.name + " names an undeclared parameter " + parameter;
+            }
+        }
+    }
+}
+
+/// <summary>
+/// Runs one system for one machine: the generic stock-and-flow model every shipped system uses (Framework 0.625.0, moved into the core from
+/// the vehicles' <c>VehicleSystemWorker</c>, which is now a name for it). A mod whose system needs maths the XML cannot say subclasses this
+/// and names it in the system's workerClass; the stages, effects and saving stay the side's.
+/// </summary>
+public class MachineSystemWorker
+{
+    /// <summary>Where each quantity starts on a machine that has never run the system.</summary>
+    public virtual void Initialise(MachineContext context)
+    {
+        MachineSystemState state = context.Machine;
+        List<QuantitySpec> quantities = state.Spec.quantities;
+        for (int i = 0; i < quantities.Count; i++)
+        {
+            QuantitySpec quantity = quantities[i];
+            double value = quantity.startsAt switch
+            {
+                QuantityStart.Ambient => context.Host.Ambient,
+                QuantityStart.Full => quantity.max,
+                QuantityStart.Empty => quantity.min,
+                _ => quantity.startValue,
+            };
+            state.values[i] = SystemIntegrator.Clamp(value, quantity.min, quantity.max);
+        }
+        UpdateDerived(context);
+    }
+
+    /// <summary>Moves the quantities on by the hours that passed. Makes no new objects (performance U2): the samples are the state's own.</summary>
+    public virtual void Advance(MachineContext context, double hours)
+    {
+        MachineSystemState state = context.Machine;
+        PhobosMachineSystemDef spec = state.Spec;
+        UpdateDerived(context);
+        state.samples.Clear();
+        List<FlowSpec> flows = spec.flows;
+        for (int f = 0; f < flows.Count; f++)
+        {
+            FlowSpec flow = flows[f];
+            if (flow.when != null && !flow.when.Holds(context)) continue;
+            int quantity = spec.QuantityIndex(flow.quantity);
+            if (quantity < 0) continue;
+            double rate = flow.factor;
+            if (flow.factorParameter != null) rate *= context.Parameter(flow.factorParameter);
+            if (flow.divideByParameter != null)
+            {
+                double divisor = context.Parameter(flow.divideByParameter);
+                if (divisor == 0) continue;
+                rate /= divisor;
+            }
+            List<MachineInput> inputs = flow.inputs;
+            for (int i = 0; i < inputs.Count; i++)
+            {
+                rate *= inputs[i].Evaluate(context);
+                if (rate == 0) break;
+            }
+            if (rate <= 0) continue;
+            FlowSample sample = state.Sample(state.samples.Count);
+            sample.Quantity = quantity;
+            sample.Kind = flow.kind;
+            sample.Rate = rate;
+            sample.Target = flow.target?.Evaluate(context) ?? 0f;
+            sample.OpenAbove = flow.openAboveParameter != null ? context.Parameter(flow.openAboveParameter) : flow.openAbove;
+            sample.OpenBelow = flow.openBelowParameter != null ? context.Parameter(flow.openBelowParameter) : flow.openBelow;
+            sample.Band = flow.band;
+            state.samples.Add(sample);
+        }
+        SystemIntegrator.Advance(state.values, state.min, state.max, state.samples, state.samples.Count, hours, context.Host.StepHours, state.change);
+        UpdateDerived(context);
+    }
+
+    /// <summary>Sets every derived quantity to the product of its inputs.</summary>
+    public virtual void UpdateDerived(MachineContext context)
+    {
+        MachineSystemState state = context.Machine;
+        List<QuantitySpec> quantities = state.Spec.quantities;
+        for (int i = 0; i < quantities.Count; i++)
+        {
+            List<MachineInput>? inputs = quantities[i].derivedFrom;
+            if (inputs == null) continue;
+            double value = 1;
+            for (int j = 0; j < inputs.Count; j++) value *= inputs[j].Evaluate(context);
+            state.values[i] = SystemIntegrator.Clamp(value, state.min[i], state.max[i]);
+        }
+    }
+}
