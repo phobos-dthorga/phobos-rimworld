@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -144,11 +145,15 @@ public class MapComponent_PhobosLaunches : MapComponent
         }
         if (plays.Count == 0) return;
         LaunchSmoke level = LaunchKit.Smoke;
+        // The map's real wind, read once a tick while launches play (Framework 0.642.0): every puff laid this tick drifts with it.
+        float knots = PhobosWind.Knots(map);
+        Vector3 wind = PhobosWind.Downwind(map) * (float)WindRule.SmokeDrift(knots);
         int laid = 0;
         for (int i = plays.Count - 1; i >= 0; i--)
         {
             LaunchPlay play = plays[i];
             bool waiting = play.Started < 0;
+            play.Wind = wind;
             int these = play.Tick(alive + laid, level);
             if (these > 0)
             {
@@ -160,6 +165,9 @@ public class MapComponent_PhobosLaunches : MapComponent
             if (play.Over) plays.RemoveAt(i);
         }
         alive += laid;
+        if (laid > 0 && wind.sqrMagnitude > 0f && Seen.Wants("framework.launch-wind"))
+            Seen.Note("framework.launch-wind", null, knots.ToString("0") + " kt, towards " + PhobosWind.DownwindBearing(map).ToString("0") + " degrees", null,
+                new[] { new KeyValuePair<string, double>("knots", knots) });
     }
 
     public override void MapComponentUpdate()

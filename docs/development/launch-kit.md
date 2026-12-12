@@ -4,7 +4,7 @@
 (Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
 [what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
 0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)), and the SAM's half of LK9 (Framework 0.639.0, Radio Framework 0.426.0;
-[the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built; the looks left open wait for the owner's card. Rows LK1 to LK10.
+[the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built. Launch smoke drifts with the map's wind (Framework 0.642.0; [wind](#smoke-in-the-wind-13-dec-2026)). Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -182,6 +182,23 @@ Framework 0.639.0 and Radio Framework 0.426.0: the SAM's half of LK9.
   at twice the spacing, and at 3,000 each missile lays one a tick. **The worst case**: four short-range launchers with ready racks fire a
   missile every 45 ticks each, so about seven missiles fly at once; they ask for about 4,000 puffs alive and are held at the cap of 3,000. Each
   missile adds three meshes a frame while on screen, and nothing is laid off screen. Still to be measured with the rest of the kit.
+
+## Smoke in the wind (13 Dec 2026)
+
+Framework 0.642.0. **The owner's card of 13 Dec 2026** [O], answering `launch-looks-next`: "Go with wind drift for the next look", then "You can
+proceed with another slice or two after that too, as far as you can proceed".
+
+- **Honest wind, not a made-up one** [C]: Fortified drifts its smoke with a wind made up for effects. Ours reads the map's own wind through
+  `PhobosWind`, as the flares and machine smoke already do: the game's wind speed, as knots by Combat Extended's mapping, and Combat
+  Extended's wind direction when it is loaded (so smoke leans the same way as its bullets and fires), or the Framework's own wandering one
+  without it (the shared rule "Honest data, not dice": the speed is the game's, and the direction is Combat Extended's or kept by its rule).
+- **How fast** [authored]: `WindRule.SmokeDriftPerKnot`, 0.05 cells a second for each knot. A real knot is half a metre a second, which on the
+  map would sweep smoke off before it could be seen; this is a picture's figure. An ordinary breeze (8.5 knots) leans smoke about 0.4 cells a
+  second, so a column's 8 seconds of smoke lean about 3 cells downwind; a gale (44 knots) about 2.2 cells a second.
+- **Every puff of every launch drifts**: the column, the ground cloud and the cold launch's gas, on top of their own push. The rising missile
+  and the flame do not.
+- **Cost, stated before it was built**: one read of the map's wind a tick while a launch plays (a look at the map's components, and Combat
+  Extended's direction by name), and one sum a puff. Nothing between launches, and no more puffs than before.
 
 ## The owner's cards of 12 Dec 2026
 

@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.642.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **Launch smoke drifts with the wind** (your answer of 13 Dec 2026: "Go with wind drift"). Every puff of a launch, the column, the ground
+  cloud and a missile's trail, leans slowly downwind, further the stronger the map's wind, and hangs still in a calm. The wind is the map's
+  own: with Combat Extended, its wind direction, so smoke leans the same way as its bullets and fires. How fast it drifts is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#smoke-in-the-wind-13-dec-2026))
+
 ## [0.640.0] - 2026-12-13 - Draft
 
 A setting is new: **When a home's store is full** (Options, Mod settings, D'thorga Framework, General, under Machines with working
