@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.430.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **A surface-to-air missile bursts where it hits** (your answer of 13 Dec 2026: "A bigger burst at a hit"): a bright flash, fireballs,
+  smoke balls drifting off with the wind and sparks, bigger for bigger missiles. A miss bursts at about half the size. Hits and misses
+  themselves are unchanged.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#a-burst-at-a-hit-13-dec-2026))
+
 ## [0.429.0] - 2026-12-13 - Draft
 
 No setting is new or changed. D'thorga Framework's When a home's store is full now covers copies waiting to be printed.

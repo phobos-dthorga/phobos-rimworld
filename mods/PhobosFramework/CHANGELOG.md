@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.644.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A missile's launch look can end in a burst** (your answer of 13 Dec 2026: "A bigger burst at a hit"): a flash, a glow, fireballs that
+  carry on a little the way the missile flew, dark smoke balls that drift with the wind, and sparks, under the same smoke budget as a
+  launch. Every figure is authored. For modders: the look's burst fields, and LaunchKit.Burst.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#a-burst-at-a-hit-13-dec-2026))
+
 ## [0.643.0] - 2026-12-13 - Draft
 
 No setting is new or changed. When a home's store is full now covers copies waiting to be printed too.

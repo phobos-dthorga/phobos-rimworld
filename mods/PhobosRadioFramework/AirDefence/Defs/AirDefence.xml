@@ -245,10 +245,16 @@
   <!-- Radio 0.426.0 (docs/development/launch-kit.md, LK9; the owner's card of 13 Dec 2026: "A moving play"): how each missile lights at its launcher and
        flies, by the launch kit, which carries its flame and trail behind it. A booster burns first, then a thinner sustain until the motor burns out
        (playTicks). Every figure is authored [authored]; the nozzle lies 0.46 of the picture's size below its centre (measured from the pictures). The
-       launcher's own launch sound plays, so the looks name none. -->
+       launcher's own launch sound plays, so the looks name none. Since Radio 0.430.0 each has a burst at its end (the owner's card of 13 Dec 2026:
+       "A bigger burst at a hit"): in full at a hit, at half for a miss; authored. -->
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamShort</defName>
     <start>Hot</start>
+    <burstSize>2.5</burstSize>
+    <burstFireballs>3</burstFireballs>
+    <burstSmoke>5</burstSmoke>
+    <burstSparks>3</burstSparks>
+    <burstLifeTicks>300</burstLifeTicks>
     <coreLength>0.45</coreLength>
     <outerFactor>2.2</outerFactor>
     <flameWidth>0.32</flameWidth>
@@ -273,6 +279,11 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamMedium</defName>
     <start>Hot</start>
+    <burstSize>3.5</burstSize>
+    <burstFireballs>4</burstFireballs>
+    <burstSmoke>6</burstSmoke>
+    <burstSparks>4</burstSparks>
+    <burstLifeTicks>340</burstLifeTicks>
     <coreLength>0.75</coreLength>
     <outerFactor>2.1</outerFactor>
     <flameWidth>0.5</flameWidth>
@@ -297,6 +308,11 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamLong</defName>
     <start>Hot</start>
+    <burstSize>4.5</burstSize>
+    <burstFireballs>5</burstFireballs>
+    <burstSmoke>8</burstSmoke>
+    <burstSparks>5</burstSparks>
+    <burstLifeTicks>380</burstLifeTicks>
     <coreLength>1.05</coreLength>
     <outerFactor>2</outerFactor>
     <flameWidth>0.7</flameWidth>

@@ -4,7 +4,8 @@
 (Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
 [what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
 0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)), and the SAM's half of LK9 (Framework 0.639.0, Radio Framework 0.426.0;
-[the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built. Launch smoke drifts with the map's wind (Framework 0.642.0; [wind](#smoke-in-the-wind-13-dec-2026)). Rows LK1 to LK10.
+[the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built. Launch smoke drifts with the map's wind (Framework 0.642.0; [wind](#smoke-in-the-wind-13-dec-2026)), and a SAM bursts at its end (Framework
+0.644.0, Radio Framework 0.430.0; [the burst](#a-burst-at-a-hit-13-dec-2026)). Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -199,6 +200,24 @@ proceed with another slice or two after that too, as far as you can proceed".
   and the flame do not.
 - **Cost, stated before it was built**: one read of the map's wind a tick while a launch plays (a look at the map's components, and Combat
   Extended's direction by name), and one sum a puff. Nothing between launches, and no more puffs than before.
+
+## A burst at a hit (13 Dec 2026)
+
+Framework 0.644.0 and Radio Framework 0.430.0. **The owner's card of 13 Dec 2026** [O], asked which looks next: "A bigger burst at a hit", "Side
+jets while turning" and "Booster falls away", all three, in that order.
+
+- **What it is** [C]: a look's "at its end" block (`burstSize`, `burstFireballs`, `burstSmoke`, `burstSparks`, `burstLifeTicks` and two
+  colours), played by `LaunchKit.Burst(map, at, look, scale, carry)`: the game's explosion flash at twice the size, the kit's glow, fireballs
+  (the kit's lit fleck, 40 ticks) going on with half the missile's motion, dark smoke balls going on with a quarter of it and drifting with
+  the wind, and the game's sparks. A look with no `burstSize` has none.
+- **Learnt from Fortified, in our own words**: its intercepts are a white flash about ten cells across, a few fireballs, a glow, several smoke
+  balls and sparks, and the debris carries the incoming missile's momentum. **Not taken**: debris, which would want pictures.
+- **The SAM** [C]: a hit plays its look's burst in full with its hit sound; a miss or a lure (it bursts beside the aircraft, self-destructing)
+  plays it at half, with no sound. A launcher naming no look keeps the old glow and puff. Sizes [authored]: 2.5, 3.5 and 4.5 cells, with 3 to
+  5 fireballs and 5 to 8 smoke balls by missile size.
+- **Cost, stated before it was built**: once a missile, at its end, on screen only: a flash, a glow, up to 5 fireballs (not counted: they last
+  40 ticks) and up to 8 smoke balls counted against the map's budget and shrunk by it like any burst (`LaunchRule.BurstCount`). A raid's few
+  dozen missiles add a few hundred puffs at most, spread over the raid.
 
 ## The owner's cards of 12 Dec 2026
 

@@ -81,6 +81,38 @@ public static class LaunchKit
         return play;
     }
 
+    /// <summary>
+    /// The burst where a missile ends (Framework 0.644.0; docs/development/launch-kit.md, the owner's card of 13 Dec 2026: "A bigger burst at a
+    /// hit"), by its look's "at its end" figures: a flash, a glow, fireballs carried on by half the missile's motion, smoke balls drifting with the
+    /// wind, and sparks. <paramref name="scale"/> shrinks it (a miss, 0.5); <paramref name="carry"/> is the missile's motion, in cells a tick. On
+    /// screen only, and under the map's smoke budget. What the hit does is the caller's.
+    /// </summary>
+    public static void Burst(Map map, Vector3 at, PhobosLaunchLookDef look, float scale = 1f, Vector3 carry = default) =>
+        MapComponent_PhobosLaunches.Of(map)?.Burst(at, look, scale, carry);
+
+    /// <summary>
+    /// Throws one of the kit's flecks: its own push (<paramref name="speed"/> cells a tick along <paramref name="angle"/>) and a
+    /// <paramref name="drift"/> (cells a second: the wind, and anything it carries) as one motion, living <paramref name="lifeTicks"/>. On screen
+    /// only. Returns 1 when it <paramref name="counts"/> against the map's budget and was laid. The one way every launch fleck is thrown.
+    /// </summary>
+    internal static int Throw(Map map, Vector3 drift, FleckDef def, Vector3 at, float size, float angle, float speed, Color colour, float lifeTicks,
+        bool counts = true)
+    {
+        if (!GenView.ShouldSpawnMotesAt(at, map)) return 0;
+        FleckCreationData data = FleckMaker.GetDataStatic(at, map, def, size);
+        Vector3 motion = Quaternion.AngleAxis(angle, Vector3.up) * Vector3.forward * (speed * 60f) + drift;
+        data.velocityAngle = motion.sqrMagnitude > 1e-6f ? motion.AngleFlat() : angle;
+        data.velocitySpeed = motion.magnitude;
+        data.rotationRate = Rand.Range(-30f, 30f);
+        data.instanceColor = colour;
+        data.solidTimeOverride = Math.Max(0.1f, lifeTicks / 60f - def.fadeInTime - def.fadeOutTime);
+        map.flecks.CreateFleck(data);
+        return counts ? 1 : 0;
+    }
+
+    /// <summary>The map's wind as smoke drifts in it, in cells a second downwind (Framework 0.642.0).</summary>
+    internal static Vector3 SmokeWind(Map map) => PhobosWind.Downwind(map) * (float)WindRule.SmokeDrift(PhobosWind.Knots(map));
+
     /// <summary>The body material for a picture: transparent, so the body can fade as it leaves.</summary>
     public static Material BodyMaterial(string texPath) => MaterialPool.MatFrom(texPath, ShaderDatabase.Transparent);
 
@@ -146,8 +178,7 @@ public class MapComponent_PhobosLaunches : MapComponent
         if (plays.Count == 0) return;
         LaunchSmoke level = LaunchKit.Smoke;
         // The map's real wind, read once a tick while launches play (Framework 0.642.0): every puff laid this tick drifts with it.
-        float knots = PhobosWind.Knots(map);
-        Vector3 wind = PhobosWind.Downwind(map) * (float)WindRule.SmokeDrift(knots);
+        Vector3 wind = LaunchKit.SmokeWind(map);
         int laid = 0;
         for (int i = plays.Count - 1; i >= 0; i--)
         {
@@ -166,8 +197,41 @@ public class MapComponent_PhobosLaunches : MapComponent
         }
         alive += laid;
         if (laid > 0 && wind.sqrMagnitude > 0f && Seen.Wants("framework.launch-wind"))
-            Seen.Note("framework.launch-wind", null, knots.ToString("0") + " kt, towards " + PhobosWind.DownwindBearing(map).ToString("0") + " degrees", null,
-                new[] { new KeyValuePair<string, double>("knots", knots) });
+            Seen.Note("framework.launch-wind", null, PhobosWind.Knots(map).ToString("0") + " kt, towards " + PhobosWind.DownwindBearing(map).ToString("0")
+                + " degrees", null, new[] { new KeyValuePair<string, double>("knots", PhobosWind.Knots(map)) });
+    }
+
+    /// <summary>A missile's burst (see <see cref="LaunchKit.Burst"/>): its smoke balls counted against the map's budget.</summary>
+    internal void Burst(Vector3 at, PhobosLaunchLookDef look, float scale, Vector3 carry)
+    {
+        at.y = 0f;
+        if (look.burstSize <= 0f || scale <= 0f || !GenView.ShouldSpawnMotesAt(at, map)) return;
+        LaunchSmoke level = LaunchKit.Smoke;
+        Vector3 wind = LaunchKit.SmokeWind(map);
+        float size = look.burstSize * scale;
+        FleckMaker.Static(at, map, FleckDefOf.ExplosionFlash, size * 2f);
+        map.flecks.CreateFleck(FleckMaker.GetDataStatic(at, map, LaunchKitDefOf.PhobosLaunch_Glow, size * 1.5f));
+        // Fireballs go on with half the missile's motion, smoke balls with a quarter; both drift with the wind.
+        Vector3 onward = carry * 60f;
+        int fire = LaunchRule.BurstCount(look.burstFireballs, alive, level);
+        for (int i = 0; i < fire; i++)
+            LaunchKit.Throw(map, wind + onward * 0.5f, LaunchKitDefOf.PhobosLaunch_Lit, at, size * Rand.Range(0.5f, 0.8f), Rand.Range(0f, 360f),
+                Rand.Range(0.01f, 0.03f) * size, look.burstFireColour, 40f, counts: false);
+        int laid = 0, smoke = LaunchRule.BurstCount(look.burstSmoke, alive, level);
+        float life = look.burstLifeTicks * LaunchRule.LifeFactor(level);
+        for (int i = 0; i < smoke; i++)
+            laid += LaunchKit.Throw(map, wind + onward * 0.25f, LaunchKitDefOf.PhobosLaunch_Puff, at, size * Rand.Range(0.6f, 1f), Rand.Range(0f, 360f),
+                Rand.Range(0.005f, 0.02f) * size, look.burstSmokeColour, life);
+        for (int i = 0; i < look.burstSparks; i++) FleckMaker.ThrowMicroSparks(at, map);
+        if (laid > 0)
+        {
+            alive += laid;
+            int ends = Find.TickManager.TicksGame + (int)life;
+            ending[ends] = ending.TryGetValue(ends, out int already) ? already + laid : laid;
+        }
+        if (Seen.Wants("framework.launch-burst", null, look.defName))
+            Seen.Note("framework.launch-burst", null, look.defName + " at " + scale.ToString("0.0"), look.defName,
+                new[] { new KeyValuePair<string, double>("size", size) });
     }
 
     public override void MapComponentUpdate()

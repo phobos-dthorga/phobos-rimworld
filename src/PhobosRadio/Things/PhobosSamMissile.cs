@@ -246,6 +246,13 @@ public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
     private void Burst(Map map, float size, bool hit)
     {
         if (!at.ToIntVec3().InBounds(map)) return;
+        if (look is { burstSize: > 0f })
+        {
+            // Radio 0.430.0: the launch kit's burst, in full at a hit and at half for a miss or a lure, carried on by the missile's motion.
+            LaunchKit.Burst(map, at, look, hit ? 1f : 0.5f, heading * RadioRulesDef.Current.samMissileCellsPerTick);
+            if (hit) hitSound?.PlayOneShot(new TargetInfo(at.ToIntVec3(), map));
+            return;
+        }
         FleckMaker.ThrowLightningGlow(at, map, size);
         FleckMaker.ThrowSmoke(at, map, size);
         if (hit)

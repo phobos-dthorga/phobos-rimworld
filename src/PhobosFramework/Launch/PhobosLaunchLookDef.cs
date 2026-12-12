@@ -86,6 +86,17 @@ public class PhobosLaunchLookDef : Def
     /// <summary>The share of a hot launch's ground cloud the low flame of a cold one kicks up.</summary>
     public float downwash = 0.6f;
 
+    // ---- At its end (Framework 0.644.0): the burst where a missile hits or self-destructs, played by LaunchKit.Burst ----
+    /// <summary>The burst's size in cells (its flash twice this, its glow half again); 0: no burst of the kit's.</summary>
+    public float burstSize;
+    public int burstFireballs = 3;
+    public int burstSmoke = 5;
+    public int burstSparks = 3;
+    /// <summary>How long the burst's smoke balls live, before the setting's factor.</summary>
+    public int burstLifeTicks = 300;
+    public Color burstFireColour = new(1f, 0.6f, 0.2f, 0.9f);
+    public Color burstSmokeColour = new(0.36f, 0.34f, 0.32f, 0.7f);
+
     // ---- Shakes and sounds ----
     public float throwShake;
     public float ignitionShake = 0.6f;
