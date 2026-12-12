@@ -625,15 +625,46 @@
         <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
       </li>
       <li Class="Phobos.Radio.CompProperties_SatelliteSilo">
-        <rocket>PhobosRadio_RocketLeaving</rocket>
+        <!-- Radio 0.423.0 (LK9, LK10): the launch kit plays the rocket's rise, in place of the leaving skyfaller below. -->
+        <look>PhobosRadio_LaunchRocket</look>
+        <bodyTexPath>Phobos/Radio/Things/Satellites/Rocket</bodyTexPath>
         <defaultPayload>PhobosRadio_Satellite</defaultPayload>
       </li>
     </comps>
   </ThingDef>
 
+  <!-- Radio 0.423.0 (docs/development/launch-kit.md, LK9): the satellite rocket's launch, a heavier hot launch than the Framework's own two: a bigger
+       flame and ground cloud, a slower climb, a longer play and a bigger shake. Every figure is authored [authored]. The picture is the rocket's
+       (2 by 3 cells, pointing up), its nozzle 1.35 cells below its centre, as the leaving skyfaller drew it. -->
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosRadio_LaunchRocket</defName>
+    <start>Hot</start>
+    <coreLength>2.4</coreLength>
+    <outerFactor>2</outerFactor>
+    <flameWidth>1.1</flameWidth>
+    <rampTicks>10</rampTicks>
+    <accel>0.0035</accel>
+    <playTicks>300</playTicks>
+    <nozzleBelow>1.35</nozzleBelow>
+    <bodySize>(2, 3)</bodySize>
+    <puffSize>1.7</puffSize>
+    <puffLifeTicks>540</puffLifeTicks>
+    <exhaustSpeed>0.06</exhaustSpeed>
+    <groundCloud>24</groundCloud>
+    <groundCloudSize>3.2~5.6</groundCloudSize>
+    <groundCloudSpeed>0.08</groundCloudSpeed>
+    <groundCloudLifeTicks>600</groundCloudLifeTicks>
+    <flashSize>7</flashSize>
+    <glowSize>13</glowSize>
+    <ignitionShake>1.2</ignitionShake>
+    <ignitionSound>Explosion_Rocket</ignitionSound>
+    <climbSound>Shuttle_Leaving</climbSound>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+
   <!-- Radio 0.104.0: the rocket rising from the silo at a launch, straight up (a flat angle curve), as a drop pod leaves. Looks only: the
        satellite is in orbit from the moment of launch. Since Radio 0.107.2 the game draws its flame and smoke (Phobos.Radio.PhobosRocketLeaving),
-       the owner's word of 30 Nov 2026; the bare rocket's picture is a paid redraw (paid-icons-30nov.json). -->
+       the owner's word of 30 Nov 2026; the bare rocket's picture is a paid redraw (paid-icons-30nov.json). Since Radio 0.423.0 nothing spawns it
+       (the launch kit plays the rise, LK9): it stays so a save made during its 60-tick climb still loads. -->
   <ThingDef ParentName="SkyfallerBase">
     <defName>PhobosRadio_RocketLeaving</defName>
     <label>rocket (leaving)</label>

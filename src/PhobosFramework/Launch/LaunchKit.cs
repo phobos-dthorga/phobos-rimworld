@@ -44,6 +44,22 @@ public static class LaunchKit
         return play;
     }
 
+    /// <summary>
+    /// Plays a launch from a launcher building, with the kit's parts on it doing theirs (Framework 0.636.0, LK9): a cold look opens the launcher's
+    /// hatch (<see cref="CompPhobosHatch"/>, LK7) and waits for it; a hot one sets off its backblast (<see cref="CompPhobosBackblast"/>, LK6) at once.
+    /// A launcher with neither just plays. The one place both are decided, for the anti-satellite missile and the satellite kit's launcher alike.
+    /// </summary>
+    public static LaunchPlay PlayFrom(ThingWithComps launcher, PhobosLaunchLookDef look, Material? body = null, Action? done = null)
+    {
+        bool cold = look.start == LaunchStart.Cold;
+        CompPhobosHatch? hatch = cold ? launcher.TryGetComp<CompPhobosHatch>() : null;
+        hatch?.OpenForLaunch();
+        LaunchPlay play = Play(launcher.Map, launcher.TrueCenter(), look, body, hatch != null ? () => hatch.IsOpen : null, done);
+        if (!cold) launcher.TryGetComp<CompPhobosBackblast>()?.Blast();
+        if (Seen.Wants("framework.launch-play", launcher, look.defName)) Seen.Note("framework.launch-play", launcher, launcher.LabelShort, look.defName);
+        return play;
+    }
+
     /// <summary>The body material for a picture: transparent, so the body can fade as it leaves.</summary>
     public static Material BodyMaterial(string texPath) => MaterialPool.MatFrom(texPath, ShaderDatabase.Transparent);
 
@@ -109,8 +125,8 @@ public class MapComponent_PhobosLaunches : MapComponent
         }
         if (laid <= 0) return;
         alive += laid;
-        // A puff's life at most: the longest look's, at the setting's factor; counted by the ground cloud's, the longest of a play's.
-        ending.Enqueue((now + (int)(600 * LaunchRule.LifeFactor(level)), laid));
+        // A puff's life at most, at the setting's factor: every look's puffs live no longer (PhobosLaunchLookDef refuses more).
+        ending.Enqueue((now + (int)(LaunchRule.LongestPuffTicks * LaunchRule.LifeFactor(level)), laid));
     }
 
     public override void MapComponentUpdate()

@@ -161,11 +161,9 @@ public class CompSatelliteMissileLauncher : ThingComp
         parent.TryGetComp<CompRefuelable>().ConsumeFuel(1f);
         watchers.Shoot(aimed, map, Find.TickManager.TicksGame + Props.flightTicks);
         bool cold = Cold;
-        CompPhobosHatch? hatch = parent.TryGetComp<CompPhobosHatch>();
-        if (cold) hatch?.OpenForLaunch();
         Material? body = Props.bodyTexPath.NullOrEmpty() ? null : LaunchKit.BodyMaterial(Props.bodyTexPath);
-        LaunchKit.Play(map, parent.TrueCenter(), cold ? Props.coldLook! : Props.hotLook!, body, ready: hatch != null && cold ? () => hatch.IsOpen : null);
-        if (!cold) parent.TryGetComp<CompPhobosBackblast>()?.Blast();
+        // Framework 0.636.0: the kit opens the hatch for a cold look and blasts for a hot one.
+        LaunchKit.PlayFrom(parent, cold ? Props.coldLook! : Props.hotLook!, body);
         Messages.Message("PhobosRadioMissile_Launched".Translate(aimed.Label.Named("SATELLITE"), Props.flightTicks.ToStringTicksToPeriod().Named("TIME")),
             parent, MessageTypeDefOf.NeutralEvent, historical: false);
         string how = cold ? "cold" : "hot";

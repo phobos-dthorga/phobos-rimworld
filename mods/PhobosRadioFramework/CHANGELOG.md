@@ -22,6 +22,21 @@ No setting is new.
 - **The switch's picture** is a paid picture, one try, shipped so the switch has it from the start; you may pick again on the Picks
   page. The cable's pictures are drawn by script, as the coax's are.
 
+## [0.423.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **A satellite rocket now rises from its silo with a real launch** (the launch kit's LK9): a flash and a wide cloud along the ground at
+  ignition, a big flame that grows as it climbs slowly away, and a thick column of smoke lit near the flame, with a shake of the camera.
+  What a launch does is unchanged. Every figure of the look is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-satellite-rocket-on-the-kit-13-dec-2026))
+
+### Save compatibility
+
+- A save made during a launch, while the old rocket was climbing, still loads: the old rocket is kept, and only no longer sent up.
+
 ## [0.422.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
