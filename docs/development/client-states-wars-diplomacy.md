@@ -7,6 +7,8 @@ reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls
 wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
+**Slice 3, a World War of ours, is designed, not built** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
+[below](#slice-3-a-world-war-of-ours-designed-12-dec-2026)).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -28,6 +30,9 @@ read in the game's code, our code, another mod's code or the owner's save. Every
   likely drop the faction and its towns; read in code, not seen.
 - **The owner's world is in a RimPacts World War** (since tick 47,760,001; living-economy.md). During one, RimPacts books captured towns as
   occupied rather than handed over. **The move asks the player whether to keep the World War or end it** [O, card 6]; keeping it needs a World War of ours (WR8).
+- **Never switch RimPacts off mid-war without the move either** [C, slice 3]: RimPacts pins goodwill at +100 inside each bloc and -100
+  across, and only it puts the pre-war figures back; occupied towns also keep their pre-war owner, with the occupier written only in
+  RimPacts' own list ([slice 3's gotchas](#gotchas-first)).
 - **One system at a time** [A]. Ours never runs client states, wars or treaties while RimPacts runs its own: two systems quietly
   disagreeing is the fault the living economy was designed to avoid. While RimPacts is on, ours reads it (as `FactionWars` already does)
   and the migration hands over.
@@ -129,7 +134,7 @@ save, **while RimPacts is still on**, then the player saves and switches RimPact
 | MV2 | **Client states change type** [A]. Each RimPacts client faction has its type changed in place to ours for its tier (as RimPacts itself swaps types on a live faction), so its towns, people and number stay. The Protectorate keeps its name, colour and six towns | **Stops** the faction and its towns vanishing when RimPacts goes. **Noticed by** the world map (same towns), `TownOwners` (no change of owner) | Once |
 | MV3 | **What carries across** [A]. Tier, governor (the colonist sent, or the stand-in as a local leader), settlers waiting (as people ready to found, CS2), works mapped by kind (barracks to barracks, fortress to fortress, transport to roads office; the labour office and general staff have no form of ours yet and are refunded as goods), loyalty starting high, for a client RimPacts held at 100 | **Lets** the owner keep what they built. **Noticed by** the client's page | Once |
 | MV4 | **Wars, truces, alliances and treaties** [A]: who is at war with whom, truces and their end, alliances, and the player's treaties with their expiry, read as plain facts and rebuilt in ours (EC19, widened). RimPacts' scores, plans and quarterly timers are not carried: ours measures afresh | **Stops** a migration making a world at war look peaceful (EC19). **Noticed by** `FactionWars`, the region's wars | Once |
-| MV5 | **A World War: the player chooses** [O, card 6: "A choice is presented to the player as to whether preserve or end the world war in the merger"]. The look (MV1) asks. **Keep it**: its two blocs, their members, the player's side and every occupied town are carried into ours (WR8), and it goes on under our rules. **End it**: a ceasefire on present lines, each occupied town going to its occupier, the wars between the blocs ending in truces. Neither is chosen for the player | **Lets** a player keep the war their story is in, or close it. **Noticed by** every faction in the blocs, the gazette | Once |
+| MV5 | **A World War: the player chooses** [O, card 6: "A choice is presented to the player as to whether preserve or end the world war in the merger"]. The look (MV1) asks. **Keep it**: its two blocs, their members, the player's side and every occupied town are carried into ours (WR8), and it goes on under our rules. **End it**: a ceasefire on present lines, each occupied town going to its occupier, the wars between the blocs ending in truces. Neither is chosen for the player. **Since slice 3's card 5** [O]: towns the player's own faction holds go through WW7's window (to a client, an ally, or back), never to the player's faction, and a client's own towns held by the enemy go back to it. **Either way the move reads RimPacts' occupation list (`wwOccupier`), not the towns' owners, and carries its kept pre-war goodwill** (113 pairs in PG21) | **Lets** a player keep the war their story is in, or close it. **Noticed by** every faction in the blocs, the gazette | Once |
 | MV6 | **Its marks on people** [C, PG20]: RimPacts' health conditions on pawns (facility benefits 159, war footing 100, war staff 99, a rising nation's vigour 32, weather tolerance 21, war measures 9, company officer 5) are taken off cleanly, so the game does not drop them with errors. **Its two mercenary factions** (hired mercenaries, an industrial mercenary company) have no form of ours: the look (MV1) names them, and their people go home first | **Stops** a log storm after RimPacts goes. **Noticed by** the player (named in the look) | Once |
 | MV7 | **A check afterwards** [A]: `query-save.py checks` gains a check that no faction's type is missing, and `query-save.py mods` should then say RimPacts adds no factions. **Risk of the whole move: high** [A]: a fault could lose a faction at once. So it is the player's choice, never automatic, with the look first and a save before | **Noticed by** the gate's save checks | Once |
 
@@ -254,7 +259,6 @@ radio's rules Def, for the owner to tune; the rules are `src/PhobosFramework/Rul
   temporary game.
 - **For a next game** (the shared rule): the rules are game-free; what a next game needs is its own faction types, founding and capture hooks.
 
-
 **CS4 asks since Radio Framework 0.409.0** (the owner's answer to the card *What happens to a beaten town*, 12 Dec 2026: "Ask each
 time", the agent's lean). Beating a town with a client brings a letter: each client that could take it, nearest first, or **Raze it**,
 which runs the game's own razing. The game's razing waits while the letter stands (the town's own tick keeps calling the defeat check, and the
@@ -301,12 +305,114 @@ Built on the owner's word of 12 Dec 2026, with D'thorga Framework 0.628.0 (the r
 - **What a next game would need**: the rules are game-free; the radio reach, the desk call and the town hooks are RimWorld's and this
   repository's.
 
+## Slice 3: a World War of ours, designed (12 Dec 2026)
+
+The owner's go: "Yes, go ahead with step 1" [O], to read RimPacts' World War and the owner's save, then write this design. Rows WW1 to
+WW12 fill in [WR8](#c-wars-directions-wr1-to-wr8) and the part of [WR1](#c-wars-directions-wr1-to-wr8) it needs. **Nothing here is
+built.** The owner's answers are [below](#slice-3-the-owners-answers-12-dec-2026).
+
+### Gotchas first
+
+- **In a RimPacts World War a captured town keeps its owner** [C]. The capture writes the town into RimPacts' own list of who
+  occupies it (`wwOccupier`, town ID to faction) and rebuilds its map with the occupier in charge; the town's `Faction` never
+  changes (`WorldWarNoteCapture`, `WorldComponent_RimPacts.cs:339320`; the Toxo session's finding, `Patch_RptHeldMapOwner`). **So
+  every system of ours that asks a town's owner today sees the pre-war owner of 157 occupied towns** (the economy, `TownOwners`, the
+  gazette, the radio). WW2 mends that while RimPacts still runs.
+- **Switching RimPacts off mid-war would leave every bloc's goodwill pinned** [C]. When a World War begins, RimPacts sets goodwill to
+  +100 inside each bloc and -100 across them, and keeps the pre-war figure of each pair it changed to put back at peace
+  (`WorldWarApplyRelations`, line 345659; `WorldWarRestoreRelations`, line 345796). The owner's save holds 113 such pairs (58 were
+  hostile before the war, 52 neutral, 3 allied). With RimPacts gone, nothing would ever put them back. So the move (MV4, MV5) must
+  carry that list across, whether the war is kept or ended.
+- **A RimPacts World War has one way to end**: a bloc holding 90% of the other bloc's towns from the outbreak
+  (`WorldWarWinTarget`, line 337547), then a peace conference. No exhaustion, no time limit, no separate peace. The owner's war has run
+  378 days (6.3 years) and is about halfway to that line for the owner's side (below).
+- **Its battles are dice** [C]: each offensive is one `Rand.Chance(win)` built from about thirty parts: tech, power, offices,
+  mercenaries, arms, policies (`ResolveOffensiveInner`, line 329161). In a World War a won town is always captured, never razed.
+- **Read in RimPacts' build of 12 Dec 2026** (archive `62b4d65f`, decompiled to the kit's cache), summarised in our own words.
+  `assembly-archive.py compare` against the 9 Dec build found the World War nearly unchanged: it now also clears tribute ties when a
+  war ends (`WorldWarClearTributeTies`), and five methods gained a line.
+
+### What RimPacts' World War does [C]
+
+| Stage | How it works | Dice? | Where |
+| --- | --- | --- | --- |
+| **Begins** | A setting on; no aftermath of the last one; recessions lasting (`wwRecessionPeakQuarters` against a required count); the player's client at industrial or above; two great powers; enough years gone. Then a prelude of days with letters, then the war | The trigger waits on conditions; the prelude's kind is picked | `WorldWarCanTrigger` 343157, `WorldWarBeginPrelude` 343291 |
+| **Blocs** | The two strongest factions by power (ultra tech first, else spacer, else any) become the cores. Every other faction is dealt, tech level by tech level, to whichever side keeps strength even (within 15 in 100, at most four moves). **Existing alliances are not the basis**; the player is asked which side to take | No dice, but not from ties either | `WorldWarFormBlocs` 337969 |
+| **Relations** | +100 inside a bloc, -100 across, the old figures kept to restore | No | `WorldWarApplyRelations` 345659 |
+| **Battles** | Four to five a day across the world, each an offensive on a picked town, settled by one roll | **Yes** | `ResolveOffensiveInner` 329161 |
+| **A capture** | The town goes into `wwOccupier`; the attacker scores; taking back one's own side's town clears the mark | No | `WorldWarNoteCapture` 339320 |
+| **Victory** | A bloc holding 90% of the other's starting towns (or none left to take) | No | `WorldWarSideProgress` 337562 |
+| **Peace conference** | The winners take turns buying the losers' towns with points from the war; what is left is handed round free; a loser left with no towns is wiped out; then the blocs' treaties and ledgers are cleared and relations restored (allies on the winning side kept at 60 or more, others at 20 or more) | No | `WorldWarConferenceStep` 342531, `WorldWarCloseConference` 342958 |
+| **Around it** | Offices with named holders, war decisions, doctrine actions, quests, a "war tree", neutrality, ceasefires. The owner named none of these | Some | about 200 methods |
+
+### The owner's World War in PG21 [C]
+
+Read from the save's index (`query-save.py`), tick 70,456,774.
+
+| What | Figure |
+| --- | --- |
+| Began | Tick 47,760,001: **378 days ago (6.3 years)** |
+| **The Rim Accord** (side 1, core Filth Toxers) | 8 factions: Filth Toxers, The Cannibal Lineup, Wushwyttkin, Esdio, Anlium, Haaran Empire, Western Republic, The Red Expanse Pact. 230 towns at the outbreak |
+| **The Red Horizon Bloc** (side 2, core The Fallen Empire) | 9 factions: The Fallen Empire, 688th Logistic Division, Mil'Tannek Coalition, Moinmoil, Hinistia, Eastern Republic, Thobel Nation, **House D'thorga** and the **Ryūmon Protectorate**. 233 towns at the outbreak |
+| Occupied towns | **157**: the Red Horizon Bloc holds 105 of the Accord's, the Accord holds 52 of the Bloc's |
+| **Held by House D'thorga** | **42 towns** (12 Esdio, 11 Haaran Empire, 8 Anlium, 7 Cannibal Lineup, 4 Red Expanse Pact) |
+| **Held by the Protectorate** | **49 towns** (18 Cannibal Lineup, 14 Western Republic, 11 Haaran Empire, 3 Anlium, 2 Esdio, 1 Red Expanse Pact) |
+| **The Protectorate's own towns occupied** | **2**: Crockett (by Filth Toxers) and Toxo (by The Cannibal Lineup) |
+| Towards RimPacts' victory line | The Bloc about 105 of 207 needed (about half); the Accord about 52 of 210 |
+| Captures so far | Filth Toxers 291, House D'thorga 167, the Protectorate 147; no other faction above 43 |
+| Pre-war goodwill kept for peace | 113 pairs |
+
+**What this means for the move** [A]: "End it" as MV5 is written (each occupied town to its occupier) would hand **42 towns to the
+player's own faction**. In RimWorld that would make them player settlements, each a home with its own map to keep: far from what a
+player wants, and heavy. It would also take Crockett and Toxo from the Protectorate. So MV5's terms are put to the owner again
+(card 5).
+
+### Slice 3's rows
+
+Each row answers the four questions: what it **lets** the player do, what it **stops**, what it **changes**, and what else
+**notices** it.
+
+| Row | What | The four questions | Cost |
+| --- | --- | --- | --- |
+| WW1 | **A war list of ours** (WR1's part) [A]. A saved list of wars: the two sides, when it began, its cause, a truce's end. `FactionWars` reads ours when RimPacts is absent, RimPacts' while it runs (one system at a time); the game's hostility stays the fallback for factions on neither list | **Lets** our systems know who is really at war without RimPacts. **Stops** hostility alone standing for a war. **Changes** nothing while RimPacts runs. **Noticed by** everything that reads `FactionWars` today: the economy's war verdict, supply contracts, the living sky's strikes | A list of a few dozen pairs; read, not scanned |
+| WW2 | **Who holds a town, apart from who owns it** [A]. One place, `TownHolders.Of(town)`: the occupier where there is one, else the owner. While RimPacts runs it reads RimPacts' list through the Toxo session's `RimPactsOccupation` (Radio 0.420.0); afterwards, our own saved list. **Every system of ours that means "who has this town now" asks it** (the economy's output and verdicts, `TownOwners`' change of hands, the gazette, radio voices, client levies) | **Lets** our world agree with what the map shows today, before any move. **Stops** 157 towns reading as their pre-war owner's. **Changes** where an occupied town's output and voice go. **Noticed by** the economy, the gazette ("Toxo held by the Cannibal Lineup"), the radio | A dictionary lookup per question |
+| WW3 | **Blocs of ours** [A]. A bloc is a named alliance of many: its members, its leader (the core), its name, and the towns each member had at the outbreak. **Kept from RimPacts as they are** (names, members, the player's side, starting towns). A new bloc forms from ties that already exist (WW4), never by a roll and never dealt for balance | **Lets** a kept war carry its two sides whole. **Stops** a faction landing on a side against its own allies. **Changes** a World War from a mod's draw into the world's own alliances. **Noticed by** relations (WW8), clients (WW10), the gazette | Two small lists |
+| WW4 | **How a new World War begins** (card 4) [A]. Lean: **it grows out of a war that is already there**. A war between two factions draws in each side's allies (alliance or defence treaty, or goodwill of 75 or more [A]) and the clients of each; when the two sides so drawn together hold **more than 40% of the world's towns** [A], it becomes a World War, with a prelude of days told by radio and the gazette. Checked once a quadrum. The player is asked to join a side or stay out (WW9) | **Lets** a World War come from causes the player watched build. **Stops** a world war from nowhere. **Changes** what a distant war means. **Noticed by** the radio (the prelude), the gazette, every faction drawn in | Once a quadrum, over the war list |
+| WW5 | **How towns change hands in a kept war** (card 1) [A]. Lean: **fronts, settled by measured strength**, a small first part of WR3. A front is a pair of opposing towns within reach of each other (8 tiles [A]). Once a quadrum each front is weighed: people by town kind and size (`TownKinds`), tech, what its region makes (the economy's output), distance from its own side's towns, the season. **When one side is much stronger** (half again [A]) the town falls to it; when they are close, nothing changes that quadrum (a siege that holds). No roll. Battles the player or a client fights on a map count at once | **Lets** a kept war move without the player, honestly. **Stops** a war frozen for ever, and a war of dice. **Changes** what helping a front (goods, levies, aircraft) is worth. **Noticed by** `TownHolders` (WW2), the gazette, the radio, the economy (a fallen town's output) | Fronts are few (towns near an enemy); once a quadrum |
+| WW6 | **How it ends: exhaustion** (card 2) [A]. Each bloc's weariness is measured, never rolled: the share of its starting towns the enemy holds, the share of its towns in hard times by the economy's verdict, and how long the war has run. **A bloc past its line asks for peace** (lean: half its starting towns lost, or two years with most of its towns in hard times [A]); **total victory at 90%**, as RimPacts, stays. When both blocs pass a lower line with no front moving for a year, a **ceasefire on present lines** | **Lets** a World War end the way wars do. **Stops** a war that only conquest can end. **Changes** what a blockade or a ruined harvest does to an enemy. **Noticed by** the gazette, the radio, both blocs | Once a quadrum, two figures per bloc |
+| WW7 | **Peace terms** (card 3) [A]. Lean: **the winners keep what they hold, the losers give back what they hold**. Occupied towns of the losing bloc go to their occupier for good (the owner changes; `TownOwners` sees it); towns the losers held go back to their owners. **A town the player's own faction holds is never made a player settlement**: the player chooses for each, in one window listing them all, to hand it to a client (as CS4), give it to an ally in the bloc, or give it back. Truces of two years [A] between the blocs' members; pre-war goodwill restored as RimPacts does (WW8). No lot-buying conference | **Lets** a peace leave the map changed, and the player decide what their own conquests become. **Stops** dozens of new player homes appearing at once. **Changes** what holding a town at the end is worth. **Noticed by** the world map, `TownOwners`, clients, the gazette | Once, at peace |
+| WW8 | **Relations through the war** [A]. Hostile across the blocs and friendly within, set once when the war begins or is carried across; **the pre-war figure of each pair kept** (from RimPacts' 113 pairs, when kept) and restored at peace. Not pinned each day: what happens between allies during the war still moves goodwill | **Lets** peace undo the war's hatreds where they were the war's. **Stops** goodwill stuck at ±100 after RimPacts goes. **Noticed by** every faction's relations, trade, raids' origins | Once at each end |
+| WW9 | **The player's part** [A]. Asked to join a side or stay out when one begins (WW4), as RimPacts asks; a kept war keeps the player's side. The player's and clients' captures count to fronts (WW5) and to the other bloc's weariness (WW6). A separate peace is WR5's, later | **Lets** the player choose a World War or stay clear. **Noticed by** both blocs | When asked |
+| WW10 | **Clients in the war** (WR7's part) [A]. A client stands on its patron's side, as the Protectorate does now; its towns count as its bloc's; its levies (CS10) and its calls (CS11) work at the fronts. Breaking away in war is CS7's, later | **Lets** a client's towns be fronts and its people help hold them. **Noticed by** the client's loyalty (protection, burden) | No more than CS10 and CS11 |
+| WW11 | **Who hears of it** [A]. The prelude, a fallen front town, a bloc asking for peace and the peace's terms come to the radio log and the gazette; a town's voice speaks for its holder (WW2). The living region's beats (WR6) are designed with slice 6 | **Noticed by** the player, on the air and in print | Per event |
+| WW12 | **A setting, "World wars may begin"** (card 4) [A]. Risk **moderate**: a new one sets half the world hostile to the colony if it joins, with a prelude of days and the choice to stay out; so it starts on. A kept war needs no setting, as the move asks | **Lets** a player who wants no new world wars say so | None |
+
+**What a next game would need** [A]: the blocs, fronts, weariness and terms are game-free rules (a front is two places within reach,
+strength is figures each game supplies); the town lookups, map changes and relations are RimWorld's.
+
+### Slice 3: the owner's answers (12 Dec 2026)
+
+Asked by card in the session; all five as the agent leaned [O]. The options as put, the chosen one first:
+
+| Card | Question | Chosen | Also offered |
+| --- | --- | --- | --- |
+| 1 (WW5) | How towns change hands once RimPacts' dice are gone | **Fronts, by strength**: once a quadrum, opposing towns within 8 tiles weighed by people, tech, output, distance and season; half again stronger takes the town, close sides hold; the player's and clients' battles count at once | **Only real battles**: towns move only when the player, a client or an existing world event takes them; the lines otherwise hold till peace. **Wait for full wars**: no battles in slice 3; WR3 designed in full (slice 6) before the move |
+| 2 (WW6) | How a World War of ours ends | **Exhaustion and 90%**: weariness measured from towns lost, towns in hard times and time; past its line a bloc asks for peace; total victory at 90% stays; both weary with no front moving for a year, a ceasefire on present lines | **Exhaustion only**, no 90% line. **90% only, as RimPacts** |
+| 3 (WW7) | What happens to occupied towns at peace | **The victor keeps; the player chooses theirs**: the winners' occupiers keep their towns, the losers give back theirs, and never a player settlement: one window lists the player's held towns, each to a client, an ally in the bloc, or given back | **Everyone keeps what they hold**, both sides, with the same window for the player's. **All towns go back** to their pre-war owners; the winners get truces and goodwill only |
+| 4 (WW4, WW12) | Whether and how a new World War begins | **Grows from a war, setting on**: allies (treaties, goodwill 75 or more) and clients drawn in; past 40% of the world's towns it becomes a World War with a prelude; the player joins a side or stays out; setting **World wars may begin**, risk moderate, on | **Grows from a war, setting off** (the player opts in). **Only kept ones for now**: no new World Wars until slice 6 |
+| 5 (MV5) | What "End it" does in the move, now that it would put 42 towns in the player's hands and take Crockett and Toxo from the Protectorate | **A ceasefire; the player chooses theirs**: present lines hold, other factions' occupied towns go to their occupiers, the player's 42 go through WW7's window, and Crockett and Toxo go back to the Protectorate, as a ceasefire its side asks for | **Peace by present score**: the side ahead now (the Red Horizon Bloc, 105 held to 52) counts as the winner under WW7, so the Accord gives back what it holds, Crockett and Toxo included. **Everything goes back** to its pre-war owner, with pre-war goodwill |
+
+**Before building** [A]: figures marked [A] above (8 tiles, half again stronger, half the starting towns, two years, 40%, goodwill 75,
+truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. Building slice 3
+waits for the owner's word.
+
 ## An order of slices [A]
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
 2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel). **Built, Radio Framework 0.411.0.**
 3. **A World War of ours, enough to keep one** (WR8's blocs, occupied towns and ending, with WR1's war list): designed in full first,
-   since a kept World War (MV5, card 6) must carry on in ours.
+   since a kept World War (MV5, card 6) must carry on in ours. **Designed 12 Dec 2026** (WW1 to WW12,
+   [above](#slice-3-a-world-war-of-ours-designed-12-dec-2026)).
 4. **The move from RimPacts**: MV1 to MV7, so the owner's save can carry the Protectorate, and its World War if kept, across.
 5. **Restless and free**: CS3, CS7 (towns asking to join, breaking away, independence).
 6. **Wars**: WR2 to WR7, designed in full first.
