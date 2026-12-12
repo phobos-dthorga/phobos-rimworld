@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **114 tie-in folders across ten mods** (recounted 12 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
-  Medical 7, Farming 2, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 153 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **115 tie-in folders across ten mods** (recounted 12 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
+  Medical 7, Farming 2, Chemistry 1, Radio Framework 11, Water Tap 1, Weather 1; 154 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -178,6 +178,7 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Vanilla Trading Expanded (`VanillaExpanded.VanillaTradingExpanded`) | A meteorite seen by radar is news, and moves the price of what is in it when it lands, by `TradingManager.AffectPrice` | C# only |
 | Vanilla Achievements Expanded (`vanillaexpanded.achievements`) | Eight achievements, on incidents that do nothing. XML only | `Mods/VanillaAchievementsExpanded` |
 | Vanilla Books Expanded (`VanillaExpanded.VBooksE`) | A great find on a newspaper's front page. A patch on `VBE_Newspaper` and its text | `Mods/VanillaBooksExpanded` |
+| D'thorga Farming (`PhobosDthorga.Farming`) | The colony gazette (0.405.0, GZ15): old copies of the colony's paper pulped back into wood pulp at its pulp vat, twenty-five copies for four units ([the colony gazette](colony-gazette.md)). XML only, kept in the Radio, which owns the copy | `Mods/PhobosFarming` |
 | RimTalk (`cj.rimtalk`) | The newest great find is among what colonists may talk about, by its public `RimTalkPromptAPI` | C# only |
 
 ## D'thorga Water Tap

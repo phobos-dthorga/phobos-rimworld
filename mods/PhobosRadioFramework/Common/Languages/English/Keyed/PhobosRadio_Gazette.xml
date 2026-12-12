@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The colony's own newspaper (Radio Framework 0.405.0; docs/development/colony-gazette.md, slice 3). -->
+  <PhobosGazette_DefaultName>The {COLONY} Gazette</PhobosGazette_DefaultName>
+  <PhobosGazette_DateLine>Issue {NUMBER}, {FROM} to {TO}. Edited by {EDITOR}.</PhobosGazette_DateLine>
+  <PhobosGazette_CopyTitle>{PAPER}, issue {NUMBER}</PhobosGazette_CopyTitle>
+  <PhobosGazette_FrontPage>Front page: {STORY}</PhobosGazette_FrontPage>
+  <PhobosGazette_QuietWeek>Quiet days: nothing came to the editor's ears worth printing.</PhobosGazette_QuietWeek>
+  <PhobosGazette_SectionColony>At home</PhobosGazette_SectionColony>
+  <PhobosGazette_SectionRegion>Around the region</PhobosGazette_SectionRegion>
+  <PhobosGazette_SectionSky>In the sky</PhobosGazette_SectionSky>
+  <PhobosGazette_TownToThe>a town to the {WAY}</PhobosGazette_TownToThe>
+  <PhobosGazette_TownFar>a far-off town</PhobosGazette_TownFar>
+
+  <PhobosGazette_Death>{WHO} has died. The colony mourns.</PhobosGazette_Death>
+  <PhobosGazette_Birth>A child is born: {WHO}, to {WHAT}.</PhobosGazette_Birth>
+  <PhobosGazette_Arrival>{WHO} has joined the colony.</PhobosGazette_Arrival>
+  <PhobosGazette_Wedding>{WHO} and {WHAT} are married.</PhobosGazette_Wedding>
+  <PhobosGazette_Departure>{WHO} is no longer with the colony.</PhobosGazette_Departure>
+  <PhobosGazette_Raid>Raiders of {WHO} came against the colony.</PhobosGazette_Raid>
+  <PhobosGazette_ThreatKilled>{WHO} beat back a deadly threat: {WHAT}.</PhobosGazette_ThreatKilled>
+  <PhobosGazette_Deed>{WHO}: {WHAT}.</PhobosGazette_Deed>
+  <PhobosGazette_Trade>The colony traded {SILVER} of goods with {PLACE}.</PhobosGazette_Trade>
+  <PhobosGazette_TownFallen>{PLACE} has fallen, and is no more.</PhobosGazette_TownFallen>
+  <PhobosGazette_PeopleLost>{PLACE} lost {COUNT} of its people.</PhobosGazette_PeopleLost>
+  <PhobosGazette_TownHit>{PLACE} was struck from the air.</PhobosGazette_TownHit>
+  <PhobosGazette_Nuclear>A nuclear blast struck {PLACE}.</PhobosGazette_Nuclear>
+  <PhobosGazette_NewOwner>{PLACE} has changed hands.</PhobosGazette_NewOwner>
+  <PhobosGazette_Robbed>A party from {PLACE} was robbed on the road, losing {SILVER} of goods.</PhobosGazette_Robbed>
+  <PhobosGazette_PoorHarvest>Crops at {PLACE} grew {SHARE} less than usual this week.</PhobosGazette_PoorHarvest>
+  <PhobosGazette_GoodHarvest>Crops at {PLACE} grew {SHARE} more than usual this week.</PhobosGazette_GoodHarvest>
+  <PhobosGazette_Frost>Frost killed {SHARE} of the young crops at {PLACE}.</PhobosGazette_Frost>
+  <PhobosGazette_Stormbound>A ship of {PLACE} turned back from rough seas.</PhobosGazette_Stormbound>
+  <PhobosGazette_PartyArrived>Traders reached {PLACE} safely by road.</PhobosGazette_PartyArrived>
+  <PhobosGazette_Sky>Seen from the colony: {WHO}.</PhobosGazette_Sky>
+
+  <PhobosGazette_BenefitFresh>Fresh news: a pleasure to read once</PhobosGazette_BenefitFresh>
+  <PhobosGazette_BenefitRead>{PAWN} has read this issue: little joy in it again</PhobosGazette_BenefitRead>
+  <PhobosGazette_BenefitOld>Old news: little joy in it</PhobosGazette_BenefitOld>
+  <PhobosGazette_Open>Read the page</PhobosGazette_Open>
+  <PhobosGazette_OpenDesc>Open this issue as its printed page: the front page, the colony's news, the region's and the sky's.</PhobosGazette_OpenDesc>
+
+  <PhobosGazette_DeskDue>An issue is due: an editor can type it now.</PhobosGazette_DeskDue>
+  <PhobosGazette_DeskNext>The next issue is due in {DAYS} days.</PhobosGazette_DeskNext>
+  <PhobosGazette_Typed>{PAWN} typed issue {NUMBER} of {PAPER}: {COPIES} copies. {FRONT}</PhobosGazette_Typed>
+
+  <PhobosGazette_LineTip>Click to go to whom or where this tells of.</PhobosGazette_LineTip>
+  <PhobosGazette_RegionOutput>The region's output, by quadrum</PhobosGazette_RegionOutput>
+  <PhobosGazette_LedgerPage>Gazette</PhobosGazette_LedgerPage>
+  <PhobosGazette_LedgerPageTip>Every issue of the colony's newspaper, newest first, kept for as many years as the almanac.</PhobosGazette_LedgerPageTip>
+  <PhobosGazette_LedgerRow>Issue {NUMBER}, {DATE}</PhobosGazette_LedgerRow>
+  <PhobosGazette_Rename>Rename the paper</PhobosGazette_Rename>
+  <PhobosGazette_RenameTip>Give the colony's newspaper a name of your own. Leave it empty to go back to the colony's name.</PhobosGazette_RenameTip>
+
+  <PhobosGazette_File>newspaper file</PhobosGazette_File>
+  <PhobosGazette_FileOf>newspaper file, issues {FIRST} to {LAST}</PhobosGazette_FileOf>
+  <PhobosGazette_FileTitle>{NAME} ({COUNT} copies)</PhobosGazette_FileTitle>
+  <PhobosGazette_FileBenefit>Old news, {COUNT} of {ROOM} copies: a little recreation.</PhobosGazette_FileBenefit>
+  <PhobosGazette_FileOld>File old copies</PhobosGazette_FileOld>
+  <PhobosGazette_FileOldDesc>Put every old copy at this home (one that {ISSUES} newer issues have overtaken) into a newspaper file: one with room, or a new one where most of them are. Copies beside it go in at once; colonists bring the others.</PhobosGazette_FileOldDesc>
+  <PhobosGazette_FileHere>File old copies here</PhobosGazette_FileHere>
+  <PhobosGazette_FileHereDesc>Put every old copy at this home into this file. Copies beside it go in at once; colonists bring the others.</PhobosGazette_FileHereDesc>
+  <PhobosGazette_EmptyFile>Take the copies out</PhobosGazette_EmptyFile>
+  <PhobosGazette_EmptyFileDesc>Take every copy out of this file, back onto its shelf while there is room and else beside it. The empty file is thrown away.</PhobosGazette_EmptyFileDesc>
+  <PhobosGazette_NoneOld>There are no old newspapers here to file.</PhobosGazette_NoneOld>
+  <PhobosGazette_FileNotNow>Not now: the file or the newspapers are in someone's hands, or there are too few old copies to begin a file.</PhobosGazette_FileNotNow>
+  <PhobosGazette_Filed>{COUNT} old newspapers went into {FILE}.</PhobosGazette_Filed>
+  <PhobosGazette_FileToBring>Colonists will bring {COUNT} more.</PhobosGazette_FileToBring>
+  <PhobosGazette_FileNoRoom>{COUNT} did not fit: a file holds {ROOM}.</PhobosGazette_FileNoRoom>
+  <PhobosGazette_FileEmptied>{COUNT} newspapers taken out of the file.</PhobosGazette_FileEmptied>
+</LanguageData>

@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The colony's own newspaper (Radio Framework 0.405.0; docs/development/colony-gazette.md, slice 3: GZ1 to GZ8, GZ18 and carbon paper, the owner's cards of
+    12 Dec 2026). Every five days an issue is due; an editor types it at the typewriter desk from what really happened (Intellectual work, skill deciding
+    how many stories fit), and its copies are read for recreation. Figures authored [A]:
+    - a copy is about five broadsheet sheets, a fifth of a bundle of newsprint (0.08 kg), so one typing with carbons turns one bundle into five copies;
+      typed alone, the top copy takes a whole bundle, the rest going on drafts and spoilt sheets;
+    - a unit of carbon paper is four sheets, enough for one typing's four carbons [gen: a typewriter makes about four to six legible carbons];
+      it is newsprint rubbed with soot from burnt wood, the wax binder of real carbon paper left out (a simplification: no wax exists in the game);
+    - typing takes about an hour, with carbons a little more (harder keystrokes).
+  -->
+
+  <!-- ==================== The copy ==================== -->
+
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_GazetteCopy</defName>
+    <label>newspaper</label>
+    <description>A typed copy of one issue of the colony's own newspaper: the colony's news, the region's and the sky's, as it really happened. Read for recreation, it is a pleasure once; news read before, or two issues old, gives little. Old copies yellow, and wear away quickly outdoors. Every issue is also kept in the Ledger, so nothing is lost when a copy is.</description>
+    <thingClass>Phobos.Radio.GazetteCopy</thingClass>
+    <tradeability>Sellable</tradeability>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Gazette/Copy</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Mass>0.08</Mass>
+      <MarketValue>0.6</MarketValue>
+      <Flammability>1.2</Flammability>
+      <DeteriorationRate>3</DeteriorationRate>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.8</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.6</drawSize>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_Gazette" />
+        </doers>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Radio.GazetteCopyExtension">
+        <yellowedTexPath>Phobos/Radio/Things/Gazette/Copy_Yellowed</yellowedTexPath>
+      </li>
+      <!-- Kindling (GZ16): a fifth of a bundle of newsprint, which burns as a log does. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelPerUnitExtension">
+        <fuel>0.2</fuel>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== Carbon paper ==================== -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_CarbonPaper</defName>
+    <label>carbon paper</label>
+    <description>Thin sheets coated on one side with soot. Laid between sheets in a typewriter, each one takes a copy of what is typed: four carbons beside the top copy at one typing. Used up as it is typed through.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/CarbonPaper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.08</Mass>
+      <Flammability>1.2</Flammability>
+      <DeteriorationRate>3</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <burnableByRecipe>true</burnableByRecipe>
+  </ThingDef>
+
+  <!-- By hand, at the crafting spot [O, the owner's card]: soot from a burnt log rubbed into a bundle of newsprint; a few sheets spoil. -->
+  <RecipeDef>
+    <defName>PhobosRadio_MakeCarbonPaperByHand</defName>
+    <label>make carbon paper by hand</label>
+    <description>Burns a log for its soot and rubs it into a bundle of newsprint, sheet by sheet: four units of carbon paper, a few sheets spoiling on the way.</description>
+    <jobString>Making carbon paper.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <researchPrerequisite>PhobosRadio_Typewriting</researchPrerequisite>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_Newsprint</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosRadio_Newsprint</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosRadio_CarbonPaper>4</PhobosRadio_CarbonPaper>
+    </products>
+  </RecipeDef>
+
+  <!-- The ink and coating bench [O, the owner's card: a powered way for advanced colonies]: heated rollers lay the soot down evenly, faster and with
+       nothing spoilt. Slice 4 gives it ink and stencils as well. -->
+  <RecipeDef>
+    <defName>PhobosRadio_CoatCarbonPaper</defName>
+    <label>coat carbon paper</label>
+    <description>Runs a bundle of newsprint through the heated rollers with soot from a burnt log: five units of carbon paper, evenly coated.</description>
+    <jobString>Coating carbon paper.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_Newsprint</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosRadio_Newsprint</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosRadio_CarbonPaper>5</PhobosRadio_CarbonPaper>
+    </products>
+  </RecipeDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>PhobosRadio_CoatingBench</defName>
+    <label>ink and coating bench</label>
+    <description>A steel bench with a pair of electrically heated rollers, where newsprint is coated evenly with soot into carbon paper: faster than by hand, and with nothing spoilt. Needs power while it works.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/CoatingBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosRadio_Typewriting</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-2</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>20</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <recipes>
+      <li>PhobosRadio_CoatCarbonPaper</li>
+    </recipes>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_DoBillsCoatingBench</defName>
+    <label>coat carbon paper</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>60</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosRadio_CoatingBench</li>
+    </fixedBillGiverDefs>
+    <verb>coat</verb>
+    <gerund>coating carbon paper at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- ==================== The typewriter desk ==================== -->
+
+  <ThingDef ParentName="BenchBase">
+    <defName>PhobosRadio_TypewriterDesk</defName>
+    <label>typewriter desk</label>
+    <description>A sturdy desk with a heavy office typewriter, where the colony's own newspaper is written. Every five days an issue is due: an editor types it from what really happened since the last, and the more skilled the writer, the more stories fit. Typed with carbon paper, one bundle of newsprint gives five copies; without, only the top copy.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/TypewriterDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosRadio_Typewriting</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Steel>30</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li>
+        <compClass>Phobos.Radio.CompPhobosGazetteDesk</compClass>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Wood_Medium</destroySound>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <recipes>
+      <li>PhobosRadio_TypeIssueCarbons</li>
+      <li>PhobosRadio_TypeIssue</li>
+    </recipes>
+  </ThingDef>
+
+  <RecipeDef Name="PhobosRadio_TypeIssueBase" Abstract="True">
+    <workerClass>Phobos.Radio.RecipeWorker_PhobosTypeIssue</workerClass>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <workSkillLearnFactor>0.5</workSkillLearnFactor>
+    <soundWorking>PhobosRadio_TypewriterKeys</soundWorking>
+    <jobString>Typing the newspaper.</jobString>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PhobosRadio_TypeIssueBase">
+    <defName>PhobosRadio_TypeIssueCarbons</defName>
+    <label>type the issue with carbons</label>
+    <description>Types the issue that is due, from what happened since the last, with four sheets of carbon paper behind the top sheet: five copies from one bundle of newsprint. Worked only when an issue is due, once in five days.</description>
+    <workAmount>3500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_Newsprint</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_CarbonPaper</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosRadio_Newsprint</li>
+        <li>PhobosRadio_CarbonPaper</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="Phobos.Radio.GazetteTypingExtension">
+        <carbons>4</carbons>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PhobosRadio_TypeIssueBase">
+    <defName>PhobosRadio_TypeIssue</defName>
+    <label>type the issue</label>
+    <description>Types the issue that is due, from what happened since the last: the top copy only, the rest of the bundle going on drafts and spoilt sheets. Worked only when an issue is due, once in five days.</description>
+    <workAmount>2500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_Newsprint</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosRadio_Newsprint</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- The editor's work [O, the owner's card: Intellectual, the game's Research work type]. One colonist at a time: a typewriter has one keyboard (the
+       many-hands rule's exception). -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_DoBillsTypewriterDesk</defName>
+    <label>type the newspaper</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Research</workType>
+    <priorityInType>40</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PhobosRadio_TypewriterDesk</li>
+    </fixedBillGiverDefs>
+    <verb>type</verb>
+    <gerund>typing the newspaper at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- ==================== Front-page pride (GZ8) ==================== -->
+
+  <ThoughtDef>
+    <defName>PhobosRadio_InThePaper</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the paper</label>
+        <description>I'm on the front page of the colony's newspaper. Everyone's read about it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FriendInThePaper</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>{0} in the paper</label>
+        <description>My friend made the front page of the colony's newspaper.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== Sounds ==================== -->
+
+  <!-- S253 (docs/development/sound-catalogue.md): keys, the bell and the carriage return, played whole and again while an issue is typed. -->
+  <SoundDef>
+    <defName>PhobosRadio_TypewriterKeys</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Gazette/Typewriter</clipPath>
+          </li>
+        </grains>
+        <volumeRange>12</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <distRange>8~40</distRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>0~0.4</sustainIntervalRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S256: a newspaper's pages turned, as a reader opens a copy. -->
+  <SoundDef>
+    <defName>PhobosRadio_PagesTurned</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Gazette/PagesTurned</clipPath>
+          </li>
+        </grains>
+        <volumeRange>12</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>4~20</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- ==================== Old copies (GZ13 to GZ16) ==================== -->
+
+  <!-- The newspaper file (GZ13, the owner's note of 12 Dec 2026 to reuse the research papers' folder): old copies kept whole, in one place on a shelf. It
+       exists only with copies in it, which keep their own worth: it has none, and cannot be bought, made or burnt at a bench. Its weight is fixed, a
+       simplification, as the manila folder's is. -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_GazetteFile</defName>
+    <label>newspaper file</label>
+    <description>A box file with old copies of the colony's newspaper in it, kept whole and in order. It takes one place on a shelf however many it holds, and whoever reads from it reads old news. Any copy can be taken out again, and the file is gone when the last one is.\n\nWhat becomes of the file becomes of the copies in it.</description>
+    <thingClass>Phobos.Radio.GazetteFile</thingClass>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/File</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Gazette/File</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <Mass>0.6</Mass>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/File</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.8</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/File</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.6</drawSize>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_GazetteFile">
+            <room>40</room>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The game's own special filters, so a stockpile's tab, the news rack and every fuel list ask one question (Phobos.Radio.SpecialThingFilterWorker_Gazette). -->
+  <SpecialThingFilterDef>
+    <defName>PhobosRadio_AllowGazetteOld</defName>
+    <label>allow old newspapers</label>
+    <description>Allow copies of the colony's paper that two newer issues have overtaken.</description>
+    <parentCategory>Books</parentCategory>
+    <allowedByDefault>true</allowedByDefault>
+    <saveKey>PhobosAllowGazetteOld</saveKey>
+    <workerClass>Phobos.Radio.SpecialThingFilterWorker_GazetteOld</workerClass>
+  </SpecialThingFilterDef>
+
+  <SpecialThingFilterDef>
+    <defName>PhobosRadio_AllowGazetteFresh</defName>
+    <label>allow fresh newspapers</label>
+    <description>Allow copies of the colony's paper from one of its two newest issues.</description>
+    <parentCategory>Books</parentCategory>
+    <allowedByDefault>true</allowedByDefault>
+    <saveKey>PhobosAllowGazetteFresh</saveKey>
+    <workerClass>Phobos.Radio.SpecialThingFilterWorker_GazetteFresh</workerClass>
+  </SpecialThingFilterDef>
+
+  <!-- Only the news rack asks this one, so no storage tab shows it. -->
+  <SpecialThingFilterDef>
+    <defName>PhobosRadio_AllowGazetteBeyondRack</defName>
+    <label>allow newspapers older than the newest five</label>
+    <description>Allow copies of the colony's paper older than its five newest issues.</description>
+    <parentCategory>Books</parentCategory>
+    <allowedByDefault>true</allowedByDefault>
+    <configurable>false</configurable>
+    <saveKey>PhobosAllowGazetteBeyondRack</saveKey>
+    <workerClass>Phobos.Radio.SpecialThingFilterWorker_GazetteBeyondRack</workerClass>
+  </SpecialThingFilterDef>
+
+  <!-- The news rack (GZ14, the owner's card of 12 Dec 2026: "2x1, newest 5"): a storage building, as the game's shelf is, whose fixed filter takes
+       only copies of the newest five issues. When a sixth issue comes out, the oldest copies there are no longer allowed, and haulers take them
+       to the next stockpile, as the game does with anything a storage stops accepting. Five copies a cell [A]: two of each of five issues. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_NewsRack</defName>
+    <label>news rack</label>
+    <description>A low wooden rack with five pockets, for the colony's newest newspapers. It holds only copies of the five newest issues: when a new one comes out, the oldest are taken away to be read again, pulped, or burnt. Copies in it never wear.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/NewsRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.5</staticSunShadowHeight>
+    <surfaceType>Item</surfaceType>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosRadio_Typewriting</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>0.5</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>5</maxItemsInCell>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_GazetteCopy</li>
+          </thingDefs>
+          <specialFiltersToDisallow>
+            <li>PhobosRadio_AllowGazetteBeyondRack</li>
+          </specialFiltersToDisallow>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_GazetteCopy</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+      <destroySound>BuildingDestroyed_Wood_Small</destroySound>
+    </building>
+    <constructEffect>ConstructWood</constructEffect>
+  </ThingDef>
+</Defs>

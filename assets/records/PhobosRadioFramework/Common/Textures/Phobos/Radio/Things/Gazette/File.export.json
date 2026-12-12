@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/File.png",
+  "source": "assets/phobos-radio/generated/gazette-file/gazette-file-1.png",
+  "source_sha256": "9deb5301be0e20f15b39ecb92a1b3a4403246db392e29b45a571ccae2cb04bc4",
+  "target_sha256": "bb00aa0f48f0917f19b56cd7045a9653283615976762fbf9c12cacdf15360ece",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "9deb5301be0e20f15b39ecb92a1b3a4403246db392e29b45a571ccae2cb04bc4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T12:22:06",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

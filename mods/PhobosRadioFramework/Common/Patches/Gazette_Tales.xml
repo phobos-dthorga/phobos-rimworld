@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The colony's paper reads the game's own tales of the period (Radio Framework 0.405.0; docs/development/colony-gazette.md, GZ1): each tale named here
+       says which story it is. Another mod's tale can be added the same way. A tale missing from a game is no fault. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/TaleDef[defName="Raid"]</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension">
+        <kind>Raid</kind>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/TaleDef[defName="KilledMajorThreat" or defName="DefeatedHostileFactionLeader" or defName="CaravanAmbushDefeated"]</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension">
+        <kind>ThreatKilled</kind>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/TaleDef[defName="FinishedResearchProject" or defName="GainedMasterSkillWithPassion" or defName="GainedMasterSkillWithoutPassion" or defName="CompletedLongCraftingProject" or defName="CompletedLongConstructionProject"]</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension">
+        <kind>Deed</kind>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/TaleDef[defName="Aurora" or defName="Eclipse" or defName="MeteoriteImpact" or defName="Flashstorm" or defName="Tornado" or defName="ToxicFallout" or defName="VolcanicWinter" or defName="ShipPartCrash"]</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension">
+        <kind>Sky</kind>
+      </li>
+    </value>
+  </Operation>
+</Patch>

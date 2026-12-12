@@ -2527,6 +2527,30 @@
       "offset_db": -3,
       "volume": 12,
       "why": "The owner's pick on the Companion's Picks page, 12 Dec 2026. Its creaks have quiet between them, so it plays whole and again while the bill is worked, as the game's smithing does. 3 dB under the game's smithing (agent choice): a slow, calm press."
+    },
+    {
+      "name": "GazetteTypewriter",
+      "use": "S253: an office typewriter's keys, carriage and bell, typing an issue of the colony's paper",
+      "picked": "2026-12-12",
+      "candidate": "gazette-typewriter/gazette-typewriter-262.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Typewriter.ogg",
+      "reference": "Recipe_Smith",
+      "offset_db": -4,
+      "volume": 12,
+      "why": "The agent's stand-in until the owner picks on the Companion's Picks page (12 Dec 2026): of three tries with the same two flags, typing being sharp and bright by nature, the one with the weakest whine. It plays whole and again while the issue is typed, as the game's smithing does. 4 dB under the game's smithing (agent choice): keys on paper, not a hammer on iron."
+    },
+    {
+      "name": "GazettePagesTurned",
+      "use": "S256: a newspaper unfolded and its pages turned",
+      "picked": "2026-12-12",
+      "candidate": "gazette-pages/gazette-pages-263.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/PagesTurned.ogg",
+      "reference": "Recipe_Smith",
+      "offset_db": -8,
+      "volume": 12,
+      "why": "The agent's stand-in until the owner picks on the Companion's Picks page (12 Dec 2026): the only try with one flag. Played once as a colonist opens a copy. 8 dB under the game's smithing (agent choice): rustling paper is a quiet sound."
     }
   ]
 }

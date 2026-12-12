@@ -5,6 +5,33 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.405.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.620.0. No setting is new. One commit holds the paper and its old copies, as they share the copy, its pictures
+and its code.
+
+### Added
+
+- **The colony's own newspaper** (the colony gazette, GZ1 to GZ8, GZ18 and GZ25; the owner's cards of 11 and 12 Dec 2026): after the
+  Typewriting research, an editor at a typewriter desk types an issue every five days from what really happened since the last: the
+  colony's births, deaths, arrivals and deeds, the heard towns' trade, raids and harvests, and the sky's events. Deaths lead the front
+  page, then raids, then the rest; a skilled editor fits more stories. Typed with carbon paper, one bundle of newsprint gives five copies,
+  otherwise one. The first issue asks for the paper's name.
+- **Carbon paper**, made by hand at a crafting spot, or faster at a powered coating bench.
+- **Reading the paper**: a fresh copy is good recreation once; news read before, or an old copy, gives little. A colonist on the front
+  page for a deed, a big kill or a wedding is pleased once it is read, and so are their friends.
+- **Every issue in the Ledger**, newest first, as its printed page, kept as long as the almanac; a story's line takes the camera to whom or
+  where it tells of.
+- **Old copies** (GZ13 to GZ17): two issues on, a copy is old and looks yellowed. A news rack holds the five newest issues only; stockpiles
+  can keep old newspapers out; old copies burn as kindling, a fifth of a log each, and fresh ones are never burnt; with D'thorga Farming, 25
+  old copies pulp back into 4 wood pulp at the pulp vat; and a newspaper file keeps old copies together, one book on a shelf.
+- The pictures and the typewriter and page sounds are the agent's stand-ins until the owner picks on the Picks page.
+
+### Save compatibility
+
+- Safe to add to a running colony: the paper begins on the day it is loaded. Removing the mod takes the desks, benches, racks, copies,
+  files and the archive with it.
+
 ## [0.404.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.619.0. No setting is new.

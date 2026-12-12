@@ -218,7 +218,7 @@ Every HarmonyPatch attribute was read.
 | `Building_Door.GetInspectString` | postfix | `Gases/BadAirPatches.cs` |
 | `Building_Grave.TryAcceptThing` | postfix | `Identity/IdentityPatches.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
-| `CompRefuelable.Refuel` | prefix | `Space/SpaceLaunch.cs` |
+| `CompRefuelable.Refuel` | prefix | `Items/FuelPerUnit.cs`, `Space/SpaceLaunch.cs` |
 | `Corpse.Destroy` | prefix | `Identity/IdentityPatches.cs` |
 | `Corpse.DynamicDrawPhaseAt` | postfix | `Identity/IdentityPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |

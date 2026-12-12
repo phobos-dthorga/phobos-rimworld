@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Old newspapers burn as kindling wherever logs do (Radio Framework 0.405.0; docs/development/colony-gazette.md, GZ16). A copy is a fifth of a bundle of
+       newsprint, so it gives a fifth of a log's fuel (its PhobosFuelPerUnitExtension; D'thorga Framework's FuelPerUnitPatch counts it). A list that names
+       it already is left alone, and a game with nothing that burns logs is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosRadio_GazetteCopy")]</xpath>
+    <value>
+      <li>PhobosRadio_GazetteCopy</li>
+    </value>
+  </Operation>
+  <!-- Only old copies: colonists fetch the nearest fuel, and would otherwise burn this week's paper before anyone read it. The game's fuel search asks
+       the same special filter a stockpile does. A list with no special filters of its own gains the list; one with them gains a line. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter[thingDefs/li="PhobosRadio_GazetteCopy" and not(specialFiltersToDisallow)]</xpath>
+    <value>
+      <specialFiltersToDisallow>
+        <li>PhobosRadio_AllowGazetteFresh</li>
+      </specialFiltersToDisallow>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter[thingDefs/li="PhobosRadio_GazetteCopy"]/specialFiltersToDisallow[not(li="PhobosRadio_AllowGazetteFresh")]</xpath>
+    <value>
+      <li>PhobosRadio_AllowGazetteFresh</li>
+    </value>
+  </Operation>
+</Patch>

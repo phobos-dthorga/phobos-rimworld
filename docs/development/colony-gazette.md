@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (12 Dec 2026):** **slices 1 and 2 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0, its pictures bought (US$0.15) and its sounds picked; and [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0, its pictures bought (US$0.25). GZ25 (carbon paper and stencils) and ink wait for the printers, by the owner's card. The rest (GZ1 to GZ21, GZ25 to GZ31) is still a design. The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24) and its sounds offered on the Picks page. Still a design: the town and broadcast rows (GZ9 to GZ12), the stencil and rotary printers (GZ19 to GZ21), ink and stencils (GZ25, GZ26) and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -106,7 +106,7 @@ pulper or the stove. One left out in the rain yellows away by itself.
 | Row | What | Lets, stops, changes, noticed by | Cost | Risk |
 | --- | --- | --- | --- | --- |
 | GZ13 | **Old after two newer issues.** A copy is "old" once two newer issues are out: ten days. An old copy is still readable, for little joy (GZ7). Old copies are a stockpile filter of their own, so the player can keep them anywhere or nowhere | **Stops** piles, without hiding anything | A check when an issue comes out | None |
-| GZ14 | **The news rack.** A small furniture rack that holds the newest few issues (three by default), where readers take them and put them back. An issue pushed off the end is marked old (GZ13). A colony with no rack keeps copies on shelves | **Lets** reading have a place, as a bookcase does | None per tick | None |
+| GZ14 | **The news rack.** A small furniture rack that holds the newest few issues (five, 2 by 1, the owner's card of 12 Dec 2026), where readers take them and put them back. An issue pushed off the end is marked old (GZ13). A colony with no rack keeps copies on shelves | **Lets** reading have a place, as a bookcase does | None per tick | None |
 | GZ15 | **Pulped back into paper.** Haulers take old copies to the pulp vat (GZ23), where most of their paper comes back as pulp: **about four parts in five** [A; repulping loses fibre and fines, [gen]]. **Nothing is made from nothing**: what goes in is what was printed | **Changes** an old copy into the next issue's paper | A haul job, as any | None |
 | GZ16 | **Old copies as kindling.** Old copies are a small fuel for campfires and fuelled stoves. Paper is about 15 to 17 MJ a kilogram [gen], about as wood, so a copy is worth very little. **Nothing worth hauling far for**, as it really is | **Lets** a stove take a stack | None | None |
 | GZ17 | **Copies yellow and crumble.** A copy wears away through **the game's own deterioration**: outdoors, faster in rain, as cloth does. Copies from the chemical way (GZ26) deteriorate more slowly. A crumbled copy's news is still in the Ledger | **Stops** a forgotten copy outside from lasting for ever | The game's own | None |
@@ -279,6 +279,97 @@ RimWorld was open, so the sounds were made on the processor beside the game (`ar
   and 252 (Framework 0.619.1, Farming 0.15.1). All three have quiet between their beats, so they play whole and again while a bill is
   worked, as the game's smithing does; the vat's was to be a loop until its pick had a gap a loop refuses.
 - **What a next game would need** (the shared rule): `DryingRule` is game-free; the rest is RimWorld's storage, bills and power.
+
+## The colony's paper: what was checked and the owner's answers (12 Dec 2026)
+
+**GZ1's "to check", answered** [C, `EconomyRule.cs` `EconomyQuadrum`; `LivingEconomy.cs`]: the living economy keeps **less** than the row
+assumed. For the open quadrum each town holds one set of running totals (growth, frost lost and saved, trade, trade by sea, robbed, spill,
+hits, people lost, war days, neighbours fallen, stormbound, a new owner, a nuclear strike), with no record of which day. So a 5-day issue
+needed saved data of its own, and the owner chose how (card 1 below).
+
+**What else was checked** [C, `query-defs.py`, 12 Dec 2026]:
+- RimWorld 1.7 has **no writing work type and no recipe that writes books** (the only book-writing recipes in the owner's list are
+  Enhanced Ideology's ideobooks). Five of the Radio Framework's jobs already sit under the game's Research work type ("Intellectual").
+- **No soot, charcoal, lampblack or wax** exists in the owner's game, ours or another mod's.
+- **The game's own tales are dated and cover most of the colony's news**: `Raid`, `MajorThreat`, `KilledMajorThreat`, `KilledColonist`,
+  `GaveBirth`, `Recruited`, `Marriage`, `CraftedArt`, `CompletedLongCraftingProject`, `FinishedResearchProject`, `GainedMasterSkill...`,
+  `TamedAnimal`, `TradedWith`, `CaravanAmbushDefeated`, `Aurora`, `Eclipse`, `MeteoriteImpact`. Read at the issue, they need **no new
+  saved data**.
+- **There is no "crafting table" in vanilla** (the owner's catch): the crafting spot and named benches only.
+
+**The owner's answers, by card, 12 Dec 2026** [O], each with every option offered:
+
+| Question | Options offered | The owner's answer |
+| --- | --- | --- |
+| How a 5-day issue gets its region news | **Events + totals** (Recommended): each trade, robbery, hit, fallen town and arrival noted as it happens into a short list cleared at each issue; harvest and frost from the difference in each town's totals since the last issue · Totals by difference only · No new saved data ("so far this season") | **Events + totals** |
+| Which work the editor's job sits under | **Intellectual** (Recommended): the game's Research work type, as five radio jobs are · A work type of ours ("Writing") · Crafting | **Intellectual** |
+| Research for the typewriter desk | **A short project of ours** (Recommended): "Typewriting", industrial, cheap · No research, as the press · After the game's Machining | **A short project of ours** |
+| How carbon paper is made | **Crafting-spot bill** (Recommended): newsprint and a little wood, burnt for its soot · Made at the typewriter desk · Bought only | **A crafting-spot bill**, and "I would still like some kind of (powered) furniture alternative for more advanced colonies though" |
+| The powered way to make carbon paper | **Ink and coating bench** (Recommended): a powered bench of ours with heated rollers, carbon paper now and ink in slice 4 · A bill at the game's electric tailoring bench · A bill on the typewriter desk | **Ink and coating bench** |
+| What a printed copy is | **One item per issue** (Recommended), as the almanac's book · A plain "newspaper" item, opening the newest issue | **One item per issue**, "and we can perhaps reuse our folder concept here for research papers and the like" |
+| The news rack: size and issues held | 1x1, newest 3 (Recommended) · **2x1, newest 5** · 1x1, the player sets the count | **2x1, newest 5** (against the agent's lean) |
+
+**What the answers change in the rows:**
+- **GZ1**: the economy notes its events to the gazette as they happen (a short saved list, cleared at each issue), and the gazette keeps each
+  heard town's totals as they stood at the last issue, for harvest and frost by difference. The colony's own news comes from the game's tales.
+- **GZ14**: the rack is 2 by 1 and holds the newest **five** issues (25 days).
+- **GZ25** (carbon paper) comes now, two ways: by hand at the crafting spot, and at **the ink and coating bench**, powered, which slice 4
+  gives ink and stencils as well. The record's "ink bench" is this bench.
+- **GZ7**: a copy is a book of its issue, and **a newspaper file** gathers back issues in one place on a shelf, as the research papers'
+  manila folder does (D'thorga Framework's `PhobosBookHolder`).
+
+## The colony's paper as built (GZ1 to GZ8, GZ13 to GZ18, GZ25, 12 Dec 2026)
+
+The owner's cards for this slice are in [the section above](#the-colonys-paper-what-was-checked-and-the-owners-answers-12-dec-2026). RimWorld was
+open, so the sounds were made on the processor beside the game; the pictures cost US$0.24 of the US$1 cap (five, one try each). Each picture and
+sound shipped is the agent's stand-in until the owner picks on the Picks page.
+
+**What was built** (agent's choices [A] unless marked):
+
+- **The rules** are game-free (D'thorga Framework's `GazetteRule`, with its tests): an issue every **5 days**; **3 stories for a novice editor, up
+  to 13 for a master** (3 + half the Intellectual skill); the front page by **lives first, then a tier (raids, threats beaten, towns fallen,
+  nuclear strikes and new owners before the rest), then silver**, ties by kind, day and name, so the same facts give the same paper. A late
+  editor reaches back **15 days** at most. Harvest news when a heard town's growth is **15 %** from its ordinary over the period (the
+  economy's own cause threshold), frost when frost took any.
+- **What is told** [O, card 1]: the economy notes each event as it happens (a trader party, a robbery, a trade, a town hit, a new owner, people
+  lost, a nuclear strike, a town fallen, a ship turned back by storm) into a short saved list cleared at each issue; the gazette keeps each heard
+  town's totals at the last issue for harvest and frost by difference (a smaller total means the quadrum turned, so all of it is new). **Heard
+  towns only**, except a big event (a raid, a threat, a fall, a strike, a new owner) at an unheard town, told as "a town to the north", with no
+  name. Births, deaths and weddings come from the radio's life news; deeds, raids, threats beaten and the sky's events from the game's tales,
+  marked by kind in XML (`GazetteTaleExtension` on each TaleDef, so another mod's tale can join); arrivals and departures from the colonists
+  at the last issue against now. Nothing is made up.
+- **The typewriter desk** [O]: 2 by 1, after **Typewriting** (500 points, industrial, after Smithing [A]), WoodLog 40, Steel 30, a component.
+  Its bills wait until an issue is due (the Framework's bill gate) and its inspect text says when. **Type an issue with carbons**: one newsprint
+  and one carbon paper, **five copies** (a top copy and four carbons, the low end of four to six legible [gen]), 3500 work; **Type an issue**:
+  one newsprint, one copy, 2500 work. Intellectual skill [O, card 2], the game's Research work type. The first issue asks for the paper's name
+  [O, GZ4], "The <colony> Gazette" filled in; it is renamed from the Ledger.
+- **Carbon paper** [O, cards 4 and 5]: by hand at a crafting spot, one newsprint and a log burnt for soot, 4 sheets in 1500 work; at the **ink
+  and coating bench** (2 by 1, 400 W, after Typewriting and Electricity), 5 sheets in 600 work.
+- **A copy** [O, card 6]: a book of its issue, 0.08 kg (a fifth of a newsprint bundle), worth 0.6 silver, deteriorating at 3 (the game's own,
+  outdoors). **Reading** sets its joy for each reader before the game reads it (no Harmony): **1 for fresh news, 0.25 once read or old**; read
+  through after about an hour (2500 reading ticks), when it is marked read. **Front-page pride** [O, GZ8]: the first reading of an issue whose
+  front story is a deed, a big kill or a wedding gives its colonist "In the paper" (+4 for 4 days) and their friends "{0} in the paper" (+2
+  for 2 days).
+- **The Ledger's Gazette page** [O, GZ6]: every issue, newest first, drawn as a typed page (the UI kit's typed-paper colours), the front story
+  with its colonist's portrait, each line taking the camera to whom or where it tells of, and the region's output by quadrum; kept for the
+  almanac's years. **Measured size**: about **0.75 KB a full issue** (the rule's test holds it under 1 KB), so 20 years (240 issues) is about
+  **180 KB**; the readers of the last ten issues are kept for "news is news once".
+- **Old copies** [O, card 5]: old after **two newer issues**, when a copy is drawn yellowed. Three of the game's own special filters, under
+  Books, serve every way out, so a stockpile, a rack, a refueller and a bill ask one question: **allow old newspapers** and **allow fresh
+  newspapers** in any storage tab, and a hidden one for the rack. **The news rack** [O, card 7]: 2 by 1, storage like the game's shelf, whose
+  fixed filter takes the newest five issues only, so haulers carry older copies off it by the game's own hauling; five copies a cell [A].
+  **Kindling** [GZ16]: every fuel list that names logs takes old copies, **never fresh ones** (else colonists burn the nearest, unread),
+  each a fifth of a log (the Framework's fuel-per-unit part, a prefix on `CompRefuelable.Refuel` that counts them before the game's own
+  one-per-item). **Pulping back** [GZ15], with D'thorga Farming: 25 old copies to **4** pulp at the vat (about four fifths), 600 work; kept
+  in the Radio's `Mods/PhobosFarming` folder, which owns the copy, so Farming has no new version. **The newspaper file** [O, card 6's note]: a
+  box file holding up to 40 old copies, one book on a shelf, filled from a button on an old copy (or on a file) and emptied by another,
+  through the Framework's book holders as the research papers' folder is.
+- **Cost**: nothing per tick. Once a game day the notes older than 15 days are let go. An issue is one pass over the notes, the period's tales,
+  the colonists and the heard towns. The filters are two integer comparisons a copy, and the paper's store is kept, not looked up.
+- **Sounds**: S253 (typing, played whole and again while an issue is typed) and S256 (pages turned, once as a reader opens a copy), on the
+  processor, offered on the Picks page.
+- **What a next game would need** (the shared rule): `GazetteRule` is game-free (ranking, fitting, keeping, harvest by difference); the
+  rest is RimWorld's tales, books, storage filters, bills and Ledger.
 
 ## The owner's answers (11 Dec 2026, by card)
 

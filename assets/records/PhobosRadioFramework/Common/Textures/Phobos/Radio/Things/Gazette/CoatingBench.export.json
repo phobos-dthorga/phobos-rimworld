@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CoatingBench.png",
+  "source": "assets/phobos-radio/generated/gazette-coating-bench/gazette-coating-bench-1.png",
+  "source_sha256": "6029c802286bba8a18c18419f5cdd047a8637066fc8c364114e605a46c7a3944",
+  "target_sha256": "a86cc6ae77517672f8fa4bc06330111fae4eaaed6931e1ce7ab607bfe011035c",
+  "size": [
+    768,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "6029c802286bba8a18c18419f5cdd047a8637066fc8c364114e605a46c7a3944",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T12:14:25",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

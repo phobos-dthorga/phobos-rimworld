@@ -1,0 +1,26 @@
+[
+ {
+  "name": "gazette-typewriter",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [261, 262, 263],
+  "loop": false,
+  "prompt": "An old manual office typewriter being typed on steadily in a quiet room, heard from a couple of metres away: crisp mechanical clacks of the keys in quick uneven bursts, the soft thud of the typebars, a small bright bell ding near the end of a line, then the ratcheting zip of the carriage being returned. Mid pitched, dry, calm, no voices, no music. Not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S253, the typewriter: keys, bell and carriage return, played whole and again while an issue is typed (docs/development/colony-gazette.md, GZ18). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S253"
+  }
+ },
+ {
+  "name": "gazette-pages",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [261, 262, 263],
+  "loop": false,
+  "prompt": "A large newspaper being opened and its pages turned by hand in a quiet room, close by: the soft crisp rustle and flap of big thin paper sheets, two page turns. Light, papery, gentle, no voices, no music. Not alarming. Length: 3 seconds",
+  "art_plan": {
+   "why": "S256, a newspaper's pages turned as a reader opens a copy (docs/development/colony-gazette.md, GZ7). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S256"
+  }
+ }
+]

@@ -42,6 +42,8 @@ public static class LifeNews
     {
         try
         {
+            // The colony's paper hears of it too (GZ1), whatever the letters do.
+            Gazette.Life(life, one, other);
             Send(life, one, other);
         }
         catch (Exception error)

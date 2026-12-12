@@ -336,6 +336,8 @@ public static partial class LivingEconomy
         {
             PlanetTile at = store.tiles[gone];
             store.tiles.Remove(gone);
+            // The colony's paper (GZ1): a town fallen is news everywhere; it has no name to give any more.
+            Gazette.Gone("", at, RadioMod.Settings.economyAllKnown || store.Get("t" + gone) is { heardTo: >= 0 });
             store.Forget("t" + gone);
             store.ForgetDoor(gone);
             store.AlmanacFor(store.Quadrum < 0 ? GameComponent_PhobosEconomy.QuadrumNow : store.Quadrum).fallen++;
@@ -350,6 +352,7 @@ public static partial class LivingEconomy
         if (Measured(party.from) is not { } from || Measured(party.to) is not { } to) return;
         EconomyPlace.Partnered(from, party.from!.ID, to, party.to!.ID, F.arrivalSilver, bySea: false);
         to.lastArrival = Verse.Find.TickManager.TicksGame;
+        Gazette.Town(party.to, GazetteKind.PartyArrived, silver: F.arrivalSilver);
         if (Seen.Wants("radio.economy-measured", null, "arrived")) Seen.Note("radio.economy-measured", null, party.fromName + " to " + party.toName, "arrived");
     }
 
@@ -374,6 +377,7 @@ public static partial class LivingEconomy
     {
         if (why != SeaTrade.TooRough || Measured(from) is not { } port) return;
         port.now.stormbound++;
+        Gazette.Town(from, GazetteKind.Stormbound, silver: -EconomyRule.StormLoss(1, F));
         if (Seen.Wants("radio.economy-measured", null, "stormbound"))
             Seen.Note("radio.economy-measured", null, from.LabelCap, "stormbound", new[] { new KeyValuePair<string, double>("silver", EconomyRule.StormLoss(1, F)) });
     }
@@ -383,6 +387,7 @@ public static partial class LivingEconomy
     {
         if (Measured(party.from) is not { } from) return;
         from.now.robbed += F.arrivalSilver;
+        Gazette.Town(party.from!, GazetteKind.Robbed, silver: -F.arrivalSilver);
         if (Seen.Wants("radio.economy-measured", null, "robbed")) Seen.Note("radio.economy-measured", null, party.fromName, "robbed");
     }
 
@@ -394,6 +399,7 @@ public static partial class LivingEconomy
         place.now.trade += value;
         if (bySea) place.now.bySea += value;
         Heard(town);
+        Gazette.Town(town, GazetteKind.Trade, silver: value);
         if (bySea && Seen.Wants("radio.economy-measured", null, "by sea"))
             Seen.Note("radio.economy-measured", null, town.LabelCap, "by sea", new[] { new KeyValuePair<string, double>("silver", value) });
         if (Seen.Wants("radio.economy-measured", null, "traded")) Seen.Note("radio.economy-measured", null, town.LabelCap, "traded", new[] { new KeyValuePair<string, double>("silver", value) });
@@ -405,18 +411,23 @@ public static partial class LivingEconomy
         if (Measured(town) is not { } place) return;
         place.now.hits++;
         place.lastHit = Verse.Find.TickManager.TicksGame;
+        Gazette.Town(town!, GazetteKind.TownHit);
     }
 
     /// <summary>A town is another faction's now (LR30).</summary>
     internal static void NewOwner(Settlement town)
     {
-        if (Measured(town) is { } place) place.now.newOwner = true;
+        if (Measured(town) is not { } place) return;
+        place.now.newOwner = true;
+        Gazette.Town(town, GazetteKind.NewOwner);
     }
 
     /// <summary>A beaten raid cost a town its people (LM3).</summary>
     internal static void Lost(Settlement town, int people)
     {
-        if (Measured(town) is { } place && people > 0) place.now.peopleLost += people;
+        if (Measured(town) is not { } place || people <= 0) return;
+        place.now.peopleLost += people;
+        Gazette.Town(town, GazetteKind.PeopleLost, lives: people, figure: people);
     }
 
     /// <summary>A nuclear burst over a tile: a town on it, or next to it, is struck.</summary>
@@ -424,7 +435,11 @@ public static partial class LivingEconomy
     {
         if (Store == null || !tile.Valid) return;
         foreach (Settlement town in Verse.Find.WorldObjects.Settlements)
-            if (Counts(town) && WorldPlaces.TilesApart(town.Tile, tile) <= 1f) Store.Place(KeyOf(town)).now.nuclear = true;
+            if (Counts(town) && WorldPlaces.TilesApart(town.Tile, tile) <= 1f)
+            {
+                Store.Place(KeyOf(town)).now.nuclear = true;
+                Gazette.Town(town, GazetteKind.Nuclear);
+            }
     }
 
     // ---- EC2 and EC4: the quadrum's turn ----

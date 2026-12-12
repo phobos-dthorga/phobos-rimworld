@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.620.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **Items worth part of a unit of fuel**: an item may give a share of what one unit of fuel gives, so a refueller takes only as many as are
+  needed. The colony gazette's old newspapers use it, a fifth of a log each. For modders: a fuel per unit part on an item.
+- **The colony gazette's rules**, for the Radio Framework's newspaper: which stories make an issue and in what order, how many fit by the
+  editor's skill, when a copy is old, and how long issues are kept.
+
 ## [0.619.1] - 2026-12-12 - Draft
 
 No setting is new.

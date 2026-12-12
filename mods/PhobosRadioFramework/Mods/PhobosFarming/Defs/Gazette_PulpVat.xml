@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Old newspapers pulped back (Radio Framework 0.405.0; docs/development/colony-gazette.md, GZ15), only with D'thorga Farming, whose pulp vat it is.
+       Kept in the Radio, which owns the copy, so Farming needs no change. A copy is a fifth of a bundle of newsprint, and a bundle one unit of pulp:
+       twenty-five copies hold five units, and give back four [A: about four fifths, the owner's card of 11 Dec 2026; recycled fibre is shorter and some
+       is lost in the washing, general knowledge]. Paper falls apart in water far faster than wood chips do, so the work is under half of beating chips [A]. -->
+  <RecipeDef>
+    <defName>PhobosRadio_PulpNewspapers</defName>
+    <label>pulp old newspapers</label>
+    <description>Soaks twenty-five old copies of the colony's newspaper and beats them back into four units of wood pulp, for new paper.</description>
+    <jobString>Pulping old newspapers.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <soundWorking>PhobosFarming_PulpVatBeating</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PhobosRadio_GazetteCopy</li>
+          </thingDefs>
+          <specialFiltersToDisallow>
+            <li>PhobosRadio_AllowGazetteFresh</li>
+          </specialFiltersToDisallow>
+        </filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosRadio_GazetteCopy</li>
+      </thingDefs>
+      <specialFiltersToDisallow>
+        <li>PhobosRadio_AllowGazetteFresh</li>
+      </specialFiltersToDisallow>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosFramework_WoodPulp>4</PhobosFramework_WoodPulp>
+    </products>
+    <recipeUsers>
+      <li>PhobosFarming_PulpVat</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

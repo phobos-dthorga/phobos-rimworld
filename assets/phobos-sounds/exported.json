@@ -9354,5 +9354,96 @@
       "cfg": 1.0,
       "prompt": "An old wooden screw press being tightened slowly by hand indoors: the deep creak and groan of timber and a big iron screw turning a little at a time, a soft wooden knock, and a steady trickle and drip of water squeezed out of wet felts running into a channel. Low pitched, slow and calm, no voices, no metal clang. Not alarming. Length: 8 seconds"
     }
+  },
+  "GazetteTypewriter": {
+    "name": "GazetteTypewriter",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/Typewriter.ogg",
+    "sha256": "a08184de0f48dc0151efaf2585b2a1a46be1a0177c018946963c0e06b812eecf",
+    "master_sha256": "8eb1757c8063ca1eb8716589b6e3efe1342a655baf5377dab1be23f4f8d92af7",
+    "fingerprint": "bddb9f0e56685ce36cea8ef28be8113a2cef5cd1f77bf5eae2e5c322f61d7a86",
+    "date": "2026-12-12",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -20.48 LUFS",
+      "gain_db": 7.5
+    },
+    "reference": {
+      "defName": "Recipe_Smith",
+      "effective": "-34.9 LUFS",
+      "volume": [
+        12.0,
+        12.0
+      ],
+      "distance": [
+        10.0,
+        50.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.6,
+      "true_peak": -0.9,
+      "seconds": 5.58,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 262,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An old manual office typewriter being typed on steadily in a quiet room, heard from a couple of metres away: crisp mechanical clacks of the keys in quick uneven bursts, the soft thud of the typebars, a small bright bell ding near the end of a line, then the ratcheting zip of the carriage being returned. Mid pitched, dry, calm, no voices, no music. Not alarming. Length: 8 seconds"
+    }
+  },
+  "GazettePagesTurned": {
+    "name": "GazettePagesTurned",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Gazette/PagesTurned.ogg",
+    "sha256": "ee2d60b081f6d1007d7f27962d2cda1a6faeb99a816768d61628c51a680392e6",
+    "master_sha256": "f9529d4220d7c5bfb98e693798294d9711fcea177b0d682c17f36df8ff9800e8",
+    "fingerprint": "78d41df2974a7fce915aa96cf913cf394f04a9dde9a845502b347fb340714d89",
+    "date": "2026-12-12",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -24.48 LUFS",
+      "gain_db": 14.42
+    },
+    "reference": {
+      "defName": "Recipe_Smith",
+      "effective": "-34.9 LUFS",
+      "volume": [
+        12.0,
+        12.0
+      ],
+      "distance": [
+        10.0,
+        50.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -24.7,
+      "true_peak": -5.2,
+      "seconds": 1.03,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 263,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A large newspaper being opened and its pages turned by hand in a quiet room, close by: the soft crisp rustle and flap of big thin paper sheets, two page turns. Light, papery, gentle, no voices, no music. Not alarming. Length: 3 seconds"
+    }
   }
 }

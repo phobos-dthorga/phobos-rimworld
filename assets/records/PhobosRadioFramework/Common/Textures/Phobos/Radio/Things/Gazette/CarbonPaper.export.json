@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CarbonPaper.png",
+  "source": "assets/phobos-radio/generated/gazette-items/gazette-items-1.png",
+  "source_sha256": "03443a21ae5624f702fbb30e7880f7afd1af2c7be0872776124238fcda8e1a64",
+  "target_sha256": "ee86fb6f27f366acbce03c8c77ce6fe3e7238af8dac9aff790570ad1f7dffff0",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-12T12:14:33",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

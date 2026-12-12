@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Copy.png",
+  "source": "assets/phobos-radio/generated/gazette-items/gazette-items-1.png",
+  "source_sha256": "03443a21ae5624f702fbb30e7880f7afd1af2c7be0872776124238fcda8e1a64",
+  "target_sha256": "d8b0a0e6e8164aa17ed6e598bbbedaccbaeb156693d964532a048c449663260b",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-12T12:14:33",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

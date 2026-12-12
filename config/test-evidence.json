@@ -526,6 +526,27 @@
       "a warm rack": [{"key": "framework.dried-on-rack", "variant": "warm"}],
       "a cold rack": [{"key": "framework.dried-on-rack", "variant": "cold"}]
     }},
+    "2292": {"parts": {
+      "an issue written": [{"key": "radio.gazette-written"}],
+      "typed with carbons": [{"key": "framework.bill-made", "variant": "PhobosRadio_TypeIssueCarbons"}]
+    }},
+    "2293": [{"key": "framework.bill-made", "variant": "PhobosRadio_TypeIssue"}],
+    "2294": {"parts": {
+      "by hand": [{"key": "framework.bill-made", "variant": "PhobosRadio_MakeCarbonPaperByHand"}],
+      "at the bench": [{"key": "framework.bill-made", "variant": "PhobosRadio_CoatCarbonPaper"}]
+    }},
+    "2296": {"parts": {
+      "a town's trade": [{"key": "radio.gazette-noted", "variant": "Trade"}],
+      "a town hit": [{"key": "radio.gazette-noted", "variant": "TownHit"}]
+    }},
+    "2297": [{"key": "radio.gazette-read"}],
+    "2298": [{"key": "radio.gazette-pride"}],
+    "2303": [{"key": "framework.fuel-per-unit"}],
+    "2304": [{"key": "framework.bill-made", "variant": "PhobosRadio_PulpNewspapers"}],
+    "2305": {"parts": {
+      "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
+      "brought by a hauler": [{"key": "radio.gazette-filed", "variant": "brought"}]
+    }},
     "2257": {"parts": {
       "a recon satellite launched": [{"key": "radio.satellite-kind", "variant": "recon"}],
       "a wide look taken": [{"key": "radio.recon-picture", "variant": "Wide"}],

@@ -46,5 +46,7 @@
     <li IfModActive="vanillaexpanded.skills">Mods/VanillaSkillsExpanded</li>
     <li IfModActive="vanillaexpanded.achievements">Mods/VanillaAchievementsExpanded</li>
     <li IfModActive="VanillaExpanded.VBooksE">Mods/VanillaBooksExpanded</li>
+    <!-- Radio 0.405.0: old newspapers pulped back at D'thorga Farming's pulp vat (the colony gazette, GZ15). -->
+    <li IfModActive="PhobosDthorga.Farming">Mods/PhobosFarming</li>
   </v1.7>
 </loadFolders>

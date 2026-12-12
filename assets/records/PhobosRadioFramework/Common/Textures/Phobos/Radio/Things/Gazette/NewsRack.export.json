@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/NewsRack.png",
+  "source": "assets/phobos-radio/generated/gazette-news-rack/gazette-news-rack-1.png",
+  "source_sha256": "8502f8a36f31278adfb635d507c77f3b14ee4778d9ac83389187cfcc159b55d3",
+  "target_sha256": "e13b5a0d993a4ebe153cc8e91166155f1519998f4da308852fbe37573dd52a5f",
+  "size": [
+    768,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "8502f8a36f31278adfb635d507c77f3b14ee4778d9ac83389187cfcc159b55d3",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T12:14:28",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

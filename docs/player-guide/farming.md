@@ -138,4 +138,22 @@ into the field instead. Only straw is chopped: a second product people can eat i
    to see how dry it is and how long is left. Haulers take the newsprint to storage.
 4. **Keep it moving.** Pulp goes mouldy in about ten days and wet paper in about six unless kept cold, and wet paper left in a heap
    never dries.
-5. **Newsprint** burns wherever logs do, a unit as long as a log. The printers that print on it come later.
+5. **Newsprint** burns wherever logs do, a unit as long as a log.
+
+**The colony's newspaper** (the Radio Framework; the colony gazette)
+
+1. **Research Typewriting** (after Smithing), then build a **typewriter desk** under **Architect > D'thorga > Radio**. An issue is due
+   every **five days**; the desk's inspect text says when. Its bills wait until then.
+2. **Make carbon paper**: one newsprint and one log make 4 sheets at a **crafting spot**, slowly, or 5 at a powered **coating bench**
+   (after Electricity), faster.
+3. **Type the issue.** Add **Type an issue with carbons** (one newsprint and one carbon paper: **five copies**) or **Type an issue** (one
+   newsprint: one copy). The editor's **Intellectual** skill decides how many stories fit: three for a novice, up to thirteen for a master.
+   Everything in it really happened: the colony's news, the region's from towns your radio hears, and the sky's. Deaths lead the front
+   page, then raids, then the rest. The first issue asks you to **name the paper**.
+4. **Read it.** Colonists read copies for recreation: fresh news is a real pleasure **once**; news they have read, or an old copy, gives
+   little. Someone on the front page for a deed, a big kill or a wedding is pleased once it is read, and so are their friends. Select a
+   copy and press **Read the page** to see it, or open the Ledger's **Gazette** page for every issue.
+5. **Old copies** (two issues on) look yellowed. A **news rack** holds the five newest issues only, and haulers take older copies away
+   from it. In a stockpile's storage tab, under Books, **allow old newspapers** keeps them in or out. Old copies **burn as kindling**, a
+   fifth of a log each (fresh ones are never burnt); with D'thorga Farming, **Pulp old newspapers** at the pulp vat turns 25 into 4 wood
+   pulp; and **File old copies** puts them in a **newspaper file**, one book on a shelf.
