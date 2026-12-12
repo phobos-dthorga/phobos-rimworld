@@ -1,3 +1,4 @@
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -19,9 +20,10 @@ public class CompProperties_PhobosLoud : CompProperties
 /// A machine people hear (Framework 0.618.0; the wood chipper first, GZ22 in docs/development/colony-gazette.md). While it runs it is heard by the numbers of
 /// <see cref="LoudnessRule"/>: a sleeper it reaches above the night limit sleeps badly, with the game's own "sleep disturbed" memory, and anybody awake it reaches above
 /// the level ears need protecting from minds it. Deaf ears hear nothing of it. The machine says when it runs (<see cref="Running"/>); nothing ticks of its own, and
-/// people are looked at once every <see cref="LookTicks"/> while it does.
+/// people are looked at once every <see cref="LookTicks"/> while it does. On one of our work tables (<see cref="Building_PhobosWorkTable"/>) it runs while it is
+/// worked, with no code of the machine's own (Framework 0.621.0: the rotary press, GZ20).
 /// </summary>
-public class CompPhobosLoud : ThingComp
+public class CompPhobosLoud : ThingComp, IPhobosWorkUse
 {
     /// <summary>How often people are looked at while it runs, ticks.</summary>
     const int LookTicks = 250;
@@ -33,6 +35,9 @@ public class CompPhobosLoud : ThingComp
     int nextLook;
 
     public CompProperties_PhobosLoud Props => (CompProperties_PhobosLoud)props;
+
+    /// <summary>A colonist works the table it stands on: it runs.</summary>
+    public void WorkUsed() => Running();
 
     /// <summary>The machine is running this tick.</summary>
     public void Running()

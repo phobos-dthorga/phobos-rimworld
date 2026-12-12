@@ -12,11 +12,15 @@ namespace Phobos.Radio;
 
 /// <summary>
 /// The typewriter desk's part (Radio 0.405.0; docs/development/colony-gazette.md, GZ2, GZ18): its bills are worked only while an issue is due, once in five
-/// days, and its inspect line says when the next is. One colonist at a time: a typewriter has one keyboard (the many-hands rule's exception).
+/// days, and its inspect line says when the next is. Its stencil bill (Radio 0.406.0) is worked whenever there is an issue to type a stencil of. One colonist at a time: a typewriter has one keyboard (the many-hands rule's exception).
 /// </summary>
 public class CompPhobosGazetteDesk : ThingComp, IPhobosBillGate
 {
-    public bool AllowsBills => Gazette.Due;
+    /// <summary>Some bill may be worked: an issue is due, or (Radio 0.406.0, GZ19) a stencil of the newest may be typed.</summary>
+    public bool AllowsBills => Gazette.Due || GazettePrinting.StencilsOn && Gazette.NewestNumber > 0;
+
+    /// <summary>The issue bills wait for an issue to be due; the stencil bill types the issue when it is due, and else a stencil of the newest.</summary>
+    public bool AllowsBill(Bill bill) => bill.recipe.Worker is RecipeWorker_PhobosTypeStencil ? GazettePrinting.StencilsOn && (Gazette.Due || Gazette.NewestNumber > 0) : Gazette.Due;
 
     public override string CompInspectStringExtra() => Gazette.Due
         ? "PhobosGazette_DeskDue".Translate().Resolve()
@@ -41,20 +45,21 @@ public class RecipeWorker_PhobosTypeIssue : RecipeWorker_PhobosNoted
         if (billDoer.MapHeld is not { } map || Gazette.Write(billDoer) is not { } issue) return;
         int copies = GazetteRule.Copies(recipe.GetModExtension<GazetteTypingExtension>()?.carbons ?? 0);
         string paper = Gazette.Name;
-        Thing? first = null;
-        for (int i = 0; i < copies; i++)
-        {
-            GazetteCopy copy = GazetteCopy.Make(issue, paper);
-            GenPlace.TryPlaceThing(copy, billDoer.PositionHeld, map, ThingPlaceMode.Near);
-            first ??= copy;
-        }
-        // Copies of the issues now old take their yellowed look.
-        foreach (Map each in Find.Maps)
-            foreach (Thing old in each.listerThings.ThingsOfDef(GazetteDefOf.PhobosRadio_GazetteCopy))
-                if (old.Spawned) each.mapDrawer.MapMeshDirty(old.Position, MapMeshFlagDefOf.Things);
+        Thing? first = GazetteCopy.Lay(issue, paper, copies, billDoer.PositionHeld, map);
         string front = issue.Front is { } story ? GazetteWords.Line(story) : "PhobosGazette_QuietWeek".Translate().Resolve();
         Messages.Message("PhobosGazette_Typed".Translate(billDoer.LabelShort.Named("PAWN"), issue.number.Named("NUMBER"), paper.Named("PAPER"), copies.Named("COPIES"),
             front.Named("FRONT")).Resolve(), first, MessageTypeDefOf.TaskCompletion, historical: false);
+        Written();
+    }
+
+    /// <summary>After an issue is written, at any desk bill: copies of the issues now old take their yellowed look, and the first issue asks the paper's name.</summary>
+    internal static void Written()
+    {
+        foreach (Map each in Find.Maps)
+        {
+            foreach (Thing old in each.listerThings.ThingsOfDef(GazetteDefOf.PhobosRadio_GazetteCopy))
+                if (old.Spawned) each.mapDrawer.MapMeshDirty(old.Position, MapMeshFlagDefOf.Things);
+        }
         if (Gazette.AskName()) Find.WindowStack.Add(new Dialog_RenameGazette(new GazetteName()));
     }
 }

@@ -543,6 +543,19 @@
     "2298": [{"key": "radio.gazette-pride"}],
     "2303": [{"key": "framework.fuel-per-unit"}],
     "2304": [{"key": "framework.bill-made", "variant": "PhobosRadio_PulpNewspapers"}],
+    "2306": {"parts": {
+      "lampblack": [{"key": "framework.bill-made", "variant": "PhobosRadio_MakeLampblack"}],
+      "wax": [{"key": "framework.bill-made", "variant": "PhobosRadio_MakeParaffinWax"}],
+      "ink": [{"key": "framework.bill-made", "variant": "PhobosRadio_GrindInk"}]
+    }},
+    "2307": {"parts": {
+      "sheets waxed": [{"key": "framework.bill-made", "variant": "PhobosRadio_WaxStencilSheets"}],
+      "a stencil of the newest": [{"key": "radio.gazette-stencil", "variant": "newest"}],
+      "an issue written onto a stencil": [{"key": "radio.gazette-stencil", "variant": "written"}]
+    }},
+    "2308": [{"key": "radio.gazette-printed", "variant": "PhobosRadio_PrintDuplicator", "expect": {"copies": ">= 1"}}],
+    "2312": [{"key": "radio.gazette-printed", "variant": "PhobosRadio_PrintPress", "expect": {"copies": ">= 1"}}],
+    "2313": [{"key": "framework.bill-crew"}],
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
       "brought by a hauler": [{"key": "radio.gazette-filed", "variant": "brought"}]

@@ -68,4 +68,18 @@
   <PhobosGazette_FileToBring>Colonists will bring {COUNT} more.</PhobosGazette_FileToBring>
   <PhobosGazette_FileNoRoom>{COUNT} did not fit: a file holds {ROOM}.</PhobosGazette_FileNoRoom>
   <PhobosGazette_FileEmptied>{COUNT} newspapers taken out of the file.</PhobosGazette_FileEmptied>
+
+  <!-- More printing (Radio 0.406.0; GZ19, GZ20). -->
+  <PhobosGazette_AllFiled>Every old issue here already has a copy in a newspaper file: a file keeps one copy of each back issue.</PhobosGazette_AllFiled>
+  <PhobosGazette_StencilLabel>{LABEL} (No. {NUMBER})</PhobosGazette_StencilLabel>
+  <PhobosGazette_StencilOf>Typed with issue {NUMBER} of {PAPER}.</PhobosGazette_StencilOf>
+  <PhobosGazette_StencilOld>Typed with issue {NUMBER} of {PAPER}, which two newer issues have overtaken: the duplicator's bills leave it unless allowed.</PhobosGazette_StencilOld>
+  <PhobosGazette_StencilTyped>{PAWN} typed a stencil of issue {NUMBER} of {PAPER}, ready for the duplicator.</PhobosGazette_StencilTyped>
+  <PhobosGazette_StencilTypedNew>{PAWN} wrote issue {NUMBER} of {PAPER} straight onto a stencil, ready for the duplicator.</PhobosGazette_StencilTypedNew>
+  <PhobosGazette_Printed>{PAWN} printed {COPIES} copies of issue {NUMBER} of {PAPER}.</PhobosGazette_Printed>
+  <PhobosGazette_PrintNothing>Nothing was printed: there was no issue to print, or not enough paper and ink.</PhobosGazette_PrintNothing>
+  <PhobosGazette_PrinterNoIssue>Waits for the first issue of the newspaper, typed at a typewriter desk.</PhobosGazette_PrinterNoIssue>
+  <PhobosGazette_PrinterNeedsRoom>Waits for a room: a press must stand indoors, under a roof.</PhobosGazette_PrinterNeedsRoom>
+  <PhobosGazette_PrinterStencils>Prints from stencils typed at a typewriter desk.</PhobosGazette_PrinterStencils>
+  <PhobosGazette_PrinterNewest>Prints the newest issue, number {NUMBER}.</PhobosGazette_PrinterNewest>
 </LanguageData>

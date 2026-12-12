@@ -5,6 +5,36 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.406.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.621.0. One setting is new: **The duplicator prints from typed stencils**, on (below). One commit holds the
+printers, their supplies and the stacking copies, as they share the copy and the printing code.
+
+### Added
+
+- **The stencil duplicator** (the colony gazette, GZ19; the owner's cards of 12 Dec 2026): after the new Duplicating research, an editor
+  types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints it, cranked by hand or by its motor upgrade,
+  drawn on it. The bill's count is copies, up to 25 a batch; each batch takes a stencil, a bundle of newsprint for each five copies and
+  a tin of ink for each 25. Stencils of old issues are left alone unless allowed.
+- **The rotary press** (GZ20): after Rotary printing, a heavy powered press that prints up to 200 copies of the newest issue a batch. It
+  wants a crew of two, one at the bill and one taking the copies off, and one alone prints at half the pace. It must stand in a room,
+  and it is loud enough to wake sleepers and trouble those close by.
+- **Lampblack, paraffin wax, printing ink and stencil sheets** (GZ25), at the ink and coating bench: lampblack and wax are each made
+  from chemfuel, ink is lampblack ground into chemfuel, and stencil sheets are newsprint drawn through warm wax.
+- **Setting: The duplicator prints from typed stencils** (on), on the owner's word: off, the duplicator prints the newest issue with no
+  stencil, and the stencil bills are not offered. It takes effect after a restart.
+- The pictures and the duplicator and press sounds are the agent's stand-ins until the owner picks on the Picks page.
+
+### Changed
+
+- **Copies of one issue stack**, up to 25, so a press's batch does not lie one to a cell; a colonist reading takes one off the stack.
+- **A newspaper file keeps one copy of each back issue**: filing takes one copy of each old issue the files do not hold yet, and the
+  rest stay for the pulp vat or the fire.
+
+### Save compatibility
+
+- Safe to add to a running colony. Copies typed before stack with later copies of the same issue when hauled together.
+
 ## [0.405.1] - 2026-12-12 - Draft
 
 No setting is new.

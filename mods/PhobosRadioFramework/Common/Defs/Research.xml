@@ -27,6 +27,37 @@
     <researchViewY>4.40</researchViewY>
   </ResearchProjectDef>
 
+  <!-- More printing (Radio 0.406.0; docs/development/colony-gazette.md, GZ19, GZ20; the owner's card of 12 Dec 2026: "Two projects"). Authored costs:
+       Duplicating after Typewriting and Electricity, since its ink and stencils come from the powered ink and coating bench; Rotary printing after
+       Duplicating and Machining, for a heavy powered press. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Duplicating</defName>
+    <label>duplicating</label>
+    <description>Build a stencil duplicator, and make lampblack, paraffin wax, printing ink and stencil sheets at the ink and coating bench: an editor types the newspaper onto a stencil, and the duplicator prints dozens of copies from it.</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Typewriting</li>
+      <li>Electricity</li>
+    </prerequisites>
+    <researchViewX>12.00</researchViewX>
+    <researchViewY>4.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_RotaryPrinting</defName>
+    <label>rotary printing</label>
+    <description>Build a rotary press: a heavy powered press that prints hundreds of copies of the colony's newspaper a batch, for a crew of two.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Duplicating</li>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>4.40</researchViewY>
+  </ResearchProjectDef>
+
   <!-- Radio 0.5.0: authored costs, placed beside local radio. -->
   <ResearchProjectDef>
     <defName>PhobosRadio_SoftwareRadio</defName>

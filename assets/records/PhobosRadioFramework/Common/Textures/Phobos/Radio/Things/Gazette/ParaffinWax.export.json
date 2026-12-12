@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/ParaffinWax.png",
+  "source": "assets/phobos-radio/generated/gazette-printing-items/gazette-printing-items-1.png",
+  "source_sha256": "ba211f3db3df69e692d65c1a683f8a78db2d7e927f911005977c0a6d201a40a8",
+  "target_sha256": "603eb96d40dedfa5c977d2236ae52d416aea209df0e9bac0d306b5365bfb510e",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-12T16:37:30",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

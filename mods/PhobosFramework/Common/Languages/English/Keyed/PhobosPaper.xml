@@ -14,4 +14,7 @@
   <PhobosFramework_BillWaterNoPlumbing>Waits for water: it needs plumbing with a water tower, beneath it or against its side.</PhobosFramework_BillWaterNoPlumbing>
   <PhobosFramework_BillWaterTowersEmpty>Waits for water: the water towers on its plumbing are empty.</PhobosFramework_BillWaterTowersEmpty>
   <PhobosFramework_BillWaterFlowing>Water from the plumbing: {LITRES} litres an hour while it is worked.</PhobosFramework_BillWaterFlowing>
+  <!-- A crew at a bill (Framework 0.621.0). -->
+  <PhobosFramework_BillCrewHands>Worked by a crew of {HANDS}: one at the bill, the rest beside them, taking the work down together.</PhobosFramework_BillCrewHands>
+  <PhobosFramework_BillCrewReport>helping at the {TABLE}.</PhobosFramework_BillCrewReport>
 </LanguageData>

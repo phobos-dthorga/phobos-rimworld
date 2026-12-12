@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24); the owner's picks are in from 0.405.1. Still a design: the town and broadcast rows (GZ9 to GZ12), the stencil and rotary printers (GZ19 to GZ21), ink and stencils (GZ25, GZ26) and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24); the owner's picks are in from 0.405.1. **Slice 4a is built** ([more printing](#more-printing-as-built-4a-gz19-gz20-gz25s-ink-and-stencils-12-dec-2026): the stencil duplicator GZ19, the rotary press GZ20, ink and stencils GZ25), in the Radio Framework 0.406.0 with Framework 0.621.0, its pictures bought (US$0.237). Still a design: slice 4b (the evening air GZ9, selling GZ10, towns learning GZ11), GZ12, GZ21, GZ26 and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -55,7 +55,7 @@ setting or settings."
 | The almanac: a named year, the year's facts, a Ledger page and a book item [C] | `AlmanacRule.cs`, `AlmanacBook.cs`, `MainTabWindow_PhobosLedger.Almanac.cs` | The pattern: a game-free rule turns saved facts into ranked lines. A `Book` subclass is read for recreation. The Ledger keeps the archive |
 | The living economy's saved history, quadrum by quadrum, with causes [C] | `EconomyRule.cs`, `LivingEconomy.*` | Most of the region's news. **The paper reads 5-day periods, finer than the quadrum**: see GZ1 |
 | How things changed: graphs, time strips and trails [C] | [history views](history-views.md), `HistoryRing`, `TimeStrip` | A paper can carry a small graph of a price or a harvest (GZ5) |
-| Broadcast evenings: a colonist on the air once a day [C] | `RadioEvenings.cs` (RN12) | Reads the latest issue (GZ9) |
+| Broadcast evenings: a colonist on the air once a day [C] | `RadioBroadcast` in `Services/RadioWorld.cs`, its recreation in `Work/RadioEvenings.cs` (RN12) | Reads the latest issue (GZ9) |
 | Propaganda stations, and our evening as the answer [C] | `RadioPropaganda.cs` | Towns' papers with a slant (GZ27) follow the same ideoligion lines |
 | The broadcast station record [O, design only] | [radio-broadcast-station.md](radio-broadcast-station.md) | When built, its news hour reads the paper too |
 | The game's tales: deeds remembered for art descriptions [gen, to read in the code] | `TaleManager`, `TaleDef` | A likely source of colonists' deeds (GZ1). **Read `TaleRecorder` before relying on it** |
@@ -371,6 +371,137 @@ sound's try 263, and the typewriter's try 263 in place of the stand-in 262 (Radi
   processor, offered on the Picks page.
 - **What a next game would need** (the shared rule): `GazetteRule` is game-free (ranking, fitting, keeping, harvest by difference); the
   rest is RimWorld's tales, books, storage filters, bills and Ledger.
+
+## More printing: what was checked and the owner's answers (12 Dec 2026)
+
+**What was checked in the code** [C, 12 Dec 2026], before the cards:
+- **The broadcast evening is `RadioBroadcast`** (`src/PhobosRadio/Services/RadioWorld.cs`), with its recreation in
+  `src/PhobosRadio/Work/RadioEvenings.cs`, so the "What exists today" row is right about the file and only lacked its folder.
+  `EveningCall.cs` is a private call to someone close who is away (RN8), not the broadcast.
+- **Nothing in our economy shapes what a caravan carries** today: the living economy keeps each town's totals and its shop
+  (`TownGoods.Stock`, the settlement's own trader stock), and road parties stock themselves as the game does. So GZ11 needs a way of its own.
+- **The game has no soot, oil or wax** (checked in slice 3, and again for wax, ink and stencils with `query-defs.py`). Chemfuel is
+  0.05 kg and 2.3 silver a unit; newsprint is 0.4 kg and 2.2 silver; a copy is 0.08 kg and 0.6 silver, five to a bundle.
+- **A bill's ingredients can follow the bill** without Harmony: the game asks the recipe's worker for each count with the bill in hand
+  (`RecipeWorker.GetIngredientCount`), and its "do X times" count is the bill's own (`Bill_Production.repeatCount`). The work of a batch
+  cannot (the bill's work amount is not the worker's to answer), so a batch takes the same work however many it prints: setting up a run
+  is most of a short one's time [A, a simplification].
+- **A bill's work is one figure on the worker's job** (`JobDriver_DoBill.workLeft`, public), so a second pair of hands can take it down
+  too, with no patch.
+- **A powered work table already shows in the radio's machine noise** by its class (`MachineNoise.xml`: a work table, clicks of its
+  motors, quiet while nobody works it), so the press needs no tag of its own there.
+- **A recipe cannot be hidden by a setting** with any hook the game asks (its availability reads research and memes only), so the
+  stencil setting changes the Defs at start-up, and takes effect after a restart.
+
+**The owner's answers, by card, 12 Dec 2026** [O], each with every option offered:
+
+| Question | Options offered | The owner's answer |
+| --- | --- | --- |
+| How an issue reaches the duplicator and the press | **Stencil typed at desk** (Recommended): the editor types the issue onto a stencil at the desk, or a stencil of the newest issue later, and the duplicator prints from it; the press prints the newest issue straight from the desk's copy · No stencil step: both print the newest issue directly · Stencils for both: the press needs a plate made from a stencil | **Stencil typed at desk**, "with the option for players who wish to disable said step as a setting available for them" |
+| Research | **Two projects** (Recommended): Duplicating after Typewriting, Rotary printing after Duplicating and Machining · One project · No new research | **Two projects** |
+| How many copies a batch prints | **The bill sets it, capped** (Recommended): the bill's own count, up to 25 a batch at the duplicator and 200 at the press, as the paper and ink allow · Fixed 25 and 200 · Fixed 50 and 500 | **The bill sets it, capped** |
+| What ink is made from | **Chemfuel and wood soot** (Recommended): chemfuel as the mineral oil and wood burnt for its soot; the stencil's wax from chemfuel · Wood only, by hand too · Chemfuel only | **Chemfuel and wood soot**, then the owner's note: "Simply use wood as the stand-in for soot. Unless we can opt for some kind of other simplification?" |
+| The soot, asked again on that note | **Chemfuel alone** (Recommended): lampblack is by name the soot of oil burnt in lamps, so one input · Wood for soot and chemfuel · Wood, or a loaded mod's charcoal | "Alright, we'll consume chemfuel as a bill for lampblack and maybe even wax, I feel that makes up for the replacement of two ingredients instead. We'll need new art then, possibly." |
+| Who buys copies | Traders and caravans (Recommended) · **Also by radio subscription**: a town that hears you on the air subscribes by radio mail, a small payment an issue · Visiting traders only | **Also by radio subscription** (against the agent's lean) |
+| What a town learns, and what it changes | Needs, from its shop (Recommended): the issue prints what the colony is short of, and the town's next caravan brings more of it, moved from its own shop · **Needs and your prices**: as that, and its traders pay a little closer to the prices you print · Goodwill only | **Needs and your prices** (against the agent's lean) |
+| Split the slice | **4a now, 4b next** (Recommended): ink, stencils, the duplicator and the press now; the evening air, selling and towns learning next · All at once · 4b first | **4a now, 4b next** |
+
+**What the answers change in the rows:**
+- **GZ19**: a stencil is typed at the desk and printed from at the duplicator; **a setting, on by default, keeps that step** ("The duplicator prints from typed
+  stencils"), and with it off the duplicator prints the newest issue with no stencil, as the press does.
+- **GZ25**: **lampblack and wax are their own items, each made from chemfuel** at the ink and coating bench; ink is lampblack ground into
+  chemfuel, and a stencil sheet is newsprint waxed on the bench's heated rollers. The carbon paper bills stay as built.
+- **GZ10**: towns in reach of the evening air may **subscribe by radio mail** besides buying from traders and caravans (4b).
+- **GZ11**: a town learns **your needs and your prices** (4b).
+
+### The printers' design and cost (4a) [A unless marked]
+
+**Items** (one item sheet of pictures):
+- **Lampblack** [chem]: the soot of chemfuel burnt in a smoky flame and caught on a cold plate. **10 chemfuel (0.5 kg) give 2 units
+  (0.05 kg each, 0.1 kg)**: a fifth of the oil's mass caught as soot. Old lampblack yields were low, the rest burning away as gas; the fifth is
+  authored, **for the owner, a chemist, to check**.
+- **Paraffin wax** [chem, a simplification]: the heavy waxes separated from chemfuel. **5 chemfuel (0.25 kg) give 1 unit (0.1 kg)**. Real
+  paraffin wax comes from crude oil's heavy ends, not a refined fuel; chemfuel stands in for the oil it was made from.
+- **Printing ink** [chem]: lampblack ground into a mineral oil, as newspaper ink really is (carbon black in mineral oil, about a fifth
+  pigment). **1 lampblack and 4 chemfuel give 5 tins** of 0.05 kg each. **A tin prints 25 copies** [gen: about 2 g of ink a copy of four
+  broadsheet pages].
+- **Stencil sheets**: newsprint drawn through warm wax on the bench's rollers. **1 newsprint and 1 wax give 10 sheets.** Real stencils
+  were waxed tissue of long fibres [gen]; newsprint stands in.
+- **A stencil**: a sheet typed with an issue at the desk, carrying its issue as a copy does. It **prints one batch** (up to 25 copies)
+  and is used up [A; in life a stencil lasted hundreds, gen]. A stencil of an old issue (two newer out) is refused by the duplicator's
+  bills, by the game's own special filter, as old copies are by fuel.
+
+**Research** [O: two projects]: **Duplicating** (800, industrial, after Typewriting and Electricity, since its ink and stencils come from
+the powered bench) gives the duplicator, lampblack, wax, ink, stencil sheets and the desk's stencil bill. **Rotary printing** (1500,
+industrial, after Duplicating and Machining) gives the press.
+
+**The duplicator** (GZ19): a drum on a stand, 2 by 1, cranked by hand. **One pair of hands**: one crank (the many-hands rule's exception).
+- **Print copies from a stencil**: the bill's count is copies; a batch prints up to **25**, taking a stencil, a newsprint for each
+  five copies and a tin of ink for each 25 (both rounded up), and the copies are of the stencil's issue. 1500 work, the game's
+  crafting skill [A].
+- **The duplicator motor** (after Electricity, 150 W [gen: a small electric duplicator]) drives it at full pace while powered; by hand it
+  goes at 40 % (the game's own speed for a table worked without power, as the pulp vat). Drawn on it (the rule that an upgrade and its
+  picture agree), through D'thorga Framework's `CompPhobosUpgradeMotor` as the vat's motor is.
+- **With the stencil setting off**: no stencil is taken and the copies are of the newest issue; its bills wait until there is one.
+
+**The rotary press** (GZ20): 3 by 2, powered (2 kW [gen: a small sheet-fed press's motors]), after Rotary printing.
+- **Print copies**: the bill's count is copies; a batch prints up to **200**, a newsprint for each five and a tin for each 25, of the
+  newest issue. 6000 work.
+- **Two pairs of hands** [O, GZ20]: by `ManyHandsRule`, a 3 by 2 machine takes two colonists, one feeding the paper and one taking the
+  copies off. The colonist at the bill feeds; a second, sent by a work giver of D'thorga Framework's, stands at the press and takes the
+  same job's work down beside them, so two print a batch in half the time. **One alone still prints, at half the pace** [A: a bill that
+  waits for a second worker could wait for ever, and the record's "needs a crew of two" read as "is made for"].
+- **Needs a room**: its bills wait while it stands outdoors, or in a room open to the sky, and its inspect text says so. Read when the
+  game asks whether its bills may be worked, from the room the game already keeps for its cell.
+- **Loud** [gen: printing presses run at about 85 to 95 dB(A) up close]: **92 dB at a metre** through `CompPhobosLoud`, as the chipper.
+
+**Cost**:
+- **Nothing per tick** while nobody works them. A worked duplicator or press is the game's own bill work.
+- The press, while worked: its loudness looks at people once every 250 ticks (the chipper's part); its helper's job is one subtraction a
+  tick on the feeder's work figure. The helper's work giver looks at the map's presses only (by Def, the game's own list), and a press's
+  feeder through the game's reservation of the press.
+- The room is the game's own, read only when bills are asked about.
+- The stencil setting runs once, at start-up.
+- **Save**: a stencil carries its issue as a copy does (about 0.75 KB), and there are only a few.
+- **No `perf.py` recording is asked**: nothing here runs per tick for a map.
+
+**Hundreds of copies and old copies** (the hand-off's question): slice 3's ways take any copy, so a press's 200 are dealt with as five
+were. A batch of 200 is 16 kg of paper; the rack holds the newest five issues, five copies a cell, and the rest go to stockpiles,
+the vat (25 old copies to 4 pulp) or the stove. **A press is for selling** (4b): with a town buying only a few of each issue, a colony
+that prints 200 of every issue will pile them up, and that is the player's choice of bill count, which the bill shows. Nothing is made
+from nothing: 200 copies are 40 bundles of newsprint.
+
+**The balance check** (mods/AGENTS.md, for 4b to finish): a copy's value (0.6 silver) is set by slice 3. Five copies (3.0) take one bundle
+of newsprint (2.2) and a fifth of a tin of ink, so a printed copy is worth about a third more than its paper, which is the work. Whether
+selling copies beats the vanilla economy is decided by how many a town buys (GZ10), in 4b.
+
+## More printing as built (4a: GZ19, GZ20, GZ25's ink and stencils, 12 Dec 2026)
+
+Built in the Radio Framework 0.406.0 with D'thorga Framework 0.621.0, as the design above says, with these differences and additions:
+
+- **The setting is "The duplicator prints from typed stencils"** (Radio settings, on by default, takes effect after a restart), not
+  "Stencils for the duplicator". With it off, the start-up step takes the stencil out of the print bills and takes the stencil bills
+  off every table.
+- **The desk gates each bill, not the whole desk**: the stencil bill may be worked once the paper has an issue, while the issue bills
+  still wait until one is due. D'thorga Framework's bill gate gained a per-bill answer, read by one postfix on the game's
+  `Bill_Production.ShouldDoNow` for our own work tables only. A stencil typed while an issue is due writes that issue first.
+- **Copies now stack, 25 to a stack, by issue** [A]. The game's books never stack, and a press's 200 copies would have lain one to a
+  cell. Copies of the same issue and paper stack; a split stack keeps its issue. Slice 3's ways take a stack as they took one copy.
+- **The file keeps one copy of each issue** [A]: "File old copies" files one of each issue not already in a file (including a wanted
+  book) and leaves the rest of a stack for the rack, the vat or the stove; with nothing new to file, it says so.
+- **A batch's work is fixed**, 1500 at the duplicator and 6000 at the press, however many copies the bill asks for (the
+  simplification above). The bill's count goes down by every copy a batch printed.
+- **The press's second pair of hands** is D'thorga Framework's new bill crew (`BillCrew.cs`): any work table with the crew comp takes
+  a helper for each hand beyond the first, by `ManyHandsRule` from its footprint. The helper stands at the side of the table away from
+  the feeder, works at the feeder's job with their own crafting speed, and learns the bill's skill.
+- **The motor sits on the plate under the crank** (drawn at 0.3 of a cell), checked laid on the duplicator's picture.
+- **Pictures** (US$0.237, five images, the owner's picks on the Picks page): the duplicator, its motor and the press, and two item
+  sheets (lampblack, wax and ink; stencil sheet and stencil), each cut by `scripts/art/cut_sheet.py`.
+- **Sounds** (S254, S255): made on the processor beside the running game, three tries each; the agent's stand-ins (try 271 of each)
+  are shipped until the owner picks on the Picks page.
+- **Test rows 2306 to 2316**; the duplicator's prints, the press's prints and the bill crew note themselves when seen.
+- **Still a design (4b):** the evening air (GZ9), selling copies with radio subscriptions (GZ10), towns learning your needs and
+  prices (GZ11). The relays cross-link waits for GZ9.
 
 ## The owner's answers (11 Dec 2026, by card)
 

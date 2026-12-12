@@ -168,4 +168,27 @@ public class GazetteRuleTests
         int bytes = Encoding.UTF8.GetByteCount(GazetteRule.Write(100, 10, 15, facts, 20, "Margaret Holloway").ToLine());
         Assert.InRange(bytes, 400, 1000);
     }
+
+    [Fact]
+    public void ABatchIsWhatTheBillStillWantsUpToTheMachine()
+    {
+        // GZ19, GZ20: the bill's count is copies, capped by the machine.
+        Assert.Equal(7, GazetteRule.Batch(7, false, GazetteRule.DuplicatorBatch));
+        Assert.Equal(25, GazetteRule.Batch(300, false, GazetteRule.DuplicatorBatch));
+        Assert.Equal(200, GazetteRule.Batch(0, true, GazetteRule.PressBatch));
+        Assert.Equal(1, GazetteRule.Batch(0, false, GazetteRule.PressBatch));
+    }
+
+    [Fact]
+    public void PaperAndInkAreRoundedUpAndCopiesNeverExceedThem()
+    {
+        Assert.Equal((5, 1), (GazetteRule.NewsprintFor(25), GazetteRule.InkFor(25)));
+        Assert.Equal((40, 8), (GazetteRule.NewsprintFor(200), GazetteRule.InkFor(200)));
+        Assert.Equal((2, 1), (GazetteRule.NewsprintFor(7), GazetteRule.InkFor(7)));
+        // Nothing from nothing: what was brought bounds the batch, whatever the bill asked.
+        Assert.Equal(7, GazetteRule.Printed(2, 1, 7, GazetteRule.DuplicatorBatch));
+        Assert.Equal(10, GazetteRule.Printed(2, 1, 25, GazetteRule.DuplicatorBatch));
+        Assert.Equal(25, GazetteRule.Printed(40, 1, 200, GazetteRule.PressBatch));
+        Assert.Equal(0, GazetteRule.Printed(0, 8, 200, GazetteRule.PressBatch));
+    }
 }

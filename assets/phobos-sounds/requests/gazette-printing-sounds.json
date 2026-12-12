@@ -1,0 +1,26 @@
+[
+ {
+  "name": "gazette-duplicator",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [271, 272, 273],
+  "loop": false,
+  "prompt": "An old hand-cranked office stencil duplicator printing steadily in a quiet room, heard from a couple of metres away: a heavy metal drum turning with a soft rhythmic whirr and clunk at every turn, the slap and swish of a paper sheet fed through and dropping onto a tray, the creak of a crank handle. Mechanical, even, calm, no voices, no music. Not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S254, the stencil duplicator's drum turned, by hand or by its motor, played whole and again while a batch is printed (docs/development/colony-gazette.md, GZ19). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S254"
+  }
+ },
+ {
+  "name": "gazette-press",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [271, 272, 273],
+  "loop": false,
+  "prompt": "A heavy industrial cylinder printing press running steadily in a print shop, heard from a few metres away: a deep, fast, regular mechanical rumble and clatter of big steel cylinders turning, a quick repeated thump as each sheet is printed, the swish of paper sheets stacking, the hum of an electric motor under it. Loud but even, no voices, no music, no alarms. Length: 8 seconds",
+  "art_plan": {
+   "why": "S255, the rotary press running while a batch is printed (docs/development/colony-gazette.md, GZ20). Candidates, 12 Dec 2026: the best try ships until the owner picks",
+   "sound": "S255"
+  }
+ }
+]

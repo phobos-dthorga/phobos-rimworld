@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.621.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **A crew at a bill**: a work table can be worked by a crew, by its size, so a second colonist helps the one at its bill and they finish
+  together in half the time. The Radio Framework's rotary press is the first. For modders: a bill crew part on a work table.
+- **Bills that wait one by one**: a work table's gates can hold back one of its bills while letting others be worked; the typewriter desk
+  types stencils when no issue is due. For modders: a bill gate may answer for each bill.
+- **A loud machine on a work table is heard while it is worked**, with no code of its own.
+- **The colony gazette's printing figures**: copies a bundle of newsprint and a tin of ink give, and a batch's size by the bill.
+
 ## [0.620.0] - 2026-12-12 - Draft
 
 No setting is new.

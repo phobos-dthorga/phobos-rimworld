@@ -156,4 +156,22 @@ into the field instead. Only straw is chopped: a second product people can eat i
 5. **Old copies** (two issues on) look yellowed. A **news rack** holds the five newest issues only, and haulers take older copies away
    from it. In a stockpile's storage tab, under Books, **allow old newspapers** keeps them in or out. Old copies **burn as kindling**, a
    fifth of a log each (fresh ones are never burnt); with D'thorga Farming, **Pulp old newspapers** at the pulp vat turns 25 into 4 wood
-   pulp; and **File old copies** puts them in a **newspaper file**, one book on a shelf.
+   pulp; and **File old copies** puts one copy of each old issue in a **newspaper file**, one book on a shelf. Copies of one issue stack, up
+   to 25.
+
+**Printing dozens and hundreds** (the Radio Framework; the colony gazette)
+
+1. **Research Duplicating** (after Typewriting and Electricity). At the powered **ink and coating bench**: **Make lampblack** (10
+   chemfuel: 2 lampblack), **Make paraffin wax** (5 chemfuel: 1 wax), **Grind printing ink** (1 lampblack and 4 chemfuel: 5 tins), and
+   **Wax stencil sheets** (1 newsprint and 1 wax: 10 sheets).
+2. **Type a stencil** at the typewriter desk: when an issue is due it is written onto the stencil; otherwise the stencil is of the newest
+   issue.
+3. **Build a stencil duplicator** under **Architect > D'thorga > Radio** and add **Print copies**. **The bill's count is copies**, up to
+   25 a batch: each batch takes a stencil, a newsprint for each five copies and a tin of ink for each 25. It is cranked by hand; the
+   **duplicator motor** upgrade (after Electricity) turns it two and a half times as fast while it has power. Stencils of issues two newer
+   ones have overtaken are left alone unless you tick **allow stencils of old issues** in the bill.
+4. **Research Rotary printing** (after Duplicating and Machining) for the **rotary press** (3 by 2, 2 kW): up to **200 copies** of the
+   newest issue a batch, on the same paper and ink. **It must stand in a room**, it is **loud**, and it wants **two colonists**: one at
+   the bill, and a second who comes to help by themselves (Crafting work); one alone prints at half the pace.
+5. **Setting**: **The duplicator prints from typed stencils** (on). Off, the duplicator prints the newest issue with no stencil, and the
+   stencil bills are not offered; it takes effect after a restart.

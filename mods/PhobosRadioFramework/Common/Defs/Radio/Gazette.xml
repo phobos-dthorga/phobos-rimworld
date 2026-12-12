@@ -20,6 +20,8 @@
     <thingClass>Phobos.Radio.GazetteCopy</thingClass>
     <tradeability>Sellable</tradeability>
     <possessionCount>0</possessionCount>
+    <!-- Copies of one issue stack (Radio 0.406.0): a press prints two hundred. The game's books are one to a stack; GazetteCopy says which stack. -->
+    <stackLimit>25</stackLimit>
     <graphicData>
       <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -184,7 +186,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>PhobosRadio_CoatingBench</defName>
     <label>ink and coating bench</label>
-    <description>A steel bench with a pair of electrically heated rollers, where newsprint is coated evenly with soot into carbon paper: faster than by hand, and with nothing spoilt. Needs power while it works.</description>
+    <description>A steel bench with a pair of electrically heated rollers, where newsprint is coated evenly with soot into carbon paper: faster than by hand, and with nothing spoilt. Once the colony knows how to duplicate, it also makes lampblack and paraffin wax from chemfuel, grinds printing ink, and waxes stencil sheets. Needs power while it works.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>Phobos/Radio/Things/Gazette/CoatingBench</texPath>
@@ -248,15 +250,15 @@
 
   <WorkGiverDef>
     <defName>PhobosRadio_DoBillsCoatingBench</defName>
-    <label>coat carbon paper</label>
+    <label>work at ink and coating benches</label>
     <giverClass>WorkGiver_DoBill</giverClass>
     <workType>Crafting</workType>
     <priorityInType>60</priorityInType>
     <fixedBillGiverDefs>
       <li>PhobosRadio_CoatingBench</li>
     </fixedBillGiverDefs>
-    <verb>coat</verb>
-    <gerund>coating carbon paper at</gerund>
+    <verb>work</verb>
+    <gerund>working at</gerund>
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>

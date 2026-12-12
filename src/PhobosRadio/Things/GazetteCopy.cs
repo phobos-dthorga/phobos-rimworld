@@ -40,6 +40,44 @@ public class GazetteCopy : Book
         return copy;
     }
 
+    /// <summary>
+    /// Lays down <paramref name="count"/> copies of an issue beside a place, in stacks as large as a copy's Def allows (Radio 0.406.0: a press prints two
+    /// hundred, which would otherwise lie one to a cell). Gives the first stack, or null when none could be laid.
+    /// </summary>
+    public static GazetteCopy? Lay(GazetteIssue issue, string paper, int count, IntVec3 near, Map map)
+    {
+        GazetteCopy? first = null;
+        while (count > 0)
+        {
+            GazetteCopy stack = Make(issue, paper);
+            stack.stackCount = System.Math.Min(count, stack.def.stackLimit);
+            count -= stack.stackCount;
+            if (!GenPlace.TryPlaceThing(stack, near, map, ThingPlaceMode.Near)) break;
+            first ??= stack;
+        }
+        return first;
+    }
+
+    /// <summary>Copies of one issue of one paper stack (Radio 0.406.0); the game's book never stacks, so this is said here, as the game's own
+    /// <see cref="Thing.CanStackWith"/> would.</summary>
+    public override bool CanStackWith(Thing other) => other is GazetteCopy copy && copy.def == def && copy.number == number && copy.paper == paper
+        && copy.issueLine == issueLine;
+
+    /// <summary>A copy taken off a stack (to read it, to file it) keeps its issue: the game makes a fresh thing of the Def, which knows none.</summary>
+    public override Thing SplitOff(int count)
+    {
+        Thing piece = base.SplitOff(count);
+        if (piece != this && piece is GazetteCopy copy)
+        {
+            copy.issueLine = issueLine;
+            copy.number = number;
+            copy.paper = paper;
+            copy.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal, ArtGenerationContext.Colony);
+            copy.Write();
+        }
+        return piece;
+    }
+
     /// <summary>Its words are the issue's, never the game's book namer's.</summary>
     public override void GenerateBook(Pawn? author = null, long? fixedDate = null) => Write();
 

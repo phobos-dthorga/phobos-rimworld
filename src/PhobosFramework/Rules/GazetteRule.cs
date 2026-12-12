@@ -155,6 +155,29 @@ public static class GazetteRule
     /// <summary>The copies one typing makes (GZ18): the top copy, and a carbon for each sheet of carbon paper up to <see cref="CarbonsLegible"/>.</summary>
     public static int Copies(int carbonSheets) => 1 + Math.Clamp(carbonSheets, 0, CarbonsLegible);
 
+    /// <summary>Copies printed from one bundle of newsprint (GZ19, GZ20): a copy is a fifth of a bundle (the copy's mass, 0.08 kg, against the bundle's 0.4).</summary>
+    public const int CopiesPerNewsprint = 5;
+    /// <summary>Copies one tin of ink prints [gen: about 2 g of ink a copy of four broadsheet pages; a tin is 0.05 kg].</summary>
+    public const int CopiesPerInk = 25;
+    /// <summary>The most a batch prints at the stencil duplicator (GZ19) and at the rotary press (GZ20) [A; the owner's card of 12 Dec 2026, "the bill sets it,
+    /// capped"]. A stencil prints one batch.</summary>
+    public const int DuplicatorBatch = 25, PressBatch = 200;
+
+    /// <summary>The copies a batch prints for a bill (GZ19, GZ20): what the bill still wants (its count, or <paramref name="forever"/>), up to the machine's
+    /// <paramref name="most"/>, and never fewer than one.</summary>
+    public static int Batch(int wanted, bool forever, int most) => Math.Max(1, forever ? most : Math.Min(Math.Max(1, wanted), most));
+
+    /// <summary>The bundles of newsprint a batch of <paramref name="copies"/> takes, rounded up.</summary>
+    public static int NewsprintFor(int copies) => (Math.Max(1, copies) + CopiesPerNewsprint - 1) / CopiesPerNewsprint;
+
+    /// <summary>The tins of ink a batch of <paramref name="copies"/> takes, rounded up.</summary>
+    public static int InkFor(int copies) => (Math.Max(1, copies) + CopiesPerInk - 1) / CopiesPerInk;
+
+    /// <summary>The copies a batch really prints from what was brought (GZ19: "a batch gives what the paper and ink allow"): never more than the paper and ink
+    /// can make, nor than the machine's <paramref name="most"/>, nor than the bill asked.</summary>
+    public static int Printed(int newsprint, int inkTins, int asked, int most) =>
+        Math.Max(0, Math.Min(Math.Min(newsprint * CopiesPerNewsprint, inkTins * CopiesPerInk), Math.Min(Math.Max(1, asked), most)));
+
     /// <summary>
     /// The rule table's tier of a kind (GZ3) [A]: a raid, a threat killed, a town fallen, struck or taken is news before any sum of silver, as a paper
     /// would print it; everything else is weighed by its silver.

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Lampblack.png",
+  "source": "assets/phobos-radio/generated/gazette-printing-items/gazette-printing-items-1.png",
+  "source_sha256": "ba211f3db3df69e692d65c1a683f8a78db2d7e927f911005977c0a6d201a40a8",
+  "target_sha256": "7326f9fa770c72e2c1bb1fc78ef76b02e7f13f864de228f5fe0f6497317b1c4a",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-12T16:37:30",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

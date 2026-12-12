@@ -182,6 +182,9 @@ public static class Gazette
 
     public static int NewestNumber => Store?.lastNumber ?? 0;
 
+    /// <summary>The newest issue written, as the printers print it (GZ19, GZ20), or null before the first.</summary>
+    public static GazetteIssue? Newest => Store?.Newest;
+
     /// <summary>True once, at the first issue typed: the player is then asked to name the paper (GZ4), with "The <colony> Gazette" filled in.</summary>
     public static bool AskName()
     {
@@ -368,7 +371,23 @@ public static class Gazette
             Messages.Message("PhobosGazette_NoneOld".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        into ??= BookHolders.At<GazetteFile>(map, GazetteDefOf.PhobosRadio_GazetteFile).FirstOrDefault(file => file.RoomLeft > 0);
+        List<GazetteFile> files = BookHolders.At<GazetteFile>(map, GazetteDefOf.PhobosRadio_GazetteFile).ToList();
+        into ??= files.FirstOrDefault(file => file.RoomLeft > 0);
+        // A file keeps one copy of each back issue (Radio 0.406.0, once printers made dozens): an issue already in a file, or wanted by one, is not filed
+        // again, and one copy is taken off a stack for it; the rest stay for the vat or the stove.
+        var filed = new HashSet<int>(files.SelectMany(file => file.Copies.Concat(file.WantedBooks.OfType<GazetteCopy>())).Select(copy => copy.Number));
+        var one = new List<GazetteCopy>();
+        foreach (GazetteCopy copy in old)
+        {
+            if (!filed.Add(copy.Number)) continue;
+            one.Add(copy.stackCount == 1 ? copy : OneOff(copy, map));
+        }
+        old = one;
+        if (old.Count == 0)
+        {
+            Messages.Message("PhobosGazette_AllFiled".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
         BooksPut put = BookHolders.PutTogether(old, into, static () => (GazetteFile)ThingMaker.MakeThing(GazetteDefOf.PhobosRadio_GazetteFile), FileReachCells);
         if (put.Holder is not GazetteFile file)
         {
@@ -381,6 +400,14 @@ public static class Gazette
         Messages.Message(text, file, put.NoRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
         if (put.Now > 0 && Seen.Wants("radio.gazette-filed", file, "at once"))
             Seen.Note("radio.gazette-filed", file, file.Title, "at once", new[] { new KeyValuePair<string, double>("copies", file.Copies.Count) });
+    }
+
+    /// <summary>One copy off a stack, laid beside it (or beside the shelf it stands on), so it can be filed while the rest stay.</summary>
+    static GazetteCopy OneOff(GazetteCopy stack, Map map)
+    {
+        var piece = (GazetteCopy)stack.SplitOff(1);
+        GenPlace.TryPlaceThing(piece, stack.PositionHeld, map, ThingPlaceMode.Near);
+        return piece;
     }
 
     /// <summary>How near an old copy must be to go into a file at once, with nobody carrying it [A]: the research papers' reach.</summary>
@@ -431,6 +458,10 @@ public static class GazetteDefOf
     public static ThingDef PhobosRadio_GazetteCopy = null!;
     public static ThingDef PhobosRadio_GazetteFile = null!;
     public static SoundDef PhobosRadio_PagesTurned = null!;
+    public static ThingDef PhobosRadio_Newsprint = null!;
+    public static ThingDef PhobosRadio_PrintingInk = null!;
+    public static ThingDef PhobosRadio_Stencil = null!;
+    public static ThingDef PhobosRadio_StencilSheet = null!;
 
     static GazetteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(GazetteDefOf));
 }

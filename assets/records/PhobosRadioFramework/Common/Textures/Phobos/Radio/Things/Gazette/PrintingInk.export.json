@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/PrintingInk.png",
+  "source": "assets/phobos-radio/generated/gazette-printing-items/gazette-printing-items-1.png",
+  "source_sha256": "ba211f3db3df69e692d65c1a683f8a78db2d7e927f911005977c0a6d201a40a8",
+  "target_sha256": "6b8b976e23f41514a68c549c93513c979a2b8addeb8b89e85c5c6308af835b8b",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-12T16:37:30",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

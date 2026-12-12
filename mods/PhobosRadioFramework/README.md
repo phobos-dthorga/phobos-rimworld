@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.405.1, built 12 December 2026 for House D'thorga.
+Version 0.406.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -102,6 +102,9 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
   at home, in the heard towns and in the sky; carbon paper makes five copies. Fresh news is good recreation once, a colonist on the front
   page is proud, and every issue is kept in the Ledger. Old copies yellow, fill a news rack only while new, burn as kindling, pulp back
   at D'thorga Farming's pulp vat, or go into a newspaper file.
+- **Printing dozens and hundreds**: after Duplicating, a stencil typed at the desk prints up to 25 copies a batch at a hand-cranked
+  stencil duplicator (a motor can be fitted), with ink and stencils made from chemfuel at the ink and coating bench; after Rotary
+  printing, a loud powered press prints up to 200 a batch, indoors, with a crew of two. A setting drops the stencil step.
 
 ## Figures
 
@@ -243,6 +246,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Markets remember | Towns remember what you order: a town your orders nearly emptied of something says so on the trade net, towns near it sell that a little dearer for a while, and a town you order from often counts you a regular, with a little off its prices and a call now and then. Low risk (MD17) | On |
 | A living economy | Every town's trade, harvest and troubles are counted each quadrum, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page. Low risk | On |
 | Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
+| The duplicator prints from typed stencils | On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints from it. Off: the duplicator prints the newest issue with no stencil, and the stencil bills are not offered. Takes effect after a restart | On |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |
 | People who may come to your door from hard times, a year | When a town near one of your homes has been in hard times for long, some of its people leave, most to the nearest towns of their own people. A few may come to you instead and ask to join, as wanderers do. This sets how many a year at most; 0 sends none. They never come as a threat | 2 |
 | Crop insurance | Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger's **Insure** button. Needs the living economy. Low risk | On |

@@ -1,0 +1,174 @@
+[
+ {
+  "name": "gazette-duplicator",
+  "title": "Stencil duplicator as it stands on the map (PhobosRadio_StencilDuplicator)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CoatingBench.png",
+    "role": "our approved ink and coating bench of the same newspaper, seen from above: match its camera, outline weight, shading and steel only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the stencil duplicator, a 2 by 1 building that is not turned: an inked drum on a stand, cranked by hand, printing dozens of copies from a typed stencil (docs/development/colony-gazette.md, GZ19)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Duplicator.png",
+   "size": "a 2 by 1 building, about 256 by 128 px in game",
+   "why": "part of the Radio Framework's gazette, seen in the game, so the paid service (assets/AGENTS.md); one try, as slice 3, under the owner's US$1 a slice (card of 12 Dec 2026)",
+   "note": "the motor upgrade is drawn over the empty plate at the stand's right end, beside the crank",
+   "aspect": "2:1"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small hand-cranked DRUM PRINTING MACHINE on a low stand, seen from above. Image 1 is our approved coating bench: match its camera, outline weight, shading and steel only; draw a completely different object.\n\nWide landscape canvas, plain pure white background, the machine filling about 92 percent of its width and about half of its height, centred: a long rectangular dark green cast-iron stand TWICE as wide as it is deep, the bottom edge being the side the operator stands at. On it, from left to right: (1) a flat feed tray holding a neat stack of blank off-white sheets; (2) in the middle, a large horizontal CYLINDER DRUM lying across the stand from left to right, painted dark green with polished steel end caps, a thin pale grey waxy sheet wrapped round it; (3) right of the drum, a small flat output tray with a few off-white sheets; (4) at the far right end, a steel CRANK HANDLE: a round hub with a bent arm and a small black wooden grip, and below it a small EMPTY flat steel plate with four bolt holes.\n\nMaterials: dark green painted cast iron, polished steel, off-white paper, a little black.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo writing, text, letters, numbers, logos, motor, cables, people, lamps, fire or glow. No ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "gazette-duplicator-motor",
+  "title": "The duplicator's motor upgrade, drawn on its stand (PhobosRadio_UpgradeDuplicatorMotor)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/Motor.png",
+    "role": "our approved small motor upgrade on another machine, seen from above: match its camera, outline weight and shading only; draw a smaller, different motor"
+   }
+  ],
+  "art_plan": {
+   "item": "the motor the duplicator's upgrade adds, drawn over the empty plate at the stand's right end; it must be seen on the machine (mods/AGENTS.md, upgrades and pictures)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/DuplicatorMotor.png",
+   "size": "about half a cell on the duplicator",
+   "why": "part of the Radio Framework's gazette, seen in the game, so the paid service (assets/AGENTS.md)",
+   "aspect": "1:1"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of a SMALL ELECTRIC MOTOR, seen from above. Image 1 is our approved motor on another machine: match its camera, outline weight and shading only.\n\nSquare canvas, plain pure white background, one object centred, filling about 70 percent of the canvas: a small square steel base plate with four bolts at its corners; on it a short round motor body lying on its side, painted grey-green, with fine cooling ribs along it; from its left end a short steel shaft with a small round pulley wheel and a thin black belt running off the left edge of the plate; a short black cable leaving the right end.\n\nMaterials: grey-green painted steel, polished steel, black rubber.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo writing, text, letters, numbers, logos, people, sparks, glow or smoke. No ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "gazette-rotary-press",
+  "title": "Rotary press as it stands on the map (PhobosRadio_RotaryPress)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/PaperPress/PaperPress.png",
+    "role": "our approved paper press of the same newspaper, seen from above: match its camera, outline weight, shading and iron only; draw a completely different, much larger machine"
+   }
+  ],
+  "art_plan": {
+   "item": "the rotary press, a 3 by 2 powered building that is not turned: an inked cylinder press printing hundreds of copies a batch, fed at the bottom and taken off at the top by a crew of two (docs/development/colony-gazette.md, GZ20)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/RotaryPress.png",
+   "size": "a 3 by 2 building, about 400 px on its long side in game",
+   "why": "part of the Radio Framework's gazette, seen in the game, so the paid service (assets/AGENTS.md)",
+   "aspect": "3:2"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a heavy industrial CYLINDER PRINTING PRESS, seen from above. Image 1 is our approved small paper press: match its camera, outline weight, shading and iron only; draw a completely different, much larger machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of its width and about 85 percent of its height, centred: a massive rectangular machine one and a half times as wide as it is deep, its frame of dark grey-blue painted cast iron with heavy side walls along the left and right edges. Across the middle, from left wall to right wall, three long parallel horizontal steel ROLLERS and one large polished steel CYLINDER, the cylinder's top darkened with black ink. Along the bottom edge, a wide flat feed board holding a tall neat stack of blank off-white sheets. Along the top edge, a flat delivery table holding a stack of printed off-white sheets with fine grey lines. At the left wall, a row of small round black ink rollers in a shallow trough of black ink. At the right wall, a big round flywheel lying flat beside a boxy grey electric motor, joined by a wide black belt.\n\nMaterials: dark grey-blue painted cast iron, polished steel, black ink, off-white paper, black rubber.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, numbers, logos, dials, screens, people, lamps, fire, glow or smoke. No ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "gazette-printing-items",
+  "title": "Lampblack, paraffin wax and a tin of printing ink",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CarbonPaper.png",
+    "role": "our approved carbon paper item: match its camera, outline weight and shading only; draw completely different things"
+   }
+  ],
+  "art_plan": {
+   "item": "three items of the printers' supplies (GZ25): lampblack and paraffin wax, each made from chemfuel (the owner's card of 12 Dec 2026), and printing ink",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Lampblack.png",
+   "size": "items about 64 px in game; each is near 500 px here",
+   "why": "items lying in stockpiles, so the paid service (assets/AGENTS.md)",
+   "note": "three on one sheet, to spend less; a script cuts them apart",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Lampblack",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Lampblack.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "ParaffinWax",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/ParaffinWax.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "PrintingInk",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/PrintingInk.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "cut": "ai",
+   "cut_why": "the wax is pale cream that a cut by white alone could eat into; the background AI tells it from the background"
+  },
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved carbon paper item: match its camera, outline weight and shading only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns in one row. Each object is centred in its own column, fills about 75 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: LAMPBLACK: a small open shallow tin dish heaped with fine, soft, deep matte black powder, a little spilled at one side. MIDDLE: PARAFFIN WAX: a thick rectangular block of smooth pale cream wax, slightly translucent at its edges, with one corner chipped. RIGHT: PRINTING INK: a small round flat metal tin with its lid off and leaning against it, full to the brim of thick glossy jet black ink with a soft highlight.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, words, numbers, labels, logos, tools, fire, glow, smoke or people. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "gazette-stencil-items",
+  "title": "Stencil sheets and a typed stencil",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/CarbonPaper.png",
+    "role": "our approved carbon paper item: match its camera, outline weight and shading only; draw completely different things"
+   }
+  ],
+  "art_plan": {
+   "item": "two items of the duplicator (GZ19, GZ25): blank waxed stencil sheets, and a stencil typed with an issue",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/StencilSheet.png",
+   "size": "items about 64 px in game; each is near 700 px here",
+   "why": "items lying in stockpiles, so the paid service (assets/AGENTS.md)",
+   "note": "two on one sheet, drawn together so the typed stencil is the same sheet as the blank",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "StencilSheet",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/StencilSheet.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Stencil",
+     "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Stencil.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "cut": "ai",
+   "cut_why": "the sheets are pale waxy paper that a cut by white alone could eat into; the background AI tells them from the background"
+  },
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved carbon paper item: match its camera, outline weight and shading only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 2 SEPARATE OBJECTS in 2 equal columns in one row. Each object is centred in its own column, fills about 70 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: BLANK STENCIL SHEETS: a small neat stack of thin square sheets of pale blue-grey waxed paper with a soft waxy sheen, each with a narrow stiff tan cardboard strip along its top edge pierced by a row of small round holes. RIGHT: ONE TYPED STENCIL: a single sheet exactly like those, lying flat, its waxy blue-grey face covered with neat narrow columns of tiny pale cut dashes like lines of type, a wide pale band across the top like a masthead.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo readable writing, letters, words, numbers, headlines, logos, tools, fire, glow, smoke or people. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

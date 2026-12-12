@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/DuplicatorMotor.png",
+  "source": "assets/phobos-radio/generated/gazette-duplicator-motor/gazette-duplicator-motor-1.png",
+  "source_sha256": "708f24e6d4ff558b9917bc353c4b1cba74af00c63e7e93ef146a86d812595fd4",
+  "target_sha256": "aa5781826bd879374c5177f166f6e2044574e5af9b6d6e2c616a4d4aed4690a1",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "708f24e6d4ff558b9917bc353c4b1cba74af00c63e7e93ef146a86d812595fd4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T16:36:44",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

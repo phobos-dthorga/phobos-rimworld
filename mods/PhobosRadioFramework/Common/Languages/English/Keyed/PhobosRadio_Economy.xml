@@ -141,4 +141,7 @@
   <PhobosRadio_SettingCropInsuranceDesc>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger. Needs the living economy.</PhobosRadio_SettingCropInsuranceDesc>
   <PhobosRadio_SettingSupplyContracts>Supply contracts</PhobosRadio_SettingSupplyContracts>
   <PhobosRadio_SettingSupplyContractsDesc>After a hard season, towns you have heard of write to ask for medicine, lime, fertiliser or fuel, and pay for it. Each ask is yours to take or leave; what you bring helps them recover. Fuel to a town at war costs a little goodwill with its enemies, and the letter says so first. Needs the living economy.</PhobosRadio_SettingSupplyContractsDesc>
+  <!-- Radio 0.406.0 (GZ19). -->
+  <PhobosRadio_SettingGazetteStencils>The duplicator prints from typed stencils</PhobosRadio_SettingGazetteStencils>
+  <PhobosRadio_SettingGazetteStencilsDesc>On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the stencil duplicator prints a batch from it. Off: the duplicator prints the newest issue with no stencil, and the bills that make and type stencils are not offered. Takes effect after a restart.</PhobosRadio_SettingGazetteStencilsDesc>
 </LanguageData>

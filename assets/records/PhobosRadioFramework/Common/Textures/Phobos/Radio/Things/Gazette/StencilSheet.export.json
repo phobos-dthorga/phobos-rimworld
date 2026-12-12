@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/StencilSheet.png",
+  "source": "assets/phobos-radio/generated/gazette-stencil-items/gazette-stencil-items-1.png",
+  "source_sha256": "59ee81c3e5360e977426baa386143b28ea8f5261f9818e6d9fca7c03a1830a85",
+  "target_sha256": "8d4431b7e2f338ecee1aaabf243fa5958531be06b3904322ad68f01c0872ce1b",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-12T16:37:33",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+}

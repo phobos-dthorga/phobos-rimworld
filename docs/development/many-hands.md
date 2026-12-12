@@ -65,6 +65,7 @@ Read from every job driver in `src/` (7 Dec 2026). "Several" means it lets sever
 | A town's problem in joint research | Radio | Already: researchers at separate benches add to the town's one figure, and stop when it is met |
 | Spreading on a field | Farming | Already: each takes their own cells |
 | Fighting a vehicle fire with extinguishers | Framework (vehicles) | Already: each with their own extinguisher |
+| Printing at the rotary press | Radio (D'thorga Framework's crew at a bill) | From the start (Radio Framework 0.406.0, GZ20): the colonist at the bill feeds the paper; a second, sent by the Framework's crew work giver (`CompPhobosBillCrew`), stands beside the press and takes the same bill's work figure down (`JobDriver_DoBill.workLeft`, the game's own), so two print a batch in half the time. How many: `ManyHandsRule` by the press's size, 3 by 2, two. One alone still prints, at half the pace |
 | Moving cargo between parked vehicles | Framework (vehicles) | From the start (0.568.0): each hauler takes a share of the order, counted against the shares others are fetching. Only the player's vehicles: an order is the player's, from the Move cargo window |
 
 ### Still to switch over
@@ -84,9 +85,10 @@ These stay one pawn: one seat, console, tool or place to stand, or something one
   taking the wheel, taking cover, filing a book or paper, reading identity cards, taking personal effects, reading the weather.
 - **Carrying one person**: to a litter, out of a crash site.
 - **Care**: giving a medicine, using a device, rinsing a patient (one carer at the patient, as the game's own tending).
+- **The colony gazette's machines** (Radio Framework 0.405.0 and 0.406.0): the typewriter desk (one keyboard), the stencil duplicator (one crank), the paper press (one screw).
 - **Small single steps**: testing soil, jump-starting (one kit), the plant tasks (seconds of work each).
 - **One machine sets the pace**: pumping a firefighting tank (the pump's rate) and purging a tank (one hose, and the drain); a second
   colonist would add nothing. Both use `ResumableWork.Wait`, which keeps the job's own figure.
 - **One thing carried, or one person**: reclaiming a drone's wreck (carried home) and claiming a vehicle (one person breaking in).
 
-The game's own systems (building frames, bills at a workbench) stay as the game runs them.
+The game's own systems (building frames, bills at a workbench) stay as the game runs them. **A bill can now take a crew** (D'thorga Framework 0.621.0): a table with `CompPhobosBillCrew` sends helpers who share the bill's own work figure, with no patch; the rotary press is the first.
