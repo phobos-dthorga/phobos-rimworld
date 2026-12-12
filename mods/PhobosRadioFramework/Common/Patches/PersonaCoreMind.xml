@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The persona core analyst (Radio 0.441.0; docs/development/computers-kit.md, the owner's far-future card of 13 Dec 2026): the game's own persona core is
+       the mind part of a server rack, fitted and taken out whole from the rack's Machine tab once the research is done. Its figures are the agent's [A]:
+       ten times on work a mind helps (the recon work-up), 300 W, and no wear. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="AIPersonaCore"]</xpath>
+    <value>
+      <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
+        <role>Mind</role>
+        <watts>300</watts>
+        <mindMultiplier>10</mindMultiplier>
+        <fitResearch>PhobosRadio_PersonaCoreAnalyst</fitResearch>
+      </li>
+    </value>
+  </Operation>
+</Patch>

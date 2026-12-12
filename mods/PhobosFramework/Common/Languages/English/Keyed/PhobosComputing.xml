@@ -14,6 +14,7 @@
 
   <PhobosComputing_RefuseNoSlot>No {ROLE} slot is free.</PhobosComputing_RefuseNoSlot>
   <PhobosComputing_RefuseSupplyTooSmall>The power supply cannot carry {PART} as well. Fit a larger supply first.</PhobosComputing_RefuseSupplyTooSmall>
+  <PhobosComputing_RefuseResearch>{PART} can be fitted once {RESEARCH} is researched.</PhobosComputing_RefuseResearch>
   <PhobosComputing_RefuseSupplyTooSmallForParts>{PART} cannot carry the parts already fitted.</PhobosComputing_RefuseSupplyTooSmallForParts>
 
   <PhobosComputing_AddsProcessor>{WORK} work an hour, {WATTS} W</PhobosComputing_AddsProcessor>
@@ -23,6 +24,7 @@
   <PhobosComputing_AddsNetwork>joins a network, {WATTS} W</PhobosComputing_AddsNetwork>
   <PhobosComputing_AddsSupply>gives up to {MOST} W, at {EFFICIENCY} efficiency</PhobosComputing_AddsSupply>
   <PhobosComputing_AddsCooler>parts run {FIGURE} °C over the room for each watt</PhobosComputing_AddsCooler>
+  <PhobosComputing_AddsMind>x{TIMES} on work a mind helps, {WATTS} W</PhobosComputing_AddsMind>
   <PhobosComputing_Gigabytes>{GB} GB</PhobosComputing_Gigabytes>
   <PhobosComputing_Terabytes>{TB} TB</PhobosComputing_Terabytes>
 
@@ -33,9 +35,11 @@
   <PhobosComputing_RoleNetwork>network card</PhobosComputing_RoleNetwork>
   <PhobosComputing_RoleSupply>power supply</PhobosComputing_RoleSupply>
   <PhobosComputing_RoleCooler>cooler</PhobosComputing_RoleCooler>
+  <PhobosComputing_RoleMind>mind</PhobosComputing_RoleMind>
 
   <PhobosComputing_TotalWork>Work an hour</PhobosComputing_TotalWork>
   <PhobosComputing_TotalWide>On wide work</PhobosComputing_TotalWide>
+  <PhobosComputing_TotalMind>On work a mind helps</PhobosComputing_TotalMind>
   <PhobosComputing_TotalMemory>Memory</PhobosComputing_TotalMemory>
   <PhobosComputing_TotalStorage>Storage</PhobosComputing_TotalStorage>
   <PhobosComputing_TotalDraw>Draw at work / idle</PhobosComputing_TotalDraw>

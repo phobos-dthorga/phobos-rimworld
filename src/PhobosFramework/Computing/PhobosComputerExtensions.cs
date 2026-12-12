@@ -30,10 +30,15 @@ public class PhobosComputerPartExtension : DefModExtension
     public DataLinkKind networkKind = DataLinkKind.Cable;
     /// <summary>The fastest a network card runs, in megabits a second.</summary>
     public float networkMbitPerSecond = (float)DataNetFigures.Cable.CableMbitPerSecond;
+    /// <summary>A mind's multiplier on the jobs a mind helps (Framework 0.653.0; <see cref="PhobosComputerJobDef.mind"/>).</summary>
+    public float mindMultiplier;
+    /// <summary>Research it waits for before it may be fitted (Framework 0.653.0): for a part that is not made at a bench, such as a mind found in the world.
+    /// Until then the fitting window shows it greyed, with its reason.</summary>
+    public ResearchProjectDef? fitResearch;
 
     /// <summary>The figures the kit's rules read.</summary>
     public PartFigures Figures => new(role, watts, workPerHour, wideMultiplier, memoryGb, storageGb, storageMbPerSecond, supplyWatts,
-        supplyEfficiency, coolerCPerWatt, idleShare);
+        supplyEfficiency, coolerCPerWatt, idleShare, mindMultiplier);
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -58,6 +63,9 @@ public class PhobosComputerPartExtension : DefModExtension
             case PartRole.Cooler when coolerCPerWatt < 0:
                 yield return "a cooler's coolerCPerWatt cannot be below nought";
                 break;
+            case PartRole.Mind when mindMultiplier <= 1:
+                yield return "a mind needs mindMultiplier above one";
+                break;
         }
     }
 }
@@ -75,19 +83,21 @@ public class PhobosComputerChassisExtension : DefModExtension
     public int network;
     public int supplies = 1;
     public int coolers = 1;
+    /// <summary>Mind parts it takes (Framework 0.653.0): none unless it says so.</summary>
+    public int minds;
     /// <summary>It can be marked as its home's store (Framework 0.640.0; docs/development/computers-kit.md, CK15, the owner's card of 13 Dec 2026: "A mark on
     /// any rack"). Its room is its working disks'.</summary>
     public bool holdsStore;
 
     /// <summary>The slots the kit's rules read.</summary>
-    public ChassisSlots Slots => new(processors, graphics, memory, storage, network, supplies, coolers);
+    public ChassisSlots Slots => new(processors, graphics, memory, storage, network, supplies, coolers, minds);
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (var error in base.ConfigErrors()) yield return error;
         if (processors < 1) yield return "a computer's chassis needs at least one processor slot";
         if (supplies < 1 || coolers < 1) yield return "a computer's chassis needs at least one supply slot and one cooler slot";
-        if (graphics < 0 || memory < 0 || storage < 0 || network < 0) yield return "a computer's chassis cannot have fewer than no slots of a role";
+        if (graphics < 0 || memory < 0 || storage < 0 || network < 0 || minds < 0) yield return "a computer's chassis cannot have fewer than no slots of a role";
     }
 }
 

@@ -205,6 +205,14 @@ public class ReconRuleTests
     }
 
     [Fact]
+    public void A_mind_reads_beyond_neural_analysis()
+    {
+        double sharp = 0.4 / ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, false);
+        Assert.False(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Light, false, sharp, ReconRule.ByNeural));
+        Assert.True(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Light, false, sharp, ReconRule.ByMind));
+    }
+
+    [Fact]
     public void Joined_pictures_add_what_each_shows()
     {
         // A convoy of vehicles a coarse light picture and a coarse radar picture each miss by eye, found in the two together.

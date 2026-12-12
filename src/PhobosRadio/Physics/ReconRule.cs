@@ -91,6 +91,12 @@ public static class ReconRule
     /// </summary>
     public const double ByNeural = 0.5;
 
+    /// <summary>
+    /// What a work-up needs on a computer with a mind fitted, such as the game's persona core (Radio 0.441.0; the owner's far-future card of 13 Dec 2026,
+    /// "reading beyond the best eye"): a quarter of the eye's [authored].
+    /// </summary>
+    public const double ByMind = 0.25;
+
     /// <summary>How far apart in time pictures of one place by different senses may be and still be joined by Picture fusion [authored: six hours].</summary>
     public const double FusionWindowHours = 6;
 

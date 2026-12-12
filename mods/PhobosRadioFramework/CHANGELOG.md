@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.443.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Our missiles on the radar scope** (your answer of 13 Dec 2026: "Own missiles on scope"). On the scope's colony view, each of our
+  surface-to-air missiles in flight shows as a small diamond with a stroke the way it flies, and a thin line to what it flies at. For the
+  enemy missiles to come, a radar-guided missile in flight now sends its guidance link as an emitter, which our direction finding would hear
+  from an enemy's; ours change nothing in play.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#our-missiles-on-the-scope-13-dec-2026))
+
 ## [0.442.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed. The new notice kind, launch telemetry, is quiet until you choose otherwise on the mailbox's Senders page.
@@ -18,6 +30,18 @@ No setting of this mod is new or changed. The new notice kind, launch telemetry,
   when it is heard and once when it is lost, quietly, in the reports folder and the radio log. The rocket's flight is a simplified one, and
   every figure is authored.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#launch-telemetry-13-dec-2026))
+
+## [0.441.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **The persona core analyst** (your far-future card of 13 Dec 2026, and "A new part, Mind"). New Spacer research after neural picture
+  analysis lets a server rack take the game's persona core in its one mind slot. With it the rack works up recon pictures ten times as
+  fast, finds things in pictures four times as coarse as the eye reads, and lists them by threat. It draws 300 W, never wears, and comes
+  out whole. A rogue core, your card for its risk, is designed and comes in a later version.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-persona-core-analyst-as-built-framework-0653))
 
 ## [0.440.0] - 2026-12-13 - Draft
 
