@@ -689,6 +689,7 @@
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
     "2417": [{"key": "radio.recon-fused"}],
+    "2432": [{"key": "framework.launch-light", "expect": {"radius": "> 0"}}],
     "2428": [{"key": "radio.scope-missiles", "expect": {"missiles": ">= 1"}}],
     "2419": {"parts": {"heard": [{"key": "radio.launch-telemetry", "expect": {"heardKm": "> 0"}}], "lost": [{"key": "radio.launch-telemetry-lost", "expect": {"lostKm": "> 0"}}]}},
     "2418": [{"key": "framework.launch-propellant", "expect": {"thickening": ">= 1"}}],

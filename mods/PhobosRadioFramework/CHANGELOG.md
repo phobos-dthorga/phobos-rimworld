@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.445.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **Night launches light the ground** (your answer of 13 Dec 2026: "Night glow lights ground"): at night the satellite rocket lights its pad
+  orange for about three seconds, and surface-to-air missiles light their launchers white-yellow for a moment.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#night-glow-on-the-ground-13-dec-2026))
+
 ## [0.444.0] - 2026-12-13 - Draft
 
 No setting is new or changed. The new notice kind, world war news, comes as a letter until you choose otherwise on the mailbox's Senders

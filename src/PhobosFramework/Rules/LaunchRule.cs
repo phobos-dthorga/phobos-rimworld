@@ -117,4 +117,18 @@ public static class LaunchRule
         ignitionTicks <= 0 || sinceIgnition >= ignitionTicks ? 0f : 1f - (float)Math.Max(0, sinceIgnition) / ignitionTicks;
 
     static float Clamp01(float value) => value < 0f ? 0f : value > 1f ? 1f : value;
+
+    /// <summary>The sky's light under which a launch lights the ground, 0 (night) to 1 (noon) [authored]: dusk and darker.</summary>
+    public const float DarkSkyGlow = 0.5f;
+
+    /// <summary>Whether the sky is dark enough for a launch's light on the ground to be worth lighting (Framework 0.655.0).</summary>
+    public static bool DarkEnough(float skyGlow) => skyGlow < DarkSkyGlow;
+
+    /// <summary>The share of a look's ground light that is lit, by ticks since ignition: all of it for the first half, 0.6 for the second, then
+    /// none [authored]. Two steps, as each change relights the ground around it.</summary>
+    public static float LightShare(int sinceIgnition, int lightTicks)
+    {
+        if (lightTicks <= 0 || sinceIgnition < 0 || sinceIgnition >= lightTicks) return 0f;
+        return sinceIgnition < lightTicks / 2 ? 1f : 0.6f;
+    }
 }

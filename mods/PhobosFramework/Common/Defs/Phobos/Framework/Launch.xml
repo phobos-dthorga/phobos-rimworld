@@ -128,6 +128,8 @@
     <ignitionSound>Explosion_Rocket</ignitionSound>
     <climbSound>Shuttle_Leaving</climbSound>
     <ignitionShake>0.8</ignitionShake>
+    <groundLight>9</groundLight>
+    <groundLightTicks>90</groundLightTicks>
   </Phobos.Framework.Launch.PhobosLaunchLookDef>
 
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
@@ -141,5 +143,7 @@
     <ignitionShake>0.6</ignitionShake>
     <flashSize>3.5</flashSize>
     <glowSize>7</glowSize>
+    <groundLight>6</groundLight>
+    <groundLightTicks>60</groundLightTicks>
   </Phobos.Framework.Launch.PhobosLaunchLookDef>
 </Defs>

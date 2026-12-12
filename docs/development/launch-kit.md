@@ -330,7 +330,22 @@ enemies field no surface-to-air missiles yet; and the owner's word the same day,
 - **Cost, stated before it was built**: a set add and remove a missile; the emitter list reads the set at most once a second a map; the scope
   draws a few lines a missile, only while it is open on the colony view.
 
-## The owner's cards of 12 Dec 2026
+## Night glow on the ground (13 Dec 2026)
+
+Framework 0.655.0 and Radio Framework 0.445.0, the third of the owner's four picks of 13 Dec 2026 ("Night glow lights ground").
+
+- **What it is** [C]: a look with a `groundLight` (cells) lights the ground round its launcher as it ignites, through the game's own light
+  grid, so colonists, plants and the dark all see it, not only the screen. It lights only when the sky is dark (the sky's light under 0.5,
+  dusk and darker [authored]) and the pad is under an open sky. It burns at its full radius for the first half of `groundLightTicks`, at 0.6
+  of it for the second half, then goes out [authored].
+- **Its colour is the flame's**, as bright as the flame is solid, so it follows the propellant: kerosene lights the pad orange, an aluminised
+  solid white-yellow, and hydrogen's faint flame lights little.
+- **The figures** [authored]: the satellite rocket 14 cells for 180 ticks; the surface-to-air missiles 7, 8 and 10 cells for 90 ticks; the
+  kit's hot tube 9 cells for 90 ticks and its cold silo 6 cells for 60.
+- **Not taken**: a light that climbs with the rocket. Each move relights the ground, and a climb leaves the pad's area in a second or two.
+- **Cost, stated before it was built**: at most three changes to the light grid a launch (lit, dimmed, out), each relighting about the
+  light's radius round the pad, and none by day or under a roof. Nothing is saved: a game loaded mid-launch starts with no light.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.655.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A night launch lights the ground** (your answer of 13 Dec 2026: "Night glow lights ground"). At night, a launch's flame lights the
+  ground round its launcher for a few seconds through the game's own light, in the flame's colour, dimming once before it goes out. By day,
+  or under a roof, nothing is lit. Every figure is authored; the kit's own two launches light it too. For modders: the look's groundLight
+  and groundLightTicks.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#night-glow-on-the-ground-13-dec-2026))
+
 ## [0.654.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

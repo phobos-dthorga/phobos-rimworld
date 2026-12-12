@@ -662,6 +662,9 @@
     <start>Hot</start>
     <!-- Framework 0.651.0: kerosene and liquid oxygen, the owner's card of 13 Dec 2026. -->
     <propellant>PhobosLaunch_Kerolox</propellant>
+    <!-- Framework 0.655.0: at night its flame lights the pad (the owner's card of 13 Dec 2026, "Night glow lights ground"). -->
+    <groundLight>14</groundLight>
+    <groundLightTicks>180</groundLightTicks>
     <coreLength>2.4</coreLength>
     <outerFactor>2</outerFactor>
     <flameWidth>1.1</flameWidth>

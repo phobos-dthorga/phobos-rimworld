@@ -46,6 +46,10 @@ public sealed class LaunchPlay
     float stagedSpeed;
     int plateFrom = -1;
     Vector3 plateAt;
+    /// <summary>Its light on the ground (Framework 0.655.0): the light grid's handle, the share lit now, and the tick it lit; none until a dark ignition.</summary>
+    int lightHandle;
+    float lightShare;
+    int litTick = -1;
     /// <summary>How much bigger its puffs are in the air it was lit in (Framework 0.651.0; 1 with no propellant, or one that takes no water).</summary>
     float thick = 1f;
 
@@ -122,6 +126,7 @@ public sealed class LaunchPlay
         }
         if (Cold && !lit && Age >= Look.throwTicks) laid += Ignite(alive, level);
         if (lit) laid += Stage(alive, level) + Column(alive, level) + SideJets(alive, level);
+        if (litTick >= 0) Light(Over ? 0f : LaunchRule.LightShare(now - litTick, Look.groundLightTicks));
         if (Over) done?.Invoke();
         return laid;
     }
@@ -166,9 +171,39 @@ public sealed class LaunchPlay
     float Humidity() => LaunchRule.Humidity(Map.TileInfo?.rainfall ?? 0f, Map.weatherManager.RainRate,
         global::Phobos.Framework.Environment.MapComponent_PhobosGroundWetness.OpenOn(Map));
 
+    /// <summary>
+    /// Its flame's light on the ground round the launcher, at this share of the look's (Framework 0.655.0; the owner's card of 13 Dec 2026: "Night
+    /// glow lights ground"): relit only when the share changes, at most three times a launch, and put out at 0.
+    /// </summary>
+    void Light(float share)
+    {
+        if (share == lightShare) return;
+        if (lightShare > 0f) Map.glowGrid.DeregisterCustomGlower(lightHandle);
+        lightShare = share;
+        if (share <= 0f)
+        {
+            litTick = -1;
+            return;
+        }
+        Color flame = Look.flameColour;
+        float bright = 255f * Mathf.Clamp01(flame.a);
+        lightHandle = Map.glowGrid.RegisterCustomGlower(Origin.ToIntVec3(), Look.groundLight * share,
+            new ColorInt((int)(flame.r * bright), (int)(flame.g * bright), (int)(flame.b * bright), 0));
+    }
+
     int Ignite(int alive, LaunchSmoke level)
     {
         lit = true;
+        // Framework 0.655.0: at night, the flame lights the ground round the launcher, under an open sky.
+        IntVec3 pad = Origin.ToIntVec3();
+        if (Look.groundLight > 0f && LaunchRule.DarkEnough(Map.skyManager.CurSkyGlow) && pad.InBounds(Map) && !pad.Roofed(Map))
+        {
+            litTick = Find.TickManager.TicksGame;
+            Light(1f);
+            if (Seen.Wants("framework.launch-light", null, Look.defName))
+                Seen.Note("framework.launch-light", null, Look.defName + " lit " + Look.groundLight.ToString("0") + " cells", Look.defName,
+                    new[] { new System.Collections.Generic.KeyValuePair<string, double>("radius", Look.groundLight) });
+        }
         if (Look.propellant is { humidThickens: > 0f } fuel)
         {
             float humidity = Humidity();
