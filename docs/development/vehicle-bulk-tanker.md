@@ -313,13 +313,14 @@ unit), **the owner chose one item to one unit**, for wastepacks, Dubs' fecal slu
 
 - **A full tank holds 1,000 wastepacks** (owner's figure, "meet somewhere in the middle" between 110 and 3,300). Each load now says how
   much of the tank's capacity one unit takes (`roomPerUnit`): a wastepack 3.3, so the Ullage's high-volume tank (3,300) holds 1,000, and its general (3,000) and insulated (2,700) tanks hold 909 and 818, other tanks in
-  proportion. **Barrels and munitions keep the room they took** (agent default, owner to revise): 25 a barrel, 10 an item, so a full
-  tank holds as many of them as before.
+  proportion. **Barrels and munitions weigh the same 6 tonnes when full** (the owner's answer of 12 Dec 2026 on the Decisions page:
+  "Keep the tonnage similar to the waste-packs"; Vehicles 0.156.1): a barrel takes 11 (300 barrels at 20 kg) and an FSX or
+  prometheum item 0.275 (12,000 items at 0.5 kg). Vehicles 0.156.0 had kept them at the room they took before, 25 and 10.
 - **Weight is the item's own**, as before: 6 kg a wastepack, 20 kg a barrel, 0.5 kg an FSX or prometheum item. So a full tank of
   waste is now about 6 tonnes, against 660 kg at 110 packs. Pollution stays the game's six cells a pack.
 - **What follows the room, not the count:** the pump moves capacity (a wastepack's 3.3 a unit, so packs move faster than litres of
   water, as each takes less room than the thirty units it had), and leaks, venting, a shell hit's loss, spill filth, the blast and the
-  engine's load all follow the share of the tank filled, so nothing there changes for barrels and munitions.
+  engine's load all follow the share of the tank filled, so a full tank's blast and engine load are as they were for every load.
 - **The septic pump** draws Dubs' sewage at 25 to a barrel (`sewagePerUnit`).
 - **Saves:** each compartment notes that it counts in items; one without the note (an older save) is divided once, as it loads, by the
   load's `savedUnitsPerUnit` (30, 25 and 10), so 3,120 units of sludge become 104 packs.
