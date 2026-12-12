@@ -15,6 +15,29 @@ No setting of this mod is new or changed.
   above her limit, a station at home hears her call (or your people see her from the shore): a letter says where she is, her crew, the sea and,
   for a Mayday, how long she will stay afloat. The radio log tells you how it ends, and a ship lost costs her town her cargo.
 
+## [0.437.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Two far-future research projects for the recon work-up** (your card of 13 Dec 2026: all four; these two first). **Neural picture
+  analysis** lets a work-up find things in pictures twice as coarse as the eye reads, and lists its finds by threat. **Picture fusion**
+  reads pictures of one place by different senses, taken within six hours, together, so something too faint in each alone can show.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-far-future-research-first-two-radio-framework-0437))
+
+## [0.436.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **A computer works up recon pictures on the home's store** (your cards of 13 Dec 2026: "Reads it, finds more", and "Automatic, plus
+  by hand"): each picture goes by itself to the computer that would finish it soonest, and Add a job offers them too. A machine finds
+  more than the eye in a coarse picture, and says what is new and what is gone since the place's last picture. Its notices come from
+  one sender, Recon work-ups.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-recon-work-up-as-built-radio-framework-0436))
+
 ## [0.435.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
