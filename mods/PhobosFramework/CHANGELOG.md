@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.654.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Factions on opposite sides of RimPacts' World War count as at war with each other**, not only its two leaders. RimPacts keeps every
+  other member's side apart from its list of wars, so caravans, ships and the economy took most of the two blocs for neighbours at peace.
+
+### Added
+
+- **For modders: which side of RimPacts' World War a faction is on**, read by name like the rest of RimPacts, as
+  FactionWars.RimPactsWorldWarSide.
+
 ## [0.653.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

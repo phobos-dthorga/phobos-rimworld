@@ -96,6 +96,16 @@
     <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosWarTowns</letterClass>
   </LetterDef>
 
+  <!-- A World War's news as a notice (Radio 0.439.0; the notice layer, docs/development/notices.md): it began, it did not come, it ended with no town
+       waiting on the colony's word. Letters with answers stay the game's own. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_WorldWarNews</defName>
+    <label>world war news</label>
+    <description>A world war has begun, has not come after all, or has ended.</description>
+    <groupLabel>wars</groupLabel>
+    <grade>Priority</grade>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
   <!-- A World War to come (WW4, WW9, Radio 0.428.0): join a side or stay out, until the prelude ends. -->
   <LetterDef ParentName="CustomChoiceLetterBase">
     <defName>PhobosRadio_WorldWarPrelude</defName>

@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.444.0] - 2026-12-13 - Draft
+
+No setting is new or changed. The new notice kind, world war news, comes as a letter until you choose otherwise on the mailbox's Senders
+page.
+
+### Added
+
+- **A look at moving your save off RimPacts** (the move off RimPacts, its first step, MV1; your word of 13 Dec 2026, "You may go ahead with
+  Slice #4"). **Moving off RimPacts** on the Ledger's Client states page, shown while RimPacts is on, lists what the move would carry
+  and what it would lose: your client state with its towns, governor and works, the wars, truces and alliances, your treaties, the World
+  War's two sides and occupied towns, and what has no form of ours. Looking changes nothing; the move itself comes later.
+- **What the look says follows your four cards of 13 Dec 2026**: barracks and immigration become ours in one town a level, the largest
+  first; the fortress, arsenal and labour office give back the silver they cost; your treaties are kept as a record; RimPacts' two
+  mercenary factions are ended cleanly.
+
+### Changed
+
+- **World war news comes through the notice layer**: a world war begun, one that did not come, and a peace with no town waiting are one
+  kind of notice, world war news, which you can make quieter on the mailbox's Senders page. Letters that ask for your answer stay as they
+  were.
+
 ## [0.443.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

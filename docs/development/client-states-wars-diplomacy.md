@@ -12,7 +12,9 @@ of its own (WR8) before that move. **Slice 1's four answers are in too** ([below
 town), WW1, WW3 and WW8 (our war list, blocs and relations; Radio Framework 0.422.0, Framework 0.635.0), and WW5 to WW7 (fronts,
 weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) and WW4, WW9, WW11 and WW12 (a war grows
 into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
-so slice 3 is built whole; the move off RimPacts (slice 4) is not yet.
+so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
+([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) is built; the move
+itself (MV2 to MV7) is not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -136,7 +138,7 @@ save, **while RimPacts is still on**, then the player saves and switches RimPact
 | --- | --- | --- | --- |
 | MV1 | **A look first** [A]. Before anything moves, a report of what would: each client, its towns, governor, tier, works; each war, truce and treaty; what is lost (below). The same report as a Companion page, from the save | **Lets** the player see the move before making it. **Stops** a surprise. **Noticed by** the player | Once |
 | MV2 | **Client states change type** [A]. Each RimPacts client faction has its type changed in place to ours for its tier (as RimPacts itself swaps types on a live faction), so its towns, people and number stay. The Protectorate keeps its name, colour and six towns | **Stops** the faction and its towns vanishing when RimPacts goes. **Noticed by** the world map (same towns), `TownOwners` (no change of owner) | Once |
-| MV3 | **What carries across** [A]. Tier, governor (the colonist sent, or the stand-in as a local leader), settlers waiting (as people ready to found, CS2), works mapped by kind (barracks to barracks, fortress to fortress, transport to roads office; the labour office and general staff have no form of ours yet and are refunded as goods), loyalty starting high, for a client RimPacts held at 100 | **Lets** the owner keep what they built. **Noticed by** the client's page | Once |
+| MV3 | **What carries across** [A]. Tier, governor (the colonist sent, or the stand-in as a local leader), settlers waiting (as people ready to found, CS2), works mapped by kind (**the owner's cards of 13 Dec 2026**, [slice 4](#slice-4-the-owners-answers-13-dec-2026): barracks to barracks, immigration bureau to immigration office, transport ministry to roads office, one town a level, the largest first; the fortress, arsenal, labour office and general staff have no form of ours and their silver comes back to the colony), loyalty starting high, for a client RimPacts held at 100 | **Lets** the owner keep what they built. **Noticed by** the client's page | Once |
 | MV4 | **Wars, truces, alliances and treaties** [A]: who is at war with whom, truces and their end, alliances, and the player's treaties with their expiry, read as plain facts and rebuilt in ours (EC19, widened). RimPacts' scores, plans and quarterly timers are not carried: ours measures afresh | **Stops** a migration making a world at war look peaceful (EC19). **Noticed by** `FactionWars`, the region's wars | Once |
 | MV5 | **A World War: the player chooses** [O, card 6: "A choice is presented to the player as to whether preserve or end the world war in the merger"]. The look (MV1) asks. **Keep it**: its two blocs, their members, the player's side and every occupied town are carried into ours (WR8), and it goes on under our rules. **End it**: a ceasefire on present lines, each occupied town going to its occupier, the wars between the blocs ending in truces. Neither is chosen for the player. **Since slice 3's card 5** [O]: towns the player's own faction holds go through WW7's window (to a client, an ally, or back), never to the player's faction, and a client's own towns held by the enemy go back to it. **Either way the move reads RimPacts' occupation list (`wwOccupier`), not the towns' owners, and carries its kept pre-war goodwill** (113 pairs in PG21) | **Lets** a player keep the war their story is in, or close it. **Noticed by** every faction in the blocs, the gazette | Once |
 | MV6 | **Its marks on people** [C, PG20]: RimPacts' health conditions on pawns (facility benefits 159, war footing 100, war staff 99, a rising nation's vigour 32, weather tolerance 21, war measures 9, company officer 5) are taken off cleanly, so the game does not drop them with errors. **Its two mercenary factions** (hired mercenaries, an industrial mercenary company) have no form of ours: the look (MV1) names them, and their people go home first | **Stops** a log storm after RimPacts goes. **Noticed by** the player (named in the look) | Once |
@@ -493,6 +495,73 @@ Asked by card in the session; all five as the agent leaned [O]. The options as p
 **Before building** [A]: figures marked [A] above (8 tiles, half again stronger, half the starting towns, two years, 40%, goodwill 75,
 truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. The fronts' figures
 were tried on 13 Dec 2026, and 8 tiles became 40 (as built, above); the rest wait for a run once wars of ours have run in play.
+
+## Slice 4: the move off RimPacts (13 Dec 2026)
+
+Built on the owner's word of 13 Dec 2026 ("You may go ahead with Slice #4"), a step at a time. **Risk of the whole move: high** (MV7): it
+changes a live faction's type, so it is the player's choice, never automatic, with the look first and a save before.
+
+### Gotchas first
+
+- **RimPacts pins its client every day** [C]: while `puppetFaction` names it, its daily jobs put back goodwill and trust of 100, the
+  colony's ideology, five treaties, a stand-in leader and its tier's type, and its goodwill patch refuses any change between the colony and
+  the client. **So the move clears `puppetFaction` first**, before it changes anything else of the client's.
+- **RimPacts puts its marks on people back by itself** [C] (its works, the World War's stage, office and decisions, a new nation's
+  vigour): taking them off (MV6) is the move's last step, with the game paused, just before the player saves.
+- **Its truces delete themselves as they are read** [C] (`TruceActive`), so the move reads the dictionary itself.
+- **Our `FactionWars` missed RimPacts' World War** [C, fixed in Framework 0.654.0]: RimPacts keeps only a war between the two leaders on
+  its list and every other member's side in `wwSideByFaction`, so two members across the blocs read as at peace. Now they are at war.
+- **Text elsewhere names RimPacts' faction type** [C]: our own mail and satellite mail stamp `Rpt_Puppet_Industrial` on 25 letters in
+  PG21, and the Vanilla Expanded Framework lists RimPacts' faction types. Names only; nothing breaks when they no longer exist [I].
+
+### What RimPacts keeps, read in its build of 13 Dec 2026 [C]
+
+Everything is on one `RimPacts.WorldComponent_RimPacts` (its static `Instance`), read by name. Summarised in our own words from the
+decompiled build (`.local/decompiled/RimPacts-1.7-2026-12-13`); no code copied.
+
+| What | Where | PG21 (tick 70,626,345) |
+| --- | --- | --- |
+| The client (one only) | `puppetFaction`, `puppetTier`, `puppetLeaderPawn` (a colonist sent; away as an envoy, a world pawn of the colony's), `puppetLeaderStandin`, `puppetSettlers`; its works `ppBuilt` (one list for the client, each a kind and a level), works underway `ppWorks` | The Ryūmon Protectorate, `Rpt_Puppet_Industrial`, tier 2; six towns, Toxo and Crockett occupied by others; governor Damp Gutzez, away; labour office 1, barracks 2, fortress 2, immigration 2, arsenal 1 |
+| A work's price | Each `RptPuppetBuildingDef` prices a level by its tier (`CostFor`) | The fortress, arsenal and labour office cost 4,800 silver in all |
+| Wars and truces | `wars` (`WarPair`: sides, start), `truceUntil` (two load IDs to the tick it ends), NPC alliances `allyOf` | One war (the World War's leaders); 26 truces, all run out; two alliances |
+| The colony's treaties | `treaties` (`ActiveTreaty`: kind as a Def, faction, start, end or never) | 28: tribute 3, non-aggression 5, defence 1, trade 7, passage 1, alliance 3, the World War's bloc 8 |
+| The World War | `wwActive`, `wwBlocName1/2`, `wwCore1/2`, `wwSideByFaction`, `wwOccupier`, the goodwill before it in four lists `wwRelA/B/Prev/PrevKind` | The Rim Accord (8) against the Red Horizon Bloc (9, with the colony and its client); 158 towns occupied (the client holds 49, the colony 42); 113 pairs kept |
+| Its marks on people | Seven health conditions, five saved under RimPacts' own classes | 431 on people, the facilities' 160 the most |
+| Its other factions | The mercenary company (`mercCompanies`) and the hired mercenaries (`hmFaction`) | Ryūga and the Hired mercenaries, one person each |
+
+### Slice 4: the owner's answers (13 Dec 2026)
+
+Asked by card in the session [O]. The options as put, the chosen one first:
+
+| Card | Chosen | Also offered |
+| --- | --- | --- |
+| RimPacts' works are the client's, with levels; ours are a town's, with none: how do the barracks and the immigration bureau carry across? | **Level = towns** (the agent's lean): each level becomes that work in one town, the largest first | **One town each**, in the largest town, whatever its level. **Every town**: each matched work in all six towns |
+| The fortress, the arsenal and the labour office have no form of ours | **Silver back to you** (the agent's lean): what RimPacts charged for each level comes back to the colony, the look naming each and the sum first | **Silver to the client**, into its own towns' savings for works of ours. **Lost, named** in the look |
+| The colony's 28 treaties have no form of ours until the diplomacy slice | **Kept as a record**: saved as plain facts with their end dates, shown on a page, with no effect until diplomacy gives them one | **Dropped, goodwill kept** (the agent's lean): the treaties end, named in the look first; goodwill and allies stay as the game holds them |
+| RimPacts' two mercenary factions would break on load | **Ended cleanly** (the agent's lean): each marked beaten and its one person gone from the world before the save, both named in the look | **Become outlanders**, an ordinary faction type of the game's, keeping their names and people. **Left to the game**, which drops them on load with warnings |
+
+### Its steps [A]
+
+1. **The look** (MV1): built, below.
+2. **The client changes type, and what carries** (MV2, MV3): RimPacts' hold on it cleared first, its type swapped to ours for its tier, a
+   client state of ours made for it with its governor, settlers, works and loyalty, the refund paid.
+3. **Wars, truces, the treaties' record and the World War** (MV4, MV5), the player choosing to keep the World War or end it.
+4. **The mercenaries, the marks on people, the move's one button and the check afterwards** (MV6, MV7), with the save prompt; and the
+   look as a Companion page from the save.
+
+### Slice 4 as built
+
+- **Step 1, the look** (Radio Framework 0.444.0; row 2429). `RimPactsMove.Look` in `Services/ClientStates/RimPactsMove.cs` reads RimPacts
+  by name and changes nothing; every name it cannot find is listed in the look as a problem, and the move will refuse while there is one.
+  `Dialog_PhobosRimPactsLook` shows it, from **Moving off RimPacts** on the Ledger's Client states page, shown only while RimPacts is on.
+  **Cost**: once, when the window opens: RimPacts' lists, the world's towns and every person's health conditions; the window words its
+  lines then, not each frame.
+- **RimPacts' World War counts as war** (Framework 0.654.0; row 2430): `FactionWars.AtWar` also reads RimPacts' `wwActive` and
+  `wwSideByFaction` (gotchas above). `FactionWars.RimPactsWorldWarSide` gives a faction's side.
+- **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
+  of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
+  (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an
+  answer, stay the game's own; so do the replies to the player's clicks.
 
 ## An order of slices [A]
 
