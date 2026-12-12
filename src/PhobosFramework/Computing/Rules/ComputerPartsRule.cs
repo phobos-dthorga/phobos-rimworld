@@ -20,6 +20,9 @@ public enum PartRole
     Supply,
     /// <summary>How much hotter than the room the parts run, a degree for each watt (CK7, MH2).</summary>
     Cooler,
+    /// <summary>A machine mind fitted as a part (Framework 0.653.0; docs/development/computers-kit.md, the persona core analyst): runs the jobs a mind helps
+    /// <see cref="PartFigures.MindMultiplier"/> times as fast. A chassis takes none unless it says so.</summary>
+    Mind,
 }
 
 /// <summary>
@@ -39,7 +42,8 @@ public readonly record struct PartFigures(
     double SupplyWatts = 0,
     double SupplyEfficiency = 0,
     double CoolerCPerWatt = 0,
-    double IdleShare = ComputerPartsRule.DefaultIdleShare);
+    double IdleShare = ComputerPartsRule.DefaultIdleShare,
+    double MindMultiplier = 0);
 
 /// <summary>A part fitted in a machine, and how much of it still works (by its wear's stage, <see cref="Machines.MachinePartStages"/>): whole when sound, nought when failed.</summary>
 public readonly record struct FittedPart(PartFigures Figures, double Working = 1);
@@ -48,7 +52,7 @@ public readonly record struct FittedPart(PartFigures Figures, double Working = 1
 /// A chassis's slots by role (CK1). <see cref="Desktop"/> and <see cref="ServerRack"/> hold the record's [authored] counts; every chassis has
 /// one supply and one cooler unless it says otherwise.
 /// </summary>
-public readonly record struct ChassisSlots(int Processors, int Graphics, int Memory, int Storage, int Network, int Supplies = 1, int Coolers = 1)
+public readonly record struct ChassisSlots(int Processors, int Graphics, int Memory, int Storage, int Network, int Supplies = 1, int Coolers = 1, int Minds = 0)
 {
     /// <summary>A desktop: 1 processor, 1 graphics, 2 memory, 2 storage, 1 network (CK1).</summary>
     public static ChassisSlots Desktop => new(1, 1, 2, 2, 1);
@@ -66,6 +70,7 @@ public readonly record struct ChassisSlots(int Processors, int Graphics, int Mem
         PartRole.Network => Network,
         PartRole.Supply => Supplies,
         PartRole.Cooler => Coolers,
+        PartRole.Mind => Minds,
         _ => 0,
     };
 }
@@ -103,6 +108,8 @@ public enum ComputerFault
 /// <param name="WideMultiplier">What "wide" work is multiplied by: its graphics parts' multipliers added, or whole with none (CK3).</param>
 /// <param name="BusyWatts">What its parts draw at full work.</param>
 /// <param name="IdleWatts">What its parts draw idle (CK9).</param>
+/// <param name="MindMultiplier">What work a mind helps is multiplied by: its mind parts' multipliers added, or whole with none (the persona core analyst).</param>
+/// <param name="MindWorking">How much mind it has working: the working shares of its mind parts added, nought with none.</param>
 public readonly record struct ComputerSums(
     double WorkPerHour,
     double WideMultiplier,
@@ -113,8 +120,13 @@ public readonly record struct ComputerSums(
     double SupplyWatts,
     double SupplyEfficiency,
     double CoolerCPerWatt,
-    ComputerFault Fault)
+    ComputerFault Fault,
+    double MindMultiplier = 1,
+    double MindWorking = 0)
 {
+    /// <summary>Whether a mind part works in it.</summary>
+    public bool HasMind => MindWorking > 0;
+
     /// <summary>Whether the machine can run (heat aside).</summary>
     public bool Runs => Fault == ComputerFault.None;
 
@@ -137,7 +149,7 @@ public static class ComputerPartsRule
     /// <summary>The machine's figures from its fitted parts.</summary>
     public static ComputerSums Sum(IReadOnlyList<FittedPart> parts)
     {
-        double work = 0, wide = 0, memory = 0, storage = 0, busy = 0, idle = 0, supplyWatts = 0, efficiency = 0, cooler = 0;
+        double work = 0, wide = 0, memory = 0, storage = 0, busy = 0, idle = 0, supplyWatts = 0, efficiency = 0, cooler = 0, mind = 0, minds = 0;
         bool supply = false, cooled = false, processor = false;
         foreach (var part in parts)
         {
@@ -166,6 +178,10 @@ public static class ComputerPartsRule
                     if (f.SupplyWatts > supplyWatts) { supplyWatts = f.SupplyWatts; efficiency = f.SupplyEfficiency; }
                     supply = true;
                     break;
+                case PartRole.Mind:
+                    mind += f.MindMultiplier * working;
+                    minds += working;
+                    break;
                 case PartRole.Cooler:
                     // The best cooler fitted sets how hot the parts run.
                     cooler = cooled ? Math.Min(cooler, f.CoolerCPerWatt) : f.CoolerCPerWatt;
@@ -178,7 +194,7 @@ public static class ComputerPartsRule
             : !processor ? ComputerFault.NoProcessor
             : busy > supplyWatts + 1e-9 ? ComputerFault.SupplyTooSmall
             : ComputerFault.None;
-        return new ComputerSums(work, wide > 0 ? wide : 1, memory, storage, busy, idle, supplyWatts, efficiency, cooler, fault);
+        return new ComputerSums(work, wide > 0 ? wide : 1, memory, storage, busy, idle, supplyWatts, efficiency, cooler, fault, mind > 1 ? mind : 1, minds);
     }
 
     /// <summary>

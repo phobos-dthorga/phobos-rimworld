@@ -689,6 +689,8 @@
     "2428": [{"key": "radio.scope-missiles", "expect": {"missiles": ">= 1"}}],
     "2419": {"parts": {"heard": [{"key": "radio.launch-telemetry", "expect": {"heardKm": "> 0"}}], "lost": [{"key": "radio.launch-telemetry-lost", "expect": {"lostKm": "> 0"}}]}},
     "2418": [{"key": "framework.launch-propellant", "expect": {"thickening": ">= 1"}}],
+    "2426": [{"key": "radio.recon-workup-mind"}],
+    "2427": [{"key": "computing.job-mind", "expect": {"mind": ">= 2"}}],
     "2416": [{"key": "radio.recon-workup-neural"}],
     "2409": {"parts": {"nothing changed": [{"key": "radio.recon-workup-compared", "variant": "same"}], "what changed": [{"key": "radio.recon-workup-compared", "variant": "changed"}]}},
     "2408": {"parts": {"queued by itself": [{"key": "radio.recon-workup-queued"}], "worked up": [{"key": "radio.recon-workup"}]}},

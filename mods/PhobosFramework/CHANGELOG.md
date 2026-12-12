@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.653.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A mind as a computer part** (your cards of 13 Dec 2026: "A new part, Mind" and "Jobs marked for a mind"). The computers kit has a new
+  part role, the mind, with its own slots in a chassis, and a kind of job can say a mind helps it: a machine with a mind fitted runs that
+  work its mind's times faster. A part found rather than made can wait for research before it may be fitted, shown greyed with its reason.
+  For modders: mindMultiplier and fitResearch on a part, minds on a chassis, mind on a kind of job.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-persona-core-analyst-as-built-framework-0653))
+
 ## [0.651.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

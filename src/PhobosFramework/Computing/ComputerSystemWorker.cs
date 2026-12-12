@@ -144,6 +144,8 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
     public string? Refusal(CompPhobosMachine machine, ThingDef item, IReadOnlyList<ThingDef> after)
     {
         if (Chassis(machine.parent.def) is not { } chassis || item.GetModExtension<PhobosComputerPartExtension>() is not { } part) return null;
+        if (part.fitResearch is { IsFinished: false } research)
+            return "PhobosComputing_RefuseResearch".Translate(item.label.Named("PART"), research.label.Named("RESEARCH")).Resolve();
         var figures = new List<PartFigures>();
         foreach (ThingDef def in after)
         {
@@ -171,6 +173,7 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
             PartRole.Network => "PhobosComputing_AddsNetwork".Translate(watts.Named("WATTS")).Resolve(),
             PartRole.Supply => "PhobosComputing_AddsSupply".Translate(f.supplyWatts.ToString("0").Named("MOST"), f.supplyEfficiency.ToStringPercent().Named("EFFICIENCY")).Resolve(),
             PartRole.Cooler => "PhobosComputing_AddsCooler".Translate(f.coolerCPerWatt.ToString("0.00").Named("FIGURE")).Resolve(),
+            PartRole.Mind => "PhobosComputing_AddsMind".Translate(f.mindMultiplier.ToString("0.#").Named("TIMES"), watts.Named("WATTS")).Resolve(),
             _ => "",
         };
     }
@@ -196,6 +199,7 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         double partC = MachineHeatRule.PartTemperature(machine.Ambient, ComputerPartsRule.DrawAt(sums, 1), sums.CoolerCPerWatt);
         into.Add(("PhobosComputing_TotalWork".Translate(), sums.WorkPerHour.ToString("0")));
         into.Add(("PhobosComputing_TotalWide".Translate(), "x" + sums.WideMultiplier.ToString("0.#")));
+        if (Chassis(machine.parent.def) is { minds: > 0 }) into.Add(("PhobosComputing_TotalMind".Translate(), sums.HasMind ? "x" + sums.MindMultiplier.ToString("0.#") : "-"));
         into.Add(("PhobosComputing_TotalMemory".Translate(), "PhobosComputing_Gigabytes".Translate(sums.MemoryGb.ToString("0").Named("GB"))));
         into.Add(("PhobosComputing_TotalStorage".Translate(), StorageSize(sums.StorageGb)));
         into.Add(("PhobosComputing_TotalDraw".Translate(), "PhobosComputing_DrawBusyIdle".Translate(wall.ToString("0").Named("BUSY"), idle.ToString("0").Named("IDLE"))));

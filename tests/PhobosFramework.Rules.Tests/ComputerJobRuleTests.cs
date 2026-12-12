@@ -56,4 +56,14 @@ public class ComputerJobRuleTests
         Assert.Equal(1, ComputerJobRule.BusyShare(true));
         Assert.Equal(0, ComputerJobRule.BusyShare(false));
     }
+
+    [Fact]
+    public void A_mind_speeds_only_the_work_a_mind_helps()
+    {
+        // 250 work an hour, x4 wide, a mind x10 (Framework 0.653.0 [authored]).
+        Assert.Equal(10000, ComputerJobRule.UnitsPerHour(250, 4, true, 2, 16, 1, mind: true, mindMultiplier: 10), 6);
+        Assert.Equal(1000, ComputerJobRule.UnitsPerHour(250, 4, true, 2, 16, 1, mind: false, mindMultiplier: 10), 6);
+        // No mind fitted: the multiplier is whole.
+        Assert.Equal(1000, ComputerJobRule.UnitsPerHour(250, 4, true, 2, 16, 1, mind: true, mindMultiplier: 1), 6);
+    }
 }

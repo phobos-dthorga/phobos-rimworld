@@ -22,6 +22,9 @@ public class PhobosComputerJobDef : Def
     public float work = 100f;
     public float memoryGb = 1f;
     public bool wide;
+    /// <summary>A mind helps it (Framework 0.653.0): a machine with a mind part runs it <see cref="PhobosComputerPartExtension.mindMultiplier"/> times as fast.
+    /// Read from the kind, never saved on a job.</summary>
+    public bool mind;
     /// <summary>It runs while nothing is queued, for as long as its worker has work for it, instead of from a queue.</summary>
     public bool standing;
     /// <summary>The kind of notice a finished job of it is told by (the owner's card of 13 Dec 2026: one sender per kind of job).</summary>
@@ -151,7 +154,8 @@ public class CompPhobosComputerJobs : ThingComp
     public double RateOf(ComputerJob job)
     {
         ComputerSums sums = Sums;
-        return ComputerJobRule.UnitsPerHour(sums.WorkPerHour, sums.WideMultiplier, job.wide, job.memoryGb, sums.MemoryGb, Speed);
+        return ComputerJobRule.UnitsPerHour(sums.WorkPerHour, sums.WideMultiplier, job.wide, job.memoryGb, sums.MemoryGb, Speed, job.def?.mind == true,
+            sums.MindMultiplier);
     }
 
     public override void PostExposeData()
@@ -202,6 +206,8 @@ public class CompPhobosComputerJobs : ThingComp
                 bool whole = ComputerJobRule.Settle(ref progress, job.work, now, rate);
                 (job.done, job.at) = (progress.Done, progress.At);
                 busy = rate > 0;
+                if (busy && job.def.mind && Seen.Wants("computing.job-mind", parent) && Sums is { HasMind: true } sums)
+                    Seen.Note("computing.job-mind", parent, job.label + " at x" + sums.MindMultiplier.ToString("0.#"), values: new[] { new KeyValuePair<string, double>("mind", sums.MindMultiplier) });
                 if (!job.shortTold && rate > 0 && ComputerJobRule.Short(job.memoryGb, Sums.MemoryGb)) TellShort(job);
                 if (!whole) break;
                 jobs.RemoveAt(0);

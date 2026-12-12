@@ -31,6 +31,18 @@ No setting of this mod is new or changed. The new notice kind, launch telemetry,
   every figure is authored.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#launch-telemetry-13-dec-2026))
 
+## [0.441.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **The persona core analyst** (your far-future card of 13 Dec 2026, and "A new part, Mind"). New Spacer research after neural picture
+  analysis lets a server rack take the game's persona core in its one mind slot. With it the rack works up recon pictures ten times as
+  fast, finds things in pictures four times as coarse as the eye reads, and lists them by threat. It draws 300 W, never wears, and comes
+  out whole. A rogue core, your card for its risk, is designed and comes in a later version.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-persona-core-analyst-as-built-framework-0653))
+
 ## [0.439.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
