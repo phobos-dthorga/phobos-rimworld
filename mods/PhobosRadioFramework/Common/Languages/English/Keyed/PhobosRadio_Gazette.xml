@@ -26,6 +26,11 @@
   <PhobosGazette_TownHit>{PLACE} was struck from the air.</PhobosGazette_TownHit>
   <PhobosGazette_Nuclear>A nuclear blast struck {PLACE}.</PhobosGazette_Nuclear>
   <PhobosGazette_NewOwner>{PLACE} has changed hands.</PhobosGazette_NewOwner>
+  <PhobosGazette_WarPrelude>War clouds: the quarrel between {WHO} and {WHAT} is drawing in half the world.</PhobosGazette_WarPrelude>
+  <PhobosGazette_WarBegan>The great war has begun: {WHO} against {WHAT}.</PhobosGazette_WarBegan>
+  <PhobosGazette_WarPeace>Peace at last: {WHO} prevails over {WHAT}, and sets the terms.</PhobosGazette_WarPeace>
+  <PhobosGazette_WarCeasefire>The guns fall silent: {WHO} and {WHAT}, both worn out, agree a ceasefire where they stand.</PhobosGazette_WarCeasefire>
+  <PhobosGazette_WarCooled>The quarrel between {WHO} and {WHAT} has cooled, and the great war feared did not come.</PhobosGazette_WarCooled>
   <PhobosGazette_Robbed>A party from {PLACE} was robbed on the road, losing {SILVER} of goods.</PhobosGazette_Robbed>
   <PhobosGazette_PoorHarvest>Crops at {PLACE} grew {SHARE} less than usual this week.</PhobosGazette_PoorHarvest>
   <PhobosGazette_GoodHarvest>Crops at {PLACE} grew {SHARE} more than usual this week.</PhobosGazette_GoodHarvest>

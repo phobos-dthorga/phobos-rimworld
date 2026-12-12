@@ -96,6 +96,12 @@
     <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosWarTowns</letterClass>
   </LetterDef>
 
+  <!-- A World War to come (WW4, WW9, Radio 0.428.0): join a side or stay out, until the prelude ends. -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_WorldWarPrelude</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosWarPrelude</letterClass>
+  </LetterDef>
+
   <!-- Works in client towns (CS9, Radio 0.411.0; the owner's card of 12 Dec 2026, "Five with real effects"). Every figure is the agent's [A]. -->
   <Phobos.Radio.Services.PhobosClientWorkDef>
     <defName>PhobosRadio_ClientWorkRadioStation</defName>

@@ -10,8 +10,9 @@ of its own (WR8) before that move. **Slice 1's four answers are in too** ([below
 **Slice 3, a World War of ours, is designed** (WW1 to WW12, with the owner's five answers of 12 Dec 2026;
 [below](#slice-3-a-world-war-of-ours-designed-12-dec-2026)), **and being built on the owner's word of 13 Dec 2026**: WW2 (who holds a
 town), WW1, WW3 and WW8 (our war list, blocs and relations; Radio Framework 0.422.0, Framework 0.635.0), and WW5 to WW7 (fronts,
-weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) are built, begun from dev actions; how a war
-grows into a World War, the player's part, the news and the setting (WW4, WW9, WW11, WW12) are not yet.
+weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) and WW4, WW9, WW11 and WW12 (a war grows
+into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
+so slice 3 is built whole; the move off RimPacts (slice 4) is not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -462,7 +463,32 @@ Asked by card in the session; all five as the agent leaned [O]. The options as p
   until each has an answer, and a letter (`ChoiceLetter_PhobosWarTowns`, not dismissed by a right click) opens `Dialog_PhobosWarTowns`:
   to the nearest client state, the nearest ally of the colony's bloc (never a client), or back, one at a time or all at once. A town with
   the colony's people on its map waits until they leave [A]. The colony's towns on the losing side go back like any loser's.
-- **The player guide waits for step 4**: until a World War of ours can begin in play (WW4), players meet none of this.
+- **Step 4's card** (13 Dec 2026, asked in the session; as the agent leaned [O]): until the wars slice (WR1 to WR8) gives us wars of our
+  own, where does the war WW4 grows from come from? Chosen: **Hostile neighbours**: two factions that are hostile, could ever make peace
+  (no permanent enemies), and have towns within the 40-tile front reach count as a war, weighed once a quadrum. Also offered: **Wait for
+  the wars slice** (no new World War until WR is built; only dev actions begin one), and **Any hostile pair** (pirates and other
+  permanent enemies included, wherever their towns lie).
+- **WW4, growth** (Framework 0.641.0, Radio Framework 0.428.0; row 2390). `GameComponent_PhobosWarEngine`'s quadrum turn, after the
+  fronts, calls `WorldWarKeeper.Grow` (in `WorldWarKeeper.Growth.cs`) when no World War of ours is fought or waiting and none looms. Its
+  wars are our list's fought wars plus the hostile neighbours above; the colony and its client states never lead one [A]. Each war's
+  sides are drawn as `DrawBlocs` draws them (`WorldWarRule.DrawnTo`: goodwill 75 or more with a leader, or allied, draws a faction to it;
+  drawn to both, it stays out), the colony left out; past `WorldWarRule.Grows`' two in five of the world's towns (the colony's own
+  homes not counted) it may grow, and the one drawing the most does. Its prelude (`WarPrelude`, saved on the engine as
+  `PhobosWarEngine_Prelude`) lasts seven days [A]. When it ends, a pair still hostile (or at war by our list) with both able to lead
+  begins the World War, its blocs drawn again as the world stands then and named after their leaders ("Name's alliance" [A]); otherwise
+  it has cooled and a letter says so. **Cost**: once a quadrum, every pair of factions with towns and their towns' distances, and the
+  blocs drawn once per war found; nothing between quadrums.
+- **WW9, the player's part** (rows 2391, 2392). The prelude's letter (`ChoiceLetter_PhobosWarPrelude`, open until the prelude ends)
+  offers joining either side or staying out; joining a side whose leader is hostile to the colony is refused with its reason [A]. No
+  answer is staying out [A]. A colony that joins is drawn into that bloc, its client states with it (WW10), and the war's relations set
+  its ties as any member's (WW8).
+- **WW11, the news** (row 2393). The prelude, the start, the peace or ceasefire, and a war that cooled each go to the radio log's world
+  news and to the gazette, as a new story kind `War` (saved as the last kind, so older saves read as before). A fallen town is told as
+  before, by `TownOwners`' change of holder; a bloc asking for peace is told by the peace's own letter.
+- **WW12, the setting** (row 2394): **World wars may begin**, Radio Framework, after Client states, on by default. Off, the quadrum's
+  look for a war does nothing; a World War already fought or looming goes on. The dev action looks whatever the setting.
+- **Dev actions** (Radio Framework 0.428.0): look for a war to grow into a World War now, and end the prelude now; "what our war list
+  holds" names a looming war and the colony's answer.
 
 **Before building** [A]: figures marked [A] above (8 tiles, half again stronger, half the starting towns, two years, 40%, goodwill 75,
 truces of two years) are ballparks to tune with `economy-replay.py`-style runs on the owner's save before they ship. The fronts' figures

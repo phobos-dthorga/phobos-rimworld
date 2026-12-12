@@ -49,6 +49,14 @@ public sealed class WorldWarFigures
     // Peace (WW7).
     /// <summary>How long the truces between the blocs' members last, in days: two years.</summary>
     public int truceDays = 120;
+
+    // Growth (WW4), checked once a quadrum.
+    /// <summary>Goodwill with a war's side at which a faction is drawn in with it (or the game's ally standing).</summary>
+    public int drawnGoodwill = 75;
+    /// <summary>The share of the world's towns two sides so drawn must hold for their war to become a World War: more than this.</summary>
+    public float worldShare = 0.4f;
+    /// <summary>Days between the war being seen to grow and the World War beginning, told by radio and the gazette, for the colony to choose its part.</summary>
+    public int preludeDays = 7;
 }
 
 /// <summary>How a World War stands after a quadrum's measure (WW6).</summary>
@@ -220,6 +228,18 @@ public static class WorldWarRule
         WorldWarEnd.SecondWins => occupierSide == 2,
         _ => false,
     };
+
+    /// <summary>Whether a faction is drawn into a war on a side (WW4): its goodwill with that side's leader is high enough, or it is the game's ally.</summary>
+    public static bool Drawn(int goodwill, bool ally, WorldWarFigures f) => ally || goodwill >= f.drawnGoodwill;
+
+    /// <summary>
+    /// Which side a faction is drawn to between two leaders (WW4): 1 or 2, or 0 where it is drawn to both or neither, as one torn between friends
+    /// stays out.
+    /// </summary>
+    public static int DrawnTo(bool toFirst, bool toSecond) => toFirst == toSecond ? 0 : toFirst ? 1 : 2;
+
+    /// <summary>Whether a war whose two sides hold so many of the world's towns becomes a World War (WW4): more than <see cref="WorldWarFigures.worldShare"/>.</summary>
+    public static bool Grows(int townsDrawn, int townsAll, WorldWarFigures f) => townsAll > 0 && (double)townsDrawn / townsAll > f.worldShare;
 
     /// <summary>Whether a truce that ends at <paramref name="truceEnds"/> still holds at <paramref name="now"/>; a truce of -1 was never made.</summary>
     public static bool TruceHolds(int now, int truceEnds) => truceEnds >= 0 && now < truceEnds;
