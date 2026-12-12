@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.418.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **The passes window and the planner show the fast downlink** (your answer: "Yes, in a later slice"). A home's card for a recon satellite
+  adds a row beside the 70 cm take: Fast down for the pass, and Fast down in a day, or Fast down now while it is up; the tip names the
+  station that hears it. A home that cannot hear it says what it lacks: a satellite dish with an X-band feed, and a station with an X-band
+  receiver on its coax. Sorting by the most carried counts whichever way brings more. The planner's Needs view gives each home a line with
+  what the fast downlinks bring it in a day, and by which station, so you can see where a dish would pay.
+
+### Save compatibility
+
+- Nothing new is saved.
+
 ## [0.417.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
