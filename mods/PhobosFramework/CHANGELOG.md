@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.636.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A launcher of the satellite kit can name a launch look**, so a rocket going up from it rises with the launch kit's flame, ground
+  cloud and smoke column in place of a plain picture and a few puffs. A launcher that names none launches as before. D'thorga Radio
+  Framework's launch silo is the first to use it. For modders: CompProperties_PhobosLauncher has look and bodyTexPath, and
+  LaunchKit.PlayFrom plays a launch from a building, opening its hatch for a cold launch and setting off its backblast for a hot one.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-satellite-rocket-on-the-kit-13-dec-2026))
+
+### Changed
+
+- **A launch look's smoke may live at most 600 ticks**, the longest the map's smoke budget counts, so no look can lay more smoke than the
+  budget allows. A look asking for longer is refused with an error at start-up; the looks we ship are all within it.
+
 ## [0.635.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

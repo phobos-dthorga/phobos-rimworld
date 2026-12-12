@@ -637,6 +637,7 @@
     "2368": [{"key": "radio.satellite-missile-launch", "variant": "hot"}, {"key": "radio.satellite-missile-hit"}],
     "2369": [{"key": "radio.satellite-missile-launch", "variant": "cold"}],
     "2370": [{"key": "radio.satellite-missile-launch", "variant": "hot"}],
+    "2379": [{"key": "framework.launch-play", "variant": "PhobosRadio_LaunchRocket"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

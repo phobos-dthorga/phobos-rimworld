@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Launch;
 using Phobos.Framework.WorldMap;
 
 namespace Phobos.Framework.Space;
@@ -59,8 +60,15 @@ public enum LaunchBlock { None, NoMap, NotOnGround, NotLoaded, NoPower, Roofed }
 /// <summary>A launcher's figures (D'thorga Framework 0.598.0, SK8): what rises from it, what it launches when nothing was noted, and the key it saves its load under.</summary>
 public class CompProperties_PhobosLauncher : CompProperties
 {
-    /// <summary>The skyfaller that rises from it as it launches; none: nothing is seen to rise.</summary>
+    /// <summary>The skyfaller that rises from it as it launches; none: nothing is seen to rise. Not used when it names a <see cref="look"/>.</summary>
     public ThingDef? rocket;
+    /// <summary>
+    /// How its launch looks, by the launch kit (Framework 0.636.0, LK10 in docs/development/launch-kit.md): the rocket rises from it with the kit's
+    /// flame and smoke, in place of <see cref="rocket"/> and the old puffs. None: the old way, so a launcher that names no look is unchanged.
+    /// </summary>
+    public PhobosLaunchLookDef? look;
+    /// <summary>The rising rocket's picture for a <see cref="look"/>, pointing up the screen; empty: only its flame and smoke are seen.</summary>
+    [NoTranslate] public string bodyTexPath = "";
     /// <summary>The payload launched when a load was not noted (one loaded before the launcher noted loads).</summary>
     public ThingDef? defaultPayload;
     /// <summary>The name its loaded payload is saved under; a mod whose saves already hold another gives that.</summary>
@@ -167,7 +175,7 @@ public class CompPhobosLauncher : ThingComp
 
     /// <summary>
     /// Launches what is loaded: it is spent from the launcher, goes up as its kind's world object over the launcher's tile, and the rocket rises
-    /// with smoke. Null, and nothing spent, when it cannot (<see cref="Refusal"/> says why) or the payload names no kind. Messages and letters
+    /// with smoke (by its <see cref="CompProperties_PhobosLauncher.look"/> where it names one). Null, and nothing spent, when it cannot (<see cref="Refusal"/> says why) or the payload names no kind. Messages and letters
     /// are the caller's. The parts fitted to the payload go up with it (<see cref="WorldObject_PhobosSpaceThing.Fitted"/>, Framework 0.617.0),
     /// set before <paramref name="prepare"/> runs.
     /// </summary>
@@ -185,6 +193,12 @@ public class CompPhobosLauncher : ThingComp
             one.Fit(fitted);
             prepare?.Invoke(one, payload!);
         });
+        if (Props.look is { } look)
+        {
+            // Framework 0.636.0 (LK10): the launch kit plays it, with the launcher's hatch or backblast where it has one.
+            LaunchKit.PlayFrom(parent, look, Props.bodyTexPath.NullOrEmpty() ? null : LaunchKit.BodyMaterial(Props.bodyTexPath));
+            return thing;
+        }
         if (Props.rocket != null) SkyfallerMaker.SpawnSkyfaller(Props.rocket, parent.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(parent.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(parent.TrueCenter(), map, 3f);

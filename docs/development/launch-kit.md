@@ -2,7 +2,8 @@
 
 **Status (13 Dec 2026):** LK1 to LK8 are built (Framework 0.634.0), with the recon satellites' anti-satellite missile as the first user
 (Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
-[what was built](#what-was-built-13-dec-2026). Not built: LK9 and LK10, the next slice. Rows LK1 to LK10.
+[what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
+0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)). Not built: the SAM's half of LK9. Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -110,6 +111,29 @@ Framework 0.634.0 and Radio Framework 0.421.0. Where the build differs from the 
 - **LK8, the ripple** [C]: a map's launches start at least 15 ticks apart [A].
 - **Not saved**: a play in flight is lost on a save and load; the missile's hit still comes, as it is kept by the watchers' game component.
 - **Not measured yet**: the cost with `perf.py` on the owner's colony, to be asked for before the Workshop upload.
+
+## The satellite rocket on the kit (13 Dec 2026)
+
+Framework 0.636.0 and Radio Framework 0.423.0: LK10, and the satellite rocket's half of LK9.
+
+- **LK10** [C]: `CompProperties_PhobosLauncher` gains `look` and `bodyTexPath`. A launcher that names a look launches through the kit, in place
+  of its `rocket` skyfaller and the 12 plain puffs and glow; one that names none launches as before, so no other mod's launcher changes [A].
+- **One place for the launcher's parts** [C]: `LaunchKit.PlayFrom(launcher, look, body)` opens a hatch for a cold look and waits for it, and
+  sets off a backblast for a hot one. The anti-satellite missile and the satellite kit's launcher both call it, so the rule is written once.
+- **The rocket's look** [authored]: `PhobosRadio_LaunchRocket` in Radio's Defs, a heavier hot launch than the Framework's two: a flame 2.4 cells
+  at the core (the missile's 1.6), a ground cloud of 24 puffs (14), a slower climb (0.0035 cells a tick a tick, 0.006), 300 ticks of play
+  (240), a shake of 1.2 (0.8). The picture is the rocket's own, 2 by 3 cells and pointing up; its nozzle 1.35 cells below the centre, measured
+  from the picture (the nozzle's foot at 95 % of its height) and the same as the skyfaller drew it.
+- **The satellite silo has no backblast** [A]: adding one would hurt colonists near a silo that never hurt them, a gameplay change for the
+  owner's word, not this slice's.
+- **The old rocket stays, unspawned** [C]: `PhobosRocketLeaving` and its Def `PhobosRadio_RocketLeaving` are kept. A skyfaller is saved like
+  any thing on a map, so a save made during its 60-tick climb holds one; the newest save holds none (`query-save.py search RocketLeaving`).
+- **The budget's longest puff is a named figure** [C]: `LaunchRule.LongestPuffTicks` (600), which the map's budget counts every puff as
+  living. A look asking for longer-lived smoke is refused at start-up, so it can never be under-counted.
+- **Cost, stated before it was built**: nothing between launches. During one, on the map it is on and while on screen: at most 6 puffs a tick
+  at Normal while the column is in view (about 150 ticks at a usual zoom before the rocket leaves the screen, so under 1,000 puffs) and one
+  burst of 24, against the map's cap of 3,000; three meshes a frame. The skyfaller it replaces laid about 45 flecks in all. A satellite
+  launch is rare (one a satellite), so the larger figure is spent seldom. Still to be measured with the rest of the kit.
 
 ## The owner's cards of 12 Dec 2026
 
