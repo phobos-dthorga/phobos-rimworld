@@ -165,6 +165,9 @@ public sealed class GameComponent_PhobosClients : GameComponent
     {
     }
 
+    /// <summary>Keeps our client faction types out of VEF's "New faction" window, before it looks (<see cref="ClientDiscovery"/>).</summary>
+    public override void FinalizeInit() => ClientDiscovery.Hide();
+
     public static GameComponent_PhobosClients? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosClients>();
 
     public IReadOnlyList<ClientState> Clients => clients;

@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.409.1] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Fixed
+
+- **Vanilla Expanded Framework no longer offers our client faction types** in its "New faction" window when a save is loaded (the owner,
+  12 Dec 2026, from a screenshot of "New faction: Client tribe"). A client faction is only made by founding or taking a town; one added
+  from that window would have been nobody's client. Each load now adds the five client types to VEF's own list of factions not to offer,
+  whatever the Client states setting says. Saves where "Don't ask for this faction again" was already pressed are unchanged.
+
 ## [0.409.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
