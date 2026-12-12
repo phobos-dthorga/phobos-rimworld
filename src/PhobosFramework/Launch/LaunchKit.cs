@@ -116,13 +116,13 @@ public static class LaunchKit
     /// <summary>The body material for a picture: transparent, so the body can fade as it leaves.</summary>
     public static Material BodyMaterial(string texPath) => MaterialPool.MatFrom(texPath, ShaderDatabase.Transparent);
 
-    static readonly Dictionary<string, Material> plates = new();
+    static readonly Dictionary<string, Material> pictures = new();
 
-    /// <summary>The falling plate's picture for a look, or null for one with none.</summary>
-    internal static Material? Plate(PhobosLaunchLookDef look)
+    /// <summary>A look's own picture (its falling plate, its upper stage, its booster), made once; null for none.</summary>
+    internal static Material? Picture(string texPath)
     {
-        if (look.plateTexPath.NullOrEmpty()) return null;
-        if (!plates.TryGetValue(look.plateTexPath, out Material? material)) plates[look.plateTexPath] = material = BodyMaterial(look.plateTexPath);
+        if (texPath.NullOrEmpty()) return null;
+        if (!pictures.TryGetValue(texPath, out Material? material)) pictures[texPath] = material = BodyMaterial(texPath);
         return material;
     }
 

@@ -27,6 +27,18 @@ No setting is new or changed. Each computer has its own **Help research when idl
   its heat stages come into play. The fitting window's heat and chip figures are now those at work.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
 
+## [0.647.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A rocket's booster falls away** (your answer of 13 Dec 2026: "Booster falls away"). When a booster burns out, the rocket's picture
+  becomes its upper stage, its flame moves up to the joint, a ring of gas marks the parting, and the booster falls back, tumbling and
+  fading. Every figure is authored. For modders: the look's stageTexPath, stageNozzleBelow, boosterTexPath, boosterSize, boosterBelow and
+  boosterFallTicks, with boosterTicks.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-booster-falls-away-13-dec-2026))
+
 ## [0.646.0] - 2026-12-13 - Draft
 
 No setting is new or changed. How loud each kind of report is, you choose on the mailbox's Senders page in each game.

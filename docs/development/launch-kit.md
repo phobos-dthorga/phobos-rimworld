@@ -236,6 +236,24 @@ said our SAMs steer smoothly, so they would show only now and then).
 - **Cost, stated before it was built**: one angle a tick a moving play, and at most two puffs every 3 ticks while it turns sharply, counted
   against the map's budget.
 
+## The booster falls away (13 Dec 2026)
+
+Framework 0.647.0 and Radio Framework 0.433.0, the last of the owner's three picks of 13 Dec 2026 ("Booster falls away").
+
+- **What it is** [C]: a look can name a stage picture and a booster picture (`stageTexPath`, `boosterTexPath`). When the booster's burn
+  ends (`boosterTicks` after ignition), the body's picture becomes the upper stage, the nozzle and its flame move up to the joint
+  (`stageNozzleBelow`), and a small ring of gas marks the parting. The booster coasts on with the speed it had, slows, falls back, drifts
+  aside and tumbles as it fades, over `boosterFallTicks` (90) [authored]. A look with a stage picture and no booster burn is refused at
+  load.
+- **The satellite rocket** is the one look with it: its booster burns 90 ticks [authored], about 15 cells up, and the stage then flies on
+  at 0.7 of its thrust [authored]. Its two pictures are cut by script (`assets/phobos-radio/cut_rocket_stages.py`) from the rocket's own
+  picture, at the middle of the dark band at its stage joint: **agent choice**, made overnight instead of the two paid pictures the agent
+  first described, since a cut costs nothing and matches the rocket exactly. A paid redraw of either stays open if the cut looks wrong.
+- **Not taken**: the booster lying on the ground afterwards, or doing damage where it lands. It is a picture only, and is gone before it
+  would land.
+- **Cost, stated before it was built**: one check a tick a play until it stages; then one more picture drawn a frame for 90 ticks, and six
+  puffs once, counted against the map's budget. The two pictures are made once and kept.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

@@ -646,6 +646,14 @@
     <accel>0.0035</accel>
     <playTicks>300</playTicks>
     <nozzleBelow>1.35</nozzleBelow>
+    <!-- Framework 0.647.0: the booster burns 90 ticks, then falls away (the owner's card of 13 Dec 2026); its two pictures are cut by script from the rocket's own. -->
+    <boosterTicks>90</boosterTicks>
+    <sustain>0.7</sustain>
+    <stageTexPath>Phobos/Radio/Things/Satellites/RocketStage</stageTexPath>
+    <stageNozzleBelow>0.68</stageNozzleBelow>
+    <boosterTexPath>Phobos/Radio/Things/Satellites/RocketBooster</boosterTexPath>
+    <boosterSize>(2, 0.82)</boosterSize>
+    <boosterBelow>1.09</boosterBelow>
     <bodySize>(2, 3)</bodySize>
     <puffSize>1.7</puffSize>
     <puffLifeTicks>540</puffLifeTicks>
