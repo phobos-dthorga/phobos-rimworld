@@ -313,4 +313,5 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   six tiles of the track (three times the camera's strip), is taken by turning the satellite, at the sharpness of a strip's edge
   [simplification]; each turn uses one of twenty in its life, spent only once a picture is taken. Out of fuel, it pictures only along its
   track, as before. The inspect text counts what is left; the planner's fleet view does not show it yet. Others' satellites take no close looks.
-- **Next**: RS23 (shooting one down), on the owner's answer on the Decisions page.
+- **Next**: RS23 (ending a watch): a question on the Decisions page (`recon-rs23-shoot-down`): our own ground-to-orbit missile [A's lean],
+  a dazzler that blinds a pass, both, or leave it. Also open from RS7: the passes window and planner showing the fast downlink [O: a later slice].
