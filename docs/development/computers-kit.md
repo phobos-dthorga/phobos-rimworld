@@ -262,6 +262,38 @@ its rating. A full rack (two fast processors, two graphics cards, eight memory p
 parts: on the stock fan it would run 101 °C over the room and never start; on a liquid loop, 42 °C over. The mock-up runs these sums,
 and `MachineHeatRuleTests` and `ComputerPartsRuleTests` hold the rule to them.
 
+## The first machines and parts, as planned (D'thorga Radio Framework, waiting for their pictures)
+
+The desktop and server rack (CK1) and these sixteen parts are D'thorga Radio Framework's, written once the owner has picked their
+pictures (the owner's rule: a good part with its real art before the first test). **The paid request is waiting in D'thorga
+Companion** (`assets/phobos-radio/requests/computers-paid.json`, one try each, at most about US$1.82 by its dry run). Every figure is
+the record's above [authored]; **the lives are new here** [A, for the owner to revise]: the record never gave them. A game year is 60
+days, 1,440 hours, so a part running all day lasts as many game years as its life over 1,440, half that while it runs hot (CK8).
+
+| Part | Role | Figures | Life, hours [A] | Runs all day, lasts |
+| --- | --- | --- | --- | --- |
+| Processor, plain | Processor | 100 work an hour, 65 W | 14,400 | 10 game years |
+| Processor, fast | Processor | 250 work an hour, 125 W | 14,400 | 10 years |
+| Graphics card | Graphics | x4 on wide work, 250 W | 8,640 | 6 years |
+| Memory, small | Memory | 8 GB, 3 W | 14,400 | 10 years |
+| Memory, large | Memory | 32 GB, 5 W | 14,400 | 10 years |
+| Hard disk | Storage | 500 GB, 100 MB/s, 8 W | 5,760 | 4 years |
+| Solid-state disk | Storage | 250 GB, 400 MB/s, 3 W | 8,640 | 6 years |
+| Tape drive, old | Storage | 100 GB, 20 MB/s, 15 W [A] | 7,200 | 5 years |
+| Tape drive, modern | Storage | 2 TB, 150 MB/s, 20 W [A] | 7,200 | 5 years |
+| Network card | Network | 3 W [A]; joins the cable network once it is built (slice 6) | 14,400 | 10 years |
+| Power supply, small | Supply | 300 W at 80% | 7,200 | 5 years |
+| Power supply, medium | Supply | 600 W at 85% | 8,640 | 6 years |
+| Power supply, large | Supply | 1,200 W at 90% | 10,080 | 7 years |
+| Cooler, stock fan | Cooler | 0.12 °C a watt | 4,320 | 3 years |
+| Cooler, tower | Cooler | 0.08 °C a watt | 8,640 | 6 years |
+| Cooler, liquid loop | Cooler | 0.05 °C a watt, 5 W for its pump [A] | 5,760 | 4 years |
+
+The desktop is a 2 by 1 desk (CK1's slots: 1, 1, 2, 2, 1); the rack a 1 by 1 cabinet (2, 2, 8, 8, 2). Both shed at rank 2 [A] of
+three (MS8), so lights and fridges may stay on longer. Research [A]: a "computers" project after the Radio's software radio gates the
+desktop and the plain parts; "servers" after it gates the rack, the fast processor, the large memory, the modern tape and the large
+supply and liquid loop. The parts are made at the game's fabrication bench, like the field laptop.
+
 ## The mock-up
 
 A private page that runs this record's figures: fit parts into a chassis, set the room's temperature and the network's kind, and
