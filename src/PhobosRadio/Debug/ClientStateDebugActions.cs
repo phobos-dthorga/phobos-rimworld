@@ -48,6 +48,14 @@ public static class ClientStateDebugActions
     [DebugAction(Category, "Moving off RimPacts: carry the wars, end the World War (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void MoveWarsEnd() => MoveWarsNow(WorldWarCarry.End);
 
+    /// <summary>The move's check afterwards alone (MV7): what of RimPacts' the save still holds that would be lost or break without it. Changes nothing.</summary>
+    [DebugAction(Category, "Moving off RimPacts: what is still RimPacts'", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void CheckLeft()
+    {
+        List<string> left = RimPactsMove.Check();
+        Say(left.Count == 0 ? "Nothing of RimPacts' is left that would be lost: the save is ready to switch it off." : "Still RimPacts': " + string.Join(", ", left) + ".");
+    }
+
     static void MoveWarsNow(WorldWarCarry carry)
     {
         if (RimPactsMove.MoveWars(carry, out string? refused) is not { } moved)

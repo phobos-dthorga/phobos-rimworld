@@ -410,6 +410,16 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
 
     public static GameComponent_PhobosWarEngine? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosWarEngine>();
 
+    /// <summary>A save moved off RimPacts, loaded with RimPacts switched off (MV7): noted once, with what our war list holds, as the move's evidence.</summary>
+    public override void FinalizeInit()
+    {
+        if (!Seen.Wants("radio.rimpacts-gone") || ClientStates.RimPactsActive || GameComponent_PhobosWars.Current is not { CarriedFromRimPacts: true } wars) return;
+        Seen.Note("radio.rimpacts-gone", null, wars.Wars.Count + " wars and truces, " + (wars.WorldWar != null ? "a World War" : "no World War"), null, new[]
+        {
+            new KeyValuePair<string, double>("clients", ClientStates.All.Count), new KeyValuePair<string, double>("treaties", wars.Treaties.Count),
+        });
+    }
+
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 47 || WorldWarKeeper.StandsDown) return;

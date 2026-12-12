@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.450.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The move off RimPacts has its button** (the move's last step, MV6 and MV7; your cards of 13 Dec 2026). At the foot of Moving off
+  RimPacts on the Client states page: Move, or in a World War, Move, keeping the World War and Move, ending the World War. It asks first,
+  then moves the client, carries the wars, ends RimPacts' two mercenary factions cleanly ("Ended cleanly"), pauses the game and takes
+  RimPacts' conditions off everyone. A window then says what is still RimPacts', if anything, and offers Save now: save, quit and switch
+  RimPacts off before loading. A mercenary of RimPacts' on a map, travelling or in a quest stops the move, with its name. A dev action,
+  "what is still RimPacts'", runs the check afterwards alone.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/client-states-wars-diplomacy.md#slice-4-as-built))
+
 ## [0.449.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
