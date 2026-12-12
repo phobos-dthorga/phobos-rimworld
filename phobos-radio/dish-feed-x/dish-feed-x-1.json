@@ -1,0 +1,56 @@
+{
+  "file": "dish-feed-x-1.png",
+  "sha256": "610f2e3d8bbf6a02b31735348c47337f06e9fdd0f2d8e80bcc92e217da6cf01b",
+  "date": "2026-12-12T19:28:21",
+  "prompt": "ORTHOGRAPHIC FRONT VIEW, END-ON. Camera looking straight along the axis of a round feed horn, from directly in front of its open mouth, so the horn appears as a perfect circle. Show no side of the horn's barrel.\n\nCreate an ORIGINAL game sprite: a round corrugated microwave feed horn for a satellite dish, seen end-on. Image 1 is the dish's plain feed, seen the same way, which this one replaces: match its framing, view and style, but not its plain rings. Image 2 is the dish it sits on: match its style and colours only.\n\nSquare canvas. The horn is one perfect circle, centred, filling about 90 percent of the canvas width and height, on a plain pure white background. Its outer rim is a thick near-black ring. Inside it, many thin concentric rings, evenly spaced, alternating dark grey and mid grey, like the grooves of a corrugated horn stepping inwards, down to a small round dark centre. Clamped onto one side of the rim, at the right, a small rectangular mid grey metal box with a near-black outline and two small bolts, held by a short dark metal strap, with a short thick black cable curling from it along the rim. The box and cable stay inside the circle's outline as far as possible.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/xband-feed-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 967,
+    "input_tokens_details": {
+      "image_tokens": 612,
+      "text_tokens": 355
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2723
+  },
+  "cost_usd": 0.0594,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 31.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFeed.png",
+      "sha256": "3af9bdc8f175aed77ff7f934629ffd5fa6ba8cc4804c93f4337e764740bcdc31",
+      "role": "the dish's plain feed, seen end-on, which this one replaces: match its framing (a round shape filling the canvas, centred), its view and its style; do not copy its plain rings"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+      "sha256": "eb999635886af0cb0c20de96f62df270e7a106a5daaf6a634c9164c07d5720e6",
+      "role": "the 3 m dish this feed sits at the focus of, seen from the front: style and colours only"
+    }
+  ]
+}

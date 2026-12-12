@@ -1,0 +1,35 @@
+[
+  {
+    "name": "dish-feed-x",
+    "title": "X-band feed for the satellite dish (PhobosRadio_UpgradeDishXBandFeed)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFeed.png",
+        "role": "the dish's plain feed, seen end-on, which this one replaces: match its framing (a round shape filling the canvas, centred), its view and its style; do not copy its plain rings"
+      },
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+        "role": "the 3 m dish this feed sits at the focus of, seen from the front: style and colours only"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_UpgradeDishXBandFeed: the X-band feed fitted to the 3 m satellite dish, drawn at the dish's focus in place of its plain feed",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFeedX.png",
+      "size": "a turning part drawn at 0.5 cells; requested at 1024, shipped at 96",
+      "why": "drawn on a building in the game world, so the paid service; the owner chose on the Decisions page on 12 Dec 2026 'A dish upgrade as well', whose card said one paid picture",
+      "turns_about": [
+        511,
+        511
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC FRONT VIEW, END-ON. Camera looking straight along the axis of a round feed horn, from directly in front of its open mouth, so the horn appears as a perfect circle. Show no side of the horn's barrel.\n\nCreate an ORIGINAL game sprite: a round corrugated microwave feed horn for a satellite dish, seen end-on. Image 1 is the dish's plain feed, seen the same way, which this one replaces: match its framing, view and style, but not its plain rings. Image 2 is the dish it sits on: match its style and colours only.\n\nSquare canvas. The horn is one perfect circle, centred, filling about 90 percent of the canvas width and height, on a plain pure white background. Its outer rim is a thick near-black ring. Inside it, many thin concentric rings, evenly spaced, alternating dark grey and mid grey, like the grooves of a corrugated horn stepping inwards, down to a small round dark centre. Clamped onto one side of the rim, at the right, a small rectangular mid grey metal box with a near-black outline and two small bolts, held by a short dark metal strap, with a short thick black cable curling from it along the rim. The box and cable stay inside the circle's outline as far as possible.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+  }
+]
