@@ -1,0 +1,91 @@
+# One launch kit for missiles and rockets (12 Dec 2026)
+
+**Status (12 Dec 2026):** design only; nothing of it is built. Rows LK1 to LK10. Its first user is to be the recon satellites' missile
+(RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)).
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
+gameplay figure of ours.
+
+## Read this first
+
+- **The owner, 12 Dec 2026** [O]: "We should learn/borrow from DMS too because I FUCKING LOVE how their missiles launch", and then:
+  "Given that we are using missiles, rockets, etc. in quite a few parts of our mods, we should perhaps unify the code-base here too just
+  like the UI, vehicle and machines, etc."
+- **DMS's launches are Fortified Features Framework's** (`AobaKuma/Fortified-Framework` on GitHub, read 12 Dec 2026 [C]). Its source is
+  public and **has no licence**, so, as with IRBM: **ideas and behaviour only, in our own words; never its code, structure, Def names,
+  textures or sounds.** Nothing of it is copied here or into our code.
+- **Our own launch only** [O, by card, 12 Dec 2026: "Our own only"]: no tie-in borrows Fortified's effects when it is loaded. Every
+  player sees the same launch, with DMS or without it.
+- **Hot and cold launch, by upgrade** [O, by card: "Both, by launcher upgrade"]: a launcher starts with a hot launch (the motor lights in
+  the tube, with a backblast); a silo upgrade gives the cold launch (thrown out by gas, lit above the ground), which spares colonists nearby.
+- **Performance first** (`src/PhobosRadio/AGENTS.md`): a launch is a few seconds of drawing on one map, while on screen. Every puff
+  counts against a budget for the map (LK3), and nothing of the effect is saved.
+
+## What we have now [C]
+
+Six places launch or fly something, each drawing its own effects with the game's plain flecks:
+
+| Where | What | Its effects now |
+| --- | --- | --- |
+| `src/PhobosRadio/Things/PhobosRocketLeaving.cs` | The satellite rocket leaving its silo (Radio 0.107.2) | A fire glow under the nozzle each tick, smoke every 2 ticks, sparks now and then |
+| `src/PhobosRadio/Things/PhobosSamMissile.cs` | A surface-to-air missile flying over a map (Radio 0.85.0, RD10) | A puff of smoke every 3 ticks, one at launch |
+| `src/PhobosFramework/Space/SpaceLaunch.cs` | The satellite kit's launcher (`CompPhobosLauncher`, SK8), open to other mods | Whatever rises from it (the rocket above) |
+| `src/PhobosRadio/Comps/CompAirDefence.cs` | The SAM launcher (`CompSamLauncher`) | Launches the missile above |
+| `src/PhobosPatches.Irbm/Strike/StrikeLauncher.cs` | IRBM's warheads landing, with our strike | IRBM's own; the launch stays theirs |
+| `src/PhobosFramework.Vehicles/Service/AirCombat.cs` | Missiles at aircraft on the world map (ACM13) | None: worked out, not drawn |
+
+## What Fortified's launch does, in our own words [C]
+
+The launch is a short staged play, set by one data Def a kind of launch, with all lengths in cells and all times in ticks:
+
+- **A flame in three layers**: a white-hot core, an outer flame about twice as long, and a glow round the nozzle. A launch straight up
+  clips the flame and smoke at the ground, so nothing is drawn under the pad.
+- **Thrust on a timeline**: it climbs from nothing to full in a few ticks; a booster burns for a set time, then drops to a sustain
+  thrust and falls away as debris, and the picture changes to the body without it.
+- **A smoke column, not separate puffs**: puffs laid along the path at a quarter of their size apart, so they overlap into one
+  column. Each starts lit by the flame and fades to grey, rises a little (hot smoke), drifts with the wind, slows, and grows with the
+  square root of its age. About 8 seconds of life.
+- **One-off bursts**: a flat ground cloud spreading out at a hot launch, an ignition flash, and a glow on the ground that lights the
+  pad for a second or so at night.
+- **The cold launch from a silo** (modelled on how real silos throw a missile out with a gas generator): the hatch swings open on its
+  hinge; a column and a ground-hugging ring of gas burst from the mouth; the missile rises in the gas; the plate that sealed its base
+  falls back beside the silo; the motor lights in the air with a flash and a thin shock ring; its flame, low over the ground, kicks up
+  dust; then the column climbs. The camera shakes at the throw and at ignition, and each has its sound.
+- **Steering jets**: short side pulses at nose and tail while it turns over, each leaving a white puff, then a pod thrown off and the
+  main motor coming up to full with a bigger, whiter flame.
+- **A backblast** for an open launcher: a radius around it that burns and stuns pawns and may light plants and floors, but by default
+  never harms buildings.
+- **One launch at a time**: missiles of one map leave at least a few ticks apart, so a salvo ripples rather than all appearing at once.
+- **A budget**: each missile lays at most 3, 6 or 10 puffs a tick (by a density setting); over 70 % of the map's cap new puffs live
+  half as long and lie twice as far apart; at the cap, one a tick. Bursts shrink the same way.
+
+## The kit we would build
+
+Engine work, so it lives in the D'thorga Framework (`src/PhobosFramework/Launch/`), open to every mod of ours and to other modders [A].
+
+| Row | What | Notes |
+| --- | --- | --- |
+| LK1 | **A launch look Def** (`PhobosLaunchLookDef` [A]): flame, thrust timeline, smoke column, bursts, glow, sounds and shakes, in our own fields | Data only; our mods ship a few: the satellite rocket, the SAM, the anti-satellite missile hot and cold |
+| LK2 | **One drawer a map** (`MapComponent_PhobosLaunchFx` [A]) that runs the plays under way: our own smoke puffs, drawn in one batch | Nothing saved; a save loads with no smoke in the air |
+| LK3 | **The map's budget**, and a setting **Launch smoke** (low, normal, high [O: normal]) | The owner is told of the setting when it is added |
+| LK4 | **Hot launch**: the motor lights in the tube, the ground cloud, the backblast (LK6) | The anti-satellite launcher's base kind |
+| LK5 | **Cold launch**: the hatch (LK7), the gas throw, the falling plate, the air ignition and its dust | By the launcher's silo upgrade [O] |
+| LK6 | **Backblast**: burns and stuns pawns, may light plants, never harms buildings [A] | Off for the cold launch: that is its point |
+| LK7 | **A hatch that opens on its hinge** (a comp with closed and open pictures) | A launch waits until it is open |
+| LK8 | **Launches ripple**: one map's launches at least a few ticks apart [A: 15] | For salvos of SAMs |
+| LK9 | **Our launches move onto it**: the satellite rocket and the SAM keep their behaviour and gain the new look | Their Defs name a look; the old flecks go |
+| LK10 | **The satellite kit's launcher names a look** (`CompProperties_PhobosLauncher.look`), so other mods' rockets use it too | |
+
+**Cost**: nothing while no launch is under way. During one, on the map it is on and only while on screen: up to the budget's puffs a
+tick (6 a missile at normal, 3,000 on a map at most), each a few sums a tick and one batched draw. A play lasts a few seconds. It is to
+be measured with `python scripts/perf.py` on the owner's colony (asked first) before it ships, and the figures kept here.
+
+**What a next game would need**: the look's figures are game-free data and could move to phobos-modkit's rules as a table; the drawer is
+RimWorld's and would be written again for another engine.
+
+## The owner's cards of 12 Dec 2026
+
+- **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket
+  and the SAM move onto it in the next slice (LK9).
+- **The smoke setting's default** [O: "Normal"]: up to 6 puffs a tick a missile, 3,000 on a map, smoke about 8 seconds. Its label is the
+  agent's (**Launch smoke**), for the owner to revise.

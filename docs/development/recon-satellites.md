@@ -331,6 +331,10 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
     never fires by itself.
   - **One paid picture, high quality, for the launcher building**, and **the missile item has its own paid picture** too (the owner, the
     same day: "Yes, it does") [A: one high-quality try, as for the launcher].
+  - **The launch learns from DMS's** [O, the same day: "I FUCKING LOVE how their missiles launch"]: **our own effects only**, no tie-in to
+    Fortified's; **hot launch at first, a cold launch from a silo by the launcher's upgrade**. It is to be the first user of
+    [one launch kit](launch-kit.md) for all our missiles and rockets (the owner's wish to unify them). The silo upgrade is drawn on the
+    launcher, so it needs its own picture.
   - As with the dazzler, the satellite must be known (RD33). A destroyed satellite frees its faction to launch again out of its savings
     (`GameComponent_PhobosWatchers`). IRBM's anti-satellite missile is an idea only: never its code, names or art.
 - **The feed's picture, again** (Radio 0.417.0) [O: the owner turned down the first, one medium-quality try, "does not do the dish in
