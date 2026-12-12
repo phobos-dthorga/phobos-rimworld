@@ -292,6 +292,10 @@
         <closeMegabytes>200</closeMegabytes>
         <quickMegabytes>0.5</quickMegabytes>
         <wideAgainHours>12</wideAgainHours>
+        <!-- Radio 0.415.0 (RS24) [authored]: it can turn up to six tiles either side of its track (three times the camera's strip) for a close look
+             asked for, and carries fuel for twenty such turns in its life. -->
+        <turnHalfTiles>6</turnHalfTiles>
+        <fuelTurns>20</fuelTurns>
         <!-- Radio 0.402.0: the payloads fitted before launch (RS2 to RS4) [authored]. Heat: half the camera's detail, half its sizes (fewer, coarser
              pixels). Radar: three quarters of its detail, twice its sizes (its raw echoes are large). Signals: no picture; it hears to eight tiles either
              side, a log of a quarter of a megabyte for each place heard, each place again after six hours, through a station's 0 dBi toward the sky. -->

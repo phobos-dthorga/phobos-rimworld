@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.415.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **A recon satellite turns off its track for a close look**: a place you ask for up to six tiles either side of its track, beyond what its
+  strip covers, is pictured on the next pass near it by turning the satellite there, a little less sharply than one on the track. Each turn
+  uses fuel: a satellite carries enough for twenty in its life, and its inspect text says how many are left. Out of fuel, it takes close
+  looks only of places along its track, as before.
+
+### Save compatibility
+
+- Safe to add to a running save: a recon satellite in orbit starts with its full fuel.
+
 ## [0.414.0] - 2026-12-12 - Draft
 
 **New setting**: Mod settings, D'thorga Radio Framework, Satellites: **Hostile satellites aim raids**, on by default.

@@ -6,8 +6,7 @@ with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
 **Others' satellites are built in part** (Radio Framework 0.413.0 and 0.414.0, Framework 0.630.0): RS19 to RS21, and RS22 for their camera
-([how they were built](#how-others-satellites-were-built)). Not built: RS10, RS13 to RS18, RS23, and RS24's fuel (its wear is built: theirs and
-ours age by the kind's wear). Rows RS1
+([how they were built](#how-others-satellites-were-built)). **RS24 is built**: wear by the kind, and fuel for close looks off the track (Radio Framework 0.415.0). Not built: RS10, RS13 to RS18, and RS23. Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -310,4 +309,8 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   others' satellites carrying those payloads.
 - **Cost of RS20 and RS22**: at each daytime pass of another faction's satellite over a home, one look over the colony's buildings on
   that map (the game's own list) and a roof and smoke read for each generator, battery or turret; a raid reads one short list.
-- **Next**: RS23 (shooting one down, an optional tie-in) and RS24's fuel for close looks off the track.
+- **Fuel for turning off the track** (RS24, Radio 0.415.0) [A, figures authored]: a close look asked of a place beyond every strip, but within
+  six tiles of the track (three times the camera's strip), is taken by turning the satellite, at the sharpness of a strip's edge
+  [simplification]; each turn uses one of twenty in its life, spent only once a picture is taken. Out of fuel, it pictures only along its
+  track, as before. The inspect text counts what is left; the planner's fleet view does not show it yet. Others' satellites take no close looks.
+- **Next**: RS23 (shooting one down), on the owner's answer on the Decisions page.

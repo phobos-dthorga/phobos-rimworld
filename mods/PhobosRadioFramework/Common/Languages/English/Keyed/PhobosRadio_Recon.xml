@@ -95,4 +95,8 @@
   <PhobosRadioWatch_KindGenerators>generators</PhobosRadioWatch_KindGenerators>
   <PhobosRadioWatch_KindBatteries>batteries</PhobosRadioWatch_KindBatteries>
   <PhobosRadioWatch_KindTurrets>turrets</PhobosRadioWatch_KindTurrets>
+  <!-- Radio 0.415.0 (RS24): fuel for turning off its track. -->
+  <PhobosRadioRecon_Fuel>Fuel for {TURNS} more turns: a close look of a place up to {TILES} tiles off its track turns it there, and uses one.</PhobosRadioRecon_Fuel>
+  <PhobosRadioRecon_FuelNone>Out of fuel: it takes close looks only of places along its track.</PhobosRadioRecon_FuelNone>
+  <PhobosRadioRecon_FuelOut>{SATELLITE} has used the last of its fuel. From now on it takes close looks only of places along its track.</PhobosRadioRecon_FuelOut>
 </LanguageData>

@@ -95,6 +95,11 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **The satellite's inspect text says which station hears it** and about how much a pass brings, or what your home is missing.
 - **X-band only ever links a station with a satellite**: the receiver never carries a call, and the station keeps its other bands as before.
 
+### Turning off the track
+
+- **A close look of a place up to six tiles off a recon satellite's track is taken by turning the satellite**, on the next daylight pass near it.
+- **Each turn uses fuel**: twenty turns in a satellite's life. Its inspect text says how many are left; a place on the track costs none.
+
 ### Other factions' satellites
 
 - **Factions of the industrial level or higher launch recon satellites of their own**, once their towns that work satellites have saved

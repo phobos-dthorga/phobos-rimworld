@@ -55,6 +55,10 @@ public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
     public float wideMegabytes = 20f, closeMegabytes = 200f, quickMegabytes = 0.5f;
     /// <summary>How long a place pictured is let be before a wide look is taken of it again, in hours, so one town does not fill the memory lap after lap.</summary>
     public float wideAgainHours = 12f;
+    /// <summary>Radio 0.415.0 (RS24): how far off its track, in tiles either side, it can turn for a close look asked for, and how many such turns its
+    /// manoeuvring fuel allows in its life. None: it never turns.</summary>
+    public float turnHalfTiles;
+    public int fuelTurns;
     /// <summary>The payloads that may be fitted beside the camera before launch (Radio 0.402.0, RS2 to RS4), each by its upgrade.</summary>
     public List<ReconPayloadProps> payloads = new();
 
@@ -119,6 +123,8 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     Vector3? last;
     /// <summary>The senses it carries: the camera, and the payloads fitted before launch. Worked out at first use; what was fitted never changes in orbit.</summary>
     List<ReconPayloadProps>? working;
+    /// <summary>How many times it has turned off its track for a close look (Radio 0.415.0, RS24). Saved.</summary>
+    int turns;
     /// <summary>The senses the player has switched off (Radio 0.403.0). Saved.</summary>
     List<ReconSense> off = new();
     /// <summary>The senses carried and switched on, worked out again when a switch moves. Never saved.</summary>
@@ -163,6 +169,12 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public double MemoryBits => Satellite.Payload.MemoryBits;
     public double UsedBits => aboard.Sum(picture => Bits(picture) - picture.down);
 
+    /// <summary>How many more times its fuel lets it turn off its track (RS24).</summary>
+    public int TurnsLeft => System.Math.Max(0, Props.fuelTurns - turns);
+
+    /// <summary>How far off its track it can turn, as an angle at the planet's centre; the sweep does not change it.</summary>
+    double TurnAngle => Props.turnHalfTiles * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
+
     /// <summary>The half width of a sense's strip, as an angle at the planet's centre.</summary>
     double HalfAngle(ReconPayloadProps figures) =>
         figures.wideHalfTiles * ReconRule.SweepWidth(sweep) * Find.WorldGrid.AverageTileSize / Find.WorldGrid.Surface.Radius;
@@ -204,13 +216,35 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
             PlanetTile tile = tasks[i].tile;
             if (Off(Find.WorldGrid.GetTileCenter(tile).normalized, a, b, normal) is not { } off) continue;
             List<WorldObject>? things = places.TryGetValue(tile, out var there) ? there.Things : null;
+            bool tried = false;
             foreach (ReconPayloadProps one in senses)
             {
                 double half = HalfAngle(one);
                 if (!one.Pictures || off > half) continue;
+                tried = true;
                 Took took = Take(tile, ReconLook.Close, off / half, off, things, tasked: true, one);
                 if (took == Took.Dark) continue;
                 if (took == Took.Taken) tasks.RemoveAt(i);
+                (asked ??= new HashSet<PlanetTile>()).Add(tile);
+                break;
+            }
+            // Radio 0.415.0 (RS24): beyond every strip but within its reach, it turns towards the place, spending one turn's fuel, and pictures it
+            // as at a strip's edge [simplification]. Only once a picture is taken is the fuel spent.
+            if (tried || TurnsLeft <= 0 || off > TurnAngle) continue;
+            things ??= Find.WorldObjects.ObjectsAt(tile).Where(static thing => ReconPictures.KindOf(thing) != null).ToList();
+            foreach (ReconPayloadProps one in senses)
+            {
+                if (!one.Pictures) continue;
+                Took took = Take(tile, ReconLook.Close, 1.0, off, things, tasked: true, one);
+                if (took == Took.Dark) continue;
+                if (took == Took.Taken)
+                {
+                    tasks.RemoveAt(i);
+                    turns++;
+                    if (TurnsLeft == 0) Messages.Message("PhobosRadioRecon_FuelOut".Translate(Satellite.Label.Named("SATELLITE")), new GlobalTargetInfo(Satellite), MessageTypeDefOf.NeutralEvent, historical: false);
+                    string variant = TurnsLeft == 0 ? "last" : "turned";
+                    if (Seen.Wants("radio.recon-turn", null, variant)) Seen.Note("radio.recon-turn", null, Satellite.Label + ", " + TurnsLeft + " left", variant);
+                }
                 (asked ??= new HashSet<PlanetTile>()).Add(tile);
                 break;
             }
@@ -300,6 +334,9 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         if (NearlyFull) text.Append(" " + "PhobosRadioRecon_MemoryWarn".Translate().Resolve());
         text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());
         if (tasks.Count > 0) text.Append("\n" + "PhobosRadioRecon_Asked".Translate(tasks.Count.Named("COUNT")).Resolve());
+        // Radio 0.415.0 (RS24): its fuel for turning off its track.
+        if (Props.fuelTurns > 0) text.Append("\n" + (TurnsLeft > 0 ? "PhobosRadioRecon_Fuel".Translate(TurnsLeft.Named("TURNS"), Props.turnHalfTiles.Named("TILES"))
+            : "PhobosRadioRecon_FuelNone".Translate()).Resolve());
         if (aboard.Count > 0 && !Satellite.Silent && SatelliteSky.DownText(Satellite) is { Length: > 0 } down) text.Append("\n" + down);
         // Radio 0.410.0 (RS7): and what its fast downlink brings, or what a home needs to hear it.
         if (!Satellite.Silent && SatelliteSky.DownlinkText(Satellite) is { Length: > 0 } fast) text.Append("\n" + fast);
@@ -381,6 +418,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Scribe_Collections.Look(ref tasks, "PhobosReconTasks", LookMode.Deep);
         Scribe_Values.Look(ref sweep, "PhobosReconSweep", ReconSweep.Standard);
         Scribe_Collections.Look(ref off, "PhobosReconOff", LookMode.Value);
+        Scribe_Values.Look(ref turns, "PhobosReconTurns");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         aboard ??= new List<ReconPicture>();
         tasks ??= new List<ReconTask>();
