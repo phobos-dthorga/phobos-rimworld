@@ -1,0 +1,47 @@
+using System.Collections.Generic;
+using System.Linq;
+using LudeonTK;
+using Phobos.Radio.Services;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Radio;
+
+/// <summary>Dev actions for client states (Radio 0.420.0). These change the game: save first.</summary>
+public static class ClientStateDebugActions
+{
+    const string Category = "Phobos Radio";
+
+    static void Say(string text)
+    {
+        Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
+        Log.Message("[D'thorga Radio] " + text);
+    }
+
+    /// <summary>
+    /// A town RimPacts' World War marks occupied, handed back to its owner (12 Dec 2026: the owner's client town Toxo, which RimPacts would
+    /// not let them free in play). Lists every occupied town; the one picked goes through <see cref="RimPactsOccupation.Free"/>.
+    /// </summary>
+    [DebugAction(Category, "Client states: free a town RimPacts marks occupied", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void FreeOccupiedTown()
+    {
+        if (!RimPactsOccupation.Readable) { Say("RimPacts is not active, or its World War records could not be read: nothing to free."); return; }
+        List<RimPactsOccupation.Occupied> towns = RimPactsOccupation.All();
+        if (towns.Count == 0) { Say("RimPacts marks no town as occupied."); return; }
+        var options = towns.Select(static each => new DebugMenuOption(
+            each.Town.Label + " (" + (each.Owner?.Name ?? "no owner") + "), occupied by " + each.Occupier.Name + (each.Town.HasMap ? ", map open" : ""),
+            DebugMenuOptionMode.Action, () => Free(each))).ToList();
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
+    static void Free(RimPactsOccupation.Occupied each)
+    {
+        RimPactsOccupation.Freed freed = RimPactsOccupation.Free(each.Town);
+        if (!freed.MarkCleared) { Say(each.Town.Label + " was no longer marked occupied: nothing changed."); return; }
+        string owner = each.Owner?.Name ?? "its owner";
+        string text = each.Town.Label + " is no longer occupied by " + each.Occupier.Name + " in RimPacts' records; it is " + owner + "'s again.";
+        if (each.Town.HasMap)
+            text += " On its map, " + freed.People + " people and " + freed.Things + " things of " + each.Occupier.Name + " now belong to " + owner + ", " + freed.Guarding + " of them guarding the town.";
+        Say(text);
+    }
+}

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.420.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **A dev action hands back a town RimPacts' World War marks occupied** (your town Toxo, held by The Cannibal Lineup, which you could not
+  free in play). In Dev mode, Phobos Radio, "Client states: free a town RimPacts marks occupied" lists every occupied town; the one
+  you pick is its owner's again, and on its map, if open, the occupier's people and buildings go to the owner and its people guard
+  the town. RimPacts cannot free such a town itself: its defeat check skips a town whose owner is friendly to you, and it refuses
+  to order its client state to attack a town that client already owns. World War scores are left as they are. Save first.
+
 ## [0.419.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
