@@ -32,7 +32,7 @@ D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings
 | Look | Reads ahead | Needs | What else |
 | --- | --- | --- | --- |
 | Chalkboard, as built | 12 hours | Nothing | |
-| Signal mast (upgrade) | 24 hours | Complex furniture | Warns the whole colony when a gale is due |
+| Signal mast (upgrade) | 24 hours | Complex furniture | Warns the whole colony when a gale is due, naming the coasters you know of out on its waters |
 | Powered display (upgrade) | 2 days | Microelectronics, and 60 W of power | Warns of a gale too. Without power it is dark and reads 12 hours |
 
 **The sea is the same for everyone who asks**: the wind comes from the world itself, and the waves follow the wind of the last 12 hours, so a storm

@@ -36,6 +36,7 @@
   <PhobosHarbour_From_7>north-west</PhobosHarbour_From_7>
 
   <PhobosHarbour_GaleAlert>Gale coming</PhobosHarbour_GaleAlert>
+  <PhobosHarbour_GaleCoasters>Out on these waters: {SHIPS}.</PhobosHarbour_GaleCoasters>
   <PhobosHarbour_GaleIntro>The harbour board warns of a gale on the water. Boats out may want to come in, and boats in to stay there.</PhobosHarbour_GaleIntro>
 
   <PhobosHarbour_Berth>Berth: a hull up to {CELLS} cells long and {BEAM} wide, drawn on the water it faces.</PhobosHarbour_Berth>

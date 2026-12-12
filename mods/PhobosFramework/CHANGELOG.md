@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.648.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The gale warning names the coasters out on your waters.** When a harbour board warns of a gale, the alert also names each coaster you know
+  of that is at sea within 6 tiles of that colony.
+
+### Changed
+
+- **A town held by another side sends no boat to call.** A town captured in a World War and held against its owner sends no trading boat to your
+  jetty, and a coaster out of one is not the one who calls.
+
+### Save compatibility
+
+- Safe to add to a running game.
+
 ## [0.647.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

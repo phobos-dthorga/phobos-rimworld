@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.434.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **A town held by another side trades with nobody.** A town captured in a World War and held against its owner sends no traders on the road and
+  no coasters to sea, and none set out for it. A weekly run from or to it does not come, and the radio log says the town is held, and by whom.
+
 ## [0.433.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
