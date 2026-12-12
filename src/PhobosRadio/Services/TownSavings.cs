@@ -212,9 +212,30 @@ public static class TownSavings
         RadioPromises.Came(town, came);
         // Radio 0.392.0 (CC3): goods that do what its supply contract asks count towards it, paid for in trade or given.
         SupplyContracts.Came(town, came, gift);
+        // Radio 0.411.0 (CS11): given to a client town, it counts towards what the town called for.
+        ClientCalls.Came(town, came, gift);
         double value = 0;
         foreach ((ThingDef thing, int count, float worth) in came) value += worth * (SetCame(town, thing) ? count - 1 : count);
         return value;
+    }
+
+    /// <summary>A client's own radio station was built at a town (Radio 0.411.0, CS9): what it lacks, up to a set that talks, goes up at once. False where
+    /// it lacks nothing it could use.</summary>
+    internal static bool StationBuilt(Settlement town)
+    {
+        if (!CouldHave(town)) return false;
+        var parts = new List<PhobosTownRadioPartDef>();
+        foreach (PhobosTownRadioPartDef part in Lacks(town))
+        {
+            parts.Add(part);
+            if (!part.receiveOnly && part.bands.Count > 0) break;
+        }
+        if (parts.Count == 0) return false;
+        TownRadio held = TownRadios.Held(town);
+        PutUp(town, parts);
+        TownEvent happened = TownPast.Add(town, held, TownHappeningDefOf.PhobosRadio_PastPlayBought, parts[parts.Count - 1].defName, told: false);
+        Announce(town, held, parts[parts.Count - 1], happened, helped: true);
+        return true;
     }
 
     internal static ThingDef KindOf(Thing thing) => (thing.GetInnerIfMinified() ?? thing).def;

@@ -14,6 +14,10 @@ asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
   be called home.
 - **Founding uses up food and building stuff**: food for 15 days for each who stays, and 150 pieces of anything walls are built of.
 - **Loyalty is measured, never rolled.** Below 20 a client gives nothing. Asking too much, razing towns and hard times lower it.
+- **Orders take time unless your radio reaches the client** (since 0.411.0). Without radio, a rider carries each order, and it happens only when
+  the rider arrives. A **radio station** built in one of its towns fixes that.
+- **Answer its calls for help in time.** A call left unanswered lowers its loyalty; bringing what it needs raises it, and letting it fetch the
+  goods by radio raises it by half as much.
 - **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Radio Framework leaves a faction whose type no
   longer exists, and the save may not load.
 - **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
@@ -101,7 +105,41 @@ Its loyalty is drawn on a graph, a point each quadrum.
 
 **A client with no towns left is no more**: a letter says so, and its governor comes home.
 
+## How your orders reach it
+
+Every order (an ask, a town handed on, a work, the governor called home, a carrier sent for) goes **by radio** when your stations reach one of its
+towns: the best colonist goes to a radio desk, and the order is given when they sit. **Otherwise a rider of theirs carries it**, at about twice a
+caravan's pace, and it happens when the rider arrives, if it still can: a message says so either way. The client's page says which, and lists the
+orders on their way.
+
+## Works in its towns
+
+On the client's page, each town has **Start a work**. A work is paid from the goods the client could still give you this year (so it leaves less
+to ask for, but it is not a burden on its loyalty), and its own people build it, a tenth of them working each day.
+
+| Work | Cost | Labour | What it does |
+| --- | --- | --- | --- |
+| Radio station | 400 silver | 60 person-days | A radio that talks, so your stations can reach it and orders go by radio |
+| Workshop | 600 silver | 120 person-days | The town's output counts for a quarter more |
+| Immigration office | 300 silver | 60 person-days | The town grows by one in a hundred more each quadrum |
+| Roads office | 500 silver | 150 person-days | Its caravans, riders and carriers take three quarters of the time |
+| Barracks | 400 silver | 90 person-days | At full loyalty, one in twenty more of its people can be lent |
+
+Each town has each work once. A town handed on keeps its works.
+
+## Calls for help
+
+A client town calls on you when something real happens to it:
+
+- **Struck in the war in the air** (factions at war firing missiles): it calls for medicine, a twentieth of its people's number, 3 at least. This
+  takes the place of the plea a town of another faction makes.
+- **Hard times**, by the economy's verdict: it calls for 5 days' food for its people, at most once a month.
+
+You hear at once if your radio reaches the client; otherwise its rider brings the word, and some of the 15 days are gone. **Bring it there** (a
+caravan's **Bring help**, a gift in its trade window, drop pods, or a vehicle or aircraft): a full answer. **Or, if your radio reaches it, let it
+fetch the goods**: its carrier comes to your colony and you hand the goods over from storage, for half the credit. A call left until its time runs
+out is remembered against you. Each answered or ignored call counts for two years.
+
 ## What is coming
 
-Works in its towns, calls for help, orders that travel by radio or courier, towns that ask to join, breaking away and independence, and a world war
-of ours are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Towns that ask to join, breaking away and independence, and a world war of ours are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

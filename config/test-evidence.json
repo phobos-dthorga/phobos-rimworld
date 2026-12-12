@@ -590,6 +590,31 @@
       "grew": [{"key": "radio.client-grew"}],
       "ended": [{"key": "radio.client-ended"}]
     }},
+    "2346": {"parts": {
+      "sent by rider": [{"key": "radio.client-order", "variant": "rider", "expect": {"hours": "> 0"}}],
+      "given on arrival": [{"key": "radio.client-order", "variant": "rider-given"}]
+    }},
+    "2347": {"parts": {
+      "called to the desk": [{"key": "radio.desk-call", "variant": "client-order"}],
+      "given by radio": [{"key": "radio.client-order", "variant": "radio-given"}]
+    }},
+    "2348": {"parts": {
+      "started": [{"key": "radio.client-work", "variant": "started", "expect": {"silver": "> 0"}}],
+      "radio station": [{"key": "radio.client-work", "variant": "PhobosRadio_ClientWorkRadioStation"}],
+      "workshop": [{"key": "radio.client-work", "variant": "PhobosRadio_ClientWorkWorkshop"}],
+      "roads office": [{"key": "radio.client-work", "variant": "PhobosRadio_ClientWorkRoads"}],
+      "barracks": [{"key": "radio.client-work", "variant": "PhobosRadio_ClientWorkBarracks"}],
+      "immigration office": [{"key": "radio.client-work", "variant": "PhobosRadio_ClientWorkImmigration"}]
+    }},
+    "2349": {"parts": {
+      "called for food": [{"key": "radio.client-call", "variant": "food", "expect": {"needed": "> 0"}}],
+      "brought": [{"key": "radio.client-call-answered", "variant": "brought", "expect": {"weight": ">= 1"}}]
+    }},
+    "2350": {"parts": {
+      "fetched": [{"key": "radio.client-call-answered", "variant": "fetched", "expect": {"weight": "> 0"}}],
+      "ignored": [{"key": "radio.client-call-answered", "variant": "ignored"}]
+    }},
+    "2351": [{"key": "radio.client-call", "variant": "medicine", "expect": {"needed": ">= 3"}}],
     "2339": [{"key": "radio.fast-downlink"}],
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

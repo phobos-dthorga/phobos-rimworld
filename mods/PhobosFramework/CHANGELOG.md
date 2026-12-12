@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.628.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **Client states' rules for slice 2** (for D'thorga Radio Framework 0.411.0): what a client town calls for (medicine by its people, days of food),
+  the protection that answered and ignored calls give, how long a rider takes, how fast a town builds its works, and what barracks and an
+  immigration office add. Seven new tests.
+
+### For modders
+
+- In LoyaltyFacts, Answered and Ignored are now doubles, so a call fetched can count for half. PeopleLendable and Grown take an optional extra
+  share.
+
+
 ## [0.627.0] - 2026-12-12 - Draft
 
 A setting covers more: **Parts of working machines wear** and **How fast they wear** (Options, Mod settings, D'thorga Framework, General,

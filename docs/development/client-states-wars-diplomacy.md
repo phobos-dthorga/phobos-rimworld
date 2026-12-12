@@ -1,8 +1,9 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
 **Status (12 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
-CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. Not built: works, calls
-for help and orders that travel (CS9, CS11, CS12), towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
+CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
+reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
+[as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
 wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
@@ -261,10 +262,49 @@ prefix skips it while a letter for that town is in the stack). Agent's choices, 
 right click, since a dismissed question would only be asked again at once; and a town whose map is left before the answer stays its old
 faction's, as if not beaten, rather than being razed or taken unasked.
 
+## Slice 2: the owner's answers (12 Dec 2026)
+
+The owner gave the word for slice 2 ("go for Slice #2") and answered four cards in the session:
+
+- **What a client town calls about (CS11)**: "What already happens" (the agent's lean): a strike in the region's air war and the economy's hard
+  times. Ground attacks join with the wars slices.
+- **How a call is answered**: "Both? But for by radio only, we could have a client town themselves send out a trader to do the pickup, based on
+  systems we already have in-place or are currently planning." So: anything the colony brings there is the full answer, and by radio the client's
+  own carrier fetches it. The carrier's half credit is the agent's default [A], for the owner to revise.
+- **Which works (CS9)**: "Five with real effects" (the lean): radio station, workshop, immigration office, roads office, barracks. Fortress,
+  arsenal, landing field and harbour wait for wars, aircraft and boats.
+- **Which orders travel, and how (CS12)**: "All orders; a rider" (the lean).
+
+## Slice 2 as built (Radio Framework 0.411.0)
+
+Built on the owner's word of 12 Dec 2026, with D'thorga Framework 0.628.0 (the rules). Rows 2346 to 2351. Code: `src/PhobosRadio/Services/ClientStates/`
+(`ClientOrders.cs`, `ClientWorks.cs`, `ClientCalls.cs`), rules in `src/PhobosFramework/Rules/ClientStateRule.cs` (seven new tests).
+
+- **Orders (CS12)**: `ClientOrders.Send` gives an order by radio where `RadioDiplomacy.InReach` holds a town of the client's faction for one of
+  the colony's homes (the region's own reach, kept about an hour), said by the best colonist at a desk (`RadioDeskCall`, the radio's rule);
+  otherwise a rider takes it, 1,250 ticks a tile [A], about twice a caravan's pace, faster on a roads office. An order is weighed again when it
+  arrives, and the colony is told if it no longer can be done. Orders by rider are saved; one by radio is the desk errand's until said.
+- **Works (CS9)**: five `PhobosClientWorkDef`s, so a pack of Defs can add or tune them. Each is paid in silver from the goods the client could
+  still give this year (counted apart from the burden, [A]: it is the client's own investment) and built by a tenth of the town's people [A],
+  each giving a person-day a day. Works are kept by town in the store, so a town handed on keeps them. Effects, each read where its figure is
+  worked out: the workshop multiplies the town's output (and so the goods that can be asked), the immigration office adds to its quadrum's
+  growth, the roads office shortens its caravans', riders' and carriers' time, the barracks add to the people it lends, and the radio station
+  puts up what the town lacks, up to a set that talks (`TownSavings.StationBuilt`), which is what lets orders go by radio. Figures in the
+  Defs, all [A].
+- **Calls (CS11)**: a strike on a client town in the region's air war (`SkyCrossfire`) makes the client's call for medicine instead of the
+  plea any town makes, so one event gives one letter; a client town in hard times calls for 5 days' food, at most every 30 days [A]. Heard at
+  once by radio, else when its rider arrives. 15 days to answer [A]. Anything given at the town counts, through the one place that sees things
+  reach a town (`TownSavings.WithoutSets`: a caravan's gift, drop pods, a vehicle's or aircraft's gift), plus a caravan's **Bring help**; things
+  sold do not [A]. The carrier answer is radio only, and refused when the carrier would arrive after the call's time: the carrier comes as a
+  visitor, and the colony hands the goods over from storage into their packs. Each call answered (1, or 0.5 fetched) or ignored (-1) is kept for
+  two years and summed into the protection part of loyalty.
+- **What a next game would need**: the rules are game-free; the radio reach, the desk call and the town hooks are RimWorld's and this
+  repository's.
+
 ## An order of slices [A]
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
-2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel).
+2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel). **Built, Radio Framework 0.411.0.**
 3. **A World War of ours, enough to keep one** (WR8's blocs, occupied towns and ending, with WR1's war list): designed in full first,
    since a kept World War (MV5, card 6) must carry on in ours.
 4. **The move from RimPacts**: MV1 to MV7, so the owner's save can carry the Protectorate, and its World War if kept, across.

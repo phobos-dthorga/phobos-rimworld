@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using Xunit;
 
@@ -137,5 +138,67 @@ public class ClientStateRuleTests
         Assert.Equal(new[] { 0, 0 }, ClientStateRule.Split(500, new[] { 0f, 0f }));
         Assert.Equal(new[] { 0, 0 }, ClientStateRule.Split(0, new[] { 2f, 3f }));
         Assert.Equal(new[] { 33, 0 }, ClientStateRule.Split(100, new[] { 3f, 0f }));
+    }
+    [Fact]
+    public void AStruckTownCallsForMedicineByItsPeople()
+    {
+        var c = new ClientFigures();
+        Assert.Equal(3, ClientStateRule.CallMedicine(10, c));
+        Assert.Equal(5, ClientStateRule.CallMedicine(100, c));
+    }
+
+    [Fact]
+    public void HardTimesCallForDaysOfFood()
+    {
+        var c = new ClientFigures();
+        Assert.Equal(40 * 5 * 1.6f, ClientStateRule.CallFood(40, c), 3);
+        Assert.Equal(0f, ClientStateRule.CallFood(-3, c));
+    }
+
+    [Fact]
+    public void ProtectionCountsOnlyTheYearsRemembered()
+    {
+        var c = new ClientFigures();
+        const int year = 3600000;
+        var calls = new List<(int, float)> { (0, 1f), (5 * year, 1f), (5 * year + 10, 0.5f), (5 * year + 20, -1f) };
+        (double answered, double ignored) = ClientStateRule.Protection(calls, 6 * year, year, c);
+        Assert.Equal(1.5, answered, 6);
+        Assert.Equal(1.0, ignored, 6);
+    }
+
+    [Fact]
+    public void AnsweredAndIgnoredCallsMoveProtection()
+    {
+        var c = new ClientFigures();
+        var facts = new LoyaltyFacts(0, 0, 1, 0, 0, false, null, 0, 0, 0, 1.5, 1);
+        Assert.Equal(1.5f * c.protectionAnswered + c.protectionIgnored, ClientStateRule.Parts(facts, c).Protection, 3);
+    }
+
+    [Fact]
+    public void ARiderIsFasterOnRoads()
+    {
+        var c = new ClientFigures();
+        Assert.Equal(10 * c.riderTicksPerTile, ClientStateRule.RiderTicks(10, 1f, c));
+        Assert.True(ClientStateRule.RiderTicks(10, 0.75f, c) < ClientStateRule.RiderTicks(10, 1f, c));
+        Assert.Equal(0, ClientStateRule.RiderTicks(-1, 1f, c));
+    }
+
+    [Fact]
+    public void AWorkIsBuiltAtItsTownsPace()
+    {
+        var c = new ClientFigures();
+        Assert.Equal(10.0, ClientStateRule.WorkDaysLeft(100, 0, 100, c), 6);
+        Assert.Equal(5.0, ClientStateRule.WorkDaysLeft(100, 50, 100, c), 6);
+        Assert.Equal(0.0, ClientStateRule.WorkDaysLeft(100, 120, 100, c), 6);
+        Assert.True(double.IsPositiveInfinity(ClientStateRule.WorkDaysLeft(100, 0, 0, c)));
+    }
+
+    [Fact]
+    public void BarracksAndImmigrationAddToTheShare()
+    {
+        var c = new ClientFigures();
+        Assert.Equal(10, ClientStateRule.PeopleLendable(100f, 100, 0, c));
+        Assert.Equal(15, ClientStateRule.PeopleLendable(100f, 100, 0, c, extra: 5));
+        Assert.Equal(103.0, ClientStateRule.Grown(100, 0, c, extra: 0.02f), 6);
     }
 }

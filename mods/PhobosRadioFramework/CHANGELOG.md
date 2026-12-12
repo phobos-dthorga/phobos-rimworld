@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.411.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.628.0. No setting of this mod is new: all of it is under **Client states**.
+
+### Added
+
+- **Orders that travel** (client states slice 2, CS12; the owner's cards of 12 Dec 2026): every order to a client (an ask, a town handed on, a
+  work, the governor called home, a carrier sent for) goes by radio where your stations reach one of its towns, said by the best colonist at a
+  radio desk, or else by a rider of theirs, at about twice a caravan's pace. An order by rider happens when it arrives, if it still can, and a
+  message says either way. The client's page says how word reaches it and lists the orders on their way.
+- **Works in its towns** (CS9; the owner's "Five with real effects"): radio station, workshop, immigration office, roads office and barracks,
+  started from the page for each town, paid from the goods the client could still give this year and built by its own people. A radio station
+  gives the town a set that talks, so orders go by radio; a workshop makes its output count for more; an immigration office grows it faster; a
+  roads office speeds its caravans, riders and carriers; barracks let it lend more people. A new Def type, PhobosClientWorkDef, holds them.
+- **Calls for help** (CS11; the owner's "What already happens", and "Both" with the client's own carrier for the radio answer): a client town
+  struck in the war in the air calls for medicine, in place of the usual plea, and one in hard times calls for food. Heard at once by radio, or
+  when its rider arrives. Anything given at the town answers it (a caravan's new **Bring help**, a gift, drop pods, a vehicle or aircraft); by
+  radio the client can send someone to fetch it from your storage, for half the credit. Answered and ignored calls move the protection part of
+  its loyalty for two years.
+
+### Save compatibility
+
+- Safe to add to a game with client states. Asks made before keep working as they were.
+
 ## [0.410.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

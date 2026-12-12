@@ -241,6 +241,12 @@ public static class SkyCrossfire
 
     static void Plea(SkyExchange exchange, int now)
     {
+        // Radio 0.411.0 (CS11): a client of the colony's calls the colony itself, by radio or rider, in place of this plea.
+        if (exchange.target is { Destroyed: false } struck && struck.Faction == exchange.defender && ClientStates.Of(struck.Faction) != null)
+        {
+            ClientCalls.Struck(struck);
+            return;
+        }
         if (exchange.target is not { Destroyed: false } town || town.Faction != exchange.defender || exchange.defender.HostileTo(Faction.OfPlayer) || Heard(exchange.defender, town) is not { } heard) return;
         exchange.Told();
         exchange.pleaUntil = now + PleaDays * GenDate.TicksPerDay;

@@ -18,6 +18,10 @@ static class ClientIcons
     public static readonly Texture2D Found = KitIcons.Get("UI/Commands/Settle");
     public static readonly Texture2D Collect = KitIcons.Get("UI/Commands/AddToCaravan");
     public static readonly Texture2D Govern = KitIcons.Get("UI/Commands/RemoveFromCaravan");
+    /// <summary>Starting a work in a town (CS9): the game's claim flag, confirmed in its code.</summary>
+    public static readonly Texture2D Work = KitIcons.Get("UI/Designators/Claim");
+    /// <summary>Bringing what a town called for (CS11).</summary>
+    public static readonly Texture2D Help = KitIcons.Get("UI/Commands/OfferGifts");
     public static readonly Texture2D Goods = KitIcons.Get("UI/Commands/OfferGifts");
     public static readonly Texture2D People = KitIcons.Get("UI/Commands/CallAid");
     public static readonly Texture2D Home = KitIcons.Get("UI/Commands/ForColonists");
@@ -73,6 +77,16 @@ public class WorldObjectComp_PhobosClientTown : WorldObjectComp
         };
         if (waiting.Count == 0) collect.Disable("PhobosRadioClients_NothingWaiting".Translate().Resolve());
         yield return collect;
+        // Radio 0.411.0 (CS11): what its calls need, from the caravan's packs.
+        var help = new Command_Action
+        {
+            defaultLabel = "PhobosRadioClients_BringHelpCommand".Translate(),
+            defaultDesc = "PhobosRadioClients_BringHelpDesc".Translate(town.LabelCap.Named("TOWN")),
+            icon = ClientIcons.Help,
+            action = () => ClientCalls.Bring(caravan, town),
+        };
+        if (ClientCalls.BringRefusal(caravan, town) is { } noHelp) help.Disable(noHelp);
+        yield return help;
         List<Pawn> may = caravan.PawnsListForReading.Where(ClientStates.MayGovern).ToList();
         var govern = new Command_Action
         {
@@ -396,15 +410,36 @@ static class ClientsPage
         foreach (Settlement town in client.Towns.ToList())
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft))
-                Widgets.Label(new Rect(8f, y, w - 160f, 28f), "PhobosRadioClients_TownRow".Translate(town.LabelCap.Named("TOWN"), ClientStates.PeopleOf(town).Named("PEOPLE"),
+                Widgets.Label(new Rect(8f, y, w - 320f, 28f), "PhobosRadioClients_TownRow".Translate(town.LabelCap.Named("TOWN"), ClientStates.PeopleOf(town).Named("PEOPLE"),
                     (LivingEconomy.Of(town) is { outputs.Count: > 0 } place ? LivingEconomy.VerdictLabel(place.run.Verdict) : "PhobosRadioClients_NotMeasured".Translate().Resolve()).Named("TIMES")));
             string? handWhy = others.Count == 0 ? "PhobosRadioClients_NoOtherClient".Translate().Resolve() : null;
             if (Button(new Rect(w - 150f, y + 1f, 150f, 26f), "PhobosRadioClients_HandOn".Translate().Resolve(), ClientIcons.HandOn, handWhy,
                     "PhobosRadioClients_HandOnTip".Translate(town.LabelCap.Named("TOWN")).Resolve()))
                 Find.WindowStack.Add(new FloatMenu(others.Select(to => ClientStates.HandOnRefusal(town, to) is { } no
                     ? new FloatMenuOption(to.Name + " (" + no + ")", null)
-                    : new FloatMenuOption(to.Name, () => ClientStates.HandOn(town, to))).ToList()));
+                    : new FloatMenuOption(to.Name, () => Order(client, new ClientOrder { kind = ClientOrder.HandOn, town = town.ID, to = to.faction }))).ToList()));
+            if (Button(new Rect(w - 310f, y + 1f, 150f, 26f), "PhobosRadioClients_StartWork".Translate().Resolve(), ClientIcons.Work, null,
+                    "PhobosRadioClients_StartWorkTip".Translate(town.LabelCap.Named("TOWN")).Resolve()))
+                Find.WindowStack.Add(new FloatMenu(WorkOptions(client, town)));
             y += 30f;
+            // Its works (CS9), built and building.
+            foreach (ClientWork work in ClientWorks.At(town))
+            {
+                using (new TextBlock(GameFont.Tiny, work.finished ? KitColours.Good : KitColours.Quiet))
+                    Widgets.Label(new Rect(24f, y, w - 24f, Line), work.finished
+                        ? "PhobosRadioClients_WorkBuilt".Translate((work.def?.LabelCap ?? "?").Named("WORK"), (work.def?.effect ?? "").Named("EFFECT"))
+                        : "PhobosRadioClients_WorkBuilding".Translate((work.def?.LabelCap ?? "?").Named("WORK"), DaysText(ClientWorks.DaysLeft(work)).Named("DAYS")));
+                y += Line;
+            }
+            // Its calls for help (CS11).
+            foreach (ClientCall call in ClientCalls.OpenAt(town).Where(static c => c.told))
+            {
+                using (new TextBlock(GameFont.Tiny, KitColours.Bad))
+                    Widgets.Label(new Rect(24f, y, w - 24f, Line), "PhobosRadioClients_CallRow".Translate(ClientCalls.What(call).Named("WHAT"),
+                        DaysText((call.until - Find.TickManager.TicksGame) / (double)GenDate.TicksPerDay).Named("DAYS"),
+                        (call.pickupArrives >= 0 ? "PhobosRadioClients_CallCarrierComing".Translate().Resolve() : "").Named("CARRIER")));
+                y += Line;
+            }
         }
         y += 6f;
 
@@ -418,7 +453,7 @@ static class ClientsPage
                 : "PhobosRadioClients_LocalLeader".Translate((client.faction?.leader?.LabelShort ?? "?").Named("LEADER")));
         if (Button(new Rect(w - 150f, y + 1f, 150f, 26f), "PhobosRadioClients_Recall".Translate().Resolve(), ClientIcons.Home, ClientStates.RecallRefusal(client),
                 "PhobosRadioClients_RecallTip".Translate().Resolve()))
-            ClientStates.Recall(client);
+            Order(client, new ClientOrder { kind = ClientOrder.Recall });
         y += 32f;
 
         // Its tier, and what the next one needs (CS8).
@@ -440,6 +475,23 @@ static class ClientsPage
             else Widgets.Label(new Rect(8f, y, w - 8f, Line), "PhobosRadioClients_TierTop".Translate());
         }
         y += 48f;
+
+        // How word reaches it, and orders on their way (CS12).
+        using (new TextBlock(GameFont.Small)) Widgets.Label(new Rect(0f, y, w, Line), "PhobosRadioClients_OrdersHeading".Translate());
+        y += Line;
+        using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
+            Widgets.Label(new Rect(8f, y, w - 8f, Line), ClientOrders.Reached(client)
+                ? "PhobosRadioClients_OrdersByRadio".Translate(client.Name.Named("CLIENT"))
+                : "PhobosRadioClients_OrdersByRider".Translate(client.Name.Named("CLIENT"), DaysText(ClientOrders.RiderTicks(client) / (double)GenDate.TicksPerDay).Named("DAYS")));
+        y += Line;
+        foreach (ClientOrder order in ClientOrders.OnTheWay(client))
+        {
+            using (new TextBlock(GameFont.Tiny))
+                Widgets.Label(new Rect(8f, y, w - 8f, Line), "PhobosRadioClients_OrderOnWay".Translate(ClientOrders.What(order).Named("WHAT"),
+                    DaysText((order.arrives - Find.TickManager.TicksGame) / (double)GenDate.TicksPerDay).Named("DAYS")));
+            y += Line;
+        }
+        y += 6f;
 
         // What may be asked (CS10).
         using (new TextBlock(GameFont.Small)) Widgets.Label(new Rect(0f, y, w, Line), "PhobosRadioClients_AsksHeading".Translate());
@@ -488,6 +540,30 @@ static class ClientsPage
         Widgets.EndScrollView();
     }
 
+    /// <summary>Sends an order on its way (CS12); a refusal is said.</summary>
+    static void Order(ClientState client, ClientOrder order)
+    {
+        if (ClientOrders.Send(client, order) is { } no) Messages.Message(no, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    /// <summary>Days, to a tenth; "-" for never.</summary>
+    static string DaysText(double days) => double.IsInfinity(days) || double.IsNaN(days) ? "-" : System.Math.Max(0.0, days).ToString("0.#");
+
+    /// <summary>Each kind of work, with its cost and labour, greyed with its reason where this town cannot have it now (CS9).</summary>
+    static List<FloatMenuOption> WorkOptions(ClientState client, Settlement town)
+    {
+        var options = new List<FloatMenuOption>();
+        foreach (PhobosClientWorkDef kind in ClientWorks.Kinds)
+        {
+            string label = "PhobosRadioClients_WorkOption".Translate(kind.LabelCap.Named("WORK"), kind.silver.ToString("0").Named("SILVER"),
+                DaysText(ClientStateRule.WorkDaysLeft(kind.labour, 0, ClientStates.PeopleOf(town), ClientStates.F)).Named("DAYS"), kind.effect.Named("EFFECT")).Resolve();
+            options.Add(ClientWorks.Refusal(client, town, kind) is { } no
+                ? new FloatMenuOption(label + " (" + no + ")", null)
+                : new FloatMenuOption(label, () => Order(client, new ClientOrder { kind = ClientOrder.Work, town = town.ID, work = kind })));
+        }
+        return options;
+    }
+
     /// <summary>A share of what it will still give, in round sums, each to collect or to be brought.</summary>
     static List<FloatMenuOption> GoodsOptions(ClientState client, double left)
     {
@@ -497,8 +573,8 @@ static class ClientsPage
             double worth = share >= 1.0 ? System.Math.Floor(left) : System.Math.Max(1.0, System.Math.Round(left * share / 10.0) * 10.0);
             if (worth < 1.0 || options.Exists(o => o.Label.StartsWith(worth.ToString("0") + " "))) continue;
             string sum = worth.ToString("0");
-            options.Add(new FloatMenuOption("PhobosRadioClients_GoodsCollect".Translate(sum.Named("SILVER")).Resolve(), () => ClientStates.Ask(client, worth, 0, bring: false)));
-            options.Add(new FloatMenuOption("PhobosRadioClients_GoodsBring".Translate(sum.Named("SILVER")).Resolve(), () => ClientStates.Ask(client, worth, 0, bring: true)));
+            options.Add(new FloatMenuOption("PhobosRadioClients_GoodsCollect".Translate(sum.Named("SILVER")).Resolve(), () => Order(client, new ClientOrder { kind = ClientOrder.Ask, goods = worth, bring = false })));
+            options.Add(new FloatMenuOption("PhobosRadioClients_GoodsBring".Translate(sum.Named("SILVER")).Resolve(), () => Order(client, new ClientOrder { kind = ClientOrder.Ask, goods = worth, bring = true })));
         }
         return options;
     }
@@ -510,8 +586,8 @@ static class ClientsPage
         for (int count = 1; count <= Mathf.Min(5, lendable); count++)
         {
             int n = count;
-            options.Add(new FloatMenuOption("PhobosRadioClients_PeopleCollect".Translate(n.Named("COUNT")).Resolve(), () => ClientStates.Ask(client, 0, n, bring: false)));
-            options.Add(new FloatMenuOption("PhobosRadioClients_PeopleBring".Translate(n.Named("COUNT")).Resolve(), () => ClientStates.Ask(client, 0, n, bring: true)));
+            options.Add(new FloatMenuOption("PhobosRadioClients_PeopleCollect".Translate(n.Named("COUNT")).Resolve(), () => Order(client, new ClientOrder { kind = ClientOrder.Ask, people = n, bring = false })));
+            options.Add(new FloatMenuOption("PhobosRadioClients_PeopleBring".Translate(n.Named("COUNT")).Resolve(), () => Order(client, new ClientOrder { kind = ClientOrder.Ask, people = n, bring = true })));
         }
         return options;
     }
