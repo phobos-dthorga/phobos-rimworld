@@ -122,6 +122,7 @@
              deep drains and by sitting run down, and carried with the battery as its hit points (the fitting's kitHealthCarries). A new
              battery is whole; nothing but a new battery restores it. -->
         <name>houseCapacity</name>
+        <wears>Fades</wears>
         <label>house battery capacity</label>
         <description>How much of its first capacity the house battery still holds. Drawing it deep wears it, and leaving it run down wears it faster; a new battery is whole.</description>
         <unit>Fraction</unit>

@@ -154,4 +154,64 @@
   <PhobosRadioClients_LentHeading>Its people with your colony</PhobosRadioClients_LentHeading>
   <PhobosRadioClients_SendHome>Send home</PhobosRadioClients_SendHome>
   <PhobosRadioClients_SendHomeTip>They go home to their town, and their work no longer weighs on its loyalty.</PhobosRadioClients_SendHomeTip>
+
+  <!-- Orders that travel (CS12, Radio 0.411.0). -->
+  <PhobosRadioClients_OrdersHeading>How word reaches it</PhobosRadioClients_OrdersHeading>
+  <PhobosRadioClients_OrdersByRadio>Your stations reach {CLIENT} by radio: an order is given as soon as someone at a radio desk says it.</PhobosRadioClients_OrdersByRadio>
+  <PhobosRadioClients_OrdersByRider>Your stations do not reach {CLIENT}: a rider of theirs carries each order, about {DAYS} days each way. A radio station in one of its towns would change that.</PhobosRadioClients_OrdersByRider>
+  <PhobosRadioClients_OrderOnWay>On its way by rider: {WHAT}, arriving in {DAYS} days.</PhobosRadioClients_OrderOnWay>
+  <PhobosRadioClients_OutOfRadio>Your stations do not reach {CLIENT} by radio.</PhobosRadioClients_OutOfRadio>
+  <PhobosRadioClients_OrderGone>What the order was about is no longer there.</PhobosRadioClients_OrderGone>
+  <PhobosRadioClients_OrderHandOn>hand {TOWN} on to {TO}</PhobosRadioClients_OrderHandOn>
+  <PhobosRadioClients_OrderWork>build a {WORK} at {TOWN}</PhobosRadioClients_OrderWork>
+  <PhobosRadioClients_OrderRecall>send the governor home</PhobosRadioClients_OrderRecall>
+  <PhobosRadioClients_OrderPickup>fetch what its town called for</PhobosRadioClients_OrderPickup>
+  <PhobosRadioClients_RiderGoes>A rider sets out for {CLIENT} with your word ({WHAT}). It arrives in about {DAYS} days, and is carried out then if it still can be.</PhobosRadioClients_RiderGoes>
+  <PhobosRadioClients_OrderCouldNot>Your word reached {CLIENT} ({WHAT}), but they could not do it: {REASON}</PhobosRadioClients_OrderCouldNot>
+  <PhobosRadioClients_GoingToDesk>{PAWN} goes to a radio desk to give your word to {CLIENT}.</PhobosRadioClients_GoingToDesk>
+  <PhobosRadioClients_DeskInterrupted>{PAWN} did not reach the radio desk, so your word to {CLIENT} was not given. Try again.</PhobosRadioClients_DeskInterrupted>
+
+  <!-- Works in its towns (CS9, Radio 0.411.0). -->
+  <PhobosRadioClients_StartWork>Start a work</PhobosRadioClients_StartWork>
+  <PhobosRadioClients_StartWorkTip>Have {TOWN}'s people build a work, paid from the goods the client could still give you this year. The order travels like any other.</PhobosRadioClients_StartWorkTip>
+  <PhobosRadioClients_WorkOption>{WORK}: {SILVER} silver, about {DAYS} days. {EFFECT}</PhobosRadioClients_WorkOption>
+  <PhobosRadioClients_WorkBuilt>{WORK}: built. {EFFECT}</PhobosRadioClients_WorkBuilt>
+  <PhobosRadioClients_WorkBuilding>{WORK}: being built, about {DAYS} days left.</PhobosRadioClients_WorkBuilding>
+  <PhobosRadioClients_WorkHas>{TOWN} already has a {WORK}, or is building one.</PhobosRadioClients_WorkHas>
+  <PhobosRadioClients_WorkRadioHas>{TOWN} already has a radio that talks.</PhobosRadioClients_WorkRadioHas>
+  <PhobosRadioClients_WorkTooDear>A {WORK} costs {SILVER} silver, and it can spare only {LEFT} this year.</PhobosRadioClients_WorkTooDear>
+  <PhobosRadioClients_WorkStarted>{CLIENT} starts a {WORK} at {TOWN}. Its people will take about {DAYS} days.</PhobosRadioClients_WorkStarted>
+  <PhobosRadioClients_WorkDone>The {WORK} at {TOWN} is built. {EFFECT}</PhobosRadioClients_WorkDone>
+
+  <!-- Calls for help (CS11, Radio 0.411.0). -->
+  <PhobosRadioClients_CallMedicine>{COUNT} medicine ({CAME} come so far)</PhobosRadioClients_CallMedicine>
+  <PhobosRadioClients_CallFood>food worth {NUTRITION} nutrition ({CAME} come so far)</PhobosRadioClients_CallFood>
+  <PhobosRadioClients_CallLabel>{TOWN} calls for help</PhobosRadioClients_CallLabel>
+  <PhobosRadioClients_CallStruckText>{TOWN} of {CLIENT} was struck in the fighting in the air, and its people are hurt. {HOW} They ask for {WHAT} within {DAYS} days.
+
+Bring it there yourselves (a caravan's Bring help or a gift, drop pods, or a vehicle or aircraft) and they will remember it. If your radio reaches them, they can send someone to fetch it instead, which they will thank you for less. Leave them waiting, and they will remember that too.</PhobosRadioClients_CallStruckText>
+  <PhobosRadioClients_CallHardText>{TOWN} of {CLIENT} is in hard times, and its people are going hungry. {HOW} They ask for {WHAT} within {DAYS} days.
+
+Bring it there yourselves (a caravan's Bring help or a gift, drop pods, or a vehicle or aircraft) and they will remember it. If your radio reaches them, they can send someone to fetch it instead, which they will thank you for less. Leave them waiting, and they will remember that too.</PhobosRadioClients_CallHardText>
+  <PhobosRadioClients_CallByRadio>They called you on the radio.</PhobosRadioClients_CallByRadio>
+  <PhobosRadioClients_CallByRider>A rider of theirs brought the word, so some of the time is already gone.</PhobosRadioClients_CallByRider>
+  <PhobosRadioClients_CallRow>Calls for {WHAT}, {DAYS} days left. {CARRIER}</PhobosRadioClients_CallRow>
+  <PhobosRadioClients_CallCarrierComing>Their carrier is on the way to fetch it.</PhobosRadioClients_CallCarrierComing>
+  <PhobosRadioClients_CallFetch>Send someone to fetch it</PhobosRadioClients_CallFetch>
+  <PhobosRadioClients_CallWeBring>We will bring it</PhobosRadioClients_CallWeBring>
+  <PhobosRadioClients_CallAnswered>{TOWN} has what it called for. {CLIENT} will remember that you helped.</PhobosRadioClients_CallAnswered>
+  <PhobosRadioClients_CallIgnored>{TOWN}'s call went unanswered. {CLIENT} will remember that you did not help.</PhobosRadioClients_CallIgnored>
+  <PhobosRadioClients_CallOver>That call is over.</PhobosRadioClients_CallOver>
+  <PhobosRadioClients_BringHelpCommand>Bring help</PhobosRadioClients_BringHelpCommand>
+  <PhobosRadioClients_BringHelpDesc>Hand over what {TOWN} called for, as much as this caravan carries of it.</PhobosRadioClients_BringHelpDesc>
+  <PhobosRadioClients_NoCall>{TOWN} has called for nothing.</PhobosRadioClients_NoCall>
+  <PhobosRadioClients_CarriesNone>This caravan carries none of what was called for ({WHAT}).</PhobosRadioClients_CarriesNone>
+  <PhobosRadioClients_PickupComing>Their carrier is already on the way.</PhobosRadioClients_PickupComing>
+  <PhobosRadioClients_PickupTooLate>A carrier from {TOWN} would not reach you before the need is past.</PhobosRadioClients_PickupTooLate>
+  <PhobosRadioClients_PickupSent>{TOWN} sends someone to fetch it. They arrive in about {DAYS} days.</PhobosRadioClients_PickupSent>
+  <PhobosRadioClients_PickupLabel>{TOWN}'s carrier is here</PhobosRadioClients_PickupLabel>
+  <PhobosRadioClients_PickupText>{PAWN} has come from {TOWN} to fetch {WHAT}. Hand it over from your storage, and {PAWN} carries it home.</PhobosRadioClients_PickupText>
+  <PhobosRadioClients_HandOver>Hand it over</PhobosRadioClients_HandOver>
+  <PhobosRadioClients_NotThisTime>Not this time</PhobosRadioClients_NotThisTime>
+  <PhobosRadioClients_HandOverShort>Your storage holds {HAVE} of the {NEED} needed.</PhobosRadioClients_HandOverShort>
 </LanguageData>

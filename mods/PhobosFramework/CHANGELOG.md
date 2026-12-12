@@ -15,6 +15,37 @@ No setting is new.
   player's and whether the player knows of it, and the globe's list of what is in orbit gives only what the player knows of. Everything
   already in orbit is the player's, as before.
 
+## [0.628.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **Client states' rules for slice 2** (for D'thorga Radio Framework 0.411.0): what a client town calls for (medicine by its people, days of food),
+  the protection that answered and ignored calls give, how long a rider takes, how fast a town builds its works, and what barracks and an
+  immigration office add. Seven new tests.
+
+### For modders
+
+- In LoyaltyFacts, Answered and Ignored are now doubles, so a call fetched can count for half. PeopleLendable and Grown take an optional extra
+  share.
+
+
+## [0.627.0] - 2026-12-12 - Draft
+
+A setting covers more: **Parts of working machines wear** and **How fast they wear** (Options, Mod settings, D'thorga Framework, General,
+Machines with working parts) now cover vehicles too. Their defaults are unchanged (on, normal), and the section now shows with Vehicle
+Framework as well.
+
+### Changed
+
+- **Vehicle wear follows the wear settings**: with "Parts of working machines wear" off, a vehicle's tread, brake pads, clutch, filters,
+  drive and house batteries, turbine hot section, compressor and water membrane no longer wear from use, running loads wear nothing, and
+  no worn part breaks down; "How fast they wear" makes all of it half or twice as fast. Damage is not wear: hits, fires, hard landings,
+  oil starvation and overheating harm a vehicle as before. At the defaults nothing changes. For modders: a quantity marked wears Rises
+  or Fades follows the settings in its flows and quantity effects.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
 ## [0.625.0] - 2026-12-12 - Draft
 
 No setting is new.

@@ -99,6 +99,7 @@
       </li>
       <li>
         <name>hotSectionLife</name>
+        <wears>Rises</wears>
         <description>How much of the turbine's hottest parts is used up. Running over its limits spends it faster.</description>
         <!-- Framework 0.247.0 kept this per engine in code of its own; since 0.248.0 the systems engine keeps it per part (PartFigures):
              each engine by the work it does, and an overhaul does the most worn engine alone. -->
@@ -386,6 +387,7 @@
     <quantities>
       <li>
         <name>compressorFouling</name>
+        <wears>Rises</wears>
         <description>How dirty the compressor is. The dirtier it is, the less power the turbine gives and the more fuel it burns.</description>
         <label>compressor dirt</label>
         <unit>Fraction</unit>
@@ -411,6 +413,7 @@
              barrier filter clogs with the dust it stops, its power cost rising to twice its fitted share when wholly clogged (IntakeSeparator,
              through the powertrain's demand). The compressor wash cleans it. Nothing without a barrier, or with "Intake separators" off. -->
         <name>barrierClog</name>
+        <wears>Rises</wears>
         <description>How clogged the inlet barrier filter is with the dust it keeps out. The more clogged, the more power it costs, up to twice its usual share. A compressor wash cleans it.</description>
         <label>inlet barrier</label>
         <unit>Fraction</unit>

@@ -1387,11 +1387,15 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     void RunningWear(float hours)
     {
         IReadOnlyList<ElectricalLoadSpec> loads = Loads;
+        float pace = -1f;
         for (int i = 0; i < loads.Count; i++)
         {
             ElectricalLoadSpec load = loads[i];
             if (load.wearRole == null || load.wearSharePerHour <= 0f || StateOf(load) != LoadState.Running) continue;
-            WearRole(load.wearRole, 0f, load.wearSharePerHour * hours, load.wearFloorShare, shedsMetal: false);
+            // The wear setting (Framework 0.627.0): off, a running load wears nothing.
+            if (pace < 0f) pace = (float)MachineWear.Factor;
+            if (pace <= 0f) return;
+            WearRole(load.wearRole, 0f, load.wearSharePerHour * hours * pace, load.wearFloorShare, shedsMetal: false);
         }
     }
 

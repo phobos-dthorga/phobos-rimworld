@@ -273,7 +273,7 @@ public class Effect_PushGas : MachineEffect, Phobos.Framework.Defs.IConfigChecke
 
 /// <summary>
 /// Changes a quantity of this machine (in any system) once, when the stage starts or the event fires: amount, times a parameter,
-/// divided by a parameter, times an input. The starter's draw on the battery is one.
+/// divided by a parameter, times an input. The starter's draw on the battery is one. Wear it spends follows the wear setting (MachineWear).
 /// </summary>
 public class Effect_AddQuantity : MachineEffect
 {
@@ -295,7 +295,7 @@ public class Effect_AddQuantity : MachineEffect
             value /= divisor;
         }
         if (scaleBy != null) value *= scaleBy.Evaluate(context);
-        context.Host.AddToQuantity(quantity, value);
+        context.Host.AddToQuantity(quantity, MachineWear.Scale(context, quantity, value));
     }
 }
 
@@ -314,5 +314,5 @@ public class Effect_RateQuantity : MachineEffect
     public string quantity = "";
     public float perHour;
     public override bool Consequential => false;
-    public override void Apply(MachineContext context, float hours) => context.Host.AddToQuantity(quantity, perHour * hours);
+    public override void Apply(MachineContext context, float hours) => context.Host.AddToQuantity(quantity, MachineWear.Scale(context, quantity, perHour * hours));
 }

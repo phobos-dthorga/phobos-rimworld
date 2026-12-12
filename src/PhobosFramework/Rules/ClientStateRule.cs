@@ -51,8 +51,10 @@ public sealed class ClientFigures
     public float nameGoodwill = 0.15f, nameRazedTown = -5f, nameRazedMost = -20f;
     /// <summary>Each year since it was founded, up to the most.</summary>
     public float timePerYear = 3f, timeMost = 15f;
-    /// <summary>A call for help answered, and one left unanswered, in the last two years (CS11; nothing calls yet in slice 1).</summary>
+    /// <summary>A call for help answered, and one left unanswered, in the last <see cref="protectionYears"/> (CS11).</summary>
     public float protectionAnswered = 6f, protectionIgnored = -10f;
+    /// <summary>How long a call answered or ignored is remembered, in years.</summary>
+    public float protectionYears = 2f;
 
     // Asks (CS10).
     /// <summary>Below this loyalty it gives nothing asked of it; at 100 it gives the most.</summary>
@@ -79,6 +81,26 @@ public sealed class ClientFigures
         new() { thing = "Plasteel", fromTier = 3 },
         new() { thing = "ComponentSpacer", fromTier = 4 },
     };
+
+    // Calls for help (CS11; Framework 0.628.0, slice 2).
+    /// <summary>How long a call stands, in days, from when the town makes it.</summary>
+    public float callDays = 15f;
+    /// <summary>Medicine a struck town calls for, for each of its people, and never fewer than the least.</summary>
+    public float callMedicinePerPerson = 0.05f;
+    public int callMedicineLeast = 3;
+    /// <summary>Days of food for its people that a town in hard times calls for, and the fewest days between two such calls.</summary>
+    public float callFoodDays = 5f, callHardEveryDays = 30f;
+    /// <summary>What a call fetched by the client's own carrier counts for, against one the colony brought (the owner's "both", 12 Dec 2026; the
+    /// half is the agent's [A]: their people did the walking).</summary>
+    public float pickupCredit = 0.5f;
+
+    // Orders that travel (CS12).
+    /// <summary>How long a rider takes for each world tile, in ticks, where an order cannot go by radio: about twice a caravan's pace.</summary>
+    public int riderTicksPerTile = 1250;
+
+    // Works (CS9).
+    /// <summary>The share of a town's people who build its works, each giving a day's labour a day.</summary>
+    public float workShare = 0.1f;
 
     // Growth and tiers (CS8).
     /// <summary>Its people grow by this share each quadrum, by the economy's verdict for the town: a boom, ordinary times, hard times.</summary>
@@ -109,7 +131,7 @@ public enum FoundingShort
 /// <summary>The facts a client's loyalty is measured from (CS6), each one the game holds.</summary>
 public readonly record struct LoyaltyFacts(
     double AskedYear, double OutputYear, int Towns, int BoomTowns, int HardTowns, bool SameIdeo, int? GovernorSocial, int Goodwill, int TownsRazed,
-    double Years, int Answered, int Ignored);
+    double Years, double Answered, double Ignored);
 
 /// <summary>A client's loyalty by its parts (CS6), so its page can say why.</summary>
 public readonly record struct LoyaltyParts(float Protection, float Burden, float Prosperity, float Kinship, float Name, float Time)
@@ -119,7 +141,8 @@ public readonly record struct LoyaltyParts(float Protection, float Burden, float
 
 /// <summary>
 /// Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, CS1 to CS14, slice 1): loyalty from its parts, what may be asked of
-/// one, how its people grow, its tiers and what a founding needs. <b>No dice</b> (the owner's rule, "Honest data, not dice"): each figure follows from
+/// one, how its people grow, its tiers and what a founding needs. Slice 2 (Framework 0.628.0): what its towns call for, how long a rider takes and
+/// how fast its works are built. <b>No dice</b> (the owner's rule, "Honest data, not dice"): each figure follows from
 /// facts the game holds. Game-free, so its tests run without the game.
 /// </summary>
 public static class ClientStateRule
@@ -130,7 +153,7 @@ public static class ClientStateRule
     /// <summary>Each part of a client's loyalty, from its facts.</summary>
     public static LoyaltyParts Parts(LoyaltyFacts f, ClientFigures c)
     {
-        float protection = f.Answered * c.protectionAnswered + f.Ignored * c.protectionIgnored;
+        float protection = (float)(f.Answered * c.protectionAnswered + f.Ignored * c.protectionIgnored);
         float burden = f.OutputYear > 0 ? -c.burdenAtWholeOutput * (float)Math.Min(2.0, Math.Max(0.0, f.AskedYear / f.OutputYear)) : f.AskedYear > 0 ? -2f * c.burdenAtWholeOutput : 0f;
         float prosperity = f.Towns > 0 ? (f.BoomTowns * c.prosperityBoom + f.HardTowns * c.prosperityHard) / f.Towns : 0f;
         float kinship = (f.SameIdeo ? c.kinshipSameIdeo : 0f) + (f.GovernorSocial is int social ? Math.Max(0, social) * c.kinshipPerSocial : 0f);
@@ -150,13 +173,14 @@ public static class ClientStateRule
     public static double GoodsLeft(float loyalty, double outputYear, double askedYear, ClientFigures c) =>
         Math.Max(0.0, outputYear * c.goodsShareMost * AskShare(loyalty, c) - askedYear);
 
-    /// <summary>How many more of its people it will lend now: its share of them, less those already lent.</summary>
-    public static int PeopleLendable(float loyalty, double people, int lentNow, ClientFigures c) =>
-        Math.Max(0, (int)Math.Floor(people * c.peopleShareMost * AskShare(loyalty, c)) - lentNow);
+    /// <summary>How many more of its people it will lend now: its share of them, less those already lent. <paramref name="extra"/>: people its
+    /// barracks add to that share at full loyalty (CS9).</summary>
+    public static int PeopleLendable(float loyalty, double people, int lentNow, ClientFigures c, double extra = 0.0) =>
+        Math.Max(0, (int)Math.Floor((people * c.peopleShareMost + Math.Max(0.0, extra)) * AskShare(loyalty, c)) - lentNow);
 
     /// <summary>A town's people after a quadrum, by the economy's verdict for it: 1 a boom, 0 ordinary, -1 hard times.</summary>
-    public static double Grown(double people, int verdict, ClientFigures c) =>
-        Math.Max(0.0, people * (1.0 + (verdict > 0 ? c.growthBoom : verdict < 0 ? c.growthHard : c.growthNormal)));
+    public static double Grown(double people, int verdict, ClientFigures c, float extra = 0f) =>
+        Math.Max(0.0, people * (1.0 + (verdict > 0 ? c.growthBoom : verdict < 0 ? c.growthHard : c.growthNormal) + extra));
 
     /// <summary>A colonist governor's teaching in a day, by their Intellectual skill.</summary>
     public static float TeachPerDay(int intellectual, ClientFigures c) => c.teachBase + Math.Max(0, intellectual) * c.teachPerIntellectual;
@@ -202,6 +226,41 @@ public static class ClientStateRule
         double share = worth / priced;
         for (int i = 0; i < prices.Count; i++) counts[i] = prices[i] > 0f ? (int)Math.Floor(share / prices[i]) : 0;
         return counts;
+    }
+
+    /// <summary>Medicine a struck town calls for (CS11), by its people.</summary>
+    public static int CallMedicine(double people, ClientFigures c) => Math.Max(c.callMedicineLeast, (int)Math.Ceiling(Math.Max(0.0, people) * c.callMedicinePerPerson - 1e-6));
+
+    /// <summary>Food a town in hard times calls for (CS11), in the game's nutrition: some days' food for its people.</summary>
+    public static float CallFood(double people, ClientFigures c) => (float)(Math.Max(0.0, people) * c.callFoodDays * c.nutritionPerDay);
+
+    /// <summary>The weight of the calls in the protection part (CS6, CS11): those answered, each by its credit, and those ignored, within the years
+    /// remembered. <paramref name="calls"/>: when each ended, and its weight (above 0 answered, below 0 ignored).</summary>
+    public static (double Answered, double Ignored) Protection(IEnumerable<(int Tick, float Weight)> calls, int now, int ticksPerYear, ClientFigures c)
+    {
+        double answered = 0, ignored = 0;
+        int since = now - (int)(c.protectionYears * ticksPerYear);
+        foreach ((int tick, float weight) in calls)
+        {
+            if (tick < since) continue;
+            if (weight > 0f) answered += weight;
+            else ignored -= weight;
+        }
+        return (answered, ignored);
+    }
+
+    /// <summary>How long a rider takes over so many tiles (CS12), in ticks; a roads office along the way speeds them (<paramref name="roads"/>, 1 for none).</summary>
+    public static int RiderTicks(float tiles, float roads, ClientFigures c) => (int)Math.Ceiling(Math.Max(0f, tiles) * c.riderTicksPerTile * Math.Max(0.1f, roads));
+
+    /// <summary>The labour a town gives its works in a day (CS9), in person-days.</summary>
+    public static double WorkPerDay(double people, ClientFigures c) => Math.Max(0.0, people) * c.workShare;
+
+    /// <summary>Days until a work is done (CS9): what is left of its labour at the town's pace; infinite for a town of nobody.</summary>
+    public static double WorkDaysLeft(double labour, double done, double people, ClientFigures c)
+    {
+        if (done >= labour) return 0.0;
+        double perDay = WorkPerDay(people, c);
+        return perDay <= 0.0 ? double.PositiveInfinity : (labour - done) / perDay;
     }
 
     static float Clamp(float value, float least, float most) => value < least ? least : value > most ? most : value;

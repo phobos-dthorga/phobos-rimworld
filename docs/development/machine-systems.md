@@ -155,6 +155,11 @@ flowchart LR
 
 - **No new setting is proposed.** Wear already has "Parts of working machines wear" (on) and "How fast they wear" (normal), in D'thorga Framework's
   General page.
+- **The two wear settings cover vehicles too** [O, 12 Dec 2026, on the Decisions page: "Cover vehicles too"]. Built in Framework 0.627.0:
+  a quantity marked `wears` (Rises for tread, pads, clutch, filters, pack, hot section, compressor dirt, inlet barrier and membrane;
+  Fades for the house battery's capacity) has the flows and quantity effects that spend it scaled by the settings, and so are a running
+  load's wear, wear breakdowns and the membrane's wear from treating water. Damage is kept apart [A]: part hits, fire, hard landings,
+  launch strain, oil starvation, debris and overheat stages cost the same at any setting. The section shows with Vehicle Framework too.
 - **A worn machine gives less** (MS6, MS9): a slow loss, shown in its line and window, with the alert once it needs someone. **Moderate** [A], so on
   by default under the wear setting.
 - **Shedding** (MS8) protects the player's stored charge; it warns and is undone by an order. **Low** [A].

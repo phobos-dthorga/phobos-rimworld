@@ -489,6 +489,7 @@
              the weak pump's figure); blocked, the engine stops and will not start only with "Blocked fuel filters stop engines" on. The
              engine service changes it. -->
         <name>fuelFilter</name>
+        <wears>Rises</wears>
         <description>How clogged the fuel filter is. Fuel burned clogs it slowly and stale fuel quickly; clogged, it feeds the engine poorly until the engine service changes it.</description>
         <telltale>Phobos/VehicleSystems/Dash/Fuel</telltale>
         <label>fuel filter</label>

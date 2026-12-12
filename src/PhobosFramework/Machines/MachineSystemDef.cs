@@ -103,6 +103,7 @@ public class MachineSystemWorker
         UpdateDerived(context);
         state.samples.Clear();
         List<FlowSpec> flows = spec.flows;
+        double wearFactor = -1;
         for (int f = 0; f < flows.Count; f++)
         {
             FlowSpec flow = flows[f];
@@ -122,6 +123,11 @@ public class MachineSystemWorker
             {
                 rate *= inputs[i].Evaluate(context);
                 if (rate == 0) break;
+            }
+            if (flow.kind != FlowKind.Toward && MachineWear.Spends(spec.quantities[quantity].wears, flow.kind == FlowKind.Into))
+            {
+                if (wearFactor < 0) wearFactor = MachineWear.Factor;
+                rate *= wearFactor;
             }
             if (rate <= 0) continue;
             FlowSample sample = state.Sample(state.samples.Count);

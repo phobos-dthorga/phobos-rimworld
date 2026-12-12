@@ -67,7 +67,7 @@ public static class ClientStates
 
     public static int Version => Store?.Version ?? 0;
 
-    static int YearNow => GenDate.Year(Find.TickManager.TicksAbs, 0f);
+    internal static int YearNow => GenDate.Year(Find.TickManager.TicksAbs, 0f);
 
     // ---- What a client holds and makes ----
 
@@ -86,8 +86,11 @@ public static class ClientStates
         double sum = 0;
         foreach (Settlement town in client.Towns)
         {
-            if (LivingEconomy.Of(town) is { outputs.Count: > 0 } place) sum += place.outputs.Skip(System.Math.Max(0, place.outputs.Count - 4)).Sum() * 4.0 / System.Math.Min(4, place.outputs.Count);
-            else sum += PeopleOf(town) * PersonYear;
+            double made = LivingEconomy.Of(town) is { outputs.Count: > 0 } place
+                ? place.outputs.Skip(System.Math.Max(0, place.outputs.Count - 4)).Sum() * 4.0 / System.Math.Min(4, place.outputs.Count)
+                : PeopleOf(town) * PersonYear;
+            // Radio 0.411.0 (CS9): a workshop there makes its output count for more.
+            sum += made * (1.0 + ClientWorks.OutputShare(town));
         }
         return sum;
     }
@@ -98,11 +101,14 @@ public static class ClientStates
     /// <summary>The whole burden of the year: goods asked, and the work of those lent, for as long as they are away.</summary>
     public static double Burden(ClientState client) => AskedGoods(client) + client.lent.Count * PersonYear;
 
-    /// <summary>Goods it will still give this year, in silver.</summary>
-    public static double GoodsLeft(ClientState client) => ClientStateRule.GoodsLeft(client.loyalty, OutputYear(client), AskedGoods(client), F);
+    /// <summary>Goods it will still give this year, in silver: less what was asked, and what its own works cost it (CS9).</summary>
+    public static double GoodsLeft(ClientState client) => ClientStateRule.GoodsLeft(client.loyalty, OutputYear(client), AskedGoods(client) + ClientWorks.Spent(client), F);
 
     /// <summary>How many more of its people it will lend now.</summary>
-    public static int PeopleLendable(ClientState client) => ClientStateRule.PeopleLendable(client.loyalty, PeopleOf(client) + client.lent.Count, client.lent.Count, F);
+    public static int PeopleLendable(ClientState client) => ClientStateRule.PeopleLendable(client.loyalty, PeopleOf(client) + client.lent.Count, client.lent.Count, F, ClientWorks.LendExtra(client));
+
+    /// <summary>The economy's last verdict for a town: 1 a boom, 0 ordinary or unmeasured, -1 hard times.</summary>
+    internal static int VerdictOf(Settlement town) => Verdict(town);
 
     static int Verdict(Settlement town) => LivingEconomy.Of(town)?.run.Verdict switch
     {
@@ -123,7 +129,8 @@ public static class ClientStates
         int since = Find.TickManager.TicksGame - 2 * GenDate.TicksPerYear;
         int razed = Store?.Razed.Count(tick => tick >= since) ?? 0;
         double years = client.founded < 0 ? 0 : (Find.TickManager.TicksGame - client.founded) / (double)GenDate.TicksPerYear;
-        var facts = new LoyaltyFacts(Burden(client), OutputYear(client), towns.Count, boom, hard, sameIdeo, social, goodwill, razed, years, 0, 0);
+        (double answered, double ignored) = ClientCalls.Protection(client);
+        var facts = new LoyaltyFacts(Burden(client), OutputYear(client), towns.Count, boom, hard, sameIdeo, social, goodwill, razed, years, answered, ignored);
         return ClientStateRule.Parts(facts, F);
     }
 
@@ -135,7 +142,10 @@ public static class ClientStates
     /// <summary>Building stuff in these things, in pieces: anything the game builds a wall of.</summary>
     public static int MaterialIn(IEnumerable<Thing> things) => things.Where(IsMaterial).Sum(static t => t.stackCount);
 
-    static bool IsFood(Thing thing) => thing.def.IsNutritionGivingIngestible && thing.def.ingestible.HumanEdible && !thing.def.IsDrug;
+    static bool IsFood(Thing thing) => IsFoodDef(thing.def);
+
+    /// <summary>Whether people can eat a kind of thing as food: not a drug.</summary>
+    internal static bool IsFoodDef(ThingDef def) => def.IsNutritionGivingIngestible && def.ingestible.HumanEdible && !def.IsDrug;
 
     static HashSet<ThingDef>? wallStuff;
 
@@ -333,7 +343,7 @@ public static class ClientStates
     // ---- Asks (CS10) ----
 
     /// <summary>The home a delivery goes to: the one at a tile, else the colony's first home.</summary>
-    static Map? HomeMap(PlanetTile tile) => Find.Maps.FirstOrDefault(m => m.IsPlayerHome && m.Tile == tile) ?? Find.Maps.FirstOrDefault(static m => m.IsPlayerHome);
+    internal static Map? HomeMap(PlanetTile tile) => Find.Maps.FirstOrDefault(m => m.IsPlayerHome && m.Tile == tile) ?? Find.Maps.FirstOrDefault(static m => m.IsPlayerHome);
 
     /// <summary>The client's town nearest a tile, the one goods and people come from.</summary>
     public static Settlement? NearestTown(ClientState client, PlanetTile to) => client.Towns
@@ -368,7 +378,7 @@ public static class ClientStates
         if (bring && home != null)
         {
             ask.home = home.Tile;
-            ask.arrives = Find.TickManager.TicksGame + Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(town.Tile, home.Tile)) * F.bringTicksPerTile;
+            ask.arrives = Find.TickManager.TicksGame + Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(town.Tile, home.Tile) * F.bringTicksPerTile * ClientWorks.TravelFactor(town));
         }
         client.asks.Add(ask);
         client.loyalty = ClientStateRule.Loyalty(client.parts = PartsOf(client), F);
@@ -408,7 +418,7 @@ public static class ClientStates
     }
 
     /// <summary>One of a client's people, as the game makes a member of its faction.</summary>
-    static Pawn Person(ClientState client) => PawnGenerator.GeneratePawn(new PawnGenerationRequest(client.faction!.def.basicMemberKind ?? PawnKindDefOf.Villager,
+    internal static Pawn Person(ClientState client) => PawnGenerator.GeneratePawn(new PawnGenerationRequest(client.faction!.def.basicMemberKind ?? PawnKindDefOf.Villager,
         client.faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, developmentalStages: DevelopmentalStage.Adult));
 
     /// <summary>What is set aside at a town for a caravan to collect (CS10).</summary>
@@ -629,6 +639,9 @@ public static class ClientStates
     internal static void Hourly(GameComponent_PhobosClients store)
     {
         int now = Find.TickManager.TicksGame;
+        // Radio 0.411.0: riders arrive with orders (CS12); calls are heard, carriers come and time runs out (CS11).
+        ClientOrders.Hourly(store);
+        ClientCalls.Hourly(store);
         foreach (ClientState client in store.Clients)
         {
             for (int i = client.asks.Count - 1; i >= 0; i--)
@@ -666,6 +679,9 @@ public static class ClientStates
     {
         int since = Find.TickManager.TicksGame - 2 * GenDate.TicksPerYear;
         store.Razed.RemoveAll(tick => tick < since);
+        // Radio 0.411.0: works are built (CS9); towns in hard times call (CS11).
+        ClientWorks.Daily(store);
+        ClientCalls.Daily(store);
         foreach (ClientState client in store.Clients.ToList())
         {
             List<Settlement> towns = client.Towns.ToList();
@@ -731,7 +747,7 @@ public static class ClientStates
     {
         foreach (ClientState client in store.Clients)
         {
-            foreach (Settlement town in client.Towns) store.SetPeople(town, ClientStateRule.Grown(store.PeopleExact(town), Verdict(town), F));
+            foreach (Settlement town in client.Towns) store.SetPeople(town, ClientStateRule.Grown(store.PeopleExact(town), Verdict(town), F, ClientWorks.GrowthAdd(town)));
             client.history.Add(client.loyalty);
             if (client.history.Count > GameComponent_PhobosClients.HistoryKept) client.history.RemoveAt(0);
         }

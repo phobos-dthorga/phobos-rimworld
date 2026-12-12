@@ -33,6 +33,14 @@ public sealed class ClientState : IExposable
     public List<string> founders = new();
     public List<ClientLent> lent = new();
     public List<ClientAsk> asks = new();
+    /// <summary>The game year its works are paid in, and what they cost it, in silver (CS9): its own goods, so not part of the burden.</summary>
+    public int spentYear = -1;
+    public double spentSilver;
+    /// <summary>Its towns' calls for help (CS11), open and lately ended.</summary>
+    public List<ClientCall> calls = new();
+    /// <summary>When each call ended, and its weight: above 0 answered (1 brought, less fetched), below 0 ignored (CS6, CS11).</summary>
+    public List<int> protectionTicks = new();
+    public List<float> protectionWeights = new();
 
     /// <summary>Its loyalty's parts at the last daily sum. Never saved: summed again the next day, and on its page when it opens.</summary>
     public LoyaltyParts parts;
@@ -57,14 +65,123 @@ public sealed class ClientState : IExposable
         Scribe_Collections.Look(ref founders!, "PhobosClient_Founders", LookMode.Value);
         Scribe_Collections.Look(ref lent!, "PhobosClient_Lent", LookMode.Deep);
         Scribe_Collections.Look(ref asks!, "PhobosClient_Asks", LookMode.Deep);
+        Scribe_Values.Look(ref spentYear, "PhobosClient_SpentYear", -1);
+        Scribe_Values.Look(ref spentSilver, "PhobosClient_SpentSilver");
+        Scribe_Collections.Look(ref calls!, "PhobosClient_Calls", LookMode.Deep);
+        Scribe_Collections.Look(ref protectionTicks!, "PhobosClient_ProtectionTicks", LookMode.Value);
+        Scribe_Collections.Look(ref protectionWeights!, "PhobosClient_ProtectionWeights", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            calls ??= new List<ClientCall>();
+            protectionTicks ??= new List<int>();
+            protectionWeights ??= new List<float>();
+            if (protectionWeights.Count != protectionTicks.Count) (protectionTicks, protectionWeights) = (new List<int>(), new List<float>());
             history ??= new List<float>();
             founders ??= new List<string>();
             lent ??= new List<ClientLent>();
             asks ??= new List<ClientAsk>();
             lent.RemoveAll(static l => l.pawn == null);
         }
+    }
+}
+
+/// <summary>
+/// A work in a client's town (CS9): built by its own people at the town's pace, from the labour done so far. Kept by the town, not the client, so a town
+/// handed on keeps its works.
+/// </summary>
+public sealed class ClientWork : IExposable
+{
+    public int town = -1;
+    public PhobosClientWorkDef? def;
+    /// <summary>Labour given so far, in person-days.</summary>
+    public double done;
+    public bool finished;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref town, "PhobosClientWork_Town", -1);
+        Scribe_Defs.Look(ref def, "PhobosClientWork_Def");
+        Scribe_Values.Look(ref done, "PhobosClientWork_Done");
+        Scribe_Values.Look(ref finished, "PhobosClientWork_Finished");
+    }
+}
+
+/// <summary>
+/// A client town's call for help (CS11): what it needs (medicine after a strike, food in hard times), how much has come, until when, and when the colony
+/// hears of it (at once by radio, else when its rider arrives). A carrier of theirs may be on the way to fetch it, or at the colony waiting.
+/// </summary>
+public sealed class ClientCall : IExposable
+{
+    public const int Medicine = 0, Food = 1;
+
+    public int id;
+    public int town = -1;
+    public int kind;
+    /// <summary>What is needed: pieces of medicine, or food in the game's nutrition.</summary>
+    public float needed, came;
+    public int made, until;
+    /// <summary>When the colony hears of it; told once it has.</summary>
+    public int heard;
+    public bool told;
+    /// <summary>When its carrier reaches the colony to fetch it, or -1; the carrier once there.</summary>
+    public int pickupArrives = -1;
+    public Pawn? carrier;
+    public bool done;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosClientCall_Id");
+        Scribe_Values.Look(ref town, "PhobosClientCall_Town", -1);
+        Scribe_Values.Look(ref kind, "PhobosClientCall_Kind");
+        Scribe_Values.Look(ref needed, "PhobosClientCall_Needed");
+        Scribe_Values.Look(ref came, "PhobosClientCall_Came");
+        Scribe_Values.Look(ref made, "PhobosClientCall_Made");
+        Scribe_Values.Look(ref until, "PhobosClientCall_Until");
+        Scribe_Values.Look(ref heard, "PhobosClientCall_Heard");
+        Scribe_Values.Look(ref told, "PhobosClientCall_Told");
+        Scribe_Values.Look(ref pickupArrives, "PhobosClientCall_PickupArrives", -1);
+        Scribe_References.Look(ref carrier, "PhobosClientCall_Carrier");
+        Scribe_Values.Look(ref done, "PhobosClientCall_Done");
+    }
+}
+
+/// <summary>
+/// An order to a client on its way by rider (CS12): what is ordered and when the word arrives. An order by radio is never kept here: it is given when the
+/// colonist calling sits at the desk.
+/// </summary>
+public sealed class ClientOrder : IExposable
+{
+    public const int Ask = 0, HandOn = 1, Work = 2, Recall = 3, Pickup = 4;
+
+    public int kind;
+    public Faction? client;
+    public int sent, arrives = -1;
+    public bool byRadio;
+    // An ask (CS10).
+    public double goods;
+    public int people;
+    public bool bring;
+    // A town handed on, or a work and its town (CS9).
+    public int town = -1;
+    public Faction? to;
+    public PhobosClientWorkDef? work;
+    // A call to fetch (CS11).
+    public int call = -1;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref kind, "PhobosClientOrder_Kind");
+        Scribe_References.Look(ref client, "PhobosClientOrder_Client");
+        Scribe_Values.Look(ref sent, "PhobosClientOrder_Sent");
+        Scribe_Values.Look(ref arrives, "PhobosClientOrder_Arrives", -1);
+        Scribe_Values.Look(ref byRadio, "PhobosClientOrder_ByRadio");
+        Scribe_Values.Look(ref goods, "PhobosClientOrder_Goods");
+        Scribe_Values.Look(ref people, "PhobosClientOrder_People");
+        Scribe_Values.Look(ref bring, "PhobosClientOrder_Bring");
+        Scribe_Values.Look(ref town, "PhobosClientOrder_Town", -1);
+        Scribe_References.Look(ref to, "PhobosClientOrder_To");
+        Scribe_Defs.Look(ref work, "PhobosClientOrder_Work");
+        Scribe_Values.Look(ref call, "PhobosClientOrder_Call", -1);
     }
 }
 
@@ -161,6 +278,15 @@ public sealed class GameComponent_PhobosClients : GameComponent
     /// <summary>Raised whenever what a window shows changes, so it rebuilds only then. Not saved.</summary>
     public int Version { get; private set; }
 
+    // The works in client towns (CS9), and the orders on their way by rider (CS12).
+    List<ClientWork> works = new();
+    List<ClientOrder> orders = new();
+    int nextCall;
+
+    internal List<ClientWork> Works => works;
+    internal List<ClientOrder> Orders => orders;
+    internal int NextCall() => ++nextCall;
+
     public GameComponent_PhobosClients(Game game)
     {
     }
@@ -221,6 +347,9 @@ public sealed class GameComponent_PhobosClients : GameComponent
         Scribe_Collections.Look(ref plans!, "PhobosClients_Plans", LookMode.Deep);
         Scribe_Collections.Look(ref razed!, "PhobosClients_Razed", LookMode.Value);
         Scribe_Values.Look(ref quadrum, "PhobosClients_Quadrum", -1);
+        Scribe_Collections.Look(ref works!, "PhobosClients_Works", LookMode.Deep);
+        Scribe_Collections.Look(ref orders!, "PhobosClients_Orders", LookMode.Deep);
+        Scribe_Values.Look(ref nextCall, "PhobosClients_NextCall");
         if (Scribe.mode == LoadSaveMode.Saving)
             peopleLine = string.Join(";", people.Select(static p => p.Key.ToString(CultureInfo.InvariantCulture) + "=" + p.Value.ToString("0.###", CultureInfo.InvariantCulture)));
         Scribe_Values.Look(ref peopleLine, "PhobosClients_People", "");
@@ -230,6 +359,10 @@ public sealed class GameComponent_PhobosClients : GameComponent
             clients.RemoveAll(static c => c.faction == null);
             plans ??= new List<ClientPlan>();
             razed ??= new List<int>();
+            works ??= new List<ClientWork>();
+            works.RemoveAll(static w => w.def == null);
+            orders ??= new List<ClientOrder>();
+            orders.RemoveAll(static o => o.client == null);
             people.Clear();
             foreach (string pair in (peopleLine ?? "").Split(';'))
                 if (pair.Split('=') is [{ } town, { } count] && int.TryParse(town, out int id)

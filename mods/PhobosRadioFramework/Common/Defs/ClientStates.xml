@@ -89,4 +89,66 @@
     <defName>PhobosRadio_ClientBeatenTown</defName>
     <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosBeatenTown</letterClass>
   </LetterDef>
+
+  <!-- Works in client towns (CS9, Radio 0.411.0; the owner's card of 12 Dec 2026, "Five with real effects"). Every figure is the agent's [A]. -->
+  <Phobos.Radio.Services.PhobosClientWorkDef>
+    <defName>PhobosRadio_ClientWorkRadioStation</defName>
+    <label>radio station</label>
+    <description>A radio station of the town's own, with a set that talks.</description>
+    <effect>Its people put up a radio that talks, so your stations can reach it and your orders go by radio.</effect>
+    <silver>400</silver>
+    <labour>60</labour>
+    <radioStation>true</radioStation>
+  </Phobos.Radio.Services.PhobosClientWorkDef>
+
+  <Phobos.Radio.Services.PhobosClientWorkDef>
+    <defName>PhobosRadio_ClientWorkWorkshop</defName>
+    <label>workshop</label>
+    <description>A shared workshop where the town's crafts are done together.</description>
+    <effect>The town's output counts for a quarter more.</effect>
+    <silver>600</silver>
+    <labour>120</labour>
+    <outputShare>0.25</outputShare>
+  </Phobos.Radio.Services.PhobosClientWorkDef>
+
+  <Phobos.Radio.Services.PhobosClientWorkDef>
+    <defName>PhobosRadio_ClientWorkImmigration</defName>
+    <label>immigration office</label>
+    <description>An office that takes in newcomers and finds them a place.</description>
+    <effect>The town grows by one in a hundred more each quadrum.</effect>
+    <silver>300</silver>
+    <labour>60</labour>
+    <growthAdd>0.01</growthAdd>
+  </Phobos.Radio.Services.PhobosClientWorkDef>
+
+  <Phobos.Radio.Services.PhobosClientWorkDef>
+    <defName>PhobosRadio_ClientWorkRoads</defName>
+    <label>roads office</label>
+    <description>An office that keeps the town's roads and tracks open.</description>
+    <effect>Its caravans, riders and carriers take three quarters of the time.</effect>
+    <silver>500</silver>
+    <labour>150</labour>
+    <travelFactor>0.75</travelFactor>
+  </Phobos.Radio.Services.PhobosClientWorkDef>
+
+  <Phobos.Radio.Services.PhobosClientWorkDef>
+    <defName>PhobosRadio_ClientWorkBarracks</defName>
+    <label>barracks</label>
+    <description>Barracks where the town's young people train and live together.</description>
+    <effect>At full loyalty, one in twenty more of its people can be lent to you.</effect>
+    <silver>400</silver>
+    <labour>90</labour>
+    <lendShareAdd>0.05</lendShareAdd>
+  </Phobos.Radio.Services.PhobosClientWorkDef>
+
+  <!-- A client town's call for help, and its carrier at the colony (CS11, Radio 0.411.0). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_ClientCall</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosClientCall</letterClass>
+  </LetterDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_ClientPickup</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosClientPickup</letterClass>
+  </LetterDef>
 </Defs>

@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "ms-wear-setting-vehicles",
-      "question": "Should \"Parts of working machines wear\" and \"How fast they wear\" cover vehicles too?",
-      "context": "One systems model, MS9 (Framework 0.625.0): vehicles and buildings now share one wear rule, but only Chemistry's works read these two settings in D'thorga Framework's General page. Vehicles wear by their own figures whatever they say. At the defaults (on, normal) nothing would change either way.",
-      "options": [
-        {
-          "id": "cover",
-          "label": "Cover vehicles too",
-          "detail": "One pair of settings for every machine: off stops vehicle parts wearing too, and the pace scales it"
-        },
-        {
-          "id": "apart",
-          "label": "Keep vehicles apart, as now",
-          "detail": "The two settings stay the works' only; vehicles keep their own figures"
-        },
-        {
-          "id": "own",
-          "label": "Vehicles get their own pair",
-          "detail": "Two more settings on the vehicles' page, the same choices"
-        }
-      ],
-      "lean": "cover",
-      "why": "One model was the point of the join, and a player who switches wear off means every machine; the defaults change nothing",
-      "from": "docs/development/machine-systems.md",
-      "asked": "2026-12-12"
-    }
-  ]
+  "decisions": []
 }
