@@ -516,6 +516,27 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Radio 0.442.0: a launched rocket's telemetry set (docs/development/launch-kit.md, "Launch telemetry"; the owner's card of 13 Dec 2026), on S-band for a
+       station with the X-band kit and on UHF for any powered station. 5 W into a 0 dBi antenna on each [authored, near a launcher's]. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_RocketTelemetryRadio</defName>
+    <label>rocket telemetry set</label>
+    <description>The telemetry transmitter aboard a launched rocket, sending how it flies on S-band and UHF. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_SBand</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_DataNarrow</mode>
+        <transmitPowerWatts>5</transmitPowerWatts>
+        <noiseFigureDb>3</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
     <defName>PhobosRadio_SatelliteMailRadioGeo</defName>
     <label>geostationary mail radio</label>
@@ -814,4 +835,12 @@
     <canHaveFaction>false</canHaveFaction>
     <useDynamicDrawer>true</useDynamicDrawer>
   </WorldObjectDef>
+  <!-- Radio 0.442.0: a launch's telemetry, on the notice layer, quiet until the player chooses (the owner's card of 13 Dec 2026: "Notice layer, quiet"). -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_LaunchTelemetry</defName>
+    <label>launch telemetry</label>
+    <description>A launched rocket's telemetry, heard by a station and then lost as it climbs away, or not heard at all.</description>
+    <groupLabel>radio</groupLabel>
+    <telling>InboxOnly</telling>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
 </Defs>

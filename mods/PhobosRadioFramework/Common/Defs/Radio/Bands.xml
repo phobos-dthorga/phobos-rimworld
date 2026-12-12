@@ -224,4 +224,23 @@
     <skyOnly>true</skyOnly>
     <coaxMHz>1200</coaxMHz>
   </Phobos.Radio.BandDef>
+
+  <!-- S-band, for a launched rocket's telemetry (Radio 0.442.0; docs/development/launch-kit.md, "Launch telemetry"; the owner's card of 13 Dec 2026: "S/X
+       Dual Feed"). 2,200 to 2,290 MHz is the space research and operation services' space-to-Earth allocation in the ITU Radio Regulations, where launchers
+       and spacecraft send telemetry [to the agent's knowledge, unverified]. It takes the X-band's upgrade figure, so the X-band receiver and the dish's
+       X-band feed cover both, as a ground station's dual S/X feed does; its converter takes it to the same 1,200 MHz [authored]. Only between the ground
+       and the sky. The channel width and obstruction factor are authored. -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_SBand</defName>
+    <label>S-band (2.2 GHz)</label>
+    <shortLabel>S-band</shortLabel>
+    <description>2,200 to 2,290 MHz, where rockets and spacecraft send their telemetry down. Only from the sky: a station with an X-band receiver, and a satellite dish with an X-band feed on its coax, hear it too.</description>
+    <lowMHz>2200</lowMHz>
+    <highMHz>2290</highMHz>
+    <obstructionFactor>1.1</obstructionFactor>
+    <channelWidthHz>5000000</channelWidthHz>
+    <upgradeFigure>xBand</upgradeFigure>
+    <skyOnly>true</skyOnly>
+    <coaxMHz>1200</coaxMHz>
+  </Phobos.Radio.BandDef>
 </Defs>

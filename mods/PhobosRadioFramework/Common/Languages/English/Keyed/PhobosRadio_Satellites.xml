@@ -174,4 +174,10 @@
   <PhobosSatPlan_FleetWornNow>Worn now: plan its replacement.</PhobosSatPlan_FleetWornNow>
   <PhobosSatPlan_FleetWornOn>Worn on {DATE}, in {DAYS} days.</PhobosSatPlan_FleetWornOn>
   <PhobosSatPlan_FleetAfter>After that it may last about {DAYS} days more (an average; any one may fail sooner or later).</PhobosSatPlan_FleetAfter>
+  <!-- Radio 0.442.0: a launch's telemetry. -->
+  <PhobosRadioTelemetry_Heard>{STATION} hears telemetry from the rocket carrying {CALL}, on {BAND}: {DBM} dBm, {KM} km away.</PhobosRadioTelemetry_Heard>
+  <PhobosRadioTelemetry_Lost>Telemetry from the rocket carrying {CALL} was lost after {MINUTES} minutes of flight, {KM} km away and {UP} km up: {WHY}.</PhobosRadioTelemetry_Lost>
+  <PhobosRadioTelemetry_WhyHorizon>it went below the horizon</PhobosRadioTelemetry_WhyHorizon>
+  <PhobosRadioTelemetry_WhyFaint>it grew too faint to hear</PhobosRadioTelemetry_WhyFaint>
+  <PhobosRadioTelemetry_NotHeard>No station heard telemetry from the rocket carrying {CALL}. A powered station hears its UHF beacon; a station with an X-band receiver and a satellite dish with an X-band feed hears its S-band one.</PhobosRadioTelemetry_NotHeard>
 </LanguageData>
