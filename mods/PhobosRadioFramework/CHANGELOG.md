@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.413.0] - 2026-12-12 - Draft
+
+**New setting**: Mod settings, D'thorga Radio Framework, Satellites: **Other factions launch recon satellites**, on by default.
+
+### Added
+
+- **Other factions launch recon satellites of their own** (others' satellites, the first step). A faction of the industrial level or higher
+  saves for one from its towns that work satellites, by how many people live there, and launches it from its oldest such town once it has
+  the price and fewer up than its level allows (one for industrial factions, two above). Nothing is rolled: the date follows from its towns.
+  A letter says when one goes up, and the satellite planner lists the ones you know of, with their next pass over your homes. Theirs wear
+  out as yours do. They do nothing to you yet: what a hostile one does with its pictures comes in a later step.
+- **An alert while a hostile faction's recon satellite is over a home of yours**, high enough to see it. With "Orbital objects are found
+  only by radar" on, you learn of another faction's satellite only once a surveillance radar finds it, as for other things in orbit.
+
+### Save compatibility
+
+- Safe to add to a running save: factions start saving from the first day it loads. Saves from before read as before.
+
 ## [0.412.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

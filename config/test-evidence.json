@@ -592,6 +592,8 @@
     }},
     "2339": [{"key": "radio.fast-downlink"}],
     "2341": [{"key": "radio.sky-part-upgrade"}],
+    "2342": [{"key": "radio.watcher-launch"}],
+    "2343": [{"key": "radio.watcher-overhead"}],
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
       "brought by a hauler": [{"key": "radio.gazette-filed", "variant": "brought"}]

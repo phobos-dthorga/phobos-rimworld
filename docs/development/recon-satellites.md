@@ -5,7 +5,8 @@ with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was
 **The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
-Not built: RS10, and RS13 to RS24. Rows RS1
+**Others' satellites are built in part** (Radio Framework 0.413.0, Framework 0.630.0): RS19 and RS21 ([how they were built](#how-others-satellites-were-built)).
+Not built: RS10, RS13 to RS18, RS20, and RS22 to RS24 (RS24's wear is built: theirs and ours age by the kind's wear). Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -266,3 +267,31 @@ window and the planner do not show it yet [A].
 
 The rules are game-free: sizes, what dims a picture, the look of a poor link. A next game needs its own "what is at this place"
 reader and its own way to draw over a view.
+
+## How others' satellites were built
+
+Radio Framework 0.413.0 and Framework 0.630.0, the first slice of RS19 to RS24 (the owner's word of 12 Dec 2026: "go ahead with RS19 to RS24").
+
+**The four questions.** It **lets** the world watch the colony as the colony watches it, and gives the planner and orbit radar something to find.
+It **stops** nothing yet: a hostile satellite only watches until RS20 is built. It **changes** what the player thinks of the sky over a home.
+**Noticed by**: a letter at each launch, the planner's globe, the alert while a hostile one is overhead, and orbit radar finding one (RD33).
+**Cost**: once a day, a sum for each faction of a high enough level over its towns that work satellites; the satellite itself is the kit's look
+every 250 ticks; the alert reads one list kept for 250 ticks.
+
+- **Their own world object, not ours** [A]: `WorldObject_PhobosWatcherSatellite`, on the satellite kit's orbit, with the faction set at launch
+  (`Orbit.Launch`'s `faction`, unused till now). Every path that treats a satellite as the colony's (relays, mail, pictures, passes window,
+  call signs, letters) asks for the Radio's own class, so none of them can take theirs by mistake. The kit learned whose a thing is
+  (`Ours`, `KnownToPlayer`): the colony's cover and launch windows count only its own, and the globe draws only what the player knows of.
+- **When a faction launches, from the living region, never a roll** [A, every figure authored]: a faction of the industrial level or higher
+  saves from its towns that work satellites (LR1's satellite part, or its main station; a besieged town saves nothing), 6 silver a person a
+  year, through the towns' own savings rule (`TownChangeRule.Saved`). At 4000 silver it launches from its oldest such town, while it has fewer
+  working ones up than its level allows (industrial 1, spacer and above 2). The heading follows from the faction and its count of launches.
+  The living economy's output does not weigh it yet; a later slice could.
+- **What the player is told** [A]: a letter at launch, threat-coloured for a hostile faction, only when the player knows of it; with
+  "Orbital objects are found only by radar" on (RD33), it is unknown until a surveillance radar finds it, at its own place and height
+  (`OrbitWatch` now watches another faction's kit satellites as well as Odyssey's orbit). An alert while a known hostile one is over a home,
+  high enough to see it (RS21). The planner's globe lists known ones below the colony's own, in red, with their next pass; their tracks are drawn.
+- **Wear** (RS24, in part): their kind is a low orbit like ours and wears as ours do, while "Satellites age" is on; one gone dead makes room
+  for the next launch. Close looks off the track and their fuel are not built.
+- **A setting**, "Other factions launch recon satellites", on [A: the design's "the whole behaviour has a setting"]. Off: no more go up.
+- **Next**: RS20 (better-aimed raids, the owner's card: on) with RS22 (hiding from a pass), then RS23 and RS24's fuel.

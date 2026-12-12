@@ -30,11 +30,11 @@ public static class SpaceGlobe
     static int trialVersion = -1;
     static SpaceTrial? trialRead;
 
-    /// <summary>Everything in orbit, of every mod, in the world's order.</summary>
+    /// <summary>Everything in orbit the player knows of, of every mod and every faction, in the world's order (Framework 0.630.0: known only).</summary>
     public static IEnumerable<WorldObject_PhobosSpaceThing> InOrbit()
     {
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
-            if (thing is WorldObject_PhobosSpaceThing up) yield return up;
+            if (thing is WorldObject_PhobosSpaceThing { KnownToPlayer: true } up) yield return up;
     }
 
     /// <summary>A thing's colour on the planner: its kind's, dim once it is dead; white for one with no kind.</summary>

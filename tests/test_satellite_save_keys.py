@@ -79,7 +79,8 @@ class SatelliteSaveKeys(unittest.TestCase):
         found = [d.findtext('worldObjectClass') for d in defs.iter('WorldObjectDef') if d.findtext('defName') == 'PhobosRadio_SatelliteInOrbit']
         self.assertEqual([CLASS], found)
         # Radio 0.398.0: the recon satellite has a world object of its own, for its camera part, of the same class.
-        recon = [d.findtext('worldObjectClass') for d in ET.parse(RECON_DEFS).getroot().iter('WorldObjectDef')]
+        # Radio 0.413.0: other factions' recon satellites are a class of their own (RS19), and are not read here.
+        recon = [d.findtext('worldObjectClass') for d in ET.parse(RECON_DEFS).getroot().iter('WorldObjectDef') if d.findtext('defName') == 'PhobosRadio_ReconSatelliteInOrbit']
         self.assertEqual([CLASS], recon)
 
     def test_it_saves_exactly_the_keys_saves_hold(self):

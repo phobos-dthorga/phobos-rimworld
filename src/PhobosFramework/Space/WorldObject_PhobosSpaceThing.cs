@@ -87,6 +87,11 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
             if (!name.NullOrEmpty() && !fitted.Contains(name)) fitted.Add(name);
     }
 
+    /// <summary>Whether it is the player's (Framework 0.630.0): it has no faction, as every satellite before others' had, or the player's.</summary>
+    public bool Ours => Faction == null || Faction.IsPlayer;
+    /// <summary>Whether the player knows of it (Framework 0.630.0): what is not known is drawn on no globe. Always, unless a mod's own says
+    /// otherwise (another faction's, found only by radar).</summary>
+    public virtual bool KnownToPlayer => true;
     /// <summary>The names its orbit is saved under. A mod whose saves already hold others overrides it with theirs.</summary>
     protected virtual SpaceSaveKeys SaveKeys => SpaceSaveKeys.Kit;
 

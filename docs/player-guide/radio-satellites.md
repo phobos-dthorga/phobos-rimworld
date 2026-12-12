@@ -95,6 +95,15 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **The satellite's inspect text says which station hears it** and about how much a pass brings, or what your home is missing.
 - **X-band only ever links a station with a satellite**: the receiver never carries a call, and the station keeps its other bands as before.
 
+### Other factions' satellites
+
+- **Factions of the industrial level or higher launch recon satellites of their own**, once their towns that work satellites have saved
+  enough. A letter says when one goes up.
+- **The satellite planner lists the ones you know of** in red, below your own, with their next pass over your homes.
+- **An alert says while a hostile one is over a home of yours.** They only watch for now.
+- **With "Orbital objects are found only by radar" on**, you learn of one only when a surveillance radar finds it.
+- **The setting "Other factions launch recon satellites"** (Satellites, on by default) stops new launches.
+
 ### Payloads: heat, radar and listening
 
 **Fit them before launch: once a satellite is in orbit, what it carries is fixed.** Research each one (after recon satellites), then select

@@ -47,10 +47,17 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
 
     public bool Discovered(WorldObject thing) => discovered.Contains(thing.ID);
 
+    /// <summary>Whether the player knows of something in orbit (Radio 0.413.0, RS21): always, unless it is found only by radar and no radar has.</summary>
+    public static bool Known(WorldObject thing) => !RadioMod.Settings.orbitFoundOnlyByRadar || Current?.discovered.Contains(thing.ID) == true;
+
+    /// <summary>What it watches: what is on Odyssey's orbit, and (Radio 0.413.0, RS21) another faction's satellite of the kit's, which stands on the surface tile beneath it.</summary>
+    static bool Watched(WorldObject thing) => thing is WorldObject_PhobosSpaceThing { Ours: false }
+        || PlanetLayerDefOf.Orbit != null && thing.Tile.Valid && thing.Tile.LayerDef == PlanetLayerDefOf.Orbit;
+
     /// <summary>Whether the world map should hide this object now.</summary>
     public static bool Hides(WorldObject thing)
     {
-        if (!Active || thing == null || PlanetLayerDefOf.Orbit == null || !thing.Tile.Valid || thing.Tile.LayerDef != PlanetLayerDefOf.Orbit) return false;
+        if (!Active || thing == null || !thing.Tile.Valid || !Watched(thing)) return false;
         if (Current is not { } watch || AlwaysShown(thing)) return false;
         var settings = RadioMod.Settings;
         if (settings.orbitFoundOnlyByRadar && !watch.discovered.Contains(thing.ID)) return true;
@@ -64,7 +71,7 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
 
     public override void GameComponentTick()
     {
-        if (!Active || Find.TickManager.TicksGame % LookTicks != 0 || PlanetLayerDefOf.Orbit == null) return;
+        if (!Active || Find.TickManager.TicksGame % LookTicks != 0) return;
         Look();
     }
 
@@ -86,7 +93,7 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
         WorldGrid grid = Find.WorldGrid;
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
         {
-            if (!thing.Tile.Valid || thing.Tile.LayerDef != PlanetLayerDefOf.Orbit) continue;
+            if (!thing.Tile.Valid || !Watched(thing)) continue;
             if (AlwaysShown(thing))
             {
                 // A place the player has been, or a quest named, stays known afterwards.
@@ -94,13 +101,15 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
                 continue;
             }
             if (eyes == null) continue;
-            Vector3 there = grid.GetTileCenter(thing.Tile);
+            // Radio 0.413.0: a satellite of the kit's is seen at its own place and height, not its tile's and the rules' one orbit.
+            Vector3 there = thing is WorldObject_PhobosSpaceThing up ? up.Direction : grid.GetTileCenter(thing.Tile);
+            double height = thing is WorldObject_PhobosSpaceThing high ? high.HeightMetres : rules.orbitHeightMetres;
             foreach (CompRadar radar in eyes)
             {
                 PlanetTile home = radar.parent.Map.Tile;
                 if (!home.Valid) continue;
                 double angle = Vector3.Angle(grid.GetTileCenter(home), there) * Mathf.Deg2Rad;
-                if (!SpaceSightRule.Sees(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, radar.ClearRangeMetres(rules.orbitObjectSquareMetres))) continue;
+                if (!SpaceSightRule.Sees(angle, rules.orbitPlanetRadiusMetres, height, radar.ClearRangeMetres(rules.orbitObjectSquareMetres))) continue;
                 covered.Add(thing.ID);
                 if (discovered.Add(thing.ID)) Found(thing, radar);
                 break;

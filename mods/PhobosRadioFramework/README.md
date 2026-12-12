@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.412.0, built 12 December 2026 for House D'thorga.
+Version 0.413.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -315,6 +315,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Caravans may attack traders on the ground or board them at sea | A caravan stopped with a trading party can attack it as well as trade, and a convoy of your boats beside a coaster can board her: their faction becomes hostile at once, and its allies think less of you. Off: trade only | On |
 | Coasters at sea | How many small trading ships sail between the ports near you at once: none, few (2), some (4) or many (8). Each shows on the world map once your coast or a caravan sees it within a tile. A ship that comes in to another port counts as trade by sea between the two towns. They attack nobody | Few |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
+| Other factions launch recon satellites | Factions of the industrial level or higher save for recon satellites from their towns that work satellites and launch them; a letter says when one goes up, and an alert while a hostile one is over a home. With "Orbital objects are found only by radar" on, you learn of one only when radar finds it. Off: no more go up |
 | Homes in orbit circle the planet | A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over and its next pass. Off: it stays over the place it parked, always in touch with the ground beneath it | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
 | Research from huge telescopes | How much a tape and a find help the project in hand. **Strong**: 100 points a tape, and a first of its kind finishes half of the project, to 2,000 points. **A trickle**: a quarter of that. **None**: finds, and no points | Strong |

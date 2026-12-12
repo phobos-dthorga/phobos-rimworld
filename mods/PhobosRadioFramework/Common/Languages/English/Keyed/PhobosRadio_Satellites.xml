@@ -46,6 +46,8 @@
   <PhobosRadioSat_LoadedKind>Loaded: {KIND}</PhobosRadioSat_LoadedKind>
   <PhobosRadio_SettingSatellitesAge>Satellites age</PhobosRadio_SettingSatellitesAge>
   <PhobosRadio_SettingSatellitesAgeDesc>A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. The dish of a big-dish satellite may also stick for some days before it opens. Off: satellites never age, and dishes open at once.</PhobosRadio_SettingSatellitesAgeDesc>
+  <PhobosRadio_SettingOthersLaunchSatellites>Other factions launch recon satellites</PhobosRadio_SettingOthersLaunchSatellites>
+  <PhobosRadio_SettingOthersLaunchSatellitesDesc>Factions of the industrial level or higher save for recon satellites from their towns that work satellites, and launch them when they have the price. A letter says when one goes up, and an alert says while a hostile one is over a home of yours. With "Orbital objects are found only by radar", you learn of one only when a radar finds it. Off: no more are launched; those in orbit stay.</PhobosRadio_SettingOthersLaunchSatellitesDesc>
   <PhobosRadioSat_LifeSound>Battery: {BATTERY}.</PhobosRadioSat_LifeSound>
   <PhobosRadioSat_LifeWorn>Battery worn ({BATTERY}): it goes quiet in the planet's shadow.</PhobosRadioSat_LifeWorn>
   <PhobosRadioSat_LifeDead>Silent: its battery has failed.</PhobosRadioSat_LifeDead>
@@ -87,6 +89,7 @@
   <PhobosSatPlan_None>No satellite is in orbit yet. Launch one from a launch silo.</PhobosSatPlan_None>
   <PhobosSatPlan_GlobeNote>While this view is open, the world map draws each moving satellite's track over its next two laps and every satellite's footprint now: where it stands high enough to be heard. The planet turns under each track, so it moves west each lap and repeats each day. Click a satellite below to go to it.</PhobosSatPlan_GlobeNote>
   <PhobosSatPlan_ShowWorld>Show on the world map</PhobosSatPlan_ShowWorld>
+  <PhobosSatPlan_GlobeRowTheirs>{SATELLITE}: {PASS}</PhobosSatPlan_GlobeRowTheirs>
   <PhobosSatPlan_GlobeRow>{SATELLITE}: {KIND}, {HEIGHT} up, heard up to {REACH} from the point beneath it</PhobosSatPlan_GlobeRow>
   <PhobosSatPlan_Kind_Voice>Voice relay</PhobosSatPlan_Kind_Voice>
   <PhobosSatPlan_Kind_Mail>Mail and data</PhobosSatPlan_Kind_Mail>

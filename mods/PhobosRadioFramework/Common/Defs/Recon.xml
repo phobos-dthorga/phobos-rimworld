@@ -351,4 +351,43 @@
     </requiredCapacities>
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>
+
+  <!-- Radio 0.413.0 (RS19): other factions' recon satellites. A faction of the industrial level or higher saves for one from its towns that work
+       satellites (the living region's satellite part, or its main station), by their people, and launches when it has the price and fewer in
+       orbit than its level allows. Every figure is authored: 6 silver a person a year; 4000 silver a satellite (a town of 300 that works
+       satellites saves it in a little over two years of 60 days, three such towns in under a year); one at a time for industrial factions, two
+       for spacer and above. -->
+  <Phobos.Radio.Recon.PhobosReconWatchersDef>
+    <defName>PhobosRadio_ReconWatchers</defName>
+    <label>others' recon satellites</label>
+    <leastTech>Industrial</leastTech>
+    <price>4000</price>
+    <perPersonYear>6</perPersonYear>
+    <industrialMost>1</industrialMost>
+    <spacerMost>2</spacerMost>
+    <kind>PhobosRadio_SpaceKindWatcher</kind>
+  </Phobos.Radio.Recon.PhobosReconWatchersDef>
+
+  <!-- Their kind: a low orbit like ours, wearing as ours do, a planner colour of its own (a warning red) and the recon item's picture as its icon. -->
+  <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
+    <defName>PhobosRadio_SpaceKindWatcher</defName>
+    <label>another faction's recon satellite</label>
+    <description>A camera satellite of another faction's, circling the planet in a low orbit.</description>
+    <worldObject>PhobosRadio_WatcherSatelliteInOrbit</worldObject>
+    <plannerColour>(0.95, 0.3, 0.25)</plannerColour>
+    <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
+  </Phobos.Framework.Space.PhobosSpaceKindDef>
+
+  <WorldObjectDef>
+    <defName>PhobosRadio_WatcherSatelliteInOrbit</defName>
+    <label>recon satellite</label>
+    <description>Another faction's recon satellite in orbit. It pictures what lies along its track by day, for its owners, not for you.</description>
+    <worldObjectClass>Phobos.Radio.Recon.WorldObject_PhobosWatcherSatellite</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Phobos/Radio/Satellites/Satellite</expandingIconTexture>
+    <expandingIconPriority>80</expandingIconPriority>
+    <canHaveFaction>true</canHaveFaction>
+    <useDynamicDrawer>true</useDynamicDrawer>
+  </WorldObjectDef>
 </Defs>

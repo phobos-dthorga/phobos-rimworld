@@ -64,7 +64,8 @@ public static class SpaceCover
         var cover = new SpaceCoverPlace { Label = label, Tile = tile };
         foreach (WorldObject_PhobosSpaceThing thing in SpaceGlobe.InOrbit())
         {
-            if (thing.Dead || thing.TrackOver(tile) is not { } track) continue;
+            // Framework 0.630.0: the colony's cover is its own satellites'; another faction's covers nothing of it.
+            if (thing.Dead || !thing.Ours || thing.TrackOver(tile) is not { } track) continue;
             List<KitSpan> spans = SpansOver(track, thing.Clock, double.NegativeInfinity, SpaceGlobe.ColourOf(thing));
             if (spans.Count == 0) continue;
             cover.Bars.Add((thing, spans));

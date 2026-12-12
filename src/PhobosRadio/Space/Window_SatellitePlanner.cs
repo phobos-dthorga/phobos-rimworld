@@ -106,7 +106,7 @@ public class Window_SatellitePlanner : KitPanel
         int now = Find.TickManager.TicksGame;
         if (view != readView || now - readTick >= ReadEvery || now < readTick || (Trial != null && Trial.Version != trialRead)) Read(view);
         var rest = new Rect(body.x, body.y + KitViews.Height + 8f, body.width, body.height - KitViews.Height - 8f - CloseButSize.y - 8f);
-        if (!Satellites.InOrbit().Any())
+        if (!Satellites.InOrbit().Any() && !Recon.Watchers.Known().Any())
         {
             KitText.Empty(rest, "PhobosSatPlan_None".Translate());
             return;
@@ -148,7 +148,9 @@ public class Window_SatellitePlanner : KitPanel
         y += RowHeight + 6f;
         var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
         List<WorldObject_PhobosSatellite> satellites = Satellites.InOrbit().ToList();
-        var view = new Rect(0f, 0f, list.width - 16f, satellites.Count * RowHeight);
+        // Radio 0.413.0 (RS21): others' recon satellites the colony knows of, below its own, with their next pass.
+        List<Recon.WorldObject_PhobosWatcherSatellite> theirs = Recon.Watchers.Known().ToList();
+        var view = new Rect(0f, 0f, list.width - 16f, (satellites.Count + theirs.Count) * RowHeight);
         Widgets.BeginScrollView(list, ref scroll, view);
         for (int i = 0; i < satellites.Count; i++)
         {
@@ -161,6 +163,20 @@ public class Window_SatellitePlanner : KitPanel
             Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, row.height), line);
             Widgets.DrawHighlightIfMouseover(row);
             if (Widgets.ButtonInvisible(row)) KitGlobe.JumpTo(new GlobalTargetInfo(satellite));
+        }
+        for (int j = 0; j < theirs.Count; j++)
+        {
+            Recon.WorldObject_PhobosWatcherSatellite other = theirs[j];
+            int i = satellites.Count + j;
+            var row = new Rect(0f, i * RowHeight, view.width, RowHeight);
+            if (i % 2 == 1) Widgets.DrawLightHighlight(row);
+            KitRows.Edge(row, SpaceGlobe.ColourOf(other));
+            string pass = Recon.Watchers.PassText(other).Split('\n')[0];
+            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, row.height),
+                "PhobosSatPlan_GlobeRowTheirs".Translate(other.Label.Named("SATELLITE"), pass.Named("PASS")).Resolve());
+            TooltipHandler.TipRegion(row, Recon.Watchers.PassText(other));
+            Widgets.DrawHighlightIfMouseover(row);
+            if (Widgets.ButtonInvisible(row)) KitGlobe.JumpTo(new GlobalTargetInfo(other));
         }
         Widgets.EndScrollView();
     }

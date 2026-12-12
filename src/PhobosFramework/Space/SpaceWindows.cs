@@ -58,7 +58,7 @@ public static class SpaceNeeds
     public static IEnumerable<WorldObject_PhobosSpaceThing> Serving(SpaceNeed need)
     {
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
-            if (thing is WorldObject_PhobosSpaceThing up && !up.Dead && need.Serves(up)) yield return up;
+            if (thing is WorldObject_PhobosSpaceThing { Ours: true } up && !up.Dead && need.Serves(up)) yield return up;
     }
 }
 

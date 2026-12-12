@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.630.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **The satellite kit knows whose a thing in orbit is**: another faction's satellite counts in none of the colony's cover or launch windows,
+  and a mod can keep one off the planner's globe until the player knows of it. For modders: a thing in orbit now says whether it is the
+  player's and whether the player knows of it, and the globe's list of what is in orbit gives only what the player knows of. Everything
+  already in orbit is the player's, as before.
+
 ## [0.625.0] - 2026-12-12 - Draft
 
 No setting is new.
