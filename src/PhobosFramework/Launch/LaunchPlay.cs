@@ -34,6 +34,8 @@ public sealed class LaunchPlay
     /// <summary>The tick it may start from (a ripple behind the last launch on the map, LK8), and the tick it did; -1 until then.</summary>
     internal int NotBefore;
     public int Started { get; private set; } = -1;
+    /// <summary>The map's wind this tick, in cells a second downwind (Framework 0.642.0): every puff laid drifts with it. Set by the map's drawer.</summary>
+    internal Vector3 Wind;
     /// <summary>Where the last puff of the column was laid, and where the nozzle was a tick ago; none until the column starts.</summary>
     Vector3 lastPuff, lastNozzle;
     bool trailStarted, lit, plateDropped;
@@ -214,8 +216,10 @@ public sealed class LaunchPlay
     {
         if (!GenView.ShouldSpawnMotesAt(at, Map)) return 0;
         FleckCreationData data = FleckMaker.GetDataStatic(at, Map, def, size);
-        data.velocityAngle = angle;
-        data.velocitySpeed = speed * 60f;
+        // Its own push (cells a tick) and the wind's drift (cells a second), as one motion.
+        Vector3 motion = Quaternion.AngleAxis(angle, Vector3.up) * Vector3.forward * (speed * 60f) + Wind;
+        data.velocityAngle = motion.sqrMagnitude > 1e-6f ? motion.AngleFlat() : angle;
+        data.velocitySpeed = motion.magnitude;
         data.rotationRate = Rand.Range(-30f, 30f);
         data.instanceColor = colour;
         data.solidTimeOverride = Math.Max(0.1f, lifeTicks / 60f - def.fadeInTime - def.fadeOutTime);

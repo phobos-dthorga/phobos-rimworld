@@ -170,14 +170,19 @@ public class WorkGiver_PhobosPrintHomeData : WorkGiver_Scanner
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false) => HomePrinting.All.Count == 0 || HomePrinting.Next(pawn.Map) == null;
 
+    /// <summary>The nearest station's desk, and (Radio 0.429.0; the computers kit's "Read anywhere") every working computer on the home's store's network
+    /// while something on the store waits.</summary>
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
         if (RadioAdvice.NearestDesk(pawn, RadioNet.For(pawn.Map)) is { } desk) yield return desk;
+        if (HomePrinting.Next(pawn.Map, onStoreOnly: true) == null) yield break;
+        foreach (Thing computer in StoreComputers.Reaching(pawn.Map)) yield return computer;
     }
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (t.IsForbidden(pawn) || !RadioSeats.CanSit(pawn, t) || HomePrinting.Next(pawn.Map)?.def is not { } def) return false;
+        if (t.IsForbidden(pawn) || StoreComputers.Is(t) && !StoreComputers.Works(t)) return false;
+        if (!RadioSeats.CanSit(pawn, t) || HomePrinting.NextAt(t)?.def is not { } def) return false;
         if (HomePrinting.Material(pawn, def) != null) return true;
         JobFailReason.Is("PhobosRadioHomes_NoPaper".Translate(HomePrinting.CostText(def).Named("COST")));
         return false;
@@ -185,7 +190,7 @@ public class WorkGiver_PhobosPrintHomeData : WorkGiver_Scanner
 
     public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (HomePrinting.Next(pawn.Map)?.def is not { } def || HomePrinting.Material(pawn, def) is not { } material) return null;
+        if (HomePrinting.NextAt(t)?.def is not { } def || HomePrinting.Material(pawn, def) is not { } material) return null;
         Job job = JobMaker.MakeJob(HomeDataDefOf.PhobosRadio_PrintHomeData, t, material.Stack);
         job.count = material.Count;
         return job;
@@ -199,7 +204,8 @@ public class JobDriver_PhobosPrintHomeData : JobDriver_PhobosAtDesk
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOn(() => HomePrinting.Next(pawn.Map) == null || !RadioFlare.Works(Desk));
+        // Radio 0.429.0: at a computer, the copy must be on the store and the computer reach it.
+        this.FailOn(() => HomePrinting.NextAt(Desk) == null || (StoreComputers.Is(Desk) ? !StoreComputers.Works(Desk) : !RadioFlare.Works(Desk)));
         yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch).FailOnDespawnedNullOrForbidden(TargetIndex.B);
         yield return Toils_Haul.StartCarryThing(TargetIndex.B);
         yield return GoToDesk(forbiddenFails: true);

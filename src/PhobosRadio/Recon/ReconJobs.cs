@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Framework.Computing;
 using Phobos.Framework.Machines;
 using Phobos.Radio.Physics;
+using Phobos.Radio.Services;
 using Phobos.Radio.Work;
 using RimWorld;
 using Verse;
@@ -57,14 +58,12 @@ public class WorkGiver_PhobosReadReconAtComputer : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        if (pawn.Map.GetComponent<MapComponent_PhobosDataStore>() is not { } store) yield break;
-        foreach (CompPhobosDataPort port in pawn.Map.GetComponent<MapComponent_PhobosDataNet>().Ports)
-            if (port.Props.kind == DataDeviceKind.Machine && port.parent.def.hasInteractionCell && store.Reaches(port.parent)) yield return port.parent;
+        foreach (Thing computer in StoreComputers.Reaching(pawn.Map)) yield return computer;
     }
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (!ReconJobs.ComputerWorks(t) || ReconPictures.Next(t.Map, onStoreOnly: true) == null) return false;
+        if (!StoreComputers.Works(t) || ReconPictures.Next(t.Map, onStoreOnly: true) == null) return false;
         if (!pawn.CanReserve(t, 1, -1, null, forced) || !pawn.CanReserveSittableOrSpot(t.InteractionCell, forced)) return false;
         return new HistoryEvent(HistoryEventDefOf.Researching, pawn.Named(HistoryEventArgsNames.Doer)).Notify_PawnAboutToDo_Job();
     }
@@ -76,14 +75,6 @@ public class WorkGiver_PhobosReadReconAtComputer : WorkGiver_Scanner
         job.count = ReconPictures.JobKey(picture);
         return job;
     }
-}
-
-/// <summary>What reading at a computer needs (Radio 0.427.0).</summary>
-public static class ReconJobs
-{
-    /// <summary>A computer that runs, and reaches its home's store.</summary>
-    public static bool ComputerWorks(Thing computer) =>
-        computer.TryGetComp<CompPhobosMachine>() is { Running: true, Shed: false } && computer.Map?.GetComponent<MapComponent_PhobosDataStore>() is { } store && store.Reaches(computer);
 }
 
 /// <summary>Reading one picture: a quarter of an hour for a quick look, an hour for a wide look, two for a close one, half as long again for radar, a
@@ -106,7 +97,7 @@ public class JobDriver_PhobosReadReconPicture : JobDriver_PhobosAtResearchBench
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
         // Radio 0.427.0: at a computer, the picture must stay on the store and the computer reach it.
-        yield return AtBench("PhobosRadio_ReadReconPicture", () => Picture is not { } open || Bench == null && (!ReconJobs.ComputerWorks(Seat!) || !DataFiles.OnStore(Seat!.Map, open)), delta =>
+        yield return AtBench("PhobosRadio_ReadReconPicture", () => Picture is not { } open || Bench == null && (!StoreComputers.Works(Seat!) || !DataFiles.OnStore(Seat!.Map, open)), delta =>
         {
             done += delta * pawn.GetStatValue(StatDefOf.ResearchSpeed) * (Bench?.GetStatValue(StatDefOf.ResearchSpeedFactor) ?? 1f);
             if (done < Ticks || Picture is not { } picture) return;

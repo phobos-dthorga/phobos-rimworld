@@ -50,6 +50,16 @@ public static class WindRule
     /// <summary>Whether a wandering direction has reached its target, so a new one is drawn (within a degree, as Combat Extended's).</summary>
     public static bool Reached(double bearing, double target) => Math.Abs(((target - bearing) % 360 + 540) % 360 - 180) < 1;
 
+    /// <summary>
+    /// How fast smoke drifts on the map, in cells a second, for each knot of wind (Framework 0.642.0; docs/development/launch-kit.md, the owner's
+    /// card of 13 Dec 2026: "Go with wind drift") [authored]. A real knot is half a metre a second, which on the map would sweep smoke away too
+    /// fast to read; this is a picture's figure, a tenth of that or so, so a 10-knot breeze leans 8 seconds of smoke about 4 cells downwind.
+    /// </summary>
+    public const double SmokeDriftPerKnot = 0.05;
+
+    /// <summary>How fast smoke drifts in a wind of <paramref name="knots"/>, in cells a second (none in a calm).</summary>
+    public static double SmokeDrift(double knots) => double.IsNaN(knots) || knots <= 0 ? 0 : knots * SmokeDriftPerKnot;
+
     /// <summary>The downwind unit vector for a bearing (where the wind blows toward), east and north components.</summary>
     public static (double East, double North) Downwind(double bearingDegrees)
     {

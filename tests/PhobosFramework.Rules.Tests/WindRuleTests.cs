@@ -15,6 +15,17 @@ public class WindRuleTests
     }
 
     [Fact]
+    public void SmokeDriftsWithTheWindAndNotInACalm()
+    {
+        // An ordinary breeze (8.5 kt) leans smoke about 0.4 cells a second; none in a calm, and nothing odd from a bad figure.
+        Assert.Equal(0.425, WindRule.SmokeDrift(8.5), 6);
+        Assert.Equal(0, WindRule.SmokeDrift(0), 6);
+        Assert.Equal(0, WindRule.SmokeDrift(-3), 6);
+        Assert.Equal(0, WindRule.SmokeDrift(double.NaN), 6);
+        Assert.True(WindRule.SmokeDrift(44) > WindRule.SmokeDrift(8.5));
+    }
+
+    [Fact]
     public void TheGamesWindReadsAsCombatExtendedReadsIt()
     {
         // Three times the game's wind speed, at most nine: an ordinary breeze (1) is force 3, about 8.5 kt.

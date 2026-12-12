@@ -182,7 +182,7 @@ public static class PhobosMail
         message.arrivedAt = Find.TickManager.TicksAbs;
         // Framework 0.640.0 (computers kit, CK14): mail with a size is a file of its home's, and a full store may lose it, as its setting says.
         message.keepOnArrival = letter != null || loud;
-        if (message.kilobytes > 0f && message.home is { HasMap: true } at && !Computing.DataFiles.Arrive(at.Map, message)) return false;
+        if (message.FileBits > 0 && message.home is { HasMap: true } at && !Computing.DataFiles.Arrive(at.Map, message)) return false;
         message.id = nextId++;
         messages.Add(message);
         LetGoOfSent();
@@ -521,7 +521,7 @@ public sealed class MailFiles : Computing.IDataFileSource
     public void FilesAt(Map home, List<Computing.IDataFile> into)
     {
         foreach (PhobosMessage message in PhobosMail.Messages)
-            if (message.kilobytes > 0f && message.home?.Map == home) into.Add(message);
+            if (message.FileBits > 0 && message.home?.Map == home) into.Add(message);
     }
 
     public bool Drop(Computing.IDataFile file)
