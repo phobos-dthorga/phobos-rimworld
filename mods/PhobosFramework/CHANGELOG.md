@@ -27,6 +27,24 @@ No setting is new or changed. Each computer has its own **Help research when idl
   its heat stages come into play. The fitting window's heat and chip figures are now those at work.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
 
+## [0.648.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The gale warning names the coasters out on your waters.** When a harbour board warns of a gale, the alert also names each coaster you know
+  of that is at sea within 6 tiles of that colony.
+
+### Changed
+
+- **A town held by another side sends no boat to call.** A town captured in a World War and held against its owner sends no trading boat to your
+  jetty, and a coaster out of one is not the one who calls.
+
+### Save compatibility
+
+- Safe to add to a running game.
+
 ## [0.647.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

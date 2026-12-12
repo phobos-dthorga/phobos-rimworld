@@ -119,6 +119,7 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_RunMissed>The {FACTION} traders from {FROM} to {TO} did not set out this week. {WHY}</PhobosRadioGround_RunMissed>
   <PhobosRadioGround_RunBack>The {FACTION} traders from {FROM} to {TO} are on the road again.</PhobosRadioGround_RunBack>
   <PhobosRadioGround_RunEnded>The {FACTION} traders from {FROM} to {TO} have stopped their run. {WHY}</PhobosRadioGround_RunEnded>
+  <PhobosRadioGround_WhyHeld>{TOWN} is held by {HOLDER}, and nobody trades from it.</PhobosRadioGround_WhyHeld>
   <PhobosRadioGround_WhyLosses>{TOWN} is still short of people after a raid of theirs was beaten.</PhobosRadioGround_WhyLosses>
   <PhobosRadioGround_WhyUnknown>Nobody knows why.</PhobosRadioGround_WhyUnknown>
   <!-- Ties (Radio 0.357.0, LR38). -->

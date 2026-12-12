@@ -488,6 +488,8 @@
     "2255": [{"key": "radio.economy-measured", "variant": "partners by sea", "expect": {"silver": "> 0"}}],
     "2256": [{"key": "sea.weather", "variant": "weatherbound", "expect": {"waves": "> 0", "limit": "> 0"}}],
     "2263": [{"key": "sea.boarded", "expect": {"stacks": "> 0"}}],
+    "2400": [{"key": "radio.traffic-held"}],
+    "2401": [{"key": "vehicles.harbour-board.gale", "variant": "coasters", "expect": {"coasters": "> 0"}}],
     "2264": [{"key": "vehicles.sea-caller", "variant": "from traffic"}],
     "2268": [{"key": "radio.recon-payloads"}],
     "2269": {"parts": {

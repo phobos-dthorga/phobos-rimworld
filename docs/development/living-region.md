@@ -618,6 +618,10 @@ was found:
   lane if she sailed away, and **destroys her if she never left** (her boat taken, sunk or kept). A run that never ends lets her go after **10
   days** [A]. With none near, WB48 is as before. The storyteller still chose the visit.
 - **Cost as built**: nothing until a button is pressed; one look over the coasters when the incident is checked.
+- **Since (Framework 0.648.0, Radio Framework 0.434.0; rows 2400, 2401)**: **a town held against its owner** (a World War's occupation, read
+  through `TownHolders`, RimPacts' own or ours) sends and receives no traffic, by road or sea, and no caller: `GroundHabits.Hurt` gives it as a
+  reason, so a weekly run says who holds the town [A: the owner chose "Occupied ports", 13 Dec 2026]. A party already under way still arrives.
+  **The harbour board's gale alert names the known coasters at sea within 6 tiles** (`SeaCallers.KnownAtSeaNear`), the gap slice 2 left.
 
 ## Rules it must keep
 

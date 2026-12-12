@@ -68,9 +68,16 @@ public static class GroundHabits
 
     static int KeepTicks => Rules.groundTrafficRouteKeepDays * GenDate.TicksPerDay;
 
-    /// <summary>Whether a town is too hurt to send anyone, and why, in the player's words; null when it is not (LR14's state, never a flag of its own).</summary>
+    /// <summary>Whether a town is too hurt to send anyone, and why, in the player's words; null when it is not (LR14's state, never a flag of its own).
+    /// Since Radio 0.434.0 a town held against its owner (a World War's, <see cref="TownHolders"/>) sends nobody either: its owner's traders cannot
+    /// leave it, and its holder's do not trade from it [A].</summary>
     internal static string? Hurt(Settlement town, int now)
     {
+        if (TownHolders.OccupierOf(town) is { } holder)
+        {
+            if (Seen.Wants("radio.traffic-held", null)) Seen.Note("radio.traffic-held", null, town.Label + ", held by " + holder.Name);
+            return "PhobosRadioGround_WhyHeld".Translate(town.Label.Named("TOWN"), holder.Name.Named("HOLDER")).Resolve();
+        }
         if (SkyCrossfire.StruckLately(town, now)) return "PhobosSkyTraffic_WhyStruck".Translate(town.Label.Named("TOWN")).Resolve();
         if (TownRadios.HeldOf(town) is { down.Count: > 0 } && !SettlementRadios.Talks(town)) return "PhobosSkyTraffic_WhySilent".Translate(town.Label.Named("TOWN")).Resolve();
         if (TownLosses.Felt(town) >= Rules.groundTrafficHurtFelt) return "PhobosRadioGround_WhyLosses".Translate(town.Label.Named("TOWN")).Resolve();

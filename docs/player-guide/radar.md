@@ -102,6 +102,8 @@ know of it**:
   radio is silent, it is still short of people after a raid of theirs you beat, or nobody knows. It tells you when the run is back, and
   when it stops for good.
 - **A hurt town sends nobody** for a while, on a run or otherwise.
+- **A town held by another side** (captured in a war and held against its owner) **trades with nobody**: nobody sets out from it or for it, by
+  road or by sea, and the radio log names who holds it the week its run does not come.
 
 **Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
 the ground and at sea** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground or board them at sea** (on).
@@ -134,6 +136,7 @@ know of it**:
   card on the Ledger counts it.
 - **When she comes in to the far port, the two towns trade by sea**: with the living economy on, each becomes the other's partner across
   the water (the Ledger's economy page says "by sea"), and the radio log tells you if she was one you knew of.
+- **A port held by another side** sends no coasters and receives none, as for the traders on the ground.
 - **Two ports with no sea lane between them** (more than 60 tiles of water, or none) send no coasters to each other.
 
 **Settings** (Radio, under The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the

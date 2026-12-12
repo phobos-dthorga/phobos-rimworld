@@ -122,8 +122,9 @@ public static class GroundTraffic
         if (near.Count < 2 || !near.Where(town => GroundHabits.Hurt(town, now) == null).TryRandomElement(out Settlement from)) return null;
         Faction faction = from.Faction;
         float farthest = Rules.groundTrafficTripTiles;
+        // Radio 0.434.0: nobody sets out for a town held against its owner, as none sets out from one (GroundHabits.Hurt).
         if (!Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction)
-                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest).TryRandomElement(out Settlement to)) return null;
+                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && !TownHolders.Occupied(to)).TryRandomElement(out Settlement to)) return null;
         if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
         return (from, to, way);
     }

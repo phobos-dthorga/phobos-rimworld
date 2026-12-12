@@ -89,7 +89,7 @@ public static class SeaTraffic
         Faction faction = from.Faction;
         float farthest = Rules.seaTrafficTripTiles;
         if (!Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction) && Ports.Is(to)
-                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest).TryRandomElement(out Settlement to)) return null;
+                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && !TownHolders.Occupied(to)).TryRandomElement(out Settlement to)) return null;
         if (SeaLanes.Between(from, to) is not { Count: >= 2 } lane) return null;
         return (from, to, lane);
     }

@@ -245,7 +245,16 @@ public class Alert_PhobosGaleWarning : Phobos.Framework.Interface.Alert_PhobosNa
             {
                 if (!board.GaleAhead(out SeaHour gale)) continue;
                 if (Seen.Wants("vehicles.harbour-board.gale", board.parent)) Seen.Note("vehicles.harbour-board.gale", board.parent, gale.Force.ToString());
-                Name(board.parent, HarbourWords.AheadLine(gale, board.ForecastHours));
+                string line = HarbourWords.AheadLine(gale, board.ForecastHours);
+                // Framework 0.648.0: the coasters you know of out on these waters, by name, as a harbourmaster would call them.
+                if (SeaCallers.KnownAtSeaNear(map) is { Count: > 0 } coasters)
+                {
+                    line += "\n" + "PhobosHarbour_GaleCoasters".Translate(coasters.Select(static ship => ship.ShipName).ToCommaList(useAnd: true).Named("SHIPS")).Resolve();
+                    if (Seen.Wants("vehicles.harbour-board.gale", board.parent, "coasters"))
+                        Seen.Note("vehicles.harbour-board.gale", board.parent, string.Join(", ", coasters.Select(static ship => ship.ShipName)), "coasters",
+                            new[] { new KeyValuePair<string, double>("coasters", coasters.Count) });
+                }
+                Name(board.parent, line);
                 break;
             }
         }
