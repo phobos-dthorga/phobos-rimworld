@@ -109,6 +109,9 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
 - **Help research when idle**: while nothing is queued, the computer works on your current project, if it is of the industrial age or
   later. **100 units of work make 5 points**: a plain processor gives 5 points an hour, a fast one 12.5, a rack of two fast ones about
   as much as one researcher. **Machines do at most a quarter of any one project**, however many help; the rest is for researchers.
+- **Recon pictures are worked up by themselves**: each picture on the home's store goes to the computer that would finish it soonest,
+  and **Add a job** offers them too. A machine **finds more than the eye** in a coarse picture and says **what is new and what is gone**
+  since the place's last picture. A picture a colonist reads first is not worked up.
 - **How you hear of it**: each kind of notice has its row on the mail's **Who writes** page, marked **Computers**, where you choose how
   loud it is.
 

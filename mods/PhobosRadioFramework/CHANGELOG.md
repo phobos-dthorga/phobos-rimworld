@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.436.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **A computer works up recon pictures on the home's store** (your cards of 13 Dec 2026: "Reads it, finds more", and "Automatic, plus
+  by hand"): each picture goes by itself to the computer that would finish it soonest, and Add a job offers them too. A machine finds
+  more than the eye in a coarse picture, and says what is new and what is gone since the place's last picture. Its notices come from
+  one sender, Recon work-ups.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-recon-work-up-as-built-radio-framework-0436))
+
 ## [0.435.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

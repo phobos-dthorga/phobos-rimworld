@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Computing;
 
@@ -77,6 +78,32 @@ public static class ReconRule
 {
     /// <summary>What a reader by eye needs (RS9): plainness times sharpness of at least this.</summary>
     public const double ByEye = 1.0;
+
+    /// <summary>
+    /// What a computer's work-up needs (Radio 0.436.0; RS10, the owner's card of 13 Dec 2026, "Reads it, finds more"): three quarters of the eye's [authored],
+    /// so it finds what the eye misses in a coarse picture.
+    /// </summary>
+    public const double ByMachine = 0.75;
+
+    /// <summary>
+    /// A work-up's job (RS10 with the computers kit's CK10 [authored]): a wide look 50 units and 2 GB; a close look 500 units and 8 GB, wide work a graphics part
+    /// speeds; a signals log 80 units and 1 GB; a quick look a quarter of its picture's work, in the same memory.
+    /// </summary>
+    public static (double Units, double MemoryGb, bool Wide) WorkUp(ReconLook look, ReconSense sense, bool quick)
+    {
+        (double units, double gb, bool wide) = sense == ReconSense.Signals ? (80.0, 1.0, false) : look == ReconLook.Close ? (500.0, 8.0, true) : (50.0, 2.0, false);
+        return (quick ? units / 4 : units, gb, wide);
+    }
+
+    /// <summary>What a work-up finds new since the place's last mark by the same sense, and what is gone from it, in the order each list had them.</summary>
+    public static (List<string> Added, List<string> Gone) Changes(IReadOnlyList<string> before, IReadOnlyList<string> now)
+    {
+        var added = new List<string>();
+        var gone = new List<string>();
+        foreach (string line in now) if (!before.Contains(line)) added.Add(line);
+        foreach (string line in before) if (!now.Contains(line)) gone.Add(line);
+        return (added, gone);
+    }
 
     /// <summary>How much sharper a close look is than a wide one [authored: after Sentinel-2's 10 m against a wide strip's coarser cells].</summary>
     public const double CloseSharpness = 4.0;

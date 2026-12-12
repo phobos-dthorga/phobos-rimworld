@@ -667,6 +667,8 @@
       "it is lost": [{"key": "computing.store-full", "variant": "refused"}]
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
+    "2409": {"parts": {"nothing changed": [{"key": "radio.recon-workup-compared", "variant": "same"}], "what changed": [{"key": "radio.recon-workup-compared", "variant": "changed"}]}},
+    "2408": {"parts": {"queued by itself": [{"key": "radio.recon-workup-queued"}], "worked up": [{"key": "radio.recon-workup"}]}},
     "2407": {"parts": {"a job done": [{"key": "computing.job-done", "variant": "PhobosComputing_TestSum"}], "short of memory": [{"key": "computing.job-short"}]}},
     "2406": {"parts": {"points from machines": [{"key": "computing.research-help"}], "their share done": [{"key": "computing.research-help", "variant": "share done"}]}},
     "2405": {"parts": {"idle": [{"key": "computing.busy", "variant": "idle"}], "at work": [{"key": "computing.busy", "variant": "busy"}]}},

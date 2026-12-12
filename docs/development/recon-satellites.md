@@ -2,6 +2,7 @@
 
 **Status (12 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
 with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)); each satellite can choose its sweep (Radio Framework 0.399.0).
+**RS10, the work-up on a computer, is built** (Radio Framework 0.436.0; [as built](computers-kit.md#the-recon-work-up-as-built-radio-framework-0436)).
 **The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).

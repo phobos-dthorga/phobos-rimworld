@@ -170,4 +170,29 @@ public class ReconRuleTests
         Assert.Equal(1.5, ReconRule.ReadHours(ReconSense.Radar, ReconLook.Wide, false), 6);
         Assert.Equal(ReconRule.ReadHours(ReconLook.Close, false), ReconRule.ReadHours(ReconSense.Heat, ReconLook.Close, false), 6);
     }
+
+    [Fact]
+    public void A_work_up_finds_what_the_eye_misses_in_a_coarse_picture()
+    {
+        // A thing found by eye only at sharpness 1 is found by a machine at three quarters of it.
+        Assert.False(ReconRule.Finds(ReconSeenKind.Town, ReconSense.Light, false, 0.8 / ReconRule.Plainness(ReconSeenKind.Town, ReconSense.Light, false)));
+        Assert.True(ReconRule.Finds(ReconSeenKind.Town, ReconSense.Light, false, 0.8 / ReconRule.Plainness(ReconSeenKind.Town, ReconSense.Light, false), ReconRule.ByMachine));
+    }
+
+    [Fact]
+    public void A_work_up_costs_its_picture_s_work()
+    {
+        Assert.Equal((50.0, 2.0, false), ReconRule.WorkUp(ReconLook.Wide, ReconSense.Light, false));
+        Assert.Equal((500.0, 8.0, true), ReconRule.WorkUp(ReconLook.Close, ReconSense.Radar, false));
+        Assert.Equal((80.0, 1.0, false), ReconRule.WorkUp(ReconLook.Wide, ReconSense.Signals, false));
+        Assert.Equal((12.5, 2.0, false), ReconRule.WorkUp(ReconLook.Wide, ReconSense.Heat, true));
+    }
+
+    [Fact]
+    public void What_changed_is_what_is_new_and_what_is_gone()
+    {
+        var (added, gone) = ReconRule.Changes(new[] { "a town", "a camp" }, new[] { "a town", "a convoy" });
+        Assert.Equal(new[] { "a convoy" }, added);
+        Assert.Equal(new[] { "a camp" }, gone);
+    }
 }

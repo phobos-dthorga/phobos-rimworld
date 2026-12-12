@@ -1403,6 +1403,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
             SkySurvey.Look();
             // Radio 0.398.0 (docs/development/recon-satellites.md, RS7): the recon satellites' pictures, after both, on the same stations' channels.
             Recon.ReconPictures.Look();
+            // Radio 0.436.0 (RS10): pictures on a home's store queue their work-ups on its computers.
+            Recon.ReconWorkUps.Look();
         }
         if (now % JointResearch.LookTicks == 407) JointResearch.Look();
     }

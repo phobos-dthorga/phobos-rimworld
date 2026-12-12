@@ -13,8 +13,9 @@ as the way out. **Files and the home's store are built** (Framework 0.640.0, Rad
 [as built](#files-and-the-homes-store-as-built-framework-0640)): one transfer sum and one store sum shared with the radio, recon pictures and
 mail as files, a rack as its home's store, the two full-store settings, and recon pictures read at a desktop; copies, lessons and drawings
 waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Radio Framework 0.429.0). **A computer's queue of jobs and research help are built** (Framework 0.649.0, Radio Framework 0.435.0; slice 7's first step,
-[as built](#jobs-and-research-help-as-built-framework-0649)), its notices on [one notice layer for all](notices.md). Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third), the recon work-up, the far-future research and shared work (the rest of slice 7),
+[as built](#jobs-and-research-help-as-built-framework-0649)), its notices on [one notice layer for all](notices.md). **The recon work-up is built** (Radio Framework 0.436.0; slice 7's second step,
+[as built](#the-recon-work-up-as-built-radio-framework-0436)). Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third), the far-future research and shared work (the rest of slice 7),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
@@ -424,7 +425,7 @@ round above). Placements and figures are the agent's [A] unless marked.
 | Piece | As built |
 | --- | --- |
 | **A job** (CK10) | `Computing/Rules/ComputerJobRule.cs`, game-free with tests: speed is the machine's work an hour, times its graphics' multiplier for a wide job, a quarter without its memory (CK4 [authored]), times the share of full speed the shared model gives it (heat, wear, nought while stopped); a job keeps its units done and the tick it was settled to, as a transfer does |
-| **Kinds of job are Defs with a worker** (CK12) | `PhobosComputerJobDef` (work, memory, wide, standing, the kind of notice that tells of its end) and `ComputerJobWorker` (still wanted, finish, offers for the player to add, a standing kind's work) in `Computing/ComputerJobs.cs`, open to other mods. **Research help** is the first kind; the recon work-up comes next |
+| **Kinds of job are Defs with a worker** (CK12) | `PhobosComputerJobDef` (work, memory, wide, standing, the kind of notice that tells of its end) and `ComputerJobWorker` (still wanted, finish, offers for the player to add, a standing kind's work) in `Computing/ComputerJobs.cs`, open to other mods. **Research help** is the first kind; the recon work-up the second |
 | **A queue per machine** (CK11) | `CompPhobosComputerJobs` on the desktop and the rack: one job at a time, in order; **Add a job** (the kinds' offers), **Queue** (run one first, or cancel it), and the pane's line: what runs, how far, how long left, and why it is slow ("short of memory", "stopped"). Settled at each look and whenever the queue changes. `ComputerJobKinds.Best` picks the working computer of a home that would have a job done soonest, for work that queues itself. **Shared work across a network** (nine tenths a machine [authored]) is not built yet |
 | **Busy and idle** (CK9; a behaviour change) | **A computer draws its parts' whole draw while a job runs, and its idle third only while it has nothing to do**, replacing the "idle until jobs come" of 12 Dec 2026, so a busy machine warms its room and its heat stages come into play. The fitting window's heat and chip figures are now at work, the most a machine reaches |
 | **Research help** (CK29; the owner's cards) | `ResearchHelpWorker`, a standing kind, behind **Help research when idle** on each computer: while nothing is queued, the current project, if it is of the industrial age or later and not of knowledge from the unknown [A], gains 5 points for each 100 units of work, reckoned as a researcher's are (the storyteller's research speed, the project's cost for the colony's age, the dev setting), until **machines have done a quarter of it**, a tally kept per project (`GameComponent_PhobosMachineResearch`) however many computers help. **The switch starts off** [A], so no computer in a colony draws more until asked; whether it should start on is in `config/decisions.json` |
@@ -434,6 +435,22 @@ round above). Placements and figures are the agent's [A] unless marked.
 
 **What the figures mean** [C, the sums]: a plain processor helping research gives 5 points an hour and a fast one 12.5; a rack of two fast
 processors 25, about one researcher at speed 1 (20 points an hour). A project of 1,000 points takes machines' 250 in ten hours on that rack.
+
+## The recon work-up, as built (Radio Framework 0.436)
+
+Slice 7's second step: RS10 in [recon satellites](recon-satellites.md), on CK10's queue and CK30's number work, with the owner's cards of
+13 Dec 2026 ("Reads it, finds more"; "Automatic, plus by hand"; one sender per kind of job). Placements and figures are the agent's [A]
+unless marked. Only the Radio Framework changed.
+
+| Piece | As built |
+| --- | --- |
+| **The job** (RS10, CK10 [authored]) | `ReconRule.WorkUp`, game-free with tests: a wide look 50 units and 2 GB; a close look 500 units and 8 GB, wide work a graphics part speeds; a signals log 80 units and 1 GB; a quick look a quarter of its picture's work, in the same memory |
+| **Finds more** (the owner's card) | A machine finds what a reader needing **three quarters of the eye's** plainness times sharpness finds (`ReconRule.ByMachine` 0.75 against `ByEye` 1 [authored]), so a coarse picture (a quick look, the strip's edge, a low sun) shows it more, and a siege or hard times show in a coarser picture. One reading, `ReconPictures.ReadAs`, serves the eye and the machine |
+| **What changed** (RS10) | Against the place's last mark by the same sense, where an older picture made it: what is new and what is gone, as lines (`ReconRule.Changes`), or "nothing has changed". A line whose state changed (a town now in hard times) reads as one gone and one new [C, lines compared as words] |
+| **Queues itself, and by hand** (the owner's card) | `ReconWorkUps.Look`, beside the pictures' own look: each picture waiting on a home's store with no work-up queued goes to the working computer on the store's network that would have it done soonest (`ComputerJobKinds.Best`). **Add a job** offers a work-up of each picture on the store too. A picture a colonist reads first drops its job |
+| **Its notice** | **Recon work-ups**, one sender, on [the notice layer](notices.md): the computer, the picture, what it found and what changed. The radio log keeps the line, as an eye reading's |
+| **Its cost** (stated before it was built) | Nothing while no picture waits. Otherwise, every 250 ticks, a walk of each home's computers' queues and one sum for each picture not yet queued; the job itself is CK10's one sum a look |
+| **Seen in play** | `radio.recon-workup-queued` and `radio.recon-workup` (row 2408); `radio.recon-workup-compared` with `same` and `changed` (row 2409) |
 
 ## Where the code would go
 

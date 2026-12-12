@@ -132,4 +132,12 @@
   <PhobosRadioMissile_AimedLater>Aimed at {SATELLITE}: it can be reached in {TIME}.</PhobosRadioMissile_AimedLater>
   <PhobosRadioMissile_HitLabel>Satellite destroyed: {SATELLITE}</PhobosRadioMissile_HitLabel>
   <PhobosRadioMissile_Hit>The missile from {HOME} has destroyed {SATELLITE}. {FACTION} can no longer watch you from orbit until it can afford to launch another.</PhobosRadioMissile_Hit>
+
+  <!-- Work-ups by computer (Radio 0.436.0; RS10). Agent-authored, for the owner's review. -->
+  <PhobosRadioRecon_WorkUpJob>work-up of the {FILE}</PhobosRadioRecon_WorkUpJob>
+  <PhobosRadioRecon_WorkUpOffer>Work up the {FILE}</PhobosRadioRecon_WorkUpOffer>
+  <PhobosRadioRecon_WorkedUp>{MACHINE} worked up the {FILE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_WorkedUp>
+  <PhobosRadioRecon_ChangedNothing>Nothing has changed since the last picture.</PhobosRadioRecon_ChangedNothing>
+  <PhobosRadioRecon_ChangedNew>New since the last picture: {LINES}.</PhobosRadioRecon_ChangedNew>
+  <PhobosRadioRecon_ChangedGone>Gone since the last picture: {LINES}.</PhobosRadioRecon_ChangedGone>
 </LanguageData>

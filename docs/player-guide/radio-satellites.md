@@ -84,6 +84,8 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **A researcher reads each picture at a research bench** (Research work, Intellectual): a quarter of an hour for a quick look, an hour for
   a wide look, two for a close one. By eye, a quick look shows towns; a wide look camps, convoys and a town under siege too; only a close
   look shows a wreck, or whether a town is in hard times.
+- **A computer works up pictures on the home's store by itself** ([computers](computers.md#jobs-and-research-help)): it finds more than
+  the eye in a coarse picture, and says what is new and what is gone since the place's last picture.
 - **What was read goes on the world map as a mark with its age**, fading over two months; hover over it, or click it, for what was seen
   and when. A town in a picture counts as heard of for [the living economy](radio-towns.md#good-times-and-hard-times-the-living-economy) from the picture's date.
 
