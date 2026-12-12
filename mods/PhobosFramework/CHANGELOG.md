@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.639.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The launch kit can follow a missile in flight** (your answer of 13 Dec 2026: "A moving play"). It lights the missile at its launcher,
+  then draws the flame behind it, turned along its path, and lays its smoke trail along the way it flies until the motor burns out. The
+  missile keeps its own flight. Ideas learnt from watching another mod's missiles fly, in our own code and figures, all authored. For
+  modders: IPhobosLaunchCarrier is a flying thing the kit follows, and LaunchKit.Follow plays it.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-sam-on-the-kit-13-dec-2026))
+
+### Changed
+
+- **Launch flames flicker a little, and smoke carries some of the rocket's speed**, so a trail stretches out behind a fast missile. The
+  satellite rocket and the anti-satellite missile gain both.
+- **The smoke budget counts each launch by its own smoke's life**, so short missile trails no longer use up the budget as if they were a
+  rocket's, and the limit of 600 ticks on a launch look's smoke from 0.636.0 is lifted again.
+
 ## [0.638.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

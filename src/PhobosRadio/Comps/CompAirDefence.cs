@@ -314,6 +314,11 @@ public class CompProperties_SamLauncher : CompProperties
     public Phobos.Framework.Rules.SeekerKind seeker = Phobos.Framework.Rules.SeekerKind.None;
     public SoundDef? launchSound;
     public SoundDef? hitSound;
+    /// <summary>
+    /// How its missile's launch and flight look, by the launch kit (Radio 0.426.0; docs/development/launch-kit.md, LK9; the owner's card of 13 Dec
+    /// 2026: "A moving play"): a hot launch at the launcher, then the flame and trail carried behind the missile. None: the old plain puffs.
+    /// </summary>
+    public Phobos.Framework.Launch.PhobosLaunchLookDef? look;
     /// <summary>The rails, drawn over the base and trained to the target's bearing.</summary>
     public string? railsTexPath;
     public Vector2 railsDrawSize = new(2f, 2f);
@@ -337,6 +342,8 @@ public class CompProperties_SamLauncher : CompProperties
         if (maxRangeMetres <= minRangeMetres) yield return $"{parentDef.defName}: CompProperties_SamLauncher needs maxRangeMetres above minRangeMetres";
         if (maxHeightMetres <= minHeightMetres) yield return $"{parentDef.defName}: CompProperties_SamLauncher needs maxHeightMetres above minHeightMetres";
         if (missileFlyingDef == null) yield return $"{parentDef.defName}: CompProperties_SamLauncher needs a missileFlyingDef";
+        if (look is { start: Phobos.Framework.Launch.LaunchStart.Cold })
+            yield return $"{parentDef.defName}: a missile in flight lights at once, so its look must be a hot launch, not {look.defName}";
         if (parentDef.GetCompProperties<CompProperties_Refuelable>() == null)
             yield return $"{parentDef.defName}: a missile launcher needs CompProperties_Refuelable to hold its missiles";
     }

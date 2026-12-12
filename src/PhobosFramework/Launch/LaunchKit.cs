@@ -60,6 +60,26 @@ public static class LaunchKit
         return play;
     }
 
+    /// <summary>
+    /// Plays a launch that follows a thing flying itself over a map (Framework 0.639.0, LK9; the owner's card of 13 Dec 2026: "A moving play"), such
+    /// as a surface-to-air missile: it lights at <paramref name="launcher"/> as a hot launch does (and sets off its backblast), then carries the flame
+    /// and lays the trail behind <paramref name="carrier"/> until its motor burns out or it stops flying. The thing keeps its own flight. A thing
+    /// taken up again after a load passes how long it had <paramref name="flown"/>: it starts lit and part burnt, with no bursts and no blast.
+    /// A moving play is never held back by the map's ripple, since the thing flies at once.
+    /// </summary>
+    public static LaunchPlay? Follow(Map map, IPhobosLaunchCarrier carrier, PhobosLaunchLookDef look, ThingWithComps? launcher = null, int flown = 0)
+    {
+        if (MapComponent_PhobosLaunches.Of(map) is not { } launches) return null;
+        Vector3 origin = launcher?.TrueCenter() ?? carrier.FlightPos;
+        origin.y = 0f;
+        var play = new LaunchPlay(map, origin, look, null, null, null, carrier, flown);
+        launches.Add(play);
+        if (flown > 0 || launcher == null) return play;
+        launcher.TryGetComp<CompPhobosBackblast>()?.Blast();
+        if (Seen.Wants("framework.launch-follow", launcher, look.defName)) Seen.Note("framework.launch-follow", launcher, launcher.LabelShort, look.defName);
+        return play;
+    }
+
     /// <summary>The body material for a picture: transparent, so the body can fade as it leaves.</summary>
     public static Material BodyMaterial(string texPath) => MaterialPool.MatFrom(texPath, ShaderDatabase.Transparent);
 
@@ -86,8 +106,9 @@ public static class LaunchKit
 public class MapComponent_PhobosLaunches : MapComponent
 {
     readonly List<LaunchPlay> plays = new();
-    /// <summary>When each tick's laid puffs end, and how many: their sum is the map's puffs alive.</summary>
-    readonly Queue<(int Ends, int Count)> ending = new();
+    /// <summary>How many of the puffs laid end at each tick, soonest first: their sum is the map's puffs alive. Each play's puffs are counted by
+    /// its own look's longest life (Framework 0.639.0), so a short-lived missile trail is not counted as a rocket's.</summary>
+    readonly SortedList<int, int> ending = new();
     int alive, lastStart = -99999;
 
     public MapComponent_PhobosLaunches(Map map) : base(map) { }
@@ -102,8 +123,13 @@ public class MapComponent_PhobosLaunches : MapComponent
     internal void Add(LaunchPlay play)
     {
         int now = Find.TickManager.TicksGame;
-        play.NotBefore = Math.Max(now, lastStart + LaunchKit.RippleTicks);
-        lastStart = play.NotBefore;
+        // A moving play follows a thing already flying: it starts at once, and holds no later launch back.
+        if (play.Moving) play.NotBefore = now;
+        else
+        {
+            play.NotBefore = Math.Max(now, lastStart + LaunchKit.RippleTicks);
+            lastStart = play.NotBefore;
+        }
         plays.Add(play);
     }
 
@@ -111,7 +137,11 @@ public class MapComponent_PhobosLaunches : MapComponent
     {
         if (plays.Count == 0 && alive == 0) return;
         int now = Find.TickManager.TicksGame;
-        while (ending.Count > 0 && ending.Peek().Ends <= now) alive -= ending.Dequeue().Count;
+        while (ending.Count > 0 && ending.Keys[0] <= now)
+        {
+            alive -= ending.Values[0];
+            ending.RemoveAt(0);
+        }
         if (plays.Count == 0) return;
         LaunchSmoke level = LaunchKit.Smoke;
         int laid = 0;
@@ -119,14 +149,17 @@ public class MapComponent_PhobosLaunches : MapComponent
         {
             LaunchPlay play = plays[i];
             bool waiting = play.Started < 0;
-            laid += play.Tick(alive + laid, level);
-            if (waiting && play.Started >= 0) lastStart = Math.Max(lastStart, play.Started);
+            int these = play.Tick(alive + laid, level);
+            if (these > 0)
+            {
+                laid += these;
+                int ends = now + play.LongestLifeTicks(level);
+                ending[ends] = ending.TryGetValue(ends, out int already) ? already + these : these;
+            }
+            if (waiting && play.Started >= 0 && !play.Moving) lastStart = Math.Max(lastStart, play.Started);
             if (play.Over) plays.RemoveAt(i);
         }
-        if (laid <= 0) return;
         alive += laid;
-        // A puff's life at most, at the setting's factor: every look's puffs live no longer (PhobosLaunchLookDef refuses more).
-        ending.Enqueue((now + (int)(LaunchRule.LongestPuffTicks * LaunchRule.LifeFactor(level)), laid));
     }
 
     public override void MapComponentUpdate()

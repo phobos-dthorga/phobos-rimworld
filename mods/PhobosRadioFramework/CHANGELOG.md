@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.426.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed. D'thorga Framework's setting Launch backblasts hurt people now covers missile launchers too.
+
+### Changed
+
+- **Surface-to-air missiles fly with a flame and a smoke trail** (your answer of 13 Dec 2026: "A moving play"). A launch flashes and throws
+  a cloud along the ground; the missile flies off with a flickering flame behind it and a trail lit near the flame, grey further back,
+  thinner once its booster burns out, which stays after it is gone. Bigger missiles have bigger flames. Hits, misses, speed and timing are
+  unchanged. Every figure of the looks is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-sam-on-the-kit-13-dec-2026))
+- **Missile launchers have a backblast** (your answer: "Yes, a backblast"). A launch burns and briefly stuns anyone within 3, 4 or 5 cells
+  of the launcher, by its size, less further out, and may light grass close by; buildings are unharmed. The ring shows while a launcher is
+  selected. Batteries fire by themselves in a raid, so keep people clear, or switch Launch backblasts hurt people off in D'thorga
+  Framework's settings (General).
+
+### Save compatibility
+
+- Safe with saves. A missile already flying in a save from before this version finishes its flight with the old puffs; every launch after
+  it has the new look, and a save made while one of those flies loads with its flame and trail taken up again.
+
 ## [0.425.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

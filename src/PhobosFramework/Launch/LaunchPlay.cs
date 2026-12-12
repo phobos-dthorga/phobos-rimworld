@@ -15,6 +15,10 @@ namespace Phobos.Framework.Launch;
 /// few meshes drawn each frame while the map is on screen. Puffs are laid only where the game would show flecks at all
 /// (<see cref="GenView.ShouldSpawnMotesAt(Vector3, Map, bool)"/>), and under the map's budget (<see cref="LaunchRule"/>).</para>
 /// <para>Where a puff is thrown is jittered a little by <see cref="Rand"/>: a picture only, which no outcome reads.</para>
+/// <para>A moving play (Framework 0.639.0, LK9; <see cref="LaunchKit.Follow"/>) follows a thing that flies itself (<see cref="IPhobosLaunchCarrier"/>):
+/// it lights at the launcher as a hot launch does, then draws the flame behind the thing along its heading and lays the trail along the way it flew,
+/// until the motor burns out (<see cref="PhobosLaunchLookDef.playTicks"/>) or the thing stops flying. It is never held back by the map's ripple, since
+/// the thing flies at once, and it has no body of its own to draw.</para>
 /// </summary>
 public sealed class LaunchPlay
 {
@@ -24,16 +28,23 @@ public sealed class LaunchPlay
     readonly Material? body;
     readonly Func<bool>? ready;
     readonly Action? done;
+    readonly IPhobosLaunchCarrier? carrier;
+    /// <summary>For a moving play taken up again after a load: how long the thing had flown, so it starts lit and part burnt, with no bursts.</summary>
+    readonly int flown;
     /// <summary>The tick it may start from (a ripple behind the last launch on the map, LK8), and the tick it did; -1 until then.</summary>
     internal int NotBefore;
     public int Started { get; private set; } = -1;
-    float lastPuffHeight = float.NaN;
-    bool lit, plateDropped;
+    /// <summary>Where the last puff of the column was laid, and where the nozzle was a tick ago; none until the column starts.</summary>
+    Vector3 lastPuff, lastNozzle;
+    bool trailStarted, lit, plateDropped;
     int plateFrom = -1;
     Vector3 plateAt;
 
-    internal LaunchPlay(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body, Func<bool>? ready, Action? done)
+    internal LaunchPlay(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body, Func<bool>? ready, Action? done,
+        IPhobosLaunchCarrier? carrier = null, int flown = 0)
     {
+        this.carrier = carrier;
+        this.flown = flown;
         Map = map;
         Origin = origin;
         Look = look;
@@ -42,15 +53,33 @@ public sealed class LaunchPlay
         this.done = done;
     }
 
-    bool Cold => Look.start == LaunchStart.Cold;
+    /// <summary>A cold launch; a moving play always lights as a hot one does (the thing flies from the moment it leaves).</summary>
+    bool Cold => Look.start == LaunchStart.Cold && carrier == null;
+
+    /// <summary>Whether it follows a thing flying itself, rather than climbing straight up from its launcher.</summary>
+    public bool Moving => carrier != null;
     int Age => Started < 0 ? -1 : Find.TickManager.TicksGame - Started;
     int SinceIgnition => Age - (Cold ? Look.throwTicks : 0);
 
     /// <summary>Whether it has finished, and may be forgotten.</summary>
-    public bool Over => Started >= 0 && Age >= Look.playTicks;
+    public bool Over => Started >= 0 && (Age >= Look.playTicks || carrier is { InFlight: false });
 
     /// <summary>How high its body stands now, in cells above the launcher.</summary>
     public float Height => LaunchRule.Height(Math.Max(0, Age), Look.accel, Cold ? Look.throwTicks : 0, Look.throwSpeed);
+
+    /// <summary>Where its body's centre is now: the thing it follows, or its launcher and the height it has climbed.</summary>
+    Vector3 Body => carrier != null ? Flat(carrier.FlightPos) : Origin + new Vector3(0f, 0f, Height);
+
+    /// <summary>Which way its body points: the thing's heading, or straight up the screen.</summary>
+    Vector3 Heading => carrier?.FlightHeading ?? Vector3.forward;
+
+    /// <summary>Where its nozzle is now, behind its body's centre.</summary>
+    Vector3 Nozzle => Body - Heading * Look.nozzleBelow;
+
+    static Vector3 Flat(Vector3 at) => new(at.x, 0f, at.z);
+
+    /// <summary>How long the longest of its puffs may live at this setting, which the map's budget counts each of them as living.</summary>
+    internal int LongestLifeTicks(LaunchSmoke level) => (int)(Math.Max(Look.puffLifeTicks, Look.groundCloudLifeTicks) * LaunchRule.LifeFactor(level));
 
     /// <summary>A tick of it: starts it once it may, then lays its smoke and bursts. Returns how many puffs it laid, for the map's budget.</summary>
     internal int Tick(int alive, LaunchSmoke level)
@@ -59,6 +88,13 @@ public sealed class LaunchPlay
         if (Started < 0)
         {
             if (now < NotBefore || ready != null && !ready()) return 0;
+            if (flown > 0)
+            {
+                // Taken up again after a load: already lit, part burnt, and its bursts long gone.
+                Started = now - flown;
+                lit = true;
+                return 0;
+            }
             Started = now;
             return Begin(alive, level);
         }
@@ -99,7 +135,7 @@ public sealed class LaunchPlay
     {
         lit = true;
         IntVec3 cell = Origin.ToIntVec3();
-        Vector3 at = Origin + new Vector3(0f, 0f, Height);
+        Vector3 at = Body;
         if (Look.ignitionShake > 0f && Map == Find.CurrentMap) Find.CameraDriver.shaker.DoShake(Look.ignitionShake);
         Look.ignitionSound?.PlayOneShot(new TargetInfo(cell, Map));
         Look.climbSound?.PlayOneShot(new TargetInfo(cell, Map));
@@ -121,30 +157,58 @@ public sealed class LaunchPlay
         return laid;
     }
 
-    /// <summary>The column: puffs laid between where the nozzle was a tick ago and where it is now, a share of their size apart.</summary>
+    /// <summary>
+    /// The column: puffs laid along the way the nozzle went since the last one, a share of their size apart, each pushed back from the nozzle. Straight
+    /// up the screen for a climb, or along a moving play's flight.
+    /// </summary>
     int Column(int alive, LaunchSmoke level)
     {
-        if (!GenView.ShouldSpawnMotesAt(Origin, Map)) return 0;
         float thrust = LaunchRule.Thrust(SinceIgnition, Look.rampTicks, Look.boosterTicks, Look.sustain);
         if (thrust <= 0.01f) return 0;
-        float nozzle = Height - Look.nozzleBelow;
-        if (float.IsNaN(lastPuffHeight)) lastPuffHeight = nozzle;
+        Vector3 nozzle = Nozzle;
+        if (!trailStarted)
+        {
+            lastPuff = lastNozzle = nozzle;
+            trailStarted = true;
+        }
+        float speed = (nozzle - lastNozzle).magnitude;
+        lastNozzle = nozzle;
+        // Off screen: no column, and the next one starts where the nozzle is then, not with a burst to catch up.
+        if (!GenView.ShouldSpawnMotesAt(carrier == null ? Origin : nozzle, Map))
+        {
+            lastPuff = nozzle;
+            return 0;
+        }
         int pressure = LaunchRule.Pressure(alive, level);
         float size = Look.puffSize * (0.6f + 0.4f * thrust);
         float step = LaunchRule.Spacing(size, Look.spacing, pressure);
+        Vector3 way = nozzle - lastPuff;
+        float gone = way.magnitude;
+        if (gone < step) return 0;
+        Vector3 along = way / gone;
+        // Each puff is pushed back by the flame, and carries a tenth of the nozzle's own speed forward (Framework 0.639.0), so a fast trail stretches.
+        Vector3 push = along * (CarriedShare * speed - Look.exhaustSpeed * thrust);
+        float back = push.AngleFlat(), pushSpeed = push.magnitude;
         int most = LaunchRule.PuffsNow(alive, level), laid = 0;
-        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * (pressure >= 1 ? 0.5f : 1f);
-        while (lastPuffHeight + step <= nozzle && laid < most)
+        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * (pressure >= 1 ? 0.5f : 1f), walked = 0f;
+        while (walked + step <= gone && laid < most)
         {
-            lastPuffHeight += step;
-            var at = Origin + new Vector3(Rand.Range(-0.08f, 0.08f), 0f, lastPuffHeight);
-            laid += Throw(LaunchKitDefOf.PhobosLaunch_Puff, at, size, 180f + Rand.Range(-12f, 12f), Look.exhaustSpeed * thrust, Look.puffColour, life);
-            if (laid % 2 == 1) Throw(LaunchKitDefOf.PhobosLaunch_Lit, at, size * 0.8f, 180f, Look.exhaustSpeed * thrust, Look.litColour, 20f, counts: false);
+            walked += step;
+            Vector3 at = lastPuff + along * walked + new Vector3(Rand.Range(-0.08f, 0.08f), 0f, Rand.Range(-0.08f, 0.08f));
+            laid += Throw(LaunchKitDefOf.PhobosLaunch_Puff, at, size, back + Rand.Range(-12f, 12f), pushSpeed, Look.puffColour, life);
+            if (laid % 2 == 1) Throw(LaunchKitDefOf.PhobosLaunch_Lit, at, size * 0.8f, back, pushSpeed, Look.litColour, 20f, counts: false);
         }
+        lastPuff += along * walked;
         // Too far behind to catch up this tick: skip ahead, so the column never trails a tick's worth behind the nozzle.
-        if (lastPuffHeight + step <= nozzle) lastPuffHeight = nozzle - step;
+        if (gone - walked >= step) lastPuff = nozzle - along * step;
         return laid;
     }
+
+    /// <summary>The share of the nozzle's own speed a puff carries as it leaves [authored].</summary>
+    const float CarriedShare = 0.1f;
+
+    /// <summary>How much the flame's length wavers, by two waves on the game's ticks: about a tenth either way [authored]. A picture only.</summary>
+    float Flicker => 1f + 0.06f * Mathf.Sin(Find.TickManager.TicksGame * 0.9f + Origin.x) + 0.04f * Mathf.Sin(Find.TickManager.TicksGame * 2.3f + Origin.z);
 
     int Throw(FleckDef def, Vector3 at, float size, float angle, float speed, Color colour, float lifeTicks, bool counts = true)
     {
@@ -170,32 +234,36 @@ public sealed class LaunchPlay
         int age = Age;
         float fade = Mathf.Clamp01((Look.playTicks - age) / 20f);
         float altitude = AltitudeLayer.Skyfaller.AltitudeFor();
-        Vector3 centre = Origin + new Vector3(0f, 0f, Height);
+        Vector3 centre = Body, heading = Heading;
         centre.y = altitude;
+        Quaternion turn = Quaternion.AngleAxis(heading.AngleFlat(), Vector3.up);
         if (lit)
         {
             float thrust = LaunchRule.Thrust(SinceIgnition, Look.rampTicks, Look.boosterTicks, Look.sustain);
-            float outer = Look.coreLength * Look.outerFactor * thrust, core = Look.coreLength * thrust;
+            float flicker = Flicker;
+            float outer = Look.coreLength * Look.outerFactor * thrust * flicker, core = Look.coreLength * thrust * flicker;
             if (outer > 0.05f)
             {
-                Mesh(centre + new Vector3(0f, -0.01f, -Look.nozzleBelow - outer / 2f), new Vector2(Look.flameWidth, outer), Flame, Look.flameColour, fade);
-                Mesh(centre + new Vector3(0f, -0.005f, -Look.nozzleBelow - core / 2f), new Vector2(Look.flameWidth / 3f, core), Flame, Look.coreColour, fade);
+                Mesh(centre - heading * (Look.nozzleBelow + outer / 2f) + new Vector3(0f, -0.01f, 0f), new Vector2(Look.flameWidth, outer), Flame,
+                    Look.flameColour, fade, turn);
+                Mesh(centre - heading * (Look.nozzleBelow + core / 2f) + new Vector3(0f, -0.005f, 0f), new Vector2(Look.flameWidth / 3f, core), Flame,
+                    Look.coreColour, fade, turn);
             }
         }
-        if (body != null) Mesh(centre, Look.bodySize, body, Color.white, fade);
+        if (body != null) Mesh(centre, Look.bodySize, body, Color.white, fade, turn);
         if (plateFrom >= 0 && Find.TickManager.TicksGame - plateFrom < 60 && LaunchKit.Plate(Look) is { } plate)
         {
             float t = (Find.TickManager.TicksGame - plateFrom) / 60f;
             Vector3 at = plateAt + new Vector3(t * 1.2f, 0f, -t * 1.6f);
             at.y = altitude - 0.01f;
-            Mesh(at, new Vector2(Look.plateSize, Look.plateSize), plate, Color.white, 1f - t);
+            Mesh(at, new Vector2(Look.plateSize, Look.plateSize), plate, Color.white, 1f - t, Quaternion.identity);
         }
     }
 
-    static void Mesh(Vector3 at, Vector2 size, Material material, Color colour, float alpha)
+    static void Mesh(Vector3 at, Vector2 size, Material material, Color colour, float alpha, Quaternion turn)
     {
         colour.a *= alpha;
         block.SetColor(ShaderPropertyIDs.Color, colour);
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size.x, 1f, size.y)), material, 0, null, 0, block);
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turn, new Vector3(size.x, 1f, size.y)), material, 0, null, 0, block);
     }
 }

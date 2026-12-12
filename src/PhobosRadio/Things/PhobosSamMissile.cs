@@ -1,4 +1,5 @@
 using Phobos.Framework;
+using Phobos.Framework.Launch;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -17,8 +18,11 @@ namespace Phobos.Radio;
 /// </list>
 /// <para>Cost: one small thing for a few seconds: a step, and a puff of smoke every third tick while on screen. Saved, so a save made while
 /// one flies loads with it still flying.</para>
+/// <para>Since Radio 0.426.0, a launcher that names a launch look (LK9 in docs/development/launch-kit.md; the owner's card of 13 Dec 2026: "A moving
+/// play") has the launch kit light it and carry its flame and trail (<see cref="LaunchKit.Follow"/>), in place of the plain puffs. Its flight is
+/// unchanged. The trail is not saved: after a load the kit takes it up again, lit and part burnt.</para>
 /// </summary>
-public class PhobosSamMissile : Thing
+public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
 {
     private const int SmokeEveryTicks = 3;
 
@@ -35,8 +39,13 @@ public class PhobosSamMissile : Thing
     private int age;
     private SoundDef? hitSound;
     private Phobos.Framework.Rules.SeekerKind seeker;
+    private PhobosLaunchLookDef? look;
 
     public override Vector3 DrawPos => new(at.x, def.Altitude, at.z);
+
+    Vector3 IPhobosLaunchCarrier.FlightPos => at;
+    Vector3 IPhobosLaunchCarrier.FlightHeading => heading;
+    bool IPhobosLaunchCarrier.InFlight => Spawned;
 
     /// <summary>Launches a missile from a launcher at something over its map. Null when the launcher's Def names no missile.</summary>
     public static PhobosSamMissile? LaunchAt(CompSamLauncher launcher, Thing target, float chance)
@@ -85,6 +94,7 @@ public class PhobosSamMissile : Thing
         missile.raidersPerHit = props.raidersPerHit;
         missile.hitSound = props.hitSound;
         missile.seeker = props.seeker;
+        missile.look = props.look;
         return missile;
     }
 
@@ -93,6 +103,12 @@ public class PhobosSamMissile : Thing
         Map map = launcher.parent.Map;
         GenSpawn.Spawn(missile, launcher.parent.Position, map);
         launcher.Props.launchSound?.PlayOneShot(new TargetInfo(launcher.parent.Position, map));
+        if (missile.look != null)
+        {
+            // Radio 0.426.0 (LK9): the kit lights it at the launcher, with its backblast, and carries its flame and trail.
+            LaunchKit.Follow(map, missile, missile.look, launcher.parent as ThingWithComps);
+            return missile;
+        }
         FleckMaker.ThrowSmoke(missile.at, map, 1.5f);
         FleckMaker.ThrowLightningGlow(missile.at, map, 1.2f);
         return missile;
@@ -108,6 +124,8 @@ public class PhobosSamMissile : Thing
     {
         base.SpawnSetup(map, respawningAfterLoad);
         if (target != null) MapComponent_PhobosAirDefence.For(map).NoteEngaged(target);
+        // The kit's trail is never saved: after a load it is taken up again, lit and part burnt, with no bursts (nothing is spawned here).
+        if (respawningAfterLoad && look != null) LaunchKit.Follow(map, this, look, flown: System.Math.Max(1, age));
     }
 
     protected override void Tick()
@@ -157,7 +175,7 @@ public class PhobosSamMissile : Thing
         }
         IntVec3 cell = at.ToIntVec3();
         if (cell != Position) Position = cell;
-        if (age % SmokeEveryTicks == 0 && at.ShouldSpawnMotesAt(map)) FleckMaker.ThrowSmoke(at - heading * 0.6f, map, 0.7f);
+        if (look == null && age % SmokeEveryTicks == 0 && at.ShouldSpawnMotesAt(map)) FleckMaker.ThrowSmoke(at - heading * 0.6f, map, 0.7f);
     }
 
     /// <summary>It reached its target over the map: the hit is rolled now.</summary>
@@ -260,5 +278,6 @@ public class PhobosSamMissile : Thing
         Scribe_Values.Look(ref age, "PhobosSam_Age");
         Scribe_Defs.Look(ref hitSound, "PhobosSam_HitSound");
         Scribe_Values.Look(ref seeker, "PhobosSam_Seeker", Phobos.Framework.Rules.SeekerKind.None);
+        Scribe_Defs.Look(ref look, "PhobosSam_Look");
     }
 }

@@ -648,6 +648,8 @@
     "2381": {"parts": {"a switch joins three": [{"key": "computing.network-switch"}], "without power it splits them": [{"key": "computing.network-switch-off"}]}},
     "2383": [{"key": "computing.network-way-out"}],
     "2379": [{"key": "framework.launch-play", "variant": "PhobosRadio_LaunchRocket"}],
+    "2384": [{"key": "framework.launch-follow"}],
+    "2385": [{"key": "framework.backblast", "variant": "PhobosRadio_LauncherShortRange"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

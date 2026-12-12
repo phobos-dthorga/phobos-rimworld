@@ -242,6 +242,83 @@
     </graphicData>
   </ThingDef>
 
+  <!-- Radio 0.426.0 (docs/development/launch-kit.md, LK9; the owner's card of 13 Dec 2026: "A moving play"): how each missile lights at its launcher and
+       flies, by the launch kit, which carries its flame and trail behind it. A booster burns first, then a thinner sustain until the motor burns out
+       (playTicks). Every figure is authored [authored]; the nozzle lies 0.46 of the picture's size below its centre (measured from the pictures). The
+       launcher's own launch sound plays, so the looks name none. -->
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosRadio_LaunchSamShort</defName>
+    <start>Hot</start>
+    <coreLength>0.45</coreLength>
+    <outerFactor>2.2</outerFactor>
+    <flameWidth>0.32</flameWidth>
+    <rampTicks>3</rampTicks>
+    <boosterTicks>40</boosterTicks>
+    <sustain>0.55</sustain>
+    <playTicks>300</playTicks>
+    <nozzleBelow>0.69</nozzleBelow>
+    <puffSize>0.7</puffSize>
+    <puffLifeTicks>200</puffLifeTicks>
+    <spacing>0.6</spacing>
+    <exhaustSpeed>0.03</exhaustSpeed>
+    <groundCloud>6</groundCloud>
+    <groundCloudSize>1.4~2.4</groundCloudSize>
+    <groundCloudSpeed>0.05</groundCloudSpeed>
+    <groundCloudLifeTicks>240</groundCloudLifeTicks>
+    <flashSize>2.2</flashSize>
+    <glowSize>4</glowSize>
+    <ignitionShake>0</ignitionShake>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosRadio_LaunchSamMedium</defName>
+    <start>Hot</start>
+    <coreLength>0.75</coreLength>
+    <outerFactor>2.1</outerFactor>
+    <flameWidth>0.5</flameWidth>
+    <rampTicks>4</rampTicks>
+    <boosterTicks>50</boosterTicks>
+    <sustain>0.6</sustain>
+    <playTicks>360</playTicks>
+    <nozzleBelow>1.21</nozzleBelow>
+    <puffSize>1</puffSize>
+    <puffLifeTicks>280</puffLifeTicks>
+    <spacing>0.6</spacing>
+    <exhaustSpeed>0.04</exhaustSpeed>
+    <groundCloud>10</groundCloud>
+    <groundCloudSize>2~3.4</groundCloudSize>
+    <groundCloudSpeed>0.06</groundCloudSpeed>
+    <groundCloudLifeTicks>300</groundCloudLifeTicks>
+    <flashSize>3.2</flashSize>
+    <glowSize>6</glowSize>
+    <ignitionShake>0.15</ignitionShake>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+
+  <Phobos.Framework.Launch.PhobosLaunchLookDef>
+    <defName>PhobosRadio_LaunchSamLong</defName>
+    <start>Hot</start>
+    <coreLength>1.05</coreLength>
+    <outerFactor>2</outerFactor>
+    <flameWidth>0.7</flameWidth>
+    <rampTicks>5</rampTicks>
+    <boosterTicks>60</boosterTicks>
+    <sustain>0.65</sustain>
+    <playTicks>420</playTicks>
+    <nozzleBelow>1.67</nozzleBelow>
+    <puffSize>1.3</puffSize>
+    <puffLifeTicks>320</puffLifeTicks>
+    <spacing>0.6</spacing>
+    <exhaustSpeed>0.05</exhaustSpeed>
+    <groundCloud>14</groundCloud>
+    <groundCloudSize>2.6~4.4</groundCloudSize>
+    <groundCloudSpeed>0.07</groundCloudSpeed>
+    <groundCloudLifeTicks>360</groundCloudLifeTicks>
+    <flashSize>4.2</flashSize>
+    <glowSize>8</glowSize>
+    <ignitionShake>0.3</ignitionShake>
+  </Phobos.Framework.Launch.PhobosLaunchLookDef>
+
+
   <!-- ===== Launchers and fire-control radars ===== -->
 
   <ThingDef Name="PhobosRadio_AirDefenceBase" ParentName="BuildingBase" Abstract="True">
@@ -343,6 +420,7 @@
              flare; decoy flares in the tracker's view confuse it, so flares are the nearest lure [A]. -->
         <seeker>Heat</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <look>PhobosRadio_LaunchSamShort</look>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherShortRangeRails</railsTexPath>
         <railsDrawSize>(2,2)</railsDrawSize>
@@ -362,6 +440,13 @@
         <rackMissilesAPlace>2</rackMissilesAPlace>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.426.0: a hot launch blasts behind it (LK6, the owner's card of 13 Dec 2026: "Yes, a backblast"); its reach, harm and stun
+           are authored, scaled to the launcher's size. The setting "Launch backblasts hurt people" turns the harm off. -->
+      <li Class="Phobos.Framework.Launch.CompProperties_PhobosBackblast">
+        <radius>3</radius>
+        <damageAmount>8</damageAmount>
+        <stunTicks>90</stunTicks>
+      </li>
     </comps>
     <researchPrerequisites>
       <li>PhobosRadio_AirDefence</li>
@@ -520,6 +605,7 @@
         <!-- Radio 0.237.0 (ACM14): semi-active radar homing, as the Hawk; chaff draws it. -->
         <seeker>Radar</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <look>PhobosRadio_LaunchSamMedium</look>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherMediumRangeRails</railsTexPath>
         <railsDrawSize>(3,3)</railsDrawSize>
@@ -538,6 +624,13 @@
         <rackMissilesAPlace>2</rackMissilesAPlace>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.426.0: a hot launch blasts behind it (LK6, the owner's card of 13 Dec 2026: "Yes, a backblast"); its reach, harm and stun
+           are authored, scaled to the launcher's size. The setting "Launch backblasts hurt people" turns the harm off. -->
+      <li Class="Phobos.Framework.Launch.CompProperties_PhobosBackblast">
+        <radius>4</radius>
+        <damageAmount>10</damageAmount>
+        <stunTicks>120</stunTicks>
+      </li>
     </comps>
     <researchPrerequisites>
       <li>PhobosRadio_MediumAirDefence</li>
@@ -696,6 +789,7 @@
         <!-- Radio 0.237.0 (ACM14): steered by command from its guidance radar, as the S-75; chaff that blinds the radar draws it [A]. -->
         <seeker>Radar</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <look>PhobosRadio_LaunchSamLong</look>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherLongRangeRails</railsTexPath>
         <railsDrawSize>(4,4)</railsDrawSize>
@@ -711,6 +805,13 @@
         <rackMissilesAPlace>1</rackMissilesAPlace>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.426.0: a hot launch blasts behind it (LK6, the owner's card of 13 Dec 2026: "Yes, a backblast"); its reach, harm and stun
+           are authored, scaled to the launcher's size. The setting "Launch backblasts hurt people" turns the harm off. -->
+      <li Class="Phobos.Framework.Launch.CompProperties_PhobosBackblast">
+        <radius>5</radius>
+        <damageAmount>12</damageAmount>
+        <stunTicks>150</stunTicks>
+      </li>
     </comps>
     <researchPrerequisites>
       <li>PhobosRadio_LongAirDefence</li>

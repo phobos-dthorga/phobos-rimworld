@@ -1,4 +1,41 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "launch-looks-next",
+      "question": "Which launch look should the launch kit gain next?",
+      "context": "The kit now carries a flame and trail behind a SAM in flight. Ideas learnt from Fortified's missiles (in our own words) that are not built yet; each is a picture only, under the same smoke budget. 'Other' can name several.",
+      "options": [
+        {
+          "id": "wind",
+          "label": "Smoke drifts with a wind",
+          "detail": "Every puff of every launch drifts slowly one way, the way swinging over a day; no new picture"
+        },
+        {
+          "id": "side-jets",
+          "label": "Side jets while turning",
+          "detail": "Small white puffs at nose and tail as a missile turns; no new picture"
+        },
+        {
+          "id": "hit-burst",
+          "label": "A bigger burst at a hit",
+          "detail": "A white flash, a few fireballs, smoke balls and sparks where a SAM hits; may want a picture"
+        },
+        {
+          "id": "booster-drop",
+          "label": "The booster falls away",
+          "detail": "The satellite rocket's booster drops off and its picture changes to the stage without it; needs a paid picture"
+        },
+        {
+          "id": "none",
+          "label": "None for now",
+          "detail": "Leave the looks as they are"
+        }
+      ],
+      "lean": "wind",
+      "why": "The cheapest and the widest: every launch gains it, it needs no picture, and it costs nothing more a puff",
+      "from": "docs/development/launch-kit.md",
+      "asked": "2026-12-13"
+    }
+  ]
 }

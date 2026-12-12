@@ -3,7 +3,8 @@
 **Status (13 Dec 2026):** LK1 to LK8 are built (Framework 0.634.0), with the recon satellites' anti-satellite missile as the first user
 (Radio Framework 0.421.0; RS23 part two, [recon satellites](recon-satellites.md#how-others-satellites-were-built)); see
 [what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
-0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)). Not built: the SAM's half of LK9. Rows LK1 to LK10.
+0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)), and the SAM's half of LK9 (Framework 0.639.0, Radio Framework 0.426.0;
+[the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built; the looks left open wait for the owner's card. Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -129,11 +130,58 @@ Framework 0.636.0 and Radio Framework 0.423.0: LK10, and the satellite rocket's 
 - **The old rocket stays, unspawned** [C]: `PhobosRocketLeaving` and its Def `PhobosRadio_RocketLeaving` are kept. A skyfaller is saved like
   any thing on a map, so a save made during its 60-tick climb holds one; the newest save holds none (`query-save.py search RocketLeaving`).
 - **The budget's longest puff is a named figure** [C]: `LaunchRule.LongestPuffTicks` (600), which the map's budget counts every puff as
-  living. A look asking for longer-lived smoke is refused at start-up, so it can never be under-counted.
+  living. A look asking for longer-lived smoke is refused at start-up, so it can never be under-counted. **Lifted again in Framework 0.639.0**:
+  the budget now counts each play's puffs by its own look's longest life, so no limit is needed (see [the SAM](#the-sam-on-the-kit-13-dec-2026)).
 - **Cost, stated before it was built**: nothing between launches. During one, on the map it is on and while on screen: at most 6 puffs a tick
   at Normal while the column is in view (about 150 ticks at a usual zoom before the rocket leaves the screen, so under 1,000 puffs) and one
   burst of 24, against the map's cap of 3,000; three meshes a frame. The skyfaller it replaces laid about 45 flecks in all. A satellite
   launch is rare (one a satellite), so the larger figure is spent seldom. Still to be measured with the rest of the kit.
+
+## The SAM on the kit (13 Dec 2026)
+
+Framework 0.639.0 and Radio Framework 0.426.0: the SAM's half of LK9.
+
+- **The owner's cards of 13 Dec 2026** [O]: the SAM joins the kit by **"A moving play"** (the play learns to follow a flying thing, rather than
+  the kit playing only the launch moment, which was the agent's lean), "and we could perhaps learn quite a bit from DMS (or its parent mod) in
+  terms of how this should play out realistically"; and SAM launchers get a backblast: **"Yes, a backblast"**.
+- **What Fortified's missiles do in flight, in our own words** (read 13 Dec 2026 [C]; no licence, so ideas only): its missiles mostly climb,
+  turn onto a compass bearing and fly off the map, their hit decided as they leave; none chases a target across the map. The flame is turned
+  to the nose, smoothed between ticks, grows a little with speed and flickers by about a tenth. The trail is laid evenly along the path from
+  the nozzle's last place to its new one; each puff is pushed back by the flame, carries about a tenth of the missile's own speed, slows fast,
+  rises a little, drifts with a wind made up for effects, is lit orange for its first few ticks and then turns grey, and stays after the
+  missile is gone. The trail thins as thrust falls and stops at burnout. Turns build up to a limited rate, the nose overshooting a little;
+  a "pop-up" kind climbs straight while its nose turns and then breaks onto its bearing; side jets puff while it turns.
+- **Taken into the kit** [A]: the flame turned to the heading; the trail laid along the path (the column, generalised from a climb to any
+  path); each puff carrying a tenth of the nozzle's speed (`CarriedShare`, [authored]); the flame wavering by about a tenth on two waves of the
+  game's ticks (`Flicker`, [authored], so it stands still when the game is paused). The climb of the satellite rocket and the
+  anti-satellite missile gains the last two as well.
+- **Left for the owner's card** (`config/decisions.json`, `launch-looks-next`): side jets while turning, smoke drifting with a wind, a bigger
+  burst at a hit, and the booster falling away. **Not offered**: a pop-up climb or a limited turn rate, since each would change the SAM's own
+  flight, which raids and radar warnings are timed by.
+- **How it is built** [C]: `IPhobosLaunchCarrier` (where a flying thing is, which way it points, whether it still flies) and
+  `LaunchKit.Follow(map, carrier, look, launcher, flown)`. The play lights at the launcher as a hot launch does (flash, ground cloud, glow, and
+  the launcher's backblast), then draws the flame behind the thing and lays the trail until the motor burns out (`playTicks`) or the thing
+  stops flying. It has no body of its own: the missile draws itself. **It is never held back by the ripple** (LK8) [A]: the missile flies at
+  once, and a launcher's own reload already spaces its shots. A cold look is lit hot when followed, and a SAM launcher naming one is refused at
+  start-up.
+- **The SAM** [C]: `CompProperties_SamLauncher.look` names its look; `PhobosSamMissile` is a carrier and saves the look it flies with. Its
+  flight, speed (1.2 cells a tick), aim and hit are unchanged. The trail is not saved: after a load the missile takes it up again, lit and part
+  burnt, with no second ignition. A launcher naming no look keeps the old puffs.
+- **Three looks** [authored], one a missile size, in `AirDefence.xml`: a booster for 40, 50 or 60 ticks, then a sustain at 0.55 to 0.65 of
+  full thrust, burning out after 300, 360 or 420 ticks (most missiles reach their target first). The nozzle lies 0.69, 1.21 and 1.67 cells
+  behind the centre, measured from the pictures (its foot at 96 % of the height). The launcher's own launch sound plays, so the looks name none.
+- **The backblast** [authored]: 3, 4 and 5 cells, 8, 10 and 12 damage at the edge, 90, 120 and 150 ticks' stun, by size. SAMs fire by
+  themselves in a raid, so unlike the anti-satellite launcher no order warns first: the ring drawn while a launcher is selected, and the
+  inspect pane, say where it reaches, and the setting **Launch backblasts hurt people** turns the harm off.
+- **The budget counts each play by its own look** [C]: the map's puffs alive end when that play's longest-lived puff would, not all at 600
+  ticks. A SAM's short-lived trail is no longer counted as a rocket's, so SAM trails thin later in a raid, and the 600-tick limit on a look is
+  lifted.
+- **Cost, stated before it was built**: nothing while no missile flies. A short-range missile's trail lays about 3 puffs a tick at full thrust
+  (size 0.7 at 0.6 of its size apart, at 1.2 cells a tick) living 200 ticks, so about 600 alive; the medium and long about 2 and 1.5 a tick,
+  living 280 and 320. At Normal, four to six missiles in the air are drawn in full; past 2,100 puffs (70 % of 3,000) new ones live half as long
+  at twice the spacing, and at 3,000 each missile lays one a tick. **The worst case**: four short-range launchers with ready racks fire a
+  missile every 45 ticks each, so about seven missiles fly at once; they ask for about 4,000 puffs alive and are held at the cap of 3,000. Each
+  missile adds three meshes a frame while on screen, and nothing is laid off screen. Still to be measured with the rest of the kit.
 
 ## The owner's cards of 12 Dec 2026
 

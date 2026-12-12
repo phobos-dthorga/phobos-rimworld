@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
 
@@ -101,7 +100,5 @@ public class PhobosLaunchLookDef : Def
         if (start == LaunchStart.Cold && throwTicks <= 0) yield return "a cold launch needs throwTicks above 0";
         if (accel <= 0f) yield return "accel must be above 0";
         if (spacing <= 0f) yield return "spacing must be above 0";
-        if (puffLifeTicks > LaunchRule.LongestPuffTicks || groundCloudLifeTicks > LaunchRule.LongestPuffTicks)
-            yield return $"puffLifeTicks and groundCloudLifeTicks may be at most {LaunchRule.LongestPuffTicks}, the longest the map's smoke budget counts";
     }
 }

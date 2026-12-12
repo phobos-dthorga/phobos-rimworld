@@ -58,6 +58,7 @@ public class CompPhobosBackblast : ThingComp
     {
         if (!Active || !FrameworkMod.Settings.backblastHurts || parent.Map is not { } map) return;
         DamageDef damage = Props.damage ?? DamageDefOf.Flame;
+        int caught = 0;
         foreach (IntVec3 cell in Cells().ToList())
         {
             float distance = FromEdge(cell);
@@ -65,6 +66,7 @@ public class CompPhobosBackblast : ThingComp
             if (share <= 0f) continue;
             foreach (Pawn pawn in cell.GetThingList(map).OfType<Pawn>().ToList())
             {
+                caught++;
                 pawn.TakeDamage(new DamageInfo(damage, Props.damageAmount * share, instigator: parent));
                 if (!pawn.Dead && Props.stunTicks > 0) pawn.stances?.stunner?.StunFor((int)(Props.stunTicks * share), parent, addBattleLog: false);
             }
@@ -72,6 +74,9 @@ public class CompPhobosBackblast : ThingComp
                 && (cell.GetPlant(map) != null || cell.GetThingList(map).Any(static thing => thing.def.category == ThingCategory.Filth && thing.FlammableNow)))
                 FireUtility.TryStartFireIn(cell, map, 0.3f, parent);
         }
+        // Framework 0.639.0: seen when it caught someone, by the launcher's kind.
+        if (caught > 0 && Seen.Wants("framework.backblast", parent, parent.def.defName))
+            Seen.Note("framework.backblast", parent, caught + " caught", parent.def.defName, new[] { new KeyValuePair<string, double>("caught", caught) });
     }
 
     public override void PostDrawExtraSelectionOverlays()

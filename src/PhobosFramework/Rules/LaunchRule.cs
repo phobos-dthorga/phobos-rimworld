@@ -17,12 +17,6 @@ public static class LaunchRule
     /// <summary>How long a puff lives, against its look's figure: half, the same, or half again.</summary>
     public static float LifeFactor(LaunchSmoke level) => level switch { LaunchSmoke.Low => 0.5f, LaunchSmoke.High => 1.5f, _ => 1f };
 
-    /// <summary>
-    /// The longest a look's puff or ground cloud may live, in ticks, before the setting's factor (Framework 0.636.0). The map's budget counts every
-    /// puff laid as alive this long, so a look that asked for longer would be under-counted: its Def is refused instead.
-    /// </summary>
-    public const int LongestPuffTicks = 600;
-
     /// <summary>The most launch puffs alive on one map at once: 1,500, 3,000 or 5,000.</summary>
     public static int MapCap(LaunchSmoke level) => level switch { LaunchSmoke.Low => 1500, LaunchSmoke.High => 5000, _ => 3000 };
 

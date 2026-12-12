@@ -157,6 +157,10 @@ ground and at sea** (off), shared with the traders on the ground.
 
 Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 
+**Keep people clear of the launchers**: a missile lights in its launcher's tube and burns and briefly stuns anyone within the ring drawn
+while the launcher is selected (3, 4 or 5 cells by its size), and may set grass alight close by. Batteries fire by themselves in a raid, so
+keep paths and stockpiles out of the ring. The setting **Launch backblasts hurt people** (D'thorga Framework, General) turns it off.
+
 <!-- generated: table air-defence-systems -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Short-range, Medium-range, Long-range. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | System | Reaches | Height | Holds | Fires at |
