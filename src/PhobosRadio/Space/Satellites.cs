@@ -392,6 +392,8 @@ public static class Satellites
         WorldObject_PhobosSatellite? launched = silo.GetComp<CompSatelliteSilo>().Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
             slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
         if (launched is not { } sat) return;
+        // Radio 0.442.0: the rocket's telemetry is listened for by the home's stations as it climbs away.
+        if (silo.Map is { } home) LaunchTelemetry.Start(home, sat.Label);
         string text = (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_Launched" : sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
             .Translate(sat.Label.Named("CALL")).Resolve();
         // Radio 0.402.0 (RS2 to RS4): what was fitted to it before launch.

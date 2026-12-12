@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.442.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed. The new notice kind, launch telemetry, is quiet until you choose otherwise on the mailbox's Senders page.
+
+### Added
+
+- **A launch's telemetry, heard on the radio** (your answers of 13 Dec 2026: "S/X Dual Feed with the option for UHF Telemetry for those with
+  lesser technology", and "Notice layer, quiet"). A satellite rocket sends telemetry on S-band and UHF as it climbs away. Your powered
+  stations listen for about two minutes: a plain station hears the UHF beacon until it grows too faint, and a station with the X-band
+  receiver and a dish with the X-band feed, which now cover S-band too, hears it until the rocket sinks below the horizon. You are told once
+  when it is heard and once when it is lost, quietly, in the reports folder and the radio log. The rocket's flight is a simplified one, and
+  every figure is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#launch-telemetry-13-dec-2026))
+
 ## [0.440.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

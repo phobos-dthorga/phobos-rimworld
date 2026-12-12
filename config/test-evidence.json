@@ -686,6 +686,7 @@
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
     "2417": [{"key": "radio.recon-fused"}],
+    "2419": {"parts": {"heard": [{"key": "radio.launch-telemetry", "expect": {"heardKm": "> 0"}}], "lost": [{"key": "radio.launch-telemetry-lost", "expect": {"lostKm": "> 0"}}]}},
     "2418": [{"key": "framework.launch-propellant", "expect": {"thickening": ">= 1"}}],
     "2420": [{"key": "radio.sea-cargo", "variant": "loaded", "expect": {"silver": "> 0"}}],
     "2421": [{"key": "radio.sea-cargo", "variant": "by need", "expect": {"need": "> 0"}}],
