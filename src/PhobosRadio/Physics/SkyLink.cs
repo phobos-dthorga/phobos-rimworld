@@ -117,7 +117,7 @@ public readonly record struct SkyCarried(double Bits, double Until);
 public sealed class SkyFigures
 {
     /// <summary>In-world seconds in a tick: a game hour is 2,500 ticks.</summary>
-    public const double SecondsPerTick = 3600.0 / 2500.0;
+    public const double SecondsPerTick = Phobos.Framework.Computing.TransferRule.SecondsPerTick;
     /// <summary>The longest step a pass is summed in, in ticks, and the fewest steps in a pass.</summary>
     const double StepTicks = 10.0;
     const int LeastSteps = 40;

@@ -650,6 +650,14 @@
     "2379": [{"key": "framework.launch-play", "variant": "PhobosRadio_LaunchRocket"}],
     "2384": [{"key": "framework.launch-follow"}],
     "2385": [{"key": "framework.backblast", "variant": "PhobosRadio_LauncherShortRange"}],
+    "2386": {"parts": {"marked": [{"key": "computing.store-marked"}], "files come to it": [{"key": "computing.store-copied"}]}},
+    "2387": [{"key": "radio.recon-read-computer"}],
+    "2388": {"parts": {
+      "it waits": [{"key": "computing.store-full", "variant": "waits"}],
+      "the oldest go": [{"key": "computing.store-full", "variant": "oldest"}],
+      "it is lost": [{"key": "computing.store-full", "variant": "refused"}]
+    }},
+    "2389": [{"key": "radio.recon-memory-waits"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

@@ -134,6 +134,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
     /// docs/development/computers-kit.md, MH8: on by default [A]). Off, it still warms its room, and never slows or stops for heat.</summary>
     public bool machinesSlowWhenHot = true;
+    /// <summary>
+    /// What a home's store does when a new file will not fit (Framework 0.640.0; docs/development/computers-kit.md, CK14; the owner's card of 13 Dec 2026,
+    /// "Offer all three as settings, in the appropriate areas"). The file waits at the radio station by default [A, the card's lean], so nothing is lost.
+    /// </summary>
+    public Computing.StoreFull storeFull = Computing.StoreFull.Waits;
     /// <summary>Power lines across the world map wear, and storms bring them down (PowerLines/; the owner's card of 4 Dec 2026: on by default).</summary>
     public bool powerLinesWear = true;
     /// <summary>A fallen line may set dry country alight, at a home too (PowerLines/PowerLineDangers; the owner's card of 4 Dec 2026: off by default).</summary>
@@ -261,6 +266,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
+        Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
         Scribe_Values.Look(ref powerLinesCut, "PhobosFramework_PowerLinesCut");
@@ -289,7 +295,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.639.0";
+    public const string ModVersion = "0.640.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -303,6 +309,9 @@ public class FrameworkMod : SettingsBookMod
         Instance = this;
         AddSettingsPages();
         Settings = GetSettings<FrameworkSettings>();
+        // Framework 0.640.0: the computers kit reads no setting of its own; its full store's is given to it here.
+        Computing.DataFiles.Full = static () => Settings.storeFull;
+        Computing.DataFiles.Register(Mail.MailFiles.Instance);
         Patching.PatchFlags.Register("PhobosFramework.rescues", () => Settings.rescues);
         Patching.PatchFlags.Register("PhobosFramework.rescueMechanics", () => Settings.rescueMechanics);
         // Framework 0.205.0: the core's own patches, each standing down by itself where it is not wanted (the Architect's sub-tabs when
@@ -556,6 +565,11 @@ public class FrameworkMod : SettingsBookMod
             // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
             if (Machines.MachineKinds.AnyHeat)
                 list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());
+            // Framework 0.640.0 (computers kit, CK14): only where some mod brings a machine that can be a home's store.
+            if (Computing.DataStores.AnyRack)
+                list.Radio("PhobosFramework_SettingStoreFull".Translate(), ref s.storeFull, Defaults.storeFull,
+                    (Computing.StoreFull[])System.Enum.GetValues(typeof(Computing.StoreFull)), x => ("PhobosFramework_StoreFull" + x).Translate(),
+                    x => ("PhobosFramework_StoreFull" + x + "Desc").Translate(), "PhobosFramework_SettingStoreFullDesc".Translate());
         }
 
         list.Section("PhobosFramework_SectionDispatches".Translate());

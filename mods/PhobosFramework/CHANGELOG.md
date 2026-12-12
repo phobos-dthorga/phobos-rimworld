@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.640.0] - 2026-12-13 - Draft
+
+A setting is new: **When a home's store is full** (Options, Mod settings, D'thorga Framework, General, under Machines with working
+parts; default It waits at the radio station).
+
+### Added
+
+- **A server rack can be its home's store** (the computers kit's slice 6, second part; your cards of 13 Dec 2026, "A mark on any rack"
+  and "Read anywhere"). Its Home's store button makes it the store; a home has one. The home's files come to it from the radio station
+  over the data cable, oldest first, at the speed of the cable or its slowest disk, and its room is its working disks'. Its pane says
+  the room in use, the files it holds, and what any others wait for. Without a store, or while it is off, everything is kept at the
+  station, as before. One store a home, not a colony, since two homes have no cable between them. For modders: IDataFile is one shape
+  for every file (a key, a label, a size, a kind, when it came, whether it is kept), IDataFileSource a kind of file a mod registers
+  with DataFiles.Register, and holdsStore on a chassis makes a rack a store.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#files-and-the-homes-store-as-built-framework-0640))
+- **Mail with a size is a file of its home's**, so a home's store holds its letters, voice and video answers and joint research rounds.
+  A pinned letter is kept, and a letter that asks you to choose is never lost to a full store.
+- **The new setting When a home's store is full** (your answer, "Offer all three as settings, in the appropriate areas"): a new file
+  waits at the radio station (the default), the oldest files are deleted with a message, or the new file is lost with a message. A
+  file marked to keep waits instead of being lost or deleted.
+- **A dev action, Computers: make the home's store full (test)**, so the full store can be tried without filling a disk with pictures.
+  It lasts until the game is loaded again.
+
+### Changed
+
+- **The radio's transfer and memory sums are the computers kit's** (your card, "Unify": transfers, room in a memory, files as one
+  record, satellite memory as a disk). For modders: TransferRule settles a transfer when asked and gives the slowest link's speed; the
+  Radio's mail by microwave uses it. StoreRule makes room, warns when nearly full and answers a new file by the store's setting; a
+  recon satellite's memory and a home's store both use it. A tick's game seconds are kept once, in TransferRule. Nothing the radio does
+  changes by this.
+
 ## [0.639.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

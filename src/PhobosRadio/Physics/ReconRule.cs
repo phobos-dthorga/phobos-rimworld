@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Computing;
 
 namespace Phobos.Radio.Physics;
 
@@ -229,18 +230,16 @@ public static class ReconRule
     /// even that leaves too little room, and nothing should go: the new picture is not taken.
     /// </summary>
     /// <param name="aboard">Each picture aboard, oldest first: its size, whether it was asked for, and whether any of it is down yet.</param>
-    public static List<int>? MakeRoom(IReadOnlyList<(double Bits, bool Tasked, bool Started)> aboard, double needBits, double capacityBits)
+    /// <remarks>Since Framework 0.640.0 the sums are the Framework's <see cref="StoreRule"/>, shared with a home server's disks (computers kit, CK14).</remarks>
+    public static List<int>? MakeRoom(IReadOnlyList<(double Bits, bool Tasked, bool Started)> aboard, double needBits, double capacityBits) =>
+        StoreRule.MakeRoom(Files(aboard), needBits, capacityBits);
+
+    /// <summary>The pictures aboard as a store's files: one asked for, or partly down, is kept.</summary>
+    public static List<StoredFile> Files(IReadOnlyList<(double Bits, bool Tasked, bool Started)> aboard)
     {
-        double used = 0;
-        foreach (var picture in aboard) used += picture.Bits;
-        var drop = new List<int>();
-        for (int i = 0; i < aboard.Count && used + needBits > capacityBits; i++)
-        {
-            if (aboard[i].Tasked || aboard[i].Started) continue;
-            drop.Add(i);
-            used -= aboard[i].Bits;
-        }
-        return used + needBits <= capacityBits ? drop : null;
+        var files = new List<StoredFile>(aboard.Count);
+        foreach (var picture in aboard) files.Add(new StoredFile(picture.Bits, picture.Tasked || picture.Started));
+        return files;
     }
 
     /// <summary>
@@ -248,7 +247,7 @@ public static class ReconRule
     /// left is less than <paramref name="pictureBits"/>, and something that could be lost is aboard.
     /// </summary>
     public static bool NearlyFull(double usedBits, double capacityBits, double pictureBits, bool anyLosable) =>
-        anyLosable && capacityBits - usedBits < pictureBits;
+        StoreRule.NearlyFull(usedBits, capacityBits, pictureBits, anyLosable);
 
     /// <summary>How much wider a sweep's strip is than the camera's own [authored]: a half for narrow, twice for broad.</summary>
     public static double SweepWidth(ReconSweep sweep) => sweep switch { ReconSweep.Narrow => 0.5, ReconSweep.Broad => 2.0, _ => 1.0 };

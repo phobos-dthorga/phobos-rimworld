@@ -60,4 +60,16 @@
   <PhobosComputing_RunNeedsSwitch>A run of {CELLS} cells shared by {COUNT} things. It joins nothing: three or more need a switch with power on the run.</PhobosComputing_RunNeedsSwitch>
   <PhobosComputing_RunSwitchOff>A run of {CELLS} cells whose switch is off or has no power. It joins nothing.</PhobosComputing_RunSwitchOff>
   <PhobosComputing_CableHere>There is data cable here already.</PhobosComputing_CableHere>
+  <!-- The home's store (Framework 0.640.0; CK13 to CK15, CK17). -->
+  <PhobosComputing_StoreMark>Home's store</PhobosComputing_StoreMark>
+  <PhobosComputing_StoreMarkDesc>Make this rack the store for its home. The home's recon pictures and mail are kept on its disks, and it has as much room as its working disks. Files come to it from the radio station over the data cable, oldest first, at the speed of the cable or its slowest disk, whichever is slower. The station must be on the same network. A desktop computer on the network can then read recon pictures kept here.\n\nA home has one store. Marking another rack moves the store there, and its files come again from the station. With no store, everything is kept at the station, as before.</PhobosComputing_StoreMarkDesc>
+  <PhobosComputing_StoreLine>Home's store: {USED} of {ROOM} in use, {COUNT} files.</PhobosComputing_StoreLine>
+  <PhobosComputing_StoreOff>Off or without power: its files are kept at the station until it runs again.</PhobosComputing_StoreOff>
+  <PhobosComputing_StoreNoDisks>No working disk: fit a disk or a tape drive to keep files here.</PhobosComputing_StoreNoDisks>
+  <PhobosComputing_StoreNoWayIn>{COUNT} files are waiting at the radio station, which is not on this rack's network. Lay data cable between them.</PhobosComputing_StoreNoWayIn>
+  <PhobosComputing_StoreCopying>{COUNT} files are coming from the radio station.</PhobosComputing_StoreCopying>
+  <PhobosComputing_StoreFull>Full: {COUNT} files are waiting at the radio station. Free room, or fit another disk.</PhobosComputing_StoreFull>
+  <PhobosComputing_StoreRefused>The store at {HOME} is full: the {FILE} did not fit, and was lost.</PhobosComputing_StoreRefused>
+  <PhobosComputing_StoreDropped>The store at {HOME} was full: {COUNT} old files were deleted to make room for the {FILE}.</PhobosComputing_StoreDropped>
+  <PhobosComputing_FileMail>letter from {FROM}, "{SUBJECT}"</PhobosComputing_FileMail>
 </LanguageData>

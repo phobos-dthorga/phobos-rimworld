@@ -48,12 +48,6 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
         Net?.Add(this);
     }
 
-    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
-    {
-        base.PostDeSpawn(map, mode);
-        map.GetComponent<MapComponent_PhobosDataNet>()?.Remove(this);
-    }
-
     /// <summary>A switch watches its power, and a computer its cards' wear, once in 250 ticks: one comparison.</summary>
     public override void CompTickRare()
     {
@@ -114,7 +108,40 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
         return Net?.NetworkOf(this, out why);
     }
 
-    public override string CompInspectStringExtra() => Net?.Line(this) ?? "";
+    MapComponent_PhobosDataStore? Store => parent.MapHeld?.GetComponent<MapComponent_PhobosDataStore>();
+
+    public override string CompInspectStringExtra()
+    {
+        string line = Net?.Line(this) ?? "";
+        if (Store is { } store && store.IsStore(parent)) line = (line.Length > 0 ? line + "\n" : "") + store.Line();
+        return line;
+    }
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.def.GetModExtension<PhobosComputerChassisExtension>() is not { holdsStore: true } || parent.Faction != Faction.OfPlayer || Store is not { } store) yield break;
+        bool isStore = store.IsStore(parent);
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosComputing_StoreMark".Translate(),
+            defaultDesc = "PhobosComputing_StoreMarkDesc".Translate(),
+            icon = parent.def.uiIcon,
+            isActive = () => isStore,
+            toggleAction = () =>
+            {
+                if (store.IsStore(parent)) store.Unmark(parent);
+                else store.Mark(parent);
+            },
+        };
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        map.GetComponent<MapComponent_PhobosDataNet>()?.Remove(this);
+        map.GetComponent<MapComponent_PhobosDataStore>()?.Unmark(parent);
+    }
 }
 
 /// <summary>

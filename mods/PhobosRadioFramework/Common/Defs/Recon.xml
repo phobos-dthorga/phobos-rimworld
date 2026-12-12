@@ -356,6 +356,22 @@
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>
 
+  <!-- Radio 0.427.0 (the computers kit's CK15, "Read anywhere"): the same at a desktop on the network of its home's store, for a picture on the store. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_ReadReconAtComputer</defName>
+    <label>read satellite pictures at a computer</label>
+    <giverClass>Phobos.Radio.Recon.WorkGiver_PhobosReadReconAtComputer</giverClass>
+    <workType>Research</workType>
+    <verb>read a satellite picture at</verb>
+    <gerund>reading a satellite picture at</gerund>
+    <priorityInType>102</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
   <!-- Radio 0.413.0 (RS19): other factions' recon satellites. A faction of the industrial level or higher saves for one from its towns that work
        satellites (the living region's satellite part, or its main station), by their people, and launches when it has the price and fewer in
        orbit than its level allows. Every figure is authored: 6 silver a person a year; 4000 silver a satellite (a town of 300 that works

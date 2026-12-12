@@ -94,7 +94,7 @@
   <ThingDef ParentName="PhobosRadio_ComputerBase">
     <defName>PhobosRadio_Desktop</defName>
     <label>desktop computer</label>
-    <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.</description>
+    <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nOn the same data network as its home's store (a server rack marked as the store), a researcher can sit at it to read the recon pictures kept there.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Computers/Desktop</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -104,6 +104,9 @@
       </shadowData>
     </graphicData>
     <size>(2,1)</size>
+    <!-- Radio 0.427.0: a seat in front, for reading the home's files at it (CK15, "Read anywhere"). -->
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.4</fillPercent>
@@ -145,7 +148,7 @@
   <ThingDef ParentName="PhobosRadio_ComputerBase">
     <defName>PhobosRadio_ServerRack</defName>
     <label>server rack</label>
-    <description>A tall steel cabinet of servers, with room for two processors, two graphics cards, eight sticks of memory, eight disks or tape drives, two network cards, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in; the cabinet fills with servers as they do. It needs at least a processor, a power supply and a cooler to start.\n\nFull, it draws a great deal of power and all of it ends as heat in its room: give it a cool room. Its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.</description>
+    <description>A tall steel cabinet of servers, with room for two processors, two graphics cards, eight sticks of memory, eight disks or tape drives, two network cards, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in; the cabinet fills with servers as they do. It needs at least a processor, a power supply and a cooler to start.\n\nFull, it draws a great deal of power and all of it ends as heat in its room: give it a cool room. Its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nMarked as its home's store, it keeps the home's recon pictures and mail on its disks. They come to it from the radio station over the data cable. A desktop computer on its network can then read recon pictures there.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Computers/ServerRack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -182,6 +185,8 @@
         <memory>8</memory>
         <storage>8</storage>
         <network>2</network>
+        <!-- Radio 0.427.0 (CK15, the owner's card of 13 Dec 2026: "A mark on any rack"): it can be its home's store. -->
+        <holdsStore>true</holdsStore>
       </li>
       <!-- Its noise [A]: a rack of servers and their supplies, some 7 dB above one desktop computer, while it has power. -->
       <li Class="Phobos.Radio.RadioNoiseExtension">

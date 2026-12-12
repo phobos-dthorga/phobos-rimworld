@@ -36,6 +36,32 @@
       "why": "The cheapest and the widest: every launch gains it, it needs no picture, and it costs nothing more a puff",
       "from": "docs/development/launch-kit.md",
       "asked": "2026-12-13"
+    },
+    {
+      "id": "satellite-memory-part",
+      "question": "Should a satellite's memory go further and become a fitted part that wears?",
+      "context": "Your card chose 'Satellite memory as a disk'. As built (Framework 0.640.0), a satellite's memory is a store of the computers kit's kind: the same room rule, the same full-store choices and the same size words as a home's store. It is not a fitted part, because a satellite has no slots or build screen to fit one into, and its memory is fixed by its kind (16 MB to 2 GB). So no saves changed.",
+      "options": [
+        {
+          "id": "as-built",
+          "label": "Keep it as built",
+          "detail": "One store model for satellites and homes; the memory stays the kind's figure. Nothing more to do"
+        },
+        {
+          "id": "memory-wears",
+          "label": "Its memory wears in orbit",
+          "detail": "The memory loses room as the satellite ages, as a disk wears, so an old satellite holds fewer pictures. Touches satellite saves"
+        },
+        {
+          "id": "fitted-memory",
+          "label": "Memory fitted before launch",
+          "detail": "A satellite is fitted with flight memory boards before it goes up, from the kit's storage parts, so a bigger memory costs more. Needs a fitting step at the silo; touches satellite saves"
+        }
+      ],
+      "lean": "as-built",
+      "why": "The shared rule and setting are where satellites and computers meet in play; wear or fitting would add work at the silo for little a player would feel, beside the memory sizes satellites already have by kind",
+      "from": "docs/development/computers-kit.md",
+      "asked": "2026-12-13"
     }
   ]
 }

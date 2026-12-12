@@ -62,7 +62,7 @@ public sealed class MailPostmark : IExposable
 /// One message in the colony's mail (Framework 0.439.0; docs/development/radio-mail.md, ML1). Everything it says is saved as it was written: if its sender, its faction or
 /// its kind is gone, it still reads as it did. Made by whoever has something to say, and handed to <see cref="PhobosMail.Deliver"/>.
 /// </summary>
-public sealed class PhobosMessage : IExposable
+public sealed class PhobosMessage : IExposable, Computing.IDataFile
 {
     public int id;
     /// <summary>What it is, and what can be done about it; null leaves only its words.</summary>
@@ -110,6 +110,17 @@ public sealed class PhobosMessage : IExposable
     public bool isSealed;
 
     public bool read, pinned;
+    /// <summary>It came with choices of its own, or must be heard: never lost to a full store (Framework 0.640.0). Not saved: it matters only as it comes.</summary>
+    internal bool keepOnArrival;
+
+    // ---- As a file of its home's (Framework 0.640.0; docs/development/computers-kit.md, CK13) ----
+
+    public string FileKey => "mail:" + id;
+    public string FileLabel => "PhobosComputing_FileMail".Translate(from.Named("FROM"), subject.Named("SUBJECT")).Resolve();
+    public double FileBits => kilobytes * 8000.0;
+    public Computing.DataFileKind FileKind => Computing.DataFileKind.Mail;
+    public long FileSince => arrivedAt;
+    public bool FileKeep => pinned || keepOnArrival;
     /// <summary>The first from somebody the colony does not know.</summary>
     public bool stranger;
     /// <summary>How it made itself known.</summary>

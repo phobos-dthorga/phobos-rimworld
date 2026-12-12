@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Computing;
 
 namespace Phobos.Radio.Physics;
 
@@ -106,13 +107,15 @@ public static class MailRule
                 continue;
             }
             if (!GoesUp(piece.Stage) || bitsPerTick <= 0) break;
-            double needs = (Bits(piece, piece.Stage) - piece.Done) / bitsPerTick;
-            if (needs > to - piece.At)
+            // Framework 0.640.0 (computers kit, CK17): the sums are the Framework's TransferRule, shared with the colony's own transfers.
+            var leg = new TransferState(piece.Done, piece.At);
+            bool across = TransferRule.Settle(ref leg, Bits(piece, piece.Stage), to, bitsPerTick);
+            piece.At = leg.At;
+            if (!across)
             {
-                piece.Done += (to - piece.At) * bitsPerTick;
+                piece.Done = leg.Done;
                 break;
             }
-            piece.At += Math.Max(0, needs);
             Next(piece);
             Next(piece);
         }
@@ -125,7 +128,7 @@ public static class MailRule
         double at = piece.At, done = piece.Done;
         for (MailStage stage = piece.Stage; stage != MailStage.Home; stage = After(piece, stage), done = 0)
             if (stage == MailStage.Answering) at += piece.AnswerTicks - done;
-            else if (GoesUp(stage)) at += (Bits(piece, stage) - done) / bitsPerTick;
+            else if (GoesUp(stage)) at += TransferRule.TicksLeft(Bits(piece, stage), done, bitsPerTick) ?? double.PositiveInfinity;
         return at;
     }
 

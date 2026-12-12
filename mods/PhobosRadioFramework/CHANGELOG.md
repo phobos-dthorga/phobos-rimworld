@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.427.0] - 2026-12-13 - Draft
+
+A setting is new: **When a recon satellite's memory is full** (Options, Mod settings, D'thorga Radio Framework, Radar, under
+Satellites; default The oldest picture goes, as before).
+
+### Added
+
+- **Recon pictures at home are files of the home's store** (the computers kit's slice 6, second part; your card of 13 Dec 2026, "Recon
+  pictures"), with the size they came down at. A picture you asked for is kept. With no store, they wait at the station, as before.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#files-and-the-homes-store-as-built-framework-0640))
+- **A desktop on the store's network reads recon pictures** (your card, "Read anywhere"): a researcher sits at it and reads a picture on
+  the store as at a research bench. A picture still at the station is read at a bench, as before.
+- **The new setting When a recon satellite's memory is full** (your answer, "Offer all three as settings, in the appropriate areas"):
+  the oldest picture goes (the default, as before), or no new picture is taken until some come down, so none is lost unseen. Its pane
+  and the alert say which. The third choice, losing what arrives, is the same as taking no picture aboard a satellite, so it is not
+  offered there.
+
+### Changed
+
+- **The desktop computer has a seat in front of it**, one cell south of it, for reading at it. A desktop already standing with that
+  cell blocked cannot be read at until it is cleared.
+- **The server rack's and the desktop's descriptions say what the store does.**
+- **A recon satellite's memory is a store of the computers kit's kind** (your card, "Satellite memory as a disk"): the same room rule,
+  choices and words as a home's store. It is not a fitted part, since a satellite has no slots to fit one into, so no save changes; a
+  question about going further is on the Decisions page.
+
 ## [0.426.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed. D'thorga Framework's setting Launch backblasts hurt people now covers missile launchers too.

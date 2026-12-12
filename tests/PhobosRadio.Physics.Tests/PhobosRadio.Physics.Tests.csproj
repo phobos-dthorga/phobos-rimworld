@@ -22,6 +22,8 @@
     <!-- And the spans the launch-window rule sums (SK10). -->
     <Compile Include="../../src/PhobosFramework/Rules/SpanRule.cs" Link="Rules/SpanRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/Vec3.cs" Link="Rules/Vec3.cs" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/TransferRule.cs" Link="Computing/Rules/TransferRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Computing/Rules/StoreRule.cs" Link="Computing/Rules/StoreRule.cs" />
     <Compile Include="../../src/PhobosFramework/Space/Rules/*.cs" Link="Space/Rules/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>

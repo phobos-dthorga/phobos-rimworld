@@ -18,6 +18,9 @@
 - **Computers join where data cable touches them, through a network card.** One run of cable joins two things; three or more on
   one run need a **network switch** with power on it, and a run longer than 100 cells needs a switch in it. A switch without power
   splits its runs. Select a computer to see its network, or the one thing it waits for.
+- **A server rack can be its home's store** (its **Home's store** button). The home's recon pictures and mail then live on its
+  disks, and a desktop on the same cable can read recon pictures there. **The rack must be on the same cable as the radio station**, or
+  files wait at the station. Without a store, everything works as before.
 - **A computer makes a little radio noise**, as the radio terminal's computer does: keep antennas a few cells from it.
 
 ## Build one
@@ -64,8 +67,8 @@ Each part's figures are what it gives at full work. A part's life is the hours i
 
 A computer with a network card joins the data cable that lies under it or beside it. Each computer's pane says how many computers
 share its network and its slowest link; each cable says how long its run is and what it touches. A radio base station, radio terminal
-or HF station that the cable touches is the network's **way out** to the wider world; what travels through it comes in a later
-version. Data cable inside a colony is never the slow part: a gigabit a second.
+or HF station that the cable touches is the network's **way out** to the wider world: what comes in by radio comes through it to the
+home's store. Data cable inside a colony is seldom the slow part: a gigabit a second.
 
 <!-- generated: table computers-network -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -75,6 +78,26 @@ version. Data cable inside a colony is never the slow part: a gigabit a second.
 | **Data cable under the floor** | 2 steel | The same, hidden; it shows only while cable, computers or switches are placed. Four times the work to lay |
 | **Network switch** | 15 steel, 1 component | 1 x 1, 20 W. Joins the runs it touches, and lets three or more share a run. Without power its runs fall apart |
 <!-- end generated -->
+
+## The home's store
+
+Select a server rack and press **Home's store** to make it the store for its home. A home has one; pressing it on another rack moves it.
+
+- **What it keeps**: the recon pictures waiting to be read, and the mail that came with a size (letters, voice and video answers, joint
+  research). They come to it from the radio station over the data cable, oldest first, at the speed of the cable or the rack's slowest
+  disk, whichever is slower.
+- **Its room** is the room of its working disks and tape drives. Its pane says how much is in use, how many files it holds, and what
+  any others wait for.
+- **What it gives**: a researcher can read a recon picture on the store at any desktop on the same cable, not only at a research bench.
+  A picture still at the station is read at a bench, as before. Mail opens from anywhere already.
+- **When it is full**: D'thorga Framework's setting **When a home's store is full** says what happens: the new file **waits at the
+  radio station** (the default), **the oldest files are deleted**, or **the new file is lost**. A recon picture you asked for, and a
+  letter that asks you to choose, are never deleted or lost: they wait. Disks are large beside pictures, so a store fills only if its
+  pictures are never read.
+- **Switched off or without power**, it holds nothing, and its files are kept at the station until it runs again.
+
+A recon satellite's memory works the same way. D'thorga Radio Framework's setting **When a recon satellite's memory is full** says
+whether **the oldest picture goes** (the default, as before) or **no new picture is taken** until some come down.
 
 ## Heat
 

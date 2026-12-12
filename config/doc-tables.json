@@ -192,7 +192,8 @@
       "options": {
         "game": "rimworld",
         "sources": [
-          "src/PhobosRadio"
+          "src/PhobosRadio",
+          "src/PhobosFramework/Computing/Rules/StoreRule.cs"
         ],
         "mod": "mods/PhobosRadioFramework",
         "listedIn": "mods/PhobosRadioFramework/README.md"

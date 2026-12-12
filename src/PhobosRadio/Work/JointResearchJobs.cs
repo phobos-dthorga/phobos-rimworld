@@ -50,10 +50,12 @@ public class WorkGiver_PhobosJointResearch : WorkGiver_Scanner
 public abstract class JobDriver_PhobosAtResearchBench : JobDriver
 {
     protected Building_ResearchBench? Bench => job.GetTarget(TargetIndex.A).Thing as Building_ResearchBench;
+    /// <summary>Where it sits: a research bench, or (Radio 0.427.0, the computers kit's "Read anywhere") a computer with a seat.</summary>
+    protected Thing? Seat => job.GetTarget(TargetIndex.A).Thing;
     protected JointPartner? Partner => JointResearch.ById(job.count);
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        Bench is { } bench && pawn.Reserve(bench, job, 1, -1, null, errorOnFailed) && (!bench.def.hasInteractionCell || pawn.ReserveSittableOrSpot(bench.InteractionCell, job, errorOnFailed));
+        Seat is { } seat && pawn.Reserve(seat, job, 1, -1, null, errorOnFailed) && (!seat.def.hasInteractionCell || pawn.ReserveSittableOrSpot(seat.InteractionCell, job, errorOnFailed));
 
     public override string GetReport() =>
         job.def.reportString.Formatted((Partner?.researcher ?? "?").Named("RESEARCHER"), (Partner?.townName ?? "?").Named("TOWN")).Resolve();

@@ -109,7 +109,7 @@ public class Alert_PhobosReconMemory : Alert
     }
 
     public override TaggedString GetExplanation() =>
-        "PhobosRadioRecon_AlertDesc".Translate(string.Join(", ", ReconAlert.Full.Select(camera => camera.Satellite.Label)).Named("CALLS"));
+        WorldObjectComp_ReconCamera.FullKey("PhobosRadioRecon_AlertDesc").Translate(string.Join(", ", ReconAlert.Full.Select(camera => camera.Satellite.Label)).Named("CALLS"));
 
     public override AlertReport GetReport() => ReconAlert.Full.Count == 0 ? AlertReport.Inactive
         : AlertReport.CulpritsAre(ReconAlert.Full.Select(camera => new GlobalTargetInfo(camera.Satellite)).ToList());

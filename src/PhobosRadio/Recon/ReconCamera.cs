@@ -12,6 +12,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
+using Phobos.Framework.Computing;
 namespace Phobos.Radio.Recon;
 
 /// <summary>
@@ -169,6 +170,9 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public double MemoryBits => Satellite.Payload.MemoryBits;
     public double UsedBits => aboard.Sum(picture => Bits(picture) - picture.down);
 
+    /// <summary>The pictures aboard as the memory's files, oldest first (Radio 0.427.0): one asked for, or partly down, is kept.</summary>
+    List<StoredFile> MemoryFiles() => aboard.Select(one => new StoredFile(Bits(one) - one.down, one.tasked || one.quickDown > 0f || one.down > 0f)).ToList();
+
     /// <summary>How many more times its fuel lets it turn off its track (RS24).</summary>
     public int TurnsLeft => System.Math.Max(0, Props.fuelTurns - turns);
 
@@ -293,12 +297,18 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         // RS4: a log only where a station was heard.
         if (!figures.Pictures && picture.seen.Count == 0) return Took.Nothing;
         picture.place = ReconPictures.PlaceText(tile, picture.seen);
-        // RS6: room for it, the oldest pictures nobody asked for going first; none, and it is not taken.
-        if (ReconRule.MakeRoom(aboard.Select(one => (Bits(one) - one.down, one.tasked, one.quickDown > 0f || one.down > 0f)).ToList(), Bits(picture), MemoryBits) is not { } drop)
+        // RS6: room for it, the oldest pictures nobody asked for going first; none, and it is not taken. Since Radio 0.427.0 the memory is a store
+        // of the computers kit's kind (the Framework's StoreRule, CK14), and the setting may keep every picture aboard instead (Waits).
+        StoreAdmit admit = StoreRule.Admit(RadioMod.Settings.reconMemoryFull, MemoryFiles(), Bits(picture), MemoryBits);
+        if (!admit.In)
         {
             if (tasked) ReconPictures.NoRoom(this, picture);
+            // With the setting that keeps every picture, where the other would have made room: so the test list sees the setting at work.
+            if (RadioMod.Settings.reconMemoryFull == StoreFull.Waits && StoreRule.MakeRoom(MemoryFiles(), Bits(picture), MemoryBits) != null
+                && Seen.Wants("radio.recon-memory-waits", null)) Seen.Note("radio.recon-memory-waits", null, Satellite.Label + ", " + picture.place);
             return Took.NoRoom;
         }
+        IReadOnlyList<int> drop = admit.Drop;
         for (int i = drop.Count - 1; i >= 0; i--) aboard.RemoveAt(drop[i]);
         if (drop.Count > 0 && Seen.Wants("radio.recon-lost", null)) Seen.Note("radio.recon-lost", null, Satellite.Label, null, new[] { new KeyValuePair<string, double>("lost", drop.Count) });
         aboard.Add(picture);
@@ -320,7 +330,14 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     internal void Sent(ReconPicture picture) => aboard.Remove(picture);
 
     /// <summary>Whether the memory is so full that the next picture nobody asked for pushes an older one out unseen (RS6's warning).</summary>
-    public bool NearlyFull => ReconRule.NearlyFull(UsedBits, MemoryBits, ReconRule.Bits(Props.wideMegabytes), aboard.Any(one => !one.tasked && one.down <= 0f && one.quickDown <= 0f));
+    /// <remarks>Radio 0.427.0: with the setting that keeps every picture aboard (Waits), it is whether the next wide look would not fit, for then no
+    /// new picture is taken until room is made.</remarks>
+    public bool NearlyFull => RadioMod.Settings.reconMemoryFull == StoreFull.Waits
+        ? MemoryBits - UsedBits < ReconRule.Bits(Props.wideMegabytes)
+        : StoreRule.NearlyFull(UsedBits, MemoryBits, ReconRule.Bits(Props.wideMegabytes), aboard.Any(one => !one.tasked && one.down <= 0f && one.quickDown <= 0f));
+
+    /// <summary>The words for a nearly full memory, as the setting says what comes of it (Radio 0.427.0).</summary>
+    public static string FullKey(string key) => RadioMod.Settings.reconMemoryFull == StoreFull.Waits ? key + "Waits" : key;
 
     public override string CompInspectStringExtra()
     {
@@ -331,7 +348,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         double share = MemoryBits > 0 ? UsedBits / MemoryBits : 0;
         text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), aboard.Count.Named("COUNT"),
             aboard.Count(one => one.look == ReconLook.Close).Named("CLOSE")).Resolve());
-        if (NearlyFull) text.Append(" " + "PhobosRadioRecon_MemoryWarn".Translate().Resolve());
+        if (NearlyFull) text.Append(" " + FullKey("PhobosRadioRecon_MemoryWarn").Translate().Resolve());
         text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());
         if (tasks.Count > 0) text.Append("\n" + "PhobosRadioRecon_Asked".Translate(tasks.Count.Named("COUNT")).Resolve());
         // Radio 0.415.0 (RS24): its fuel for turning off its track.

@@ -284,6 +284,8 @@ public static class ReconPictures
     {
         // A quick look of a picture whose mark is already as new is not worth a reader's time.
         if (picture.quick && marks.Any(mark => mark.tile == picture.tile && mark.taken >= picture.taken)) return;
+        // Radio 0.427.0 (computers kit, CK14): a file of its home's, which a full store may lose, as its setting says.
+        if (!Phobos.Framework.Computing.DataFiles.Arrive(picture.home?.Map, picture)) return;
         waiting.Add(picture);
         if (Seen.Wants("radio.recon-home", null, picture.quick ? "quick" : picture.look.ToString()))
             Seen.Note("radio.recon-home", null, camera.Satellite.Label + " to " + picture.home?.Label + ", " + picture.place, picture.quick ? "quick" : picture.look.ToString());
@@ -294,15 +296,21 @@ public static class ReconPictures
                 LetterDefOf.PositiveEvent, new GlobalTargetInfo(picture.tile));
     }
 
+    /// <summary>Loses a picture at home unread, to make room on a full store (Radio 0.427.0); whether it was there.</summary>
+    internal static bool Lose(ReconPicture picture) => waiting.Remove(picture);
+
     // ---- Read by eye (RS9) ----
 
     /// <summary>A picture at this home that nobody is reading, or null: whole pictures first, then quick looks, oldest first in each.</summary>
-    public static ReconPicture? Next(Map home)
+    public static ReconPicture? Next(Map home) => Next(home, onStoreOnly: false);
+
+    /// <summary>The same, of those on the home's store only (Radio 0.427.0): for a computer on the store's network.</summary>
+    public static ReconPicture? Next(Map home, bool onStoreOnly)
     {
         ReconPicture? best = null;
         foreach (ReconPicture picture in waiting)
         {
-            if (picture.home?.Map != home || BeingRead(picture, home)) continue;
+            if (picture.home?.Map != home || onStoreOnly && !Phobos.Framework.Computing.DataFiles.OnStore(home, picture) || BeingRead(picture, home)) continue;
             if (best == null || best.quick && !picture.quick || best.quick == picture.quick && picture.taken < best.taken) best = picture;
         }
         return best;
@@ -423,4 +431,21 @@ public static class ReconDefOf
 {
     public static JobDef PhobosRadio_ReadReconPicture = null!;
     static ReconDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ReconDefOf));
+}
+
+/// <summary>
+/// The pictures at a home as files of that home (Radio 0.427.0; the computers kit's CK13 and CK15): on its store, if it has one that works, and read at
+/// any computer on the store's network. Deleting one to make room is losing it unread.
+/// </summary>
+public sealed class ReconFiles : Phobos.Framework.Computing.IDataFileSource
+{
+    public static readonly ReconFiles Instance = new();
+
+    public void FilesAt(Map home, List<Phobos.Framework.Computing.IDataFile> into)
+    {
+        foreach (ReconPicture picture in ReconPictures.Waiting)
+            if (picture.home?.Map == home) into.Add(picture);
+    }
+
+    public bool Drop(Phobos.Framework.Computing.IDataFile file) => file is ReconPicture { tasked: false } picture && ReconPictures.Lose(picture);
 }

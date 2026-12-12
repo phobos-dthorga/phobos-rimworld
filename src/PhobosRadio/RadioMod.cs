@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using Phobos.Framework;
+using Phobos.Framework.Computing;
 using Phobos.Shared;
 using UnityEngine;
 using Verse;
@@ -130,6 +131,13 @@ public class RadioSettings : ModSettings
     public bool satellitesAge = true;
     /// <summary>Radio 0.413.0 (RS19): other factions save for and launch recon satellites of their own. On by default.</summary>
     public bool othersLaunchSatellites = true;
+    /// <summary>
+    /// Radio 0.427.0 (computers kit, CK14; the owner's card of 13 Dec 2026, "Offer all three as settings, in the appropriate areas"): what a recon
+    /// satellite does when its memory is full and a new picture would not fit. Today's way by default (the vanilla default stands): the oldest
+    /// pictures nobody asked for go. Waits: no new picture is taken until there is room, so none is lost unseen. Refused is the same as Waits
+    /// aboard a satellite (a picture not taken is a picture lost), so it is not offered here.
+    /// </summary>
+    public StoreFull reconMemoryFull = StoreFull.OldestGoes;
     /// <summary>Radio 0.414.0 (RS20): a hostile faction whose satellite pictured a home lately aims its raids there at what it saw. On (the owner's card of 10 Dec 2026).</summary>
     public bool betterAimedRaids = true;
     /// <summary>
@@ -463,6 +471,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitalHomesCircle, "orbitalHomesCircle", true);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref othersLaunchSatellites, "othersLaunchSatellites", true);
+        Scribe_Values.Look(ref reconMemoryFull, "reconMemoryFull", StoreFull.OldestGoes);
         Scribe_Values.Look(ref betterAimedRaids, "betterAimedRaids", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
@@ -561,6 +570,8 @@ public class RadioMod : SettingsBookMod
         ContentPack = content;
         AddSettingsPages();
         Settings = GetSettings<RadioSettings>();
+        // Radio 0.427.0 (computers kit, CK13): recon pictures at home are files of the home's store.
+        Phobos.Framework.Computing.DataFiles.Register(Recon.ReconFiles.Instance);
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.
         HarmonyPatchApplier.ApplyEach(new Harmony(content.PackageId), typeof(RadioMod).Assembly, "[D'thorga Radio Framework]");
         RegisterSetup();
@@ -583,6 +594,7 @@ public class RadioMod : SettingsBookMod
         LoadedModManager.GetMod<RadioMod>()?.WriteSettings();
     }
 
+    static readonly StoreFull[] ReconMemoryChoices = { StoreFull.OldestGoes, StoreFull.Waits };
     /// <summary>Round values for the setup wizard's metres per cell (Radio 0.55.0); the settings window's slider still takes any half metre.</summary>
     static readonly float[] SetupMetres = { 0.5f, 1f, 2f, 3f, 5f, 10f, 20f, 30f };
 
@@ -989,6 +1001,10 @@ public class RadioMod : SettingsBookMod
         // Radio 0.413.0 (RS19): others' recon satellites, on by default (agent's default; the design's "the whole behaviour has a setting").
         list.Check("PhobosRadio_SettingOthersLaunchSatellites".Translate(), ref s.othersLaunchSatellites, Defaults.othersLaunchSatellites,
             "PhobosRadio_SettingOthersLaunchSatellitesDesc".Translate());
+        // Radio 0.427.0 (computers kit, CK14): a recon satellite's full memory, the same choice as a home's store (the owner's card of 13 Dec 2026).
+        list.Radio("PhobosRadio_SettingReconMemoryFull".Translate(), ref s.reconMemoryFull, Defaults.reconMemoryFull, ReconMemoryChoices,
+            x => ("PhobosRadio_ReconMemoryFull" + x).Translate(), x => ("PhobosRadio_ReconMemoryFull" + x + "Desc").Translate(),
+            "PhobosRadio_SettingReconMemoryFullDesc".Translate());
         // Radio 0.414.0 (RS20): better-aimed raids, on (the owner's card of 10 Dec 2026: "Better-aimed raids, a setting, on").
         list.Check("PhobosRadio_SettingBetterAimedRaids".Translate(), ref s.betterAimedRaids, Defaults.betterAimedRaids,
             "PhobosRadio_SettingBetterAimedRaidsDesc".Translate());

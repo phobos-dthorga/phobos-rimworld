@@ -15,6 +15,7 @@
   <PhobosRadioRecon_AskDark>In the dark, its infra-red camera or imaging radar takes the close look instead, coarser than the camera's.</PhobosRadioRecon_AskDark>
   <PhobosRadioRecon_Memory>Memory {FULL} full: {COUNT} pictures aboard, {CLOSE} of them close looks.</PhobosRadioRecon_Memory>
   <PhobosRadioRecon_MemoryWarn>Nearly full: the next picture will push out the oldest one nobody asked for.</PhobosRadioRecon_MemoryWarn>
+  <PhobosRadioRecon_MemoryWarnWaits>Full: it takes no new pictures until some come down.</PhobosRadioRecon_MemoryWarnWaits>
   <PhobosRadioRecon_Asked>Close looks asked for: {COUNT}, each taken on the next daylight pass over it.</PhobosRadioRecon_Asked>
   <PhobosRadioRecon_Ask>Ask for a close look</PhobosRadioRecon_Ask>
   <PhobosRadioRecon_AskDesc>Choose a place on the world map. The satellite takes a sharp picture of it the next time it passes over in daylight, and a letter tells you when the picture is home. A close look is about {SIZE} MB: it takes several passes to come down, or one by a fast downlink to a satellite dish. It is never pushed out of the memory for room.</PhobosRadioRecon_AskDesc>
@@ -33,6 +34,14 @@
   <PhobosRadioRecon_ReadHeat>{PAWN} read the heat picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadHeat>
   <PhobosRadioRecon_ReadRadar>{PAWN} read the radar picture of {PLACE}, taken {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadRadar>
   <PhobosRadioRecon_ReadSignals>{PAWN} read the signals log of {PLACE}, made {AGO} ago: {FOUND}.</PhobosRadioRecon_ReadSignals>
+  <PhobosRadioRecon_FileLight>satellite picture of {PLACE}</PhobosRadioRecon_FileLight>
+  <PhobosRadioRecon_FileHeat>heat picture of {PLACE}</PhobosRadioRecon_FileHeat>
+  <PhobosRadioRecon_FileRadar>radar picture of {PLACE}</PhobosRadioRecon_FileRadar>
+  <PhobosRadioRecon_FileSignals>signals log of {PLACE}</PhobosRadioRecon_FileSignals>
+  <PhobosRadioRecon_FileLightQuick>quick look at a satellite picture of {PLACE}</PhobosRadioRecon_FileLightQuick>
+  <PhobosRadioRecon_FileHeatQuick>quick look at a heat picture of {PLACE}</PhobosRadioRecon_FileHeatQuick>
+  <PhobosRadioRecon_FileRadarQuick>quick look at a radar picture of {PLACE}</PhobosRadioRecon_FileRadarQuick>
+  <PhobosRadioRecon_FileSignalsQuick>quick look at a signals log of {PLACE}</PhobosRadioRecon_FileSignalsQuick>
   <PhobosRadioRecon_ReadingLight>reading a satellite picture of {PLACE}.</PhobosRadioRecon_ReadingLight>
   <PhobosRadioRecon_ReadingHeat>reading a heat picture of {PLACE}.</PhobosRadioRecon_ReadingHeat>
   <PhobosRadioRecon_ReadingRadar>reading a radar picture of {PLACE}.</PhobosRadioRecon_ReadingRadar>
@@ -68,6 +77,7 @@
   <!-- The alert. -->
   <PhobosRadioRecon_AlertLabel>Recon satellite memory nearly full</PhobosRadioRecon_AlertLabel>
   <PhobosRadioRecon_AlertDesc>The memory of {CALLS} is nearly full. The next picture it takes will push out the oldest one nobody asked for, before anyone has seen it.\n\nIts pictures come down when it passes over a home of yours whose radio station has a data modem. A faster link, a second station or a far ground station brings more down each day.</PhobosRadioRecon_AlertDesc>
+  <PhobosRadioRecon_AlertDescWaits>The memory of {CALLS} is full. It takes no new pictures, even ones you asked for, until some come down. Nothing aboard is lost.\n\nIts pictures come down when it passes over a home of yours whose radio station has a data modem. A faster link, a second station or a far ground station brings more down each day.</PhobosRadioRecon_AlertDescWaits>
   <PhobosRadioRecon_Sweep>Sweep: {SWEEP}</PhobosRadioRecon_Sweep>
   <PhobosRadioRecon_SweepDesc>Choose how this satellite takes wide looks. A narrow sweep keeps its memory for the close looks you ask for. A broad sweep marks more of the world, but fills its memory faster and needs more passes to bring the pictures home.</PhobosRadioRecon_SweepDesc>
   <PhobosRadioRecon_SweepOption>{SWEEP}: {TILES} tiles either side, each place again after {HOURS} hours</PhobosRadioRecon_SweepOption>

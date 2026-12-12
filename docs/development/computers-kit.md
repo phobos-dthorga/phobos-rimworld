@@ -1,6 +1,6 @@
 # The computers kit, and heat for any machine (10 Dec 2026)
 
-**Status (12 Dec 2026):** the game-free rules are built (Framework 0.624.0): heat for any machine (`MachineHeatRule`, MH1 to MH4 and
+**Status (13 Dec 2026):** the game-free rules are built (Framework 0.624.0): heat for any machine (`MachineHeatRule`, MH1 to MH4 and
 MH8's switch), a computer's sums and fitting refusals (`ComputerPartsRule`, CK1 to CK7, CK9's idle draw) and part wear
 (`ComputerWearRule`, CK8), with the two XML extensions a modder puts parts and a chassis in. **On the shared machine model since
 Framework 0.631.0** ([as built](#on-the-shared-model-as-built-framework-0631)): the computer system and the heat system (MH1 to MH6,
@@ -9,7 +9,10 @@ Framework 0.419.0, Framework 0.633.0; [as built](#the-first-machines-and-parts-a
 rack (CK1) and sixteen parts, with the owner's picked pictures, the rack drawn by how full it is, idle until jobs come (the owner's
 answer of 12 Dec 2026). **The data network is built** (Framework 0.637.0, Radio Framework 0.424.0; slice 6's first part,
 [as built](#the-data-network-as-built-framework-0637)): data cable and hidden cable, the switch, network cards that join, and a radio station
-as the way out. Not built: files, disks' room, the home server and transfers (slice 6's second part), arrays (its third), jobs (slice 7),
+as the way out. **Files and the home's store are built** (Framework 0.640.0, Radio Framework 0.427.0; slice 6's second part, first step,
+[as built](#files-and-the-homes-store-as-built-framework-0640)): one transfer sum and one store sum shared with the radio, recon pictures and
+mail as files, a rack as its home's store, the two full-store settings, and recon pictures read at a desktop. Not built: copies, lessons and
+drawings as files and what crosses the way out (the rest of slice 6's second part), arrays (its third), jobs (slice 7),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
@@ -345,6 +348,16 @@ put: the chosen option first, then the others.
 | **Research's modest gain** (CK29): a researcher at speed 1 makes about 20 points an hour (the game's 0.00825 points a tick [C]) | **Up to a quarter** (the agent's lean): 100 work units make 5 points, so a plain processor gives 5 points an hour, a fast one 12.5, a rack of two fast ones 25 (about one researcher); machines do at most 25% of any one project | **Up to a tenth**: the same rate, a cap of 10%; a hall barely helps ordinary projects and earns its keep on the big jobs. **Up to two fifths**: a cap of 40%; a real second researcher, risking researchers feeling optional. **Half the rate, a quarter's cap**: 100 units make 2.5 points, a full rack half a researcher |
 | **Wireless overheard** (CK24) | **Follow the plain-mail setting** (the agent's lean): one switch for both, as the record said; no new setting | **Its own setting**: "Wireless traffic can be overheard", on by default, so radio and the home network can differ |
 
+The second round, for slice 6's second part (the owner also asked "perhaps we can unify a few things here with what's already in the
+Radio Framework"):
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **Which data lives on the home server** (CK13), several allowed | **Recon pictures**, **mail and its pictures**, and **copies, lessons and drawings** (the three the agent leaned to): pictures waiting to be read; letters, counsellors' voice and video answers and joint research rounds at their real sizes; a book copy, a lesson or drawings sent between homes, kept as a file until printed, watched or used | **Logs and records**: signals logs, the radio logbook and radar pictures as small files; real, but little a player would feel |
+| **A full store** (CK14) | **"Offer all three as settings, in the appropriate areas."** (the owner's words, in place of one choice): waits at the station (the agent's lean), the oldest unwanted goes, and arrivals refused and lost | Each of the three alone: **waits at the station**, nothing lost, "the store is full" on the pane; **oldest unwanted goes**, as a recon satellite's memory already did, never stalls but loses things unseen; **arrivals refused, lost**, the harshest, with a message |
+| **What the store gives** (CK15) | **Read anywhere** (the agent's lean): files on the store are used at any desktop on its network, recon pictures read and mail opened near where people work; slice 7's jobs read and write there; without a store, everything works as today | **Jobs only**: nothing a player feels until slice 7. **Store required**: once computers are researched, every station keeps a small memory that fills, giving disks weight but changing colonies that work today |
+| **Unify with the Radio Framework**, several allowed | **All four**: **transfers** (the mail's direct-leg sums become a Framework `TransferRule`), **room in a memory** (the recon memory's make-room and nearly-full sums become one `StoreRule`), **files as one record** (a picture, a mail piece and a copy share one shape), and **satellite memory as a disk** ("go further": a satellite's memory a storage part of the kit, its room a disk's room; "larger change; touches saves of satellites") | None was left out |
+
 ## The data network, as built (Framework 0.637)
 
 Slice 6's first part: CK19 to CK21, CK6's cable card and CK28's way out, without what travels through it yet. Placements are the agent's
@@ -363,9 +376,32 @@ Slice 6's first part: CK19 to CK21, CK6's cable card and CK28's way out, without
 | **Its cost** (the radio's rule: stated before it is built) | **Nothing between changes.** A change (cable laid or taken up, a port built or gone, a card in or out, a switch's power) marks the map's network; the next look at a pane works it out once: a walk of the cable cells, a look at the five cells round each port's cells, and a union of the ports. A colony of 500 cable cells and 20 ports is a few thousand set lookups, once per change, under the timing section "data network". A switch adds one comparison every 250 ticks, a station one modulo a tick. Measured with MS15's second recording, on the owner's word |
 | **Seen in play** | `computing.network-joined` (row 2380), `computing.network-switch` and `computing.network-switch-off` (2381), `computing.network-way-out` (2383); the run too long is row 2382 |
 
-**Slice 6's second part, next** [A, the plan]: files as records with sizes (CK13), disks' room (CK14), the home server as a mark on a rack
-(CK15, the owner's card above), transfers at the slowest of disk and hop with DL2's sums moved to a Framework `TransferRule` (CK17), and
-what crosses the way out (CK18, CK28). Its third part: arrays (CK16, CK37), with the failed-disk question put to the owner again.
+## Files and the home's store, as built (Framework 0.640)
+
+Slice 6's second part, first step: CK13 to CK15 and CK17, with the four unifications the owner chose (the second round of cards above), on
+Framework 0.640.0 and Radio Framework 0.427.0. Placements are the agent's [A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **Transfers, one sum** (CK17; the card "Transfers") | `Computing/Rules/TransferRule.cs`, game-free with tests: a transfer keeps the bits across and the tick it was settled to, and is settled only when asked. **The Radio's mail direct legs (`MailRule.AdvanceDirect` and `FinishDirect`, DL2) call it**, with no change to what they do: the radio's 38 mail and recon tests pass as before. Inside a home a transfer runs at the slowest of the disk and the network (`TransferRule.Slowest`). A tick's game seconds (3600 / 2500) is kept here once, and the Radio's `SkyFigures.SecondsPerTick` reads it |
+| **Room in a store, one sum** (CK14; the card "Room in a memory") | `Computing/Rules/StoreRule.cs`, game-free with tests: used room, make room (the oldest not kept go first), nearly full, and `Admit`, which answers a new file by the store's setting (`StoreFull`: `Waits`, `OldestGoes`, `Refused`). **A recon satellite's memory (RS6) uses it**: `ReconRule.MakeRoom` and `NearlyFull` call it unchanged, and the camera asks `Admit` |
+| **Satellite memory as a disk** (the card "Satellite memory as a disk") | **A satellite's memory is a store of the kit's kind**: the same rule, the same setting's choices and the same size words as a home's store. **Not a fitted part** [A]: a satellite has no slots, no build screen and no wear of its own parts to fit one into, and its memory is its kind's figure (`memoryMegabytes`), so making it a fitted, wearing part would need a satellite builder first. That is why **no save changes** were needed, against the card's warning that saves would be touched. Whether to go further is a question for the owner, in `config/decisions.json` |
+| **Files as one record** (CK13; the card "Files as one record") | `IDataFile` in `Computing/DataStore.cs`: a key that stays the same from load to load, a label, a size, a kind (`Picture`, `Mail`, `Copy`), when it came, and whether it is kept. **A recon picture at home** (its key, its place and sense, its size as it came down, asked-for pictures kept) and **a mail message with a size** (pinned ones kept, and one with choices of its own never lost) both are one. Each kind registers an `IDataFileSource` (`DataFiles.Register`): the Radio its pictures, the Framework its mail, so the kit names neither |
+| **The home's store** (CK15; the card "A mark on any rack") | **Home's store**, a button on any server rack (`holdsStore` on its chassis). **One store a home** [A]: the card said one a colony, but two homes have no cable between them, so each home's serves that home. The store's room is its working disks' (`StoreDiskRule`), at its slowest working disk's speed [simplification until arrays]. A home's files come to it from the radio station over the data cable, oldest first, at the slowest of the network and that disk; a station not on the rack's network keeps them. **Without a store, or while it is off, everything is kept at the station, as before** [O, "Without a store, everything works as today"]. Saved: the rack, the keys of the files on it, and the copy under way. **The station keeps what it received until the store holds it** [simplification], so marking another rack starts the copying again, and nothing is lost when a store stops |
+| **A full store** (CK14; the owner's "Offer all three as settings, in the appropriate areas") | **Two settings.** D'thorga Framework's **When a home's store is full** (with the machine settings, shown once a mod brings a rack): **It waits at the radio station** (default [A], the card's lean), **The oldest files are deleted** (with a message), or **The new file is lost** (with a message). D'thorga Radio Framework's **When a recon satellite's memory is full** (with the satellite settings): **The oldest picture goes** (default, today's way: the vanilla-default-stands rule) or **No new picture is taken**. The third choice is not offered for a satellite, since a picture not taken aboard is already a picture lost. A file marked to keep (a picture asked for, a pinned letter) is never deleted, and never lost on arrival: it waits instead |
+| **Read anywhere** (the card "Read anywhere") | **A desktop on the store's network reads recon pictures on the store**, as a research bench does (the Radio's `WorkGiver_PhobosReadReconAtComputer`, the same job and speed as the bench's but without the bench's factor); the desktop gained a seat in front. A picture still at the station is read at a bench, as before. **Mail already opens from anywhere** (it is a window, with no colonist walking to it), so for mail the store adds room and the full-store choices, not a new place to read it [C, `Window_RadioMail.Open`] |
+| **A dev action** | **Computers: make the home's store full (test)**: the store counts as full at what it holds now, until the game is loaded again, so the full-store choices can be tried without filling 100 GB with pictures (row 2388) |
+| **Its cost** (stated before it was built) | **Nothing at a home with no store**, and nothing more for a satellite than the sum it already did. With a store: a look every 250 ticks, under the timing section "data store": the home's files gathered from their kinds (a walk of the pictures at home and the mail kept, tens to a few hundred), the copy under way settled, and up to 200 small files settled in one look. A new file sums the home's files once. A desktop's reading costs one look at the store when a researcher looks for work. Measured with MS15's second recording, on the owner's word |
+| **Seen in play** | `computing.store-marked` and `computing.store-copied` (row 2386), `radio.recon-read-computer` (2387), `computing.store-full` with `waits`, `oldest` and `refused` (2388), `radio.recon-memory-waits` (2389) |
+
+**What real sizes mean here** [C, the sums]: the smallest disk is 100 GB, and a recon picture is 20 to 200 MB and a letter a few
+kilobytes, so a store with one disk holds some 500 close looks or millions of letters. A store fills only in a colony that never reads
+its pictures; the full-store setting matters most for satellites, whose memories are 16 MB to 2 GB.
+
+**Still to do in slice 6's second part** [A, the plan]: **copies, lessons and drawings as files** (the owner's first card): a copy that
+comes to a home with a store is kept as a file until a colonist prints, watches or uses it at a computer, instead of arriving as an item;
+and **what crosses the way out** (CK18, CK28), another home fetching a file from this one. Its third part: arrays (CK16, CK37), with the
+failed-disk question put to the owner again.
 
 ## Where the code would go
 

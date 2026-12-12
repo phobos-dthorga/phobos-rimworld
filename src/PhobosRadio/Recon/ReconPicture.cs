@@ -43,8 +43,18 @@ public sealed class ReconSeen : IExposable
 /// it has come down a real link, then waiting at a home to be read (RS9). Its quick look (the small copy, sent first) comes down on its own and
 /// may be read before the whole. Saved, aboard with its satellite's camera, or at home with the colony's pictures.
 /// </summary>
-public sealed class ReconPicture : IExposable
+public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataFile
 {
+    // ---- As a file of its home's (Radio 0.427.0; the computers kit's CK13, the owner's card of 13 Dec 2026: "Recon pictures") ----
+
+    public string FileKey => "picture:" + ReconPictures.JobKey(this);
+    public string FileLabel => ("PhobosRadioRecon_File" + sense + (quick ? "Quick" : "")).Translate(place.Named("PLACE")).Resolve();
+    /// <summary>At home, what came down: the quick look's bits, or the whole's.</summary>
+    public double FileBits => quick ? quickDown : down;
+    public Phobos.Framework.Computing.DataFileKind FileKind => Phobos.Framework.Computing.DataFileKind.Picture;
+    public long FileSince => taken + Find.TickManager.gameStartAbsTick;
+    public bool FileKeep => tasked;
+
     public int id;
     public PlanetTile tile;
     /// <summary>The place, in words, when it was taken: the town there, or the ground.</summary>

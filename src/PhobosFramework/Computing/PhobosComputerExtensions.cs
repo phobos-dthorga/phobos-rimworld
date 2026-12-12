@@ -74,6 +74,9 @@ public class PhobosComputerChassisExtension : DefModExtension
     public int network;
     public int supplies = 1;
     public int coolers = 1;
+    /// <summary>It can be marked as its home's store (Framework 0.640.0; docs/development/computers-kit.md, CK15, the owner's card of 13 Dec 2026: "A mark on
+    /// any rack"). Its room is its working disks'.</summary>
+    public bool holdsStore;
 
     /// <summary>The slots the kit's rules read.</summary>
     public ChassisSlots Slots => new(processors, graphics, memory, storage, network, supplies, coolers);

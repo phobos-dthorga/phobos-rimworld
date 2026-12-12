@@ -179,8 +179,11 @@ public static class PhobosMail
         message.told = MailboxRule.Telling(message.grade, sender.Telling, message.kind?.folder is { quiet: true }, loud);
         if (message.told == MailTelling.Off) return false;
         if (!MakeRoom(message)) return false;
-        message.id = nextId++;
         message.arrivedAt = Find.TickManager.TicksAbs;
+        // Framework 0.640.0 (computers kit, CK14): mail with a size is a file of its home's, and a full store may lose it, as its setting says.
+        message.keepOnArrival = letter != null || loud;
+        if (message.kilobytes > 0f && message.home is { HasMap: true } at && !Computing.DataFiles.Arrive(at.Map, message)) return false;
+        message.id = nextId++;
         messages.Add(message);
         LetGoOfSent();
         Changed();
@@ -504,5 +507,27 @@ public sealed class GameComponent_PhobosMail : GameComponent
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 307) MailPromises.Hourly();
+    }
+}
+
+/// <summary>
+/// The colony's mail as files of its homes (Framework 0.640.0; docs/development/computers-kit.md, CK13; the owner's card of 13 Dec 2026, "Mail and its
+/// pictures"): every message with a size, kept at the home it came to. Deleting one to make room throws it away.
+/// </summary>
+public sealed class MailFiles : Computing.IDataFileSource
+{
+    public static readonly MailFiles Instance = new();
+
+    public void FilesAt(Map home, List<Computing.IDataFile> into)
+    {
+        foreach (PhobosMessage message in PhobosMail.Messages)
+            if (message.kilobytes > 0f && message.home?.Map == home) into.Add(message);
+    }
+
+    public bool Drop(Computing.IDataFile file)
+    {
+        if (file is not PhobosMessage message || message.FileKeep) return false;
+        PhobosMail.Discard(message);
+        return true;
     }
 }
