@@ -179,6 +179,10 @@
     </researchPrerequisites>
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
     <uiOrder>2113</uiOrder>
+    <comps>
+      <!-- Radio 0.446.0: upgrades for a rack holding a persona core, which lower the chance it goes rogue (Minds.xml). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
     <modExtensions>
       <!-- CK1 [authored]: 2 processors, 2 graphics, 8 memory, 8 storage, 2 network; one supply and one cooler. -->
       <li Class="Phobos.Framework.Computing.PhobosComputerChassisExtension">

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The rogue persona core (Radio 0.446.0; docs/development/computers-kit.md, "The rogue persona core", the owner's cards of 13 Dec 2026): rare events in
+    which a fitted persona core turns, and what lowers the chance without ever bringing it to nought. Off until the player turns on "Persona cores can go
+    rogue" (graded high, the owner's card). Costs, figures, places and words are the agent's [A], for the owner to revise.
+  -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_PersonaRestraints</defName>
+    <label>persona restraints</label>
+    <description>Ways of keeping a persona core wired into a rack from turning on its keepers: watched limits on what it may reach, and a harness on the core itself. Every core in the colony is less likely to go rogue, though none is ever safe, and the restraint harness can be fitted to a server rack.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_PersonaCoreAnalyst</li>
+    </prerequisites>
+    <researchViewX>19.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <IncidentDef>
+    <defName>PhobosRadio_PersonaCoreRogue</defName>
+    <label>persona core gone rogue</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Minds.IncidentWorker_PhobosRogueCore</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_RogueSignal</defName>
+    <label>a mind loose on the air</label>
+    <description>A persona core that escaped through the radio is heard on the air, and it is no friend of the colony.</description>
+    <groupLabel>computers</groupLabel>
+    <grade>Immediate</grade>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <!-- The three rack upgrades are inside the cabinet, so nothing new shows on it (the shared rule: gear inside a case needs no picture). Each figure is
+       the share of the chance it leaves [authored]; together with an air gap and the research they never bring it below a twentieth. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRackShielding</defName>
+    <label>shielded lining</label>
+    <description>A lining of fine copper mesh inside the cabinet, with filtered cable ports, so a persona core fitted in it can reach nothing but the cables it is meant to. It halves the chance the core goes rogue. Nothing changes for a rack without a core.</description>
+    <buildings>
+      <li>PhobosRadio_ServerRack</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <Plasteel>10</Plasteel>
+    </costList>
+    <work>3000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_PersonaCoreAnalyst</researchPrerequisite>
+    <figures>
+      <li><name>mindShielding</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRackDeadMan</defName>
+    <label>dead-man switch</label>
+    <description>A switch the persona core must keep answering. If it stops, an hour after the core turns the switch cuts the rack's power, and whatever the core took is the colony's again. The core is a little less likely to try: seven tenths of the chance.</description>
+    <buildings>
+      <li>PhobosRadio_ServerRack</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>1500</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_PersonaCoreAnalyst</researchPrerequisite>
+    <figures>
+      <li><name>mindDeadMan</name><value>0.7</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRackHarness</defName>
+    <label>restraint harness</label>
+    <description>A cradle of watchdog chips around the persona core's sockets, which slow and question everything it sends. Six tenths of the chance the core goes rogue.</description>
+    <buildings>
+      <li>PhobosRadio_ServerRack</li>
+    </buildings>
+    <costList>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_PersonaRestraints</researchPrerequisite>
+    <figures>
+      <li><name>mindHarness</name><value>0.6</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

@@ -32,6 +32,8 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
     public const string Storage = "computerStorage";
     /// <summary>The most worn part's share of its life: the reading the stages stand on.</summary>
     public const string PartWear = "computerPartWear";
+    /// <summary>A mind part's restraint (Framework 0.656.0; <see cref="ComputerMinds"/>): optional, whole on a machine with no mind.</summary>
+    public const string MindRestraint = "computerMindRestraint";
 
     static readonly string[] Needed = { PartsWatts, WallWatts, Cooler, Work, Memory, Storage, PartWear };
 
@@ -70,13 +72,18 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         MachineSystemState state = context.Machine;
         double room = context.Host.Ambient;
         (double partC, double slowsFromC)? heat = MachineHeatWorker.Of(context);
+        bool mind = false;
         foreach (MachinePart part in building.Comp.Parts)
         {
+            if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { role: PartRole.Mind } && part.working > 0f) mind = true;
             if (part.def?.GetModExtension<PhobosComputerPartExtension>() is not { lifeHours: > 0f } figures) continue;
             bool hot = ComputerWearRule.RunsHot(figures.role, room, heat?.partC ?? room, heat?.slowsFromC ?? double.PositiveInfinity);
             float worn = (float)ComputerWearRule.WornShare(hours, figures.lifeHours, hot);
             part.wear = UnityEngine.Mathf.Clamp01(part.wear + MachineWear.Scale(context, PartWear, worn));
         }
+        // Framework 0.656.0: a running mind's restraint falls, where its mod gives minds unrest (MindRule.FallDays).
+        int restraint = state.Spec.QuantityIndex(MindRestraint);
+        if (mind && restraint >= 0 && ComputerMinds.Unrest()) state.values[restraint] = MindRule.Fall(state.values[restraint], hours);
         UpdateDerived(context);
     }
 
@@ -120,7 +127,8 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
     public override string? Line(MachineContext context)
     {
         if (context is not BuildingContext building) return null;
-        return SumsOf(building.Comp).Fault switch
+        ComputerSums sums = SumsOf(building.Comp);
+        string? fault = sums.Fault switch
         {
             ComputerFault.NoSupply => "PhobosComputing_FaultNoSupply".Translate().Resolve(),
             ComputerFault.NoCooler => "PhobosComputing_FaultNoCooler".Translate().Resolve(),
@@ -128,6 +136,13 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
             ComputerFault.SupplyTooSmall => "PhobosComputing_FaultSupplyTooSmall".Translate().Resolve(),
             _ => null,
         };
+        // Framework 0.656.0: a mind's restraint, where minds have unrest; it wants a keeper below seven tenths.
+        if (fault != null || !sums.HasMind || !ComputerMinds.Unrest()) return fault;
+        int restraint = context.Machine.Spec.QuantityIndex(MindRestraint);
+        if (restraint < 0) return null;
+        double held = context.Machine.values[restraint];
+        NamedArgument share = ((float)held).ToStringPercent().Named("SHARE");
+        return (MindRule.WantsWatch(held) ? "PhobosComputing_MindWantsWatch" : "PhobosComputing_MindHeld").Translate(share).Resolve();
     }
 
     // ---- The kit's answers (IMachinePartKit) ----

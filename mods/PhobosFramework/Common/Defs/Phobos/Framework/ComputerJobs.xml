@@ -23,4 +23,27 @@
     <memoryGb>2</memoryGb>
     <notice>PhobosComputing_TestSum</notice>
   </Phobos.Framework.Computing.PhobosComputerJobDef>
+
+  <!-- Framework 0.656.0 (docs/development/computers-kit.md, "The rogue persona core", the owner's "a colonist keeps watch", like a warden): a researcher
+       sits with a machine mind whose restraint has fallen below seven tenths, for two hours, raising it by their Intellectual skill (MindRule). One at a
+       time: it is one person at the machine. -->
+  <JobDef>
+    <defName>PhobosComputing_WatchMind</defName>
+    <driverClass>Phobos.Framework.Computing.JobDriver_PhobosWatchMind</driverClass>
+    <reportString>keeping watch on TargetA's mind.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosComputing_WatchMind</defName>
+    <label>keep watch on machine minds</label>
+    <giverClass>Phobos.Framework.Computing.WorkGiver_PhobosWatchMind</giverClass>
+    <workType>Research</workType>
+    <verb>watch</verb>
+    <gerund>keeping watch on</gerund>
+    <priorityInType>110</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
 </Defs>
