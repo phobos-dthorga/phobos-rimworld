@@ -327,8 +327,7 @@ they are changed there on the owner's word, this record's tables change in the s
 
 | Row | What | Notes |
 | --- | --- | --- |
-| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; **a computer system on the shared model's machine comp, not a comp of the kit's own**
-(the owner's rule of 12 Dec 2026, [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)); a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
+| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; **a computer system on the shared model's machine comp, not a comp of the kit's own** (the owner's rule of 12 Dec 2026, [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)); a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
 
 ## The owner's cards of 12 Dec 2026
 
@@ -529,6 +528,11 @@ its pictures; the full-store setting matters most for satellites, whose memories
 **Still to do in slice 6's second part** [A, the plan]: **what crosses the way out** (CK18, CK28), another home fetching a file from this
 one. Its third part: arrays (CK16, CK37), with the
 failed-disk question put to the owner again.
+
+**CK18 as it stands** [C, the code]: **a file sent from one home to another goes by the home-to-home data mail**
+([radio data links](radio-data-links.md)) and **ends on the receiving home's store**: a print through `HomePrinting`, mail that carries
+a file through `PhobosMail`, each by `DataFiles.Arrive`, so the receiving store's full-store setting applies to it. Nothing here copies a
+file between homes at once. What is still to build is the other way round: another home **fetching** a file from this one's store.
 
 ## Jobs and research help, as built (Framework 0.649)
 
