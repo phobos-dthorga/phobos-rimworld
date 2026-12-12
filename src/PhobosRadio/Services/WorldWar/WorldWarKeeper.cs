@@ -281,7 +281,7 @@ public static partial class WorldWarKeeper
             letter.Set(label, all.ToString());
             Find.LetterStack.ReceiveLetter(letter);
         }
-        else Find.LetterStack.ReceiveLetter(label, all.ToString(), LetterDefOf.NeutralEvent);
+        else Phobos.Framework.Notices.PhobosNotices.Send(WorldWarDefOf.PhobosRadio_WorldWarNews, label, words: all.ToString());
         RadioLog.Add(RadioLogKind.World, label);
         if (winner != null && loser != null) Gazette.War(WarStage.Peace, winner.name, loser.name);
         else Gazette.War(WarStage.Ceasefire, war.first.name, war.second.name);
@@ -438,6 +438,7 @@ public static class WorldWarDefOf
 {
     public static LetterDef PhobosRadio_WorldWarTowns = null!;
     public static LetterDef PhobosRadio_WorldWarPrelude = null!;
+    public static Phobos.Framework.Notices.PhobosNoticeKindDef PhobosRadio_WorldWarNews = null!;
 
     static WorldWarDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldWarDefOf));
 }

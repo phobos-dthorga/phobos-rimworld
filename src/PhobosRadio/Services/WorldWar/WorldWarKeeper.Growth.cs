@@ -150,8 +150,8 @@ public static partial class WorldWarKeeper
         if (prelude is not { a: { } a, b: { } b } || Store is not { } store || store.WorldWar != null) return;
         if (!MayLead(a) || !MayLead(b) || !(a.HostileTo(b) || store.AtWar(a, b)))
         {
-            Find.LetterStack.ReceiveLetter("PhobosRadioWar_CooledLabel".Translate(), "PhobosRadioWar_CooledText".Translate(a.Name.Named("FIRST"), b.Name.Named("SECOND")),
-                LetterDefOf.NeutralEvent);
+            Phobos.Framework.Notices.PhobosNotices.Send(WorldWarDefOf.PhobosRadio_WorldWarNews, "PhobosRadioWar_CooledLabel".Translate(),
+                words: "PhobosRadioWar_CooledText".Translate(a.Name.Named("FIRST"), b.Name.Named("SECOND")).Resolve());
             RadioLog.Add(RadioLogKind.World, "PhobosRadioWar_CooledLabel".Translate() + ": " + a.Name + ", " + b.Name);
             Gazette.War(WarStage.Cooled, a.Name, b.Name);
             return;
@@ -163,7 +163,7 @@ public static partial class WorldWarKeeper
             war.second.members.Count.Named("SECONDCOUNT")).Resolve() + "\n\n" + (colony != null
             ? "PhobosRadioWar_BeganJoined".Translate(colony.name.Named("SIDE")).Resolve()
             : "PhobosRadioWar_BeganOut".Translate().Resolve());
-        Find.LetterStack.ReceiveLetter("PhobosRadioWar_BeganLabel".Translate(), text, colony != null ? LetterDefOf.ThreatBig : LetterDefOf.NeutralEvent);
+        Phobos.Framework.Notices.PhobosNotices.Send(WorldWarDefOf.PhobosRadio_WorldWarNews, "PhobosRadioWar_BeganLabel".Translate(), words: text);
         RadioLog.Add(RadioLogKind.World, "PhobosRadioWar_BeganLabel".Translate() + ": " + war.first.name + ", " + war.second.name);
         Gazette.War(WarStage.Began, war.first.name, war.second.name);
         if (Seen.Wants("radio.war-began", null, colony != null ? "joined" : "out"))

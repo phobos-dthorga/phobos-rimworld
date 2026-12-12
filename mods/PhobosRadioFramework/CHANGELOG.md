@@ -18,6 +18,48 @@ published yet. unless an entry says the owner tested it.
   upgrades (shielded lining, dead-man switch, restraint harness), a network with no radio station, and the new research Persona restraints make
   it rarer, never impossible.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-rogue-persona-core-as-built-framework-0656))
+## [0.445.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **Night launches light the ground** (your answer of 13 Dec 2026: "Night glow lights ground"): at night the satellite rocket lights its pad
+  orange for about three seconds, and surface-to-air missiles light their launchers white-yellow for a moment.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#night-glow-on-the-ground-13-dec-2026))
+
+## [0.444.0] - 2026-12-13 - Draft
+
+No setting is new or changed. The new notice kind, world war news, comes as a letter until you choose otherwise on the mailbox's Senders
+page.
+
+### Added
+
+- **A look at moving your save off RimPacts** (the move off RimPacts, its first step, MV1; your word of 13 Dec 2026, "You may go ahead with
+  Slice #4"). **Moving off RimPacts** on the Ledger's Client states page, shown while RimPacts is on, lists what the move would carry
+  and what it would lose: your client state with its towns, governor and works, the wars, truces and alliances, your treaties, the World
+  War's two sides and occupied towns, and what has no form of ours. Looking changes nothing; the move itself comes later.
+- **What the look says follows your four cards of 13 Dec 2026**: barracks and immigration become ours in one town a level, the largest
+  first; the fortress, arsenal and labour office give back the silver they cost; your treaties are kept as a record; RimPacts' two
+  mercenary factions are ended cleanly.
+
+### Changed
+
+- **World war news comes through the notice layer**: a world war begun, one that did not come, and a peace with no town waiting are one
+  kind of notice, world war news, which you can make quieter on the mailbox's Senders page. Letters that ask for your answer stay as they
+  were.
+
+## [0.443.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Our missiles on the radar scope** (your answer of 13 Dec 2026: "Own missiles on scope"). On the scope's colony view, each of our
+  surface-to-air missiles in flight shows as a small diamond with a stroke the way it flies, and a thin line to what it flies at. For the
+  enemy missiles to come, a radar-guided missile in flight now sends its guidance link as an emitter, which our direction finding would hear
+  from an enemy's; ours change nothing in play.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#our-missiles-on-the-scope-13-dec-2026))
 
 ## [0.442.0] - 2026-12-13 - Draft
 
@@ -44,6 +86,19 @@ No setting of this mod is new or changed.
   fast, finds things in pictures four times as coarse as the eye reads, and lists them by threat. It draws 300 W, never wears, and comes
   out whole. A rogue core, your card for its risk, is designed and comes in a later version.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-persona-core-analyst-as-built-framework-0653))
+
+## [0.440.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Coasters sail for the port that needs them** (your card of 13 Dec 2026: "By need alone"). A coaster makes for the port in reach that needs
+  her cargo most: one in hard times, or one whose harvest failed and wants her food. With nobody in need, she goes where her port has traded
+  least lately. No draw decides it. Her port loads more in good times, less in hard ones, and little food after a poor harvest.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/living-region.md#traffic-at-sea-cargo-slice-i1-as-built-radio-04400))
+- **Food landed by ship helps a port recover from a poor harvest**: its card on the Ledger may name it as what moved its output, and the
+  almanac may name a year for the Grain Ships. The radio log says what a coaster carries when you find her.
 
 ## [0.439.0] - 2026-12-13 - Draft
 

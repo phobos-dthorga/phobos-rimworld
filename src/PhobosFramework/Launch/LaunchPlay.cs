@@ -46,8 +46,14 @@ public sealed class LaunchPlay
     float stagedSpeed;
     int plateFrom = -1;
     Vector3 plateAt;
+    /// <summary>Its light on the ground (Framework 0.655.0): the light grid's handle, the share lit now, and the tick it lit; none until a dark ignition.</summary>
+    int lightHandle;
+    float lightShare;
+    int litTick = -1;
     /// <summary>How much bigger its puffs are in the air it was lit in (Framework 0.651.0; 1 with no propellant, or one that takes no water).</summary>
     float thick = 1f;
+    /// <summary>How much longer its trail lasts in the cold, wet air it was lit in (Framework 0.657.0; 1 in warm or dry air).</summary>
+    float persist = 1f;
 
     internal LaunchPlay(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body, Func<bool>? ready, Action? done,
         IPhobosLaunchCarrier? carrier = null, int flown = 0)
@@ -94,7 +100,7 @@ public sealed class LaunchPlay
     static Vector3 Flat(Vector3 at) => new(at.x, 0f, at.z);
 
     /// <summary>How long the longest of its puffs may live at this setting, which the map's budget counts each of them as living.</summary>
-    internal int LongestLifeTicks(LaunchSmoke level) => (int)(Math.Max(Look.puffLifeTicks, Look.groundCloudLifeTicks) * LaunchRule.LifeFactor(level));
+    internal int LongestLifeTicks(LaunchSmoke level) => (int)(Math.Max(Look.puffLifeTicks, Look.groundCloudLifeTicks) * LaunchRule.LifeFactor(level) * persist);
 
     /// <summary>A tick of it: starts it once it may, then lays its smoke and bursts. Returns how many puffs it laid, for the map's budget.</summary>
     internal int Tick(int alive, LaunchSmoke level)
@@ -122,6 +128,7 @@ public sealed class LaunchPlay
         }
         if (Cold && !lit && Age >= Look.throwTicks) laid += Ignite(alive, level);
         if (lit) laid += Stage(alive, level) + Column(alive, level) + SideJets(alive, level);
+        if (litTick >= 0) Light(Over ? 0f : LaunchRule.LightShare(now - litTick, Look.groundLightTicks));
         if (Over) done?.Invoke();
         return laid;
     }
@@ -166,13 +173,47 @@ public sealed class LaunchPlay
     float Humidity() => LaunchRule.Humidity(Map.TileInfo?.rainfall ?? 0f, Map.weatherManager.RainRate,
         global::Phobos.Framework.Environment.MapComponent_PhobosGroundWetness.OpenOn(Map));
 
+    /// <summary>
+    /// Its flame's light on the ground round the launcher, at this share of the look's (Framework 0.655.0; the owner's card of 13 Dec 2026: "Night
+    /// glow lights ground"): relit only when the share changes, at most three times a launch, and put out at 0.
+    /// </summary>
+    void Light(float share)
+    {
+        if (share == lightShare) return;
+        if (lightShare > 0f) Map.glowGrid.DeregisterCustomGlower(lightHandle);
+        lightShare = share;
+        if (share <= 0f)
+        {
+            litTick = -1;
+            return;
+        }
+        Color flame = Look.flameColour;
+        float bright = 255f * Mathf.Clamp01(flame.a);
+        lightHandle = Map.glowGrid.RegisterCustomGlower(Origin.ToIntVec3(), Look.groundLight * share,
+            new ColorInt((int)(flame.r * bright), (int)(flame.g * bright), (int)(flame.b * bright), 0));
+    }
+
     int Ignite(int alive, LaunchSmoke level)
     {
         lit = true;
+        // Framework 0.655.0: at night, the flame lights the ground round the launcher, under an open sky.
+        IntVec3 pad = Origin.ToIntVec3();
+        if (Look.groundLight > 0f && LaunchRule.DarkEnough(Map.skyManager.CurSkyGlow) && pad.InBounds(Map) && !pad.Roofed(Map))
+        {
+            litTick = Find.TickManager.TicksGame;
+            Light(1f);
+            if (Seen.Wants("framework.launch-light", null, Look.defName))
+                Seen.Note("framework.launch-light", null, Look.defName + " lit " + Look.groundLight.ToString("0") + " cells", Look.defName,
+                    new[] { new System.Collections.Generic.KeyValuePair<string, double>("radius", Look.groundLight) });
+        }
         if (Look.propellant is { humidThickens: > 0f } fuel)
         {
-            float humidity = Humidity();
+            float humidity = Humidity(), celsius = Map.mapTemperature.OutdoorTemp;
             thick = LaunchRule.Thickening(humidity, fuel.humidThickens);
+            persist = LaunchRule.TrailPersistence(celsius, humidity, fuel.humidThickens);
+            if (persist > 1f && Seen.Wants("framework.launch-trail-cold", null, fuel.defName))
+                Seen.Note("framework.launch-trail-cold", null, fuel.defName + " at " + celsius.ToString("0") + " °C", fuel.defName,
+                    new[] { new System.Collections.Generic.KeyValuePair<string, double>("persistence", persist) });
             if (Seen.Wants("framework.launch-propellant", null, fuel.defName))
                 Seen.Note("framework.launch-propellant", null, fuel.defName + " in " + humidity.ToString("0.00") + " humidity", fuel.defName,
                     new[] { new System.Collections.Generic.KeyValuePair<string, double>("humidity", humidity),
@@ -199,7 +240,7 @@ public sealed class LaunchPlay
         Color cloudColour = PuffColour();
         for (int i = 0; i < cloud; i++)
             laid += Throw(LaunchKitDefOf.PhobosLaunch_Cloud, Origin, Look.groundCloudSize.RandomInRange * thick, i * 360f / cloud + Rand.Range(-10f, 10f),
-                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), cloudColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level));
+                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), cloudColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level) * persist);
         if (Cold)
         {
             int ring = LaunchRule.BurstCount(Look.shockRing, alive, level);
@@ -243,7 +284,7 @@ public sealed class LaunchPlay
         Vector3 push = along * (CarriedShare * speed - Look.exhaustSpeed * thrust);
         float back = push.AngleFlat(), pushSpeed = push.magnitude;
         int most = LaunchRule.PuffsNow(alive, level), laid = 0;
-        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * (pressure >= 1 ? 0.5f : 1f), walked = 0f;
+        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * persist * (pressure >= 1 ? 0.5f : 1f), walked = 0f;
         while (walked + step <= gone && laid < most)
         {
             walked += step;

@@ -179,6 +179,26 @@ leave.
 **The setting World wars may begin** (Radio Framework settings, after Client states; on). Switched off, no new world war grows by itself;
 one already looming or fought goes on.
 
+## Moving off RimPacts
+
+**Only while RimPacts is on.** On the Ledger's **Client states** page, press **Moving off RimPacts** to see what moving your save from
+RimPacts to ours would carry across, and what it would lose. **Looking changes nothing.** The move itself is not in yet; when it comes,
+it will ask first, and you will save before it.
+
+What the look lists:
+
+- **Your client state**: it becomes a client state of ours at the same tier, with its towns and its governor.
+- **Its works**: barracks and the immigration bureau become ours in one town for each level, the largest towns first. The fortress, the
+  arsenal and the labour office have no form of ours: the silver they cost comes back to you.
+- **Wars, truces and alliances**, as they stand.
+- **Your treaties**: kept as a record, with when each ends. They do nothing in ours until treaties of ours come; goodwill and allies stay
+  as they are.
+- **The World War**: its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it.
+- **What has no form of ours**: RimPacts' two mercenary factions (ended cleanly) and its conditions on people (taken off).
+
+**Never switch RimPacts off before the move.** Your client state is a faction of RimPacts' own type, and without it the game would most
+likely drop the faction and its towns.
+
 ## What is coming
 
 Towns that ask to join, breaking away and independence, and the move off RimPacts are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

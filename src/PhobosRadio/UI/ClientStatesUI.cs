@@ -28,6 +28,7 @@ static class ClientIcons
     public static readonly Texture2D SendHome = KitIcons.Get("UI/Commands/ForceCaravanToDepart");
     public static readonly Texture2D HandOn = KitIcons.Get("UI/Commands/MergeCaravans");
     public static readonly Texture2D CallOff = KitIcons.Get("UI/Commands/Halt");
+    public static readonly Texture2D Move = KitIcons.Get("UI/Commands/FulfillTradeRequest");
 }
 
 /// <summary>
@@ -287,6 +288,14 @@ static class ClientsPage
                 "PhobosRadioClients_PlanCommandTip".Translate().Resolve()) && home != null)
             PickTile(home);
         y += 38f;
+        // The move off RimPacts (MV1): only while RimPacts is on, as nothing is left to move without it.
+        if (RimPactsMove.Possible)
+        {
+            if (Button(new Rect(list.x, y, list.width, 32f), "PhobosRadioMove_Command".Translate().Resolve(), ClientIcons.Move, null,
+                    "PhobosRadioMove_CommandTip".Translate().Resolve()))
+                Find.WindowStack.Add(new Dialog_PhobosRimPactsLook());
+            y += 38f;
+        }
         float plansHeight = ClientStates.Plans.Count * Row;
         var rows = new Rect(list.x, y, list.width, list.height - (y - list.y) - plansHeight);
         if (clients.Count == 0)

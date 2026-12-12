@@ -65,4 +65,12 @@ If they give up, {FACTION} will be hostile to you, and their friends may hear of
   <PhobosSea_BroughtIn>{SHIP} is safe in {PLACE}. {FACTION} pay a salvage award of {SILVER} silver: {SHARE} of the {SAVED} her hull and hold are worth.</PhobosSea_BroughtIn>
   <PhobosSea_BroughtInUnpaid>{SHIP} is safe in {PLACE}. Nobody pays an award for her.</PhobosSea_BroughtInUnpaid>
   <PhobosSea_CrewLanded>The {COUNT} from {SHIP} were landed at {PLACE}. {FACTION} think {GOODWILL} better of you.</PhobosSea_CrewLanded>
+  <!-- Real cargo (Framework 0.652.0; living region LR47 to LR50). -->
+  <PhobosSea_ShipCargo>Her hold: goods worth about {SILVER} silver, {GOODS}.</PhobosSea_ShipCargo>
+  <PhobosSea_CargoPart>{KIND} {SHARE}</PhobosSea_CargoPart>
+  <PhobosSea_CargoFood>food</PhobosSea_CargoFood>
+  <PhobosSea_CargoRaw>raw goods</PhobosSea_CargoRaw>
+  <PhobosSea_CargoMade>made goods</PhobosSea_CargoMade>
+  <PhobosSea_CargoMedicine>medicine</PhobosSea_CargoMedicine>
+  <PhobosSea_CargoWeapons>weapons</PhobosSea_CargoWeapons>
 </LanguageData>

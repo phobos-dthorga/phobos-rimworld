@@ -47,6 +47,14 @@ public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
     Vector3 IPhobosLaunchCarrier.FlightHeading => heading;
     bool IPhobosLaunchCarrier.InFlight => Spawned;
 
+    // Radio 0.443.0: what the radar scope and the emitter list read of a missile in flight (MissilesInFlight).
+    internal Vector3 At => at;
+    internal Vector3 Heading => heading;
+    internal Thing? Target => target;
+    internal Phobos.Framework.Rules.SeekerKind Seeker => seeker;
+    /// <summary>Whose it is: its launcher's side, or its own.</summary>
+    internal Faction? Side => launcher?.Faction ?? Faction;
+
     /// <summary>Launches a missile from a launcher at something over its map. Null when the launcher's Def names no missile.</summary>
     public static PhobosSamMissile? LaunchAt(CompSamLauncher launcher, Thing target, float chance)
     {
@@ -123,9 +131,16 @@ public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
+        MissilesInFlight.Add(this);
         if (target != null) MapComponent_PhobosAirDefence.For(map).NoteEngaged(target);
         // The kit's trail is never saved: after a load it is taken up again, lit and part burnt, with no bursts (nothing is spawned here).
         if (respawningAfterLoad && look != null) LaunchKit.Follow(map, this, look, flown: System.Math.Max(1, age));
+    }
+
+    public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+    {
+        MissilesInFlight.Remove(this);
+        base.DeSpawn(mode);
     }
 
     protected override void Tick()

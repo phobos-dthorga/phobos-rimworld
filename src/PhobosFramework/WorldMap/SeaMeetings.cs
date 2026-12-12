@@ -130,6 +130,7 @@ public static class SeaMeetings
         if (!faction.HostileTo(Faction.OfPlayer))
             faction.TryAffectGoodwillWith(Faction.OfPlayer, Faction.OfPlayer.GoodwillToMakeHostile(faction), canSendMessage: true, canSendHostilityLetter: true,
                 RoadPartyDefOf.PhobosRoad_AttackedTraders);
+        ship.Taking();
         ThingOwner hold = ship.Trader.GetDirectlyHeldThings();
         int taken = 0;
         foreach (Thing thing in hold.ToList())

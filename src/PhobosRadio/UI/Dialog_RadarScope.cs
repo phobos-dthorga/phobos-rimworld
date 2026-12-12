@@ -173,6 +173,8 @@ public class Dialog_RadarScope : KitPanel
         {
             // ACM6 (Radio 0.259.0): chaff over the colony, as the cluttered patch it makes on a radar.
             if (overColony && Event.current.type == EventType.Repaint) DrawChaff(MapComponent_PhobosRadar.For(map).ChaffOverMap(), centre, radius, maxKm);
+            // Radio 0.443.0: our own missiles in flight over the colony, each with a thin line to its target.
+            if (overColony && then == null && Event.current.type == EventType.Repaint) DrawMissiles(centre, radius, maxKm);
             if (trails is { Count: > 0 })
             {
                 if (Event.current.type == EventType.Repaint) DrawTrails(trails, centre, radius, maxKm);
@@ -217,6 +219,47 @@ public class Dialog_RadarScope : KitPanel
                 Widgets.DrawBoxSolid(new Rect(speck.x - SpeckleSize / 2f, speck.y - SpeckleSize / 2f, SpeckleSize, SpeckleSize),
                     new Color(RadarSymbols.Phosphor.r, RadarSymbols.Phosphor.g, RadarSymbols.Phosphor.b, alpha));
             }
+        }
+    }
+
+    /// <summary>A missile's mark on the scope, pixels, and its guidance line's alpha [authored].</summary>
+    private const float MissileMark = 5f;
+    private const float GuidanceAlpha = 0.45f;
+
+    /// <summary>
+    /// The colony's own surface-to-air missiles in flight over its map (Radio 0.443.0; the owner's card of 13 Dec 2026: "Own missiles on scope"): a
+    /// small diamond where each is with a stroke along its heading, and a thin line to what it flies at. The battery guides them, so they are
+    /// shown whether a radar sees them or not. Presentation only: it reads <see cref="MissilesInFlight"/>.
+    /// </summary>
+    private void DrawMissiles(Vector2 centre, float radius, float maxKm)
+    {
+        List<PhobosSamMissile> missiles = MissilesInFlight.On(map);
+        if (missiles.Count == 0 || maxKm <= 0f) return;
+        Vector3 middle = map.Center.ToVector3Shifted();
+        float perCell = RadioMod.Settings.metresPerCell / 1000f / maxKm * radius;
+        Color colour = RadarSymbols.ColourOf(RadarIdentity.Friend), line = new(colour.r, colour.g, colour.b, GuidanceAlpha);
+        int shown = 0;
+        foreach (PhobosSamMissile missile in missiles)
+        {
+            if (missile.Side != Faction.OfPlayer) continue;
+            Vector2 at = OnScope(missile.At);
+            if (missile.Target is { Spawned: true } target && target.Map == map) Widgets.DrawLine(at, OnScope(target.DrawPos), line, 1f);
+            Vector2 ahead = new(missile.Heading.x, -missile.Heading.z);
+            if (ahead.sqrMagnitude > 0f) Widgets.DrawLine(at, at + ahead.normalized * MissileMark * 2f, colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(0f, -MissileMark), at + new Vector2(MissileMark, 0f), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(MissileMark, 0f), at + new Vector2(0f, MissileMark), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(0f, MissileMark), at + new Vector2(-MissileMark, 0f), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(-MissileMark, 0f), at + new Vector2(0f, -MissileMark), colour, 1.5f);
+            shown++;
+        }
+        if (shown > 0 && Seen.Wants("radio.scope-missiles", null, map.Parent.LabelCap)) Seen.Note("radio.scope-missiles", null, shown + " shown", map.Parent.LabelCap,
+            new[] { new KeyValuePair<string, double>("missiles", shown) });
+
+        // A cell's place on the scope: north up, so a cell further north is higher; held to the scope's rim.
+        Vector2 OnScope(Vector3 cell)
+        {
+            Vector2 off = new((cell.x - middle.x) * perCell, -(cell.z - middle.z) * perCell);
+            return off.magnitude > radius ? centre + off.normalized * radius : centre + off;
         }
     }
 

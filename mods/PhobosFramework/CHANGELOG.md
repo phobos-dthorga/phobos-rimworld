@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.657.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Launch trails linger in cold, wet air** (your answer of 13 Dec 2026: "Cold, humid air: longer trails"). A launch's smoke column and ground
+  cloud last longer the colder and wetter the air, as an exhaust's water vapour condenses like breath on a winter morning: nothing longer at
+  10 °C or warmer, up to about twice as long for hydrogen's trail at -20 °C in saturated air. Every figure is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#trails-in-cold-wet-air-13-dec-2026))
+
 ## [0.656.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
@@ -17,6 +28,32 @@ No setting is new or changed.
   where it stands. For modders: MindRule, ComputerMinds and its Unrest switch.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-rogue-persona-core-as-built-framework-0656))
 
+## [0.655.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A night launch lights the ground** (your answer of 13 Dec 2026: "Night glow lights ground"). At night, a launch's flame lights the
+  ground round its launcher for a few seconds through the game's own light, in the flame's colour, dimming once before it goes out. By day,
+  or under a roof, nothing is lit. Every figure is authored; the kit's own two launches light it too. For modders: the look's groundLight
+  and groundLightTicks.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#night-glow-on-the-ground-13-dec-2026))
+
+## [0.654.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Factions on opposite sides of RimPacts' World War count as at war with each other**, not only its two leaders. RimPacts keeps every
+  other member's side apart from its list of wars, so caravans, ships and the economy took most of the two blocs for neighbours at peace.
+
+### Added
+
+- **For modders: which side of RimPacts' World War a faction is on**, read by name like the rest of RimPacts, as
+  FactionWars.RimPactsWorldWarSide.
+
 ## [0.653.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
@@ -28,6 +65,30 @@ No setting is new or changed.
   work its mind's times faster. A part found rather than made can wait for research before it may be fitted, shown greyed with its reason.
   For modders: mindMultiplier and fitResearch on a part, minds on a chassis, mind on a kind of job.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-persona-core-analyst-as-built-framework-0653))
+
+## [0.652.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Coasters carry real cargo** (your cards of 13 Dec 2026: "Figures, made at meeting", "Hardship first, prices later"). A coaster's hold is
+  goods worth so much in food, raw goods, made goods, medicine and weapons, loaded from what her port can spare, and her panel says what she
+  carries. Her goods are made from it the first time anyone trades with her, boards her or she calls at your jetty, and what she sells or buys
+  there is what she carries on. A ship lost or taken costs her port what she really carried.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/living-region.md#traffic-at-sea-cargo-slice-i1-as-built-radio-04400))
+
+### For modders
+
+- CargoRule and CargoManifest (game-free, tested): a port's hold, a port's need, the order a ship chooses ports in, and food landed as
+  recovery. SeaCargo makes goods from a manifest and counts things back into one. The road traveller's MakeGoods is a virtual, and its
+  trader's GoodsMade says whether its goods exist yet. The economy gains the cause FedBySea, a quadrum's fedBySea and the figure
+  seaFoodRecovery (0.5).
+
+### Save compatibility
+
+- Safe to add to a running game. Ships already at sea keep the ordinary stock; ships that set out afterwards carry cargo. A town's saved line
+  gains one field, which an older line reads as nothing.
 
 ## [0.651.0] - 2026-12-13 - Draft
 

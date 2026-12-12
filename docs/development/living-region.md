@@ -670,13 +670,14 @@ was found:
 - **Cost as built**: nothing until the storyteller asks; then a look over the coasters (eight at most) and one sea reading each. A ship in trouble
   reads the sea every 2 hours; a tow is a set look-up in the speed patch; landed crews are looked for once an hour only while any are aboard.
 
-### I. Cargo, the coast station, raiders and beacons (13 Dec 2026; LR47 to LR64; designed, nothing built)
+### I. Cargo, the coast station, raiders and beacons (13 Dec 2026; LR47 to LR65; I1 built in Radio 0.440.0)
 
 **Where it came from** [O]: with section H built whole, the owner asked "What's next for traffic at sea? Even if it's brand new territory?"
 (13 Dec 2026), and on the card that followed chose **all four** offered: real cargo (the agent's lean, first), the colony's coast station,
 sea raiders and blockades, and distress beacons heard through satellites; and **"Yes, write them in"** for the new ideas, which are in
-[the later directions](#traffic-at-sea-later-directions-11-dec-2026) below section H. **Nothing here is built.** Each slice gets its own cards
-before it is built, in the order of its letter [A]; the questions each will ask are listed with it.
+[the later directions](#traffic-at-sea-later-directions-11-dec-2026) below section H. **Slice I1, real cargo, is built** (Radio Framework 0.440.0
+with Framework 0.652.0; [the owner's answers and what differs](#traffic-at-sea-cargo-slice-i1-as-built-radio-04400)). Each other slice gets its own
+cards before it is built, in the order of its letter [A]; the questions each will ask are listed with it.
 
 **Four questions.** **Lets** a coaster carry what her port really has, so a famine across the water shows at your jetty, and lets the
 colony be the coast's ears and voice: forecasts that keep ships in port, ships on a chart without radar, distress heard from far away and
@@ -688,14 +689,14 @@ set, the radar, the satellite ground stations, and the ports whose ships you hel
 ours ever attacks the colony's map or its convoys by itself; nothing per tick; a figure from the real world is marked unverified until
 [the reference checks](radio-reference-checks.md) show its source.
 
-#### Slice I1: real cargo (LR47 to LR50), first
+#### Slice I1: real cargo (LR47 to LR50), built
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
-| LR47 | **What she loads**: a manifest of figures, by goods kind (food, raw goods, made goods, medicine, weapons) [A, the kinds EC8 names], in silver, written when she sets out from **her port's own state**: what it can spare, from its output against its need (`EconomyPlace`), so a port in hard times loads little food and a booming one much. Her goods stay figures until somebody meets her; then the things in her hold are made from the manifest, as her stock is made today (`RoadPartyTrader`), so a meeting shows what she really carried | **Lets** a coaster's hold mean something. **Changes** what a meeting at sea is worth | One sum per sailing; things made only at a meeting | **Question**: figures turned into things at a meeting, or her port's own trade stock moved aboard (the game restocks a town about every 30 days, so a moved stock lasts until then) |
-| LR48 | **Why she sails**: the port she makes for is the one that **needs** her cargo most, among those in reach (a partner in hard times wanting food first), in place of today's random pick; the same need, read the same way, gives the same port | **Lets** a famine draw ships. **Noticed by** the Ledger's "by sea" | The same look as today, weighed | **Question**: by need alone, or need with her own side first |
-| LR49 | **What her arrival does**: the manifest is landed at her port of call: its value is the silver `SeaTrade.Arrived` counts (in place of today's estimate), and **its food eases that port's hard times** by the share it covers of the need [A]. With EC8 built, prices there lean by kind too | **Lets** a town be fed by sea. **Changes** EC4's spill along lanes | One sum per arrival | **Question**: build EC8's prices with it, or the hardship first and prices later |
-| LR50 | **What is told and what is lost**: her panel and the radio say what she carries, once known ("grain for Port X"); a ship robbed, taken or foundered loses her manifest to her port (`LivingEconomy.Robbed`, EC1); WB14's award is on what was really aboard | **Noticed by** the panel, the radio log | None per tick | None |
+| LR47 | (**built**, Radio 0.440.0) **What she loads**: a manifest of figures, by goods kind (food, raw goods, made goods, medicine, weapons) [A, the kinds EC8 names], in silver, written when she sets out from **her port's own state**: what it can spare, from its output against its need (`EconomyPlace`), so a port in hard times loads little food and a booming one much. Her goods stay figures until somebody meets her; then the things in her hold are made from the manifest, as her stock is made today (`RoadPartyTrader`), so a meeting shows what she really carried | **Lets** a coaster's hold mean something. **Changes** what a meeting at sea is worth | One sum per sailing; things made only at a meeting | **Question**: figures turned into things at a meeting, or her port's own trade stock moved aboard (the game restocks a town about every 30 days, so a moved stock lasts until then) |
+| LR48 | (**built**, Radio 0.440.0) **Why she sails**: the port she makes for is the one that **needs** her cargo most, among those in reach (a partner in hard times wanting food first), in place of today's random pick; the same need, read the same way, gives the same port | **Lets** a famine draw ships. **Noticed by** the Ledger's "by sea" | The same look as today, weighed | **Question**: by need alone, or need with her own side first |
+| LR49 | (**built**, Radio 0.440.0) **What her arrival does**: the manifest is landed at her port of call: its value is the silver `SeaTrade.Arrived` counts (in place of today's estimate), and **its food eases that port's hard times** by the share it covers of the need [A]. With EC8 built, prices there lean by kind too | **Lets** a town be fed by sea. **Changes** EC4's spill along lanes | One sum per arrival | **Question**: build EC8's prices with it, or the hardship first and prices later |
+| LR50 | (**built**, Radio 0.440.0) **What is told and what is lost**: her panel and the radio say what she carries, once known ("grain for Port X"); a ship robbed, taken or foundered loses her manifest to her port (`LivingEconomy.Robbed`, EC1); WB14's award is on what was really aboard | **Noticed by** the panel, the radio log | None per tick | None |
 
 **Cost**: a manifest is five figures, saved with the ship; nothing runs while she sails. **What a next game needs**: a town's output and
 need, in any unit.
@@ -714,7 +715,7 @@ need, in any unit.
 **Cost**: the forecast is the one the colony already makes; a sending is a look over coasters in port within reach, every four hours.
 **What a next game needs**: a forecast of the sea, and ships that read it.
 
-#### Slice I3: sea raiders and blockades (LR57 to LR61)
+#### Slice I3: sea raiders, blockades and smuggling (LR57 to LR61, LR65)
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
@@ -722,6 +723,7 @@ need, in any unit.
 | LR58 | **Meeting a raider**: a convoy of the colony's on her tile may attack her under LR44's rules (goodwill, her friends told); one that takes her frees the crews she holds [A] | **Lets** the colony hunt pirates | As LR44 | None |
 | LR59 | **Escorts for a fee**: where raiders are known on a lane, a port of a friendly faction asks for an escort (a letter, a request on the marine channel); a convoy that sails with her to her port of call is paid on arrival [A, a share of her manifest]. A raider meeting an escorted coaster sheers off | **Lets** the colony's boats earn by protection | One look per ask | None |
 | LR60 | **Blockades in war** (`FactionWars.AtWar`): a side at war with a port within reach of its own posts a picket off the enemy's port, a ship that stays; coasters to and from it turn back or are taken, and its sea trade dries up, **measured from what did not arrive**. The picket goes when the war ends. **Never starts, lengthens or ends a war**, and with no list of wars, no blockades | **Changes** what a war costs a port. **Noticed by** the Ledger, the radar | One look a day per war | **Coordinated with the client-states and wars work** before it is built |
+| LR65 | **Smuggling** (the owner's answer of 13 Dec 2026 on LR48's card: "with enemy/warring factions, we could perhaps introduce smuggling too"): where a port at war needs a hold badly enough [A, a need above a line], a coaster of a faction at war with it may still sail there, dark (no AIS, LR53), and her trade pays more [A]; a picket (LR60) or a raider that meets her takes her, and her side hears of it. The colony's own boats may smuggle too, at the goodwill cost LR61 names. Never a war started or ended | **Lets** war be traded around. **Noticed by** the radio, the Ledger | One look per sailing | **Question**: how much need opens a run; whether the colony is told of smugglers it finds |
 | LR61 | **Running a blockade**: a convoy of the colony's may trade at a blockaded port, at a goodwill cost with the blockading side if seen, and is paid more for it [A]; or break it by taking the picket (LR58) | **Lets** blockade running | None per tick | None |
 
 **Cost**: raiders are ships like coasters, under a count; a picket is one ship that stays. **What a next game needs**: hostile ships
@@ -737,6 +739,43 @@ and a list of wars.
 
 **Cost**: a beacon exists only while a ship is in trouble or lost; a pass is the kit's own sum. **What a next game needs**: satellites
 that hear a place.
+
+#### Traffic at sea: cargo, slice I1 as built (Radio 0.440.0)
+
+**The owner's answers** (13 Dec 2026, by card in the session) [O]:
+
+| Card | Offered | The owner's answer |
+| --- | --- | --- |
+| Her hold (LR47) | **Figures, made at meeting** (the agent's lean) · Her port's own stock | **Figures, made at meeting** |
+| Why she sails (LR48) | By need alone (the agent's lean) · Own side first, then need | **"By need alone, and with enemy/warring factions, we could perhaps introduce smuggling too."** → LR65, in slice I3 |
+| Prices (LR49) | **Hardship first, prices later** (the agent's lean) · Build EC8 with it | **Hardship first, prices later** |
+
+**Built 13 Dec 2026** (Radio Framework 0.440.0 with Framework 0.652.0; test rows 2420 to 2423). What differs from the rows above:
+
+- **The rule** (Framework core, `CargoRule`, `CargoManifest`, tested): a hold is five figures in silver by kind, in an ordinary mix of
+  **35% food, 25% raw goods, 25% made goods, 5% medicine, 10% weapons** [A]. Its size is an ordinary arrival's silver (`arrivalSilver`, 150),
+  times **1 + twice the port's gap from trend** [A], held to **a quarter and twice** [A]; its food by the port's last kept harvest share (up
+  to twice the ordinary [A]), the rest of the hold making up the same total.
+- **Why she sails** (Radio, `SeaTraffic.Pick`): each port in reach is weighed by its **need** (her food times its want of food, 1 less its
+  last harvest share, plus her whole hold times its hardship above 1, the loans' figure); the neediest first, then the one her port traded
+  with least lately, then the nearest, then by id. The first **three** in that order are tried for a lane [A]. **Her port is still drawn**
+  among those near a home, as before: the owner's card was about where she goes.
+- **Her goods** (Framework core, `SeaCargo`): made the first time anyone trades with her, boards her or she calls at a jetty, by a virtual
+  `MakeGoods` on the road traveller: the game's trader stock of her kind for its silver and animals, its goods replaced by **up to three goods
+  of each kind** her trader deals in (any trader's, where hers deals in none of that kind), of her people's technology, sharing the kind's
+  silver; **at most 20 things of a good** [A]. Which goods is drawn from her id, so she always carries the same; how much of each kind is never
+  drawn. Once made, her hold is what is aboard, counted back into figures (`Reckon`), so what was bought, sold or taken counts. A caller from
+  the traffic brings the same hold to the jetty, and **sails on with what her skipper carried away**.
+- **Her arrival** counts her hold's silver as the trade by sea (in place of the ordinary 150), and **her food lands** (`LivingEconomy.FedBySea`):
+  half of it [A, `seaFoodRecovery`, as the colony's supplies], **never more than the port's harvest fell short** (its people, 4 silver of
+  harvest each, its want of food), counts in its next output as recovery, with a cause of its own (**Fed by sea**; the almanac's year name
+  **the Grain Ships**). Nothing where its harvest was ordinary: there it is trade only.
+- **Lost or taken**: boarded, her port loses her hold as it was before it was taken; foundered, as it is (`LossValue`). A ship from before has no
+  figures, and counts 150 as before.
+- **Told**: her panel's "Her hold" line, and a radio log line when she is found.
+- **Not built**: prices by goods kind (EC8, the owner's "prices later"); smuggling (LR65, in I3).
+- **Cost as built**: five figures saved on each ship; at a new trip one look over the ports in reach and at most three lane searches (each kept
+  for the session); goods made once per ship, at a meeting; food landed is one sum per arrival.
 
 ## Rules it must keep
 
@@ -786,7 +825,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
 | 11. **Traffic on the ground** (designed 9 Dec 2026; built whole, LR38 last in 0.357.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
 | 12. **Traffic at sea** (designed 11 Dec 2026; built whole by 13 Dec 2026) | LR39 to LR46 | Coasters as real world objects on sea lanes, found out by the marine radar and the marine channel; the sea's weather deciding; meetings at sea; ships that call drawn from them; the economy's trade by sea fed |
-| 13. **Cargo and the coast station** (designed 13 Dec 2026; nothing built) | LR47 to LR64: I1 cargo first, then I2 the coast station, I3 raiders and blockades, I4 beacons | A hold that is her port's own; forecasts, a chart and distress from the colony's station; pirates and blockades among others; beacons heard by satellite |
+| 13. **Cargo and the coast station** (designed 13 Dec 2026; I1 built in Radio 0.440.0) | LR47 to LR65: I1 cargo first, then I2 the coast station, I3 raiders and blockades, I4 beacons | A hold that is her port's own; forecasts, a chart and distress from the colony's station; pirates and blockades among others; beacons heard by satellite |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.

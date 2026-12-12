@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The move off RimPacts (MV1 to MV7, Radio 0.439.0 on): its look first. -->
+  <PhobosRadioMove_Command>Moving off RimPacts</PhobosRadioMove_Command>
+  <PhobosRadioMove_CommandTip>See what moving this save off RimPacts would carry across to ours, and what it would lose. Looking changes nothing.</PhobosRadioMove_CommandTip>
+  <PhobosRadioMove_Title>Moving this save off RimPacts</PhobosRadioMove_Title>
+  <PhobosRadioMove_Intro>This is what moving your save off RimPacts would carry across, and what it would lose. Looking changes nothing. The move itself is for later: it will ask first, and you will save before it.</PhobosRadioMove_Intro>
+  <PhobosRadioMove_ProblemsHeading>What could not be read</PhobosRadioMove_ProblemsHeading>
+  <PhobosRadioMove_Problems>RimPacts has changed since this was written, so these could not be read, and the move would refuse until they can: {NAMES}.</PhobosRadioMove_Problems>
+
+  <PhobosRadioMove_ClientHeading>Your client state</PhobosRadioMove_ClientHeading>
+  <PhobosRadioMove_NoClient>You have no client state in RimPacts.</PhobosRadioMove_NoClient>
+  <PhobosRadioMove_Client>{NAME}, at RimPacts' tier {TIER}, becomes a client state of ours, a {OURS}. Its {COUNT} towns stay its own: {TOWNS}.</PhobosRadioMove_Client>
+  <PhobosRadioMove_Governor>{PAWN}, your colonist, stays its governor.</PhobosRadioMove_Governor>
+  <PhobosRadioMove_GovernorAway>{PAWN}, your colonist, stays its governor, still away from your colony there.</PhobosRadioMove_GovernorAway>
+  <PhobosRadioMove_StandIn>Its stand-in leader, {PAWN}, stays as its local leader.</PhobosRadioMove_StandIn>
+  <PhobosRadioMove_NoLeader>It has no leader now; it carries across with a local leader.</PhobosRadioMove_NoLeader>
+  <PhobosRadioMove_Settlers>{COUNT} settlers trained and waiting become people ready to found a town.</PhobosRadioMove_Settlers>
+  <PhobosRadioMove_Work>{WORK} at level {LEVEL} becomes a {OURS} in one town for each level, the largest first: {TOWNS}.</PhobosRadioMove_Work>
+  <PhobosRadioMove_WorkRefund>{WORK} at level {LEVEL} has no form of ours: the {SILVER} silver it cost comes back to you.</PhobosRadioMove_WorkRefund>
+  <PhobosRadioMove_RefundSum>In all, {SILVER} silver comes back to your colony.</PhobosRadioMove_RefundSum>
+  <PhobosRadioMove_WorksUnderway>{COUNT} works still being built are not carried across.</PhobosRadioMove_WorksUnderway>
+
+  <PhobosRadioMove_WarsHeading>Wars, truces and alliances</PhobosRadioMove_WarsHeading>
+  <PhobosRadioMove_NoWars>No war is listed outside the World War.</PhobosRadioMove_NoWars>
+  <PhobosRadioMove_War>{FIRST} at war with {SECOND}.</PhobosRadioMove_War>
+  <PhobosRadioMove_Truce>A truce between {FIRST} and {SECOND}, for {DAYS} more days.</PhobosRadioMove_Truce>
+  <PhobosRadioMove_Alliance>{FIRST} allied with {SECOND}.</PhobosRadioMove_Alliance>
+
+  <PhobosRadioMove_TreatiesHeading>Your treaties</PhobosRadioMove_TreatiesHeading>
+  <PhobosRadioMove_NoTreaties>You have no treaties in RimPacts.</PhobosRadioMove_NoTreaties>
+  <PhobosRadioMove_TreatiesKept>Your {COUNT} treaties are kept as a record, with when each ends. They do nothing in ours until treaties of ours come. Goodwill and allies stay as they are.</PhobosRadioMove_TreatiesKept>
+  <PhobosRadioMove_Treaty>{TREATY} with {WITH}, with no end.</PhobosRadioMove_Treaty>
+  <PhobosRadioMove_TreatyEnds>{TREATY} with {WITH}, for {DAYS} more days.</PhobosRadioMove_TreatyEnds>
+
+  <PhobosRadioMove_WorldWarHeading>The World War</PhobosRadioMove_WorldWarHeading>
+  <PhobosRadioMove_NoWorldWar>No World War is being fought.</PhobosRadioMove_NoWorldWar>
+  <PhobosRadioMove_Bloc>{NAME}, led by {LEADER}, {COUNT} factions: {MEMBERS}.</PhobosRadioMove_Bloc>
+  <PhobosRadioMove_ColonySide>Your colony fights in {NAME}.</PhobosRadioMove_ColonySide>
+  <PhobosRadioMove_ColonyOut>Your colony is in neither side.</PhobosRadioMove_ColonyOut>
+  <PhobosRadioMove_Occupied>{COUNT} towns are occupied, held by: {HOLDERS}.</PhobosRadioMove_Occupied>
+  <PhobosRadioMove_GoodwillKept>The goodwill from before the war of {COUNT} pairs of factions is kept for the peace.</PhobosRadioMove_GoodwillKept>
+  <PhobosRadioMove_KeepOrEnd>When you move, you choose: keep the war going under our rules, or end it with a ceasefire on the present lines.</PhobosRadioMove_KeepOrEnd>
+
+  <PhobosRadioMove_LostHeading>What has no form of ours</PhobosRadioMove_LostHeading>
+  <PhobosRadioMove_Mercenaries>{NAME}, a mercenary faction of RimPacts with {COUNT} people: ended, and its people leave the world.</PhobosRadioMove_Mercenaries>
+  <PhobosRadioMove_Mark>{MARK}, on {COUNT} people: taken off.</PhobosRadioMove_Mark>
+  <PhobosRadioMove_NotCarried>RimPacts' war scores, its {PLANS} planned attacks and its {RECORDS} records of past wars are not carried: ours measures afresh.</PhobosRadioMove_NotCarried>
+</LanguageData>

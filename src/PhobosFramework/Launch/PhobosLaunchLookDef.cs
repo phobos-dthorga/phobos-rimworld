@@ -75,6 +75,13 @@ public class PhobosLaunchLookDef : Def
     public float flashSize = 5f;
     /// <summary>The glow lighting the ground round the launcher after ignition, in cells; 0: none.</summary>
     public float glowSize = 9f;
+    /// <summary>
+    /// The light its flame throws on the ground round the launcher at night, through the game's own light grid, in cells; 0: none (Framework
+    /// 0.655.0). Its colour is the flame's, as bright as the flame is solid, so a hydrogen flame lights little. It lasts
+    /// <see cref="groundLightTicks"/>, dimming once halfway.
+    /// </summary>
+    public float groundLight;
+    public int groundLightTicks = 120;
 
     // ---- A cold launch ----
     /// <summary>How long it is thrown before it lights.</summary>

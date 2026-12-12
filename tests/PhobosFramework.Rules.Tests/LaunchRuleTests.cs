@@ -120,4 +120,32 @@ public class LaunchRuleTests
         Assert.Equal(0f, LaunchRule.IgnitionShare(30, 30));
         Assert.Equal(0f, LaunchRule.IgnitionShare(0, 0));
     }
+
+    [Fact]
+    public void TheGroundIsLitOnlyInTheDark()
+    {
+        Assert.True(LaunchRule.DarkEnough(0.1f));
+        Assert.False(LaunchRule.DarkEnough(0.8f));
+    }
+
+    [Fact]
+    public void ALaunchLightFadesInTwoSteps()
+    {
+        Assert.Equal(1f, LaunchRule.LightShare(0, 120));
+        Assert.Equal(1f, LaunchRule.LightShare(59, 120));
+        Assert.Equal(0.6f, LaunchRule.LightShare(60, 120));
+        Assert.Equal(0f, LaunchRule.LightShare(120, 120));
+        Assert.Equal(0f, LaunchRule.LightShare(10, 0));
+    }
+
+    [Fact]
+    public void TrailsLingerInColdWetAirOnly()
+    {
+        Assert.Equal(1f, LaunchRule.TrailPersistence(25f, 1f, 0.7f));
+        Assert.Equal(1f, LaunchRule.TrailPersistence(-30f, 0f, 0.7f));
+        Assert.Equal(1f, LaunchRule.TrailPersistence(-30f, 1f, 0f));
+        Assert.Equal(2.05f, LaunchRule.TrailPersistence(-20f, 1f, 0.7f), 3);
+        Assert.Equal(2.05f, LaunchRule.TrailPersistence(-40f, 1f, 0.7f), 3);
+        Assert.Equal(1.375f, LaunchRule.TrailPersistence(-5f, 1f, 0.5f), 3);
+    }
 }
