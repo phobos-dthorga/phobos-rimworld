@@ -195,4 +195,32 @@ public class ReconRuleTests
         Assert.Equal(new[] { "a convoy" }, added);
         Assert.Equal(new[] { "a camp" }, gone);
     }
+
+    [Fact]
+    public void Neural_analysis_finds_what_the_first_work_up_misses()
+    {
+        double sharp = 0.6 / ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, false);
+        Assert.False(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Light, false, sharp, ReconRule.ByMachine));
+        Assert.True(ReconRule.Finds(ReconSeenKind.Convoy, ReconSense.Light, false, sharp, ReconRule.ByNeural));
+    }
+
+    [Fact]
+    public void Joined_pictures_add_what_each_shows()
+    {
+        // A convoy of vehicles a coarse light picture and a coarse radar picture each miss by eye, found in the two together.
+        double light = ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, true) * 0.6;
+        double radar = ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Radar, true) * 0.2;
+        Assert.True(light < ReconRule.ByEye && radar < ReconRule.ByEye);
+        Assert.Equal(light + radar, ReconRule.Fused(new[] { (ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, true), 0.6),
+            (ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Radar, true), 0.2) }), 9);
+        Assert.True(light + radar >= ReconRule.ByEye);
+    }
+
+    [Fact]
+    public void A_fight_comes_first_then_what_a_hostile_faction_holds()
+    {
+        Assert.Equal(0, ReconRule.Threat(ReconSeenKind.Fight, false));
+        Assert.Equal(1, ReconRule.Threat(ReconSeenKind.Camp, true));
+        Assert.Equal(2, ReconRule.Threat(ReconSeenKind.Town, false));
+    }
 }

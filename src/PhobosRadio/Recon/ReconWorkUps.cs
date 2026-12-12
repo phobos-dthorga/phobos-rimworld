@@ -29,7 +29,7 @@ public class ReconWorkUpWorker : ComputerJobWorker
         && map.GetComponent<MapComponent_PhobosDataStore>() is { } store && store.Reaches(at.parent);
 
     public override string? Finish(ComputerJob job, CompPhobosComputerJobs at) =>
-        PictureOf(job) is { } picture ? ReconPictures.WorkUp(picture, at.parent, ReconRule.ByMachine) : null;
+        PictureOf(job) is { } picture ? ReconPictures.WorkUp(picture, at.parent) : null;
 
     public override IEnumerable<ComputerJobOffer> Offers(CompPhobosComputerJobs at)
     {

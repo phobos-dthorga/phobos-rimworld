@@ -86,6 +86,24 @@ public static class ReconRule
     public const double ByMachine = 0.75;
 
     /// <summary>
+    /// What a work-up needs once Neural picture analysis is researched (Radio 0.437.0; the owner's far-future card of 13 Dec 2026, "All four"): half the
+    /// eye's [authored].
+    /// </summary>
+    public const double ByNeural = 0.5;
+
+    /// <summary>How far apart in time pictures of one place by different senses may be and still be joined by Picture fusion [authored: six hours].</summary>
+    public const double FusionWindowHours = 6;
+
+    /// <summary>
+    /// How plainly a thing shows in pictures joined together (Picture fusion): each picture's plainness to its sense times its sharpness, added, so
+    /// a thing neither picture shows alone may show in both [authored: a plain sum, an approximation of joining evidence].
+    /// </summary>
+    public static double Fused(IEnumerable<(double Plainness, double Sharpness)> looks) => looks.Sum(look => look.Plainness * look.Sharpness);
+
+    /// <summary>A find's place in a threat order (Neural picture analysis): a fight first, then what a hostile faction holds, then the rest.</summary>
+    public static int Threat(ReconSeenKind kind, bool hostile) => kind == ReconSeenKind.Fight ? 0 : hostile ? 1 : 2;
+
+    /// <summary>
     /// A work-up's job (RS10 with the computers kit's CK10 [authored]): a wide look 50 units and 2 GB; a close look 500 units and 8 GB, wide work a graphics part
     /// speeds; a signals log 80 units and 1 GB; a quick look a quarter of its picture's work, in the same memory.
     /// </summary>

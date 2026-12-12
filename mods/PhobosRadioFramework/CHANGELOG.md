@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.437.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Two far-future research projects for the recon work-up** (your card of 13 Dec 2026: all four; these two first). **Neural picture
+  analysis** lets a work-up find things in pictures twice as coarse as the eye reads, and lists its finds by threat. **Picture fusion**
+  reads pictures of one place by different senses, taken within six hours, together, so something too faint in each alone can show.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-far-future-research-first-two-radio-framework-0437))
+
 ## [0.436.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

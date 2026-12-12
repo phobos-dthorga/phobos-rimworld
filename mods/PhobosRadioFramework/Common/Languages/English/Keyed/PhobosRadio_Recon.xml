@@ -140,4 +140,5 @@
   <PhobosRadioRecon_ChangedNothing>Nothing has changed since the last picture.</PhobosRadioRecon_ChangedNothing>
   <PhobosRadioRecon_ChangedNew>New since the last picture: {LINES}.</PhobosRadioRecon_ChangedNew>
   <PhobosRadioRecon_ChangedGone>Gone since the last picture: {LINES}.</PhobosRadioRecon_ChangedGone>
+  <PhobosRadioRecon_FusedWith>Read together with the {FILES}.</PhobosRadioRecon_FusedWith>
 </LanguageData>

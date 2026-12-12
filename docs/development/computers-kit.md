@@ -14,8 +14,9 @@ as the way out. **Files and the home's store are built** (Framework 0.640.0, Rad
 mail as files, a rack as its home's store, the two full-store settings, and recon pictures read at a desktop; copies, lessons and drawings
 waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Radio Framework 0.429.0). **A computer's queue of jobs and research help are built** (Framework 0.649.0, Radio Framework 0.435.0; slice 7's first step,
 [as built](#jobs-and-research-help-as-built-framework-0649)), its notices on [one notice layer for all](notices.md). **The recon work-up is built** (Radio Framework 0.436.0; slice 7's second step,
-[as built](#the-recon-work-up-as-built-radio-framework-0436)). Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third), the far-future research and shared work (the rest of slice 7),
+[as built](#the-recon-work-up-as-built-radio-framework-0436)), with two of the four far-future research projects (Radio Framework 0.437.0).
+Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third), the persona core analyst, track prediction and shared work (the rest of slice 7),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
@@ -451,6 +452,19 @@ unless marked. Only the Radio Framework changed.
 | **Its notice** | **Recon work-ups**, one sender, on [the notice layer](notices.md): the computer, the picture, what it found and what changed. The radio log keeps the line, as an eye reading's |
 | **Its cost** (stated before it was built) | Nothing while no picture waits. Otherwise, every 250 ticks, a walk of each home's computers' queues and one sum for each picture not yet queued; the job itself is CK10's one sum a look |
 | **Seen in play** | `radio.recon-workup-queued` and `radio.recon-workup` (row 2408); `radio.recon-workup-compared` with `same` and `changed` (row 2409) |
+
+### The far-future research, first two (Radio Framework 0.437)
+
+The owner's card of 13 Dec 2026 took all four projects; two are built, both changing the work-up's reading. Costs, places and figures are the
+agent's [A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **Neural picture analysis** | Research after recon satellites and servers (Spacer, 3,000). **A work-up then needs half the eye's** (`ReconRule.ByNeural` 0.5 [authored]) and **lists its finds by threat**: a fight first, then what a faction hostile to the colony holds, then the rest (`ReconRule.Threat`; hostility read from the faction's name at the moment of reading) |
+| **Picture fusion** | Research after neural picture analysis and recon radar (Spacer, 3,500). **A work-up joins the other pictures of its place on the home's store by other senses** (light, heat, radar; never a signals log), the nearest in time of each within six hours [authored]. A thing counts as shown by the sum of its plainness times sharpness in each picture that holds a thing of the same kind and name (`ReconRule.Fused` [authored: a plain sum, an approximation of joining evidence]), so a convoy too faint in a coarse light picture and in a coarse radar picture alone can show in both. **Each joined picture is read with it**, its mark made, and its own work-up dropped: the join is done in the one job's time [A, a simplification] |
+| **Its cost** | Neural: a faction lookup by name for each thing in a picture, at the end of a job. Fusion: one pass over the waiting pictures at the end of a job. Nothing between jobs |
+| **Seen in play** | `radio.recon-workup-neural` (row 2416); `radio.recon-fused` with the senses joined (row 2417) |
+| **Still to build** | **Persona core analyst** (the game's persona core fitted to a rack as a part, reading beyond the best eye and running work-ups many times faster) and **track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures). The first needs a new part role in the kit; the second needs the pictures to keep what moved between them |
 
 ## Where the code would go
 

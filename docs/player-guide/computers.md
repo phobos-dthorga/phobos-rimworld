@@ -112,6 +112,9 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
 - **Recon pictures are worked up by themselves**: each picture on the home's store goes to the computer that would finish it soonest,
   and **Add a job** offers them too. A machine **finds more than the eye** in a coarse picture and says **what is new and what is gone**
   since the place's last picture. A picture a colonist reads first is not worked up.
+- **Neural picture analysis** (research) lets a work-up find things in pictures twice as coarse as the eye reads, and lists what it found
+  by threat: fights first, then what hostile factions hold. **Picture fusion** (research, after it and recon radar) reads pictures of one
+  place by different senses, taken within six hours, together: something too faint in each alone can show in both.
 - **How you hear of it**: each kind of notice has its row on the mail's **Who writes** page, marked **Computers**, where you choose how
   loud it is.
 

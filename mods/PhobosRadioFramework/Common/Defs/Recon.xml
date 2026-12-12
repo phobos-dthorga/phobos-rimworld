@@ -663,6 +663,38 @@
     <researchPrerequisite>PhobosRadio_SatelliteMissile</researchPrerequisite>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
   <!--
+    The far-future research for the work-up (Radio 0.437.0; docs/development/computers-kit.md, the owner's card of 13 Dec 2026, "All four"). Costs,
+    places and words are the agent's [A], for the owner to revise; the other two of the four come in a later step.
+  -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_NeuralPictureAnalysis</defName>
+    <label>neural picture analysis</label>
+    <description>Teach a computer to read recon pictures as a trained analyst would. A computer's work-up finds things in pictures twice as coarse as the eye can read, and lists what it found by threat: fights first, then what hostile factions hold.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+      <li>PhobosRadio_Servers</li>
+    </prerequisites>
+    <researchViewX>17.00</researchViewX>
+    <researchViewY>3.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_PictureFusion</defName>
+    <label>picture fusion</label>
+    <description>Join pictures of one place taken by different senses within six hours of each other. When a computer works up one, it reads the others on the home's store with it, and something too faint in each picture alone may show in them together.</description>
+    <baseCost>3500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_NeuralPictureAnalysis</li>
+      <li>PhobosRadio_ReconRadar</li>
+    </prerequisites>
+    <researchViewX>18.00</researchViewX>
+    <researchViewY>3.20</researchViewY>
+  </ResearchProjectDef>
+
+  <!--
     A recon picture worked up by a computer (Radio 0.436.0; docs/development/recon-satellites.md, RS10): its work and memory are set by the picture
     (ReconRule.WorkUp), so the figures here are only defaults. Words are the agent's [A], for the owner to revise.
   -->
