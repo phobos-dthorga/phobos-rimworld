@@ -138,6 +138,11 @@ public class RadioSettings : ModSettings
     /// aboard a satellite (a picture not taken is a picture lost), so it is not offered here.
     /// </summary>
     public StoreFull reconMemoryFull = StoreFull.OldestGoes;
+    /// <summary>
+    /// Radio 0.446.0 (docs/development/computers-kit.md, "The rogue persona core"): a persona core fitted in a rack grows restless unwatched, and now and then
+    /// turns on the colony. Graded high (turrets on colonists, a mechanoid raid, a lost core), so off by default (the owner's card of 13 Dec 2026).
+    /// </summary>
+    public bool personaCoresGoRogue;
     /// <summary>Radio 0.414.0 (RS20): a hostile faction whose satellite pictured a home lately aims its raids there at what it saw. On (the owner's card of 10 Dec 2026).</summary>
     public bool betterAimedRaids = true;
     /// <summary>
@@ -477,6 +482,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref othersLaunchSatellites, "othersLaunchSatellites", true);
         Scribe_Values.Look(ref reconMemoryFull, "reconMemoryFull", StoreFull.OldestGoes);
         Scribe_Values.Look(ref betterAimedRaids, "betterAimedRaids", true);
+        Scribe_Values.Look(ref personaCoresGoRogue, "personaCoresGoRogue");
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
         Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
@@ -579,6 +585,8 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Computing.DataFiles.Register(Recon.ReconFiles.Instance);
         // Radio 0.429.0: copies, lessons and drawings waiting to be printed, too.
         Phobos.Framework.Computing.DataFiles.Register(Services.PrintFiles.Instance);
+        // Radio 0.446.0: a persona core's restraint falls, and keepers are wanted, only while its rogue setting is on.
+        Phobos.Framework.Computing.ComputerMinds.Unrest = static () => Settings.personaCoresGoRogue;
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.
         HarmonyPatchApplier.ApplyEach(new Harmony(content.PackageId), typeof(RadioMod).Assembly, "[D'thorga Radio Framework]");
         RegisterSetup();
@@ -1021,6 +1029,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.414.0 (RS20): better-aimed raids, on (the owner's card of 10 Dec 2026: "Better-aimed raids, a setting, on").
         list.Check("PhobosRadio_SettingBetterAimedRaids".Translate(), ref s.betterAimedRaids, Defaults.betterAimedRaids,
             "PhobosRadio_SettingBetterAimedRaidsDesc".Translate());
+        // Radio 0.446.0: a persona core can go rogue, off (graded high, the owner's card of 13 Dec 2026).
+        list.Check("PhobosRadio_SettingPersonaCoresGoRogue".Translate(), ref s.personaCoresGoRogue, Defaults.personaCoresGoRogue,
+            "PhobosRadio_SettingPersonaCoresGoRogueDesc".Translate());
         // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
         list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
             "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate());

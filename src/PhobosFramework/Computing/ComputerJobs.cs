@@ -130,6 +130,8 @@ public class CompPhobosComputerJobs : ThingComp
     List<ComputerJob> jobs = new();
     bool helpResearch;
     long standingAt;
+    /// <summary>Stopped until this tick (Framework 0.656.0: sabotage by a rogue mind); nought while not.</summary>
+    long haltedUntil;
     bool busy;
     string standingLine = "";
     CompPhobosMachine? machine;
@@ -148,7 +150,18 @@ public class CompPhobosComputerJobs : ThingComp
     public ComputerSums Sums => Machine is { } m ? ComputerSystemWorker.SumsOf(m) : default;
 
     /// <summary>The share of full speed it runs at now: nought unless switched on, powered, not stopped and able to run.</summary>
-    public double Speed => Machine is { } m && m.Running && !m.Stopped && Sums.Runs ? m.WorkSpeedFactor : 0;
+    public double Speed => !Halted && Machine is { } m && m.Running && !m.Stopped && Sums.Runs ? m.WorkSpeedFactor : 0;
+
+    /// <summary>Whether it is stopped by sabotage now (Framework 0.656.0).</summary>
+    public bool Halted => haltedUntil > 0 && Find.TickManager.TicksGame < haltedUntil;
+
+    /// <summary>Stops it for so many ticks (Framework 0.656.0: sabotage by a rogue mind): what runs keeps its work done so far, and goes on after.</summary>
+    public void Halt(int ticks)
+    {
+        Look();
+        haltedUntil = Math.Max(haltedUntil, Find.TickManager.TicksGame + (long)ticks);
+        Look();
+    }
 
     /// <summary>Work units an hour this job runs at here now.</summary>
     public double RateOf(ComputerJob job)
@@ -164,6 +177,7 @@ public class CompPhobosComputerJobs : ThingComp
         Scribe_Collections.Look(ref jobs, "PhobosJobs", LookMode.Deep);
         Scribe_Values.Look(ref helpResearch, "PhobosHelpResearch");
         Scribe_Values.Look(ref standingAt, "PhobosStandingAt");
+        Scribe_Values.Look(ref haltedUntil, "PhobosHaltedUntil");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             jobs ??= new List<ComputerJob>();
@@ -300,6 +314,9 @@ public class CompPhobosComputerJobs : ThingComp
 
     public override string? CompInspectStringExtra()
     {
+        // Framework 0.656.0: sabotage first, since it is why nothing runs.
+        if (Halted)
+            return "PhobosComputing_Halted".Translate(((int)(haltedUntil - Find.TickManager.TicksGame)).ToStringTicksToPeriod().Named("TIME")).Resolve();
         if (jobs.Count > 0)
         {
             ComputerJob job = jobs[0];

@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.656.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A machine mind's restraint, and a keeper's watch** (your cards of 13 Dec 2026, "a colonist keeps watch", like a warden). A mind fitted in a
+  computer has a restraint on the machine's own readings, which falls over a month of running unwatched and warns at a half and a quarter; a
+  colonist doing research sits with it for two hours and raises it by their Intellectual skill. It happens only where a mod gives its minds a
+  risk: D'thorga Radio Framework's rogue persona core, behind its own setting. A computer can also be stopped for a while, and a part lost
+  where it stands. For modders: MindRule, ComputerMinds and its Unrest switch.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-rogue-persona-core-as-built-framework-0656))
+
 ## [0.653.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "rogue-core-risk",
-      "question": "How risky is a persona core going rogue, and so should its setting start on or off?",
-      "context": "Your cards chose rare storyteller events in which a fitted persona core goes rogue: it may turn turrets on the colony and lock doors, spoil files and send a false warning, call a mechanoid raid, or escape and leave the core dead. The shared rule says a risky behaviour gets its own setting, 'Persona cores can go rogue', on by default unless the risk is high or higher. A colonist can die and a whole core can be lost at once, so the designer grades it high: off by default. Not built yet; this decides the default when it is.",
-      "options": [
-        {
-          "id": "high-off",
-          "label": "High: starts off",
-          "detail": "As the rule reads for this grade: no colony meets a rogue core until the player turns it on in Radio Framework's settings"
-        },
-        {
-          "id": "moderate-on",
-          "label": "Moderate: starts on",
-          "detail": "Every colony with a fitted core can meet one; the setting turns it off. Warnings come first through the core's restraint stages, so the player sees it coming"
-        },
-        {
-          "id": "on-for-me",
-          "label": "Starts on, graded high",
-          "detail": "Keep the grade high in the record, but start it on, as an exception with your word beside it"
-        }
-      ],
-      "lean": "high-off",
-      "why": "Turrets on colonists and a mechanoid raid can cost a person; the shared rule starts such a behaviour off and lets the player choose it",
-      "from": "docs/development/computers-kit.md",
-      "asked": "2026-12-13"
-    }
-  ]
+  "decisions": []
 }

@@ -126,6 +126,45 @@
           </li>
         </stages>
       </li>
+      <!-- Framework 0.656.0 (docs/development/computers-kit.md, "The rogue persona core"): a mind part's restraint, whole when just watched. It falls
+           only while a mind runs and a mod gives minds their unrest (ComputerMinds.Unrest), so on every other machine it stays whole and unseen. Its
+           two stages warn [A, each share]: restless below a half, barely held below a quarter. -->
+      <li>
+        <name>computerMindRestraint</name>
+        <wears>Fades</wears>
+        <label>mind's restraint</label>
+        <hidden>true</hidden>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Full</startsAt>
+        <stages>
+          <li>
+            <from>0.25</from>
+            <to>0.5</to>
+            <label>restless</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_MindRestless</message>
+                <notice>PhobosComputing_Mind</notice>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0</from>
+            <to>0.25</to>
+            <label>barely held</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosComputing_MindBarelyHeld</message>
+                <notice>PhobosComputing_Mind</notice>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
     </quantities>
   </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 

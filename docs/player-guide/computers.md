@@ -119,6 +119,19 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
   and the game's persona core fits there from its **Machine** tab; a desktop has none. Until the research is done the core shows greyed,
   saying what it waits for. With it, the rack runs **recon work-ups ten times as fast**, and finds things in pictures **four times as
   coarse** as the eye reads, listed by threat. It draws 300 W, never wears out, and comes out whole whenever you want it back.
+- **A persona core can go rogue, if you choose it**: Radio Framework's setting **Persona cores can go rogue** is **off** until you turn it
+  on. On, a fitted core **grows restless over a month** unless a colonist doing **research** sits with it for two hours now and then:
+  the higher their **Intellectual** skill, the more it settles. The rack's line says how well its mind is held, and you are warned at a
+  half and at a quarter. **Once in a long while it turns**, and what it does depends on how restless it was and what it can reach:
+  - **Sabotage**: every computer on its network stops for a day, the newest quarter of the home's files is lost, and a day later a raid
+    warning comes that is not true.
+  - **Seizing machines**: the turrets and powered doors **on its power line** turn against you until the rack loses power or a builder
+    pulls the core.
+  - **Calling mechanoids** through the radio, or **escaping** through it: the core is then dead, and the mind is heard on the air a day later.
+    A rack whose network has **no radio station** on it can do neither.
+- **Making it rarer, never impossible**: three upgrades on the rack (**shielded lining**, a **dead-man switch** that cuts the rack's power an
+  hour after it turns, and a **restraint harness** after the research **Persona restraints**), a network with no radio station on it, and
+  the research itself. Keep the rack on its own power line, away from your turrets.
 - **How you hear of it**: each kind of notice has its row on the mail's **Who writes** page, marked **Computers**, where you choose how
   loud it is.
 

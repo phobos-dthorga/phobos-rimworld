@@ -37,6 +37,14 @@
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
 
   <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_Mind</defName>
+    <label>a computer's mind restless</label>
+    <description>A machine mind fitted in a computer has gone long unwatched and is growing restless. Somebody doing research should sit with it.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
     <defName>PhobosComputing_Heat</defName>
     <label>computers too hot</label>
     <description>A computer's parts are hot enough to slow it, or to stop it.</description>

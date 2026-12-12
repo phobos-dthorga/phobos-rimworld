@@ -36,6 +36,11 @@
   <PhobosComputing_RoleSupply>power supply</PhobosComputing_RoleSupply>
   <PhobosComputing_RoleCooler>cooler</PhobosComputing_RoleCooler>
   <PhobosComputing_RoleMind>mind</PhobosComputing_RoleMind>
+  <PhobosComputing_MindRestless>The mind in {MACHINE} is restless. Somebody doing research should sit with it.</PhobosComputing_MindRestless>
+  <PhobosComputing_MindBarelyHeld>The mind in {MACHINE} is barely held. Have somebody sit with it soon, or take it out.</PhobosComputing_MindBarelyHeld>
+  <PhobosComputing_MindWantsWatch>Its mind wants watching: held at {SHARE}.</PhobosComputing_MindWantsWatch>
+  <PhobosComputing_MindHeld>Its mind is held at {SHARE}.</PhobosComputing_MindHeld>
+  <PhobosComputing_Halted>Stopped by sabotage for {TIME}.</PhobosComputing_Halted>
 
   <PhobosComputing_TotalWork>Work an hour</PhobosComputing_TotalWork>
   <PhobosComputing_TotalWide>On wide work</PhobosComputing_TotalWide>

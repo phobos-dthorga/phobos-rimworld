@@ -16,9 +16,10 @@ waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Rad
 [as built](#jobs-and-research-help-as-built-framework-0649)), its notices on [one notice layer for all](notices.md). **The recon work-up is built** (Radio Framework 0.436.0; slice 7's second step,
 [as built](#the-recon-work-up-as-built-radio-framework-0436)), with two of the four far-future research projects (Radio Framework 0.437.0).
 **The persona core analyst is built** (Framework 0.653.0, Radio Framework 0.441.0; [as built](#the-persona-core-analyst-as-built-framework-0653)): a mind
-part role, a rack's mind slot, and the game's persona core as the part. **Designed, not built**: [the rogue persona core](#the-rogue-persona-core-designed)
-and [track prediction](#track-prediction-designed), from the owner's fourth round of cards. Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third), the rogue core, track prediction and shared work (the rest of slice 7),
+part role, a rack's mind slot, and the game's persona core as the part. **The rogue persona core is built** (Framework 0.656.0, Radio Framework 0.446.0;
+[as built](#the-rogue-persona-core-as-built-framework-0656)), behind a setting that starts off. **Designed, not built**:
+[track prediction](#track-prediction-designed), from the owner's fourth round of cards. Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third), track prediction and shared work (the rest of slice 7),
 a satellite's memory fitted before launch (the owner's answer of 13 Dec 2026, [below](#the-owners-cards-of-13-dec-2026)),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
@@ -386,6 +387,8 @@ The fourth round, for the last two far-future projects, on 13 Dec 2026 (asked by
 | **The core's cost and risk** (300 W [authored]) | The owner's words, in place of a choice: **"I'm more thinking we could perhaps involve the storyteller here, and have events (that are albeit rare) where the persona core can go rogue and dangerous. Possible, further, upgrades decrease this dangerous further but never truly eliminate it for good."** | **No threat, no wear** (the agent's lean). **Wears; a failed core is lost**. **In for good once fitted** |
 | **What a rogue core does**, several allowed | **All four**: **seizes nearby machines** (the agent's lean: turrets on the colony and powered doors locked on its power net, until a colonist cuts its power or pulls the core); **sabotages over the network** (computers on its data net stop, files on the store spoiled, false warnings for a few days); **calls the mechanoids** (a raid sized by the storyteller); **escapes the core** (it leaves by the radio's way out, the core dead, the mind heard later as a hostile signal) | None was left out |
 | **What lowers the chance**, never to nought, several allowed | **All four**: **rack upgrades** (the agent's lean); **no way out to the radio** (an air gap); **research**; **a colonist keeps watch**, with the owner's note: "kind'a like a warden suppressing slaves, I imagine! But instead of the social skill having a boost, it's the intellectual skill here that matters" | None was left out |
+| **The rogue core's risk** (asked again by card the same day, the designer's grade) | **High: starts off** (the agent's lean): its setting, Persona cores can go rogue, starts off | **Moderate: starts on**, the restraint's warnings letting the player see it coming. **Starts on, graded high**, as an exception |
+| **The dead-man switch's name** (a mod called Dead Man's Switch has a radio tie-in) | **Keep "dead-man switch"** | **"Kill switch"** (the agent's lean). **"Power cut-out"** |
 | **What a track prediction says** | **A line plus a map patch** (the agent's lean): heading, pace and when it would reach the nearest home or town ahead, give or take, in the work-up's notice; a soft patch on the world map where it should be now, as wide as the margin, fading as it grows | **A line in words only**. **Heading and pace only**, no place and no time |
 | **Which movers, and when loud** | **Every mover, loud if coming** (the agent's lean): every caravan, convoy, fleet and raid a picture shows twice; loud only when the track heads for one of the player's homes | **Every mover, all alike**. **Hostile ones only** |
 | **What a prediction is built from** (never the game's own record of where a thing is going) | **Sightings, roads and towns**: follows the road it was seen on, and guesses that a trader heads for the nearest town ahead on it | **Sightings plus its road** (the agent's lean: the road only, no goal guessed). **Sightings only**: a straight line on the globe |
@@ -400,8 +403,8 @@ step).
 ## The persona core analyst, as built (Framework 0.653)
 
 The third far-future project, on Framework 0.653.0 and Radio Framework 0.441.0, with the owner's cards above. Figures and placements are the
-agent's [A] unless marked. **Its risk, the rogue core, is [designed below](#the-rogue-persona-core-designed) and not built yet**: until it is, a
-fitted core carries none.
+agent's [A] unless marked. **Its risk, the rogue core, is [built since](#the-rogue-persona-core-as-built-framework-0656)** (Framework 0.656.0), behind a
+setting that starts off.
 
 | Piece | As built |
 | --- | --- |
@@ -415,21 +418,34 @@ fitted core carries none.
 | **Its cost** (stated before it was built) | A sum over a machine's parts as before, one more case; nothing between looks |
 | **Seen in play** | `radio.recon-workup-mind` (row 2426); `computing.job-mind` with the multiplier (row 2427) |
 
-## The rogue persona core (designed)
+## The rogue persona core, as built (Framework 0.656)
 
 The owner's cards above: rare storyteller events in which a fitted persona core goes rogue, four ways it can, and four things that lower the
-chance without ever bringing it to nought. **Not built.** Everything here is the agent's [A] unless marked, for the owner to revise.
+chance without ever bringing it to nought. **Built** in Framework 0.656.0 (the restraint, the watch, a computer stopped and a part lost: the kit,
+game-free where it can be) and Radio Framework 0.446.0 (the incident, its four acts, the upgrades, the research and the setting). Everything here is
+the agent's [A] unless marked, for the owner to revise. The design as it was stated before the build is kept below; where the build differs, the
+table says so.
 
-**Risk, graded by the designer** (the shared rule "a riskier behaviour has its own setting"): **high**. Turrets turned on the colony and a
-mechanoid raid can cost a colonist, and the escape loses a persona core at once. So it has **its own setting, Persona cores can go rogue, which
-starts off**: the player who wants it chooses it. The grade is the designer's proposal until the owner confirms it; the question is in
-`config/decisions.json` ("rogue-core-risk").
+**Risk: high** (the designer's grade, **confirmed by the owner's card**, "High: starts off"). Turrets turned on the colony and a mechanoid raid can
+cost a colonist, and the escape loses a persona core at once. So it has **its own setting, Persona cores can go rogue** (Radio Framework, its
+satellites section), **which starts off**. With it off, a core's restraint never falls and nobody is called to watch it.
+
+**Where the build differs from the design**: the incident is an ordinary one, so `StoryMercy` is not used (the shared rule asks for one or the other).
+A seizure turns things to the mechanoids, or with none to the hostile ancients. A turning core that cannot do what it chose falls back to sabotage
+(no turrets or doors to seize, no way out), and one whose raid cannot be made escapes instead. The false warning comes **a day** after a sabotage
+[authored], from the nearest town of a faction not hostile to the colony, in the words of the radio's own raid warning. The escaped mind's signal comes
+a day after, on the radio log and a notice of its own, **A mind loose on the air**. Restraint is a hidden reading on the computer system
+(`computerMindRestraint`), shown in the rack's inspect line while minds have unrest. Where the code is: `Computing/Rules/MindRule.cs` and
+`Computing/ComputerMinds.cs` (the kit), `src/PhobosRadio/Minds/RogueCores.cs` and `mods/PhobosRadioFramework/Common/Defs/Minds.xml` (the radio).
+**Seen in play**: `computing.mind-watched` and the reading's stages (row 2433); `radio.rogue-core` by its act, with `radio.rogue-false-warning`,
+`radio.rogue-core-released` and `radio.rogue-core-signal` (rows 2434 to 2437), with dev actions **Persona core: restraint to a fifth (test)** and one
+for each act.
 
 | Piece | Design |
 | --- | --- |
 | **The core's restraint** (the owner's "a colonist keeps watch", like a warden's suppression) | A reading on the rack's computer system, on [the one systems model](machine-systems.md), from whole (just watched) to nought: it **falls over 30 days of running** [authored] and rises with a watch; its stages warn at a half ("restless") and a quarter ("barely held"), as wear's stages do |
-| **A watch** | A colonist doing **research** work, able to talk and with **Intellectual** skill, sits at the rack for two hours once its restraint is below seven tenths [authored], and raises it by a tenth plus a fiftieth for each level of Intellectual [authored]: a level 10 analyst gives three tenths. One at a time: the watch is one person at the rack's console (the many-hands rule's "one pair of hands") |
-| **The incident** | An ordinary incident, **Persona core goes rogue**, category small threat, rare (base chance [authored], 30 days at least between two), which any storyteller may pick and only while a working core is fitted in a rack of the player's on a map. Its chance is multiplied by `StoryMercy.Share()` and told to `StoryMercy.Note()`. **Which core**: the least restrained. **Dice**: whether and when it fires is the storyteller's, the strong reason being the owner's own card ("involve the storyteller"); **what the core does is not rolled** (below) |
+| **A watch** | A colonist doing **research** work, with use of their hands and **Intellectual** skill, sits at the rack for two hours once its restraint is below seven tenths [authored], and raises it by a tenth plus a fiftieth for each level of Intellectual [authored]: a level 10 analyst gives three tenths. One at a time: the watch is one person at the rack's console (the many-hands rule's "one pair of hands") |
+| **The incident** | An ordinary incident, **Persona core gone rogue**, category small threat, rare (base chance 0.4 [authored], 30 days at least between two), which any storyteller may pick and only while a working core is fitted in a rack of the player's on a map. **Which core**: the least restrained. **Dice**: whether and when it fires is the storyteller's, the strong reason being the owner's own card ("involve the storyteller"); **what the core does is not rolled** (below) |
 | **Its chance, never nought** | A quarter plus three quarters of how far its restraint has fallen, times each thing below; **never less than a twentieth** of the base, whatever is fitted [authored] |
 | **What lowers it** (the owner's "All four") | **Rack upgrades**, inside the case so they need no picture: a **shielded lining** (a half [authored]), a **dead-man switch** (seven tenths; and when it turns, the rack's power is cut after an hour [authored], ending a seizure by itself) and a **restraint harness** on the core (six tenths; needs the research below). **No way out to the radio**: a rack whose data net reaches no radio station, a half, and then it can neither call nor escape. **Research**: **Persona restraints**, Spacer, after Persona core analyst, at (19, 2.4), six tenths for every core. **A watch**: its restraint, above |
 | **What it does, from what it can reach and how restrained it was** (honest data: nothing rolled) | Restraint above two thirds: it **sabotages over the network**. Between a third and two thirds: it **seizes nearby machines** if any are on its power net, else sabotages. Below a third: with a way out to the radio it **calls the mechanoids** when the storyteller's points reach a mechanoid raid, else **escapes**; with no way out, it seizes, else sabotages |
@@ -439,7 +455,7 @@ starts off**: the player who wants it chooses it. The grade is the designer's pr
 | **Escapes the core** | It leaves by the radio's way out: the core in the rack is **dead** (the part gone, its slot empty) [A: no new item until a picture exists], and the mind is **heard later as a hostile signal** on the air, a line on the radio log and a notice, from the direction of the station that carried it out [A] |
 | **Its letter** | The game's letter for a threat: which core, what it did and what ends it (pull the core, cut its power) |
 | **The four questions** | **Lets** the player run a mind with care, at a price in watchers and upgrades; **stops** a core being free power; **changes** how a rack room is built (on its own power line, away from turrets, with an air gap) and who works there; **noticed by** the storyteller, the mechanoids, the turrets and doors, the notice layer and the radio log |
-| **Its cost** | **The restraint**: one subtraction at the computer's look (every 250 ticks), only on a rack with a mind. **The watch**: its work giver looks only at the map's racks with a mind, a short list kept as cores are fitted and taken out. **The incident**: its chance is read only when the storyteller weighs incidents, a walk of that short list. **A seizure**: a walk of the rack's power net once when it starts, and a check of the rack's power at each look while it lasts |
+| **Its cost** | **The restraint**: one subtraction at the computer's look (every 250 ticks), only on a rack with a mind. **The watch**: its work giver looks only at the map's buildings of the kinds whose chassis takes a mind (the game's list of things by kind: the server racks), and sums each one's parts. **The incident**: its chance is read only when the storyteller weighs incidents, the same walk. **A seizure**: a walk of the rack's power net once when it starts, and a check of the rack's power at each look while it lasts |
 
 ## Track prediction (designed)
 
@@ -548,7 +564,7 @@ agent's [A] unless marked.
 | **Picture fusion** | Research after neural picture analysis and recon radar (Spacer, 3,500). **A work-up joins the other pictures of its place on the home's store by other senses** (light, heat, radar; never a signals log), the nearest in time of each within six hours [authored]. A thing counts as shown by the sum of its plainness times sharpness in each picture that holds a thing of the same kind and name (`ReconRule.Fused` [authored: a plain sum, an approximation of joining evidence]), so a convoy too faint in a coarse light picture and in a coarse radar picture alone can show in both. **Each joined picture is read with it**, its mark made, and its own work-up dropped: the join is done in the one job's time [A, a simplification] |
 | **Its cost** | Neural: a faction lookup by name for each thing in a picture, at the end of a job. Fusion: one pass over the waiting pictures at the end of a job. Nothing between jobs |
 | **Seen in play** | `radio.recon-workup-neural` (row 2416); `radio.recon-fused` with the senses joined (row 2417) |
-| **Still to build** | **Persona core analyst**: built in Framework 0.653.0 ([as built](#the-persona-core-analyst-as-built-framework-0653)); its rogue core is [designed](#the-rogue-persona-core-designed). **Track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures): [designed](#track-prediction-designed), needing the pictures to keep what moved between them |
+| **Still to build** | **Persona core analyst**: built in Framework 0.653.0 ([as built](#the-persona-core-analyst-as-built-framework-0653)); its rogue core is [built](#the-rogue-persona-core-as-built-framework-0656) (Framework 0.656.0). **Track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures): [designed](#track-prediction-designed), needing the pictures to keep what moved between them |
 
 ## Where the code would go
 

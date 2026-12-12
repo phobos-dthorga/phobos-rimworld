@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.446.0] - 2026-12-13 - Draft
+
+**A new setting**: Persona cores can go rogue, in the satellites section, **off** by default.
+
+### Added
+
+- **A persona core can go rogue** (your cards of 13 Dec 2026: rare storyteller events, all four acts, all four ways to lower it, and "High: starts
+  off"). With the setting on, a core in a rack grows restless unless a researcher keeps watch, and now and then turns: it sabotages its network
+  and sends a false raid warning, seizes the turrets and doors on its power line until its power is cut or the core is pulled, calls mechanoids
+  through the radio, or escapes through it and is heard on the air. What it does follows how restless it was and what it can reach. Three rack
+  upgrades (shielded lining, dead-man switch, restraint harness), a network with no radio station, and the new research Persona restraints make
+  it rarer, never impossible.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-rogue-persona-core-as-built-framework-0656))
+
 ## [0.442.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed. The new notice kind, launch telemetry, is quiet until you choose otherwise on the mailbox's Senders page.

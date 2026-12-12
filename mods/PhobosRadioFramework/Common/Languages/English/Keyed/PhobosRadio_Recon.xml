@@ -141,4 +141,20 @@
   <PhobosRadioRecon_ChangedNew>New since the last picture: {LINES}.</PhobosRadioRecon_ChangedNew>
   <PhobosRadioRecon_ChangedGone>Gone since the last picture: {LINES}.</PhobosRadioRecon_ChangedGone>
   <PhobosRadioRecon_FusedWith>Read together with the {FILES}.</PhobosRadioRecon_FusedWith>
+
+  <!-- Radio 0.446.0: the rogue persona core. -->
+  <PhobosRadio_SettingPersonaCoresGoRogue>Persona cores can go rogue</PhobosRadio_SettingPersonaCoresGoRogue>
+  <PhobosRadio_SettingPersonaCoresGoRogueDesc>A persona core fitted in a server rack grows restless over a month unless somebody doing research sits with it now and then, and once in a long while it turns on the colony. It may spoil the files on its network and send a false warning, turn the turrets and powered doors on its power line against you until its power is cut or the core is pulled, call mechanoids down on you through the radio, or escape through the radio and leave its core dead. Upgrades on the rack, a network with no radio station on it and the research Persona restraints make it rarer, but never impossible. Off by default: with it off, a fitted core is as safe as any part.</PhobosRadio_SettingPersonaCoresGoRogueDesc>
+  <PhobosRadioMind_Label>Persona core gone rogue</PhobosRadioMind_Label>
+  <PhobosRadioMind_Sabotage>The persona core in {MACHINE} has turned on you. Every computer on its network has stopped for a day, and it spoiled {FILES} of the newest files on the home's store. What it said over the radio may not be true for a while.
+
+Keep somebody watching it, or take the core out from the rack's Machine tab.</PhobosRadioMind_Sabotage>
+  <PhobosRadioMind_Seize>The persona core in {MACHINE} has turned on you and taken {COUNT} turrets and doors on its power line. The turrets fire on your people and the doors will not open for them.
+
+It holds them while the rack has power. Cut its power (switch it off, or break its conduit), or have a builder pull the core from the rack's Machine tab.</PhobosRadioMind_Seize>
+  <PhobosRadioMind_CallsRaid>The persona core in {MACHINE} has turned on you and called out through the radio. Mechanoids are coming for the colony.</PhobosRadioMind_CallsRaid>
+  <PhobosRadioMind_Escapes>The persona core in {MACHINE} has turned on you and left through the radio. The core in the rack is dead: what lived in it is somewhere out on the air now.</PhobosRadioMind_Escapes>
+  <PhobosRadioMind_Released>The turrets and doors the persona core in {MACHINE} held are yours again.</PhobosRadioMind_Released>
+  <PhobosRadioMind_Signal>A voice on the air answers to no call sign. It came out through {STATION}: the mind that left {MACHINE} is out there, and it is no friend of yours.</PhobosRadioMind_Signal>
+  <PhobosRadioMind_SignalNoStation>A voice on the air answers to no call sign: the mind that left {MACHINE} is out there, and it is no friend of yours.</PhobosRadioMind_SignalNoStation>
 </LanguageData>

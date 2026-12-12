@@ -449,6 +449,23 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         DrawPartsAgain();
     }
 
+    /// <summary>
+    /// A part is lost where it stands, nothing put down (Framework 0.656.0: a machine mind that leaves the part it lived in). The first part of the role
+    /// whose item matches; whether one was found.
+    /// </summary>
+    public bool LosePart(string role, System.Func<ThingDef, bool>? which = null)
+    {
+        int found = parts.FindIndex(part => part.def != null && part.role == role && (which == null || which(part.def)));
+        if (found < 0) return false;
+        ThingDef item = parts[found].def!;
+        parts.RemoveAt(found);
+        Log.Record(new MachineLine(Find.TickManager.TicksGame, item.defName, role, MachineLine.TakenOutStage), Find.TickManager.TicksGame);
+        rest.Break();
+        UpdateNow();
+        DrawPartsAgain();
+        return true;
+    }
+
     // ---- Drawn by how full it is (Framework 0.633.0) ----
 
     PhobosMachineFillLooksExtension? FillLooks => parent.def.GetModExtension<PhobosMachineFillLooksExtension>();
