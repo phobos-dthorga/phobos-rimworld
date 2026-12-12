@@ -8,6 +8,8 @@ slices 1 and 2), since heat is one system of that model (MS13, the owner's card 
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
 figures against real sources: [computers-kit-sources.md](computers-kit-sources.md).
+**From 12 Dec 2026 the whole kit, its built rules included, is held to [the one systems model](machine-systems.md) wherever it fits**
+(the owner's rule: [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)).
 A working mock-up of the parts, heat, power and transfer figures is a private page, linked under [the mock-up](#the-mock-up).
 
 The owner, 10 Dec 2026 [O]: **"I wish to create a unified computers and servers kit/framework that other modders can benefit from
@@ -19,6 +21,13 @@ from a named source; [authored] a gameplay figure of ours; [unverified] from mem
 
 ## Read this first
 
+- **The kit uses the one systems model for vehicles and buildings wherever it makes sense** (the owner, 12 Dec 2026 [O]: "The
+  computer (and server) kit we are building MUST make use of the unified, one systems model for vehicles and buildings wherever it
+  makes appropriate sense to do so"; and of what was already built, "Can this be applied retroactively too?", answered yes). A
+  computer is a machine on the model, never a model of its own: what the model already does (power drawn, heat, wear and its
+  settings, stages, services, the log, the alert, the window, timing) the kit uses; what is only a computer's (slots, jobs, files,
+  the network) stays the kit's. Piece by piece, and what it changes in the three rules built before the rule:
+  [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026).
 - **The order of work, from 12 Dec 2026** [O, card "Rules first, then model"]: the game-free rules first (built, Framework 0.624.0);
   then the shared machine model's slices 1 and 2; then heat lands as MS13 and the desktop and server rack come with it, in the Radio
   Framework, with their pictures. **The hand-off of 11 Dec 2026 (`.local/handoff/2026-12-11-computers-kit-slice-5.md`) is out of date
@@ -45,6 +54,56 @@ from a named source; [authored] a gameplay figure of ours; [unverified] from mem
   cores), Vanilla Furniture Expanded and its props (computers and server racks as furniture), Vanilla Gravship Expanded (a flight
   computer). None is a computers framework. Our Def names keep the `Phobos` prefix, so none clashes. **Each is a possible tie-in,
   never a dependency**; an author's furniture rack could carry our chassis part by a patch of ours, on the owner's word.
+
+## On the one systems model (the owner's rule of 12 Dec 2026)
+
+The owner [O]: **"MUST make use of the unified, one systems model for vehicles and buildings wherever it makes appropriate sense to
+do so"**, and **retroactively too**. The model's own rule is the same in small: one shared model, "while each keep to the most
+minimal, unique parts" ([machine-systems.md](machine-systems.md), the owner's card of 11 Dec 2026). What the model has today [C, read
+12 Dec 2026]: the core's `Machines/` folder (Framework 0.625.0), `IMachineHost` (MS3), the building comp `CompPhobosMachine` with
+`PhobosBuildingSystemDef` (MS4, Framework 0.629.0), readings that wear (`QuantityWear`, Framework 0.627.0) scaled by the settings
+"Parts of working machines wear" and "How fast they wear" (`MachineWear`), stages (`MachineStages`), a builder's service
+(`MachineService`), one log (`MachineLog`), `Effect_PushHeat` and `Effect_WorkSpeed`. Still to come in slice 2 and after: setting a
+building's own draw, its noise and messages (MS6), the power-net ledger (MS7), shedding (MS8), the window (MS11), building parts.
+
+### Each piece of the kit, and where it lives
+
+Every placement below is the agent's reading of the owner's rule [A], for the owner to revise.
+
+| Kit piece (rows) | On the model as | Stays the kit's own |
+| --- | --- | --- |
+| **The machine** (CK1, CK9) | A building with `CompPhobosMachine` (MS4) carrying a computer system, a `PhobosBuildingSystemDef`. **No comp of the kit's own for the machine** (CK36 is amended to match) | The chassis and its slots (`PhobosComputerChassisExtension`); the parts as items (`PhobosComputerPartExtension`) |
+| **Power drawn** (CK7, CK9's idle third) | The model's "sets its own draw" (MS6), on the net's ledger (MS7) | The sum: parts ÷ the supply's efficiency, and the supply's refusal (`ComputerPartsRule`) |
+| **Shedding** (CK9) | The model's shedding for our buildings (MS8), which is the shared stored-charge rule | The line saying which job a shed server stopped |
+| **Heat** (MH1 to MH8) | One system of the model (MS13, already the owner's card of 12 Dec 2026): heat into the room by the shared `Effect_PushHeat`; the parts' temperature, slowing and safe stop as the system's readings and stages; the machine's speed through `Effect_WorkSpeed`'s pattern | The sums (`MachineHeatRule`: the cooler's figure, 85, 100 and 90 °C, a real watt's scale) |
+| **Part wear** (CK8) | **Each part's worn hours a reading that rises** (`wears = Rises`), so the two wear settings govern it as they govern every machine's; warning at 80%, slowing at 90% and failure as **stages**; a worn part replaced as a **builder's service** or by refitting | The rate (`PartWearRule`): twice as fast while hot; a disk by the room's temperature, only past 60 °C |
+| **Warnings** (CK8, MH4) | The one alert, "Machine needs seeing to", and the machine log (MS10): a part worn, a part failed, shut down hot | A disk nearly full (CK14) is the store's, not the machine's: the store's page says it |
+| **The machine's pane** (MH6, CK9's totals) | The building's window (MS11): cards, stage words and graphs, as every machine of ours | The fitting window (slots as tiles, a refusal beside its button) |
+| **Radio noise** (CK24, CK26) | The model's noise (MS6) into [machine noise](radio-machine-noise.md)'s layers | Which band and how much (the radio's figures) |
+| **Its cost** (CK23, CK38) | A `PhobosTiming` section and a cost line for each computer kind (MS15) | — |
+| **On a vehicle** | A computer system is written once and runs on either host (`IMachineHost`): a command truck's server rack, a laptop dock in a cab [A, each on its own word] | — |
+
+**Not on the model, because it is not a machine's physics** [A]: files, disks' room, copies and arrays (CK13 to CK18, CK37); jobs and
+queues (CK10 to CK12); the network graph and transfers (CK17, CK19 to CK28); the uses (CK29 to CK35). These are records and graphs.
+They **read** the model's results (a machine's speed after heat and wear, whether it has power) and never keep a copy of them. A
+laptop **carried** is not a host (the model has buildings and vehicles); on its desk it is a building and may carry the computer
+system [A].
+
+### Applied to what was built before the rule
+
+The three rules of Framework 0.624.0 are game-free and **nothing in play uses them**, so no save, setting or player's machine
+changes. What the rule does to each:
+
+| Built | What changes | When |
+| --- | --- | --- |
+| `MachineHeatRule` | Nothing in its sums: the MS13 system calls it | With the first machine |
+| `ComputerPartsRule` | Nothing in its sums: its draw at the wall becomes the model's draw (MS6) | With the first machine |
+| `PartWearRule` (Computing) | **The one that sat outside the model.** It ignored both wear settings, and its own ladder (`State`, `HoursToNextState`) repeats what stages do. Its rate stays; worn hours become a reading that rises, and the ladder becomes the system's stages, so it never stands beside them as a second copy. **It is renamed then** (a second `PartWearRule`, for vehicle parts' shares, lives in `Phobos.Framework.Vehicles.Rules`), while its names are not yet promised in `stability.md` | With the first machine, in the same change |
+
+**What this means for a disk's data** [A, a question on the Decisions page]: under the model, "Parts of working machines wear" off
+means nothing wears through use, so **a disk would never fail of age**, and lose no data that way; fire, a raid or a hit still can.
+The owner's card of 10 Dec 2026 gave data loss no setting of its own, and that still holds: no setting is added. The question is only
+whether the shared wear setting reaches disks too.
 
 ## The machine: a chassis with slots (CK1 to CK9)
 
@@ -198,7 +257,8 @@ they are changed there on the owner's word, this record's tables change in the s
 
 | Row | What | Notes |
 | --- | --- | --- |
-| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; comps any building can carry; a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
+| CK36 | **The kit for others**, in the UI kit's pattern: a folder `src/PhobosFramework/Computing/` [A] held apart by a test, using no radio; Def types for chassis, parts and kinds of job; **a computer system on the shared model's machine comp, not a comp of the kit's own**
+(the owner's rule of 12 Dec 2026, [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026)); a register for network kinds and gateways (the radio registers its own); a guide `docs/modding/computers-kit.md` with a worked example held true by a test; an example mod; names promised in `docs/modding/stability.md` | The radio's parts (wireless by link budget, the gateway, noise) are in Radio and reach the kit through its registers. Without the radio, wireless uses a plain range figure and there is no way out |
 
 ## The owner's cards of 12 Dec 2026
 
@@ -222,7 +282,8 @@ work; the other four answered what [the sources note](computers-kit-sources.md) 
   `PhobosComputerChassisExtension` on a building, read into the rules' figures, with config errors for impossible figures). Tests in
   `tests/PhobosFramework.Rules.Tests`; `tests/test_computing_kit_apart.py` holds `Computing/` apart from the radio (CK36). **No Def of
   ours uses the extensions yet**, and the names are not yet promised in `docs/modding/stability.md`.
-- **Framework, `Computing/`** (the kit, to come): the machine's comp on the shared model's building layer, jobs, files, the network
+- **Framework, `Computing/`** (the kit, to come): the computer system on the shared model (`CompPhobosMachine`; worn hours as readings
+  that rise, the ladder as stages, the draw as MS6's), jobs, files, the network
   graph, cable and switch logic, the windows on the UI kit. **`Rules/`** to come: `ComputeRule` (memory per job, shared work),
   `TransferRule` (slowest hop; DL2's sums, which move here from Radio in the same change as their second user), game-free with tests.
 - **Framework, heat**: one system of the shared machine model (MS13), not a comp of its own (the owner's card of 12 Dec 2026).

@@ -31,6 +31,32 @@
       "why": "It is what the design row asks for, works without any other mod, and gives orbit radar (RD33) a use beyond finding things; a dazzler is a fine later addition",
       "from": "docs/development/recon-satellites.md",
       "asked": "2026-12-12"
+    },
+    {
+      "id": "computers-disk-wear-setting",
+      "question": "Should \"Parts of working machines wear\" reach a computer's disks too (CK8), now that computers are machines on the one systems model?",
+      "context": "The owner's rule of 12 Dec 2026 puts the computers kit on the shared model, built rules included. Under the model, wear off means nothing wears through use. A disk is a part of a working machine, so with wear off it would never fail of age and lose no data that way; fire, a raid or a hit still could. The owner's card of 10 Dec 2026 gave data loss no setting of its own, and no setting is added either way.",
+      "options": [
+        {
+          "id": "setting-reaches-disks",
+          "label": "Yes: the wear setting covers disks like every part",
+          "detail": "One rule for every machine. With wear off, disks never wear out; damage still destroys them and their data"
+        },
+        {
+          "id": "disks-always-wear",
+          "label": "No: disks wear whatever the setting",
+          "detail": "Keeps data loss by age in every game, as the card of 10 Dec read; one exception to the shared wear setting, said beside it in the settings window"
+        },
+        {
+          "id": "ask-at-arrays",
+          "label": "Decide when arrays (CK37) are built",
+          "detail": "Disks follow the setting until then; looked at again when RAID gives players a way to insure against failure"
+        }
+      ],
+      "lean": "setting-reaches-disks",
+      "why": "It is what the owner's rule asks for: one model and one meaning for the wear setting. A player who turned wear off has chosen no wear-out; an exception for disks would surprise them",
+      "from": "docs/development/computers-kit.md",
+      "asked": "2026-12-12"
     }
   ]
 }

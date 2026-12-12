@@ -13,6 +13,10 @@ our code on 11 Dec 2026.
 
 ## Read this first
 
+- **The computers kit is held to this model wherever it fits, its built rules included** (the owner, 12 Dec 2026 [O]: the kit "MUST
+  make use of the unified, one systems model for vehicles and buildings wherever it makes appropriate sense", and retroactively). A
+  computer is a system on `CompPhobosMachine`; piece by piece in
+  [the computers kit](computers-kit.md#on-the-one-systems-model-the-owners-rule-of-12-dec-2026).
 - **Our buildings only, for now** [O]. Other mods' and the game's buildings wait until the cost is measured in the owner's game.
 - **One model, shared** [O]. Vehicles and buildings run the same quantities, flows, stages, parts, wear, log and history from D'thorga
   Framework's core. **Each side keeps only what is its own**: a vehicle its engine, wheels and Vehicle Framework; a building its power net,
