@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T06:15:19Z",
+ "checked": "2026-12-12T08:12:18Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -122,26 +122,6 @@
    "ours": "src/PhobosFactory/Services/BillRepair.cs:63",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "PipeSystem: skip an idle bill whose ingredients are not on the map"
-  },
-  {
-   "commit": "a72a70d0",
-   "date": "2026-11-11",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/a72a70d0",
-   "member": "CompResourceStorage.AmountCanAccept",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosMedical/Equipment/Patches/MedicalPatches.cs:16",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Added a virtual property to disable accepting contents for pipe net storages"
-  },
-  {
-   "commit": "910dfe7e",
-   "date": "2026-11-11",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/910dfe7e",
-   "member": "CompResourceStorage.AmountCanAccept",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosMedical/Equipment/Patches/MedicalPatches.cs:16",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Pipenet: stunned by EMP checks"
   },
   {
    "commit": "e88d090e",
@@ -272,26 +252,6 @@
    "ours": "src/PhobosFramework.Vehicles/Service/UpgradeAnyOf.cs:74",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-412: Add upgrade research prerequisite check.  Require research prerequisites to all be"
-  },
-  {
-   "commit": "ecf7820d",
-   "date": "2026-11-11",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ecf7820d",
-   "member": "RGBMaterialPool.Release",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosPatches.Harrier/DisassemblyTrace.cs:272",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-409: Fix shader swapping mid-draw for gui draws through TextureDrawer. Waylith IMGUI do"
-  },
-  {
-   "commit": "ecf7820d",
-   "date": "2026-11-11",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ecf7820d",
-   "member": "VehiclePawn.GenerateGraphic",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosPatches.Harrier/DisassemblyTrace.cs:297",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-409: Fix shader swapping mid-draw for gui draws through TextureDrawer. Waylith IMGUI do"
   }
  ],
  "format": 1,
