@@ -1,0 +1,51 @@
+{
+  "file": "computer-cooler-tower-1.png",
+  "sha256": "1dc6563dfc4d89cb3efe5ac55c6cfe6b15f6802e2bfd483734bb4c1d1d4df9ea",
+  "date": "2026-12-12T22:10:05",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a big computer tower cooler seen from above: a tall rectangular stack of thin silver aluminium fins with copper heat pipe tips showing on top, and a square brown fan clipped to one side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/computers-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 278,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 214
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2034
+  },
+  "cost_usd": 0.0543,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 30.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+      "sha256": "845057ef952ea0381a49e1e2fdc897cfce35c5e76bd2bf6e0efc6c04cf0abd33",
+      "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+[
+  {
+    "name": "computer-desktop",
+    "title": "Desktop computer, a 2x1 desk with a computer (PhobosRadio_Desktop)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/RadioTerminal.png",
+        "role": "our approved radio terminal desk, seen from above: match its style, outline weight, steel and olive palette and desk-top layout only; draw a different, lighter grey office desk with a desktop computer, not a radio"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_Desktop: a desktop computer, a building 2 by 1 cells (Graphic_Multi would need facings: shipped as Graphic_Single, no rotation)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/Desktop.png",
+      "size": "a 2x1 building drawn at 2 by 1 cells; requested at 1536 by 1024, shipped at 256 by 128",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of: a 2 by 1 office desk with a desktop computer on it, seen from above: a long light grey steel desk top with rounded corners and a thin darker rim; on its left two thirds a flat monitor seen from above as a slim dark bar on a small round stand, a full keyboard and a mouse on a small pad; on the right third a tall computer case lying on the desk, seen from above as a long steel grey box with a big round fan grille and a row of small vent slots, and a short bundle of cables running from it to the monitor.\n\nWide canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-server-rack",
+    "title": "Server rack, a 1x1 cabinet of servers (PhobosRadio_ServerRack)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/RadioTerminal.png",
+        "role": "our approved radio terminal desk, seen from above: match its style, outline weight and steel palette only; draw a completely different object, a tall server cabinet"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_ServerRack: a server rack, a building 1 by 1 cells, tall (Graphic_Single, drawSize 1 by 1.6)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/ServerRack.png",
+      "size": "a 1x1 building drawn at 1 by 1.6 cells; requested at 1024, shipped at 160 by 256",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick",
+      "aspect": "5:8"
+    },
+    "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of: a tall steel server rack cabinet standing upright, seen from in front and a little above: a dark steel grey frame with a perforated front door left open to show eight thin server units stacked one above another, each a flat steel drawer with a row of tiny green and amber lights and small drive bays; a perforated top with a fan grille; four small levelling feet.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-processor-plain",
+    "title": "Processor, plain (PhobosRadio_PartProcessorPlain)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartProcessorPlain: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/ProcessorPlain.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a single square computer processor chip: a green circuit board square with a smaller silver metal lid in its centre and a fine border of gold contact dots round the lid.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-processor-fast",
+    "title": "Processor, fast (PhobosRadio_PartProcessorFast)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartProcessorFast: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/ProcessorFast.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a large square high-end computer processor chip: a dark green circuit board square, larger and thicker than a plain chip, with a broad polished silver metal lid that has a raised rim and a small notch at one corner.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-graphics-card",
+    "title": "Graphics card (PhobosRadio_PartGraphicsCard)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartGraphicsCard: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/GraphicsCard.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a long computer graphics card lying flat: a long dark grey shroud with two big round fans side by side, a gold edge connector strip along its lower edge and a steel bracket at one end.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-memory-small",
+    "title": "Memory, small (PhobosRadio_PartMemorySmall)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartMemorySmall: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/MemorySmall.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a single short stick of computer memory lying flat: a thin green circuit board strip with four black chips in a row and a gold contact edge along its lower side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-memory-large",
+    "title": "Memory, large (PhobosRadio_PartMemoryLarge)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartMemoryLarge: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/MemoryLarge.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: two long sticks of computer memory side by side, lying flat: each a thin board strip covered by a dark blue metal heat spreader with a gold contact edge.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-hard-disk",
+    "title": "Hard disk (PhobosRadio_PartHardDisk)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartHardDisk: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/HardDisk.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a 3.5 inch computer hard disk lying flat: a rectangular silver aluminium case lid with a round raised platter shape pressed into it, six screws round its edge and a small green circuit board corner.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-solid-state",
+    "title": "Solid-state disk (PhobosRadio_PartSolidState)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartSolidState: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SolidState.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a small slim 2.5 inch solid-state disk lying flat: a plain dark grey metal rectangle with rounded corners, a raised square panel on its face and a small connector notch at one end.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-tape-old",
+    "title": "Tape drive, old (PhobosRadio_PartTapeOld)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartTapeOld: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/TapeOld.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a chunky old computer tape drive lying flat with one tape cartridge beside it: a beige-grey box with a wide slot at its front and a square dark blue tape cartridge.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-tape-modern",
+    "title": "Tape drive, modern (PhobosRadio_PartTapeModern)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartTapeModern: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/TapeModern.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a slim modern computer tape drive lying flat with one tape cartridge beside it: a black steel box with a narrow slot and a small green light, and a square teal tape cartridge.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-network-card",
+    "title": "Network card (PhobosRadio_PartNetworkCard)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartNetworkCard: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/NetworkCard.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a small computer network card lying flat: a short green circuit board with one chip, a steel bracket at one end holding one square cable socket, and a gold edge connector.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-supply-small",
+    "title": "Power supply, small (PhobosRadio_PartSupplySmall)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartSupplySmall: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SupplySmall.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a small computer power supply box lying flat: a plain light grey steel box with a round fan grille on its top and a short bundle of coloured wires coming out of one side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-supply-medium",
+    "title": "Power supply, medium (PhobosRadio_PartSupplyMedium)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartSupplyMedium: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SupplyMedium.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a computer power supply box lying flat: a dark grey steel box with a large round fan grille with a bronze rim on its top and a neat bundle of black sleeved cables out of one side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-supply-large",
+    "title": "Power supply, large (PhobosRadio_PartSupplyLarge)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartSupplyLarge: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SupplyLarge.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a large computer power supply box lying flat: a long black steel box with a large round fan grille with a gold rim, heat sink fins along one edge and several black sleeved cables out of one side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-cooler-stock",
+    "title": "Cooler, stock fan (PhobosRadio_PartCoolerStock)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartCoolerStock: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/CoolerStock.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a small round stock computer chip cooler: a short round black fan with a plain grey hub, sitting on a square aluminium finned block, seen from above.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-cooler-tower",
+    "title": "Cooler, tower (PhobosRadio_PartCoolerTower)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartCoolerTower: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/CoolerTower.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a big computer tower cooler seen from above: a tall rectangular stack of thin silver aluminium fins with copper heat pipe tips showing on top, and a square brown fan clipped to one side.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  },
+  {
+    "name": "computer-cooler-liquid",
+    "title": "Cooler, liquid loop (PhobosRadio_PartCoolerLiquid)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png",
+        "role": "our approved item from the same game: match its outline weight, shading, olive and steel palette and finish only; draw a completely different object"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_PartCoolerLiquid: a computer part lying in a stockpile, fitted into a desktop or a server rack (computers-kit.md, CK2 to CK7)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/CoolerLiquid.png",
+      "size": "one cell, drawn at 0.7; 128 by 128 px",
+      "why": "in the game world, so the paid route (the owner's rule); one try each (the owner, 5 Dec 2026: one try, the tries have been very similar), the owner picks one card each; the Defs ship with the pick"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: a computer liquid cooling loop lying flat: a long black radiator with two round fans, two black rubber hoses curving from it to a small round pump block with a copper base.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+  }
+]

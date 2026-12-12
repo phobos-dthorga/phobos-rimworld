@@ -1,0 +1,51 @@
+{
+  "file": "computer-desktop-1.png",
+  "sha256": "23410b986a7f78d43eaef6b6b83e061c367be153f6a8087b525d5c08e6294312",
+  "date": "2026-12-12T21:36:49",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of: a 2 by 1 office desk with a desktop computer on it, seen from above: a long light grey steel desk top with rounded corners and a thin darker rim; on its left two thirds a flat monitor seen from above as a slim dark bar on a small round stand, a full keyboard and a mouse on a small pad; on the right third a tall computer case lying on the desk, seen from above as a long steel grey box with a big round fan grille and a row of small vent slots, and a short bundle of cables running from it to the monitor.\n\nWide canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/computers-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 678,
+    "input_tokens_details": {
+      "image_tokens": 384,
+      "text_tokens": 294
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2050
+  },
+  "cost_usd": 0.0457,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 25.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/RadioTerminal.png",
+      "sha256": "1baa9cb2b192feafec169e5512361f1edc7825d0b8b1968309b6ae874085a198",
+      "role": "our approved radio terminal desk, seen from above: match its style, outline weight, steel and olive palette and desk-top layout only; draw a different, lighter grey office desk with a desktop computer, not a radio"
+    }
+  ]
+}
