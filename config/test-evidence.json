@@ -659,6 +659,7 @@
       "it is lost": [{"key": "computing.store-full", "variant": "refused"}]
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
+    "2396": {"parts": {"on the store": [{"key": "computing.store-copied", "variant": "Copy"}], "printed at a desktop": [{"key": "radio.printed-at-computer"}]}},
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
