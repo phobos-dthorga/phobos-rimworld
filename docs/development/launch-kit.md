@@ -346,6 +346,22 @@ Framework 0.655.0 and Radio Framework 0.445.0, the third of the owner's four pic
 - **Cost, stated before it was built**: at most three changes to the light grid a launch (lit, dimmed, out), each relighting about the
   light's radius round the pad, and none by day or under a roof. Nothing is saved: a game loaded mid-launch starts with no light.
 
+## Trails in cold, wet air (13 Dec 2026)
+
+Framework 0.657.0, the last of the owner's four picks of 13 Dec 2026 ("Cold, humid air: longer trails").
+
+- **What it is** [C]: a launch's smoke column and ground cloud last longer in cold, wet air, read once as the motor lights. A motor's exhaust
+  is full of water vapour, which condenses into cloud the colder and wetter the air, as breath does on a winter morning
+  (`LaunchRule.TrailPersistence`). Nothing longer at 10 °C or warmer, or in dry air; the full effect at -20 °C or colder in saturated air
+  [authored].
+- **By propellant**: the longest is up to 1 + 1.5 times the propellant's `humidThickens` [authored], so hydrogen's trail, nearly all water,
+  can last about twice as long; an aluminised solid's 1.75 times; kerosene's 1.3; a hypergolic's 1.15. Humidity is the same approximation as
+  the thicker smoke's (rainfall, rain, wet ground).
+- **A labelled simplification**: high above, a contrail forms by the same rule (the Schmidt-Appleman criterion), but a launch's trail on the
+  map is drawn near the ground, so the ground's air is read.
+- **The budget counts it**: a play's puffs are booked for their longer life, so the map's smoke budget still presses when it should.
+- **Cost, stated before it was built**: one temperature reading as a motor lights; then a multiplication a tick.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

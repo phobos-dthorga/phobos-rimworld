@@ -118,6 +118,25 @@ public static class LaunchRule
 
     static float Clamp01(float value) => value < 0f ? 0f : value > 1f ? 1f : value;
 
+    /// <summary>The air's temperature at and above which a trail lasts no longer for the cold, and the one at which the cold counts in full, °C [authored].</summary>
+    public const float WarmTrailCelsius = 10f, ColdTrailCelsius = -20f;
+    /// <summary>How much longer a trail of the wettest exhaust lasts in saturated air at <see cref="ColdTrailCelsius"/>, against a warm dry day [authored].</summary>
+    public const float MostTrailPersistence = 1.5f;
+
+    /// <summary>
+    /// How much longer a launch's trail lasts in this air (Framework 0.657.0; the owner's card of 13 Dec 2026: "Cold, humid air: longer trails"): a
+    /// motor's exhaust is full of water vapour, which condenses into cloud the colder and wetter the air, as breath does on a winter morning, so its
+    /// trail lingers. 1 in warm or dry air, up to 1 + <see cref="MostTrailPersistence"/> times <paramref name="takesWater"/> (the propellant's
+    /// <c>humidThickens</c>: a hydrogen engine's exhaust is nearly all water) in saturated air at <see cref="ColdTrailCelsius"/> or colder. A labelled
+    /// simplification: high above, a contrail forms by the same rule (the Schmidt-Appleman criterion), but a launch's trail on the map is drawn near the
+    /// ground, so the ground's air is read.
+    /// </summary>
+    public static float TrailPersistence(float celsius, float humidity, float takesWater)
+    {
+        float cold = Clamp01((WarmTrailCelsius - celsius) / (WarmTrailCelsius - ColdTrailCelsius));
+        return 1f + MostTrailPersistence * Math.Max(0f, takesWater) * cold * Clamp01(humidity);
+    }
+
     /// <summary>The sky's light under which a launch lights the ground, 0 (night) to 1 (noon) [authored]: dusk and darker.</summary>
     public const float DarkSkyGlow = 0.5f;
 
