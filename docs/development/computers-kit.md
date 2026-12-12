@@ -12,8 +12,9 @@ answer of 12 Dec 2026). **The data network is built** (Framework 0.637.0, Radio 
 as the way out. **Files and the home's store are built** (Framework 0.640.0, Radio Framework 0.427.0; slice 6's second part, first step,
 [as built](#files-and-the-homes-store-as-built-framework-0640)): one transfer sum and one store sum shared with the radio, recon pictures and
 mail as files, a rack as its home's store, the two full-store settings, and recon pictures read at a desktop; copies, lessons and drawings
-waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Radio Framework 0.429.0). Not built: what crosses the way out
-(the rest of slice 6's second part), arrays (its third), jobs (slice 7),
+waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Radio Framework 0.429.0). **A computer's queue of jobs and research help are built** (Framework 0.649.0, Radio Framework 0.435.0; slice 7's first step,
+[as built](#jobs-and-research-help-as-built-framework-0649)), its notices on [one notice layer for all](notices.md). Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third), the recon work-up, the far-future research and shared work (the rest of slice 7),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
@@ -359,6 +360,17 @@ Radio Framework"):
 | **What the store gives** (CK15) | **Read anywhere** (the agent's lean): files on the store are used at any desktop on its network, recon pictures read and mail opened near where people work; slice 7's jobs read and write there; without a store, everything works as today | **Jobs only**: nothing a player feels until slice 7. **Store required**: once computers are researched, every station keeps a small memory that fills, giving disks weight but changing colonies that work today |
 | **Unify with the Radio Framework**, several allowed | **All four**: **transfers** (the mail's direct-leg sums become a Framework `TransferRule`), **room in a memory** (the recon memory's make-room and nearly-full sums become one `StoreRule`), **files as one record** (a picture, a mail piece and a copy share one shape), and **satellite memory as a disk** ("go further": a satellite's memory a storage part of the kit, its room a disk's room; "larger change; touches saves of satellites") | None was left out |
 
+The third round, for slice 7 (jobs, number work, research), on 13 Dec 2026:
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **The recon work-up** (RS10), what a computer's work-up gives beside a colonist's reading | **Reads it, finds more** (the agent's lean), and the owner's addition: "given that we are in the year, 5,100+ inside the game, there are some technologies we can assume that might exist in such a time we could perhaps add to the research tables as well" (the far-future card below) | **Only adds to an eye reading**: a colonist still reads each picture; the machine adds counts and what changed. **Reads it, finds the same**: saves the walk, finds only what the eye would |
+| **How work-ups get queued** | **Automatic, plus by hand** (the agent's lean): each picture on the home's store queues itself on the fastest working computer on the store's network; the player adds, cancels or moves jobs too | **By hand only**: nothing runs unless asked. **Automatic only**: the player may cancel or reorder, never add |
+| **How computers help research** (CK29) | **A standing job, when idle** (the agent's lean): a switch on each computer, "Help research when idle", working the current project of the industrial age or later at 5 points a 100 units until machines have done a quarter of it | **A job per project**: added by hand like any job, ending at its share. **Any idle computer, always**: no switch; every idle machine draws its full power |
+| **How a finished job is told** | The owner's words, in place of a choice: unify it with the mail's message priorities, "into one sort of framework"; then **one notice layer for all**, in [its own record](notices.md) | **A quiet message** (the agent's lean). **A letter**. **Only the pane** |
+| **Who sends a computer's notices** | **One per kind of job** (the agent's lean): "Recon work-ups", "Research help", and the kit's own kinds | **One per computer**. **One for all**, "Home computers" |
+| **Far-future research for the work-up**, several allowed | **All four**: **Neural picture analysis** (the agent's lean: spacer research; a work-up finds things at half the sharpness the eye needs, and sorts finds by threat); **Picture fusion** (a radar and a light picture of one place on the store join into one reading); **Persona core analyst** (the game's persona core fitted to a rack as a part, reading beyond the best eye and running work-ups many times faster); **Track prediction** (from several work-ups of one place, where a caravan, fleet or raid is heading and when, with a margin that grows with the gap between pictures) | None was left out |
+
 ## The data network, as built (Framework 0.637)
 
 Slice 6's first part: CK19 to CK21, CK6's cable card and CK28's way out, without what travels through it yet. Placements are the agent's
@@ -403,6 +415,25 @@ its pictures; the full-store setting matters most for satellites, whose memories
 **Still to do in slice 6's second part** [A, the plan]: **what crosses the way out** (CK18, CK28), another home fetching a file from this
 one. Its third part: arrays (CK16, CK37), with the
 failed-disk question put to the owner again.
+
+## Jobs and research help, as built (Framework 0.649)
+
+Slice 7's first step: CK10 to CK12 and CK29, on Framework 0.649.0 and Radio Framework 0.435.0, with the owner's cards of 13 Dec 2026 (the third
+round above). Placements and figures are the agent's [A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **A job** (CK10) | `Computing/Rules/ComputerJobRule.cs`, game-free with tests: speed is the machine's work an hour, times its graphics' multiplier for a wide job, a quarter without its memory (CK4 [authored]), times the share of full speed the shared model gives it (heat, wear, nought while stopped); a job keeps its units done and the tick it was settled to, as a transfer does |
+| **Kinds of job are Defs with a worker** (CK12) | `PhobosComputerJobDef` (work, memory, wide, standing, the kind of notice that tells of its end) and `ComputerJobWorker` (still wanted, finish, offers for the player to add, a standing kind's work) in `Computing/ComputerJobs.cs`, open to other mods. **Research help** is the first kind; the recon work-up comes next |
+| **A queue per machine** (CK11) | `CompPhobosComputerJobs` on the desktop and the rack: one job at a time, in order; **Add a job** (the kinds' offers), **Queue** (run one first, or cancel it), and the pane's line: what runs, how far, how long left, and why it is slow ("short of memory", "stopped"). Settled at each look and whenever the queue changes. `ComputerJobKinds.Best` picks the working computer of a home that would have a job done soonest, for work that queues itself. **Shared work across a network** (nine tenths a machine [authored]) is not built yet |
+| **Busy and idle** (CK9; a behaviour change) | **A computer draws its parts' whole draw while a job runs, and its idle third only while it has nothing to do**, replacing the "idle until jobs come" of 12 Dec 2026, so a busy machine warms its room and its heat stages come into play. The fitting window's heat and chip figures are now at work, the most a machine reaches |
+| **Research help** (CK29; the owner's cards) | `ResearchHelpWorker`, a standing kind, behind **Help research when idle** on each computer: while nothing is queued, the current project, if it is of the industrial age or later and not of knowledge from the unknown [A], gains 5 points for each 100 units of work, reckoned as a researcher's are (the storyteller's research speed, the project's cost for the colony's age, the dev setting), until **machines have done a quarter of it**, a tally kept per project (`GameComponent_PhobosMachineResearch`) however many computers help. **The switch starts off** [A], so no computer in a colony draws more until asked; whether it should start on is in `config/decisions.json` |
+| **Its notices** | On [the notice layer](notices.md): **research help** when machines have done their share of a project, and **computer jobs short of memory** once for each job that starts short; a finished job by its kind's notice (one sender per kind of job, the owner's card) |
+| **Its cost** (stated before it was built) | **One job's sum a computer at each look** (every 250 ticks, the timing section "computer jobs"); research help one more sum and a dictionary look. Nothing between looks; a busy computer is looked at fully by the shared model (it is "worked"), as a machine in use is |
+| **Seen in play** | `computing.busy` with `busy` and `idle`, `computing.research-help` (with `share done`) (rows 2405, 2406); `computing.job-done` and `computing.job-short` (row 2407, with the dev action **Computers: queue two test sums (test)**, a kind of job for the test list only) |
+
+**What the figures mean** [C, the sums]: a plain processor helping research gives 5 points an hour and a fast one 12.5; a rack of two fast
+processors 25, about one researcher at speed 1 (20 points an hour). A project of 1,000 points takes machines' 250 in ten hours on that rack.
 
 ## Where the code would go
 

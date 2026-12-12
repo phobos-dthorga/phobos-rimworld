@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.435.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **The desktop and the server rack have a queue of jobs, and help research when idle** (D'thorga Framework 0.649.0): Add a job, Queue,
+  and Help research when idle, which starts off.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
+
 ## [0.432.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

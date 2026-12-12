@@ -18,9 +18,9 @@ namespace Phobos.Framework.Computing;
 /// </summary>
 /// <remarks>
 /// Its readings, by name, each declared in the system's XML: <c>computerPartsWatts</c>, <c>computerWallWatts</c>, <c>computerCooler</c>,
-/// <c>computerWork</c>, <c>computerMemory</c>, <c>computerStorage</c> and <c>computerPartWear</c>. Until jobs come (the kit's slice 7) a computer
-/// that runs is idle [O, the owner's answer of 12 Dec 2026, "Idle until jobs come"]: its draw is its parts' idle third (CK9), so it warms its
-/// room a little and its heat stages wait for jobs to make it work.
+/// <c>computerWork</c>, <c>computerMemory</c>, <c>computerStorage</c> and <c>computerPartWear</c>. A computer that runs draws its parts' idle third
+/// (CK9) while it has nothing to do, and their whole draw while a job runs (Framework 0.649.0, slice 7: <see cref="CompPhobosComputerJobs.Busy"/>),
+/// so a busy machine warms its room and its heat stages come into play. Until slice 7 it was always idle [O, 12 Dec 2026, "Idle until jobs come"].
 /// </remarks>
 public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
 {
@@ -35,8 +35,19 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
 
     static readonly string[] Needed = { PartsWatts, WallWatts, Cooler, Work, Memory, Storage, PartWear };
 
-    /// <summary>The share of the time it works while it runs, until jobs come [O, 12 Dec 2026]: none, so it draws its idle third.</summary>
-    public const double BusyShareUntilJobs = 0;
+    /// <summary>The share of the time it works while it runs: all of it while its queue has a job running, none otherwise (slice 7).</summary>
+    public static double BusyShare(CompPhobosMachine machine) => ComputerJobRule.BusyShare(machine.parent.GetComp<CompPhobosComputerJobs>() is { Busy: true });
+
+    /// <summary>A machine's parts summed, as its computer system sums them.</summary>
+    public static ComputerSums SumsOf(CompPhobosMachine machine)
+    {
+        var fitted = new List<FittedPart>();
+        foreach (MachinePart part in machine.Parts)
+        {
+            if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { } figures) fitted.Add(new FittedPart(figures.Figures, part.working));
+        }
+        return ComputerPartsRule.Sum(fitted);
+    }
 
     static readonly IReadOnlyList<string> AllRoles = Array.ConvertAll((PartRole[])Enum.GetValues(typeof(PartRole)), role => role.ToString());
 
@@ -87,7 +98,7 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         }
         ComputerSums sums = ComputerPartsRule.Sum(fitted);
         bool runs = Runs(building) && sums.Runs;
-        double parts = runs ? ComputerPartsRule.DrawAt(sums, BusyShareUntilJobs) : 0;
+        double parts = runs ? ComputerPartsRule.DrawAt(sums, BusyShare(building.Comp)) : 0;
         Set(state, PartWear, worst);
         Set(state, PartsWatts, parts);
         Set(state, WallWatts, MachineHeatRule.WallWatts(parts, sums.SupplyEfficiency));
@@ -109,12 +120,7 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
     public override string? Line(MachineContext context)
     {
         if (context is not BuildingContext building) return null;
-        var fitted = new List<FittedPart>();
-        foreach (MachinePart part in building.Comp.Parts)
-        {
-            if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { } figures) fitted.Add(new FittedPart(figures.Figures, part.working));
-        }
-        return ComputerPartsRule.Sum(fitted).Fault switch
+        return SumsOf(building.Comp).Fault switch
         {
             ComputerFault.NoSupply => "PhobosComputing_FaultNoSupply".Translate().Resolve(),
             ComputerFault.NoCooler => "PhobosComputing_FaultNoCooler".Translate().Resolve(),
@@ -186,14 +192,15 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         MachineHeatFigures heat = MachineHeatFigures.Computers;
         double wall = MachineHeatRule.WallWatts(sums.BusyWatts, sums.SupplyEfficiency);
         double idle = MachineHeatRule.WallWatts(sums.IdleWatts, sums.SupplyEfficiency);
-        double partC = MachineHeatRule.PartTemperature(machine.Ambient, ComputerPartsRule.DrawAt(sums, BusyShareUntilJobs), sums.CoolerCPerWatt);
+        // Framework 0.649.0: at work, the most it reaches, now that jobs make computers busy.
+        double partC = MachineHeatRule.PartTemperature(machine.Ambient, ComputerPartsRule.DrawAt(sums, 1), sums.CoolerCPerWatt);
         into.Add(("PhobosComputing_TotalWork".Translate(), sums.WorkPerHour.ToString("0")));
         into.Add(("PhobosComputing_TotalWide".Translate(), "x" + sums.WideMultiplier.ToString("0.#")));
         into.Add(("PhobosComputing_TotalMemory".Translate(), "PhobosComputing_Gigabytes".Translate(sums.MemoryGb.ToString("0").Named("GB"))));
         into.Add(("PhobosComputing_TotalStorage".Translate(), StorageSize(sums.StorageGb)));
         into.Add(("PhobosComputing_TotalDraw".Translate(), "PhobosComputing_DrawBusyIdle".Translate(wall.ToString("0").Named("BUSY"), idle.ToString("0").Named("IDLE"))));
         into.Add(("PhobosComputing_TotalSupply".Translate(), sums.SupplyWatts > 0 ? "PhobosFramework_MachineWatts".Translate(sums.SupplyWatts.ToString("0").Named("WATTS")).Resolve() : "-"));
-        into.Add(("PhobosComputing_TotalHeat".Translate(), MachineHeatRule.HeatPerSecond(MachineHeatRule.WallWatts(ComputerPartsRule.DrawAt(sums, BusyShareUntilJobs), sums.SupplyEfficiency), heat.HeatPerWatt).ToString("0.0")));
+        into.Add(("PhobosComputing_TotalHeat".Translate(), MachineHeatRule.HeatPerSecond(MachineHeatRule.WallWatts(ComputerPartsRule.DrawAt(sums, 1), sums.SupplyEfficiency), heat.HeatPerWatt).ToString("0.0")));
         into.Add(("PhobosComputing_TotalPartC".Translate(), sums.CoolerCPerWatt > 0 ? ((float)partC).ToStringTemperature("F0") : "-"));
         if (sums.Fault != ComputerFault.None)
         {

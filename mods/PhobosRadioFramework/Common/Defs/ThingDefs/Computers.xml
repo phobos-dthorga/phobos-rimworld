@@ -85,6 +85,8 @@
       </li>
       <!-- On the data network through its network card (Radio 0.424.0, CK19). -->
       <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort" />
+      <!-- Radio 0.435.0 (computers kit slice 7): its queue of jobs, and research help while idle. -->
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosComputerJobs" />
     </comps>
     <placeWorkers>
       <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataPort</li>

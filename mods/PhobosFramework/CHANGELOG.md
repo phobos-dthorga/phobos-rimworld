@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.649.0] - 2026-12-13 - Draft
+
+No setting is new or changed. Each computer has its own **Help research when idle** switch, which starts off.
+
+### Added
+
+- **Computers do jobs, one at a time** (your cards of 13 Dec 2026; the computers kit's slice 7, first step). A computer has a queue: its
+  pane says what it is working on, how far along, how long is left, and why it is slow. A job short of memory runs at a quarter of its
+  speed, and you are told once. Add a job and Queue (run first, or cancel) are its buttons; the first kinds of job come in the next step.
+  For modders: PhobosComputerJobDef and ComputerJobWorker.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
+- **Computers can help research when idle** (your card "Standing job, when idle"). With the switch on and nothing queued, a computer
+  works your current project of the industrial age or later: 100 units of work make 5 points, reckoned as a researcher's are, until
+  machines have done a quarter of that project, however many help. A notice says when their share is done.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
+
+### Changed
+
+- **A computer at work draws its full power** (it was always idle until now, as your answer of 12 Dec 2026 had it until jobs came). It
+  draws its parts' idle third with nothing to do, and their whole draw while a job runs, so a busy machine warms its room the more and
+  its heat stages come into play. The fitting window's heat and chip figures are now those at work.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#jobs-and-research-help-as-built-framework-0649))
+
 ## [0.646.0] - 2026-12-13 - Draft
 
 No setting is new or changed. How loud each kind of report is, you choose on the mailbox's Senders page in each game.

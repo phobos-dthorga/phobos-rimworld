@@ -98,6 +98,7 @@ public static class ComputingNotices
     public static Notices.PhobosNoticeKindDef PhobosComputing_StoreFull = null!;
     public static Notices.PhobosNoticeKindDef PhobosComputing_PartWear = null!;
     public static Notices.PhobosNoticeKindDef PhobosComputing_Heat = null!;
+    public static Notices.PhobosNoticeKindDef PhobosComputing_JobShort = null!;
 
     static ComputingNotices() => DefOfHelper.EnsureInitializedInCtor(typeof(ComputingNotices));
 }
