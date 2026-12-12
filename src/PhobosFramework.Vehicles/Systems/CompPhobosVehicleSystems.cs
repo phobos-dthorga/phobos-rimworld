@@ -125,7 +125,7 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
 /// ticks, which Vehicle Framework calls on every comp) and on the vehicle's own events, catching up on the hours since it last ran.
 /// Draft and move refusals, stat factors, inspect text and gizmos all read the state; the schema's effects change it.
 /// </summary>
-public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost
+public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost, IMachineStageWatcher
 {
     // ---- The machine host (Framework 0.625.0; docs/development/machine-systems.md, MS3): what the shared inputs, conditions and effects
     // read. Each answers as the comp's own member of that name did before, so nothing a vehicle does changes.
@@ -1304,80 +1304,28 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     }
 
     // ---- Performance U1 (Framework 0.625.0; docs/development/performance-savings.md): a vehicle at rest. Most of the player's vehicles stand
-    // parked most of the time, and their model's look changed nothing. One whose last full look found it at rest skips up to MaxRestLooks
-    // looks while nothing it stands in changes; the integrator then catches the hours up in one go, exactly for its flows, which change
-    // nothing worth a look while it rests. Only the model's part of the look is skipped: lamps, fire, pipes and the rest run as before.
+    // parked most of the time, and their model's look changed nothing. The rest itself is the core's (MachineRest, shared with buildings
+    // since Framework 0.629.0); what makes a vehicle still is said here. Only the model's part of the look is skipped: lamps, fire, pipes and
+    // the rest run as before.
 
-    /// <summary>The most looks in a row a resting vehicle skips (agent default): it is looked at fully at least once every 1,000 ticks.</summary>
-    const int MaxRestLooks = 3;
-    /// <summary>How far a reading may drift in an hour, as a share of its range, and the vehicle still rest (agent default): a battery losing
-    /// a few per cent a month rests; a radiator cooling, a battery charging, anything a person would watch, does not.</summary>
-    const double RestDriftPerHour = 1e-3;
-    /// <summary>How far the air may change, in degrees, before a resting vehicle is looked at again (agent default).</summary>
-    const float RestAmbientChange = 0.5f;
-
-    bool atRest;
-    int restSkips;
-    Map? restMap;
-    IntVec3 restCell;
-    int restHour;
-    float restAmbient;
-    float restFuel;
+    readonly MachineRest rest = new();
 
     /// <summary>Whether this rare tick may skip the model's look: the last full look found the vehicle at rest, and nothing it stands in has
     /// changed since. Costs a few comparisons and one read of the air.</summary>
     bool RestingLook()
     {
         VehiclePawn vehicle = Vehicle;
-        bool rests = atRest && restSkips < MaxRestLooks && vehicle.Spawned && !vehicle.Drafted && vehicle.vehiclePather is not { Moving: true }
-            && vehicle.Map == restMap && vehicle.Position == restCell && GenLocalDate.HourOfDay(vehicle) == restHour
-            && (vehicle.CompFueledTravel?.Fuel ?? 0f) == restFuel && Mathf.Abs(vehicle.AmbientTemperature - restAmbient) < RestAmbientChange;
-        if (!rests)
-        {
-            restSkips = 0;
-            return false;
-        }
-        restSkips++;
-        return true;
+        return rest.MaySkip(vehicle, !vehicle.Drafted && vehicle.vehiclePather is not { Moving: true }, vehicle.Spawned ? vehicle.AmbientTemperature : 0f,
+            vehicle.CompFueledTravel?.Fuel ?? 0f);
     }
 
     /// <summary>After a full look: whether the vehicle rests, and what it rests in.</summary>
-    void SettleRest(double hours)
-    {
-        bool rests = Tier == DetailTier.Full && Vehicle.Spawned && !EngineRunning && !Moving && loadAmps <= 0f && (conditions == null || conditions.Count == 0);
-        foreach (SystemState state in states!)
-        {
-            int count = state.values.Length;
-            if (state.lastLook == null || state.lastLook.Length != count)
-            {
-                state.lastLook = new double[count];
-                rests = false;
-            }
-            for (int q = 0; q < count; q++)
-            {
-                if (rests && (state.CurrentStage(q) is { effects.Count: > 0 } || !Steady(state, q, hours))) rests = false;
-                state.lastLook[q] = state.values[q];
-            }
-        }
-        atRest = rests;
-        if (!rests) return;
-        VehiclePawn vehicle = Vehicle;
-        restMap = vehicle.Map;
-        restCell = vehicle.Position;
-        restHour = GenLocalDate.HourOfDay(vehicle);
-        restAmbient = Ambient;
-        restFuel = vehicle.CompFueledTravel?.Fuel ?? 0f;
-    }
-
-    static bool Steady(SystemState state, int q, double hours)
-    {
-        double range = state.max[q] - state.min[q];
-        if (range <= 0 || hours <= 0) return true;
-        return System.Math.Abs(state.values[q] - state.lastLook![q]) / range <= RestDriftPerHour * hours;
-    }
+    void SettleRest(double hours) =>
+        rest.Settle(Tier == DetailTier.Full && Vehicle.Spawned && !EngineRunning && !Moving && loadAmps <= 0f && (conditions == null || conditions.Count == 0),
+            states!, hours, Vehicle, Ambient, Vehicle.CompFueledTravel?.Fuel ?? 0f);
 
     /// <summary>Something changed the vehicle from outside its look (a quantity set, a fitting, an event): it is looked at fully next time.</summary>
-    void BreakRest() => atRest = false;
+    void BreakRest() => rest.Break();
 
     /// <summary>
     /// A device's wear by running hours (GAT9, slice 10 of the 6 Dec 2026 round): each load with a <see cref="ElectricalLoadSpec.wearRole"/>
@@ -2474,13 +2422,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         return default;
     }
 
-    int StageOf(SystemState state, int quantity)
-    {
-        List<StageSpec> stages = state.Def.quantities[quantity].stages;
-        if (stages.Count == 0 || !Enabled(state)) return -1;
-        StageBounds bounds = StageBounds.Of(state.Def.quantities[quantity]);
-        return StageRule.StageIndex(state.values[quantity], bounds.from, bounds.to);
-    }
+    int StageOf(SystemState state, int quantity) => MachineStages.StageOf(state, quantity, Enabled(state));
 
     internal void EvaluateStages(SystemState state, float hours)
     {
@@ -2504,72 +2446,36 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         }
     }
 
-    void EvaluateStages(SystemState state, float hours, SystemContext context)
-    {
-        for (int q = 0; q < state.values.Length; q++)
-        {
-            int index = StageOf(state, q);
-            if (index != state.stage[q])
-            {
-                int was = state.stage[q];
-                StageSpec? old = state.CurrentStage(q);
-                if (old != null)
-                {
-                    context.StageKey = StageKey(state, q);
-                    foreach (MachineEffect effect in old.effects)
-                    {
-                        if (effect.Active(context)) effect.OnExit(context);
-                    }
-                }
-                state.stage[q] = index;
-                StageSpec? entered = state.CurrentStage(q);
-                if (VehicleSystemsMod.StagesLog.DebugEnabled)
-                {
-                    VehicleSystemsMod.StagesLog.Debug(Vehicle.LabelShort + " (" + Vehicle.ThingID + ") " + state.Def.defName + "." + state.Def.quantities[q].name
-                        + " = " + state.values[q].ToString("0.###") + ": " + (old?.label ?? "no stage") + " -> " + (entered?.label ?? "no stage"));
-                }
-                if (entered != null)
-                {
-                    context.StageKey = StageKey(state, q);
-                    // Framework 0.383.1: which way it came, for a warning given only on the way down (When_Falling).
-                    StageBounds bounds = StageBounds.Of(state.Def.quantities[q]);
-                    context.StageFalling = StageRule.EnteredFalling(was, index, bounds.from, bounds.to);
-                    foreach (MachineEffect effect in entered.effects)
-                    {
-                        if (effect.Active(context)) effect.OnEnter(context);
-                    }
-                    context.StageFalling = true;
-                    // A red lamp lighting: one soft chime (the dashboard shows the same rule).
-                    if (entered.notable && entered.Severe && state.Def.quantities[q].telltale != null) VehicleSystemSounds.Chime(this);
-                    // A stage worth a look marks the graphs; not the stages a load works out again (they are not saved).
-                    // A logged stage (Framework 0.290.0) is kept too, for the test list's saved histories.
-                    if (entered.Recorded && state.staged) RecordEvent(VehicleEventKind.Stage, state.Def.defName, state.Def.quantities[q].name, index);
-                    // Seen in play (Framework 0.123.0): the key is built from the quantity's name; config/test-evidence.json lists it as a prefix.
-                    // Framework 0.138.0: the stage is the note's case, so a warning and the refusal after it are both noted, per vehicle.
-                    if (entered.Recorded && state.staged && Seen.On)
-                    {
-                        string key = "vehicles.stage." + state.Def.quantities[q].name;
-                        // A refusal straight from a warning that stood unnoted (entered at load, which notes nothing, or in an earlier
-                        // session): the warning is noted first, as it really stood before the refusal and its message fired when it was
-                        // entered (message cooldowns are not saved, so a load shows it). Without this the test list's order check read a
-                        // session's first refusal as one with no warning (the Abrams, 19 Nov 2026, row 69).
-                        if (entered.Severe && old is { notable: true, Severe: false } && Seen.Wants(key, Vehicle, old.label)) Seen.Note(key, Vehicle, old.label, old.label);
-                        Seen.Note(key, Vehicle, entered.label, entered.label);
-                    }
-                }
-            }
-            StageSpec? current = state.CurrentStage(q);
-            if (current == null || hours <= 0f) continue;
-            context.StageKey = StageKey(state, q);
-            foreach (MachineEffect effect in current.effects)
-            {
-                if (effect.Active(context)) effect.Apply(context, hours);
-            }
-        }
-        state.staged = true;
-    }
+    void EvaluateStages(SystemState state, float hours, SystemContext context) => MachineStages.Evaluate(state, context, hours, Enabled(state), this);
 
-    static string StageKey(SystemState state, int quantity) => state.Def.defName + "/" + state.Def.quantities[quantity].name + "/" + state.stage[quantity];
+    /// <summary>A stage changed (Framework 0.629.0: the walk itself is the core's, MachineStages): the log, the chime, the graphs and seen in play.</summary>
+    void IMachineStageWatcher.StageChanged(MachineSystemState machine, int q, StageSpec? old, StageSpec? entered, int index)
+    {
+        SystemState state = (SystemState)machine;
+        if (VehicleSystemsMod.StagesLog.DebugEnabled)
+        {
+            VehicleSystemsMod.StagesLog.Debug(Vehicle.LabelShort + " (" + Vehicle.ThingID + ") " + state.Def.defName + "." + state.Def.quantities[q].name
+                + " = " + state.values[q].ToString("0.###") + ": " + (old?.label ?? "no stage") + " -> " + (entered?.label ?? "no stage"));
+        }
+        if (entered == null) return;
+        // A red lamp lighting: one soft chime (the dashboard shows the same rule).
+        if (entered.notable && entered.Severe && state.Def.quantities[q].telltale != null) VehicleSystemSounds.Chime(this);
+        // A stage worth a look marks the graphs; not the stages a load works out again (they are not saved).
+        // A logged stage (Framework 0.290.0) is kept too, for the test list's saved histories.
+        if (entered.Recorded && state.staged) RecordEvent(VehicleEventKind.Stage, state.Def.defName, state.Def.quantities[q].name, index);
+        // Seen in play (Framework 0.123.0): the key is built from the quantity's name; config/test-evidence.json lists it as a prefix.
+        // Framework 0.138.0: the stage is the note's case, so a warning and the refusal after it are both noted, per vehicle.
+        if (entered.Recorded && state.staged && Seen.On)
+        {
+            string key = "vehicles.stage." + state.Def.quantities[q].name;
+            // A refusal straight from a warning that stood unnoted (entered at load, which notes nothing, or in an earlier
+            // session): the warning is noted first, as it really stood before the refusal and its message fired when it was
+            // entered (message cooldowns are not saved, so a load shows it). Without this the test list's order check read a
+            // session's first refusal as one with no warning (the Abrams, 19 Nov 2026, row 69).
+            if (entered.Severe && old is { notable: true, Severe: false } && Seen.Wants(key, Vehicle, old.label)) Seen.Note(key, Vehicle, old.label, old.label);
+            Seen.Note(key, Vehicle, entered.label, entered.label);
+        }
+    }
 
     void OnVehicleEvent(VehicleEventDef eventDef)
     {
@@ -4405,25 +4311,5 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         }
         foreach (KeyValuePair<VehicleStatDef, float> pair in statFactors) text.AppendLine("  factor " + pair.Key.defName + " x" + pair.Value.ToString("0.###"));
         return text.ToString().TrimEnd();
-    }
-}
-
-/// <summary>Each quantity's stage bounds as arrays, built once.</summary>
-sealed class StageBounds
-{
-    static readonly Dictionary<QuantitySpec, StageBounds> cache = new();
-    public readonly double[] from;
-    public readonly double[] to;
-
-    StageBounds(QuantitySpec quantity)
-    {
-        from = quantity.stages.Select(s => (double)s.from).ToArray();
-        to = quantity.stages.Select(s => (double)s.to).ToArray();
-    }
-
-    public static StageBounds Of(QuantitySpec quantity)
-    {
-        if (!cache.TryGetValue(quantity, out StageBounds? bounds)) cache[quantity] = bounds = new StageBounds(quantity);
-        return bounds;
     }
 }

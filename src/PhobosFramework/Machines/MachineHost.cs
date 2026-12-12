@@ -99,6 +99,8 @@ public class MachineSystemState
     // Performance U2 (Framework 0.625.0): what a look reuses rather than makes afresh.
     readonly List<FlowSample> samplePool = new();
     internal readonly double[] change;
+    /// <summary>Performance U1: the values at the last full look, to judge whether the machine rests (<see cref="MachineRest"/>).</summary>
+    internal double[]? lastLook;
 
     public MachineSystemState(PhobosMachineSystemDef spec, Dictionary<string, double> parameters)
     {

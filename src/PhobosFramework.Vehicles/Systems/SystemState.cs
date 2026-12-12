@@ -30,8 +30,6 @@ public sealed class SystemState : MachineSystemState
     internal SystemContext? reading;
     internal SystemContext? staging;
     internal bool stagingInUse;
-    /// <summary>Performance U1: the values at the last full look, to judge whether the vehicle rests.</summary>
-    internal double[]? lastLook;
 
     public PhobosVehicleSystemDef Def => system.def;
 }

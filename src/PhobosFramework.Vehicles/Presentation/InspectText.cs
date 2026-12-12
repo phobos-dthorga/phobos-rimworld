@@ -253,25 +253,7 @@ public static class InspectText
             (fuelKw * train.Spec.CoolantHeatShare).ToString("0").Named("HEAT")).Resolve();
     }
 
-    /// <summary>How far a reading is from its limit: "750C below" or "20C over", never "-750C", which reads as a temperature under zero
-    /// (owner, 11 Nov 2026).</summary>
-    static string OffsetText(double value)
-    {
-        string degrees = ((float)System.Math.Abs(value)).ToStringTemperatureOffset("F0");
-        return value < 0
-            ? "PhobosVehicleSystems_OffsetBelow".Translate(degrees.Named("DEGREES")).Resolve()
-            : "PhobosVehicleSystems_OffsetOver".Translate(degrees.Named("DEGREES")).Resolve();
-    }
-
-    public static string Format(QuantitySpec quantity, double value) => quantity.unit switch
-    {
-        QuantityUnit.Celsius => ((float)value).ToStringTemperature("F0"),
-        QuantityUnit.Fraction => ((float)value).ToStringPercent(),
-        QuantityUnit.Hours => "PhobosVehicleSystems_HoursValue".Translate(value.ToString("0").Named("HOURS")).Resolve(),
-        QuantityUnit.CelsiusOffset => OffsetText(value),
-        QuantityUnit.OnOff => value >= 0.5 ? "PhobosVehicleSystems_ValueOn".Translate().Resolve() : "PhobosVehicleSystems_ValueOff".Translate().Resolve(),
-        _ => value.ToString("0.##"),
-    };
+    public static string Format(QuantitySpec quantity, double value) => MachineWords.Reading(quantity, value);
 }
 
 /// <summary>What a tab's gauge shows for a quantity: its label, how full the bar is and the figure; for a quantity with a

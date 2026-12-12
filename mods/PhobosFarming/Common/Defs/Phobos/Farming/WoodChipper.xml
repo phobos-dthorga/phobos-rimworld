@@ -132,6 +132,12 @@
       <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
         <decibels>105</decibels>
       </li>
+      <!-- Farming 0.16.0: its blades, on D'thorga Framework's shared machine model (the first building on it). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosFarming_ChipperBlades</li>
+        </systems>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Farming.PhobosChipperExtension">
@@ -233,4 +239,72 @@
     <constructionSkill>4</constructionSkill>
     <grants><li>ChipperFeedRollers</li></grants>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!--
+    The chipper's blades (Farming 0.16.0; docs/development/machine-systems.md, slice 2: the first building of ours on the shared machine model, the
+    owner's card of 12 Dec 2026). They dull only while wood goes through, by the share of each look's time it was worked at, hand or rollers. Dull,
+    the work goes at three quarters; blunt, at half. A builder sharpens them once they are dull. Every figure is authored [A]: 2% of their edge an
+    hour of chipping, so dull after 30 hours of work and blunt after 45; sharpening is 900 work and Construction 3, with no materials (a file and a
+    grinder's time). Wear follows "Parts of working machines wear" and "How fast they wear".
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFarming_ChipperBlades</defName>
+    <label>blades</label>
+    <quantities>
+      <li>
+        <name>chipperBladeWear</name>
+        <wears>Rises</wears>
+        <label>blade wear</label>
+        <description>How much of the blades' edge is gone. They dull only while wood goes through; dull, they chip slower, and a builder sharpens them.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>dull</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed">
+                <factor>0.75</factor>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>blunt</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_WorkSpeed">
+                <factor>0.5</factor>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>chipping</name>
+        <quantity>chipperBladeWear</quantity>
+        <kind>Into</kind>
+        <factor>0.02</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Worked" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>chipperBladeWear</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>sharpen the blades</label>
+        <work>900</work>
+        <constructionSkill>3</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 </Defs>

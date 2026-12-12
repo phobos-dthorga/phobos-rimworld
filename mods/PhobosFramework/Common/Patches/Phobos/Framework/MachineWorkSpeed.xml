@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- D'thorga Framework 0.629.0 (docs/development/machine-systems.md, MS6): work at a building of ours goes slower while its machine is in a
+       stage that says so (a chipper's dull blades). Added to the game's own work-speed stat for work tables, so the bill's speed, its
+       explanation and other mods' readings agree. Acts only on buildings that carry a machine; every other work table is untouched. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="WorkTableWorkSpeedFactor"]/parts</xpath>
+    <value>
+      <li Class="Phobos.Framework.Machines.StatPart_PhobosMachine" />
+    </value>
+  </Operation>
+</Patch>

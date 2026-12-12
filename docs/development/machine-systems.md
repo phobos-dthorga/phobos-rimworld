@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slices 2 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); the rest of slice 2 and slices 3 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
@@ -163,7 +163,8 @@ flowchart LR
 - **A worn machine gives less** (MS6, MS9): a slow loss, shown in its line and window, with the alert once it needs someone. **Moderate** [A], so on
   by default under the wear setting.
 - **Shedding** (MS8) protects the player's stored charge; it warns and is undone by an order. **Low** [A].
-- **Should our vehicles' "figures only" setting cover buildings too?** It stops effects with consequences. To ask when MS6 is built [A].
+- **Our vehicles' "figures only" setting covers buildings too** [O, 12 Dec 2026, by card in the session: "Cover buildings too"]. Built in
+  Framework 0.629.0: `IMachineHost.FiguresOnly` reads it for a building's machine, so its work-speed stages stand down.
 
 ## Cost to run
 
@@ -241,6 +242,29 @@ building's messages and noise (MS6) give them a second side to serve.
 **For a next game, and for other mods** [A]: another mod's compiled code that names a moved class finds it in `PhobosFramework.dll` now,
 not `PhobosFramework.Vehicles.dll`; XML is not affected. No assembly among the 417 Workshop mods on the owner's machine names one (searched 12 Dec 2026), so no forwarding
 was added.
+
+## Slice 2, first part, as built (Framework 0.629.0)
+
+Built 12 Dec 2026 from the hand-off of the same day. **The proof machine is the wood chipper** [O, 12 Dec 2026, by card in the session,
+the agent's lean; the options were the chipper, a standby battery bank (the ledger and shedding first), or both]. Its blades dull while it
+works (D'thorga Farming 0.16.0).
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| MS4 | `CompPhobosMachine`, a host, with `CompProperties_PhobosMachine` naming its systems and `PhobosBuildingSystemDef` (the shared spec and a builder's services) [A: the names]. A look on the building's rare tick (or once every 250 ticks by its id, for a building that ticks every tick); its readings saved under `PhobosMachine_Values`, its log under `PhobosMachine_Log`. The vehicles' rest (U1) and stage walk were lifted into the core for both: `MachineRest`, `MachineStages`, `StageBounds` | `src/PhobosFramework/Machines/` |
+| MS5 | What a building reads: `Input_Worked` (the share of the time worked at, which the building's own code reports through `Worked`), `Input_PowerOn`, `Input_Fuel`, `When_Worked`, `When_SwitchedOn`. The room's heat is the host's air | `BuildingSchema.cs` |
+| MS6, in part | `Effect_WorkSpeed` through the game's work-speed stat for work tables (`StatPart_PhobosMachine`, added by `Patches/Phobos/Framework/MachineWorkSpeed.xml`). Heat and gas are the shared `Effect_PushHeat` and `Effect_PushGas` | the same |
+| MS9 | A builder's service (`MachineService`, an `IBuildingWork`): wanted past a reading's level, the way it wears; done by the builders' own jobs | `MachineService.cs` |
+| MS10, in part | The building's log over `MachineLog`: stages entered and services done | `CompPhobosMachine.cs` |
+| MS15, in part | The `PhobosTiming` section **machine rare tick**. The chipper's cost line waits for a recording on the owner's save | `CompPhobosMachine.cs` |
+
+**Still to come in slice 2** [A]: setting a building's own draw or output, its noise, and its messages and letters (MS6: the message,
+letter, sound and fleck effects still read the vehicles' plumbing); the power-net ledger (MS7, never a net rebuild) and shedding before
+flat (MS8), which slice 3's batteries want first; the window for every machine (MS11); "Machine needs seeing to" for building machines
+(MS10's alert); a part model for buildings (a building has no parts yet: a role's health reads its fallback).
+
+**The chipper's figures** [A]: blade wear 2% an hour of chipping; dull from 60% (work at 75%), blunt from 90% (work at 50%); sharpening
+from 60%, 900 work, Construction 3, no materials. The feed rollers pull fewer logs through by the same factor.
 
 ## Answered on the Decisions page
 

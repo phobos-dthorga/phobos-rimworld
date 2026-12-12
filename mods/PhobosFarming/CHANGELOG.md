@@ -4,6 +4,19 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.629.0. No setting is new.
+
+### Added
+
+- **The wood chipper's blades dull** (the first building on D'thorga Framework's shared machine model, the owner's card of 12 Dec 2026):
+  they wear only while wood goes through, by hand or by the feed rollers. Dull, after about 30 hours of chipping, the work goes at three
+  quarters, and blunt, after about 45, at half; the feed rollers pull fewer logs through too. A builder with Construction 3 sharpens them
+  once they are dull, with no materials. The chipper's inspect text shows the blades' wear. Wear follows "Parts of working machines wear"
+  and "How fast they wear".
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
 ## [0.15.1] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.619.0. No setting is new.

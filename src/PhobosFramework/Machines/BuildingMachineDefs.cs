@@ -1,0 +1,64 @@
+using System.Collections.Generic;
+using Phobos.VehicleSystems;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Machines;
+
+/// <summary>
+/// One kind of system a building of ours carries (Framework 0.628.0; docs/development/machine-systems.md, MS4): the shared model's quantities,
+/// flows and stages, and what only a building has: the services a builder does to put a reading right (a chipper's blades sharpened).
+/// </summary>
+public class PhobosBuildingSystemDef : PhobosMachineSystemDef
+{
+    /// <summary>What a builder does to put a reading right, once it has gone past a level.</summary>
+    public List<MachineServiceSpec> services = new();
+
+    [Unsaved] Dictionary<string, double>? resolved;
+
+    /// <summary>Its parameters as the model reads them, one dictionary for every building that carries it (a building has no overrides).</summary>
+    public Dictionary<string, double> Parameters => resolved ??= new Dictionary<string, double>(parameters.AsDoubles());
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        foreach (MachineServiceSpec service in services)
+        {
+            if (QuantityIndex(service.quantity) < 0) yield return "service " + service.label + " names no quantity of this system (" + service.quantity + ")";
+            if (service.work <= 0f) yield return "service " + service.label + " takes no work";
+        }
+    }
+}
+
+/// <summary>
+/// A builder's service to one reading (Framework 0.628.0): once the reading has gone past <see cref="above"/>, a builder with the skill brings
+/// what it takes and sets it back to <see cref="value"/>. Done by the same builders' jobs as an upgrade or a plant's mending.
+/// </summary>
+public class MachineServiceSpec
+{
+    public string quantity = "";
+    /// <summary>The reading past which the service is wanted (for a reading that falls as it wears, below it: <see cref="QuantitySpec.wears"/>).</summary>
+    public float above = 0.5f;
+    /// <summary>What the reading is once the service is done.</summary>
+    public float value;
+    /// <summary>What the work is called on the machine's line: "sharpen the blades".</summary>
+    [MustTranslate] public string label = "";
+    public float work = 600f;
+    public int constructionSkill;
+    public List<ThingDefCountClass> costList = new();
+}
+
+/// <summary>The systems a building of ours carries (Framework 0.628.0, MS4). Name them in XML; the comp runs them.</summary>
+public class CompProperties_PhobosMachine : CompProperties
+{
+    public List<PhobosBuildingSystemDef> systems = new();
+
+    public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        if (systems.Count == 0) yield return "a machine comp with no systems";
+        if (parentDef.tickerType == TickerType.Never) yield return "a machine comp on a building that never ticks: its systems would never run";
+    }
+}

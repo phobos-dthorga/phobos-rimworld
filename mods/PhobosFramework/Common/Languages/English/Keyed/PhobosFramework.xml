@@ -147,6 +147,16 @@
   <PhobosFramework_SettingPlantPartsWearDesc>The parts of machines wear as they work. A lime kiln, a hydrogen cell and the like wear their parts, age their catalysts and drift out of adjustment; builders mend them and researchers set them right. A vehicle wears its tread, brake pads, clutch, filters, batteries and turbine, and now and then a worn part breaks; a service puts them right. Off: nothing wears from use, ages or drifts, and nothing breaks from wear. Damage to a building's machine then spares its parts, but a vehicle's hits, fires and hard landings harm it as before. What is worn already stays so until it is mended or serviced.</PhobosFramework_SettingPlantPartsWearDesc>
   <PhobosFramework_SettingPlantWearPace>How fast they wear</PhobosFramework_SettingPlantWearPace>
   <PhobosFramework_SettingPlantWearPaceDesc>Slow is half as fast as usual, and fast is twice. A vehicle's worn parts break at the same pace. Damage does the same harm at any speed.</PhobosFramework_SettingPlantWearPaceDesc>
+  <!-- A building's machine (Framework 0.629.0). -->
+  <PhobosFramework_MachineWorkSpeed>Machine's condition</PhobosFramework_MachineWorkSpeed>
+  <PhobosFramework_MachineServiceWanted>A builder is wanted to {WORK}.</PhobosFramework_MachineServiceWanted>
+  <PhobosFramework_MachineServiceWaits>A builder is wanted to {WORK}, once {MATERIALS} are brought.</PhobosFramework_MachineServiceWaits>
+  <!-- A machine's readings, a vehicle's or a building's (moved here from the vehicles' words, Framework 0.629.0). -->
+  <PhobosVehicleSystems_OffsetBelow>{DEGREES} below</PhobosVehicleSystems_OffsetBelow>
+  <PhobosVehicleSystems_OffsetOver>{DEGREES} over</PhobosVehicleSystems_OffsetOver>
+  <PhobosVehicleSystems_ValueOn>on</PhobosVehicleSystems_ValueOn>
+  <PhobosVehicleSystems_ValueOff>off</PhobosVehicleSystems_ValueOff>
+  <PhobosVehicleSystems_HoursValue>{HOURS} h</PhobosVehicleSystems_HoursValue>
   <PhobosFramework_PlantWearSlow>Slow</PhobosFramework_PlantWearSlow>
   <PhobosFramework_PlantWearNormal>Normal</PhobosFramework_PlantWearNormal>
   <PhobosFramework_PlantWearFast>Fast</PhobosFramework_PlantWearFast>
