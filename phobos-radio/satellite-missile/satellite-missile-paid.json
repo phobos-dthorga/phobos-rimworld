@@ -1,0 +1,110 @@
+[
+  {
+    "name": "satellite-missile-launcher",
+    "title": "Anti-satellite missile launcher, a 3x3 launch tube in a steel frame, hot launch (PhobosRadio_SatelliteMissileLauncher)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+        "role": "the satellite dazzler, a building from the same set seen from above: its style (thick near-black outline, soft flat cel shading, bolted steel and concrete) and its palette only; do not copy its shape"
+      },
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+        "role": "the satellite dish's stand, seen from above: its style and palette only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteMissileLauncher: a 3x3 anti-satellite missile launcher, its tube standing upright in a frame (Graphic_Single, drawSize 3x3, no rotation)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileLauncher.png",
+      "size": "a 3x3 building drawn at 3 cells; requested at 1024, shipped at 384",
+      "why": "a building in the game world, so the paid service; one try at high quality, the owner's card of 12 Dec 2026"
+    },
+    "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a building: a ground launcher for one large missile that is fired straight up. The two reference images are other buildings from the same set (a laser turret and a satellite dish's stand, seen from above): match their style and their palette only, not their shapes.\n\nSquare canvas, plain pure white background. The building is centred and fills about 90 percent of the canvas.\n\nThe building, seen from above:\n- A square base pad of light grey concrete with a thick near-black outline, and a steel grey edge frame.\n- In the centre, the launch tube standing upright, so only its round top is seen: a wide circle about half the pad's width, a thick steel grey rim ring with a ring of round bolts, closed by a domed cream-coloured cover with four thin seam lines across it like a pie cut in four.\n- Holding the tube, a square steel cradle frame around the circle, with four diagonal braces from the circle to the frame's corners and a bolted clamp at each brace.\n- Around the cradle, on the pad, four dark steel grating panels, one on each side, with parallel slots, where the hot gas escapes.\n- At the lower right corner, a small rectangular steel control box with a tiny red lamp and a dial, and a thick near-black cable running from it to the cradle.\n- At the upper left corner, a short steel ladder lying flat against the cradle.\n\nValues: light and readable: light concrete grey, cream and steel grey with near-black outlines; the grating slots are the only dark areas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no missile visible, no flame, no smoke, no shadow on the ground."
+  },
+  {
+    "name": "satellite-missile-silo",
+    "title": "Anti-satellite missile silo, the launcher's silo upgrade: a 3x3 concrete pad with the open shaft (PhobosRadio_UpgradeMissileSilo)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+        "role": "the satellite dazzler, a building from the same set seen from above: its style and its palette only; do not copy its shape"
+      },
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+        "role": "the satellite dish's stand, seen from above: its style and palette only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the anti-satellite missile launcher with its silo upgrade fitted: replaces the launcher's picture (PhobosUpgradeLooksExtension, drawSize 3x3); the hatch's two sliding leaves are drawn over its centre by the launch kit",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileSilo.png",
+      "size": "3x3 at 3 cells; requested at 1024, shipped at 384. The open shaft must be the middle two thirds of the canvas, square, where the hatch leaves lie",
+      "why": "an upgrade drawn on what it is fitted to (the shared rule), in the game world, so the paid service; one try at high quality, as the launcher"
+    },
+    "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a building: the mouth of a missile silo sunk into the ground. The two reference images are other buildings from the same set (a laser turret and a satellite dish's stand, seen from above): match their style and their palette only, not their shapes.\n\nSquare canvas, plain pure white background. The building is centred and fills about 95 percent of the canvas.\n\nThe building, seen from above:\n- A square slab of thick light grey concrete with a thick near-black outline and a few faint expansion joint lines.\n- In the exact centre, a square open shaft taking up the middle two thirds of the slab, its edges straight and sharp: a heavy steel grey frame round its rim with bolts, and inside it the deep dark shaft going down, darkest in the middle.\n- At the bottom of the shaft, small and far down, the round cream-coloured nose of a missile pointing up at the viewer, with a thin steel ring around it.\n- Along the top and bottom edges of the shaft, a pair of steel rails running left and right across the slab, on which the hatch would slide.\n- At one corner of the slab, a small steel access hatch with a round handle, and at the opposite corner a small grey vent with a grille.\n\nValues: light and readable: light concrete grey and steel grey with near-black outlines; the shaft is the one deep dark area.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hatch cover over the shaft, no flame, no smoke, no shadow on the ground."
+  },
+  {
+    "name": "satellite-missile-hatch",
+    "title": "One leaf of the missile silo's sliding hatch (CompPhobosHatch on PhobosRadio_SatelliteMissileLauncher)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "width": 1024,
+    "height": 1536,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+        "role": "the satellite dazzler, a building from the same set seen from above: its style and its palette only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the right-hand leaf of the silo's hatch, 1x2 cells; the left leaf is the same picture turned half round; the two meet in the middle over the shaft",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileHatch.png",
+      "size": "1x2 cells; requested at 1024 by 1536 (the service's smallest tall size), shipped at 128 by 192; drawn 0.8 by 1.6 cells, so slightly stretched",
+      "why": "drawn on the silo in the game world, so the paid service; one try at high quality"
+    },
+    "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of one half of a heavy sliding hatch door, lying flat, seen from above. The reference image is a building from the same set: match its style and its palette only, not its shape.\n\nTall canvas, plain pure white background. The hatch leaf fills the whole canvas edge to edge, a tall rectangle, its corners at the canvas corners.\n\nThe hatch leaf, seen from above:\n- A thick slab of steel grey armour plate with a thick near-black outline, its corners square.\n- Its left long edge, where it meets the other half, is a strip of diagonal yellow and black hazard stripes.\n- Two raised steel stiffening ribs running across it, and a row of round bolts along its right edge.\n- A small rectangular steel lifting lug in the middle.\n\nValues: steel grey with near-black outlines, the hazard stripe the only bright colour.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no shadow."
+  },
+  {
+    "name": "satellite-missile",
+    "title": "Anti-satellite missile, the item loaded into the launcher and the body seen rising (PhobosRadio_SatelliteMissile)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+        "role": "the satellite dazzler, from the same set: its style and its palette only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteMissile: the item (Graphic_Single, drawSize 1.4) and the launch kit's rising body (drawn 2.4 cells square, pointing up)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissile.png",
+      "size": "requested at 1024, shipped at 256",
+      "why": "an item lying in stockpiles and a body rising on the map: in the game world, so the paid service; one try at high quality, the owner's card of 12 Dec 2026"
+    },
+    "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a missile lying flat, seen from directly above, pointing straight up the canvas. The reference image is a building from the same set: match its style and its palette only, not its shape.\n\nSquare canvas, plain pure white background. The missile stands exactly vertical in the centre, nose at the top, and fills about 90 percent of the canvas's height and only about a sixth of its width.\n\nThe missile, from nose to tail:\n- A pointed cream-coloured nose cone with a small dark round seeker window near its tip.\n- A slim upper stage of light grey metal with a thin steel band and two small steering fins near its base.\n- A slightly wider lower stage of white-grey metal with a thin black band where the two stages join, and a row of small bolts.\n- At the tail, four swept steel grey fins seen flat, two to each side, and a dark round nozzle at the very bottom.\n\nValues: light and readable: cream, light grey and steel grey with near-black outlines.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no flame, no smoke, no shadow."
+  }
+]

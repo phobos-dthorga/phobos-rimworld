@@ -1,0 +1,56 @@
+{
+  "file": "satellite-missile-launcher-1.png",
+  "sha256": "62be4fe8ce615271b6cde40b58607e827d5283df1efc2069d9560d5b5d35467f",
+  "date": "2026-12-13T00:05:30",
+  "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a building: a ground launcher for one large missile that is fired straight up. The two reference images are other buildings from the same set (a laser turret and a satellite dish's stand, seen from above): match their style and their palette only, not their shapes.\n\nSquare canvas, plain pure white background. The building is centred and fills about 90 percent of the canvas.\n\nThe building, seen from above:\n- A square base pad of light grey concrete with a thick near-black outline, and a steel grey edge frame.\n- In the centre, the launch tube standing upright, so only its round top is seen: a wide circle about half the pad's width, a thick steel grey rim ring with a ring of round bolts, closed by a domed cream-coloured cover with four thin seam lines across it like a pie cut in four.\n- Holding the tube, a square steel cradle frame around the circle, with four diagonal braces from the circle to the frame's corners and a bolted clamp at each brace.\n- Around the cradle, on the pad, four dark steel grating panels, one on each side, with parallel slots, where the hot gas escapes.\n- At the lower right corner, a small rectangular steel control box with a tiny red lamp and a dial, and a thick near-black cable running from it to the cradle.\n- At the upper left corner, a short steel ladder lying flat against the cradle.\n\nValues: light and readable: light concrete grey, cream and steel grey with near-black outlines; the grating slots are the only dark areas.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no missile visible, no flame, no smoke, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/satellite-missile-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1278,
+    "input_tokens_details": {
+      "image_tokens": 832,
+      "text_tokens": 446
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 8302
+  },
+  "cost_usd": 0.2196,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 103.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+      "sha256": "a05dce897765fffe66a616be9f148d8464e3f336125208f03ca7c384992170fd",
+      "role": "the satellite dazzler, a building from the same set seen from above: its style (thick near-black outline, soft flat cel shading, bolted steel and concrete) and its palette only; do not copy its shape"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "the satellite dish's stand, seen from above: its style and palette only; do not copy its shape"
+    }
+  ]
+}

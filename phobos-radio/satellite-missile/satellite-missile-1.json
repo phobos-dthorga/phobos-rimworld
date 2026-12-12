@@ -1,0 +1,51 @@
+{
+  "file": "satellite-missile-1.png",
+  "sha256": "d86b3e5898dc2e294f87ed221ff198aa589a4ce833a2a478041f3439b2116545",
+  "date": "2026-12-13T00:08:37",
+  "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a missile lying flat, seen from directly above, pointing straight up the canvas. The reference image is a building from the same set: match its style and its palette only, not its shape.\n\nSquare canvas, plain pure white background. The missile stands exactly vertical in the centre, nose at the top, and fills about 90 percent of the canvas's height and only about a sixth of its width.\n\nThe missile, from nose to tail:\n- A pointed cream-coloured nose cone with a small dark round seeker window near its tip.\n- A slim upper stage of light grey metal with a thin steel band and two small steering fins near its base.\n- A slightly wider lower stage of white-grey metal with a thin black band where the two stages join, and a row of small bolts.\n- At the tail, four swept steel grey fins seen flat, two to each side, and a dark round nozzle at the very bottom.\n\nValues: light and readable: cream, light grey and steel grey with near-black outlines.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no flame, no smoke, no shadow.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/satellite-missile-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 579,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 323
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 7603
+  },
+  "cost_usd": 0.2144,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 83.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+      "sha256": "a05dce897765fffe66a616be9f148d8464e3f336125208f03ca7c384992170fd",
+      "role": "the satellite dazzler, from the same set: its style and its palette only; do not copy its shape"
+    }
+  ]
+}
