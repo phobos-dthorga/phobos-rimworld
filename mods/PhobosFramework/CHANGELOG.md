@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.658.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Once the move off RimPacts carries its wars, ours counts** (the move's third step, MV4 and MV5). From then on our list says who is at war
+  and our World War says who holds an occupied town, even while RimPacts is still loaded, so nothing is read from two places. Before the move,
+  RimPacts' lists count as they did.
+- **A record of the colony's old treaties** (your card of 13 Dec 2026, "Kept as a record"): what each was, with whom, when it began and when it
+  would have ended, saved as plain facts that outlive the mod that made them.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/client-states-wars-diplomacy.md#slice-4-as-built))
+
+### For modders
+
+- GameComponent_PhobosWars gains CarriedFromRimPacts, MarkCarriedFromRimPacts, Treaties and Record, and PhobosTreatyRecord holds one treaty.
+
 ## [0.657.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

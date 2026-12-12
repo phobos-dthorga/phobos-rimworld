@@ -69,9 +69,7 @@ public static class RimPactsOccupation
         if (Ledger(out WorldComponent? component) is not { } ledger || !ledger.TryGetValue(town.ID, out int id)) return default;
         Faction? occupier = FactionByLoadId(id);
         ledger.Remove(town.ID);
-        if (component != null && AccessTools.Field(component.GetType(), LedgerVersionField) is { } version && version.GetValue(component) is int count)
-            version.SetValue(component, count + 1);
-        AccessTools.Method(OverlayRedraw)?.Invoke(null, null);
+        Changed(component);
 
         if (town.Map is not { } map || town.Faction is not { } owner || occupier == null || occupier == owner) return new Freed(true, 0, 0, 0);
         List<Pawn> people = map.mapPawns.AllPawns.Where(pawn => pawn.Faction == occupier && !pawn.Dead && pawn.HostFaction == null && !pawn.IsPrisoner).ToList();
@@ -81,6 +79,27 @@ public static class RimPactsOccupation
         List<Pawn> guards = people.Where(static pawn => pawn.Spawned && !pawn.Downed && pawn.RaceProps.Humanlike).ToList();
         if (guards.Count > 0) LordMaker.MakeNewLord(owner, new LordJob_DefendBase(owner, map.Center, GarrisonDelayBeforeAssault), map, guards);
         return new Freed(true, people.Count, guards.Count, things.Count);
+    }
+
+    /// <summary>
+    /// Empties RimPacts' ledger (the move off RimPacts, MV5, once ours holds its occupations, so RimPacts never acts on them again while it is still
+    /// loaded). Towns' maps are left as they are. How many marks it held.
+    /// </summary>
+    internal static int ClearAll()
+    {
+        if (Ledger(out WorldComponent? component) is not { } ledger) return 0;
+        int marks = ledger.Count;
+        ledger.Clear();
+        Changed(component);
+        return marks;
+    }
+
+    /// <summary>Tells RimPacts its ledger changed, as it does itself: its counter raised, and its map paint redrawn.</summary>
+    static void Changed(WorldComponent? component)
+    {
+        if (component != null && AccessTools.Field(component.GetType(), LedgerVersionField) is { } version && version.GetValue(component) is int count)
+            version.SetValue(component, count + 1);
+        AccessTools.Method(OverlayRedraw)?.Invoke(null, null);
     }
 
     /// <summary>RimPacts' ledger, live (writes change RimPacts' own state), or null without RimPacts or when its shape has changed: read by the Framework's one reader.</summary>

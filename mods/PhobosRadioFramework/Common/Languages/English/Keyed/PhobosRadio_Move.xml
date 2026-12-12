@@ -36,6 +36,15 @@
   <PhobosRadioMove_NoTreaties>You have no treaties in RimPacts.</PhobosRadioMove_NoTreaties>
   <PhobosRadioMove_TreatiesKept>Your {COUNT} treaties are kept as a record, with when each ends. They do nothing in ours until treaties of ours come. Goodwill and allies stay as they are.</PhobosRadioMove_TreatiesKept>
   <PhobosRadioMove_Treaty>{TREATY} with {WITH}, with no end.</PhobosRadioMove_Treaty>
+  <PhobosRadioMove_WarsCarried>The wars are carried across already.</PhobosRadioMove_WarsCarried>
+  <PhobosRadioMove_ClientFirst>{NAME} must become a client state of yours first: until then RimPacts keeps renewing its treaties and ties.</PhobosRadioMove_ClientFirst>
+  <PhobosRadioMove_OursHasWorldWar>A World War of ours is already being fought, so RimPacts' cannot be carried into it.</PhobosRadioMove_OursHasWorldWar>
+  <PhobosRadioTreaties_Command>Old treaties</PhobosRadioTreaties_Command>
+  <PhobosRadioTreaties_CommandTip>The colony's treaties from before, kept as a record: what each was, with whom, and when it began and would have ended.</PhobosRadioTreaties_CommandTip>
+  <PhobosRadioTreaties_Title>Old treaties</PhobosRadioTreaties_Title>
+  <PhobosRadioTreaties_Intro>{COUNT} treaties the colony once held, kept as a record. They bind nobody now; goodwill and allies stand as they were left.</PhobosRadioTreaties_Intro>
+  <PhobosRadioTreaties_Open>{TREATY} with {WITH}, from {BEGAN}, with no end set.</PhobosRadioTreaties_Open>
+  <PhobosRadioTreaties_Ending>{TREATY} with {WITH}, from {BEGAN}, to have run until {ENDS}.</PhobosRadioTreaties_Ending>
   <PhobosRadioMove_TreatyEnds>{TREATY} with {WITH}, for {DAYS} more days.</PhobosRadioMove_TreatyEnds>
 
   <PhobosRadioMove_WorldWarHeading>The World War</PhobosRadioMove_WorldWarHeading>

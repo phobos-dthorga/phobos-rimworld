@@ -14,7 +14,8 @@ weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framewor
 into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
 so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
 ([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) and the client's move to ours
-(MV2, MV3; Radio Framework 0.447.0, from a dev action) are built; the rest of the move (MV4 to MV7) and its button are not yet.
+(MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0, from two dev
+actions) are built; the mercenaries, the marks on people, the check afterwards (MV6, MV7) and the move's one button are not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -511,6 +512,10 @@ changes a live faction's type, so it is the player's choice, never automatic, wi
 - **Its truces delete themselves as they are read** [C] (`TruceActive`), so the move reads the dictionary itself.
 - **Our `FactionWars` missed RimPacts' World War** [C, fixed in Framework 0.654.0]: RimPacts keeps only a war between the two leaders on
   its list and every other member's side in `wwSideByFaction`, so two members across the blocs read as at peace. Now they are at war.
+- **Once the wars are carried, ours is the one system even with RimPacts still loaded** [A, Framework 0.658.0]: RimPacts' World War is
+  left empty and its wars between the blocs taken off its list, but RimPacts itself still runs until it is switched off, and could start a
+  war or a World War of its own in that time. Ours no longer reads its lists, so the player saves and switches RimPacts off straight after
+  the move; the move's button (step 4) says so.
 - **Text elsewhere names RimPacts' faction type** [C]: our own mail and satellite mail stamp `Rpt_Puppet_Industrial` on 25 letters in
   PG21, and the Vanilla Expanded Framework lists RimPacts' faction types. Names only; nothing breaks when they no longer exist [I].
 
@@ -568,6 +573,29 @@ Asked by card in the session [O]. The options as put, the chosen one first:
   price, `CostFor`) comes by drop pod to the colony's home with the most colonists. **Its people's kinds are ordinary** [C, PG21]: RimPacts
   has no pawn kinds or things in the save, so the faction's people carry across as they are. Runs from a dev action for test colonies only;
   the move's one button comes with step 4.
+- **Step 3, the wars carried** (Radio Framework 0.449.0, Framework 0.658.0; rows 2443 to 2446). `RimPactsMove.MoveWars` in
+  `Services/ClientStates/RimPactsMove.Wars.cs`, refused until the client has moved (while RimPacts holds a client its daily jobs renew that
+  faction's treaties and ties):
+  - **Treaties** go on `GameComponent_PhobosWars`' record as plain facts (`PhobosTreatyRecord`: label, the Def's name only to tell two
+    apart, faction and its name, began, ends, recorded), shown by **Old treaties** on the Client states page (`Dialog_PhobosTreatyRecord`,
+    the game's unopened-letter icon until the night 30 picture is picked). They change nothing.
+  - **The World War** is carried first (WR8): its blocs as RimPacts drew them, round its two core factions, with RimPacts' own count of the
+    towns each began with (`wwTotalIds1/2`); every occupied town from its list through `RimPactsOccupation.All`; and its 113 kept pairs from
+    the four `wwRel` lists, as our `PhobosGoodwillBefore`, RimPacts' standing numbers being the game's own (0 hostile, 1 neutral, 2 ally).
+    Its relations are already set, so ours sets none; its fronts are measured from the move on, RimPacts' scores and timers not carried
+    (MV4). **Agent choice** [A]: begun is RimPacts' start, so the war's age is honest.
+  - **Wars** go on as wars of ours from the day they began, except those between the blocs, which are the World War itself (PG21's one war,
+    between the two leaders). **Live truces** hold to their end. **Alliances** stay the game's relations, as they already are.
+  - **RimPacts is set aside**: our store is marked carried, then RimPacts' World War is left empty (`wwActive` false, no sides, its
+    occupation list cleared through `RimPactsOccupation.ClearAll`, which tells RimPacts as it tells itself, and the `wwRel` lists cleared,
+    so its own end could never give goodwill back a second time), and the wars between the blocs leave its list.
+  - **Keep or end** (MV5): kept, it goes on under our rules. Ended (`WorldWarKeeper.EndCarried`), a client state's own towns held by the
+    enemy go back to it first (Crockett and Toxo in PG21), then the peace of any World War of ours as a ceasefire: other occupied towns go to
+    their occupiers, the colony's wait on its word in WW7's window, truces between the blocs, goodwill from before given back.
+  - **Ours counts from then on** (Framework 0.658.0): `GameComponent_PhobosWars.CarriedFromRimPacts`, saved, makes `FactionWars` and
+    `TownHolders` read ours even while RimPacts is loaded (their signatures and meaning unchanged), and `WorldWarKeeper.StandsDown` false,
+    so our war engine runs.
+  - **Cost**: once, when asked: RimPacts' lists and every town once; afterwards one flag read per question.
 - **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
   of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an

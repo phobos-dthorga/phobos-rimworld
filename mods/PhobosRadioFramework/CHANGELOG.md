@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.449.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **RimPacts' wars, truces, treaties and World War can be carried into ours** (the move off RimPacts, its third step, MV4 and MV5; your cards
+  of 13 Dec 2026). Each war goes on from the day it began and each live truce to its end; alliances stay the game's relations, as they are.
+  The World War is carried whole, its blocs, their names and leaders, every occupied town and the goodwill it kept for the peace, and then
+  kept, or ended in a ceasefire on present lines as slice 3's card 5 chose: a client's own towns held by the enemy go back to it, the towns
+  your colony holds wait in one window, and goodwill from before the war comes back. RimPacts' own World War is left empty so it can never
+  end a second time, and from then on our war engine runs. For now it runs from two dev actions for test colonies, after the client's.
+- **Old treaties** on the Ledger's Client states page, once there are any: the colony's treaties from before, kept as a record that binds
+  nobody (your card, "Kept as a record").
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/client-states-wars-diplomacy.md#slice-4-as-built))
+
+### For modders
+
+- RimPactsMove.MoveWars with WorldWarCarry Keep or End, and WarsRefusal; WorldWarKeeper.StandsDown is false once the wars are carried.
+
 ## [0.447.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

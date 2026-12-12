@@ -86,7 +86,7 @@ public sealed class MoveLook
 /// The move off RimPacts (Radio 0.439.0 on; MV1 to MV7). RimPacts is optional, so it is read by name; every name is from its build of 13 Dec 2026, and a
 /// name that is missing is a problem the look names rather than a guess. Services decide; nothing here draws.
 /// </summary>
-public static class RimPactsMove
+public static partial class RimPactsMove
 {
     const string Component = "RimPacts.WorldComponent_RimPacts";
     const BindingFlags Fields = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;

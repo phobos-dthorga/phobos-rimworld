@@ -34,8 +34,11 @@ public static partial class WorldWarKeeper
 {
     internal static WorldWarFigures F => RadioRulesDef.Current.worldWar;
 
-    /// <summary>Whether ours stands down: RimPacts is active, and keeps the world's wars itself.</summary>
-    public static bool StandsDown => ClientStates.RimPactsActive;
+    /// <summary>
+    /// Whether ours stands down: RimPacts is active, and keeps the world's wars itself. Once the move off RimPacts has carried its wars into ours (MV4,
+    /// Radio 0.449.0), ours runs even while RimPacts is still loaded, as RimPacts' lists are left empty: one system at a time, the one moved to.
+    /// </summary>
+    public static bool StandsDown => ClientStates.RimPactsActive && GameComponent_PhobosWars.Current?.CarriedFromRimPacts != true;
 
     static GameComponent_PhobosWars? Store => StandsDown ? null : GameComponent_PhobosWars.Current;
 
@@ -341,6 +344,27 @@ public static partial class WorldWarKeeper
 
     /// <summary>The colony's word for every waiting town at once; those that cannot take it (a map open, no client) are left waiting. How many were settled.</summary>
     public static int SettleAll(WarTownChoice choice) => Waiting().Count(town => SettleRefusal(town, choice) == null && Settle(town, choice));
+
+    // ---- The move off RimPacts (MV5) ----
+
+    /// <summary>
+    /// "End it" in the move off RimPacts (MV5; slice 3's card 5, "A ceasefire; the player chooses theirs"): a client state's own towns held by the
+    /// enemy go back to it first, as a ceasefire its side asks for; then the peace of a ceasefire on present lines, as any World War of ours ends:
+    /// other occupied towns go to their occupiers, the colony's wait on its word in WW7's window, truces between the blocs, and goodwill from before
+    /// the war given back. How many of the clients' towns went back.
+    /// </summary>
+    internal static int EndCarried(GameComponent_PhobosWars store, PhobosWorldWar war)
+    {
+        int back = 0;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+            if (store.OccupierOf(town) is { IsPlayer: false } && town.Faction is { } owner && ClientStates.Of(owner) != null)
+            {
+                store.Occupy(town, null);
+                back++;
+            }
+        Peace(store, war, WorldWarEnd.Ceasefire, Find.TickManager.TicksGame);
+        return back;
+    }
 
     // ---- For testing ----
 

@@ -38,6 +38,30 @@ public static class ClientStateDebugActions
             + moved.Works + " works built in its towns; " + moved.Refund + " silver dropped at your trade spot.");
     }
 
+    /// <summary>
+    /// The move off RimPacts' third step alone (MV4, MV5), after the client's: its wars, truces, treaties and World War carried into ours, the World
+    /// War kept or ended. For a test colony; never run this on a colony you mean to keep.
+    /// </summary>
+    [DebugAction(Category, "Moving off RimPacts: carry the wars, keep the World War (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void MoveWarsKeep() => MoveWarsNow(WorldWarCarry.Keep);
+
+    [DebugAction(Category, "Moving off RimPacts: carry the wars, end the World War (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void MoveWarsEnd() => MoveWarsNow(WorldWarCarry.End);
+
+    static void MoveWarsNow(WorldWarCarry carry)
+    {
+        if (RimPactsMove.MoveWars(carry, out string? refused) is not { } moved)
+        {
+            Say("Nothing changed: " + refused);
+            return;
+        }
+        string war = !moved.WorldWar ? "no World War to carry"
+            : moved.Ended ? "the World War carried and ended in a ceasefire (" + moved.ClientTownsBack + " client towns given back first)"
+            : "the World War carried and kept, " + moved.Occupied + " towns occupied";
+        Say(moved.Wars + " wars and " + moved.Truces + " truces carried; " + moved.Treaties + " treaties on the record; " + war + "; "
+            + moved.GoodwillKept + " pairs' goodwill kept for the peace.");
+    }
+
     [DebugAction(Category, "Client states: free a town RimPacts marks occupied", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void FreeOccupiedTown()
     {

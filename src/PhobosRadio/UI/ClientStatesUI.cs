@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -29,6 +30,8 @@ static class ClientIcons
     public static readonly Texture2D HandOn = KitIcons.Get("UI/Commands/MergeCaravans");
     public static readonly Texture2D CallOff = KitIcons.Get("UI/Commands/Halt");
     public static readonly Texture2D Move = KitIcons.Get("UI/Commands/FulfillTradeRequest");
+    /// <summary>The colony's old treaties (MV4): the game's unopened letter, confirmed in its textures.</summary>
+    public static readonly Texture2D Treaties = KitIcons.Get("UI/Letters/LetterUnopened");
 }
 
 /// <summary>
@@ -294,6 +297,14 @@ static class ClientsPage
             if (Button(new Rect(list.x, y, list.width, 32f), "PhobosRadioMove_Command".Translate().Resolve(), ClientIcons.Move, null,
                     "PhobosRadioMove_CommandTip".Translate().Resolve()))
                 Find.WindowStack.Add(new Dialog_PhobosRimPactsLook());
+            y += 38f;
+        }
+        // The colony's old treaties (MV4): only once there are some on the record.
+        if (GameComponent_PhobosWars.Current is { Treaties.Count: > 0 })
+        {
+            if (Button(new Rect(list.x, y, list.width, 32f), "PhobosRadioTreaties_Command".Translate().Resolve(), ClientIcons.Treaties, null,
+                    "PhobosRadioTreaties_CommandTip".Translate().Resolve()))
+                Find.WindowStack.Add(new Dialog_PhobosTreatyRecord());
             y += 38f;
         }
         float plansHeight = ClientStates.Plans.Count * Row;
