@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.431.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **Surface-to-air missiles puff side jets as they turn** (your answer of 13 Dec 2026: "Side jets while turning"): small white puffs at the
+  nose and tail as a missile swings round after a moving target. Their flight is unchanged.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#side-jets-13-dec-2026))
+
 ## [0.430.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
