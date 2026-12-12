@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -79,8 +80,15 @@ public static class SeaTraffic
 
     static bool Sails(Settlement town) => GroundTraffic.Trades(town) && Ports.Is(town);
 
-    /// <summary>Two ports near a home that might trade by sea, and the lane between them; null when there are none, or no lane. A port hurt sends nobody (LR36).</summary>
-    internal static (Settlement From, Settlement To, List<PlanetTile> Lane)? Pick()
+    /// <summary>The most ports a new trip tries a lane to, in the order she would choose them (LR48) [A]: a lane is searched once a session for each pair.</summary>
+    const int MostLanesTried = 3;
+
+    /// <summary>
+    /// Two ports near a home that might trade by sea, the lane between them and what she loads; null when there are none, or no lane. A port hurt
+    /// sends nobody (LR36). Since Radio 0.440.0 (LR47, LR48) she loads from her port's own state and sails for the port that needs it most, as
+    /// <see cref="CargoRule.Order"/> weighs them, never by a draw.
+    /// </summary>
+    internal static (Settlement From, Settlement To, List<PlanetTile> Lane, CargoManifest Cargo, double Need)? Pick()
     {
         if (Most <= 0) return null;
         List<PlanetTile> homes = SkyPlans.Homes();
@@ -91,18 +99,30 @@ public static class SeaTraffic
         if (near.Count == 0 || !near.Where(town => GroundHabits.Hurt(town, now) == null).TryRandomElement(out Settlement from)) return null;
         Faction faction = from.Faction;
         float farthest = Rules.seaTrafficTripTiles;
-        if (!Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction) && Ports.Is(to)
-                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && !TownHolders.Occupied(to)).TryRandomElement(out Settlement to)) return null;
-        if (SeaLanes.Between(from, to) is not { Count: >= 2 } lane) return null;
-        return (from, to, lane);
+        CargoManifest cargo = LivingEconomy.CargoFor(from);
+        var ports = Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction) && Ports.Is(to)
+                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && !TownHolders.Occupied(to)).ToDictionary(static to => to.ID);
+        var order = CargoRule.Order(ports.Values.Select(to =>
+            new CargoRule.PortOfCall(to.ID, LivingEconomy.NeedFor(to, cargo), LivingEconomy.TradeBetween(from, to), WorldPlaces.TilesApart(from.Tile, to.Tile))));
+        foreach (CargoRule.PortOfCall call in order.Take(MostLanesTried))
+            if (SeaLanes.Between(from, ports[call.Id]) is { Count: >= 2 } lane) return (from, ports[call.Id], lane, cargo, call.Need);
+        return null;
     }
 
     /// <summary>A new trip between two ports near a home, or null this hour.</summary>
     internal static WorldObject_PhobosShip? NewTrip()
     {
-        if (Pick() is not var (from, to, lane)) return null;
+        if (Pick() is not var (from, to, lane, cargo, need)) return null;
         string reason = to.Faction == from.Faction ? GameComponent_PhobosGroundTraffic.ReasonOwn : GameComponent_PhobosGroundTraffic.ReasonFriend;
         WorldObject_PhobosShip? ship = SeaTravellers.Send(SeaTrafficDefOf.PhobosSea_Coaster, from.Faction, from, to, lane, TilesPerDay, reason);
+        if (ship != null)
+        {
+            ship.Load(cargo);
+            if (Seen.Wants("radio.sea-cargo", null, "loaded")) Seen.Note("radio.sea-cargo", null, ship.ShipName + " at " + from.LabelCap + ": " + SeaCargo.Words(cargo), "loaded",
+                new[] { new KeyValuePair<string, double>("silver", cargo.Total), new KeyValuePair<string, double>("food", cargo[CargoKind.Food]) });
+            if (need > 0 && Seen.Wants("radio.sea-cargo", null, "by need")) Seen.Note("radio.sea-cargo", null, ship.ShipName + " for " + to.LabelCap, "by need",
+                new[] { new KeyValuePair<string, double>("need", need) });
+        }
         if (ship != null && Seen.Wants("radio.sea-traffic", null, "sent")) Seen.Note("radio.sea-traffic", null, ship.ShipName + ", " + from.LabelCap + " to " + to.LabelCap, "sent",
             new[] { new KeyValuePair<string, double>("tiles", lane.Count - 1) });
         return ship;
@@ -137,6 +157,9 @@ public static class SeaTraffic
         RadioLog.Add(RadioLogKind.World, (how == GameComponent_PhobosGroundTraffic.FoundRadio ? "PhobosRadioSea_Heard".Translate(listener!.LabelShort.Named("LISTENER"), name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundRadar ? "PhobosRadioSea_OnRadar".Translate(name, faction, from, to)
             : "PhobosRadioSea_Seen".Translate(name, faction, from, to)).Resolve());
+        // LR50 (Radio 0.440.0): what she carries, as her crew or her papers say it.
+        if (ship.CargoNow is { Empty: false } hold)
+            RadioLog.Add(RadioLogKind.World, "PhobosRadioSea_Cargo".Translate(name, ((int)hold.Total).Named("SILVER"), SeaCargo.Words(hold).Named("GOODS")).Resolve());
         if (Seen.Wants("radio.sea-traffic", listener, how)) Seen.Note("radio.sea-traffic", listener, ship.ShipName + ", " + ship.fromName + " to " + ship.toName, how);
     }
 
@@ -160,6 +183,8 @@ public static class SeaTraffic
     /// <summary>She came in to the far port: the radio log says so for a ship the colony knows of. Her trade by sea was counted by the economy already.</summary>
     internal static void Arrived(WorldObject_PhobosShip ship)
     {
+        // LR49 (Radio 0.440.0): her food landed eases a port whose harvest failed, whether or not the colony knows of her.
+        if (!ship.Homeward && ship.to != null) LivingEconomy.FedBySea(ship.to, ship.CargoNow[CargoKind.Food], ship.ShipName);
         if (!ship.Found) return;
         if (ship.Homeward)
         {

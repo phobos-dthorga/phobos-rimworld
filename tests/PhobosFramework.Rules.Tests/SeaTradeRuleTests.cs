@@ -117,7 +117,7 @@ public class SeaTradeRuleTests
         EconomyPlace old = EconomyPlace.Parse(older)!;
         Assert.Equal(0, old.now.bySea);
         Assert.Empty(old.seaPartners);
-        // A cause past the last known is held to it.
-        Assert.Equal(EconomyCause.Stormbound, EconomyPlace.Parse("t1|0;0;0|100|99")!.causes[0]);
+        // A cause past the last known is held to it (Food landed by ship, LR49, since Framework 0.652.0).
+        Assert.Equal(EconomyCause.FedBySea, EconomyPlace.Parse("t1|0;0;0|100|99")!.causes[0]);
     }
 }

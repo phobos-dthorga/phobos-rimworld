@@ -383,13 +383,15 @@ public static partial class LivingEconomy
             Seen.Note("radio.economy-measured", null, from.LabelCap, "stormbound", new[] { new KeyValuePair<string, double>("silver", EconomyRule.StormLoss(1, F)) });
     }
 
-    /// <summary>A party was robbed on the road (LR37): its town lost what it carried.</summary>
+    /// <summary>A party was robbed on the road (LR37): its town lost what it carried. A ship (Radio 0.440.0, LR50) loses her hold as it really was.</summary>
     internal static void Robbed(WorldObject_PhobosRoadTraveller party)
     {
         if (Measured(party.from) is not { } from) return;
-        from.now.robbed += F.arrivalSilver;
-        Gazette.Town(party.from!, GazetteKind.Robbed, silver: -F.arrivalSilver);
-        if (Seen.Wants("radio.economy-measured", null, "robbed")) Seen.Note("radio.economy-measured", null, party.fromName, "robbed");
+        double lost = party is WorldObject_PhobosShip { LossValue: { } hold } ? hold : F.arrivalSilver;
+        from.now.robbed += lost;
+        Gazette.Town(party.from!, GazetteKind.Robbed, silver: -lost);
+        if (Seen.Wants("radio.economy-measured", null, "robbed"))
+            Seen.Note("radio.economy-measured", null, party.fromName, "robbed", new[] { new KeyValuePair<string, double>("silver", lost) });
     }
 
     /// <summary>The colony traded with a town, there or with its visiting trader (LR29's figure): trade for the town, and the colony hears how it fares.
@@ -537,6 +539,7 @@ public static partial class LivingEconomy
         EconomyCause.Frost => "PhobosAlmanac_NameFrost".Translate().Resolve(),
         EconomyCause.Supplied => "PhobosAlmanac_NameSupplied".Translate().Resolve(),
         EconomyCause.Stormbound => "PhobosAlmanac_NameStormbound".Translate().Resolve(),
+        EconomyCause.FedBySea => "PhobosAlmanac_NameFedBySea".Translate().Resolve(),
         _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
     };
 
@@ -698,6 +701,7 @@ public static partial class LivingEconomy
         EconomyCause.Frost => "PhobosEconomy_CauseFrost".Translate().Resolve(),
         EconomyCause.Supplied => "PhobosEconomy_CauseSupplied".Translate().Resolve(),
         EconomyCause.Stormbound => "PhobosEconomy_CauseStormbound".Translate().Resolve(),
+        EconomyCause.FedBySea => "PhobosEconomy_CauseFedBySea".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }

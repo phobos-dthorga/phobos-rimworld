@@ -124,7 +124,10 @@ public sealed class TownTruckRun : IExposable
     internal void Ended()
     {
         if (coasterId < 0) return;
-        Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>().FirstOrDefault(ship => ship.ID == coasterId)?.EndCall(lost: !left);
+        if (Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>().FirstOrDefault(ship => ship.ID == coasterId) is not { } coaster) return;
+        // Framework 0.652.0 (LR47): she sails on with what her skipper carried away.
+        if (left && driver?.inventory?.innerContainer is { } carried) coaster.Reloaded(carried);
+        coaster.EndCall(lost: !left);
     }
 
     Map? Map => vehicle?.MapHeld;

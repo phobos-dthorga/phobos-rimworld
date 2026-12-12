@@ -33,9 +33,10 @@ public enum EconomyCause
     Frost,
     /// <summary>Supplies the colony delivered under a contract helped the town recover (CC4).</summary>
     Supplied,
-    /// <summary>Storms kept the ships in (ST3): trips the sea turned back cost the port what they would have brought. Always last: a saved line clamps
-    /// its causes to it.</summary>
+    /// <summary>Storms kept the ships in (ST3): trips the sea turned back cost the port what they would have brought.</summary>
     Stormbound,
+    /// <summary>Food landed by ship eased a failed harvest (living region LR49). Always last: a saved line clamps its causes to it.</summary>
+    FedBySea,
 }
 
 /// <summary>
@@ -147,6 +148,9 @@ public sealed class EconomyFigures
     /// <summary>What a trip the sea turned back costs its port, as a share of <see cref="arrivalSilver"/> (ST3) [A]: the trip was sailed and paid for,
     /// and brought nothing.</summary>
     public float seaTurnedBackShare = 0.5f;
+    /// <summary>The share of food landed by ship that counts in a port's next output as recovery, up to what its harvest fell short (LR49) [A: as the
+    /// colony's supplies, <see cref="supplyRecovery"/>].</summary>
+    public float seaFoodRecovery = 0.5f;
 }
 
 /// <summary>A verdict and the runs that lead to the next one.</summary>
@@ -319,7 +323,8 @@ public static class EconomyRule
         double storm = q.StormLoss(f);
         if (storm > 0 && storm >= f.causeTrade * scale && storm >= q.supplied && storm >= Math.Abs(q.spill) && storm >= Math.Abs(q.tradeChange))
             return EconomyCause.Stormbound;
-        if (q.supplied >= f.causeTrade * scale) return EconomyCause.Supplied;
+        if (q.supplied >= f.causeTrade * scale && q.supplied >= q.fedBySea) return EconomyCause.Supplied;
+        if (q.fedBySea >= f.causeTrade * scale) return EconomyCause.FedBySea;
         if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
         if (q.tradeChange >= f.causeTrade * scale) return EconomyCause.TradeUp;
         if (q.tradeChange <= -f.causeTrade * scale) return EconomyCause.TradeDown;
@@ -355,6 +360,9 @@ public sealed class EconomyQuadrum
     /// the trips to or from it the sea turned back (ST3), each costing <see cref="EconomyRule.StormLoss"/>.</summary>
     public double bySea;
     public int stormbound;
+    /// <summary>What food landed by ship is worth to the town's recovery this quadrum (LR49), already the rule's share of what came
+    /// (<see cref="CargoRule.FoodRecovery"/>).</summary>
+    public double fedBySea;
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
@@ -394,7 +402,7 @@ public sealed class EconomyQuadrum
     public void Clear()
     {
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
-        (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound) = (0, 0, 0, 0, 0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound, fedBySea) = (0, 0, 0, 0, 0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
 }
@@ -540,10 +548,10 @@ public sealed class EconomyPlace
         double countedBefore = two && outputs.Count > 1 ? (lastTrade + tradeBefore) / 2 : lastTrade;
         q.tradeChange = outputs.Count == 0 ? 0 : counted - countedBefore;
         float share = q.days > 0 ? q.HarvestShare(f) : 1f;
-        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover + q.supplied, q.Damage(f), f);
+        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover + q.supplied + q.fedBySea, q.Damage(f), f);
         frostSavedSilver = q.days > 0 && q.frostSaved > 0
             ? Math.Max(0, output - EconomyRule.Output(people, EconomyRule.HarvestShare(q.realGrowth + q.frostUsual - q.frostSaved, q.ordinaryGrowth, q.days,
-                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover + q.supplied, q.Damage(f), f))
+                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover + q.supplied + q.fedBySea, q.Damage(f), f))
             : 0;
         Close(output, EconomyRule.MainCause(q, Output, output, f), f.trendQuadrums, f);
         KeepShare(q.days > 0 ? share : -1f, f);
@@ -647,6 +655,7 @@ public sealed class EconomyPlace
         line.Append('|').Append(N(q.supplied));
         line.Append('|').Append(N(q.bySea)).Append(';').Append(q.stormbound);
         line.Append('|').Append(string.Join(";", seaPartners.Where(partners.ContainsKey).Select(static id => id.ToString(CultureInfo.InvariantCulture))));
+        line.Append('|').Append(N(q.fedBySea));
         return line.ToString();
     }
 
@@ -661,7 +670,7 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.Stormbound)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.FedBySea)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
@@ -704,6 +713,8 @@ public sealed class EconomyPlace
         if (Part(15) is { Length: >= 2 } sea) (q.bySea, q.stormbound) = (Math.Max(0, D(sea[0])), Math.Max(0, I(sea[1])));
         foreach (string id in Part(16))
             if (place.partners.ContainsKey(I(id))) place.seaPartners.Add(I(id));
+        // Food landed by ship (LR49), since Framework 0.652.0.
+        if (Part(17) is { Length: >= 1 } fed) q.fedBySea = Math.Max(0, D(fed[0]));
         return place;
     }
 }
