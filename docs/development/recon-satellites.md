@@ -6,7 +6,7 @@ with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
 **Others' satellites are built in part** (Radio Framework 0.413.0 and 0.414.0, Framework 0.630.0): RS19 to RS21, and RS22 for their camera
-([how they were built](#how-others-satellites-were-built)). **RS24 is built**: wear by the kind, and fuel for close looks off the track (Radio Framework 0.415.0). Not built: RS10, RS13 to RS18, and RS23. Rows RS1
+([how they were built](#how-others-satellites-were-built)). **RS24 is built**: wear by the kind, and fuel for close looks off the track (Radio Framework 0.415.0). **RS23's dazzler is built** (Radio Framework 0.416.0); its missile is to come. Not built: RS10 and RS13 to RS18. Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -112,7 +112,7 @@ costs too much, the cheaper form [A] is the age stamp, the noise and the blocks 
 | RS20 | **What a watcher does with it** [O, card of 10 Dec 2026: "Better-aimed raids, setting on"]: a hostile faction that imaged the colony in daylight within the last days sends raids and strikes better aimed (at what it saw, not at what is there now) | **Stops** the player being safe unseen. **Changes** where valuables stand under an open sky. **Noticed by**: the raid's letter ("they knew where the generators were") | A stored summary a faction, made when its picture would be | Moderate: better-aimed harm, warned and counterable. Its own setting, on by default |
 | RS21 | **The player is told.** An alert while a known hostile recon satellite is overhead; its pass times in the planner; unknown ones stay unknown until radar finds them (`OrbitWatch`, RD33, built) | **Lets** the player plan around a pass. **Noticed by**: the alert, the planner | The kept passes | None |
 | RS22 | **Hiding from a pass.** Under a roof, under smoke, in darkness (from RS1), with engines and generators cold (from RS2), radios quiet (from RS4), a jammer running (against RS3). Each is the payload's own rule run the other way; nothing new is invented | **Lets** the player deny a picture. **Stops** nothing. **Changes** the colony's day around a pass. **Noticed by**: the watcher's picture | The same read as the picture | None |
-| RS23 | **Shooting one down**, as an optional tie-in [O, card of 12 Dec 2026: our own dazzler first, then our own missile; below]: IRBM's anti-satellite missile and our own air defence where a weapon reaches orbit ([air defence tie-ins](air-defence-tie-ins.md), AD6). Never needed for recon to work | **Lets** the player end a watch. **Noticed by**: its owner, as an act of war | An event | High for the owner of the satellite; the weapon is another mod's |
+| RS23 | **Shooting one down**, as an optional tie-in: IRBM's anti-satellite missile and our own air defence where a weapon reaches orbit ([air defence tie-ins](air-defence-tie-ins.md), AD6). Never needed for recon to work | **Lets** the player end a watch. **Noticed by**: its owner, as an act of war | An event | High for the owner of the satellite; the weapon is another mod's |
 | RS24 | **A recon satellite wears and ends** as ours do (`SatelliteLifeRule`, setting `satellitesAge`, built), and its close looks use a little manoeuvring fuel [authored] when it is turned off its track | **Stops** one launch serving for ever. **Changes** recon into upkeep. **Noticed by**: the planner's fleet wear (SPL10) | None new | Low, and warned |
 
 ## How the first slice was built
@@ -313,8 +313,16 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   six tiles of the track (three times the camera's strip), is taken by turning the satellite, at the sharpness of a strip's edge
   [simplification]; each turn uses one of twenty in its life, spent only once a picture is taken. Out of fuel, it pictures only along its
   track, as before. The inspect text counts what is left; the planner's fleet view does not show it yet. Others' satellites take no close looks.
-- **Next**: RS23 (ending a watch), answered by the owner's card of 12 Dec 2026 [O]: **both, the dazzler first, the missile later**
-  (not the agent's lean, which was the missile alone). First a ground dazzler: a laser that blinds a satellite's camera while it passes
-  over that home, so no picture is taken, no war follows, and it is hungry for power; it ends nothing for good. Later, our own
-  ground-to-orbit missile behind late research (RD34's idea): it destroys one satellite passing within reach, an act of war that costs
-  goodwill with its owner. One paid picture each. IRBM's anti-satellite missile stays an idea only (no licence). Also open from RS7: the passes window and planner showing the fast downlink [O: a later slice].
+- **Ending a watch (RS23)** [O: the owner's answers of 12 Dec 2026, "Both: the dazzler first, the missile later", and for the dazzler
+  "Automatic while powered"]. **The dazzler** (Radio 0.416.0): a 2x2 building after its own research (recon satellites and laser links)
+  [A]. While powered and under the open sky, a known hostile faction's recon satellite over its home takes no picture of the home that pass;
+  it draws 150 W waiting and 6 kW while a hostile one is overhead [authored]. It aims only at what the colony knows of (RD33's setting), and
+  starts no war [O]. One paid picture. Cost: every 250 ticks a read of the kept list of satellites overhead; at each daytime pass a look
+  over the colony's buildings for a ready dazzler. **The missile**: a later slice.
+- **The feed's picture, again** (Radio 0.417.0) [O: the owner turned down the first, one medium-quality try, "does not do the dish in
+  question, justice"]: a second round of three high-quality tries (US$0.654), a cream-capped horn on a steel plate where the struts meet,
+  drawn at 0.6 cells. The owner picked try 2 and kept tries 1 and 3 as variants [O: "Tries #1 <-> #3, for many different variants"]: a
+  sky part's new `variants`, one to each building by its id.
+- **An idea of the owner's for a later round** [O, 12 Dec 2026: "The dish everything sits on could be a basis for other things too"]: the
+  steel mounting plate at the focus as a shared base, so other feed-end gear (another band's feed, the preamp or the cooler) is drawn on it.
+- **Still open**: the passes window and planner showing the fast downlink [O: a later slice]; RS23's missile.

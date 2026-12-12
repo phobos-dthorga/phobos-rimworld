@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.417.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Changed
+
+- **The X-band feed has a new picture, in three looks** (your picks on the Picks page): a cream-capped horn on a steel mounting plate
+  where the dish's struts meet, with its converter box and cable, drawn a little larger than before. Your pick is the main look, and
+  the other two tries are variants: each dish shows one of the three, always the same one. The satellite dazzler keeps the picture you picked.
+  For modders: a part of a sky mount's head may list variants, other pictures of it, one to each building by its id.
+
+## [0.416.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **The satellite dazzler** (your choice: the dazzler first, the missile later; automatic while powered). A 2x2 building after the new
+  research **Satellite dazzler** (recon satellites and laser links). While it has power and stands under the open sky, a hostile recon
+  satellite you know of that passes over its home takes no picture of it: a message says so, and the next raid has nothing new to aim by.
+  It draws 150 W waiting and 6 kW while it blinds a pass. It cannot aim at a satellite you have not found, and blinding one starts no war.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.415.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

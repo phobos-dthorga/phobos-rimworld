@@ -20,7 +20,6 @@ public enum SkyPartKind { Disc, Rod }
 /// </summary>
 public class SkyPart
 {
-
     /// <summary>The upgrades that must all be fitted for it to show (Radio 0.412.0: the dish's X-band feed), as an upgrade look's are; none: always.</summary>
     public List<PhobosBuildingUpgradeDef> with = new();
     /// <summary>The upgrades that must not be fitted, where another part takes its place with them.</summary>
@@ -30,6 +29,9 @@ public class SkyPart
     public bool Shows(UpgradeView view) => with.All(view.Has) && !without.Any(view.Has);
     public SkyPartKind kind = SkyPartKind.Rod;
     public string texPath = "";
+    /// <summary>Other pictures of the same part (Radio 0.417.0; the owner's pick of 12 Dec 2026, "Tries #1 &lt;-&gt; #3, for many different variants"):
+    /// each building shows one of these or <see cref="texPath"/>, the same one always, by its id. None: always <see cref="texPath"/>.</summary>
+    public List<string> variants = new();
     /// <summary>A disc's picture from behind; none shows the same from both sides.</summary>
     public string? backTexPath;
     /// <summary>How wide its picture is drawn, in cells: a disc's across, a rod's from side to side.</summary>
@@ -44,11 +46,17 @@ public class SkyPart
     public float shortest;
 
     Material? front, back;
+    Material?[]? others;
 
-    /// <summary>Its picture, from either side.</summary>
-    public Material Picture(bool behind) => behind && backTexPath != null
-        ? back ??= MaterialPool.MatFrom(backTexPath, ShaderDatabase.Cutout)
-        : front ??= MaterialPool.MatFrom(texPath, ShaderDatabase.Cutout);
+    /// <summary>Its picture, from either side, for the building with this id (which of its variants it shows).</summary>
+    public Material Picture(bool behind, int buildingId)
+    {
+        if (behind && backTexPath != null) return back ??= MaterialPool.MatFrom(backTexPath, ShaderDatabase.Cutout);
+        int pick = variants.Count == 0 ? 0 : (buildingId & int.MaxValue) % (variants.Count + 1);
+        if (pick == 0) return front ??= MaterialPool.MatFrom(texPath, ShaderDatabase.Cutout);
+        others ??= new Material?[variants.Count];
+        return others[pick - 1] ??= MaterialPool.MatFrom(variants[pick - 1], ShaderDatabase.Cutout);
+    }
 }
 
 /// <summary>
@@ -179,7 +187,7 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
             var size = new Vector2((float)System.Math.Sqrt(plate.RightX * plate.RightX + plate.RightY * plate.RightY),
                 (float)System.Math.Sqrt(plate.TopX * plate.TopX + plate.TopY * plate.TopY));
             float angle = (float)(System.Math.Atan2(plate.RightY, plate.RightX) * 180.0 / System.Math.PI);
-            pieces.Add(new UpgradePiece(part.Picture(behind).mainTexture,
+            pieces.Add(new UpgradePiece(part.Picture(behind, parent.thingIDNumber).mainTexture,
                 new Vector2(Props.headOffset.x + (float)plate.X, Props.headOffset.z + (float)plate.Y), size, angle, Color.white));
         }
         return false;
@@ -201,6 +209,8 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
             if (Props.Changes && !part.Shows(view)) continue;
             // Test row 2341: a part an upgrade put on the head is drawn.
             if (part.with.Count > 0 && Seen.Wants("radio.sky-part-upgrade", parent, part.texPath)) Seen.Note("radio.sky-part-upgrade", parent, part.texPath);
+            // Radio 0.417.0: which look of a part with variants this building shows (row 2355).
+            if (part.variants.Count > 0 && Seen.Wants("radio.sky-part-variant", parent, part.texPath)) Seen.Note("radio.sky-part-variant", parent, part.Picture(false, parent.thingIDNumber).mainTexture?.name ?? "");
             SkyPlate plate = part.kind == SkyPartKind.Disc ? head.Disc(part.at.x, part.at.y, part.at.z, part.width)
                 : head.Rod(part.from.x, part.from.y, part.from.z, part.to.x, part.to.y, part.to.z, part.width, part.shortest);
             bool behind = part.kind == SkyPartKind.Disc && plate.Area > 0;
@@ -208,7 +218,7 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
             int place = drawn.Count;
             while (place > 0 && drawn[place - 1].Plate.Near > plate.Near) place--;
             // A picture seen from its front would be a mirror image as the head's own sides run, so its right is turned round.
-            drawn.Insert(place, (plate, part.Picture(behind), plate.Area < 0));
+            drawn.Insert(place, (plate, part.Picture(behind, parent.thingIDNumber), plate.Area < 0));
         }
         Vector3 middle = parent.DrawPos + Props.headOffset;
         float height = AltitudeLayer.BuildingOnTop.AltitudeFor();

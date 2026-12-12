@@ -397,4 +397,75 @@
     <canHaveFaction>true</canHaveFaction>
     <useDynamicDrawer>true</useDynamicDrawer>
   </WorldObjectDef>
+
+  <!-- Radio 0.416.0 (RS23; the owner's cards of 12 Dec 2026: "Both: the dazzler first, the missile later", "Automatic while powered"): the satellite
+       dazzler. Research after recon satellites and laser links; costs, work, power and every figure authored, for the owner to revise. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_SatelliteDazzler</defName>
+    <label>satellite dazzler</label>
+    <description>A laser on a small telescope mount that follows a hostile recon satellite across the sky and blinds its camera as it passes, so it takes no picture of your home. It needs power, the open sky, and to know where the satellite is.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+      <li>PhobosRadio_LaserLinks</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>4.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_SatelliteDazzler</defName>
+    <label>satellite dazzler</label>
+    <description>A laser on a small telescope mount. While it has power and stands under the open sky, it follows any hostile recon satellite you know of that passes over this home and blinds its camera, so it takes no picture of the home that pass. It draws little power waiting, and a great deal while it blinds a pass. It cannot aim at a satellite you have not found. Blinding a camera starts no war.</description>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteDazzler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.4,0.8,1.4)</volume>
+      </shadowData>
+    </graphicData>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>90</Mass>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosRadio_SatelliteDazzler</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- Waiting: its mount, cooling and electronics [authored]. -->
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.Recon.CompProperties_SatelliteDazzler">
+        <activeWatts>6000</activeWatts>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

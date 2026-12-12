@@ -1,0 +1,6 @@
+# SatelliteDazzler
+
+Made with OpenAI gpt-image-2 through the OpenAI image API (paid per image): **AI-generated**. Satellite dazzler, a 2x2 ground laser that blinds a recon satellite's camera (PhobosRadio_SatelliteDazzler), seen from above: a squat steel turret dome with its dark lens aperture and a small sighting tube, on a square concrete pad with a steel frame and four bolted feet, and a finned cooling unit with a fan grille and a conduit to the dome. Picked by the owner on the Picks page (try 1), 12 Dec 2026: one try at high quality, US$0.222. The request is `assets/phobos-radio/requests/satellite-dazzler-paid.json`. Its references were our own shipped dish art, `SatelliteDishStand.png` and `SatelliteDishFace.png`, for style and palette only; no game or other author's art was uploaded or used. Exported by `scripts/art/export_sprite.py` at 256 px after the background AI had looked at the master (on the processor), by `scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch; there was one try, so none goes to `art-references`.
+
+- Master: `satellite-dazzler-1`, SHA-256 `093d230d40f1b04c1abdfc6ec223335d12b60d14e154d340b68ddcf417d083d0`
+- `SatelliteDazzler.png`: SHA-256 `a05dce897765fffe66a616be9f148d8464e3f336125208f03ca7c384992170fd` (see its export.json)
