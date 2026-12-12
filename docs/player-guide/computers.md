@@ -6,8 +6,8 @@
 
 - **A computer needs at least a processor, a power supply and a cooler** before it starts. A builder fits each part from the
   machine's **Machine** tab; the parts window shows what each part adds, and refuses one that does not belong, saying why.
-- **Until there is work for computers to do, a running computer sits idle**: it draws about a third of what its parts draw at work.
-  Jobs for computers come in a later version.
+- **A computer with no job sits idle**, drawing about a third of what its parts draw at work. **While a job runs it draws its full
+  power** and warms its room the more. **Help research when idle** is off on every computer until you turn it on.
 - **All the power a computer draws warms its room.** A full desktop at work warms a room about a quarter as much as a heater; a full
   server rack about half.
 - **Parts wear as the machine runs**, twice as fast while its chips are hot. A worn part warns at four fifths of its life, slows the
@@ -99,6 +99,18 @@ Select a server rack and press **Home's store** to make it the store for its hom
 
 A recon satellite's memory works the same way. D'thorga Radio Framework's setting **When a recon satellite's memory is full** says
 whether **the oldest picture goes** (the default, as before) or **no new picture is taken** until some come down.
+
+## Jobs and research help
+
+- **A computer does one job at a time**, in the order they were given. Its pane says what it is working on, how far it has come, how
+  long is left, and why it is slow: **short of memory** (it runs at a quarter of its speed), or stopped.
+- **Add a job** gives it work of your choosing; **Queue** lets you run a waiting job first, or cancel one.
+- **A job needs its memory free**: one that needs more than the computer has runs at a quarter of its speed, and you are told once.
+- **Help research when idle**: while nothing is queued, the computer works on your current project, if it is of the industrial age or
+  later. **100 units of work make 5 points**: a plain processor gives 5 points an hour, a fast one 12.5, a rack of two fast ones about
+  as much as one researcher. **Machines do at most a quarter of any one project**, however many help; the rest is for researchers.
+- **How you hear of it**: each kind of notice has its row on the mail's **Who writes** page, marked **Computers**, where you choose how
+  loud it is.
 
 ## Heat
 

@@ -43,4 +43,26 @@
     <groupLabel>computers</groupLabel>
     <bad>true</bad>
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_JobShort</defName>
+    <label>computer jobs short of memory</label>
+    <description>A computer's job needs more memory than the computer has, so it runs at a quarter of its speed until more memory is fitted.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_ResearchHelp</defName>
+    <label>research help</label>
+    <description>Computers helping research have done their share of a project: a quarter of it. The rest is for researchers.</description>
+    <groupLabel>computers</groupLabel>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_TestSum</defName>
+    <label>test sums</label>
+    <description>A test sum, queued with a dev action, has finished.</description>
+    <groupLabel>computers</groupLabel>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
 </Defs>

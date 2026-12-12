@@ -1,0 +1,59 @@
+using Phobos.Framework.Computing;
+using Xunit;
+
+namespace PhobosFramework.Rules.Tests;
+
+/// <summary>A computer's jobs (Framework 0.649.0; docs/development/computers-kit.md, CK4, CK10, CK29).</summary>
+public class ComputerJobRuleTests
+{
+    [Fact]
+    public void A_plain_processor_does_a_wide_look_in_half_an_hour()
+    {
+        // CK10: a recon wide look is 50 units and 2 GB; a plain processor 100 units an hour; 8 GB of memory.
+        double rate = ComputerJobRule.UnitsPerHour(100, 1, wide: false, 2, 8, 1);
+        Assert.Equal(100, rate);
+        var progress = new JobProgress(0, 0);
+        Assert.False(ComputerJobRule.Settle(ref progress, 50, 1000, rate));
+        Assert.True(ComputerJobRule.Settle(ref progress, 50, 1000 + 1250, rate));
+        Assert.Equal(50, progress.Done);
+    }
+
+    [Fact]
+    public void Short_of_memory_a_job_runs_at_a_quarter_and_a_wide_one_takes_the_graphics()
+    {
+        Assert.Equal(25, ComputerJobRule.UnitsPerHour(100, 4, wide: false, 16, 8, 1));
+        Assert.Equal(400, ComputerJobRule.UnitsPerHour(100, 4, wide: true, 8, 8, 1));
+        Assert.Equal(100, ComputerJobRule.UnitsPerHour(100, 4, wide: true, 16, 8, 1));
+        Assert.Equal(0, ComputerJobRule.UnitsPerHour(100, 4, wide: true, 8, 8, 0));
+        Assert.Equal(50, ComputerJobRule.UnitsPerHour(100, 1, wide: false, 1, 8, 0.5));
+    }
+
+    [Fact]
+    public void A_job_not_started_starts_when_first_settled()
+    {
+        var progress = new JobProgress(0, 0);
+        ComputerJobRule.Settle(ref progress, 500, 90000, 100);
+        Assert.Equal(0, progress.Done);
+        Assert.Equal(90000, progress.At);
+        Assert.Equal(5, ComputerJobRule.HoursLeft(500, 0, 100));
+        Assert.True(double.IsPositiveInfinity(ComputerJobRule.HoursLeft(500, 0, 0)));
+    }
+
+    [Fact]
+    public void Research_help_is_five_points_a_hundred_units_and_a_quarter_at_most()
+    {
+        Assert.Equal(5, ComputerJobRule.Points(100, 1, 1, false), 9);
+        Assert.Equal(2.5, ComputerJobRule.Points(100, 1, 2, false), 9);
+        Assert.Equal(0, ComputerJobRule.Points(100, 1, 0, false));
+        Assert.Equal(250, ComputerJobRule.ResearchRoom(1000, 0));
+        Assert.Equal(50, ComputerJobRule.ResearchRoom(1000, 200));
+        Assert.Equal(0, ComputerJobRule.ResearchRoom(1000, 300));
+    }
+
+    [Fact]
+    public void A_running_job_makes_the_computer_busy()
+    {
+        Assert.Equal(1, ComputerJobRule.BusyShare(true));
+        Assert.Equal(0, ComputerJobRule.BusyShare(false));
+    }
+}

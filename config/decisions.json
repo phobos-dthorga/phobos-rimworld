@@ -26,6 +26,32 @@
       "why": "The shared rule and setting are where satellites and computers meet in play; wear or fitting would add work at the silo for little a player would feel, beside the memory sizes satellites already have by kind",
       "from": "docs/development/computers-kit.md",
       "asked": "2026-12-13"
+    },
+    {
+      "id": "research-help-default",
+      "question": "Should a computer's 'Help research when idle' start on or off?",
+      "context": "Your card chose research help as a standing job behind a switch on each computer (Framework 0.649.0). The switch starts off, so no computer already in a colony draws more power or warms its room more until you turn it on. On, every idle computer works your current project (industrial age or later) at 5 points a 100 units, up to a quarter of the project, at its full draw.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Starts off",
+          "detail": "As built: nothing changes in a colony until you turn it on, machine by machine"
+        },
+        {
+          "id": "on",
+          "label": "Starts on",
+          "detail": "Every computer helps research when idle from the start, drawing its full power while it does; turn it off where power or heat matter"
+        },
+        {
+          "id": "setting",
+          "label": "A setting chooses",
+          "detail": "A Framework setting, 'Computers help research when idle, at first', on or off, for new computers"
+        }
+      ],
+      "lean": "off",
+      "why": "A colony's power and heat stay as they were until the player asks for more; the switch is one click on each machine",
+      "from": "docs/development/computers-kit.md",
+      "asked": "2026-12-13"
     }
   ]
 }

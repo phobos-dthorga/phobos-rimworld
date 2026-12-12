@@ -41,8 +41,8 @@
   <PhobosComputing_TotalDraw>Draw at work / idle</PhobosComputing_TotalDraw>
   <PhobosComputing_DrawBusyIdle>{BUSY} W / {IDLE} W</PhobosComputing_DrawBusyIdle>
   <PhobosComputing_TotalSupply>Power supply</PhobosComputing_TotalSupply>
-  <PhobosComputing_TotalHeat>Heat given off</PhobosComputing_TotalHeat>
-  <PhobosComputing_TotalPartC>Chips, in this room</PhobosComputing_TotalPartC>
+  <PhobosComputing_TotalHeat>Heat given off at work</PhobosComputing_TotalHeat>
+  <PhobosComputing_TotalPartC>Chips at work, in this room</PhobosComputing_TotalPartC>
   <PhobosComputing_TotalFault>Trouble</PhobosComputing_TotalFault>
 
   <!-- The data network (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21, CK28). Agent-authored, for the owner's review. -->
@@ -72,4 +72,27 @@
   <PhobosComputing_StoreRefused>The store at {HOME} is full: the {FILE} did not fit, and was lost.</PhobosComputing_StoreRefused>
   <PhobosComputing_StoreDropped>The store at {HOME} was full: {COUNT} old files were deleted to make room for the {FILE}.</PhobosComputing_StoreDropped>
   <PhobosComputing_FileMail>letter from {FROM}, "{SUBJECT}"</PhobosComputing_FileMail>
+
+  <!-- Jobs and research help (Framework 0.649.0; docs/development/computers-kit.md, CK10, CK11, CK29). Agent-authored, for the owner's review. -->
+  <PhobosComputing_JobDone>{MACHINE} has finished: {JOB}.</PhobosComputing_JobDone>
+  <PhobosComputing_JobShortLine>{MACHINE} is short of memory for {JOB}: it needs {NEED} GB and has {HAVE} GB, so it runs at a quarter of its speed.</PhobosComputing_JobShortLine>
+  <PhobosComputing_JobRunning>Working on {JOB}: {DONE} done, {LEFT} left.</PhobosComputing_JobRunning>
+  <PhobosComputing_JobStopped>Stopped: it is off, without power, or unable to run.</PhobosComputing_JobStopped>
+  <PhobosComputing_JobShort>Short of memory ({NEED} GB needed, {HAVE} GB fitted): at a quarter of its speed.</PhobosComputing_JobShort>
+  <PhobosComputing_JobsQueued>{COUNT} more waiting.</PhobosComputing_JobsQueued>
+  <PhobosComputing_JobsNone>No job: idle, drawing a third of its parts' power.</PhobosComputing_JobsNone>
+  <PhobosComputing_JobAdd>Add a job</PhobosComputing_JobAdd>
+  <PhobosComputing_JobAddDesc>Give this computer a job of your choosing. It joins the end of the queue; one job runs at a time, and the computer works at full power while one does.</PhobosComputing_JobAddDesc>
+  <PhobosComputing_JobAddNone>Nothing for it to do yet.</PhobosComputing_JobAddNone>
+  <PhobosComputing_JobQueue>Queue ({COUNT})</PhobosComputing_JobQueue>
+  <PhobosComputing_JobQueueDesc>The jobs waiting here, in order: run one first, or cancel one.</PhobosComputing_JobQueueDesc>
+  <PhobosComputing_JobNow>now</PhobosComputing_JobNow>
+  <PhobosComputing_JobRunFirst>Run first ({PLACE}): {JOB}</PhobosComputing_JobRunFirst>
+  <PhobosComputing_JobCancel>Cancel ({PLACE}): {JOB}</PhobosComputing_JobCancel>
+  <PhobosComputing_HelpResearch>Help research when idle</PhobosComputing_HelpResearch>
+  <PhobosComputing_HelpResearchDesc>While nothing is queued, this computer works on your current project, if it is of the industrial age or later: 5 points for each 100 units of work. Machines do at most {MOST} of any one project; the rest is for researchers. It draws its full power while it helps.</PhobosComputing_HelpResearchDesc>
+  <PhobosComputing_ResearchNone>Helping research when idle, but there is no current project of the industrial age or later for it to help with.</PhobosComputing_ResearchNone>
+  <PhobosComputing_ResearchHelping>Helping research: {PROJECT}, {DONE} of the {MOST} points machines may do.</PhobosComputing_ResearchHelping>
+  <PhobosComputing_ResearchShareFull>Machines have done their share of {PROJECT} ({MOST} points): idle until the project changes.</PhobosComputing_ResearchShareFull>
+  <PhobosComputing_ResearchShareDone>Computers have done their share of {PROJECT}, {MOST} of it. The rest is for researchers.</PhobosComputing_ResearchShareDone>
 </LanguageData>
