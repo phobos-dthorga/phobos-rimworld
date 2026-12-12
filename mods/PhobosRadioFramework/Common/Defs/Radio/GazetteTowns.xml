@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The goods the colony's paper may ask for (GZ11, Radio 0.407.0; docs/development/colony-gazette.md, slice 4b). Each is counted by the homes' own
+    resource counter against the colony's people: perColonist for each of them, and never less than least. The issue asks for up to three, the
+    shortest share first. Every figure is authored, for the owner to revise; other modders may add goods here.
+  -->
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedMedicine</defName>
+    <label>medicine</label>
+    <category>Medicine</category>
+    <perColonist>3</perColonist>
+    <least>6</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <!-- Food by its nutrition: about ten days' eating a colonist (the game's 1.6 a day). A caravan brings raw food, which keeps on the road. -->
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedFood</defName>
+    <label>food</label>
+    <nutrition>true</nutrition>
+    <category>FoodRaw</category>
+    <perColonist>16</perColonist>
+    <least>30</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedComponents</defName>
+    <label>components</label>
+    <thing>ComponentIndustrial</thing>
+    <perColonist>2</perColonist>
+    <least>6</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedSteel</defName>
+    <label>steel</label>
+    <thing>Steel</thing>
+    <perColonist>40</perColonist>
+    <least>150</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedChemfuel</defName>
+    <label>chemfuel</label>
+    <thing>Chemfuel</thing>
+    <perColonist>15</perColonist>
+    <least>50</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedCloth</defName>
+    <label>cloth</label>
+    <thing>Cloth</thing>
+    <perColonist>20</perColonist>
+    <least>50</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <Phobos.Radio.Services.GazetteNeedDef>
+    <defName>PhobosRadio_NeedWood</defName>
+    <label>wood</label>
+    <thing>WoodLog</thing>
+    <perColonist>50</perColonist>
+    <least>150</least>
+  </Phobos.Radio.Services.GazetteNeedDef>
+
+  <!-- A town that heard the paper on the evening air asks for it (GZ10). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_GazetteSubscribe</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosGazetteSubscribe</letterClass>
+  </LetterDef>
+
+</Defs>

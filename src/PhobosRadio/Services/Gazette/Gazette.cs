@@ -30,6 +30,10 @@ public sealed class GameComponent_PhobosGazette : GameComponent
     internal Dictionary<int, string> people = new();
     internal Dictionary<int, HashSet<int>> readers = new();
     internal HashSet<int> prideGiven = new();
+    /// <summary>What each town knows of the paper (GZ9 to GZ11, Radio 0.407.0), by its ID.</summary>
+    internal Dictionary<int, GazetteReader> towns = new();
+    /// <summary>The player's settings for the goods the paper may ask for (GZ11), by the need's defName; a good not here is asked for when short.</summary>
+    internal Dictionary<string, int> needModes = new();
     internal string name = "";
     /// <summary>Whether the player has been asked to name the paper (GZ4): once, at the first issue.</summary>
     internal bool nameAsked;
@@ -40,6 +44,7 @@ public sealed class GameComponent_PhobosGazette : GameComponent
 
     List<string>? noteLines, issueLines, totalLines, peopleLines, readerLines;
     List<int>? prideLines;
+    List<string>? townLines, needLines;
 
     /// <summary>The game this component belongs to, so <see cref="Current"/> knows a kept one is still the playing game's.</summary>
     readonly Game owner;
@@ -101,6 +106,8 @@ public sealed class GameComponent_PhobosGazette : GameComponent
             peopleLines = people.Select(static p => p.Key + ";" + GazetteRule.Clean(p.Value)).ToList();
             readerLines = readers.Select(static r => r.Key + ";" + string.Join(",", r.Value)).ToList();
             prideLines = prideGiven.ToList();
+            townLines = towns.Values.Select(static t => t.ToLine()).ToList();
+            needLines = needModes.Select(static n => n.Key + ";" + n.Value).ToList();
         }
         Scribe_Collections.Look(ref noteLines, "PhobosGazette_Notes", LookMode.Value);
         Scribe_Collections.Look(ref issueLines, "PhobosGazette_Issues", LookMode.Value);
@@ -108,6 +115,8 @@ public sealed class GameComponent_PhobosGazette : GameComponent
         Scribe_Collections.Look(ref peopleLines, "PhobosGazette_People", LookMode.Value);
         Scribe_Collections.Look(ref readerLines, "PhobosGazette_Readers", LookMode.Value);
         Scribe_Collections.Look(ref prideLines, "PhobosGazette_Pride", LookMode.Value);
+        Scribe_Collections.Look(ref townLines, "PhobosGazette_Towns", LookMode.Value);
+        Scribe_Collections.Look(ref needLines, "PhobosGazette_Needs", LookMode.Value);
         Scribe_Values.Look(ref name, "PhobosGazette_Name", "");
         Scribe_Values.Look(ref nameAsked, "PhobosGazette_NameAsked");
         Scribe_Values.Look(ref lastTo, "PhobosGazette_LastTo", -1);
@@ -127,10 +136,16 @@ public sealed class GameComponent_PhobosGazette : GameComponent
                 if (line.Split(';') is { Length: 2 } r && int.TryParse(r[0], out int issue))
                     readers[issue] = new HashSet<int>(r[1].Split(',').Select(static s => int.TryParse(s, out int id) ? id : -1).Where(static id => id >= 0));
             prideGiven = new HashSet<int>(prideLines ?? new());
+            towns = new();
+            foreach (string line in townLines ?? new())
+                if (GazetteReader.Parse(line) is { } town) towns[town.town] = town;
+            needModes = new();
+            foreach (string line in needLines ?? new())
+                if (line.Split(';') is { Length: 2 } n && int.TryParse(n[1], out int mode)) needModes[n[0]] = mode;
             Changed();
         }
         if (Scribe.mode == LoadSaveMode.Saving || Scribe.mode == LoadSaveMode.PostLoadInit)
-            (noteLines, issueLines, totalLines, peopleLines, readerLines, prideLines) = (null, null, null, null, null, null);
+            (noteLines, issueLines, totalLines, peopleLines, readerLines, prideLines, townLines, needLines) = (null, null, null, null, null, null, null, null);
     }
 
     /// <summary>A reader has read an issue through; only the last <see cref="ReadersKept"/> issues are remembered.</summary>
@@ -266,6 +281,7 @@ public static class Gazette
         Harvests(store, to, facts);
         int skill = editor.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
         GazetteIssue issue = GazetteRule.Write(store.lastNumber + 1, from, to, facts, skill, editor.LabelShortCap);
+        GazetteTowns.Fill(issue);
         GazetteRule.Keep(store.issues, issue, RadioMod.Settings.almanacYears, GenDate.DaysPerYear);
         store.lastNumber = issue.number;
         store.lastTo = to;
@@ -429,7 +445,16 @@ public static class Gazette
     {
         if (Store is not { } store || !store.MarkRead(number, reader)) return;
         if (Seen.Wants("radio.gazette-read", reader)) Seen.Note("radio.gazette-read", reader, Name + " #" + number);
-        if (!store.prideGiven.Add(number)) return;
+        Pride(number);
+    }
+
+    /// <summary>
+    /// The colony has seen an issue, from its first copy read or read on the evening air (GZ8, GZ9): the colonist its front page names gets their pride if
+    /// it is something to be proud of, and their friends a smaller share. Once an issue.
+    /// </summary>
+    public static void Pride(int number)
+    {
+        if (Store is not { } store || !store.prideGiven.Add(number)) return;
         store.Changed();
         if (store.issues.FirstOrDefault(i => i.number == number)?.Front is not { } front || !GazetteRule.Proud(front.Kind) || PawnOf(front.Key) is not { } named) return;
         named.needs?.mood?.thoughts?.memories?.TryGainMemory(GazetteDefOf.PhobosRadio_InThePaper);

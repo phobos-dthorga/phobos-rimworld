@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.622.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **The newspaper's rules for towns** (the colony gazette, GZ9 to GZ11, for the Radio Framework 0.407.0): what a town buys and pays by
+  its size, the share of its shop a caravan brings, the order in which an issue's needs and goods for sale are chosen, and an issue
+  that keeps both. An issue saved before still reads.
+
 ## [0.621.0] - 2026-12-12 - Draft
 
 No setting is new.

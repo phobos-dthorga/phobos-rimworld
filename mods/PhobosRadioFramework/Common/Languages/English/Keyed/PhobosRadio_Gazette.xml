@@ -82,4 +82,38 @@
   <PhobosGazette_PrinterNeedsRoom>Waits for a room: a press must stand indoors, under a roof.</PhobosGazette_PrinterNeedsRoom>
   <PhobosGazette_PrinterStencils>Prints from stencils typed at a typewriter desk.</PhobosGazette_PrinterStencils>
   <PhobosGazette_PrinterNewest>Prints the newest issue, number {NUMBER}.</PhobosGazette_PrinterNewest>
+  <!-- Radio 0.407.0 (GZ9 to GZ11): the evening air, subscribers, copies to traders, and what towns learn. -->
+  <PhobosGazette_OnAir>{NAME} read issue {NUMBER} of {PAPER} on the evening air; {TOWNS} towns in reach heard it.</PhobosGazette_OnAir>
+  <PhobosGazette_PaidBy>{TOWN}: {PAID}</PhobosGazette_PaidBy>
+  <PhobosGazette_SubscribersPaid>Issue {NUMBER} went to the towns that take the paper, for {SILVER} silver in all.
+{TOWNS}</PhobosGazette_SubscribersPaid>
+  <PhobosGazette_Regular>{TOWN} has taken the paper for {ISSUES} issues, and thinks the better of you for it.</PhobosGazette_Regular>
+  <PhobosGazette_AskLabel>{TOWN} asks for the paper</PhobosGazette_AskLabel>
+  <PhobosGazette_AskText>{TOWN} heard {PAPER} read on the evening air, and writes: would you send us each issue? We would print our own copies, and pay {FEE} silver an issue that reaches us.
+
+An issue goes to them each evening it is read on the air while your radio reaches them, and they pay for each. A town that takes the paper for {ISSUES} issues thinks the better of you.</PhobosGazette_AskText>
+  <PhobosGazette_AskYes>Send them the paper</PhobosGazette_AskYes>
+  <PhobosGazette_AskNo>Not now</PhobosGazette_AskNo>
+  <PhobosGazette_TownGone>The town is gone.</PhobosGazette_TownGone>
+  <PhobosGazette_TownHostile>{TOWN} is hostile to you now.</PhobosGazette_TownHostile>
+  <PhobosGazette_Already>{TOWN} takes the paper already.</PhobosGazette_Already>
+  <PhobosGazette_Subscribed>{TOWN} will take the paper: each issue read on the evening air while your radio reaches them, for {FEE} silver an issue.</PhobosGazette_Subscribed>
+  <PhobosGazette_Declined>{TOWN} will not take the paper for now. They may ask again in {ISSUES} issues.</PhobosGazette_Declined>
+  <PhobosGazette_Ended>You no longer send the paper to {TOWN}.</PhobosGazette_Ended>
+  <PhobosGazette_CaravanBrought>{FACTION}'s caravan read your paper in {TOWN} and brought more of what you asked for: {GOODS}.</PhobosGazette_CaravanBrought>
+  <PhobosGazette_CaravanHadNone>{FACTION}'s caravan read your paper in {TOWN}, but the town's shop had none of what you asked for: {GOODS}.</PhobosGazette_CaravanHadNone>
+  <PhobosGazette_TradeSection>Trade</PhobosGazette_TradeSection>
+  <PhobosGazette_Nothing>nothing</PhobosGazette_Nothing>
+  <PhobosGazette_Wanted>Wanted: {GOODS}.</PhobosGazette_Wanted>
+  <PhobosGazette_ForSale>For sale: {GOODS}.</PhobosGazette_ForSale>
+  <PhobosGazette_AsksButton>What the paper asks for</PhobosGazette_AsksButton>
+  <PhobosGazette_AsksTip>Each issue asks for up to three goods the colony is short of, by what its homes have stored against its people. Set a good to be asked for always, never, or only when short; goods asked for always come first. Towns that read the issue send more of them with their caravans.</PhobosGazette_AsksTip>
+  <PhobosGazette_NeedOption>{GOOD}: {MODE}</PhobosGazette_NeedOption>
+  <PhobosGazette_NeedIfShort>when short</PhobosGazette_NeedIfShort>
+  <PhobosGazette_NeedAlways>always</PhobosGazette_NeedAlways>
+  <PhobosGazette_NeedNever>never</PhobosGazette_NeedNever>
+  <PhobosGazette_SubscribersButton>Towns that take the paper ({COUNT})</PhobosGazette_SubscribersButton>
+  <PhobosGazette_SubscribersTip>Choose a town to stop sending it the paper.</PhobosGazette_SubscribersTip>
+  <PhobosGazette_NoSubscribers>No town takes the paper yet. A town that hears an issue read on the evening air may write to ask for it.</PhobosGazette_NoSubscribers>
+  <PhobosGazette_EndOption>Stop sending it to {TOWN} ({FEE} silver an issue)</PhobosGazette_EndOption>
 </LanguageData>

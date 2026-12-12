@@ -22,6 +22,6 @@
   <PhobosSupply_PaidCaravan>They paid your caravan {SILVER} silver.</PhobosSupply_PaidCaravan>
   <PhobosSupply_PaidAccount>They paid {SILVER} silver into your account at {BANK}'s credit union.</PhobosSupply_PaidAccount>
   <PhobosSupply_Owed>They owe you {SILVER} silver, and will pay the next caravan of yours that calls, or into an account with their people once you have one.</PhobosSupply_Owed>
-  <PhobosSupply_PaidLater>{TOWN} has paid what it owed you for the supplies: {PAID}</PhobosSupply_PaidLater>
+  <PhobosSupply_PaidLater>{TOWN} has paid what it owed you: {PAID}</PhobosSupply_PaidLater>
   <PhobosSupply_EnemiesNoticed>{ENEMIES} noticed fuel going to their enemy, and think a little less of you (goodwill -{GOODWILL} each).</PhobosSupply_EnemiesNoticed>
 </LanguageData>

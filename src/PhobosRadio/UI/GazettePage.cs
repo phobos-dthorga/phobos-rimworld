@@ -60,6 +60,7 @@ public static class GazettePage
                     y += 6f;
                 }
             }
+            y = DrawWants(issue, width, y);
             DrawOutput(new Rect(0f, view.height - Graph, width, Graph));
         }
         Widgets.EndScrollView();
@@ -71,6 +72,7 @@ public static class GazettePage
         if (issue.Front is not { } front) return h + Line;
         using (new TextBlock(GameFont.Medium)) h += Mathf.Max(Portrait, Text.CalcHeight(GazetteWords.Line(front), width - Portrait - 10f)) + 12f;
         foreach (GazetteStory story in issue.stories.Skip(1)) h += Mathf.Max(Line, Text.CalcHeight(GazetteWords.Line(story), width)) + 2f;
+        if (issue.wanted.Count > 0 || issue.plenty.Count > 0) h += Line + 4f + 2f * Line + 6f;
         return h + 3 * (Line + 10f);
     }
 
@@ -102,6 +104,21 @@ public static class GazettePage
         Widgets.Label(rect, line);
         Clickable(rect, story);
         return y + height + 2f;
+    }
+
+    /// <summary>The colony's needs and its goods for sale (GZ11), under one heading, when the issue printed them (from Radio 0.407.0).</summary>
+    static float DrawWants(GazetteIssue issue, float width, float y)
+    {
+        if (issue.wanted.Count == 0 && issue.plenty.Count == 0) return y;
+        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft)) Widgets.Label(new Rect(0f, y, width, Line), "PhobosGazette_TradeSection".Translate().Colorize(Ink));
+        y += Line;
+        Widgets.DrawBoxSolid(new Rect(0f, y, width, 1f), Rule);
+        y += 4f;
+        string none = "PhobosGazette_Nothing".Translate();
+        Widgets.Label(new Rect(0f, y, width, Line), "PhobosGazette_Wanted".Translate((issue.wanted.Count > 0 ? issue.wanted.Select(GazetteTowns.LabelOf).ToCommaList(true) : none).Named("GOODS")));
+        y += Line;
+        Widgets.Label(new Rect(0f, y, width, Line), "PhobosGazette_ForSale".Translate((issue.plenty.Count > 0 ? issue.plenty.Select(GazetteTowns.LabelOf).ToCommaList(true) : none).Named("GOODS")));
+        return y + Line + 6f;
     }
 
     /// <summary>A line that takes you to whom or where it tells of, when they can still be found.</summary>
@@ -172,12 +189,23 @@ public static class GazetteLedger
             Draw, static () => GameComponent_PhobosGazette.Current is { Issues.Count: > 0 }));
     }
 
+    static List<FloatMenuOption> NeedOptions() => DefDatabase<GazetteNeedDef>.AllDefsListForReading.Select(static need => new FloatMenuOption(
+        "PhobosGazette_NeedOption".Translate(need.LabelCap.Named("GOOD"), ModeWord(GazetteTowns.ModeOf(need)).Named("MODE")),
+        () => GazetteTowns.Cycle(need))).ToList();
+
+    static string ModeWord(GazetteNeedMode mode) => mode switch
+    {
+        GazetteNeedMode.Always => "PhobosGazette_NeedAlways".Translate(),
+        GazetteNeedMode.Never => "PhobosGazette_NeedNever".Translate(),
+        _ => "PhobosGazette_NeedIfShort".Translate(),
+    };
+
     static void Draw(Rect area)
     {
         if (GameComponent_PhobosGazette.Current is not { } store || store.Issues.Count == 0) return;
         IReadOnlyList<GazetteIssue> issues = store.Issues;
         if (issues.All(i => i.number != chosen)) chosen = issues[issues.Count - 1].number;
-        var list = new Rect(area.x, area.y, ListWidth, area.height - 36f);
+        var list = new Rect(area.x, area.y, ListWidth, area.height - 3 * 32f - 4f);
         var view = new Rect(0f, 0f, list.width - 16f, issues.Count * Row);
         Widgets.BeginScrollView(list, ref listScroll, view);
         for (int i = 0; i < issues.Count; i++)
@@ -194,6 +222,17 @@ public static class GazetteLedger
         var rename = new Rect(area.x, area.yMax - 30f, ListWidth, 28f);
         if (Widgets.ButtonText(rename, "PhobosGazette_Rename".Translate())) Find.WindowStack.Add(new Dialog_RenameGazette(new GazetteName()));
         TooltipHandler.TipRegion(rename, "PhobosGazette_RenameTip".Translate());
+        // GZ11: what the next issue asks for, good by good: if short, always, never.
+        var asks = new Rect(area.x, area.yMax - 94f, ListWidth, 28f);
+        if (Widgets.ButtonText(asks, "PhobosGazette_AsksButton".Translate())) Find.WindowStack.Add(new FloatMenu(NeedOptions()));
+        TooltipHandler.TipRegion(asks, "PhobosGazette_AsksTip".Translate());
+        // GZ10: the towns that take the paper, each to end.
+        List<Settlement> subscribers = GazetteTowns.Subscribers();
+        var subs = new Rect(area.x, area.yMax - 62f, ListWidth, 28f);
+        if (Widgets.ButtonText(subs, "PhobosGazette_SubscribersButton".Translate(subscribers.Count.Named("COUNT")), active: subscribers.Count > 0))
+            Find.WindowStack.Add(new FloatMenu(subscribers.Select(static town => new FloatMenuOption("PhobosGazette_EndOption".Translate(town.LabelCap.Named("TOWN"),
+                GazetteRule.Subscription(GazetteTowns.SizeOf(town)).Named("FEE")), () => GazetteTowns.End(town))).ToList()));
+        TooltipHandler.TipRegion(subs, subscribers.Count > 0 ? "PhobosGazette_SubscribersTip".Translate() : "PhobosGazette_NoSubscribers".Translate());
         if (issues.FirstOrDefault(i => i.number == chosen) is { } shown)
             GazettePage.Draw(new Rect(list.xMax + 10f, area.y, area.width - ListWidth - 10f, area.height), shown, Gazette.Name, ref pageScroll);
     }

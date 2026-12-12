@@ -5,6 +5,33 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.407.0] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.622.0. No setting is new.
+
+### Added
+
+- **The paper read on the evening air** (the colony gazette, GZ9; the owner's cards of 12 Dec 2026): when a broadcast evening ends, the
+  newest issue was read on it. The colonist on its front page gets their pride, and every friendly town the colony's stations reach by
+  voice, relays included, learns the issue.
+- **Towns that take the paper** (GZ10): a town that heard it may write asking for each issue. Said yes, it pays 5 to 15 silver by its
+  size for each issue read on the air while the radio reaches it, by the supply contracts' way, and gains a point of goodwill every six
+  issues. The Ledger's Gazette page lists them and stops one.
+- **Copies sold to traders** (GZ10): a town's traders buy 2 to 6 copies of each issue by its size, counted across visits, and an old
+  issue sells for a tenth.
+- **Wanted and for sale** (GZ11): each issue prints up to three goods the colony is short of and its three most valuable stocks. A
+  caravan from a town that knows a recent issue brings a quarter of what its town's shop holds of each good asked for, taken out of
+  the shop, and its traders pay a tenth more for the goods listed for sale. On the Ledger's Gazette page, **What the paper asks for**
+  sets each good to when short, always or never. The goods are a table in XML that other modders can add to.
+
+### Changed
+
+- A town that pays later what it owed now says only that it has paid, as subscriptions can be owed as well as supplies.
+
+### Save compatibility
+
+- Safe to add to a running colony. Issues typed before print no needs or goods for sale.
+
 ## [0.406.1] - 2026-12-12 - Draft
 
 No setting is new.

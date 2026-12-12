@@ -5,6 +5,7 @@ using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Trade;
 using Phobos.Framework.Work;
 using Verse.AI;
@@ -282,13 +283,19 @@ public static class TraderCalls
         // Radio 0.341.0 (MD17): goods ordered from a town sell at the price agreed for them.
         // Radio 0.345.0 (MD17 #4): at a town, the market's memory (dearer where its neighbours are short, less for a regular).
         if (action == TradeAction.PlayerBuys) return MarketMemory.BuyPrice(row, TownGoods.BuyPrice(row, price));
-        if (pricing || action != TradeAction.PlayerSells || Store is not { Visits.Count: > 0 } store || TradeSession.trader is not Pawn { Faction: { } faction } trader) return price;
-        if (row.ThingDef is not { } def || VisitFor(store, faction, trader.MapHeld, def) is not { } visit) return price;
+        if (pricing || action != TradeAction.PlayerSells || row.ThingDef is not { } def) return price;
+        // Radio 0.407.0 (GZ10): a copy of an old issue of the colony's paper sells for a tenth.
+        if (row.AnyThing is GazetteCopy { Old: true }) return price * GazetteRule.OldCopyPrice;
+        // Radio 0.407.0 (GZ11): a town that read the paper pays a tenth more for the goods it printed for sale, by the same rule as a trader's wants.
+        float factor = GazetteTowns.PlentyFactor(def);
+        if (Store is { Visits.Count: > 0 } store && TradeSession.trader is Pawn { Faction: { } faction } trader && VisitFor(store, faction, trader.MapHeld, def) is { } visit)
+            factor = Mathf.Max(factor, visit.factor);
+        if (factor <= 1f) return price;
         pricing = true;
         float cap;
         try { cap = row.GetPriceFor(TradeAction.PlayerBuys); }
         finally { pricing = false; }
-        float raised = price * visit.factor;
+        float raised = price * factor;
         if (cap > 0f) raised = Mathf.Min(raised, cap);
         return Mathf.Max(price, raised);
     }
@@ -648,6 +655,8 @@ internal static class Patch_Tradeable_ResolveTrade_Orders
     {
         TraderCalls.NoteWanted(__instance);
         TraderCalls.Selling(__instance);
+        GazetteTowns.NotePlenty(__instance);
+        GazetteTowns.Sold(__instance);
         __state = TownGoods.Buying(__instance);
     }
 

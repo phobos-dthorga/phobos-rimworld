@@ -77,6 +77,10 @@ public sealed class GazetteIssue
     public int number, fromDay, toDay, skill;
     public string editor = "";
     public readonly List<GazetteStory> stories = new();
+    /// <summary>What the colony asks for (GZ11): up to three goods by their key, the shortest first. Empty in an issue from before Radio 0.407.0.</summary>
+    public readonly List<string> wanted = new();
+    /// <summary>What the colony has plenty of, for sale (GZ11): up to three goods by their key.</summary>
+    public readonly List<string> plenty = new();
 
     /// <summary>The front-page story: the largest of the issue (GZ3), or none in a quiet week.</summary>
     public GazetteStory? Front => stories.Count > 0 ? stories[0] : null;
@@ -86,7 +90,8 @@ public sealed class GazetteIssue
         var line = new StringBuilder();
         line.Append(number.ToString(CultureInfo.InvariantCulture)).Append('|').Append(fromDay.ToString(CultureInfo.InvariantCulture)).Append('|')
             .Append(toDay.ToString(CultureInfo.InvariantCulture)).Append('|').Append(skill.ToString(CultureInfo.InvariantCulture)).Append('|').Append(GazetteRule.Clean(editor))
-            .Append('|').Append(string.Join("^", stories.Select(static s => s.ToField())));
+            .Append('|').Append(string.Join("^", stories.Select(static s => s.ToField())))
+            .Append('|').Append(string.Join(",", wanted.Select(GazetteRule.Clean))).Append('|').Append(string.Join(",", plenty.Select(GazetteRule.Clean)));
         return line.ToString();
     }
 
@@ -98,6 +103,9 @@ public sealed class GazetteIssue
         var issue = new GazetteIssue { number = number, fromDay = GazetteRule.I(f[1]), toDay = GazetteRule.I(f[2]), skill = GazetteRule.I(f[3]), editor = f[4] };
         foreach (string each in f[5].Split('^'))
             if (GazetteStory.FromField(each) is { } story) issue.stories.Add(story);
+        // Radio 0.407.0 (GZ11): the needs and the goods for sale, two fields an older issue does not have.
+        if (f.Length > 6) issue.wanted.AddRange(f[6].Split(',').Where(static s => s.Length > 0));
+        if (f.Length > 7) issue.plenty.AddRange(f[7].Split(',').Where(static s => s.Length > 0));
         return issue;
     }
 }
@@ -177,6 +185,58 @@ public static class GazetteRule
     /// can make, nor than the machine's <paramref name="most"/>, nor than the bill asked.</summary>
     public static int Printed(int newsprint, int inkTins, int asked, int most) =>
         Math.Max(0, Math.Min(Math.Min(newsprint * CopiesPerNewsprint, inkTins * CopiesPerInk), Math.Min(Math.Max(1, asked), most)));
+
+    // ---- Towns that read the paper (GZ9 to GZ11, Radio 0.407.0) ----
+
+    /// <summary>How many goods an issue asks for, and how many it offers for sale.</summary>
+    public const int NeedsMost = 3, PlentyMost = 3;
+    /// <summary>A copy of an old issue sells for this share of its price [O, card of 12 Dec 2026: "older issues for a tenth"].</summary>
+    public const float OldCopyPrice = 0.1f;
+    /// <summary>What a town that read the issue pays for the goods it printed for sale [O: "a tenth more"].</summary>
+    public const float PlentyFactor = 1.1f;
+    /// <summary>The share of its town's shop a caravan brings of each good the colony asked for [O: "a quarter of its shop"].</summary>
+    public const double NeedShare = 0.25;
+    /// <summary>A subscribed town gains a point of goodwill once this many issues are paid for [O: "+1 every 6 issues"].</summary>
+    public const int GoodwillEvery = 6;
+    /// <summary>A town told "not now" asks again this many issues later [A].</summary>
+    public const int AskAgainAfter = 10;
+    /// <summary>A caravan acts on its town's knowledge while the issue it knows is no more than this many issues old [A].</summary>
+    public const int NeedsFreshFor = 3;
+    /// <summary>A stock is offered for sale only when worth at least this much silver [A]: a few logs are not plenty.</summary>
+    public const double PlentyLeastWorth = 100;
+
+    /// <summary>The copies of one issue a town buys, by its size from smallest (0, a village) to largest (3, a city) [O: "by size, 2 to 6"].</summary>
+    public static int TownCopies(int size) => size switch { <= 0 => 2, 1 => 3, 2 => 4, _ => 6 };
+
+    /// <summary>What a subscribed town pays an issue, in silver, by its size [O: "by size, 5 to 15"].</summary>
+    public static int Subscription(int size) => size switch { <= 0 => 5, 1 => 8, 2 => 11, _ => 15 };
+
+    /// <summary>How many of a good a caravan brings from its town's shop holding <paramref name="inShop"/>: a quarter, rounded down.</summary>
+    public static int Brings(int inShop) => Math.Max(0, (int)Math.Floor(inShop * NeedShare));
+
+    /// <summary>Whether a town's newest known issue is fresh enough for its caravans to act on.</summary>
+    public static bool Fresh(int known, int newest) => known > 0 && newest - known < NeedsFreshFor;
+
+    /// <summary>
+    /// The goods an issue asks for (GZ11): those set to "always" first, in their order, then those the colony is short of (<c>Have &lt; Want</c>), the
+    /// shortest share first, leaving out those set to "never"; at most <see cref="NeedsMost"/>.
+    /// </summary>
+    public static List<string> Needs(IEnumerable<(string Key, double Have, double Want)> stock, ICollection<string> always, ICollection<string> never)
+    {
+        var picked = always.Where(k => !never.Contains(k)).Take(NeedsMost).ToList();
+        foreach (var (key, _, _) in stock.Where(s => s.Want > 0 && s.Have < s.Want && !never.Contains(s.Key) && !picked.Contains(s.Key))
+                     .OrderBy(static s => s.Have / s.Want).ThenBy(static s => s.Key, StringComparer.Ordinal))
+        {
+            if (picked.Count >= NeedsMost) break;
+            picked.Add(key);
+        }
+        return picked;
+    }
+
+    /// <summary>What an issue offers for sale (GZ11): the goods whose stock is worth the most, leaving out those named in <paramref name="leaveOut"/>.</summary>
+    public static List<string> Plenty(IEnumerable<(string Key, double Worth)> stock, ICollection<string> leaveOut) =>
+        stock.Where(s => s.Worth > 0 && !leaveOut.Contains(s.Key)).OrderByDescending(static s => s.Worth).ThenBy(static s => s.Key, StringComparer.Ordinal)
+            .Take(PlentyMost).Select(static s => s.Key).ToList();
 
     /// <summary>
     /// The rule table's tier of a kind (GZ3) [A]: a raid, a threat killed, a town fallen, struck or taken is news before any sum of silver, as a paper

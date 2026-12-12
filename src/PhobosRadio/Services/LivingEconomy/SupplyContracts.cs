@@ -184,7 +184,7 @@ public static class SupplyContracts
     }
 
     /// <summary>The town pays what it owes: to the colony's caravan there, else into the colony's account with its people, else it owes it. Returns the words.</summary>
-    static string Pay(Settlement town, int owed)
+    internal static string Pay(Settlement town, int owed)
     {
         if (owed <= 0) return "PhobosSupply_PaidInTrade".Translate().Resolve();
         if (CreditUnion.CaravanAt(town) is { } caravan)

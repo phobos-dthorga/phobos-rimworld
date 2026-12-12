@@ -274,6 +274,8 @@ public static class RadioBroadcast
         }
         RadioLog.Add(RadioLogKind.World, "PhobosRadioWorld_BroadcastEnds".Translate(RadioOperators.Name(pawn).Named("NAME"),
             heard.Named("AWAY")).Resolve());
+        // Radio 0.407.0 (GZ9): the newest issue of the colony's paper was read on it, for the colony and the towns in reach.
+        GazetteTowns.OnAir(pawn, map);
         if (Seen.Wants("radio.broadcast", pawn, heard > 0 ? "heard away" : "home")) Seen.Note("radio.broadcast", pawn, heard + " away", heard > 0 ? "heard away" : "home");
     }
 }

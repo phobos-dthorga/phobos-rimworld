@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.406.1, built 12 December 2026 for House D'thorga.
+Version 0.407.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -105,6 +105,9 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 - **Printing dozens and hundreds**: after Duplicating, a stencil typed at the desk prints up to 25 copies a batch at a hand-cranked
   stencil duplicator (a motor can be fitted), with ink and stencils made from chemfuel at the ink and coating bench; after Rotary
   printing, a loud powered press prints up to 200 a batch, indoors, with a crew of two. A setting drops the stencil step.
+- **Selling the paper**: the newest issue is read on each broadcast evening, and towns your radio reaches learn what it asks for and
+  sells. Towns may subscribe for 5 to 15 silver an issue; traders buy a few copies of each issue; a town's caravan brings more of what
+  you asked for, from its own shop, and pays a tenth more for what you listed for sale.
 
 ## Figures
 

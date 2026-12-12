@@ -191,4 +191,44 @@ public class GazetteRuleTests
         Assert.Equal(25, GazetteRule.Printed(40, 1, 200, GazetteRule.PressBatch));
         Assert.Equal(0, GazetteRule.Printed(0, 8, 200, GazetteRule.PressBatch));
     }
+
+    [Fact]
+    public void TownsBuyAndPayByTheirSize()
+    {
+        // GZ10, the owner's cards of 12 Dec 2026: 2 to 6 copies, 5 to 15 silver an issue.
+        Assert.Equal(new[] { 2, 3, 4, 6 }, Enumerable.Range(0, 4).Select(GazetteRule.TownCopies));
+        Assert.Equal(new[] { 5, 8, 11, 15 }, Enumerable.Range(0, 4).Select(GazetteRule.Subscription));
+        // GZ11: a quarter of the shop, rounded down; nothing from an empty shop.
+        Assert.Equal((0, 0, 2, 25), (GazetteRule.Brings(0), GazetteRule.Brings(3), GazetteRule.Brings(9), GazetteRule.Brings(100)));
+        Assert.True(GazetteRule.Fresh(8, 10));
+        Assert.False(GazetteRule.Fresh(7, 10));
+        Assert.False(GazetteRule.Fresh(0, 1));
+    }
+
+    [Fact]
+    public void NeedsAreTheShortestFirstAfterThePlayersOwn()
+    {
+        var stock = new[] { ("Steel", 50.0, 200.0), ("Medicine", 1.0, 12.0), ("Wood", 900.0, 300.0), ("Chemfuel", 30.0, 60.0), ("Cloth", 0.0, 0.0) };
+        Assert.Equal(new[] { "Medicine", "Steel", "Chemfuel" }, GazetteRule.Needs(stock, new string[0], new string[0]));
+        // "Always" first; "never" left out, even when short.
+        Assert.Equal(new[] { "Wood", "Steel", "Chemfuel" }, GazetteRule.Needs(stock, new[] { "Wood" }, new[] { "Medicine" }));
+        // Plenty: the most valuable stock, leaving out what is asked for.
+        var worth = new[] { ("Gold", 3000.0), ("Wood", 900.0), ("Steel", 400.0), ("Jade", 50.0) };
+        Assert.Equal(new[] { "Gold", "Wood", "Jade" }, GazetteRule.Plenty(worth, new[] { "Steel" }));
+    }
+
+    [Fact]
+    public void AnIssueKeepsItsNeedsAndAnOlderLineStillReads()
+    {
+        GazetteIssue issue = GazetteRule.Write(3, 10, 15, new GazetteStory[0], 5, "Ada");
+        issue.wanted.AddRange(new[] { "MedicineIndustrial", "Steel" });
+        issue.plenty.Add("WoodLog");
+        GazetteIssue back = GazetteIssue.Parse(issue.ToLine())!;
+        Assert.Equal(issue.wanted, back.wanted);
+        Assert.Equal(issue.plenty, back.plenty);
+        // A line saved before Radio 0.407.0 has six fields.
+        GazetteIssue old = GazetteIssue.Parse("4|10|15|5|Ada|")!;
+        Assert.Equal(4, old.number);
+        Assert.Empty(old.wanted);
+    }
 }

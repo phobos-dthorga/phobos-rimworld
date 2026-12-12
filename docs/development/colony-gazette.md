@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24); the owner's picks are in from 0.405.1. **Slice 4a is built** ([more printing](#more-printing-as-built-4a-gz19-gz20-gz25s-ink-and-stencils-12-dec-2026): the stencil duplicator GZ19, the rotary press GZ20, ink and stencils GZ25), in the Radio Framework 0.406.0 with Framework 0.621.0, its pictures bought (US$0.237). Still a design: slice 4b (the evening air GZ9, selling GZ10, towns learning GZ11), GZ12, GZ21, GZ26 and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24); the owner's picks are in from 0.405.1. **Slice 4a is built** ([more printing](#more-printing-as-built-4a-gz19-gz20-gz25s-ink-and-stencils-12-dec-2026): the stencil duplicator GZ19, the rotary press GZ20, ink and stencils GZ25), in the Radio Framework 0.406.0 with Framework 0.621.0, its pictures bought (US$0.237). **Slice 4b is built** ([the evening air, selling and towns learning](#4b-as-built-12-dec-2026): GZ9, GZ10, GZ11), in the Radio Framework 0.407.0 with Framework 0.622.0. Still a design: GZ12, GZ21, GZ26 and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -502,6 +502,98 @@ Built in the Radio Framework 0.406.0 with D'thorga Framework 0.621.0, as the des
 - **Test rows 2306 to 2316**; the duplicator's prints, the press's prints and the bill crew note themselves when seen.
 - **Still a design (4b):** the evening air (GZ9), selling copies with radio subscriptions (GZ10), towns learning your needs and
   prices (GZ11). The relays cross-link waits for GZ9.
+
+## The evening air, selling and towns learning: the owner's answers and the design (4b, 12 Dec 2026)
+
+**What was checked in the code** [C, 12 Dec 2026]:
+- **Who hears a broadcast**: `RadioDiplomacy.InReach(map)` lists one town of each faction that talks that the home's stations reach by voice,
+  **relays included** (`FactionDoctors.ReachFor` through `RelayNodes.BestChain`), kept an hour; the station's reach list and the world map's
+  contact arcs read the same list. The evening ends in `RadioBroadcast.End`, which already tells the colony's caravans in reach.
+- **A town's payment has a way already**: the supply contracts pay a town's dues to the colony's caravan there, else into an account the
+  colony keeps with its people, else the town owes them until one of those exists (`SupplyContracts.Pay`, `Daily`).
+- **A trader's better price has a way already**: `TraderCalls.PriceFor` raises what a caravan pays for goods it wants, never above what
+  the same trader would sell them for, so nothing can be bought back at a profit.
+- **The trade window gives each issue its own row**: rows are grouped by `CanStackWith` (`TransferableUtility.TransferAsOne`), and copies stack
+  by issue since 4a, so a row can be held to a town's few copies of that issue.
+- **A town's shop is its trader's stock** (`TownGoods.Stock`), made by the game when first asked; **a town's size** is D'thorga Framework's
+  `TownKinds` (village, town, large town, city).
+- **An issue prints no needs or prices yet**: 4b adds both.
+
+**The owner's answers, by card, 12 Dec 2026** [O], each with every option offered (all seven took the agent's lean):
+
+| Question | Options offered | The owner's answer |
+| --- | --- | --- |
+| How many copies of each issue a town buys | **By size, 2 to 6** (Recommended): a small town 2, a big one up to 6, older issues for a tenth, the trade row stops there · 5 each, any town · By size, 10 to 25 | **By size, 2 to 6** |
+| What a subscribed town pays an issue | **By size, 5 to 15** (Recommended): it prints its own copies, so it pays for the news, not the paper; five towns at 10 come to about 10 silver a day · Copies' worth, 1 to 4 · Flat 10 | **By size, 5 to 15** |
+| What an issue prints as the colony's needs | **Worked out, you can change** (Recommended): up to three goods the colony is honestly short of, from its stock against its people; strike one or add your own · You pick them · Worked out only | **Worked out, you can change** |
+| How much more a town that read it pays for the goods you print for sale | **A tenth more** (Recommended): ×1.1, never above what they would sell the same thing for · A quarter more (×1.25, a trader's own wants) · A twentieth more | **A tenth more** |
+| How much a caravan brings of your needs, and from where | **A quarter of its shop** (Recommended): moved out of the town's own shop, so nothing is made from nothing · Half of its shop · A fixed amount, made | **A quarter of its shop** |
+| Which towns hear an issue on the evening air | **Those your radio reaches** (Recommended): one town of each friendly faction your stations reach by voice, the station's reach list · Every town in a set range · Only subscribed towns | **Those your radio reaches** |
+| Goodwill for a town that reads you regularly | **+1 every 6 issues** (Recommended) · +1 every issue · None | **+1 every 6 issues** |
+
+### The design (4b) [A unless marked]
+
+**GZ9, the evening air.** When a broadcast evening ends (one heard long enough to count, the game's own rule for the colony's caravans), the
+newest issue is read on it:
+- **The colony hears it**: the front-page pride (GZ8) comes from it, once an issue, as from the first copy read.
+- **The towns in reach hear it** [O: those your radio reaches]: each town `InReach` lists, not hostile, learns the issue (its needs and its
+  prices, GZ11). A better antenna or a relay reaches more ([relays](radio-advice-and-relays.md#relays)).
+- **A town that hears it may ask to subscribe** [O: also by radio subscription]: the first time a town hears an issue, it writes asking for
+  the paper (a letter with Subscribe and Not now, its price in it). One town asks per evening, the nearest. A town told "not now" asks again
+  ten issues later.
+- The Log says who read which issue, and how many towns heard it.
+
+**GZ10, selling copies.**
+- **Subscribers** [O: by size, 5 to 15]: at each evening the newest issue is read, every subscribed town in reach gets it, once an issue, and
+  pays: a village 5 silver, a town 8, a large town 11, a city 15, by the supply contracts' way (to the colony's caravan there, else the
+  colony's account with its people, else owed). A subscribed town out of reach that evening gets nothing and pays nothing. **+1 goodwill
+  every 6 issues paid** [O]. The Ledger's Gazette page lists subscribers, each with an end button.
+- **Copies to traders** [O: by size, 2 to 6]: a town's trader (its caravan on the colony's map, or the town itself when the colony's caravan
+  visits) buys at most a village 2, a town 3, a large town 4, a city 6 of each issue, counted across visits; the trade window's row stops
+  there. **A copy of an old issue sells for a tenth.** A town that buys an issue learns it, as one that heard it.
+
+**GZ11, towns learn your needs and your prices.**
+- **The issue prints the colony's needs** [O: worked out, you can change]: up to three goods it is short of, from the stock its homes count
+  (the game's own resource counter) against its people, by a table of goods in XML (`GazetteNeedDef`): medicine, food, components, steel,
+  chemfuel, cloth and wood, each with an amount a colonist and a least amount. The shortest first. **On the Ledger's Gazette page the player
+  sets each good to "if short", "always" or "never"**; "always" goods come first.
+- **The issue prints what the colony has plenty of, for sale**: the three goods whose stock is worth the most, leaving out silver, the needs
+  and goods traders do not buy.
+- **A caravan from a town that knows an issue no older than three issues** brings, for each need, **a quarter of what its town's shop holds
+  of it**, taken out of the shop [O]. A town with none of it brings none, and the caravan's message says what it brought. Its traders pay
+  **a tenth more** for the goods the issue printed for sale [O], by the traders' own price rule (never above their own price), and so does the
+  town when the colony's caravan trades there.
+
+**Cost** (performance first):
+- **Nothing per tick.**
+- **Once an issue** (five days or more): one read of each home's resource counter, which the game keeps already, for about seven goods and
+  the three most valuable stocks.
+- **Once a broadcast evening**: the reach list, kept an hour and already worked out for the station's tab and the world map; a short walk
+  over the towns in it.
+- **In the trade window**: one look per row and price, at a small set kept for the session's trader; the town a caravan comes from is looked
+  up once per trader.
+- **Once a trader caravan arrives**: one look at its town's shop.
+- **Save**: one short line a town that knows the paper (its issue, subscription and copies bought of the last few issues), and the player's
+  choices for the needs: a few hundred bytes in all.
+- **No `perf.py` recording is asked**: nothing runs per tick, per frame or across a map.
+
+**The balance check** (mods/AGENTS.md): five subscribed towns at about 10 silver an issue bring about 10 silver a day, for one colonist's
+evening at the desk and the issue's writing; copies to traders are at most 6 an issue at 0.6 silver. **Neither beats the vanilla economy**:
+a crafting colonist makes far more a day. What the colony gains most is the needs brought and the tenth more paid, both from goods that
+exist already. Nothing is made from nothing: a caravan's extra goods leave its town's shop.
+
+### 4b as built (12 Dec 2026)
+
+Built in the Radio Framework 0.407.0 with D'thorga Framework 0.622.0 as designed above, with these details [A]:
+- **The goods' table** (`GazetteTowns.xml`): medicine 3 a colonist (at least 6), food 16 nutrition a colonist (about ten days; at least 30;
+  a caravan brings raw food), components 2 (6), steel 40 (150), chemfuel 15 (50), cloth 20 (50), wood 50 (150). A stock is offered for
+  sale only when worth 100 silver or more.
+- **A caravan acts on its town's issue** while it is no more than three issues old; its town is its faction's town nearest the colony.
+  It is caught as the game makes it, by a prefix and postfix on the game's trader caravan incident that never skip it.
+- **The trade window's copy row** stops at the town's few through postfixes on the row's own limits; the tenth for an old copy and the
+  tenth more for goods for sale are in the traders' one price rule (`TraderCalls.PriceFor`).
+- **A subscription's later payment** shares the supply contracts' line, now worded "has paid what it owed you".
+- **Test rows 2317 to 2326**; each but the last notes itself when seen.
 
 ## The owner's answers (11 Dec 2026, by card)
 

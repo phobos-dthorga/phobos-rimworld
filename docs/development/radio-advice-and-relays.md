@@ -249,6 +249,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by the colony's paper on the evening air** ([GZ9 and GZ10](colony-gazette.md#the-evening-air-selling-and-towns-learning-the-owners-answers-and-the-design-4b-12-dec-2026),
+Radio 0.407.0): the towns that hear an issue read on a broadcast evening, and the subscribers it reaches, are those a call reaches
+(`RadioDiplomacy.InReach`), relays included, so a relay reaches more readers. It needs nothing new of them.
+
 **Leaned on by autonomous aircraft, step 4** ([UA16 and UA23](autonomous-aircraft.md), Framework 0.567.0 and Radio 0.368.0): an escort is a
 flying relay (EW7) whose hold follows a convoy or another aircraft, so a crewless convoy keeps its orders through it; a crewless aircraft's
 way home goes through these relays, at most three, as a convoy's does. It needs nothing new of them.

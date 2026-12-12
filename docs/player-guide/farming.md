@@ -175,3 +175,17 @@ into the field instead. Only straw is chopped: a second product people can eat i
    the bill, and a second who comes to help by themselves (Crafting work); one alone prints at half the pace.
 5. **Setting**: **The duplicator prints from typed stencils** (on). Off, the duplicator prints the newest issue with no stencil, and the
    stencil bills are not offered; it takes effect after a restart.
+
+**Selling the paper, and what towns learn from it** (the Radio Framework; the colony gazette)
+
+1. **Read it on the evening air**: when a broadcast evening ends, the newest issue was read on it. The colonist on its front page gets their
+   pride, and every friendly town your stations reach by voice (relays included) learns the issue.
+2. **Subscribers**: a town that heard it may write asking for the paper. Say yes, and each evening an issue is read on the air while your
+   radio reaches it, it pays **5 to 15 silver** by its size: to your caravan there, into your account with its people, or owed until one
+   of those exists. Each six issues it pays for, its goodwill rises by 1. The Ledger's Gazette page lists them, and stops one.
+3. **Copies to traders**: a town's traders buy **2 to 6 copies of each issue** by the town's size, counted across visits; an old issue sells
+   for a tenth.
+4. **Wanted and for sale**: each issue prints up to three goods you are short of (medicine, food, components, steel, chemfuel, cloth, wood,
+   by what your homes have stored against your people) and your three most valuable stocks. **What the paper asks for**, on the Ledger's
+   Gazette page, sets each good to when short, always or never. A caravan from a town that knows a recent issue brings **a quarter of what
+   its town's shop holds** of each good asked for, and its traders pay **a tenth more** for the goods listed for sale.
