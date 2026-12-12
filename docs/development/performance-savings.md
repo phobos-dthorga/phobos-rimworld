@@ -231,6 +231,20 @@ The vehicles' whole model takes about 0.2 ms a tick today, four times its 0.05 m
 
 **U1 and U2 belong in slice 1**, the core move, since that slice rewrites the look anyway; U3 to U5 come with the building comp (slice 2).
 
+**Built in Framework 0.625.0** (12 Dec 2026), to be measured in the owner's next recording against `20261210-054831`:
+
+- **U1, built narrower than listed** [A]: a vehicle at rest skips **up to three looks in four** of its model, not all but one comparison
+  a few times a day. At rest means its last full look found it spawned, its engine off, not moving, no load drawing, no part condition and
+  no stage with an effect in force, and every reading drifting less than 0.1% of its range an hour. It stays at rest while it keeps its cell,
+  map and game hour, its fuel, and the air within 0.5 degrees; a quantity changed from outside, a fitting or a vehicle event ends it at once.
+  Only the model's part of the look is skipped (`UpdateNow`); lamps, fire, pipes and the rest run as before. **What it costs in truth** [A]:
+  a resting vehicle's readings may stand up to 750 ticks (about 12 seconds at normal speed) behind, and a load that switches itself on in
+  that time is caught up as if it had run from the last full look. Three in four was chosen so that both stay small; once measured, it can
+  go further.
+- **U2, built**: each system keeps one context for reading and one for the per-look stage path (30 of the 34 places that made one); an
+  event's and a condition's stage still make their own, as they give it a key. The flow samples and the integrator's working space are the
+  system's own (the core move).
+
 ### What round two built (12 Dec 2026)
 
 The owner's go of 12 Dec 2026: "Yes, let's proceed", to building R1 to R12 save R7. Each is its own commit; the owner's next recording on the

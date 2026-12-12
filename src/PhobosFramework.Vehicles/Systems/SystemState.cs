@@ -25,6 +25,14 @@ public sealed class SystemState : MachineSystemState
 
     public SystemState(ResolvedSystem system) : base(system.def, system.parameters) => this.system = system;
 
+    // Performance U2 (Framework 0.625.0): the contexts a look reuses. The reading one is never given a stage key; the staging one is the
+    // per-look stage path's alone (EvaluateStages), and a stage path that runs while it is in use makes its own.
+    internal SystemContext? reading;
+    internal SystemContext? staging;
+    internal bool stagingInUse;
+    /// <summary>Performance U1: the values at the last full look, to judge whether the vehicle rests.</summary>
+    internal double[]? lastLook;
+
     public PhobosVehicleSystemDef Def => system.def;
 }
 

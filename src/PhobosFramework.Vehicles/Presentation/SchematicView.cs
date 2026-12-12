@@ -95,7 +95,7 @@ public sealed class SchematicView
             bool shown = from is { Shown: true } && (pipe.to.NullOrEmpty() || to is { Shown: true }) && without is not { Shown: true };
             NodeView? driver = view.NodeOf(pipe.Driver);
             // Framework 0.382.0: a pipe with its own condition flows while that holds, judged in the system of the node it leaves.
-            bool going = pipe.when == null ? view.Running : from?.State != null && pipe.when.Holds(new SystemContext(comp, from.State));
+            bool going = pipe.when == null ? view.Running : from?.State != null && pipe.when.Holds(comp.ReadingContext(from.State));
             bool flowing = shown && pipe.flow == SchematicFlow.EngineRunning && driver != null
                 && SchematicRule.Flows(going, driver.Work, driver.Stopped);
             view.Pipes[i] = (shown, flowing);
@@ -128,7 +128,7 @@ public sealed class SchematicView
         {
             view.State = comp.States.FirstOrDefault(s => s.Def == node.system);
             if (view.State == null || !comp.IsEnabled(view.State)) return;
-            if (node.shownWhen != null && !node.shownWhen.Holds(new SystemContext(comp, view.State))) return;
+            if (node.shownWhen != null && !node.shownWhen.Holds(comp.ReadingContext(view.State))) return;
         }
         string? role = RoleOf(comp, node, engine);
         if (!node.role.NullOrEmpty())
