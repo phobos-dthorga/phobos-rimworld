@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.429.0] - 2026-12-13 - Draft
+
+No setting is new or changed. D'thorga Framework's When a home's store is full now covers copies waiting to be printed.
+
+### Added
+
+- **Copies, lessons and drawings waiting to be printed are files of the home's store** (the computers kit's slice 6; your card of 13 Dec
+  2026, "Copies, lessons, drawings"). They already came as data and waited for cloth or wood; now each counts on the store as it comes,
+  under the full-store setting. A set of drawings is never deleted or lost, since sending took the only set. With no store, they wait at
+  the station, as before. ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#files-and-the-homes-store-as-built-framework-0640))
+- **A copy on the store can be printed at any desktop on its network**, with the same cloth or wood and the same time as at a station's
+  desk, and it is laid beside the desktop.
+
+### Changed
+
+- **The server rack's and the desktop's descriptions name the copies too.**
+- **Reading and printing at a computer share one list of the computers that reach the store**, for modders StoreComputers.
+
 ## [0.427.0] - 2026-12-13 - Draft
 
 A setting is new: **When a recon satellite's memory is full** (Options, Mod settings, D'thorga Radio Framework, Radar, under

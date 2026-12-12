@@ -112,12 +112,17 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     public bool read, pinned;
     /// <summary>It came with choices of its own, or must be heard: never lost to a full store (Framework 0.640.0). Not saved: it matters only as it comes.</summary>
     internal bool keepOnArrival;
+    /// <summary>
+    /// What it brought is a file of its own (Framework 0.643.0: a copy waiting to be printed, the Radio's), so its size is shown but counted there, never
+    /// twice. Saved.
+    /// </summary>
+    public bool sizeKeptApart;
 
     // ---- As a file of its home's (Framework 0.640.0; docs/development/computers-kit.md, CK13) ----
 
     public string FileKey => "mail:" + id;
     public string FileLabel => "PhobosComputing_FileMail".Translate(from.Named("FROM"), subject.Named("SUBJECT")).Resolve();
-    public double FileBits => kilobytes * 8000.0;
+    public double FileBits => sizeKeptApart ? 0 : kilobytes * 8000.0;
     public Computing.DataFileKind FileKind => Computing.DataFileKind.Mail;
     public long FileSince => arrivedAt;
     public bool FileKeep => pinned || keepOnArrival;
@@ -185,6 +190,7 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         Scribe_Values.Look(ref isSealed, "PhobosSealed");
         Scribe_Values.Look(ref read, "PhobosRead");
         Scribe_Values.Look(ref pinned, "PhobosPinned");
+        Scribe_Values.Look(ref sizeKeptApart, "PhobosSizeKeptApart");
         Scribe_Values.Look(ref stranger, "PhobosStranger");
         Scribe_Values.Look(ref told, "PhobosTold", MailTelling.Lamp);
         Scribe_Collections.Look(ref results, "PhobosResults", LookMode.Deep);

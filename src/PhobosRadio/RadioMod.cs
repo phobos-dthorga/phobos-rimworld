@@ -572,6 +572,8 @@ public class RadioMod : SettingsBookMod
         Settings = GetSettings<RadioSettings>();
         // Radio 0.427.0 (computers kit, CK13): recon pictures at home are files of the home's store.
         Phobos.Framework.Computing.DataFiles.Register(Recon.ReconFiles.Instance);
+        // Radio 0.429.0: copies, lessons and drawings waiting to be printed, too.
+        Phobos.Framework.Computing.DataFiles.Register(Services.PrintFiles.Instance);
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.
         HarmonyPatchApplier.ApplyEach(new Harmony(content.PackageId), typeof(RadioMod).Assembly, "[D'thorga Radio Framework]");
         RegisterSetup();

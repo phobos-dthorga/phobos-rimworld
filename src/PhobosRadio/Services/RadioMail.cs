@@ -92,6 +92,8 @@ public static class RadioMail
         if (item.HomeMap is not { } from) return;
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_ToPrint, from.Parent, to.Parent, item.RequestBits, content.LabelNoCount.CapitalizeFirst(), words);
         message.note = text;
+        // Radio 0.429.0 (computers kit, CK13): what it brought waits to be printed as a file of its own, counted there.
+        message.sizeKeptApart = !content.Spawned;
         // Radio 0.271.0: a lesson's teacher, for "Thank the teacher".
         MailAnswers.NoteTeacher(message, content);
         // One that waits to be printed is no thing on any map yet; once it is, the game saves it there.

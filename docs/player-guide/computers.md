@@ -19,7 +19,7 @@
   one run need a **network switch** with power on it, and a run longer than 100 cells needs a switch in it. A switch without power
   splits its runs. Select a computer to see its network, or the one thing it waits for.
 - **A server rack can be its home's store** (its **Home's store** button). The home's recon pictures and mail then live on its
-  disks, and a desktop on the same cable can read recon pictures there. **The rack must be on the same cable as the radio station**, or
+  disks, with the copies waiting to be printed, and a desktop on the same cable can read recon pictures and print copies there. **The rack must be on the same cable as the radio station**, or
   files wait at the station. Without a store, everything works as before.
 - **A computer makes a little radio noise**, as the radio terminal's computer does: keep antennas a few cells from it.
 
@@ -83,16 +83,17 @@ home's store. Data cable inside a colony is seldom the slow part: a gigabit a se
 
 Select a server rack and press **Home's store** to make it the store for its home. A home has one; pressing it on another rack moves it.
 
-- **What it keeps**: the recon pictures waiting to be read, and the mail that came with a size (letters, voice and video answers, joint
-  research). They come to it from the radio station over the data cable, oldest first, at the speed of the cable or the rack's slowest
+- **What it keeps**: the recon pictures waiting to be read, the mail that came with a size (letters, voice and video answers, joint
+  research), and the copies, lessons and drawings from your other homes waiting to be printed. They come to it from the radio station over the data cable, oldest first, at the speed of the cable or the rack's slowest
   disk, whichever is slower.
 - **Its room** is the room of its working disks and tape drives. Its pane says how much is in use, how many files it holds, and what
   any others wait for.
-- **What it gives**: a researcher can read a recon picture on the store at any desktop on the same cable, not only at a research bench.
-  A picture still at the station is read at a bench, as before. Mail opens from anywhere already.
+- **What it gives**: a researcher can read a recon picture on the store at any desktop on the same cable, not only at a research bench,
+  and a copy on the store can be printed at any such desktop, with the same cloth or wood, not only at a station's desk. What is still
+  at the station is read at a bench and printed at a station, as before. Mail opens from anywhere already.
 - **When it is full**: D'thorga Framework's setting **When a home's store is full** says what happens: the new file **waits at the
-  radio station** (the default), **the oldest files are deleted**, or **the new file is lost**. A recon picture you asked for, and a
-  letter that asks you to choose, are never deleted or lost: they wait. Disks are large beside pictures, so a store fills only if its
+  radio station** (the default), **the oldest files are deleted**, or **the new file is lost**. A recon picture you asked for, a
+  letter that asks you to choose and a set of drawings (the only set: sending took it) are never deleted or lost: they wait. Disks are large beside pictures, so a store fills only if its
   pictures are never read.
 - **Switched off or without power**, it holds nothing, and its files are kept at the station until it runs again.
 
