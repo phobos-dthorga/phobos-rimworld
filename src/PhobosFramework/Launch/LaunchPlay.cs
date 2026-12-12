@@ -52,6 +52,8 @@ public sealed class LaunchPlay
     int litTick = -1;
     /// <summary>How much bigger its puffs are in the air it was lit in (Framework 0.651.0; 1 with no propellant, or one that takes no water).</summary>
     float thick = 1f;
+    /// <summary>How much longer its trail lasts in the cold, wet air it was lit in (Framework 0.657.0; 1 in warm or dry air).</summary>
+    float persist = 1f;
 
     internal LaunchPlay(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body, Func<bool>? ready, Action? done,
         IPhobosLaunchCarrier? carrier = null, int flown = 0)
@@ -98,7 +100,7 @@ public sealed class LaunchPlay
     static Vector3 Flat(Vector3 at) => new(at.x, 0f, at.z);
 
     /// <summary>How long the longest of its puffs may live at this setting, which the map's budget counts each of them as living.</summary>
-    internal int LongestLifeTicks(LaunchSmoke level) => (int)(Math.Max(Look.puffLifeTicks, Look.groundCloudLifeTicks) * LaunchRule.LifeFactor(level));
+    internal int LongestLifeTicks(LaunchSmoke level) => (int)(Math.Max(Look.puffLifeTicks, Look.groundCloudLifeTicks) * LaunchRule.LifeFactor(level) * persist);
 
     /// <summary>A tick of it: starts it once it may, then lays its smoke and bursts. Returns how many puffs it laid, for the map's budget.</summary>
     internal int Tick(int alive, LaunchSmoke level)
@@ -206,8 +208,12 @@ public sealed class LaunchPlay
         }
         if (Look.propellant is { humidThickens: > 0f } fuel)
         {
-            float humidity = Humidity();
+            float humidity = Humidity(), celsius = Map.mapTemperature.OutdoorTemp;
             thick = LaunchRule.Thickening(humidity, fuel.humidThickens);
+            persist = LaunchRule.TrailPersistence(celsius, humidity, fuel.humidThickens);
+            if (persist > 1f && Seen.Wants("framework.launch-trail-cold", null, fuel.defName))
+                Seen.Note("framework.launch-trail-cold", null, fuel.defName + " at " + celsius.ToString("0") + " °C", fuel.defName,
+                    new[] { new System.Collections.Generic.KeyValuePair<string, double>("persistence", persist) });
             if (Seen.Wants("framework.launch-propellant", null, fuel.defName))
                 Seen.Note("framework.launch-propellant", null, fuel.defName + " in " + humidity.ToString("0.00") + " humidity", fuel.defName,
                     new[] { new System.Collections.Generic.KeyValuePair<string, double>("humidity", humidity),
@@ -234,7 +240,7 @@ public sealed class LaunchPlay
         Color cloudColour = PuffColour();
         for (int i = 0; i < cloud; i++)
             laid += Throw(LaunchKitDefOf.PhobosLaunch_Cloud, Origin, Look.groundCloudSize.RandomInRange * thick, i * 360f / cloud + Rand.Range(-10f, 10f),
-                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), cloudColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level));
+                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), cloudColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level) * persist);
         if (Cold)
         {
             int ring = LaunchRule.BurstCount(Look.shockRing, alive, level);
@@ -278,7 +284,7 @@ public sealed class LaunchPlay
         Vector3 push = along * (CarriedShare * speed - Look.exhaustSpeed * thrust);
         float back = push.AngleFlat(), pushSpeed = push.magnitude;
         int most = LaunchRule.PuffsNow(alive, level), laid = 0;
-        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * (pressure >= 1 ? 0.5f : 1f), walked = 0f;
+        float life = Look.puffLifeTicks * LaunchRule.LifeFactor(level) * persist * (pressure >= 1 ? 0.5f : 1f), walked = 0f;
         while (walked + step <= gone && laid < most)
         {
             walked += step;

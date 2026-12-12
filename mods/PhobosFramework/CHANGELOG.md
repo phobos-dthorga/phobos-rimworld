@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.657.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Launch trails linger in cold, wet air** (your answer of 13 Dec 2026: "Cold, humid air: longer trails"). A launch's smoke column and ground
+  cloud last longer the colder and wetter the air, as an exhaust's water vapour condenses like breath on a winter morning: nothing longer at
+  10 °C or warmer, up to about twice as long for hydrogen's trail at -20 °C in saturated air. Every figure is authored.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#trails-in-cold-wet-air-13-dec-2026))
+
 ## [0.655.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
