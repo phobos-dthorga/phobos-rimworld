@@ -369,10 +369,10 @@ what was done about what had been measured on it.
 | S250 | Pulp vat grinding wet chips | GZ23 (D'thorga Farming 0.15.0) | **Shipped, Farming 0.15.1**: the owner's pick, try 251 of three (Picks page, 12 Dec 2026), as `PulpVat/Beating.ogg`, at the game's smithing level; it has a quiet gap, so it plays whole and again while the vat is worked rather than as a loop. colony-gazette.md |
 | S251 | Pulp beaten by hand at a crafting spot | GZ22a (D'thorga Framework 0.619.0) | **Shipped, Framework 0.619.1**: the owner's pick, try 253 of three (Picks page, 12 Dec 2026), as `Paper/PulpByHand.ogg`, 2 dB under the game's smithing; played whole and again while the bill is worked. colony-gazette.md |
 | S252 | Paper press screwed down, water running out | GZ24 (Radio Framework 0.404.0) | **Shipped, Radio Framework 0.404.0**: the owner's pick, try 252 of three (Picks page, 12 Dec 2026), as `Paper/PressScrew.ogg`, 3 dB under the game's smithing; played whole and again while the bill is worked. colony-gazette.md |
-| S253 | Typewriter: keys, bell and carriage return | GZ18 (Radio Framework 0.405.0) | **Shipped as a stand-in, Radio Framework 0.405.0**: try 262 of three, the weakest whine of three alike (all bright and sharp, as typing is), as `Gazette/Typewriter.ogg`, 4 dB under the game's smithing; played whole and again while an issue is typed. Offered on the Picks page |
+| S253 | Typewriter: keys, bell and carriage return | GZ18 (Radio Framework 0.405.0) | **Shipped, the owner's pick, Radio Framework 0.405.1**: try 263 of three (the Picks page, 12 Dec 2026), in place of the stand-in 262 of 0.405.0, as `Gazette/Typewriter.ogg`, 4 dB under the game's smithing; played whole and again while an issue is typed |
 | S254 | Stencil duplicator cranked by hand (loop) | GZ19 | colony-gazette.md |
 | S255 | Rotary press running (loop) | GZ20 | colony-gazette.md |
-| S256 | A newspaper's pages turned | GZ7 (Radio Framework 0.405.0) | **Shipped as a stand-in, Radio Framework 0.405.0**: try 263 of three, the only one with one flag, as `Gazette/PagesTurned.ogg`, 8 dB under the game's smithing; played once as a colonist opens a copy. Offered on the Picks page |
+| S256 | A newspaper's pages turned | GZ7 (Radio Framework 0.405.0) | **Shipped, the owner's pick, Radio Framework 0.405.0**: try 263 of three (the Picks page, 12 Dec 2026), the agent's stand-in already, as `Gazette/PagesTurned.ogg`, 8 dB under the game's smithing; played once as a colonist opens a copy |
 
 ## Made ahead of their features (night 25, 5 Dec 2026)
 

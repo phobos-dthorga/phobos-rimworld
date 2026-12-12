@@ -1,6 +1,6 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
-**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24) and its sounds offered on the Picks page. Still a design: the town and broadcast rows (GZ9 to GZ12), the stencil and rotary printers (GZ19 to GZ21), ink and stencils (GZ25, GZ26) and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
+**Status (12 Dec 2026):** **slices 1 to 3 are built**: [the wood chipper](#the-chipper-as-built-gz22-12-dec-2026) (GZ22), in D'thorga Farming 0.14.0 with D'thorga Framework 0.618.0; [the paper](#the-paper-as-built-gz22a-gz23-gz24-12-dec-2026) (GZ22a, GZ23, GZ24), in Framework 0.619.0, Farming 0.15.0 and the Radio Framework 0.404.0; and [the colony's own paper](#the-colonys-paper-as-built-gz1-to-gz8-gz13-to-gz18-gz25-12-dec-2026) (GZ1 to GZ8, GZ13 to GZ18, and GZ25's carbon paper), in the Radio Framework 0.405.0 with Framework 0.620.0, its pictures bought (US$0.24); the owner's picks are in from 0.405.1. Still a design: the town and broadcast rows (GZ9 to GZ12), the stencil and rotary printers (GZ19 to GZ21), ink and stencils (GZ25, GZ26) and the towns' own papers (GZ27 to GZ31). The owner answered seven cards and six questions on the Decisions page on
 11 Dec 2026 ([cards](#the-owners-answers-11-dec-2026-by-card), [the Decisions page](#the-owners-answers-on-the-decisions-page-11-dec-2026)).
 Each slice waits for the owner's word.
 
@@ -322,7 +322,8 @@ needed saved data of its own, and the owner chose how (card 1 below).
 
 The owner's cards for this slice are in [the section above](#the-colonys-paper-what-was-checked-and-the-owners-answers-12-dec-2026). RimWorld was
 open, so the sounds were made on the processor beside the game; the pictures cost US$0.24 of the US$1 cap (five, one try each). Each picture and
-sound shipped is the agent's stand-in until the owner picks on the Picks page.
+sound shipped was the agent's stand-in until the owner picked on the Picks page, the same day: every picture's one try, the pages
+sound's try 263, and the typewriter's try 263 in place of the stand-in 262 (Radio Framework 0.405.1).
 
 **What was built** (agent's choices [A] unless marked):
 

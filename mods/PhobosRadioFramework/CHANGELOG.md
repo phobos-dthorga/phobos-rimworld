@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.405.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **The typewriter sounds as the owner picked** (the Picks page, 12 Dec 2026): try 263 of the three, in place of the stand-in. The
+  newspaper's pictures and its pages sound were already the owner's picks.
+
 ## [0.405.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.620.0. No setting is new. One commit holds the paper and its old copies, as they share the copy, its pictures
