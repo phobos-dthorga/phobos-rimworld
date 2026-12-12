@@ -26,13 +26,14 @@ public static class ComputerJobRule
     public static bool Short(double needGb, double haveGb) => needGb > haveGb + 1e-9;
 
     /// <summary>
-    /// Work units an hour a job runs at: the machine's work an hour, times its graphics' multiplier for a wide job, a quarter without its memory, and the share
-    /// of full speed the machine runs at now (nought while stopped).
+    /// Work units an hour a job runs at: the machine's work an hour, times its graphics' multiplier for a wide job and its mind's for a job a mind helps
+    /// (Framework 0.653.0), a quarter without its memory, and the share of full speed the machine runs at now (nought while stopped).
     /// </summary>
-    public static double UnitsPerHour(double workPerHour, double wideMultiplier, bool wide, double needGb, double haveGb, double speedFactor)
+    public static double UnitsPerHour(double workPerHour, double wideMultiplier, bool wide, double needGb, double haveGb, double speedFactor, bool mind = false,
+        double mindMultiplier = 1)
     {
         if (workPerHour <= 0 || speedFactor <= 0) return 0;
-        double rate = workPerHour * (wide ? Math.Max(1, wideMultiplier) : 1) * Math.Min(1, speedFactor);
+        double rate = workPerHour * (wide ? Math.Max(1, wideMultiplier) : 1) * (mind ? Math.Max(1, mindMultiplier) : 1) * Math.Min(1, speedFactor);
         return Short(needGb, haveGb) ? rate * MemoryShortShare : rate;
     }
 

@@ -350,14 +350,18 @@ public static class ReconPictures
     /// <para>The far-future research (Radio 0.437.0; the owner's card of 13 Dec 2026, "All four"): after <b>Neural picture analysis</b> it needs half
     /// the eye's (<see cref="ReconRule.ByNeural"/>) and lists its finds by threat; after <b>Picture fusion</b> it joins the other pictures of the place
     /// on the store by other senses, taken within six hours, into one reading, each of them read with it.</para>
+    /// <para>On a computer with a mind fitted (Radio 0.441.0: the persona core analyst), it needs a quarter of the eye's (<see cref="ReconRule.ByMind"/>) and
+    /// lists its finds by threat, whatever is researched; the kit runs it ten times as fast, as a job a mind helps.</para>
     /// </summary>
     public static string? WorkUp(ReconPicture picture, Thing computer)
     {
-        bool neural = ReconDefOf.PhobosRadio_NeuralPictureAnalysis.IsFinished;
-        double needs = neural ? ReconRule.ByNeural : ReconRule.ByMachine;
+        bool mind = computer.TryGetComp<Phobos.Framework.Computing.CompPhobosComputerJobs>() is { Sums.HasMind: true };
+        bool neural = mind || ReconDefOf.PhobosRadio_NeuralPictureAnalysis.IsFinished;
+        double needs = mind ? ReconRule.ByMind : neural ? ReconRule.ByNeural : ReconRule.ByMachine;
         List<ReconPicture> with = ReconDefOf.PhobosRadio_PictureFusion.IsFinished ? JoinedWith(picture) : new List<ReconPicture>();
         string? text = ReadAs(picture, computer.LabelShort, computer, needs, machine: true, with, neural);
-        if (text != null && neural && Seen.Wants("radio.recon-workup-neural", computer)) Seen.Note("radio.recon-workup-neural", computer, picture.place);
+        if (text != null && neural && !mind && Seen.Wants("radio.recon-workup-neural", computer)) Seen.Note("radio.recon-workup-neural", computer, picture.place);
+        if (text != null && mind && Seen.Wants("radio.recon-workup-mind", computer)) Seen.Note("radio.recon-workup-mind", computer, picture.place);
         if (text == null || with.Count == 0) return text;
         foreach (ReconPicture other in with)
             ReadAs(other, computer.LabelShort, computer, needs, machine: true, with.Where(one => one != other).Prepend(picture).ToList(), neural);

@@ -2,54 +2,28 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "satellite-memory-part",
-      "question": "Should a satellite's memory go further and become a fitted part that wears?",
-      "context": "Your card chose 'Satellite memory as a disk'. As built (Framework 0.640.0), a satellite's memory is a store of the computers kit's kind: the same room rule, the same full-store choices and the same size words as a home's store. It is not a fitted part, because a satellite has no slots or build screen to fit one into, and its memory is fixed by its kind (16 MB to 2 GB). So no saves changed.",
+      "id": "rogue-core-risk",
+      "question": "How risky is a persona core going rogue, and so should its setting start on or off?",
+      "context": "Your cards chose rare storyteller events in which a fitted persona core goes rogue: it may turn turrets on the colony and lock doors, spoil files and send a false warning, call a mechanoid raid, or escape and leave the core dead. The shared rule says a risky behaviour gets its own setting, 'Persona cores can go rogue', on by default unless the risk is high or higher. A colonist can die and a whole core can be lost at once, so the designer grades it high: off by default. Not built yet; this decides the default when it is.",
       "options": [
         {
-          "id": "as-built",
-          "label": "Keep it as built",
-          "detail": "One store model for satellites and homes; the memory stays the kind's figure. Nothing more to do"
+          "id": "high-off",
+          "label": "High: starts off",
+          "detail": "As the rule reads for this grade: no colony meets a rogue core until the player turns it on in Radio Framework's settings"
         },
         {
-          "id": "memory-wears",
-          "label": "Its memory wears in orbit",
-          "detail": "The memory loses room as the satellite ages, as a disk wears, so an old satellite holds fewer pictures. Touches satellite saves"
+          "id": "moderate-on",
+          "label": "Moderate: starts on",
+          "detail": "Every colony with a fitted core can meet one; the setting turns it off. Warnings come first through the core's restraint stages, so the player sees it coming"
         },
         {
-          "id": "fitted-memory",
-          "label": "Memory fitted before launch",
-          "detail": "A satellite is fitted with flight memory boards before it goes up, from the kit's storage parts, so a bigger memory costs more. Needs a fitting step at the silo; touches satellite saves"
+          "id": "on-for-me",
+          "label": "Starts on, graded high",
+          "detail": "Keep the grade high in the record, but start it on, as an exception with your word beside it"
         }
       ],
-      "lean": "as-built",
-      "why": "The shared rule and setting are where satellites and computers meet in play; wear or fitting would add work at the silo for little a player would feel, beside the memory sizes satellites already have by kind",
-      "from": "docs/development/computers-kit.md",
-      "asked": "2026-12-13"
-    },
-    {
-      "id": "research-help-default",
-      "question": "Should a computer's 'Help research when idle' start on or off?",
-      "context": "Your card chose research help as a standing job behind a switch on each computer (Framework 0.649.0). The switch starts off, so no computer already in a colony draws more power or warms its room more until you turn it on. On, every idle computer works your current project (industrial age or later) at 5 points a 100 units, up to a quarter of the project, at its full draw.",
-      "options": [
-        {
-          "id": "off",
-          "label": "Starts off",
-          "detail": "As built: nothing changes in a colony until you turn it on, machine by machine"
-        },
-        {
-          "id": "on",
-          "label": "Starts on",
-          "detail": "Every computer helps research when idle from the start, drawing its full power while it does; turn it off where power or heat matter"
-        },
-        {
-          "id": "setting",
-          "label": "A setting chooses",
-          "detail": "A Framework setting, 'Computers help research when idle, at first', on or off, for new computers"
-        }
-      ],
-      "lean": "off",
-      "why": "A colony's power and heat stay as they were until the player asks for more; the switch is one click on each machine",
+      "lean": "high-off",
+      "why": "Turrets on colonists and a mechanoid raid can cost a person; the shared rule starts such a behaviour off and lets the player choose it",
       "from": "docs/development/computers-kit.md",
       "asked": "2026-12-13"
     }

@@ -101,4 +101,34 @@ public class ComputerPartsRuleTests
         Assert.Equal(1, ChassisSlots.ServerRack.For(PartRole.Supply));
         Assert.Equal(1, ChassisSlots.ServerRack.For(PartRole.Cooler));
     }
+
+    // The persona core analyst (Framework 0.653.0): a mind part [authored], ten times on work a mind helps, at 300 W.
+    static readonly PartFigures PersonaCore = new(PartRole.Mind, 300, MindMultiplier: 10);
+
+    [Fact]
+    public void A_mind_part_sums_its_multiplier_and_none_leaves_it_whole()
+    {
+        var without = ComputerPartsRule.Sum(ExampleDesktop());
+        Assert.False(without.HasMind);
+        Assert.Equal(1, without.MindMultiplier, 9);
+        var parts = ExampleDesktop();
+        parts.Add(new FittedPart(PersonaCore));
+        var with = ComputerPartsRule.Sum(parts);
+        Assert.True(with.HasMind);
+        Assert.Equal(10, with.MindMultiplier, 9);
+        Assert.Equal(694, with.BusyWatts, 6);
+        // A failed mind gives and draws nothing.
+        parts[^1] = new FittedPart(PersonaCore, 0);
+        Assert.False(ComputerPartsRule.Sum(parts).HasMind);
+    }
+
+    [Fact]
+    public void A_desktop_takes_no_mind_and_a_rack_one()
+    {
+        Assert.Equal(0, ChassisSlots.Desktop.For(PartRole.Mind));
+        var rack = ChassisSlots.ServerRack with { Minds = 1 };
+        Assert.Equal(FitAnswer.NoFreeSlot, ComputerPartsRule.Fit(ChassisSlots.Desktop, new List<PartFigures>(), PersonaCore));
+        Assert.Equal(FitAnswer.Fits, ComputerPartsRule.Fit(rack, new List<PartFigures>(), PersonaCore));
+        Assert.Equal(FitAnswer.NoFreeSlot, ComputerPartsRule.Fit(rack, new List<PartFigures> { PersonaCore }, PersonaCore));
+    }
 }
