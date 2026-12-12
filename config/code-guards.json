@@ -604,6 +604,16 @@
           "why": "the one reader itself"
         }
       ]
+    },
+    {
+      "id": "computing-notices",
+      "rule": "The computers kit tells the player that something happened through the notice layer, so the player sets how loud it is on the mailbox's Senders page; never with the game's letter or event message by hand (docs/development/notices.md, the owner's card of 13 Dec 2026). A reply to a click (RejectInput) stays a plain message.",
+      "use": "PhobosNotices.Send (src/PhobosFramework/Notices/PhobosNotices.cs), with a PhobosNoticeKindDef",
+      "pattern": "LetterStack\\.ReceiveLetter\\(|Messages\\.Message\\((?![^;]*RejectInput)",
+      "files": [
+        "src/PhobosFramework/Computing/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

@@ -295,7 +295,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.645.0";
+    public const string ModVersion = "0.646.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -312,6 +312,8 @@ public class FrameworkMod : SettingsBookMod
         // Framework 0.640.0: the computers kit reads no setting of its own; its full store's is given to it here.
         Computing.DataFiles.Full = static () => Settings.storeFull;
         Computing.DataFiles.Register(Mail.MailFiles.Instance);
+        // Framework 0.646.0 (docs/development/notices.md, NT2): the mail keeps the colony's notices.
+        Notices.PhobosNotices.Keeper = Mail.MailNotices.Instance;
         Patching.PatchFlags.Register("PhobosFramework.rescues", () => Settings.rescues);
         Patching.PatchFlags.Register("PhobosFramework.rescueMechanics", () => Settings.rescueMechanics);
         // Framework 0.205.0: the core's own patches, each standing down by itself where it is not wanted (the Architect's sub-tabs when

@@ -131,16 +131,18 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioPost_HowUrgentTip>The more urgent goes on the air first, ahead of any less urgent mail of yours that waits. Nothing already crossing is broken off. An answer comes back as urgent as your letter.</PhobosRadioPost_HowUrgentTip>
 
   <!-- Who writes: how each sender's mail makes itself known. These are small buttons in one row: keep them to one or two short words. -->
-  <PhobosRadioPost_SendersAbout>Mail makes itself known by how urgent it is: Flash and Immediate open by themselves, Priority comes as a letter at the side of the screen, and Routine lights the lamp on your stations and one alert. You can choose otherwise for anyone here.</PhobosRadioPost_SendersAbout>
+  <PhobosRadioPost_SendersAbout>Mail makes itself known by how urgent it is: Flash and Immediate open by themselves, Priority comes as a letter at the side of the screen, and Routine lights the lamp on your stations and one alert. The colony's own reports are here too, marked by the system they come from, such as computers: a routine one comes as a line at the top of the screen. You can choose otherwise for anyone here.</PhobosRadioPost_SendersAbout>
   <PhobosRadioPost_SendersNone>Nobody has written yet.</PhobosRadioPost_SendersNone>
   <PhobosRadioPost_TellGrade>By grade</PhobosRadioPost_TellGrade>
-  <PhobosRadioPost_TellGradeTip>As urgent as each letter is: Flash and Immediate open by themselves, Priority comes as a letter at the side, Routine lights the lamp.</PhobosRadioPost_TellGradeTip>
+  <PhobosRadioPost_TellGradeTip>As urgent as each letter is: Flash and Immediate open by themselves, Priority comes as a letter at the side, Routine lights the lamp. The colony's own reports come as their kind usually does.</PhobosRadioPost_TellGradeTip>
   <PhobosRadioPost_TellPopUp>Opens</PhobosRadioPost_TellPopUp>
   <PhobosRadioPost_TellPopUpTip>Every letter from them opens by itself.</PhobosRadioPost_TellPopUpTip>
   <PhobosRadioPost_TellLetter>Letter</PhobosRadioPost_TellLetter>
   <PhobosRadioPost_TellLetterTip>Every letter from them comes as one at the side of the screen.</PhobosRadioPost_TellLetterTip>
   <PhobosRadioPost_TellLamp>Lamp</PhobosRadioPost_TellLamp>
   <PhobosRadioPost_TellLampTip>Every letter from them waits in the inbox, with the lamp on your stations and the one alert to say so.</PhobosRadioPost_TellLampTip>
+  <PhobosRadioPost_TellMessage>Line</PhobosRadioPost_TellMessage>
+  <PhobosRadioPost_TellMessageTip>Each comes as a line at the top of the screen, which does not pause the game, and waits in the mail with no lamp.</PhobosRadioPost_TellMessageTip>
   <PhobosRadioPost_TellInbox>Silent</PhobosRadioPost_TellInbox>
   <PhobosRadioPost_TellInboxTip>Every letter from them waits in the inbox, and nothing says so.</PhobosRadioPost_TellInboxTip>
   <PhobosRadioPost_TellOff>Not kept</PhobosRadioPost_TellOff>

@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.432.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **The Senders page lists the colony's own reports** (your cards of 13 Dec 2026): a filter for the reports by the system they come from,
+  each row marked with its system, and a new way to tell, Line, a line at the top of the screen that does not pause the game.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#the-rows))
+
 ## [0.431.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

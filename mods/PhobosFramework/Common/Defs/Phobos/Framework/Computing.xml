@@ -91,6 +91,7 @@
             <effects>
               <li Class="Phobos.VehicleSystems.Effect_Message">
                 <message>PhobosComputing_PartWorn</message>
+                <notice>PhobosComputing_PartWear</notice>
               </li>
             </effects>
           </li>
@@ -105,6 +106,7 @@
               </li>
               <li Class="Phobos.VehicleSystems.Effect_Message">
                 <message>PhobosComputing_PartSlowing</message>
+                <notice>PhobosComputing_PartWear</notice>
               </li>
             </effects>
           </li>
@@ -118,6 +120,7 @@
               </li>
               <li Class="Phobos.VehicleSystems.Effect_Message">
                 <message>PhobosComputing_PartFailed</message>
+                <notice>PhobosComputing_PartWear</notice>
               </li>
             </effects>
           </li>
@@ -200,6 +203,7 @@
             <effects>
               <li Class="Phobos.VehicleSystems.Effect_Message">
                 <message>PhobosComputing_SlowedByHeat</message>
+                <notice>PhobosComputing_Heat</notice>
               </li>
             </effects>
           </li>
@@ -223,6 +227,7 @@
               <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
               <li Class="Phobos.VehicleSystems.Effect_Message">
                 <message>PhobosComputing_ShutDownHot</message>
+                <notice>PhobosComputing_Heat</notice>
               </li>
             </effects>
           </li>

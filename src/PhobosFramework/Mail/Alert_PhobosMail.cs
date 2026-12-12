@@ -28,7 +28,7 @@ public class Alert_PhobosMail : Alert
         MapParent? home = null;
         foreach (PhobosMessage message in PhobosMail.Messages)
         {
-            if (message.read || message.told == MailTelling.InboxOnly) continue;
+            if (message.read || !MailboxRule.Lit(message.told)) continue;
             if (message.home is not { Destroyed: false } at || home != null && home != at) return "PhobosMail_Alert".Translate(count);
             home = at;
         }
@@ -37,7 +37,7 @@ public class Alert_PhobosMail : Alert
 
     public override TaggedString GetExplanation()
     {
-        var waiting = PhobosMail.Messages.Where(message => !message.read && message.told != MailTelling.InboxOnly).OrderByDescending(message => message.grade).ThenBy(message => message.arrivedAt).ToList();
+        var waiting = PhobosMail.Messages.Where(message => !message.read && MailboxRule.Lit(message.told)).OrderByDescending(message => message.grade).ThenBy(message => message.arrivedAt).ToList();
         string lines = waiting.Take(MostLines).Select(message => "PhobosMail_AlertLine".Translate(message.from.Named("FROM"), message.subject.Named("SUBJECT"),
             ("PhobosMail_Grade" + message.grade).Translate().Named("GRADE")).Resolve()).ToLineList("  - ");
         if (waiting.Count > MostLines) lines += "\n" + "PhobosMail_AlertMore".Translate((waiting.Count - MostLines).Named("COUNT")).Resolve();

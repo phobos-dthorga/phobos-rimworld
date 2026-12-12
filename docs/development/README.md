@@ -272,6 +272,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Design only.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
+- [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Rules built (Framework 0.624.0); machines wait.
 - [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.

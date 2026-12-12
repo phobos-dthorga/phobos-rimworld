@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The notice layer (Framework 0.646.0; docs/development/notices.md): the colony's own notices, each kind a sender on the mailbox's Senders page, so the player
+    sets how loud each is. Kept ones wait in the reports folder, which is quiet: it never tells of new mail by itself; a notice tells as its kind or the player says.
+    Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailFolderDef>
+    <defName>PhobosFramework_Reports</defName>
+    <label>reports</label>
+    <description>What the colony's own systems tell you: a computer's job done, the store full, a part worn out. Each kind tells you as you choose on the Senders page.</description>
+    <quiet>true</quiet>
+    <order>50</order>
+  </Phobos.Framework.Mail.PhobosMailFolderDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosFramework_Report</defName>
+    <label>report</label>
+    <folder>PhobosFramework_Reports</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- The computers kit's own (the owner's card of 13 Dec 2026: "jobs and the kit's notices" first). -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_StoreFull</defName>
+    <label>home's store full</label>
+    <description>The home's store had no room for a file: it was refused, or older files went to make room, as the full-store setting says.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_PartWear</defName>
+    <label>computer parts wearing out</label>
+    <description>A computer's part is worn, slowing with wear, or has failed.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_Heat</defName>
+    <label>computers too hot</label>
+    <description>A computer's parts are hot enough to slow it, or to stop it.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+</Defs>

@@ -4,6 +4,7 @@ using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Notices;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -22,7 +23,7 @@ public sealed partial class Window_RadioMail
     /// <summary>One who writes, with how many of their letters are kept and when the newest came (0 with none).</summary>
     public sealed record SenderRow(MailSender Sender, int Letters, long LastAt);
 
-    static readonly MailTelling?[] Tellings = { null, MailTelling.PopUp, MailTelling.Letter, MailTelling.Lamp, MailTelling.InboxOnly, MailTelling.Off };
+    static readonly MailTelling?[] Tellings = { null, MailTelling.PopUp, MailTelling.Letter, MailTelling.Lamp, MailTelling.Message, MailTelling.InboxOnly, MailTelling.Off };
 
     readonly List<SenderRow> senders = new();
     PhobosListBar<SenderRow>? sendersBar;
@@ -48,6 +49,13 @@ public sealed partial class Window_RadioMail
             filters.Add(new("who", group, "known", "PhobosRadioPost_IsKnown".Translate().CapitalizeFirst(), static row => row.Sender is { ours: false, known: true, blocked: false }));
             filters.Add(new("who", group, "stranger", "PhobosRadioPost_Stranger".Translate().CapitalizeFirst(), static row => row.Sender is { ours: false, known: false, blocked: false }));
             filters.Add(new("who", group, "blocked", "PhobosRadioPost_IsBlocked".Translate().CapitalizeFirst(), static row => row.Sender.blocked));
+            // Radio 0.432.0 (docs/development/notices.md, NT4): the colony's own notices, by the system each belongs to.
+            group = "PhobosRadioList_GroupSystem".Translate();
+            foreach (string system in DefDatabase<PhobosNoticeKindDef>.AllDefsListForReading.Select(static kind => kind.groupLabel).Distinct().OrderBy(static label => label))
+            {
+                string each = system;
+                filters.Add(new("system", group, each, each.CapitalizeFirst(), row => MailNotices.KindOf(row.Sender)?.groupLabel == each));
+            }
             group = "PhobosRadioList_GroupTelling".Translate();
             foreach (MailTelling? each in Tellings)
             {
@@ -78,6 +86,7 @@ public sealed partial class Window_RadioMail
         MailTelling.PopUp => "PhobosRadioPost_TellPopUp".Translate().Resolve(),
         MailTelling.Letter => "PhobosRadioPost_TellLetter".Translate().Resolve(),
         MailTelling.Lamp => "PhobosRadioPost_TellLamp".Translate().Resolve(),
+        MailTelling.Message => "PhobosRadioPost_TellMessage".Translate().Resolve(),
         MailTelling.InboxOnly => "PhobosRadioPost_TellInbox".Translate().Resolve(),
         MailTelling.Off => "PhobosRadioPost_TellOff".Translate().Resolve(),
         _ => "PhobosRadioPost_TellGrade".Translate().Resolve(),
@@ -88,6 +97,7 @@ public sealed partial class Window_RadioMail
         MailTelling.PopUp => "PhobosRadioPost_TellPopUpTip".Translate().Resolve(),
         MailTelling.Letter => "PhobosRadioPost_TellLetterTip".Translate().Resolve(),
         MailTelling.Lamp => "PhobosRadioPost_TellLampTip".Translate().Resolve(),
+        MailTelling.Message => "PhobosRadioPost_TellMessageTip".Translate().Resolve(),
         MailTelling.InboxOnly => "PhobosRadioPost_TellInboxTip".Translate().Resolve(),
         MailTelling.Off => "PhobosRadioPost_TellOffTip".Translate().Resolve(),
         _ => "PhobosRadioPost_TellGradeTip".Translate().Resolve(),
@@ -132,7 +142,12 @@ public sealed partial class Window_RadioMail
         Widgets.DrawBoxSolid(row, RowFill);
         KitRows.Edge(row, sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, sender.blocked ? Soft : Color.white)) Widgets.Label(new Rect(row.x + 10f, row.y, 250f, row.height), sender.name.Truncate(248f));
-        if (sender is { ours: true, blocked: false }) Often(new Rect(row.x + 262f, row.y + 3f, 80f, row.height - 6f), sender);
+        if (MailNotices.KindOf(sender) is { } notice)
+        {
+            KitRows.Pill(row.x + 264f, row.y + 7f, notice.groupLabel.CapitalizeFirst(), PhobosWidgets.Good);
+            TooltipHandler.TipRegion(new Rect(row.x + 10f, row.y, 330f, row.height), notice.description);
+        }
+        else if (sender is { ours: true, blocked: false }) Often(new Rect(row.x + 262f, row.y + 3f, 80f, row.height - 6f), sender);
         else KitRows.Pill(row.x + 264f, row.y + 7f, (sender.blocked ? "PhobosRadioPost_IsBlocked" : sender.known ? "PhobosRadioPost_IsKnown" : "PhobosRadioPost_Stranger").Translate().Resolve(),
             sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(row.x + 346f, row.y, 90f, row.height), "PhobosRadioPost_Letters".Translate(each.Letters.Named("COUNT")));

@@ -170,13 +170,14 @@ public static class PhobosMail
     /// </summary>
     /// <param name="letter">The letter it shows as where it shows as one, for a message that has one of its own (with choices in it); otherwise it gets a plain one.</param>
     /// <param name="loud">It tells the player as its grade says even from a quiet folder (Framework 0.465.0): for the few such messages that cannot wait to be found.</param>
-    public static bool Deliver(PhobosMessage message, Func<Letter>? letter = null, bool loud = false)
+    /// <param name="usual">How it tells the player where its sender has no choice of theirs, in place of its grade's way (Framework 0.646.0): a notice's kind's.</param>
+    public static bool Deliver(PhobosMessage message, Func<Letter>? letter = null, bool loud = false, MailTelling? usual = null)
     {
         MailSender sender = SenderOf(message.sender, message.from);
         if (sender.blocked) return false;
         message.stranger = !sender.known && !messages.Any(other => other.sender == message.sender);
         message.grade = MailboxRule.GradeOf(message.grade, sender.known);
-        message.told = MailboxRule.Telling(message.grade, sender.Telling, message.kind?.folder is { quiet: true }, loud);
+        message.told = MailboxRule.Telling(message.grade, sender.Telling ?? usual, message.kind?.folder is { quiet: true }, loud);
         if (message.told == MailTelling.Off) return false;
         if (!MakeRoom(message)) return false;
         message.arrivedAt = Find.TickManager.TicksAbs;
@@ -228,6 +229,9 @@ public static class PhobosMail
             case MailTelling.Letter:
                 Find.LetterStack.ReceiveLetter(letter?.Invoke() ?? Letter_PhobosMail.For(message));
                 break;
+            case MailTelling.Message:
+                MailNotices.Line(message);
+                break;
         }
     }
 
@@ -252,7 +256,7 @@ public static class PhobosMail
     {
         PhobosMessage? first = null;
         foreach (PhobosMessage message in messages)
-            if (!message.read && message.told != MailTelling.InboxOnly && (first == null || message.grade > first.grade)) first = message;
+            if (!message.read && MailboxRule.Lit(message.told) && (first == null || message.grade > first.grade)) first = message;
         return first;
     }
 
@@ -403,7 +407,7 @@ public static class PhobosMail
             if (message.read) continue;
             if (message.kind?.folder is { } folder) unreadIn[folder] = unreadIn.GetValueOrDefault(folder) + 1;
             else unreadInbox++;
-            if (message.told == MailTelling.InboxOnly) continue;
+            if (!MailboxRule.Lit(message.told)) continue;
             unread++;
             if (message.home is { Destroyed: false } home) unreadAt[home] = unreadAt.GetValueOrDefault(home) + 1;
             else unreadAnywhere++;
@@ -457,6 +461,25 @@ public static class PhobosMail
         return sender;
     }
 
+    /// <summary>
+    /// A kind of notice is a sender of the colony's own (Framework 0.646.0; docs/development/notices.md, NT2), with a row on the Senders page from the game's start,
+    /// so the player may choose how loud it is before the first one comes. One the player has blocked stays blocked.
+    /// </summary>
+    public static MailSender KnowNotice(Notices.PhobosNoticeKindDef kind)
+    {
+        MailSender sender = SenderOf(kind.SenderKey, kind.LabelCap);
+        if (sender is { known: true, ours: true }) return sender;
+        (sender.known, sender.ours) = (true, true);
+        Changed();
+        return sender;
+    }
+
+    /// <summary>Every kind of notice has its row (at a game's start).</summary>
+    public static void KnowNotices()
+    {
+        foreach (Notices.PhobosNoticeKindDef kind in DefDatabase<Notices.PhobosNoticeKindDef>.AllDefsListForReading) KnowNotice(kind);
+    }
+
     public static void SetOften(MailSender sender, MailOften often)
     {
         if (sender.Often == often) return;
@@ -501,7 +524,11 @@ public sealed class GameComponent_PhobosMail : GameComponent
     public override void ExposeData() => PhobosMail.ExposeData();
 
     // Only now is everything loaded that a letter refers to.
-    public override void FinalizeInit() => PhobosMail.DropCopies();
+    public override void FinalizeInit()
+    {
+        PhobosMail.DropCopies();
+        PhobosMail.KnowNotices();
+    }
 
     // Framework 0.507.0 (MA13): once a game hour, the promises made by mail are looked at; nothing else ticks here.
     public override void GameComponentTick()

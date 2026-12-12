@@ -74,6 +74,7 @@
   <PhobosRadioList_GroupWho>Who they are</PhobosRadioList_GroupWho>
   <PhobosRadioList_Ours>Your own</PhobosRadioList_Ours>
   <PhobosRadioList_GroupTelling>How their mail tells you</PhobosRadioList_GroupTelling>
+  <PhobosRadioList_GroupSystem>The colony's own reports, by system</PhobosRadioList_GroupSystem>
 
   <!-- What can be sent, and what can be asked. -->
   <PhobosRadioList_AsListed>As listed</PhobosRadioList_AsListed>

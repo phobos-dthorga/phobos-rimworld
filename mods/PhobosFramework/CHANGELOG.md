@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.646.0] - 2026-12-13 - Draft
+
+No setting is new or changed. How loud each kind of report is, you choose on the mailbox's Senders page in each game.
+
+### Added
+
+- **One notice layer for all** (your cards of 13 Dec 2026: "One notice layer for all", under the mail). Our systems can now tell you that
+  something happened in one way, and you choose how loud each kind is on the mailbox's Senders page, as for anyone who writes: open by
+  itself, a letter, the lamp, a line at the top of the screen, silent, or not kept. Each kind has its row there from the game's start,
+  marked with the system it comes from. Kept ones wait in a new quiet reports folder. Replies to a click and the standing alerts stay as
+  they were. For modders: PhobosNoticeKindDef and PhobosNotices.Send, and a notice on the shared model's message and letter effects.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md))
+- **A line at the top of the screen, as a way mail tells you**: it does not pause the game, and the letter waits in the mail with no lamp.
+  A routine report of the colony's own tells you this way until you choose otherwise.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#the-rows))
+
+### Changed
+
+- **The computers kit's notices go through the layer**: the home's store full, a computer part worn, slowing or failed, and computers too
+  hot. Each kind can now be quietened or turned off on the Senders page; until you choose, they come as a line at the top of the screen,
+  as the store's did already.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#as-built-framework-0646))
+
 ## [0.645.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

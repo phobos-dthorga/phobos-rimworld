@@ -87,7 +87,7 @@ public static class DataFiles
         StoreAdmit admit = StoreRule.Admit(full, files.ConvertAll(static one => new StoredFile(one.File.FileBits, one.File.FileKeep)), file.FileBits, store.RoomBits);
         if (admit.Answer == StoreAnswer.Refused)
         {
-            Messages.Message("PhobosComputing_StoreRefused".Translate(file.FileLabel.Named("FILE"), home.Parent.LabelCap.Named("HOME")), store.Rack, MessageTypeDefOf.NegativeEvent, historical: false);
+            Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreFull, "PhobosComputing_StoreRefused".Translate(file.FileLabel.Named("FILE"), home.Parent.LabelCap.Named("HOME")), store.Rack);
             if (Seen.Wants("computing.store-full", null, "refused")) Seen.Note("computing.store-full", null, home.Parent.Label + ": " + file.FileLabel, "refused");
             return false;
         }
@@ -98,7 +98,7 @@ public static class DataFiles
                 if (files[index].Source.Drop(files[index].File)) gone++;
             if (gone > 0)
             {
-                Messages.Message("PhobosComputing_StoreDropped".Translate(gone.Named("COUNT"), file.FileLabel.Named("FILE"), home.Parent.LabelCap.Named("HOME")), store.Rack, MessageTypeDefOf.NeutralEvent, historical: false);
+                Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreFull, "PhobosComputing_StoreDropped".Translate(gone.Named("COUNT"), file.FileLabel.Named("FILE"), home.Parent.LabelCap.Named("HOME")), store.Rack);
                 if (Seen.Wants("computing.store-full", null, "oldest")) Seen.Note("computing.store-full", null, home.Parent.Label + ": " + gone + " for " + file.FileLabel, "oldest");
             }
         }
