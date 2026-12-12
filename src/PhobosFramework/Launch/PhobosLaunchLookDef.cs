@@ -86,6 +86,15 @@ public class PhobosLaunchLookDef : Def
     /// <summary>The share of a hot launch's ground cloud the low flame of a cold one kicks up.</summary>
     public float downwash = 0.6f;
 
+    // ---- Side jets (Framework 0.645.0): puffs at nose and tail while a followed thing turns ----
+    /// <summary>A side jet's puff size in cells; 0: none.</summary>
+    public float sideJetSize;
+    /// <summary>The least turn a tick, in degrees, that fires them.</summary>
+    public float sideJetTurnDegrees = 2f;
+    /// <summary>How often they pulse while it turns, in ticks.</summary>
+    public int sideJetEveryTicks = 3;
+    public Color sideJetColour = new(0.96f, 0.96f, 0.96f, 0.7f);
+
     // ---- At its end (Framework 0.644.0): the burst where a missile hits or self-destructs, played by LaunchKit.Burst ----
     /// <summary>The burst's size in cells (its flash twice this, its glow half again); 0: no burst of the kit's.</summary>
     public float burstSize;

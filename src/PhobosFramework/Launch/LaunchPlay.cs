@@ -37,7 +37,8 @@ public sealed class LaunchPlay
     /// <summary>The map's wind this tick, in cells a second downwind (Framework 0.642.0): every puff laid drifts with it. Set by the map's drawer.</summary>
     internal Vector3 Wind;
     /// <summary>Where the last puff of the column was laid, and where the nozzle was a tick ago; none until the column starts.</summary>
-    Vector3 lastPuff, lastNozzle;
+    Vector3 lastPuff, lastNozzle, lastHeading;
+    int lastJetTick = -99999;
     bool trailStarted, lit, plateDropped;
     int plateFrom = -1;
     Vector3 plateAt;
@@ -108,7 +109,7 @@ public sealed class LaunchPlay
             plateAt = Origin + new Vector3(0f, 0f, Height);
         }
         if (Cold && !lit && Age >= Look.throwTicks) laid += Ignite(alive, level);
-        if (lit) laid += Column(alive, level);
+        if (lit) laid += Column(alive, level) + SideJets(alive, level);
         if (Over) done?.Invoke();
         return laid;
     }
@@ -203,6 +204,33 @@ public sealed class LaunchPlay
         lastPuff += along * walked;
         // Too far behind to catch up this tick: skip ahead, so the column never trails a tick's worth behind the nozzle.
         if (gone - walked >= step) lastPuff = nozzle - along * step;
+        return laid;
+    }
+
+    /// <summary>
+    /// Side jets while a moving play's thing turns (Framework 0.645.0; the owner's card of 13 Dec 2026: "Side jets while turning"): while its heading
+    /// swings by more than the look's <see cref="PhobosLaunchLookDef.sideJetTurnDegrees"/> a tick, a small white puff pulses at its nose and one at
+    /// its tail, on opposite sides, as attitude jets push a nose round (turning right, the nose jet fires to the left and the tail's to the right).
+    /// None under the budget's heaviest pressure. Returns the puffs laid.
+    /// </summary>
+    int SideJets(int alive, LaunchSmoke level)
+    {
+        if (carrier == null || Look.sideJetSize <= 0f) return 0;
+        Vector3 heading = carrier.FlightHeading, before = lastHeading;
+        lastHeading = heading;
+        if (before.sqrMagnitude < 0.5f) return 0;
+        float turn = Vector3.SignedAngle(before, heading, Vector3.up);
+        int now = Find.TickManager.TicksGame;
+        if (Math.Abs(turn) < Look.sideJetTurnDegrees || now - lastJetTick < Look.sideJetEveryTicks || LaunchRule.Pressure(alive, level) >= 2) return 0;
+        lastJetTick = now;
+        // Cross(up, heading) is the thing's right-hand side; a positive turn is to the right.
+        Vector3 right = Vector3.Cross(Vector3.up, heading), noseOut = -right * Math.Sign(turn), tailOut = -noseOut;
+        Vector3 nose = Body + heading * Look.nozzleBelow, tail = Nozzle;
+        int laid = Throw(LaunchKitDefOf.PhobosLaunch_Gas, nose + noseOut * 0.15f, Look.sideJetSize, noseOut.AngleFlat(), 0.04f, Look.sideJetColour, 30f);
+        laid += Throw(LaunchKitDefOf.PhobosLaunch_Gas, tail + tailOut * 0.15f, Look.sideJetSize, tailOut.AngleFlat(), 0.04f, Look.sideJetColour, 30f);
+        if (laid > 0 && Seen.Wants("framework.launch-side-jets", null, Look.defName))
+            Seen.Note("framework.launch-side-jets", null, Look.defName + ", " + turn.ToString("0.0") + " degrees a tick", Look.defName,
+                new[] { new System.Collections.Generic.KeyValuePair<string, double>("turnDegrees", Math.Abs(turn)) });
         return laid;
     }
 

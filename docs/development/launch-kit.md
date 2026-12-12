@@ -5,7 +5,8 @@
 [what was built](#what-was-built-13-dec-2026). LK10 and the satellite rocket's half of LK9 are built (Framework 0.636.0, Radio Framework
 0.423.0; [the rocket](#the-satellite-rocket-on-the-kit-13-dec-2026)), and the SAM's half of LK9 (Framework 0.639.0, Radio Framework 0.426.0;
 [the SAM](#the-sam-on-the-kit-13-dec-2026)). All of LK1 to LK10 is built. Launch smoke drifts with the map's wind (Framework 0.642.0; [wind](#smoke-in-the-wind-13-dec-2026)), and a SAM bursts at its end (Framework
-0.644.0, Radio Framework 0.430.0; [the burst](#a-burst-at-a-hit-13-dec-2026)). Rows LK1 to LK10.
+0.644.0, Radio Framework 0.430.0; [the burst](#a-burst-at-a-hit-13-dec-2026)), with side jets as it turns (Framework 0.645.0, Radio Framework
+0.431.0; [side jets](#side-jets-13-dec-2026)). Rows LK1 to LK10.
 
 Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [C] read in code or Defs; [authored] a
 gameplay figure of ours.
@@ -218,6 +219,22 @@ jets while turning" and "Booster falls away", all three, in that order.
 - **Cost, stated before it was built**: once a missile, at its end, on screen only: a flash, a glow, up to 5 fireballs (not counted: they last
   40 ticks) and up to 8 smoke balls counted against the map's budget and shrunk by it like any burst (`LaunchRule.BurstCount`). A raid's few
   dozen missiles add a few hundred puffs at most, spread over the raid.
+
+## Side jets (13 Dec 2026)
+
+Framework 0.645.0 and Radio Framework 0.431.0, the second of the owner's three picks of 13 Dec 2026 ("Side jets while turning"; asked, the agent
+said our SAMs steer smoothly, so they would show only now and then).
+
+- **What it is** [C]: in a moving play, while the thing's heading swings by more than `sideJetTurnDegrees` a tick (2) [authored], a small white
+  puff pulses every `sideJetEveryTicks` (3) at its nose and one at its tail, on opposite sides, as attitude jets push a nose round: turning
+  right, the nose's jet fires to the left and the tail's to the right. The puffs drift with the wind like the rest. A look has them with a
+  `sideJetSize`; the SAMs' are 0.35, 0.5 and 0.65 cells [authored].
+- **Learnt from Fortified, in our own words**: paired jets at nose and tail firing opposite ways, pulsing small white puffs, while it turns.
+  **Not taken**: their braking burst and the pod thrown off after the turn, since our missiles neither brake nor tip over from a climb.
+- **When it shows**: a SAM steers at its target each tick, so its heading swings sharply mostly near a moving target, or as it turns after a
+  target that crossed its path. Off screen and at the budget's heaviest pressure it lays none.
+- **Cost, stated before it was built**: one angle a tick a moving play, and at most two puffs every 3 ticks while it turns sharply, counted
+  against the map's budget.
 
 ## The owner's cards of 12 Dec 2026
 

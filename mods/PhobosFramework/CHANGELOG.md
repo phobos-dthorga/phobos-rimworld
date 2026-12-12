@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.645.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Side jets as a missile turns** (your answer of 13 Dec 2026: "Side jets while turning"). While a missile the launch kit follows swings
+  round sharply, small white puffs pulse at its nose and its tail on opposite sides, as attitude jets push a nose round. Every figure is
+  authored. For modders: the look's sideJetSize, sideJetTurnDegrees and sideJetEveryTicks.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#side-jets-13-dec-2026))
+
 ## [0.644.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

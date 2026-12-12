@@ -246,10 +246,12 @@
        flies, by the launch kit, which carries its flame and trail behind it. A booster burns first, then a thinner sustain until the motor burns out
        (playTicks). Every figure is authored [authored]; the nozzle lies 0.46 of the picture's size below its centre (measured from the pictures). The
        launcher's own launch sound plays, so the looks name none. Since Radio 0.430.0 each has a burst at its end (the owner's card of 13 Dec 2026:
-       "A bigger burst at a hit"): in full at a hit, at half for a miss; authored. -->
+       "A bigger burst at a hit"): in full at a hit, at half for a miss; authored. Since Radio 0.431.0 side jets puff at nose and tail while it turns
+       sharply ("Side jets while turning"); authored. -->
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamShort</defName>
     <start>Hot</start>
+    <sideJetSize>0.35</sideJetSize>
     <burstSize>2.5</burstSize>
     <burstFireballs>3</burstFireballs>
     <burstSmoke>5</burstSmoke>
@@ -279,6 +281,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamMedium</defName>
     <start>Hot</start>
+    <sideJetSize>0.5</sideJetSize>
     <burstSize>3.5</burstSize>
     <burstFireballs>4</burstFireballs>
     <burstSmoke>6</burstSmoke>
@@ -308,6 +311,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamLong</defName>
     <start>Hot</start>
+    <sideJetSize>0.65</sideJetSize>
     <burstSize>4.5</burstSize>
     <burstFireballs>5</burstFireballs>
     <burstSmoke>8</burstSmoke>
