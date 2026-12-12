@@ -434,11 +434,11 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
   <!-- The X-band receiver (Radio 0.410.0; docs/development/recon-satellites.md, RS7): a station hears a recon satellite's fast downlink with it and a
-       satellite dish on its coax. Gear inside the case, so it needs no picture. Costs and work authored, beside the aviation transceiver's. -->
+       satellite dish with the X-band feed on its coax. Gear inside the case, so it needs no picture. Costs and work authored, beside the aviation transceiver's. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeXBandReceiver</defName>
     <label>X-band receiver</label>
-    <description>A receiver and fast modem in the station for X-band, where recon satellites send their pictures down. With a satellite dish on its coax, a recon satellite passing over empties its memory in a pass or two instead of a few pictures a pass. It only listens to satellites: it never carries a call.</description>
+    <description>A receiver and fast modem in the station for X-band, where recon satellites send their pictures down. With a satellite dish on its coax that has an X-band feed, a recon satellite passing over empties its memory in a pass or two instead of a few pictures a pass. It only listens to satellites: it never carries a call.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>
@@ -452,7 +452,7 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     <constructionSkill>7</constructionSkill>
     <researchPrerequisite>PhobosRadio_ReconSatellites</researchPrerequisite>
     <figures>
-      <li><name>xBandReceiver</name><value>1</value></li>
+      <li><name>xBand</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 

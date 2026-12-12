@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Effects;
+using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -18,6 +20,14 @@ public enum SkyPartKind { Disc, Rod }
 /// </summary>
 public class SkyPart
 {
+
+    /// <summary>The upgrades that must all be fitted for it to show (Radio 0.412.0: the dish's X-band feed), as an upgrade look's are; none: always.</summary>
+    public List<PhobosBuildingUpgradeDef> with = new();
+    /// <summary>The upgrades that must not be fitted, where another part takes its place with them.</summary>
+    public List<PhobosBuildingUpgradeDef> without = new();
+
+    /// <summary>Whether it shows with the building's upgrades as they are, or would be.</summary>
+    public bool Shows(UpgradeView view) => with.All(view.Has) && !without.Any(view.Has);
     public SkyPartKind kind = SkyPartKind.Rod;
     public string texPath = "";
     /// <summary>A disc's picture from behind; none shows the same from both sides.</summary>
@@ -59,6 +69,10 @@ public class CompProperties_SkyMount : CompProperties
     /// <summary>It is built for bounces: it follows what the best open one comes off, and satellites only between them (Radio 0.172.0).</summary>
     public bool followsBounces;
 
+    bool? changes;
+    /// <summary>Whether a part of its head comes and goes with an upgrade (Radio 0.412.0); worked out once.</summary>
+    public bool Changes => changes ??= parts.Any(part => part.with.Count > 0 || part.without.Count > 0);
+
     public CompProperties_SkyMount() => compClass = typeof(CompSkyMount);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -80,7 +94,7 @@ public sealed record SkyTarget(WorldObject Object, string Label, double HeightMe
 /// <para>Cost: what to follow, once a rare tick for a map and a kind of mount; the aim's few sines and one mesh a frame, only while it is on screen. A head of
 /// parts is one mesh and a few sums for each (seven for the dish, eight for the bounce array).</para>
 /// </summary>
-public class CompSkyMount : ThingComp
+public class CompSkyMount : ThingComp, IPhobosUpgradePicture
 {
     /// <summary>How high above the horizon it waits for a satellite to rise, in degrees.</summary>
     const float WaitingDegrees = 5f;
@@ -140,6 +154,37 @@ public class CompSkyMount : ThingComp
             new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y * Mathf.Max(0.35f, (float)length))), headMat, 0);
     }
 
+    /// <summary>
+    /// Its head for the upgrades' window (Radio 0.412.0), looking straight up as a mount at rest does, with the parts the upgrades shown would give: so
+    /// a part an upgrade adds to the head, such as the dish's X-band feed, is seen before it is paid for. The stand is drawn too.
+    /// </summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        if (Props.parts.Count == 0) return false;
+        var head = new SkySolid(0f, 90f);
+        var shown = new List<(SkyPlate Plate, SkyPart Part)>();
+        foreach (SkyPart part in Props.parts)
+        {
+            if (!part.Shows(view)) continue;
+            SkyPlate plate = part.kind == SkyPartKind.Disc ? head.Disc(part.at.x, part.at.y, part.at.z, part.width)
+                : head.Rod(part.from.x, part.from.y, part.from.z, part.to.x, part.to.y, part.to.z, part.width, part.shortest);
+            int place = shown.Count;
+            while (place > 0 && shown[place - 1].Plate.Near > plate.Near) place--;
+            shown.Insert(place, (plate, part));
+        }
+        foreach ((SkyPlate plate, SkyPart part) in shown)
+        {
+            bool behind = part.kind == SkyPartKind.Disc && plate.Area > 0;
+            if (behind && part.frontOnly) continue;
+            var size = new Vector2((float)System.Math.Sqrt(plate.RightX * plate.RightX + plate.RightY * plate.RightY),
+                (float)System.Math.Sqrt(plate.TopX * plate.TopX + plate.TopY * plate.TopY));
+            float angle = (float)(System.Math.Atan2(plate.RightY, plate.RightX) * 180.0 / System.Math.PI);
+            pieces.Add(new UpgradePiece(part.Picture(behind).mainTexture,
+                new Vector2(Props.headOffset.x + (float)plate.X, Props.headOffset.z + (float)plate.Y), size, angle, Color.white));
+        }
+        return false;
+    }
+
     /// <summary>One frame's parts, the farthest first. Shared, as drawing is on one thread.</summary>
     static readonly List<(SkyPlate Plate, Material Picture, bool Turned)> drawn = new();
 
@@ -149,8 +194,13 @@ public class CompSkyMount : ThingComp
         (float at, float high) = Turn();
         var head = new SkySolid(at, high);
         drawn.Clear();
+        // Radio 0.412.0: a part that comes and goes with an upgrade is asked of the upgrades as they are; a head with none asks nothing.
+        UpgradeView view = Props.Changes ? UpgradeView.Now(parent) : default;
         foreach (SkyPart part in Props.parts)
         {
+            if (Props.Changes && !part.Shows(view)) continue;
+            // Test row 2341: a part an upgrade put on the head is drawn.
+            if (part.with.Count > 0 && Seen.Wants("radio.sky-part-upgrade", parent, part.texPath)) Seen.Note("radio.sky-part-upgrade", parent, part.texPath);
             SkyPlate plate = part.kind == SkyPartKind.Disc ? head.Disc(part.at.x, part.at.y, part.at.z, part.width)
                 : head.Rod(part.from.x, part.from.y, part.from.z, part.to.x, part.to.y, part.to.z, part.width, part.shortest);
             bool behind = part.kind == SkyPartKind.Disc && plate.Area > 0;

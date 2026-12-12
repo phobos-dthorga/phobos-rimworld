@@ -26,53 +26,6 @@
       "why": "One model was the point of the join, and a player who switches wear off means every machine; the defaults change nothing",
       "from": "docs/development/machine-systems.md",
       "asked": "2026-12-12"
-    },
-    {
-      "id": "recon-xband-ground-gear",
-      "question": "What should a home need to hear a recon satellite's fast X-band downlink?",
-      "context": "Recon fast downlink (Radio Framework 0.410.0, RS7). Built as: the 3 m satellite dish works X-band as it is, and a base station or radio terminal takes an X-band receiver upgrade.",
-      "options": [
-        {
-          "id": "receiver-only",
-          "label": "A receiver upgrade on the station (as built)",
-          "detail": "The dish already has a feed drawn, so no new picture"
-        },
-        {
-          "id": "dish-and-receiver",
-          "label": "A dish upgrade as well",
-          "detail": "An X-band feed on the dish, drawn on it: one paid picture"
-        },
-        {
-          "id": "own-terminal",
-          "label": "A ground terminal building of its own",
-          "detail": "A dish and receiver in one, needing new art"
-        }
-      ],
-      "lean": "receiver-only",
-      "why": "The fewest steps and no new art, and the 3 m dish already tracks satellites by itself",
-      "from": "docs/development/recon-satellites.md",
-      "asked": "2026-12-12"
-    },
-    {
-      "id": "recon-xband-planner",
-      "question": "Should the passes window and the planner show the fast downlink too?",
-      "context": "Recon fast downlink (Radio Framework 0.410.0). Built as: only the satellite's inspect text shows it; the passes window and planner show the 70 cm take.",
-      "options": [
-        {
-          "id": "next-slice",
-          "label": "Yes, in a later slice",
-          "detail": "Each pass shows what X-band brings beside 70 cm"
-        },
-        {
-          "id": "inspect-only",
-          "label": "No, the inspect text is enough",
-          "detail": "Keeps the windows as they are"
-        }
-      ],
-      "lean": "next-slice",
-      "why": "The planner is where a player decides where to put a dish, so it should know",
-      "from": "docs/development/recon-satellites.md",
-      "asked": "2026-12-12"
     }
   ]
 }

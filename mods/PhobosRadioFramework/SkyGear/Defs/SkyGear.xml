@@ -303,7 +303,7 @@
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SatelliteDish</defName>
     <label>satellite dish</label>
-    <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. Its feed also takes X-band and converts it down for the coax: with an X-band receiver in a station on its coax, it hears a recon satellite's fast downlink. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. With an X-band feed fitted, and an X-band receiver in a station on its coax, it hears a recon satellite's fast downlink. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -348,14 +348,14 @@
         <bands>
           <li>PhobosRadio_VHF</li>
           <li>PhobosRadio_UHF</li>
-          <!-- Radio 0.410.0 (RS7): X-band, 45 dBi: a 3 m dish at 8.2 GHz with an aperture efficiency of 55 % gives 45.6 dBi (G = e(piD/lambda)^2) [authored efficiency]. -->
-          <li>PhobosRadio_XBand</li>
         </bands>
         <gainDbi>-6</gainDbi>
         <heightMetres>5</heightMetres>
         <skyGainDbi>20</skyGainDbi>
         <skyGainByBand>
           <li><band>PhobosRadio_VHF</band><gainDbi>10.6</gainDbi></li>
+          <!-- Radio 0.410.0 (RS7): X-band, 45 dBi: a 3 m dish at 8.2 GHz with an aperture efficiency of 55 % gives 45.6 dBi (G = e(piD/lambda)^2) [authored efficiency].
+               The dish has the band only with the X-band feed upgrade (Radio 0.412.0). -->
           <li><band>PhobosRadio_XBand</band><gainDbi>45</gainDbi></li>
         </skyGainByBand>
       </li>
@@ -405,6 +405,15 @@
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFeed</texPath>
             <width>0.42</width>
             <at>(0,0,1.15)</at>
+            <without><li>PhobosRadio_UpgradeDishXBandFeed</li></without>
+          </li>
+          <!-- Radio 0.412.0: the X-band feed, a corrugated horn with its downconverter, in the plain feed's place. -->
+          <li>
+            <kind>Disc</kind>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFeedX</texPath>
+            <width>0.45</width>
+            <at>(0,0,1.15)</at>
+            <with><li>PhobosRadio_UpgradeDishXBandFeed</li></with>
           </li>
         </parts>
       </li>
@@ -616,6 +625,28 @@
     <figures>
       <li><name>preampCoolingDb</name><value>0.8</value></li>
       <li><name>extraWatts</name><value>80</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The X-band feed (Radio 0.412.0; docs/development/recon-satellites.md, RS7; the owner's answer of 12 Dec 2026 on the Decisions page, "A dish upgrade as
+       well"): a corrugated horn with a downconverter in place of the plain feed, drawn on the dish's head. It gives the dish X-band, which it carries down the
+       coax at about 1,200 MHz. Costs and work authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDishXBandFeed</defName>
+    <label>X-band feed</label>
+    <description>A ribbed horn with a small converter box, in place of the dish's plain feed. The dish then also hears X-band, where recon satellites send their pictures down fast, and passes it down the coax to a station with an X-band receiver.</description>
+    <buildings>
+      <li>PhobosRadio_SatelliteDish</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_ReconSatellites</researchPrerequisite>
+    <figures>
+      <li><name>xBand</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

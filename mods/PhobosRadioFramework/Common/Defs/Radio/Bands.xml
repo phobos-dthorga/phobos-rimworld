@@ -209,18 +209,18 @@
   <!-- X-band, for a satellite's fast downlink (Radio 0.410.0; docs/development/recon-satellites.md, RS7; the owner's card of 11 Dec 2026, "Add a microwave
        downlink"). 8,025 to 8,400 MHz is the Earth exploration-satellite service's space-to-Earth allocation in the ITU Radio Regulations, where satellites that
        image the planet send their pictures down [to the agent's knowledge, unverified]. It works only between the ground and orbit (skyOnly); a station needs
-       the X-band receiver upgrade, and the satellite dish's feed converts it down to about 1,200 MHz for the coax, as a downconverter at the feed does
-       [authored: the intermediate frequency]. The channel width and obstruction factor are authored. -->
+       the X-band receiver upgrade, and the satellite dish the X-band feed upgrade (Radio 0.412.0, the owner's answer of 12 Dec 2026, "A dish upgrade as
+       well"), whose downconverter takes it down to about 1,200 MHz for the coax [authored: the intermediate frequency]. The channel width and obstruction factor are authored. -->
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_XBand</defName>
     <label>X-band (8 GHz)</label>
     <shortLabel>X-band</shortLabel>
-    <description>8,025 to 8,400 MHz, where satellites that watch the planet send their pictures down, far faster than on 70 cm. Only between the ground and orbit: a station needs an X-band receiver, and a satellite dish on its coax.</description>
+    <description>8,025 to 8,400 MHz, where satellites that watch the planet send their pictures down, far faster than on 70 cm. Only between the ground and a satellite: a station needs an X-band receiver, and a satellite dish with an X-band feed on its coax.</description>
     <lowMHz>8025</lowMHz>
     <highMHz>8400</highMHz>
     <obstructionFactor>1.3</obstructionFactor>
     <channelWidthHz>40000000</channelWidthHz>
-    <upgradeFigure>xBandReceiver</upgradeFigure>
+    <upgradeFigure>xBand</upgradeFigure>
     <skyOnly>true</skyOnly>
     <coaxMHz>1200</coaxMHz>
   </Phobos.Radio.BandDef>

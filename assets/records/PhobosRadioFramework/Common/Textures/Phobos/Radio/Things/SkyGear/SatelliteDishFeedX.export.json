@@ -1,0 +1,23 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFeedX.png",
+  "source": "assets/phobos-radio/generated/dish-feed-x/dish-feed-x-1.png",
+  "source_sha256": "610f2e3d8bbf6a02b31735348c47337f06e9fdd0f2d8e80bcc92e217da6cf01b",
+  "target_sha256": "10c0fa54251a9278c563804b41bd6a579b0d5f554816eb29b7ca81c288c994f8",
+  "size": [
+    96,
+    96
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "610f2e3d8bbf6a02b31735348c47337f06e9fdd0f2d8e80bcc92e217da6cf01b",
+  "holes": [],
+  "centre": [
+    511,
+    511
+  ],
+  "white_left": [],
+  "date": "2026-12-12T19:29:46",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

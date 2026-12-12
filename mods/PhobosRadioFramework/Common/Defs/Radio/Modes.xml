@@ -248,7 +248,7 @@
         <li><snrDb>11</snrDb><bitsPerSecond>95000000</bitsPerSecond></li>
         <li><snrDb>14</snrDb><bitsPerSecond>125000000</bitsPerSecond></li>
       </steps>
-      <upgradeFigure>xBandReceiver</upgradeFigure>
+      <upgradeFigure>xBand</upgradeFigure>
       <bands>
         <li>PhobosRadio_XBand</li>
       </bands>

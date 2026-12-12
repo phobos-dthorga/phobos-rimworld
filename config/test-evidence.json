@@ -591,6 +591,7 @@
       "ended": [{"key": "radio.client-ended"}]
     }},
     "2339": [{"key": "radio.fast-downlink"}],
+    "2341": [{"key": "radio.sky-part-upgrade"}],
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
       "brought by a hauler": [{"key": "radio.gazette-filed", "variant": "brought"}]

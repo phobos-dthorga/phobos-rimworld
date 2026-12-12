@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.412.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Changed
+
+- **The satellite dish needs an X-band feed for the fast downlink** (the owner's answer on the Decisions page, 12 Dec 2026, "A dish upgrade as well").
+  The new **X-band feed** upgrade (after Recon satellites research) puts a ribbed horn with a small converter box in place of the dish's plain feed,
+  drawn on its turning head, and gives the dish X-band. Without it, the dish no longer hears a recon satellite's fast downlink; the station's X-band
+  receiver is still needed too. The upgrades window now draws the dish's head, so the feed is seen before it is ordered.
+
+### Save compatibility
+
+- A dish that already heard the fast downlink needs the X-band feed fitted to hear it again; nothing else changes. Safe to add to a running game.
+
 ## [0.410.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

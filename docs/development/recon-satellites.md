@@ -223,11 +223,15 @@ window and the planner do not show it yet [A].
 - **A band for satellites alone** [A]: `PhobosRadio_XBand`, 8,025 to 8,400 MHz, the Earth exploration-satellite service's space-to-Earth band in
   the ITU Radio Regulations [to the agent's knowledge, unverified]. A new `BandDef.skyOnly` keeps it to a hop to or from a satellite: no call along
   the ground, to a home in orbit or off the moon ever uses it, so a station given it never calls another on it.
-- **On the ground, the station takes an upgrade and the dish works it natively** [A]: the **X-band receiver** (a base station or radio terminal,
-  after Recon satellites research; gear in the case, so no picture) gives the station the band and its modem, as the aviation transceiver gives the
-  air bands. The 3 m satellite dish lists the band in its own Def, at 45 dBi [authored: a 3 m dish at 8.2 GHz with an aperture efficiency of 55 %
-  gives 45.6 dBi], so its picture needs no change: its feed is already drawn. A separate dish upgrade with a picture of its own was the other way;
-  this one asks for no art.
+- **On the ground, an upgrade on the station and one on the dish** [O: "A dish upgrade as well", the owner's answer on the Decisions page,
+  12 Dec 2026; Radio 0.410.0 had the dish work X-band as it stood]: the **X-band receiver** (a base station or radio terminal, after Recon satellites
+  research; gear in the case, so no picture) gives the station the band and its modem, as the aviation transceiver gives the air bands. Since Radio
+  0.412.0 the 3 m satellite dish has the band only with its **X-band feed** upgrade (the same research), at 45 dBi [authored: a 3 m dish at 8.2 GHz
+  with an aperture efficiency of 55 % gives 45.6 dBi]. The feed is drawn on the dish's turning head, a ribbed horn with its converter in place of the
+  plain feed (one paid picture, on the Picks page), and the upgrades' window now draws the head too (`CompSkyMount` as an `IPhobosUpgradePicture`, a
+  head part's `with` and `without`), so the feed is seen before it is paid for.
+- **The passes window and the planner** [O: "Yes, in a later slice", the same day]: they are to show what the fast downlink brings beside 70 cm, in a
+  slice of their own.
 - **Converted down at the feed** [A]: a new `BandDef.coaxMHz` says the frequency a band travels down the coax at. X-band's is 1,200 MHz [authored],
   as a downconverter at the feed gives it, so 20 m of the plain coax loses about 4.6 dB instead of about 12. Every coax loss goes through it
   (`FeedlineService`, the coax view).

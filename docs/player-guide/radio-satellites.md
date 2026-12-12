@@ -89,8 +89,8 @@ satellites** (after communications satellites), make one at the fabrication benc
 
 ### The fast downlink
 
-- **A recon satellite also sends its pictures down on X-band**, hundreds of times faster than on 70 cm. To hear it you need **a satellite dish**
-  and, on its coax, **a base station or radio terminal with the X-band receiver** upgrade (after Recon satellites research).
+- **A recon satellite also sends its pictures down on X-band**, hundreds of times faster than on 70 cm. To hear it you need **a satellite dish with the X-band feed**
+  upgrade and, on its coax, **a base station or radio terminal with the X-band receiver** upgrade (both after Recon satellites research).
 - **With both, its memory empties in a pass or two.** Without them, pictures still come down on 70 cm, a few a pass.
 - **The satellite's inspect text says which station hears it** and about how much a pass brings, or what your home is missing.
 - **X-band only ever links a station with a satellite**: the receiver never carries a call, and the station keeps its other bands as before.
