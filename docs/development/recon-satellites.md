@@ -329,8 +329,8 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
     [figures to come, authored]. The launcher stays and is reloaded.
   - **The player orders each shot**: a button on the launcher lists the known hostile satellites within its reach on their next pass. It
     never fires by itself.
-  - **One paid picture, high quality, for the launcher building.** The missile item's picture was not asked: put it to the owner before
-    building [A].
+  - **One paid picture, high quality, for the launcher building**, and **the missile item has its own paid picture** too (the owner, the
+    same day: "Yes, it does") [A: one high-quality try, as for the launcher].
   - As with the dazzler, the satellite must be known (RD33). A destroyed satellite frees its faction to launch again out of its savings
     (`GameComponent_PhobosWatchers`). IRBM's anti-satellite missile is an idea only: never its code, names or art.
 - **The feed's picture, again** (Radio 0.417.0) [O: the owner turned down the first, one medium-quality try, "does not do the dish in
