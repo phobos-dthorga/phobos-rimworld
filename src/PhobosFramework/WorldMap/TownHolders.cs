@@ -12,7 +12,7 @@ namespace Phobos.Framework.WorldMap;
 /// town keeps its owner: RimPacts writes the occupier into a list of its own (<c>wwOccupier</c>, a town's world-object ID to the occupier's faction load
 /// ID) and builds the town's map for the occupier. So "who has this town now" is the occupier where there is one, and the owner otherwise.
 /// <para><b>The one reader of RimPacts' list</b> (the code guard <c>town-holder</c>): RimPacts is optional, so it is read by name, and anything of ours that
-/// needs the list asks here. Without RimPacts, the occupations of a World War of ours are given by <see cref="OwnOccupier"/>.</para>
+/// needs the list asks here. Without RimPacts, the occupations of a World War of ours come from <see cref="GameComponent_PhobosWars"/>.</para>
 /// <para>Cost: a dictionary look-up per question; the RimPacts component is found once per world.</para>
 /// </summary>
 public static class TownHolders
@@ -25,12 +25,6 @@ public static class TownHolders
     static System.Reflection.FieldInfo? ledgerField;
     static bool failed;
 
-    /// <summary>
-    /// The occupier a World War of ours has put in a town, or null (set by the part that keeps our wars). Asked only where RimPacts' list cannot be read,
-    /// so the two never disagree: one system at a time.
-    /// </summary>
-    public static System.Func<Settlement, Faction?>? OwnOccupier;
-
     /// <summary>Whether RimPacts is loaded and its list of occupied towns can be read.</summary>
     public static bool RimPactsReadable => RimPactsLedger(out _) != null;
 
@@ -40,7 +34,7 @@ public static class TownHolders
         Faction? occupier;
         if (RimPactsLedger(out _) is { } ledger)
             occupier = ledger.TryGetValue(town.ID, out int id) && id != 0 ? FactionByLoadId(id) : null;
-        else occupier = OwnOccupier?.Invoke(town);
+        else occupier = GameComponent_PhobosWars.Current?.OccupierOf(town);  // ours only where RimPacts' cannot be read: one system at a time
         return occupier == town.Faction ? null : occupier;
     }
 

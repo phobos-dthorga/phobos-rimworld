@@ -120,11 +120,11 @@ public static class SkyCrossfire
         List<PlanetTile> homes = SkyPlans.Homes();
         List<Settlement> towns = SkyPlans.Towns(homes);
         List<PhobosSkyTrafficDef> sorts = DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(static def => def.reason is SkyReason.Missile or SkyReason.Strike).ToList();
-        List<Settlement> able = towns.Where(town => sorts.Exists(def => def.Fits(town.Faction))).ToList();
+        List<Settlement> able = towns.Where(town => sorts.Exists(def => def.Fits(SkyPlans.Side(town)!))).ToList();
         for (int i = 0; i < Tries && able.Count > 0; i++)
         {
             Settlement from = able.RandomElement();
-            if (!towns.Where(town => FactionWars.AtWar(SkyPlans.Side(from)!, town.Faction) && WorldPlaces.TilesApart(from.Tile, town.Tile) >= LeastTiles && !StruckLately(town, now)).TryRandomElement(out Settlement target)) continue;
+            if (!towns.Where(town => FactionWars.AtWar(SkyPlans.Side(from)!, SkyPlans.Side(town)!) && WorldPlaces.TilesApart(from.Tile, town.Tile) >= LeastTiles && !StruckLately(town, now)).TryRandomElement(out Settlement target)) continue;
             float apart = WorldPlaces.TilesApart(from.Tile, target.Tile);
             if (!sorts.Where(def => def.Fits(SkyPlans.Side(from)!) && def.longestTiles >= apart).TryRandomElement(out PhobosSkyTrafficDef sort)) continue;
             SkyCraft craft = SkyCrafts.Pick(sort, SkyPlans.Side(from)!);

@@ -1412,6 +1412,8 @@ public class RadioRulesDef : Def
     public EconomyFigures economy = new();
     /// <summary>The client states' figures (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md), every one the agent's [A] for the owner to tune.</summary>
     public ClientFigures clients = new();
+    /// <summary>A World War's figures (Radio 0.422.0; client-states-wars-diplomacy.md, WW1 to WW12), every one the agent's [A] for the owner to tune.</summary>
+    public Phobos.Framework.Rules.WorldWarFigures worldWar = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
