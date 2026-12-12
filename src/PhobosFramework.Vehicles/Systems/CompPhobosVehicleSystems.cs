@@ -478,12 +478,18 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>The context of one of this vehicle's systems, if it has it and it runs now (Framework 0.129.0), for an input that reads another
     /// system's figures.</summary>
+    /// <summary>
+    /// The state's kept context for reading (performance U2, Framework 0.625.0): a parameter, a condition, a flow. Never given a stage key, so
+    /// it is the same whoever asks; a stage's entry or an event makes its own.
+    /// </summary>
+    public SystemContext ReadingContext(SystemState state) => state.reading ??= new SystemContext(this, state);
+
     public SystemContext? ContextOf(PhobosVehicleSystemDef def)
     {
         if (states == null) return null;
         foreach (SystemState state in states)
         {
-            if (state.Def == def && Enabled(state)) return new SystemContext(this, state);
+            if (state.Def == def && Enabled(state)) return ReadingContext(state);
         }
         return null;
     }
@@ -609,7 +615,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             else if (ElectricsRule.IsShed(load.shedOrder, ShedDepth)) return false;
             // Check C1 (Framework 0.129.1): a flat battery with nothing else to carry the loads powers none of them.
             else if (!Powered(load)) return false;
-            var context = new SystemContext(this, states[0]);
+            var context = ReadingContext(states[0]);
             if (load.available != null && !load.available.Holds(context)) return false;
             return load.when == null || load.when.Holds(context);
         }
@@ -620,7 +626,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public LoadState StateOf(ElectricalLoadSpec load)
     {
         if (states == null || states.Count == 0) return LoadState.Idle;
-        var context = new SystemContext(this, states[0]);
+        var context = ReadingContext(states[0]);
         if (load.available != null && !load.available.Holds(context)) return LoadState.NotFitted;
         if (load.toggle && !IsOn(load)) return LoadState.SwitchedOff;
         if (IsShorted(load)) return LoadState.Shorted;
@@ -666,7 +672,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>Whether this vehicle has the load fitted (its <c>available</c> condition), so its switch shows.</summary>
     public bool LoadAvailable(ElectricalLoadSpec load) =>
-        load.available == null || states == null || states.Count == 0 || load.available.Holds(new SystemContext(this, states[0]));
+        load.available == null || states == null || states.Count == 0 || load.available.Holds(ReadingContext(states[0]));
 
     /// <summary>
     /// Whether the cab has automatic climate control fitted: the player's setting gives it to every closed cab; otherwise the vehicle's
@@ -1045,7 +1051,11 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         switch (Tier)
         {
             case DetailTier.Full:
-                using (PhobosTiming.Measure("vehicle rare tick / full")) UpdateNow();
+                using (PhobosTiming.Measure("vehicle rare tick / full"))
+                {
+                    // Performance U1 (Framework 0.625.0): a vehicle at rest catches the skipped hours up at its next full look.
+                    if (!RestingLook()) UpdateNow();
+                }
                 // A trailer riding with this vehicle off the map does not tick: this vehicle catches it up (Framework 0.133.0).
                 if (!Vehicle.Spawned && Hitch is { HoldsTowed: true, Trailer: { } held })
                 {
@@ -1134,7 +1144,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             {
                 int q = state.Def.QuantityIndex(name);
                 if (q < 0 || state.Def.quantities[q].derivedFrom is not { } inputs) continue;
-                context ??= new SystemContext(this, state);
+                context ??= ReadingContext(state);
                 double value = 1;
                 foreach (MachineInput input in inputs) value *= input.Evaluate(context);
                 state.values[q] = SystemIntegrator.Clamp(value, state.min[q], state.max[q]);
@@ -1190,7 +1200,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         foreach (ResolvedSystem system in Props.systems)
         {
             var state = new SystemState(system);
-            var context = new SystemContext(this, state);
+            var context = ReadingContext(state);
             system.def.Worker.Initialise(context);
             for (int i = 0; i < state.values.Length; i++)
             {
@@ -1238,7 +1248,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             if (EngineRunning) ChargeCarriedPacks(hours);
             foreach (SystemState state in states)
             {
-                if (Enabled(state)) state.Def.Worker.Advance(new SystemContext(this, state), hours);
+                if (Enabled(state)) state.Def.Worker.Advance(ReadingContext(state), hours);
             }
             // Framework 0.247.0, generic since 0.248.0: a per-part quantity's gain shared among its parts, the figure then the worst part's,
             // before stages are judged.
@@ -1285,12 +1295,89 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             UpdateHookUp();
             if (ClosedCab && TryGetQuantity("cabTemperature", out float cab)) CabClimate.Set(Vehicle, cab);
             else CabClimate.Forget(Vehicle);
+            SettleRest(hours);
         }
         finally
         {
             updating = false;
         }
     }
+
+    // ---- Performance U1 (Framework 0.625.0; docs/development/performance-savings.md): a vehicle at rest. Most of the player's vehicles stand
+    // parked most of the time, and their model's look changed nothing. One whose last full look found it at rest skips up to MaxRestLooks
+    // looks while nothing it stands in changes; the integrator then catches the hours up in one go, exactly for its flows, which change
+    // nothing worth a look while it rests. Only the model's part of the look is skipped: lamps, fire, pipes and the rest run as before.
+
+    /// <summary>The most looks in a row a resting vehicle skips (agent default): it is looked at fully at least once every 1,000 ticks.</summary>
+    const int MaxRestLooks = 3;
+    /// <summary>How far a reading may drift in an hour, as a share of its range, and the vehicle still rest (agent default): a battery losing
+    /// a few per cent a month rests; a radiator cooling, a battery charging, anything a person would watch, does not.</summary>
+    const double RestDriftPerHour = 1e-3;
+    /// <summary>How far the air may change, in degrees, before a resting vehicle is looked at again (agent default).</summary>
+    const float RestAmbientChange = 0.5f;
+
+    bool atRest;
+    int restSkips;
+    Map? restMap;
+    IntVec3 restCell;
+    int restHour;
+    float restAmbient;
+    float restFuel;
+
+    /// <summary>Whether this rare tick may skip the model's look: the last full look found the vehicle at rest, and nothing it stands in has
+    /// changed since. Costs a few comparisons and one read of the air.</summary>
+    bool RestingLook()
+    {
+        VehiclePawn vehicle = Vehicle;
+        bool rests = atRest && restSkips < MaxRestLooks && vehicle.Spawned && !vehicle.Drafted && vehicle.vehiclePather is not { Moving: true }
+            && vehicle.Map == restMap && vehicle.Position == restCell && GenLocalDate.HourOfDay(vehicle) == restHour
+            && (vehicle.CompFueledTravel?.Fuel ?? 0f) == restFuel && Mathf.Abs(vehicle.AmbientTemperature - restAmbient) < RestAmbientChange;
+        if (!rests)
+        {
+            restSkips = 0;
+            return false;
+        }
+        restSkips++;
+        return true;
+    }
+
+    /// <summary>After a full look: whether the vehicle rests, and what it rests in.</summary>
+    void SettleRest(double hours)
+    {
+        bool rests = Tier == DetailTier.Full && Vehicle.Spawned && !EngineRunning && !Moving && loadAmps <= 0f && (conditions == null || conditions.Count == 0);
+        foreach (SystemState state in states!)
+        {
+            int count = state.values.Length;
+            if (state.lastLook == null || state.lastLook.Length != count)
+            {
+                state.lastLook = new double[count];
+                rests = false;
+            }
+            for (int q = 0; q < count; q++)
+            {
+                if (rests && (state.CurrentStage(q) is { effects.Count: > 0 } || !Steady(state, q, hours))) rests = false;
+                state.lastLook[q] = state.values[q];
+            }
+        }
+        atRest = rests;
+        if (!rests) return;
+        VehiclePawn vehicle = Vehicle;
+        restMap = vehicle.Map;
+        restCell = vehicle.Position;
+        restHour = GenLocalDate.HourOfDay(vehicle);
+        restAmbient = Ambient;
+        restFuel = vehicle.CompFueledTravel?.Fuel ?? 0f;
+    }
+
+    static bool Steady(SystemState state, int q, double hours)
+    {
+        double range = state.max[q] - state.min[q];
+        if (range <= 0 || hours <= 0) return true;
+        return System.Math.Abs(state.values[q] - state.lastLook![q]) / range <= RestDriftPerHour * hours;
+    }
+
+    /// <summary>Something changed the vehicle from outside its look (a quantity set, a fitting, an event): it is looked at fully next time.</summary>
+    void BreakRest() => atRest = false;
 
     /// <summary>
     /// A device's wear by running hours (GAT9, slice 10 of the 6 Dec 2026 round): each load with a <see cref="ElectricalLoadSpec.wearRole"/>
@@ -1402,7 +1489,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         UpdatePower();
         UpdateStartReserve();
         loadAmps = 0f;
-        if (states != null && states.Count > 0) loadAmps = SumLoads(new SystemContext(this, states[0]));
+        if (states != null && states.Count > 0) loadAmps = SumLoads(ReadingContext(states[0]));
         Electrics = ReadElectrics();
         NotifyShedding();
         NotifyPower();
@@ -1583,7 +1670,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         int firstDef = shaftLoads.Count;
         if (ground)
         {
-            var context = new SystemContext(this, states[0]);
+            var context = ReadingContext(states[0]);
             List<PhobosVehicleShaftLoadDef> defs = ShaftLoadDefs;
             for (int i = 0; i < defs.Count; i++)
             {
@@ -1675,7 +1762,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Powertrain? train = Powertrain;
         if (!VehicleSystemsMod.Settings.accessoriesLoadEngine || train == null || !train.Ground || train.IsAircraft || states == null || states.Count == 0) return 0;
         if (Vehicle.CompFueledTravel?.Props.electricPowered == true) return 0;
-        var context = new SystemContext(this, states[0]);
+        var context = ReadingContext(states[0]);
         double total = 0;
         List<PhobosVehicleShaftLoadDef> defs = ShaftLoadDefs;
         for (int i = 0; i < defs.Count; i++)
@@ -1735,7 +1822,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         foreach (SystemState state in states)
         {
             if (!Enabled(state) || !state.system.parameters.ContainsKey(AlternatorAmpsParameter)) continue;
-            return new SystemContext(this, state).Parameter(AlternatorAmpsParameter) * PartEfficiency(AlternatorRole, 1f) * PartEfficiency(BeltRole, 1f);
+            return ReadingContext(state).Parameter(AlternatorAmpsParameter) * PartEfficiency(AlternatorRole, 1f) * PartEfficiency(BeltRole, 1f);
         }
         return 0;
     }
@@ -1778,7 +1865,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             {
                 if (sample.Quantity == q && sample.Kind == FlowKind.Into) perHour += sample.Rate;
             }
-            return perHour * new SystemContext(this, state).Parameter(ampHoursParameter);
+            return perHour * ReadingContext(state).Parameter(ampHoursParameter);
         }
         return 0;
     }
@@ -1846,7 +1933,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (states == null) return DefaultVolts;
         foreach (SystemState state in states)
         {
-            if (Enabled(state) && state.system.parameters.ContainsKey("systemVolts")) return new SystemContext(this, state).Parameter("systemVolts");
+            if (Enabled(state) && state.system.parameters.ContainsKey("systemVolts")) return ReadingContext(state).Parameter("systemVolts");
         }
         return DefaultVolts;
     }
@@ -1936,7 +2023,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     }
 
     /// <summary>What a load draws now, for the tabs and its switch.</summary>
-    public float AmpsNow(ElectricalLoadSpec load) => states == null || states.Count == 0 ? load.amps : AmpsNow(load, new SystemContext(this, states[0]));
+    public float AmpsNow(ElectricalLoadSpec load) => states == null || states.Count == 0 ? load.amps : AmpsNow(load, ReadingContext(states[0]));
 
     // ---- Vehicle accessories (Framework 0.129.0; docs/development/vehicle-accessories.md, the power budget) ----
 
@@ -1970,7 +2057,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             foreach (SystemState state in states)
             {
                 if (!Enabled(state) || !state.system.parameters.ContainsKey(HouseCutoffParameter) || state.Def.QuantityIndex(HouseChargeQuantity) < 0) continue;
-                return new SystemContext(this, state).Parameter(HouseCutoffParameter);
+                return ReadingContext(state).Parameter(HouseCutoffParameter);
             }
         }
         return Rules.houseBatteryCutoff;
@@ -2364,7 +2451,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 if (sample.Kind == FlowKind.Into) net += sample.Rate;
                 else if (sample.Kind == FlowKind.From) net -= sample.Rate;
             }
-            float ampHours = new SystemContext(this, state).Parameter("batteryAmpHours");
+            float ampHours = ReadingContext(state).Parameter("batteryAmpHours");
             float amps = (float)(System.Math.Abs(net) * ampHours);
             string loads = switchedLoadsOn.Count == 0 ? "" : switchedLoadsOn.ToCommaList(useAnd: true);
             string shed = shedLoads.Count == 0 ? "" : shedLoads.ToCommaList(useAnd: true);
@@ -2393,7 +2480,28 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     internal void EvaluateStages(SystemState state, float hours)
     {
-        var context = new SystemContext(this, state);
+        // Performance U2 (Framework 0.625.0): the state's own staging context, set clean; a fresh one only if a stage path is already in it.
+        if (state.stagingInUse)
+        {
+            EvaluateStages(state, hours, new SystemContext(this, state));
+            return;
+        }
+        SystemContext context = state.staging ??= new SystemContext(this, state);
+        context.StageKey = "";
+        context.StageFalling = true;
+        state.stagingInUse = true;
+        try
+        {
+            EvaluateStages(state, hours, context);
+        }
+        finally
+        {
+            state.stagingInUse = false;
+        }
+    }
+
+    void EvaluateStages(SystemState state, float hours, SystemContext context)
+    {
         for (int q = 0; q < state.values.Length; q++)
         {
             int index = StageOf(state, q);
@@ -2461,6 +2569,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     void OnVehicleEvent(VehicleEventDef eventDef)
     {
+        BreakRest();
         if (Tier != DetailTier.Full)
         {
             // Another faction's headlights come on as it sets off and go out as it stops, without its electrics.
@@ -2613,7 +2722,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         capacityMemory = new Dictionary<(int, string), float>();
         for (int i = 0; i < states.Count; i++)
         {
-            var context = new SystemContext(this, states[i]);
+            var context = ReadingContext(states[i]);
             foreach ((int _, string parameter) in SharesOfCapacity(states[i].Def)) capacityMemory[(i, parameter)] = context.Parameter(parameter);
         }
     }
@@ -2625,6 +2734,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// </summary>
     void KeepAmountsThroughFittings()
     {
+        BreakRest();
         if (states == null) return;
         if (capacityMemory == null)
         {
@@ -2634,7 +2744,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         for (int i = 0; i < states.Count; i++)
         {
             SystemState state = states[i];
-            var context = new SystemContext(this, state);
+            var context = ReadingContext(state);
             foreach ((int quantity, string parameter) in SharesOfCapacity(state.Def))
             {
                 float now = context.Parameter(parameter);
@@ -2877,7 +2987,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // A hit that shorts the wiring (G12, Framework 0.123.0) puts its circuits out at once, not at the next update; a repair brings them back.
         if (Tier != DetailTier.Full || states.Count == 0) return;
         RefreshShortedLoads();
-        loadAmps = SumLoads(new SystemContext(this, states[0]));
+        loadAmps = SumLoads(ReadingContext(states[0]));
         Beams.Update();
         spot?.Update();
     }
@@ -2890,7 +3000,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         foreach (SystemState state in states)
         {
             if (!Enabled(state)) continue;
-            var context = new SystemContext(this, state);
+            var context = ReadingContext(state);
             for (int q = 0; q < state.values.Length; q++)
             {
                 StageSpec? stage = state.CurrentStage(q);
@@ -2937,6 +3047,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     void ChangeQuantity(string name, System.Func<double, double> change)
     {
+        BreakRest();
         EnsureStates();
         if (states == null) return;
         foreach (SystemState state in states)
@@ -2944,7 +3055,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             int index = state.Def.QuantityIndex(name);
             if (index < 0 || state.Def.quantities[index].Derived) continue;
             state.values[index] = SystemIntegrator.Clamp(change(state.values[index]), state.min[index], state.max[index]);
-            state.Def.Worker.UpdateDerived(new SystemContext(this, state));
+            state.Def.Worker.UpdateDerived(ReadingContext(state));
             return;
         }
     }
@@ -3225,7 +3336,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                     int q = state.Def.QuantityIndex("charge");
                     if (q < 0 || !Enabled(state)) continue;
                     charge = state.values[q];
-                    chargerAmps = new SystemContext(this, state).Parameter("shoreChargeAmps");
+                    chargerAmps = ReadingContext(state).Parameter("shoreChargeAmps");
                     break;
                 }
                 // Framework 0.334.0 (the fittings audit of 27 Nov 2026): the house battery's shore charger is paid for too. Before, only the
@@ -3234,7 +3345,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 if (HouseBatteryFitted) houseCharging = HouseIntoAmps();
                 // Framework 0.334.0 (the fittings audit): the block heater and the battery warmer run off the mains, so they are billed at
                 // their own watts, with no 12-volt supply between. A service lead's generator gives them their warmth, as it does the charge.
-                if (states is { Count: > 0 }) heaterWatts = Fittings.GridDrawWatts(new SystemContext(this, states[0]));
+                if (states is { Count: > 0 }) heaterWatts = Fittings.GridDrawWatts(ReadingContext(states[0]));
             }
             charging = HookUpRule.ChargeAmps(chargerAmps, charge) + houseCharging;
             GridWatts = (float)(HookUpRule.GridWatts(carried, charging, ElectricalVolts(), Rules.hookUpEfficiency) + PowerUnits.ToGameWatts(heaterWatts));
@@ -3651,7 +3762,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         autoWantedBefore.UnionWith(autoWanted);
         autoWanted.Clear();
         if (!VehicleSystemsMod.Settings.autoLights || states == null || states.Count == 0 || Tier != DetailTier.Full) return;
-        var context = new SystemContext(this, states[0]);
+        var context = ReadingContext(states[0]);
         foreach (ElectricalLoadSpec load in Loads)
         {
             if (load.autoOn == null || !load.autoOn.Holds(context)) continue;
@@ -3666,7 +3777,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     {
         if (on) OverrideReserve(load);
         loadSwitches[Automatic(load) ? AutoKey(load) : load.name] = on;
-        if (states != null && states.Count > 0) loadAmps = SumLoads(new SystemContext(this, states[0]));
+        if (states != null && states.Count > 0) loadAmps = SumLoads(ReadingContext(states[0]));
         // The light follows the switch at once, not at the next rare tick (Framework 0.171.0).
         if (load.beam != null) Beams.Update();
         if (load.name == WorkLamps.LoadName) Lamps.Update();
@@ -3932,8 +4043,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         double missing = RaiseForStart(need, spec);
         if (donor != null && donorState != null)
         {
-            double capacity = new SystemContext(this, need).Parameter(spec.capacityParameter);
-            double donorCapacity = new SystemContext(donor, donorState).Parameter(spec.capacityParameter);
+            double capacity = ReadingContext(need).Parameter(spec.capacityParameter);
+            double donorCapacity = donor.ReadingContext(donorState).Parameter(spec.capacityParameter);
             if (!donor.EngineRunning && donorCapacity > 0) donor.AddToQuantity(spec.quantity, -(float)(missing * capacity / donorCapacity));
             donor.EvaluateStages(donorState, 0f);
         }
@@ -3986,7 +4097,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         int index = JumpQuantity(need);
         double missing = spec.raiseTo - need.values[index];
         need.values[index] = SystemIntegrator.Clamp(spec.raiseTo, need.min[index], need.max[index]);
-        need.Def.Worker.UpdateDerived(new SystemContext(this, need));
+        need.Def.Worker.UpdateDerived(ReadingContext(need));
         return missing;
     }
 

@@ -6,7 +6,7 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.625.0] - 2026-12-12 - Draft
 
-No setting is new. Nothing a player sees changes.
+No setting is new.
 
 ### Changed
 
@@ -15,6 +15,10 @@ No setting is new. Nothing a player sees changes.
   next. A vehicle reads, wears and warns as before, and every save reads as before. For modders: every Def, class name and saved key is
   unchanged; new shared bases sit beneath the vehicles' own, and a mod's own vehicle inputs, conditions and effects work as before.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+- **Parked vehicles cost less to run**: a vehicle standing still with nothing running looks at its systems once in four times, and catches
+  up the time between at the next look, so its readings may stand a few seconds behind. Anything that changes it (driving off, a service,
+  a fitting, the air warming) gives it a full look at once.
+  ([What was saved](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/performance-savings.md#what-one-systems-model-would-save))
 
 ## [0.624.0] - 2026-12-12 - Draft
 
