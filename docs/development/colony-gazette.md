@@ -275,9 +275,9 @@ RimWorld was open, so the sounds were made on the processor beside the game (`ar
   and hung again go on. Wet paper off a rack never dries, and moulds in six days.
 - **Newsprint**: a tied bundle of about 25 broadsheet sheets, 0.4 kg, a log's fibre. **It burns wherever logs do**, one unit as long as
   a log [gen: paper is about 15 to 17 MJ a kilogram, as wood is], by the same kind of patch as the chips (GZ16's kindling, early).
-- **Sounds**: S250 (the vat, a loop), S251 (by hand) and S252 (the press). The last two have quiet between their thuds and creaks, so
-  they play whole and again while a bill is worked, as the game's smithing does. Each ships the try with the fewest measured flags until
-  the owner picks on the Picks page.
+- **Sounds**: S250 (the vat), S251 (by hand) and S252 (the press), the owner's picks on the Picks page, 12 Dec 2026: tries 251, 253
+  and 252 (Framework 0.619.1, Farming 0.15.1). All three have quiet between their beats, so they play whole and again while a bill is
+  worked, as the game's smithing does; the vat's was to be a loop until its pick had a gap a loop refuses.
 - **What a next game would need** (the shared rule): `DryingRule` is game-free; the rest is RimWorld's storage, bills and power.
 
 ## The owner's answers (11 Dec 2026, by card)

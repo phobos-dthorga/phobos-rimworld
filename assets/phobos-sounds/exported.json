@@ -9222,22 +9222,14 @@
   "PulpVatBeating": {
     "name": "PulpVatBeating",
     "target": "mods/PhobosFarming/Common/Sounds/Phobos/Farming/PulpVat/Beating.ogg",
-    "sha256": "65a9462dbfcdb351d4426e0f471236d60ab421c890e061ea9c91e442569eaf36",
-    "master_sha256": "7c4816c9ca411fe260a9701eb4d6a2913114a07b05600c5ff249f03767a8c068",
-    "fingerprint": "e419c3d8de61e903dcc6941a198c9c6d7c1a88a53bca3bffad58c596face715a",
+    "sha256": "a661bf71b784628981d3c3f65d8ef3387765cfc07fe58ff6bb6c34a13df9211f",
+    "master_sha256": "2546b0141e2e9b0b287317a406949821295ed70f12e473ab105c6e644745c376",
+    "fingerprint": "3d585971db797351bcb70d86123e3e47065b5f381a3e4bbc601f3d7cf1f0dd24",
     "date": "2026-12-12",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
-      "loop_span_s": [
-        0.5,
-        8.9591
-      ],
-      "loop_match": 0.228,
-      "loop_crossfade_s": 1.0,
-      "loop_curve": "equal power",
-      "loop_seam_dip_db": 0.0,
       "levelled_by": "loudness, to -16.48 LUFS",
-      "gain_db": 8.7
+      "gain_db": 6.0
     },
     "reference": {
       "defName": "Recipe_Smith",
@@ -9253,21 +9245,21 @@
       "channels": 1
     },
     "result": {
-      "lufs": -28.8,
-      "true_peak": -1.1,
-      "seconds": 7.46,
+      "lufs": -27.9,
+      "true_peak": -1.4,
+      "seconds": 9.01,
       "flags": [
         "highs",
         "spiky"
       ],
-      "seam_dip_db": 0.0,
-      "loop_gap_s": 0.0
+      "seam_dip_db": null,
+      "loop_gap_s": null
     },
     "source": {
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 252,
+      "seed": 251,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "A heavy wooden paper beater at work indoors, heard from a few metres away: a big ribbed iron roll turning steadily in a trough of thick wet pulp, a deep rhythmic churning and sloshing of water and fibre, a soft low grinding of the roll against its bedplate, and the slow creak of a turning shaft. Low pitched, wet, steady and unbroken, no voices, no high whine. Not alarming. Length: 10 seconds"
@@ -9276,14 +9268,14 @@
   "PulpByHand": {
     "name": "PulpByHand",
     "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/Paper/PulpByHand.ogg",
-    "sha256": "0a1d4681295f594b193ee64b1f46b718162ba53736eb04f498a19c56730d3e7e",
-    "master_sha256": "2502f8f10cfe0191a0cf53ef9cec91dd716db41772689a8f01fb0a08812919ce",
-    "fingerprint": "555267ab0ca2fbc82f0f7a847571008ee19b9b116d1ba6241660b0f9faeede2b",
+    "sha256": "b0dbbe7266ce9268b93d9f14b49a1ead710135dedd55f70337920d7879840e49",
+    "master_sha256": "5981a1566ef499a7f2a026e6b5e8ae342b37ced5752137c304a243715b3b4639",
+    "fingerprint": "d53826d840427a90b184918956b7c39216d0afa57cbd6fa37833c3915887ce8e",
     "date": "2026-12-12",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "levelled_by": "loudness, to -18.48 LUFS",
-      "gain_db": 7.9
+      "gain_db": 6.7
     },
     "reference": {
       "defName": "Recipe_Smith",
@@ -9299,9 +9291,9 @@
       "channels": 1
     },
     "result": {
-      "lufs": -28.2,
-      "true_peak": -1.4,
-      "seconds": 5.55,
+      "lufs": -27.1,
+      "true_peak": -1.0,
+      "seconds": 5.5,
       "flags": [
         "spiky"
       ],
@@ -9312,7 +9304,7 @@
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 252,
+      "seed": 253,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "Wet wood fibre being beaten by hand with a wooden mallet in a stone trough outdoors: slow, steady, dull wet thuds about once a second, a soft squelch and slap of soaked pulp, and a little water splashing between blows. Low and mid pitched, mellow, unhurried, no voices, no metal. Not alarming. Length: 8 seconds"

@@ -165,6 +165,8 @@
         </grains>
         <volumeRange>12</volumeRange>
         <distRange>10~50</distRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>0~0.4</sustainIntervalRange>
       </li>
     </subSounds>
     <modExtensions>

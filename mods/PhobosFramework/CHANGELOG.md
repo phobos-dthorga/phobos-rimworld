@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.619.1] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Changed
+
+- **Beating pulp by hand sounds as the owner picked** (the Picks page, 12 Dec 2026): try 253 of the three, in place of the stand-in.
+
 ## [0.619.0] - 2026-12-12 - Draft
 
 No setting is new.

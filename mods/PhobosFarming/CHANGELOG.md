@@ -4,6 +4,15 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-12 - Draft
+
+Needs D'thorga Framework 0.619.0. No setting is new.
+
+### Changed
+
+- **The pulp vat sounds as the owner picked** (the Picks page, 12 Dec 2026): try 251 of the three. It has a quiet moment in it, so
+  it plays whole and then again while the vat is worked, rather than as a loop.
+
 ## [0.15.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.619.0. No setting is new.
