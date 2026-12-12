@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.439.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **Launches burn what they should** (your answer of 13 Dec 2026: "Propellant chemistry", and "Kerosene + oxygen" for the rocket): the
+  satellite rocket burns kerosene and liquid oxygen, lighting with a green flash and a dark puff, then an orange flame and thin grey smoke.
+  Surface-to-air missiles burn an aluminised solid, white-yellow with thick white smoke, thicker in rain. Their flight is unchanged.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#propellants-13-dec-2026))
+
 ## [0.438.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

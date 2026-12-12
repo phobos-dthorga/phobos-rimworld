@@ -93,4 +93,28 @@ public static class LaunchRule
 
     /// <summary>The spacing between puffs laid along a launch's path, in cells: a share of their size, doubled while the budget presses.</summary>
     public static float Spacing(float puffSize, float share, int pressure) => Math.Max(0.05f, puffSize * share * (pressure >= 1 ? 2f : 1f));
+
+    /// <summary>The yearly rainfall taken as a fully humid climate, mm [authored]: a rainforest's.</summary>
+    public const float HumidRainfallMm = 2500f;
+
+    /// <summary>
+    /// How humid the air is, 0 (dry) to 1 (saturated), for a launch's smoke (Framework 0.651.0): the game has no humidity, so this is a labelled
+    /// approximation from what it has, the wettest of the climate (the tile's yearly rainfall against <see cref="HumidRainfallMm"/>), rain falling now
+    /// (0.7, up to 1 in a downpour), and wet ground drying into the air (up to 0.8). Every figure is authored [authored].
+    /// </summary>
+    public static float Humidity(float rainfallMm, float rainRate, float groundWetness)
+    {
+        float climate = Clamp01(rainfallMm / HumidRainfallMm);
+        float rain = rainRate > 0f ? 0.7f + 0.3f * Clamp01(rainRate) : 0f;
+        return Math.Max(climate, Math.Max(rain, 0.8f * Clamp01(groundWetness)));
+    }
+
+    /// <summary>How much bigger a propellant's puffs are in this air: 1 in dry air, up to 1 + <paramref name="humidThickens"/> when saturated.</summary>
+    public static float Thickening(float humidity, float humidThickens) => 1f + Math.Max(0f, humidThickens) * Clamp01(humidity);
+
+    /// <summary>How much of an ignition's own colour a puff still takes: 1 at ignition, falling to 0 over <paramref name="ignitionTicks"/>.</summary>
+    public static float IgnitionShare(int sinceIgnition, int ignitionTicks) =>
+        ignitionTicks <= 0 || sinceIgnition >= ignitionTicks ? 0f : 1f - (float)Math.Max(0, sinceIgnition) / ignitionTicks;
+
+    static float Clamp01(float value) => value < 0f ? 0f : value > 1f ? 1f : value;
 }

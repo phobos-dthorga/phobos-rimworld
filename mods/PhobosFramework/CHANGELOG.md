@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.651.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Flames and smoke by propellant** (your answer of 13 Dec 2026: "Propellant chemistry"). What a motor burns now sets the colour of its
+  flame and smoke: an aluminised solid burns white-yellow with thick white smoke, kerosene and oxygen orange with a green igniter flash and
+  a dark puff as it starts, hydrogen and oxygen an almost unseen blue flame and steam, and hypergolics a pale flame with a reddish-brown
+  puff. In humid air, rain or on wet ground, smoke that takes up water grows thicker. The game has no humidity, so it is judged from the
+  climate's rainfall, the rain and the ground; every figure is authored. The kit's own two launches burn the solid. For modders:
+  PhobosPropellantDef, and a look's propellant.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#propellants-13-dec-2026))
+
 ## [0.650.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

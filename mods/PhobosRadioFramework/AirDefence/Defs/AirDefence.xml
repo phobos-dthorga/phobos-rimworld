@@ -251,6 +251,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamShort</defName>
     <start>Hot</start>
+    <propellant>PhobosLaunch_SolidAluminised</propellant>
     <sideJetSize>0.35</sideJetSize>
     <burstSize>2.5</burstSize>
     <burstFireballs>3</burstFireballs>
@@ -281,6 +282,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamMedium</defName>
     <start>Hot</start>
+    <propellant>PhobosLaunch_SolidAluminised</propellant>
     <sideJetSize>0.5</sideJetSize>
     <burstSize>3.5</burstSize>
     <burstFireballs>4</burstFireballs>
@@ -311,6 +313,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosRadio_LaunchSamLong</defName>
     <start>Hot</start>
+    <propellant>PhobosLaunch_SolidAluminised</propellant>
     <sideJetSize>0.65</sideJetSize>
     <burstSize>4.5</burstSize>
     <burstFireballs>5</burstFireballs>

@@ -33,6 +33,12 @@ public class PhobosLaunchLookDef : Def
     public Color coreColour = new(1f, 0.97f, 0.85f, 1f);
     public Color flameColour = new(1f, 0.62f, 0.22f, 0.9f);
 
+    /// <summary>
+    /// What its motor burns (Framework 0.651.0); none: the colours here are used as they stand. When it names one, the flame's, the smoke's and the
+    /// lit glow's colours are the propellant's, whatever the look sets, as is how the smoke takes humid air and the colour it starts with.
+    /// </summary>
+    public PhobosPropellantDef? propellant;
+
     // ---- Thrust and climb ----
     public int rampTicks = 4;
     /// <summary>How long a booster burns; 0: none. It then falls to <see cref="sustain"/> and drops away.</summary>
@@ -125,6 +131,16 @@ public class PhobosLaunchLookDef : Def
     public SoundDef? throwSound;
     public SoundDef? ignitionSound;
     public SoundDef? climbSound;
+
+    public override void ResolveReferences()
+    {
+        base.ResolveReferences();
+        if (propellant == null) return;
+        coreColour = propellant.coreColour;
+        flameColour = propellant.flameColour;
+        puffColour = propellant.puffColour;
+        litColour = propellant.litColour;
+    }
 
     public override IEnumerable<string> ConfigErrors()
     {

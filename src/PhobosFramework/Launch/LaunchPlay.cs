@@ -46,6 +46,8 @@ public sealed class LaunchPlay
     float stagedSpeed;
     int plateFrom = -1;
     Vector3 plateAt;
+    /// <summary>How much bigger its puffs are in the air it was lit in (Framework 0.651.0; 1 with no propellant, or one that takes no water).</summary>
+    float thick = 1f;
 
     internal LaunchPlay(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body, Func<bool>? ready, Action? done,
         IPhobosLaunchCarrier? carrier = null, int flown = 0)
@@ -144,9 +146,38 @@ public sealed class LaunchPlay
         return laid;
     }
 
+    /// <summary>
+    /// The smoke's colour now: the propellant's ignition colour fading into its smoke's (Framework 0.651.0), and denser by half its thickening in humid
+    /// air.
+    /// </summary>
+    Color PuffColour()
+    {
+        Color colour = Look.puffColour;
+        if (Look.propellant is { } fuel && fuel.ignitionColour.a > 0f)
+            colour = Color.Lerp(colour, fuel.ignitionColour, LaunchRule.IgnitionShare(SinceIgnition, fuel.ignitionTicks));
+        if (thick > 1f) colour.a = Math.Min(1f, colour.a * (1f + 0.5f * (thick - 1f)));
+        return colour;
+    }
+
+    /// <summary>
+    /// How humid the air is where it lights, read once (Framework 0.651.0; <see cref="LaunchRule.Humidity"/>): the tile's yearly rainfall, the rain now,
+    /// and the open ground's wetness.
+    /// </summary>
+    float Humidity() => LaunchRule.Humidity(Map.TileInfo?.rainfall ?? 0f, Map.weatherManager.RainRate,
+        global::Phobos.Framework.Environment.MapComponent_PhobosGroundWetness.OpenOn(Map));
+
     int Ignite(int alive, LaunchSmoke level)
     {
         lit = true;
+        if (Look.propellant is { humidThickens: > 0f } fuel)
+        {
+            float humidity = Humidity();
+            thick = LaunchRule.Thickening(humidity, fuel.humidThickens);
+            if (Seen.Wants("framework.launch-propellant", null, fuel.defName))
+                Seen.Note("framework.launch-propellant", null, fuel.defName + " in " + humidity.ToString("0.00") + " humidity", fuel.defName,
+                    new[] { new System.Collections.Generic.KeyValuePair<string, double>("humidity", humidity),
+                        new System.Collections.Generic.KeyValuePair<string, double>("thickening", thick) });
+        }
         IntVec3 cell = Origin.ToIntVec3();
         Vector3 at = Body;
         if (Look.ignitionShake > 0f && Map == Find.CurrentMap) Find.CameraDriver.shaker.DoShake(Look.ignitionShake);
@@ -155,12 +186,20 @@ public sealed class LaunchPlay
         if (!GenView.ShouldSpawnMotesAt(Origin, Map)) return 0;
         if (Look.flashSize > 0f) FleckMaker.Static(at, Map, FleckDefOf.ExplosionFlash, Look.flashSize);
         if (Look.glowSize > 0f) Map.flecks.CreateFleck(FleckMaker.GetDataStatic(Origin, Map, LaunchKitDefOf.PhobosLaunch_Glow, Look.glowSize));
+        // An igniter's flash of its own colour (Framework 0.651.0): a kerosene engine's pyrophoric igniter burns green.
+        if (Look.propellant is { } flashing && flashing.ignitionFlashColour.a > 0f && Look.flashSize > 0f)
+        {
+            FleckCreationData flash = FleckMaker.GetDataStatic(at - Heading * Look.nozzleBelow, Map, LaunchKitDefOf.PhobosLaunch_Lit, Look.flashSize * 0.5f);
+            flash.instanceColor = flashing.ignitionFlashColour;
+            Map.flecks.CreateFleck(flash);
+        }
         int laid = 0;
         // The cloud along the ground: all of it at a hot launch, the low flame's downwash at a cold one, and the cold one's thin ring.
         int cloud = LaunchRule.BurstCount((int)Math.Round(Look.groundCloud * (Cold ? Look.downwash : 1f)), alive, level);
+        Color cloudColour = PuffColour();
         for (int i = 0; i < cloud; i++)
-            laid += Throw(LaunchKitDefOf.PhobosLaunch_Cloud, Origin, Look.groundCloudSize.RandomInRange, i * 360f / cloud + Rand.Range(-10f, 10f),
-                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), Look.puffColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level));
+            laid += Throw(LaunchKitDefOf.PhobosLaunch_Cloud, Origin, Look.groundCloudSize.RandomInRange * thick, i * 360f / cloud + Rand.Range(-10f, 10f),
+                Look.groundCloudSpeed * Rand.Range(0.7f, 1.3f), cloudColour, Look.groundCloudLifeTicks * LaunchRule.LifeFactor(level));
         if (Cold)
         {
             int ring = LaunchRule.BurstCount(Look.shockRing, alive, level);
@@ -193,7 +232,8 @@ public sealed class LaunchPlay
             return 0;
         }
         int pressure = LaunchRule.Pressure(alive, level);
-        float size = Look.puffSize * (0.6f + 0.4f * thrust);
+        float size = Look.puffSize * (0.6f + 0.4f * thrust) * thick;
+        Color colour = PuffColour();
         float step = LaunchRule.Spacing(size, Look.spacing, pressure);
         Vector3 way = nozzle - lastPuff;
         float gone = way.magnitude;
@@ -208,7 +248,7 @@ public sealed class LaunchPlay
         {
             walked += step;
             Vector3 at = lastPuff + along * walked + new Vector3(Rand.Range(-0.08f, 0.08f), 0f, Rand.Range(-0.08f, 0.08f));
-            laid += Throw(LaunchKitDefOf.PhobosLaunch_Puff, at, size, back + Rand.Range(-12f, 12f), pushSpeed, Look.puffColour, life);
+            laid += Throw(LaunchKitDefOf.PhobosLaunch_Puff, at, size, back + Rand.Range(-12f, 12f), pushSpeed, colour, life);
             if (laid % 2 == 1) Throw(LaunchKitDefOf.PhobosLaunch_Lit, at, size * 0.8f, back, pushSpeed, Look.litColour, 20f, counts: false);
         }
         lastPuff += along * walked;

@@ -91,4 +91,33 @@ public class LaunchRuleTests
         Assert.False(InterceptRule.InReach(35_786_000, 1_000_000));
         Assert.False(InterceptRule.InReach(0, 1_000_000));
     }
+
+    [Fact]
+    public void HumidityIsTheWettestOfClimateRainAndGround()
+    {
+        Assert.Equal(0f, LaunchRule.Humidity(0f, 0f, 0f));
+        Assert.Equal(0.5f, LaunchRule.Humidity(1250f, 0f, 0f), 3);
+        Assert.Equal(1f, LaunchRule.Humidity(9000f, 0f, 0f), 3);
+        Assert.Equal(0.7f, LaunchRule.Humidity(100f, 0.01f, 0f), 2);
+        Assert.Equal(1f, LaunchRule.Humidity(100f, 1f, 0f), 3);
+        Assert.Equal(0.8f, LaunchRule.Humidity(100f, 0f, 1f), 3);
+    }
+
+    [Fact]
+    public void HumidAirThickensOnlyASmokeThatTakesWater()
+    {
+        Assert.Equal(1f, LaunchRule.Thickening(1f, 0f));
+        Assert.Equal(1f, LaunchRule.Thickening(0f, 0.5f));
+        Assert.Equal(1.5f, LaunchRule.Thickening(1f, 0.5f), 3);
+        Assert.Equal(1.5f, LaunchRule.Thickening(3f, 0.5f), 3);
+    }
+
+    [Fact]
+    public void AnIgnitionColourFadesOverItsTicks()
+    {
+        Assert.Equal(1f, LaunchRule.IgnitionShare(0, 30));
+        Assert.Equal(0.5f, LaunchRule.IgnitionShare(15, 30), 3);
+        Assert.Equal(0f, LaunchRule.IgnitionShare(30, 30));
+        Assert.Equal(0f, LaunchRule.IgnitionShare(0, 0));
+    }
 }

@@ -68,10 +68,63 @@
     <fadeOutTime>1</fadeOutTime>
   </FleckDef>
 
-  <!-- Two looks any mod may name [authored]: a hot launch from a tube, and a cold one thrown from a silo. -->
+  <!-- Framework 0.651.0: four propellants any look may name (the owner's card of 13 Dec 2026, "Propellant chemistry"). Their colours follow how each
+       kind is seen to burn; every figure is authored. The chemistry is in Phobos.Framework.Launch.PhobosPropellantDef's summary and the launch kit's
+       record, "Propellants". -->
+  <Phobos.Framework.Launch.PhobosPropellantDef>
+    <defName>PhobosLaunch_SolidAluminised</defName>
+    <label>aluminised solid propellant</label>
+    <description>Ammonium perchlorate and aluminium powder in a rubbery binder. It burns white-hot, and its exhaust of aluminium oxide dust and hydrogen chloride makes a thick white column, thicker still in wet air, as the hydrogen chloride draws water into an acid mist.</description>
+    <coreColour>(1, 1, 0.95, 1)</coreColour>
+    <flameColour>(1, 0.85, 0.55, 0.95)</flameColour>
+    <puffColour>(0.93, 0.93, 0.91, 0.7)</puffColour>
+    <litColour>(1, 0.85, 0.6, 0.6)</litColour>
+    <humidThickens>0.5</humidThickens>
+  </Phobos.Framework.Launch.PhobosPropellantDef>
+
+  <Phobos.Framework.Launch.PhobosPropellantDef>
+    <defName>PhobosLaunch_Kerolox</defName>
+    <label>kerosene and liquid oxygen</label>
+    <description>Refined kerosene burnt with liquid oxygen. Glowing soot makes its flame orange; it leaves little smoke of its own, a dark puff as the engine starts rich, and a green flash from the igniter that lights it.</description>
+    <coreColour>(1, 0.93, 0.7, 1)</coreColour>
+    <flameColour>(1, 0.55, 0.15, 0.9)</flameColour>
+    <puffColour>(0.72, 0.7, 0.67, 0.4)</puffColour>
+    <litColour>(1, 0.65, 0.35, 0.6)</litColour>
+    <ignitionColour>(0.25, 0.23, 0.22, 0.75)</ignitionColour>
+    <ignitionTicks>25</ignitionTicks>
+    <ignitionFlashColour>(0.35, 1, 0.4, 0.9)</ignitionFlashColour>
+    <humidThickens>0.2</humidThickens>
+  </Phobos.Framework.Launch.PhobosPropellantDef>
+
+  <Phobos.Framework.Launch.PhobosPropellantDef>
+    <defName>PhobosLaunch_Hydrolox</defName>
+    <label>liquid hydrogen and oxygen</label>
+    <description>Liquid hydrogen burnt with liquid oxygen. Its flame is almost unseen, faintly blue, and it leaves only steam, which condenses into white cloud in wet air.</description>
+    <coreColour>(0.85, 0.9, 1, 0.55)</coreColour>
+    <flameColour>(0.6, 0.7, 1, 0.22)</flameColour>
+    <puffColour>(0.97, 0.97, 0.98, 0.3)</puffColour>
+    <litColour>(0.8, 0.85, 1, 0.25)</litColour>
+    <humidThickens>0.7</humidThickens>
+  </Phobos.Framework.Launch.PhobosPropellantDef>
+
+  <Phobos.Framework.Launch.PhobosPropellantDef>
+    <defName>PhobosLaunch_Hypergolic</defName>
+    <label>hypergolic propellant</label>
+    <description>A hydrazine fuel and nitrogen tetroxide, which light the moment they meet. A pale orange flame, and a reddish-brown puff of nitrogen dioxide as the engine starts.</description>
+    <coreColour>(1, 0.9, 0.75, 0.9)</coreColour>
+    <flameColour>(1, 0.68, 0.4, 0.75)</flameColour>
+    <puffColour>(0.8, 0.76, 0.7, 0.4)</puffColour>
+    <litColour>(1, 0.7, 0.45, 0.5)</litColour>
+    <ignitionColour>(0.6, 0.32, 0.15, 0.75)</ignitionColour>
+    <ignitionTicks>45</ignitionTicks>
+    <humidThickens>0.1</humidThickens>
+  </Phobos.Framework.Launch.PhobosPropellantDef>
+
+  <!-- Two looks any mod may name [authored]: a hot launch from a tube, and a cold one thrown from a silo; both solid motors since Framework 0.651.0. -->
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosLaunch_HotTube</defName>
     <start>Hot</start>
+    <propellant>PhobosLaunch_SolidAluminised</propellant>
     <ignitionSound>Explosion_Rocket</ignitionSound>
     <climbSound>Shuttle_Leaving</climbSound>
     <ignitionShake>0.8</ignitionShake>
@@ -80,6 +133,7 @@
   <Phobos.Framework.Launch.PhobosLaunchLookDef>
     <defName>PhobosLaunch_ColdSilo</defName>
     <start>Cold</start>
+    <propellant>PhobosLaunch_SolidAluminised</propellant>
     <throwSound>Explosion_Thump</throwSound>
     <ignitionSound>Explosion_Rocket</ignitionSound>
     <climbSound>Shuttle_Leaving</climbSound>

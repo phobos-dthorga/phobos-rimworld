@@ -254,6 +254,38 @@ Framework 0.647.0 and Radio Framework 0.433.0, the last of the owner's three pic
 - **Cost, stated before it was built**: one check a tick a play until it stages; then one more picture drawn a frame for 90 ticks, and six
   puffs once, counted against the map's budget. The two pictures are made once and kept.
 
+## Propellants (13 Dec 2026)
+
+Framework 0.651.0 and Radio Framework 0.439.0. **The owner's card of 13 Dec 2026** [O], asked what next: all four of "Propellant chemistry",
+"Hear launches on radio", "Night glow lights ground" and "Cold, humid air: longer trails", taken in that order; and for the satellite rocket,
+"Kerosene + oxygen".
+
+- **What it is** [C]: a `PhobosPropellantDef` holds a motor's flame, smoke and lit-glow colours, an ignition colour fading into the smoke
+  over its first ticks, an igniter's flash colour, and how much humid air thickens its smoke (`humidThickens`). A look that names one
+  (`propellant`) takes its colours from it, whatever the look sets itself.
+- **The four**, colours from how each is seen to burn, every figure authored [authored]:
+
+| Propellant | Flame | Smoke | At ignition | Humid air |
+| --- | --- | --- | --- | --- |
+| Aluminised solid (ammonium perchlorate, aluminium) | white-yellow | thick white | nothing of its own | thickens it most but one (0.5) |
+| Kerosene and liquid oxygen | orange | thin grey | a dark, sooty puff and a green igniter flash | a little (0.2) |
+| Liquid hydrogen and oxygen | faint blue, almost unseen | steam, thin | nothing of its own | the most (0.7) |
+| Hypergolic (hydrazine, nitrogen tetroxide) | pale orange | thin, warm grey | a reddish-brown puff | hardly (0.1) |
+
+- **The chemistry** [textbook]: an aluminised solid's exhaust carries aluminium oxide dust and hydrogen chloride, which draws water from
+  the air into a white acid mist; kerosene's flame is orange from glowing soot, and a kerosene engine is lit by a pyrophoric igniter (a
+  mix of triethylaluminium and triethylborane) that burns green; hydrogen leaves only water, whose steam condenses in wet air; nitrogen
+  tetroxide is in balance with reddish-brown nitrogen dioxide.
+- **Humid air is an approximation** [authored]: the game has no humidity, so `LaunchRule.Humidity` takes the wettest of the climate (the
+  tile's yearly rainfall against 2,500 mm), rain falling now (0.7, up to 1 in a downpour), and the open ground's wetness (up to 0.8). It is
+  read once, as the motor lights. A puff then grows by up to `humidThickens` and grows denser by half of that.
+- **Who burns what** [A, the satellite rocket O]: the kit's two own looks, the hot tube and the cold silo, and the three surface-to-air
+  missiles burn the aluminised solid; the satellite rocket burns kerosene and liquid oxygen. Hydrogen and the hypergolic pair are there for
+  any later rocket or another mod.
+- **Not taken**: the burst at a hit keeps its own colours, since a warhead's fire is not its motor's; side jets stay white gas.
+- **Cost, stated before it was built**: one humidity reading as a motor lights, and a colour blend for each tick's puffs; nothing is laid
+  that was not laid before.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket
