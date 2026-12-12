@@ -1,0 +1,31 @@
+[
+  {
+    "name": "satellite-dazzler",
+    "title": "Satellite dazzler, a 2x2 ground laser that blinds a recon satellite's camera (PhobosRadio_SatelliteDazzler)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+        "role": "the satellite dish's stand, seen from above: its style (thick near-black outline, soft flat cel shading, bolted steel and concrete) and its palette only; do not copy its shape"
+      },
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+        "role": "the satellite dish's face: its style and colours only (cream, steel grey, near-black outlines); do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_SatelliteDazzler: a 2x2 ground laser dazzler that blinds a hostile recon satellite's camera as it passes (Graphic_Single, drawSize 2x2, no rotation)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png",
+      "size": "a 2x2 building drawn at 2 cells; requested at 1024, shipped at 256",
+      "why": "a building in the game world, so the paid service; one try at high quality, as the main session asked, shipped so the building has a picture while the owner picks"
+    },
+    "prompt": "TOP-DOWN ORTHOGRAPHIC VIEW. Camera looking straight down from directly above, flat, no perspective, as in the game RimWorld.\n\nCreate an ORIGINAL game sprite of a building: a ground-based laser dazzler, a squat turret that shines a laser up at a passing satellite to blind its camera. The two reference images are other buildings from the same set (a satellite dish's stand, seen from above, and the dish's face): match their style and their palette only, not their shapes.\n\nSquare canvas, plain pure white background. The building is centred and fills about 90 percent of the canvas.\n\nThe building, seen from above:\n- A square base pad of light grey concrete with a steel grey steel frame edge and a thick near-black outline, with four bolted steel feet, one at each corner, each a small square plate with four round bolts.\n- On the pad, a little off centre towards the upper left, a squat round turret dome of steel grey metal, about half the pad's width, with soft cel shading showing its rounded top and a darker ring where it sits on a round bolted turntable ring.\n- In the dome, a little off its centre, a round dark lens aperture facing straight up: a deep near-black glass disc with a thin bright cyan-blue glint and a steel bezel ring.\n- Beside the aperture on the dome, a small cylindrical telescope tube, a sighting scope, seen from above as a short rounded steel bar with a dark lens at its end.\n- On one side of the pad, at the lower right, a small rectangular cooling unit box in steel grey with a row of parallel cooling fins and a round fan grille.\n- A thick near-black cable conduit running from the cooling unit along the pad to the dome's base ring.\n\nValues: light and readable: light concrete grey, cream and steel grey with near-black outlines, the dark lens the only deep dark area.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no laser beam, no shadow on the ground."
+  }
+]
