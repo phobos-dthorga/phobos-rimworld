@@ -538,6 +538,10 @@ but the drawing); "own parts" means she keeps state a land party has no use for 
 | Ships | **Wear and age**: a ship never mended sails less in rough weather and is in the end retired | `SeakeepingRule`, vehicle health | Own parts (wear) |
 | Ships | **Sea ice and icebergs** closing lanes in winter, from the world's real temperatures and Odyssey's tiles | LR40's lanes, ST1's landform reading | Real |
 | Ships | **Fishing boats** that do not trade, working the waters Odyssey already counts fish in | Odyssey's fish populations | Real |
+| At sea | **Searching for survivors** (added 13 Dec 2026): a ship lost with her crew aboard leaves a raft that drifts, the place it might be growing by the hour, and a convoy searches outward from where she was last heard (as the real expanding-square search). The world has no wind on each tile, so its drift would be an authored figure | LR46, LR63's fix | Own parts (crew) |
+| At sea | **Spills** (added 13 Dec 2026): a ship lost with fuel or chemicals aboard leaves a slick sized from her real cargo, which harms the fish Odyssey counts and drifts toward a coast; with a tie-in to a fuel or chemicals mod, a cargo that is truly chemical | LR47's manifest, Odyssey's fish | Own parts (cargo) |
+
+**Taken into section I** (13 Dec 2026): the rescue coordinator, DSC, AIS, the forecasts sent to ships (as NAVTEX), sea raiders, escorts, blockades and beacons heard by satellite are rows LR51 to LR64 now. **The agent's view, for the owner to revise** [A]: lighthouses and pilots add a step with no choice in it, since the game has no night approach for a light to fix, and sea ice would make lanes be worked out again each season for little play; all three are left as ideas.
 
 #### Traffic at sea: the owner's answers (11 Dec 2026)
 
@@ -666,6 +670,74 @@ was found:
 - **Cost as built**: nothing until the storyteller asks; then a look over the coasters (eight at most) and one sea reading each. A ship in trouble
   reads the sea every 2 hours; a tow is a set look-up in the speed patch; landed crews are looked for once an hour only while any are aboard.
 
+### I. Cargo, the coast station, raiders and beacons (13 Dec 2026; LR47 to LR64; designed, nothing built)
+
+**Where it came from** [O]: with section H built whole, the owner asked "What's next for traffic at sea? Even if it's brand new territory?"
+(13 Dec 2026), and on the card that followed chose **all four** offered: real cargo (the agent's lean, first), the colony's coast station,
+sea raiders and blockades, and distress beacons heard through satellites; and **"Yes, write them in"** for the new ideas, which are in
+[the later directions](#traffic-at-sea-later-directions-11-dec-2026) below section H. **Nothing here is built.** Each slice gets its own cards
+before it is built, in the order of its letter [A]; the questions each will ask are listed with it.
+
+**Four questions.** **Lets** a coaster carry what her port really has, so a famine across the water shows at your jetty, and lets the
+colony be the coast's ears and voice: forecasts that keep ships in port, ships on a chart without radar, distress heard from far away and
+passed to whoever can reach her. **Stops** the sea being safe for everyone but the colony's own boats. **Changes** where a coast station is
+worth building, and what a war costs a port that lives by sea. **Noticed by** the Ledger's economy page, the marine channel and its new MF
+set, the radar, the satellite ground stations, and the ports whose ships you help or fail.
+
+**Rules it keeps** (the shared ones and section H's): honest data, never dice; **the storyteller's threats stay its own**: no raider of
+ours ever attacks the colony's map or its convoys by itself; nothing per tick; a figure from the real world is marked unverified until
+[the reference checks](radio-reference-checks.md) show its source.
+
+#### Slice I1: real cargo (LR47 to LR50), first
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR47 | **What she loads**: a manifest of figures, by goods kind (food, raw goods, made goods, medicine, weapons) [A, the kinds EC8 names], in silver, written when she sets out from **her port's own state**: what it can spare, from its output against its need (`EconomyPlace`), so a port in hard times loads little food and a booming one much. Her goods stay figures until somebody meets her; then the things in her hold are made from the manifest, as her stock is made today (`RoadPartyTrader`), so a meeting shows what she really carried | **Lets** a coaster's hold mean something. **Changes** what a meeting at sea is worth | One sum per sailing; things made only at a meeting | **Question**: figures turned into things at a meeting, or her port's own trade stock moved aboard (the game restocks a town about every 30 days, so a moved stock lasts until then) |
+| LR48 | **Why she sails**: the port she makes for is the one that **needs** her cargo most, among those in reach (a partner in hard times wanting food first), in place of today's random pick; the same need, read the same way, gives the same port | **Lets** a famine draw ships. **Noticed by** the Ledger's "by sea" | The same look as today, weighed | **Question**: by need alone, or need with her own side first |
+| LR49 | **What her arrival does**: the manifest is landed at her port of call: its value is the silver `SeaTrade.Arrived` counts (in place of today's estimate), and **its food eases that port's hard times** by the share it covers of the need [A]. With EC8 built, prices there lean by kind too | **Lets** a town be fed by sea. **Changes** EC4's spill along lanes | One sum per arrival | **Question**: build EC8's prices with it, or the hardship first and prices later |
+| LR50 | **What is told and what is lost**: her panel and the radio say what she carries, once known ("grain for Port X"); a ship robbed, taken or foundered loses her manifest to her port (`LivingEconomy.Robbed`, EC1); WB14's award is on what was really aboard | **Noticed by** the panel, the radio log | None per tick | None |
+
+**Cost**: a manifest is five figures, saved with the ship; nothing runs while she sails. **What a next game needs**: a town's output and
+need, in any unit.
+
+#### Slice I2: the colony's coast station (LR51 to LR56)
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR51 | **Marine MF** (a new band): the 2 MHz marine calling band and 518 kHz, by ground wave over the sea from the LFMF tables (`scripts/hf-tables.py ground`). **Physics sets the kit**: at 518 kHz a quarter wave is about 145 m, so a sending station is a tall top-loaded mast, a building of its own with real power, never a fitting; hearing needs only a whip | **Changes** where a coast station is worth building | Tables made once, offline | **Question**: one building that sends and hears both, or the mast as an upgrade of the existing one |
+| LR52 | **Forecasts sent to ships** (as NAVTEX [unverified: 518 kHz, a slot every four hours, a few hundred nautical miles]): the colony's station sends its sea forecast on a schedule; a coaster that hears it before sailing reads the **forecast** sea along her lane (`TileSea.WorstAhead` over the forecast's hours) as well as the sea now, so she waits in port rather than turning back. What it saved her port is measured as WF4's frost saving is, and **the ports pay for it** through the forecast trade (WF2 to WF6) | **Lets** the station lower ST3's storm losses, honestly measured. **Noticed by** the Ledger, the ports | One look per sailing within reach | **Question**: paid by the ports, or goodwill only |
+| LR53 | **Ships on a chart** (as AIS [unverified: 161.975 and 162.025 MHz, inside the marine band we have; a ship of 12.5 W reaches about 20 nautical miles, more to a high shore aerial]): a station with an AIS receiver finds every coaster within reach by the ordinary link sum and its aerial's height, with her name, port and course, on the world map and the radar's scope, **without a radar**. Raiders sail dark (LR57) | **Lets** a coast be watched cheaply. **Noticed by** the marine radar's scope, the panel | Folded into section H's two-hourly listen | None |
+| LR54 | **Distress by DSC** [unverified: VHF channel 70; 2187.5 kHz on MF]: LR46's call is heard as a digital alert, by VHF within its reach and **by MF far beyond it** with LR51's set, so the incident's reach is the station's, not a fixed 30 tiles | **Changes** how far trouble is heard | The incident's look, unchanged in kind | None |
+| LR55 | **Mayday relay**: when no convoy of the colony's can reach her in time, the station may **relay** her call: the coaster or friendly ship really nearest her that can take the sea is diverted; if she comes in time, the crew are saved and the colony gains goodwill for coordinating [A, less than a rescue]. With no ship near, nobody comes | **Lets** the colony save lives without a boat. **Noticed by** her side, the radio log | One look over ships at the call | **Question**: a button on the letter, or always relayed when the station hears it |
+| LR56 | **The station's log**: what it sent, who heard, what it saved, on the Ledger | **Noticed by** the Ledger | None | None |
+
+**Cost**: the forecast is the one the colony already makes; a sending is a look over coasters in port within reach, every four hours.
+**What a next game needs**: a forecast of the sea, and ships that read it.
+
+#### Slice I3: sea raiders and blockades (LR57 to LR61)
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR57 | **Raiders at sea**: ships of a hostile faction with a port of its own, sailing out on the busiest lane near it (by the trade it carries, not dice), taking the coasters they really meet on the same tile: her manifest lost (LR50), her crew taken, the radio hearing "being boarded" where a station is in reach. **They never sail at the colony or its convoys of their own will**; meeting one, they sheer off. Raiders send no AIS (LR53): the radar and the eye find them | **Lets** the sea be dangerous for others. **Noticed by** the radio, the radar | Section H's hourly look, a few more ships | **Question**: their own count setting, or within section H's |
+| LR58 | **Meeting a raider**: a convoy of the colony's on her tile may attack her under LR44's rules (goodwill, her friends told); one that takes her frees the crews she holds [A] | **Lets** the colony hunt pirates | As LR44 | None |
+| LR59 | **Escorts for a fee**: where raiders are known on a lane, a port of a friendly faction asks for an escort (a letter, a request on the marine channel); a convoy that sails with her to her port of call is paid on arrival [A, a share of her manifest]. A raider meeting an escorted coaster sheers off | **Lets** the colony's boats earn by protection | One look per ask | None |
+| LR60 | **Blockades in war** (`FactionWars.AtWar`): a side at war with a port within reach of its own posts a picket off the enemy's port, a ship that stays; coasters to and from it turn back or are taken, and its sea trade dries up, **measured from what did not arrive**. The picket goes when the war ends. **Never starts, lengthens or ends a war**, and with no list of wars, no blockades | **Changes** what a war costs a port. **Noticed by** the Ledger, the radar | One look a day per war | **Coordinated with the client-states and wars work** before it is built |
+| LR61 | **Running a blockade**: a convoy of the colony's may trade at a blockaded port, at a goodwill cost with the blockading side if seen, and is paid more for it [A]; or break it by taking the picket (LR58) | **Lets** blockade running | None per tick | None |
+
+**Cost**: raiders are ships like coasters, under a count; a picket is one ship that stays. **What a next game needs**: hostile ships
+and a list of wars.
+
+#### Slice I4: distress beacons heard through satellites (LR62 to LR64)
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR62 | **A ship's beacon** [unverified: as an EPIRB on 406 MHz, as the Cospas-Sarsat system hears them]: a coaster's beacon goes off when she founders or calls a Mayday; it is heard **only where a satellite with a beacon receiver** (a new payload kind of the satellite kit, `PhobosSpacePayload`) is over her and a ground station of the colony's (`GroundStations`) hears the satellite, by the kit's own orbits | **Lets** trouble be heard anywhere on the sea | One look per beacon, at its satellite's passes | **Question**: whose satellites: only the colony's, or a world network any faction keeps (as the real one is shared) |
+| LR63 | **The fix**: a low satellite fixes her by Doppler to within a few kilometres after a pass [unverified]; a higher one at once. On the world map, a mark on her tile | **Noticed by** the world map, a letter | None | None |
+| LR64 | **What it lets**: a beacon heard far beyond the radio's reach brings LR55's relay to any ship near her, and LR46's rescue to a convoy that can reach her | **Lets** satellites save lives. **Noticed by** her side | None | None |
+
+**Cost**: a beacon exists only while a ship is in trouble or lost; a pass is the kit's own sum. **What a next game needs**: satellites
+that hear a place.
+
 ## Rules it must keep
 
 - **Cheap.** The radio's first rule is performance. A flight or a missile of ours is a start, an end and two times, and nothing moves it. Counts have a limit. Nothing is worked out while no radar, radio or window asks.
@@ -714,6 +786,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
 | 11. **Traffic on the ground** (designed 9 Dec 2026; built whole, LR38 last in 0.357.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
 | 12. **Traffic at sea** (designed 11 Dec 2026; built whole by 13 Dec 2026) | LR39 to LR46 | Coasters as real world objects on sea lanes, found out by the marine radar and the marine channel; the sea's weather deciding; meetings at sea; ships that call drawn from them; the economy's trade by sea fed |
+| 13. **Cargo and the coast station** (designed 13 Dec 2026; nothing built) | LR47 to LR64: I1 cargo first, then I2 the coast station, I3 raiders and blockades, I4 beacons | A hold that is her port's own; forecasts, a chart and distress from the colony's station; pirates and blockades among others; beacons heard by satellite |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.
