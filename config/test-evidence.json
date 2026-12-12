@@ -619,6 +619,8 @@
     "2341": [{"key": "radio.sky-part-upgrade"}],
     "2342": [{"key": "radio.watcher-launch"}],
     "2343": [{"key": "radio.watcher-overhead"}],
+    "2344": [{"key": "radio.watcher-picture"}],
+    "2345": [{"key": "radio.watcher-raid"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

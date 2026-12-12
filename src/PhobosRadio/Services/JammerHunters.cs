@@ -179,6 +179,9 @@ public static class JammerHunters
 
     static (IncidentParms Parms, Thing Target, Kind Kind)? pending;
 
+    /// <summary>Whether a jammer hunt has claimed this raid (Radio 0.414.0): its raiders go for the jammer, so a satellite's picture (RS20) leaves it be.</summary>
+    internal static bool Claimed(IncidentParms parms) => pending is { } was && was.Parms == parms;
+
     /// <summary>
     /// After a raid this letter named one of our emitters for is made: its raiders, if they were sent to assault the colony, make for it first and
     /// then go on with their assault (<see cref="LordJob_PhobosForJammer"/>). A siege, a kidnapping or any other plan keeps its own: the
@@ -256,10 +259,23 @@ internal static class Patch_IncidentWorker_Raid_TryExecuteWorker_JammerHunters
 /// </summary>
 public class LordJob_PhobosForJammer : LordJob
 {
+    /// <summary>For things a satellite pictured (Radio 0.414.0, RS20): the share of their health, together, before the raiders move on [authored: half].</summary>
+    public const float PictureShare = 0.5f;
+
     Faction? faction;
     List<Thing> things = new();
+    float share = 1f;
 
     public LordJob_PhobosForJammer() { }
+
+    /// <summary>Several things at once (Radio 0.414.0, RS20): they go on with their assault once these are wrecked to <paramref name="share"/> of
+    /// their health together, or gone.</summary>
+    public LordJob_PhobosForJammer(Faction faction, List<Thing> things, float share)
+    {
+        this.faction = faction;
+        this.things = new List<Thing>(things);
+        this.share = share;
+    }
 
     public LordJob_PhobosForJammer(Faction faction, Thing jammer)
     {
@@ -275,7 +291,7 @@ public class LordJob_PhobosForJammer : LordJob
         // Then the game's own assault, whole, as its siege attaches it: giving up, kidnapping and fleeing as any raid.
         StateGraph assault = graph.AttachSubgraph(new LordJob_AssaultColony(faction).CreateGraph());
         var done = new Transition(forJammer, assault.StartingToil);
-        done.AddTrigger(new Trigger_ThingsDamageTaken(things, 1f));
+        done.AddTrigger(new Trigger_ThingsDamageTaken(things, share));
         graph.AddTransition(done);
         return graph;
     }
@@ -284,6 +300,7 @@ public class LordJob_PhobosForJammer : LordJob
     {
         Scribe_References.Look(ref faction, "PhobosFaction");
         Scribe_Collections.Look(ref things, "PhobosThings", LookMode.Reference);
+        Scribe_Values.Look(ref share, "PhobosShare", 1f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             things ??= new List<Thing>();

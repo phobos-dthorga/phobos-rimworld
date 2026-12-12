@@ -599,9 +599,9 @@ Every HarmonyPatch attribute was read.
 | `FactionGiftUtility.GiveGift` | prefix | `Services/JointSamplesGiftPatch.cs` |
 | `Frame.CompleteConstruction` | prefix, finalizer | `Things/WorkedDrawings.cs` |
 | `GenRecipe.PostProcessProduct` | prefix, finalizer | `Things/WorkedDrawings.cs` |
-| `IncidentWorker_Raid.TryExecuteWorker` | postfix | `Services/JammerHunters.cs` |
+| `IncidentWorker_Raid.TryExecuteWorker` | postfix | `Services/JammerHunters.cs`, `Space/WatcherSightings.cs` |
 | `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `Services/RaidNets.cs` |
-| `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `Services/JammerHunters.cs` |
+| `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `Services/JammerHunters.cs`, `Space/WatcherSightings.cs` |
 | `IncidentWorker_TraderCaravanArrival.TryExecuteWorker` | prefix, postfix | `Services/Gazette/GazetteTowns.cs` |
 | `LearningGiver_Radiotalking.CanDo` | postfix | `Services/RadioSchool.cs` |
 | `LearningGiver_Radiotalking.TryGiveJob` | postfix | `Services/RadioSchool.cs` |

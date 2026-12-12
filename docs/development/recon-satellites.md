@@ -5,8 +5,9 @@ with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was
 **The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
 before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
 **The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
-**Others' satellites are built in part** (Radio Framework 0.413.0, Framework 0.630.0): RS19 and RS21 ([how they were built](#how-others-satellites-were-built)).
-Not built: RS10, RS13 to RS18, RS20, and RS22 to RS24 (RS24's wear is built: theirs and ours age by the kind's wear). Rows RS1
+**Others' satellites are built in part** (Radio Framework 0.413.0 and 0.414.0, Framework 0.630.0): RS19 to RS21, and RS22 for their camera
+([how they were built](#how-others-satellites-were-built)). Not built: RS10, RS13 to RS18, RS23, and RS24's fuel (its wear is built: theirs and
+ours age by the kind's wear). Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -294,4 +295,19 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
 - **Wear** (RS24, in part): their kind is a low orbit like ours and wears as ours do, while "Satellites age" is on; one gone dead makes room
   for the next launch. Close looks off the track and their fuel are not built.
 - **A setting**, "Other factions launch recon satellites", on [A: the design's "the whole behaviour has a setting"]. Off: no more go up.
-- **Next**: RS20 (better-aimed raids, the owner's card: on) with RS22 (hiding from a pass), then RS23 and RS24's fuel.
+- **What a watcher does with it** (RS20, Radio 0.414.0) [O: the owner's card of 10 Dec 2026, "Better-aimed raids, a setting, on"]: at each pass
+  over a home of the player's by day (once a pass; none again within two hours [authored]), it pictures the colony's generators, batteries and
+  turrets [A: what a raid would go for, and what a camera from orbit tells apart] under the open sky, and keeps the newest picture of each home
+  for each faction. A raid the storyteller sends from that faction, hostile, within five days [authored] of the picture, goes first for what
+  was seen and still stands, through the jammer hunt's lord (`LordJob_PhobosForJammer`, now for several things at once, moving on at half
+  their health together [authored]), and then on with the game's whole assault. Only raiders sent to assault the colony are turned; a siege
+  or any other plan keeps its own, and a raid a jammer hunt has claimed goes for the jammer. The raid letter ends with a line saying they
+  knew. A message at each picture says how much was seen and hidden, when the player knows of the satellite. Setting "Hostile satellites
+  aim raids", on. Strikes are not aimed by it yet: we have no strike of others' to aim.
+- **Hiding from a pass** (RS22, for their camera): the camera's own rules run the other way. Nothing is pictured below the least light (the
+  game's sun glow of 0.3, RS1's figure); a roofed cell, or smoke thicker than a quarter of the game's blind smoke [authored], hides what
+  stands there. Their satellites carry only the camera, so cold engines, quiet radios and a running jammer (against RS2 to RS4) wait for
+  others' satellites carrying those payloads.
+- **Cost of RS20 and RS22**: at each daytime pass of another faction's satellite over a home, one look over the colony's buildings on
+  that map (the game's own list) and a roof and smoke read for each generator, battery or turret; a raid reads one short list.
+- **Next**: RS23 (shooting one down, an optional tie-in) and RS24's fuel for close looks off the track.

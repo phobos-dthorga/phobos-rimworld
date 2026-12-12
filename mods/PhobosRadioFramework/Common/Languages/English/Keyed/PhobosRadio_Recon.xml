@@ -87,6 +87,12 @@
   <PhobosRadioWatch_NotHostile>not hostile to you</PhobosRadioWatch_NotHostile>
   <PhobosRadioWatch_Working>Working.</PhobosRadioWatch_Working>
   <PhobosRadioWatch_AlertLabel>Hostile satellite overhead</PhobosRadioWatch_AlertLabel>
-  <PhobosRadioWatch_AlertDesc>A hostile faction's recon satellite is over a home of yours now, high enough to see it:\n\n{LINES}\n\nThe satellite planner shows when each passes next.</PhobosRadioWatch_AlertDesc>
+  <PhobosRadioWatch_AlertDesc>A hostile faction's recon satellite is over a home of yours now, high enough to see it:\n\n{LINES}\n\nBy day it sees the generators, batteries and turrets that stand under the open sky; a roof or thick smoke hides them. The satellite planner shows when each passes next.</PhobosRadioWatch_AlertDesc>
   <PhobosRadioWatch_AlertLine>{SATELLITE}, over {HOME}</PhobosRadioWatch_AlertLine>
+  <!-- Radio 0.414.0 (RS20 and RS22): what a hostile satellite saw, and the raid that follows. -->
+  <PhobosRadioWatch_Pictured>{SATELLITE} pictured {HOME}: {SEEN} generators, batteries or turrets under the open sky, {HIDDEN} hidden under roofs or smoke.</PhobosRadioWatch_Pictured>
+  <PhobosRadioWatch_RaidKnew>{FACTION} knew where your {WHAT} were: their satellite pictured this place {AGO} ago. They go for those first.</PhobosRadioWatch_RaidKnew>
+  <PhobosRadioWatch_KindGenerators>generators</PhobosRadioWatch_KindGenerators>
+  <PhobosRadioWatch_KindBatteries>batteries</PhobosRadioWatch_KindBatteries>
+  <PhobosRadioWatch_KindTurrets>turrets</PhobosRadioWatch_KindTurrets>
 </LanguageData>

@@ -28,6 +28,10 @@ public class PhobosReconWatchersDef : Def
     /// <summary>How many a faction keeps in orbit at once, by its level: one for industrial, two above.</summary>
     public int industrialMost = 1;
     public int spacerMost = 2;
+    /// <summary>How many days a picture of a home serves a raid (RS20) [authored].</summary>
+    public float freshDays = 5f;
+    /// <summary>The least sunlight their camera pictures by (RS1's, run the other way for RS22).</summary>
+    public float leastSunGlow = 0.3f;
     /// <summary>The kind of orbit they go up into (its world object is theirs).</summary>
     public PhobosSpaceKindDef? kind;
 
@@ -67,6 +71,9 @@ public class WorldObject_PhobosWatcherSatellite : WorldObject_PhobosSpaceThing
         : "PhobosRadioWatch_Label".Translate(Faction.Name.Named("FACTION"), number.Named("NUMBER")).Resolve();
 
     internal void Prepare(int launchNumber) => number = launchNumber;
+
+    /// <summary>Once a look (Radio 0.414.0, RS20): a picture of each home it passes over in daylight.</summary>
+    protected override void Look() => WatcherSightings.Look(this);
 
     protected override void OnDied()
     {
@@ -121,6 +128,17 @@ public class WatcherSavings : IExposable
 public class GameComponent_PhobosWatchers : GameComponent
 {
     Dictionary<int, WatcherSavings> factions = new();
+    List<WatcherSighting> sightings = new();
+
+    /// <summary>The pictures others' satellites took of the colony's homes (Radio 0.414.0, RS20): the newest of each faction's of each home.</summary>
+    public IReadOnlyList<WatcherSighting> Sightings => sightings;
+
+    /// <summary>Keeps a picture in place of the same faction's older one of the same home.</summary>
+    internal void Saw(WatcherSighting sighting)
+    {
+        sightings.RemoveAll(one => one.faction == sighting.faction && one.map == sighting.map || one.map is not { } map || Find.Maps.IndexOf(map) < 0);
+        sightings.Add(sighting);
+    }
 
     public GameComponent_PhobosWatchers(Game game) { }
 
@@ -162,7 +180,14 @@ public class GameComponent_PhobosWatchers : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref factions, "PhobosWatchFactions", LookMode.Value, LookMode.Deep);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) factions ??= new Dictionary<int, WatcherSavings>();
+        if (Scribe.mode == LoadSaveMode.Saving) sightings.RemoveAll(static one => one.map is not { } map || Find.Maps.IndexOf(map) < 0 || one.faction == null);
+        Scribe_Collections.Look(ref sightings, "PhobosWatchSightings", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            factions ??= new Dictionary<int, WatcherSavings>();
+            sightings ??= new List<WatcherSighting>();
+            sightings.RemoveAll(static one => one.map == null || one.faction == null);
+        }
     }
 }
 

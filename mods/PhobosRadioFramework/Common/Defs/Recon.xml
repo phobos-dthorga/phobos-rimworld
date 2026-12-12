@@ -365,6 +365,9 @@
     <perPersonYear>6</perPersonYear>
     <industrialMost>1</industrialMost>
     <spacerMost>2</spacerMost>
+    <!-- Radio 0.414.0 (RS20, RS22) [authored]: a picture of a home serves a raid for five days; the camera pictures by the same least light as ours. -->
+    <freshDays>5</freshDays>
+    <leastSunGlow>0.3</leastSunGlow>
     <kind>PhobosRadio_SpaceKindWatcher</kind>
   </Phobos.Radio.Recon.PhobosReconWatchersDef>
 

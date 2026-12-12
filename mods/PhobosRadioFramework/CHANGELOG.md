@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.414.0] - 2026-12-12 - Draft
+
+**New setting**: Mod settings, D'thorga Radio Framework, Satellites: **Hostile satellites aim raids**, on by default.
+
+### Added
+
+- **A hostile satellite's pictures aim the next raid** (the owner's choice: better-aimed raids, on). When another faction's recon satellite
+  passes over a home of yours by day, it pictures the generators, batteries and turrets that stand under the open sky; a message says what
+  it saw when you know of it. A raid the storyteller sends from that faction within five days goes for those first, then on with its
+  assault, and its letter says they knew where they were. What is gone since is not a target; the raid's size, kind and arrival are the
+  storyteller's as before.
+- **Hiding from a pass**: a roof or thick smoke over a generator, battery or turret keeps it out of the picture, and nothing is pictured
+  in the dark. The alert for a hostile satellite overhead says so.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.413.0] - 2026-12-12 - Draft
 
 **New setting**: Mod settings, D'thorga Radio Framework, Satellites: **Other factions launch recon satellites**, on by default.

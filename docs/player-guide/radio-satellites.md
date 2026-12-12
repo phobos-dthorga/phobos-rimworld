@@ -100,7 +100,11 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **Factions of the industrial level or higher launch recon satellites of their own**, once their towns that work satellites have saved
   enough. A letter says when one goes up.
 - **The satellite planner lists the ones you know of** in red, below your own, with their next pass over your homes.
-- **An alert says while a hostile one is over a home of yours.** They only watch for now.
+- **An alert says while a hostile one is over a home of yours.**
+- **By day it pictures your generators, batteries and turrets under the open sky**, and a message says how many it saw and how many were
+  hidden. **A raid from that faction within five days goes for those first**, and its letter says so.
+- **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. The planner gives each pass's time.
+- **The setting "Hostile satellites aim raids"** (Satellites, on by default) turns the aiming off; they then only watch.
 - **With "Orbital objects are found only by radar" on**, you learn of one only when a surveillance radar finds it.
 - **The setting "Other factions launch recon satellites"** (Satellites, on by default) stops new launches.
 

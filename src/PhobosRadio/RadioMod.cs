@@ -130,6 +130,8 @@ public class RadioSettings : ModSettings
     public bool satellitesAge = true;
     /// <summary>Radio 0.413.0 (RS19): other factions save for and launch recon satellites of their own. On by default.</summary>
     public bool othersLaunchSatellites = true;
+    /// <summary>Radio 0.414.0 (RS20): a hostile faction whose satellite pictured a home lately aims its raids there at what it saw. On (the owner's card of 10 Dec 2026).</summary>
+    public bool betterAimedRaids = true;
     /// <summary>
     /// How a data link's speed is worked out (Radio 0.142.0; docs/development/radio-data-links.md, DL1; the owner's answer of 3 Dec 2026: all three
     /// offered, "Shannon's Limit will [be] the default for now, subject to change as I test out the new features").
@@ -461,6 +463,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitalHomesCircle, "orbitalHomesCircle", true);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref othersLaunchSatellites, "othersLaunchSatellites", true);
+        Scribe_Values.Look(ref betterAimedRaids, "betterAimedRaids", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
         Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
@@ -986,6 +989,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.413.0 (RS19): others' recon satellites, on by default (agent's default; the design's "the whole behaviour has a setting").
         list.Check("PhobosRadio_SettingOthersLaunchSatellites".Translate(), ref s.othersLaunchSatellites, Defaults.othersLaunchSatellites,
             "PhobosRadio_SettingOthersLaunchSatellitesDesc".Translate());
+        // Radio 0.414.0 (RS20): better-aimed raids, on (the owner's card of 10 Dec 2026: "Better-aimed raids, a setting, on").
+        list.Check("PhobosRadio_SettingBetterAimedRaids".Translate(), ref s.betterAimedRaids, Defaults.betterAimedRaids,
+            "PhobosRadio_SettingBetterAimedRaidsDesc".Translate());
         // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
         list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
             "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate());
