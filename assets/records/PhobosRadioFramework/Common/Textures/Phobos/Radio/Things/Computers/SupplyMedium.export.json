@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SupplyMedium.png",
+  "source": "assets/phobos-radio/generated/computer-supply-medium/computer-supply-medium-1.png",
+  "source_sha256": "1d488d646d8bc21b35a6f93c1afbc5e14b62e77e5eaeda259d1ea463980c7400",
+  "target_sha256": "cd4921ba8bbff72df511d02ad80f5ea81944cdb0efbb132b7322a601e5c706cd",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0131,
+      "flat": 0.85,
+      "at": [
+        786,
+        335
+      ]
+    }
+  ],
+  "date": "2026-12-12T22:43:36",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

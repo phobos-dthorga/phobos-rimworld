@@ -178,6 +178,7 @@ the same way; each mod's README lists its own.
 | [Radar, missiles and jamming](radar.md) | D'thorga Radio Framework | Early warning, missile batteries, the over-the-horizon radar, jammers |
 | [Satellites and orbit](radio-satellites.md) | D'thorga Radio Framework | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
 | [Radio telescopes](radio-telescopes.md) | D'thorga Radio Framework | The great telescopes and the one in orbit: research, finds, falling rocks |
+| [Computers](computers.md) | D'thorga Radio Framework | A desktop computer and a server rack, the parts you make and fit in them, their heat and wear |
 | [Mail and data](radio-mail.md) | D'thorga Radio Framework | The inbox, writing and asking, reports from your own people, code books |
 | [Research together](joint-research.md) | D'thorga Radio Framework | Sharing research projects with towns' researchers |
 | [Client states](client-states.md) | D'thorga Radio Framework | Founding or taking towns for clients of yours, their loyalty, asks and tiers |

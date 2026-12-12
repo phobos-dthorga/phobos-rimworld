@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/Desktop.png",
+  "source": "assets/phobos-radio/generated/computer-desktop/computer-desktop-1.png",
+  "source_sha256": "23410b986a7f78d43eaef6b6b83e061c367be153f6a8087b525d5c08e6294312",
+  "target_sha256": "2122c9360eb8765dd733c7871ca6ab808fd208a1423db65a8d40fa8e4e5e04b1",
+  "size": [
+    192,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-12T22:43:22",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

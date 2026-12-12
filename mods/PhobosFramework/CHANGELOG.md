@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.633.0] - 2026-12-12 - Draft
+
+No setting is new.
+
+### Added
+
+- **A machine can be drawn by how full of parts it is**: a building that takes parts may carry a set of pictures from empty to full,
+  and shows the one its fitted parts make, in place of its own picture, drawn with the map so it costs nothing a frame; its parts
+  window shows the picture its orders will make. D'thorga Radio Framework's server rack is the first. For modders: the
+  PhobosMachineFillLooksExtension, read by MachineFillRule.
+
+### Changed
+
+- **A machine notes what it does when seen in play**: fitting a part, switching itself off to save its batteries, and a warning said by
+  the alert, for the test list.
+
 ## [0.632.0] - 2026-12-12 - Draft
 
 No setting is new.

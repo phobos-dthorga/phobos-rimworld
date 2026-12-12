@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.418.0, built 12 December 2026 for House D'thorga.
+Version 0.419.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -85,6 +85,7 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 | [Radar, missiles and jamming](../../docs/player-guide/radar.md) | Radar upgrades and passive radar; other factions' flights, and their wars over your region, never at you; the radar's memory; over-the-horizon radar; jamming radios and enemy uplinks |
 | [Satellites and orbit](../../docs/player-guide/radio-satellites.md) | Satellites, the big-dish satellite a hand-held reaches; sky antennas, tracking beams, the satellite dish and the bounce array; a manpack, a dome, a flat antenna and a hand-pointed beam for the road; hailing trade ships overhead; bouncing off things in orbit; recon satellites whose pictures come home over the radio |
 | [Radio telescopes](../../docs/player-guide/radio-telescopes.md) | A 13 m dish, a bowl and a whole valley that find pulsars, molecules and galaxies for research, and whose radar sees a meteorite hours or days ahead; a telescope in orbit that maps the galaxy; ties with twelve other mods |
+| [Computers](../../docs/player-guide/computers.md) | A desktop computer and a server rack that fills with servers as its parts go in; sixteen parts made at the fabrication bench and fitted by a builder; computers warm their rooms, wear their parts, switch off before their batteries run flat, and sit idle until jobs for them come |
 | [Mail and data](../../docs/player-guide/radio-mail.md) | The inbox and its four grades of urgency; writing to towns and asking them for prices, news and books; the world writing to you; your own people's reports; data speeds by the signal; mail by satellite, HF modem, power line and microwave; books, lessons and letters between your homes; code books, meetings and mailbags; every list searched, ordered and filtered |
 | [Research together](../../docs/player-guide/joint-research.md) | A bench project shared with a town's researcher by mail, radio or a case of papers; papers and folders; the weekly research net |
 | [Client states](../../docs/player-guide/client-states.md) | Towns your people found, or towns you beat, kept as client states under your protection: loyalty measured from how they are treated, goods and people when asked, tiers from tribe to federation, and the Ledger's Client states page (Statecraft research) |

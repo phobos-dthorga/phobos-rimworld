@@ -4,8 +4,10 @@
 MH8's switch), a computer's sums and fitting refusals (`ComputerPartsRule`, CK1 to CK7, CK9's idle draw) and part wear
 (`ComputerWearRule`, CK8), with the two XML extensions a modder puts parts and a chassis in. **On the shared machine model since
 Framework 0.631.0** ([as built](#on-the-shared-model-as-built-framework-0631)): the computer system and the heat system (MH1 to MH6,
-MS13), the fitting window (CK9), the wear ladder as stages (CK8) and the setting (MH8). **No machine or part a player can build exists
-yet**: D'thorga Radio Framework's desktop and server rack (CK1) come next, with their pictures. Rows CK1 to CK39 (computers) and MH1
+MS13), the fitting window (CK9), the wear ladder as stages (CK8) and the setting (MH8). **The first machines are built** (Radio
+Framework 0.419.0, Framework 0.633.0; [as built](#the-first-machines-and-parts-as-built-radio-framework-0419)): the desktop and server
+rack (CK1) and sixteen parts, with the owner's picked pictures, the rack drawn by how full it is, idle until jobs come (the owner's
+answer of 12 Dec 2026). Not built: jobs (slice 7), files and networks (slice 6), and MS15's measured cost. Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
 figures against real sources: [computers-kit-sources.md](computers-kit-sources.md).
@@ -262,11 +264,17 @@ its rating. A full rack (two fast processors, two graphics cards, eight memory p
 parts: on the stock fan it would run 101 °C over the room and never start; on a liquid loop, 42 °C over. The mock-up runs these sums,
 and `MachineHeatRuleTests` and `ComputerPartsRuleTests` hold the rule to them.
 
-## The first machines and parts, as planned (D'thorga Radio Framework, waiting for their pictures)
+## The first machines and parts, as built (Radio Framework 0.419)
 
-The desktop and server rack (CK1) and these sixteen parts are D'thorga Radio Framework's, written once the owner has picked their
-pictures (the owner's rule: a good part with its real art before the first test). **The paid request is waiting in D'thorga
-Companion** (`assets/phobos-radio/requests/computers-paid.json`, one try each, at most about US$1.82 by its dry run). Every figure is
+The desktop and server rack (CK1) and these sixteen parts are D'thorga Radio Framework's (`Computers.xml`), with the owner's picked
+pictures (the paid request of 12 Dec 2026, one try each, about US$0.97; every try picked). **The rack is drawn by how full it is**
+[O, the owner's comment on its pick: "alternatives of this where it's at various capacities of being filled"]: nine pictures made from
+the pick, bare to eight servers, one server for every three of its 24 slots, rounded up so a single part shows
+(`PhobosMachineFillLooksExtension`, `MachineFillRule`, Framework 0.633.0), and the parts window shows the picture its orders will make.
+Built beside the plan [A]: research positions 13.0, 2.8 and 15.0, 2.4; costs, work, masses and hit points in `Computers.xml`; parts one
+to a stack (each carries its wear in its hit points) under a **computer parts** stockpile category; a computer's radio noise as the
+radio terminal's computer (desktop −97 dBm at a metre, rack −90); **no parts bill by role** for the shells, since the roles a shell
+would take are defined only with Vehicle Framework and no other Radio building takes one. Every figure is
 the record's above [authored]; **the lives are new here** [A, for the owner to revise]: the record never gave them. A game year is 60
 days, 1,440 hours, so a part running all day lasts as many game years as its life over 1,440, half that while it runs hot (CK8).
 
