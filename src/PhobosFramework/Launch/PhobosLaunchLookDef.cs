@@ -86,6 +86,19 @@ public class PhobosLaunchLookDef : Def
     /// <summary>The share of a hot launch's ground cloud the low flame of a cold one kicks up.</summary>
     public float downwash = 0.6f;
 
+    // ---- Staging (Framework 0.647.0): the booster falls away when it burns out (boosterTicks) ----
+    /// <summary>The body's picture once its booster has dropped, at the body's own size and place; empty: no staging.</summary>
+    [NoTranslate] public string stageTexPath = "";
+    /// <summary>The nozzle's place below the body's centre once staged (the joint where the booster was), in cells.</summary>
+    public float stageNozzleBelow = 0.6f;
+    /// <summary>The falling booster's picture, pointing up the screen as it was on the body.</summary>
+    [NoTranslate] public string boosterTexPath = "";
+    public Vector2 boosterSize = new(2f, 0.8f);
+    /// <summary>The booster picture's centre below the body's centre as it drops, in cells.</summary>
+    public float boosterBelow = 1.1f;
+    /// <summary>How long the booster is seen falling, in ticks, fading as it goes.</summary>
+    public int boosterFallTicks = 90;
+
     // ---- Side jets (Framework 0.645.0): puffs at nose and tail while a followed thing turns ----
     /// <summary>A side jet's puff size in cells; 0: none.</summary>
     public float sideJetSize;
@@ -120,5 +133,6 @@ public class PhobosLaunchLookDef : Def
         if (start == LaunchStart.Cold && throwTicks <= 0) yield return "a cold launch needs throwTicks above 0";
         if (accel <= 0f) yield return "accel must be above 0";
         if (spacing <= 0f) yield return "spacing must be above 0";
+        if (!stageTexPath.NullOrEmpty() && boosterTicks <= 0) yield return "a stageTexPath needs boosterTicks above 0: the booster drops when it burns out";
     }
 }

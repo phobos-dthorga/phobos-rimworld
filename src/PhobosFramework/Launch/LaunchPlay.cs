@@ -40,6 +40,10 @@ public sealed class LaunchPlay
     Vector3 lastPuff, lastNozzle, lastHeading;
     int lastJetTick = -99999;
     bool trailStarted, lit, plateDropped;
+    /// <summary>When its booster dropped (-1: not yet), where the body's centre was then, and how fast it climbed, cells a tick.</summary>
+    int stagedTick = -1;
+    Vector3 stagedAt;
+    float stagedSpeed;
     int plateFrom = -1;
     Vector3 plateAt;
 
@@ -77,7 +81,13 @@ public sealed class LaunchPlay
     Vector3 Heading => carrier?.FlightHeading ?? Vector3.forward;
 
     /// <summary>Where its nozzle is now, behind its body's centre.</summary>
-    Vector3 Nozzle => Body - Heading * Look.nozzleBelow;
+    Vector3 Nozzle => Body - Heading * NozzleBelow;
+
+    /// <summary>Whether its booster has dropped (Framework 0.647.0): the look stages, and the booster has burnt out.</summary>
+    bool Staged => stagedTick >= 0;
+
+    /// <summary>The nozzle's place below the body's centre: at the joint once staged.</summary>
+    float NozzleBelow => Staged ? Look.stageNozzleBelow : Look.nozzleBelow;
 
     static Vector3 Flat(Vector3 at) => new(at.x, 0f, at.z);
 
@@ -109,7 +119,7 @@ public sealed class LaunchPlay
             plateAt = Origin + new Vector3(0f, 0f, Height);
         }
         if (Cold && !lit && Age >= Look.throwTicks) laid += Ignite(alive, level);
-        if (lit) laid += Column(alive, level) + SideJets(alive, level);
+        if (lit) laid += Stage(alive, level) + Column(alive, level) + SideJets(alive, level);
         if (Over) done?.Invoke();
         return laid;
     }
@@ -234,6 +244,26 @@ public sealed class LaunchPlay
         return laid;
     }
 
+    /// <summary>
+    /// Drops the booster when it burns out (Framework 0.647.0; the owner's card of 13 Dec 2026: "Booster falls away"): the body becomes its upper
+    /// stage, the nozzle moves up to the joint, and a small ring of gas marks the parting. Once, for a look with a stage picture.
+    /// </summary>
+    int Stage(int alive, LaunchSmoke level)
+    {
+        if (Staged || Look.stageTexPath.NullOrEmpty() || !LaunchRule.BoosterGone(SinceIgnition, Look.boosterTicks)) return 0;
+        stagedTick = Find.TickManager.TicksGame;
+        stagedAt = Body;
+        stagedSpeed = Height - LaunchRule.Height(Math.Max(0, Age - 1), Look.accel, Cold ? Look.throwTicks : 0, Look.throwSpeed);
+        Vector3 joint = Body - Heading * Look.stageNozzleBelow;
+        int laid = 0, puffs = LaunchRule.BurstCount(6, alive, level);
+        for (int i = 0; i < puffs; i++)
+            laid += Throw(LaunchKitDefOf.PhobosLaunch_Gas, joint, Look.puffSize * 0.7f, i * 360f / puffs, 0.03f, Look.gasColour, 60f);
+        if (Seen.Wants("framework.launch-staged", null, Look.defName))
+            Seen.Note("framework.launch-staged", null, Look.defName + " at " + Height.ToString("0") + " cells", Look.defName,
+                new[] { new System.Collections.Generic.KeyValuePair<string, double>("heightCells", Height) });
+        return laid;
+    }
+
     /// <summary>The share of the nozzle's own speed a puff carries as it leaves [authored].</summary>
     const float CarriedShare = 0.1f;
 
@@ -264,14 +294,26 @@ public sealed class LaunchPlay
             float outer = Look.coreLength * Look.outerFactor * thrust * flicker, core = Look.coreLength * thrust * flicker;
             if (outer > 0.05f)
             {
-                Mesh(centre - heading * (Look.nozzleBelow + outer / 2f) + new Vector3(0f, -0.01f, 0f), new Vector2(Look.flameWidth, outer), Flame,
+                float below = NozzleBelow;
+                Mesh(centre - heading * (below + outer / 2f) + new Vector3(0f, -0.01f, 0f), new Vector2(Look.flameWidth, outer), Flame,
                     Look.flameColour, fade, turn);
-                Mesh(centre - heading * (Look.nozzleBelow + core / 2f) + new Vector3(0f, -0.005f, 0f), new Vector2(Look.flameWidth / 3f, core), Flame,
+                Mesh(centre - heading * (below + core / 2f) + new Vector3(0f, -0.005f, 0f), new Vector2(Look.flameWidth / 3f, core), Flame,
                     Look.coreColour, fade, turn);
             }
         }
-        if (body != null) Mesh(centre, Look.bodySize, body, Color.white, fade, turn);
-        if (plateFrom >= 0 && Find.TickManager.TicksGame - plateFrom < 60 && LaunchKit.Plate(Look) is { } plate)
+        Material? drawn = Staged && LaunchKit.Picture(Look.stageTexPath) is { } stage ? stage : body;
+        if (drawn != null) Mesh(centre, Look.bodySize, drawn, Color.white, fade, turn);
+        // The booster, once dropped: it coasts on with the speed it had, slows and falls back, tumbling, and fades.
+        int sinceStaged = Find.TickManager.TicksGame - stagedTick;
+        if (Staged && sinceStaged < Look.boosterFallTicks && LaunchKit.Picture(Look.boosterTexPath) is { } booster)
+        {
+            float rise = stagedSpeed * sinceStaged - 0.5f * BoosterFall * sinceStaged * sinceStaged;
+            Vector3 at = stagedAt - heading * Look.boosterBelow + heading * rise + new Vector3(0.012f * sinceStaged, 0f, 0f);
+            at.y = altitude - 0.02f;
+            Quaternion tumble = turn * Quaternion.AngleAxis(sinceStaged * BoosterTumbleDegrees, Vector3.up);
+            Mesh(at, Look.boosterSize, booster, Color.white, 1f - (float)sinceStaged / Look.boosterFallTicks, tumble);
+        }
+        if (plateFrom >= 0 && Find.TickManager.TicksGame - plateFrom < 60 && LaunchKit.Picture(Look.plateTexPath) is { } plate)
         {
             float t = (Find.TickManager.TicksGame - plateFrom) / 60f;
             Vector3 at = plateAt + new Vector3(t * 1.2f, 0f, -t * 1.6f);
@@ -279,6 +321,9 @@ public sealed class LaunchPlay
             Mesh(at, new Vector2(Look.plateSize, Look.plateSize), plate, Color.white, 1f - t, Quaternion.identity);
         }
     }
+
+    /// <summary>How fast a dropped booster loses speed, cells a tick a tick, and how fast it tumbles, degrees a tick [authored]. A picture only.</summary>
+    const float BoosterFall = 0.012f, BoosterTumbleDegrees = 1.6f;
 
     static void Mesh(Vector3 at, Vector2 size, Material material, Color colour, float alpha, Quaternion turn)
     {

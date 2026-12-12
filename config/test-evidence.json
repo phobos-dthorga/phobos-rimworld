@@ -653,6 +653,7 @@
     "2395": [{"key": "framework.launch-wind", "expect": {"knots": "> 0"}}],
     "2397": [{"key": "framework.launch-burst", "expect": {"size": "> 0"}}],
     "2398": [{"key": "framework.launch-side-jets", "expect": {"turnDegrees": ">= 2"}}],
+    "2399": [{"key": "framework.launch-staged", "variant": "PhobosRadio_LaunchRocket", "expect": {"heightCells": "> 0"}}],
     "2386": {"parts": {"marked": [{"key": "computing.store-marked"}], "files come to it": [{"key": "computing.store-copied"}]}},
     "2387": [{"key": "radio.recon-read-computer"}],
     "2388": {"parts": {

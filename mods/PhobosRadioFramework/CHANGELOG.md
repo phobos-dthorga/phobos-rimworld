@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.433.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **The satellite rocket drops its booster** (your answer of 13 Dec 2026: "Booster falls away"): about 15 cells up, its lower half falls
+  away and the upper stage flies on. Its two pictures are cut from the rocket's own; nothing new was drawn. The launch is unchanged.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-booster-falls-away-13-dec-2026))
+
 ## [0.431.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

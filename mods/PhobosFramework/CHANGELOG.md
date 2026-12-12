@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.647.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A rocket's booster falls away** (your answer of 13 Dec 2026: "Booster falls away"). When a booster burns out, the rocket's picture
+  becomes its upper stage, its flame moves up to the joint, a ring of gas marks the parting, and the booster falls back, tumbling and
+  fading. Every figure is authored. For modders: the look's stageTexPath, stageNozzleBelow, boosterTexPath, boosterSize, boosterBelow and
+  boosterFallTicks, with boosterTicks.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-booster-falls-away-13-dec-2026))
+
 ## [0.645.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
