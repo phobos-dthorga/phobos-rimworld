@@ -1,0 +1,209 @@
+# Client states, wars and diplomacy (12 Dec 2026)
+
+**Status (12 Dec 2026):** design only; nothing is built. Client states are designed first and in full (CS1 to CS14); moving a save off
+RimPacts is designed with them (MV1 to MV7); wars (WR1 to WR8) and diplomacy (DY1 to DY6) are written as directions, to be designed in
+full once the client states are settled. Seven questions are on the Decisions page ([the cards](#questions-for-the-owner)).
+
+**Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
+missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
+client states first."** [O] It carries on the owner's plan of 9 Dec 2026 to retire RimPacts "as soon as ours becomes greater than it",
+with "a migration module of some sort too" ([living-economy.md](living-economy.md), EC18 and EC19).
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
+read in the game's code, our code, another mod's code or the owner's save. Every figure marked [A] is a ballpark to tune in play.
+
+## Read this first
+
+- **Keep RimPacts on until ours does all three** (client states, wars, diplomacy) [A]. It is healthy: updated 11 Dec 2026, its author
+  answering comments on 12 Dec, 22,116 subscribers [C, `workshop-research.py report`, 12 Dec 2026]. Retiring it is the owner's choice for
+  design reasons (its dice), not because it is abandoned.
+- **Never switch RimPacts off on the owner's save before the migration has run** [C]. The owner's client state, the **Ryūmon
+  Protectorate**, is a faction made from RimPacts' own faction type (`Rpt_Puppet_Industrial`, "client union"), with six towns: Barracuda's
+  Stream, Bluffhurst, Crockett, Orange Bringa, Toxo and Youko (save PG20). `query-save.py mods` says RimPacts "adds 3 factions to this
+  world: removing it can break the save" (the Protectorate and two mercenary factions). With the faction type gone, the game would most
+  likely drop the faction and its towns; read in code, not seen.
+- **The owner's world is in a RimPacts World War** (since tick 47,760,001; living-economy.md). During one, RimPacts books captured towns as
+  occupied rather than handed over. A migration in the middle of one needs a choice ([card 6](#questions-for-the-owner)).
+- **One system at a time** [A]. Ours never runs client states, wars or treaties while RimPacts runs its own: two systems quietly
+  disagreeing is the fault the living economy was designed to avoid. While RimPacts is on, ours reads it (as `FactionWars` already does)
+  and the migration hands over.
+- **Honest data, never dice** [O, the shared rule `external/phobos-modkit/rules/designs.md`]. RimPacts' client states are mostly not dice
+  (founding, tiers, buildings and orders are rules and silver), but its wars are: every offensive is a weighted pick of a target and a
+  `Rand.Chance(win)`, peace is a roll each quarter, alliances form and break at 30 and 40 in 100. Ours settles each from measured facts
+  ([where randomness stays](#where-randomness-stays)).
+- **The storyteller rule holds** (`src/AGENTS.md`). Client states, wars and treaties never add, size, swap or bring forward a threat to the
+  colony. A war between other factions, or at a client's town, is the world's, not a raid on the player; a raid on the colony stays the
+  storyteller's choice, and ours may only give it an origin ("they come from the war in the south").
+
+## What RimPacts does today [C]
+
+**wowgag's [[WG] RimPacts - Diplomacy Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3762723122)** (Steam Workshop).
+Read in its decompiled build of 10 Dec 2026 (`.local/decompiled/RimPacts-1.7-2026-12-10`, summarised here in our own words; no code
+copied) and its installed Defs. Its figures are wowgag's authored balance, not ours. No public source exists for it.
+
+### Its client states ("puppet" in its code)
+
+| What | How it works | Where |
+| --- | --- | --- |
+| **One at a time** | A single slot. A second can be founded only once the first has lost its last town | `puppetFaction`, `CanCreatePuppet` |
+| **Founding** | Needs the research "puppet statecraft" (3,000, industrial, after microelectronics), the "Faction dynamics" setting, a town of the player's, and 3,000 silver. The player picks an empty tile 5 to 20 tiles from one of their towns; a new faction is made from its tribal client type, with one town | `CreatePuppet`, `PuppetTileValid`, setting `puppetMaxTiles` 20 |
+| **Other ways in** | Some race-scenario events make one from a captured town | `N6PuppetBypass` |
+| **A new faction, held fast** | Every day its goodwill and trust are set back to 100, the player's ideology is put on it, and five treaties are signed with no end (non-aggression, defence, trade, passage, alliance). It cannot be dissolved, rebel, join a civil war, or be attacked by the player | `EnsurePuppetRelation`, `SignPuppetTreaties`, `Patch_PuppetUnattackable` |
+| **The leader** | A generated stand-in, or one of the player's colonists sent as an envoy, who stays at least a quarter. **Without the colonist it is "headless"**: most orders are refused, every attack on it wins, and its quarterly events stop | `SendPuppetLeader`, `PuppetLeaderRequired`, `puppetHeadless` |
+| **Tiers** | Tribal, medieval, industrial, spacer, ultra. To rise: pay to unlock the next step (1,000, 2,500, 5,000, 10,000 silver; 5 days; research for the top three) and hold enough towns (2, 3, 5, 8, or a share of the median faction's towns). **Rising swaps the faction's type** to the next client type, on the live faction | `PuppetNodeCost`, `PuppetTierNeed`, `ApplyPuppetTier` |
+| **Growth** | Mostly from the player's conquests: **once a client exists, every NPC town the player's side beats is handed to it** instead of falling. It never settles on its own; the player trains settlers (1,000 silver, 15 days each, tier + 1 in its whole life) and places each town | `TryPuppetCapture`, `FoundPuppetSettlement` |
+| **Works** | Seven abstract buildings, not on any map: labour office, barracks (more troops when it sends aid), fortress (stronger defence), immigration bureau, arsenal (better troops), general staff (better attacks), transport ministry (cheaper roads). Paid in silver, built in days; four slots | `RptPuppetBuildingDef`, `PuppetPowerSlotMax` |
+| **Orders** | Declare war on a bordering faction; order an attack on a town; a stance (default, passive, expansionist); which factions it may attack; labour tribute (a worker for 5 days); up to three policies (conscription, arms aid, border watch, trade control, roads, and others) | `DeclarePuppetWar`, `OrderPuppetAttack`, `puppetStance`, `ImpvPuppetPolicyOn` |
+| **Its events** | Eleven quarterly events (a governor's report, a festival, a border rival, a jealous ally), each a roll at 8 to 20 in 100 | `ImpvPuppetQuarter` |
+| **In wars** | Joins every war the player declares; its own wars score deeds and end at ±100 or by a peace roll; it counts as a great power for World Wars at spacer tier | `JoinPuppetToPlayerWar`, `TryPuppetPeace` |
+| **Its window** | A section on RimPacts' tab, and a manager window: Manage, Culture, Buildings, Policies, Targets | `Window_RptPuppet` |
+
+### Its wars and diplomacy, in short
+
+- **NPC wars** start each quarter by a weighted pick of attacker and target, up to a cap; each war gets a number of offensives drawn from a
+  Poisson spread, each on a picked town, each won by `Rand.Chance` of a chance built from tech, power and support, then razed or captured
+  by a second roll. Peace is a quarterly roll (20 in 100, more later). Absorption takes a beaten faction once it is down to a quarter of
+  its towns.
+- **The player's wars** need a cause (a refused ultimatum, a spy's find); a war score from real deeds (a town taken +18, a defence won +5)
+  ends the war at ±100 and sets the terms. The score's drift uses no dice; the foe's acceptance of peace does.
+- **World Wars** come when recessions have lasted, two great powers exist and ten years have passed, by a roll that grows each quarter;
+  two blocs are formed by strength, with no dice; towns are occupied, a peace conference shares out the losers' towns.
+- **Treaties** exist only between the player and a faction: non-aggression, trade, passage, defence, alliance, tribute (both ways), trade
+  protection. **Signing uses no dice**: trust and goodwill thresholds. NPC offers, defence calls and revolts are rolls.
+- **Embargoes** build an economic pressure from measured ties (routes, monopolies, treaties) and the target's tech, with no dice.
+- **Also there:** courts with named members, hegemons and coalitions, notoriety, new factions and towns, secession, civil wars, spies.
+  The owner named none of these; they are left for later ([DY6](#d-diplomacy-directions-dy1-to-dy6)).
+- **Cost** [C]: one daily block (spread over frames with an 8 ms budget), one quarterly block of 18 steps, a 250-tick gate for pending
+  conquests. The daily and quarterly scans over every town are its heavy part.
+
+### Ours already [C]
+
+| Piece | What it gives this design |
+| --- | --- |
+| `FactionWars` (Framework 0.461.0) | Who is at war with whom: RimPacts' list where it runs, the game's hostility otherwise. **The seam ours plugs into** |
+| `TownOwners` (LR30) | Sees a town change hands, and what that does on the air |
+| `TownKinds` (LR28) | A town's kind and size: how many people make, fight and buy |
+| `TownSavings` (LR29), `MarketMemory` | A town's money and the colony's trade with it, measured |
+| The living economy (EC1 to EC7, built) | Each town's output and its verdict (hard times, ordinary, boom), measured |
+| Ground traffic (LR32 to LR38), traffic at sea (LR39 to LR45) | Caravans and ships really moving between towns, robbed or met |
+| [Help at a friendly town](town-help-by-radio.md), [help by radio and favours](radio-help-and-favours.md) | Towns that call the colony, and favours owed both ways |
+| The colony gazette, the Ledger's Almanac | Where the colony reads what happened |
+| `StoryMercy` | The storyteller's own measure, for anything that must follow its pace |
+
+## The rows
+
+Each row answers the four questions of the shared design rules: what it **lets** the player do, what it **stops**, what it **changes**,
+and what else **notices** it.
+
+### A. Client states (CS1 to CS14)
+
+| Row | What | The four questions | Cost |
+| --- | --- | --- | --- |
+| CS1 | **Several client states, not one** [A; card 1]. Each is its own faction, with its own towns, governor and loyalty. No fixed limit: what holds them back is honest, each needs a governor (CS4) and its loyalty is harder to keep the more the colony asks of all of them (CS5) | **Lets** a colony build a real sphere. **Stops** a single slot being the ceiling. **Changes** expansion from "found one" to "hold many". **Noticed by** other factions, wary of a colony with many clients (DY2) | Per client: one daily look (CS5) |
+| CS2 | **Founded by the colony** [A; card 2]. A founding party goes out to an empty tile: real people (colonists who leave for good, or recruits, prisoners who agreed, refugees taken in) and real goods carried there (a founding kit of food, tools, building stuff, a radio set if it should talk to you). No silver price. The research gate stays (the ideas of running a state) | **Lets** a colony plant a town where it wants one. **Stops** a client appearing from a payment. **Changes** who is worth recruiting. **Noticed by** the colony (people gone), the new town on the map, the gazette | Once, at founding |
+| CS3 | **A town that asks to join** [A; card 2]. A town whose measured ties to the colony are strong (trade by value, gifts, help sent when it called, a shared enemy) and whose own faction fails it (beaten in war, in hard times by the economy's verdict while the colony prospers, cut off by roads lost) may ask to become the colony's client. **It asks; the colony chooses.** Its old faction takes it as a loss (goodwill, possibly war) | **Lets** good neighbourliness grow into a sphere. **Stops** clients coming only from conquest. **Changes** what help and trade are worth. **Noticed by** its old faction, the radio (the request comes by radio where the town has a set), the gazette | One check per town with ties, weekly |
+| CS4 | **Taken in war** [C, as RimPacts; card 2]. A town the colony's side beats can be handed to a client instead of falling, as RimPacts does today. With several clients, the nearest one takes it, or the player chooses | **Lets** conquest build the sphere. **Noticed by** the town's old faction, the region's wars | At the battle's end |
+| CS5 | **A governor, a real person** [A; card 7]. Each client has a governor: one of the colony's people sent there, or a local leader. **Without a colonist it still works**, unlike RimPacts' "headless" client, but a local leader has their own mind (their traits and the town's mood set how far they follow the colony). A colonist governor's skills matter: Social for loyalty, Intellectual for growth (CS8), Construction for works (CS9), Shooting or Melee for its defence | **Lets** a colonist's career matter at the world's scale. **Stops** the client being a menu with no face. **Changes** who the colony can spare. **Noticed by** the colony (a person away for seasons), the client's towns, its radio voice (the governor is who answers) | Read when asked; no tick |
+| CS6 | **Loyalty, measured, never pinned** [A; card 3]. One figure per client, from parts shown on its page: **protection** (calls for help answered or ignored, CS11), **burden** (what was asked, against what it makes, CS10), **prosperity** (the economy's verdict for its towns), **kinship** (shared ideology, the governor's Social), **the colony's name** (towns the colony razed, promises broken, DY2) and **time** (old ties hold better). Each part is a saved running figure, moved when its fact happens | **Lets** the player see why a client is restless and mend it. **Stops** loyalty being free. **Changes** how hard a colony can lean on its clients. **Noticed by** the client's governor and voice on the radio, the gazette ("unrest in Toxo"), its rivals | Each part moved by its event; one daily sum per client |
+| CS7 | **Breaking away** [A; card 3]. Low loyalty first shows as warnings (the governor's reports), then smaller levies and slower works, then a demand for more say, then a break: the client becomes an independent faction, goodwill set by how it was treated. **Risk: moderate** [A]: the player can lose a whole client, but only after seasons of warnings they can read and answer. So its setting starts on ("Client states may break away"). Also a **grant of independence** by the player, which RimPacts lacks: the client goes free as a friend | **Lets** neglect have a cost and freedom be a gift. **Stops** a sphere held for nothing. **Changes** the late game: clients to keep, not collect. **Noticed by** the world (a new faction), the gazette, the radio | A step at most once a quadrum per client |
+| CS8 | **Rising in tiers by what it has** [A]. Tribal to ultra as RimPacts, but by real measures: towns and people held (`TownKinds`), what it makes (the economy's output) and **what it has learned**: research the colony shares (by radio or by books and data carried there), parts and machines delivered. No unlock fee. Rising swaps its faction type, as RimPacts does on the live faction today [C], to a client type of ours for that tier, so its people and gear follow | **Lets** the colony lift a client up. **Stops** tiers bought with silver. **Changes** what shared research and trade goods are for. **Noticed by** the client's people (better gear, better sets), its enemies (it fights better), the radio (its towns' sets improve, LR3) | One daily check per client; the swap rare |
+| CS9 | **Works in its towns** [A]. RimPacts' seven works in a form of ours: barracks, fortress, arsenal, roads office, immigration office, workshop, **and ours: a radio station, a landing field and a harbour**. Each is built by the client's own people from goods it has or the colony sends, takes days by its labour, and is shown on the town's card (and on the world map where its icon can show it, under the shared rule that a picture never shows what is not there). A landing field keeps fuel for the colony's aircraft, as RimPacts' shuttle stock does; a radio station gives the client a voice (LR1); roads speed ground traffic (LR32) | **Lets** the player build up the sphere's reach. **Stops** works from silver alone. **Changes** where the colony's aircraft and boats can go. **Noticed by** aircraft, boats, caravans and radios that use them | A work's days counted daily |
+| CS10 | **What the colony can ask** [A]. Levies of fighters (real pawns, numbers from its people and barracks; those who die are gone from its towns and its loyalty); workers for a while; **goods from what it really makes**, never silver from nothing; an attack on a town; to hold back from a faction; to settle new ground; landing rights. Each ask moves the burden part of loyalty (CS6) | **Lets** the sphere help the colony. **Stops** free troops and free silver. **Changes** what a strong client is worth. **Noticed by** its towns (fewer people, fewer goods), loyalty, the gazette | When asked |
+| CS11 | **What a client asks of the colony** [A]. When one of its towns is attacked in the region's wars, or in hard times, it calls: by radio where it has a set, by a rider or letter where it does not (slower). The colony may send people, vehicles, aircraft, goods. **Answering raises protection; ignoring lowers it.** The fight is at the client's town; going there is the player's choice, never a threat sent to the colony | **Lets** loyalty be earned. **Stops** a client being only a source. **Changes** why the colony keeps aircraft and radio watch. **Noticed by** the client, its attacker, the gazette, the radio log | When it happens |
+| CS12 | **Orders travel** [A; card 4]. An order reaches a client by radio if it has a set the colony can reach (our radio links, LR1), or by courier or caravan otherwise (its real travel time). A client the colony cannot reach acts on its governor's judgement | **Lets** radio links matter at the world's scale. **Stops** instant command over a continent. **Changes** where the colony builds masts and relays. **Noticed by** the radio log, the governor | One link check per order |
+| CS13 | **Its page** [A]. A window of ours (the UI kit): Overview (loyalty and its parts, with **graphs over time**, as the owner asked for the economy), Towns, Governor, Works, Asks (both ways), Wars. Every button stays in view, greyed with its reason, when it cannot be used now (the shared rule) | **Lets** the player read a client at a glance. **Noticed by** the player | Drawn only when open |
+| CS14 | **Its end** [A]. A client ends when it has lost its last town, or breaks away (CS7), or is granted independence. Its people do not vanish: a beaten client's towns go to whoever took them, as `TownOwners` already follows | **Noticed by** the world, the gazette | Once |
+
+### B. Moving a save off RimPacts (MV1 to MV7)
+
+The owner's "migration module", for players "who wish to migrate from RimPacts and to our own mod(s)" [O, 9 Dec 2026]. Run once per
+save, **while RimPacts is still on**, then the player saves and switches RimPacts off.
+
+| Row | What | The four questions | Cost |
+| --- | --- | --- | --- |
+| MV1 | **A look first** [A]. Before anything moves, a report of what would: each client, its towns, governor, tier, works; each war, truce and treaty; what is lost (below). The same report as a Companion page, from the save | **Lets** the player see the move before making it. **Stops** a surprise. **Noticed by** the player | Once |
+| MV2 | **Client states change type** [A]. Each RimPacts client faction has its type changed in place to ours for its tier (as RimPacts itself swaps types on a live faction), so its towns, people and number stay. The Protectorate keeps its name, colour and six towns | **Stops** the faction and its towns vanishing when RimPacts goes. **Noticed by** the world map (same towns), `TownOwners` (no change of owner) | Once |
+| MV3 | **What carries across** [A]. Tier, governor (the colonist sent, or the stand-in as a local leader), settlers waiting (as people ready to found, CS2), works mapped by kind (barracks to barracks, fortress to fortress, transport to roads office; the labour office and general staff have no form of ours yet and are refunded as goods), loyalty starting high, for a client RimPacts held at 100 | **Lets** the owner keep what they built. **Noticed by** the client's page | Once |
+| MV4 | **Wars, truces, alliances and treaties** [A]: who is at war with whom, truces and their end, alliances, and the player's treaties with their expiry, read as plain facts and rebuilt in ours (EC19, widened). RimPacts' scores, plans and quarterly timers are not carried: ours measures afresh | **Stops** a migration making a world at war look peaceful (EC19). **Noticed by** `FactionWars`, the region's wars | Once |
+| MV5 | **A World War** [A; card 6]. Ours has none to run it. Either the move waits until it is over, or it ends the World War at migration as a ceasefire on present lines, each occupied town going to its occupier | **Noticed by** every faction in the blocs | Once |
+| MV6 | **Its marks on people** [C, PG20]: RimPacts' health conditions on pawns (facility benefits 159, war footing 100, war staff 99, a rising nation's vigour 32, weather tolerance 21, war measures 9, company officer 5) are taken off cleanly, so the game does not drop them with errors. **Its two mercenary factions** (hired mercenaries, an industrial mercenary company) have no form of ours: the look (MV1) names them, and their people go home first | **Stops** a log storm after RimPacts goes. **Noticed by** the player (named in the look) | Once |
+| MV7 | **A check afterwards** [A]: `query-save.py checks` gains a check that no faction's type is missing, and `query-save.py mods` should then say RimPacts adds no factions. **Risk of the whole move: high** [A]: a fault could lose a faction at once. So it is the player's choice, never automatic, with the look first and a save before | **Noticed by** the gate's save checks | Once |
+
+### C. Wars (directions; WR1 to WR8)
+
+To be designed in full after the client states. The shape [A]:
+
+| Row | What |
+| --- | --- |
+| WR1 | **A war list of ours**: `FactionWars` gains our own list, used when RimPacts is absent; the game's hostility stays the fallback |
+| WR2 | **Wars from causes**: a tension figure per pair of neighbouring factions, from facts: borders pressing (towns near each other), hunger beside plenty (the economy's verdicts), old losses (towns taken, by `TownOwners`), ideology at odds, raids on each other's caravans (LR37). War when tension passes a line and the side that would start it is strong enough to hope |
+| WR3 | **Fought by strength, not a coin** [A]: an attack on a town is settled by measured strength (people by town size, tech, garrison and fortress, what its towns make to keep it going, the distance and roads between, the season and weather), and when the sides are close, **a siege that lasts** instead of a roll. A battle the player joins is played on the map, as now |
+| WR4 | **Ending from exhaustion**: losses and hard times measured; peace when a side's cost passes what it could gain; a truce after |
+| WR5 | **The player's wars**: a cause needed, as RimPacts; a war score from real deeds (RimPacts' already uses no dice, and its shape is kept); terms from the score |
+| WR6 | **Felt on the radio**: the living region's beats ([LR17 to LR19](living-region.md#d-in-tune-with-the-storyteller)): tension, flights stopping, strikes, people on the road, truces |
+| WR7 | **Clients in the wars**: they join the colony's wars where loyal and able (CS6), fight their own, and call for help (CS11) |
+| WR8 | **Alliances of many** (World Wars in a form of ours): blocs from alliances that already exist, never formed by a roll. Later, and only if the owner wants them back |
+
+### D. Diplomacy (directions; DY1 to DY6)
+
+| Row | What |
+| --- | --- |
+| DY1 | **Treaties** of ours: non-aggression, trade, passage, defence, alliance. Signed by trust and goodwill thresholds, as RimPacts (which uses no dice there); **talks happen over the radio desk** where a link exists, or by an envoy, a real pawn, where it does not |
+| DY2 | **Trust from kept promises**: a treaty kept adds; one broken takes, and others hear of it by radio and the gazette |
+| DY3 | **Offers from need**: a faction offers trade when it is short of what the colony makes, defence when a neighbour presses it, never at random |
+| DY4 | **Embargo**: RimPacts' pressure from measured ties is already honest; ours reads the economy's real trade with that faction |
+| DY5 | **Corridors and truces through the colony** (LR26, LR27): one side asks to pass over; a truce is made at the colony's radio desk |
+| DY6 | **Left for later**: courts, hegemons, coalitions, notoriety, spies, civil wars. The owner named none of them; each waits for their word |
+
+## Where randomness stays
+
+| What | Why it stays |
+| --- | --- |
+| A battle the player fights on a map | It is the game's own combat |
+| Names of new towns, factions and people; a generated local leader | The game's generators; a name carries no consequence |
+| Who a levy's fighters are (their kind is from the client's tier; the person is generated) | The game holds no person until one is made |
+
+Nothing else here rolls. Where RimPacts rolls (offensives, peace, alliances, events, offers, revolts), ours has a measured cause above.
+
+## Settings, with their risk
+
+| Setting [A] | Risk and why | Default |
+| --- | --- | --- |
+| Client states may break away (CS7) | **Moderate**: a whole client can be lost, but only after seasons of readable warnings | On |
+| Towns may ask to join (CS3) | **Low**: the colony chooses; the old faction's anger is told before the choice | On |
+| Moving from RimPacts (MV) | **High**: a fault could lose a faction at once | Not a setting: a one-off choice, never automatic, with a look first |
+
+## Cost [A]
+
+The radio framework's first rule is performance; this design states its cost before it is built.
+
+- **Per client, once a day**: one sum of its loyalty parts, one tier check, its works' days. A handful of clients: microseconds.
+- **Loyalty parts**: moved by their event (a call answered, a levy taken, a verdict turned), never by a scan.
+- **Towns asking to join (CS3)**: once a week, only towns with measured ties to the colony (a few dozen of about 480).
+- **Wars (later)**: tension per pair of neighbouring factions once a quadrum; an attack settled once, by figures already kept (town
+  size, output). Nothing per tick, nothing per frame.
+- **Measured before and after with `perf.py`** on the owner's colony when built (ask first).
+
+## Questions for the owner
+
+On the Decisions page (`config/decisions.json`), each with the agent's lean:
+
+1. `cs-how-many`: one client state, or several?
+2. `cs-born`: which ways a client state can come to be?
+3. `cs-loyalty`: measured loyalty that can break away, measured that only weakens, or pinned as RimPacts?
+4. `cs-orders-travel`: do orders travel by radio or courier, or arrive at once?
+5. `cs-home`: which mod holds this?
+6. `mv-world-war`: the migration during a World War: wait for its end, or a ceasefire on present lines?
+7. `cs-governor`: must a governor be a colonist, as RimPacts?
+
+## An order of slices [A]
+
+1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
+2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel).
+3. **The move from RimPacts**: MV1 to MV7, so the owner's save can carry the Protectorate across.
+4. **Restless and free**: CS3, CS7 (towns asking to join, breaking away, independence).
+5. **Wars**: WR1 to WR7, designed in full first.
+6. **Diplomacy**: DY1 to DY5, designed in full first.
+7. **Then RimPacts can go**, on the owner's word.
+
+Each slice waits for the owner's word.
