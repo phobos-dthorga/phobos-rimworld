@@ -99,4 +99,8 @@
   <PhobosRadioRecon_Fuel>Fuel for {TURNS} more turns: a close look of a place up to {TILES} tiles off its track turns it there, and uses one.</PhobosRadioRecon_Fuel>
   <PhobosRadioRecon_FuelNone>Out of fuel: it takes close looks only of places along its track.</PhobosRadioRecon_FuelNone>
   <PhobosRadioRecon_FuelOut>{SATELLITE} has used the last of its fuel. From now on it takes close looks only of places along its track.</PhobosRadioRecon_FuelOut>
+  <!-- Radio 0.416.0 (RS23): the satellite dazzler. -->
+  <PhobosRadioDazzle_Waiting>Waiting for a hostile satellite's pass; it draws {WATTS} W while it blinds one.</PhobosRadioDazzle_Waiting>
+  <PhobosRadioDazzle_Blinding>Blinding {SATELLITE}.</PhobosRadioDazzle_Blinding>
+  <PhobosRadioDazzle_Blinded>{DAZZLER} blinded {SATELLITE} over {HOME}: it took no picture this pass.</PhobosRadioDazzle_Blinded>
 </LanguageData>

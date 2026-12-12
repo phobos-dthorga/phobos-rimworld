@@ -73,6 +73,14 @@ public static class WatcherSightings
             // RS22, darkness: the camera's own least light (RS1).
             if (!ReconRule.Lit(GenCelestial.CelestialSunGlow(map.Tile, Find.TickManager.TicksAbs), rules.leastSunGlow)) continue;
             lastTaken[(satellite.ID, map.uniqueID)] = now;
+            // Radio 0.416.0 (RS23): a dazzler of the colony's, powered under the open sky, blinds a known hostile one for this pass: no picture.
+            if (satellite.KnownToPlayer && faction.HostileTo(Faction.OfPlayer) && CompSatelliteDazzler.ReadyOn(map) is { } dazzler)
+            {
+                Messages.Message("PhobosRadioDazzle_Blinded".Translate(dazzler.parent.LabelCap.Named("DAZZLER"), satellite.Label.Named("SATELLITE"),
+                    map.Parent.LabelCap.Named("HOME")), dazzler.parent, MessageTypeDefOf.PositiveEvent, historical: false);
+                if (Seen.Wants("radio.dazzler-blinded", dazzler.parent)) Seen.Note("radio.dazzler-blinded", dazzler.parent, satellite.Label + " over " + map.Parent.LabelCap);
+                continue;
+            }
             var seen = new List<Thing>();
             int hidden = 0;
             foreach (Building building in map.listerBuildings.allBuildingsColonist)

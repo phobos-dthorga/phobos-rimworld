@@ -2,37 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "recon-rs23-shoot-down",
-      "question": "How should the colony end a hostile faction's satellite watch (RS23)?",
-      "context": "Others' recon satellites are built (Radio Framework 0.413.0 to 0.415.0): factions launch them, a hostile one's pictures aim raids, and a roof, smoke or the dark hide from a pass. RS23 is the way to end a watch. We have no weapon that reaches orbit (RD34, a ground-to-orbit missile, is design only). IRBM has no licence, so its anti-satellite missile can be an idea only, never its code.",
-      "options": [
-        {
-          "id": "own-missile",
-          "label": "Our own ground-to-orbit missile",
-          "detail": "A launcher behind late research (RD34's idea): it destroys one satellite passing within reach. An act of war: goodwill with its owner falls. One paid picture"
-        },
-        {
-          "id": "dazzler",
-          "label": "A ground dazzler that blinds it for a pass",
-          "detail": "A laser that blinds the camera while it passes over that home: no picture, no war, power hungry. Ends nothing for good. One paid picture"
-        },
-        {
-          "id": "both",
-          "label": "Both: the dazzler first, the missile later",
-          "detail": "A cheap answer early in the game and a final one late"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it: hiding is enough",
-          "detail": "RS23 stays design only"
-        }
-      ],
-      "lean": "own-missile",
-      "why": "It is what the design row asks for, works without any other mod, and gives orbit radar (RD33) a use beyond finding things; a dazzler is a fine later addition",
-      "from": "docs/development/recon-satellites.md",
-      "asked": "2026-12-12"
-    },
-    {
       "id": "computers-disk-wear-setting",
       "question": "Should \"Parts of working machines wear\" reach a computer's disks too (CK8), now that computers are machines on the one systems model?",
       "context": "The owner's rule of 12 Dec 2026 puts the computers kit on the shared model, built rules included. Under the model, wear off means nothing wears through use. A disk is a part of a working machine, so with wear off it would never fail of age and lose no data that way; fire, a raid or a hit still could. The owner's card of 10 Dec 2026 gave data loss no setting of its own, and no setting is added either way.",

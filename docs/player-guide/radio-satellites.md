@@ -109,6 +109,8 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **By day it pictures your generators, batteries and turrets under the open sky**, and a message says how many it saw and how many were
   hidden. **A raid from that faction within five days goes for those first**, and its letter says so.
 - **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. The planner gives each pass's time.
+- **The satellite dazzler** (research: Satellite dazzler) blinds a hostile satellite you know of as it passes over its home, so it takes no
+  picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass.
 - **The setting "Hostile satellites aim raids"** (Satellites, on by default) turns the aiming off; they then only watch.
 - **With "Orbital objects are found only by radar" on**, you learn of one only when a surveillance radar finds it.
 - **The setting "Other factions launch recon satellites"** (Satellites, on by default) stops new launches.

@@ -1,0 +1,43 @@
+[
+ {
+  "name": "dish-feed-x2",
+  "title": "X-band feed for the satellite dish, second round (PhobosRadio_UpgradeDishXBandFeed)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+    "role": "the 3 m dish this feed assembly sits at the focus of, seen from the front: its style (thick near-black outline, soft flat cel shading, fine clean detail) and its colours (cream panels, steel grey rim and fittings, near-black outlines) only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_UpgradeDishXBandFeed: the X-band feed fitted to the 3 m satellite dish, drawn on the dish's turning head at the focus where its four strut tubes meet, in place of its plain feed",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFeedX.png",
+   "size": "a turning part drawn at 0.6 cells on a dish face of 3 cells; requested at 1024, shipped at 128",
+   "why": "drawn on a building in the game world, so the paid service; the owner rejected the first round's try (dish-feed-x, 'I feel this does not do the dish in question, justice') and chose three tries at high quality for this round",
+   "turns_about": {
+    "1": [
+     502,
+     496
+    ],
+    "2": [
+     507,
+     492
+    ],
+    "3": [
+     510,
+     500
+    ]
+   }
+  },
+  "prompt": "ORTHOGRAPHIC FRONT VIEW. Camera looking straight down the axis of a satellite dish's feed assembly, from directly in front of it, as if standing inside the dish looking at its focus. Flat, square-on, no perspective, no side of any barrel shown.\n\nCreate an ORIGINAL game sprite: the X-band feed assembly that sits at the focus of a 3 metre satellite dish, a fine piece of microwave equipment. The reference image is the dish it sits on, seen from the front: match its style and its colours only (cream panels, steel grey metal, near-black outlines), not its shape.\n\nSquare canvas, plain pure white background. The assembly is centred and fills about 90 percent of the canvas.\n\nThe assembly, from the front:\n- A round steel grey mounting plate, a flat disc with a thick near-black outline and a slightly darker bevelled rim, filling most of the canvas. At its edge, exactly at 12, 3, 6 and 9 o'clock, four small square steel lugs stick out, each with one round bolt, where four strut tubes attach.\n- In the exact centre of the plate, the round mouth of a corrugated feed horn, about half the plate's width: a ring of three or four narrow stepped steel grooves around its rim, light and mid grey, and its mouth covered by a smooth domed cream radome cap, off-white like the dish's cream panels, with a soft highlight and a thin dark seam ring where it meets the horn. A small ring of tiny bolts around the horn's flange.\n- Beside the horn on the plate, at the lower right, a compact rectangular steel grey downconverter box with a near-black outline, a row of small parallel heat-sink fins on its face, two tiny bolts, and a small round coax connector on its end.\n- A short thick near-black coax cable running from that connector in a gentle curve to the horn's flange.\n\nValues: light and readable, mostly cream and light-to-mid steel grey with near-black outlines; NOT a dark disc, no large black areas. Fine, clean detail that still reads when shrunk to about 115 pixels wide.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

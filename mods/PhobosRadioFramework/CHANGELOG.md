@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.416.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **The satellite dazzler** (your choice: the dazzler first, the missile later; automatic while powered). A 2x2 building after the new
+  research **Satellite dazzler** (recon satellites and laser links). While it has power and stands under the open sky, a hostile recon
+  satellite you know of that passes over its home takes no picture of it: a message says so, and the next raid has nothing new to aim by.
+  It draws 150 W waiting and 6 kW while it blinds a pass. It cannot aim at a satellite you have not found, and blinding one starts no war.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.415.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
