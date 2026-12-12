@@ -287,6 +287,48 @@ public static class ClientStates
         return faction;
     }
 
+    /// <summary>
+    /// An existing faction made a client state of ours (Radio 0.446.0; the move off RimPacts, MV2 and MV3): its type set to ours for its tier, its towns
+    /// recoloured and their people counted as the town's kind draws them, a colonist governor kept in the world as the colony's own, its age taken from its
+    /// oldest town (so time's part of loyalty is honest), and its loyalty measured from its parts as any client's is. Null where client states are off,
+    /// or the faction is already a client.
+    /// </summary>
+    internal static ClientState? Adopt(Faction faction, int tier, Pawn? governor, int settlers = 0)
+    {
+        if (Store is not { } store || store.Of(faction) != null || TierDef(tier) is not { } def) return null;
+        List<Settlement> towns = Find.WorldObjects.Settlements.Where(t => t.Faction == faction).ToList();
+        var people = towns.ToDictionary(static t => t, static t => TownKinds.Of(t)?.People ?? 0);
+        faction.def = def;
+        int founded = towns.Count > 0 ? towns.Min(static t => t.creationGameTicks) : Find.TickManager.TicksGame;
+        var client = new ClientState { faction = faction, founded = System.Math.Max(0, founded), tier = Mathf.Clamp(tier, 0, TierCount - 1) };
+        store.ClientsList.Add(client);
+        foreach (Settlement town in towns)
+        {
+            store.SetPeople(town, people[town]);
+            Recolour(town);
+        }
+        // Settlers trained and waiting (RimPacts keeps only their number) join the people of its largest town [A].
+        if (settlers > 0 && towns.OrderByDescending(t => people[t]).FirstOrDefault() is { } largest) store.SetPeople(largest, people[largest] + settlers);
+        if (governor is { Dead: false })
+        {
+            Find.WorldPawns.ForcefullyKeptPawns.Add(governor);
+            client.governor = governor;
+        }
+        if (faction.leader == null || faction.leader.Faction != faction) faction.TryGenerateNewLeader();
+        client.loyalty = ClientStateRule.Loyalty(client.parts = PartsOf(client), F);
+        store.Changed();
+        return client;
+    }
+
+    /// <summary>A finished work in a client's town, as if its people had built it (the move off RimPacts, MV3). False where one is there already.</summary>
+    internal static bool AddFinishedWork(Settlement town, PhobosClientWorkDef def)
+    {
+        if (Store is not { } store || store.Works.Any(w => w.town == town.ID && w.def == def)) return false;
+        store.Works.Add(new ClientWork { town = town.ID, def = def, done = def.labour, finished = true });
+        store.Changed();
+        return true;
+    }
+
     /// <summary>A colonist stays to govern a client (CS5): out of the caravan, kept in the world as the colony's own while they govern.</summary>
     public static void SetGovernor(ClientState client, Pawn pawn, Caravan caravan)
     {

@@ -262,6 +262,75 @@ public static class RimPactsMove
         look.worldWar = war;
     }
 
+    /// <summary>Why the client cannot be moved now, or null (MV2): client states of ours must be on, RimPacts readable, and its client not yet ours.</summary>
+    public static string? ClientRefusal(MoveLook look) =>
+        !ClientStates.Enabled ? "PhobosRadioMove_NeedsClientStates".Translate().Resolve()
+        : look.Problems.Count > 0 ? "PhobosRadioMove_Problems".Translate(string.Join(", ", look.Problems).Named("NAMES")).Resolve()
+        : look.client == null ? "PhobosRadioMove_NoClient".Translate().Resolve()
+        : ClientStates.Of(look.client) != null ? "PhobosRadioMove_AlreadyOurs".Translate(look.client.Name.Named("NAME")).Resolve()
+        : look.ourDef == null ? "PhobosRadioMove_NoOurType".Translate().Resolve()
+        : null;
+
+    /// <summary>What moving the client did (MV2, MV3).</summary>
+    public readonly record struct ClientMoved(ClientState Client, int Works, int Refund);
+
+    /// <summary>
+    /// The client moves to ours (MV2, MV3; the owner's cards of 13 Dec 2026). <b>RimPacts' hold goes first</b>: while it names the faction its client, its
+    /// daily jobs put back goodwill, trust, treaties, a stand-in and its own type, and its patch refuses goodwill changes with it. Then the faction is
+    /// adopted as a client of ours for its tier, keeping its name, colour, towns and people; its colonist governor stays its governor (RimPacts' envoy
+    /// mission for them is dropped, so RimPacts never sends them home by pod); each matched work is built in one town a level, the largest first; and
+    /// the silver of the works with no form of ours comes to the colony by drop pod. Null with <paramref name="refused"/> set where it cannot.
+    /// </summary>
+    public static ClientMoved? MoveClient(out string? refused)
+    {
+        MoveLook look = Look();
+        refused = ClientRefusal(look);
+        if (refused != null || Instance is not { } rp || look.client is not { } faction) return null;
+        // RimPacts' hold: its client, its leader fields and the envoy mission that keeps the governor away.
+        AccessTools.Field(rp.GetType(), "puppetFaction")?.SetValue(rp, null);
+        AccessTools.Field(rp.GetType(), "puppetLeaderPawn")?.SetValue(rp, null);
+        AccessTools.Field(rp.GetType(), "puppetLeaderStandin")?.SetValue(rp, null);
+        if (AccessTools.Field(rp.GetType(), "envoyMissions")?.GetValue(rp) is IList missions)
+            for (int i = missions.Count - 1; i >= 0; i--)
+                if (missions[i] is { } mission && AccessTools.Field(mission.GetType(), "puppetLeader")?.GetValue(mission) is true) missions.RemoveAt(i);
+        if (faction.leader != null && faction.leader.Faction != faction) faction.leader = look.standIn is { Dead: false } standIn && standIn.Faction == faction ? standIn : null;
+
+        if (ClientStates.Adopt(faction, look.tier, look.governor, look.settlers) is not { } client)
+        {
+            refused = "PhobosRadioMove_AdoptFailed".Translate(faction.Name.Named("NAME")).Resolve();
+            return null;
+        }
+        int works = 0;
+        foreach (MoveWork work in look.works)
+            if (work.ours != null)
+                foreach (Settlement town in work.towns)
+                    if (ClientStates.AddFinishedWork(town, work.ours)) works++;
+        int refund = look.Refund;
+        if (refund > 0) Pay(refund);
+        if (Seen.Wants("radio.rimpacts-client-moved"))
+            Seen.Note("radio.rimpacts-client-moved", null, faction.Name + " (" + faction.def.defName + ")", null, new[]
+            {
+                new KeyValuePair<string, double>("towns", look.towns.Count), new KeyValuePair<string, double>("works", works),
+                new KeyValuePair<string, double>("refund", refund), new KeyValuePair<string, double>("loyalty", client.loyalty),
+            });
+        return new ClientMoved(client, works, refund);
+    }
+
+    /// <summary>Silver to the colony's home with the most colonists, by drop pod at its trade spot.</summary>
+    static void Pay(int silver)
+    {
+        if (Find.Maps.Where(static m => m.IsPlayerHome).OrderByDescending(static m => m.mapPawns.FreeColonistsCount).FirstOrDefault() is not { } map) return;
+        var stacks = new List<Thing>();
+        for (int left = silver; left > 0;)
+        {
+            Thing stack = ThingMaker.MakeThing(ThingDefOf.Silver);
+            stack.stackCount = System.Math.Min(left, ThingDefOf.Silver.stackLimit);
+            left -= stack.stackCount;
+            stacks.Add(stack);
+        }
+        DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, stacks, canRoofPunch: false, forbid: false);
+    }
+
     /// <summary>What has no form of ours (MV6): RimPacts' mercenary factions, and its health conditions on people, by kind.</summary>
     static void ReadLosses(MoveLook look)
     {

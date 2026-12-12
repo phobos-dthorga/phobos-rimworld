@@ -13,8 +13,8 @@ town), WW1, WW3 and WW8 (our war list, blocs and relations; Radio Framework 0.42
 weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) and WW4, WW9, WW11 and WW12 (a war grows
 into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
 so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
-([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) is built; the move
-itself (MV2 to MV7) is not yet.
+([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) and the client's move to ours
+(MV2, MV3; Radio Framework 0.447.0, from a dev action) are built; the rest of the move (MV4 to MV7) and its button are not yet.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -558,6 +558,16 @@ Asked by card in the session [O]. The options as put, the chosen one first:
   lines then, not each frame.
 - **RimPacts' World War counts as war** (Framework 0.654.0; row 2430): `FactionWars.AtWar` also reads RimPacts' `wwActive` and
   `wwSideByFaction` (gotchas above). `FactionWars.RimPactsWorldWarSide` gives a faction's side.
+- **Step 2, the client moves to ours** (Radio Framework 0.447.0; row 2439). `RimPactsMove.MoveClient` first clears RimPacts' hold
+  (`puppetFaction`, its leader fields, and the envoy mission that keeps the governor away, so RimPacts never sends them home by pod), then
+  `ClientStates.Adopt` makes the faction a client of ours: its type set to ours for its tier (0 to 4, as RimPacts' tiers), its towns
+  recoloured and their people counted as `TownKinds` draws them, the colonist governor kept as ours, and a leader of its own made where the
+  governor was its leader. **Agent choices** [A]: its age is its oldest town's, so time's part of loyalty is honest rather than a figure set
+  high; settlers RimPacts trained and kept waiting join the people of its largest town; works underway are not carried (none in PG21).
+  `ClientStates.AddFinishedWork` builds each matched work in one town a level, the largest first; the lost works' silver (RimPacts' own
+  price, `CostFor`) comes by drop pod to the colony's home with the most colonists. **Its people's kinds are ordinary** [C, PG21]: RimPacts
+  has no pawn kinds or things in the save, so the faction's people carry across as they are. Runs from a dev action for test colonies only;
+  the move's one button comes with step 4.
 - **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
   of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an

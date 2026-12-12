@@ -8,6 +8,11 @@
   <PhobosRadioMove_ProblemsHeading>What could not be read</PhobosRadioMove_ProblemsHeading>
   <PhobosRadioMove_Problems>RimPacts has changed since this was written, so these could not be read, and the move would refuse until they can: {NAMES}.</PhobosRadioMove_Problems>
 
+  <PhobosRadioMove_NeedsClientStates>Client states are switched off in the settings, so there is nothing of ours to move your client state to.</PhobosRadioMove_NeedsClientStates>
+  <PhobosRadioMove_AlreadyOurs>{NAME} is a client state of ours already.</PhobosRadioMove_AlreadyOurs>
+  <PhobosRadioMove_NoOurType>No client state type of ours could be found for its tier.</PhobosRadioMove_NoOurType>
+  <PhobosRadioMove_AdoptFailed>{NAME} could not be made a client state of ours.</PhobosRadioMove_AdoptFailed>
+
   <PhobosRadioMove_ClientHeading>Your client state</PhobosRadioMove_ClientHeading>
   <PhobosRadioMove_NoClient>You have no client state in RimPacts.</PhobosRadioMove_NoClient>
   <PhobosRadioMove_Client>{NAME}, at RimPacts' tier {TIER}, becomes a client state of ours, a {OURS}. Its {COUNT} towns stay its own: {TOWNS}.</PhobosRadioMove_Client>
@@ -15,7 +20,7 @@
   <PhobosRadioMove_GovernorAway>{PAWN}, your colonist, stays its governor, still away from your colony there.</PhobosRadioMove_GovernorAway>
   <PhobosRadioMove_StandIn>Its stand-in leader, {PAWN}, stays as its local leader.</PhobosRadioMove_StandIn>
   <PhobosRadioMove_NoLeader>It has no leader now; it carries across with a local leader.</PhobosRadioMove_NoLeader>
-  <PhobosRadioMove_Settlers>{COUNT} settlers trained and waiting become people ready to found a town.</PhobosRadioMove_Settlers>
+  <PhobosRadioMove_Settlers>{COUNT} settlers trained and waiting join the people of its largest town.</PhobosRadioMove_Settlers>
   <PhobosRadioMove_Work>{WORK} at level {LEVEL} becomes a {OURS} in one town for each level, the largest first: {TOWNS}.</PhobosRadioMove_Work>
   <PhobosRadioMove_WorkRefund>{WORK} at level {LEVEL} has no form of ours: the {SILVER} silver it cost comes back to you.</PhobosRadioMove_WorkRefund>
   <PhobosRadioMove_RefundSum>In all, {SILVER} silver comes back to your colony.</PhobosRadioMove_RefundSum>

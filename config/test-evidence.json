@@ -656,6 +656,7 @@
     "2377": {"parts": {"to a client": [{"key": "radio.war-town-settled", "variant": "Client"}], "to an ally": [{"key": "radio.war-town-settled", "variant": "Ally"}],
         "given back": [{"key": "radio.war-town-settled", "variant": "Back"}]}},
     "2378": ["radio.war-town-held"],
+    "2439": [{"key": "radio.rimpacts-client-moved", "expect": {"towns": "> 0", "loyalty": "> 0"}}],
     "2429": [{"key": "radio.rimpacts-look", "expect": {"towns": "> 0"}}],
     "2430": [{"key": "framework.rimpacts-bloc-war"}],
     "2431": [{"key": "framework.notice", "variant": "PhobosRadio_WorldWarNews"}],

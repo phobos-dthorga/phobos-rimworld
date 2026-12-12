@@ -22,6 +22,22 @@ public static class ClientStateDebugActions
     /// A town RimPacts' World War marks occupied, handed back to its owner (12 Dec 2026: the owner's client town Toxo, which RimPacts would
     /// not let them free in play). Lists every occupied town; the one picked goes through <see cref="RimPactsOccupation.Free"/>.
     /// </summary>
+    /// <summary>
+    /// The move off RimPacts' second step alone (MV2, MV3), for a test colony with a RimPacts client: the client becomes ours, its works carried and the
+    /// lost works' silver paid. The whole move, with its save prompt, comes as one button in a later step; never run this on a colony you mean to keep.
+    /// </summary>
+    [DebugAction(Category, "Moving off RimPacts: move the client now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void MoveClientNow()
+    {
+        if (RimPactsMove.MoveClient(out string? refused) is not { } moved)
+        {
+            Say("Nothing changed: " + refused);
+            return;
+        }
+        Say(moved.Client.Name + " is a client state of ours now, a " + moved.Client.faction?.def.label + ", loyalty " + moved.Client.loyalty.ToString("0") + "; "
+            + moved.Works + " works built in its towns; " + moved.Refund + " silver dropped at your trade spot.");
+    }
+
     [DebugAction(Category, "Client states: free a town RimPacts marks occupied", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void FreeOccupiedTown()
     {

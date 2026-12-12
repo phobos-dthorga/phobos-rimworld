@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.447.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A RimPacts client can become a client state of ours** (the move off RimPacts, its second step, MV2 and MV3; your cards of 13 Dec 2026).
+  RimPacts lets go of it first, so it never takes it back; then it becomes ours at its tier, keeping its name, colour, towns and people.
+  Your colonist governor stays its governor. Barracks and immigration are built in one town a level, the largest first, and the silver of
+  the fortress, arsenal and labour office comes to you by drop pod. Its loyalty is measured as any client's is, its years counted from its
+  oldest town. For now it runs from a dev action for test colonies; the move's own button comes with its last step.
+
+### For modders
+
+- A dev action under Phobos Radio: Moving off RimPacts, move the client now (test).
+
 ## [0.445.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
