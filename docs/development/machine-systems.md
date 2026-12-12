@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** design only; nothing here is built. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slices 2 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
@@ -215,6 +215,27 @@ listed in [performance savings, round two](performance-savings.md#what-one-syste
 | **3. The first machines** | MS14 (power and the chipper), MS13 | Each measured, with a cost line here |
 | **4. Reactions inside** | MS12: Chemistry's works run as one system kind; one window, log and alert | The plant tests pass unchanged |
 | **5. Then decide** | The owner chooses, with the figures, whether other mods' and the game's buildings follow | The owner's word |
+
+## Slice 1, as built (Framework 0.625.0)
+
+Built 12 Dec 2026 from the hand-off of the same day. **Nothing a player sees changes**: the vehicle tests (1,294) and the core's (2,491, the
+plants' among them) pass unchanged in what they assert; the names of two joined rules changed in four test lines.
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| MS1 | The integrator, the parameter, part-hit and electrical rules, and one wear rule moved into the core's game-free rules. The spec (parameters, quantities, stages, flows), the running state, the context and the flow runner moved into the core's `Machines` folder, with 8 inputs, 11 conditions and 6 effects any machine has | `src/PhobosFramework/Rules/`, `src/PhobosFramework/Machines/` |
+| MS2 | Every Def class, field, defName, saved key and XML class name kept. The moved classes keep the namespace `Phobos.VehicleSystems`, so the 1,046 `Class=` names in our XML read as before; `PhobosVehicleSystemDef`, `SystemState`, `SystemContext`, `VehicleSystemWorker` and the three vehicle bases are thin kinds of the shared ones. The owner's newest save (PG21) holds none of the moved classes' names, and its 774 event lines read under the same key | `Defs/SystemDefs.cs`, `Systems/SystemState.cs` |
+| MS3 | `IMachineHost`: the thing, the air, quantities, a role's health and efficiency, wearing a role, a setting, figures only, the integrator's step. The vehicle comp is a host; each member answers as the comp's own did | `Machines/MachineHost.cs` |
+| MS9 | `WearRule` joins `FailureRule` (breakdown odds) and `PlantWearRule` (the wear setting's factor). **Vehicles do not read the wear setting yet**: that would change what a player who switched it off sees, so it is a question for the owner (`config/decisions.json`) | `Rules/MachineRules.cs` |
+| MS10 | `MachineLog`: one log with its limits (how many lines, how old, how soon the same event is one line). The vehicles' event log and the plants' log keep their own saved forms over it | `Rules/MachineLog.cs` |
+
+**What stayed with the vehicles, and why** [A]: the message, letter, sound, sound loop and fleck effects. Each reads a vehicle's own plumbing
+(the attention alert and its cooldowns, the hot-air wording, the vehicles' sound and fleck emitters). They move with slice 2, when a
+building's messages and noise (MS6) give them a second side to serve.
+
+**For a next game, and for other mods** [A]: another mod's compiled code that names a moved class finds it in `PhobosFramework.dll` now,
+not `PhobosFramework.Vehicles.dll`; XML is not affected. No assembly among the 417 Workshop mods on the owner's machine names one (searched 12 Dec 2026), so no forwarding
+was added.
 
 ## Answered on the Decisions page
 

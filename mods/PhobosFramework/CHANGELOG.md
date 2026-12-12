@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.625.0] - 2026-12-12 - Draft
+
+No setting is new. Nothing a player sees changes.
+
+### Changed
+
+- **One systems model for vehicles and buildings, its first step**: what vehicles run (their figures, the flows between them, their stages,
+  the readings any machine has, the wear rule and the log of what happened) moved into the Framework's core, so our buildings can share it
+  next. A vehicle reads, wears and warns as before, and every save reads as before. For modders: every Def, class name and saved key is
+  unchanged; new shared bases sit beneath the vehicles' own, and a mod's own vehicle inputs, conditions and effects work as before.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
 ## [0.624.0] - 2026-12-12 - Draft
 
 No setting is new. Nothing a player can build changes.

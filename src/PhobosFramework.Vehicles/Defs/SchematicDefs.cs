@@ -78,7 +78,7 @@ public class SchematicNode
     public bool perEngine;
     /// <summary>Shown only while this holds, judged in its system (Framework 0.373.0): a fitting that may or may not be there, such as an
     /// inlet barrier. Null: always, where its system and role are.</summary>
-    public VehicleSystemCondition? shownWhen;
+    public MachineCondition? shownWhen;
     /// <summary>
     /// A cutaway drawn in place of the node's block (Framework 0.375.0; docs/development/vehicle-schematic.md, SC2 and SC7): white region
     /// layers, each tinted by a live reading, drawn in order and fitted to the node without stretching, then <see cref="outline"/> over them.
@@ -144,7 +144,7 @@ public class SchematicPipe
     /// Flows while this holds instead of while the engine runs (Framework 0.382.0), judged in the system of the node it leaves: power in at an
     /// electric vehicle's charging socket while it charges, engine running or not. Its driver must still work. Null: the engine's running.
     /// </summary>
-    public VehicleSystemCondition? when;
+    public MachineCondition? when;
 
     public string Driver => drivenBy.NullOrEmpty() ? from : drivenBy!;
 }

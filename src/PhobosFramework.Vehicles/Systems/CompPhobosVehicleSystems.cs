@@ -125,8 +125,18 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
 /// ticks, which Vehicle Framework calls on every comp) and on the vehicle's own events, catching up on the hours since it last ran.
 /// Draft and move refusals, stat factors, inspect text and gizmos all read the state; the schema's effects change it.
 /// </summary>
-public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch
+public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost
 {
+    // ---- The machine host (Framework 0.625.0; docs/development/machine-systems.md, MS3): what the shared inputs, conditions and effects
+    // read. Each answers as the comp's own member of that name did before, so nothing a vehicle does changes.
+
+    Thing IMachineHost.Thing => Vehicle;
+    float IMachineHost.RoleEfficiency(string role, float missing) => DriveShare(role, missing);
+    void IMachineHost.WearRole(string role, float amount, float shareOfHealth) => WearRole(role, amount, shareOfHealth);
+    bool IMachineHost.FlagOn(string setting) => VehicleSystemsMod.Settings.FlagOn(setting);
+    bool IMachineHost.FiguresOnly => VehicleSystemsMod.Settings.showOnly;
+    double IMachineHost.StepHours => Rules.stepHours;
+
     /// <summary>The looks its fittings' states show (slice 21 of the 6 Dec 2026 round): a carried radar's mast while it is up.</summary>
     public bool ShowsLook(string when) => when == CarriedRadars.MastRaisedLook && CarriedRadars.Raised(Vehicle);
 
@@ -255,7 +265,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (states == null || Tier != DetailTier.Full || Vehicle.Faction != Faction.OfPlayer) return false;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect effect in stage.effects)
             {
                 if (effect is Effect_NoBrakes && effect.Active(context)) return true;
             }
@@ -1126,7 +1136,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 if (q < 0 || state.Def.quantities[q].derivedFrom is not { } inputs) continue;
                 context ??= new SystemContext(this, state);
                 double value = 1;
-                foreach (VehicleSystemInput input in inputs) value *= input.Evaluate(context);
+                foreach (MachineInput input in inputs) value *= input.Evaluate(context);
                 state.values[q] = SystemIntegrator.Clamp(value, state.min[q], state.max[q]);
                 int stage = StageOf(state, q);
                 if (stage == state.stage[q]) continue;
@@ -2299,8 +2309,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (StartSequence.Refusal() is { } starting) return starting;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (!effect.Active(context)) continue;
                 string? reason = effect.LaunchRefusal(context);
                 if (reason != null) return reason;
@@ -2315,8 +2327,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (!Usable || states == null || Vehicle.Faction != Faction.OfPlayer) return;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (effect.Active(context) && effect.LaunchWarning(context) is { } warning)
                 {
                     Messages.Message(warning, Vehicle, MessageTypeDefOf.CautionInput, historical: false);
@@ -2390,7 +2404,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 if (old != null)
                 {
                     context.StageKey = StageKey(state, q);
-                    foreach (VehicleSystemEffect effect in old.effects)
+                    foreach (MachineEffect effect in old.effects)
                     {
                         if (effect.Active(context)) effect.OnExit(context);
                     }
@@ -2408,7 +2422,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                     // Framework 0.383.1: which way it came, for a warning given only on the way down (When_Falling).
                     StageBounds bounds = StageBounds.Of(state.Def.quantities[q]);
                     context.StageFalling = StageRule.EnteredFalling(was, index, bounds.from, bounds.to);
-                    foreach (VehicleSystemEffect effect in entered.effects)
+                    foreach (MachineEffect effect in entered.effects)
                     {
                         if (effect.Active(context)) effect.OnEnter(context);
                     }
@@ -2435,7 +2449,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             StageSpec? current = state.CurrentStage(q);
             if (current == null || hours <= 0f) continue;
             context.StageKey = StageKey(state, q);
-            foreach (VehicleSystemEffect effect in current.effects)
+            foreach (MachineEffect effect in current.effects)
             {
                 if (effect.Active(context)) effect.Apply(context, hours);
             }
@@ -2471,7 +2485,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             foreach (EventRule rule in state.Def.onEvents)
             {
                 if (rule.eventDef != eventDef) continue;
-                foreach (VehicleSystemEffect effect in rule.effects)
+                foreach (MachineEffect effect in rule.effects)
                 {
                     if (effect.Active(context)) effect.OnEnter(context);
                 }
@@ -3374,7 +3388,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (states == null || Vehicle.Faction != Faction.OfPlayer) return null;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect effect in stage.effects)
             {
                 if (effect is not Effect_RefuseDraft refusal || !refusal.Active(context) || refusal.DraftRefusal(context) == null) continue;
                 if (VehicleSystemSounds.ForEngine(this, refusal.sound, refusal.soundPetrol) != null || refusal.crankPuffs > 0) return refusal;
@@ -3389,8 +3403,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (states == null || Vehicle.Faction != Faction.OfPlayer) return null;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (!effect.Active(context)) continue;
                 string? reason = draft ? effect.DraftRefusal(context) : effect.MoveRefusal(context);
                 if (reason != null) return reason;
@@ -3406,8 +3422,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         bool flies = Vehicle.CompVehicleLauncher != null;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (!effect.Active(context)) continue;
                 string? reason = effect.DraftRefusal(context) ?? effect.MoveRefusal(context) ?? (flies ? (effect as Effect_RefuseLaunch)?.Standing(context) : null);
                 if (reason != null) yield return (reason, context, stage);
@@ -3421,7 +3439,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (states == null || Vehicle.Faction != Faction.OfPlayer) return null;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect effect in stage.effects)
             {
                 if (effect is Effect_KeepFromWorkTrips keep && keep.Active(context)) return keep.WorkTripRefusal(context);
             }
@@ -3454,8 +3472,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     {
         foreach ((SystemContext context, StageSpec stage, string owner) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (!effect.Active(context)) continue;
                 // Step S4 (Framework 0.130.0): lost engine power shows on move speed where it is taken as speed (no full drivetrain model).
                 float factor = effect.StatFactor(stat);
@@ -3480,8 +3500,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         float enginePower = 1f;
         foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
         {
-            foreach (VehicleSystemEffect effect in stage.effects)
+            foreach (MachineEffect shared in stage.effects)
             {
+                // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                if (shared is not VehicleSystemEffect effect) continue;
                 if (!effect.Active(context)) continue;
                 charge *= effect.ChargeFactor;
                 flightFuel *= effect.FlightFuelFactor;
@@ -3553,8 +3575,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 SystemContext? context = conditions.ContextFor(condition);
                 if (context == null) continue;
                 int howMany = 0;
-                foreach (VehicleSystemEffect effect in stage.effects)
+                foreach (MachineEffect shared in stage.effects)
                 {
+                    // Framework 0.625.0: only a vehicle effect refuses or changes a vehicle's figures; a shared one gives the default here.
+                    if (shared is not VehicleSystemEffect effect) continue;
                     if (effect.Active(context)) howMany += effect.ShortedLoads;
                 }
                 if (howMany <= 0) continue;

@@ -53,7 +53,7 @@ public static class CookOff
         float kilograms = AmmoKilograms(vehicle);
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
         double mtb = CookOffRule.MeanHoursBetween(fire, kilograms, rules.cookOffMtbHours);
-        if (double.IsInfinity(mtb) || !Rand.Chance((float)FailureRule.ChanceIn(RareTickHours, mtb))) return;
+        if (double.IsInfinity(mtb) || !Rand.Chance((float)WearRule.ChanceIn(RareTickHours, mtb))) return;
         Blast(comp, kilograms, rules);
     }
 

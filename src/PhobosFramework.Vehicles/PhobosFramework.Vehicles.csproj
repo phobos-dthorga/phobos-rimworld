@@ -11,12 +11,14 @@
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/VehicleFramework/</TieInFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.624.0</Version>
+    <Version>0.625.0</Version>
     <!-- Vehicle Framework targets .NET Framework 4.8; the game loads it whatever it declares. -->
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+    <!-- Framework 0.625.0: the one systems model shared with buildings (docs/development/machine-systems.md). -->
+    <Using Include="Phobos.Framework.Machines" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Vehicles">

@@ -48,16 +48,6 @@ public static class PlantCareRule
 }
 
 /// <summary>
-/// How fast a plant's parts wear and its adjustment drifts, as the player set it (Framework 0.438.0).
-/// </summary>
-public static class PlantWearRule
-{
-    public static readonly double[] Paces = { 0.5, 1, 2 };
-
-    public static double Factor(bool on, double pace) => !on ? 0 : pace <= 0 || double.IsNaN(pace) ? 1 : Math.Min(pace, Paces[^1]);
-}
-
-/// <summary>
 /// Mending a plant's parts (Framework 0.426.0, BS5): a worn part takes the share of its materials it has lost, and a part that is changed whole, such as a catalyst,
 /// takes them all and gives some metal back. Every figure is authored.
 /// </summary>

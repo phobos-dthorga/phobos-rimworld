@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Phobos.Framework.Vehicles.Rules;
+namespace Phobos.Framework.Rules;
 
 /// <summary>Which way a flow moves its quantity.</summary>
 public enum FlowKind
@@ -34,7 +34,8 @@ public sealed class FlowSample
 }
 
 /// <summary>
-/// Advances a system's quantities through its flows. Game-free: compiled into the tests without the game. A "toward" flow uses the
+/// Advances a system's quantities through its flows, a vehicle's or a building's alike (Framework 0.625.0: moved into the core from
+/// D'thorga Framework's vehicles, docs/development/machine-systems.md, MS1). Game-free: compiled into the tests without the game. A "toward" flow uses the
 /// exact exponential step, so a fast cooling rate can never overshoot its target; sources and sinks are linear within a step; the
 /// interval is cut into steps no longer than <see cref="DefaultStepHours"/> so a thermostat opening part-way is followed.
 /// </summary>
@@ -44,18 +45,28 @@ public static class SystemIntegrator
     public const double DefaultStepHours = 0.025;
 
     public static void Advance(double[] values, double[] min, double[] max, IReadOnlyList<FlowSample> flows, double hours,
-        double stepHours = DefaultStepHours)
+        double stepHours = DefaultStepHours) => Advance(values, min, max, flows, flows.Count, hours, stepHours, null);
+
+    /// <summary>
+    /// As above, for the first <paramref name="count"/> flows only, with <paramref name="change"/> as the working space when it is long
+    /// enough (Framework 0.625.0, performance U2: a machine keeps its flow samples and this array from one look to the next, so a look makes
+    /// no new objects).
+    /// </summary>
+    public static void Advance(double[] values, double[] min, double[] max, IReadOnlyList<FlowSample> flows, int count, double hours,
+        double stepHours, double[]? change)
     {
-        if (hours <= 0 || flows.Count == 0) return;
+        if (count > flows.Count) count = flows.Count;
+        if (hours <= 0 || count <= 0) return;
         if (stepHours <= 0) stepHours = DefaultStepHours;
         int steps = (int)Math.Ceiling(hours / stepHours);
         double dt = hours / steps;
-        var change = new double[values.Length];
+        if (change == null || change.Length < values.Length) change = new double[values.Length];
         for (int s = 0; s < steps; s++)
         {
-            Array.Clear(change, 0, change.Length);
-            foreach (FlowSample flow in flows)
+            Array.Clear(change, 0, values.Length);
+            for (int f = 0; f < count; f++)
             {
+                FlowSample flow = flows[f];
                 if (flow.Quantity < 0 || flow.Quantity >= values.Length || flow.Rate <= 0) continue;
                 double value = values[flow.Quantity];
                 double open = Opening(value, flow);

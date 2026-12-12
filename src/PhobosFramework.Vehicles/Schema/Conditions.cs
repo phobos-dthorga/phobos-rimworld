@@ -7,50 +7,13 @@ using Verse;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>A yes or no about the vehicle or the world. Subclass it in any mod; <c>invert</c> turns it round.</summary>
-public abstract class VehicleSystemCondition
+/// <summary>A yes or no about the vehicle itself. Subclass it in any mod; <c>invert</c> turns it round. Since Framework 0.625.0 a kind of the
+/// core's <see cref="MachineCondition"/>, which carries the ones any machine has. On a machine that is no vehicle it never holds.</summary>
+public abstract class VehicleSystemCondition : MachineCondition
 {
-    public bool invert;
-
-    public bool Holds(SystemContext context) => HoldsRaw(context) != invert;
+    protected sealed override bool HoldsRaw(MachineContext context) => context is SystemContext vehicle && HoldsRaw(vehicle);
 
     protected abstract bool HoldsRaw(SystemContext context);
-}
-
-/// <summary>Always holds: a condition for a slot that must hold at all times. With <c>invert</c>, never.</summary>
-public class When_Always : VehicleSystemCondition
-{
-    protected override bool HoldsRaw(SystemContext context) => true;
-}
-
-/// <summary>Every listed condition holds.</summary>
-public class When_All : VehicleSystemCondition
-{
-    public List<VehicleSystemCondition> conditions = new();
-
-    protected override bool HoldsRaw(SystemContext context)
-    {
-        foreach (VehicleSystemCondition condition in conditions)
-        {
-            if (!condition.Holds(context)) return false;
-        }
-        return true;
-    }
-}
-
-/// <summary>At least one listed condition holds.</summary>
-public class When_Any : VehicleSystemCondition
-{
-    public List<VehicleSystemCondition> conditions = new();
-
-    protected override bool HoldsRaw(SystemContext context)
-    {
-        foreach (VehicleSystemCondition condition in conditions)
-        {
-            if (condition.Holds(context)) return true;
-        }
-        return false;
-    }
 }
 
 /// <summary>The engine runs: drafted, moving in a caravan or flying with fuel aboard, an aircraft by its flight phase, or turned by
@@ -207,82 +170,6 @@ public class When_SurveyDrawing : VehicleSystemCondition
     public string what = "";
 
     protected override bool HoldsRaw(SystemContext context) => context.Vehicle.GetComp<CompPhobosSurveyTruck>()?.Drawing(what) == true;
-}
-
-/// <summary>The air around the vehicle is below <c>celsius</c> (the game's temperature where the vehicle is; 0 when not set). A
-/// fuel-gelling fault's cold, for example.</summary>
-public class When_AmbientBelow : VehicleSystemCondition
-{
-    public float celsius;
-    protected override bool HoldsRaw(SystemContext context) => context.Comp.Ambient < celsius;
-}
-
-/// <summary>The air around the vehicle is above <c>celsius</c> (the game's temperature where the vehicle is; 0 when not set).</summary>
-public class When_AmbientAbove : VehicleSystemCondition
-{
-    public float celsius;
-    protected override bool HoldsRaw(SystemContext context) => context.Comp.Ambient > celsius;
-}
-
-/// <summary>The vehicle's <c>quantity</c>, in any running system, is below <c>value</c> (a cold engine: <c>coolantTemperature</c> below
-/// 40). False when no running system has that quantity, so a vehicle without it never matches.</summary>
-public class When_QuantityBelow : VehicleSystemCondition
-{
-    public string quantity = "";
-    public float value;
-    protected override bool HoldsRaw(SystemContext context) => context.Comp.TryGetQuantity(quantity, out float current) && current < value;
-}
-
-/// <summary>The vehicle's <c>quantity</c>, in any running system, is above <c>value</c>. False when no running system has that
-/// quantity, so a vehicle without it never matches.</summary>
-public class When_QuantityAbove : VehicleSystemCondition
-{
-    public string quantity = "";
-    public float value;
-    protected override bool HoldsRaw(SystemContext context) => context.Comp.TryGetQuantity(quantity, out float current) && current > value;
-}
-
-/// <summary>
-/// The stage being entered was entered on the way down (Framework 0.383.1; the owner's card of 28 Nov 2026, "Warn only on the way down"):
-/// a warning that something is running low, given as it falls into the stage and not as it climbs back up into it from a worse one (a flat
-/// battery warmed by day). Holds at every time but a stage's entry from below, so it changes nothing elsewhere.
-/// </summary>
-public class When_Falling : VehicleSystemCondition
-{
-    protected override bool HoldsRaw(SystemContext context)
-    {
-        if (!context.StageFalling && Seen.Wants("vehicles.warning-rising-quiet", context.Vehicle))
-        {
-            Seen.Note("vehicles.warning-rising-quiet", context.Vehicle, context.StageKey);
-        }
-        return context.StageFalling;
-    }
-}
-
-/// <summary>Some running system on the vehicle has this quantity (an engine with coolant: <c>coolantTemperature</c>); <c>invert</c>
-/// for one without.</summary>
-public class When_HasQuantity : VehicleSystemCondition
-{
-    public string quantity = "";
-    protected override bool HoldsRaw(SystemContext context) => context.Comp.TryGetQuantity(quantity, out _);
-}
-
-/// <summary>Whether one of this system's parameters, after the loadout's overrides, is below a value (a boiler without a fusible
-/// plug: fusiblePlugFitted 0).</summary>
-public class When_ParameterBelow : VehicleSystemCondition
-{
-    public string parameter = "";
-    public float value;
-    protected override bool HoldsRaw(SystemContext context) => context.Parameter(parameter) < value;
-}
-
-/// <summary>The player's vehicle-systems setting named <c>setting</c> is on (<c>fuelGelling</c>, <c>nightHeater</c>). The names XML may
-/// use are listed in the vehicle systems guide; an unknown name is a config error at load and always reads off.</summary>
-public class When_Setting : VehicleSystemCondition, Phobos.Framework.Defs.IConfigChecked
-{
-    public string setting = "";
-    protected override bool HoldsRaw(SystemContext context) => VehicleSystemsMod.Settings.FlagOn(setting);
-    public string? ConfigError() => VehicleSystemsSettings.UnknownFlag(setting, "When_Setting");
 }
 
 /// <summary>The cruising height between tiles governs this aircraft (Framework 0.141.0): its setting is on and the aircraft has cruising

@@ -83,7 +83,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     /// <summary>How fast parts wear, as the player has it (Framework 0.438.0).</summary>
-    static double WearFactor => PlantWearRule.Factor(FrameworkMod.Settings.plantPartsWear, FrameworkMod.Settings.plantWearPace);
+    static double WearFactor => WearRule.Factor(FrameworkMod.Settings.plantPartsWear, FrameworkMod.Settings.plantWearPace);
 
     /// <summary>The plant at work, or null where its Def is wrong (the log says how at startup).</summary>
     public PlantRun? Run

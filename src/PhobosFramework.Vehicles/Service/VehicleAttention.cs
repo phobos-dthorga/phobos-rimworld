@@ -16,7 +16,7 @@ public static class VehicleAttention
     public static bool AlertSays(StageSpec stage) => stage.notable && !stage.Severe;
 
     /// <summary>The quantity stage of this system that holds this effect, or null (a part condition's effect, which keeps its message).</summary>
-    public static StageSpec? StageOf(SystemState state, VehicleSystemEffect effect)
+    public static StageSpec? StageOf(SystemState state, MachineEffect effect)
     {
         foreach (QuantitySpec quantity in state.Def.quantities)
         {
@@ -39,7 +39,7 @@ public static class VehicleAttention
             {
                 StageSpec? stage = state.CurrentStage(q);
                 if (stage == null || !AlertSays(stage)) continue;
-                foreach (VehicleSystemEffect effect in stage.effects)
+                foreach (MachineEffect effect in stage.effects)
                 {
                     if (effect is not Effect_Message { message: not "" } said) continue;
                     string sentence = HotAir.Pick(comp, said.message, said.hotAirMessage).Translate(vehicle).Resolve();
