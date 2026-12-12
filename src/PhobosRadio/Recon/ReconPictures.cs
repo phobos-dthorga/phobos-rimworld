@@ -88,6 +88,7 @@ public static class ReconPictures
     public static void Clear()
     {
         (waiting, marks, nextId, flying, byTile) = (new List<ReconPicture>(), new List<ReconMark>(), 1, false, null);
+        ReconTracks.Clear();
     }
 
     public static void ExposeData()
@@ -95,6 +96,7 @@ public static class ReconPictures
         Scribe_Collections.Look(ref waiting, "PhobosReconWaiting", LookMode.Deep);
         Scribe_Collections.Look(ref marks, "PhobosReconMarks", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosReconNextId", 1);
+        ReconTracks.ExposeData();
         if (Scribe.mode is not (LoadSaveMode.LoadingVars or LoadSaveMode.PostLoadInit)) return;
         waiting ??= new List<ReconPicture>();
         marks ??= new List<ReconMark>();
@@ -125,6 +127,7 @@ public static class ReconPictures
     {
         if (KindOf(thing) is not { } kind) return null;
         var seen = new ReconSeen { kind = kind, label = thing.LabelCap, faction = thing.Faction?.Name ?? "", metal = Metal(thing) };
+        if (kind == ReconSeenKind.Convoy) (seen.thing, seen.at) = (thing.ID, thing.Tile);
         if (thing is Settlement town)
         {
             seen.town = town;
@@ -232,6 +235,7 @@ public static class ReconPictures
         }
         if (!any) flying = false;
         Forget();
+        ReconTracks.Forget();
         ReconAlert.Settle();
     }
 
@@ -362,6 +366,8 @@ public static class ReconPictures
         string? text = ReadAs(picture, computer.LabelShort, computer, needs, machine: true, with, neural);
         if (text != null && neural && !mind && Seen.Wants("radio.recon-workup-neural", computer)) Seen.Note("radio.recon-workup-neural", computer, picture.place);
         if (text != null && mind && Seen.Wants("radio.recon-workup-mind", computer)) Seen.Note("radio.recon-workup-mind", computer, picture.place);
+        // Radio 0.448.0: after Track prediction, each thing on the move it found with an older sighting is followed.
+        if (text != null && ReconDefOf.PhobosRadio_TrackPrediction.IsFinished) ReconTracks.Predict(picture, computer);
         if (text == null || with.Count == 0) return text;
         foreach (ReconPicture other in with)
             ReadAs(other, computer.LabelShort, computer, needs, machine: true, with.Where(one => one != other).Prepend(picture).ToList(), neural);
@@ -397,7 +403,7 @@ public static class ReconPictures
         return ReconRule.Fused(looks);
     }
 
-    static bool Hostile(ReconSeen seen) =>
+    internal static bool Hostile(ReconSeen seen) =>
         seen.faction.Length > 0 && Find.FactionManager.AllFactionsListForReading.FirstOrDefault(one => one.Name == seen.faction) is { } faction
         && faction.HostileTo(Faction.OfPlayer);
 
@@ -414,6 +420,8 @@ public static class ReconPictures
             first ??= seen.kind;
             lines.Add(Line(seen, sharp, picture.sense, needs));
             if (seen.kind == ReconSeenKind.Town && seen.town is { Destroyed: false } town) LivingEconomy.SeenAt(town, picture.taken);
+            // Radio 0.448.0: a thing on the move found is a sighting, by eye or by a computer, for track prediction.
+            ReconTracks.Saw(seen, picture.taken);
         }
         ReconMark? mark = marks.FirstOrDefault(one => one.tile == picture.tile && one.sense == picture.sense);
         // What changed, against the mark as it was: only for a work-up, and only where an older picture made it.
@@ -518,6 +526,7 @@ public static class ReconDefOf
     public static JobDef PhobosRadio_ReadReconPicture = null!;
     public static ResearchProjectDef PhobosRadio_NeuralPictureAnalysis = null!;
     public static ResearchProjectDef PhobosRadio_PictureFusion = null!;
+    public static ResearchProjectDef PhobosRadio_TrackPrediction = null!;
     static ReconDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ReconDefOf));
 }
 

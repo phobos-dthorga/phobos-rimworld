@@ -170,7 +170,9 @@ class SatelliteSaveKeys(unittest.TestCase):
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
                                                'PhobosReconHardship',
                                                # Radio 0.402.0 (RS3, RS4): metal to a radar, and what a signals log heard.
-                                               'PhobosReconMetal', 'PhobosReconHeardOn', 'PhobosReconHeard'},
+                                               'PhobosReconMetal', 'PhobosReconHeardOn', 'PhobosReconHeard',
+                                               # Radio 0.448.0 (track prediction): a thing on the move's ID and tile.
+                                               'PhobosReconThing', 'PhobosReconAt'},
             ('ReconPicture.cs', 'ReconPicture'): {'PhobosReconId', 'PhobosReconTile', 'PhobosReconPlace', 'PhobosReconTaken', 'PhobosReconLook',
                                                   'PhobosReconSharpness', 'PhobosReconTasked', 'PhobosReconBy', 'PhobosReconQuickDown', 'PhobosReconDown',
                                                   'PhobosReconQuick', 'PhobosReconHome', 'PhobosReconSeen',
@@ -181,6 +183,12 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',
                                                'PhobosReconMarkSense'},
             ('ReconPictures.cs', 'ReconPictures'): {'PhobosReconWaiting', 'PhobosReconMarks', 'PhobosReconNextId'},
+            # Radio 0.448.0 (track prediction): the sightings and predictions, saved with the pictures.
+            ('ReconTracks.cs', 'ReconTracks'): {'PhobosTrackSightings', 'PhobosTracks'},
+            ('ReconTracks.cs', 'ReconSighting'): {'PhobosTrackThing', 'PhobosTrackTile', 'PhobosTrackTaken', 'PhobosTrackLabel', 'PhobosTrackFaction'},
+            ('ReconTracks.cs', 'ReconTrack'): {'PhobosTrackThing', 'PhobosTrackLabel', 'PhobosTrackEarlier', 'PhobosTrackLast', 'PhobosTrackLastSeen',
+                                               'PhobosTrackPace', 'PhobosTrackMargin', 'PhobosTrackRoad', 'PhobosTrackGoal', 'PhobosTrackGoalTile',
+                                               'PhobosTrackArrives', 'PhobosTrackComing'},
         }
         for (file, name), keys in expected.items():
             text = (RECON / file).read_text(encoding='utf-8')

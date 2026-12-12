@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.448.0] - 2026-12-13 - Draft
+
+### Added
+
+- **Track prediction** (your cards of 13 Dec 2026: "A line plus a map patch", "Every mover, loud if coming", and "Sightings, roads and towns").
+  New research after neural picture analysis. A caravan, convoy or raid that two recon pictures show some hours apart is followed by the
+  computer that works up the second: which way it is heading, how fast, and where it should arrive and when, give or take. On a road it
+  follows the road to the first town; a hostile one is followed to the first of your homes ahead. More pictures, closer together, give a
+  tighter guess. One heading for your home is a letter; any other is a quiet line, each with its own row on the mail's Who writes page. On
+  the world map a soft patch shows where it should be now, widening and fading until its arrival time is past. It is worked out from what
+  the pictures showed, never from where the game knows the thing is going.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#track-prediction-as-built-radio-framework-0448))
+
 ## [0.446.0] - 2026-12-13 - Draft
 
 **A new setting**: Persona cores can go rogue, in the satellites section, **off** by default.
@@ -18,6 +31,7 @@ published yet. unless an entry says the owner tested it.
   upgrades (shielded lining, dead-man switch, restraint harness), a network with no radio station, and the new research Persona restraints make
   it rarer, never impossible.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#the-rogue-persona-core-as-built-framework-0656))
+
 ## [0.445.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

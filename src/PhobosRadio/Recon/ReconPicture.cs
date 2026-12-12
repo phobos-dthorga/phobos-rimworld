@@ -23,6 +23,10 @@ public sealed class ReconSeen : IExposable
     /// <summary>In a signals log (Radio 0.402.0, RS4): the bands it was heard on, in words (empty when it was not), and how strongly.</summary>
     public string heardOn = "";
     public ReconHeard heard;
+    /// <summary>A thing on the move (Radio 0.448.0, track prediction): its world object's ID and the tile it was on, so a later picture can follow it. 0 for
+    /// anything else, and in pictures from older saves, which start no track.</summary>
+    public int thing;
+    public PlanetTile at = PlanetTile.Invalid;
 
     public void ExposeData()
     {
@@ -35,6 +39,8 @@ public sealed class ReconSeen : IExposable
         Scribe_Values.Look(ref metal, "PhobosReconMetal");
         Scribe_Values.Look(ref heardOn, "PhobosReconHeardOn", "");
         Scribe_Values.Look(ref heard, "PhobosReconHeard");
+        Scribe_Values.Look(ref thing, "PhobosReconThing");
+        Scribe_Values.Look(ref at, "PhobosReconAt", PlanetTile.Invalid);
     }
 }
 
