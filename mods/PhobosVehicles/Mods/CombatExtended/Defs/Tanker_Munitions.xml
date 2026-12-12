@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- FSX and prometheum, counted one item to one unit (the owner's choice of 12 Dec 2026). An item takes ten units of the tank's room, as
-       before, so a full tank holds as many items as it did (agent default, 9 Nov 2026); a save from before counted ten units to the item, and
+  <!-- FSX and prometheum, counted one item to one unit (the owner's choice of 12 Dec 2026). An item takes 0.275 units of the tank's room,
+       so a full high-volume tank (3,300) holds 12,000 items, 6 tonnes, as its 1,000 wastepacks weigh (the owner's answer of 12 Dec 2026:
+       "keep the tonnage similar to the waste-packs"); a save from before counted ten units to the item, and
        is converted once on loading. 0.5 kg an item, the item's own weight. Prometheum 'ignites on contact with oxygen', so it travels
        sealed in a pressure vessel and any spill burns. Blast factors and the detonation chance are authored; the blast follows the room the
-       load fills, so it is as before. -->
+       load fills, so a full tank's blast is as it was. -->
   <Phobos.VehicleSystems.PhobosTankContentsDef>
     <defName>PhobosTank_FSX</defName>
     <label>FSX</label>
@@ -12,7 +13,7 @@
     <phase>Liquid</phase>
     <unitLabel>units</unitLabel>
     <kilogramsPerUnit>0.5</kilogramsPerUnit>
-    <roomPerUnit>10</roomPerUnit>
+    <roomPerUnit>0.275</roomPerUnit>
     <savedUnitsPerUnit>10</savedUnitsPerUnit>
     <flammable>true</flammable>
     <spillFilth>Filth_Fuel</spillFilth>
@@ -33,7 +34,7 @@
     <phase>Gas</phase>
     <unitLabel>units</unitLabel>
     <kilogramsPerUnit>0.5</kilogramsPerUnit>
-    <roomPerUnit>10</roomPerUnit>
+    <roomPerUnit>0.275</roomPerUnit>
     <savedUnitsPerUnit>10</savedUnitsPerUnit>
     <flammable>true</flammable>
     <ignitesWhenSpilled>true</ignitesWhenSpilled>

@@ -52,9 +52,13 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 | Napalm (Rimefeller) | Stacks and barrels | |
 
 **Toxic sludge, fecal sludge, FSX and prometheum are counted in whole items**: the tank reads "104 of 1,000 wastepacks", not
-units of liquid. Each still takes its share of the tank's room: a wastepack 3.3 units, a barrel 25, an FSX or prometheum item 10.
-So the high-volume tank (3,300) holds 1,000 wastepacks (about 6 tonnes), the general tank (3,000) 909, and the insulated tank
-(2,700) 818.
+units of liquid. A full tank of any of them weighs about the same, 6 tonnes in the high-volume tank:
+
+| Load | High-volume tank (3,300) | General tank (3,000) | Insulated tank (2,700) |
+| --- | --- | --- | --- |
+| Wastepacks (6 kg each) | 1,000 | 909 | 818 |
+| Fecal sludge barrels (20 kg each) | 300 | 272 | 245 |
+| FSX or prometheum (0.5 kg each) | 12,000 | 10,909 | 9,818 |
 
 **With Rimefeller**, park it with its engine off against a pipeline, a compartment set to crude oil or chemfuel: it lays hidden
 pipeline beneath itself and pumps to and from Rimefeller's tanks.

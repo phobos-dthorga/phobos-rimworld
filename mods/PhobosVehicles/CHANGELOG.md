@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.156.1] - 2026-12-12 - Draft
+
+### Balance
+
+- **A full tank of barrels or munitions weighs what a full tank of wastepacks does**: about 6 tonnes in the high-volume tank, so it
+  holds 300 barrels of fecal sludge, up from 132, or 12,000 FSX or prometheum, up from 330. The general and insulated tanks hold
+  less, in proportion.
+
+### Save compatibility
+
+- Safe: a load already aboard keeps its count, and the tank simply has more room for it.
+
 ## [0.156.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.632.0.
