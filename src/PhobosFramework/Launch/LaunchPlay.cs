@@ -212,20 +212,8 @@ public sealed class LaunchPlay
     /// <summary>How much the flame's length wavers, by two waves on the game's ticks: about a tenth either way [authored]. A picture only.</summary>
     float Flicker => 1f + 0.06f * Mathf.Sin(Find.TickManager.TicksGame * 0.9f + Origin.x) + 0.04f * Mathf.Sin(Find.TickManager.TicksGame * 2.3f + Origin.z);
 
-    int Throw(FleckDef def, Vector3 at, float size, float angle, float speed, Color colour, float lifeTicks, bool counts = true)
-    {
-        if (!GenView.ShouldSpawnMotesAt(at, Map)) return 0;
-        FleckCreationData data = FleckMaker.GetDataStatic(at, Map, def, size);
-        // Its own push (cells a tick) and the wind's drift (cells a second), as one motion.
-        Vector3 motion = Quaternion.AngleAxis(angle, Vector3.up) * Vector3.forward * (speed * 60f) + Wind;
-        data.velocityAngle = motion.sqrMagnitude > 1e-6f ? motion.AngleFlat() : angle;
-        data.velocitySpeed = motion.magnitude;
-        data.rotationRate = Rand.Range(-30f, 30f);
-        data.instanceColor = colour;
-        data.solidTimeOverride = Math.Max(0.1f, lifeTicks / 60f - def.fadeInTime - def.fadeOutTime);
-        Map.flecks.CreateFleck(data);
-        return counts ? 1 : 0;
-    }
+    int Throw(FleckDef def, Vector3 at, float size, float angle, float speed, Color colour, float lifeTicks, bool counts = true) =>
+        LaunchKit.Throw(Map, Wind, def, at, size, angle, speed, colour, lifeTicks, counts);
 
     static readonly MaterialPropertyBlock block = new();
     static Material? flame;
