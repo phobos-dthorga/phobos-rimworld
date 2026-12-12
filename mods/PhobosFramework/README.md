@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.633.1, built 13 December 2026 for House D'thorga.
+Version 0.634.0, built 13 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -139,6 +139,8 @@ offers to restart). RimWorld saves only what you change.
 | General | Crewless aircraft ignore air defences (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies its round whatever air defences you know of lie on the way, and says when it flies into them | **Off** |
 | General | Most risk a crewless aircraft takes (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies on when the chance of a hit on its next leg is no more than this, and says so; with more it stays, says which sites, and flies on once the way is clear. 1%, 5%, 10%, 25% or 50% | **5%** |
 | General | Air defences sometimes fire at friends by mistake (with one of the two on) | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and so have your own missile batteries when friends fly in. Hold fire rules yours out | **Off** |
+| General | Launch smoke | How much smoke a missile or rocket leaves as it launches: Low, Normal or High. More makes thicker columns that stay longer. When a map holds a lot of launch smoke, new launches lay less, so a salvo never slows the game | Normal |
+| General | Launch backblasts hurt people | A missile that lights in its launcher burns and stuns anyone close, less the further away, and sets plants close by alight; buildings are not harmed, and the reach is drawn round a selected launcher. A launcher with a silo throws its missile out cold and has none. Off: launches harm no one | On |
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Radio Framework | On |
 | General | Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits for you under **News** on the main menu and **Read the news** beside **Setup and introduction**, which show every mod's news at any time | On |
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |

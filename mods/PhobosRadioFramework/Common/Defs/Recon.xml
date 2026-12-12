@@ -468,4 +468,182 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Radio 0.421.0 (RS23's missile; the owner's cards of 12 Dec 2026: hostile owners only, a launcher and crafted missiles, each shot ordered, a hot
+       launch at first and a cold one from a silo by upgrade). Costs, work, power and every figure authored, for the owner to revise. Its launch is the
+       Framework's launch kit (docs/development/launch-kit.md). -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_SatelliteMissile</defName>
+    <label>anti-satellite missile</label>
+    <description>A missile that climbs straight up from its launcher and destroys a hostile recon satellite as it passes over, for good. It needs a launcher, a missile for each shot, and to know where the satellite is.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_ReconSatellites</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteMissile</defName>
+    <label>anti-satellite missile</label>
+    <description>A slim two-stage missile with a small seeker head that meets a satellite in orbit and smashes it. It is loaded into an anti-satellite missile launcher, one at a time.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>80</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Steel>60</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Chemfuel>150</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_SatelliteMissile</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_SatelliteMissileLauncher</defName>
+    <label>anti-satellite missile launcher</label>
+    <description>A launch tube on a steel frame that fires an anti-satellite missile straight up at a hostile recon satellite you know of. Choose the satellite, and it fires the next time that satellite passes over this home with time enough left to reach it. The missile lights in its tube, throwing flame and hot gas around the launcher: keep people clear. Fitted with a silo, it throws the missile out by gas before it lights, which spares anyone nearby.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(3,3)</size>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileLauncher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.2,0.8,2.2)</volume>
+      </shadowData>
+    </graphicData>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>200</Mass>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosRadio_SatelliteMissile</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- Its fire control and the missile's heaters [authored]. -->
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Missile</fuelLabel>
+        <fuelGizmoLabel>Missile loaded</fuelGizmoLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosRadio_SatelliteMissile</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>1</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <li Class="Phobos.Framework.Launch.CompProperties_PhobosHatch">
+        <leafTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</leafTexPath>
+        <leafSize>(0.8,1.6)</leafSize>
+        <shutOffset>0.4</shutOffset>
+        <slide>0.7</slide>
+        <onlyWith>PhobosRadio_UpgradeMissileSilo</onlyWith>
+        <moveSound>HissSmall</moveSound>
+      </li>
+      <li Class="Phobos.Framework.Launch.CompProperties_PhobosBackblast">
+        <radius>5</radius>
+        <damageAmount>12</damageAmount>
+        <stunTicks>150</stunTicks>
+        <noneWith>PhobosRadio_UpgradeMissileSilo</noneWith>
+      </li>
+      <li Class="Phobos.Radio.Recon.CompProperties_SatelliteMissileLauncher">
+        <hotLook>PhobosLaunch_HotTube</hotLook>
+        <coldLook>PhobosLaunch_ColdSilo</coldLook>
+        <silo>PhobosRadio_UpgradeMissileSilo</silo>
+        <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
+      </li>
+    </comps>
+    <modExtensions>
+      <!-- With the silo, its picture is the silo's concrete mouth; the hatch's leaves are drawn over it. -->
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeMissileSilo</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileSilo</texPath>
+            <drawSize>(3,3)</drawSize>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeMissileSilo</defName>
+    <label>missile silo</label>
+    <description>Sinks the launch tube into a concrete silo under a sliding hatch. A charge of gas throws the missile out of the silo, and it lights above the ground, so its flame does not sweep the people and plants around it.</description>
+    <buildings>
+      <li>PhobosRadio_SatelliteMissileLauncher</li>
+    </buildings>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>12000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SatelliteMissile</researchPrerequisite>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

@@ -103,4 +103,23 @@
   <PhobosRadioDazzle_Waiting>Waiting for a hostile satellite's pass; it draws {WATTS} W while it blinds one.</PhobosRadioDazzle_Waiting>
   <PhobosRadioDazzle_Blinding>Blinding {SATELLITE}.</PhobosRadioDazzle_Blinding>
   <PhobosRadioDazzle_Blinded>{DAZZLER} blinded {SATELLITE} over {HOME}: it took no picture this pass.</PhobosRadioDazzle_Blinded>
+  <!-- Radio 0.421.0 (RS23's missile): the anti-satellite missile launcher. -->
+  <PhobosRadioMissile_FireLabel>Fire at a satellite</PhobosRadioMissile_FireLabel>
+  <PhobosRadioMissile_FireDesc>Choose a hostile recon satellite you know of. The launcher fires the next time it passes over this home with time enough left to reach it, and the missile destroys it. It reaches satellites up to {KM} km high.</PhobosRadioMissile_FireDesc>
+  <PhobosRadioMissile_CancelLabel>Hold fire</PhobosRadioMissile_CancelLabel>
+  <PhobosRadioMissile_CancelDesc>Stop waiting to fire at {SATELLITE}. The missile stays loaded.</PhobosRadioMissile_CancelDesc>
+  <PhobosRadioMissile_NotLoaded>No missile is loaded.</PhobosRadioMissile_NotLoaded>
+  <PhobosRadioMissile_NoPower>It has no power.</PhobosRadioMissile_NoPower>
+  <PhobosRadioMissile_NoTargets>You know of no hostile recon satellite to fire at.</PhobosRadioMissile_NoTargets>
+  <PhobosRadioMissile_OptionNow>{SATELLITE}: over this home now</PhobosRadioMissile_OptionNow>
+  <PhobosRadioMissile_OptionLater>{SATELLITE}: can be reached in {TIME}</PhobosRadioMissile_OptionLater>
+  <PhobosRadioMissile_OptionTooHigh>{SATELLITE}: orbits too high to reach</PhobosRadioMissile_OptionTooHigh>
+  <PhobosRadioMissile_OptionNever>{SATELLITE}: never passes over this home</PhobosRadioMissile_OptionNever>
+  <PhobosRadioMissile_PeopleNear>{COUNT} of your people stand within the launcher's backblast. Move them clear before it fires.</PhobosRadioMissile_PeopleNear>
+  <PhobosRadioMissile_Called>The launcher no longer aims at {SATELLITE}: it is gone, its owner is no longer hostile, or you no longer know where it is.</PhobosRadioMissile_Called>
+  <PhobosRadioMissile_Launched>Missile away at {SATELLITE}. It reaches it in about {TIME}.</PhobosRadioMissile_Launched>
+  <PhobosRadioMissile_AimedNow>Aimed at {SATELLITE}: firing as soon as it can.</PhobosRadioMissile_AimedNow>
+  <PhobosRadioMissile_AimedLater>Aimed at {SATELLITE}: it can be reached in {TIME}.</PhobosRadioMissile_AimedLater>
+  <PhobosRadioMissile_HitLabel>Satellite destroyed: {SATELLITE}</PhobosRadioMissile_HitLabel>
+  <PhobosRadioMissile_Hit>The missile from {HOME} has destroyed {SATELLITE}. {FACTION} can no longer watch you from orbit until it can afford to launch another.</PhobosRadioMissile_Hit>
 </LanguageData>

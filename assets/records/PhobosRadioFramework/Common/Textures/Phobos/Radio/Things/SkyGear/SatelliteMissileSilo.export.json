@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileSilo.png",
+  "source": "assets/phobos-radio/generated/satellite-missile-silo/satellite-missile-silo-1.png",
+  "source_sha256": "b538be8f4b15517e8b6ef141e581ea1cc56ad5741265c04112e5d1b977539c56",
+  "target_sha256": "ee92c5259b88e06b9767492a5b899baae9ad047ea7b82300d6b878f11a8c1f61",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "b538be8f4b15517e8b6ef141e581ea1cc56ad5741265c04112e5d1b977539c56",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-13T00:11:50",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

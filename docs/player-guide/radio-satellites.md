@@ -114,6 +114,14 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. The planner gives each pass's time.
 - **The satellite dazzler** (research: Satellite dazzler) blinds a hostile satellite you know of as it passes over its home, so it takes no
   picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass.
+- **The anti-satellite missile** (research: Anti-satellite missile) **destroys a hostile satellite for good**; its faction must then save up
+  for another. Craft missiles at the fabrication bench and build the launcher from the Radio menu, under the open sky; haulers load one
+  missile. **Press "Fire at a satellite"** and pick one: it fires at once if the satellite is over this home with time to reach it, or
+  waits for its next pass. One too high (above 1,000 km) or never over this home is greyed out. "Hold fire" stands it down. It needs
+  power, and only satellites of hostile factions can be picked.
+- **Keep people clear of the launcher**: its missile lights in the tube and burns and stuns anyone within the ring drawn when it is
+  selected. **The missile silo upgrade** (Upgrades) throws the missile out cold, so it harms no one. The settings **Launch smoke** and
+  **Launch backblasts hurt people** are D'thorga Framework's, on its General page.
 - **The setting "Hostile satellites aim raids"** (Satellites, on by default) turns the aiming off; they then only watch.
 - **With "Orbital objects are found only by radar" on**, you learn of one only when a surveillance radar finds it.
 - **The setting "Other factions launch recon satellites"** (Satellites, on by default) stops new launches.

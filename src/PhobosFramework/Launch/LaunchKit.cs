@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using RimWorld;
+using UnityEngine;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Framework.Launch;
+
+/// <summary>The kit's own flecks: the game's smoke and glow textures, timed for launches (Framework 0.634.0).</summary>
+[DefOf]
+public static class LaunchKitDefOf
+{
+    public static FleckDef PhobosLaunch_Puff = null!;
+    public static FleckDef PhobosLaunch_Lit = null!;
+    public static FleckDef PhobosLaunch_Cloud = null!;
+    public static FleckDef PhobosLaunch_Gas = null!;
+    public static FleckDef PhobosLaunch_Glow = null!;
+
+    static LaunchKitDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(LaunchKitDefOf));
+}
+
+/// <summary>
+/// One launch kit for every missile and rocket of ours (Framework 0.634.0; docs/development/launch-kit.md; the owner, 12 Dec 2026: "we should perhaps
+/// unify the code-base here too just like the UI, vehicle and machines"). Anything may play a launch on a map with <see cref="Play"/>: a body rising
+/// from a place with its flame and smoke, by a <see cref="PhobosLaunchLookDef"/>. What the launch does (a satellite destroyed, a payload in orbit) is
+/// the caller's, decided before it plays, so a save made mid-launch loses only the picture.
+/// </summary>
+public static class LaunchKit
+{
+    /// <summary>The least ticks between two launches starting on one map, so a salvo ripples (LK8) [authored].</summary>
+    public const int RippleTicks = 15;
+
+    /// <summary>
+    /// Plays a launch from <paramref name="origin"/> on <paramref name="map"/>: at once, or a ripple behind the map's last, and once
+    /// <paramref name="ready"/> says so (a hatch open, LK7). <paramref name="body"/> is the rising thing's picture, pointing up the screen, on a
+    /// transparent material so it can fade; none: only its flame and smoke are seen. <paramref name="done"/> runs as it ends.
+    /// </summary>
+    public static LaunchPlay Play(Map map, Vector3 origin, PhobosLaunchLookDef look, Material? body = null, Func<bool>? ready = null, Action? done = null)
+    {
+        var play = new LaunchPlay(map, origin, look, body, ready, done);
+        MapComponent_PhobosLaunches.Of(map)?.Add(play);
+        return play;
+    }
+
+    /// <summary>The body material for a picture: transparent, so the body can fade as it leaves.</summary>
+    public static Material BodyMaterial(string texPath) => MaterialPool.MatFrom(texPath, ShaderDatabase.Transparent);
+
+    static readonly Dictionary<string, Material> plates = new();
+
+    /// <summary>The falling plate's picture for a look, or null for one with none.</summary>
+    internal static Material? Plate(PhobosLaunchLookDef look)
+    {
+        if (look.plateTexPath.NullOrEmpty()) return null;
+        if (!plates.TryGetValue(look.plateTexPath, out Material? material)) plates[look.plateTexPath] = material = BodyMaterial(look.plateTexPath);
+        return material;
+    }
+
+    /// <summary>How much launch smoke the player chose.</summary>
+    public static LaunchSmoke Smoke => FrameworkMod.Settings.launchSmoke;
+}
+
+/// <summary>
+/// The launches being played on one map (Framework 0.634.0, LK2, LK3 and LK8): each ticked, its puffs counted against the map's budget, and drawn
+/// each frame while the map is on screen. Nothing saved.
+/// <para>Cost: nothing while no launch plays (one count of an empty list a tick). While one plays, its puffs a tick (at most 6 at the default, on
+/// screen only) and a few meshes a frame; the map's puffs alive are counted by when they end, a short list.</para>
+/// </summary>
+public class MapComponent_PhobosLaunches : MapComponent
+{
+    readonly List<LaunchPlay> plays = new();
+    /// <summary>When each tick's laid puffs end, and how many: their sum is the map's puffs alive.</summary>
+    readonly Queue<(int Ends, int Count)> ending = new();
+    int alive, lastStart = -99999;
+
+    public MapComponent_PhobosLaunches(Map map) : base(map) { }
+
+    public static MapComponent_PhobosLaunches? Of(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosLaunches>(map);
+
+    /// <summary>The launch puffs alive on the map now, for the budget.</summary>
+    public int Alive => alive;
+
+    public bool Playing => plays.Count > 0;
+
+    internal void Add(LaunchPlay play)
+    {
+        int now = Find.TickManager.TicksGame;
+        play.NotBefore = Math.Max(now, lastStart + LaunchKit.RippleTicks);
+        lastStart = play.NotBefore;
+        plays.Add(play);
+    }
+
+    public override void MapComponentTick()
+    {
+        if (plays.Count == 0 && alive == 0) return;
+        int now = Find.TickManager.TicksGame;
+        while (ending.Count > 0 && ending.Peek().Ends <= now) alive -= ending.Dequeue().Count;
+        if (plays.Count == 0) return;
+        LaunchSmoke level = LaunchKit.Smoke;
+        int laid = 0;
+        for (int i = plays.Count - 1; i >= 0; i--)
+        {
+            LaunchPlay play = plays[i];
+            bool waiting = play.Started < 0;
+            laid += play.Tick(alive + laid, level);
+            if (waiting && play.Started >= 0) lastStart = Math.Max(lastStart, play.Started);
+            if (play.Over) plays.RemoveAt(i);
+        }
+        if (laid <= 0) return;
+        alive += laid;
+        // A puff's life at most: the longest look's, at the setting's factor; counted by the ground cloud's, the longest of a play's.
+        ending.Enqueue((now + (int)(600 * LaunchRule.LifeFactor(level)), laid));
+    }
+
+    public override void MapComponentUpdate()
+    {
+        if (plays.Count == 0 || map != Find.CurrentMap || WorldRendererUtility.WorldRendered) return;
+        foreach (LaunchPlay play in plays) play.Draw();
+    }
+}

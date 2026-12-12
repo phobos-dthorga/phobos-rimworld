@@ -151,6 +151,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>The game's lookup of a thing's comps without its lock (Patching/CompLookupLock; Framework 0.442.2). On by default: it changes
     /// nothing but the time taken, agent default. Changes at once: its patch goes in and comes out with it.</summary>
     public bool quickCompLookups = true;
+    /// <summary>How much smoke a launch lays (Framework 0.634.0; docs/development/launch-kit.md, LK3; the owner's card of 12 Dec 2026: "Normal").</summary>
+    public Rules.LaunchSmoke launchSmoke = Rules.LaunchSmoke.Normal;
+    /// <summary>Whether a hot launch's backblast burns and stuns people nearby and lights plants (Framework 0.634.0, LK6). On by default: a moderate
+    /// risk the player sees (its reach is drawn) and controls (they order each launch), agent's grade.</summary>
+    public bool backblastHurts = true;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -236,6 +241,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
+        Scribe_Values.Look(ref launchSmoke, "PhobosFramework_LaunchSmoke", Rules.LaunchSmoke.Normal);
+        Scribe_Values.Look(ref backblastHurts, "PhobosFramework_BackblastHurts", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
@@ -282,7 +289,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.633.1";
+    public const string ModVersion = "0.634.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -668,6 +675,13 @@ public class FrameworkMod : SettingsBookMod
         {
             Patching.CompLookupLock.Apply();
         }
+
+        // Framework 0.634.0 (docs/development/launch-kit.md): the launch kit's two settings.
+        list.Section("PhobosFramework_SectionLaunches".Translate());
+        list.Radio("PhobosFramework_SettingLaunchSmoke".Translate(), ref s.launchSmoke, Defaults.launchSmoke,
+            (Rules.LaunchSmoke[])System.Enum.GetValues(typeof(Rules.LaunchSmoke)), level => ("PhobosFramework_LaunchSmoke" + level).Translate(), null,
+            "PhobosFramework_SettingLaunchSmokeDesc".Translate());
+        list.Check("PhobosFramework_SettingBackblastHurts".Translate(), ref s.backblastHurts, Defaults.backblastHurts, "PhobosFramework_SettingBackblastHurtsDesc".Translate());
 
         list.Section("PhobosFramework_SectionWindows".Translate());
         list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());

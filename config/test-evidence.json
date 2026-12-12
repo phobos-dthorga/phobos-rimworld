@@ -630,6 +630,9 @@
     "2354": [{"key": "radio.dazzler-blinded"}],
     "2355": [{"key": "radio.sky-part-variant"}],
     "2356": [{"key": "radio.fast-downlink-shown", "variant": "passes", "expect": {"passMegabytes": "> 0"}}, {"key": "radio.fast-downlink-shown", "variant": "planner"}],
+    "2368": [{"key": "radio.satellite-missile-launch", "variant": "hot"}, {"key": "radio.satellite-missile-hit"}],
+    "2369": [{"key": "radio.satellite-missile-launch", "variant": "cold"}],
+    "2370": [{"key": "radio.satellite-missile-launch", "variant": "hot"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

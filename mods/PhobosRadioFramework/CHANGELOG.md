@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.421.0] - 2026-12-13 - Draft
+
+No setting of this mod is new. Two of D'thorga Framework's are: Launch smoke and Launch backblasts hurt people.
+
+### Added
+
+- **An anti-satellite missile ends a hostile faction's watch from orbit for good** (your answers of 12 Dec 2026: hostile owners only,
+  a launcher loaded with crafted missiles, you order each shot). Research anti-satellite missiles after recon satellites; craft the
+  missile at the fabrication bench and build the launcher (3 by 3, not under a roof) from the Radio menu. Haulers load one missile.
+  Its "Fire at a satellite" button lists every hostile satellite you know of: one passing over now with time enough left to reach it,
+  one that will next pass in some hours, one too high to reach (above 1,000 km, about the reach of the real missiles of this kind), and
+  one that never passes over this home, each choice you cannot take greyed with its reason. Chosen, it fires at once or waits for the
+  next pass, and "Hold fire" stands it down. The missile takes about ten seconds to climb; then the satellite is gone, a letter says so,
+  and its faction must save up to launch another. No dice: a missile that is fired in reach always hits. Satellites of factions that are
+  not hostile cannot be chosen, so no goodwill is lost.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/recon-satellites.md))
+- **A missile silo upgrade turns the hot launch into a cold one** (your answer: "Both, by launcher upgrade"). Fitted from the
+  launcher's Upgrades tab, it sinks the tube into a concrete silo under a sliding hatch, and the launcher's picture shows the open
+  shaft with the missile's nose deep inside. The hatch opens, a charge of gas throws the missile out, and it lights above the ground,
+  so it has no backblast.
+- **Pictures for the missile, the launcher, the silo and the silo's hatch**, one high-quality try each (your answer). The missile's
+  picture is also the body seen rising.
+
+### Save compatibility
+
+- New: the launcher's aim, the missiles in flight and the hatch's last movements are saved. Safe to add to a save. Removing the mod
+  removes launchers and missiles; a satellite already destroyed stays destroyed.
+
 ## [0.420.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.
