@@ -319,4 +319,10 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   it draws 150 W waiting and 6 kW while a hostile one is overhead [authored]. It aims only at what the colony knows of (RD33's setting), and
   starts no war [O]. One paid picture. Cost: every 250 ticks a read of the kept list of satellites overhead; at each daytime pass a look
   over the colony's buildings for a ready dazzler. **The missile**: a later slice.
+- **The feed's picture, again** (Radio 0.417.0) [O: the owner turned down the first, one medium-quality try, "does not do the dish in
+  question, justice"]: a second round of three high-quality tries (US$0.654), a cream-capped horn on a steel plate where the struts meet,
+  drawn at 0.6 cells. The owner picked try 2 and kept tries 1 and 3 as variants [O: "Tries #1 <-> #3, for many different variants"]: a
+  sky part's new `variants`, one to each building by its id.
+- **An idea of the owner's for a later round** [O, 12 Dec 2026: "The dish everything sits on could be a basis for other things too"]: the
+  steel mounting plate at the focus as a shared base, so other feed-end gear (another band's feed, the preamp or the cooler) is drawn on it.
 - **Still open**: the passes window and planner showing the fast downlink [O: a later slice]; RS23's missile.

@@ -623,6 +623,7 @@
     "2345": [{"key": "radio.watcher-raid"}],
     "2353": [{"key": "radio.recon-turn"}],
     "2354": [{"key": "radio.dazzler-blinded"}],
+    "2355": [{"key": "radio.sky-part-variant"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],

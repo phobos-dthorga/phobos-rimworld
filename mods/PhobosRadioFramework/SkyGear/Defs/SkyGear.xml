@@ -407,11 +407,16 @@
             <at>(0,0,1.15)</at>
             <without><li>PhobosRadio_UpgradeDishXBandFeed</li></without>
           </li>
-          <!-- Radio 0.412.0: the X-band feed, a corrugated horn with its downconverter, in the plain feed's place. -->
+          <!-- Radio 0.412.0: the X-band feed, a corrugated horn with its downconverter, in the plain feed's place. Radio 0.417.0: the owner's
+               pick of the second round (try 2), drawn larger, with the other two tries as variants, one to each dish by its id. -->
           <li>
             <kind>Disc</kind>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFeedX</texPath>
-            <width>0.45</width>
+            <variants>
+              <li>Phobos/Radio/Things/SkyGear/SatelliteDishFeedXb</li>
+              <li>Phobos/Radio/Things/SkyGear/SatelliteDishFeedXc</li>
+            </variants>
+            <width>0.6</width>
             <at>(0,0,1.15)</at>
             <with><li>PhobosRadio_UpgradeDishXBandFeed</li></with>
           </li>

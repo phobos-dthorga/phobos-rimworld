@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.417.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Changed
+
+- **The X-band feed has a new picture, in three looks** (your picks on the Picks page): a cream-capped horn on a steel mounting plate
+  where the dish's struts meet, with its converter box and cable, drawn a little larger than before. Your pick is the main look, and
+  the other two tries are variants: each dish shows one of the three, always the same one. The satellite dazzler keeps the picture you picked.
+  For modders: a part of a sky mount's head may list variants, other pictures of it, one to each building by its id.
+
 ## [0.416.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

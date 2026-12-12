@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.416.0, built 12 December 2026 for House D'thorga.
+Version 0.417.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
