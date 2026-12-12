@@ -149,6 +149,18 @@ public sealed class RoadPartyTrader : ITrader, IThingHolder, IExposable
 
     public IEnumerable<Thing> Goods => Stock.InnerListForReading;
 
+    /// <summary>Whether its goods have been made yet (Framework 0.652.0): asking for <see cref="Goods"/> makes them, so a reader that only wants to
+    /// know asks this first.</summary>
+    public bool GoodsMade => stock != null;
+
+    /// <summary>Puts its made goods back, so the next meeting makes them again (a ship whose figures changed, LR45).</summary>
+    internal void Unmake()
+    {
+        if (stock == null) return;
+        stock.ClearAndDestroyContents();
+        stock = null;
+    }
+
     ThingOwner<Thing> Stock
     {
         get
@@ -156,7 +168,7 @@ public sealed class RoadPartyTrader : ITrader, IThingHolder, IExposable
             if (stock != null) return stock;
             stock = new ThingOwner<Thing>(this) { dontTickContents = true };
             if (kind != null && party.Faction != null)
-                stock.TryAddRangeOrTransfer(ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = kind, tile = party.Tile, makingFaction = party.Faction }));
+                stock.TryAddRangeOrTransfer(party.MakeGoods(kind));
             foreach (Thing thing in stock)
                 if (thing is Pawn pawn) Find.WorldPawns.PassToWorld(pawn);
             return stock;

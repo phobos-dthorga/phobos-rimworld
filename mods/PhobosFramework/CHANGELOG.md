@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.652.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Coasters carry real cargo** (your cards of 13 Dec 2026: "Figures, made at meeting", "Hardship first, prices later"). A coaster's hold is
+  goods worth so much in food, raw goods, made goods, medicine and weapons, loaded from what her port can spare, and her panel says what she
+  carries. Her goods are made from it the first time anyone trades with her, boards her or she calls at your jetty, and what she sells or buys
+  there is what she carries on. A ship lost or taken costs her port what she really carried.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/living-region.md#traffic-at-sea-cargo-slice-i1-as-built-radio-04400))
+
+### For modders
+
+- CargoRule and CargoManifest (game-free, tested): a port's hold, a port's need, the order a ship chooses ports in, and food landed as
+  recovery. SeaCargo makes goods from a manifest and counts things back into one. The road traveller's MakeGoods is a virtual, and its
+  trader's GoodsMade says whether its goods exist yet. The economy gains the cause FedBySea, a quadrum's fedBySea and the figure
+  seaFoodRecovery (0.5).
+
+### Save compatibility
+
+- Safe to add to a running game. Ships already at sea keep the ordinary stock; ships that set out afterwards carry cargo. A town's saved line
+  gains one field, which an older line reads as nothing.
+
 ## [0.651.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

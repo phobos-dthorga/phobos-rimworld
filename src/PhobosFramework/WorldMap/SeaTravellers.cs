@@ -314,7 +314,8 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
             return;
         }
         Log(LogArrived, toName);
-        if (from != null && to != null) SeaTrade.Arrived?.Invoke(from, to, Tile, 0);
+        // LR49: the silver she says she carried is her hold's, since Framework 0.652.0; one with no figures cannot say (0).
+        if (from != null && to != null) SeaTrade.Arrived?.Invoke(from, to, Tile, CargoNow is { Empty: false } hold ? hold.Total : 0);
         SeaTravellers.Arrived?.Invoke(this);
     }
 
@@ -346,6 +347,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         {
             text += base.GetInspectString();
             if (weatherbound) text += "\n" + "PhobosSea_ShipWeatherbound".Translate(fromName.Named("PORT"), waves, limit).Resolve();
+            if (CargoText() is { Length: > 0 } hold) text += "\n" + hold;
         }
         if (logbook.Count > 0 && LogText(logbook[logbook.Count - 1]) is { Length: > 0 } last) text += "\n" + "PhobosSea_ShipLastLog".Translate(last.Named("LINE")).Resolve();
         return text;
@@ -390,6 +392,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         Scribe_Values.Look(ref calling, "PhobosSea_Calling");
         Scribe_Values.Look(ref callingSince, "PhobosSea_CallingSince");
         ExposeTrouble();
+        ExposeCargo();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) logbook ??= new List<ShipLogLine>();
     }
 }

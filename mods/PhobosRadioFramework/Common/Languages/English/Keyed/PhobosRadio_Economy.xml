@@ -38,6 +38,7 @@
   <PhobosEconomy_CauseFrost>a killing frost</PhobosEconomy_CauseFrost>
   <PhobosEconomy_CauseSupplied>supplies from your colony</PhobosEconomy_CauseSupplied>
   <PhobosEconomy_CauseStormbound>storms that kept the ships in</PhobosEconomy_CauseStormbound>
+  <PhobosEconomy_CauseFedBySea>food landed by ship after a poor harvest</PhobosEconomy_CauseFedBySea>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -96,6 +97,7 @@
   <PhobosAlmanac_NameFrost>the Long Frost</PhobosAlmanac_NameFrost>
   <PhobosAlmanac_NameSupplied>the Wagons</PhobosAlmanac_NameSupplied>
   <PhobosAlmanac_NameStormbound>Storms</PhobosAlmanac_NameStormbound>
+  <PhobosAlmanac_NameFedBySea>the Grain Ships</PhobosAlmanac_NameFedBySea>
   <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
   <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
   <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>

@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.440.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Coasters sail for the port that needs them** (your card of 13 Dec 2026: "By need alone"). A coaster makes for the port in reach that needs
+  her cargo most: one in hard times, or one whose harvest failed and wants her food. With nobody in need, she goes where her port has traded
+  least lately. No draw decides it. Her port loads more in good times, less in hard ones, and little food after a poor harvest.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/living-region.md#traffic-at-sea-cargo-slice-i1-as-built-radio-04400))
+- **Food landed by ship helps a port recover from a poor harvest**: its card on the Ledger may name it as what moved its output, and the
+  almanac may name a year for the Grain Ships. The radio log says what a coaster carries when you find her.
+
 ## [0.439.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.

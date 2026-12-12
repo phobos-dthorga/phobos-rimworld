@@ -169,6 +169,11 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     /// tells her own (Framework 0.612.0).</summary>
     protected virtual void ReachedEnd() => RoadTravellers.Arrived?.Invoke(this);
 
+    /// <summary>Its goods, made the first time somebody trades with it or takes them: a trader's stock of its kind, as the game makes one; a ship
+    /// makes hers from what her port loaded (Framework 0.652.0, living region LR47).</summary>
+    protected internal virtual List<Thing> MakeGoods(TraderKindDef kind) =>
+        ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = kind, tile = Tile, makingFaction = Faction });
+
     /// <summary>Whether it is drawn and can be picked: found out, or every one is shown.</summary>
     public virtual bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
 

@@ -136,6 +136,16 @@ know of it**:
   card on the Ledger counts it.
 - **When she comes in to the far port, the two towns trade by sea**: with the living economy on, each becomes the other's partner across
   the water (the Ledger's economy page says "by sea"), and the radio log tells you if she was one you knew of.
+- **Each coaster carries real cargo**: goods worth so much in food, raw goods, made goods, medicine and weapons, loaded from what her port
+  can spare. A port in good times loads more and one in hard times less, and **after a poor harvest a port has little food to send**. Her
+  panel says what she carries, and the radio log says it when you find her.
+  - **She sails for the port that needs her most**: one in hard times, or one whose harvest failed and wants her food. With nobody in
+    need, she goes where her port has traded least lately.
+  - **Her goods are what her figures say**: trade with her at sea, board her, or let her call at your jetty, and the goods you see are her
+    hold. What she sells you or buys from you is what she carries on.
+  - **Food landed at a port whose harvest failed helps it recover**: its card on the Ledger may name "food landed by ship after a poor
+    harvest" as what moved it, and the almanac may name a year for the Grain Ships.
+  - **A ship lost or taken costs her port what she really carried**, and a salvage award is on what was really aboard.
 - **A port held by another side** sends no coasters and receives none, as for the traders on the ground.
 - **A coaster can get into trouble in a storm**, when your storyteller chooses, and only in a sea that is really above what she was made for.
   You hear her call on the marine channel (or see her from the shore), in a letter:

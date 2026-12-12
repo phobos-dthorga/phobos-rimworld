@@ -139,7 +139,7 @@ public static class SeaCallers
         if (DefDatabase<TraderKindDef>.GetNamedSilentFail(TraderKind) is { } kind)
         {
             skipper.trader.traderKind = kind;
-            Stock(skipper, boat, kind, map, faction);
+            Stock(skipper, boat, kind, map, faction, coaster);
         }
         var run = new TownTruckRun
         {
@@ -179,9 +179,21 @@ public static class SeaCallers
     /// within her cargo capacity (heavy goods are what a boat brings, WB49, but never more than she could float). Carried by her skipper, so the game's own
     /// trade window sells them; what is bought is put down by him, on the jetty.
     /// </summary>
-    static void Stock(Pawn skipper, VehiclePawn boat, TraderKindDef kind, Map map, Faction faction)
+    static void Stock(Pawn skipper, VehiclePawn boat, TraderKindDef kind, Map map, Faction faction, WorldObject_PhobosShip? coaster)
     {
         List<Thing> goods = ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = kind, tile = map.Tile, makingFaction = faction });
+        // Framework 0.652.0 (LR47): a coaster from the traffic brings her own hold, the stock's silver and animals kept.
+        if (coaster?.CargoNow is { Empty: false } hold)
+        {
+            foreach (Thing thing in goods.Where(static t => t is not Pawn && t.def != ThingDefOf.Silver).ToList())
+            {
+                goods.Remove(thing);
+                thing.Destroy();
+            }
+            goods.AddRange(SeaCargo.Make(hold, kind, faction.def.techLevel, coaster.ID));
+            if (Seen.Wants("vehicles.sea-caller", boat, "cargo")) Seen.Note("vehicles.sea-caller", boat, coaster.ShipName + ": " + SeaCargo.Words(hold), "cargo",
+                new[] { new KeyValuePair<string, double>("silver", hold.Total) });
+        }
         float room = boat.GetStatValue(VehicleStatDefOf.CargoCapacity);
         float mass = goods.Sum(static t => t.GetStatValue(StatDefOf.Mass) * t.stackCount);
         foreach (Thing heavy in goods.OrderByDescending(static t => t.GetStatValue(StatDefOf.Mass) * t.stackCount).ToList())
