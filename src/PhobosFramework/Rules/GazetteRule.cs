@@ -33,6 +33,8 @@ public enum GazetteKind
     Trade,
     Deed,
     Sky,
+    /// <summary>A World War's prelude, its start or its end (Radio 0.428.0; WW11): its stage is the story's key, its sides the subject and detail.</summary>
+    War,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>
@@ -243,7 +245,7 @@ public static class GazetteRule
     /// would print it; everything else is weighed by its silver.
     /// </summary>
     public static int Tier(GazetteKind kind) => kind is GazetteKind.Raid or GazetteKind.ThreatKilled or GazetteKind.TownFallen or GazetteKind.Nuclear
-        or GazetteKind.NewOwner ? 0 : 1;
+        or GazetteKind.NewOwner or GazetteKind.War ? 0 : 1;
 
     /// <summary>
     /// The order stories are printed in (GZ3): lives first, then the kind's tier (<see cref="Tier"/>), then silver either way, then the kind's fixed

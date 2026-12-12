@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+using RimWorld;
 using Verse;
 
 namespace Phobos.Framework.Computing;
@@ -88,4 +89,15 @@ public class PhobosComputerChassisExtension : DefModExtension
         if (supplies < 1 || coolers < 1) yield return "a computer's chassis needs at least one supply slot and one cooler slot";
         if (graphics < 0 || memory < 0 || storage < 0 || network < 0) yield return "a computer's chassis cannot have fewer than no slots of a role";
     }
+}
+
+/// <summary>The kit's kinds of notice (Framework 0.646.0; docs/development/notices.md): how loud each is, the player sets on the mailbox's Senders page.</summary>
+[DefOf]
+public static class ComputingNotices
+{
+    public static Notices.PhobosNoticeKindDef PhobosComputing_StoreFull = null!;
+    public static Notices.PhobosNoticeKindDef PhobosComputing_PartWear = null!;
+    public static Notices.PhobosNoticeKindDef PhobosComputing_Heat = null!;
+
+    static ComputingNotices() => DefOfHelper.EnsureInitializedInCtor(typeof(ComputingNotices));
 }

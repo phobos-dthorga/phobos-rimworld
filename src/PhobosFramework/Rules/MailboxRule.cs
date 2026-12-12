@@ -21,6 +21,8 @@ public enum MailTelling
     Letter,
     /// <summary>The colony's one mail alert, and a lamp where its mail comes in.</summary>
     Lamp,
+    /// <summary>A quiet line at the top of the screen, which does not pause the game, and it waits in the inbox with no lamp (Framework 0.646.0; docs/development/notices.md, NT3).</summary>
+    Message,
     /// <summary>It is in the inbox, and nothing says so.</summary>
     InboxOnly,
     /// <summary>It is not kept.</summary>
@@ -55,6 +57,9 @@ public static class MailboxRule
         MailGrade.Priority => MailTelling.Letter,
         _ => MailTelling.Lamp,
     };
+
+    /// <summary>Whether a message told so counts toward the mail's alert and its lamps until it is read: not one that only waits in the inbox, nor one told by a quiet line (Framework 0.646.0).</summary>
+    public static bool Lit(MailTelling told) => told is not (MailTelling.InboxOnly or MailTelling.Message);
 
     /// <summary>
     /// The same for a message whose folder may be quiet (Framework 0.465.0): there it only waits in its folder, unless it is <paramref name="loud"/>, which tells the player as

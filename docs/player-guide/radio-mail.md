@@ -9,7 +9,7 @@
 
 - **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
 - **From a home in orbit**, mail goes down by **data radio** to the towns and homes in sight below (about 3,400 km of ground across), and on through any place holding your mail. Satellites don't reach a home up there yet, and HF never does: it bounces off the sky beneath. With **Enemies may read plain mail** on, any enemy town below can hear its plain reports.
-- **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** and **Machines** give no sign at all but the number on their folder.
+- **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** and **Machines** give no sign at all but the number on their folder. The colony's own **Reports** come as a line at the top of the screen, or as you choose under **Who writes**.
 - **Your calls come first.** On a busy desk mail crawls. The **radio terminal**, with four channels, is the better home for it.
 - **What a satellite or a far mailbox holds is lost** if it fails or is destroyed.
 - **The inbox keeps 1,000 letters.** The oldest read one goes first. **Pin what you want to keep.**
@@ -49,7 +49,8 @@
 | **Priority** | A letter at the side of the screen |
 | **Routine** | One alert, and an amber lamp winking on your stations |
 
-- **For all mail from one sender**, choose under **Who writes**: by its grade, opens, letter, lamp, silent, or not kept.
+- **For all mail from one sender**, choose under **Who writes**: by its grade, opens, letter, lamp, line, silent, or not kept. **Line** is a line at the top of the screen that does not pause the game; the letter waits with no lamp.
+- **The colony's own reports are under Who writes too**, one row for each kind, marked with the system it comes from, such as **Computers** (the home's store full, parts wearing out, computers too hot). They are there from the start, so you can quieten one before it ever comes. Until you choose, a routine report comes as a line, and kept ones wait in the **Reports** folder.
 - **A stranger's letters only ever count as routine.** **Accept** takes them in as anyone you know. **Block** keeps nothing more, and costs you only the words.
 - **The postmarks say the way a letter came**, with the time at each place.
 - **How it came is drawn as a strip** under the letter: each hop in its way's colour (satellite, HF, microwave, by hand), as long as it took, with its hours inside and the place it reached under its end. **A pale part** before a hop is time it waited for a satellite to pass or for an opening on the band. **A red stripe along a hop** means jamming slowed it there (by HF): its tip says by how many dB it raised the noise, and on the map that way is broken in the middle with a small red cross. Mail always takes whichever way is soonest, so where a jammer slows one way, it goes another if there is one. Hover over a hop for its hours; press **In words** for the postmarks as a line, with each date on the mouse, and **Drawn** to go back.

@@ -103,6 +103,27 @@ public static class WorldWarDebugActions
         Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
     }
 
+    /// <summary>The quadrum's look for a war to grow into a World War, now and whatever the setting (WW4).</summary>
+    [DebugAction(Category, "Wars: look for a war to grow into a World War now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void GrowNow()
+    {
+        if (Refused()) return;
+        if (WorldWarKeeper.Current != null) { Say("A World War of ours is already fought or waiting on its towns: nothing changed."); return; }
+        if (WorldWarKeeper.Prelude is { } before) { Say("A World War already looms, round " + before.a?.Name + " and " + before.b?.Name + ": nothing changed."); return; }
+        Say(WorldWarKeeper.GrowNow() && WorldWarKeeper.Prelude is { } prelude
+            ? "A World War looms, round " + prelude.a?.Name + " and " + prelude.b?.Name + ": see the letter."
+            : "No war draws in more than " + ((float)Phobos.Radio.RadioRulesDef.Current.worldWar.worldShare).ToStringPercent() + " of the world's towns: nothing changed.");
+    }
+
+    /// <summary>The looming World War's prelude ends now (WW4, WW9).</summary>
+    [DebugAction(Category, "Wars: end the World War's prelude now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void EndPreludeNow()
+    {
+        if (Refused()) return;
+        Say(WorldWarKeeper.EndPreludeNow() ? (WorldWarKeeper.Fought != null ? "The World War began: see the letter." : "The prelude ended, and the war did not come: see the letter.")
+            : "No World War looms: nothing changed.");
+    }
+
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void ShowList()
     {
@@ -110,6 +131,9 @@ public static class WorldWarDebugActions
         var text = new StringBuilder();
         text.Append(WorldWarKeeper.StandsDown ? "RimPacts is active, so ours stands down. " : "")
             .Append(store.Keeping ? "Our list says who is at war. " : "Our list is not in use yet: being hostile is being at war. ");
+        if (WorldWarKeeper.Prelude is { } prelude)
+            text.Append("A World War looms round ").Append(prelude.a?.Name).Append(" and ").Append(prelude.b?.Name).Append(", to begin at tick ").Append(prelude.ends)
+                .Append(prelude.colony switch { 1 or 2 => "; the colony joins side " + prelude.colony + ". ", -1 => "; the colony stays out. ", _ => "; the colony has not answered. " });
         if (store.WorldWar is { Fought: false } peace)
             text.Append("World War at peace since tick ").Append(peace.peaceMade).Append(" (").Append(peace.end).Append("); ")
                 .Append(WorldWarKeeper.Waiting().Count).Append(" towns wait on the colony's word. ");

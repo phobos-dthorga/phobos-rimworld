@@ -30,7 +30,7 @@ public enum WarTownChoice
 /// <para>Cost: nothing ticks but a quadrum's turn: one pass over every pair of the towns the blocs hold (about 470 in the owner's world, so about
 /// 220,000 distances, a few milliseconds), and relations once at each end of a war (about 150 pairs for 17 factions).</para>
 /// </summary>
-public static class WorldWarKeeper
+public static partial class WorldWarKeeper
 {
     internal static WorldWarFigures F => RadioRulesDef.Current.worldWar;
 
@@ -48,29 +48,35 @@ public static class WorldWarKeeper
     // ---- Beginning (WW3, WW8, WW10) ----
 
     /// <summary>
-    /// Two blocs drawn from the world's own ties round two leaders (WW3): each leader with every faction allied to it and not to the other. A faction
-    /// allied to both, or to neither, stays out. Where the colony joins a side, its client states join with it (WW10).
+    /// Two blocs drawn from the world's own ties round two leaders (WW3, WW4): each leader with every faction drawn to it and not to the other (the
+    /// game's ally standing, or goodwill of <see cref="WorldWarFigures.drawnGoodwill"/>). One drawn to both, or to neither, stays out. The colony is
+    /// placed by <paramref name="colonySide"/> (1, 2, or 0 to stay out), or, when it is null, drawn like any other (the dev action's); where it is
+    /// on a side, its client states join with it (WW10).
     /// </summary>
-    public static (PhobosBloc first, PhobosBloc second) DrawBlocs(Faction leaderA, Faction leaderB, string nameA, string nameB)
+    public static (PhobosBloc first, PhobosBloc second) DrawBlocs(Faction leaderA, Faction leaderB, string nameA, string nameB, int? colonySide = null)
     {
         var a = new List<Faction>();
         var b = new List<Faction>();
         foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
         {
             if (faction == leaderA || faction == leaderB || faction.defeated || faction.Hidden || ClientStates.Of(faction) != null) continue;
-            bool withA = Allied(faction, leaderA), withB = Allied(faction, leaderB);
-            if (withA && !withB) a.Add(faction);
-            else if (withB && !withA) b.Add(faction);
+            if (faction.IsPlayer && colonySide != null) continue;
+            int side = WorldWarRule.DrawnTo(DrawnTo(faction, leaderA), DrawnTo(faction, leaderB));
+            if (side == 1) a.Add(faction);
+            else if (side == 2) b.Add(faction);
         }
         Faction? player = Faction.OfPlayerSilentFail;
-        List<Faction>? colonySide = player == null ? null : a.Contains(player) || leaderA == player ? a : b.Contains(player) || leaderB == player ? b : null;
-        if (colonySide != null)
+        if (player != null && colonySide is 1 or 2 && player != leaderA && player != leaderB) (colonySide == 1 ? a : b).Add(player);
+        List<Faction>? colonys = player == null ? null : a.Contains(player) || leaderA == player ? a : b.Contains(player) || leaderB == player ? b : null;
+        if (colonys != null)
             foreach (ClientState client in ClientStates.All)
-                if (client.faction is { defeated: false } faction && !colonySide.Contains(faction)) colonySide.Add(faction);
+                if (client.faction is { defeated: false } faction && !colonys.Contains(faction)) colonys.Add(faction);
         return (PhobosBloc.Form(nameA, leaderA, a), PhobosBloc.Form(nameB, leaderB, b));
     }
 
-    static bool Allied(Faction faction, Faction leader) => faction.RelationKindWith(leader) == FactionRelationKind.Ally;
+    /// <summary>Whether a faction is drawn to a leader's side (WW4).</summary>
+    static bool DrawnTo(Faction faction, Faction leader) =>
+        faction.RelationWith(leader, allowNull: true) is { } relation && WorldWarRule.Drawn(faction.GoodwillWith(leader), relation.kind == FactionRelationKind.Ally, F);
 
     /// <summary>
     /// Begins a World War of ours between two blocs and sets their relations once (WW8): hostile across, friendly within, each pair's figure before
@@ -276,6 +282,9 @@ public static class WorldWarKeeper
             Find.LetterStack.ReceiveLetter(letter);
         }
         else Find.LetterStack.ReceiveLetter(label, all.ToString(), LetterDefOf.NeutralEvent);
+        RadioLog.Add(RadioLogKind.World, label);
+        if (winner != null && loser != null) Gazette.War(WarStage.Peace, winner.name, loser.name);
+        else Gazette.War(WarStage.Ceasefire, war.first.name, war.second.name);
     }
 
     // ---- The colony's towns at peace (WW7) ----
@@ -364,22 +373,30 @@ public static class WorldWarKeeper
     }
 }
 
-/// <summary>Turns the war engine's quadrum (Radio 0.425.0; WW5, WW6). Saved: the quadrum last turned.</summary>
+/// <summary>
+/// Turns the war engine (Radio 0.425.0, 0.428.0; WW4 to WW6): a quadrum's war or growth, and a prelude's end, checked hourly. Saved: the quadrum last
+/// turned, and the prelude of a World War to come with the colony's answer.
+/// </summary>
 public sealed class GameComponent_PhobosWarEngine : GameComponent
 {
     int quadrum = -1;
+    internal WarPrelude? prelude;
 
     public GameComponent_PhobosWarEngine(Game game) { }
+
+    public static GameComponent_PhobosWarEngine? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosWarEngine>();
 
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 47 || WorldWarKeeper.StandsDown) return;
+        if (prelude != null && Find.TickManager.TicksGame >= prelude.ends) WorldWarKeeper.PreludeEnds(this);
         int now = GameComponent_PhobosEconomy.QuadrumNow;
         if (quadrum < 0) quadrum = now;
         else if (now != quadrum)
         {
             quadrum = now;
             WorldWarKeeper.Turn();
+            WorldWarKeeper.Grow(this);
         }
     }
 
@@ -387,6 +404,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     {
         base.ExposeData();
         Scribe_Values.Look(ref quadrum, "PhobosWarEngine_Quadrum", -1);
+        Scribe_Deep.Look(ref prelude, "PhobosWarEngine_Prelude");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && prelude is { a: null } or { b: null }) prelude = null;
     }
 }
 
@@ -418,6 +437,7 @@ public class ChoiceLetter_PhobosWarTowns : ChoiceLetter_PhobosOffer
 public static class WorldWarDefOf
 {
     public static LetterDef PhobosRadio_WorldWarTowns = null!;
+    public static LetterDef PhobosRadio_WorldWarPrelude = null!;
 
     static WorldWarDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldWarDefOf));
 }

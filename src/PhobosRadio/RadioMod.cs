@@ -410,6 +410,10 @@ public class RadioSettings : ModSettings
     /// <summary>Client states (Radio 0.408.0; docs/development/client-states-wars-diplomacy.md, slice 1): towns the colony founds or takes, under its
     /// protection, with a measured loyalty. The owner's card of 12 Dec 2026: a setting to switch them off. On.</summary>
     public bool clientStates = true;
+    /// <summary>World wars may begin (Radio 0.428.0; docs/development/client-states-wars-diplomacy.md, WW12, the owner's card of 12 Dec 2026): a war between
+    /// two factions may grow into a World War of ours, with a prelude and the colony's choice to join or stay out. Risk moderate. Never while RimPacts
+    /// is active. On.</summary>
+    public bool worldWarsMayBegin = true;
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
@@ -543,6 +547,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref almanacYears, "almanacYears", 20);
         Scribe_Values.Look(ref gazetteStencils, "gazetteStencils", true);
         Scribe_Values.Look(ref clientStates, "clientStates", true);
+        Scribe_Values.Look(ref worldWarsMayBegin, "worldWarsMayBegin", true);
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
@@ -694,6 +699,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
         Tick("radio.clientStates", "PhobosRadio_SettingClientStates", () => Settings.clientStates, x => Settings.clientStates = x, defaults.clientStates);
+        Tick("radio.worldWarsMayBegin", "PhobosRadio_SettingWorldWarsMayBegin", () => Settings.worldWarsMayBegin, x => Settings.worldWarsMayBegin = x, defaults.worldWarsMayBegin);
         Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
         Tick("radio.supplyContracts", "PhobosRadio_SettingSupplyContracts", () => Settings.supplyContracts, x => Settings.supplyContracts = x, defaults.supplyContracts);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
@@ -922,6 +928,8 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingGazetteStencils".Translate(), ref s.gazetteStencils, Defaults.gazetteStencils, "PhobosRadio_SettingGazetteStencilsDesc".Translate());
         // Radio 0.408.0: client states (slice 1), on (the owner's card of 12 Dec 2026: a setting, for temporary games while they are tried).
         list.Check("PhobosRadio_SettingClientStates".Translate(), ref s.clientStates, Defaults.clientStates, "PhobosRadio_SettingClientStatesDesc".Translate());
+        // Radio 0.428.0: a war may grow into a World War of ours (WW12), on (the owner's card of 12 Dec 2026: "Grow from a war, setting on").
+        list.Check("PhobosRadio_SettingWorldWarsMayBegin".Translate(), ref s.worldWarsMayBegin, Defaults.worldWarsMayBegin, "PhobosRadio_SettingWorldWarsMayBeginDesc".Translate());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.

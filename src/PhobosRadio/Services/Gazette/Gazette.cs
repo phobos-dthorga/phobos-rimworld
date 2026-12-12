@@ -233,6 +233,12 @@ public static class Gazette
     internal static void Gone(string name, PlanetTile tile, bool heard) =>
         Note(new GazetteStory(GazetteKind.TownFallen, Today, name, "", heard, 0, 0, 0, Way(tile)));
 
+    /// <summary>
+    /// A World War's news (WW11): its prelude, its start, its peace or ceasefire, or a prelude that came to nothing. The stage is one of
+    /// <see cref="WarStage"/>; <paramref name="who"/> and <paramref name="what"/> are its two sides (or the winner and the loser).
+    /// </summary>
+    internal static void War(string stage, string who, string what) => Note(new GazetteStory(GazetteKind.War, Today, who, stage, true, 0, 0, 0, what));
+
     /// <summary>The way from the colony's first home to a tile, as a number of the game's eight ways, kept so the page can say "to the north".</summary>
     static string Way(PlanetTile tile)
     {
@@ -476,6 +482,12 @@ public class GazetteTaleExtension : DefModExtension
 }
 
 [DefOf]
+/// <summary>The stages of a World War the gazette prints (WW11), kept as a story's key: never shown as they are.</summary>
+public static class WarStage
+{
+    public const string Prelude = "prelude", Began = "began", Peace = "peace", Ceasefire = "ceasefire", Cooled = "cooled";
+}
+
 public static class GazetteDefOf
 {
     public static ThoughtDef PhobosRadio_InThePaper = null!;

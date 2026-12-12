@@ -15,6 +15,16 @@ No setting of this mod is new or changed.
   away and the upper stage flies on. Its two pictures are cut from the rocket's own; nothing new was drawn. The launch is unchanged.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-booster-falls-away-13-dec-2026))
 
+## [0.432.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Changed
+
+- **The Senders page lists the colony's own reports** (your cards of 13 Dec 2026): a filter for the reports by the system they come from,
+  each row marked with its system, and a new way to tell, Line, a line at the top of the screen that does not pause the game.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#the-rows))
+
 ## [0.431.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
@@ -53,6 +63,28 @@ No setting is new or changed. D'thorga Framework's When a home's store is full n
 
 - **The server rack's and the desktop's descriptions name the copies too.**
 - **Reading and printing at a computer share one list of the computers that reach the store**, for modders StoreComputers.
+
+## [0.428.0] - 2026-12-13 - Draft
+
+A setting is new: **World wars may begin** (Options, Mod settings, D'thorga Radio Framework, after Client states; default on).
+
+### Added
+
+- **A war can grow into a World War of ours** (WW4 of replacing RimPacts; your cards of 13 Dec 2026, "Grow from a war, setting on" and
+  "Hostile neighbours"). Once a quadrum, each war is weighed: until our own wars come, two factions count as at war when they are hostile,
+  could ever make peace, and have towns within about 40 tiles of each other. Their friends (goodwill 75 or more, or allies) are drawn to
+  their sides, and a faction friendly to both stays out. When the two sides rule more than two in five of the world's towns, a world war
+  looms, and begins seven days later. If the quarrel has cooled by then, it does not come.
+- **A letter asks whether your colony joins a side or stays out** (WW9). Joining makes that side's enemies yours, and your client states
+  follow you; a leader hostile to you will not have you. No answer before the war begins is staying out.
+- **World war news** (WW11): the coming war, its start and its peace are in the radio log's world news and the gazette's stories.
+- **The new setting World wars may begin** (WW12): on by default; with it off, no world war grows by itself.
+
+### For modders
+
+- Two more dev actions under Phobos Radio: look for a war to grow into a World War now (whatever the setting), and end the World War's
+  prelude now. "What our war list holds" names a looming war and the colony's answer.
+- The gazette's story kinds gain War, saved after the last kind, so older saves read as before.
 
 ## [0.427.0] - 2026-12-13 - Draft
 

@@ -108,6 +108,8 @@ public static class PhobosMailDefOf
 {
     /// <summary>The letter at the side of the screen that stands for an important message.</summary>
     public static LetterDef PhobosFramework_Mail = null!;
+    /// <summary>A kept notice of the colony's own (Framework 0.646.0; docs/development/notices.md), in the reports folder.</summary>
+    public static PhobosMailKindDef PhobosFramework_Report = null!;
 
     static PhobosMailDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PhobosMailDefOf));
 }

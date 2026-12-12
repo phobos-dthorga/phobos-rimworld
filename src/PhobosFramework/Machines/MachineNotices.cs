@@ -1,4 +1,6 @@
 using Phobos.Framework.Machines;
+using Phobos.Framework.Notices;
+using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
 
@@ -57,6 +59,8 @@ public class Effect_Message : MachineEffect
     /// that heats toward the air. Its own words name the heat as the cause. Empty: the plain message.</summary>
     public string hotAirMessage = "";
     public MessageTypeDef? type;
+    /// <summary>Framework 0.646.0 (docs/development/notices.md): the kind of notice it is sent as, so the player sets how loud it is on the Senders page; none sends the game's plain message.</summary>
+    public PhobosNoticeKindDef? notice;
     public override bool Consequential => false;
 
     public override void OnEnter(MachineContext context)
@@ -71,7 +75,9 @@ public class Effect_Message : MachineEffect
         if (!notices.MayNotify(context.StageKey, notices.MessageCooldownHours)) return;
         string key = notices.Words(message, hotAirMessage);
         string label = thing.LabelShort;
-        Messages.Message(key.Translate(label.Named("VEHICLE"), label.Named("MACHINE")), thing, type ?? MessageTypeDefOf.NegativeEvent);
+        string text = key.Translate(label.Named("VEHICLE"), label.Named("MACHINE"));
+        if (notice != null) PhobosNotices.Send(notice, text, thing);
+        else Messages.Message(text, thing, type ?? MessageTypeDefOf.NegativeEvent);
     }
 }
 
@@ -83,6 +89,8 @@ public class Effect_Letter : MachineEffect
     /// <summary>Framework 0.266.1: the letter's text when the air around a vehicle is fire-hot, as <see cref="Effect_Message.hotAirMessage"/>.</summary>
     public string hotAirText = "";
     public LetterDef? letter;
+    /// <summary>Framework 0.646.0: the kind of notice it is sent as, at the grade of a letter until the player chooses; none sends the game's plain letter.</summary>
+    public PhobosNoticeKindDef? notice;
 
     public override void OnEnter(MachineContext context)
     {
@@ -92,6 +100,7 @@ public class Effect_Letter : MachineEffect
         string name = thing.LabelShort;
         NamedArgument vehicle = name.Named("VEHICLE"), machine = name.Named("MACHINE");
         string body = notices.Words(text, hotAirText);
-        Find.LetterStack.ReceiveLetter(label.Translate(vehicle, machine), body.Translate(vehicle, machine), letter ?? LetterDefOf.NegativeEvent, thing);
+        if (notice != null) PhobosNotices.Send(notice, label.Translate(vehicle, machine), thing, words: body.Translate(vehicle, machine), grade: MailGrade.Priority);
+        else Find.LetterStack.ReceiveLetter(label.Translate(vehicle, machine), body.Translate(vehicle, machine), letter ?? LetterDefOf.NegativeEvent, thing);
     }
 }

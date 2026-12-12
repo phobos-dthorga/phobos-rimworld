@@ -638,6 +638,11 @@
     "2377": {"parts": {"to a client": [{"key": "radio.war-town-settled", "variant": "Client"}], "to an ally": [{"key": "radio.war-town-settled", "variant": "Ally"}],
         "given back": [{"key": "radio.war-town-settled", "variant": "Back"}]}},
     "2378": ["radio.war-town-held"],
+    "2390": [{"key": "radio.war-prelude", "expect": {"share": "> 0.4"}}],
+    "2391": {"parts": {"joins a side": [{"key": "radio.war-answer", "variant": "joined"}], "the war begins with the colony in it": [{"key": "radio.war-began", "variant": "joined"}]}},
+    "2392": [{"key": "radio.war-began", "variant": "out"}],
+    "2393": [{"key": "radio.gazette-noted", "variant": "War"}],
+    "2394": [{"key": "radio.war-growth-off"}],
     "2354": [{"key": "radio.dazzler-blinded"}],
     "2355": [{"key": "radio.sky-part-variant"}],
     "2356": [{"key": "radio.fast-downlink-shown", "variant": "passes", "expect": {"passMegabytes": "> 0"}}, {"key": "radio.fast-downlink-shown", "variant": "planner"}],
@@ -662,6 +667,7 @@
       "it is lost": [{"key": "computing.store-full", "variant": "refused"}]
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
+    "2404": {"parts": {"told by a line": [{"key": "framework.notice", "variant": "PhobosComputing_StoreFull"}], "kept as a line": [{"key": "framework.mail-told", "variant": "Message"}]}},
     "2396": {"parts": {"on the store": [{"key": "computing.store-copied", "variant": "Copy"}], "printed at a desktop": [{"key": "radio.printed-at-computer"}]}},
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {

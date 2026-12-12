@@ -16,6 +16,29 @@ No setting is new or changed.
   boosterFallTicks, with boosterTicks.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#the-booster-falls-away-13-dec-2026))
 
+## [0.646.0] - 2026-12-13 - Draft
+
+No setting is new or changed. How loud each kind of report is, you choose on the mailbox's Senders page in each game.
+
+### Added
+
+- **One notice layer for all** (your cards of 13 Dec 2026: "One notice layer for all", under the mail). Our systems can now tell you that
+  something happened in one way, and you choose how loud each kind is on the mailbox's Senders page, as for anyone who writes: open by
+  itself, a letter, the lamp, a line at the top of the screen, silent, or not kept. Each kind has its row there from the game's start,
+  marked with the system it comes from. Kept ones wait in a new quiet reports folder. Replies to a click and the standing alerts stay as
+  they were. For modders: PhobosNoticeKindDef and PhobosNotices.Send, and a notice on the shared model's message and letter effects.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md))
+- **A line at the top of the screen, as a way mail tells you**: it does not pause the game, and the letter waits in the mail with no lamp.
+  A routine report of the colony's own tells you this way until you choose otherwise.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#the-rows))
+
+### Changed
+
+- **The computers kit's notices go through the layer**: the home's store full, a computer part worn, slowing or failed, and computers too
+  hot. Each kind can now be quietened or turned off on the Senders page; until you choose, they come as a line at the top of the screen,
+  as the store's did already.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/notices.md#as-built-framework-0646))
+
 ## [0.645.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
@@ -57,6 +80,16 @@ No setting is new or changed.
   cloud and a missile's trail, leans slowly downwind, further the stronger the map's wind, and hangs still in a calm. The wind is the map's
   own: with Combat Extended, its wind direction, so smoke leans the same way as its bullets and fires. How fast it drifts is authored.
   ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#smoke-in-the-wind-13-dec-2026))
+
+## [0.641.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **How a war grows into a World War, as rules any mod can use**: who is drawn to a side (goodwill 75 or more, or allies; a faction drawn
+  to both stays out), and when a war is a World War (its two sides rule more than two in five of the world's towns), with a seven-day
+  prelude. Every figure is in the radio rules Def's worldWar.
 
 ## [0.640.0] - 2026-12-13 - Draft
 
