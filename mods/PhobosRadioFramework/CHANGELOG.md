@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.410.0] - 2026-12-12 - Draft
+
+No setting of this mod is new.
+
+### Added
+
+- **A fast downlink for recon satellites** (RS7; the owner's card of 11 Dec 2026, "Add a microwave downlink"). A recon satellite now also sends
+  its pictures down on X-band, 8 GHz, hundreds of times faster than on 70 cm. A base station or radio terminal hears it with the new **X-band
+  receiver** upgrade (after Recon satellites research) and a satellite dish on its coax, whose feed now takes X-band too. Over such a station a
+  pass brings a few gigabytes, so the memory empties in a pass or two; without one, pictures come down by 70 cm as before. The satellite's inspect
+  text says which station hears its fast downlink and about how much a pass brings, or what a home needs. Satellites already in orbit have it.
+  X-band only ever links a station with a satellite: it never carries a call. The figures are in the design record, the authored ones marked.
+
+### Save compatibility
+
+- Safe to add to a running game: nothing new is saved. Removing the upgrade's mod leaves the station as it was.
+
 ## [0.409.0] - 2026-12-12 - Draft
 
 No setting of this mod is new.

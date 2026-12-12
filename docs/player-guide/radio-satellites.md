@@ -76,9 +76,9 @@ satellites** (after communications satellites), make one at the fabrication benc
   but fills the memory faster.
 - **Each picture is a file in its memory** (2 GB): a wide look is about 20 MB, a close look about 200 MB. **It comes down only over a home
   whose station has a data modem** (or a far ground station), at the link's real speed: a small **quick look** of each picture (0.5 MB)
-  first, then the whole. A good pass brings down about one wide look and many quick looks.
+  first, then the whole. A good pass brings down about one wide look and many quick looks, or, with the fast downlink below, all of them.
 - **Ask for a close look**: select the satellite, press **Ask for a close look** and pick a place on the world map. It is taken on the next
-  daylight pass over it and **a letter says when it is home**. A close look takes several passes to come down.
+  daylight pass over it and **a letter says when it is home**. A close look takes several passes to come down, or one by the fast downlink.
 - **When the memory is nearly full**, its page and an alert say so: the next picture nobody asked for pushes out the oldest such one,
   unseen. A close look you asked for is never pushed out.
 - **A researcher reads each picture at a research bench** (Research work, Intellectual): a quarter of an hour for a quick look, an hour for
@@ -86,6 +86,14 @@ satellites** (after communications satellites), make one at the fabrication benc
   look shows a wreck, or whether a town is in hard times.
 - **What was read goes on the world map as a mark with its age**, fading over two months; hover over it, or click it, for what was seen
   and when. A town in a picture counts as heard of for [the living economy](radio-towns.md#good-times-and-hard-times-the-living-economy) from the picture's date.
+
+### The fast downlink
+
+- **A recon satellite also sends its pictures down on X-band**, hundreds of times faster than on 70 cm. To hear it you need **a satellite dish**
+  and, on its coax, **a base station or radio terminal with the X-band receiver** upgrade (after Recon satellites research).
+- **With both, its memory empties in a pass or two.** Without them, pictures still come down on 70 cm, a few a pass.
+- **The satellite's inspect text says which station hears it** and about how much a pass brings, or what your home is missing.
+- **X-band only ever links a station with a satellite**: the receiver never carries a call, and the station keeps its other bands as before.
 
 ### Payloads: heat, radar and listening
 

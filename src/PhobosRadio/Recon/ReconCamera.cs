@@ -301,6 +301,8 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());
         if (tasks.Count > 0) text.Append("\n" + "PhobosRadioRecon_Asked".Translate(tasks.Count.Named("COUNT")).Resolve());
         if (aboard.Count > 0 && !Satellite.Silent && SatelliteSky.DownText(Satellite) is { Length: > 0 } down) text.Append("\n" + down);
+        // Radio 0.410.0 (RS7): and what its fast downlink brings, or what a home needs to hear it.
+        if (!Satellite.Silent && SatelliteSky.DownlinkText(Satellite) is { Length: > 0 } fast) text.Append("\n" + fast);
         return text.ToString();
     }
 

@@ -9,7 +9,7 @@ namespace Phobos.Radio.Services;
 /// <summary>One run of one coax type: how many metres of it, and its loss law.</summary>
 public readonly record struct FeedSegment(float Metres, RadioCoaxExtension Coax)
 {
-    public float LossDb(BandDef band) => (float)Physics.Coax.LossDb(Metres, Coax.lossDbPer100m, Coax.referenceMHz, band.centreMHz);
+    public float LossDb(BandDef band) => (float)Physics.Coax.LossDb(Metres, Coax.lossDbPer100m, Coax.referenceMHz, band.CoaxMHz);
 }
 
 /// <summary>

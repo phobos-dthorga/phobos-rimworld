@@ -226,4 +226,32 @@
     <dutyCycle>1</dutyCycle>
     <transmitEfficiency>0.4</transmitEfficiency>
   </Phobos.Radio.ModeDef>
+
+  <!-- The X-band data downlink (Radio 0.410.0, RS7). A 40 MHz channel; its steps follow the shape of DVB-S2's published thresholds (QPSK 1/2 near 1 dB, 8PSK 3/4
+       near 8 dB, 16APSK 3/4 near 10 dB, 32APSK 4/5 near 14 dB, at about 32 million symbols a second) [to the agent's knowledge, unverified; the speeds and
+       the shortfall are authored, rounded]. A station has it with the X-band receiver; it runs on X-band alone. -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_DataXBand</defName>
+    <label>X-band data downlink</label>
+    <description>Data across a 40 MHz channel on X-band, from a satellite to the ground. Hundreds of times faster than a modem on 70 cm.</description>
+    <bandwidthHz>40000000</bandwidthHz>
+    <requiredSnrDb>2</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.3</transmitEfficiency>
+    <modem>
+      <shortfallDb>3</shortfallDb>
+      <topBitsPerSecond>125000000</topBitsPerSecond>
+      <fixedBitsPerSecond>30000000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>2</snrDb><bitsPerSecond>30000000</bitsPerSecond></li>
+        <li><snrDb>8</snrDb><bitsPerSecond>70000000</bitsPerSecond></li>
+        <li><snrDb>11</snrDb><bitsPerSecond>95000000</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>125000000</bitsPerSecond></li>
+      </steps>
+      <upgradeFigure>xBandReceiver</upgradeFigure>
+      <bands>
+        <li>PhobosRadio_XBand</li>
+      </bands>
+    </modem>
+  </Phobos.Radio.ModeDef>
 </Defs>

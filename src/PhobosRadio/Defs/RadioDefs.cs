@@ -41,6 +41,21 @@ public class BandDef : Def
     /// (<see cref="Services.RadioUpgrades.ScatterSet"/>).</summary>
     public bool scatter;
 
+    /// <summary>
+    /// A band that works only to and from a satellite (Radio 0.410.0; docs/development/recon-satellites.md, RS7): a satellite's fast downlink. Along
+    /// the ground, on a map or between tiles, to a home in orbit or off the moon it carries nothing, so a station given it never calls another on it.
+    /// </summary>
+    public bool skyOnly;
+
+    /// <summary>
+    /// The frequency the band travels down the coax at, in MHz, or 0 for its own (Radio 0.410.0, RS7): a band converted down at the antenna's
+    /// feed, as X-band is at the satellite dish, loses only what the coax loses at that lower frequency.
+    /// </summary>
+    public float coaxMHz;
+
+    /// <summary>The frequency its coax loss is worked out at: <see cref="coaxMHz"/>, else its centre.</summary>
+    public float CoaxMHz => coaxMHz > 0 ? coaxMHz : centreMHz;
+
     /// <summary>Whether only dishes work this band (Radio 0.151.0): rain weakens it, and no jammer or machine noise is counted on it yet.</summary>
     public bool Microwave => microwaveRadio != null;
 
@@ -75,6 +90,8 @@ public class BandDef : Def
         if (obstructionFactor <= 0) yield return $"{defName}: obstructionFactor must be positive";
         if (channelWidthHz < 0) yield return $"{defName}: channelWidthHz must be 0 (the rules' width) or positive";
         if (scatter && microwaveRadio == null) yield return $"{defName}: scatter is for a band with a microwaveRadio";
+        if (coaxMHz < 0) yield return $"{defName}: coaxMHz must be 0 (its own) or positive";
+        if (skyOnly && (microwaveRadio != null || path == BandPath.Hf)) yield return $"{defName}: skyOnly is for a line-of-sight band with no microwaveRadio";
         if (microwaveRadio == null) yield break;
         if (microwaveRadio.GetCompProperties<CompProperties_Radio>() is not { } radio) yield return $"{defName}: microwaveRadio {microwaveRadio.defName} has no radio comp";
         else if (!radio.bands.Contains(this) || radio.mode?.modem == null)
@@ -139,6 +156,8 @@ public class RadioModem
     public List<RadioModemStep> steps = new();
     /// <summary>The figure an upgrade sets to 1 to give it to a station, as a band's does; empty for a modem only built in.</summary>
     public string? upgradeFigure;
+    /// <summary>The bands it works on alone (Radio 0.410.0, RS7: the X-band downlink's), or none for any band its radio works.</summary>
+    public List<BandDef> bands = new();
     /// <summary>It works on HF alone (Radio 0.188.0; docs/development/radio-mail.md, ML7): elsewhere a wider modem is always the better one.</summary>
     public bool hfOnly;
     /// <summary>What a fading path takes off the signal on HF, in dB [authored for each modem]: the sky is never still.</summary>

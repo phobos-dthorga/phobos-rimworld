@@ -75,4 +75,7 @@
   <PhobosRadioSky_DownNever>It cannot send to {HOME}. {WHY}</PhobosRadioSky_DownNever>
   <PhobosRadioSky_Launched>The radio telescope {CALL} is in orbit, and its dish has opened. It listens to the hydrogen between the stars, one strip of the sky after another, and sends the strips down when it passes over a home of yours whose station has a data modem.\n\nA researcher works each strip out at a research bench. The "Sky map" button on the telescope and on your radio stations shows what is known.</PhobosRadioSky_Launched>
   <PhobosRadioSky_PassNote>A radio telescope. It sends down the strips of the sky it has heard.</PhobosRadioSky_PassNote>
+  <!-- Radio 0.410.0 (RS7): a satellite's fast downlink, on its inspect pane. -->
+  <PhobosRadioSky_FastDown>Fast downlink: {STATION} at {HOME} hears it, about {SIZE} a pass.</PhobosRadioSky_FastDown>
+  <PhobosRadioSky_FastDownNone>Fast downlink: nothing at {HOME} hears it. It needs a satellite dish, and a station with an X-band receiver on the dish's coax.</PhobosRadioSky_FastDownNone>
 </LanguageData>

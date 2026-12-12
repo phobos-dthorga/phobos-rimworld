@@ -78,6 +78,6 @@ public static class RadioCoaxView
             return System.Math.Max(levelDb, 10.0 * System.Math.Log10(System.Math.Max(outWatts, 1e-9) / driveWatts));
         }
         var coax = cell.Coax;
-        return coax == null ? levelDb : levelDb - Coax.LossDb(metresPerCell, coax.lossDbPer100m, coax.referenceMHz, band.centreMHz);
+        return coax == null ? levelDb : levelDb - Coax.LossDb(metresPerCell, coax.lossDbPer100m, coax.referenceMHz, band.CoaxMHz);
     }
 }

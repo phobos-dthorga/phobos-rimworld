@@ -148,7 +148,8 @@ public static class LinkBudgetService
         var place = b.Place.Known ? b.Place : a.Place;
         foreach (var band in a.Bands)
         {
-            if (!b.Bands.Contains(band)) continue;
+            // Radio 0.410.0 (RS7): a band for orbit alone carries nothing across a map.
+            if (!b.Bands.Contains(band) || band.skyOnly) continue;
             var sideA = a.Side(band);
             var sideB = b.Side(band);
             // Radio 0.158.0: as it reaches each receiver, through its own antenna and cable.
@@ -222,6 +223,8 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf) continue;
+            // Radio 0.410.0 (RS7): a band for satellites alone carries nothing but a hop to or from one (no call along the ground, to a home in orbit or off the moon).
+            if (band.skyOnly && !(space && sky is { } toOrbit && (toOrbit.SatelliteA || toOrbit.SatelliteB))) continue;
             // Radio 0.89.0: with what each end needs more or less in this mode.
             EndSide sideA = a.Side(band) with { NeedShiftDb = shiftA }, sideB = b.Side(band) with { NeedShiftDb = shiftB };
             double heardA = Heard(a, localAtA, band, sideA), heardB = Heard(b, localAtB, band, sideB);

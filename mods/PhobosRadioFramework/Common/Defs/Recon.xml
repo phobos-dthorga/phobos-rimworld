@@ -140,6 +140,8 @@
         <relaysCalls>false</relaysCalls>
         <carriesMail>false</carriesMail>
         <mailRadio>PhobosRadio_SatelliteReconRadio</mailRadio>
+        <!-- Radio 0.410.0 (RS7): the fast downlink, for a station with an X-band receiver and a satellite dish. -->
+        <downlinkRadio>PhobosRadio_SatelliteReconDownlinkX</downlinkRadio>
         <!-- RS6: 2 GB, a hundred wide looks or ten close ones. -->
         <memoryMegabytes>2000</memoryMegabytes>
       </li>
@@ -230,6 +232,30 @@
         <transmitPowerWatts>10</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>8</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Its fast downlink (Radio 0.410.0; RS7, the owner's card of 11 Dec 2026, "Add a microwave downlink"): X-band only, 5 W into a 6 dBi antenna shaped
+       to light the planet below it evenly, as such satellites' own are [authored, near the figures of small imaging satellites to the agent's knowledge].
+       Over a station with an X-band receiver and a satellite dish it empties the memory in a pass or two. It sends; what it hears is never used. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteReconDownlinkX</defName>
+    <label>recon satellite X-band downlink</label>
+    <description>The X-band radio aboard a recon satellite, which sends its pictures down fast to a satellite dish. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_XBand</li>
+        </bands>
+        <mode>PhobosRadio_DataXBand</mode>
+        <modems>
+          <li>PhobosRadio_DataXBand</li>
+        </modems>
+        <transmitPowerWatts>5</transmitPowerWatts>
+        <noiseFigureDb>3</noiseFigureDb>
+        <antennaGainDbi>6</antennaGainDbi>
         <antennaHeightMetres>0</antennaHeightMetres>
       </li>
     </comps>

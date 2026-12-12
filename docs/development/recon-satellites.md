@@ -3,7 +3,9 @@
 **Status (12 Dec 2026):** the first slice is built (Radio Framework 0.398.0, Framework 0.613.0): RS1's camera, RS5 to RS7, RS9, RS11 and RS12,
 with RS1, RS7, RS8 and RS11 in part ([how it was built](#how-the-first-slice-was-built)); each satellite can choose its sweep (Radio Framework 0.399.0).
 **The other payloads are built** (Radio Framework 0.402.0, Framework 0.617.0): RS2 and RS4, and RS3 in part, as upgrades fitted to the recon satellite
-before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0). Not built: the microwave downlink (RS7, next), RS10, and RS13 to RS24. Rows RS1
+before launch ([how they were built](#how-the-other-payloads-were-built)), each switched on or off by the player (Radio Framework 0.403.0).
+**The fast downlink is built** (Radio Framework 0.410.0): RS7's microwave downlink and tracking dish, on X-band ([how it was built](#how-the-fast-downlink-was-built)).
+Not built: RS10, and RS13 to RS24. Rows RS1
 to RS24. Both rounds of the owner's cards and the build order are in [the round's page](satellites-and-computers-2026-12-10.md).
 
 The owner, 10 Dec 2026 [O]: **"I want to implement our very own recon satellites which will take inspiration from IRBM's own type of
@@ -70,7 +72,7 @@ installed (RS1 and RS2 lose the tile; RS3 does not), smoke over the tile, the su
 | --- | --- | --- | --- | --- |
 | RS5 | **Built (Radio 0.398.0)**, the signals log with RS4. **A picture has a size.** [authored] a wide look, about 20 MB a tile; a close look, about 200 MB; a signals log, about 2 MB a pass; a small "quick look" of any picture, about 0.5 MB, sent first | **Lets** the player choose between many coarse pictures and a few sharp ones. **Stops** every tile being watched sharply. **Changes** tasking into a budget. **Noticed by**: the satellite's page, the disks (CK14 in [the computers kit](computers-kit.md)) | A number on a record | None |
 | RS6 | **Built (Radio 0.398.0).** **It waits on board.** The satellite has a memory [authored: 2 GB]; when it is full, the oldest untasked pictures go first, and the page says so before it happens | **Lets** a satellite image the far side of the world and bring it home later. **Stops** endless tasking between downloads. **Changes** where a ground station is worth building. **Noticed by**: the satellite's page ("memory 81% full, next download in 2 h") | A list on the satellite, changed when a picture is made or sent | Low: a picture can be lost unseen. The page and one alert warn before it |
-| RS7 | **Built in part (Radio 0.398.0)**: not the microwave downlink. **It comes down on a pass.** The download runs at the link's real speed through the pass (`SkyFigures.Carry`, `FinishAfter`, built) and carries on over the next pass. A recon satellite's own fast downlink [authored: a microwave band, the built dishes] needs a dish that tracks; a small antenna gets only quick looks | **Lets** a better dish, a second ground station or a far one earn more pictures a day. **Stops** an instant picture. **Changes** the ground station from a mail post into the colony's eye. **Noticed by**: the passes window's take, the planner's needs (SPL6), the station's pane | Settled when a pass starts, ends or the link changes; a pass's take is already worked out once and kept (SPL3) | None |
+| RS7 | **Built (Radio 0.398.0; the microwave downlink in Radio 0.410.0).** **It comes down on a pass.** The download runs at the link's real speed through the pass (`SkyFigures.Carry`, `FinishAfter`, built) and carries on over the next pass. A recon satellite's own fast downlink [authored: a microwave band, the built dishes] needs a dish that tracks; a small antenna gets only quick looks | **Lets** a better dish, a second ground station or a far one earn more pictures a day. **Stops** an instant picture. **Changes** the ground station from a mail post into the colony's eye. **Noticed by**: the passes window's take, the planner's needs (SPL6), the station's pane | Settled when a pass starts, ends or the link changes; a pass's take is already worked out once and kept (SPL3) | None |
 | RS8 | **Built in part (Radio 0.398.0)**: far ground stations, not crosslinks. **Relays carry it.** By crosslink to a satellite that is over a ground station, or down to a friend's far ground station and on by data link, as mail does today | **Lets** a constellation deliver in minutes, not hours. **Stops** nothing. **Changes** what a geostationary relay is for. **Noticed by**: the link sheet's hops | The existing way-finding, when a download is started | None |
 
 ## From picture to knowledge (RS9 to RS12)
@@ -206,6 +208,43 @@ place in each sense's strip; a listen sums one free-space loss for each band of 
 place are gathered again only when the marks change.
 
 **What a next game would need**: as for the first slice; the senses' rules (`ReconRule`) are game-free, and a next game reads its own transmitters.
+
+## How the fast downlink was built
+
+Radio Framework 0.410.0, on the owner's card of 11 Dec 2026 ("Add a microwave downlink"). The UHF downlink stays, for homes without the gear.
+
+**The three questions.** It **lets** a home with a satellite dish and an X-band receiver bring down a recon satellite's whole memory in a pass or
+two, so close looks and the watch of RS13 become practical. It **stops** nothing a player had: without the gear, pictures come down by 70 cm as
+before. It **changes** the ground station from a mail post that catches a few pictures a pass into the colony's eye, and gives the satellite dish
+and a station's upgrade a reason beyond mail. **Noticed by**: the satellite's inspect text (which station hears it, how much a pass brings, or what
+is missing), the pictures' letters coming sooner, and the world map's line between the satellite and the home while data crosses. The passes
+window and the planner do not show it yet [A].
+
+- **A band for satellites alone** [A]: `PhobosRadio_XBand`, 8,025 to 8,400 MHz, the Earth exploration-satellite service's space-to-Earth band in
+  the ITU Radio Regulations [to the agent's knowledge, unverified]. A new `BandDef.skyOnly` keeps it to a hop to or from a satellite: no call along
+  the ground, to a home in orbit or off the moon ever uses it, so a station given it never calls another on it.
+- **On the ground, the station takes an upgrade and the dish works it natively** [A]: the **X-band receiver** (a base station or radio terminal,
+  after Recon satellites research; gear in the case, so no picture) gives the station the band and its modem, as the aviation transceiver gives the
+  air bands. The 3 m satellite dish lists the band in its own Def, at 45 dBi [authored: a 3 m dish at 8.2 GHz with an aperture efficiency of 55 %
+  gives 45.6 dBi], so its picture needs no change: its feed is already drawn. A separate dish upgrade with a picture of its own was the other way;
+  this one asks for no art.
+- **Converted down at the feed** [A]: a new `BandDef.coaxMHz` says the frequency a band travels down the coax at. X-band's is 1,200 MHz [authored],
+  as a downconverter at the feed gives it, so 20 m of the plain coax loses about 4.6 dB instead of about 12. Every coax loss goes through it
+  (`FeedlineService`, the coax view).
+- **A second radio aboard, for down only** [A]: the payload's new `downlinkRadio` (`PhobosRadio_SatelliteReconDownlinkX`): X-band, 5 W into 6 dBi
+  [authored, near small imaging satellites' figures to the agent's knowledge]. The mail radio and every mail, telescope and planner path are
+  untouched. `SatelliteSky.SendDown`, shared by the camera and the telescope, now also asks `SatelliteSky.Downlink` and sends by whichever carries
+  more over the look. The receiver serves nothing else, so it takes no channel from the station (as a far ground station's channels serve
+  nothing else). Satellites already in orbit have it, since it is read from their payload's Def.
+- **The modem** [A]: `PhobosRadio_DataXBand`, 40 MHz wide, steps 30, 70, 95 and 125 Mbit/s at 2, 8, 11 and 14 dB, in the shape of DVB-S2's
+  thresholds [to the agent's knowledge, unverified; speeds and shortfall authored]. A new `RadioModem.bands` keeps a modem to the bands it names,
+  so it never runs on military UHF, whose 175 MHz would otherwise hold it.
+- **What it carries** [agent's arithmetic, from the figures above]: a base station (noise figure 6 dB) on 20 m of coax hears about −75 dBm
+  overhead at 400 km, 12.6 dB above the noise in 40 MHz: 95 Mbit/s. It falls to the lowest step near 12° up and carries nothing lower. The dish's
+  antenna preamp adds about 9 dB. A good pass brings a few gigabytes, more than the 2 GB memory holds. Doppler costs nearly nothing: its shift is
+  small beside 40 MHz. Rain is not counted on X-band [simplification: a few dB in a downpour at 8 GHz].
+- **Cost** [A, for the owner's measure]: nothing for a satellite with no downlink radio. For a recon satellite, one link budget for each station of
+  each home once a look (250 ticks), kept; a pass is summed once, as for the mail radio.
 
 ## Where the code would go
 

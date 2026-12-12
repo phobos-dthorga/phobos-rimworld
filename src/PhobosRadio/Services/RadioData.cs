@@ -68,6 +68,8 @@ public static class RadioData
         {
             if (mode?.modem == null || found.Contains(mode)) return;
             if (band.path == BandPath.Hf ? mode.bandwidthHz > band.ChannelWidthHz : mode.modem.hfOnly) return;
+            // Radio 0.410.0 (RS7): and a modem made for some bands alone runs on no other (the X-band receiver's on military UHF).
+            if (mode.modem.bands.Count > 0 && !mode.modem.bands.Contains(band)) return;
             found.Add(mode);
         }
         if (end.Mode.modem != null) Add(end.Mode);

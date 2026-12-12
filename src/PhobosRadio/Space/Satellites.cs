@@ -42,6 +42,12 @@ public class PhobosSatellitePayload : PhobosSpacePayload
     public bool relaysCalls = true;
     /// <summary>The radio it takes mail up and gives it down by (Radio 0.144.0): its bands, power, antenna and <c>modems</c>; none: it carries no mail.</summary>
     public ThingDef? mailRadio;
+    /// <summary>
+    /// Its own fast downlink (Radio 0.410.0; docs/development/recon-satellites.md, RS7): a radio that only sends down, on a band for orbit alone,
+    /// heard by a station with a receiver for it and a dish that works it. What it has aboard goes down by it where it carries more than the
+    /// <see cref="mailRadio"/> would. None: everything goes by the mail radio.
+    /// </summary>
+    public ThingDef? downlinkRadio;
     /// <summary>How much mail its memory holds, in megabytes (1,000,000 bytes).</summary>
     public float memoryMegabytes;
     /// <summary>The dish it opens in orbit, which may stick at first (Radio 0.183.0); none: its antennas work from the start.</summary>
@@ -129,6 +135,8 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
     public ThingDef Transponder => (DishStuck ? Payload.dish!.transponder : Payload.transponder) ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder;
     /// <summary>The radio that carries its mail now, or null for none.</summary>
     public ThingDef? MailRadio => DishStuck && Payload.mailRadio != null ? Payload.dish!.mailRadio : Payload.mailRadio;
+    /// <summary>Its fast downlink now (Radio 0.410.0, RS7), or null: none while a big dish it opens is stuck.</summary>
+    public ThingDef? DownlinkRadio => DishStuck ? null : Payload.downlinkRadio;
     /// <summary>Its kind: its payload's (Radio 0.388.0).</summary>
     public override PhobosSpaceKindDef Kind => Payload.Kind;
 

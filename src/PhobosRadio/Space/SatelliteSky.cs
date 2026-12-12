@@ -219,15 +219,80 @@ public static class SatelliteSky
             if (!HomeUnder(map)) continue;
             if (Backbone.All.Count == 0 && (Track(satellite, map.Tile) is not { } track || track.PassAt(from).Rises > clock)) continue;
             (SkyFigures? sky, Thing? station, DataRoom room, SkyGround? far) = Now(satellite, map);
-            if (sky == null || !room.Any) continue;
-            double bits = sky.Carry(from, clock, wanted(), down: true).Bits;
+            double want = wanted();
+            double bits = sky != null && room.Any ? sky.Carry(from, clock, want, down: true).Bits : 0;
+            // Radio 0.410.0 (RS7): or by its own fast downlink, where that carries more over the look. Its receiver serves nothing else, so no channel is noted.
+            bool fast = false;
+            if (Downlink(satellite, map) is { Sky: { } quick, Station: { } dish } && quick.Carry(from, clock, want, down: true).Bits is var quickBits && quickBits > bits)
+            {
+                (bits, fast) = (quickBits, true);
+                if (Seen.Wants("radio.fast-downlink", dish))
+                    Seen.Note("radio.fast-downlink", dish, satellite.Label, "", new[] { new KeyValuePair<string, double>("megabytes", quickBits / 8e6) });
+            }
             if (bits <= 0) continue;
             int until = Find.TickManager.TicksGame + SatelliteMail.LookTicks * 2;
-            Carry(satellite, far?.Site is WorldObject site ? site.Tile : map.Tile, until);
-            if (far is { Way: { } way }) Backbone.Carry(way, until);
-            else if (station != null) DataChannels.Note(station, sky.Link.WidthAt(sky.Track, clock, sky.Choice), room, crossing());
+            Carry(satellite, !fast && far?.Site is WorldObject site ? site.Tile : map.Tile, until);
+            if (!fast && far is { Way: { } way }) Backbone.Carry(way, until);
+            else if (!fast && station != null && sky != null) DataChannels.Note(station, sky.Link.WidthAt(sky.Track, clock, sky.Choice), room, crossing());
             if (!receive(map, bits)) return;
         }
+    }
+
+    // ---- A satellite's own fast downlink (Radio 0.410.0; docs/development/recon-satellites.md, RS7) ----
+
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home, int Laptops), HomeSky?> downlinks = new(HomeKeepTicks, 64);
+
+    /// <summary>
+    /// What a satellite's own fast downlink (<see cref="PhobosSatellitePayload.downlinkRadio"/>) carries down to a home: by the station of the home
+    /// that hears it best, which needs a receiver for its band and a dish that works it. Down only; the receiver serves nothing else, so the
+    /// station's channels are not counted. No figures when it has none, or no station of the home hears it.
+    /// <para>Cost: nothing for a satellite with none. For one with one, a link budget for each station of the home once a look of the satellite
+    /// (250 ticks), kept; a pass is summed once, as for the mail radio.</para>
+    /// </summary>
+    public static SkyNow Downlink(WorldObject_PhobosSatellite satellite, Map home)
+    {
+        if (satellite.DownlinkRadio == null || downlinks.Get((satellite, home, LaptopDesks.Version), static key => DownlinkLink(key.Satellite, key.Home)) is not { } sky)
+            return new SkyNow(null, null, DataRoom.None);
+        return new SkyNow(Figures(satellite, home.Tile, sky.Link, DataRoom.Unlimited, null), sky.Station, DataRoom.Unlimited);
+    }
+
+    /// <summary>The station of a home that hears a satellite's fast downlink best over its pass, and the link; null when none hears it.</summary>
+    static HomeSky? DownlinkLink(WorldObject_PhobosSatellite satellite, Map home)
+    {
+        if (satellite.DownlinkRadio is not { } radio || SettlementRadios.EndFor(radio) is not { } far || Track(satellite, home.Tile) is not { } track) return null;
+        bool up = SpacePath.InSpace(home.Tile);
+        double metres = LinkMetres(home, satellite.HeightMetres);
+        var choice = RadioMod.Settings.dataSpeed;
+        HomeSky? best = null;
+        double bestSpeed = 0;
+        foreach (RelayNode end in FactionDoctors.MailEnds(home, called: false))
+        {
+            if ((up ? LinkBudgetService.EvaluateCrosslink(end, far, metres, RadioRulesDef.Current) : LinkBudgetService.EvaluateOverhead(end, far, metres, RadioRulesDef.Current)) is not { } link
+                || !link.Band.skyOnly || Of(link, end, byHeight: !up) is not { } sky) continue;
+            double speed = 0;
+            foreach (double tick in track.Moments()) speed += sky.SpeedAt(track, tick, choice).Down;
+            if (speed > bestSpeed) (best, bestSpeed) = (new HomeSky(sky, end.End.Thing), speed);
+        }
+        return best;
+    }
+
+    /// <summary>What a satellite's fast downlink brings down, in a sentence (Radio 0.410.0, RS7): the home and station that hear it and about how much a
+    /// pass, or what a home needs to hear it. Empty for a satellite with none, or with no home.</summary>
+    public static string DownlinkText(WorldObject_PhobosSatellite satellite)
+    {
+        if (satellite.DownlinkRadio == null) return "";
+        (Map Home, Thing Station, double Bits)? best = null;
+        Map? nearest = null;
+        foreach (Map map in Find.Maps)
+        {
+            if (!HomeUnder(map)) continue;
+            nearest ??= map;
+            if (Downlink(satellite, map) is { Sky: { } sky, Station: { } station } && sky.PassBits(down: true) is var bits && (best == null || bits > best.Value.Bits))
+                best = (map, station, bits);
+        }
+        if (best is { } at)
+            return "PhobosRadioSky_FastDown".Translate(at.Home.Parent.Label.Named("HOME"), at.Station.LabelShort.Named("STATION"), RadioData.Size(at.Bits).Named("SIZE")).Resolve();
+        return nearest == null ? "" : "PhobosRadioSky_FastDownNone".Translate(nearest.Parent.Label.Named("HOME")).Resolve();
     }
 
     /// <summary>When a satellite can next send down to a home, in a sentence (Radio 0.185.0, the telescope's; shared since Radio 0.398.0): now, in

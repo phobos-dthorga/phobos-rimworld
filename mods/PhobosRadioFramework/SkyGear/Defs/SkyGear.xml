@@ -303,7 +303,7 @@
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SatelliteDish</defName>
     <label>satellite dish</label>
-    <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. Its feed also takes X-band and converts it down for the coax: with an X-band receiver in a station on its coax, it hears a recon satellite's fast downlink. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -348,12 +348,15 @@
         <bands>
           <li>PhobosRadio_VHF</li>
           <li>PhobosRadio_UHF</li>
+          <!-- Radio 0.410.0 (RS7): X-band, 45 dBi: a 3 m dish at 8.2 GHz with an aperture efficiency of 55 % gives 45.6 dBi (G = e(piD/lambda)^2) [authored efficiency]. -->
+          <li>PhobosRadio_XBand</li>
         </bands>
         <gainDbi>-6</gainDbi>
         <heightMetres>5</heightMetres>
         <skyGainDbi>20</skyGainDbi>
         <skyGainByBand>
           <li><band>PhobosRadio_VHF</band><gainDbi>10.6</gainDbi></li>
+          <li><band>PhobosRadio_XBand</band><gainDbi>45</gainDbi></li>
         </skyGainByBand>
       </li>
       <li Class="Phobos.Radio.CompProperties_SkyMount">
