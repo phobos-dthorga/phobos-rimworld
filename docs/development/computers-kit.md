@@ -30,7 +30,8 @@ from a named source; [authored] a gameplay figure of ours; [unverified] from mem
   [on the shared model](#on-the-one-systems-model-the-owners-rule-of-12-dec-2026).
 - **The order of work, from 12 Dec 2026** [O, card "Rules first, then model"]: the game-free rules first (built, Framework 0.624.0);
   then the shared machine model's slices 1 and 2; then heat lands as MS13 and the desktop and server rack come with it, in the Radio
-  Framework, with their pictures. **The hand-off of 11 Dec 2026 (`.local/handoff/2026-12-11-computers-kit-slice-5.md`) is out of date
+  Framework, with their pictures. **The hand-off for the machines is `.local/handoff/2026-12-12-computers-kit-machines.md`** (written
+  12 Dec 2026, on the shared model); it replaces the one of 11 Dec 2026. **That older hand-off (`.local/handoff/2026-12-11-computers-kit-slice-5.md`) is out of date
   on one point**: it builds `CompPhobosMachineHeat` as a comp of its own, which the owner's card of 12 Dec 2026 replaced with a system
   of the shared model. Its other tasks stand.
 - **A computer's watts are real watts; the game's are not.** The game's heater draws 175 W and heats like a real heater of about 2 kW,
@@ -100,10 +101,12 @@ changes. What the rule does to each:
 | `ComputerPartsRule` | Nothing in its sums: its draw at the wall becomes the model's draw (MS6) | With the first machine |
 | `PartWearRule` (Computing) | **The one that sat outside the model.** It ignored both wear settings, and its own ladder (`State`, `HoursToNextState`) repeats what stages do. Its rate stays; worn hours become a reading that rises, and the ladder becomes the system's stages, so it never stands beside them as a second copy. **It is renamed then** (a second `PartWearRule`, for vehicle parts' shares, lives in `Phobos.Framework.Vehicles.Rules`), while its names are not yet promised in `stability.md` | With the first machine, in the same change |
 
-**What this means for a disk's data** [A, a question on the Decisions page]: under the model, "Parts of working machines wear" off
-means nothing wears through use, so **a disk would never fail of age**, and lose no data that way; fire, a raid or a hit still can.
-The owner's card of 10 Dec 2026 gave data loss no setting of its own, and that still holds: no setting is added. The question is only
-whether the shared wear setting reaches disks too.
+**What this means for a disk's data** [O, the owner's card of 12 Dec 2026, "Decide when arrays (CK37) are built"; not the agent's
+lean, which was to let the setting reach disks for good]: under the model, "Parts of working machines wear" off means nothing wears
+through use, so **until arrays are built, disks follow the wear setting like every part**: with it off a disk never fails of age and
+loses no data that way, while fire, a raid or a hit still can. **When CK37 (arrays) is built, the question is put to the owner again**,
+with RAID as the player's insurance in view. The owner's card of 10 Dec 2026 gave data loss no setting of its own, and that still
+holds: no setting is added.
 
 ## The machine: a chassis with slots (CK1 to CK9)
 
