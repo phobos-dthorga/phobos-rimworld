@@ -438,7 +438,7 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeXBandReceiver</defName>
     <label>X-band receiver</label>
-    <description>A receiver and fast modem in the station for X-band, where recon satellites send their pictures down. With a satellite dish on its coax that has an X-band feed, a recon satellite passing over empties its memory in a pass or two instead of a few pictures a pass. It only listens to satellites: it never carries a call.</description>
+    <description>A receiver and fast modem in the station for X-band, where recon satellites send their pictures down. With a satellite dish on its coax that has an X-band feed, a recon satellite passing over empties its memory in a pass or two instead of a few pictures a pass. It also hears a launched rocket's telemetry on S-band. It only listens to the sky: it never carries a call.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>

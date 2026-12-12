@@ -639,7 +639,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeDishXBandFeed</defName>
     <label>X-band feed</label>
-    <description>A ribbed horn with a small converter box, in place of the dish's plain feed. The dish then also hears X-band, where recon satellites send their pictures down fast, and passes it down the coax to a station with an X-band receiver.</description>
+    <description>A ribbed horn with a small converter box, in place of the dish's plain feed. The dish then also hears X-band, where recon satellites send their pictures down fast, and S-band, where a launched rocket sends its telemetry, and passes both down the coax to a station with an X-band receiver.</description>
     <buildings>
       <li>PhobosRadio_SatelliteDish</li>
     </buildings>

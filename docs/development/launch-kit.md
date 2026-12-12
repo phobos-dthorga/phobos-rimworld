@@ -286,6 +286,39 @@ Framework 0.651.0 and Radio Framework 0.439.0. **The owner's card of 13 Dec 2026
 - **Cost, stated before it was built**: one humidity reading as a motor lights, and a colour blend for each tick's puffs; nothing is laid
   that was not laid before.
 
+## Launch telemetry (13 Dec 2026)
+
+Radio Framework 0.442.0, the second of the owner's four picks ("Hear launches on radio"). **The owner's cards of 13 Dec 2026** [O]: which kit hears
+it, "S/X Dual Feed with the option for UHF Telemetry for those with lesser technology"; how the colony is told, "Notice layer, quiet"; and the
+missiles' part, "Own missiles on scope", a slice of its own after this one. **The agent's reading** [A, for the owner to revise]: the rocket sends
+on both bands at once, so a colony with the X-band kit hears the strong S-band telemetry and one with only base stations hears the UHF beacon.
+
+- **What it is** [C]: a satellite launch starts `LaunchTelemetry`. Every 250 ticks (about 4 seconds at normal speed) its home's powered
+  stations listen for the rocket's telemetry set (`PhobosRadio_RocketTelemetryRadio`: S-band and UHF, 5 W into 0 dBi each [authored]), each by
+  the one link budget, as a satellite overhead at the rocket's distance. The best downlink margin decides who hears it.
+- **S-band is new** (`PhobosRadio_SBand`, 2,200 to 2,290 MHz, the space research and operation services' space-to-Earth allocation [to the
+  agent's knowledge, unverified]). It takes the X-band's upgrade figure, so the X-band receiver and the dish's X-band feed cover both, as a
+  ground station's dual S/X feed does. No new kit.
+- **The flight** (`TelemetryRule`) [authored, a labelled simplification]: it climbs towards 200 km as 1 − e^(−t/180 s) and flies downrange at
+  12 m/s², over a round planet, so it sinks below the pad's horizon after about eight and a half minutes, near what a launch site sees of a
+  real one. That flight runs four seconds a tick, so it lasts about two minutes at normal speed.
+- **What the colony hears**: by the figures, a dish's S-band telemetry stays strong to the horizon, and a base station's UHF beacon fades
+  sooner. Both are worked out by the link budget, not set.
+- **How it is told** [O]: one notice kind, `PhobosRadio_LaunchTelemetry` ("launch telemetry", under radio on the mailbox's Senders page),
+  quiet by default (kept in the reports folder), and a radio log line under Watch: once when it is first heard (the station, band, dBm and
+  distance), once when it is lost (after how long, how far, how high, and whether below the horizon or too faint), or once that nobody heard it,
+  saying which kit would.
+- **Simplifications, labelled**: only the launching home listens; its antennas are weighed as if the rocket stood overhead, whatever its angle;
+  only the downlink is weighed; nothing is saved, so a game loaded mid-flight hears no more of it. The anti-satellite missile sends none.
+- **Cost, stated before it was built**: nothing while no rocket flies (one empty-list check every 250 ticks). In a flight, about 30 looks,
+  each one link budget for each of the home's powered stations, which are read once a flight.
+
+### Next: our missiles on the scope
+
+The owner said on 13 Dec 2026 that **enemy surface-to-air missiles are coming soon**. So the next slice registers every missile in flight, of
+any faction, as a radar emitter on the shared emitter list, rather than drawing only ours: our own then show on the radar scope, and when enemy
+SAMs arrive our aircraft's warning receivers (which read the same list) can hear them with little more work.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

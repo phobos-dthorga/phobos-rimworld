@@ -584,6 +584,9 @@ public class RadioMod : SettingsBookMod
         RegisterSetup();
         // Slice 14 of the 6 Dec 2026 round: the jammer buildings join D'thorga Framework's one list of emitters, which the noise snapshot reads.
         Phobos.Framework.Emitters.EmitterList.Register(Services.Jammers.OnMap);
+        // Radio 0.442.0: a launched rocket's telemetry is listened for every few seconds of its flight; nothing runs while none flies.
+        Phobos.Framework.Persistence.GameComponent_PhobosPartStore.Every(Physics.TelemetryRule.LookEveryTicks, "D'thorga Radio Framework (launch telemetry)",
+            Services.LaunchTelemetry.Look);
         // Radio 0.331.0: direction finding, a mast's array and the vehicles' sets alike, takes its bearings on the net's tick.
         Services.RadioNet.Ticked += Services.DirectionFinding.Tick;
 
