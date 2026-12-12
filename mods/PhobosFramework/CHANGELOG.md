@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.627.0] - 2026-12-12 - Draft
+
+A setting covers more: **Parts of working machines wear** and **How fast they wear** (Options, Mod settings, D'thorga Framework, General,
+Machines with working parts) now cover vehicles too. Their defaults are unchanged (on, normal), and the section now shows with Vehicle
+Framework as well.
+
+### Changed
+
+- **Vehicle wear follows the wear settings**: with "Parts of working machines wear" off, a vehicle's tread, brake pads, clutch, filters,
+  drive and house batteries, turbine hot section, compressor and water membrane no longer wear from use, running loads wear nothing, and
+  no worn part breaks down; "How fast they wear" makes all of it half or twice as fast. Damage is not wear: hits, fires, hard landings,
+  oil starvation and overheating harm a vehicle as before. At the defaults nothing changes. For modders: a quantity marked wears Rises
+  or Fades follows the settings in its flows and quantity effects.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
+
 ## [0.625.0] - 2026-12-12 - Draft
 
 No setting is new.

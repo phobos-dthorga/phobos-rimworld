@@ -140,6 +140,7 @@
              per engine in code (EngineFeeds, FuelFilterRule): clogged, every engine gives three quarters; blocked, with "Blocked fuel
              filters stop engines" and "Fuel and oil faults stop aircraft engines" on, every engine stops. These stages light the lamps. -->
         <name>fuelFilter</name>
+        <wears>Rises</wears>
         <description>How clogged the fuel filter is. Fuel burned clogs it slowly and stale fuel quickly; clogged, it feeds the engines poorly until the engine service changes it.</description>
         <telltale>Phobos/VehicleSystems/Dash/Fuel</telltale>
         <label>fuel filter</label>

@@ -87,7 +87,7 @@ public static class WaterTreatment
         }
         if (processed <= 0f) return;
         tank.AfterTreatment();
-        if (tank.Vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems) systems.AddToQuantity(MembraneQuantity, TreatmentRule.Wear(processed));
+        if (tank.Vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems) systems.AddToQuantity(MembraneQuantity, TreatmentRule.Wear(processed) * (float)MachineWear.Factor);
         if (cleaned && Seen.Wants("vehicles.water-treated", tank.Vehicle))
             Seen.Note("vehicles.water-treated", tank.Vehicle, (tank.Vehicle.Spawned ? "on a map" : "on the road") + ", " + processed.ToString("0") + " L this look");
     }

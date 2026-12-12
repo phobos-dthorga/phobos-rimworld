@@ -186,6 +186,7 @@
       </li>
       <li>
         <name>packWear</name>
+        <wears>Rises</wears>
         <description>How much of the drive battery's life is used. Age, heat and charging in the cold all spend it. A worn pack holds less.</description>
         <wearTrend>true</wearTrend>
         <showOnDashboard>true</showOnDashboard>

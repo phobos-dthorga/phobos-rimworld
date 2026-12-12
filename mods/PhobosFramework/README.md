@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.625.0, built 12 December 2026 for House D'thorga.
+Version 0.627.0, built 12 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -145,8 +145,8 @@ offers to restart). RimWorld saves only what you change.
 | General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
 | General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards. As often as your storyteller allows | Off |
 | General | Enemies tap power lines | A hostile town takes part of what a line near it carries, and nobody tells you. As often as your storyteller allows | Off |
-| General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to. Off: none of it happens. Shown while a mod has such a machine | On |
-| General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
+| General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to; a vehicle's tread, brake pads, clutch, filters, batteries and turbine wear too, and a worn part sometimes breaks. Off: none of it happens, though a vehicle's damage still harms it. Shown while a mod has such a machine, or with Vehicle Framework | On |
+| General | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
 | General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |
 | General | Warn of frost (shown with the one above) | The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe | On |
 | General | Say when it is safe to sow (shown with the one above) | Once a spring, a letter when the home's usual last killing frost has passed, none has come since, and the weather station sees no frost tonight. It needs a year of the home's own frosts | On |

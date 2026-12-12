@@ -385,7 +385,9 @@ public class Effect_Breakdown : VehicleSystemEffect
 
     public override void Apply(SystemContext context, float hours)
     {
-        if (!Rand.Chance((float)WearRule.ChanceIn(hours, mtbHours))) return;
+        // A breakdown is wear's: it follows the wear setting (Framework 0.627.0), never rolled with wear off, rolled faster at a faster pace.
+        double pace = MachineWear.Factor;
+        if (pace <= 0 || !Rand.Chance((float)WearRule.ChanceIn(hours * pace, mtbHours))) return;
         VehicleComponent? part = (mostWornOf != null ? context.Comp.PartFigures.BreakMostWorn(mostWornOf, healthFraction) : null) ?? context.Comp.BreakRole(role, healthFraction);
         if (part != null) VehicleSystemSounds.PlayOnce(context.Comp, sound);
         if (part != null) foreach (MachineEffect effect in onBreak) if (effect.Active(context)) effect.OnEnter(context);

@@ -94,6 +94,14 @@ public class StageSpec
 }
 
 /// <summary>One state variable of a system: a temperature, a charge, a level, a count of hours.</summary>
+/// <summary>Which way a reading moves as its part wears from use, if it does (Framework 0.627.0; <see cref="QuantitySpec.wears"/>).</summary>
+public enum QuantityWear
+{
+    None,
+    Rises,
+    Fades,
+}
+
 public class QuantitySpec
 {
     public string name = "";
@@ -127,6 +135,10 @@ public class QuantitySpec
     /// <summary>A slow reading that only rises between services (tread, brakes, hours since service): kept hourly for fifteen days and
     /// projected to its next stage worth a look on the Health tab (Framework 0.86.0).</summary>
     public bool wearTrend;
+    /// <summary>Whether this reading is wear from use, and which way it moves as it wears (Framework 0.627.0): tread wear rises, a house
+    /// battery's capacity fades. Its flows and effects that spend it follow "Parts of working machines wear" and "How fast they wear";
+    /// a hit or a repair that moves it does not.</summary>
+    public QuantityWear wears;
     /// <summary>For a quantity that counts what is used up (tread wear): the label for what is left ("tread"). The tabs' gauges then
     /// show what is left, full when new, as the battery and oil gauges do; the inspect line keeps the quantity's own label.</summary>
     [MustTranslate] public string? remainingLabel;

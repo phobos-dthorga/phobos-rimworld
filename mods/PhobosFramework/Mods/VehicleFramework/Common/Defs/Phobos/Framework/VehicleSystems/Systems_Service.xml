@@ -47,6 +47,7 @@
              tenth more fuel (US Army TM 9-2350-222-10-2 on dusty running, cited in docs/development/vehicle-crosslinks.md; the figures are
              authored). The engine service fits a clean filter. -->
         <name>airFilter</name>
+        <wears>Rises</wears>
         <description>How clogged the engine's air filter is. Dust clogs it while the engine runs, far faster in deserts and sandstorms; clogged, the engine loses power and burns more fuel until it is serviced.</description>
         <wearTrend>true</wearTrend>
         <remainingLabel>air filter</remainingLabel>

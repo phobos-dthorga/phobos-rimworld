@@ -37,6 +37,7 @@
     <quantities>
       <li>
         <name>membraneWear</name>
+        <wears>Rises</wears>
         <label>membrane wear</label>
         <description>How much of the membrane's life is used, by the litres it has treated.</description>
         <wearTrend>true</wearTrend>

@@ -278,7 +278,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.625.0";
+    public const string ModVersion = "0.627.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -526,8 +526,8 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
         list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
 
-        // Only where some mod brings such machines (D'thorga Chemistry).
-        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0)
+        // Only where some mod brings such machines (D'thorga Chemistry), or vehicles, whose wear it covers too (Framework 0.627.0).
+        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0 || OptionalMods.IsActive(OptionalMods.VehicleFramework))
         {
             list.Section("PhobosFramework_SectionPlants".Translate());
             list.Check("PhobosFramework_SettingPlantPartsWear".Translate(), ref s.plantPartsWear, Defaults.plantPartsWear, "PhobosFramework_SettingPlantPartsWearDesc".Translate());
