@@ -31,6 +31,13 @@ public sealed class SkyCard
     public readonly string? Why;
     /// <summary>For one whose mail it does hear: whether by an antenna that looks along the ground (Radio 0.155.0).</summary>
     public readonly bool AlongGround;
+    /// <summary>
+    /// For a recon satellite with its own fast downlink, over a home (Radio 0.418.0, RS7): what that downlink brings down and the station that hears it,
+    /// or, with no station hearing it, <see cref="FastMissing"/>. Read once with the card, from <see cref="SatelliteSky.Downlink"/>.
+    /// </summary>
+    public readonly SkyFigures? Fast;
+    public readonly string? FastStation;
+    public readonly bool FastMissing;
     /// <summary>The pass shown, in the satellite's own ticks.</summary>
     public double Rises { get; private set; }
     public double Sets { get; private set; }
@@ -71,6 +78,11 @@ public sealed class SkyCard
         Figures = satellite.Payload.CarriesData ? SatelliteSky.Over(satellite, home) : null;
         if (satellite.Payload.CarriesData && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
         AlongGround = Why == null && Figures != null && SatelliteSky.AlongGround(satellite, home);
+        if (satellite.DownlinkRadio != null)
+        {
+            if (SatelliteSky.Downlink(satellite, home) is { Sky: { DownBits: > 0 } fast, Station: { } station }) (Fast, FastStation) = (fast, station.LabelShort);
+            else FastMissing = true;
+        }
         Draw();
     }
 

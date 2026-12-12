@@ -32,6 +32,10 @@
   <PhobosRadioSat_TileDayDown>Down in a day</PhobosRadioSat_TileDayDown>
   <PhobosRadioSat_TileDayUp>Up in a day</PhobosRadioSat_TileDayUp>
   <PhobosRadioSat_TileDayTip>All of a day's passes together.</PhobosRadioSat_TileDayTip>
+  <PhobosRadioSat_TileFast>Fast down</PhobosRadioSat_TileFast>
+  <PhobosRadioSat_TileFastNow>Fast down now</PhobosRadioSat_TileFastNow>
+  <PhobosRadioSat_TileFastDay>Fast down in a day</PhobosRadioSat_TileFastDay>
+  <PhobosRadioSat_TileFastTip>What the satellite's own X-band downlink brings down to {STATION}, down only: over this pass, or in an hour for one that never sets. Its pictures come down by whichever of the two carries more.</PhobosRadioSat_TileFastTip>
   <PhobosRadioSat_NoteMail>It carries mail: a station's Mail and data button sends some.</PhobosRadioSat_NoteMail>
   <PhobosRadioSat_NoteVoice>It passes calls on and carries no data.</PhobosRadioSat_NoteVoice>
   <PhobosRadioSat_NoteNoLink>It carries mail, but not to or from here. {WHY}</PhobosRadioSat_NoteNoLink>
