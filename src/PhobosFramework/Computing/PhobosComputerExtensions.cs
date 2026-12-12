@@ -25,6 +25,10 @@ public class PhobosComputerPartExtension : DefModExtension
     public float coolerCPerWatt;
     public float idleShare = (float)ComputerPartsRule.DefaultIdleShare;
     public float lifeHours;
+    /// <summary>A network card's way of joining (Framework 0.637.0, CK6): by data cable, the only one so far.</summary>
+    public DataLinkKind networkKind = DataLinkKind.Cable;
+    /// <summary>The fastest a network card runs, in megabits a second.</summary>
+    public float networkMbitPerSecond = (float)DataNetFigures.Cable.CableMbitPerSecond;
 
     /// <summary>The figures the kit's rules read.</summary>
     public PartFigures Figures => new(role, watts, workPerHour, wideMultiplier, memoryGb, storageGb, storageMbPerSecond, supplyWatts,
@@ -46,6 +50,9 @@ public class PhobosComputerPartExtension : DefModExtension
                 break;
             case PartRole.Supply when supplyWatts <= 0 || supplyEfficiency <= 0 || supplyEfficiency > 1:
                 yield return "a supply needs supplyWatts above nought and supplyEfficiency above nought and at most one";
+                break;
+            case PartRole.Network when networkMbitPerSecond <= 0:
+                yield return "a network card needs networkMbitPerSecond above nought";
                 break;
             case PartRole.Cooler when coolerCPerWatt < 0:
                 yield return "a cooler's coolerCPerWatt cannot be below nought";

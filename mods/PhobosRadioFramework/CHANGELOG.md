@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.424.0] - 2026-12-13 - Draft
+
+No setting is new.
+
+### Added
+
+- **Data cable, hidden data cable and a network switch** (your answer of 13 Dec 2026: "Like conduit, plus hidden"), under Radio once
+  computers are researched. The cable is a thin blue line laid like a power conduit, under walls and doors; the hidden kind costs more
+  and takes longer to lay, and shows only while cable, computers or switches are placed. The switch (20 W) joins the runs it touches
+  and lets three or more computers share one. The network card now does what it promised: it joins the desktop or server rack to the
+  cable, at a gigabit a second.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md))
+- **A radio station is the network's way out**: a base station, radio terminal or HF station that data cable touches is counted on
+  the network, and its computers' panes say so. What travels through it to other homes comes with the next part of the kit.
+- **The switch's picture** is a paid picture, one try, shipped so the switch has it from the start; you may pick again on the Picks
+  page. The cable's pictures are drawn by script, as the coax's are.
+
 ## [0.421.0] - 2026-12-13 - Draft
 
 No setting of this mod is new. Two of D'thorga Framework's are: Launch smoke and Launch backblasts hurt people.

@@ -10,11 +10,6 @@
   <PhobosRadio_DataSpeedFixed>One speed</PhobosRadio_DataSpeedFixed>
   <PhobosRadio_DataSpeedFixedDesc>Each modem has one speed. A link either carries data at that speed or carries none, as old packet radio did. The simplest to plan with. Data takes none of a station's channels, and every antenna hears satellites alike, however high they stand.</PhobosRadio_DataSpeedFixedDesc>
 
-  <PhobosRadio_SpeedPlain>{SPEED} bit/s</PhobosRadio_SpeedPlain>
-  <PhobosRadio_SpeedKilo>{SPEED} kbit/s</PhobosRadio_SpeedKilo>
-  <PhobosRadio_SpeedGiga>{SPEED} Gbit/s</PhobosRadio_SpeedGiga>
-  <PhobosRadio_SpeedMega>{SPEED} Mbit/s</PhobosRadio_SpeedMega>
-
   <!-- The link sheets. -->
   <PhobosRadio_SheetTileSending>Data, sending</PhobosRadio_SheetTileSending>
   <PhobosRadio_SheetTileReceiving>Data, receiving</PhobosRadio_SheetTileReceiving>

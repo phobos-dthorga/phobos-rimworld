@@ -1165,6 +1165,21 @@
     {
       "doc": "docs/player-guide/computers.md",
       "kind": "fact-cells",
+      "name": "computers-network",
+      "options": {
+        "game": "rimworld",
+        "find": "Thing | Cost | What it does",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Cost": "cost"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/computers.md",
+      "kind": "fact-cells",
       "name": "computers-parts",
       "options": {
         "game": "rimworld",

@@ -325,4 +325,14 @@
   <!-- The quiet hour after a load (Framework 0.585.0): one line for the messages held back in the first hour -->
   <PhobosFramework_HeldAfterLoad>{COUNT} messages came in during the first hour after loading. Rather than show them all at once, they are kept in History, under Messages.</PhobosFramework_HeldAfterLoad>
   <PhobosFramework_HeldAfterLoadVehicles>{COUNT} messages came in during the first hour after loading, {VEHICLES} of them about vehicles. Rather than show them all at once, they are kept in History, under Messages, and the Fleet tab shows how each vehicle stands.</PhobosFramework_HeldAfterLoadVehicles>
+
+  <!-- Speeds and sizes of data (Framework 0.637.0; moved from the Radio Framework's data and mail words when the data network became their second user). -->
+  <PhobosFramework_SpeedPlain>{SPEED} bit/s</PhobosFramework_SpeedPlain>
+  <PhobosFramework_SpeedKilo>{SPEED} kbit/s</PhobosFramework_SpeedKilo>
+  <PhobosFramework_SpeedMega>{SPEED} Mbit/s</PhobosFramework_SpeedMega>
+  <PhobosFramework_SpeedGiga>{SPEED} Gbit/s</PhobosFramework_SpeedGiga>
+  <PhobosFramework_SizePlain>{SIZE} bytes</PhobosFramework_SizePlain>
+  <PhobosFramework_SizeKilo>{SIZE} kB</PhobosFramework_SizeKilo>
+  <PhobosFramework_SizeMega>{SIZE} MB</PhobosFramework_SizeMega>
+  <PhobosFramework_SizeGiga>{SIZE} GB</PhobosFramework_SizeGiga>
 </LanguageData>

@@ -98,6 +98,10 @@
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
       <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
+      <!-- The colony's way out (Radio 0.424.0, CK28): where data cable touches it, the data network reaches beyond the colony through it. -->
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort">
+        <kind>Gateway</kind>
+      </li>
     </comps>
     <inspectorTabs>
       <li>Phobos.Radio.UI.ITab_RadioNet</li>
@@ -108,6 +112,7 @@
     </inspectorTabs>
     <placeWorkers>
       <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
+      <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataPort</li>
     </placeWorkers>
     <researchPrerequisites>
       <li>PhobosRadio_LocalRadio</li>
@@ -222,6 +227,10 @@
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
       <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
+      <!-- The colony's way out (Radio 0.424.0, CK28): where data cable touches it, the data network reaches beyond the colony through it. -->
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort">
+        <kind>Gateway</kind>
+      </li>
     </comps>
     <modExtensions>
       <!-- Its computer's noise, authored: about 20 dB under the limit for home equipment (Radio 0.158.0; -75 dBm, out to 8 cells, before). -->
@@ -242,6 +251,7 @@
     </inspectorTabs>
     <placeWorkers>
       <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
+      <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataPort</li>
     </placeWorkers>
     <researchPrerequisites>
       <li>PhobosRadio_SoftwareRadio</li>

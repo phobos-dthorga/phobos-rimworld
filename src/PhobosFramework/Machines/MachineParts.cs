@@ -47,6 +47,15 @@ public sealed class MachinePart : IExposable
 }
 
 /// <summary>
+/// A comp on a machine's building that wants to know when a part is fitted or taken out (Framework 0.637.0): the data network's port is the first,
+/// since a network card joins or leaves with it. Told after the machine has caught up.
+/// </summary>
+public interface IMachinePartsWatcher
+{
+    void PartsChanged();
+}
+
+/// <summary>
 /// What a kind of machine says about the parts it takes (Framework 0.631.0): a system's worker answers for its machine. The computers kit's
 /// is the first; a kit of another mod's writes its own. Every answer is read, never stored: the Defs say it.
 /// </summary>

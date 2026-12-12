@@ -475,6 +475,10 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     void DrawPartsAgain()
     {
         if (FillLooks != null && parent.Spawned) parent.Map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlagDefOf.Things);
+        foreach (ThingComp comp in parent.AllComps)
+        {
+            if (comp is IMachinePartsWatcher watcher) watcher.PartsChanged();
+        }
     }
 
     /// <summary>A machine drawn by how full it is shows that picture in place of its own.</summary>

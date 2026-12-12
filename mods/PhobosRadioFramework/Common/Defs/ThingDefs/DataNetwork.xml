@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The colony's data network (Radio 0.424.0; docs/development/computers-kit.md, CK19 to CK21 and CK28): data cable, laid like a power conduit or
+    hidden under the floor (the owner's card of 13 Dec 2026, "Like conduit, plus hidden"), and a switch that joins runs. Which things reach one
+    another is D'thorga Framework's rule (DataNetRule): cable joins two things, a switch with power joins many, and a run is at most 100 cells
+    [authored]. The cable carries a gigabit a second, as copper Ethernet does (IEEE 802.3ab, 1000BASE-T).
+
+    Costs, work, hit points and the switch's draw are authored [A], for the owner to revise: the visible cable costs as the game's power conduit
+    does, the hidden one more and four times the work, as our gas pipe under the floor; the switch draws 20 W, about what a small office switch
+    with a fan draws.
+  -->
+
+  <ThingDef ParentName="BuildingBase" Name="PhobosRadio_DataCableBase" Abstract="True">
+    <thingClass>Phobos.Framework.Computing.Building_PhobosDataCable</thingClass>
+    <category>Building</category>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/DataCable_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <!-- Custom4: no other mod on the owner's list of 13 Dec 2026 uses it. -->
+        <li>Custom4</li>
+      </linkFlags>
+      <damageData>
+        <rect>(0,0.35,1,0.3)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/DataCable</uiIconPath>
+    <uiIconScale>0.8</uiIconScale>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canLandGravshipOn>true</canLandGravshipOn>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData>
+        <texPath>Phobos/Radio/Linked/DataCable_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosRadio_Computers</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataCable</li>
+    </placeWorkers>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <clearBuildingArea>false</clearBuildingArea>
+    <tickerType>Never</tickerType>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DataCableBase">
+    <defName>PhobosRadio_DataCable</defName>
+    <label>data cable</label>
+    <description>Network cable that joins the colony's computers, so they can share their disks and their work. One run joins two things; where three or more share a run, a switch with power must stand on it. A run may be up to 100 cells long, then it needs a switch. It carries a gigabit a second, never the slow part of a colony's network. It goes under walls and doors, and fire, a careless demolition or raiders can cut it.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <uiOrder>2113</uiOrder>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>35</WorkToBuild>
+      <Flammability>0.7</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DataCableBase">
+    <defName>PhobosRadio_DataCableUnderFloor</defName>
+    <label>data cable under the floor</label>
+    <description>The same network cable, laid in a channel under the floor where nobody sees it or trips over it. It shows while data cable, computers or switches are being placed.</description>
+    <drawerType>None</drawerType>
+    <uiOrder>2114</uiOrder>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>140</WorkToBuild>
+      <Flammability>0.7</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_DataSwitch</defName>
+    <label>network switch</label>
+    <description>A small box of sockets that joins the runs of data cable that touch it, and lets three or more computers share one run. It needs power: without it, the runs it joined fall apart and the computers on them lose one another.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Computers/DataSwitch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <shadowData>
+        <volume>(0.6,0.25,0.4)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2115</uiOrder>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Mass>3</Mass>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosRadio_Computers</li>
+    </researchPrerequisites>
+    <constructEffect>ConstructMetal</constructEffect>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <placeWorkers>
+      <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataPort</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>20</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort">
+        <kind>Switch</kind>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -2,10 +2,6 @@
 <LanguageData>
   <!-- Mail by satellite and the sky arc (Radio 0.144.0; docs/development/radio-data-links.md, DL10 to DL13, DL53 and DL57). Agent-authored, for the
        owner's review. -->
-  <PhobosRadio_SizePlain>{SIZE} bytes</PhobosRadio_SizePlain>
-  <PhobosRadio_SizeKilo>{SIZE} kB</PhobosRadio_SizeKilo>
-  <PhobosRadio_SizeMega>{SIZE} MB</PhobosRadio_SizeMega>
-  <PhobosRadio_SizeGiga>{SIZE} GB</PhobosRadio_SizeGiga>
 
   <!-- The passes window. -->
   <PhobosRadioSat_CardTitle>{CALL} over {HOME}</PhobosRadioSat_CardTitle>

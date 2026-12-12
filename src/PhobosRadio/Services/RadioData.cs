@@ -191,24 +191,9 @@ public static class RadioData
     static double SnrIn(LinkEvaluation link, LinkDirection direction, ModeDef mode) =>
         OtherMode.SnrDb(direction.SnrDb, link.Mode.bandwidthHz, mode.bandwidthHz);
 
-    /// <summary>A speed as the player reads it: bit/s, kbit/s or Mbit/s, two or three figures.</summary>
-    public static string Speed(double bitsPerSecond)
-    {
-        if (bitsPerSecond >= 1e9) return "PhobosRadio_SpeedGiga".Translate(Short(bitsPerSecond / 1e9).Named("SPEED")).Resolve();
-        if (bitsPerSecond >= 1e6) return "PhobosRadio_SpeedMega".Translate(Short(bitsPerSecond / 1e6).Named("SPEED")).Resolve();
-        if (bitsPerSecond >= 1e3) return "PhobosRadio_SpeedKilo".Translate(Short(bitsPerSecond / 1e3).Named("SPEED")).Resolve();
-        return "PhobosRadio_SpeedPlain".Translate(Short(bitsPerSecond).Named("SPEED")).Resolve();
-    }
+    /// <summary>A speed as the player reads it: the Framework's words (Framework 0.637.0), shared with the data network.</summary>
+    public static string Speed(double bitsPerSecond) => Phobos.Framework.Kit.DataWords.Speed(bitsPerSecond);
 
-    /// <summary>A size as the player reads it, from bits: bytes, kB, MB or GB (1,000 each), two or three figures (Radio 0.144.0).</summary>
-    public static string Size(double bits)
-    {
-        double bytes = bits / 8.0;
-        if (bytes >= 1e9) return "PhobosRadio_SizeGiga".Translate(Short(bytes / 1e9).Named("SIZE")).Resolve();
-        if (bytes >= 1e6) return "PhobosRadio_SizeMega".Translate(Short(bytes / 1e6).Named("SIZE")).Resolve();
-        if (bytes >= 1e3) return "PhobosRadio_SizeKilo".Translate(Short(bytes / 1e3).Named("SIZE")).Resolve();
-        return "PhobosRadio_SizePlain".Translate(Short(bytes).Named("SIZE")).Resolve();
-    }
-
-    static string Short(double x) => x.ToString(x >= 99.95 ? "0" : "0.#");
+    /// <summary>A size as the player reads it, from bits: the Framework's words (Framework 0.637.0).</summary>
+    public static string Size(double bits) => Phobos.Framework.Kit.DataWords.Size(bits);
 }

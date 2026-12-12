@@ -83,7 +83,12 @@
         <!-- [A] of three: lights and fridges may stay on longer. -->
         <shedRank>2</shedRank>
       </li>
+      <!-- On the data network through its network card (Radio 0.424.0, CK19). -->
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort" />
     </comps>
+    <placeWorkers>
+      <li>Phobos.Framework.Computing.PlaceWorker_PhobosDataPort</li>
+    </placeWorkers>
   </ThingDef>
 
   <ThingDef ParentName="PhobosRadio_ComputerBase">
@@ -513,7 +518,7 @@
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartNetworkCard</defName>
     <label>network card</label>
-    <description>A card with a socket for a network cable, drawing 3 watts. It lets the machine join a network of cables once one is laid.</description>
+    <description>A card with a socket for a network cable, drawing 3 watts. It lets the machine join the colony's data network where data cable touches it, at a gigabit a second.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Computers/NetworkCard</texPath>
     </graphicData>
@@ -534,6 +539,8 @@
       <li Class="Phobos.Framework.Computing.PhobosComputerPartExtension">
         <role>Network</role>
         <watts>3</watts>
+        <networkKind>Cable</networkKind>
+        <networkMbitPerSecond>1000</networkMbitPerSecond>
         <lifeHours>14400</lifeHours>
       </li>
     </modExtensions>

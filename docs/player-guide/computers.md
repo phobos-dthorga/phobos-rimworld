@@ -15,6 +15,9 @@
   wear** cover computers too, disks included.
 - **On batteries alone, a computer switches itself off before they run flat**, after lamps and comforts but before what is kept
   last, and comes back once they charge. Its keep-on button overrules that.
+- **Computers join where data cable touches them, through a network card.** One run of cable joins two things; three or more on
+  one run need a **network switch** with power on it, and a run longer than 100 cells needs a switch in it. A switch without power
+  splits its runs. Select a computer to see its network, or the one thing it waits for.
 - **A computer makes a little radio noise**, as the radio terminal's computer does: keep antennas a few cells from it.
 
 ## Build one
@@ -48,13 +51,29 @@ Each part's figures are what it gives at full work. A part's life is the hours i
 | **Solid-state disk** | 2 steel, 2 components | 250 GB at 400 MB a second, 3 W | 8,640 |
 | **Old tape drive** | 10 steel, 1 component | 100 GB at 20 MB a second, 15 W | 7,200 |
 | **Modern tape drive** (research servers) | 10 steel, 3 components | 2 TB at 150 MB a second, 20 W | 7,200 |
-| **Network card** | 1 steel, 1 component | Joins a network of cables once one is laid, 3 W | 14,400 |
+| **Network card** | 1 steel, 1 component | Joins the data cable that touches its machine, at a gigabit a second, 3 W | 14,400 |
 | **Small power supply** | 8 steel, 1 component | Carries 300 W of parts; 80% of what it takes reaches them | 7,200 |
 | **Medium power supply** | 10 steel, 2 components | Carries 600 W; 85% | 8,640 |
 | **Large power supply** (research servers) | 14 steel, 3 components | Carries 1,200 W; 90% | 10,080 |
 | **Stock fan cooler** | 4 steel | Chips 12 °C above the room for every 100 W | 4,320 |
 | **Tower cooler** | 10 steel, 1 component | 8 °C for every 100 W | 8,640 |
 | **Liquid loop cooler** (research servers) | 10 steel, 2 components | 5 °C for every 100 W; its pump draws 5 W | 5,760 |
+<!-- end generated -->
+
+## Join them up
+
+A computer with a network card joins the data cable that lies under it or beside it. Each computer's pane says how many computers
+share its network and its slowest link; each cable says how long its run is and what it touches. A radio base station, radio terminal
+or HF station that the cable touches is the network's **way out** to the wider world; what travels through it comes in a later
+version. Data cable inside a colony is never the slow part: a gigabit a second.
+
+<!-- generated: table computers-network -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Thing | Cost | What it does |
+| --- | --- | --- |
+| **Data cable** | 1 steel | Laid like a power conduit, under walls and doors. Joins two things; at most 100 cells a run |
+| **Data cable under the floor** | 2 steel | The same, hidden; it shows only while cable, computers or switches are placed. Four times the work to lay |
+| **Network switch** | 15 steel, 1 component | 1 x 1, 20 W. Joins the runs it touches, and lets three or more share a run. Without power its runs fall apart |
 <!-- end generated -->
 
 ## Heat

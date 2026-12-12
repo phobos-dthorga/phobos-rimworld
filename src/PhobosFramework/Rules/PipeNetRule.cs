@@ -43,27 +43,14 @@ public static class PipeNetRule
     {
         var runs = new List<PipeRun>();
         var of = new Dictionary<PipeCell, PipeRun>();
-        var waiting = new Stack<PipeCell>();
-        foreach (PipeCell start in pipes)
+        (List<List<PipeCell>> groups, Dictionary<PipeCell, int> groupOf) = CellGroupsRule.Groups(pipes, open);
+        foreach (List<PipeCell> group in groups)
         {
-            if (of.ContainsKey(start)) continue;
             var run = new PipeRun();
+            run.Cells.AddRange(group);
             runs.Add(run);
-            of[start] = run;
-            waiting.Push(start);
-            while (waiting.Count > 0)
-            {
-                PipeCell cell = waiting.Pop();
-                run.Cells.Add(cell);
-                for (int side = 0; side < 4; side++)
-                {
-                    PipeCell next = cell.Beside(side);
-                    if (of.ContainsKey(next) || !pipes.Contains(next) || open?.Invoke(cell, next) == false) continue;
-                    of[next] = run;
-                    waiting.Push(next);
-                }
-            }
         }
+        foreach (KeyValuePair<PipeCell, int> cell in groupOf) of[cell.Key] = runs[cell.Value];
         for (int i = 0; i < ports.Count; i++)
         {
             PipePort port = ports[i];

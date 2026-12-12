@@ -44,4 +44,20 @@
   <PhobosComputing_TotalHeat>Heat given off</PhobosComputing_TotalHeat>
   <PhobosComputing_TotalPartC>Chips, in this room</PhobosComputing_TotalPartC>
   <PhobosComputing_TotalFault>Trouble</PhobosComputing_TotalFault>
+
+  <!-- The data network (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21, CK28). Agent-authored, for the owner's review. -->
+  <PhobosComputing_NetOn>Computers on its network: {MACHINES}. Slowest link: {SPEED}.</PhobosComputing_NetOn>
+  <PhobosComputing_NetWayOut>Ways out to the wider world: {COUNT}.</PhobosComputing_NetWayOut>
+  <PhobosComputing_NetNoWayOut>No way out: nothing on this network reaches beyond the colony.</PhobosComputing_NetNoWayOut>
+  <PhobosComputing_NetNoCard>Not on the data network: it has no network card.</PhobosComputing_NetNoCard>
+  <PhobosComputing_NetNoCable>Not on the data network: no data cable touches it.</PhobosComputing_NetNoCable>
+  <PhobosComputing_NetRunTooLong>Not on the data network: its cable run is longer than {MOST} cells. Put a switch in it.</PhobosComputing_NetRunTooLong>
+  <PhobosComputing_NetNeedsSwitch>Not on the data network: three or more things share its cable run. Put a switch with power on it.</PhobosComputing_NetNeedsSwitch>
+  <PhobosComputing_NetSwitchOff>Not on the data network: the switch on its cable is off or has no power.</PhobosComputing_NetSwitchOff>
+  <PhobosComputing_NetSwitchNoPower>Off or without power: the cable runs it joins are apart.</PhobosComputing_NetSwitchNoPower>
+  <PhobosComputing_RunJoins>A run of {CELLS} cells, touching {COUNT} things.</PhobosComputing_RunJoins>
+  <PhobosComputing_RunTooLong>A run of {CELLS} cells, longer than the {MOST} a run may be. It joins nothing: put a switch in it.</PhobosComputing_RunTooLong>
+  <PhobosComputing_RunNeedsSwitch>A run of {CELLS} cells shared by {COUNT} things. It joins nothing: three or more need a switch with power on the run.</PhobosComputing_RunNeedsSwitch>
+  <PhobosComputing_RunSwitchOff>A run of {CELLS} cells whose switch is off or has no power. It joins nothing.</PhobosComputing_RunSwitchOff>
+  <PhobosComputing_CableHere>There is data cable here already.</PhobosComputing_CableHere>
 </LanguageData>

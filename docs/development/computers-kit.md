@@ -7,7 +7,10 @@ Framework 0.631.0** ([as built](#on-the-shared-model-as-built-framework-0631)): 
 MS13), the fitting window (CK9), the wear ladder as stages (CK8) and the setting (MH8). **The first machines are built** (Radio
 Framework 0.419.0, Framework 0.633.0; [as built](#the-first-machines-and-parts-as-built-radio-framework-0419)): the desktop and server
 rack (CK1) and sixteen parts, with the owner's picked pictures, the rack drawn by how full it is, idle until jobs come (the owner's
-answer of 12 Dec 2026). Not built: jobs (slice 7), files and networks (slice 6), and MS15's measured cost. Rows CK1 to CK39 (computers) and MH1
+answer of 12 Dec 2026). **The data network is built** (Framework 0.637.0, Radio Framework 0.424.0; slice 6's first part,
+[as built](#the-data-network-as-built-framework-0637)): data cable and hidden cable, the switch, network cards that join, and a radio station
+as the way out. Not built: files, disks' room, the home server and transfers (slice 6's second part), arrays (its third), jobs (slice 7),
+and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
 [the round's page](satellites-and-computers-2026-12-10.md); the cards of 12 Dec are [below](#the-owners-cards-of-12-dec-2026). The
 figures against real sources: [computers-kit-sources.md](computers-kit-sources.md).
@@ -289,7 +292,7 @@ days, 1,440 hours, so a part running all day lasts as many game years as its lif
 | Solid-state disk | Storage | 250 GB, 400 MB/s, 3 W | 8,640 | 6 years |
 | Tape drive, old | Storage | 100 GB, 20 MB/s, 15 W [A] | 7,200 | 5 years |
 | Tape drive, modern | Storage | 2 TB, 150 MB/s, 20 W [A] | 7,200 | 5 years |
-| Network card | Network | 3 W [A]; joins the cable network once it is built (slice 6) | 14,400 | 10 years |
+| Network card | Network | 3 W [A]; joins the data cable at 1 Gbit/s (Radio 0.424.0) | 14,400 | 10 years |
 | Power supply, small | Supply | 300 W at 80% | 7,200 | 5 years |
 | Power supply, medium | Supply | 600 W at 85% | 8,640 | 6 years |
 | Power supply, large | Supply | 1,200 W at 90% | 10,080 | 7 years |
@@ -329,6 +332,40 @@ work; the other four answered what [the sources note](computers-kit-sources.md) 
 | **Tape** (CK5): ours held 2 TB at 20 MB/s, 28 hours to fill; real tape of that size runs 140 to 160 MB/s, and 20 MB/s is the first generation's, which held 100 GB | **Grades of tape**: an old tape (100 GB, 20 MB/s, cheap) and a modern one (2 TB, 150 MB/s), research moving the colony up; one more part to draw | **2 TB at 150 MB/s** (the agent's lean): about four hours to fill, a real figure. **Keep 2 TB at 20 MB/s**: slowness on purpose, labelled authored |
 | **Disks and heat** (CK5, CK8): one part temperature put a disk in a hot machine at 85 °C; real disks are rated to 60 °C, sit near the room's temperature, and fail little more with heat below that | **Disks follow the room** (the agent's lean): a disk runs at the room plus a little, wears faster only past its 60 °C rating, and never slows the machine; chips keep the slow-and-stop rule | **One temperature for all**, as first designed, labelled a simplification. **Disks get their own limits**: the parts' temperature with a lower limit of their own, so a hot desktop eats disks before chips; harsher than the studies show |
 | **Wireless speed** (CK22, CK23): 54 Mbit/s is 802.11g's link rate; it moves at most about 31 Mbit/s of data, shared by every device on the access point | **54 link, about 30 data** (the agent's lean): the link sheet shows 54 Mbit/s as the link rate, files move at about 30 Mbit/s, shared | **Keep 54 Mbit/s of data**: simpler, faster than real, labelled authored. **About 30 of data, not shared**: honest for one device, generous for many |
+
+## The owner's cards of 13 Dec 2026
+
+Asked by the session that took up slices 6, 7 and 9 (the hand-off `.local/handoff/2026-12-13-computers-kit-slices-6-7-9.md`). Each card as
+put: the chosen option first, then the others.
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **The home server** (CK15): its own building, or a mark | **A mark on any rack** (the agent's lean): a "make this the colony's store" button on a server rack, one a colony; moving it copies the files across at the network's speed. No new building or picture | **Its own building**: a home-server building with its own slots and a paid picture, a second rack-like building to keep in step. **Any machine, desktop too**: the mark on a desktop as well; cheapest start, but two disk slots fill fast |
+| **The data cable's look** (CK20) | **Like conduit, plus hidden** (the agent's lean): a thin visible cable laid like the power conduit, and a dearer hidden kind under floors that shows only while placing, as the gas pipes do; two pictures | **Hidden under floors only**: one kind, seen only while placing; a cut cable harder to spot. **Visible like the feedline**: a thicker coloured cable, always shown, easy to trace |
+| **Research's modest gain** (CK29): a researcher at speed 1 makes about 20 points an hour (the game's 0.00825 points a tick [C]) | **Up to a quarter** (the agent's lean): 100 work units make 5 points, so a plain processor gives 5 points an hour, a fast one 12.5, a rack of two fast ones 25 (about one researcher); machines do at most 25% of any one project | **Up to a tenth**: the same rate, a cap of 10%; a hall barely helps ordinary projects and earns its keep on the big jobs. **Up to two fifths**: a cap of 40%; a real second researcher, risking researchers feeling optional. **Half the rate, a quarter's cap**: 100 units make 2.5 points, a full rack half a researcher |
+| **Wireless overheard** (CK24) | **Follow the plain-mail setting** (the agent's lean): one switch for both, as the record said; no new setting | **Its own setting**: "Wireless traffic can be overheard", on by default, so radio and the home network can differ |
+
+## The data network, as built (Framework 0.637)
+
+Slice 6's first part: CK19 to CK21, CK6's cable card and CK28's way out, without what travels through it yet. Placements are the agent's
+[A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **The rule** | `Computing/Rules/DataNetRule.cs`, game-free with tests (`DataNetRuleTests`). Cable joins side by side into runs. A thing touches a run under it or beside it. **A run joins two things; three or more on one run need a switch with power on it** [A: real cable is point to point, a switch is the hub]; **a run is at most 100 cells** [authored, CK20]. A switch with power joins every run it touches; without power it joins nothing, so its runs fall apart (CK21). A computer touching two runs joins them [A, a simplification: it passes data through]. Each network keeps its computers, switches, ways out, runs and slowest hop |
+| **One walk for laid networks** | `Rules/CellGroupsRule.cs`: the side-by-side walk the gas pipes did alone (`PipeNetRule`), now shared by both (the one-place rule). The feedline is Vanilla Expanded Framework's own pipe net and keeps its own |
+| **The port** | `CompProperties_PhobosDataPort` (kind `Machine`, `Switch` or `Gateway`) puts any building on the network, in XML, so another mod's machine joins with one line. A computer joins through a fitted network card of kind `Cable` (`networkKind`, `networkMbitPerSecond` on the part, 1,000 by default); a card failed of wear gives nothing. The machine tells its comps when a part is fitted or taken out (`IMachinePartsWatcher`) |
+| **The map's network** | `MapComponent_PhobosDataNet`: cable and ports join and leave it as they spawn and go; the rule runs again only when asked after a change, so nothing is worked out between changes, and nothing is saved |
+| **The cable** (CK20) | `Building_PhobosDataCable`; Radio's `PhobosRadio_DataCable` (1 steel, 35 work, as the game's conduit) and `PhobosRadio_DataCableUnderFloor` (2 steel, 140 work, drawn only while cable or ports are placed) [O: "Like conduit, plus hidden"; the costs A]. Link flag `Custom4`: none of the owner's 405 mods uses it [C, 13 Dec 2026]. Its atlas is drawn by `scripts/art/draw_data_cable.py`, as the coax's and the gas pipe's are |
+| **The switch** (CK21) | `PhobosRadio_DataSwitch`: 1 by 1, 20 W [A], 15 steel and a component; it watches its own power once in 250 ticks (one comparison) and tells the network when it changes. Its picture is a paid try (about US$0.055), shipped so the build is whole, for the owner to pick again |
+| **The way out** (CK28) | Radio's base station, radio terminal and HF station carry the port as `Gateway`: cable touching one puts it on the network, and every computer there says it has a way out. **Nothing travels through it yet**: that needs files (slice 6's second part) |
+| **What players read** | A computer's inspect pane: its network (how many computers, the slowest link) and whether it has a way out, or the one thing it waits for (no card, no cable, a run too long, three on a run with no switch, a switch with no power). A cable's: its run's length and what it touches, or why it joins nothing |
+| **Its cost** (the radio's rule: stated before it is built) | **Nothing between changes.** A change (cable laid or taken up, a port built or gone, a card in or out, a switch's power) marks the map's network; the next look at a pane works it out once: a walk of the cable cells, a look at the five cells round each port's cells, and a union of the ports. A colony of 500 cable cells and 20 ports is a few thousand set lookups, once per change, under the timing section "data network". A switch adds one comparison every 250 ticks, a station one modulo a tick. Measured with MS15's second recording, on the owner's word |
+| **Seen in play** | `computing.network-joined` (row 2380), `computing.network-switch` and `computing.network-switch-off` (2381), `computing.network-way-out` (2383); the run too long is row 2382 |
+
+**Slice 6's second part, next** [A, the plan]: files as records with sizes (CK13), disks' room (CK14), the home server as a mark on a rack
+(CK15, the owner's card above), transfers at the slowest of disk and hop with DL2's sums moved to a Framework `TransferRule` (CK17), and
+what crosses the way out (CK18, CK28). Its third part: arrays (CK16, CK37), with the failed-disk question put to the owner again.
 
 ## Where the code would go
 

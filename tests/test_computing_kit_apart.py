@@ -4,7 +4,8 @@ The owner's card of 10 Dec 2026: the kit goes in D'thorga Framework, usable with
 Framework. The kit lives in ``src/PhobosFramework/Computing`` and the namespace ``Phobos.Framework.Computing``. It may use the game, the
 Framework's game-free rules (``Phobos.Framework.Rules``, where heat for any machine lives), the UI kit (``Phobos.Framework.Kit``), the log,
 and the shared machine model it runs on (``Phobos.Framework.Machines``, with the model's core types still in ``Phobos.VehicleSystems``: the
-owner's rule of 12 Dec 2026, "MUST make use of the unified, one systems model"), and **nothing of the radio**: the radio's parts (wireless by its link budget, the way out, noise) reach the kit through its registers. Its
+owner's rule of 12 Dec 2026, "MUST make use of the unified, one systems model"), the Framework's seen-in-play notes and timing
+(``Phobos.Framework.Debug`` and ``Seen``, from Framework 0.637.0: every feature with a test row notes itself, src/AGENTS.md), and **nothing of the radio**: the radio's parts (wireless by its link budget, the way out, noise) reach the kit through its registers. Its
 game-free rules (``Computing/Rules``) use nothing of the game either, since the rule tests compile them with no RimWorld. The readers are the
 satellite kit's (``test_space_kit_apart``).
 """
@@ -19,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / 'src' / 'PhobosFramework' / 'Computing'
 RULES = KIT / 'Rules'
 ALLOWED = ('Phobos.Framework.Computing', 'Phobos.Framework.Rules', 'Phobos.Framework.Kit', 'Phobos.Framework.Logging', 'Phobos.Logging',
-           'Phobos.Framework.Machines', 'Phobos.VehicleSystems')
+           'Phobos.Framework.Machines', 'Phobos.VehicleSystems', 'Phobos.Framework.Debug')
+# Of the Framework's root namespace, only the seen-in-play notes.
+ALLOWED_ROOT_TYPES = {'Seen'}
 
 
 def allowed(name):
@@ -40,7 +43,7 @@ def offences(text, forbidden_types, game_free=False):
 
 class ComputingKitApart(unittest.TestCase):
     def test_the_kit_uses_nothing_of_the_radio_or_the_rest_of_the_framework(self):
-        forbidden = root_namespace_types()
+        forbidden = root_namespace_types() - ALLOWED_ROOT_TYPES
         problems = []
         for path in sorted(KIT.rglob('*.cs')):
             text = path.read_text(encoding='utf-8')

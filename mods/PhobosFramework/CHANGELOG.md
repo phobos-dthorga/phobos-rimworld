@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.637.0] - 2026-12-13 - Draft
+
+No setting is new.
+
+### Added
+
+- **A data network for computers** (the computers kit's slice 6, its first part; your answers of 13 Dec 2026). Computers with a network
+  card join where data cable touches them. One run of cable joins two things; where three or more share a run, a switch with power must
+  stand on it; a run is at most 100 cells, then it needs a switch. A switch without power splits its runs. Each computer's pane says how
+  many computers share its network, its slowest link and whether it has a way out to the wider world, or the one thing it waits for;
+  each cable says how long its run is and what it touches. Worked out again only when something on it changes, so it costs nothing
+  between. For modders: CompProperties_PhobosDataPort puts any building on the network (a computer, a switch or a way out),
+  Building_PhobosDataCable is the cable, and DataNetRule holds the sums.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md))
+
+### Changed
+
+- **The gas pipes and the data cable find their runs with one shared walk** (CellGroupsRule), and speeds and sizes of data are worded
+  in one place for every mod (DataWords). Nothing a player sees changes.
+
 ## [0.634.0] - 2026-12-13 - Draft
 
 Two settings are new, on the General page under Missile and rocket launches: **Launch smoke** (default Normal) and **Launch backblasts hurt people** (default on).

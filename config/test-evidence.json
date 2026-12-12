@@ -633,6 +633,9 @@
     "2368": [{"key": "radio.satellite-missile-launch", "variant": "hot"}, {"key": "radio.satellite-missile-hit"}],
     "2369": [{"key": "radio.satellite-missile-launch", "variant": "cold"}],
     "2370": [{"key": "radio.satellite-missile-launch", "variant": "hot"}],
+    "2380": [{"key": "computing.network-joined"}],
+    "2381": {"parts": {"a switch joins three": [{"key": "computing.network-switch"}], "without power it splits them": [{"key": "computing.network-switch-off"}]}},
+    "2383": [{"key": "computing.network-way-out"}],
     "2352": {"parts": {"the blades go dull": [{"key": "machines.stage.chipperBladeWear", "variant": "dull"}], "a builder sharpens them": [{"key": "machines.serviced"}]}},
     "2305": {"parts": {
       "filed at once": [{"key": "radio.gazette-filed", "variant": "at once"}],
