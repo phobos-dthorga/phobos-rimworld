@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-framework/requests/keepsake-paid.json", "assets/phobos-framework/requests/heat-camera-paid.json", "assets/phobos-radio/requests/computers-paid.json"],
+  "waiting": ["assets/phobos-framework/requests/keepsake-paid.json", "assets/phobos-framework/requests/heat-camera-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",
