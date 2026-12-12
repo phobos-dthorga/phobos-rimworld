@@ -313,12 +313,24 @@ on both bands at once, so a colony with the X-band kit hears the strong S-band t
 - **Cost, stated before it was built**: nothing while no rocket flies (one empty-list check every 250 ticks). In a flight, about 30 looks,
   each one link budget for each of the home's powered stations, which are read once a flight.
 
-### Next: our missiles on the scope
+## Our missiles on the scope (13 Dec 2026)
 
-The owner said on 13 Dec 2026 that **enemy surface-to-air missiles are coming soon**. So the next slice registers every missile in flight, of
-any faction, as a radar emitter on the shared emitter list, rather than drawing only ours: our own then show on the radar scope, and when enemy
-SAMs arrive our aircraft's warning receivers (which read the same list) can hear them with little more work.
+Radio Framework 0.443.0, the missiles' half of "Hear launches on radio". **The owner's card of 13 Dec 2026** [O]: "Own missiles on scope", since
+enemies field no surface-to-air missiles yet; and the owner's word the same day, **"We will be introducing enemy SAMs, soon"**.
 
+- **What it is** [C]: `MissilesInFlight` holds every surface-to-air missile flying over a map, of any side: each joins as it spawns and leaves
+  as it despawns, so nothing scans a map for them. On the radar scope's colony view, each of the colony's own shows as a small diamond with a
+  stroke along its heading, and a thin line to what it flies at. The battery guides them, so they show whether a radar sees them or not.
+- **For the enemy's, when they come** [A]: a radar-guided missile in flight is on D'thorga Framework's one list of emitters, as its guidance
+  link (the radar's commands up and its transponder's answer down, counted at the missile, 2,900 to 3,100 MHz and 1,000 W [authored]; the
+  guiding radar itself is not placed [simplification]). Every reader of that list today takes only jammers or leaves the colony's own side out,
+  so ours change nothing; an enemy's would be heard by the colony's direction finding. **What enemy SAMs will still need**: an aircraft's
+  warning receiver reads emitters over the world map, not a map's, so a warning while one of our aircraft flies over an enemy's map is a
+  small follow-up there.
+- **Cost, stated before it was built**: a set add and remove a missile; the emitter list reads the set at most once a second a map; the scope
+  draws a few lines a missile, only while it is open on the colony view.
+
+## The owner's cards of 12 Dec 2026
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

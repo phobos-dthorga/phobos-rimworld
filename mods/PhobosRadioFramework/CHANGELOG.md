@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.443.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Our missiles on the radar scope** (your answer of 13 Dec 2026: "Own missiles on scope"). On the scope's colony view, each of our
+  surface-to-air missiles in flight shows as a small diamond with a stroke the way it flies, and a thin line to what it flies at. For the
+  enemy missiles to come, a radar-guided missile in flight now sends its guidance link as an emitter, which our direction finding would hear
+  from an enemy's; ours change nothing in play.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/launch-kit.md#our-missiles-on-the-scope-13-dec-2026))
+
 ## [0.442.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed. The new notice kind, launch telemetry, is quiet until you choose otherwise on the mailbox's Senders page.
