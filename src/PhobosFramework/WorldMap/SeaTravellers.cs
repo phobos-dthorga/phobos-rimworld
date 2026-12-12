@@ -113,10 +113,11 @@ public sealed class ShipLogLine : IExposable
 /// <b>her home port</b> (the town she sailed from), and <b>her logbook</b>. Her way is a sea lane (<see cref="SeaLanes"/>); reaching the far
 /// port she raises <see cref="SeaTrade.Arrived"/> between the two towns, so the living economy counts it as trade by sea (LR43). No town vehicle
 /// rides with her, and until meeting at sea is built (LR44) a caravan of the player's on her tile can do nothing with her. Since Framework 0.614.0
-/// (LR42) the sea decides whether she sails, waits in port or turns back (<see cref="LookAtSea"/>).
+/// (LR42) the sea decides whether she sails, waits in port or turns back (<see cref="LookAtSea"/>); since 0.650.0 (LR46) she may be in trouble at sea,
+/// in the part of her in <c>SeaDistress.cs</c>.
 /// <para>Cost: the traveller's own, a few sums every 250 ticks. Saved: her own keys, <c>PhobosSea_*</c>, after the traveller's.</para>
 /// </summary>
-public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
+public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 {
     /// <summary>The logbook's kinds of line, as saved keys.</summary>
     public const string LogSailed = "sailed", LogArrived = "arrived", LogWeatherbound = "weatherbound", LogTurnedBack = "turned back", LogCameHome = "came home",
@@ -150,7 +151,7 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 
     protected override bool TakesVehicle => false;
 
-    protected override bool Holding => weatherbound || calling;
+    protected override bool Holding => weatherbound || calling || InTrouble;
 
     /// <summary>Not drawn while she is away calling at a jetty (LR45): she is a boat on the colony's map then.</summary>
     public override bool Shown => !calling && base.Shown;
@@ -207,7 +208,9 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     protected override void TickInterval(int delta)
     {
         if (Find.TickManager.TicksGame >= nextSeaLook) LookAtSea();
-        base.TickInterval(delta);
+        // LR46: in tow she goes where the towing convoy goes.
+        if (!Destroyed) FollowTow();
+        if (!Destroyed) base.TickInterval(delta);
     }
 
     /// <summary>
@@ -218,6 +221,12 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     /// </summary>
     internal void LookAtSea()
     {
+        if (InTrouble)
+        {
+            nextSeaLook = Find.TickManager.TicksGame + SeaDistressRule.LookHours * GenDate.TicksPerHour;
+            LookInTrouble();
+            return;
+        }
         if (calling)
         {
             // A call that was never ended (its run forgotten): after CallingMostDays she goes on by herself.
@@ -318,6 +327,12 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     public override string GetInspectString()
     {
         string text = "PhobosSea_ShipPort".Translate(fromName.Named("PORT")).Resolve() + "\n";
+        if (InTrouble)
+        {
+            text += TroubleText();
+            if (logbook.Count > 0 && LogText(logbook[logbook.Count - 1]) is { Length: > 0 } lastLine) text += "\n" + "PhobosSea_ShipLastLog".Translate(lastLine.Named("LINE")).Resolve();
+            return text;
+        }
         NamedArgument waves = roughWaves.ToString("0.0").Named("WAVES"), limit = roughLimit.ToString("0.0").Named("LIMIT");
         if (homeward)
         {
@@ -350,6 +365,13 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
             LogRanOn => "PhobosSea_LogRanOn".Translate(place, ago).Resolve(),
             LogBoarded => "PhobosSea_LogBoarded".Translate(place, ago).Resolve(),
             LogCalled => "PhobosSea_LogCalled".Translate(place, ago).Resolve(),
+            LogInTrouble => "PhobosSea_LogInTrouble".Translate(place, ago).Resolve(),
+            LogMayday => "PhobosSea_LogMayday".Translate(place, ago).Resolve(),
+            LogCrewTakenOff => "PhobosSea_LogCrewTakenOff".Translate(place, ago).Resolve(),
+            LogStoodBy => "PhobosSea_LogStoodBy".Translate(place, ago).Resolve(),
+            LogTaken => "PhobosSea_LogTaken".Translate(place, ago).Resolve(),
+            LogLineParted => "PhobosSea_LogLineParted".Translate(place, ago).Resolve(),
+            LogRodeOut => "PhobosSea_LogRodeOut".Translate(place, ago).Resolve(),
             _ => "",
         };
     }
@@ -367,6 +389,7 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         Scribe_Values.Look(ref plundered, "PhobosSea_Plundered");
         Scribe_Values.Look(ref calling, "PhobosSea_Calling");
         Scribe_Values.Look(ref callingSince, "PhobosSea_CallingSince");
+        ExposeTrouble();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) logbook ??= new List<ShipLogLine>();
     }
 }
@@ -375,6 +398,9 @@ public class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 public static class SeaTravellerDefOf
 {
     public static RulePackDef PhobosSea_ShipNames = null!;
+    public static HistoryEventDef PhobosSea_SavedCrew = null!;
+    public static HistoryEventDef PhobosSea_StoodBy = null!;
+    public static HistoryEventDef PhobosSea_PassedBy = null!;
 
     static SeaTravellerDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(SeaTravellerDefOf));
 }

@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 using Verse.AI;
 
@@ -286,6 +287,10 @@ public static class SeaCallerPorts
         SeaTrade.HomePortOf = SeaCallers.HomePortOf;
         // LR42 (Framework 0.614.0): a coaster at sea is held to her side's typical boat's limit, as a caller is.
         SeaTravellers.WaveLimit = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.SeaLimit(boat) : null;
+        // LR46 (Framework 0.650.0): a coaster's hull is worth her typical boat's, and a convoy of the player's sails in what its weakest boat was made for.
+        SeaDistress.HullValue = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? boat.BaseMarketValue : null;
+        SeaDistress.ConvoyLimit = static caravan => caravan is VehicleCaravan convoy && convoy.VehiclesListForReading.Where(static v => v.VehicleDef.type == VehicleType.Sea)
+            .Select(static v => SeaCallers.SeaLimit(v.VehicleDef)).DefaultIfEmpty(-1).Min() is var least && least >= 0 ? least : null;
         // LR44 (Framework 0.615.0): a coaster's crew is her typical boat's, as a caller's is.
         SeaMeetings.CrewOf = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.Crew(boat) : null;
     }

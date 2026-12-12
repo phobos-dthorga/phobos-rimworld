@@ -489,6 +489,22 @@
     "2256": [{"key": "sea.weather", "variant": "weatherbound", "expect": {"waves": "> 0", "limit": "> 0"}}],
     "2263": [{"key": "sea.boarded", "expect": {"stacks": "> 0"}}],
     "2400": [{"key": "radio.traffic-held"}],
+    "2410": {"parts": {
+      "a Pan-Pan": [{"key": "sea.distress", "variant": "pan-pan", "expect": {"waves": "> 0", "limit": "> 0"}}],
+      "a Mayday": [{"key": "sea.distress", "variant": "mayday", "expect": {"hours": "> 0"}}]
+    }},
+    "2411": {"parts": {
+      "crew taken off": [{"key": "sea.rescue", "variant": "crew", "expect": {"figure": "> 0"}}],
+      "crew landed": [{"key": "sea.rescue", "variant": "landed", "expect": {"people": "> 0", "goodwill": "> 0"}}]
+    }},
+    "2412": {"parts": {
+      "standing by": [{"key": "sea.rescue", "variant": "stand by"}],
+      "thanked or saved": [{"key": "sea.rescue", "variant": "stood by"}, {"key": "sea.rescue", "variant": "foundered, saved"}]
+    }},
+    "2413": {"parts": {
+      "in tow": [{"key": "sea.rescue", "variant": "tow"}],
+      "brought in": [{"key": "sea.rescue", "variant": "brought in", "expect": {"figure": "> 0"}}]
+    }},
     "2401": [{"key": "vehicles.harbour-board.gale", "variant": "coasters", "expect": {"coasters": "> 0"}}],
     "2264": [{"key": "vehicles.sea-caller", "variant": "from traffic"}],
     "2268": [{"key": "radio.recon-payloads"}],

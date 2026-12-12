@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A coaster in trouble at sea (living region LR46; the owner's card of 13 Dec 2026: the storyteller picks when). An ordinary incident any
+    storyteller may choose; it can fire only while a coaster near a home really is caught out in a sea above her limit, and somebody at home can
+    hear her call or see her. Its chance and refire days are authored [A].
+  -->
+  <IncidentDef>
+    <defName>PhobosSea_CoasterInTrouble</defName>
+    <label>a coaster in trouble at sea</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosCoasterInTrouble</workerClass>
+    <baseChance>1.5</baseChance>
+    <minRefireDays>3</minRefireDays>
+  </IncidentDef>
+</Defs>

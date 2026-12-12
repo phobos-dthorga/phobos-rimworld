@@ -30,6 +30,20 @@
   <PhobosRadioSea_RanOn>The coaster {SHIP} is running on for {TO} before the weather, in {WAVES} m seas.</PhobosRadioSea_RanOn>
   <PhobosRadioSea_Sailed>The weather has eased: the coaster {SHIP} has sailed from {PORT} for {TO}.</PhobosRadioSea_Sailed>
   <PhobosRadioSea_CameHome>The coaster {SHIP} came back in to {PORT}.</PhobosRadioSea_CameHome>
+  <!-- A coaster in trouble at sea (LR46) -->
+  <PhobosRadioSea_PanPanLabel>Pan-Pan: {SHIP}</PhobosRadioSea_PanPanLabel>
+  <PhobosRadioSea_MaydayLabel>Mayday: {SHIP}</PhobosRadioSea_MaydayLabel>
+  <PhobosRadioSea_TroubleHeard>{LISTENER} heard a call for help on the marine channel.</PhobosRadioSea_TroubleHeard>
+  <PhobosRadioSea_TroubleSeen>Your people saw a ship in trouble from the shore.</PhobosRadioSea_TroubleSeen>
+  <PhobosRadioSea_PanPanText>The {FACTION} coaster {SHIP} has broken down near {PLACE}, about {TILES} tiles from your colony, and is drifting with a crew of {COUNT}. The sea there is {WAVES} m, above the {LIMIT} m she was made for. Nobody aboard is in danger yet, and she can ride it out if the sea eases.</PhobosRadioSea_PanPanText>
+  <PhobosRadioSea_MaydayText>The {FACTION} coaster {SHIP} is taking water near {PLACE}, about {TILES} tiles from your colony, with a crew of {COUNT}. The sea there is {WAVES} m, far above the {LIMIT} m she was made for. In this sea she stays afloat for about {LEFT}.</PhobosRadioSea_MaydayText>
+  <PhobosRadioSea_TroubleHelp>A convoy of your boats that reaches her can take off her crew, stand by her, or take her in tow. Saving her people earns their side's goodwill; bringing her in earns a salvage award. Her side may hold it against you if your boats were near and did not come.</PhobosRadioSea_TroubleHelp>
+  <PhobosRadioSea_PanPanLog>The {FACTION} coaster {SHIP} broke down near {PLACE} and is calling for help.</PhobosRadioSea_PanPanLog>
+  <PhobosRadioSea_MaydayLog>Mayday from the {FACTION} coaster {SHIP}, taking water near {PLACE}.</PhobosRadioSea_MaydayLog>
+  <PhobosRadioSea_RodeOutLog>The {FACTION} coaster {SHIP} rode out the weather and is under way again.</PhobosRadioSea_RodeOutLog>
+  <PhobosRadioSea_FounderedLog>The {FACTION} coaster {SHIP} has foundered.</PhobosRadioSea_FounderedLog>
+  <PhobosRadioSea_LostLog>The {FACTION} coaster {SHIP} has gone down with all hands.</PhobosRadioSea_LostLog>
+  <PhobosRadioSea_BroughtInLog>The {FACTION} coaster {SHIP} was towed in safe.</PhobosRadioSea_BroughtInLog>
   <PhobosRadioSea_BoardedHeard>{CARAVAN} boarded the {FACTION} coaster {SHIP} at sea and took her cargo. The news is on the air.</PhobosRadioSea_BoardedHeard>
   <PhobosRadioSea_BoardedFriends>{CARAVAN} boarded the {FACTION} coaster {SHIP} at sea and took her cargo. Their allies heard it on the radio: {FRIENDS} each think {GOODWILL} worse of you.</PhobosRadioSea_BoardedFriends>
 </LanguageData>

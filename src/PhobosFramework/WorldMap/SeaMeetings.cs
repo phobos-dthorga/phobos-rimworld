@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.WorldMap;
@@ -30,9 +32,19 @@ public static class SeaMeetings
     public static int Able(Caravan caravan) =>
         (CaravanTravel.Aboard is { } aboard ? caravan.PawnsListForReading.Concat(aboard(caravan)).Distinct() : caravan.PawnsListForReading).Count(static p => p.IsColonist && !p.Downed && !p.WorkTagIsDisabled(WorkTags.Violent));
 
+    static readonly Texture2D TakeOffIcon = KitIcons.Get("Phobos/Framework/UI/Sea/TakeOffCrew");
+    static readonly Texture2D TowIcon = KitIcons.Get("Phobos/Framework/UI/Sea/TakeInTow");
+    static readonly Texture2D StandByIcon = KitIcons.Get("UI/Commands/PauseCaravan");
+
     internal static IEnumerable<Gizmo> Gizmos(WorldObject_PhobosShip ship, Caravan caravan)
     {
         if (!ship.Shown || !caravan.IsPlayerControlled) yield break;
+        if (ship.InTrouble)
+        {
+            // LR46: a ship in trouble is helped, not traded with or boarded.
+            foreach (Gizmo gizmo in HelpGizmos(ship, caravan)) yield return gizmo;
+            yield break;
+        }
         yield return RoadParties.TradeGizmo(ship, caravan);
         if (RoadParties.MayAttack?.Invoke() != true || ship.Faction == null) yield break;
         var board = new Command_Action
@@ -44,6 +56,48 @@ public static class SeaMeetings
         };
         if (WhyNoBoard(ship, caravan) is { } why) board.Disable(why);
         yield return board;
+    }
+
+    /// <summary>LR46: take off her crew, stand by her, take her in tow (WB13); each greyed with its reason.</summary>
+    static IEnumerable<Gizmo> HelpGizmos(WorldObject_PhobosShip ship, Caravan caravan)
+    {
+        string? why = ship.WhyNoHelp(caravan);
+        NamedArgument name = ship.ShipName.Named("SHIP");
+        var takeOff = new Command_Action
+        {
+            defaultLabel = "PhobosSea_TakeOffCrew".Translate(),
+            defaultDesc = "PhobosSea_TakeOffCrewDesc".Translate(name, Crew(ship).Named("COUNT")),
+            icon = TakeOffIcon,
+            action = () => ship.TakeOffCrew(caravan),
+        };
+        if (ship.Abandoned) takeOff.Disable("PhobosSea_NobodyAboard".Translate(name).Resolve());
+        else if (why != null) takeOff.Disable(why);
+        yield return takeOff;
+        bool standing = ship.StoodByBy(caravan);
+        var standBy = new Command_Toggle
+        {
+            defaultLabel = "PhobosSea_StandBy".Translate(),
+            defaultDesc = "PhobosSea_StandByDesc".Translate(name),
+            icon = StandByIcon,
+            isActive = () => ship.StoodByBy(caravan),
+            toggleAction = () => ship.StandBy(caravan, !ship.StoodByBy(caravan)),
+        };
+        if (ship.Abandoned) standBy.Disable("PhobosSea_NobodyAboard".Translate(name).Resolve());
+        else if (!standing && why != null) standBy.Disable(why);
+        yield return standBy;
+        bool towing = ship.TowedBy(caravan);
+        var tow = new Command_Toggle
+        {
+            defaultLabel = "PhobosSea_Tow".Translate(),
+            defaultDesc = "PhobosSea_TowDesc".Translate(name, ((float)SeaTowRule.SpeedShare).ToStringPercent().Named("PACE"),
+                ((float)SalvageAwardRule.LeastShare).ToStringPercent().Named("LEAST"), ((float)SalvageAwardRule.MostShare).ToStringPercent().Named("MOST")),
+            icon = TowIcon,
+            isActive = () => ship.TowedBy(caravan),
+            toggleAction = () => ship.TakeInTow(caravan, !ship.TowedBy(caravan)),
+        };
+        if (!towing && why != null) tow.Disable(why);
+        else if (!towing && ship.TowingCaravan >= 0) tow.Disable("PhobosSea_TowTaken".Translate(name).Resolve());
+        yield return tow;
     }
 
     /// <summary>Why this caravan cannot go alongside her now, or null. The crew's answer is the window's, not this.</summary>

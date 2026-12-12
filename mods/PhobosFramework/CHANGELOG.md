@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.650.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Coasters in trouble at sea.** In a sea above what she was made for, a coaster may break down (a Pan-Pan: drifting, riding it out if the sea
+  eases) or take water (a Mayday: afloat for 6 to 36 hours, less the worse the sea). A convoy of your boats on her tile can take off her crew,
+  who are landed at your colony or a friendly town for their side's goodwill; stand by her, taking her crew off if she sinks; or take her in
+  tow at half its pace, the line parting in too rough a sea. Bring her in and her side pays a salvage award of 15% to 50% of her hull and
+  cargo. If your boats were near and did not come, and she survives, her side thinks less of you.
+
+### Save compatibility
+
+- Safe to add to a running game.
+
 ## [0.649.0] - 2026-12-13 - Draft
 
 No setting is new or changed. Each computer has its own **Help research when idle** switch, which starts off.

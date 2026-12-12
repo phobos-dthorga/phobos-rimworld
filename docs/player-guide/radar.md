@@ -137,6 +137,19 @@ know of it**:
 - **When she comes in to the far port, the two towns trade by sea**: with the living economy on, each becomes the other's partner across
   the water (the Ledger's economy page says "by sea"), and the radio log tells you if she was one you knew of.
 - **A port held by another side** sends no coasters and receives none, as for the traders on the ground.
+- **A coaster can get into trouble in a storm**, when your storyteller chooses, and only in a sea that is really above what she was made for.
+  You hear her call on the marine channel (or see her from the shore), in a letter:
+  - **Pan-Pan**: broken down and drifting. Nobody is in danger yet, and she rides it out if the sea eases.
+  - **Mayday**: taking water. In that sea she stays afloat for **6 to 36 hours**, less the worse it is; her panel counts it down.
+  - **A convoy of your boats on her tile** (in a sea its boats were made for) gets three buttons:
+    - **Take off her crew**: they ride with you and are landed when the convoy next stops at your colony or a friendly town. Their side
+      thinks **5 better of you for each, 20 at most**.
+    - **Stand by her**: if she sinks, you take her crew off first; if she rides it out, her side thinks **10** better of you.
+    - **Take her in tow**: your convoy moves at **half its pace**, and the line parts if the sea gets too rough for either boat. Bring her into
+      your colony or a friendly port and **her side pays a salvage award of 15% to 50%** of her hull and cargo, more for a worse sea and for
+      reaching her within a day. A sinking ship still sinks in tow, but your convoy takes her crew off.
+  - **If your boats were within 3 tiles, could have come, and didn't**, and she survives, her crew tell: her side thinks **10 worse** of you.
+
 - **Two ports with no sea lane between them** (more than 60 tiles of water, or none) send no coasters to each other.
 
 **Settings** (Radio, under The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the

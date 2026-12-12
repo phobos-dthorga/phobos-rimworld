@@ -29,4 +29,40 @@ If they give up, {FACTION} will be hostile to you, and their friends may hear of
   <PhobosSea_BoardLeave>Leave her be</PhobosSea_BoardLeave>
   <PhobosSea_BoardTaken>{SHIP} gave up her hold to {CARAVAN}, and turns for home empty.</PhobosSea_BoardTaken>
   <PhobosSea_ShipPlundered>Boarded and her hold taken; sailing home to {PORT} empty: {DONE} of the way, about {LEFT} to go.</PhobosSea_ShipPlundered>
+
+  <!-- Trouble at sea (Framework 0.650.0; living region LR46, working boats WB13 and WB14) -->
+  <PhobosSea_LogInTrouble>broke down and called for help near {PLACE}, {AGO} ago.</PhobosSea_LogInTrouble>
+  <PhobosSea_LogMayday>was taking water and called Mayday near {PLACE}, {AGO} ago.</PhobosSea_LogMayday>
+  <PhobosSea_LogCrewTakenOff>had her crew taken off by {PLACE}, {AGO} ago.</PhobosSea_LogCrewTakenOff>
+  <PhobosSea_LogStoodBy>had {PLACE} stand by her, {AGO} ago.</PhobosSea_LogStoodBy>
+  <PhobosSea_LogTaken>was taken in tow by {PLACE}, {AGO} ago.</PhobosSea_LogTaken>
+  <PhobosSea_LogLineParted>lost her towline near {PLACE}, {AGO} ago.</PhobosSea_LogLineParted>
+  <PhobosSea_LogRodeOut>rode out the weather near {PLACE}, {AGO} ago.</PhobosSea_LogRodeOut>
+  <PhobosSea_ShipPanPan>Broken down and drifting, calling for help: a crew of {COUNT}, in {WAVES} m seas, above the {LIMIT} m she was made for. She rides it out if the sea eases.</PhobosSea_ShipPanPan>
+  <PhobosSea_ShipMayday>Taking water, calling Mayday: a crew of {COUNT}, in {WAVES} m seas, far above the {LIMIT} m she was made for. Afloat for about {LEFT} more in this sea.</PhobosSea_ShipMayday>
+  <PhobosSea_ShipAbandoned>Nobody aboard, drifting in {WAVES} m seas (she was made for {LIMIT} m). She will founder unless she is towed in.</PhobosSea_ShipAbandoned>
+  <PhobosSea_ShipTowed>In tow behind {CARAVAN}.</PhobosSea_ShipTowed>
+  <PhobosSea_ShipGuarded>{CARAVAN} is standing by her.</PhobosSea_ShipGuarded>
+  <PhobosSea_TakeOffCrew>Take off her crew</PhobosSea_TakeOffCrew>
+  <PhobosSea_TakeOffCrewDesc>Bring the {COUNT} aboard {SHIP} over to your boats. They are landed when your convoy next stops at your colony or at a town at peace with you, and their people will think better of you. She is left with nobody aboard.</PhobosSea_TakeOffCrewDesc>
+  <PhobosSea_StandBy>Stand by her</PhobosSea_StandBy>
+  <PhobosSea_StandByDesc>Stay beside {SHIP} while she is in trouble. If she founders, your boats take her crew off first; if the sea eases, she goes on her way, and her people will think better of you. Your convoy waits here while it stands by.</PhobosSea_StandByDesc>
+  <PhobosSea_Tow>Take her in tow</PhobosSea_Tow>
+  <PhobosSea_TowDesc>Take {SHIP} in tow. Your convoy moves at {PACE} of its pace while it tows, and the line parts if the sea rises above what the weaker boat was made for. Bring her into your colony or a port at peace with you and her people pay a salvage award of {LEAST} to {MOST} of what was saved, more for a worse sea and for coming quickly.</PhobosSea_TowDesc>
+  <PhobosSea_TowTaken>Another convoy has {SHIP} in tow.</PhobosSea_TowTaken>
+  <PhobosSea_NobodyAboard>Nobody is aboard {SHIP}.</PhobosSea_NobodyAboard>
+  <PhobosSea_HelpNoBoat>Only a convoy with a boat can help her at sea.</PhobosSea_HelpNoBoat>
+  <PhobosSea_HelpTooRough>The sea here, {WAVES} m, is above the {LIMIT} m your boats were made for.</PhobosSea_HelpTooRough>
+  <PhobosSea_CrewTakenOff>{CARAVAN} took the {COUNT} aboard {SHIP} off her. They will be landed at the next friendly place your convoy stops.</PhobosSea_CrewTakenOff>
+  <PhobosSea_StandingBy>{CARAVAN} is standing by {SHIP}.</PhobosSea_StandingBy>
+  <PhobosSea_InTow>{CARAVAN} has {SHIP} in tow.</PhobosSea_InTow>
+  <PhobosSea_LineParted>The towline to {SHIP} parted behind {CARAVAN}: the sea, {WAVES} m, is above the {LIMIT} m the tow holds in. She drifts where she is.</PhobosSea_LineParted>
+  <PhobosSea_StoodByThanks>{SHIP} rode out the weather with {CARAVAN} standing by. {FACTION} think {GOODWILL} better of you.</PhobosSea_StoodByThanks>
+  <PhobosSea_PassedBy>{SHIP} rode out the weather, and her crew say your boats were near and did not come. {FACTION} think {GOODWILL} worse of you.</PhobosSea_PassedBy>
+  <PhobosSea_FounderedSaved>{SHIP} has foundered. {CARAVAN}, standing by, took her {COUNT} off first.</PhobosSea_FounderedSaved>
+  <PhobosSea_FounderedLost>{SHIP} has foundered with all {COUNT} aboard.</PhobosSea_FounderedLost>
+  <PhobosSea_FounderedEmpty>{SHIP} has foundered, with nobody aboard.</PhobosSea_FounderedEmpty>
+  <PhobosSea_BroughtIn>{SHIP} is safe in {PLACE}. {FACTION} pay a salvage award of {SILVER} silver: {SHARE} of the {SAVED} her hull and hold are worth.</PhobosSea_BroughtIn>
+  <PhobosSea_BroughtInUnpaid>{SHIP} is safe in {PLACE}. Nobody pays an award for her.</PhobosSea_BroughtInUnpaid>
+  <PhobosSea_CrewLanded>The {COUNT} from {SHIP} were landed at {PLACE}. {FACTION} think {GOODWILL} better of you.</PhobosSea_CrewLanded>
 </LanguageData>

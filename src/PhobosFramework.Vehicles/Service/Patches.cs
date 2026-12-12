@@ -422,6 +422,13 @@ public static class CaravanSpeedCapPatch
                 slowest = comp;
             }
         }
+        // LR46 (Framework 0.650.0, WB13): a convoy towing a ship keeps TowRule.SpeedShare of its pace.
+        double tow = RimWorld.Planet.CaravanUtility.GetCaravan(pawns[0]) is { } caravan ? Phobos.Framework.WorldMap.SeaDistress.PaceShare(caravan) : 1;
+        if (tow < 1)
+        {
+            __result = CaravanRules.TicksPerMove(__result, tow);
+            explanation?.AppendLine().Append("PhobosVehicleSystems_CaravanTowExplanation".Translate(((float)tow).ToStringPercent().Named("CAP")).Resolve());
+        }
         if (slowest == null || worst >= 1) return;
         double combined = CaravanRules.CombineCaps(new[] { worst });
         __result = CaravanRules.TicksPerMove(__result, combined);

@@ -473,6 +473,7 @@
   <PhobosReformCargo_Line>{GOODS} x{COUNT}, in {VEHICLE}</PhobosReformCargo_Line>
   <PhobosReformCargo_Question>These goods in your vehicles are not ticked to go with the caravan. They will be set down on the ground here, and lost if this place is left with nobody in it:\n\n{GOODS}\n\nForming a caravan does not choose which vehicle carries what: it puts goods wherever there is most room. To move goods from one vehicle into another, go back and use Move cargo on a parked vehicle.\n\nLeave without them?</PhobosReformCargo_Question>
   <PhobosVehicleSystems_CaravanCapExplanation>{VEHICLE} held to {CAP} of its speed by its engine or the ground</PhobosVehicleSystems_CaravanCapExplanation>
+  <PhobosVehicleSystems_CaravanTowExplanation>Towing a ship: held to {CAP} of its pace</PhobosVehicleSystems_CaravanTowExplanation>
 
   <!-- Tuning in Vehicle Framework's per-vehicle settings window (settings text, so it may name things plainly) -->
   <PhobosVehicleSystems_TuneEmptyMass>Empty mass (kg)</PhobosVehicleSystems_TuneEmptyMass>

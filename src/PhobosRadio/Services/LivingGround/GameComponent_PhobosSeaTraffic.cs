@@ -29,6 +29,9 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
     {
         SeaTravellers.Arrived = SeaTraffic.Arrived;
         SeaTravellers.Weathered = SeaTraffic.Weathered;
+        // LR46: a coaster in trouble is told of on the air, and her loss costs her town her cargo.
+        SeaDistress.Told = SeaDistressWords.Told;
+        SeaDistress.Foundered = SeaDistressWords.Foundered;
     }
 
     public static GameComponent_PhobosSeaTraffic? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosSeaTraffic>();
@@ -127,7 +130,7 @@ public static class SeaTraffic
         if (!ship.Found) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadar, null);
     }
 
-    static void Found(WorldObject_PhobosShip ship, string how, Pawn? listener)
+    internal static void Found(WorldObject_PhobosShip ship, string how, Pawn? listener)
     {
         ship.foundBy = how;
         NamedArgument name = ship.ShipName.Named("SHIP"), faction = ship.Faction.Name.Named("FACTION"), from = ship.fromName.Named("FROM"), to = ship.toName.Named("TO");

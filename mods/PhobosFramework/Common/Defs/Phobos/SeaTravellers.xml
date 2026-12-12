@@ -77,4 +77,18 @@
       </rulesStrings>
     </rulePack>
   </RulePackDef>
+
+  <!-- Trouble at sea (Framework 0.650.0; LR46): what her side remembers of the colony. -->
+  <HistoryEventDef>
+    <defName>PhobosSea_SavedCrew</defName>
+    <label>saved their crew at sea</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosSea_StoodBy</defName>
+    <label>stood by their ship at sea</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosSea_PassedBy</defName>
+    <label>left their ship to the sea</label>
+  </HistoryEventDef>
 </Defs>

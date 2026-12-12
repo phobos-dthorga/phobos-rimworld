@@ -454,17 +454,18 @@ Row 2156 of the [test list](in-game-test-pass.md).
   line in the log, and the party goes on without it.
 - **Still owed:** a party in trouble that the colony can help (LR37's "to help").
 
-### H. Traffic at sea (11 Dec 2026; LR39 to LR46; LR39 to LR43 built in Radio 0.397.0 and 0.399.0)
+### H. Traffic at sea (11 Dec 2026; LR39 to LR46; built whole by 13 Dec 2026)
 
 **Where it came from** [O]: the living economy's coastal trade (ST, `living-economy-next.md`) asked whether other factions' coastal
 ships (ST4) should have a design; the owner answered on 10 Dec 2026: **"Yes, a design of their own, as a living-region row"**, and asked
 for it on 11 Dec 2026. **Slice 1, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with
 Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **slice 2, seen and weathered (LR41, LR42)** (Radio
 Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)), and **slice 3, met and calling (LR44,
-LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)); LR46 is not. It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
+LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)), and **LR46, in trouble at
+sea**, with WB13's tow and WB14's award (Radio Framework 0.438.0 with Framework 0.650.0; [the owner's answers and what differs](#traffic-at-sea-lr46-in-trouble-as-built-radio-04380)): section H is built whole. It is to the sea what slice 11 is to the roads, and it reuses slice 11 wherever the sea
 does not need something different. **The owner answered its four questions on 11 Dec 2026**, each with the agent's lean
 ([the answers](#traffic-at-sea-the-owners-answers-11-dec-2026)), and asked for the work to continue the same day ("Handoff, please, for
-another session to continue this work"), read as the go for LR39 to LR45. LR46 waits on its own word.
+another session to continue this work"), read as the go for LR39 to LR45. **LR46's go came on 13 Dec 2026**, with its four cards.
 
 **Why it is needed** [C, read 11 Dec 2026]: no world object of the game's is a ship. The marine radar (RMV5, [radar-on-the-move](radar-on-the-move.md#rmv5-as-built-slice-22-8-dec-2026))
 can only see boat convoys; ships that call ([working boats](working-boats.md), WB48) are made at the colony's map edge out of nothing on the
@@ -484,7 +485,7 @@ marine channel, the harbour board, the Ledger's economy page ("by sea"), and the
 | LR43 | **What they carry** (feeds ST2): an arrival raises ST2's `SeaTrade.Arrived` between two towns, so they become partners by sea and EC4's spill follows the lane; the Ledger says "by sea". A ship that never arrives (taken, LR44) is the sea's version of LR37's robbed party | **Lets** a famine travel by sea. **Noticed by** the Ledger's economy page | One sum per arrival | None |
 | LR44 | **Meeting them at sea**: the colony's boat convoy on the same tile can **trade** (the game's caravan meeting, as LR37), or **board** her: with WB56 a deck map, without it a choice in a window as WB52's taking. Attacking or taking one costs goodwill with her faction, and her friends hear of it by radio, as LR37 (card `st4-board`, answered: on, under that setting [O]) | **Lets** trade or piracy at sea, honestly. **Stops** nothing. **Noticed by** her faction, for good or ill | The game's own caravan meetings where they fit | Moderate, by the player's choice. Slice 11's "may attack" setting covers it [A] |
 | LR45 | **A caller from the traffic**: when the storyteller sends a ship that calls (WB48's incident), a coaster already at sea within reach of the colony **is the one who calls**, leaving her lane for the jetty and going on afterwards; with none near, WB48 makes one as today (card `st4-callers`, answered: yes, where one is near [O]). The storyteller still chose the visit: this only gives it an origin | **Lets** a ship you watched on the radar be the one at your jetty. **Changes** callers from strangers into traffic | One look over the coasters when the incident fires | None |
-| LR46 | **In trouble at sea** [A, speculative, later]: a coaster caught out in a gale may call for help on the marine channel; your boat may reach her (WB14's salvage, LR17's rescue beats). **Never** a storm of our own making: only the weather that is already there | **Lets** the marine radio matter in a storm | When it happens | Low; on its own word, after LR39 to LR45 |
+| LR46 | **In trouble at sea** (**built, Radio 0.438.0 with Framework 0.650.0**: [below](#traffic-at-sea-lr46-in-trouble-as-built-radio-04380)) [A, speculative, later]: a coaster caught out in a gale may call for help on the marine channel; your boat may reach her (WB14's salvage, LR17's rescue beats). **Never** a storm of our own making: only the weather that is already there | **Lets** the marine radio matter in a storm | When it happens | Low; on its own word, after LR39 to LR45 |
 
 **Cost, before anything is built** (the radio's performance rule): nothing per tick. Once a game hour, a glance at the coasters (a dozen at
 most, shared with slice 11's cap or its own, card `st4-count`) and at most one new trip, its lane searched once a session; once a day, a
@@ -623,6 +624,48 @@ was found:
   reason, so a weekly run says who holds the town [A: the owner chose "Occupied ports", 13 Dec 2026]. A party already under way still arrives.
   **The harbour board's gale alert names the known coasters at sea within 6 tiles** (`SeaCallers.KnownAtSeaNear`), the gap slice 2 left.
 
+#### Traffic at sea: LR46, in trouble, as built (Radio 0.438.0)
+
+**The owner's answers, 13 Dec 2026** (four cards, each taking the agent's lean but the third, where the owner took all three):
+
+| Card | Options offered | The owner's answer |
+| --- | --- | --- |
+| When | **The storyteller picks** (lean) · The sea alone · Both, as a setting | **The storyteller picks** |
+| Trouble | **By how bad** (lean): Pan-Pan above her limit, Mayday far above · Drifting only · Sinking only | **By how bad** |
+| On reaching her | **Take off her crew** (lean) · Stand by her · Tow her in: build WB13 (several allowed) | **All three**, WB13 built with it |
+| Reward | **Salvage law** (lean, WB14) · Goodwill only · Law, no blame | **Salvage law**, blame included |
+
+**Built 13 Dec 2026** (Radio Framework 0.438.0 with Framework 0.650.0; test rows 2410 to 2413). What differs from the row:
+
+- **When** (Radio, `IncidentWorker_PhobosCoasterInTrouble`, incident `PhobosSea_CoasterInTrouble`, Misc, chance 1.5, refire 3 days [A]): it can fire only
+  while a coaster within 30 tiles of a home is at sea in waves above her limit **now**, and a home's station hears her on the marine channel
+  (`GroundTraffic.Hears`) or she is within a tile; the worst caught out is picked. A letter says who heard, where she is, her crew and the sea; she is
+  marked found. **Never a storm of ours**: the sea is `TileSea`'s.
+- **Which trouble** (Framework core, `SeaDistressRule`, tested): above her limit a **Pan-Pan** (drifting; rides it out once the sea is within her
+  limit), at **1.5 times** it a **Mayday** [A]: she stays afloat **36 hours** at the edge, falling with the square of how far above, never under
+  **6** [A]; her hours run down only while the sea stays at a Mayday's. A Pan-Pan whose sea worsens becomes a Mayday. Looked at every **2 hours**.
+- **On reaching her**, a convoy with a boat, in a sea its weakest boat was made for (`SeaCallers.SeaLimit`), gets three buttons (two icons drawn by
+  script, [A]; standing by uses the game's own "pause caravan"):
+  - **Take off her crew**: they ride with the convoy and are landed at the next stop at the colony or a town at peace with it (`GameComponent_PhobosSeaRescues`),
+    then their side gains **5 goodwill each, 20 at most** [A]. She is left with nobody aboard: she founders in a Mayday's sea when her hours run out,
+    or after **5 days** adrift [A], unless towed in. **Simplification**: they are a count carried with the convoy, not pawns in it.
+  - **Stand by her**: if she founders, the convoy takes her crew off first; if she rides it out, her side gains **10** [A].
+  - **Take her in tow (WB13)**: she goes where the convoy goes, at **half** its pace [A] (a cap in the drivetrain's speed patch, its explanation
+    saying so); the line parts when the sea where the convoy is passes the weaker of her limit and the convoy's; a tow carries her but does not keep
+    the water out, so a sinking ship still founders, her crew going to the convoy. **Brought into** the colony, or a port at peace with it and
+    held by its owner, **her side pays WB14's award** on her hull (her side's typical boat's worth, 1,500 silver without one [A]) and her hold:
+    **15%**, plus up to **25%** for the worst sea against her limit (from her limit to twice it), plus **10%** for help within a day of her call, at
+    most **50%** and never more than was saved [A, the shares; the matters weighed are the 1989 Convention's]. She is then laid up there and leaves
+    the traffic. A hostile side pays nothing.
+- **Sailing past** (WB14): if a convoy of the player's with a boat was within **3 tiles** [A] in a sea it could sail while nobody helped, and she
+  rides it out, her crew tell: her side loses **10** [A]. Lost with all hands, nobody tells. No boat, or a sea above the convoy's limit, is a
+  reason everyone accepts.
+- **Her loss** costs her town her cargo, as a robbed party's (`LivingEconomy.Robbed`, EC1). The radio log tells each turn for a known ship.
+- **No trade or boarding** while she is in trouble [A].
+- **Not built**: people in the water or a raft as a place of its own (WB11), the hull worked from above (WB15), keeping her as a prize.
+- **Cost as built**: nothing until the storyteller asks; then a look over the coasters (eight at most) and one sea reading each. A ship in trouble
+  reads the sea every 2 hours; a tow is a set look-up in the speed patch; landed crews are looked for once an hour only while any are aboard.
+
 ## Rules it must keep
 
 - **Cheap.** The radio's first rule is performance. A flight or a missile of ours is a start, an end and two times, and nothing moves it. Counts have a limit. Nothing is worked out while no radar, radio or window asks.
@@ -670,7 +713,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
 | 11. **Traffic on the ground** (designed 9 Dec 2026; built whole, LR38 last in 0.357.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
-| 12. **Traffic at sea** (designed 11 Dec 2026, waiting for the owner's answers and word) | LR39 to LR45; LR46 on its own word | Coasters as real world objects on sea lanes, found out by the marine radar and the marine channel; the sea's weather deciding; meetings at sea; ships that call drawn from them; the economy's trade by sea fed |
+| 12. **Traffic at sea** (designed 11 Dec 2026; built whole by 13 Dec 2026) | LR39 to LR46 | Coasters as real world objects on sea lanes, found out by the marine radar and the marine channel; the sea's weather deciding; meetings at sea; ships that call drawn from them; the economy's trade by sea fed |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.

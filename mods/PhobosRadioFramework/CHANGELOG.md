@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.438.0] - 2026-12-13 - Draft
+
+No setting of this mod is new or changed.
+
+### Added
+
+- **Pan-Pan and Mayday on the marine channel.** When your storyteller chooses, and only while a coaster near you is really caught out in a sea
+  above her limit, a station at home hears her call (or your people see her from the shore): a letter says where she is, her crew, the sea and,
+  for a Mayday, how long she will stay afloat. The radio log tells you how it ends, and a ship lost costs her town her cargo.
+
 ## [0.435.0] - 2026-12-13 - Draft
 
 No setting of this mod is new or changed.
