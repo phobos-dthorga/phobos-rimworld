@@ -27,11 +27,23 @@ public class PhobosUpgradeLook
     public bool replaces;
     /// <summary>It turns with the building, for one whose own picture does (0.468.0); else it lies as it was drawn whichever way the building faces.</summary>
     public bool turns;
+    /// <summary>It has a picture drawn from the side (Framework 0.675.0), as the game's Graphic_Multi has: texPath_north facing north or south,
+    /// texPath_east facing east, and the same mirrored facing west. It is drawn upright, never turned.</summary>
+    public bool sides;
 
     [Unsaved] Material? material;
+    [Unsaved] Material? sideMaterial;
 
-    /// <summary>Made on first use, on the main thread.</summary>
-    public Material Material => material ??= MaterialPool.MatFrom(texPath, ShaderDatabase.Cutout);
+    /// <summary>Made on first use, on the main thread: the front, for a look with sides.</summary>
+    public Material Material => material ??= MaterialPool.MatFrom(sides ? texPath + "_north" : texPath, ShaderDatabase.Cutout);
+
+    /// <summary>The picture for a facing, and whether it is mirrored.</summary>
+    public (Material material, bool mirrored) For(Rot4 facing)
+    {
+        if (!sides || facing == Rot4.North || facing == Rot4.South) return (Material, false);
+        sideMaterial ??= MaterialPool.MatFrom(texPath + "_east", ShaderDatabase.Cutout);
+        return (sideMaterial, facing == Rot4.West);
+    }
 
     public bool Shows(UpgradeView view) => with.All(view.Has) && !without.Any(view.Has);
 }
@@ -44,6 +56,10 @@ public class PhobosUpgradeLooksExtension : DefModExtension
 
     public override IEnumerable<string> ConfigErrors()
     {
+        foreach (PhobosUpgradeLook look in looks)
+        {
+            if (look.sides && look.turns) yield return "look " + look.texPath + " has sides and turns: a look with sides is drawn upright";
+        }
         foreach (PhobosUpgradeLook look in looks)
         {
             if (look.with.Count == 0) yield return "PhobosUpgradeLooksExtension has a look with no upgrade in <with>";

@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk.png",
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk_north.png",
   "source": "assets/phobos-vehicles/generated/harbour-board-chalk/harbour-board-chalk-1.png",
   "source_sha256": "1aed80ac113249ebad1644617cf9fe923d26b86bb47ebae228974f395b14bc66",
   "target_sha256": "93e682da8fc9ecfd003f63d90542105551b556291b5803a074eff1427375c48b",

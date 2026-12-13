@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast_north.png",
   "source": "assets/phobos-vehicles/generated/harbour-board-mast/harbour-board-mast-4.png",
   "source_sha256": "e32d052e236f79cd1344557c4f0e741e5119ac05f8aa1e5845408449e7c2f03b",
   "target_sha256": "67ed3ebe0e9a42dd614ae676fa31654149740a1e92482af8a27b9ac71ba7a3c4",

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.675.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **For modders**: an upgrade look may have pictures from the side (PhobosUpgradeLook's sides): texPath_north facing north or south,
+  texPath_east facing east and mirrored facing west, drawn upright, as the game's Graphic_Multi does. D'thorga Vehicles' harbour board
+  is the first.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.674.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

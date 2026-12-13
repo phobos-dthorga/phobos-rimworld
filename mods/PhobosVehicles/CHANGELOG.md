@@ -4,9 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.157.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.675.0. No setting is new.
+
 ### Changed
 
+- **The harbour board has pictures from the side** (the owner's picks of 14 Dec 2026, try 1 of each): facing east or west it stands
+  upright, seen side-on, in place of lying on its side; facing south it is drawn from the front. The signal mast and the screen have
+  side pictures too.
 - **D'thorga Radio Framework is now D'thorga Signals and Society**: the README uses its new name.
+
+### Save compatibility
+
+- Safe both ways. A board already built keeps its facing and is drawn with its new pictures.
 
 ## [0.156.2] - 2026-12-13 - Draft
 

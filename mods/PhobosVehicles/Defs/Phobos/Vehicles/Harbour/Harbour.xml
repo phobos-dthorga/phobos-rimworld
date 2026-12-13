@@ -160,9 +160,9 @@
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Vehicles/Harbour/BoardChalk</texPath>
-      <!-- Drawn from the front, standing: it turns on its side facing east or west, and upright facing south (Vehicles 0.156.2), until it has
-           pictures drawn from the side. -->
-      <graphicClass>Phobos.Framework.Buildings.Graphic_PhobosUpright</graphicClass>
+      <!-- Drawn from the front facing north or south and from the side facing east, mirrored facing west (Vehicles 0.157.0: the owner's picks of
+           14 Dec 2026). The side pictures are padded onto the front's canvas, so one draw size serves. -->
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2.2,2.2)</drawSize>
       <drawOffset>(0,0,0.5)</drawOffset>
     </graphicData>
@@ -206,7 +206,7 @@
               <li>PhobosUpgrade_HarbourSignalMast</li>
             </with>
             <texPath>Phobos/Vehicles/Harbour/BoardMast</texPath>
-            <turns>true</turns>
+            <sides>true</sides>
             <drawSize>(2.4,3.6)</drawSize>
             <drawOffset>(0,0,1.2)</drawOffset>
             <replaces>true</replaces>
@@ -216,7 +216,7 @@
               <li>PhobosUpgrade_HarbourScreen</li>
             </with>
             <texPath>Phobos/Vehicles/Harbour/BoardScreen</texPath>
-            <turns>true</turns>
+            <sides>true</sides>
             <drawSize>(2.2,2.2)</drawSize>
             <drawOffset>(0,0,0.5)</drawOffset>
             <replaces>true</replaces>

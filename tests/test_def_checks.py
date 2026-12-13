@@ -102,7 +102,7 @@ def unturnable(things):
 
 
 def looks_that_stay(things):
-    """'defName: texPath' of the upgrade looks on a building that turns (of those the check above asks to turn), drawn the one way whichever way it faces (no <turns>true</turns>)."""
+    """'defName: texPath' of the upgrade looks on a building that turns (of those the check above asks to turn), drawn the one way whichever way it faces (neither <turns>true</turns> nor, from Framework 0.675.0, <sides>true</sides>)."""
     found = []
     for node in things:
         if text(node, 'rotatable') == 'false' or not worth_turning(node):
@@ -111,7 +111,7 @@ def looks_that_stay(things):
             if not (extension.get('Class') or '').endswith('PhobosUpgradeLooksExtension'):
                 continue
             for look in extension.findall('looks/li'):
-                if text(look, 'turns') != 'true':
+                if text(look, 'turns') != 'true' and text(look, 'sides') != 'true':
                     found.append(f"{text(node, 'defName')}: {text(look, 'texPath')}")
     return found
 
@@ -168,7 +168,7 @@ class DefChecks(unittest.TestCase):
 
     def test_a_turning_building_turns_its_upgrade_looks(self):
         self.assertEqual([], looks_that_stay(self.defs.get('ThingDef', [])),
-                         'upgrade looks on a building that turns, drawn north whichever way it faces: give each <turns>true</turns> '
+                         'upgrade looks on a building that turns, drawn north whichever way it faces: give each <turns>true</turns>, or <sides>true</sides> with side pictures '
                          '(the fifteen buildings made to turn, 13 Dec 2026)')
 
     def test_nothing_is_offered_both_as_a_fitting_and_an_upgrade(self):

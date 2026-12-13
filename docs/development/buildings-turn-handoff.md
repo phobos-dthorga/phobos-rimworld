@@ -105,8 +105,10 @@ Every choice below is the **agent's choice**, for the owner to revise.
    US$3 cap (`assets/phobos-vehicles/generated/run-20261213-1711.md`); every try reads as the same object seen end-on. The background
    AI has looked at all six, and their cards are offered on the Picks page (`K:\phobos-rimworld\art\cards\harbour-sides-paid\`),
    the chalkboard and screen at 172 by 256 and the mast at 256 by 384, the scale of their fronts. The request left `waiting`.
-2. **The owner picks one of each** on the Picks page.
-3. **Then a session**: export each pick as `BoardChalk_east.png`, `BoardMast_east.png` and `BoardScreen_east.png` (`ship_picks.py`,
+2. **Done, 14 Dec 2026: the owner picked try 1 of each** on the Picks page.
+3. **Done, 14 Dec 2026, in Vehicles 0.157.0 and Framework 0.675.0**: the board is `Graphic_Multi`, its side pictures padded onto the
+   front's canvas so one draw size serves (agent's choice), and its two looks take `sides` (a new field of `PhobosUpgradeLook`). As
+   asked: export each pick as `BoardChalk_east.png`, `BoardMast_east.png` and `BoardScreen_east.png` (`ship_picks.py`,
    which also takes the tries to the art branches), rename the three front pictures to `_north`, set the board to `Graphic_Multi`
    (south falls back to north, west to east mirrored) with a draw size per side, and give the two looks side pictures, which needs
    `PhobosUpgradeLook` to take a picture per side.

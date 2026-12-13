@@ -1,5 +1,5 @@
 {
-  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen.png",
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen_north.png",
   "source": "assets/phobos-vehicles/generated/harbour-board-screen/harbour-board-screen-1.png",
   "source_sha256": "8de7ff8f732e5cc4482de91dfc05fc5643633cf17da2a1fc06610ab104209dbe",
   "target_sha256": "02460df1da252cea5332d83042a9b227a8f6b1ba3834d7b0d79d9911d5e2eef2",

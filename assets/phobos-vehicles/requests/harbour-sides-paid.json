@@ -12,7 +12,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk.png",
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk_north.png",
     "role": "the same object from its front: keep every part, material, colour and proportion; draw it from its right-hand end"
    }
   ],
@@ -37,7 +37,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast_north.png",
     "role": "the same object from its front: keep every part, material, colour and proportion; draw it from its right-hand end"
    }
   ],
@@ -62,7 +62,7 @@
   ],
   "references": [
    {
-    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen.png",
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen_north.png",
     "role": "the same object from its front: keep every part, material, colour and proportion; draw it from its right-hand end"
    }
   ],
