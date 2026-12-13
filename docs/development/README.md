@@ -261,6 +261,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
+- [Meteor scatter](radio-meteor-scatter.md) (13 Dec 2026): VHF off meteor trails, the world's showers; MS1 to MS3 built (0.455.0), MS4 and MS5 wait.
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Sharing a relay mast](relay-mast-sharing.md) (6 Dec 2026): a second relay radio and a busy mast's costs. Built (Radio 0.250.0), bar Strengthen the mast.
 - [Hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md) (6 Dec 2026): every hidden button, greyed out or kept hidden on the owner's cards.

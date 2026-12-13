@@ -105,6 +105,8 @@ public static class CallMenus
         // Radio 0.132.0 (EM4) a bounce off an object in orbit; Radio 0.153.0 a lesson or a masterwork for another home; Radio 0.221.0 (CL18) a
         // tape; Radio 0.197.0 a code book.
         atDesk.AddRange(Work.WorkBounceMenu.For(station, pawn));
+        // Radio 0.455.0 (MS3): meteor scatter.
+        atDesk.AddRange(Work.WorkMeteorMenu.For(station, pawn));
         atDesk.AddRange(Work.HomeDataMenu.For(station, pawn));
         atDesk.AddRange(Work.RecordTapeMenu.For(desk, pawn));
         atDesk.AddRange(Work.CodeBookMenu.For(station, pawn));

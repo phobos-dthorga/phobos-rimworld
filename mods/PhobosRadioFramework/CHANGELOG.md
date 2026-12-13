@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.455.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.663.0. No setting is new or changed.
+
+### Added
+
+- **Meteor scatter on VHF** (your card "Meteor scatter radio"): a station that can send weak-signal digital on 2 metres can reach towns
+  400 to about 2,240 km away off the trails meteors leave. Right-click with a colonist: **Work meteor scatter with** the best open town,
+  for as long as its pings take (15 minutes to an hour), then a QSL card worked "By meteor scatter". The station's pane says how many far
+  stations are open. More meteors come at dawn, about four times as many as at dusk, and a beam and an amplifier open more.
+- **Meteor showers**: every world has three a year, on days of its own. At a shower's peak there are ten times the usual meteors, and a
+  letter the evening before says one is coming.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version, a meteor scatter card reads as a first-contact card, with one error line in the log.
+
 ## [0.454.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.663.0. No setting is new or changed.
@@ -14,6 +31,7 @@ Needs D'thorga Framework 0.663.0. No setting is new or changed.
 - **The satellite rocket holds for the weather** (your card "Launch weather rules"): for lightning, for wind at the pad over 30
   knots, and below -10 °C, the coldest its kerosene and oxygen are launched in. The Launch button says which, with the figures, and a
   planned launch waits a day for its window.
+
 ## [0.453.1] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.661.0. No setting is new or changed.

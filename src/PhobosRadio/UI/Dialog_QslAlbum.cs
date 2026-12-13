@@ -73,6 +73,7 @@ public class Dialog_QslAlbum : KitDialog
         QslContact.Listener => "PhobosRadioList_QslListener".Translate(),
         QslContact.Expedition => "PhobosRadioList_QslExpedition".Translate(),
         QslContact.Bounce => "PhobosRadioList_QslBounce".Translate(),
+        QslContact.MeteorScatter => "PhobosRadioList_QslMeteor".Translate(),
         _ => "PhobosRadioList_QslShip".Translate(),
     };
 

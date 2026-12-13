@@ -195,6 +195,27 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Radio 0.455.0 (MS3; docs/development/radio-meteor-scatter.md): working meteor scatter. -->
+  <JobDef>
+    <defName>PhobosRadio_WorkMeteor</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkMeteor</driverClass>
+    <reportString>working meteor scatter, listening for pings.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WorkedMeteor</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked meteor scatter</label>
+        <description>A few blips off a shooting star's trail, a second at a time, and at last a whole exchange with a town far over the horizon.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- Radio 0.133.0 (SS5, SS6; docs/development/radio-eme-sstv-propaganda.md): SSTV swaps and prints. -->
   <JobDef>
     <defName>PhobosRadio_SendSstv</defName>

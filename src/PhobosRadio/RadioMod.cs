@@ -597,6 +597,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.442.0: a launched rocket's telemetry is listened for every few seconds of its flight; nothing runs while none flies.
         Phobos.Framework.Persistence.GameComponent_PhobosPartStore.Every(Physics.TelemetryRule.LookEveryTicks, "D'thorga Radio Framework (launch telemetry)",
             Services.LaunchTelemetry.Look);
+        // Radio 0.455.0 (MS3): the evening before a meteor shower's peak, a letter; asked once a game hour.
+        Phobos.Framework.Persistence.GameComponent_PhobosPartStore.Every(RimWorld.GenDate.TicksPerHour, "D'thorga Radio Framework (meteor showers)", Services.RadioMeteorScatter.Look);
         // Radio 0.331.0: direction finding, a mast's array and the vehicles' sets alike, takes its bearings on the net's tick.
         Services.RadioNet.Ticked += Services.DirectionFinding.Tick;
 

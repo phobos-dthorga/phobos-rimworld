@@ -155,6 +155,7 @@
   <PhobosRadioList_QslListener>Heard, not worked</PhobosRadioList_QslListener>
   <PhobosRadioList_QslExpedition>An expedition</PhobosRadioList_QslExpedition>
   <PhobosRadioList_QslBounce>By a bounce off orbit</PhobosRadioList_QslBounce>
+  <PhobosRadioList_QslMeteor>By meteor scatter</PhobosRadioList_QslMeteor>
   <PhobosRadioList_QslShip>A ship overhead</PhobosRadioList_QslShip>
 
   <!-- The picture album. -->
