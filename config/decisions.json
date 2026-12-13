@@ -1,15 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {"id": "game-run-findings-block-commits",
-     "question": "Should a night game run's finding in a mod of ours stop commits until it is fixed or accepted?",
-     "context": "Today a finding is only a note in the gate and a hold on that mod's Workshop upload. The satellite mail fault sat for a day that way, and held PhobosVehicles. Blocking commits makes someone deal with it the next morning, but blocking every commit would stall sessions working on other mods (gate improvements, item 5).",
-     "options": [{"id": "narrow", "label": "Block commits to that mod only", "detail": "A commit that touches the mod a finding names is refused until the fault is fixed, or the finding is accepted with a reason; other mods carry on"},
-                 {"id": "every", "label": "Block every commit", "detail": "Nothing is committed anywhere in the repository until the finding is dealt with"},
-                 {"id": "keep", "label": "Keep it a note", "detail": "As now: a note in the gate and a hold on the mod's upload"}],
-     "lean": "narrow",
-     "why": "It makes the fault get fixed without stopping work on mods it has nothing to do with; a finding that names no mod would still only be a note",
-     "from": "docs/development/gate-improvements.md",
-     "asked": "2026-12-13"}
-  ]
+  "decisions": []
 }

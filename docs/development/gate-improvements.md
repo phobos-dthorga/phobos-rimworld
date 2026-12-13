@@ -4,9 +4,8 @@
 0.450.1), the CI timing test made fair, a ruff step in the gate, and the kit's attribution fix (phobos-modkit 1.233.1, item 11).
 Item 6 is built in a narrower form: the gate's "words" step (phobos-modkit 1.234.0). Item 3 is built: the commit guard checks
 what is staged when a commit leaves files out (phobos-modkit 1.235.0). Item 4 is built, not yet run: the game runs' `colony` kind
-(Framework 0.660.0). Items 7 to 10 are not built yet; item 5 waits for the
-owner's answer on the Decisions page
-(`game-run-findings-block-commits`).
+(Framework 0.660.0). Item 5 is built in the owner's chosen form (phobos-modkit 1.236.0): a night run's finding holds commits to
+the mod it names. Items 7 to 10 are not built yet.
 
 The owner, 13 Dec 2026: **"Is there anything more we can do to improve our gate process, our CI/CD, etc.? I wish to potentially catch
 more bugs"**, then **"Wouldn't it be prudent to do all of these changes, eventually?"** and **"Yes, write the record and start the Now
@@ -65,7 +64,7 @@ of these changes, eventually?"). The "would have caught" column is the agent's e
 | 2 | The timing test warmed up and timed at its best of several rounds | 6 of the 15 CI failures | here | **Built** |
 | 3 | Checks that ask whether a file exists read what git will commit, or the commit guard runs the quick Python steps on a copy of what is staged | 9 of the 15 CI failures | kit first | Built (1.235.0): see As built |
 | 4 | The start-up run for our mods alone also starts a game (a new colony, or the standard save), not only the main menu ([smoke run design](smoke-run-design.md)) | This fault; faults on load, about 15 | kit first | Built (Framework 0.660.0): see As built |
-| 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Waiting on the owner**: Decisions page, `game-run-findings-block-commits` |
+| 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Built** (1.236.0), the owner's choice "Block commits to that mod only": see As built |
 | 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Built, narrower (1.234.0): see As built |
 | 7 | Every field of something that saves is saved, or marked as not saved | About 4, more over time | here (`scripts/_csharp.py`) | Not built; noisy at first, an allow-list settles it |
 | 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | Not built |
@@ -104,6 +103,13 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
   needed no change: a kind is a row of `config/game-runs.json`, and an error our code logs is a finding. **Its first run waits for
   the owner to install Framework 0.660.0 and a night plan to name it** (the night step is in the game-runs record), or the
   owner's word. Loading the standard save is the screens run's already, with the whole list.
+- **Item 5.** The owner chose "Block commits to that mod only" (13 Dec 2026, on the Decisions page). The commit guard refuses a
+  commit that changes a mod's files (its folder, and the source projects now listed as its `paths` in `config/products.json`) while
+  the last run that loaded the version its changelog still names found a problem naming it. **The way through is the fix itself**:
+  the commit that raises the mod's version goes in, and the upload still waits for a clean run of the new version (agent's design:
+  the fixing commit cannot wait for a run that has not happened). A finding that names no mod holds no commit, as the decision card
+  said. A finding that is right anyway goes in `config/game-runs.json`'s `accepted`, with its id, the mod and why, and then holds
+  neither commits nor uploads. Today nothing is held: the satellite mail finding was on Radio 0.427.0, and Radio is 0.450.1.
 - **Item 6.** The gate's "words" step runs `words check` (phobos-modkit 1.234.0). It fails on three findings that are wrong whatever a
   text means: words `config/words.json` says to avoid (its patterns hold "(authored)", version numbers and modder words), a text nothing
   asks for, and the new `repeated`, a word twice in a row in the same case, never across a placeholder. A text that is right anyway is
