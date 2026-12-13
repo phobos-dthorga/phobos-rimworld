@@ -124,6 +124,40 @@ public static class WorldWarDebugActions
             : "No World War looms: nothing changed.");
     }
 
+    /// <summary>
+    /// Every pair of neighbours' tension and its parts, written to the log one line a pair, the tensest first (WA1), to set beside the scratch run of
+    /// 13 Dec 2026 (client-states-wars-diplomacy.md, "Tried on the owner's world"). Changes nothing.
+    /// </summary>
+    [DebugAction(Category, "Wars: show tension between neighbours", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void ShowTension()
+    {
+        if (Refused()) return;
+        IReadOnlyList<WarTension> pairs = WarTensions.Now;
+        int ticks = Find.TickManager.TicksGame;
+        foreach (WarTension pair in pairs)
+            Log.Message("[D'thorga Radio] Tension " + pair.Tension.ToString("0.000") + ": " + pair.a.Name + " / " + pair.b.Name
+                + (pair.Colony ? " (the colony)" : "") + "; border " + pair.parts.Border.ToString("0.000") + " (" + (pair.facingA + pair.facingB) + " facing)"
+                + ", hunger " + pair.parts.Hunger.ToString("0.000") + " (" + pair.hardA.ToString("0.00") + " beside " + pair.hardB.ToString("0.00") + ")"
+                + ", losses " + pair.parts.Losses.ToString("0.000") + " (" + pair.lostByA.ToString("0.0") + " and " + pair.lostByB.ToString("0.0") + " lost)"
+                + ", faith " + pair.parts.Faith.ToString("0.000") + ", goodwill " + pair.parts.Goodwill.ToString("0.000") + " (" + pair.goodwill + ")"
+                + "; stronger " + pair.Stronger.Name + ", hope " + (System.Math.Max(pair.strengthA, pair.strengthB) / System.Math.Max(1e-9, System.Math.Min(pair.strengthA, pair.strengthB))).ToString("0.00")
+                + "; over " + pair.parts.Cause + ".");
+        int past = pairs.Count(pair => WarTensionRule.PastHalf(pair.Tension, WarTensions.F));
+        Say(pairs.Count + " pairs of neighbours meet; " + past + " are past half. Each pair's parts are in the log (tick " + ticks + ").");
+    }
+
+    /// <summary>The quadrum's measure of tension now (WA1, WA2): goodwill falls for pairs past half, and a newly past pair is told.</summary>
+    [DebugAction(Category, "Wars: measure tension now, as at a quadrum's turn (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void MeasureTension()
+    {
+        if (Refused()) return;
+        int losses = GameComponent_PhobosWars.Current?.Losses.Count ?? 0;
+        if (!WarTensions.TurnNow()) { Say("Tension was not measured: nothing changed."); return; }
+        int past = WarTensions.Now.Count(pair => WarTensionRule.PastHalf(pair.Tension, WarTensions.F));
+        Say("Tension measured: " + WarTensions.Now.Count + " pairs meet, " + past + " past half; old losses on the ledger: "
+            + (GameComponent_PhobosWars.Current?.Losses.Count ?? 0) + " (" + losses + " before).");
+    }
+
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void ShowList()
     {

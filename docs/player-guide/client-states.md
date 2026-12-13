@@ -179,6 +179,28 @@ leave.
 **The setting World wars may begin** (Radio Framework settings, after Client states; on). Switched off, no new world war grows by itself;
 one already looming or fought goes on.
 
+## Tensions between neighbours
+
+**Only without RimPacts, or once you have moved off it** (below). Each quadrum, every two factions whose towns lie within 40 tiles of each
+other have a **tension** from 0 to 1. There are no dice: it is made of five things you can see.
+
+| Part | What counts | Worth up to |
+| --- | --- | --- |
+| **Border** | How many of their towns face each other, both sides counted: full at 12 | 0.3 |
+| **Hunger** | One side's border towns in hard times beside the other's doing well | 0.2 |
+| **Losses** | Towns they took from each other, each counting less every year, gone after three: full at 4 | 0.3 |
+| **Faith** | Two different faiths, one of them a faith of conquest (supremacist or raider) | 0.1 |
+| **Goodwill** | Hostile goodwill adds; allied goodwill takes as much away | 0.1 |
+
+**Past half**, two other factions lose 5 goodwill with each other each quadrum, and the radio log's world news and your gazette tell of
+their quarrel once, the quadrum it first passes half. A faction quarrelling with **your colony** is told too, but your goodwill with anyone
+never moves from tension. Pirates and others who never make peace are left out, and so are your client states with you. **No war begins
+from tension yet**: that comes next.
+
+On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with its five parts.
+Hover over a column heading for what it counts, and over a row for the facts: towns on the border, how many are in hard times, towns lost
+each way, their faiths and goodwill, and which side is stronger along the border.
+
 ## Moving off RimPacts
 
 **Gotchas first:**

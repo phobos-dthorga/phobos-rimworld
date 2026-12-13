@@ -1,7 +1,8 @@
 # Hand-off: wars of ours, slice 6 of client states, wars and diplomacy (13 Dec 2026)
 
-**Status (13 Dec 2026):** a hand-off for the next session. None of slice 6 (WA1 to WA13) is built yet; **all eight of its cards are
-answered**, so building can start without asking. What it stands on is built and pushed:
+**Status (13 Dec 2026):** being built by the session "Wars of ours". **Step 1 is built** (WA1, WA2: Radio Framework 0.456.0, Framework
+0.664.0; the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). Steps 2 to 6 are
+not. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
 - slice 3, a World War of ours (WW1 to WW12), whole by Radio Framework 0.428.0 with D'thorga Framework 0.641.0;
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
   phobos-modkit 1.237.0.

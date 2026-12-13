@@ -53,6 +53,13 @@ public class BandDef : Def
     /// </summary>
     public float coaxMHz;
 
+    /// <summary>
+    /// A band its upgrade only lets a station hear (living region LR51: the MF receiver, for 518 kHz and the 2 MHz marine band). A station that
+    /// has it through <see cref="upgradeFigure"/> alone sends nothing on it, so in a two-way sum its side to the other end carries nothing; a
+    /// radio that names the band in its own Def (the coast station) sends on it as on any band.
+    /// </summary>
+    public bool upgradeHearsOnly;
+
     /// <summary>The frequency its coax loss is worked out at: <see cref="coaxMHz"/>, else its centre.</summary>
     public float CoaxMHz => coaxMHz > 0 ? coaxMHz : centreMHz;
 
@@ -1414,6 +1421,8 @@ public class RadioRulesDef : Def
     public ClientFigures clients = new();
     /// <summary>A World War's figures (Radio 0.422.0; client-states-wars-diplomacy.md, WW1 to WW12), every one the agent's [A] for the owner to tune.</summary>
     public Phobos.Framework.Rules.WorldWarFigures worldWar = new();
+    /// <summary>Wars of ours between two factions' figures (Radio 0.456.0; client-states-wars-diplomacy.md, slice 6, WA1 to WA13), every one the agent's [A] for the owner to tune.</summary>
+    public Phobos.Framework.Rules.WarFigures wars = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

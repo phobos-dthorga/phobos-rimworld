@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.456.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.664.0. No setting is new or changed.
+
+### Added
+
+- **Tension between neighbours** (wars of ours, step 1): each quadrum, every pair of factions with towns within 40 tiles of each other gets
+  a tension from 0 to 1, from five facts: how many of their towns face each other, hunger on one side of the border beside plenty on the
+  other, towns they took from each other in the last three years, faiths at odds where one is a faith of conquest, and their goodwill.
+  Pirates and others who never make peace are left out, and so are your client states with you. No war begins from it yet.
+- **A quarrel past half**: the pair's goodwill falls by 5 each quadrum (never yours: your goodwill stays the game's), and the radio log and
+  the gazette tell of it once. The first measure in a save tells nothing, so old quarrels are not all told at once.
+- **Tensions between neighbours** on the Ledger's Client states page: a table of every pair and its five parts. Hover over a column for what
+  it counts, and over a row for the facts behind it. Two dev actions: Wars: show tension between neighbours, and Wars: measure tension now.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version, which pairs were already past half is forgotten, so each is told once again.
+
 ## [0.455.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.663.0. No setting is new or changed.

@@ -359,7 +359,7 @@ public static partial class WorldWarKeeper
         foreach (Settlement town in Find.WorldObjects.Settlements)
             if (store.OccupierOf(town) is { IsPlayer: false } && town.Faction is { } owner && ClientStates.Of(owner) != null)
             {
-                store.Occupy(town, null);
+                store.Occupy(town, null, fell: false);
                 back++;
             }
         Peace(store, war, WorldWarEnd.Ceasefire, Find.TickManager.TicksGame);
@@ -398,13 +398,18 @@ public static partial class WorldWarKeeper
 }
 
 /// <summary>
-/// Turns the war engine (Radio 0.425.0, 0.428.0; WW4 to WW6): a quadrum's war or growth, and a prelude's end, checked hourly. Saved: the quadrum last
-/// turned, and the prelude of a World War to come with the colony's answer.
+/// Turns the war engine (Radio 0.425.0, 0.428.0; WW4 to WW6): a quadrum's war, tension (WA1, Radio 0.456.0) and growth, and a prelude's end, checked
+/// hourly. Saved: the quadrum last turned, the prelude of a World War to come with the colony's answer, and the pairs whose tension was past half at
+/// the last measure, so a quarrel is told once.
 /// </summary>
 public sealed class GameComponent_PhobosWarEngine : GameComponent
 {
     int quadrum = -1;
     internal WarPrelude? prelude;
+    /// <summary>The pairs past half at the last measure (WA1), by <see cref="WorldWarRule.PairKey"/>.</summary>
+    internal List<long> pastHalf = new();
+    /// <summary>Whether tension has been measured in this game yet: the first measure tells nothing (WA10).</summary>
+    internal bool tensionRead;
 
     public GameComponent_PhobosWarEngine(Game game) { }
 
@@ -413,6 +418,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     /// <summary>A save moved off RimPacts, loaded with RimPacts switched off (MV7): noted once, with what our war list holds, as the move's evidence.</summary>
     public override void FinalizeInit()
     {
+        // WA2: a save from before Radio 0.456.0 carries its grudges from the towns its World War holds, before tension is first read.
+        if (!WorldWarKeeper.StandsDown && GameComponent_PhobosWars.Current is { } store) store.SeedLosses(Find.TickManager.TicksGame);
         if (!Seen.Wants("radio.rimpacts-gone") || ClientStates.RimPactsActive || GameComponent_PhobosWars.Current is not { CarriedFromRimPacts: true } wars) return;
         Seen.Note("radio.rimpacts-gone", null, wars.Wars.Count + " wars and truces, " + (wars.WorldWar != null ? "a World War" : "no World War"), null, new[]
         {
@@ -430,6 +437,7 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         {
             quadrum = now;
             WorldWarKeeper.Turn();
+            WarTensions.Turn(this);
             WorldWarKeeper.Grow(this);
         }
     }
@@ -439,7 +447,11 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         base.ExposeData();
         Scribe_Values.Look(ref quadrum, "PhobosWarEngine_Quadrum", -1);
         Scribe_Deep.Look(ref prelude, "PhobosWarEngine_Prelude");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && prelude is { a: null } or { b: null }) prelude = null;
+        Scribe_Collections.Look(ref pastHalf, "PhobosWarEngine_PastHalf", LookMode.Value);
+        Scribe_Values.Look(ref tensionRead, "PhobosWarEngine_TensionRead");
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        if (prelude is { a: null } or { b: null }) prelude = null;
+        pastHalf ??= new List<long>();
     }
 }
 

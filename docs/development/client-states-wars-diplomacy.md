@@ -17,7 +17,10 @@ so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on t
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
 the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
 also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
-**Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)), not built. Its build is handed to another session: [the hand-off](wars-of-ours-handoff.md).
+**Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
+[the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
+Framework 0.664.0; [as built](#slice-6-as-built)). Not yet: a war begins (WA3, WA13), fronts, ending, the colony's own wars and clients
+in wars (WA4 to WA11).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -631,8 +634,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
 ## Slice 6: wars of ours, designed (13 Dec 2026)
 
 The owner's go: "Go ahead with the wars design while I test" [O], after slice 4's move was built. Rows WA1 to WA13 fill in
-[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **Nothing here is built.** The owner's answers are
-[below](#slice-6-the-owners-answers-13-dec-2026).
+[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1 and WA2 are built** (Radio Framework 0.456.0,
+[as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
 
 ### Gotchas first
 
@@ -760,6 +763,42 @@ Asked by card in the session; all seven as the agent leaned [O], and an eighth a
 | 6 (WA6) | The truce after a war | **One year, 60 days**, for ordinary wars and the colony's | **As RimPacts**, 15 and 7 days. **Two years**, as the World War |
 | 7 (WA12) | Do allies join ordinary wars? | **Only by treaty, later** (the diplomacy slice's defence treaties) | **Close allies join now**: allied or goodwill 75 or more, with towns in reach |
 | 8 (WA3, WA13), after the run on PG22 | How warlike the world is: the tension line a war needs | **"This should most definitely be a setting with explanations given for each and 0.5 is the default"**, in the owner's own words | The three lines as offered: 0.5 grudges and hard borders, 0.6 grudges only, 0.4 a restless world |
+
+### Slice 6 as built
+
+Built from [the hand-off](wars-of-ours-handoff.md) a step at a time, each its own commit. The figures are `WarFigures` on the radio's rules
+Def (`wars`), every one [A].
+
+**Step 1: tension and old losses (WA1, WA2, WA10's first line; Radio Framework 0.456.0, Framework 0.664.0).**
+
+- **The rule** is `WarTensionRule` in D'thorga Framework's `Rules/` (game-free, with `WarTensionRuleTests`); the measure is `WarTensions`
+  in the war engine's folder, run once a quadrum by `GameComponent_PhobosWarEngine` after the World War's turn and before its growth.
+- **Checked against the scratch run** [C]: the rule tests give six of its pairs their tension from the run's own facts, to within 0.001
+  (Esdio and Moinmoil 0.80, the Cannibal Lineup and the Ryūmon Protectorate 0.749, Anlium and the colony 0.706, and three more). What the
+  game side gathers can still differ from the script, for these reasons, each a simplification of the script's rather than a fault: hope's
+  strength uses each town's own people (`TownKinds`), where the script used each tech level's average; **the colony's homes count their
+  free colonists** [A], where the script gave them a town's average; and a town is facing below 40 tiles, where the script counted 40
+  itself. Tension does not use strength, so these move hope only. The dev action **Wars: show tension between neighbours** writes every
+  pair's parts to the log, for the owner's save to show the rest (test row 2463).
+- **Where old losses are written differs from the hand-off** [A]: the hand-off said from `TownOwners`' changes of holder, but that looks
+  only at the towns the radio already keeps (those with sets drawn), so it would miss most falls [C]. Losses are written instead where a war
+  of ours changes a town's holder, `GameComponent_PhobosWars.Occupy` (fronts, the colony holding a town, the move's carry). A town given back
+  by agreement (the move's ceasefire) is no loss, and neither is a peace's hand-over, which goes another way. **A change of hands by
+  another mod is not counted** [A]: after the move off RimPacts, only ours hands towns over.
+- **A save from before carries its grudges** [A]: once, at load, every town a World War of ours holds counts as a loss to its owner,
+  dated that day, since the day each fell was never kept. This is what the scratch run counted. The losses fade evenly over three years.
+- **The colony's goodwill never falls** from tension [A]: a pair past half with the colony is shown and told, but its goodwill stays the
+  game's own, since turning a faction hostile to the colony is card 3's war on the colony, behind its setting (step 5). Goodwill also does
+  not fall between two factions at war, or a pair whose goodwill a World War of ours set (its peace gives the old figure back).
+- **Two clients of the colony are not a pair** [A], as a client and its patron are not: a client declares war only on the colony's order (WA11).
+- **The cause on a tie** [A]: the border, then old losses, then hunger, faith and goodwill.
+- **Told once** [A]: the pairs past half are kept on the war engine (saved), so a quarrel is told when it passes half, not every quadrum;
+  the first measure in a save tells nothing, as the towns' holders were first read quietly (LR30).
+- **Shown** in a window from the Ledger's Client states page, **Tensions between neighbours**, greyed with its reason while the old
+  treaties still keep the world's wars. Its button borrows the game's icon for attacking a town [A] until one of ours is drawn and picked.
+- **Cost, as built** [C, our code]: once a quadrum, and when the window opens in a quadrum not yet measured, one pass over every pair of
+  the towns held by factions that may be a pair, with the game's quick distance; then a walk of the loss ledger for each pair found.
+  Nothing per tick. Not yet measured with `perf.py`: the hand-off measures after steps 3 and 5.
 
 ## An order of slices [A]
 

@@ -149,6 +149,38 @@ public sealed class PhobosTreatyRecord : IExposable
 }
 
 /// <summary>
+/// A town one faction lost to another (Framework 0.664.0; docs/development/client-states-wars-diplomacy.md, WA2): who lost it, who took it, which
+/// town and when. Old losses fade over three years (<see cref="WarTensionRule.LossLeft"/>) and are then forgotten. Saved.
+/// </summary>
+public sealed class PhobosTownLoss : IExposable
+{
+    public Faction? loser, taker;
+    /// <summary>The town's world-object ID.</summary>
+    public int town = -1;
+    public int tick = -1;
+
+    public PhobosTownLoss() { }
+
+    public PhobosTownLoss(Faction loser, Faction taker, int town, int tick)
+    {
+        this.loser = loser;
+        this.taker = taker;
+        this.town = town;
+        this.tick = tick;
+    }
+
+    public bool Between(Faction x, Faction y) => loser == x && taker == y || loser == y && taker == x;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref loser, "loser");
+        Scribe_References.Look(ref taker, "taker");
+        Scribe_Values.Look(ref town, "town", -1);
+        Scribe_Values.Look(ref tick, "tick", -1);
+    }
+}
+
+/// <summary>
 /// A World War of ours (WW1 to WW3, WW8): its two blocs, when and why it began, the towns each side holds of the other's (WW2's occupations, read
 /// through <see cref="TownHolders"/>), and the goodwill it set aside. Saved.
 /// </summary>
@@ -219,6 +251,8 @@ public sealed class GameComponent_PhobosWars : GameComponent
     PhobosWorldWar? worldWar;
     bool keeping, carried;
     List<PhobosTreatyRecord> treaties = new();
+    List<PhobosTownLoss> losses = new();
+    bool lossesSeeded;
 
     public GameComponent_PhobosWars(Game game)
     {
@@ -320,13 +354,58 @@ public sealed class GameComponent_PhobosWars : GameComponent
     public Faction? OccupierOf(Settlement town) =>
         worldWar is { occupiers.Count: > 0 } war && war.occupiers.TryGetValue(town.ID, out Faction? occupier) ? occupier : null;
 
-    /// <summary>A town taken in the World War, or given back to its owner (a null occupier, or its owner).</summary>
-    public void Occupy(Settlement town, Faction? occupier)
+    /// <summary>
+    /// A town taken in the World War, or given back to its owner (a null occupier, or its owner). A change of holder this way is a fall in war, so the
+    /// holder before has lost the town to the holder after (WA2). A town given back by agreement passes <paramref name="fell"/> false and is no loss.
+    /// </summary>
+    public void Occupy(Settlement town, Faction? occupier, bool fell = true)
     {
         if (worldWar == null) return;
+        Faction? before = OccupierOf(town) ?? town.Faction;
         if (occupier == null || occupier == town.Faction) worldWar.occupiers.Remove(town.ID);
         else worldWar.occupiers[town.ID] = occupier;
+        Faction? after = occupier ?? town.Faction;
+        if (fell && before != null && after != null && before != after) NoteLoss(before, after, town.ID, Find.TickManager.TicksGame);
     }
+
+    // ---- Old losses (WA2) ----
+
+    /// <summary>The towns lost between factions and not yet forgotten (WA2), the oldest first.</summary>
+    public IReadOnlyList<PhobosTownLoss> Losses => losses;
+
+    /// <summary>A town one faction lost to another, now.</summary>
+    public void NoteLoss(Faction loser, Faction taker, int town, int now)
+    {
+        if (loser == taker) return;
+        losses.Add(new PhobosTownLoss(loser, taker, town, now));
+        if (Seen.Wants("framework.war-loss-noted")) Seen.Note("framework.war-loss-noted", null, loser.Name + " lost a town to " + taker.Name);
+    }
+
+    /// <summary>
+    /// Once in a game, before old losses are first read: every town the World War of ours holds against its owner is a loss to its owner, dated now,
+    /// as the day each fell was never kept. A save from before Framework 0.664.0 so carries its grudges; a town already on the ledger (one the move
+    /// off RimPacts carried after this version) is not counted twice. How many were noted.
+    /// </summary>
+    public int SeedLosses(int now)
+    {
+        if (lossesSeeded) return 0;
+        lossesSeeded = true;
+        if (worldWar == null) return 0;
+        var towns = Find.WorldObjects.Settlements.ToDictionary(static town => town.ID);
+        var noted = new HashSet<int>(losses.Select(static each => each.town));
+        int seeded = 0;
+        foreach (KeyValuePair<int, Faction> held in worldWar.occupiers)
+            if (!noted.Contains(held.Key) && towns.TryGetValue(held.Key, out Settlement? town) && town.Faction is { } owner && owner != held.Value)
+            {
+                losses.Add(new PhobosTownLoss(owner, held.Value, held.Key, now));
+                seeded++;
+            }
+        return seeded;
+    }
+
+    /// <summary>Losses forgotten by now, by the rule given, are dropped, and those whose factions are gone.</summary>
+    public void ForgetLosses(System.Func<PhobosTownLoss, bool> forgotten) =>
+        losses.RemoveAll(each => each.loser == null || each.taker == null || forgotten(each));
 
     /// <summary>A truce between two factions until so many ticks from now (WW7), kept as a war that ended now.</summary>
     public void Truce(Faction a, Faction b, int now, int truceTicks)
@@ -347,8 +426,12 @@ public sealed class GameComponent_PhobosWars : GameComponent
         Scribe_Deep.Look(ref worldWar, "PhobosWars_WorldWar");
         Scribe_Values.Look(ref carried, "PhobosWars_CarriedFromRimPacts");
         Scribe_Collections.Look(ref treaties, "PhobosWars_Treaties", LookMode.Deep);
+        Scribe_Collections.Look(ref losses, "PhobosWars_Losses", LookMode.Deep);
+        Scribe_Values.Look(ref lossesSeeded, "PhobosWars_LossesSeeded");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            losses ??= new List<PhobosTownLoss>();
+            losses.RemoveAll(static each => each?.loser == null || each.taker == null);
             treaties ??= new List<PhobosTreatyRecord>();
             treaties.RemoveAll(static each => each == null);
             wars ??= new List<PhobosWar>();
@@ -407,6 +490,17 @@ public static class WarRelations
             Seen.Note("framework.war-relations-restored", null, restored + " of " + kept + " pairs given back",
                 values: new[] { new KeyValuePair<string, double>("pairs", restored), new KeyValuePair<string, double>("kept", kept) });
         return restored;
+    }
+
+    /// <summary>
+    /// Moves a pair's goodwill by so much (WA1: a quarrel past half), both sides alike, where the game would let it move; the game's own thresholds
+    /// then say whether they turn hostile. Never between the colony and another: the game's own goodwill changes are the colony's. Whether it moved.
+    /// </summary>
+    public static bool Shift(Faction a, Faction b, int by)
+    {
+        if (by == 0 || a.IsPlayer || b.IsPlayer || a.RelationWith(b, allowNull: true) is not { } relation || !a.CanChangeGoodwillFor(b, by)) return false;
+        int goal = System.Math.Clamp(relation.baseGoodwill + by, WorldWarRule.GoodwillLeast, WorldWarRule.GoodwillMost);
+        return goal != relation.baseGoodwill && Set(a, b, goal, null);
     }
 
     /// <summary>

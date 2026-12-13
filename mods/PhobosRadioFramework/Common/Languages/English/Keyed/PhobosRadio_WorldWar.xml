@@ -57,4 +57,39 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_BeganOut>Your colony stays out of it, and keeps its own friends and enemies.</PhobosRadioWar_BeganOut>
   <PhobosRadioWar_CooledLabel>The world war did not come</PhobosRadioWar_CooledLabel>
   <PhobosRadioWar_CooledText>The quarrel between {FIRST} and {SECOND} has cooled, or one of them is gone. The world war they were drawing everyone into will not come, for now.</PhobosRadioWar_CooledText>
+
+  <!-- Tension between neighbours (Radio 0.456.0, WA1, WA2, WA10) -->
+  <PhobosRadioWar_TensionPair>Ill will grows between {FIRST} and {SECOND}, over {CAUSE}.</PhobosRadioWar_TensionPair>
+  <PhobosRadioWar_TensionColony>{FACTION} speaks ever more harshly of your colony, over {CAUSE}.</PhobosRadioWar_TensionColony>
+  <PhobosRadioWar_CauseBorder>their long border</PhobosRadioWar_CauseBorder>
+  <PhobosRadioWar_CauseLosses>towns lost to each other</PhobosRadioWar_CauseLosses>
+  <PhobosRadioWar_CauseHunger>hunger on one side of the border and plenty on the other</PhobosRadioWar_CauseHunger>
+  <PhobosRadioWar_CauseFaith>their faiths</PhobosRadioWar_CauseFaith>
+  <PhobosRadioWar_CauseGoodwill>old ill will</PhobosRadioWar_CauseGoodwill>
+  <PhobosRadioWar_TensionsCommand>Tensions between neighbours</PhobosRadioWar_TensionsCommand>
+  <PhobosRadioWar_TensionsCommandTip>Which neighbouring factions are quarrelling, and over what: their border, hunger beside plenty, towns lost to each other, their faiths and their goodwill. Measured each quadrum.</PhobosRadioWar_TensionsCommandTip>
+  <PhobosRadioWar_TensionsStandDown>While the old treaties keep the world's wars, nobody here measures who is quarrelling.</PhobosRadioWar_TensionsStandDown>
+  <PhobosRadioWar_TensionsTitle>Tensions between neighbours</PhobosRadioWar_TensionsTitle>
+  <PhobosRadioWar_TensionsIntro>{COUNT} pairs of factions have towns within {TILES} tiles of each other. Tension runs from 0 to 1, made of the five parts shown. Past {HALF}, the radio tells of their quarrel, and two other factions lose a little goodwill with each other each quadrum; your own goodwill never moves for it. Pirates and others who never make peace are not counted, nor your client states with you.</PhobosRadioWar_TensionsIntro>
+  <PhobosRadioWar_TensionsNone>No two factions have towns within reach of each other.</PhobosRadioWar_TensionsNone>
+  <PhobosRadioWar_TensionsPair>Neighbours</PhobosRadioWar_TensionsPair>
+  <PhobosRadioWar_TensionsTotal>Tension</PhobosRadioWar_TensionsTotal>
+  <PhobosRadioWar_TensionsTotalTip>The five parts added, from 0 to 1. Past {HALF}, two other factions lose a little goodwill with each other each quadrum.</PhobosRadioWar_TensionsTotalTip>
+  <PhobosRadioWar_TensionsBorder>Border</PhobosRadioWar_TensionsBorder>
+  <PhobosRadioWar_TensionsBorderTip>How many of their towns face each other, within {TILES} tiles, both sides counted: full at {FULL} towns, worth up to {MOST}.</PhobosRadioWar_TensionsBorderTip>
+  <PhobosRadioWar_TensionsHunger>Hunger</PhobosRadioWar_TensionsHunger>
+  <PhobosRadioWar_TensionsHungerTip>One side's towns on the border in hard times beside the other's not, the hungrier way round: worth up to {MOST}.</PhobosRadioWar_TensionsHungerTip>
+  <PhobosRadioWar_TensionsLosses>Losses</PhobosRadioWar_TensionsLosses>
+  <PhobosRadioWar_TensionsLossesTip>Towns each has taken from the other, a town lost counting less as the years pass and nothing after {YEARS} years: full at {FULL} towns, worth up to {MOST}.</PhobosRadioWar_TensionsLossesTip>
+  <PhobosRadioWar_TensionsFaith>Faith</PhobosRadioWar_TensionsFaith>
+  <PhobosRadioWar_TensionsFaithTip>Two different faiths, one of them a faith of conquest (supremacist or raider): worth {MOST}.</PhobosRadioWar_TensionsFaithTip>
+  <PhobosRadioWar_TensionsGoodwill>Goodwill</PhobosRadioWar_TensionsGoodwill>
+  <PhobosRadioWar_TensionsGoodwillTip>Hostile goodwill adds up to {MOST}, and allied goodwill takes as much away. Where a world war set their goodwill, the goodwill from before it counts.</PhobosRadioWar_TensionsGoodwillTip>
+  <PhobosRadioWar_TensionsRowTip>{FIRST}: {FACINGA} towns on the border, {HARDA} of them in hard times; about {LOSTA} towns lost to {SECOND} in recent years.
+{SECOND}: {FACINGB} towns on the border, {HARDB} in hard times; about {LOSTB} towns lost to {FIRST}.
+Faiths: {FAITH}. Goodwill: {GOODWILL}.
+Stronger along their border: {STRONGER}.</PhobosRadioWar_TensionsRowTip>
+  <PhobosRadioWar_FaithConquest>different, and one of them a faith of conquest</PhobosRadioWar_FaithConquest>
+  <PhobosRadioWar_FaithDifferent>different</PhobosRadioWar_FaithDifferent>
+  <PhobosRadioWar_FaithSame>the same, or unknown</PhobosRadioWar_FaithSame>
 </LanguageData>

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.664.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Old losses remembered** (wars of ours, step 1): a town taken in a war is written down as lost by the side that held it, and counts less
+  each year until it is forgotten after three. In a save from before, each town a World War holds counts as lost today, since the day it
+  fell was never kept. The Radio Framework's tension between neighbours reads it.
+- **For modders**: WarTensionRule and WarFigures, the game-free rules of tension between neighbours, and WarRelations.Shift, which moves two
+  other factions' goodwill through the game's own thresholds.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version forgets the old losses.
+
 ## [0.663.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

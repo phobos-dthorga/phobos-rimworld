@@ -486,6 +486,8 @@ public class GazetteTaleExtension : DefModExtension
 public static class WarStage
 {
     public const string Prelude = "prelude", Began = "began", Peace = "peace", Ceasefire = "ceasefire", Cooled = "cooled";
+    /// <summary>Two neighbours' tension past half (WA10, Radio 0.456.0).</summary>
+    public const string Tension = "tension";
 }
 
 public static class GazetteDefOf

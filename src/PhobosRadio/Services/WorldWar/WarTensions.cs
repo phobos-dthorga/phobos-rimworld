@@ -1,0 +1,263 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// One pair of neighbours' tension (WA1), as last measured: the two factions, the parts, how many of each one's towns face the other, how hungry
+/// each side's facing towns are, the towns each lost to the other (faded, WA2), and each side's strength along their shared front (WW5's sum),
+/// which is what hope will be weighed on (WA3). Derived, never saved.
+/// </summary>
+public sealed class WarTension
+{
+    public Faction a = null!, b = null!;
+    public TensionParts parts;
+    public int facingA, facingB;
+    public double hardA, hardB;
+    /// <summary>Towns each lost to the other, faded by age: <see cref="lostByA"/> are towns <see cref="a"/> lost.</summary>
+    public double lostByA, lostByB;
+    public double strengthA, strengthB;
+    public bool differentFaiths, conquest;
+    public int goodwill;
+
+    public double Tension => parts.Total;
+
+    /// <summary>Whether the colony is one of the two (card 3: other factions may come to war with it, behind a setting).</summary>
+    public bool Colony => a.IsPlayer || b.IsPlayer;
+
+    /// <summary>The colony's neighbour in a pair with the colony, else <see cref="a"/>.</summary>
+    public Faction Other => a.IsPlayer ? b : a;
+
+    /// <summary>The side stronger along their shared front.</summary>
+    public Faction Stronger => strengthA >= strengthB ? a : b;
+
+    public long Key => WorldWarRule.PairKey(a.loadID, b.loadID);
+}
+
+/// <summary>
+/// Tension between neighbours (Radio 0.456.0; docs/development/client-states-wars-diplomacy.md, slice 6, WA1, WA2, WA10's first line): worked out
+/// once a quadrum by the war engine for each pair of factions whose towns are within a front's reach of each other, from five facts the game holds,
+/// never rolled. Past half, a pair's goodwill falls a little each quadrum and the radio and the gazette tell of the quarrel. No war begins from it yet
+/// (WA3 comes next). Permanent enemies (pirates and the like) are left out (card 2), and a client is never a pair with its patron, nor with another
+/// client of the colony.
+/// <para>Cost [A]: once a quadrum, and when its window opens in a new quadrum, one pass over every pair of the world's towns held by a faction that
+/// may be a pair (about 480 in the owner's world, so about 115,000 of the game's quick distances), then a handful of sums for each pair found (45 in
+/// the owner's world). Nothing per tick.</para>
+/// </summary>
+public static class WarTensions
+{
+    internal static WarFigures F => RadioRulesDef.Current.wars;
+
+    static List<WarTension>? measured;
+    static int measuredQuadrum = -1;
+    static Game? measuredIn;
+
+    /// <summary>The pairs as last measured this quadrum, the tensest first, measured now if not yet; empty where ours stands down.</summary>
+    public static IReadOnlyList<WarTension> Now
+    {
+        get
+        {
+            if (WorldWarKeeper.StandsDown) return System.Array.Empty<WarTension>();
+            int quadrum = GameComponent_PhobosEconomy.QuadrumNow;
+            if (measured == null || measuredIn != Verse.Current.Game || measuredQuadrum != quadrum) Keep(Measure(Find.TickManager.TicksGame), quadrum);
+            return measured!;
+        }
+    }
+
+    static void Keep(List<WarTension> pairs, int quadrum) => (measured, measuredQuadrum, measuredIn) = (pairs, quadrum, Verse.Current.Game);
+
+    /// <summary>The pair of two factions as last measured, or null where their towns do not meet.</summary>
+    public static WarTension? Between(Faction x, Faction y) => Now.FirstOrDefault(pair => pair.a == x && pair.b == y || pair.a == y && pair.b == x);
+
+    /// <summary>
+    /// Whether a faction may be one of a pair at all: it has towns of its own to quarrel over, is not beaten or hidden, and has goodwill the game holds.
+    /// </summary>
+    static bool MayBePair(Faction faction) => !faction.defeated && !faction.Hidden && faction.HasGoodwill && (faction.IsPlayer || faction.def.humanlikeFaction);
+
+    /// <summary>
+    /// Whether two factions may be a pair (WA1): neither a permanent enemy of the other (card 2: they stay the game's hostility, which the game's own test
+    /// says, leaving aside goodwill a quest holds for now), and never a client with its patron or with another client of the colony.
+    /// </summary>
+    static bool Pairable(Faction x, Faction y)
+    {
+        if (!x.CanChangeGoodwillFor(y, -1) && !QuestUtility.IsGoodwillLockedByQuest(x, y)) return false;
+        bool clientX = ClientStates.Of(x) != null, clientY = ClientStates.Of(y) != null;
+        return !(clientX && (clientY || y.IsPlayer) || clientY && x.IsPlayer);
+    }
+
+    sealed class Facing
+    {
+        public readonly Dictionary<int, float> nearA = new(), nearB = new();
+    }
+
+    /// <summary>Every pair of neighbours' tension now, the tensest first.</summary>
+    internal static List<WarTension> Measure(int now)
+    {
+        var pairs = new List<WarTension>();
+        if (WorldWarKeeper.StandsDown || GameComponent_PhobosWars.Current is not { } store) return pairs;
+        WorldWarFigures reach = WorldWarKeeper.F;
+        var towns = new List<(Settlement Town, Faction Holder)>();
+        var may = new Dictionary<Faction, bool>();
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (TownHolders.Of(town) is not { } holder) continue;
+            if (!may.TryGetValue(holder, out bool ok)) may[holder] = ok = MayBePair(holder);
+            if (ok) towns.Add((town, holder));
+        }
+        // Which of each holder's towns face the other's, and the nearest of the other's to each.
+        var met = new Dictionary<long, (Faction A, Faction B, Facing Facing)>();
+        var pairable = new Dictionary<long, bool>();
+        for (int i = 0; i < towns.Count; i++)
+        for (int j = i + 1; j < towns.Count; j++)
+        {
+            Faction x = towns[i].Holder, y = towns[j].Holder;
+            if (x == y) continue;
+            float apart = WorldPlaces.TilesApart(towns[i].Town.Tile, towns[j].Town.Tile);
+            if (apart >= reach.frontTiles) continue;
+            long key = WorldWarRule.PairKey(x.loadID, y.loadID);
+            if (!pairable.TryGetValue(key, out bool ok)) pairable[key] = ok = Pairable(x, y);
+            if (!ok) continue;
+            if (!met.TryGetValue(key, out var pair)) met[key] = pair = x.loadID < y.loadID ? (x, y, new Facing()) : (y, x, new Facing());
+            (int ofA, int ofB) = pair.A == x ? (i, j) : (j, i);
+            pair.Facing.nearA[ofA] = pair.Facing.nearA.TryGetValue(ofA, out float hadA) ? System.Math.Min(hadA, apart) : apart;
+            pair.Facing.nearB[ofB] = pair.Facing.nearB.TryGetValue(ofB, out float hadB) ? System.Math.Min(hadB, apart) : apart;
+        }
+        PhobosWorldWar? worldWar = store.WorldWar;
+        foreach ((Faction a, Faction b, Facing facing) in met.Values)
+        {
+            var pair = new WarTension { a = a, b = b, facingA = facing.nearA.Count, facingB = facing.nearB.Count };
+            (pair.hardA, pair.strengthA) = Side(towns, facing.nearA, reach);
+            (pair.hardB, pair.strengthB) = Side(towns, facing.nearB, reach);
+            foreach (PhobosTownLoss loss in store.Losses)
+            {
+                if (!loss.Between(a, b)) continue;
+                double left = WarTensionRule.LossLeft(now - loss.tick, GenDate.TicksPerDay, F);
+                if (loss.loser == a) pair.lostByA += left;
+                else pair.lostByB += left;
+            }
+            Ideo? faithA = a.ideos?.PrimaryIdeo, faithB = b.ideos?.PrimaryIdeo;
+            pair.differentFaiths = faithA != null && faithB != null && faithA != faithB;
+            pair.conquest = Conquers(faithA) || Conquers(faithB);
+            pair.goodwill = GoodwillBefore(worldWar, a, b) ?? a.GoodwillWith(b);
+            pair.parts = WarTensionRule.Parts(pair.facingA + pair.facingB, pair.hardA, pair.hardB, pair.lostByA + pair.lostByB, pair.differentFaiths, pair.conquest,
+                pair.goodwill, F);
+            pairs.Add(pair);
+        }
+        pairs.Sort(static (x, y) => y.Tension.CompareTo(x.Tension));
+        return pairs;
+    }
+
+    /// <summary>One side's facing towns: the share in hard times by the economy's verdict, and their strength along the front (WW5's sum).</summary>
+    static (double Hard, double Strength) Side(List<(Settlement Town, Faction Holder)> towns, Dictionary<int, float> near, WorldWarFigures reach)
+    {
+        int hard = 0;
+        double strength = 0;
+        foreach (KeyValuePair<int, float> each in near)
+        {
+            (Settlement town, Faction holder) = towns[each.Key];
+            int verdict = ClientStates.VerdictOf(town);
+            if (verdict < 0) hard++;
+            strength += WorldWarRule.TownStrength(People(town), (int)holder.def.techLevel, verdict, reach) * WorldWarRule.Reach(each.Value, reach);
+        }
+        return (WorldWarRule.Share(hard, near.Count), strength);
+    }
+
+    /// <summary>A town's people: its kind's for another's town, and for one of the colony's homes the free colonists living there.</summary>
+    static int People(Settlement town) => TownKinds.Of(town)?.People ?? (town.Faction is { IsPlayer: true } && town.Map is { } map ? map.mapPawns.FreeColonistsCount : 0);
+
+    /// <summary>A faith of conquest (WA1): Supremacist or Raider, read from the faith's own memes, never its name.</summary>
+    static bool Conquers(Ideo? faith) => faith != null && (faith.HasMeme(Supremacist) || faith.HasMeme(Raider));
+
+    static MemeDef? Supremacist => supremacist ??= DefDatabase<MemeDef>.GetNamedSilentFail("Supremacist");
+    static MemeDef? Raider => raider ??= DefDatabase<MemeDef>.GetNamedSilentFail("Raider");
+    static MemeDef? supremacist, raider;
+
+    /// <summary>A pair's goodwill from before a World War of ours set it (WW8), or null: the war's own hostility is not their quarrel.</summary>
+    static int? GoodwillBefore(PhobosWorldWar? war, Faction a, Faction b)
+    {
+        if (war == null) return null;
+        foreach (PhobosGoodwillBefore kept in war.before)
+            if (kept.a == a && kept.b == b || kept.a == b && kept.b == a) return kept.goodwill;
+        return null;
+    }
+
+    // ---- The quadrum's turn (WA1, WA2, WA10) ----
+
+    /// <summary>
+    /// Once a quadrum: old losses seeded once and the forgotten dropped (WA2); every pair measured; a pair past half loses a little goodwill (never
+    /// one at war, one whose goodwill a World War of ours set, or one with the colony: the colony's goodwill stays the game's), and a pair newly past
+    /// half is told on the radio and in the gazette. The first measure in a save takes the pairs past half as they are, quietly, rather than telling
+    /// every old quarrel at once.
+    /// </summary>
+    internal static void Turn(GameComponent_PhobosWarEngine engine)
+    {
+        if (WorldWarKeeper.StandsDown || GameComponent_PhobosWars.Current is not { } store) return;
+        int now = Find.TickManager.TicksGame;
+        store.SeedLosses(now);
+        store.ForgetLosses(loss => WarTensionRule.LossForgotten(now - loss.tick, GenDate.TicksPerDay, F));
+        List<WarTension> pairs = Measure(now);
+        Keep(pairs, GameComponent_PhobosEconomy.QuadrumNow);
+        bool quietly = !engine.tensionRead;
+        engine.tensionRead = true;
+        var past = new List<long>();
+        int fell = 0, told = 0;
+        foreach (WarTension pair in pairs)
+        {
+            if (!WarTensionRule.PastHalf(pair.Tension, F)) continue;
+            past.Add(pair.Key);
+            if (!pair.Colony && !FactionWars.AtWar(pair.a, pair.b) && GoodwillBefore(store.WorldWar, pair.a, pair.b) == null && WarRelations.Shift(pair.a, pair.b, -F.goodwillFall))
+                fell++;
+            if (quietly || engine.pastHalf.Contains(pair.Key)) continue;
+            Tell(pair);
+            told++;
+        }
+        engine.pastHalf = past;
+        if (Seen.Wants("radio.war-tension"))
+            Seen.Note("radio.war-tension", null, pairs.Count + " pairs meet, " + past.Count + " past half", quietly ? "first" : null, new[]
+            {
+                new KeyValuePair<string, double>("pairs", pairs.Count), new KeyValuePair<string, double>("pastHalf", past.Count),
+                new KeyValuePair<string, double>("goodwillFell", fell), new KeyValuePair<string, double>("told", told),
+                new KeyValuePair<string, double>("top", pairs.Count > 0 ? pairs[0].Tension : 0),
+            });
+    }
+
+    /// <summary>A quarrel newly past half (WA10): a line in the radio log's world news, and the gazette's.</summary>
+    static void Tell(WarTension pair)
+    {
+        string cause = CauseWords(pair.parts.Cause);
+        string line = pair.Colony
+            ? "PhobosRadioWar_TensionColony".Translate(pair.Other.Name.Named("FACTION"), cause.Named("CAUSE")).Resolve()
+            : "PhobosRadioWar_TensionPair".Translate(pair.a.Name.Named("FIRST"), pair.b.Name.Named("SECOND"), cause.Named("CAUSE")).Resolve();
+        RadioLog.Add(RadioLogKind.World, line);
+        Gazette.War(WarStage.Tension, pair.a.Name, pair.b.Name);
+        if (Seen.Wants("radio.war-tension-told", null, pair.Colony ? "colony" : "pair"))
+            Seen.Note("radio.war-tension-told", null, pair.a.Name + " and " + pair.b.Name + ", " + pair.parts.Cause, pair.Colony ? "colony" : "pair",
+                new[] { new KeyValuePair<string, double>("tension", pair.Tension) });
+    }
+
+    /// <summary>What a quarrel is over, as players read it.</summary>
+    public static string CauseWords(TensionCause cause) => (cause switch
+    {
+        TensionCause.Losses => "PhobosRadioWar_CauseLosses".Translate(),
+        TensionCause.Hunger => "PhobosRadioWar_CauseHunger".Translate(),
+        TensionCause.Faith => "PhobosRadioWar_CauseFaith".Translate(),
+        TensionCause.Goodwill => "PhobosRadioWar_CauseGoodwill".Translate(),
+        _ => "PhobosRadioWar_CauseBorder".Translate(),
+    }).Resolve();
+
+    // ---- For testing ----
+
+    /// <summary>The quadrum's measure now, as it would come at the quadrum's turn (the dev action's). False where ours stands down.</summary>
+    public static bool TurnNow()
+    {
+        if (WorldWarKeeper.StandsDown || GameComponent_PhobosWarEngine.Current is not { } engine) return false;
+        Turn(engine);
+        return true;
+    }
+}

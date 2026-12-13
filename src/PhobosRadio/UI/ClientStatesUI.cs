@@ -36,6 +36,8 @@ static class ClientIcons
     public static readonly Texture2D Treaties = KitIcons.Get("Phobos/Radio/UI/TreatyRecord", "UI/Letters/LetterUnopened");
     /// <summary>Keeping or ending a World War in the move (MV5): two flags crossed over the world, the owner's pick of 13 Dec 2026.</summary>
     public static readonly Texture2D WorldWarSides = KitIcons.Get("Phobos/Radio/UI/WorldWarSides", "UI/Commands/FulfillTradeRequest");
+    /// <summary>Tensions between neighbours (WA1): the game's own icon for attacking a town, until one of ours is picked.</summary>
+    public static readonly Texture2D Tensions = KitIcons.Get("UI/Commands/AttackSettlement");
 }
 
 /// <summary>
@@ -311,6 +313,11 @@ static class ClientsPage
                 Find.WindowStack.Add(new Dialog_PhobosTreatyRecord());
             y += 38f;
         }
+        // Tensions between neighbours (WA1): always in view, greyed while the old treaties keep the world's wars.
+        if (Button(new Rect(list.x, y, list.width, 32f), "PhobosRadioWar_TensionsCommand".Translate().Resolve(), ClientIcons.Tensions,
+                WorldWarKeeper.StandsDown ? "PhobosRadioWar_TensionsStandDown".Translate().Resolve() : null, "PhobosRadioWar_TensionsCommandTip".Translate().Resolve()))
+            Find.WindowStack.Add(new Dialog_PhobosWarTensions());
+        y += 38f;
         float plansHeight = ClientStates.Plans.Count * Row;
         var rows = new Rect(list.x, y, list.width, list.height - (y - list.y) - plansHeight);
         if (clients.Count == 0)
