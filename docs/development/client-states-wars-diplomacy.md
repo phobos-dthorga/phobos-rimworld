@@ -17,6 +17,7 @@ so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on t
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
 the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
 also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
+**Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)), not built.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -188,6 +189,8 @@ Nothing else here rolls. Where RimPacts rolls (offensives, peace, alliances, eve
 | --- | --- | --- |
 | Client states may break away (CS7) | **Moderate**: a whole client can be lost, but only after seasons of readable warnings | On |
 | Towns may ask to join (CS3) | **Low**: the colony chooses; the old faction's anger is told before the choice | On |
+| Wars may begin among the world's factions (WA13) | **Low**: changes the world around the colony, never its homes | On |
+| Factions may declare war on the colony (WA13) [O, card 3] | **Moderate**: a wronged faction turns hostile with a cause; raids stay the storyteller's | On |
 | Moving from RimPacts (MV) | **High**: a fault could lose a faction at once | Not a setting: a one-off choice, never automatic, with a look first |
 
 ## Cost [A]
@@ -624,6 +627,106 @@ Asked by card in the session [O]. The options as put, the chosen one first:
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an
   answer, stay the game's own; so do the replies to the player's clicks.
 
+## Slice 6: wars of ours, designed (13 Dec 2026)
+
+The owner's go: "Go ahead with the wars design while I test" [O], after slice 4's move was built. Rows WA1 to WA13 fill in
+[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **Nothing here is built.** The owner's answers are
+[below](#slice-6-the-owners-answers-13-dec-2026).
+
+### Gotchas first
+
+- **After the move off RimPacts, ordinary wars stand still until this slice is built** [C, our code]. The move carries RimPacts'
+  wars between two factions onto our list (MV4), and from then on our list is the one that counts. But only the World War has fronts,
+  weariness and a peace of ours: an ordinary war carried across has no fronts and no end, so it lasts until a dev action ends it. The
+  owner's autosave of 13 Dec 2026 holds one such war on RimPacts' list, beside 26 truces. **Nothing breaks**; the world is quieter than
+  under RimPacts until this slice runs.
+- **Once wars of ours run, hostility alone stops meaning war** [C]. Since slice 3, `FactionWars` counts our list once it is kept;
+  until then every hostile pair counts as at war. With wars of ours beginning and ending, the economy's war days, the living sky's
+  strikes and supply contracts' enemies follow real wars only. Two hostile factions not at war do not fight: the game has no fight
+  between two other factions outside a war.
+- **The storyteller rule holds** (`src/AGENTS.md`). A war between other factions is the world's. A war of the colony's makes the foe
+  hostile, which is what already lets the storyteller choose its raids; ours never adds, sizes or brings forward a raid, and the
+  colony's own homes are never fronts (WW5).
+- **One system at a time**: all of this stands down while RimPacts runs and the move has not carried its wars (`WorldWarKeeper.StandsDown`).
+
+### What RimPacts' ordinary wars do [C]
+
+Read in its build of 13 Dec 2026 (`.local/decompiled/RimPacts-1.7-2026-12-13`, one file of 621,346 lines), summarised in our own words.
+A quarter is its setting of 15 days.
+
+| Stage | How it works | Dice? |
+| --- | --- | --- |
+| **Begins** | Each quarter an expected number of new wars (half, times the number of factions over nine), up to a cap of about a fifth of the factions; the attacker drawn by weight (belligerent 1, others half, pirates a quarter), the target by weight (neighbours up to 13 times likelier, rivals 3 times). Hostility is not needed: a friendly pair is pushed down 200 goodwill (`TryStartOneWar`, `StartWar`) | **Yes**: how many, who, at whom |
+| **Fought** | Each quarter each side draws a number of offensives from a Poisson spread around 4 (more for the stronger side), each at a town picked by distance, each won by one roll from 50 in 100 adjusted by tech, power, newness, a last stand and many offsets, held between 5 and 95 in 100 (`OffensiveWinParts`). A won town is razed by a second roll (pirates always; none in a World War) or captured, its owner changed at once | **Yes**: each offensive, each raze |
+| **Ends** | A quarterly peace roll of 20 in 100, doubled after a year; a side with no towns loses; a faction beaten down to a quarter of its towns is absorbed. Then a truce of 15 days | **Yes**: peace |
+| **The player's wars** | Need a cause: a refused ultimatum, a spy's fabrication, or a few scenario causes, lasting 7 days, and a shared border. A score from deeds: a town taken by the colony's side +18 (by the colony itself +25), a defence or a raid repelled +5, a colony town lost -20, a client town lost -25; it drifts daily with the balance of deeds. At 30 the foe offers peace; at 100 the colony wins with tribute (up to 3,000 silver); at -100 it must surrender; the foe's acceptance of the colony's offer is a roll growing with the days. Truce 7 days | Acceptance only |
+| **Clients** | Join every war the player declares; can be ordered to declare war (needs a border) or attack a town (one day, a 5 in 100 raze) | No |
+| **Tension** | None: no grievance, cause or weariness between two other factions, only a quarterly loss of power to both sides and rivals weighted three times | |
+| **Cost** | A daily block in 8 ms slices, a quarterly block, offensives fired on a 250-tick gate | |
+
+### Ours already, from slice 3 [C]
+
+| Piece | What this slice takes from it |
+| --- | --- |
+| `GameComponent_PhobosWars` (WW1) | The war list: sides, begun, cause, ended, truce end. Carried wars are already on it |
+| `TownHolders` (WW2) | Occupied towns, apart from their owners |
+| `WorldWarRule.Fronts` (WW5) | Fronts weighed by strength once a quadrum: any two sides, so an ordinary war is weighed as its own pair |
+| Weariness and peace (WW6, WW7) | `BlocWeariness`, `KeptByOccupier`, the window for the colony's held towns |
+| Relations (WW8) | Goodwill set and restored through the game's thresholds |
+| The war engine's quadrum turn | One place where all of this runs |
+| The economy's siege (EC5) | A town besieged when supply stops arriving: a siege measured, not rolled |
+| `TownOwners` (LR30) | A town changing hands, told as news |
+| The notice layer's world war news, the gazette's `War` kind | Where wars are told |
+
+### Slice 6's rows
+
+Each row answers the four questions: what it **lets** the player do, what it **stops**, what it **changes**, and what else **notices** it.
+
+| Row | What | The four questions | Cost |
+| --- | --- | --- | --- |
+| WA1 | **Tension between neighbours** (WR2) [A]. A figure from 0 to 1 for each pair of factions with towns within the front reach of each other (40 tiles, WW5), worked out once a quadrum from facts: **the border** (how many of their towns face each other, 0.3), **hunger beside plenty** (one side's border towns in recession by the economy's verdict while the other's boom, 0.2), **old losses** (towns each has taken from the other, fading over three years, 0.3), **ideology at odds** (different primary ideoligions, 0.1) and **their goodwill** (hostile adds, allied takes away, 0.1). Each part shown where the pair is shown | **Lets** a player see a war coming and why. **Stops** wars from nowhere. **Changes** what a border town, a ruined harvest or an old conquest means. **Noticed by** the radio and gazette (WA10), and by goodwill: past half, the pair's goodwill falls a little each quadrum [A], so trade and the game's own relations feel it first | Once a quadrum, the pairs WW4 already measures |
+| WA2 | **Old losses, remembered** [A]. A small saved ledger per pair: each change of holder between them (`TownOwners`) adds a loss to the side that lost the town, fading over three years [A]. It also gives a war its cause when one begins over old losses | **Lets** a world carry its grudges. **Noticed by** WA1, the war's cause | One entry per pair with a loss |
+| WA3 | **A war begins** (WR2) [A]. When a pair's tension passes 0.6 and the side that would start it has **hope**: its strength along their shared front (WW5's sum) at least a quarter more than the other's, no truce between them, and no war of its own it is losing (weariness under a quarter). The stronger, more aggrieved side declares; the war's cause is the largest part of the tension ("over the border", "over old losses", "from hunger", "over faith"). No cap on wars at once: tension and hope cap them. **Permanent enemies** (pirates and the like, who can never make peace) **stay the game's hostility** [O, card 2]: they raid as the game has them do, but never start a war of ours or take towns | **Lets** wars start for reasons the player watched build. **Stops** a weighted draw of who attacks whom. **Changes** a hostile faction from a constant into a story. **Noticed by** the war list, relations (the pair turns hostile through the game's thresholds), the news | Once a quadrum, pairs past the line |
+| WA4 | **Fought by fronts** (WR3) [A]. Each war's fronts are weighed once a quadrum by WW5's rule, the two sides being each faction with its client states. **A faction at several wars splits its strength between them**, by the towns each front faces [A]. A town attacked that holds for two quadrums in a row with its supply cut is **besieged** (EC5's measure): its output falls, and it falls the sooner. Battles the colony or a client fights on a map count at once, as in a World War | **Lets** ordinary wars move without dice. **Stops** a faction fighting two wars at full strength in both. **Changes** what helping a front (goods, levies, aircraft) is worth in any war. **Noticed by** `TownHolders`, the economy, the news | Fronts of the wars on the list, once a quadrum |
+| WA5 | **What a won town becomes** [O, card 1]: **occupied until peace**, as in a World War: its holder changes, its owner does not, and the peace settles it (WA6). No razing in ordinary wars: a town falls to whoever brought most, and its people stay | **Lets** a war's gains be undone or kept at the table. **Stops** half the world razed by a second roll. **Changes** what a peace is worth. **Noticed by** `TownHolders`, the economy, the radio (a town's voice speaks for its holder) | None beyond WA4 |
+| WA6 | **Ending from exhaustion** (WR4) [A]. Each side's weariness as WW6 measures a bloc's: its starting towns the enemy holds, quadrums with most of its towns in hard times, plus **its cause answered** for the side that began it (it holds the border towns it fought for, or what it lost is back). A side past its line asks for peace; a side whose cause is answered offers it. Terms by WW7's rule: the side that asked gives back what it holds, the other keeps its occupations for good. A faction left with no towns is beaten, as now. Then a truce of **60 days, one year** [O, card 6], for the colony's wars too | **Lets** wars end the way wars do. **Stops** a quarterly peace roll. **Changes** what a blockade or a ruined harvest does. **Noticed by** the news, relations restored through the game's thresholds | Two figures per side, once a quadrum |
+| WA7 | **The colony's own wars: a cause** (WR5) [A]. The colony may declare war on a faction that has given it a cause within the last year: **raided one of its maps**, **took or holds a town of its client**, **attacked its caravan or its people at a town**, or **is at war with its client or its ally**. Declared at the radio desk to the faction's nearest town with a set (the message travels, CS12), or from the Ledger by courier. No silver price and no spy needed. **Other factions may declare war on the colony too** [O, card 3]: from their tension with it (WA1's parts with the colony as one side: towns it took from them, its attacks on their caravans and people, its border towns), told by radio before it comes, behind a setting (WA13) | **Lets** the player answer a wrong done to them. **Stops** war on anyone at any time, and war bought with a fabricated cause. **Changes** what a raid means: the raider's faction can be made to pay. **Noticed by** the faction (hostile through the game's thresholds), its friends, the gazette | When declared |
+| WA8 | **The war score** (WR5) [A]. RimPacts' shape and its points kept as starting figures: a town taken by the colony's side +18 (by the colony's own people +25), a defence or a raid repelled +5, a town the colony held lost -20, a client's town lost -25. **No daily drift** [O, card 5]: the score moves only by deeds, and time is felt through the foe's weariness, so a quiet war still ends. Shown on the war's line in the Ledger | **Lets** the colony see where a war stands. **Stops** a war's end hidden in a timer. **Noticed by** the foe's willingness to talk (WA9) | Moved by each deed |
+| WA9 | **Peace for the colony's wars** [O, card 4]: **asked at the radio desk, accepted from facts**: the foe accepts when its weariness (WA6) passes its line or the score is 30 or more, and offers peace itself at 30, as RimPacts; never a roll. Terms from the score: **won**, reparations from what the foe really has (its towns' savings, LR29, and goods), and the colony's held towns through WW7's window (to a client, an ally, or back); **close**, a white peace, occupations given back; **lost**, the colony pays from its own silver or gives back what it holds. Then a truce | **Lets** peace be made by talking, at the desk. **Stops** a peace refused by a die. **Changes** why the colony keeps a radio link to its enemies. **Noticed by** the foe's towns (poorer after reparations), relations, the gazette | When offered |
+| WA10 | **Felt on the radio and in print** (WR6) [A]. A pair's tension past half, a war begun and its cause, a town besieged, a town fallen (already `TownOwners`' news), a peace and its terms, a truce's end: to the radio log's world news and the gazette's `War` kind, as slice 3's are. Flights stopping and strikes already follow `FactionWars` (the living sky). **The storyteller-picked beats** (LR17 to LR19: flights stop, then a strike, then people on the road) stay the living region's, to be built there, reading these wars | **Lets** a player follow a far war on the air. **Noticed by** the player | Per event |
+| WA11 | **Client states in wars** (WR7) [A]. A client joins the colony's war when its loyalty is above half and it has a town within reach of the foe; otherwise it stays out and says why (its governor's report). Joining weighs on its burden (CS6), as a levy does. **A war against a client** comes from tension like any war; its call for help (CS11) reaches the colony, and the colony may join it as its own war (the cause of WA7). A client declares war only on the colony's order (an ask, CS10), never by itself | **Lets** a sphere fight together, or refuse to. **Stops** clients dragged into every war. **Changes** what a loyal client is worth. **Noticed by** the client's loyalty, the foe | When a war begins or is asked |
+| WA12 | **Allies in ordinary wars** [O, card 7]: **only by treaty**, the defence treaties of the diplomacy slice (DY1); until then an ordinary war is two factions and their client states. A war that draws in many through goodwill is how a World War grows (WW4, built) | **Stops** every war growing into a tangle. **Noticed by** WW4 | None |
+| WA13 | **Two settings** [A]. **"Wars may begin among the world's factions"**, risk **low**: wars between other factions change the world around the colony, never its homes; on. Off, no war of ours begins between other factions; the colony's own wars, and wars already begun, go on. **"Factions may declare war on the colony"** [O, card 3: on], risk **moderate**: a wronged faction turns hostile with a war's cause, though it never adds raids, which stay the storyteller's; told by radio first. Off, only the colony declares | **Lets** a player who wants a quiet world, or no wars on them, say so | None |
+
+**Retired by this slice** [A]: WW4's stand-in, "hostile neighbours" (step 4's card, "until the wars slice"). A World War then grows only from
+wars on our list.
+
+**What a next game would need** [A]: tension's parts, hope, fronts, weariness and the score are game-free rules over figures each game
+supplies (towns, distance, output, beliefs); the town lookups, relations and the radio desk are RimWorld's.
+
+### Cost [A]
+
+- **Once a quadrum**: the pairs of factions with towns within reach (WW4 already measures them; about 40 factions, so under 800 pairs, most
+  with no towns in reach), each tension a handful of sums; the fronts of the wars on the list (WW5's rule, already measured at about 93 fronts
+  for the owner's World War). Nothing per tick, nothing per frame.
+- **Moved by events**: old losses (a change of holder), the war score (a deed).
+- **Measured before and after with `perf.py`** on the owner's colony when built (ask first). **Before building**, the figures above (0.6,
+  a quarter more, three years, the parts' weights) are tried on the owner's save as slice 3's fronts were, to see how many wars they start.
+
+### Slice 6: the owner's answers (13 Dec 2026)
+
+Asked by card in the session; all seven as the agent leaned [O]. The options as put, the chosen one first:
+
+| Card | Question | Chosen | Also offered |
+| --- | --- | --- | --- |
+| 1 (WA5) | What a town won in an ordinary war becomes | **Occupied until peace**, as in a World War; no razing, its people stay | **Owner changes at once**, as RimPacts. **Small towns razed** when taken, the rest occupied |
+| 2 (WA3) | Permanent enemies, such as pirates | **Stay the game's hostility**: they raid as the game has them do, never start a war of ours or take towns | **Wars of conquest**, ending only when one side has no towns near the other. **Pirates are targets only**: never start wars, but others may war on them |
+| 3 (WA7, WA13) | May other factions declare war on the colony? | **Yes, with a setting, on**: from their tension with it, told by radio first, never adding raids | **Yes, setting off by default**. **Never**: only the colony declares |
+| 4 (WA9) | How a foe agrees to peace | **From facts, at the desk**: weariness past its line or a score of 30 or more; the foe offers at 30; never a roll | **RimPacts' way, without the roll**: the score alone, a win at +100, surrender at -100. **Weariness only**: the score decides nothing |
+| 5 (WA8) | Does the war score drift daily? | **Only by deeds**; time is felt through weariness | **Drift as RimPacts**, toward the side that has done more |
+| 6 (WA6) | The truce after a war | **One year, 60 days**, for ordinary wars and the colony's | **As RimPacts**, 15 and 7 days. **Two years**, as the World War |
+| 7 (WA12) | Do allies join ordinary wars? | **Only by treaty, later** (the diplomacy slice's defence treaties) | **Close allies join now**: allied or goodwill 75 or more, with towns in reach |
+
 ## An order of slices [A]
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
@@ -633,7 +736,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
    [above](#slice-3-a-world-war-of-ours-designed-12-dec-2026)).
 4. **The move from RimPacts**: MV1 to MV7, so the owner's save can carry the Protectorate, and its World War if kept, across.
 5. **Restless and free**: CS3, CS7 (towns asking to join, breaking away, independence).
-6. **Wars**: WR2 to WR7, designed in full first.
+6. **Wars**: WR2 to WR7, designed in full first. **Designed 13 Dec 2026** (WA1 to WA13,
+   [above](#slice-6-wars-of-ours-designed-13-dec-2026)).
 7. **Diplomacy**: DY1 to DY5, designed in full first.
 8. **Then RimPacts can go**, on the owner's word.
 
