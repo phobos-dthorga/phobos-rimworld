@@ -1,6 +1,6 @@
 # Dense Workshop pages: pictures that carry many features
 
-**Status (8 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has composed and tinted fleet pictures. The Companion button is not built.
+**Status (14 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has composed and tinted fleet pictures. The Companion Pictures tab is the owner's choice of 14 Dec 2026 and is not built yet; 35 of 115 tiles still have no picture, and no card is redrawn since 8 Dec.
 
 The owner's request of 8 Dec 2026: "pretty up" the Steam Workshop descriptions with inline pictures that carry more, denser
 information than words alone, "seeing as just how many features are within most of our RimWorld mods", queued for the GPU run, with
@@ -56,11 +56,12 @@ was first on 30 Nov and keeps its three cards.
    step), scenes to the paid route under its rules (dry run, cap, two tries, owner picks).
 4. After picks: draw into `workshop/<Mod>/images`, add the `[img]` lines and their text twins to `page.bbcode`.
 
-## Next, if wanted: a Companion button
+## Next: a Companion Pictures tab (owner's yes, 14 Dec 2026)
 
-The drawer is already a plain script, so it is usable now. A Companion form (`Draw pictures` beside each page on the Publish page,
-showing the cards before anything is committed) would join the art and sound plugin. Per the shared rule "every game from the start",
-the drawer would move to phobos-modkit first. Not built: the owner's call.
+**The owner chose the full tab** on 14 Dec 2026 ("REALLY need updating… why not make this a functional part of Companion?"), with
+page pictures loaded from the release tag once public, and the 35 empty tiles filled from shipped textures first. The plan, in order
+(the drawer to phobos-modkit, a stale check, tag addresses, the Companion tab, then these cards made current), is in D'thorga
+Companion's `docs/handoff-2026-12-14-workshop-picture-cards.md`.
 
 ## Gaps for the night run
 
