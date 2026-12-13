@@ -66,7 +66,7 @@
   <PhobosLedger_EconomyHarbour>A port with a sheltered harbour.</PhobosLedger_EconomyHarbour>
   <PhobosLedger_EconomyBySea>{SHARE} of its trade this quadrum came by sea.</PhobosLedger_EconomyBySea>
   <PhobosLedger_EconomySeaPartners>{COUNT} of its trading partners are across the water, so their good and hard times reach it by ship.</PhobosLedger_EconomySeaPartners>
-  <PhobosLedger_EconomyStormbound>Storms have turned back {COUNT} of its ships this quadrum, costing it {SILVER} silver of trade.</PhobosLedger_EconomyStormbound>
+  <PhobosLedger_EconomyStormbound>The sea has cost it {SILVER} silver of trade this quadrum, in ships turned back ({COUNT}), held in port for the weather or caught out in it.</PhobosLedger_EconomyStormbound>
   <PhobosLedger_EconomyOutput>Made</PhobosLedger_EconomyOutput>
   <PhobosLedger_EconomyTrend>Usual</PhobosLedger_EconomyTrend>
   <PhobosLedger_EconomyQuadrum>Quadrum</PhobosLedger_EconomyQuadrum>

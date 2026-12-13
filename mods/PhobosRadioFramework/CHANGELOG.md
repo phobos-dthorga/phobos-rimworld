@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.465.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.673.0. No setting is new or changed; the economy's figures gain seaHeldDayShare (0.02 of her cargo a day, authored).
+
+### Changed
+
+- **A wait in port costs by its hours** (the owner's card "A wait costs by the hours held", for LR52): a coaster that stays in port for the
+  weather costs her town a fiftieth of her cargo for each day she waits, by the hour, and never more than a trip turned back. A wait no longer
+  counts as a ship turned back, so a forecast that holds ships in port now saves their towns more than it costs them.
+- **The port card's storm line** now says what the sea cost the town in all: ships turned back, held in port or caught out.
+
+### Save compatibility
+
+- Safe to add. A ship already waiting when the game was saved costs her town nothing for that wait.
+
 ## [0.464.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.672.0. No setting is new or changed; two rules figures are new in the radio's rules Def: seaForecastHours (4) and

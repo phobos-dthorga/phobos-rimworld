@@ -104,7 +104,8 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   her in port, the port thanks you, thinks better of you, and once a year **writes to ask for the forecast for a fee a year**.
 - **A port that takes it pays each year**, and keeps taking it only while the forecast spares its ships something. The Ledger's economy
   page lists what each one pays and what it was spared.
-- A ship held in port is still a trip delayed, and the town's trade counts it as a storm loss, as before.
+- A ship held in port loses her town a little trade for each day she waits (about 2 silver in every 100 of her cargo a day), far less than a
+  trip turned back or a cargo caught out.
 
 ## Ships that call
 

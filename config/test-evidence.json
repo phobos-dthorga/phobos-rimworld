@@ -721,6 +721,7 @@
     "2492": {"parts": {"held": [{"key": "sea.forecast-held", "expect": {"look": "> 12"}}], "thanked": [{"key": "radio.sea-forecast-saved", "variant": "free", "expect": {"silver": "> 0"}}]}},
     "2493": {"parts": {"caught out": ["sea.caught-out"], "counted": [{"key": "radio.economy-measured", "variant": "caught out", "expect": {"silver": "> 0"}}]}},
     "2494": {"parts": {"asked": ["radio.sea-forecast-asked"], "taken": ["radio.sea-forecast-taken"], "saved": [{"key": "radio.sea-forecast-saved", "variant": "subscriber", "expect": {"silver": "> 0"}}], "year": ["radio.sea-forecast-ended"]}},
+    "2495": [{"key": "radio.economy-measured", "variant": "held", "expect": {"silver": "> 0", "hours": "> 0"}}],
     "2483": {"parts": {"crude in": [{"key": "framework.plant-linked", "variant": "Rimefeller:crude in"}], "chemfuel out": [{"key": "framework.plant-linked", "variant": "Rimefeller:chemfuel out"}], "carried out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_CrudeColumn"}]}},
     "2462": {"parts": {"letter": ["radio.meteor-shower-letter"], "a shower": [{"key": "radio.meteor-open", "variant": "shower"}]}},
     "2460": {"parts": {"lightning": [{"key": "radio.launch-hold", "variant": "Lightning"}], "wind": [{"key": "radio.launch-hold", "variant": "Wind"}], "cold": [{"key": "radio.launch-hold", "variant": "Cold"}]}},

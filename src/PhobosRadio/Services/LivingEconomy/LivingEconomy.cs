@@ -407,7 +407,23 @@ public static partial class LivingEconomy
 
     /// <summary>What the sea costs a port when a ship of its own is caught out in it, or what a forecast spared it by holding her (LR52): a share
     /// of what she carries, or of an arrival's silver where she cannot say.</summary>
-    static double CargoAtSea(WorldObject_PhobosShip ship) => System.Math.Max(0f, F.seaCaughtOutShare) * (ship.LossValue is { } hold ? hold : F.arrivalSilver);
+    static double CargoAtSea(WorldObject_PhobosShip ship) => System.Math.Max(0f, F.seaCaughtOutShare) * Cargo(ship);
+
+    /// <summary>What she carries, or an arrival's silver where she cannot say.</summary>
+    static double Cargo(WorldObject_PhobosShip ship) => ship.LossValue is { } hold ? hold : F.arrivalSilver;
+
+    /// <summary>A ship of a port waited in it for the weather (the owner's card of 14 Dec 2026): the wait cost her port by its hours.</summary>
+    internal static void SeaHeld(WorldObject_PhobosShip ship, double hours)
+    {
+        if (ship.HomePort is not { } from || Measured(from) is not { } port) return;
+        double lost = EconomyRule.HeldLoss(hours, Cargo(ship), F);
+        port.now.seaLost += lost;
+        if (Seen.Wants("radio.economy-measured", null, "held"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap, "held", new[]
+            {
+                new KeyValuePair<string, double>("silver", lost), new KeyValuePair<string, double>("hours", hours),
+            });
+    }
 
     /// <summary>A ship of a port was out in a sea above her limit (LR52): the sea cost her port a share of her cargo, once a voyage.</summary>
     internal static void SeaCaughtOut(WorldObject_PhobosShip ship)
@@ -721,7 +737,7 @@ public static partial class LivingEconomy
             if (place.now.bySea > 0)
                 parts.Add("PhobosLedger_EconomyBySea".Translate(((float)place.now.SeaShare).ToStringPercent().Named("SHARE")).Resolve());
             if (place.seaPartners.Count > 0) parts.Add("PhobosLedger_EconomySeaPartners".Translate(place.seaPartners.Count.Named("COUNT")).Resolve());
-            if (place.now.stormbound > 0)
+            if (place.now.StormLoss(F) >= 1)
                 parts.Add("PhobosLedger_EconomyStormbound".Translate(place.now.stormbound.Named("COUNT"), ((int)place.now.StormLoss(F)).Named("SILVER")).Resolve());
         }
         return string.Join(" ", parts);
@@ -763,6 +779,7 @@ public static class LivingEconomyStartup
         // LR52: a ship caught out costs her port cargo; one a forecast held spared it.
         SeaTrade.CaughtOut += LivingEconomy.SeaCaughtOut;
         SeaTrade.ForecastHeld += LivingEconomy.SeaForecastHeld;
+        SeaTrade.HeldInPort += LivingEconomy.SeaHeld;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
         // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.

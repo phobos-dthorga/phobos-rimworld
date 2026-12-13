@@ -85,6 +85,18 @@ public class SeaTradeRuleTests
     }
 
     [Fact]
+    public void AWaitInPortCostsByItsHoursAndNeverMoreThanATurnBack()
+    {
+        // The owner's card of 14 Dec 2026, "A wait costs by the hours held": a share of her cargo a day, by the hour, capped at a trip turned back.
+        Assert.Equal(0, EconomyRule.HeldLoss(0, 150, F));
+        Assert.Equal(F.seaHeldDayShare * 150, EconomyRule.HeldLoss(24, 150, F), 5);
+        Assert.Equal(F.seaHeldDayShare * 150 / 4, EconomyRule.HeldLoss(6, 150, F), 5);
+        Assert.Equal(F.seaTurnedBackShare * 150, EconomyRule.HeldLoss(24 * 1000, 150, F), 5);
+        Assert.True(EconomyRule.HeldLoss(48, 150, F) < EconomyRule.StormLoss(1, F));
+        Assert.Equal(0, EconomyRule.HeldLoss(-5, 150, F));
+    }
+
+    [Fact]
     public void CargoTheSeaCostIsAStormLossAndIsKept()
     {
         // LR52: a voyage caught out costs her port cargo, counted with the turned-back trips, kept in the saved line and cleared at the turn.

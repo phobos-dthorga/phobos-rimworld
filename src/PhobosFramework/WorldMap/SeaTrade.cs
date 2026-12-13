@@ -33,6 +33,10 @@ public static class SeaTrade
     /// port is the same share of what she carries.</summary>
     public static Action<WorldObject_PhobosShip>? ForecastHeld { get; set; }
 
+    /// <summary>A ship of a port that waited in it for the weather has sailed, or her wait ended otherwise, after this many hours (the owner's card
+    /// of 14 Dec 2026, "A wait costs by the hours held"). Her port loses by the hours (the economy's <c>seaHeldDayShare</c>).</summary>
+    public static Action<WorldObject_PhobosShip, double>? HeldInPort { get; set; }
+
     /// <summary>The home port of a ship's skipper who is trading ashore, or null for anyone else. Set by the Vehicles assembly, so the trade window
     /// credits a caller's trade to the town she sailed from, not the nearest town of her side.</summary>
     public static Func<Pawn, Settlement?>? HomePortOf { get; set; }

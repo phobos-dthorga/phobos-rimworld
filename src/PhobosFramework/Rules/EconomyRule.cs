@@ -151,6 +151,10 @@ public sealed class EconomyFigures
     /// <summary>What a coaster out in a sea above her limit costs her port, as a share of what she carries (LR52; the owner's card of 14 Dec 2026,
     /// "Caught out costs cargo": a quarter [A], goods spoiled by the sea or thrown over to lighten her). Counted once a voyage.</summary>
     public float seaCaughtOutShare = 0.25f;
+    /// <summary>What a day a coaster waits in port for the weather costs her port, as a share of what she carries (the owner's card of 14 Dec 2026,
+    /// "A wait costs by the hours held") [A: roughly a small coaster's day of hire against her cargo's worth]. Never more than a trip turned back
+    /// (<see cref="seaTurnedBackShare"/>). Taken by the hour.</summary>
+    public float seaHeldDayShare = 0.02f;
     /// <summary>The share of food landed by ship that counts in a port's next output as recovery, up to what its harvest fell short (LR49) [A: as the
     /// colony's supplies, <see cref="supplyRecovery"/>].</summary>
     public float seaFoodRecovery = 0.5f;
@@ -207,6 +211,11 @@ public static class EconomyRule
     /// <summary>What damage takes from a quadrum's output, 0 to the most, summed from what happened.</summary>
     /// <summary>What trips the sea turned back cost their port (ST3): each <see cref="EconomyFigures.seaTurnedBackShare"/> of an arrival's silver.</summary>
     public static double StormLoss(int stormbound, EconomyFigures f) => Math.Max(0, stormbound) * Math.Max(0f, f.seaTurnedBackShare) * Math.Max(0f, f.arrivalSilver);
+
+    /// <summary>What a coaster's wait in port for the weather cost her port (the owner's card of 14 Dec 2026, "A wait costs by the hours held"):
+    /// <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day held, by the hour, and never more than a trip turned back.</summary>
+    public static double HeldLoss(double hours, double cargo, EconomyFigures f) =>
+        Math.Min(Math.Max(0f, f.seaTurnedBackShare), Math.Max(0f, f.seaHeldDayShare) * Math.Max(0, hours) / 24) * Math.Max(0, cargo);
 
     public static float Damage(int hits, bool newOwner, bool nuclear, int peopleLost, int warDays, int neighboursFallen, EconomyFigures f) =>
         Math.Clamp(Math.Max(0, hits) * f.damagePerHit + (newOwner ? f.damageNewOwner : 0f) + (nuclear ? f.damageNuclear : 0f)
@@ -364,7 +373,8 @@ public sealed class EconomyQuadrum
     public double bySea;
     public int stormbound;
     /// <summary>What the sea cost this quadrum's cargo (LR52), in silver: each voyage of the town's caught out in a sea above her limit, a share of
-    /// what she carried (<see cref="EconomyFigures.seaCaughtOutShare"/>). A part of <see cref="StormLoss"/>.</summary>
+    /// what she carried (<see cref="EconomyFigures.seaCaughtOutShare"/>), and each wait in port for the weather, by its hours
+    /// (<see cref="EconomyRule.HeldLoss"/>). A part of <see cref="StormLoss"/>.</summary>
     public double seaLost;
     /// <summary>What food landed by ship is worth to the town's recovery this quadrum (LR49), already the rule's share of what came
     /// (<see cref="CargoRule.FoodRecovery"/>).</summary>

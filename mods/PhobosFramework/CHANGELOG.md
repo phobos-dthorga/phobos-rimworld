@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.673.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **A coaster's wait in port is timed** (the owner's card "A wait costs by the hours held"): she notes when her wait began and, when she sails,
+  raises SeaTrade.HeldInPort with its hours, in place of SeaTrade.TurnedBack, which now means a turn back only.
+- **For modders**: EconomyRule.HeldLoss and EconomyFigures' seaHeldDayShare; the ship saves when her wait began (PhobosSea_WeatherboundSince).
+
+### Save compatibility
+
+- Safe to add. A wait begun before this version has no start, and counts no hours.
+
 ## [0.672.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

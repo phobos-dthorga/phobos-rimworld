@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.464.0, built 14 December 2026 for House D'thorga.
+Version 0.465.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

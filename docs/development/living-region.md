@@ -897,10 +897,15 @@ figure").
 **What the replay says it is worth** (`python scripts/sea-replay.py totals --set forecastHours=48 --region 120` on PG23; the replay's own look
 is now 12 hours, the game's): on Lindinis and Lycia's lanes, 2,350 voyages over 19.7 years, a 48-hour forecast heard in port cuts the voyages
 caught out from 259 to 37 (11.0% to 1.6%) and the hours in heavy sea from 2,564 to 68, and turns back 4 voyages where 89 were. **It holds 388
-more voyages in port**, though (724 to 1,112), and each wait still costs its port a whole stormbound trip, 75 silver, as card 1 answered.
-**By today's figures a forecast leaves those ports about 14,400 silver worse off over the 19.7 years** (agent's sum: waits and turn-backs at 75,
-a voyage caught out at a quarter of 150), while it spares their ships about 8,300 silver of cargo. A wait costing as much as a turned-back trip
-is the question this leaves: it is in `config/decisions.json` for the owner.
+more voyages in port**, though (724 to 1,112), and for longer (28,632 hours to 79,008). As first built, each wait cost its port a whole
+stormbound trip (75 silver), and by those figures a forecast left the ports about 14,400 silver worse off. **The owner's answer (card of 14 Dec
+2026, "A wait costs by the hours held") makes a wait cost by its hours** (Framework 0.673.0, Radio 0.465.0): `seaHeldDayShare` 0.02 of her cargo
+a day [A: roughly a small coaster's day of hire against her cargo's worth], by the hour, never more than a trip turned back, and a wait no longer
+counts as a stormbound trip. **With it, the agent's sum** (the replay's fallback cargo of 150 silver; waits by their hours, turn-backs at 75, a voyage
+caught out at a quarter): without a forecast the sea costs these ports about 19,970 silver over the 19.7 years (waits 3,580, turn-backs 6,680,
+caught out 9,710); with a 48-hour forecast about 11,560 (waits 9,880, turn-backs 300, caught out 1,390). **The forecast saves them about 8,400
+silver**, some 430 a year on two lanes. The option's own wording had guessed a quarter of a turned-back trip a day; by that figure a forecast still
+cost the ports more than it saved, so the agent chose the day-hire figure, labelled authored, for the owner to revise.
 
 **Limits** (simplifications, labelled):
 

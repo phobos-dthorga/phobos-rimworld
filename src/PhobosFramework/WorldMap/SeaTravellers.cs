@@ -141,6 +141,8 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     List<ShipLogLine> logbook = new();
     /// <summary>LR42: waiting in her home port for the sea to go down; turned back for it; when she next reads the sea.</summary>
     bool weatherbound, homeward;
+    /// <summary>When her wait in port for the weather began, in ticks; -1 when she is not waiting, or her wait began before Framework 0.673.0.</summary>
+    int weatherboundSince = -1;
     /// <summary>LR52: out in a sea above her limit on this voyage, already counted against her port's cargo.</summary>
     bool caughtOut;
     int nextSeaLook;
@@ -176,7 +178,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     internal void Boarded(string by)
     {
         plundered = true;
-        weatherbound = false;
+        EndWait();
         Log(LogBoarded, by);
         if (!homeward && Step > 0)
         {
@@ -228,7 +230,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 
     /// <summary>
     /// The sea decides (LR42): the worst waves ahead on her lane, read at a few places for the hours left of her trip, against her limit, raised in a
-    /// sheltered harbour's own waters. In port she waits; caught out she makes for the nearer port. A wait or a turn back is ST3's "stormbound" for
+    /// sheltered harbour's own waters. In port she waits; caught out she makes for the nearer port. A turn back is ST3's "stormbound" for
     /// her home port (<see cref="SeaTrade.TurnedBack"/>). Cost: at most <see cref="SeaVoyageRule.MostReadings"/> sea readings, every 6 hours in port
     /// and once a day at sea.
     /// </summary>
@@ -259,13 +261,14 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         switch (SeaVoyageRule.Decide(inPort, rough, ShareDone))
         {
             case SeaChoice.Sail when weatherbound:
-                weatherbound = false;
+                EndWait();
                 Told(LogSailed, fromName);
                 break;
             case SeaChoice.Wait when !weatherbound:
+                // A wait costs her port by its hours, told when it ends (EndWait); a turn back costs the trip.
                 weatherbound = true;
+                weatherboundSince = Find.TickManager.TicksGame;
                 Told(LogWeatherbound, fromName);
-                SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
                 if (held)
                 {
                     SeaTrade.ForecastHeld?.Invoke(this);
@@ -288,6 +291,17 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
                 Told(LogRanOn, toName);
                 break;
         }
+    }
+
+    /// <summary>Her wait in port for the weather is over: her port is told how many hours it lasted (none known for one begun before
+    /// Framework 0.673.0).</summary>
+    void EndWait()
+    {
+        if (!weatherbound) return;
+        weatherbound = false;
+        double hours = weatherboundSince >= 0 ? (double)(Find.TickManager.TicksGame - weatherboundSince) / GenDate.TicksPerHour : 0;
+        weatherboundSince = -1;
+        if (hours > 0) SeaTrade.HeldInPort?.Invoke(this, hours);
     }
 
     void Told(string what, string place)
@@ -445,6 +459,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         Scribe_Values.Look(ref shipName, "PhobosSea_Name", "");
         Scribe_Collections.Look(ref logbook, "PhobosSea_Logbook", LookMode.Deep);
         Scribe_Values.Look(ref weatherbound, "PhobosSea_Weatherbound");
+        Scribe_Values.Look(ref weatherboundSince, "PhobosSea_WeatherboundSince", -1);
         Scribe_Values.Look(ref homeward, "PhobosSea_Homeward");
         Scribe_Values.Look(ref caughtOut, "PhobosSea_CaughtOut");
         Scribe_Values.Look(ref nextSeaLook, "PhobosSea_NextSeaLook");
