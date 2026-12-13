@@ -1,0 +1,51 @@
+{
+  "file": "crude-column-map-1.png",
+  "sha256": "1e5a2edddcb7dba85e46dfd7a7f4a8101b1784c3d64a8c404b49e8b743424f3c",
+  "date": "2026-12-14T05:11:30",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's CRUDE OIL DISTILLATION COLUMN, a small refinery that heats crude oil and splits it into gas, fuels and a heavy black residue. Image 1 is our approved kerosene still of the same works: match its camera, outline weight, shading, steel, lagging and concrete only; draw a completely different and larger machine.\n\nLandscape canvas, six wide by four high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs with a thin painted safety line along its front. FIVE dominant shapes on it: (1) LEFT, a long rectangular FIRED FURNACE box seen from above: a flat roof of dark grey steel panels with bolted seams and a short round stack in its middle, the stack's top a dark ring. (2) CENTRE, the largest: the round top of a TALL DISTILLATION COLUMN, seen from straight above as a big pale cream-grey steel circle with a ring of bolts, a narrow platform ring round it of steel grating, and a round flange in its middle; one thick lagged pipe joins the furnace to it. (3) Beside the column, to its lower right: the small round top of a slim upright SIDE STRIPPER, worn grey steel, a perfect circle with a ring of bolts. (4) UPPER RIGHT: a horizontal OVERHEAD CONDENSER, a long steel cylinder lying left to right with thin cooling fins, above a small horizontal REFLUX DRUM, both joined to the column's flange by a pipe. (5) LOWER RIGHT: the round tops of THREE upright PRODUCT DRUMS in a row: a small one muted slate blue, a middle one dull ochre yellow, and a larger one near-black with a dull sheen, each with a small capped flange. Two capped pipe flanges point out of the left edge, one painted dull brown, one dull ochre yellow. Between the furnace and the drums, along the front, an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey column, dark grey furnace steel, worn grey steel, pale quilted lagging on the hot pipes, steel grating, one muted slate blue drum, one dull ochre yellow drum, one near-black drum, pale concrete, one small faded safety-orange band on the condenser pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flame, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/crude-column-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2209,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 673
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3581
+  },
+  "cost_usd": 0.0568,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 41.2,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/kerosene-still-map/kerosene-still-map-1.png",
+      "sha256": "202e237ba72397203c3f298d2db8654298cf4038407c7ec0075e895fcd2b45c8",
+      "role": "our approved kerosene still of the same works, seen from above: match its camera, outline weight, shading, steel, lagging and concrete only; do not copy its shape"
+    }
+  ]
+}

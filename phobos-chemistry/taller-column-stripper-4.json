@@ -1,0 +1,51 @@
+{
+  "file": "taller-column-stripper-4.png",
+  "sha256": "30e32dec711a6ea59e196678da69176930ff98d45edf20fa5eeaf59a63df1d7a",
+  "date": "2026-12-14T10:03:56",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nImage 1 is our approved crude oil distillation column building seen from above. Draw ONLY the small grey round SIDE STRIPPER top that sits below the big column in Image 1, on its lower right, alone, as it looks once it has been built TALLER, with the same camera, outline weight, shading and steel as Image 1.\n\nSquare canvas, plain pure white background, one perfect circle centred and filling about 94 percent of the canvas. From the outside in: (1) the worn grey steel rim with its ring of bolts, as in Image 1; (2) a thin round steel HANDRAIL just inside the rim, drawn as a thin grey ring on four short posts; (3) a flat top of worn grey steel with a small square hatch with a hinge on its upper side; (4) a CAGED LADDER coming up over the lower left edge: two thin rails with rungs inside a cage of thin curved hoops; (5) a small round flange with bolts just right of the centre.\n\nMaterials: worn grey steel, darker grey rails and cage, one small faded safety-orange band on the handrail.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few clean large details, no texture noise. It must read when drawn only 110 pixels wide. Not a photograph, not a 3D render, not pixel art.\n\nNo pipes, drums, concrete, ground, people, text, letters, numbers, logos, dials, gauges, lamps, fire, smoke or shadow outside the circle. No perspective or tilt.",
+  "seed": 4,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/taller-column-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1305,
+    "input_tokens_details": {
+      "image_tokens": 864,
+      "text_tokens": 441
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3061
+  },
+  "cost_usd": 0.0618,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 33.4,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png",
+      "sha256": "06d68a052e948a646477ad7fb34ade80b643fd14ce4ab7749c4e4e6120b993fb",
+      "role": "our approved crude column seen from above: match its camera, outline weight, shading and steel; the small grey round side stripper below the column, on its lower right, is what to redraw, with more on it"
+    }
+  ]
+}
