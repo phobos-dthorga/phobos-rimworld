@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.659.2] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **The bay trips setting's "Broken, or bay-only work" explanation reads plainly.** It said a part fitted at the bay "goes in in
+  better condition", which reads as a slip; it now says the part starts in better condition. Found by the new words check in the
+  gate, which fails on a word twice in a row.
+
 ## [0.659.1] - 2026-12-13 - Draft
 
 No setting is new or changed.

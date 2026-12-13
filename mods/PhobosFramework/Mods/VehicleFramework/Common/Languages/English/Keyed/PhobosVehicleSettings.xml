@@ -39,7 +39,7 @@
   <PhobosVehicleSettings_BayTripTriggerBayOnly>Bay-only work alone</PhobosVehicleSettings_BayTripTriggerBayOnly>
   <PhobosVehicleSettings_BayTripTriggerBayOnlyDesc>Only work that can be done nowhere else: a heavy overhaul, a tune or change of grade you asked for, a diagnosis you asked for. Fewest trips.</PhobosVehicleSettings_BayTripTriggerBayOnlyDesc>
   <PhobosVehicleSettings_BayTripTriggerBroken>Broken, or bay-only work</PhobosVehicleSettings_BayTripTriggerBroken>
-  <PhobosVehicleSettings_BayTripTriggerBrokenDesc>The above, and a destroyed part to replace (fitted at the bay it goes in in better condition) or a serious fault that needs a service. Routine servicing is still done where the vehicle stands.</PhobosVehicleSettings_BayTripTriggerBrokenDesc>
+  <PhobosVehicleSettings_BayTripTriggerBrokenDesc>The above, and a destroyed part to replace (a part fitted at the bay starts in better condition) or a serious fault that needs a service. Routine servicing is still done where the vehicle stands.</PhobosVehicleSettings_BayTripTriggerBrokenDesc>
   <PhobosVehicleSettings_BayTripTriggerAny>Any repair or service due</PhobosVehicleSettings_BayTripTriggerAny>
   <PhobosVehicleSettings_BayTripTriggerAnyDesc>Everything: every due service, fitting and damaged part too. The tidiest colony and the most trips.</PhobosVehicleSettings_BayTripTriggerAnyDesc>
   <PhobosVehicleSettings_BayTripTowing>A vehicle that cannot drive is towed to the dyno bay</PhobosVehicleSettings_BayTripTowing>
