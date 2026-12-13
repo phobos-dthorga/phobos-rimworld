@@ -1,7 +1,7 @@
 # Signal delay (14 Dec 2026)
 
-**Status (14 Dec 2026):** LT1 (the delay sum) and LT2 (showing it) built in Radio Framework 0.461.0, changing no outcome; LT3 to LT7 designed, not
-built. It designs in full the delay row of
+**Status (14 Dec 2026):** LT1 (the delay sum) and LT2 (showing it) built in Radio Framework 0.461.0, changing no outcome; LT7's mock-up made and
+checked (14 Dec 2026, [below](#lt7-the-worst-cases-in-the-mock-up-14-dec-2026)), the owner keeping the curve as designed; LT3 to LT6 designed, not built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
 accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md) (14 Dec 2026).
@@ -33,6 +33,8 @@ accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md)
 | 14 Dec 2026 | Delay must not hurt play too much | "With the guidance that the gameplay shouldn't be affected too negatively by such a thing" |
 | 14 Dec 2026, by card | How delay is felt: mostly slower, a little less accurate against moving targets (LT3) | "Mostly slower, a little less accurate" |
 | 14 Dec 2026, by card | No setting, confirming 8 Dec against the shared rule on risky behaviours | "No setting: physics" |
+| 14 Dec 2026, by card (LT7) | The hand-over stays at 2 s and LT4 is built, though no link in the game reaches it today | "Keep 2 s, build LT4" |
+| 14 Dec 2026, by card (LT7) | The stacking cap stays at the picture's own worst, 50% | "Keep the cap at 50%" |
 
 The conversation that led here: the owner compared Starlink's round trip of about 25 to 40 ms with older satellite internet, and asked
 whether our mods should have latency, and whether it would hurt play.
@@ -48,7 +50,8 @@ there and back.
 | Low orbit, 400 km [authored height], overhead | 800 km, up and down | 2.7 ms | 5.3 ms | **under 1** |
 | Low orbit, at the edge of a pass (2,290 km slant each side) | 4,580 km | 15 ms | 31 ms | **about 2** |
 | Geostationary, 35,786 km, overhead | 71,572 km | 0.24 s | 0.48 s | **about 29** |
-| Geostationary, low in the sky (about 41,700 km slant) | about 83,400 km | 0.28 s | 0.56 s | **about 33** |
+| Geostationary, low in the sky (41,121 km slant at the 5° floor, `orbitMinElevationDegrees`) | 82,242 km | 0.27 s | 0.55 s | **about 33** |
+| Two geostationary, crosslinked at the widest the 100 km grazing limit allows (162°, 83,315 km), both ends at 5° | 165,557 km | 0.55 s | **1.10 s**, the longest the game makes | **about 66** |
 | Moonbounce (EME), to the Moon and back to the same station | about 384,400 km | 1.28 s | 2.56 s, the echo of your own signal | **about 154** |
 
 **Sending a frame takes time too.** A control frame of 64 bytes [A, from UA24] takes about **0.43 s** at the control link's
@@ -128,7 +131,7 @@ below the picture's own worst, `pictureWorstAim` (0.5 today). Jamming moves a li
 ## Relays
 
 This record leans on [relays](radio-advice-and-relays.md#relays): **each hop of a relay chain adds its light time, and a digital relay
-adds a frame's time** (LT1). Chains stay at most three relays (`maxRelayHops`), so a chain adds at most three hops' worth. Satellites'
+adds a frame's time** (LT1). Chains stay at most three hops, two relays (`maxRelayHops` is 3 hops; this line said three relays until LT7 checked it), so a chain adds at most three hops' worth. Satellites'
 crosslinks are hops like any other. It needs nothing new of the relays themselves: only the slant ranges and modes the link evaluation
 already has.
 
@@ -179,6 +182,35 @@ that could carry hands-on control is judged the way it carries the picture.
 
 **The steps [A]**: LT1 and LT2 first (the sum and showing it, which change no outcome); then LT7's mock-up; then LT3 to LT5 together;
 LT6 at any time. Each on the owner's word, as the radio's slices are.
+
+## LT7: the worst cases in the mock-up (14 Dec 2026)
+
+**The page**: [Signal delay worst cases](https://claude.ai/artifact/1TfyPhj4kB2ZaPsHfkNusB) (the owner's, private). It runs the game's own rules ported to
+JavaScript: the speed of light, `SpaceSightRule`, `SatelliteOrbitRule.CrosslinkMetres`, `LinkDelay`, `PictureRule.Served` and `Aim`, and
+jamming as power added to the noise floor. The LT3 curve and its cap sit on top, as designed. The spare signal and the jammer's strength are
+inputs, not worked out from a map. **The model was checked outside the browser**: a Python sum written from the C#, and the page's own
+model run in Node, agree on every case to a microsecond.
+
+| Case | Round trip | Picture | Aim takes | Hits a moving target |
+| --- | --- | --- | --- | --- |
+| A truck's gun on the home map | under 1 ms | Whole | as now | as now |
+| Low orbit, overhead / at a 5° pass edge (1,804 km slant) | 5.3 ms / 24 ms | Whole | as now | as now |
+| Geostationary overhead, whole picture | 0.48 s | Whole | 1.15× | 97% |
+| Geostationary at 5°, jammed to a coarse picture (LT7's case) | 0.55 s | Coarse, 42% | 1.19× | 50%, the floor |
+| A ground relay that rebuilds, then geostationary at 5° | 0.56 s | Whole | 1.20× | 96% |
+| Two geostationary, widest crosslink, coarsest picture | 1.10 s | Coarse, 40% | 1.50× | 50%, the floor |
+| At the Moon's distance (an idea only) | 2.56 s | Whole | the flight computer | its own figure |
+
+What it found, against the owner's guidance that delay must not hurt play too much:
+
+- **The longest round trip the game can make is 1.10 s**, well under the 2 s hand-over, so **LT4 never acts on any link today**. The
+  owner chose to keep 2 s and build LT4 anyway (by card): honest physics, cheap, and ready for anything longer later.
+- **The most delay ever adds is 1.5× the time to aim and land**, at that worst link, with 10% off hits on a moving target and nothing off a still
+  one. That is "mostly slower, a little less accurate", as the owner asked.
+- **Under a coarse picture the cap swallows delay's accuracy cost**: the picture alone already sits at the 50% floor, so a jammed geostationary
+  link aims slower but hits no worse. The owner kept the cap (by card).
+- **A frame's wait is lost in the light time**: 8.1 ms even on the coarsest picture, against 0.55 s or more.
+- **Jamming adds no delay**: it moves the link down the bands, and below a picture there is no hands-on aiming for delay to touch.
 
 ## Still open
 
