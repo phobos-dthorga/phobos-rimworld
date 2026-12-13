@@ -1,0 +1,51 @@
+{
+  "file": "crude-column-cutaway-2.png",
+  "sha256": "d73bcf9cc384a6b1f292f1dfc2cd0a50a53584d8f6188f09fccf9a4e76373346",
+  "date": "2026-12-14T05:13:42",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's CRUDE OIL DISTILLATION COLUMN, a small refinery that heats crude oil and splits it into gas, fuels and a heavy black residue, cut open so that its inside can be seen. Image 1 is our approved kerosene still of the same works: match its view, outline weight, shading and finish only; draw a completely different and larger machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a squat upright FEED TANK painted dull brown, cut open; a pipe from the left edge comes into its top, and a pipe leaves its foot through a small round closed pump into the furnace. Next: a boxy FIRED FURNACE of dark grey steel with a short stack on top, closed, with a coil of pipe drawn on its front face as neat flat horizontal tubes; a thick lagged pipe leaves it into the column's lower part. CENTRE, the largest: a TALL DISTILLATION COLUMN cut open, as tall as the canvas allows, with seven thin flat steel trays drawn across its inside at even heights, in front of its hollow; its rounded bottom holds the residue. Halfway up the column's right side a short pipe goes to a slim upright SIDE STRIPPER cut open, with three thin trays inside it. From the column's top a pipe runs right into an OVERHEAD CONDENSER: a closed horizontal steel cylinder with thin cooling fins, high up, and below it a small horizontal REFLUX DRUM cut open, with a thin pipe back into the column's top. RIGHT, standing on the slab: THREE upright PRODUCT DRUMS cut open, side by side: a small one muted slate blue fed by the side stripper, a middle one dull ochre yellow fed by the reflux drum, and a larger one near-black with a dull sheen fed by a thin pipe from the column's very bottom running low along the slab. A thin capped pipe rises from the reflux drum's top to an open flange at the right edge. Each drum has a small pipe to an open flange near its foot. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the feed tank, the whole inside of the column behind its trays, the inside of the side stripper behind its trays, the inside of the reflux drum, and the inside of each product drum. Each hollow space is a clean simple shape. Magenta appears nowhere else. The furnace, every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey column, dark grey furnace steel, worn grey steel with rivets and bolted flanges, pale quilted lagging on the hot pipes, one dull brown feed tank, one muted slate blue drum, one dull ochre yellow drum, one near-black drum, pale concrete, one small faded safety-orange band on the condenser pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flame, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/crude-column-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2367,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 831
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3739
+  },
+  "cost_usd": 0.0576,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 41.5,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/kerosene-still-cutaway/kerosene-still-cutaway-1.png",
+      "sha256": "2ca7592a20fadbc6366d135ff38bcf9018723bd58dbd6cd1bd2a9c7f4e456a56",
+      "role": "our approved kerosene still of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

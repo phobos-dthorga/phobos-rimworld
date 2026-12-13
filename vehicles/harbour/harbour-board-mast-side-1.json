@@ -1,0 +1,51 @@
+{
+  "file": "harbour-board-mast-side-1.png",
+  "sha256": "f5855e54d01d4de86325d2b6a886de041134262c6b918accb87e899a02f3272b",
+  "date": "2026-12-13T17:12:03",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP. No isometric angle, no tilt.\n\nImage 1 is this same object seen from its front. Draw THE SAME OBJECT, with the same parts, materials, colours and proportions, but turned a quarter so that we now look at its RIGHT-HAND END: its front faces the left edge of the canvas and we see it edge-on, narrow and deep. Whatever stood on its right in Image 1 is now nearest to us; whatever stood on its left is now furthest away, partly hidden behind. Do not show its front face square-on, and do not mirror it.\n\nPortrait canvas, plain pure white background, the object centred, its height filling about 92 percent of the canvas. From the end we see: the mast's two overlapping poles and their iron bands, the lookout platform as a narrow square with its rail, the crossarms end-on as short stubs, the gaff slanting towards us, and the rope stays spreading to the front and back. At the foot, the low open blackboard is edge-on on its two short legs, and the brass barometer on its post stands nearest to us.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-sides-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 789,
+    "input_tokens_details": {
+      "image_tokens": 384,
+      "text_tokens": 405
+    },
+    "output_tokens": 1132,
+    "output_tokens_details": {
+      "image_tokens": 1132,
+      "text_tokens": 0
+    },
+    "total_tokens": 1921
+  },
+  "cost_usd": 0.0391,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 22.4,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+      "sha256": "67ed3ebe0e9a42dd614ae676fa31654149740a1e92482af8a27b9ac71ba7a3c4",
+      "role": "the same object from its front: keep every part, material, colour and proportion; draw it from its right-hand end"
+    }
+  ]
+}
