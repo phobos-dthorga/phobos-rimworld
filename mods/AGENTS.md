@@ -29,9 +29,11 @@ for word; the root's rules apply here too.
 - **A Workshop page leads with pictures, and keeps its substance in text** (the owner's choices of 30 Nov 2026: "pictures first,
   text behind", hosted from this public repository, paid pictures mixed with what we have). Each page has a header card and a card
   per big feature, each followed by two or three short text bullets; the gotchas, requirements, save safety and Ludeon's disclaimer
-  stay text, and the details link to the player guide. **The pictures are drawn by `python scripts/art/workshop_cards.py
-  workshop/<Mod>/cards.json`**: painted scenes (paid, picked by the owner) and the owner's own screenshots, with every word laid on
-  by script, never generated, so the whole set is drawn again at each release. They live in `workshop/<Mod>/images/` with their
+  stay text, and the details link to the player guide. **The pictures are drawn by phobos-modkit's `workshop-cards draw`**
+  (`python -m phobos_modkit workshop-cards draw --root ../../.. --list workshop/<Mod>/cards.json`, from
+  `external/phobos-modkit/python`; `--out` to look first; kit 1.241.0), never by hand: painted scenes (paid, picked by the
+  owner), the owner's own screenshots and grids of the mods' own textures, with every word laid on by script, never generated, so
+  the whole set is drawn again at each release. They live in `workshop/<Mod>/images/` with their
   records, and the page names them under the catalogue's `imageBase`, which the page check holds to committed files.
 - **Ludeon's EULA** governs every mod: free, with no ads or calls to action of any kind (no donation links
   inside a mod), clearly presented as community-created, and never bundled with the game or its expansions. Every

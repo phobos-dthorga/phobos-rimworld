@@ -11,12 +11,7 @@
           "label": "Datum",
           "line": "Find ore with a survey truck",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_south.png",
-          "vehicle": {
-            "folder": "SurveyTruck",
-            "facing": "south",
-            "layers": [
-              "SurveyTruck"
-            ],
+          "paint": {
             "colours": [
               [
                 160,
@@ -28,6 +23,12 @@
                 111,
                 31
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_southm.png"
+              }
             ]
           }
         },
@@ -35,14 +36,7 @@
           "label": "Kelly",
           "line": "Drill a discovered deposit",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_south.png",
-          "vehicle": {
-            "folder": "DrillRig",
-            "facing": "south",
-            "layers": [
-              "DrillRig",
-              "DrillRig_Mast",
-              "DrillRig_RotaryHead"
-            ],
+          "paint": {
             "colours": [
               [
                 159,
@@ -54,6 +48,18 @@
                 118,
                 33
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_southm.png"
+              },
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_Mast_south.png"
+              },
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_RotaryHead_south.png"
+              }
             ]
           }
         },
@@ -61,13 +67,7 @@
           "label": "Talus",
           "line": "Load and tip bulk goods",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_south.png",
-          "vehicle": {
-            "folder": "Tipper",
-            "facing": "south",
-            "layers": [
-              "Tipper",
-              "Tipper_Body"
-            ],
+          "paint": {
             "colours": [
               [
                 169,
@@ -79,6 +79,15 @@
                 117,
                 24
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_southm.png"
+              },
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_Body_south.png"
+              }
             ]
           }
         },
@@ -86,13 +95,7 @@
           "label": "Ullage",
           "line": "Carry and pump fluids",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_south.png",
-          "vehicle": {
-            "folder": "BulkTanker",
-            "facing": "south",
-            "layers": [
-              "BulkTanker",
-              "BulkTanker_LiquidTank"
-            ],
+          "paint": {
             "colours": [
               [
                 162,
@@ -104,6 +107,15 @@
                 110,
                 36
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_southm.png"
+              },
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_LiquidTank_south.png"
+              }
             ]
           }
         },
@@ -111,13 +123,7 @@
           "label": "Busbar",
           "line": "Take power to a work site",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/GeneratorSet_south.png",
-          "vehicle": {
-            "folder": "GeneratorSet",
-            "facing": "south",
-            "layers": [
-              "GeneratorSet",
-              "GeneratorSet_Fan"
-            ],
+          "paint": {
             "colours": [
               [
                 145,
@@ -129,6 +135,15 @@
                 128,
                 46
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/GeneratorSet_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/GeneratorSet_southm.png"
+              },
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/GeneratorSet_Fan_south.png"
+              }
             ]
           }
         }
@@ -143,12 +158,7 @@
           "label": "Flatbed",
           "line": "Tow cargo behind a vehicle",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_south.png",
-          "vehicle": {
-            "folder": "FlatbedTrailer",
-            "facing": "south",
-            "layers": [
-              "FlatbedTrailer"
-            ],
+          "paint": {
             "colours": [
               [
                 180,
@@ -160,6 +170,11 @@
                 119,
                 14
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_south.png"
+              }
             ]
           }
         },
@@ -167,12 +182,7 @@
           "label": "Bowsers",
           "line": "Carry water, fuel or paste",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/PintleBowser/PintleBowser_south.png",
-          "vehicle": {
-            "folder": "PintleBowser",
-            "facing": "south",
-            "layers": [
-              "PintleBowser"
-            ],
+          "paint": {
             "colours": [
               [
                 194,
@@ -184,6 +194,12 @@
                 188,
                 46
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/PintleBowser/PintleBowser_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/PintleBowser/PintleBowser_southm.png"
+              }
             ]
           }
         },
@@ -191,12 +207,7 @@
           "label": "Field kitchen",
           "line": "Cook at a camp",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FieldKitchen/BillyFieldKitchen_south.png",
-          "vehicle": {
-            "folder": "FieldKitchen",
-            "facing": "south",
-            "layers": [
-              "BillyFieldKitchen"
-            ],
+          "paint": {
             "colours": [
               [
                 145,
@@ -208,6 +219,11 @@
                 141,
                 109
               ]
+            ],
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FieldKitchen/BillyFieldKitchen_south.png"
+              }
             ]
           }
         },
@@ -215,12 +231,7 @@
           "label": "V-22 Osprey",
           "line": "Lift off and fly far",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_south.png",
-          "vehicle": {
-            "folder": "Osprey",
-            "facing": "south",
-            "layers": [
-              "Osprey"
-            ],
+          "paint": {
             "colours": [
               [
                 225,
@@ -233,8 +244,11 @@
                 92
               ]
             ],
-            "references": [
-              "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey.layout.json"
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_southm.png"
+              }
             ],
             "components": [
               {
@@ -261,6 +275,9 @@
                 ],
                 "rotate": 180
               }
+            ],
+            "references": [
+              "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey.layout.json"
             ]
           }
         },
@@ -268,12 +285,7 @@
           "label": "C-27J Spartan",
           "line": "Carry people or a small vehicle",
           "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J_south.png",
-          "vehicle": {
-            "folder": "C27J",
-            "facing": "south",
-            "layers": [
-              "C27J"
-            ],
+          "paint": {
             "colours": [
               [
                 225,
@@ -286,8 +298,11 @@
                 234
               ]
             ],
-            "references": [
-              "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J.layout.json"
+            "layers": [
+              {
+                "picture": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J_south.png",
+                "mask": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J_southm.png"
+              }
             ],
             "components": [
               {
@@ -314,6 +329,9 @@
                 ],
                 "rotate": 180
               }
+            ],
+            "references": [
+              "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J.layout.json"
             ]
           }
         }

@@ -1,6 +1,6 @@
 # Dense Workshop pages: pictures that carry many features
 
-**Status (14 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has composed and tinted fleet pictures. The Companion Pictures tab is the owner's choice of 14 Dec 2026 and is not built yet; 35 of 115 tiles still have no picture, and no card is redrawn since 8 Dec.
+**Status (14 Dec 2026):** the drawer is phobos-modkit's `workshop-cards draw` (kit 1.241.0; moved from `scripts/art/workshop_cards.py` on 14 Dec 2026, every picture redrawn the same, pixel for pixel); Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has composed and tinted fleet pictures. The Companion Pictures tab is the owner's choice of 14 Dec 2026 and is not built yet; 35 of 115 tiles still have no picture, and no card is redrawn since 8 Dec.
 
 The owner's request of 8 Dec 2026: "pretty up" the Steam Workshop descriptions with inline pictures that carry more, denser
 information than words alone, "seeing as just how many features are within most of our RimWorld mods", queued for the GPU run, with
