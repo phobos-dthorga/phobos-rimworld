@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.451.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **Moving off RimPacts and Old treaties have pictures of their own** (your picks of 13 Dec 2026 on the Picks page). Moving off RimPacts
+  and its Move button show a flag lowered on one pole and raised on another, Old treaties a sealed scroll, and the move's two World War
+  buttons two flags crossed over the world. Each falls back to the game's icon it replaced if its picture cannot be found.
+
 ## [0.450.1] - 2026-12-13 - Draft
 
 No setting is new or changed.

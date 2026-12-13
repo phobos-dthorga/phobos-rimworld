@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png",
+  "source": "assets/phobos-radio/generated/n30-treaty-record/n30-treaty-record-3022.png",
+  "source_sha256": "bf3a8a4ca7a0ffb8975869ea829b9e6992796350e53ae081c1795d65c5d604b2",
+  "target_sha256": "c631c6d55de22227e64e9cdc8c5639e67bab823dd7189869a984f54a5bd2a91d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "bf3a8a4ca7a0ffb8975869ea829b9e6992796350e53ae081c1795d65c5d604b2",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-13T12:59:51",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

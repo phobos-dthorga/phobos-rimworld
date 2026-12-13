@@ -148,24 +148,23 @@ public class Dialog_PhobosRimPactsLook : KitDialog
         float x = foot.xMax - buttonWidth;
         if (worldWar)
         {
-            if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoEnd".Translate())) Ask(WorldWarCarry.End);
+            if (ClientsPage.Button(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoEnd".Translate(), ClientIcons.WorldWarSides, refused, null))
+                Ask(WorldWarCarry.End);
             x -= buttonWidth + 10f;
-            if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoKeep".Translate())) Ask(WorldWarCarry.Keep);
+            if (ClientsPage.Button(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoKeep".Translate(), ClientIcons.WorldWarSides, refused, null))
+                Ask(WorldWarCarry.Keep);
         }
-        else if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_Go".Translate())) Ask(WorldWarCarry.Keep);
+        else if (ClientsPage.Button(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_Go".Translate(), ClientIcons.Move, refused, null))
+            Ask(WorldWarCarry.Keep);
         if (refused != null)
             using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
             using (new TextBlock(TextAnchor.MiddleLeft))
                 Widgets.Label(new Rect(foot.x, foot.y, x - foot.x - 10f, foot.height), refused);
     }
 
+    /// <summary>Asks before the move; a refused move never gets here, as <see cref="ClientsPage.Button"/> says the refusal on its press.</summary>
     void Ask(WorldWarCarry carry)
     {
-        if (refused != null)
-        {
-            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosRadioMove_Confirm".Translate(), () => Made(carry), destructive: true));
     }
 

@@ -12,7 +12,8 @@ using Verse;
 
 namespace Phobos.Radio.UI;
 
-/// <summary>The client states' pictures: the game's own command icons, each confirmed in the game's files (Radio 0.408.0).</summary>
+/// <summary>The client states' pictures: the game's own command icons, each confirmed in the game's files (Radio 0.408.0), and three of ours
+/// (Radio 0.451.0), each falling back to the game's icon it replaced.</summary>
 [StaticConstructorOnStartup]
 static class ClientIcons
 {
@@ -29,9 +30,12 @@ static class ClientIcons
     public static readonly Texture2D SendHome = KitIcons.Get("UI/Commands/ForceCaravanToDepart");
     public static readonly Texture2D HandOn = KitIcons.Get("UI/Commands/MergeCaravans");
     public static readonly Texture2D CallOff = KitIcons.Get("UI/Commands/Halt");
-    public static readonly Texture2D Move = KitIcons.Get("UI/Commands/FulfillTradeRequest");
-    /// <summary>The colony's old treaties (MV4): the game's unopened letter, confirmed in its textures.</summary>
-    public static readonly Texture2D Treaties = KitIcons.Get("UI/Letters/LetterUnopened");
+    /// <summary>Moving off RimPacts (MV7): a flag lowered on one pole and raised on another, the owner's pick of 13 Dec 2026.</summary>
+    public static readonly Texture2D Move = KitIcons.Get("Phobos/Radio/UI/ClientMove", "UI/Commands/FulfillTradeRequest");
+    /// <summary>The colony's old treaties (MV4): a sealed scroll, the owner's pick of 13 Dec 2026.</summary>
+    public static readonly Texture2D Treaties = KitIcons.Get("Phobos/Radio/UI/TreatyRecord", "UI/Letters/LetterUnopened");
+    /// <summary>Keeping or ending a World War in the move (MV5): two flags crossed over the world, the owner's pick of 13 Dec 2026.</summary>
+    public static readonly Texture2D WorldWarSides = KitIcons.Get("Phobos/Radio/UI/WorldWarSides", "UI/Commands/FulfillTradeRequest");
 }
 
 /// <summary>
@@ -262,9 +266,9 @@ static class ClientsPage
         static () => ClientStates.Enabled && (ClientStates.Researched || ClientStates.All.Count > 0 || ClientStates.Plans.Count > 0)));
 
     /// <summary>A button with its picture, greyed with its reason; true only when pressed and allowed (a refusal is said as a message).</summary>
-    static bool Button(Rect rect, string label, Texture2D icon, string? refused, string tip)
+    internal static bool Button(Rect rect, string label, Texture2D icon, string? refused, string? tip)
     {
-        TooltipHandler.TipRegion(rect, refused ?? tip);
+        if ((refused ?? tip) is { } shown) TooltipHandler.TipRegion(rect, shown);
         bool pressed;
         using (new TextBlock(refused == null ? Color.white : KitColours.Quiet)) pressed = Widgets.ButtonText(rect, "");
         GUI.DrawTexture(new Rect(rect.x + 4f, rect.y + (rect.height - 20f) / 2f, 20f, 20f), icon);
