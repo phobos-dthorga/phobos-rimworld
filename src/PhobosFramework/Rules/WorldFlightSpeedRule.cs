@@ -4,40 +4,36 @@ namespace Phobos.Framework.Rules;
 
 /// <summary>
 /// An aircraft's speed between world tiles in real terms, game-free (Framework 0.559.0; the owner, 9 Dec 2026: the Osprey felt "way, WAY,
-/// too fast" on the world map). Vehicle Framework moves an aircraft 0.001 globe units a tick for each point of its flight speed (read from
-/// its <c>AerialVehicleInFlight.SetSpeed</c>, 1.7); a tile's middle is about <see cref="TileGlobeUnits"/> from its neighbour's, and a tile is
-/// <see cref="WorldScaleRule.KilometresPerTile"/> across. So one point of flight speed is about 151 km/h, and the Osprey's 17.5 flew at
-/// about 2,650 km/h against its real cruise of 446.
+/// too fast" on the world map). Vehicle Framework moves an aircraft <see cref="TilesPerTickPerSpeed"/> tiles a tick for each point of its
+/// flight speed: its <c>AerialVehicleInFlight.SetSpeed</c> adds 0.001 × speed ÷ the leg's length to the leg's progress each tick, and the
+/// length comes from <c>Ext_Math.SphericalDistance</c>, which returns tiles (<c>WorldGrid.ApproxDistanceInTiles</c>), read from Vehicle
+/// Framework 1.7. A tile is <see cref="WorldScaleRule.KilometresPerTile"/> across, so one point of flight speed is 75 km/h, and the Osprey's
+/// 17.5 flew at about 1,310 km/h against its real cruise of 446.
+/// Framework 0.679.0: until then this counted the leg in globe units rather than tiles, so every aircraft flew at about half its real
+/// speed (the C-17 at about 410 km/h against its 830, measured in the owner's save of 14 Dec 2026).
 /// </summary>
 public static class WorldFlightSpeedRule
 {
-    /// <summary>Vehicle Framework's step: globe units a tick for each point of flight speed.</summary>
-    public const double GlobeUnitsPerTickPerSpeed = 0.001;
+    /// <summary>Vehicle Framework's step: tiles a tick for each point of flight speed. Air combat and reach read the same figure.</summary>
+    public const double TilesPerTickPerSpeed = 0.001;
 
     /// <summary>Ticks in an in-game hour.</summary>
     public const double TicksPerHour = 2500;
 
-    /// <summary>
-    /// The distance between two tiles' middles on the game's globe (radius 100), arithmetic: a full globe of 590,492 tiles (read from a save,
-    /// docs/development/world-elevation-and-descents.md) gives each 0.2128 square units, a hexagon whose middles are 0.4957 apart. The
-    /// game measures its own (<c>PlanetLayer.AverageTileSize</c>) from the mesh; this stands in where no world exists yet, at start-up.
-    /// </summary>
-    public const double TileGlobeUnits = 0.4957;
-
     /// <summary>The kilometres an hour one point of flight speed flies, at the given scale.</summary>
-    public static double KmhPerSpeed(double kilometresPerTile = WorldScaleRule.KilometresPerTile, double tileGlobeUnits = TileGlobeUnits) =>
-        tileGlobeUnits <= 0 ? 0 : GlobeUnitsPerTickPerSpeed * TicksPerHour / tileGlobeUnits * kilometresPerTile;
+    public static double KmhPerSpeed(double kilometresPerTile = WorldScaleRule.KilometresPerTile) =>
+        Math.Max(0, TilesPerTickPerSpeed * TicksPerHour * kilometresPerTile);
 
     /// <summary>The flight speed that flies a real cruise speed in km/h; never negative.</summary>
-    public static double SpeedFor(double cruiseKmh, double kilometresPerTile = WorldScaleRule.KilometresPerTile, double tileGlobeUnits = TileGlobeUnits)
+    public static double SpeedFor(double cruiseKmh, double kilometresPerTile = WorldScaleRule.KilometresPerTile)
     {
-        double per = KmhPerSpeed(kilometresPerTile, tileGlobeUnits);
+        double per = KmhPerSpeed(kilometresPerTile);
         return per <= 0 || cruiseKmh <= 0 ? 0 : cruiseKmh / per;
     }
 
     /// <summary>The km/h a flight speed flies; never negative.</summary>
-    public static double KmhFor(double flightSpeed, double kilometresPerTile = WorldScaleRule.KilometresPerTile, double tileGlobeUnits = TileGlobeUnits) =>
-        Math.Max(0, flightSpeed) * KmhPerSpeed(kilometresPerTile, tileGlobeUnits);
+    public static double KmhFor(double flightSpeed, double kilometresPerTile = WorldScaleRule.KilometresPerTile) =>
+        Math.Max(0, flightSpeed) * KmhPerSpeed(kilometresPerTile);
 
     /// <summary>
     /// What the world fuel burn is multiplied by when the speed changes, so the fuel for a distance stays the author's: Vehicle Framework burns

@@ -31,7 +31,7 @@ public static class ReachRule
     {
         double burn = ratePerTick * worldMultiplier;
         if (fuel <= 0 || flightSpeed <= 0 || burn <= 0) return 0;
-        return fuel * 0.001 * flightSpeed / burn;
+        return fuel * Phobos.Framework.Rules.WorldFlightSpeedRule.TilesPerTickPerSpeed * flightSpeed / burn;
     }
 
     /// <summary>

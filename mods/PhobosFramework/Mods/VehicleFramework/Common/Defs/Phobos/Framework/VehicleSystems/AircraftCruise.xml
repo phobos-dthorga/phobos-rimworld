@@ -6,7 +6,7 @@
        speed or its class. All are rounded; checked against the pages on 9 Dec 2026 only where marked [S]. -->
   <Phobos.VehicleSystems.PhobosAircraftCruiseDef>
     <defName>PhobosAircraftCruise_Default</defName>
-    <unlistedDivisor>5</unlistedDivisor>
+    <unlistedDivisor>3</unlistedDivisor>  <!-- Framework 0.679.0: the listed fleet was about 3 times its real speed (median 2.9), once the leg was counted in tiles; was 5 [A] --> 
     <aircraft>
       <!-- Ours -->
       <li><vehicle>Phobos_Osprey</vehicle><cruiseKmh>446</cruiseKmh></li>            <!-- [S] "Bell Boeing V-22 Osprey": 241 kn -->

@@ -23,6 +23,10 @@
          with buildings; the vehicle rules still build on them. -->
     <Compile Include="../../src/PhobosFramework/Rules/SystemIntegrator.cs" Link="Rules/SystemIntegrator.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/MachineRules.cs" Link="Rules/MachineRules.cs" />
+    <!-- Framework 0.679.0: Vehicle Framework's step in tiles a tick, kept once in the core's flight speed rule, which air combat and reach
+         read; it reads the world's scale. -->
+    <Compile Include="../../src/PhobosFramework/Rules/WorldFlightSpeedRule.cs" Link="Rules/WorldFlightSpeedRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/StoryRules.cs" Link="Rules/StoryRules.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Phobos.Framework.Rules" />

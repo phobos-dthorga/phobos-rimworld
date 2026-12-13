@@ -22,8 +22,8 @@ public class PhobosAircraftCruiseDef : Def
 
     public List<Row> aircraft = new();
 
-    /// <summary>What an unlisted aircraft's authored world speed is divided by (agent default: the listed fleet was about 5 to 6 times its real speed).</summary>
-    public float unlistedDivisor = 5f;
+    /// <summary>What an unlisted aircraft's authored world speed is divided by (agent default, Framework 0.679.0: the listed fleet was about 3 times its real speed, median 2.9).</summary>
+    public float unlistedDivisor = 3f;
 }
 
 /// <summary>

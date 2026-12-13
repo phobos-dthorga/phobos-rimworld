@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.679.0] - 2026-12-14 - Draft
+
+One setting's figure changed: **Aircraft fly at real speeds between places** (Aircraft section, still on by default) now slows an
+aircraft with no real figure to a third of its author's speed, not a fifth.
+
+### Fixed
+
+- **Aircraft fly at their real speeds, not half of them** (the owner's C-17, 14 Dec 2026: it flew about 412 km/h against its real 830).
+  The speed was worked out as if Vehicle Framework measured a flight in globe units; it measures it in tiles. Now the C-17 covers about 28
+  tiles an hour and the Osprey about 15, as the setting has always said. Each burns fuel to match, so how far it flies on a tank is
+  unchanged. The aircraft makers' own speeds were about three times real, not five or six as 0.559.0 said, so an aircraft with no real
+  figure now flies at a third of its author's speed (agent default, for the owner to revise).
+
+### For modders
+
+- WorldFlightSpeedRule.TilesPerTickPerSpeed is Vehicle Framework's step, kept once: AirCombatRule and ReachRule read it. KmhPerSpeed is
+  75 km/h, and the tile-size argument is gone from KmhPerSpeed, SpeedFor and KmhFor.
+
+### Save compatibility
+
+- Safe both ways. An aircraft already in the air takes its new speed from its next stretch of flight.
+
 ## [0.678.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

@@ -12,9 +12,10 @@ public static class AirCombatRule
 {
     /// <summary>
     /// Vehicle Framework moves an aircraft this many tiles each tick for each point of its flight speed (it adds 0.001 × speed ÷ the leg's
-    /// length in tiles to its progress along the leg; read from Vehicle Framework 1.7, 17 Nov 2026).
+    /// length in tiles to its progress along the leg; read from Vehicle Framework 1.7, 17 Nov 2026). The figure is kept once, in
+    /// <see cref="Phobos.Framework.Rules.WorldFlightSpeedRule"/> (Framework 0.679.0).
     /// </summary>
-    public const double TilesPerTickPerSpeed = 0.001;
+    public const double TilesPerTickPerSpeed = Phobos.Framework.Rules.WorldFlightSpeedRule.TilesPerTickPerSpeed;
 
     /// <summary>The ticks an aircraft needs for the distance left, at its flight speed; a stopped aircraft is "a long way off".</summary>
     public static int TicksToArrival(double tilesLeft, double flightSpeed)
