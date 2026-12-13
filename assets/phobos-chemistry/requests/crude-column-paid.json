@@ -1,0 +1,104 @@
+[
+  {
+    "name": "crude-column-map",
+    "title": "Crude column as it stands on the map (PhobosChemistry_CrudeColumn)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/kerosene-still-map/kerosene-still-map-1.png",
+        "role": "our approved kerosene still of the same works, seen from above: match its camera, outline weight, shading, steel, lagging and concrete only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the crude column, a 6 by 4 building (FD4, docs/development/fractional-distillation.md); what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png",
+      "size": "a 6 by 4 building, about 768 px on its long side in game",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "an upgrade goes on the empty square, or over the part it changes"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's CRUDE OIL DISTILLATION COLUMN, a small refinery that heats crude oil and splits it into gas, fuels and a heavy black residue. Image 1 is our approved kerosene still of the same works: match its camera, outline weight, shading, steel, lagging and concrete only; draw a completely different and larger machine.\n\nLandscape canvas, six wide by four high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs with a thin painted safety line along its front. FIVE dominant shapes on it: (1) LEFT, a long rectangular FIRED FURNACE box seen from above: a flat roof of dark grey steel panels with bolted seams and a short round stack in its middle, the stack's top a dark ring. (2) CENTRE, the largest: the round top of a TALL DISTILLATION COLUMN, seen from straight above as a big pale cream-grey steel circle with a ring of bolts, a narrow platform ring round it of steel grating, and a round flange in its middle; one thick lagged pipe joins the furnace to it. (3) Beside the column, to its lower right: the small round top of a slim upright SIDE STRIPPER, worn grey steel, a perfect circle with a ring of bolts. (4) UPPER RIGHT: a horizontal OVERHEAD CONDENSER, a long steel cylinder lying left to right with thin cooling fins, above a small horizontal REFLUX DRUM, both joined to the column's flange by a pipe. (5) LOWER RIGHT: the round tops of THREE upright PRODUCT DRUMS in a row: a small one muted slate blue, a middle one dull ochre yellow, and a larger one near-black with a dull sheen, each with a small capped flange. Two capped pipe flanges point out of the left edge, one painted dull brown, one dull ochre yellow. Between the furnace and the drums, along the front, an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey column, dark grey furnace steel, worn grey steel, pale quilted lagging on the hot pipes, steel grating, one muted slate blue drum, one dull ochre yellow drum, one near-black drum, pale concrete, one small faded safety-orange band on the condenser pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flame, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  },
+  {
+    "name": "crude-column-cutaway",
+    "title": "Crude column cut open, for its window",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/kerosene-still-cutaway/kerosene-still-cutaway-1.png",
+        "role": "our approved kerosene still of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the crude column's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CrudeColumn.png",
+      "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+    },
+    "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's CRUDE OIL DISTILLATION COLUMN, a small refinery that heats crude oil and splits it into gas, fuels and a heavy black residue, cut open so that its inside can be seen. Image 1 is our approved kerosene still of the same works: match its view, outline weight, shading and finish only; draw a completely different and larger machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a squat upright FEED TANK painted dull brown, cut open; a pipe from the left edge comes into its top, and a pipe leaves its foot through a small round closed pump into the furnace. Next: a boxy FIRED FURNACE of dark grey steel with a short stack on top, closed, with a coil of pipe drawn on its front face as neat flat horizontal tubes; a thick lagged pipe leaves it into the column's lower part. CENTRE, the largest: a TALL DISTILLATION COLUMN cut open, as tall as the canvas allows, with seven thin flat steel trays drawn across its inside at even heights, in front of its hollow; its rounded bottom holds the residue. Halfway up the column's right side a short pipe goes to a slim upright SIDE STRIPPER cut open, with three thin trays inside it. From the column's top a pipe runs right into an OVERHEAD CONDENSER: a closed horizontal steel cylinder with thin cooling fins, high up, and below it a small horizontal REFLUX DRUM cut open, with a thin pipe back into the column's top. RIGHT, standing on the slab: THREE upright PRODUCT DRUMS cut open, side by side: a small one muted slate blue fed by the side stripper, a middle one dull ochre yellow fed by the reflux drum, and a larger one near-black with a dull sheen fed by a thin pipe from the column's very bottom running low along the slab. A thin capped pipe rises from the reflux drum's top to an open flange at the right edge. Each drum has a small pipe to an open flange near its foot. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the feed tank, the whole inside of the column behind its trays, the inside of the side stripper behind its trays, the inside of the reflux drum, and the inside of each product drum. Each hollow space is a clean simple shape. Magenta appears nowhere else. The furnace, every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey column, dark grey furnace steel, worn grey steel with rivets and bolted flanges, pale quilted lagging on the hot pipes, one dull brown feed tank, one muted slate blue drum, one dull ochre yellow drum, one near-black drum, pale concrete, one small faded safety-orange band on the condenser pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flame, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+  },
+  {
+    "name": "asphalt-goods",
+    "title": "Asphalt, in three sizes of stack",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/rocket-fuel-goods/rocket-fuel-goods-3.png",
+        "role": "our approved sheet of goods of the same works: match its view, outline weight, shading and white space only; do not copy its objects or its layout"
+      }
+    ],
+    "art_plan": {
+      "item": "asphalt, the crude column's heavy residue (FD4), with a small, a middling and a full stack",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt",
+      "size": "items about 64 px in game; each is near 450 px here",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "three on one sheet; exported as _a, _b and _c for a stack",
+      "sheet": [
+        3,
+        1
+      ],
+      "pieces": [
+        {
+          "name": "Asphalt/Asphalt_a",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt/Asphalt_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Asphalt/Asphalt_b",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt/Asphalt_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Asphalt/Asphalt_c",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt/Asphalt_c.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved sheet of goods of the same works: match its view, outline weight and shading only; draw completely different objects in a different layout.\n\nLandscape canvas, plain pure white background, holding a ROW OF 3 SEPARATE OBJECTS in 3 equal columns side by side across the middle of the canvas. Each object is centred in its own column, fills about 70 percent of its width, and touches no other: wide clear white lies between them all. Nothing joins them. ASPHALT: squat round BLOCKS of solid black bitumen, each the shape of a low thick cheese wheel, wrapped round its side in a band of tan kraft paper with one dark string tied round it; the top of each block is a smooth glossy black with soft grey highlights and a few small rounded dents. Left: one block. Middle: two blocks, one leaning on the other. Right: four blocks stacked two on two.\n\nThe asphalt must read at once when drawn only 64 pixels wide: glossy black round blocks with tan paper bands.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  }
+]

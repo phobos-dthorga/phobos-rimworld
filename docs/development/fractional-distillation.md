@@ -1,6 +1,6 @@
 # Fractional distillation: crude oil split into its cuts, in D'thorga Chemistry (13 Dec 2026)
 
-**Status (14 Dec 2026):** **FD1 to FD3 built** in D'thorga Chemistry 0.3.0 and Framework 0.669.0 ([as built](#fd1-to-fd3-as-built)); FD4 to FD7 designed only. **The owner's cards of 13 Dec 2026 are answered** ([below](#the-owners-cards-of-13-dec-2026)).
+**Status (14 Dec 2026):** **FD1 to FD3 built** in D'thorga Chemistry 0.3.0 and Framework 0.669.0 ([as built](#fd1-to-fd3-as-built)); **FD4 built** in Chemistry 0.4.0 and Framework 0.670.0 ([as built](#fd4-as-built)); FD5 to FD7 designed only. **The owner's cards of 13 Dec 2026 are answered** ([below](#the-owners-cards-of-13-dec-2026)).
 
 **Where it came from:** the owner, 13 Dec 2026, asked where rocket kerosene should come from (for [rocket fuel from your
 chemistry](launch-kit.md)): "I've sort of been wanting to add petrochemical fractional distillation for a while. But if we do this, what
@@ -133,7 +133,44 @@ shipped blueprints, fed as haulers feed them [code]; every size, rating and set 
 - **A next game** would need only the propellant part's two lines in its launcher, and its own plant for the tanks: the part reads
   any plant's stores.
 
+## FD4 as built
+
+Chemistry 0.4.0 and Framework 0.670.0, 14 Dec 2026. The owner's words, 14 Dec 2026: "Yes, start FD4, and keep Rimefeller's refinery
+untouched" [O]. Figures are what `RocketFuelPlantTests` measures on the shipped blueprint [code]; every size, rating and set point is
+authored [A].
+
+| Takes | Gives | Power |
+| --- | --- | --- |
+| 324 kg of crude a day (405 of Rimefeller's units at 0.8 kg) | 150 kg of chemfuel (188 units), 28.1 kg of rocket kerosene at 99.3 %, 139 kg of asphalt (all residue), 6.5 kg of gas | 5.05 kW |
+
+- **Rimefeller is untouched** [O]: the column is a building of our own, in Chemistry's `Mods/Rimefeller` folder, loaded only when
+  Rimefeller is active. It joins Rimefeller's pipeline with Rimefeller's own pipe part, so its pipes and tanks serve it, and the refinery
+  and the cracker are left as they are. Rimefeller has no crude item (crude lives only in its pipes) [code], so the column draws it from
+  the pipe network.
+- **Plant links** (Framework): a new blueprint list that moves a substance between a store and a named network at a set rate. The
+  Framework knows no Rimefeller: a tie-in (`PhobosFramework.Plants.Rimefeller`) registers "Rimefeller:crude" and "Rimefeller:chemfuel".
+  **A next game** needs only its own small tie-in naming its networks.
+- **Crude is five cuts** [A]: 2 % gas (propane), 20 % light (heptane), 12 % kerosene (dodecane), 23 % heavy (hexadecane) and 43 % residue
+  (C30 paraffin, its heat of boiling and density authored) by mass: a medium crude, as Rimefeller's crude has no assay.
+- **The column**: an electric furnace to 360 °C [A, a gameplay simplification: a real one burns its own fuel], a column jacketed at
+  190 °C whose side draw takes the heavy cut to the chemfuel drum, and above it the kerosene still's train (condenser's first pass at
+  135 °C, a side stripper at 150 °C, a tail). The stripper's draw holds back 97 % of the heavy and light cuts, the same simplification as
+  FD1's [A]. The order of the movers matters: one that carries vapour on in the step it arrives skips its condensing.
+- **Asphalt** [O, card of 14 Dec 2026: "Fuel and trade"]: a block is a kilogram, burns in the wood-fired generator as one log does (a
+  gameplay simplification), never on a campfire or a stove, and sells.
+- **The gas** [O, card of 14 Dec 2026: "Pipe it, else flare"]: it goes out of its port (west side) to the gas pipes as bottled gas; when
+  its drum is full a valve flares it, and the column goes on.
+- **Pictures and sound**: the agent's picks are in the mod while the owner's wait on the Picks page (map try 2, cutaway try 1, asphalt
+  try 2, sound S259 try 292); the paid pictures cost US$0.34, under the owner's cap of US$2.50 [O].
+
+### Tie-ins to come (the owner, 14 Dec 2026)
+
+- **Asphalt as ship fuel for our Shipping**: "we could use the former for things like our Shipping which we are actively working on right
+  now" [O]: heavy fuel oil is what ships burn.
+- **Gas carriers**: "we could perhaps create LNG ships for trading it and use our vehicle mods for trade too" [O]. Bottled gas is propane,
+  so a carrier of it is an LPG ship [C]; LNG would need methane, which this crude's split leaves out [A].
+
 ## Limits and unknowns
 
-- Rimefeller's own items and pipes are read only when it is active, and their names are read from its files before anything is built.
+- Rimefeller's own pipes are read only when it is active, by its pipe part and its pipe network (`PullOil`, `PushFuel`), read in its code [code].
 - The shares are typical of a medium crude; Rimefeller's crude has no assay of its own, so these stand for it [A].

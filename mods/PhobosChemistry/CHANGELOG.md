@@ -4,6 +4,24 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.670.0. No setting is new.
+
+### Added
+
+- **A crude column, with Rimefeller** (FD4 in fractional-distillation.md, new research "crude distillation", after rocket propellants
+  and Rimefeller's chemfuel refining): it draws crude from Rimefeller's oil pipeline and splits it by boiling. From about 405 units of
+  crude a day it makes about 188 units of chemfuel, back into the pipeline, 28 kg of rocket kerosene at 99 %, 139 blocks of asphalt and
+  6.5 kg of bottled gas, at about 5 kW. 6 by 4, 450 steel and 10 components. Rimefeller's own refinery is untouched (the owner's word).
+- **Asphalt**, the residue that never boils: it burns in the wood-fired generator, a block for a log, and sells.
+- **Bottled gas** goes out of the column's port into the gas pipes, and a gas holder keeps it. When nothing takes it the column flares
+  it and goes on working.
+
+### Save compatibility
+
+- Safe to add. Without Rimefeller none of it loads. Removing this mod, or Rimefeller, loses the column, what it holds and the asphalt.
+
 ## [0.3.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.669.0. No setting is new.

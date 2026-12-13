@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Asphalt burns in the wood-fired generator (Chemistry 0.4.0; fractional-distillation.md, FD4), as heavy fuel oil is burnt under boilers: the owner's card of
+       14 Dec 2026, "Fuel and trade". Only there, never on a campfire or a cooking stove, whose smoke people breathe. One block burns as one log does: a gameplay
+       simplification, as a kilogram of bitumen holds several times a log's heat. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="WoodFiredGenerator"]/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosAsphalt")]</xpath>
+    <value>
+      <li>PhobosAsphalt</li>
+    </value>
+  </Operation>
+</Patch>

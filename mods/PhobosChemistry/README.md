@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.3.0, built 13 December 2026 for House D'thorga.
+Version 0.4.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.669.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.670.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
   with no working kiln makes no urea.
@@ -30,6 +30,9 @@ Version 0.3.0, built 13 December 2026 for House D'thorga.
 - **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
   from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps.
+- **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
+  back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
+- **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
 - **Safe to add to a running colony.**
 - **Removing it** takes its machines, pipes and holders and all that is in them. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -50,6 +53,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
+| **Crude column** (with Rimefeller) | Rimefeller's crude to chemfuel, rocket kerosene, asphalt and bottled gas | 6 by 4 | 450 steel, 10 components | Crude distillation |
 
 | Upgrade | For | What it is worth | Research |
 | --- | --- | --- | --- |

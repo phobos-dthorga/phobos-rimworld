@@ -17,6 +17,8 @@
     <li IfModActiveAll="SmashPhil.VehicleFramework,Dubwise.DubsBadHygiene">Mods/VehiclesHygiene/Common</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Dubwise.DubsBadHygiene">Mods/VehiclesHygiene/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,dubwise.rimefeller">Mods/VehiclesRimefeller/1.7</li>
+    <!-- 0.670.0: plants on Rimefeller's oil pipeline (D'thorga Chemistry's crude column). -->
+    <li IfModActive="dubwise.rimefeller">Mods/PlantsRimefeller/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,OskarPotocki.VanillaFactionsExpanded.Core">Mods/VehiclesPipes/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Jaxe.RimHUD">Mods/VehiclesRimHUD/Common</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,OskarPotocki.VanillaFactionsExpanded.Core">Mods/VehiclesOutposts/Common</li>

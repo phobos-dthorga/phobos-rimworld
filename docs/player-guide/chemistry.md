@@ -23,6 +23,7 @@ look inside and watch. [Back to the guide](README.md).
 - **Rain spoils quicklime and urea.** Store them under a roof.
 - **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none.
 - **Liquid oxygen boils away in its flasks**, 1.5 % a day. Make it near the time it is needed; in the silo's tank it keeps.
+- **The crude column needs Rimefeller.** It leaves **Rimefeller's own refinery untouched**: build either, or both on one pipeline.
 
 ## Burning lime
 
@@ -90,6 +91,22 @@ flowchart LR
 - **A launch takes 40 flasks of kerosene and 100 of oxygen.** Colonists fill the silo's two tanks by themselves; the silo says which is short and by how much. One still
   and one air plant fill them in about three days.
 - **The flasks of oxygen boil away**, 1.5 % a day, so a stack of 100 loses one or two a day. In the silo's tank it keeps.
+
+### The crude column (with Rimefeller)
+
+**Research crude distillation** (after rocket propellants and Rimefeller's chemfuel refining). The column stands on Rimefeller's oil
+pipeline: lay a pipe to any part of it.
+
+| Takes | Gives | Power | Size | Costs |
+| --- | --- | --- | --- | --- |
+| About 405 units of crude a day, from the pipeline | About 188 units of chemfuel a day back into the pipeline; 28 kg of **rocket kerosene**; 139 blocks of **asphalt**; 6.5 kg of **bottled gas** | About 5 kW | 6 by 4 | 450 steel, 10 components |
+
+- **Chemfuel goes back into the pipeline**, to Rimefeller's tanks. With no tank to take it, haulers carry it out as chemfuel.
+- **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
+- **Bottled gas goes out of the port on its west side** into a gas pipe, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
+  column flares it** and goes on working.
+- **Rimefeller's own refinery makes more chemfuel from the same crude** (about 202 units from 405, at its default 2 to 1). The column gives
+  a little less chemfuel and the rest as kerosene, asphalt and gas.
 
 ## Looking inside
 
@@ -161,4 +178,4 @@ The kiln's two need lime burning; the others need **works refinement**.
 ## Honest exaggerations
 
 The sums are real; what you see is helped a little. Iron at 450 °C does not glow to the eye, and ours does. One tower's turn at the separator takes a minute, and ours nine
-seconds. A hydrogen or ammonia leak harms nobody yet. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).
+seconds. A hydrogen or ammonia leak harms nobody yet. The crude column's furnace is electric, and a real one burns some of its own gas and oil; a block of asphalt holds several logs' worth of heat, and burns as one. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).

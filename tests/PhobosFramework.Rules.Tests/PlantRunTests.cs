@@ -38,7 +38,7 @@ public class ShippedPlantTests
     [Fact]
     public void Every_plant_has_nothing_wrong_with_it()
     {
-        Assert.Equal(9, ShippedPlants.Plants.Count);
+        Assert.Equal(10, ShippedPlants.Plants.Count);
         Assert.All(ShippedPlants.Plants, plant => Assert.Empty(PlantCheck.Problems(plant.Value, Substance, Reaction).Select(problem => plant.Key + ": " + problem)));
     }
 
@@ -380,6 +380,7 @@ public class ShippedPlantTests
         string[] names = { Kiln, Cell, Separator, Converter, Urea };
         (ProcessVessel, PortRole)[][] pipes = ShippedPlants.Gases.Keys
             .Select(gas => works.Zip(names).SelectMany(pair => ShippedPlants.Ports[pair.Second].Where(port => port.gas == gas).Select(port => (pair.First.VesselOf(port.vessel), port.role))).ToArray()).ToArray();
+        pipes = pipes.Where(pipe => pipe.Length > 0).ToArray();
         Assert.All(pipes, pipe => Assert.Equal(new[] { PortRole.Takes, PortRole.Gives }, pipe.Select(port => port.Item2).OrderBy(role => role)));
         double made = 0, power = 0;
         const int Days = 12, Counted = 4;

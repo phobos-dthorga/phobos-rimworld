@@ -2599,6 +2599,18 @@
       "offset_db": -3,
       "volume": 13,
       "why": "The agent's stand-in, picked overnight by its measurements while the owner slept (13 Dec 2026): try 283 of three, no flags and the closest loop. A compressor and a turbine: 3 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
+    },
+    {
+      "name": "CrudeColumn",
+      "use": "S259: a crude column's furnace and boiling column",
+      "picked": "2026-12-14",
+      "candidate": "rf-crude-column/rf-crude-column-292.flac",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CrudeColumn.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -3,
+      "volume": 13,
+      "why": "The agent's stand-in while the owner's pick waits (14 Dec 2026): try 292 of three, no flags and the closest loop (its level changes 1.3 dB there; try 293 was flagged for a 5.4 dB bump). A furnace and a boiling column, bigger than the kerosene still: 3 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
     }
   ]
 }

@@ -47,6 +47,7 @@ flowchart TB
     PFVO[.Vehicles.Outposts]
     PFVP[.Vehicles.Pipes]
     PFVR[.Vehicles.Rimefeller]
+    PFPR[.Plants.Rimefeller]
   end
   subgraph MED["D'thorga Medical"]
     PM[PhobosMedical]
@@ -75,6 +76,7 @@ flowchart TB
   PFVO --> PF & PFV
   PFVP --> PF & PFV
   PFVR --> PF & PFV
+  PFPR --> PF
   PM --> PF
   PMH --> PM & PFH
   PMU --> PM

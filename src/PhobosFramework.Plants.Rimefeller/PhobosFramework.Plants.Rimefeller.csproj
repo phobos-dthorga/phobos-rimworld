@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Framework's tie-in between its plants and Rimefeller's oil pipeline (Framework 0.670.0; fractional-distillation.md, FD4). It lives in its own load
+       folder (Mods/PlantsRimefeller/<version>), loaded only with Rimefeller active. Rimefeller's assembly is referenced from the installed mod and never copied.
+       Built for RimWorld 1.7 only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Framework.Plants.Oil</RootNamespace>
+    <AssemblyName>PhobosFramework.Plants.Rimefeller</AssemblyName>
+    <ModFolder>PhobosFramework</ModFolder>
+    <TieInFolder>Mods/PlantsRimefeller/</TieInFolder>
+    <Version>0.670.0</Version>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Rimefeller">
+      <HintPath>$(RimefellerAssemblies)\Rimefeller.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

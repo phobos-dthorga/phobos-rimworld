@@ -201,6 +201,7 @@ public class PlantUpkeepTests
         ["PhobosPlant_AmmoniaConverter"] = ("drain", "PhobosMatter_LiquidAmmonia", ""),
         ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),
         ["PhobosPlant_KeroseneStill"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
+        ["PhobosPlant_CrudeColumn"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CryogenicAirPlant"] = ("drain", "PhobosMatter_LiquidOxygen", ""),
     };
 

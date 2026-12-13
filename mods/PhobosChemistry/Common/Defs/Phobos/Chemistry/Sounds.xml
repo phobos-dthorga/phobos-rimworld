@@ -331,4 +331,27 @@
     </subSounds>
   </SoundDef>
 
+  <!-- S259: a crude column's furnace and boiling column -->
+  <SoundDef ParentName="PhobosChemistry_LoopBase">
+    <defName>PhobosChemistry_CrudeColumn</defName>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/CrudeColumn</clipPath></li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>15~45</distRange>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>PhobosPlantWork</inParamName><defaultValue>1</defaultValue></inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,0.4)</li><li>(1,1)</li></points></curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

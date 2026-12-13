@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png",
+  "source": "assets/phobos-chemistry/generated/crude-column-map/crude-column-map-2.png",
+  "source_sha256": "78adbafcd4ad9c60349c9bdb4345db687b029467baa05794c4ae33e07ba425e2",
+  "target_sha256": "06d68a052e948a646477ad7fb34ade80b643fd14ce4ab7749c4e4e6120b993fb",
+  "size": [
+    1152,
+    768
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "78adbafcd4ad9c60349c9bdb4345db687b029467baa05794c4ae33e07ba425e2",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-14T05:35:03",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

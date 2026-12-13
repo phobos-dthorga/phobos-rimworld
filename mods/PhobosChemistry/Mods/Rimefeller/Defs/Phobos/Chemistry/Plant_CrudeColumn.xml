@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The crude column (Chemistry 0.4.0; docs/development/fractional-distillation.md, FD4). Crude comes in from Rimefeller's pipeline into its tank, and the
+       furnace heats it to 360 °C: all but the residue boils, and the residue is drawn off to the asphalt drum. The vapour rises through a column whose jacket
+       holds it at 190 °C, so the heavy cut (diesel's range) runs out of a side draw into the chemfuel drum and the rest falls back. Above, the kerosene still's
+       train: a two-pass condenser and a side stripper cut the kerosene for the blue drum. The light cut joins the chemfuel, which goes back into the pipeline.
+       The gas cut goes out of its port to our pipes, and is flared when nothing takes it. Crude's split (2 % gas, 20 % light, 12 % kerosene, 23 % heavy, 43 %
+       residue by weight, a medium crude), a unit of crude as 0.8 kg, the temperatures, sizes, ratings and wear are authored [A]; where each cut boils is its
+       compound's own. The furnace is electric: a gameplay simplification, as a real one burns some of its own gas and oil. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_CrudeColumn</defName>
+    <label>crude column</label>
+    <description>Boils crude oil and splits it: chemfuel back into the pipeline, rocket kerosene, bottled gas and asphalt.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Propane</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_NaphthaVapour</li>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_KeroseneVapour</li>
+        <li>PhobosMatter_GasOil</li>
+        <li>PhobosMatter_GasOilVapour</li>
+        <li>PhobosMatter_Residue</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_NaphthaBoiling</li>
+        <li>PhobosReaction_KeroseneBoiling</li>
+        <li>PhobosReaction_GasOilBoiling</li>
+      </reactions>
+      <vessels>
+        <li><key>feed</key><label>crude tank</label><litres>600</litres><store>true</store><room>2100</room></li>
+        <li><key>kettle</key><label>furnace</label><litres>150</litres><wallKj>60</wallKj></li>
+        <li><key>column</key><label>column</label><litres>100</litres><wallKj>30</wallKj></li>
+        <li><key>hot</key><label>condenser's first pass</label><litres>16</litres><wallKj>8</wallKj></li>
+        <li><key>stripper</key><label>side stripper</label><litres>30</litres><wallKj>10</wallKj></li>
+        <li><key>cold</key><label>condenser's tail</label><litres>16</litres><wallKj>8</wallKj></li>
+        <li><key>gas</key><label>gas drum</label><litres>200</litres><store>true</store><room>40</room></li>
+        <li><key>kerosene</key><label>kerosene drum</label><litres>200</litres><store>true</store><room>1200</room></li>
+        <li><key>ends</key><label>chemfuel drum</label><litres>300</litres><store>true</store><room>2500</room></li>
+        <li><key>residue</key><label>asphalt drum</label><litres>300</litres><store>true</store><room>800</room></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>feedPump</key><kind>Mover</kind><from>feed</from><to>kettle</to><rating>70</rating><mostMoles>250</mostMoles>
+          <only><li>PhobosMatter_Propane</li><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li><li>PhobosMatter_Residue</li></only>
+        </li>
+        <li><key>furnace</key><kind>Heater</kind><to>kettle</to><rating>5</rating><setCelsius>360</setCelsius></li>
+        <li><key>kettleLagging</key><kind>Wall</kind><from>kettle</from><rating>0.004</rating></li>
+        <li>
+          <key>lightGas</key><kind>Mover</kind><from>hot</from><to>cold</to><rating>400</rating><inletBar>0.8</inletBar>
+          <only><li>PhobosMatter_Propane</li><li>PhobosMatter_NaphthaVapour</li><li>PhobosMatter_KeroseneVapour</li><li>PhobosMatter_GasOilVapour</li></only>
+        </li>
+        <li>
+          <key>overhead</key><kind>Mover</kind><from>column</from><to>hot</to><rating>400</rating><inletBar>0.9</inletBar>
+          <only><li>PhobosMatter_Propane</li><li>PhobosMatter_NaphthaVapour</li><li>PhobosMatter_KeroseneVapour</li><li>PhobosMatter_GasOilVapour</li></only>
+        </li>
+        <li>
+          <key>vapour</key><kind>Mover</kind><from>kettle</from><to>column</to><rating>400</rating><inletBar>1</inletBar>
+          <only><li>PhobosMatter_Propane</li><li>PhobosMatter_NaphthaVapour</li><li>PhobosMatter_KeroseneVapour</li><li>PhobosMatter_GasOilVapour</li></only>
+        </li>
+        <li><key>jacket</key><kind>Wall</kind><from>column</from><rating>0.15</rating><setCelsius>190</setCelsius></li>
+        <li>
+          <key>dieselDraw</key><kind>Mover</kind><from>column</from><to>ends</to><rating>400</rating>
+          <only><li>PhobosMatter_GasOil</li></only>
+        </li>
+        <li>
+          <key>reflux</key><kind>Mover</kind><from>column</from><to>kettle</to><rating>400</rating>
+          <only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li></only>
+        </li>
+        <li><key>firstPass</key><kind>Wall</kind><from>hot</from><rating>0.1</rating><setCelsius>135</setCelsius></li>
+        <li>
+          <key>keroseneDraw</key><kind>Mover</kind><from>stripper</from><to>kerosene</to><rating>400</rating><leastMoles>5</leastMoles><holdsBack><li>PhobosMatter_GasOil</li><li>PhobosMatter_Naphtha</li></holdsBack><heldBack>0.97</heldBack>
+          <only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only>
+        </li>
+        <li>
+          <key>heavyReturn</key><kind>Mover</kind><from>stripper</from><to>ends</to><rating>40</rating>
+          <only><li>PhobosMatter_GasOil</li></only>
+        </li>
+        <li>
+          <key>keroseneRun</key><kind>Mover</kind><from>hot</from><to>stripper</to><rating>400</rating>
+          <only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only>
+        </li>
+        <li><key>stripperHeat</key><kind>Heater</kind><to>stripper</to><rating>0.6</rating><setCelsius>150</setCelsius></li>
+        <li>
+          <key>stripped</key><kind>Mover</kind><from>stripper</from><to>cold</to><rating>400</rating><inletBar>0.9</inletBar>
+          <only><li>PhobosMatter_Propane</li><li>PhobosMatter_NaphthaVapour</li><li>PhobosMatter_KeroseneVapour</li><li>PhobosMatter_GasOilVapour</li></only>
+        </li>
+        <li><key>tail</key><kind>Wall</kind><from>cold</from><rating>0.1</rating></li>
+        <li>
+          <key>lightRun</key><kind>Mover</kind><from>cold</from><to>ends</to><rating>400</rating>
+          <only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only>
+        </li>
+        <li>
+          <key>gasOut</key><kind>Mover</kind><from>cold</from><to>gas</to><rating>100</rating><inletBar>1</inletBar>
+          <only><li>PhobosMatter_Propane</li></only>
+        </li>
+        <li>
+          <key>bottoms</key><kind>Mover</kind><from>kettle</from><to>residue</to><rating>40</rating><leastMoles>60</leastMoles>
+          <only><li>PhobosMatter_Residue</li></only>
+        </li>
+        <!-- What nothing takes is flared: the gas drum fills when no pipe joins its port, and the tail lets the rest go to the flare. -->
+        <li><key>flare</key><kind>Valve</kind><from>cold</from><rating>4</rating><opensAtBar>1.5</opensAtBar></li>
+      </devices>
+      <parts>
+        <li>
+          <key>coil</key><label>furnace tubes</label><description>Carry the crude through the furnace. As they coke up they pass less heat, and the column makes less.</description>
+          <wear><perDay>0.006</perDay><device>furnace</device><vessel>kettle</vessel><hardAbove>370</hardAbove><doublesEvery>30</doublesEvery></wear>
+          <does><li><at>furnace</at><figure>Rating</figure><failed>0</failed></li></does>
+        </li>
+        <li>
+          <key>pump</key><label>crude pump</label><description>Keeps the furnace fed with crude from the tank.</description>
+          <wear><perDay>0.006</perDay><device>feedPump</device></wear>
+          <does><li><at>feedPump</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>tubes</key><label>condenser tubes</label><description>Foul with tar as they work, and hold less heat back: kerosene slips past the first pass into the chemfuel.</description>
+          <wear><perDay>0.005</perDay><device>overhead</device></wear>
+          <does>
+            <li><at>firstPass</at><figure>Rating</figure><failed>0.2</failed></li>
+            <li><at>tail</at><figure>Rating</figure><failed>0.2</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>adjustment</key><label>cut adjustment</label><description>Where the first pass is held. It drifts warm as the column works, and lets kerosene through to the chemfuel drum.</description>
+          <wear><perDay>0.2</perDay><device>furnace</device></wear>
+          <does><li><at>firstPass</at><figure>SetCelsius</figure><from>0.7</from><to>0</to><failed>1.3</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>rate</key><label>firing</label><description>How hard the furnace is fired.</description><start>full</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>furnace</at><figure>Working</figure><set>0</set></li><li><at>feedPump</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>half</key><label>half</label><changes><li><at>furnace</at><figure>Rating</figure><times>0.5</times></li></changes></li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>kettle</key><label>furnace</label><kind>Celsius</kind><vessel>kettle</vessel><least>0</least><most>400</most>
+          <stages>
+            <li><to>300</to><label>warming</label></li>
+            <li><from>300</from><label>boiling</label></li>
+          </stages>
+        </li>
+        <li><key>made</key><label>kerosene made</label><kind>FlowPerDay</kind><device>keroseneDraw</device><substance>PhobosMatter_Kerosene</substance><decimals>1</decimals><least>0</least><most>120</most></li>
+        <li>
+          <key>purity</key><label>kerosene in its drum</label><kind>MassShare</kind><vessel>kerosene</vessel><substance>PhobosMatter_Kerosene</substance><least>0</least><most>100</most>
+          <stages>
+            <li><to>85</to><label>off cut</label><level>Watch</level><entered>The kerosene drum is taking too much of the other cuts: see to the condenser.</entered></li>
+            <li><from>85</from><label>clean</label></li>
+          </stages>
+        </li>
+        <li><key>power</key><label>heat drawn</label><kind>Kilowatts</kind><device>furnace</device><decimals>2</decimals><least>0</least><most>5</most></li>
+        <li>
+          <key>crude</key><label>crude left</label><kind>Kilograms</kind><vessel>feed</vessel><least>0</least><most>400</most>
+          <stages>
+            <li><to>0.5</to><label>none</label><level>Trouble</level></li>
+            <li><from>0.5</from><to>40</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left: the spaces are those painted_cutaway.py printed. The column's sump stands for the
+           furnace's vessel, and the pipe from the column to the side stripper for the condenser's run to it (agent's choice). -->
+      <picture>Phobos/Chemistry/Cutaways/CrudeColumn</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>feed</vessel><box><x>71</x><y>711</y><w>137</w><h>194</h></box></li>
+        <li><kind>Liquid</kind><vessel>feed</vessel><box><x>71</x><y>711</y><w>137</w><h>194</h></box></li>
+        <li><kind>Space</kind><vessel>kettle</vessel><box><x>621</x><y>718</y><w>130</w><h>186</h></box></li>
+        <li><kind>Liquid</kind><vessel>kettle</vessel><device>furnace</device><fullMoles>260</fullMoles><box><x>621</x><y>718</y><w>130</w><h>186</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>107</y><w>130</w><h>85</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>204</y><w>130</w><h>75</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>291</y><w>130</w><h>73</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>376</y><w>130</w><h>75</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>463</y><w>130</w><h>74</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>549</y><w>130</w><h>71</h></box></li>
+        <li><kind>Space</kind><vessel>column</vessel><box><x>621</x><y>632</y><w>130</w><h>74</h></box></li>
+        <li><kind>Smoke</kind><device>vapour</device><substance>PhobosMatter_GasOilVapour</substance><box><x>631</x><y>117</y><w>110</w><h>580</h></box></li>
+        <li><kind>Space</kind><vessel>stripper</vessel><box><x>875</x><y>401</y><w>69</w><h>66</h></box></li>
+        <li><kind>Space</kind><vessel>stripper</vessel><box><x>875</x><y>476</y><w>69</w><h>56</h></box></li>
+        <li><kind>Space</kind><vessel>stripper</vessel><box><x>875</x><y>541</y><w>69</w><h>56</h></box></li>
+        <li><kind>Space</kind><vessel>stripper</vessel><box><x>875</x><y>607</y><w>69</w><h>53</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>1083</x><y>284</y><w>221</w><h>77</h></box></li>
+        <li><kind>Liquid</kind><vessel>cold</vessel><box><x>1083</x><y>284</y><w>221</w><h>77</h></box></li>
+        <li><kind>Space</kind><vessel>kerosene</vessel><box><x>984</x><y>724</y><w>77</w><h>173</h></box></li>
+        <li><kind>Liquid</kind><vessel>kerosene</vessel><box><x>984</x><y>724</y><w>77</w><h>173</h></box></li>
+        <li><kind>Space</kind><vessel>ends</vessel><box><x>1144</x><y>703</y><w>88</w><h>194</h></box></li>
+        <li><kind>Liquid</kind><vessel>ends</vessel><box><x>1144</x><y>703</y><w>88</w><h>194</h></box></li>
+        <li><kind>Space</kind><vessel>residue</vessel><box><x>1324</x><y>627</y><w>132</w><h>271</h></box></li>
+        <li><kind>Liquid</kind><vessel>residue</vessel><box><x>1324</x><y>627</y><w>132</w><h>271</h></box></li>
+        <li>
+          <kind>Flow</kind><device>feedPump</device><substance>PhobosMatter_GasOil</substance><over>true</over>
+          <path><li><x>215</x><y>905</y></li><li><x>600</x><y>905</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>overhead</device><substance>PhobosMatter_KeroseneVapour</substance><over>true</over>
+          <path><li><x>690</x><y>70</y></li><li><x>690</x><y>22</y></li><li><x>960</x><y>22</y></li><li><x>960</x><y>90</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>keroseneRun</device><substance>PhobosMatter_Kerosene</substance><over>true</over>
+          <path><li><x>785</x><y>485</y></li><li><x>855</x><y>485</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>keroseneDraw</device><substance>PhobosMatter_Kerosene</substance><over>true</over>
+          <path><li><x>950</x><y>640</y></li><li><x>1025</x><y>640</y></li><li><x>1025</x><y>690</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>lightRun</device><substance>PhobosMatter_Naphtha</substance><over>true</over>
+          <path><li><x>1185</x><y>380</y></li><li><x>1185</x><y>670</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>gasOut</device><substance>PhobosMatter_Propane</substance><over>true</over>
+          <path><li><x>1310</x><y>320</y></li><li><x>1360</x><y>320</y></li><li><x>1360</x><y>230</y></li><li><x>1450</x><y>230</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>bottoms</device><substance>PhobosMatter_Residue</substance><over>true</over>
+          <path><li><x>690</x><y>935</y></li><li><x>690</x><y>965</y></li><li><x>1390</x><y>965</y></li><li><x>1390</x><y>935</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>140</x><y>660</y></at><reading>crude</reading></li>
+        <li><at><x>686</x><y>800</y></at><reading>kettle</reading></li>
+        <li><at><x>410</x><y>720</y></at><reading>power</reading></li>
+        <li><at><x>1022</x><y>670</y></at><reading>made</reading></li>
+        <li><at><x>1022</x><y>990</y></at><reading>purity</reading></li>
+        <li><at><x>265</x><y>980</y></at><part>pump</part></li>
+        <li><at><x>410</x><y>830</y></at><part>coil</part></li>
+        <li><at><x>1175</x><y>40</y></at><part>tubes</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>kettle</vessel><label>furnace</label></li>
+      </portholes>
+    </view>
+    <map>
+      <width>768</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Gauge</kind><vessel>kerosene</vessel><box><x>490</x><y>430</y><w>54</w><h>8</h></box></li>
+      </looks>
+    </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>furnace</li></devices><sound>PhobosChemistry_CrudeColumn</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <!-- One unit of Rimefeller's crude stands for 0.8 kg, and one of its chemfuel 0.8 kg, as at the kerosene still (authored). A unit of rocket kerosene, and a block
+         of asphalt, is a kilogram. -->
+    <links>
+      <li>
+        <vessel>feed</vessel><network>Rimefeller:crude</network><substance>PhobosMatter_Residue</substance><kilograms>0.8</kilograms><unitsPerHour>40</unitsPerHour>
+        <mixture>
+          <li><substance>PhobosMatter_Propane</substance><share>0.02</share></li>
+          <li><substance>PhobosMatter_Naphtha</substance><share>0.20</share></li>
+          <li><substance>PhobosMatter_Kerosene</substance><share>0.12</share></li>
+          <li><substance>PhobosMatter_GasOil</substance><share>0.23</share></li>
+          <li><substance>PhobosMatter_Residue</substance><share>0.43</share></li>
+        </mixture>
+      </li>
+      <li>
+        <vessel>ends</vessel><network>Rimefeller:chemfuel</network><substance>PhobosMatter_Naphtha</substance><with><li>PhobosMatter_GasOil</li><li>PhobosMatter_Kerosene</li></with>
+        <kilograms>0.8</kilograms><gives>true</gives><unitsPerHour>60</unitsPerHour>
+      </li>
+    </links>
+    <hatches>
+      <li><vessel>kerosene</vessel><substance>PhobosMatter_Kerosene</substance><gives>true</gives><load>20</load><goods><li><thing>PhobosRocketKerosene</thing><kilograms>1</kilograms></li></goods></li>
+      <li><vessel>residue</vessel><substance>PhobosMatter_Residue</substance><gives>true</gives><load>40</load><goods><li><thing>PhobosAsphalt</thing><kilograms>1</kilograms></li></goods></li>
+      <li>
+        <vessel>ends</vessel><substance>PhobosMatter_Naphtha</substance><with><li>PhobosMatter_GasOil</li><li>PhobosMatter_Kerosene</li></with><gives>true</gives><load>25</load>
+        <goods><li><thing>Chemfuel</thing><kilograms>0.8</kilograms></li></goods>
+      </li>
+    </hatches>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_BottledGas</gas><role>Gives</role><cell>(-2,0)</cell><side>West</side><flange>(-2.6,0.1)</flange></li>
+    </ports>
+    <services>
+      <li>
+        <part>coil</part><costList><Steel>40</Steel><ComponentIndustrial>3</ComponentIndustrial></costList><work>3000</work><constructionSkill>7</constructionSkill><coolVessel>kettle</coolVessel><coolBelow>60</coolBelow>
+      </li>
+      <li>
+        <part>pump</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>tubes</part><costList><Steel>40</Steel></costList><work>2000</work><constructionSkill>5</constructionSkill><coolVessel>hot</coolVessel><coolBelow>60</coolBelow>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

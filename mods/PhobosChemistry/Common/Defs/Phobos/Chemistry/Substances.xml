@@ -397,4 +397,41 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <!-- The crude column's lightest and heaviest cuts (Chemistry 0.4.0; fractional-distillation.md, FD4). Neither boils or condenses in the column, so each has one
+       phase only: propane stays a gas at every temperature the column has, and the residue stays a liquid below its boiling point, above the furnace's. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Propane</defName>
+    <label>gas cut</label>
+    <description>The lightest cut of crude oil, bottled gas's range, stood for by propane. It is a gas at any heat a still has.</description>
+    <source>Formation and entropy: those the NIST Chemistry WebBook prints for propane gas. Heat capacity: authored, a mean over 300 to 700 K of NIST's figures, held level.</source>
+    <colour>(204, 214, 226)</colour>
+    <figures>
+      <formula>C3H8</formula>
+      <phase>Gas</phase>
+      <formationKj>-104.7</formationKj>
+      <entropy>270.3</entropy>
+      <heat>
+        <li><from>200</from><to>900</to><a>100</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Residue</defName>
+    <label>residue</label>
+    <description>What is left of crude oil when everything that boils has gone: heavy oil and bitumen, stood for by triacontane. It becomes asphalt.</description>
+    <source>Formation, entropy and heat capacity: authored, carried on from n-hexadecane's (NIST Chemistry WebBook) by each further carbon's share along the alkanes; no table prints them for the liquid. Density: near that of the molten wax.</source>
+    <colour>(38, 34, 32)</colour>
+    <figures>
+      <formula>C30H62</formula>
+      <phase>Liquid</phase>
+      <formationKj>-817</formationKj>
+      <entropy>886</entropy>
+      <density>0.81</density>
+      <heat>
+        <li><from>250</from><to>800</to><a>942</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
 </Defs>

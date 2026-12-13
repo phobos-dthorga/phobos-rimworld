@@ -68,6 +68,26 @@ public class RocketFuelPlantTests
     }
 
     [Fact]
+    public void The_crude_column_splits_crude_into_its_cuts()
+    {
+        const string Column = "PhobosPlant_CrudeColumn";
+        (double drum, double chemfuel, double kilowatts, PlantRun run) = Make(Column, "kerosene", Cuts, "ends", Cuts, 2, 3);
+        (double kerosene, double asphalt, _, _) = Make(Column, "kerosene", new[] { "PhobosMatter_Kerosene" }, "residue", new[] { "PhobosMatter_Residue" }, 2, 3);
+        (double gas, double residueDrum, _, PlantRun after) = Make(Column, "gas", new[] { "PhobosMatter_Propane" }, "residue", Cuts.Append("PhobosMatter_Residue").ToArray(), 2, 3);
+        double crude = (drum + chemfuel + gas + residueDrum);
+        double purity = kerosene / drum;
+        output.WriteLine($"crude {crude:F0} kg/day: kerosene drum {drum:F1} ({purity:P1} kerosene), chemfuel {chemfuel:F1}, gas {gas:F1}, asphalt {asphalt:F1} " +
+            $"({asphalt / residueDrum:P1} residue), {kilowatts:F2} kW, furnace {C(run, "kettle"):F0} C, column {C(run, "column"):F0} C, first pass {C(run, "hot"):F0} C");
+        foreach (string v in new[] { "feed", "kettle", "column", "hot", "stripper", "cold" }) output.WriteLine(Holds(run, v));
+        Assert.InRange(crude, 150, 600);
+        Assert.InRange(kerosene, 15, 90);
+        Assert.InRange(purity, 0.85, 1);
+        Assert.InRange(asphalt / residueDrum, 0.9, 1);
+        Assert.InRange(chemfuel / crude, 0.3, 0.55);
+        Assert.InRange(kilowatts, 1, 6);
+    }
+
+    [Fact]
     public void The_air_plant_makes_liquid_oxygen_and_sends_its_nitrogen_out()
     {
         (double oxygen, double nitrogen, double kilowatts, PlantRun run) = Make(AirPlant, "oxygen", new[] { "PhobosMatter_LiquidOxygen" }, "nitrogen", new[] { "PhobosMatter_Nitrogen" }, 2, 3);

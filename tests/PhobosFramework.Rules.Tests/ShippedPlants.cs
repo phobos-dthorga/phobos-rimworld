@@ -150,6 +150,15 @@ public static class ShippedPlants
                 Array.Clear(run.VesselOf("kerosene").Moles);
                 Array.Clear(run.VesselOf("ends").Moles);
                 break;
+            case "PhobosPlant_CrudeColumn":
+                // 300 kg of crude in its tank, split as its pipeline link splits it; every drum emptied, as the pipeline, the gas pipes and haulers would.
+                Fill("feed", "Propane", 136);
+                Fill("feed", "Naphtha", 599);
+                Fill("feed", "Kerosene", 211);
+                Fill("feed", "GasOil", 305);
+                Fill("feed", "Residue", 305);
+                foreach (string drum in new[] { "kerosene", "ends", "residue", "gas" }) Array.Clear(run.VesselOf(drum).Moles);
+                break;
             case "PhobosPlant_CryogenicAirPlant":
                 Array.Clear(run.VesselOf("nitrogen").Moles);
                 Array.Clear(run.VesselOf("oxygen").Moles);

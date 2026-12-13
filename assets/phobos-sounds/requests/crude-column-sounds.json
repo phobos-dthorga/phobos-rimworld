@@ -1,0 +1,14 @@
+[
+  {
+    "name": "rf-crude-column",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [291, 292, 293],
+    "loop": true,
+    "prompt": "A small oil refinery column at work: the deep, steady roar of a furnace burner muffled inside a steel firebox, a low rolling boil of heavy oil, and a faint even rush of vapour rising through a tall steel column, heard from a few metres away. Low pitched, even and unbroken, no high whine, no hiss bursts, no clanks. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "why": "S259, the crude column at work (loop) (docs/development/fractional-distillation.md, FD4). Candidates for the owner's pick on the Picks page, 14 Dec 2026",
+      "sound": "S259"
+    }
+  }
+]

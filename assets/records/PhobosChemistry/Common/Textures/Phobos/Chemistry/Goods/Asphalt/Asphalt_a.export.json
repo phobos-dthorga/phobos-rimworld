@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt/Asphalt_a.png",
+  "source": "assets/phobos-chemistry/generated/asphalt-goods/asphalt-goods-2.png",
+  "source_sha256": "5d28af11ab08446e08102af307f69f384404481ecc58c9c59ccb0e355d9b2957",
+  "target_sha256": "8583816e006d38b6514b1b71fe92132c66ab509e597366871b2f2406e23217be",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-14T05:35:08",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

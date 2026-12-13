@@ -109,6 +109,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
     /// <summary>What has happened to it, newest first.</summary>
     public readonly PlantLog Log = new();
+    /// <summary>What stopped each link at the last look; nothing is kept in the save, as the next look finds it again.</summary>
+    [Unsaved]
+    string?[] linkTrouble = Array.Empty<string?>();
 
     // ---- A holder of any gas ----
 
@@ -255,6 +258,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         {
             if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24);
         }
+        List<PlantLink> links = Props.plant.links;
+        if (linkTrouble.Length != links.Count) linkTrouble = new string?[links.Count];
+        // A link's pumps are the plant's own, and stop with its power.
+        for (int i = 0; i < links.Count; i++) linkTrouble[i] = hasPower ? links[i].Move(plant, parent, hours) : null;
         plant.WearFactor = WearFactor;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
@@ -401,6 +408,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
+        foreach (string? trouble in linkTrouble)
+        {
+            if (trouble != null) text.AppendLine(trouble);
+        }
         if (parent.Spawned && Ports.Count > 0)
         {
             MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();

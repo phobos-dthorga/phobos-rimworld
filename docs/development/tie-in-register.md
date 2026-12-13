@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **115 tie-in folders across ten mods** (recounted 12 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
-  Medical 7, Farming 2, Chemistry 1, Radio Framework 11, Water Tap 1, Weather 1; 154 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **117 tie-in folders across ten mods** (recounted 14 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 12,
+  Medical 7, Farming 2, Chemistry 2, Radio Framework 11, Water Tap 1, Weather 1; 156 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -41,6 +41,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The shared plumbing reader and the plumbing laid beneath our things; its biosolids feed a field's soil (0.434.0) | C# + XML | `Mods/DubsBadHygiene/1.7`, `Mods/DubsBadHygiene/Common` |
 | Vehicle Framework + Dubs Bad Hygiene | Vehicles take water from plumbing; tanker ports for plumbing and septic tanks; the survey truck's groundwater sensor; hidden plumbing beneath a parked trailer that takes water (0.111.0) | C# | `Mods/VehiclesHygiene/1.7` |
 | Vehicle Framework + Rimefeller (`dubwise.rimefeller`) | The drill rig's oil-well job; the parked tanker lays Rimefeller's hidden pipeline and pumps crude and chemfuel through it (0.109.0, SD4) | C# | `Mods/VehiclesRimefeller/1.7` |
+| Rimefeller (`dubwise.rimefeller`) | Names its oil pipeline's crude and chemfuel networks for plant links, so a plant can draw from and give to them; nothing of Rimefeller's changes (0.670.0, FD4) | C# | `Mods/PlantsRimefeller/1.7` |
 | Vehicle Framework + Vanilla Expanded Framework (`OskarPotocki.VanillaFactionsExpanded.Core`) | Parked tankers and rigs join its pipe networks; vehicles refuel from a chemfuel line | C# | `Mods/VehiclesPipes/1.7` |
 | Vehicle Framework + Vanilla Expanded Framework | The vehicle garage outpost and its button on vehicle caravans | C# + XML | `Mods/VehiclesOutposts` |
 | Vehicles at Work (`shengchipangxieyaotuke.vehiclesatwork`) | Its trips leave out vehicles our systems refuse to move, and a called-off trip gives our reason (0.108.4, SD1, VW1); a vehicle with a depot bay is parked in it when it brings one home, and a bay counts as a lot for its Drive work (0.176.0, VW2); its Drive work fetches drivers for our waiting errands, its drivers lists are obeyed, and its trips leave a waiting truck alone (0.177.0, VW3); its trips stop clear of fires (0.403.0, VW9) | C#, by name; XML (`Mods/VehiclesAtWork`) | `src/PhobosFramework.Vehicles/Service/VehiclesAtWorkPatches.cs` |
@@ -123,6 +124,7 @@ The mod needs D'thorga Framework alone. Its code is there.
 | With | What it does | Where |
 | --- | --- | --- |
 | Dubs Bad Hygiene | The hydrogen cell takes its water from the plumbing in place of its own shallow well, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
+| Rimefeller (`dubwise.rimefeller`) | The crude column (0.4.0, FD4): crude from Rimefeller's oil pipeline split into chemfuel back into it, rocket kerosene, asphalt and bottled gas; asphalt burns in the wood-fired generator. Rimefeller's own refinery is untouched | `Mods/Rimefeller`; the pipeline through D'thorga Framework's PlantsRimefeller tie-in |
 
 **With D'thorga Farming** nothing switches on: quicklime and urea are D'thorga Framework's goods, and Farming spreads them whoever made them.
 

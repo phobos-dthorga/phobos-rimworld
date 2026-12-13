@@ -3,6 +3,11 @@
   <!-- Buildings with a plant of vessels, parts and reactions (Framework 0.423.0). -->
   <PhobosPlant_ReadingLine>{READING}: {STAGE}</PhobosPlant_ReadingLine>
   <PhobosPlant_WantsLighting>Its fire is out. Somebody must light it.</PhobosPlant_WantsLighting>
+  <!-- A store joined to another mod's network (Framework 0.670.0): {NETWORK} is its name, such as "Rimefeller's oil pipeline". -->
+  <PhobosPlant_LinkUnjoined>Not joined to {NETWORK}.</PhobosPlant_LinkUnjoined>
+  <PhobosPlant_LinkEmpty>Nothing to take from {NETWORK}.</PhobosPlant_LinkEmpty>
+  <PhobosPlant_LinkFull>No room in {NETWORK}.</PhobosPlant_LinkFull>
+  <PhobosPlant_RimefellerPipeline>Rimefeller's oil pipeline</PhobosPlant_RimefellerPipeline>
 
   <!-- The window (Framework 0.424.0): the machine cut open, its readings and its parts. -->
   <PhobosPlant_Button>Look inside</PhobosPlant_Button>

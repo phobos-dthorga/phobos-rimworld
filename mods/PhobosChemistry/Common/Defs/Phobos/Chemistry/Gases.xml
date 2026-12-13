@@ -29,4 +29,11 @@
     <colour>(240, 200, 70)</colour>
     <substances><li>PhobosMatter_LiquidAmmonia</li></substances>
   </Phobos.Framework.Plants.PhobosGasDef>
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_BottledGas</defName>
+    <label>bottled gas</label>
+    <description>The crude column's gas cut: propane and butane. It burns well, and a gas holder keeps it; nothing on the pipes burns it yet.</description>
+    <colour>(232, 196, 120)</colour>
+    <substances><li>PhobosMatter_Propane</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
 </Defs>

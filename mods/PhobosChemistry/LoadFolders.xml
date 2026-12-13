@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
   <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). D'thorga Framework is required and holds all the code; this mod is data, pictures and sounds.
-       The hydrogen cell's water from the plumbing loads only with Dubs Bad Hygiene. -->
+       The hydrogen cell's water from the plumbing loads only with Dubs Bad Hygiene, and the crude column only with Rimefeller. -->
   <v1.7>
     <li>/</li>
     <li>Common</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene</li>
+    <!-- 0.4.0: the crude column, on Rimefeller's oil pipeline. -->
+    <li IfModActive="dubwise.rimefeller">Mods/Rimefeller</li>
   </v1.7>
 </loadFolders>

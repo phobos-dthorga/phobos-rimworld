@@ -45,6 +45,8 @@ static class Chem
         new("Kerosene", "C12H26", MatterPhase.Liquid, -335.0, 532.41, 0.75, new HeatRange(250, 800, 376)),
         new("GasOilVapour", "C16H34", MatterPhase.Gas, -374.8, 778.4, 0, new HeatRange(250, 800, 502)),
         new("GasOil", "C16H34", MatterPhase.Liquid, -426.0, 686.97, 0.773, new HeatRange(250, 800, 502)),
+        new("Propane", "C3H8", MatterPhase.Gas, -104.7, 270.3, 0, new HeatRange(200, 900, 100)),
+        new("Residue", "C30H62", MatterPhase.Liquid, -817, 886, 0.81, new HeatRange(250, 800, 942)),
         // Air as liquids (FD2): placed from the gas with the heat of boiling at the boiling point (NIST), so each boils there at 1 bar.
         new("LiquidO2", "O2", MatterPhase.Liquid, -1.864, 158.047, 1.141, new HeatRange(54, 155, 53)),
         new("LiquidN2", "N2", MatterPhase.Liquid, 0.588, 157.238, 0.807, new HeatRange(63, 126, 57)),

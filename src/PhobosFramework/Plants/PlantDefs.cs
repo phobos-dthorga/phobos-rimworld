@@ -76,6 +76,8 @@ public class PhobosPlantDef : Def
     /// <summary>Where people bring goods and take them away, and which stores fill themselves (Framework 0.426.0).</summary>
     public List<PlantHatch> hatches = new();
     public List<PlantWell> wells = new();
+    /// <summary>Stores joined to another mod's own network (Framework 0.670.0): Rimefeller's crude in, its chemfuel out.</summary>
+    public List<PlantLink> links = new();
     /// <summary>What mending each part takes. A part with none could never be mended, so every one has it.</summary>
     public List<PlantPartService> services = new();
     /// <summary>The part that is an adjustment, which somebody sees to with their head (Framework 0.438.0); none, and it needs nobody.</summary>
@@ -90,6 +92,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in sounds.SelectMany(sound => sound.ConfigErrors(plant))) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in links.SelectMany(link => link.ConfigErrors(plant))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
         foreach (string problem in care?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
         foreach (PartSpec part in plant.parts)

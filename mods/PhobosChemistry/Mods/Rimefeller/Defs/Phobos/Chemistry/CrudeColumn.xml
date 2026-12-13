@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The crude column (Chemistry 0.4.0; docs/development/fractional-distillation.md, FD4), loaded only with Rimefeller: the owner's cards of 13 Dec 2026 ("the
+       full column needs Rimefeller's crude") and 14 Dec 2026 ("keep Rimefeller's refinery untouched"). It stands on Rimefeller's own oil pipeline, as
+       Rimefeller's power plants do, takes its crude and sends the light cuts back into it as chemfuel. Rimefeller's own buildings are left as they are.
+       Sizes, costs and prices are authored [A]. -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosAsphalt</defName>
+    <label>asphalt</label>
+    <description>The black residue of crude oil once everything that boils has gone, cast in paper-wrapped blocks. It burns slowly and hot, and it is what roads were made of.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Asphalt</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0.2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CrudeColumn</defName>
+    <label>crude column</label>
+    <description>A small refinery on Rimefeller's oil pipeline. A furnace heats the crude, and a tall column splits it as it boils: the light cuts go back into the pipeline as chemfuel, a side stripper cleans the middle cut into rocket kerosene, the gas goes out by pipe or is flared, and the black residue that never boils comes out as asphalt.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CrudeColumn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.4,4.267)</drawSize>
+    </graphicData>
+    <size>(6,4)</size>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Mass>1600</Mass>
+    </statBases>
+    <costList><Steel>450</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CrudeDistillation</li></researchPrerequisites>
+    <uiOrder>90</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>40</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CrudeColumn</plant></li>
+      <!-- Rimefeller's own pipe part: the column joins the pipeline under it, as Rimefeller's power plants do. -->
+      <li Class="Rimefeller.CompProperties_Pipe" />
+    </comps>
+  </ThingDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_CrudeDistillation</defName>
+    <label>crude distillation</label>
+    <description>A crude column on Rimefeller's oil pipeline: crude split by boiling into chemfuel, rocket kerosene, bottled gas and asphalt.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>3000</baseCost>
+    <researchViewX>13</researchViewX>
+    <researchViewY>4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_RocketPropellants</li>
+      <li>ChemfuelRefining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

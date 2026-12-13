@@ -6,7 +6,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRocketKerosene</defName>
     <label>rocket kerosene</label>
-    <description>Kerosene cut narrow from chemfuel and kept clean, in a steel flask. A rocket burns it in liquid oxygen. Like any fuel it burns, and a flask in a fire bursts.</description>
+    <description>Kerosene cut narrow from chemfuel or crude oil and kept clean, in a steel flask. A rocket burns it in liquid oxygen. Like any fuel it burns, and a flask in a fire bursts.</description>
     <tickerType>Normal</tickerType>
     <graphicData>
       <texPath>Phobos/Chemistry/Goods/RocketKerosene</texPath>

@@ -375,6 +375,7 @@ what was done about what had been measured on it.
 | S256 | A newspaper's pages turned | GZ7 (Radio Framework 0.405.0) | **Shipped, the owner's pick, Radio Framework 0.405.0**: try 263 of three (the Picks page, 12 Dec 2026), the agent's stand-in already, as `Gazette/PagesTurned.ogg`, 8 dB under the game's smithing; played once as a colonist opens a copy |
 | S257 | A kerosene still boiling chemfuel | FD1 (Chemistry 0.3.0) | **Shipped, the agent's stand-in, Chemistry 0.3.0**: try 281 of three, picked overnight by its measurements (the only one with no gap or sharp attack at its loop), as `Chemistry/KeroseneStill.ogg`, 6 dB under the game's chemfuel generator; offered on the Picks page for the owner's pick. fractional-distillation.md |
 | S258 | A cryogenic air plant's compressor and turbine | FD2 (Chemistry 0.3.0) | **Shipped, the agent's stand-in, Chemistry 0.3.0**: try 283 of three, picked overnight (no flags, the closest loop), as `Chemistry/CryogenicAirPlant.ogg`, 3 dB under the game's chemfuel generator; offered on the Picks page for the owner's pick. fractional-distillation.md |
+| S259 | A crude column's furnace and boiling column | FD4 (Chemistry 0.4.0) | **Shipped, the agent's stand-in, Chemistry 0.4.0**: try 292 of three (no flags, the closest loop; 293 flagged for its loop's bump), as `Chemistry/CrudeColumn.ogg`, 3 dB under the game's chemfuel generator; offered on the Picks page for the owner's pick. fractional-distillation.md |
 
 ## Made ahead of their features (night 25, 5 Dec 2026)
 

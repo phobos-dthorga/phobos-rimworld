@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.670.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A plant can draw from another mod's pipe network, and give to one** (FD4 in fractional-distillation.md): a plant's link moves a
+  substance between one of its stores and a network named in its blueprint, at a set rate, and its window says when the network is not
+  joined, is empty or is full. With Rimefeller active, a new tie-in names Rimefeller's oil pipeline, its crude and its chemfuel; nothing
+  of Rimefeller's own changes.
+- **For modders**: a plant blueprint's links (PlantLink: vessel, network, substance or a mixture by mass, kilograms a unit, gives, units an
+  hour), IPlantNetwork and PlantNetworks.Register for any mod's network, and PlantLinkRule.Units.
+
+### Save compatibility
+
+- Safe both ways: a link keeps nothing of its own in the save.
+
 ## [0.669.0] - 2026-12-13 - Draft
 
 No setting is new or changed.
