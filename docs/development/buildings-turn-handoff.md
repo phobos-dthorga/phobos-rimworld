@@ -101,10 +101,12 @@ Every choice below is the **agent's choice**, for the owner to revise.
 
 ## Tonight
 
-1. **The paid side pictures, the owner's press** (no graphics card): `assets/phobos-vehicles/requests/harbour-sides-paid.json` is in
-   `config/art.json`'s `waiting`: three side views (chalkboard, mast, screen), two tries each, at most about US$2.78 by the dry run.
-   Pick one each on the Picks page.
-2. **Graphics card, a few minutes, after the picks**: the background AI over the picked masters (`clean_backgrounds.py masks`, or
-   `--cpu` while playing), then export as `BoardChalk_east.png`, `BoardMast_east.png` and `BoardScreen_east.png`.
-3. **Then a session**: rename the three front pictures to `_north`, set the board to `Graphic_Multi` (south falls back to north, west to
-   east mirrored), and give the two looks side pictures, which needs `PhobosUpgradeLook` to take a picture per side.
+1. **Done, 13 Dec 2026, on the owner's go ("You may begin the GPU queue"):** the six paid side views were made, about US$0.23 of a
+   US$3 cap (`assets/phobos-vehicles/generated/run-20261213-1711.md`); every try reads as the same object seen end-on. The background
+   AI has looked at all six, and their cards are offered on the Picks page (`K:\phobos-rimworld\art\cards\harbour-sides-paid\`),
+   the chalkboard and screen at 172 by 256 and the mast at 256 by 384, the scale of their fronts. The request left `waiting`.
+2. **The owner picks one of each** on the Picks page.
+3. **Then a session**: export each pick as `BoardChalk_east.png`, `BoardMast_east.png` and `BoardScreen_east.png` (`ship_picks.py`,
+   which also takes the tries to the art branches), rename the three front pictures to `_north`, set the board to `Graphic_Multi`
+   (south falls back to north, west to east mirrored) with a draw size per side, and give the two looks side pictures, which needs
+   `PhobosUpgradeLook` to take a picture per side.
