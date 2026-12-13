@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosWaterTap/CHANGELOG.md",
   "doc": "Workshop cards from the mod’s own shipped textures.",
   "folder": "images",
   "cards": [

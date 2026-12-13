@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosChemistry/CHANGELOG.md",
   "doc": "Workshop cards from Chemistry’s own shipped textures.",
   "folder": "images",
   "cards": [

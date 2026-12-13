@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosPatches/CHANGELOG.md",
   "doc": "Workshop cards, using only this mod’s shipped textures.",
   "folder": "images",
   "cards": [

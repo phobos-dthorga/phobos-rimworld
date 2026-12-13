@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosFramework/CHANGELOG.md",
   "doc": "D'thorga Framework's Workshop page pictures, drawn by phobos-modkit's workshop-cards draw (the owner's choice of 30 Nov 2026: pictures first, text behind). Scene sources are the owner's picks of 30 Nov 2026 from the paid tries (assets/phobos-previews/requests/workshop-framework-paid.json); their masters are on the art-masters branch, so a fresh clone draws again after fetching them from there. Screenshots are the owner's own.",
   "crest": "docs/reference/images/dthorga-crest.png",
   "folder": "images",

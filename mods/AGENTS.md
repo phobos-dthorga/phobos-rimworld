@@ -33,7 +33,9 @@ for word; the root's rules apply here too.
   (`python -m phobos_modkit workshop-cards draw --root ../../.. --list workshop/<Mod>/cards.json`, from
   `external/phobos-modkit/python`; `--out` to look first; kit 1.241.0), never by hand: painted scenes (paid, picked by the
   owner), the owner's own screenshots and grids of the mods' own textures, with every word laid on by script, never generated, so
-  the whole set is drawn again at each release. They live in `workshop/<Mod>/images/` with their
+  the whole set is drawn again at each release. **Before a release, `workshop-cards check --root ../../..` says which pictures are
+  out of date** (a source, a card's words or a count moved), which tiles are blank, and how many of the mod's versions came since
+  each was drawn (each list names its `changelog`); kit 1.242.0. They live in `workshop/<Mod>/images/` with their
   records, and the page names them under the catalogue's `imageBase`, which the page check holds to committed files.
 - **Ludeon's EULA** governs every mod: free, with no ads or calls to action of any kind (no donation links
   inside a mod), clearly presented as community-created, and never bundled with the game or its expansions. Every

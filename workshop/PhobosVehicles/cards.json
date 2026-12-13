@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosVehicles/CHANGELOG.md",
   "doc": "Fleet cards assembled from the mod’s shipped vehicle textures and paint masks.",
   "folder": "images",
   "cards": [

@@ -1,4 +1,5 @@
 {
+  "changelog": "mods/PhobosRadioFramework/CHANGELOG.md",
   "doc": "Dense Workshop cards drawn from Radio Framework’s own shipped textures and player guide.",
   "folder": "images",
   "cards": [

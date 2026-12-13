@@ -117,7 +117,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | A mod's Workshop page, comments, a collection | `python scripts/workshop-research.py` |
 | A mod's version, everywhere it is written | `python scripts/release.py constants` |
 | A mod's Workshop page, change notes and upload state | `python scripts/workshop.py` (`status`, `show`, `notes`) |
-| A mod's Workshop page pictures, drawn from its `workshop/<Mod>/cards.json` | `python -m phobos_modkit workshop-cards draw --root ../../.. --list LIST` (from `external/phobos-modkit/python`; `--out` to look first) |
+| A mod's Workshop page pictures, drawn from its `workshop/<Mod>/cards.json`; which pictures are out of date, blank tiles, versions since drawing | `python -m phobos_modkit workshop-cards draw --root ../../.. --list LIST` (`--out` to look first); `workshop-cards check --root ../../..` (from `external/phobos-modkit/python`) |
 | What updating or going back would change | `python scripts/installs.py` |
 | The code behind a changelog entry | `python scripts/changes.py` |
 | What happened to our mods over time | `python scripts/history.py` |
