@@ -1,6 +1,6 @@
 # Mail and data from anywhere: the networked desk, patient records and devices far from home (14 Dec 2026)
 
-**Status (14 Dec 2026):** design only; no code, Def, setting or picture is added by this record. The owner's seven cards are answered ([below](#the-owners-cards-14-dec-2026)); rows RMD1 to RMD29 and the cross-links X1 to X50 are proposals, each waiting for the owner's word, with the networked desk chosen as the first slice.
+**Status (14 Dec 2026):** design only; no code, Def, setting or picture is added by this record. The owner's seven cards and the four that followed are answered ([below](#the-owners-cards-14-dec-2026)); rows RMD1 to RMD29 and the cross-links X1 to X50 are proposals, each waiting for the owner's word, with the networked desk chosen as the first slice.
 
 **Where it came from.** The owner, 14 Dec 2026 [O]: "I want to introduce the idea of being able to use a computer (via our computers
 and servers) to be able to access/read/write/etc Mail & Data, remotely, but on the same map, without having to access a radio terminal
@@ -68,7 +68,20 @@ Every option as it was offered; **bold** is the choice. The agent's lean is mark
 | 6 | What does a device show when the way home is down? | **What it last fetched**, marked with its age; what is written waits (the agent's lean) · Nothing without a link · Mail kept, files not | **What it last fetched** |
 | 7 | Which slice first, on the owner's word? | **The networked desk** (the agent's lean) · Patient records · The pocket terminal · The way-finder alone | **The networked desk** |
 
+**Four more, the same day**, first written as open questions and then put to the owner as cards:
+
+| | Question | Offered | The owner's answer |
+| --- | --- | --- | --- |
+| 8 | What does a doctor gain from having read a patient's chart (RMD12)? | **A little better treatment**: about a tenth better quality [A] for that patient, shown as "chart read", behind its own setting, on (the agent's lean) · Fewer mistakes, same quality: a doctor who has read it never repeats what it warns of · Nothing: a record only | **A little better treatment** |
+| 9 | Does voice at a desktop need a fitted part (RMD7)? | **Every desktop**: any powered desktop on a network with a working station carries voice; no part, no picture (the agent's lean) · A fitted part: a headset in a free slot, made at the fabrication bench | **Every desktop** |
+| 10 | May a control-room desk switch a machine, or only read it (X15)? | Read only, with switching given its own cards later (the agent's lean) · **Switch too**: a desk may start and stop a machine on its network, and the machine says where it was switched from · Switch, only where a control part is fitted | **Switch too** (against the agent's lean) |
+| 11 | How much does a device keep (RMD24)? | **Text, records and a few pictures**: about 64 MB [A], the oldest unpinned going first (the agent's lean) · Text and records only: about 1 MB [A] · By the memory fitted, in a slot | **Text, records and a few pictures** |
+
 **What they change** [A, from the answers]:
+
+- **Card 10 makes the control room a place of work, and a target.** Switching from a desk is a new power for the player, so it is
+  graded and given a setting ([X15](#the-networked-desk-meets)). What an enemy at a desk, or a rogue persona core, may do with it is
+  **not designed here**: it needs its own cards before either is built.
 
 - **Card 1 makes the radio room a machine room.** With voice too, the radios stand where the antennas are and people work where they
   live. So the station's channels, noise and power matter more, and its room matters less.
@@ -91,7 +104,7 @@ touches and when it runs (the radio's rule: a feature with no cost written is no
 | RMD4 | **Voice at a desktop** [O]. A call is carried over the network to a headset at the desktop. It still takes one channel of its station, and the station's radio, antenna and margin decide the call | **Lets** a doctor take radio advice at the bedside, and the watch be kept from a warm room. **Stops** nothing. **Changes** the radio room into a machine room. **Noticed by** the channel ledger, and by listeners: the call is as loud on the air as before | One more seat per call; no new link sum | Low |
 | RMD5 | **The desk falls silent with its station, and says so.** No power at the station, a cut cable, a switch off: the desktop's buttons stay in view, greyed, with the one thing they wait for | **Stops** the network hiding a single point of failure. **Changes** what a raid or a fire in the radio room costs. **Noticed by** every desk at once, and an alert | Read from the graph on change | Moderate: the colony loses its desks together, and can see it coming. It follows from the network; no setting [A] |
 | RMD6 | **Mail read at a desktop is the store's copy** (the kit's "read anywhere" card). With no store it is the station's, as today | **Lets** a full store or a failed disk be felt at the desk. **Noticed by** the store's pane | A lookup | None |
-| RMD7 | **A headset part** [A, an open question]: whether voice at a desktop needs a fitted part (a sound card and headset in a free slot) or comes with every desktop | **Lets** voice desks be a choice per machine. **Stops** voice at a bare desktop, if the part is asked for | A fitted part, as the kit's others | None |
+| RMD7 | **Every desktop carries voice** [O, card 9]: no headset part is fitted or made. A powered desktop on a network with a working station is enough | **Lets** any desk take a call. **Stops** nothing | None | None |
 | RMD8 | **Many desks, one station.** Desks share the station's channels by the ledger's order; a desk that asks when none is free is told so, and waits | **Stops** ten desks being ten radios. **Changes** a busy colony's need for a second station. **Noticed by** the ledger's page | The ledger as built | None |
 
 ### B. Patient records (slice 2)
@@ -101,7 +114,7 @@ touches and when it runs (the radio's rule: a feature with no cost written is no
 | RMD9 | **A chart for each patient**, in D'thorga Medical, with no computer needed [O]. It hangs at the bed while somebody is under care, and is kept afterwards | **Lets** a colony keep what happened to its people. **Stops** nothing. **Changes** a patient from a list of conditions into a history. **Noticed by** doctors, the patient, and whoever reads it later | A record per person; a line when something happens. Nothing per tick | Low |
 | RMD10 | **Filled by what really happens** (honest data, never dice): an injury and what caused it, a treatment and its quality, an operation, a dose given, a reading taken, who did it and when | **Lets** a fault be traced: the same wound infected twice, the same surgeon. **Stops** an invented line. **Noticed by** the Medical pages that read it | Written at the event that already runs | None |
 | RMD11 | **Doctors' notes** [O: "write/read"]. A doctor adds a short note from a fixed set of kinds [A]: watch for, allergic to, do not move, next due | **Lets** one doctor's knowledge reach the next shift. **Changes** hand-overs. **Noticed by** the next doctor, and the patient's alert where a note asks for one | A line | None |
-| RMD12 | **Reading it is worth something** [A, an open question]. A doctor who has read the chart since its last line treats that patient a little better; one who has not treats as today | **Lets** continuity of care be earned. **Stops** nothing: with no chart read, care is as it is now. **Changes** who is sent to whom. **Noticed by** the treatment's quality line, which says "chart read" | One comparison when a treatment starts | Low. A setting, on [A] |
+| RMD12 | **Reading it is worth something** [O, card 8]. A doctor who has read the chart since its last line treats that patient a little better (about a tenth better quality [A]); one who has not treats as today | **Lets** continuity of care be earned. **Stops** nothing: with no chart read, care is as it is now. **Changes** who is sent to whom. **Noticed by** the treatment's quality line, which says "chart read" | One comparison when a treatment starts | Low. Its own setting, on [O] |
 | RMD13 | **The chart as a file.** With a store, each chart is a file (`IDataFile`) of an honest small size [A: a few kB a page]. Any desk on the network reads and writes it; so does a device, at its link's speed | **Lets** the owner's doctor work from the ward, and a far doctor read it before advising. **Changes** the ward's need for the radio room to none. **Noticed by** the store's pane and file list | A file source registered once; a lookup | None |
 | RMD14 | **Paper and file can differ.** A line written at the bed with no network waits on the paper until somebody enters it at a desk [A], or at once where the bed's monitor is on the network | **Stops** the file being magic. **Changes** what a tidy ward is worth. **Noticed by** the chart's own "not yet entered" mark | A count per chart | Low |
 | RMD15 | **Lost with the disks, kept on paper.** A failed disk loses the files it held, as the kit's cards say; the paper chart at the bed is untouched, and can be entered again | **Lets** paper be the copy that survives. **Stops** nothing. **Noticed by** the notice of what was lost | None new | Follows the kit's disk rule |
@@ -123,7 +136,7 @@ touches and when it runs (the radio's rule: a feature with no cost written is no
 | RMD21 | **Mail that belongs to a caravan.** A letter's home may be a caravan or a vehicle on the world, not only a map (the rework PT2 named, which the laptop's at-camp card avoided) | **Lets** the terminal and the phone work on the move [O]. **Stops** nothing. **Noticed by** the mail's Places pane | The largest piece of slice 4: every place the mail reads a letter's home. Saved letters convert once, by themselves | Low; a save conversion, tested apart |
 | RMD22 | **The pocket terminal on the move** (PT6): text through the hand-held its owner wears, or the vehicle's radio where they ride | **Lets** a caravan read and answer mail without halting. **Changes** how often a party must camp. **Noticed by** the towns written to | Asked only when a message is for its owner or its page is open | Low |
 | RMD23 | **In the world view** [O: "in the main atlas view"]. A caravan or vehicle with a device has its button there: open the mail, the device's page, its way home | **Lets** all of it be done without entering a map. **Stops** nothing; greyed with its reason when no device has charge or a way | Drawn while selected | None |
-| RMD24 | **A device's own memory** [O]: it keeps what it last fetched, each item marked with its age; what is written on it waits, and goes when a way returns | **Lets** reading in a dead spot. **Stops** old news looking current. **Changes** what is fetched before leaving. **Noticed by** the page's age marks | A small list per device [A: size an open question] | None |
+| RMD24 | **A device's own memory** [O]: it keeps what it last fetched, each item marked with its age; what is written on it waits, and goes when a way returns | **Lets** reading in a dead spot. **Stops** old news looking current. **Changes** what is fetched before leaving. **Noticed by** the page's age marks | A small list per device: about 64 MB [O, card 11; the figure A], text and records first, a few pictures chosen before leaving, the oldest unpinned going first | None |
 | RMD25 | **Large things wait for a fast way.** Text crosses the slow modem in seconds; a picture or a chart with readings takes its real time; the page says how long | **Stops** a film arriving in a pocket over 1,200 bit/s. **Changes** what is worth carrying. **Noticed by** the transfer's line | As DL2 | None |
 | RMD26 | **At home, a device joins the local network** where a wireless access point reaches it (CK22, the kit's slice 9), else it uses its radio as anywhere | **Lets** the doctor's terminal work in the ward with no desk at all. **Noticed by** the access point's page, and by anyone listening (CK24) | One link per device and access point, on change | Follows CK24 |
 | RMD27 | **The phone and its masts** (PT11 to PT16), as the owner chose on 4 Dec 2026: a real network of masts with a satellite phone beside it, whichever serves. Under the way-finder, a mast is one more way | **Lets** voice and data wherever cells reach. **Changes** where masts are built. **Noticed by** whoever cuts a mast's power | PT11's own | PT14 and PT15 keep their grades |
@@ -172,7 +185,7 @@ built; each waits for the owner's word, and most wait for the slice named.
 
 | Link | Meets, and how it stands | The link | Lets, stops, changes; who notices | Kind, slice |
 | --- | --- | --- | --- | --- |
-| X15 | [The shared machine model](machine-systems.md): part built; [building systems](building-systems.md): built | **A control room**: any machine's tab, log and alert read from a desk on its network. Whether a desk may also switch a machine is an open question | **Lets** a plant be watched from one room. **Changes** where operators sit. **Noticed by** the operators | C#, after 1 |
+| X15 | [The shared machine model](machine-systems.md): part built; [building systems](building-systems.md): built | **A control room**: any machine's tab, log and alert read from a desk on its network, **and the desk may start and stop it** [O, card 10]. The machine's log says which desk switched it. A desk that has lost its network shows the machine greyed, with the reason. **Risk: moderate** [A]: a machine stopped or started with nobody beside it, by the player's own order, seen in its log; so its own setting, on | **Lets** a plant be watched and run from one room. **Stops** nothing. **Changes** where operators sit, and what a cut cable costs. **Noticed by** the operators, the machine's log, and anyone who takes the desk | C#, after 1 |
 | X16 | The Fleet page and [vehicle contracts](vehicle-contracts.md): built; service dossiers, MD5: a record only | The yard's office: a vehicle's logbook as a record file; a dossier sent to a depot from the desk | **Lets** MD5 carry something real | C#, with MD5 |
 | X17 | [Crewless vehicles](autonomous-vehicles.md): built; [crewless aircraft](autonomous-aircraft.md): part built; [aircraft orders](aircraft-orders.md): designed | An operator's console on the network, not only in the radio room. Control and picture still take their channels | **Lets** operators sit apart from the radios. **Stops** nothing. **Noticed by** the ledger | C#, after 1 |
 | X18 | [The comms console](radio-comms-console.md): shape S2 built | Whether a networked desktop counts as a comms console for calls to factions (RMD4 says its voice does) | **Lets** diplomacy from any desk | C#, 1 |
@@ -253,7 +266,7 @@ Slice 1 is the owner's choice (card 7); the order after it is the agent's [A].
 
 | Slice | Rows | What it gives | Waits on |
 | --- | --- | --- | --- |
-| 1. **The networked desk** | RMD1 to RMD8; X18 to X22, X26, X27, X29 | Mail, desk work and voice at any desktop | Nothing: the cable network exists. No new picture, unless RMD7's part is chosen |
+| 1. **The networked desk** | RMD1 to RMD8; X18 to X22, X26, X27, X29 | Mail, desk work and voice at any desktop | Nothing: the cable network exists. No new picture |
 | 2. **Patient records** | RMD9 to RMD15; the record-file kind; X1, X2, X5 to X8, X10 | The chart on paper and as a file | Slice 1 for the file; the paper needs nothing |
 | 3. **The way-finder** | RMD16 to RMD20; X35, X37 to X39 | One answer for every way home; the laptop desk moved onto it | Nothing |
 | 4. **The terminal on the move** | RMD21 to RMD26, RMD28; X4, X11, X31, X32, X41, X43 to X46, X49 | Text and mail from a moving caravan, in the world view | Slice 3; a paid picture, on the owner's go; RMD26 waits for the kit's slice 9 |
@@ -262,12 +275,9 @@ Slice 1 is the owner's choice (card 7); the order after it is the agent's [A].
 
 ## Open questions
 
-On the Decisions page (`config/decisions.json`), each with the agent's lean:
-
-- `chart-reading-worth` (RMD12): what reading a chart is worth.
-- `desk-voice-headset` (RMD7): whether voice at a desktop needs a fitted part.
-- `desk-switches-machines` (X15): whether a control-room desk may switch a machine, or only read it.
-- `device-memory-size` (RMD24): how much a device keeps.
+None on the Decisions page: the four first listed here were answered by card the same day (cards 8 to 11
+[above](#the-owners-cards-14-dec-2026)). **Still to be asked before it is built**: what anyone but the player may do at a desk that
+switches machines (card 10).
 
 ## Limits and unknowns
 
@@ -283,8 +293,10 @@ On the Decisions page (`config/decisions.json`), each with the agent's lean:
 ## Who chose what
 
 - **[O]** The whole idea; the ward and the Ham Shack; devices across maps and tiles and in the world view, by satellite or relay.
-- **[O]** The seven cards: a full desk with voice; a real file per person; terminal and phone on the move; best way with a pin; a
+- **[O]** The first seven cards: a full desk with voice; a real file per person; terminal and phone on the move; best way with a pin; a
   paper chart at the bed; a device shows what it last fetched; the networked desk first.
+- **[O]** The four cards that followed: a little better treatment for a chart read; voice at every desktop; a desk that switches
+  machines too; a device that keeps text, records and a few pictures.
 - **[O]** That there were more cross-links to find than the first plan's five.
 - **[A]** Every row, figure, grade and name; the record-file kind; all fifty cross-links and their slices; the order after slice 1;
-  the four open questions and their leans.
+  the four questions and their leans; X15's grade and setting.
