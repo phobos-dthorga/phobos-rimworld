@@ -14,8 +14,9 @@ weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framewor
 into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
 so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
 ([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) and the client's move to ours
-(MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0, from two dev
-actions) are built; the mercenaries, the marks on people, the check afterwards (MV6, MV7) and the move's one button are not yet.
+(MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
+the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0). Not yet:
+the check as a phobos-modkit save check, and the look as a Companion page from the save.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -596,6 +597,24 @@ Asked by card in the session [O]. The options as put, the chosen one first:
     `TownHolders` read ours even while RimPacts is loaded (their signatures and meaning unchanged), and `WorldWarKeeper.StandsDown` false,
     so our war engine runs.
   - **Cost**: once, when asked: RimPacts' lists and every town once; afterwards one flag read per question.
+- **Step 4, the move's one button** (Radio Framework 0.450.0; rows 2447 to 2449). `RimPactsMove.Move` in `RimPactsMove.End.cs` runs every
+  step in order, after one refusal check that covers them all (`MoveRefusal`), so a refusal changes nothing:
+  - **The client** (step 2), then **the wars** (step 3), the World War kept or ended by the button pressed.
+  - **The mercenary factions end cleanly** (MV6, the owner's "Ended cleanly"). Refused while one has a living person on a map or
+    travelling, a place in the world or a part in a quest: the game's own tests for a faction it may remove. RimPacts lets go of it first
+    (`hmFaction`, `hmHired`, its `mercCompanies` entry); then it is marked beaten and passing (`temporary`), and the game's own
+    `FactionManager.Remove` takes it, with its relations, letters, quests and tales. **Agent choice** [A]: its people, now of no faction,
+    leave the world, unless someone is related to them, when they stay as anyone of no faction does.
+  - **The game pauses, then RimPacts' marks come off** every person, alive or dead, on maps and in the world: last, as RimPacts puts them
+    back while the game runs.
+  - **The check afterwards** (MV7, `RimPactsMove.Check`, also a dev action): any faction of RimPacts' types, marks left, a client RimPacts
+    still names, a World War it still counts as fought, a town it still marks occupied. The window that says the move is made lists them, and
+    offers **Save now** (the game's own save window).
+  - **A moved save loaded without RimPacts** notes itself (`radio.rimpacts-gone`, row 2449).
+  - **Gotcha** [A]: RimPacts re-creates its hired mercenaries' faction when the player hires again; the move is meant to be followed at once by
+    a save and RimPacts switched off, and the window says so.
+  - **Still to come**: the check as a phobos-modkit save check (no faction's type missing), so a save can be checked before loading, and
+    the look as a Companion page from the save.
 - **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
   of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an

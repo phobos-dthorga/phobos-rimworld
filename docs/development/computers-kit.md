@@ -545,7 +545,7 @@ file between homes at once. What is still to build is the other way round: anoth
 ## Shared work, as built (Framework 0.659)
 
 The rest of slice 7: CK11's shared work, with the owner's card of 13 Dec 2026, "Automatic" (the fifth round, [above](#the-owners-cards-of-13-dec-2026)).
-Row 2447. Placements are the agent's [A] unless marked.
+Row 2450. Placements are the agent's [A] unless marked.
 
 | Piece | As built |
 | --- | --- |

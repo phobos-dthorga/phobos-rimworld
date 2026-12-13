@@ -20,12 +20,20 @@ public class Dialog_PhobosRimPactsLook : KitDialog
     readonly List<(string Text, bool Heading)> lines = new();
     readonly List<float> heights = new();
     float measuredWidth = -1f;
+    readonly bool worldWar;
+    readonly string? refused;
 
     protected override Vector2 WantedSize => new(860f, 700f);
 
     protected override string? Title => "PhobosRadioMove_Title".Translate();
 
-    public Dialog_PhobosRimPactsLook() => Word(RimPactsMove.Look());
+    public Dialog_PhobosRimPactsLook()
+    {
+        MoveLook look = RimPactsMove.Look();
+        Word(look);
+        worldWar = look.worldWar != null;
+        refused = RimPactsMove.MoveRefusal(look);
+    }
 
     void Heading(string key) => lines.Add((key.Translate().Resolve(), true));
 
@@ -101,8 +109,12 @@ public class Dialog_PhobosRimPactsLook : KitDialog
         Line("PhobosRadioMove_NotCarried".Translate(look.plans.Named("PLANS"), look.warRecords.Named("RECORDS")));
     }
 
-    protected override void DrawBody(Rect body, Rect whole)
+    const float FootHeight = 40f;
+
+    protected override void DrawBody(Rect whole, Rect window)
     {
+        var body = new Rect(whole.x, whole.y, whole.width, whole.height - FootHeight - 6f);
+        DrawFoot(new Rect(whole.x, whole.yMax - FootHeight, whole.width, FootHeight));
         float width = body.width - 20f;
         if (!Mathf.Approximately(width, measuredWidth))
         {
@@ -127,5 +139,47 @@ public class Dialog_PhobosRimPactsLook : KitDialog
             y += height;
         }
         scroll.End(y);
+    }
+
+    /// <summary>The move's one button (MV7), or two where there is a World War to keep or end; a refusal is shown beside them and said on a press.</summary>
+    void DrawFoot(Rect foot)
+    {
+        float buttonWidth = 260f;
+        float x = foot.xMax - buttonWidth;
+        if (worldWar)
+        {
+            if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoEnd".Translate())) Ask(WorldWarCarry.End);
+            x -= buttonWidth + 10f;
+            if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_GoKeep".Translate())) Ask(WorldWarCarry.Keep);
+        }
+        else if (Widgets.ButtonText(new Rect(x, foot.y, buttonWidth, foot.height), "PhobosRadioMove_Go".Translate())) Ask(WorldWarCarry.Keep);
+        if (refused != null)
+            using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
+            using (new TextBlock(TextAnchor.MiddleLeft))
+                Widgets.Label(new Rect(foot.x, foot.y, x - foot.x - 10f, foot.height), refused);
+    }
+
+    void Ask(WorldWarCarry carry)
+    {
+        if (refused != null)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosRadioMove_Confirm".Translate(), () => Made(carry), destructive: true));
+    }
+
+    void Made(WorldWarCarry carry)
+    {
+        if (RimPactsMove.Move(carry, out string? why) is not { } done)
+        {
+            Messages.Message(why ?? "", MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Close();
+        TaggedString text = "PhobosRadioMove_Done".Translate();
+        if (done.Left.Count > 0) text += "\n\n" + "PhobosRadioMove_DoneLeft".Translate(string.Join(", ", done.Left).Named("NAMES"));
+        Find.WindowStack.Add(new Dialog_MessageBox(text, "PhobosRadioMove_Save".Translate(), () => Find.WindowStack.Add(new Dialog_SaveFileList_Save()),
+            "Close".Translate()));
     }
 }

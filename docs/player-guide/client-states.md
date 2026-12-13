@@ -181,9 +181,19 @@ one already looming or fought goes on.
 
 ## Moving off RimPacts
 
+**Gotchas first:**
+
+- **Save a copy of your game before you move.** The move cannot be undone.
+- **Never switch RimPacts off before the move.** Your client state is a faction of RimPacts' own type, and without it the game would most
+  likely drop the faction and its towns.
+- **After the move, save at once, quit, and switch RimPacts off before loading.** The game pauses for you. Until RimPacts is off it still
+  runs, and could start wars of its own that ours no longer reads, or put its conditions back on people.
+- **A mercenary of RimPacts' on a map, travelling or in a quest stops the move**, with its name, until they have gone home.
+
 **Only while RimPacts is on.** On the Ledger's **Client states** page, press **Moving off RimPacts** to see what moving your save from
-RimPacts to ours would carry across, and what it would lose. **Looking changes nothing.** The move itself is not in yet; when it comes,
-it will ask first, and you will save before it.
+RimPacts to ours would carry across, and what it would lose. **Looking changes nothing.** At the foot of the window, **Move** (or, in a
+World War, **Move, keeping the World War** and **Move, ending the World War**) makes the move after asking first; if something stops it,
+the reason is shown beside the buttons.
 
 What the look lists:
 
@@ -196,8 +206,9 @@ What the look lists:
 - **The World War**: its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it.
 - **What has no form of ours**: RimPacts' two mercenary factions (ended cleanly) and its conditions on people (taken off).
 
-**Never switch RimPacts off before the move.** Your client state is a faction of RimPacts' own type, and without it the game would most
-likely drop the faction and its towns.
+**Ending the World War** is a ceasefire on the present lines: your client state's own towns held by the enemy are its own again, other
+occupied towns go to the factions holding them, and the towns your colony holds wait in one window, each to a client, an ally or back to
+its owner. Goodwill between factions goes back to what it was before the war. **Keeping it**, the war goes on under our rules.
 
 **Old treaties.** Once your treaties have been carried across, **Old treaties** on the Client states page lists them: what each was, with
 whom, when it began and when it would have ended. They bind nobody now.

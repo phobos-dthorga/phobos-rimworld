@@ -4,7 +4,7 @@
   <PhobosRadioMove_Command>Moving off RimPacts</PhobosRadioMove_Command>
   <PhobosRadioMove_CommandTip>See what moving this save off RimPacts would carry across to ours, and what it would lose. Looking changes nothing.</PhobosRadioMove_CommandTip>
   <PhobosRadioMove_Title>Moving this save off RimPacts</PhobosRadioMove_Title>
-  <PhobosRadioMove_Intro>This is what moving your save off RimPacts would carry across, and what it would lose. Looking changes nothing. The move itself is for later: it will ask first, and you will save before it.</PhobosRadioMove_Intro>
+  <PhobosRadioMove_Intro>This is what moving your save off RimPacts would carry across, and what it would lose. Looking changes nothing. Save a copy of your game before you move: the move cannot be undone. Once it is made, the game pauses; save, then switch RimPacts off before loading again.</PhobosRadioMove_Intro>
   <PhobosRadioMove_ProblemsHeading>What could not be read</PhobosRadioMove_ProblemsHeading>
   <PhobosRadioMove_Problems>RimPacts has changed since this was written, so these could not be read, and the move would refuse until they can: {NAMES}.</PhobosRadioMove_Problems>
 
@@ -60,4 +60,12 @@
   <PhobosRadioMove_Mercenaries>{NAME}, a mercenary faction of RimPacts with {COUNT} people: ended, and its people leave the world.</PhobosRadioMove_Mercenaries>
   <PhobosRadioMove_Mark>{MARK}, on {COUNT} people: taken off.</PhobosRadioMove_Mark>
   <PhobosRadioMove_NotCarried>RimPacts' war scores, its {PLANS} planned attacks and its {RECORDS} records of past wars are not carried: ours measures afresh.</PhobosRadioMove_NotCarried>
+  <PhobosRadioMove_MercenariesAbroad>{NAME} still has people on a map, travelling, in a quest or in a place of its own: wait until they have gone home.</PhobosRadioMove_MercenariesAbroad>
+  <PhobosRadioMove_Go>Move</PhobosRadioMove_Go>
+  <PhobosRadioMove_GoKeep>Move, keeping the World War</PhobosRadioMove_GoKeep>
+  <PhobosRadioMove_GoEnd>Move, ending the World War</PhobosRadioMove_GoEnd>
+  <PhobosRadioMove_Confirm>Move this save off RimPacts now? Everything above is carried or lost as listed, and it cannot be undone. If you have not saved a copy yet, cancel and save first.</PhobosRadioMove_Confirm>
+  <PhobosRadioMove_Done>The move is made, and the game is paused. Save now, under a new name, then quit and switch RimPacts off before you load it again. Until then RimPacts still runs, so do not play on.</PhobosRadioMove_Done>
+  <PhobosRadioMove_DoneLeft>Still RimPacts': {NAMES}. Look again before switching it off.</PhobosRadioMove_DoneLeft>
+  <PhobosRadioMove_Save>Save now</PhobosRadioMove_Save>
 </LanguageData>
