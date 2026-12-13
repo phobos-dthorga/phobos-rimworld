@@ -648,6 +648,11 @@
       <li Class="Phobos.Radio.CompProperties_SatelliteSilo">
         <!-- Radio 0.423.0 (LK9, LK10): the launch kit plays the rocket's rise, in place of the leaving skyfaller below. -->
         <look>PhobosRadio_LaunchRocket</look>
+        <!-- Radio 0.454.0 (the owner's card of 13 Dec 2026, "Launch weather rules"): it holds for lightning, for wind at the pad over 30 knots,
+             near the ground-wind limits real launchers publish [authored], and for air colder than its kerosene and oxygen take. -->
+        <weather>
+          <windKnots>30</windKnots>
+        </weather>
         <bodyTexPath>Phobos/Radio/Things/Satellites/Rocket</bodyTexPath>
         <defaultPayload>PhobosRadio_Satellite</defaultPayload>
       </li>

@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.454.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.663.0. No setting is new or changed.
+
+### Added
+
+- **The satellite rocket holds for the weather** (your card "Launch weather rules"): for lightning, for wind at the pad over 30
+  knots, and below -10 °C, the coldest its kerosene and oxygen are launched in. The Launch button says which, with the figures, and a
+  planned launch waits a day for its window.
 ## [0.453.1] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.661.0. No setting is new or changed.

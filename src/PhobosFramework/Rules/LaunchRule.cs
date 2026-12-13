@@ -150,4 +150,31 @@ public static class LaunchRule
         if (lightTicks <= 0 || sinceIgnition < 0 || sinceIgnition >= lightTicks) return 0f;
         return sinceIgnition < lightTicks / 2 ? 1f : 0.6f;
     }
+
+    /// <summary>
+    /// How long a launch stays held after the last lightning, in minutes: the US Eastern Range's lightning launch commit criteria hold a launch for 30
+    /// minutes after lightning within 10 nautical miles of its path [S: 45th Weather Squadron, launch commit criteria]. A map is well inside 10
+    /// nautical miles, so any lightning over it counts.
+    /// </summary>
+    public const double LightningHoldMinutes = 30.0;
+
+    /// <summary>
+    /// What holds a launch in this weather, first by danger (Framework 0.663.0; docs/development/launch-kit.md, "Launch weather"; the owner's card of 13 Dec
+    /// 2026, "Launch weather rules"): lightning (a rocket's plume can trigger a strike), then wind at the pad over the launcher's limit, then air
+    /// colder than its propellant's. A limit of 0 or less for the wind, or <paramref name="holdsForLightning"/> false, never holds.
+    /// </summary>
+    public static LaunchHold Hold(bool holdsForLightning, double minutesSinceLightning, double windKnots, double windLimitKnots, double celsius, double coldestCelsius)
+    {
+        if (holdsForLightning && minutesSinceLightning < LightningHoldMinutes) return LaunchHold.Lightning;
+        if (windLimitKnots > 0.0 && windKnots > windLimitKnots) return LaunchHold.Wind;
+        if (celsius < coldestCelsius) return LaunchHold.Cold;
+        return LaunchHold.None;
+    }
+
+    /// <summary>Minutes still to wait after lightning, rounded up: at least 1 while held.</summary>
+    public static int LightningMinutesLeft(double minutesSinceLightning) =>
+        minutesSinceLightning >= LightningHoldMinutes ? 0 : Math.Max(1, (int)Math.Ceiling(LightningHoldMinutes - Math.Max(0.0, minutesSinceLightning)));
 }
+
+/// <summary>What holds a launch for the weather (Framework 0.663.0).</summary>
+public enum LaunchHold { None, Lightning, Wind, Cold }

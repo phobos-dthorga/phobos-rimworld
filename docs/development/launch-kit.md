@@ -362,6 +362,39 @@ Framework 0.657.0, the last of the owner's four picks of 13 Dec 2026 ("Cold, hum
 - **The budget counts it**: a play's puffs are booked for their longer life, so the map's smoke budget still presses when it should.
 - **Cost, stated before it was built**: one temperature reading as a motor lights; then a multiplication a tick.
 
+## Launch weather (13 Dec 2026)
+
+Framework 0.663.0 and Radio Framework 0.454.0, test row 2460. **The owner's card of 13 Dec 2026** [O], picking what to build next: "Launch
+weather rules", offered as "real launch rules, applied honestly with no dice: no launch in high wind, a storm with lightning, or air too cold
+for the seals".
+
+- **Three holds, by danger** (`LaunchRule.Hold`, game-free, with its tests): **lightning**, while the weather has lightning in it and for 30
+  game minutes after the weather that had it ended, as the US Eastern Range's lightning launch commit criteria hold a launch for 30 minutes
+  after lightning within 10 nautical miles [S: 45th Weather Squadron]; a map is well inside that, so any lightning over it counts. **Wind**:
+  the pad's wind in knots (`WindRule.KnotsForGameWind`, the game's wind on the Beaufort scale) over the launcher's limit, 30 knots for the
+  satellite rocket [authored, near the ground-wind limits real launchers publish]. **Cold**: below its look's propellant's `coldestCelsius`.
+- **The propellants' cold limits**: aluminised solid 2 °C [S: the Space Shuttle's launch commit criteria after the Rogers Commission, 36 °F
+  for the solid boosters' joints]; kerosene and oxygen, and hydrogen and oxygen, -10 °C [authored]; hypergolic -9 °C, a margin over nitrogen
+  tetroxide's freezing point of -11.2 °C [textbook].
+- **Where it is**: `CompPhobosLauncher` gains `LaunchBlock.Weather`, read only for a launcher whose properties name `weather` limits; the
+  satellite silo does. Missiles and SAMs never hold. The button stays in view, greyed with its reason and figures (the shared rule).
+  The planner already waits a day for a launch's window when it is refused (`SpacePlans`), which is what a scrubbed launch does.
+- **What a weather with lightning is**: one whose event makers include the game's lightning flashes or strikes (`LaunchWeather`), read once
+  for each weather.
+
+**The four questions.** **Lets** a launch be planned around the weather. **Stops** launching through a thunderstorm, a gale or a hard frost.
+**Changes** when a colony launches: it watches the sky and waits for a window. **Noticed by** the planner (a held launch's message, its window
+a day on) and the Launch button. **Risk**: none; nothing is lost, only time, so no setting [A].
+
+**Cost**: a few reads (the weather's two kinds, the wind, the temperature) when the button is drawn or a launch is asked; one look at a
+weather's event makers the first time it is seen.
+
+**Not built, and why**: winds aloft and wind shear, which real rules also hold for, because the game holds no figure for the air above a map
+(the shared rule, honest data: leave it out rather than invent it); thick cloud and rain, which the game's weather does not separate well
+enough from lightning.
+
+**What a next game would need**: `LaunchRule.Hold` is game-free; a game gives its own lightning, wind and temperature readings.
+
 ## The owner's cards of 12 Dec 2026
 
 - **The order** [O: "Kit with the ASAT first"]: the kit is built with the anti-satellite missile as its first user; the satellite rocket

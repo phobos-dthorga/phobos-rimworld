@@ -40,8 +40,17 @@ public class CompSatelliteSilo : CompPhobosLauncher
         LaunchBlock.NotLoaded => "PhobosRadioSat_NotLoaded".Translate().Resolve(),
         LaunchBlock.NoPower => "PhobosRadioSat_NoPower".Translate().Resolve(),
         LaunchBlock.Roofed => "PhobosRadioSat_Roofed".Translate().Resolve(),
+        LaunchBlock.Weather => HeldForWeather(),
         _ => base.Says(block),
     };
+
+    /// <summary>The kit's words for a weather hold (Radio 0.454.0), with the seen-in-play note kept here, where the radio's notes are.</summary>
+    string HeldForWeather()
+    {
+        if (parent.Map is { } map && WeatherNow(map) is var now && Seen.Wants("radio.launch-hold", parent, now.Hold.ToString()))
+            Seen.Note("radio.launch-hold", parent, now.Knots.ToString("0") + " kt, " + now.Celsius.ToString("0") + " °C", now.Hold.ToString());
+        return WeatherSays();
+    }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
