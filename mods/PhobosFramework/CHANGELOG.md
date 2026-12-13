@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.661.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A home's store can join its disks into an array** (the computers kit's CK37; your cards of 13 Dec 2026). The rack that is the
+  home's store gains a Disks button: separate disks, mirrored, striped with a check, or striped only, each greyed with its reason until
+  researched or while there are too few disks. The store's pane says what its disks can lose, and a mirrored or checked array fills a new
+  disk by itself after a failure. [How it works](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#disk-arrays-as-built-framework-0661).
+
+### Changed
+
+- **A store's disk that fails now loses the files on it** (CK8; your card "Loses its files"). Until now its files only went back to
+  waiting at the radio station, so a disk failure cost nothing. Separate disks lose what was on the failed one, an array that cannot
+  spare a disk loses everything, and a notice of the new kind "home's store disks" says what went. A letter still waiting on an answer
+  is never lost. Disks still wear only while "Parts of working machines wear" is on, and a disk taken out by hand loses nothing.
+
+### For modders
+
+- **A file's kind answers a lost disk**: IDataFileSource gains Lose, which deletes even a kept file unless the game still needs it
+  (by default, as Drop). A computer chassis may name arraysResearch, the project that opens its store's arrays.
+
+### Save compatibility
+
+- Safe to add mid-game. An older save's store keeps separate disks, as before.
+
 ## [0.660.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

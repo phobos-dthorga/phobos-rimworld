@@ -718,6 +718,14 @@
     "2440": [{"key": "radio.track-predicted"}],
     "2441": [{"key": "radio.track-coming"}],
     "2442": [{"key": "radio.track-patch"}],
+    "2451": {"parts": {
+      "mirrored": [{"key": "computing.array-joined", "variant": "Mirrored"}],
+      "striped with a check": [{"key": "computing.array-joined", "variant": "Checked"}],
+      "striped only": [{"key": "computing.array-joined", "variant": "Striped"}]
+    }},
+    "2452": [{"key": "computing.disk-lost", "variant": "separate"}],
+    "2453": {"parts": {"short of a disk": [{"key": "computing.array-short"}], "a new disk filled": [{"key": "computing.array-filled"}]}},
+    "2454": [{"key": "computing.disk-lost", "variant": "array"}],
     "2450": {"parts": {"shared": [{"key": "computing.job-shared", "variant": "more", "expect": {"machines": ">= 2"}}], "left": [{"key": "computing.job-shared", "variant": "fewer"}]}},
     "2416": [{"key": "radio.recon-workup-neural"}],
     "2409": {"parts": {"nothing changed": [{"key": "radio.recon-workup-compared", "variant": "same"}], "what changed": [{"key": "radio.recon-workup-compared", "variant": "changed"}]}},

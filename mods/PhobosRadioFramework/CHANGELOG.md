@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.452.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.661.0. No setting is new or changed.
+
+### Added
+
+- **Disk arrays, a research project after servers** (800 points; your card "One project, all three"). It opens every kind of array on
+  the server rack that is a home's store: mirrored, striped with a check, and striped only.
+
+### Changed
+
+- **Recon pictures and copies waiting to be printed are lost with their store's disk** (D'thorga Framework 0.661.0), even a picture
+  asked for or a set of drawings, since each was the only copy.
+
 ## [0.451.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

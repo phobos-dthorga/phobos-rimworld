@@ -557,4 +557,13 @@ public sealed class MailFiles : Computing.IDataFileSource
         PhobosMail.Discard(message);
         return true;
     }
+
+    /// <summary>Its store's disk failed (Framework 0.661.0; CK37): a pinned letter is lost too, but one shown with choices of its own, or one that
+    /// cannot wait to be read, never is.</summary>
+    public bool Lose(Computing.IDataFile file)
+    {
+        if (file is not PhobosMessage message || message.keepOnArrival) return false;
+        PhobosMail.Discard(message);
+        return true;
+    }
 }

@@ -28,6 +28,15 @@
     <bad>true</bad>
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
 
+  <!-- Framework 0.661.0 (CK37): a disk of a home's store failed, and what it lost or could spare; a new disk filled. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosComputing_StoreDisk</defName>
+    <label>home's store disks</label>
+    <description>A disk of the home's store failed: the files on it were lost, or its array still holds them and waits for a new disk. Also when a new disk has filled.</description>
+    <groupLabel>computers</groupLabel>
+    <bad>true</bad>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
   <Phobos.Framework.Notices.PhobosNoticeKindDef>
     <defName>PhobosComputing_PartWear</defName>
     <label>computer parts wearing out</label>

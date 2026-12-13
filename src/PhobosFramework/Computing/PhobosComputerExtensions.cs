@@ -88,6 +88,9 @@ public class PhobosComputerChassisExtension : DefModExtension
     /// <summary>It can be marked as its home's store (Framework 0.640.0; docs/development/computers-kit.md, CK15, the owner's card of 13 Dec 2026: "A mark on
     /// any rack"). Its room is its working disks'.</summary>
     public bool holdsStore;
+    /// <summary>The research that lets its store's disks be joined into arrays (Framework 0.661.0; CK37, the owner's card of 13 Dec 2026, "One project,
+    /// all three"); with none named, they may be joined from the start.</summary>
+    public ResearchProjectDef? arraysResearch;
 
     /// <summary>The slots the kit's rules read.</summary>
     public ChassisSlots Slots => new(processors, graphics, memory, storage, network, supplies, coolers, minds);
@@ -109,6 +112,7 @@ public static class ComputingNotices
     public static Notices.PhobosNoticeKindDef PhobosComputing_PartWear = null!;
     public static Notices.PhobosNoticeKindDef PhobosComputing_Heat = null!;
     public static Notices.PhobosNoticeKindDef PhobosComputing_JobShort = null!;
+    public static Notices.PhobosNoticeKindDef PhobosComputing_StoreDisk = null!;
 
     static ComputingNotices() => DefOfHelper.EnsureInitializedInCtor(typeof(ComputingNotices));
 }

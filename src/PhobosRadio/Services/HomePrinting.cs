@@ -59,6 +59,9 @@ public sealed class PrintFiles : IDataFileSource
     }
 
     public bool Drop(IDataFile file) => file is PrintWaiting { FileKeep: false } print && HomePrinting.Lose(print);
+
+    /// <summary>Its store's disk failed (Radio 0.451.0; CK37): a set of drawings is lost too, since it was the only set.</summary>
+    public bool Lose(IDataFile file) => file is PrintWaiting print && HomePrinting.Lose(print);
 }
 
 /// <summary>

@@ -545,4 +545,7 @@ public sealed class ReconFiles : Phobos.Framework.Computing.IDataFileSource
     }
 
     public bool Drop(Phobos.Framework.Computing.IDataFile file) => file is ReconPicture { tasked: false } picture && ReconPictures.Lose(picture);
+
+    /// <summary>Its store's disk failed (Radio 0.451.0; CK37): a picture asked for is lost too.</summary>
+    public bool Lose(Phobos.Framework.Computing.IDataFile file) => file is ReconPicture picture && ReconPictures.Lose(picture);
 }

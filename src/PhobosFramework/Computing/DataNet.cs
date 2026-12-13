@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 using Phobos.Framework.Debug;
@@ -134,6 +135,45 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
                 else store.Mark(parent);
             },
         };
+        if (!isStore) yield break;
+        // Framework 0.661.0 (CK37, the owner's card "A button on the rack"): how its disks are joined. Each choice shows, greyed with its reason.
+        var join = new Command_Action
+        {
+            defaultLabel = "PhobosComputing_ArrayJoin".Translate(MapComponent_PhobosDataStore.ArrayWord(store.Array).Named("ARRAY")),
+            defaultDesc = "PhobosComputing_ArrayJoinDesc".Translate(),
+            icon = DiskIcon(),
+            action = () => Find.WindowStack.Add(new FloatMenu(ArrayOptions(store).ToList())),
+        };
+        if (store.Array == DiskArray.Separate && store.CannotJoin(DiskArray.Mirrored) is { } why && store.CannotJoin(DiskArray.Striped) != null) join.Disable(why);
+        yield return join;
+    }
+
+    static IEnumerable<FloatMenuOption> ArrayOptions(MapComponent_PhobosDataStore store)
+    {
+        foreach (DiskArray kind in new[] { DiskArray.Separate, DiskArray.Mirrored, DiskArray.Checked, DiskArray.Striped })
+        {
+            string label = MapComponent_PhobosDataStore.ArrayWord(kind).CapitalizeFirst() + ": " + ArrayWhat(kind);
+            if (kind == store.Array) yield return new FloatMenuOption(label + " (" + "PhobosComputing_ArrayNow".Translate() + ")", null);
+            else if (store.CannotJoin(kind) is { } why) yield return new FloatMenuOption(label + " (" + why + ")", null);
+            else yield return new FloatMenuOption(label, () => store.Join(kind));
+        }
+    }
+
+    static string ArrayWhat(DiskArray kind) => kind switch
+    {
+        DiskArray.Mirrored => "PhobosComputing_ArrayWhatMirrored".Translate().Resolve(),
+        DiskArray.Checked => "PhobosComputing_ArrayWhatChecked".Translate().Resolve(),
+        DiskArray.Striped => "PhobosComputing_ArrayWhatStriped".Translate().Resolve(),
+        _ => "PhobosComputing_ArrayWhatSeparate".Translate().Resolve(),
+    };
+
+    /// <summary>The picture of its first disk, or of the rack where it has none.</summary>
+    UnityEngine.Texture2D DiskIcon()
+    {
+        if (parent.TryGetComp<Machines.CompPhobosMachine>() is { } machine)
+            foreach (Machines.MachinePart part in machine.Parts)
+                if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { role: PartRole.Storage } && part.def.uiIcon is { } icon) return icon;
+        return parent.def.uiIcon;
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)

@@ -21,6 +21,9 @@
 - **A server rack can be its home's store** (its **Home's store** button). The home's recon pictures and mail then live on its
   disks, with the copies waiting to be printed, and a desktop on the same cable can read recon pictures and print copies there. **The rack must be on the same cable as the radio station**, or
   files wait at the station. Without a store, everything works as before.
+- **A store's disk that fails loses the files on it**, unless its disks are joined into an array that can spare it (research **disk
+  arrays**, then the rack's **Disks** button). With **Parts of working machines wear** off, no disk fails of age. A letter waiting on
+  your answer is never lost.
 - **A computer makes a little radio noise**, as the radio terminal's computer does: keep antennas a few cells from it.
 
 ## Build one
@@ -96,6 +99,22 @@ Select a server rack and press **Home's store** to make it the store for its hom
   letter that asks you to choose and a set of drawings (the only set: sending took it) are never deleted or lost: they wait. Disks are large beside pictures, so a store fills only if its
   pictures are never read.
 - **Switched off or without power**, it holds nothing, and its files are kept at the station until it runs again.
+- **A disk that fails** loses the files on it: recon pictures (even ones you asked for), letters and copies waiting to be printed. A
+  letter that asks you to choose is kept at the station instead. A notice says what was lost. A disk taken out by hand loses nothing:
+  its files wait at the station again.
+- **Disk arrays** (research **disk arrays**, after servers): the store's **Disks** button joins its disks, each choice greyed until it
+  can be made:
+
+  | Disks | Room | What it can lose |
+  | --- | --- | --- |
+  | **Separate** (as before) | Every disk's | A failed disk loses its own files: one copy only |
+  | **Mirrored** (two or more) | The smallest disk's | Every disk but one |
+  | **Striped with a check** (three or more) | All but one disk's, and faster | One disk; it runs at half speed until a new disk has filled |
+  | **Striped only** (two or more) | Every disk's, and fastest | Nothing: any failed disk loses every file |
+
+  A new choice starts the store again: its files wait at the station and copy over again. **After a failure, take the failed disk out
+  and fit a new one**: a mirrored or checked array fills it by itself, and its pane shows how far. A destroyed rack's files wait at the
+  station, whatever its disks.
 
 A recon satellite's memory works the same way. D'thorga Radio Framework's setting **When a recon satellite's memory is full** says
 whether **the oldest picture goes** (the default, as before) or **no new picture is taken** until some come down.

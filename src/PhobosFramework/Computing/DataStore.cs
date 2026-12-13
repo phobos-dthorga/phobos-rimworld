@@ -39,6 +39,12 @@ public interface IDataFileSource
     void FilesAt(Map home, List<IDataFile> into);
     /// <summary>Deletes a file to make room; whether it could.</summary>
     bool Drop(IDataFile file);
+    /// <summary>
+    /// The disk it was on failed (Framework 0.661.0; CK8, CK37; the owner's card of 13 Dec 2026, "Loses its files"): deletes it even where it is kept,
+    /// unless the game still needs it (a letter with choices still to make). Whether it went; a file that did not goes back to waiting at the station.
+    /// By default, as <see cref="Drop"/>.
+    /// </summary>
+    bool Lose(IDataFile file) => Drop(file);
 }
 
 /// <summary>
@@ -113,17 +119,23 @@ public static class DataFiles
 }
 
 /// <summary>Why a home's store does not work, or what its files wait for.</summary>
-public enum StoreWhy { None, NoStore, Off, NoDisks, NoWayIn }
+public enum StoreWhy { None, NoStore, Off, NoDisks, TooFewDisks, NoWayIn }
 
 /// <summary>
 /// A home's store (Framework 0.640.0; computers kit, CK14, CK15 and CK17; the owner's cards of 13 Dec 2026, "A mark on any rack" and "Read anywhere"): a
 /// server rack marked as the home's store. Its room is its working disks'. A home's files (<see cref="DataFiles"/>) come to it from the radio station
-/// over the network, oldest first, at the slowest of the network and its slowest disk (<see cref="TransferRule"/>); one on the store can be used at
+/// over the network, oldest first, at the slowest of the network and its disks (<see cref="TransferRule"/>); one on the store can be used at
 /// any computer on the store's network. Without a store, or while it does not work, every file is kept at the station, as before the kit.
 /// <para>One a home [A]: the card said one a colony, but two homes have no cable between them, so each home's store serves that home. Marking another
 /// rack makes it the store; its files come again from the station [simplification: the station keeps what it received until the store holds it].</para>
-/// <para>Cost: nothing at a home with no store. With one, a look every <see cref="LookTicks"/> ticks: the home's files summed, and the file being
-/// copied settled. Saved: the rack, the names of the files on it, and the copy under way.</para>
+/// <para>Arrays (Framework 0.661.0; CK8, CK37; the owner's cards of 13 Dec 2026, "Loses its files", "A button on the rack", "One project, all three"):
+/// its disks are separate, mirrored, striped with a check or striped only (<see cref="DiskArrayRule"/>). A disk that fails loses the files on it
+/// (separate), or everything once the array cannot spare it; a disk taken out by hand loses nothing, its files waiting at the station again
+/// [simplification: the colonist copies them off first]. A disk fitted to an array short of one fills by itself, a transfer at the disks' speed.
+/// A disk that fails in the moment between a look and a save is not seen to fail [simplification]: its files go back to waiting, as before arrays.</para>
+/// <para>Cost: nothing at a home with no store. With one, a look every <see cref="LookTicks"/> ticks: the home's files summed, its disks compared
+/// with the last look's, and the file being copied and the disk being filled settled. Saved: the rack, the names of the files on it, the copy under
+/// way, the array's kind, width and disks holding it, and the fill under way.</para>
 /// </summary>
 public sealed class MapComponent_PhobosDataStore : MapComponent
 {
@@ -135,9 +147,17 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
     List<string> onStore = new();
     string copying = "";
     double copyDone, copyAt;
+    DiskArray array = DiskArray.Separate;
+    int width, held, fillTo;
+    bool filling;
+    double fillDone, fillAt;
 
     HashSet<string>? onSet;
-    StoreDisks disks;
+    /// <summary>The disks holding the store's files at the last look, in slot order; worked out again after a load from the first <see cref="held"/>.</summary>
+    List<MachinePart>? members;
+    List<MachinePart> working = new();
+    ArraySums sums;
+    double slowestDiskBitsPerSecond;
     double usedBits;
     int files, waiting;
     StoreWhy why = StoreWhy.NoStore;
@@ -160,8 +180,11 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
 
     public double RoomBits => Works ? Room : 0;
 
+    /// <summary>How its disks are joined.</summary>
+    public DiskArray Array => array;
+
     /// <summary>The disks' room, or less while the dev action has made the store full (until the game is loaded again).</summary>
-    double Room => testRoomBits is { } test ? System.Math.Min(test, disks.RoomBits) : disks.RoomBits;
+    double Room => testRoomBits is { } test ? System.Math.Min(test, sums.RoomBits) : sums.RoomBits;
     double? testRoomBits;
 
     /// <summary>For the test list (Framework 0.640.0): the store counts as full at what it holds now, until the game is loaded again. Saved nowhere.</summary>
@@ -178,17 +201,34 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         store.Changed();
     }
 
+    /// <summary>For the test list (Framework 0.661.0; CK37): the store's last working disk wears out at once, as if it had reached its whole life.</summary>
+    [DebugAction(DebugCategory.Name, "Computers: fail a disk of the home's store (test)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void FailDisk()
+    {
+        if (Find.CurrentMap?.GetComponent<MapComponent_PhobosDataStore>() is not { } store || store.Rack == null)
+        {
+            Messages.Message("No server rack is this home's store.", MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        store.Look();
+        if (store.working.Count == 0)
+        {
+            Messages.Message("The home's store has no working disk.", MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        MachinePart disk = store.working[store.working.Count - 1];
+        disk.wear = 1f;
+        disk.working = 0f;
+        store.Look();
+    }
+
     public void Changed() => dirty = true;
 
-    /// <summary>Makes a rack the home's store; its files come to it from the station.</summary>
+    /// <summary>Makes a rack the home's store; its files come to it from the station. Its disks start separate.</summary>
     public void Mark(Thing thing)
     {
         rack = thing;
-        onStore.Clear();
-        onSet = null;
-        copying = "";
-        copyDone = 0;
-        Changed();
+        Clear(DiskArray.Separate);
         if (Seen.Wants("computing.store-marked")) Seen.Note("computing.store-marked", null, map.Parent.Label + ": " + thing.LabelShort);
     }
 
@@ -196,10 +236,42 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
     {
         if (rack != thing) return;
         rack = null;
+        Clear(DiskArray.Separate);
+    }
+
+    /// <summary>Starts the store again empty, its disks joined as given: every file waits at the station and comes again.</summary>
+    void Clear(DiskArray kind)
+    {
+        array = kind;
         onStore.Clear();
         onSet = null;
         copying = "";
+        copyDone = 0;
+        members = null;
+        width = held = 0;
+        filling = false;
+        fillDone = 0;
         Changed();
+    }
+
+    /// <summary>Why the store's disks cannot be joined so now, or null: the research its rack names, and enough working disks.</summary>
+    public string? CannotJoin(DiskArray kind)
+    {
+        if (kind == DiskArray.Separate || Rack is not { } store) return null;
+        if (store.def.GetModExtension<PhobosComputerChassisExtension>()?.arraysResearch is { IsFinished: false } research)
+            return "PhobosComputing_ArrayNeedsResearch".Translate(research.LabelCap.Named("RESEARCH")).Resolve();
+        if (dirty) Look();
+        if (!DiskArrayRule.Fits(kind, working.Count))
+            return "PhobosComputing_ArrayTooFew".Translate(ArrayWord(kind).Named("ARRAY"), DiskArrayRule.Fewest(kind).Named("COUNT")).Resolve();
+        return null;
+    }
+
+    /// <summary>Joins the store's disks anew (the owner's card "A button on the rack"): the store starts empty, and its files come again from the station.</summary>
+    public void Join(DiskArray kind)
+    {
+        if (kind == array || CannotJoin(kind) != null) return;
+        Clear(kind);
+        if (Seen.Wants("computing.array-joined", Rack, kind.ToString())) Seen.Note("computing.array-joined", Rack, map.Parent.Label + ": " + kind, kind.ToString());
     }
 
     public bool IsStore(Thing thing) => rack == thing;
@@ -224,24 +296,186 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
 
     StoreWhy Why()
     {
-        if (Rack is not { } store) return StoreWhy.NoStore;
+        if (Rack == null) return StoreWhy.NoStore;
         if (Machine is { } machine && (!machine.Running || machine.Shed)) return StoreWhy.Off;
-        disks = Disks(store);
-        if (disks.Working == 0) return StoreWhy.NoDisks;
+        if (working.Count == 0) return StoreWhy.NoDisks;
+        if (sums.RoomBits <= 0) return StoreWhy.TooFewDisks;
         return Network() is { Gateways: > 0 } ? StoreWhy.None : StoreWhy.NoWayIn;
     }
 
     DataNetwork? Network() => Rack?.TryGetComp<CompPhobosDataPort>()?.Network(out _);
 
-    StoreDisks Disks(Thing store)
+    /// <summary>Its disks now: which work, and what has changed since the last look.</summary>
+    void ReadDisks(List<(IDataFile File, IDataFileSource Source)> all)
     {
         var list = new List<StoreDisk>();
-        if (store.TryGetComp<CompPhobosMachine>() is { } machine)
+        working = new List<MachinePart>();
+        slowestDiskBitsPerSecond = 0;
+        if (Machine is { } machine)
+        {
+            double slowest = double.MaxValue;
             foreach (MachinePart part in machine.Parts)
-                if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { role: PartRole.Storage } disk)
-                    list.Add(new StoreDisk(disk.storageGb, disk.storageMbPerSecond, part.working));
-        return StoreDiskRule.Sum(list);
+            {
+                if (part.def?.GetModExtension<PhobosComputerPartExtension>() is not { role: PartRole.Storage } disk) continue;
+                list.Add(new StoreDisk(disk.storageGb, disk.storageMbPerSecond, part.working));
+                if (part.working <= 0) continue;
+                working.Add(part);
+                slowest = Math.Min(slowest, disk.storageMbPerSecond * 8e6);
+            }
+            if (working.Count > 0) slowestDiskBitsPerSecond = slowest;
+            Watch(machine, all);
+        }
+        sums = DiskArrayRule.Sum(array, list, width, held, filling);
     }
+
+    /// <summary>Compares the working disks with the last look's: a disk that failed loses what it must, and a new disk fills an array short of one.</summary>
+    void Watch(CompPhobosMachine machine, List<(IDataFile File, IDataFileSource Source)> all)
+    {
+        if (members == null)
+        {
+            // The first look since a load or a change: the disks holding the array are the first it held, as nothing has failed unseen.
+            members = array == DiskArray.Separate ? new List<MachinePart>(working) : working.Take(held).ToList();
+            if (array != DiskArray.Separate && held > 0) return;
+        }
+        var failed = new List<MachinePart>();
+        int gone = 0;
+        foreach (MachinePart part in members)
+        {
+            if (working.Contains(part)) continue;
+            gone++;
+            if (machine.Parts.Contains(part)) failed.Add(part);
+        }
+        if (array == DiskArray.Separate)
+        {
+            if (failed.Count > 0) LoseFrom(failed, all);
+            members = new List<MachinePart>(working);
+            return;
+        }
+        if (gone > 0 && members.Count > 0)
+        {
+            int left = members.Count - gone;
+            if (!DiskArrayRule.Holds(array, width, left))
+            {
+                if (failed.Count > 0) LoseAll(all);
+                else BackToWaiting();
+                members.Clear();
+                width = 0;
+            }
+            else
+            {
+                members.RemoveAll(part => !working.Contains(part));
+                if (failed.Count > 0) Short(left);
+            }
+        }
+        if (members.Count == 0)
+        {
+            // An empty array lays itself across what is there, at once: it holds nothing to fill.
+            if (DiskArrayRule.Fits(array, working.Count))
+            {
+                members = new List<MachinePart>(working);
+                width = members.Count;
+            }
+            filling = false;
+        }
+        else if (working.Count > members.Count && DiskArrayRule.Fits(array, working.Count))
+        {
+            if (!filling || fillTo != working.Count)
+            {
+                filling = true;
+                fillTo = working.Count;
+                fillDone = 0;
+                fillAt = Find.TickManager.TicksGame;
+            }
+        }
+        else filling = false;
+        held = members.Count;
+    }
+
+    /// <summary>A separate store's failed disks lose the files on them (the owner's card "Loses its files").</summary>
+    void LoseFrom(List<MachinePart> failed, List<(IDataFile File, IDataFileSource Source)> all)
+    {
+        var byKey = new Dictionary<string, (IDataFile File, IDataFileSource Source)>();
+        foreach (var one in all) byKey[one.File.FileKey] = one;
+        var stored = new List<(IDataFile File, IDataFileSource Source)>();
+        foreach (string key in onStore)
+            if (byKey.TryGetValue(key, out var one)) stored.Add(one);
+        var bits = stored.ConvertAll(static one => one.File.FileBits);
+        var room = members!.ConvertAll(static part => (part.def?.GetModExtension<PhobosComputerPartExtension>()?.storageGb ?? 0) * 8e9);
+        int[] on = DiskArrayRule.Placement(bits, room);
+        var lost = new List<(IDataFile File, IDataFileSource Source)>();
+        for (int i = 0; i < stored.Count; i++)
+            if (on[i] >= 0 && failed.Contains(members[on[i]])) lost.Add(stored[i]);
+        Lose(lost, "PhobosComputing_DiskLost", "separate");
+    }
+
+    /// <summary>An array lost a disk it could not spare: every file on it is lost.</summary>
+    void LoseAll(List<(IDataFile File, IDataFileSource Source)> all)
+    {
+        onSet ??= new HashSet<string>(onStore);
+        var lost = all.FindAll(one => onSet.Contains(one.File.FileKey));
+        Lose(lost, "PhobosComputing_ArrayLost", "array");
+        BackToWaiting();
+    }
+
+    /// <summary>A disk taken out of an array that could not spare it: nothing is lost, and every file waits at the station again.</summary>
+    void BackToWaiting()
+    {
+        onStore.Clear();
+        onSet = null;
+        copying = "";
+        copyDone = 0;
+    }
+
+    void Lose(List<(IDataFile File, IDataFileSource Source)> lost, string key, string variant)
+    {
+        int pictures = 0, mail = 0, copies = 0, kept = 0;
+        foreach ((IDataFile file, IDataFileSource source) in lost)
+        {
+            onStore.Remove(file.FileKey);
+            if (!source.Lose(file))
+            {
+                kept++;
+                continue;
+            }
+            switch (file.FileKind)
+            {
+                case DataFileKind.Picture: pictures++; break;
+                case DataFileKind.Mail: mail++; break;
+                default: copies++; break;
+            }
+        }
+        onSet = null;
+        var words = new List<string>();
+        if (pictures > 0) words.Add("PhobosComputing_FilesPictures".Translate(pictures.Named("COUNT")).Resolve());
+        if (mail > 0) words.Add("PhobosComputing_FilesMail".Translate(mail.Named("COUNT")).Resolve());
+        if (copies > 0) words.Add("PhobosComputing_FilesCopies".Translate(copies.Named("COUNT")).Resolve());
+        string text = words.Count == 0
+            ? "PhobosComputing_DiskLostNothing".Translate(map.Parent.LabelCap.Named("HOME")).Resolve()
+            : key == "PhobosComputing_ArrayLost"
+                ? "PhobosComputing_ArrayLost".Translate(map.Parent.LabelCap.Named("HOME"), ArrayWord(array).Named("ARRAY"), words.ToCommaList(useAnd: true).Named("FILES")).Resolve()
+                : "PhobosComputing_DiskLost".Translate(map.Parent.LabelCap.Named("HOME"), words.ToCommaList(useAnd: true).Named("FILES")).Resolve();
+        if (kept > 0) text += " " + "PhobosComputing_DiskLostKept".Translate(kept.Named("COUNT")).Resolve();
+        Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreDisk, text, Rack);
+        if (Seen.Wants("computing.disk-lost", Rack, variant)) Seen.Note("computing.disk-lost", Rack, map.Parent.Label + ": " + (pictures + mail + copies) + " lost, " + kept + " kept", variant);
+    }
+
+    /// <summary>An array lost a disk it could spare.</summary>
+    void Short(int left)
+    {
+        int canLose = array == DiskArray.Mirrored ? left - 1 : 0;
+        Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreDisk,
+            "PhobosComputing_ArrayShort".Translate(map.Parent.LabelCap.Named("HOME"), ArrayWord(array).Named("ARRAY"), canLose.Named("LOSE")), Rack);
+        if (Seen.Wants("computing.array-short", Rack, array.ToString())) Seen.Note("computing.array-short", Rack, map.Parent.Label + ": " + left + " of " + width, array.ToString());
+    }
+
+    /// <summary>A kind of array as a player reads it.</summary>
+    public static string ArrayWord(DiskArray kind) => kind switch
+    {
+        DiskArray.Mirrored => "PhobosComputing_ArrayMirrored".Translate().Resolve(),
+        DiskArray.Checked => "PhobosComputing_ArrayChecked".Translate().Resolve(),
+        DiskArray.Striped => "PhobosComputing_ArrayStriped".Translate().Resolve(),
+        _ => "PhobosComputing_ArraySeparate".Translate().Resolve(),
+    };
 
     public override void MapComponentTick()
     {
@@ -249,18 +483,21 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         Look();
     }
 
-    /// <summary>Sums the home's files, and moves the copy under way on to now.</summary>
+    /// <summary>Sums the home's files, watches its disks, and moves the copy and the fill under way on to now.</summary>
     void Look()
     {
         dirty = false;
         if (rack is { Destroyed: true }) rack = null;
-        why = Why();
         List<(IDataFile File, IDataFileSource Source)> all = DataFiles.At(map);
+        double now = Find.TickManager.TicksGame;
+        if (rack != null) ReadDisks(all);
+        why = Why();
         files = all.Count;
-        if (why is StoreWhy.NoStore or StoreWhy.Off or StoreWhy.NoDisks)
+        if (why is StoreWhy.NoStore or StoreWhy.Off or StoreWhy.NoDisks or StoreWhy.TooFewDisks)
         {
             waiting = files;
             usedBits = 0;
+            fillAt = now;
             return;
         }
         using (PhobosTiming.Measure("data store"))
@@ -279,9 +516,9 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
                 onStore.Remove(all[i].File.FileKey);
                 usedBits -= all[i].File.FileBits;
             }
-            double now = Find.TickManager.TicksGame;
+            if (filling) Fill(now);
             double bitsPerTick = why == StoreWhy.NoWayIn ? 0
-                : TransferRule.Slowest(disks.SlowestBitsPerSecond, TransferRule.MegabitsPerSecond(Network()?.SlowestMbitPerSecond ?? 0)) * TransferRule.SecondsPerTick;
+                : TransferRule.Slowest(sums.BitsPerSecond, TransferRule.MegabitsPerSecond(Network()?.SlowestMbitPerSecond ?? 0)) * TransferRule.SecondsPerTick;
             for (int settled = 0; settled < MostPerLook; settled++)
             {
                 IDataFile? next = Next(all);
@@ -320,6 +557,29 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         }
     }
 
+    /// <summary>Moves the filling of a new disk on to now, at the slowest working disk's speed; once whole, the array holds on every disk again.</summary>
+    void Fill(double now)
+    {
+        fillAt = Math.Max(fillAt, now - LookTicks);
+        var fill = new TransferState(fillDone, fillAt);
+        bool whole = TransferRule.Settle(ref fill, DiskArrayRule.FillBits(array, usedBits, width, fillTo), now, slowestDiskBitsPerSecond * TransferRule.SecondsPerTick);
+        fillDone = fill.Done;
+        fillAt = fill.At;
+        if (!whole) return;
+        filling = false;
+        fillDone = 0;
+        members = new List<MachinePart>(working);
+        width = held = members.Count;
+        sums = DiskArrayRule.Sum(array, working.ConvertAll(Disk), width, held, filling);
+        Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreDisk,
+            "PhobosComputing_ArrayFilled".Translate(map.Parent.LabelCap.Named("HOME"), ArrayWord(array).Named("ARRAY")), Rack);
+        if (Seen.Wants("computing.array-filled", Rack, array.ToString())) Seen.Note("computing.array-filled", Rack, map.Parent.Label + ": " + width + " disks", array.ToString());
+    }
+
+    static StoreDisk Disk(MachinePart part) => part.def?.GetModExtension<PhobosComputerPartExtension>() is { } disk
+        ? new StoreDisk(disk.storageGb, disk.storageMbPerSecond, part.working)
+        : default;
+
     /// <summary>The oldest file not on the store that fits in the room left.</summary>
     IDataFile? Next(List<(IDataFile File, IDataFileSource Source)> all)
     {
@@ -328,16 +588,18 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         return null;
     }
 
-    /// <summary>The store's line on its rack's pane.</summary>
+    /// <summary>The store's lines on its rack's pane.</summary>
     public string Line()
     {
         if (dirty) Look();
         var text = new StringBuilder("PhobosComputing_StoreLine".Translate(DataWords.Size(usedBits).Named("USED"), DataWords.Size(Room).Named("ROOM"),
             (files - waiting).Named("COUNT")).Resolve());
+        if (ArrayLine() is { } disks) text.Append("\n" + disks);
         string? wait = why switch
         {
             StoreWhy.Off => "PhobosComputing_StoreOff".Translate().Resolve(),
             StoreWhy.NoDisks => "PhobosComputing_StoreNoDisks".Translate().Resolve(),
+            StoreWhy.TooFewDisks => "PhobosComputing_ArrayTooFew".Translate(ArrayWord(array).Named("ARRAY"), DiskArrayRule.Fewest(array).Named("COUNT")).Resolve(),
             StoreWhy.NoWayIn when waiting > 0 => "PhobosComputing_StoreNoWayIn".Translate(waiting.Named("COUNT")).Resolve(),
             _ when copying.Length > 0 => "PhobosComputing_StoreCopying".Translate(waiting.Named("COUNT")).Resolve(),
             _ when waiting > 0 => "PhobosComputing_StoreFull".Translate(waiting.Named("COUNT")).Resolve(),
@@ -345,6 +607,22 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         };
         if (wait != null) text.Append("\n" + wait);
         return text.ToString();
+    }
+
+    /// <summary>How its disks are joined and what they can lose (CK16's "one copy only"; CK37's "can lose one disk").</summary>
+    string? ArrayLine()
+    {
+        if (working.Count == 0 || why == StoreWhy.TooFewDisks) return null;
+        if (filling)
+            return "PhobosComputing_ArrayFilling".Translate(ArrayWord(array).Named("ARRAY"),
+                DataWords.Size(fillDone).Named("DONE"), DataWords.Size(DiskArrayRule.FillBits(array, usedBits, width, fillTo)).Named("ALL")).Resolve();
+        return array switch
+        {
+            DiskArray.Separate => "PhobosComputing_ArrayLineSeparate".Translate(working.Count.Named("COUNT")).Resolve(),
+            DiskArray.Striped => "PhobosComputing_ArrayLineStriped".Translate(width.Named("COUNT")).Resolve(),
+            _ when held < width => "PhobosComputing_ArrayLineShort".Translate(ArrayWord(array).Named("ARRAY"), held.Named("HELD"), width.Named("COUNT"), sums.CanLose.Named("LOSE")).Resolve(),
+            _ => "PhobosComputing_ArrayLine".Translate(ArrayWord(array).Named("ARRAY"), width.Named("COUNT"), sums.CanLose.Named("LOSE")).Resolve(),
+        };
     }
 
     public override void ExposeData()
@@ -355,10 +633,20 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         Scribe_Values.Look(ref copying, "PhobosStoreCopying", "");
         Scribe_Values.Look(ref copyDone, "PhobosStoreCopyDone");
         Scribe_Values.Look(ref copyAt, "PhobosStoreCopyAt");
+        // Framework 0.661.0 (CK37): an older save has none of these, and its disks are separate, as they were.
+        if (Scribe.mode == LoadSaveMode.Saving && members != null) held = members.Count;
+        Scribe_Values.Look(ref array, "PhobosStoreArray", DiskArray.Separate);
+        Scribe_Values.Look(ref width, "PhobosStoreArrayWidth");
+        Scribe_Values.Look(ref held, "PhobosStoreArrayHeld");
+        Scribe_Values.Look(ref filling, "PhobosStoreFilling");
+        Scribe_Values.Look(ref fillTo, "PhobosStoreFillTo");
+        Scribe_Values.Look(ref fillDone, "PhobosStoreFillDone");
+        Scribe_Values.Look(ref fillAt, "PhobosStoreFillAt");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             onStore ??= new List<string>();
             copying ??= "";
+            members = null;
             dirty = true;
         }
     }

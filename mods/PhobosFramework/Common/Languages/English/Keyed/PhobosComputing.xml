@@ -80,6 +80,41 @@
   <PhobosComputing_StoreFull>Full: {COUNT} files are waiting at the radio station. Free room, or fit another disk.</PhobosComputing_StoreFull>
   <PhobosComputing_StoreRefused>The store at {HOME} is full: the {FILE} did not fit, and was lost.</PhobosComputing_StoreRefused>
   <PhobosComputing_StoreDropped>The store at {HOME} was full: {COUNT} old files were deleted to make room for the {FILE}.</PhobosComputing_StoreDropped>
+  <!-- Disk arrays (Framework 0.661.0; CK8, CK37; the owner's cards of 13 Dec 2026). Words are the agent's [A]. -->
+  <PhobosComputing_ArraySeparate>separate disks</PhobosComputing_ArraySeparate>
+  <PhobosComputing_ArrayMirrored>mirrored</PhobosComputing_ArrayMirrored>
+  <PhobosComputing_ArrayChecked>striped with a check</PhobosComputing_ArrayChecked>
+  <PhobosComputing_ArrayStriped>striped only</PhobosComputing_ArrayStriped>
+  <PhobosComputing_ArrayJoin>Disks: {ARRAY}</PhobosComputing_ArrayJoin>
+  <PhobosComputing_ArrayJoinDesc>Choose how the store's disks are joined.
+
+Separate disks: the room of every disk, but a disk that fails loses the files on it.
+Mirrored (two or more disks): every disk holds the same, so the room is the smallest disk's, and it keeps every file while one disk works.
+Striped with a check (three or more): the room of all but one disk, faster, and it can lose any one disk.
+Striped only (two or more): the room and speed of every disk, but any disk that fails loses every file.
+
+A new choice starts the store again: its files wait at the radio station and are copied over again. When a disk fails in a mirrored or checked array, fit a new one and it fills by itself.</PhobosComputing_ArrayJoinDesc>
+  <PhobosComputing_ArrayNow>as now</PhobosComputing_ArrayNow>
+  <PhobosComputing_ArrayWhatSeparate>room of every disk; a failed disk loses its files</PhobosComputing_ArrayWhatSeparate>
+  <PhobosComputing_ArrayWhatMirrored>room of the smallest disk; keeps every file while one disk works</PhobosComputing_ArrayWhatMirrored>
+  <PhobosComputing_ArrayWhatChecked>room of all but one disk; can lose one disk</PhobosComputing_ArrayWhatChecked>
+  <PhobosComputing_ArrayWhatStriped>room and speed of every disk; any failed disk loses every file</PhobosComputing_ArrayWhatStriped>
+  <PhobosComputing_ArrayNeedsResearch>needs {RESEARCH}</PhobosComputing_ArrayNeedsResearch>
+  <PhobosComputing_ArrayTooFew>{ARRAY} needs at least {COUNT} working disks</PhobosComputing_ArrayTooFew>
+  <PhobosComputing_ArrayLineSeparate>{COUNT} separate disks: one copy only. A disk that fails loses the files on it.</PhobosComputing_ArrayLineSeparate>
+  <PhobosComputing_ArrayLineStriped>Striped only, across {COUNT} disks: one copy only. Any disk that fails loses every file.</PhobosComputing_ArrayLineStriped>
+  <PhobosComputing_ArrayLine>Disks {ARRAY}, across {COUNT}: it can lose {LOSE} disks and keep every file.</PhobosComputing_ArrayLine>
+  <PhobosComputing_ArrayLineShort>Disks {ARRAY}, short of a disk: {HELD} of {COUNT} hold its files, and it can lose {LOSE} more. Fit a new disk and it fills by itself.</PhobosComputing_ArrayLineShort>
+  <PhobosComputing_ArrayFilling>Filling a new disk of its {ARRAY} array: {DONE} of {ALL}.</PhobosComputing_ArrayFilling>
+  <PhobosComputing_FilesPictures>{COUNT} recon pictures</PhobosComputing_FilesPictures>
+  <PhobosComputing_FilesMail>{COUNT} letters</PhobosComputing_FilesMail>
+  <PhobosComputing_FilesCopies>{COUNT} copies waiting to be printed</PhobosComputing_FilesCopies>
+  <PhobosComputing_DiskLost>A disk of the store at {HOME} failed, and the files on it were lost: {FILES}.</PhobosComputing_DiskLost>
+  <PhobosComputing_ArrayLost>The store at {HOME} lost a disk its {ARRAY} array could not spare, and every file on it was lost: {FILES}.</PhobosComputing_ArrayLost>
+  <PhobosComputing_DiskLostNothing>A disk of the store at {HOME} failed. Nothing was on it.</PhobosComputing_DiskLostNothing>
+  <PhobosComputing_DiskLostKept>{COUNT} letters still waiting on an answer were kept at the radio station.</PhobosComputing_DiskLostKept>
+  <PhobosComputing_ArrayShort>A disk of the store at {HOME} failed. Its {ARRAY} array still holds every file, and can lose {LOSE} more disks. Fit a new disk and it fills by itself.</PhobosComputing_ArrayShort>
+  <PhobosComputing_ArrayFilled>The store at {HOME} has filled its new disk: its {ARRAY} array holds on every disk again.</PhobosComputing_ArrayFilled>
   <PhobosComputing_FileMail>letter from {FROM}, "{SUBJECT}"</PhobosComputing_FileMail>
 
   <!-- Jobs and research help (Framework 0.649.0; docs/development/computers-kit.md, CK10, CK11, CK29). Agent-authored, for the owner's review. -->

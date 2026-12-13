@@ -19,8 +19,10 @@ waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Rad
 part role, a rack's mind slot, and the game's persona core as the part. **The rogue persona core is built** (Framework 0.656.0, Radio Framework 0.446.0;
 [as built](#the-rogue-persona-core-as-built-framework-0656)), behind a setting that starts off. **Track prediction is built** (Radio
 Framework 0.448.0; [as built](#track-prediction-as-built-radio-framework-0448)), from the owner's fourth round of cards. **Shared work is built**
-(Framework 0.659.0; [as built](#shared-work-as-built-framework-0659)), the rest of slice 7. Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third),
+(Framework 0.659.0; [as built](#shared-work-as-built-framework-0659)), the rest of slice 7. **Disk arrays are built** (Framework 0.661.0, Radio
+Framework 0.452.0; [as built](#disk-arrays-as-built-framework-0661)), slice 6's third part, with the owner's sixth round of cards; a store's failed disk now
+loses its files. Not built: what crosses the way out (the rest of slice 6's second part), CK16's copies to a second rack and to tape (after arrays,
+the owner's card),
 a satellite's memory fitted before launch (the owner's answer of 13 Dec 2026, [below](#the-owners-cards-of-13-dec-2026)),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
@@ -408,6 +410,37 @@ The fifth round, for shared work, arrays and slice 9, on 13 Dec 2026 (asked by t
 | **Failed disks, once arrays come** (CK37; asked again, as the card of 12 Dec 2026 asked) | **Follow the wear setting** (the agent's lean): with "Parts of working machines wear" off no disk fails of age; fire, raids and hits can still lose data, so arrays still matter. No new setting | **Disks always wear**, whatever the setting. **Always wear once arrays exist** (follow the setting until the array research is done) |
 | **Overhearing wireless** (slice 9, CK22 to CK27) | The owner's words, in place of a choice: **"Perhaps we can create a codebook(s) for this?"** So a wireless network is sealed by **code books**, as radio mail is (ML28 in [radio mail](radio-mail.md)): unsealed, what crosses it can be overheard as plain mail can, under that setting; sealed, it cannot. How a network takes its book (one at the access point, one for each device, or one for the network's router) is for slice 9's own cards | **Follow the plain-mail setting** (the agent's lean). **Its own setting** |
 
+The sixth round, for arrays, on 13 Dec 2026 (asked by the session that built them, once it found that a failed disk lost nothing: its files only
+went back to waiting at the radio station):
+
+| Question | The owner's choice | The other options offered |
+| --- | --- | --- |
+| **What a failed disk does once arrays are built** (CK8, CK37) | **Loses its files** (the agent's lean): a failed disk not covered by its array loses the files on it, with a notice naming how many of each kind; a letter with choices still to make is never lost, and goes back to waiting | **Loses all but kept files** (pictures asked for, pinned letters and drawings go back to waiting too). **Nothing lost, as today** (arrays add only room and speed) |
+| **How the player joins disks** (CK37) | **A button on the rack** (the agent's lean): one choice a rack, each greyed with its reason; a change starts the store again, its files copied back from the station | **Automatic by disk count** (two mirror, three or more stripe with a check; striping only never offered). **In the fitting window** |
+| **What research opens arrays** | **One project, all three** (the agent's lean): disk arrays, industrial, after servers, about 800 points | **Two projects** (mirrored disks, then striped arrays). **No research** |
+| **CK16's copies** (a second rack mirroring the store, a tape archive) | **Arrays first, CK16 after** (the agent's lean), with their own cards | **All together**. **Arrays only, drop CK16** |
+
+## Disk arrays, as built (Framework 0.661)
+
+Slice 6's third part: CK37, and CK8's lost data, with the owner's sixth round of cards above, on Framework 0.661.0 and Radio Framework 0.452.0. Rows
+2451 to 2454. Placements and figures are the agent's [A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **The sums** (game-free, with tests) | `Computing/Rules/DiskArrayRule.cs`: **separate** (as before: room of every disk, the slowest's speed); **mirrored** (two or more: the smallest disk's room, its speed, can lose all but one); **striped with a check** (three or more: all but one disk's room and speed, can lose one, and **half speed while short of a disk or filling one** [authored]); **striped only** (two or more: room and speed of all, can lose none). Each from its smallest and slowest disk, as real controllers lay a mixed array [C]. An array keeps its whole width's room while short of a disk |
+| **Where a file is** (separate disks) | Files lie one after another in the order they came onto the store, filling the disks in slot order; a file is on the disk where it starts (`DiskArrayRule.Placement`) [simplification] |
+| **A disk that fails** (the owner's card "Loses its files") | At the store's look (every 250 ticks) its working disks are compared with the last look's. Separate: the files on the failed disk are lost. An array that can spare the disk keeps everything and says how many more it can lose; one that cannot (the last mirror, a second disk of a checked array, any disk striped only) loses every file and starts again empty on what is left. **Each kind of file answers `Lose`**: pictures (asked for too) and copies waiting to be printed (drawings too) go; a letter shown with choices of its own, or one that cannot wait, never does, and waits at the station instead |
+| **A disk taken out by hand** | Loses nothing [simplification: the colonist copies it off first]. An array that can spare it is short of a disk; one that cannot has every file wait at the station again |
+| **Filling a new disk** | A disk fitted to an array short of one, or added to a whole one, fills by itself: a transfer at the slowest working disk's speed, of everything for a mirror (or for growing an array) and one disk's share for a checked array [simplification: a real reshape is longer]. A disk failing while it fills is judged as any failure |
+| **The button** (the owner's card "A button on the rack") | **Disks: ...** on the rack that is the store, with its first disk's picture: a menu of the four, each saying what it gives, greyed with "needs disk arrays" or "needs at least N working disks". A new choice starts the store again: every file waits at the station and comes over again. Marking another rack starts it separate |
+| **The research** (the owner's card "One project, all three") | Radio's **disk arrays** (Industrial, 800, after servers) [A], named by the rack's chassis (`arraysResearch`), so another mod's rack names its own or none |
+| **What players read** | The store's pane: "N separate disks: one copy only" (CK16's words), "Disks mirrored, across 3: it can lose 2 disks", the short and filling lines. Notices of the new kind **home's store disks**: what was lost, an array short of a disk, a disk filled |
+| **Its cost** (stated before it was built) | Nothing more at a home with no store. With one, at each look: a walk of the rack's parts (eight slots) and a list compare; a failure walks the store's files once; a fill is one transfer sum. Measured with MS15's second recording, on the owner's word |
+| **Saved** | The kind, the width, how many disks hold it, and the fill under way (`PhobosStoreArray`, `PhobosStoreArrayWidth`, `PhobosStoreArrayHeld`, `PhobosStoreFill...`). An older save's store is separate. **Which disks hold it is worked out after a load as the first that many working disks** [simplification]; a disk failing between a look and a save is not seen to fail, and its files wait at the station, as before arrays |
+| **The risk** (the shared rule) | **High** (a striped array can lose everything at once), and the shared rule would give it a setting, off by default. **The owner chose none** (cards of 10 and 13 Dec 2026): disks follow "Parts of working machines wear", so with it off no disk fails of age. The pane says "one copy only" long before a failure, and a worn disk warns at 80% of its life |
+| **Not covered** | A rack destroyed by fire or a raid still has its files wait at the station, as before: arrays do not guard against it, and CK16's copies to a second rack or tape (after arrays) are what would |
+| **Seen in play** | `computing.array-joined` with the kind (row 2451), `computing.disk-lost` with `separate` (2452) and `array` (2454), `computing.array-short` and `computing.array-filled` (2453) |
+
 ## The persona core analyst, as built (Framework 0.653)
 
 The third far-future project, on Framework 0.653.0 and Radio Framework 0.441.0, with the owner's cards above. Figures and placements are the
@@ -535,7 +568,8 @@ kilobytes, so a store with one disk holds some 500 close looks or millions of le
 its pictures; the full-store setting matters most for satellites, whose memories are 16 MB to 2 GB.
 
 **Still to do in slice 6's second part** [A, the plan]: **what crosses the way out** (CK18, CK28), another home fetching a file from this
-one. Its third part: arrays (CK16, CK37); the failed-disk question is answered (disks follow the wear setting).
+one. Its third part, arrays (CK37), is [built](#disk-arrays-as-built-framework-0661) (Framework 0.661.0); CK16's copies to a second rack and to tape
+come after it (the owner's card).
 
 **CK18 as it stands** [C, the code]: **a file sent from one home to another goes by the home-to-home data mail**
 ([radio data links](radio-data-links.md)) and **ends on the receiving home's store**: a print through `HomePrinting`, mail that carries
