@@ -210,14 +210,14 @@ public static class ForecastTrade
     // ---- The fee ----
 
     /// <summary>The town's fee for a year, from its people and what it has put by (a town whose savings are not kept pays by its people).</summary>
-    static int FeeOf(Settlement town)
+    internal static int FeeOf(Settlement town)
     {
         int people = TownKinds.Of(town) != null ? LivingEconomy.PeopleOf(town) : 0;
         double savings = TownRadios.HeldOf(town) is { } held ? TownSavings.Now(town, held) : double.MaxValue;
         return ForecastTradeRule.Fee(people, savings);
     }
 
-    static string PayText(Settlement town, int fee) => fee > 0 && Account(town) != null
+    internal static string PayText(Settlement town, int fee) => fee > 0 && Account(town) != null
         ? "PhobosForecastTrade_FeeSilver".Translate(fee.Named("FEE")).Resolve()
         : "PhobosForecastTrade_FeeGoodwill".Translate(GoodwillFor(fee).Named("GOODWILL")).Resolve();
 
@@ -229,7 +229,7 @@ public static class ForecastTrade
     /// A fee paid: from the town's savings into the colony's account at its credit union (or at another town of its faction); where the colony has
     /// none there, or the town has too little put by, in goodwill instead. What was paid, in words.
     /// </summary>
-    static string Pay(Settlement town, int fee)
+    internal static string Pay(Settlement town, int fee)
     {
         if (fee > 0 && Account(town) is { } account)
         {
@@ -255,27 +255,32 @@ public static class ForecastTradeDefOf
     static ForecastTradeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ForecastTradeDefOf));
 }
 
-/// <summary>A town asks for the colony's frost forecasts every evening (WF2): yes, from tonight, for its fee; or no, which costs nothing.</summary>
+/// <summary>A town asks for the colony's frost forecasts every evening (WF2), or a port for its sea forecasts at every sending (LR52): yes, from now,
+/// for its fee; or no, which costs nothing.</summary>
 public class ChoiceLetter_PhobosForecastAsk : ChoiceLetter_PhobosOffer
 {
     Settlement? town;
+    /// <summary>LR52: a port asking for the sea forecasts, not a town for the frost ones.</summary>
+    bool sea;
 
-    public void Set(Settlement from, string label, string text)
+    public void Set(Settlement from, string label, string text, bool sea = false)
     {
         town = from;
+        this.sea = sea;
         relatedFaction = from.Faction;
         lookTargets = new LookTargets(new GlobalTargetInfo(from));
         Label = label;
         Text = text;
     }
 
-    protected override bool StillOpen => town is { Destroyed: false } && ForecastTrade.Of(town) == null;
+    protected override bool StillOpen => town is { Destroyed: false } && (sea ? SeaForecasts.Of(town) : ForecastTrade.Of(town)) == null;
 
     protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            yield return Answer("PhobosForecastTrade_Yes".Translate(), () => ForecastTrade.Accept(town!), ForecastTrade.AcceptRefusal(town));
+            if (sea) yield return Answer("PhobosForecastTrade_Yes".Translate(), () => SeaForecasts.Accept(town!), SeaForecasts.AcceptRefusal(town));
+            else yield return Answer("PhobosForecastTrade_Yes".Translate(), () => ForecastTrade.Accept(town!), ForecastTrade.AcceptRefusal(town));
             yield return Answer("PhobosForecastTrade_No".Translate(), () => ForecastTrade.Decline(town!));
         }
     }
@@ -284,5 +289,6 @@ public class ChoiceLetter_PhobosForecastAsk : ChoiceLetter_PhobosOffer
     {
         base.ExposeData();
         Scribe_References.Look(ref town, "PhobosForecastAskTown");
+        Scribe_Values.Look(ref sea, "PhobosForecastAskSea");
     }
 }

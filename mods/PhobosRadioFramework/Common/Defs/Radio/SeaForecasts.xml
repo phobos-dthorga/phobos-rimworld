@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Sea forecasts sent to ships (Radio 0.464.0; docs/development/living-region.md, LR52). A coast station sends its home's sea forecast on NAVTEX,
+    518 kHz, every four hours; a port hears it by the ordinary link sum, one way, from the station's mast to the NAVTEX receiver aboard a ship there.
+
+    Real figures (docs/development/radio-reference-checks.md, "Marine figures"): FSK at 100 baud with a 170 Hz shift, the collective B-mode with forward
+    error correction (Rec. ITU-R M.625-4, sections 1.2 and 1.3; M.540-2). Authored [A]: the 300 Hz the mode is weighed in (about the shift and the baud
+    rate together), the 8 dB it needs to print cleanly, the receiver's 10 m whip at -10 dBi (a short active whip at 518 kHz, where the sky's noise is far
+    above the set's own, so a weak aerial costs little), and its 10 dB noise figure.
+  -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_Navtex</defName>
+    <label>NAVTEX</label>
+    <description>Sea forecasts and warnings printed aboard ships from the coast stations' sendings on 518 kHz: a slow, sure signal that corrects its own errors.</description>
+    <bandwidthHz>300</bandwidthHz>
+    <requiredSnrDb>8</requiredSnrDb>
+    <dutyCycle>0.05</dutyCycle>
+    <transmitEfficiency>0.5</transmitEfficiency>
+  </Phobos.Radio.ModeDef>
+
+  <!-- A ship's NAVTEX receiver, as the link sum weighs it: never on a map, as a town's radio is not. It only hears. -->
+  <ThingDef>
+    <defName>PhobosRadio_ShipNavtexReceiver</defName>
+    <label>ship's NAVTEX receiver</label>
+    <description>The NAVTEX receiver aboard a ship, which prints the coast stations' forecasts. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_Navtex</li>
+        </bands>
+        <mode>PhobosRadio_Navtex</mode>
+        <transmitPowerWatts>1</transmitPowerWatts>
+        <noiseFigureDb>10</noiseFigureDb>
+        <antennaGainDbi>-10</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

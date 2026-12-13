@@ -135,6 +135,15 @@
   <PhobosForecastTrade_FeeSilver>{FEE} silver, into your account at its credit union</PhobosForecastTrade_FeeSilver>
   <PhobosForecastTrade_FeeGoodwill>{GOODWILL} goodwill, having no account of yours to pay into or little put by</PhobosForecastTrade_FeeGoodwill>
   <PhobosForecastTrade_Ledger>Takes your frost forecasts: {FEE} silver a year; they kept {SAVED} silver of its harvest this year; {HITS} right and {MISSES} wrong.</PhobosForecastTrade_Ledger>
+  <PhobosSeaForecast_GaleWord>{HOME}'s coast station warned {TOWN} of a gale on its ships' way.</PhobosSeaForecast_GaleWord>
+  <PhobosSeaForecast_Saved>Your gale warning kept a ship of {TOWN} in port, out of a sea she was not made for, and spared about {SILVER} silver of her cargo. {TOWN} thinks better of you (+{GOODWILL}).</PhobosSeaForecast_Saved>
+  <PhobosSeaForecast_AskLabel>{TOWN} asks for sea forecasts</PhobosSeaForecast_AskLabel>
+  <PhobosSeaForecast_AskText>{TOWN} writes: your gale warning kept one of our ships in port, and spared about {SILVER} silver of her cargo. Would you send us your sea forecast every {HOURS} hours? We would pay {FEE} a year, for as long as your forecasts keep sparing us something.\n\nYour coast station must reach our port by radio, and your harbour boards must read the sea further ahead than a skipper can by herself: a chalkboard alone sees no further than she does.</PhobosSeaForecast_AskText>
+  <PhobosSeaForecast_Already>{TOWN} already takes your sea forecasts.</PhobosSeaForecast_Already>
+  <PhobosSeaForecast_Taken>{TOWN} takes your sea forecasts from now, and paid {PAID} for the year.</PhobosSeaForecast_Taken>
+  <PhobosSeaForecast_Renewed>{TOWN} keeps taking your sea forecasts: they spared {SAVED} silver of its ships' cargo last year. It paid {PAID} for the new year.</PhobosSeaForecast_Renewed>
+  <PhobosSeaForecast_Ended>{TOWN} no longer takes your sea forecasts: in two years they spared it nothing.</PhobosSeaForecast_Ended>
+  <PhobosSeaForecast_Ledger>Takes your sea forecasts: {FEE} silver a year; they spared {SAVED} silver of its ships' cargo this year.</PhobosSeaForecast_Ledger>
   <PhobosAlmanac_FarTown>a far-off town the colony never heard from</PhobosAlmanac_FarTown>
 
   <!-- The credit union. -->

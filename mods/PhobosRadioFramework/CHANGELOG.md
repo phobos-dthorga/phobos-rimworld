@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.464.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.672.0. No setting is new or changed; two rules figures are new in the radio's rules Def: seaForecastHours (4) and
+seaForecastFarthestTiles (70).
+
+### Added
+
+- **Sea forecasts sent to ships** (LR52, coast station step 4, the owner's cards): every 4 hours the colony's coast station sends its
+  harbour board's forecast to the ports it reaches within 70 tiles, judged one way, as a broadcast is. A coaster in port that hears it
+  reads the sea as far ahead as the board (24 hours with the signal mast, 2 days with the lit screen); with only the chalkboard nothing is
+  sent.
+- **A free gale warning, then a subscription**: a port that does not take the forecast hears only a gale word, when one of its ships in port
+  would sail into a sea she cannot see. A warning that keeps her in port brings goodwill and a thank-you, and once a year a letter asking for
+  the forecast for a fee a year, as the frost forecasts do. A port that takes it renews each year only while it spared its ships something.
+  The Ledger's economy page lists each one.
+- **A coaster caught out costs her port cargo**: a quarter of her cargo's worth (seaCaughtOutShare in the economy's figures, authored), counted
+  with the trips the sea turned back. What a forecast held back from that is measured from the true sea, never rolled.
+- The ships' NAVTEX receiver and the NAVTEX mode (300 Hz, FSK at 100 baud, after ITU-R M.625-4), for the link sum.
+- Seen-in-play notes for rows 2491 to 2494.
+
+### Save compatibility
+
+- Safe to add. The subscriptions and the yearly letters are saved in the economy's store; going back to an older version forgets them and
+  the cargo lost at sea.
+
 ## [0.463.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.671.0. No setting is new or changed; the explanation of Wars may begin among the world's factions now says a

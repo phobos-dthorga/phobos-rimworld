@@ -80,6 +80,14 @@ public static class SeaTravellers
     /// null answer, takes <see cref="SeaVoyageRule.FallbackLimitMetres"/>.</summary>
     public static Func<Faction?, double?>? WaveLimit { get; set; }
 
+    /// <summary>LR52: how many hours ahead the sea forecast she heard in port reads, or 0 for none (set by the radio's coast stations). Without
+    /// it she sees only <see cref="SeaVoyageRule.OwnLookHours"/>.</summary>
+    public static Func<WorldObject_PhobosShip, int>? ForecastHours { get; set; }
+
+    /// <summary>LR52: how far ahead a home's harbour boards read the sea now, in hours, the best of them; 0 for a map with none (set by the
+    /// vehicles' assembly, whose boards they are). A coast station sends that forecast.</summary>
+    public static Func<Map, int>? BoardHours { get; set; }
+
     /// <summary>Puts a ship on the world map in her home port, named, at the start of her lane; null where the lane is too short or the Def is no ship's.</summary>
     public static WorldObject_PhobosShip? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> lane, float tilesPerDay, string reason)
     {
@@ -133,6 +141,8 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     List<ShipLogLine> logbook = new();
     /// <summary>LR42: waiting in her home port for the sea to go down; turned back for it; when she next reads the sea.</summary>
     bool weatherbound, homeward;
+    /// <summary>LR52: out in a sea above her limit on this voyage, already counted against her port's cargo.</summary>
+    bool caughtOut;
     int nextSeaLook;
     /// <summary>LR44: boarded and emptied, sailing home with nothing; LR45: away calling at a colony's jetty as a boat, since when.</summary>
     bool plundered, calling;
@@ -199,6 +209,9 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     /// <summary>Turned back for the sea, making for her home port (LR42).</summary>
     public bool Homeward => homeward;
 
+    /// <summary>In her home port, not yet sailed (LR52): where she hears a coast station's sea forecast.</summary>
+    public bool InPort => Step == 0 && !homeward && !calling;
+
     /// <summary>The waves that held her or turned her back, and her limit there, in metres; 0 before any did.</summary>
     public (float Waves, float Limit) Rough => (roughWaves, roughLimit);
 
@@ -237,7 +250,12 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         bool inPort = Step == 0 && !homeward;
         nextSeaLook = Find.TickManager.TicksGame + (inPort ? SeaVoyageRule.WaitingLookHours : SeaVoyageRule.AtSeaLookHours) * GenDate.TicksPerHour;
         if (homeward || Way.Count < 2 || from == null) return;
-        bool rough = TooRough();
+        // LR52: by herself she sees OwnLookHours; a forecast heard in port reads further. Her own look is read first only where a forecast could
+        // change her mind, so a wait it caused is told apart from one her own eyes would have called.
+        int look = SeaVoyageRule.LookHours(inPort ? SeaTravellers.ForecastHours?.Invoke(this) ?? 0 : 0);
+        bool roughOwn = look > SeaVoyageRule.OwnLookHours && !weatherbound && TooRough(SeaVoyageRule.OwnLookHours);
+        bool rough = roughOwn || TooRough(look);
+        bool held = SeaVoyageRule.ForecastHeld(inPort && look > SeaVoyageRule.OwnLookHours && !weatherbound, roughOwn, rough);
         switch (SeaVoyageRule.Decide(inPort, rough, ShareDone))
         {
             case SeaChoice.Sail when weatherbound:
@@ -248,6 +266,15 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
                 weatherbound = true;
                 Told(LogWeatherbound, fromName);
                 SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
+                if (held)
+                {
+                    SeaTrade.ForecastHeld?.Invoke(this);
+                    if (Seen.Wants("sea.forecast-held", null))
+                        Seen.Note("sea.forecast-held", null, shipName + ": held " + look + " h ahead", null, new[]
+                        {
+                            new KeyValuePair<string, double>("look", look), new KeyValuePair<string, double>("waves", roughWaves), new KeyValuePair<string, double>("limit", roughLimit),
+                        });
+                }
                 break;
             case SeaChoice.TurnBack:
                 var back = new List<int>();
@@ -271,12 +298,46 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
             new[] { new KeyValuePair<string, double>("waves", roughWaves), new KeyValuePair<string, double>("limit", roughLimit) });
     }
 
-    /// <summary>Whether any reading ahead is above her limit there; the worst such is kept for the words.</summary>
-    bool TooRough()
+    /// <summary>
+    /// LR52: whether a forecast reading <paramref name="hours"/> ahead would hold her in port where her own look would sail her: the coast station
+    /// asks it of a ship in port before it sends a free gale warning. At most twice <see cref="SeaVoyageRule.MostReadings"/> sea readings; it keeps
+    /// her last rough reading as it was.
+    /// </summary>
+    public bool ForecastWouldHold(int hours)
+    {
+        if (homeward || calling || InTrouble || Step != 0 || Way.Count < 2 || from == null || SeaVoyageRule.LookHours(hours) <= SeaVoyageRule.OwnLookHours) return false;
+        (float waves, float limit) = (roughWaves, roughLimit);
+        bool holds = !TooRough(SeaVoyageRule.OwnLookHours) && TooRough(SeaVoyageRule.LookHours(hours));
+        (roughWaves, roughLimit) = (waves, limit);
+        return holds;
+    }
+
+    /// <summary>
+    /// LR52: once an hour (the radio's sea traffic asks), whether she is out in a sea above what she was made for. The first time on a voyage her port
+    /// loses a share of her cargo (<see cref="SeaTrade.CaughtOut"/>). One sea reading, at her own tile.
+    /// </summary>
+    public void LookCaughtOut()
+    {
+        if (caughtOut || Step <= 0 || SeaNow() is not { } sea || sea.Waves <= sea.Limit) return;
+        caughtOut = true;
+        SeaTrade.CaughtOut?.Invoke(this);
+        if (Seen.Wants("sea.caught-out", null))
+            Seen.Note("sea.caught-out", null, shipName + ": " + sea.Waves.ToString("0.0") + " m of " + sea.Limit.ToString("0.0"), null, new[]
+            {
+                new KeyValuePair<string, double>("waves", sea.Waves), new KeyValuePair<string, double>("limit", sea.Limit),
+            });
+    }
+
+    /// <summary>Whether she has been out in a sea above her limit on this voyage (LR52).</summary>
+    public bool CaughtOut => caughtOut;
+
+    /// <summary>Whether any reading ahead, as far as she can see (<paramref name="lookHours"/>), is above her limit there; the worst such is kept
+    /// for the words.</summary>
+    bool TooRough(int lookHours)
     {
         double limit = WaveLimit;
         bool shelteredFrom = from != null && Ports.Sheltered(from), shelteredTo = to != null && Ports.Sheltered(to);
-        int hours = SeaVoyageRule.HoursAhead(TicksLeft / (double)GenDate.TicksPerHour);
+        int hours = SeaVoyageRule.HoursAhead(TicksLeft / (double)GenDate.TicksPerHour, lookHours);
         bool rough = false;
         double worstOver = 0;
         foreach (int index in SeaVoyageRule.Readings(Way.Count, Step))
@@ -385,6 +446,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         Scribe_Collections.Look(ref logbook, "PhobosSea_Logbook", LookMode.Deep);
         Scribe_Values.Look(ref weatherbound, "PhobosSea_Weatherbound");
         Scribe_Values.Look(ref homeward, "PhobosSea_Homeward");
+        Scribe_Values.Look(ref caughtOut, "PhobosSea_CaughtOut");
         Scribe_Values.Look(ref nextSeaLook, "PhobosSea_NextSeaLook");
         Scribe_Values.Look(ref roughWaves, "PhobosSea_RoughWaves");
         Scribe_Values.Look(ref roughLimit, "PhobosSea_RoughLimit");

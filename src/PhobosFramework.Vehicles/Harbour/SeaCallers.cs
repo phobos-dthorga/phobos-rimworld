@@ -305,5 +305,13 @@ public static class SeaCallerPorts
             .Select(static v => SeaCallers.SeaLimit(v.VehicleDef)).DefaultIfEmpty(-1).Min() is var least && least >= 0 ? least : null;
         // LR44 (Framework 0.615.0): a coaster's crew is her typical boat's, as a caller's is.
         SeaMeetings.CrewOf = static faction => SeaCallers.TypicalBoat(faction) is { } boat ? SeaCallers.Crew(boat) : null;
+        // LR52 (Framework 0.672.0): a coast station sends the forecast its home's harbour boards read, the best of them.
+        SeaTravellers.BoardHours = static map =>
+        {
+            int best = 0;
+            foreach (CompPhobosHarbourBoard board in CompPhobosHarbourBoard.On(map))
+                if (board.ForecastHours > best) best = board.ForecastHours;
+            return best;
+        };
     }
 }

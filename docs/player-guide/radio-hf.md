@@ -122,8 +122,9 @@ dev menu's **Nuclear sky blackout over this home** darkens the sky without strik
 - **To send on them, build a coast station** (after HF radio): a tall mast on a 2 by 2 pad, with its transmitter hut and a desk. It sends a
   kilowatt. **By day its signal runs along the sea for hundreds of kilometres**, much less far over land, so build it near the shore. **By
   night it also comes down from the sky, farther away.**
-- **Nothing sends to ships yet.** Forecasts for them, ships on a chart and their distress calls come later; for now the station and
-  the bands show on the radio pane.
+- **It sends your sea forecast to the ports nearby, every 4 hours**, reading as far ahead as your best harbour board
+  ([the harbour](harbour.md#sea-forecasts-for-the-ports)). With only the chalkboard it sends nothing: a skipper sees as far by herself.
+- Ships' distress calls come later.
 - 518 kHz has no row on the HF bands board: the board's forecast does not cover it.
 
 ## HF in a vehicle

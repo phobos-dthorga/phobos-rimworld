@@ -38,6 +38,11 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     readonly Dictionary<int, int> asked = new();
     List<string> forecastLines = new();
     List<int> askedTowns = new(), askedYears = new();
+    // Sea forecasts as a trade (LR52): the ports that take them, and the year each last asked. Saved as lines, as the frost ones are.
+    readonly List<ForecastSubscription> seaForecasts = new();
+    readonly Dictionary<int, int> seaAsked = new();
+    List<string> seaForecastLines = new();
+    List<int> seaAskedTowns = new(), seaAskedYears = new();
     // People for the colony's door (PL2): each town's share not yet come, with fractions, and how many came in which year. Saved as one line.
     readonly Dictionary<int, double> toColony = new();
     int joinedYear = -1, joinedCount;
@@ -85,6 +90,11 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
     internal Dictionary<int, (int At, ForecastTold Told)> Told => told;
 
     internal Dictionary<int, int> Asked => asked;
+
+    /// <summary>The ports that take the colony's sea forecasts (LR52).</summary>
+    public List<ForecastSubscription> SeaForecasts => seaForecasts;
+
+    internal Dictionary<int, int> SeaAsked => seaAsked;
 
     /// <summary>The almanac's closed years, newest last (the owner's answer: the last 20 kept).</summary>
     public IReadOnlyList<AlmanacYear> Almanac => almanac;
@@ -179,10 +189,15 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
         {
             forecastLines = forecasts.Select(static sub => sub.ToLine()).ToList();
             (askedTowns, askedYears) = (asked.Keys.ToList(), asked.Values.ToList());
+            seaForecastLines = seaForecasts.Select(static sub => sub.ToLine()).ToList();
+            (seaAskedTowns, seaAskedYears) = (seaAsked.Keys.ToList(), seaAsked.Values.ToList());
         }
         Scribe_Collections.Look(ref forecastLines!, "PhobosEconomy_Forecasts", LookMode.Value);
         Scribe_Collections.Look(ref askedTowns!, "PhobosEconomy_ForecastAskedTowns", LookMode.Value);
         Scribe_Collections.Look(ref askedYears!, "PhobosEconomy_ForecastAskedYears", LookMode.Value);
+        Scribe_Collections.Look(ref seaForecastLines!, "PhobosEconomy_SeaForecasts", LookMode.Value);
+        Scribe_Collections.Look(ref seaAskedTowns!, "PhobosEconomy_SeaForecastAskedTowns", LookMode.Value);
+        Scribe_Collections.Look(ref seaAskedYears!, "PhobosEconomy_SeaForecastAskedYears", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.Saving)
             doorLine = joinedYear + ";" + joinedCount + "|" + string.Join(";", toColony.Select(static w => w.Key + "=" + w.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
         Scribe_Values.Look(ref doorLine, "PhobosEconomy_Door", "");
@@ -200,13 +215,20 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
             forecasts.AddRange((forecastLines ?? new List<string>()).Select(ForecastSubscription.Parse).OfType<ForecastSubscription>());
             asked.Clear();
             for (int i = 0; i < System.Math.Min(askedTowns?.Count ?? 0, askedYears?.Count ?? 0); i++) asked[askedTowns![i]] = askedYears![i];
+            seaForecasts.Clear();
+            seaForecasts.AddRange((seaForecastLines ?? new List<string>()).Select(ForecastSubscription.Parse).OfType<ForecastSubscription>());
+            seaAsked.Clear();
+            for (int i = 0; i < System.Math.Min(seaAskedTowns?.Count ?? 0, seaAskedYears?.Count ?? 0); i++) seaAsked[seaAskedTowns![i]] = seaAskedYears![i];
             ReadDoor(doorLine ?? "");
             supplyOwed.Clear();
             foreach (string pair in (owedLine ?? "").Split(';'))
                 if (pair.Split('=') is [{ } town, { } silver] && int.TryParse(town, out int id) && int.TryParse(silver, out int owed) && owed > 0) supplyOwed[id] = owed;
         }
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
+        {
             (lines, almanacLines, almanacNowLine, forecastLines, askedTowns, askedYears, doorLine, owedLine) = (new List<string>(), new List<string>(), "", new List<string>(), new List<int>(), new List<int>(), "", "");
+            (seaForecastLines, seaAskedTowns, seaAskedYears) = (new List<string>(), new List<int>(), new List<int>());
+        }
     }
 
     /// <summary>The door's saved line: "year;count|town=people;...".</summary>
@@ -383,6 +405,27 @@ public static partial class LivingEconomy
             Seen.Note("radio.economy-measured", null, from.LabelCap, "stormbound", new[] { new KeyValuePair<string, double>("silver", EconomyRule.StormLoss(1, F)) });
     }
 
+    /// <summary>What the sea costs a port when a ship of its own is caught out in it, or what a forecast spared it by holding her (LR52): a share
+    /// of what she carries, or of an arrival's silver where she cannot say.</summary>
+    static double CargoAtSea(WorldObject_PhobosShip ship) => System.Math.Max(0f, F.seaCaughtOutShare) * (ship.LossValue is { } hold ? hold : F.arrivalSilver);
+
+    /// <summary>A ship of a port was out in a sea above her limit (LR52): the sea cost her port a share of her cargo, once a voyage.</summary>
+    internal static void SeaCaughtOut(WorldObject_PhobosShip ship)
+    {
+        if (ship.HomePort is not { } from || Measured(from) is not { } port) return;
+        double lost = CargoAtSea(ship);
+        port.now.seaLost += lost;
+        if (Seen.Wants("radio.economy-measured", null, "caught out"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap, "caught out", new[] { new KeyValuePair<string, double>("silver", lost) });
+    }
+
+    /// <summary>A sea forecast held a ship of a port that would have sailed into a sea above her limit (LR52): what it spared her port.</summary>
+    internal static void SeaForecastHeld(WorldObject_PhobosShip ship)
+    {
+        if (ship.HomePort is not { } from || Measured(from) is null || Store is not { } store) return;
+        Phobos.Radio.Services.SeaForecasts.Saved(store, from, CargoAtSea(ship));
+    }
+
     /// <summary>A party was robbed on the road (LR37): its town lost what it carried. A ship (Radio 0.440.0, LR50) loses her hold as it really was.</summary>
     internal static void Robbed(WorldObject_PhobosRoadTraveller party)
     {
@@ -506,6 +549,7 @@ public static partial class LivingEconomy
             {
                 YearTold(store, year);
                 ForecastTrade.YearTurned(store, year.year);
+                SeaForecasts.YearTurned(store, year.year);
             }
         }
         if (Seen.Wants("radio.economy-quadrum", null))
@@ -716,6 +760,9 @@ public static class LivingEconomyStartup
         // Coastal trade by sea (ST2, ST3): ships that sailed between ports, and trips the sea turned back.
         SeaTrade.Arrived += LivingEconomy.SeaArrived;
         SeaTrade.TurnedBack += LivingEconomy.SeaTurnedBack;
+        // LR52: a ship caught out costs her port cargo; one a forecast held spared it.
+        SeaTrade.CaughtOut += LivingEconomy.SeaCaughtOut;
+        SeaTrade.ForecastHeld += LivingEconomy.SeaForecastHeld;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
         // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.

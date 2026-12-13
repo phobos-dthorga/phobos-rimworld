@@ -25,6 +25,14 @@ public static class SeaTrade
     /// <summary>A ship of a port set out and turned back, at the tile she was making for, for this reason (a key, never translated text).</summary>
     public static Action<Settlement, PlanetTile, string>? TurnedBack { get; set; }
 
+    /// <summary>LR52: a ship was out in a sea above what she was made for, the first time on this voyage. Her port loses a share of what she
+    /// carries (the economy's <c>seaCaughtOutShare</c>).</summary>
+    public static Action<WorldObject_PhobosShip>? CaughtOut { get; set; }
+
+    /// <summary>LR52: a sea forecast heard in port held a ship that her own look would have sailed into a sea above her limit. What it spared her
+    /// port is the same share of what she carries.</summary>
+    public static Action<WorldObject_PhobosShip>? ForecastHeld { get; set; }
+
     /// <summary>The home port of a ship's skipper who is trading ashore, or null for anyone else. Set by the Vehicles assembly, so the trade window
     /// credits a caller's trade to the town she sailed from, not the nearest town of her side.</summary>
     public static Func<Pawn, Settlement?>? HomePortOf { get; set; }

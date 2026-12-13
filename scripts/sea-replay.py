@@ -9,6 +9,7 @@ held in port, turned back, or caught out in a sea above what they were made for.
     python scripts/sea-replay.py --save PG23                      one save
     python scripts/sea-replay.py --set lookHours=12               with a skipper who looks only 12 hours ahead
     python scripts/sea-replay.py --sweep lookHours=6,12,24,48     one line of results for each value
+    python scripts/sea-replay.py totals --set forecastHours=48    what the colony's 48-hour forecast, heard in port, would save
     python scripts/sea-replay.py totals --set lookHours=12        every voyage counted, at the rules' figures and with the change
     python scripts/sea-replay.py inputs --save PG23               only print the history, as JSON
     python scripts/sea-replay.py --region 75                      towns this many tiles from home, where the rules' region holds none

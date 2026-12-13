@@ -42,6 +42,7 @@
       "whole": "sea near home",
       "figures": [
         {"name": "lookHours", "label": "Skipper's look ahead", "about": "The most hours of weather a coaster's skipper looks ahead, before sailing and once a day at sea.", "steps": [6, 12, 24, 36, 48]},
+        {"name": "forecastHours", "label": "Forecast heard in port", "about": "How many hours ahead the forecast a coaster hears in port reads (the colony's harbour board, sent by its coast station); 0 is no forecast. In port she reads the further of it and her own look.", "steps": [0, 12, 24, 48]},
         {"name": "limitMetres", "label": "Coaster's wave limit", "about": "The highest sea a coaster is made for, in metres.", "steps": [2, 3, 4, 5, 6]},
         {"name": "sailEveryHours", "label": "A sailing every", "about": "Hours between one coaster setting out on a lane and the next.", "steps": [12, 24, 48]}
       ]

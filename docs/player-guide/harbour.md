@@ -92,6 +92,20 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
 - **Skippers take no vehicles**: a caravan with any cannot book.
 - **Removing D'thorga Framework while a voyage is under way loses the people aboard.** Land them first.
 
+## Sea forecasts for the ports
+
+**A coaster's skipper sees the weather only 12 hours ahead by herself.** Out at sea in waves above what her boat was made for, she is
+**caught out**, and her port loses about a quarter of her cargo.
+
+- **A coast station** ([the medium waves](radio-hf.md#the-coast-station-and-the-medium-waves)) **sends your harbour board's forecast** to the
+  ports it reaches, every 4 hours. A coaster in port that hears it reads the sea as far ahead as your board: **2 days with the powered
+  display, 24 hours with the signal mast**. A chalkboard sees no further than she does, so nothing is sent.
+- **At first a port hears only a gale warning**, when one of its ships in port would sail into a gale she cannot see. If the warning keeps
+  her in port, the port thanks you, thinks better of you, and once a year **writes to ask for the forecast for a fee a year**.
+- **A port that takes it pays each year**, and keeps taking it only while the forecast spares its ships something. The Ledger's economy
+  page lists what each one pays and what it was spared.
+- A ship held in port is still a trip delayed, and the town's trade counts it as a storm loss, as before.
+
 ## Ships that call
 
 - Now and then a **friendly town on the coast nearby sends a boat to trade**. She sails in from the map's edge to a free mooring post, ties up,

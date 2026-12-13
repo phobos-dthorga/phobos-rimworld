@@ -49,4 +49,32 @@ public class SeaVoyageRuleTests
         Assert.Equal(20, SeaVoyageRule.HoursAhead(19.5));
         Assert.Equal(SeaVoyageRule.MostHoursAhead, SeaVoyageRule.HoursAhead(500));
     }
+
+    [Fact]
+    public void ByHerselfSheSeesOnlyHerOwnLook()
+    {
+        // LR52: a long trip is read only as far as she can see, a short one only as long as it lasts.
+        Assert.Equal(SeaVoyageRule.OwnLookHours, SeaVoyageRule.HoursAhead(40, SeaVoyageRule.OwnLookHours));
+        Assert.Equal(8, SeaVoyageRule.HoursAhead(7.2, SeaVoyageRule.OwnLookHours));
+        Assert.Equal(SeaVoyageRule.HoursStep, SeaVoyageRule.HoursAhead(40, 1));
+        Assert.Equal(SeaVoyageRule.MostHoursAhead, SeaVoyageRule.HoursAhead(500, 1000));
+    }
+
+    [Fact]
+    public void AForecastReadsFurtherOnlyWhereItSeesFurther()
+    {
+        Assert.Equal(SeaVoyageRule.OwnLookHours, SeaVoyageRule.LookHours(0));
+        Assert.Equal(SeaVoyageRule.OwnLookHours, SeaVoyageRule.LookHours(6));
+        Assert.Equal(24, SeaVoyageRule.LookHours(24));
+        Assert.Equal(SeaVoyageRule.MostHoursAhead, SeaVoyageRule.LookHours(96));
+    }
+
+    [Fact]
+    public void AForecastHoldsHerOnlyWhereHerOwnEyesWouldHaveSailed()
+    {
+        Assert.True(SeaVoyageRule.ForecastHeld(inPort: true, roughByOwnLook: false, roughByForecast: true));
+        Assert.False(SeaVoyageRule.ForecastHeld(inPort: true, roughByOwnLook: true, roughByForecast: true));
+        Assert.False(SeaVoyageRule.ForecastHeld(inPort: true, roughByOwnLook: false, roughByForecast: false));
+        Assert.False(SeaVoyageRule.ForecastHeld(inPort: false, roughByOwnLook: false, roughByForecast: true));
+    }
 }

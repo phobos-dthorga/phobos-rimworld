@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **its second, seen and weathered (LR41 whole, LR42)** (Radio Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)), and **its third, met and calling (LR44, LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)): LR39 to LR45 are built. LR46 waits on its own word. **Slice I2's first row, LR51, marine MF, is built** (Radio Framework 0.457.0 with Framework 0.665.0; [what differs](#lr51-marine-mf-as-built-radio-04570)), and **LR53, ships on a chart** (Radio Framework 0.460.0; [what differs](#lr53-ships-on-a-chart-as-built-radio-04600)); LR52, LR54 to LR56 and LR66 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **its second, seen and weathered (LR41 whole, LR42)** (Radio Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)), and **its third, met and calling (LR44, LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)): LR39 to LR45 are built. LR46 waits on its own word. **Slice I2's first row, LR51, marine MF, is built** (Radio Framework 0.457.0 with Framework 0.665.0; [what differs](#lr51-marine-mf-as-built-radio-04570)), and **LR53, ships on a chart** (Radio Framework 0.460.0; [what differs](#lr53-ships-on-a-chart-as-built-radio-04600)), and **LR52, sea forecasts sent to ships** (Radio Framework 0.464.0 with Framework 0.672.0; [what differs](#lr52-sea-forecasts-sent-to-ships-as-built-radio-04640)); LR54 to LR56 and LR66 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -708,7 +708,7 @@ need, in any unit.
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
 | LR51 | **Marine MF** (a new band): the 2 MHz marine calling band and 518 kHz, by ground wave over the sea from the LFMF tables (`scripts/hf-tables.py ground`). **Physics sets the kit**: at 518 kHz a quarter wave is about 145 m, so a sending station is a tall top-loaded mast, a building of its own with real power, never a fitting; hearing needs only a whip | **Changes** where a coast station is worth building | Tables made once, offline | **Question**: one building that sends and hears both, or the mast as an upgrade of the existing one |
-| LR52 | **Forecasts sent to ships** (as NAVTEX [unverified: 518 kHz, a slot every four hours, a few hundred nautical miles]): the colony's station sends its sea forecast on a schedule; a coaster that hears it before sailing reads the **forecast** sea along her lane (`TileSea.WorstAhead` over the forecast's hours) as well as the sea now, so she waits in port rather than turning back. What it saved her port is measured as WF4's frost saving is, and **the ports pay for it** through the forecast trade (WF2 to WF6) | **Lets** the station lower ST3's storm losses, honestly measured. **Noticed by** the Ledger, the ports | One look per sailing within reach | **Question**: paid by the ports, or goodwill only |
+| LR52 | **Built** ([as built](#lr52-sea-forecasts-sent-to-ships-as-built-radio-04640)). **Forecasts sent to ships** (as NAVTEX [unverified: 518 kHz, a slot every four hours, a few hundred nautical miles]): the colony's station sends its sea forecast on a schedule; a coaster that hears it before sailing reads the **forecast** sea along her lane (`TileSea.WorstAhead` over the forecast's hours) as well as the sea now, so she waits in port rather than turning back. What it saved her port is measured as WF4's frost saving is, and **the ports pay for it** through the forecast trade (WF2 to WF6) | **Lets** the station lower ST3's storm losses, honestly measured. **Noticed by** the Ledger, the ports | One look per sailing within reach | **Question**: paid by the ports, or goodwill only |
 | LR53 | **Ships on a chart** (as AIS [checked, `radio-reference-checks.md`: 161.975 and 162.025 MHz, inside the marine band we have; a Class A set sends 12.5 W; 20 to 30 nautical miles at sea, by antenna height]; **built**, Radio 0.460.0): a station with an AIS receiver finds every coaster within reach by the ordinary link sum and its aerial's height, with her name, port and course, on the world map and the radar's scope, **without a radar**. Raiders sail dark (LR57) | **Lets** a coast be watched cheaply. **Noticed by** the marine radar's scope, the panel | Folded into section H's two-hourly listen | None |
 | LR54 | **Distress by DSC** [unverified: VHF channel 70; 2187.5 kHz on MF]: LR46's call is heard as a digital alert, by VHF within its reach and **by MF far beyond it** with LR51's set, so the incident's reach is the station's, not a fixed 30 tiles | **Changes** how far trouble is heard | The incident's look, unchanged in kind | None |
 | LR55 | **Mayday relay**: when no convoy of the colony's can reach her in time, the station may **relay** her call: the coaster or friendly ship really nearest her that can take the sea is diverted; if she comes in time, the crew are saved and the colony gains goodwill for coordinating [A, less than a rescue]. With no ship near, nobody comes | **Lets** the colony save lives without a boat. **Noticed by** her side, the radio log | One look over ships at the call | **Question**: a button on the letter, or always relayed when the station hears it |
@@ -798,6 +798,9 @@ need a set Def and the extension on their Def, and its own world object in place
 
 ##### The sea replay, as built (14 Dec 2026, before LR52)
 
+**Since LR52 the replay's own look is 12 hours, as the game's** (`lookHours`), and `forecastHours` gives the forecast heard in port; the figures
+below were taken before, when its rules' look was 48 hours. What a forecast is worth now is in [LR52, as built](#lr52-sea-forecasts-sent-to-ships-as-built-radio-04640).
+
 **What it is.** `python scripts/sea-replay.py` sails coasters over a save's whole past through the mod's own sea rules, so that what a change
 to the skipper's look would do to ST3's storm losses is measured before LR52 makes it. It is the kit's replay command, as the economy replay
 is (`config/replays.json`, "sea-voyages"): `scripts/sea-replay.py inputs` reads the save, and `tools/SeaReplay` compiles `SeaRule`,
@@ -854,6 +857,60 @@ and each run of the rules about 5 seconds.
 
 **What a next game needs**: its own `inputs` (its ports, its water and where each tile lies) and a runner compiling its own sea rules; the
 replay command, the figures' sliders and the totals are the kit's.
+
+##### LR52, sea forecasts sent to ships, as built (Radio 0.464.0)
+
+Built on the owner's "Go ahead with LR52, forecasts sent to ships" (14 Dec 2026), with Framework 0.672.0, and three cards answered the same
+day, each on the agent's lean: **caught out costs cargo**, **a free gale word, then a subscription**, and **no setting, a rules figure**.
+Rows 2491 to 2494.
+
+**What it is:**
+
+- **Her own look is 12 hours** (`SeaVoyageRule.OwnLookHours`; card 1 of 13 Dec 2026). Before LR52 every coaster read the true sea 48 hours
+  ahead, so a forecast could save nothing.
+- **Every 4 hours the colony's coast station sends its forecast** (`seaForecastHours` in Rules.xml; NAVTEX's own slot, NAVTEX Manual §5.2.5).
+  The forecast reads as far as the best harbour board on the home's map: 24 hours with the signal mast, 48 with the lit screen. **With only the
+  chalkboard (12 hours) nothing is sent**: it sees no further than she does.
+- **Who hears it**: a port within 70 tiles (`seaForecastFarthestTiles`, authored [A]) that the sending reaches, judged **one way**: the
+  forward direction of the link sum, from the station's NAVTEX end to a ship's NAVTEX receiver (`PhobosRadio_ShipNavtexReceiver`: 1 W class,
+  noise figure 10 dB, -10 dBi, 10 m; authored [A]), in the NAVTEX mode (300 Hz, 8 dB needed; FSK at 100 baud, ITU-R M.625-4).
+- **A port that does not subscribe hears only a gale word**: the sending reaches it only when one of its ships in port would be held by the
+  forecast where her own look would have sailed. A port that subscribes hears every sending.
+- **A coaster in port that heard it reads the forecast's horizon** (`SeaVoyageRule.LookHours`) instead of her own. Where her own look shows a
+  sea she could sail and the forecast does not, **the forecast held her** (`SeaVoyageRule.ForecastHeld`).
+- **Caught out costs cargo** (card "Caught out costs cargo"): a coaster at sea in waves above her limit costs her port a quarter of her cargo
+  (`seaCaughtOutShare` 0.25 [A], of her cargo's worth, or 150 silver where she carries no list), counted once a voyage, with the turned-back
+  trips in the port's storm losses (`EconomyQuadrum.seaLost`). The loss is the port's economy only; her cargo is not reduced.
+- **What a hold spared is that share**, measured from the true sea she would have met, never rolled. For a port that does not subscribe it
+  brings goodwill and a thank-you, and once a year a letter asking for the forecast for a fee a year (`ForecastTrade.FeeOf`, the frost
+  trade's). A port that subscribes adds it to the year's saving; at the year's turn it renews only while the forecast spared it something
+  in the last two years (`ForecastTradeRule.Ends`). The forecast is the true sea, so it never misses.
+
+**Cost** (performance first): every 4 hours, for each home with a working coast station and a board that reads past 12 hours, one link sum
+per subscribing port and per home port of a ship in port (eight ships at most near home); for a port that does not subscribe, at most 12 sea
+readings per ship in port to find a gale. Every hour, one sea reading per ship at sea, to find her caught out. A ship's sea look adds one
+dictionary look. Nothing per tick, nothing on a map.
+
+**Risk grade**: low. The losses fall on NPC ports' figures, never on the player's things, so no setting is given (card "No setting, a rules
+figure").
+
+**What the replay says it is worth** (`python scripts/sea-replay.py totals --set forecastHours=48 --region 120` on PG23; the replay's own look
+is now 12 hours, the game's): on Lindinis and Lycia's lanes, 2,350 voyages over 19.7 years, a 48-hour forecast heard in port cuts the voyages
+caught out from 259 to 37 (11.0% to 1.6%) and the hours in heavy sea from 2,564 to 68, and turns back 4 voyages where 89 were. **It holds 388
+more voyages in port**, though (724 to 1,112), and each wait still costs its port a whole stormbound trip, 75 silver, as card 1 answered.
+**By today's figures a forecast leaves those ports about 14,400 silver worse off over the 19.7 years** (agent's sum: waits and turn-backs at 75,
+a voyage caught out at a quarter of 150), while it spares their ships about 8,300 silver of cargo. A wait costing as much as a turned-back trip
+is the question this leaves: it is in `config/decisions.json` for the owner.
+
+**Limits** (simplifications, labelled):
+
+- Ports hear it only in port: a ship at sea is LR66's, the weather radar's warning.
+- The forecast's horizon is the home's best board, not the board nearest the station.
+- "Caught out" is read from her place now, once an hour, not along the hours between.
+- The sending is judged by the link sum at its hour (`LinkBudgetService.EvaluateWorld`), whatever that holds for the hour of day.
+
+**What a next game needs**: the rule parts (`SeaVoyageRule.LookHours`, `ForecastHeld`, `ForecastTradeRule`) are game-free; a next game needs its
+own ships, its own way of reading the sea along a lane, and a one-way hearing from its radio.
 
 #### Slice I3: sea raiders, blockades and smuggling (LR57 to LR61, LR65)
 

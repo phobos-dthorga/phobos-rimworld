@@ -35,8 +35,13 @@ public static class SeaVoyageRule
     /// <summary>How many places along the lane ahead are read, at most [A]: enough to catch a gale between, few enough to cost little.</summary>
     public const int MostReadings = 6;
 
-    /// <summary>How far ahead in time she looks, at most, in hours, and how often within it [A].</summary>
+    /// <summary>How far ahead in time she looks, at most, in hours, and how often within it [A]. The most is what a forecast can give her;
+    /// by herself she sees only <see cref="OwnLookHours"/>.</summary>
     public const int MostHoursAhead = 48, HoursStep = 6;
+
+    /// <summary>How far ahead a skipper sees the sea by herself, with no forecast heard, in hours (LR52; the owner's card 1 of 13 Dec 2026, "Own
+    /// 12-hour look"): the sky, the glass and her own wits. A forecast heard in port lets her read further (<see cref="LookHours"/>).</summary>
+    public const int OwnLookHours = 12;
 
     /// <summary>How often a ship waiting in port looks again, and one at sea, in hours [A].</summary>
     public const int WaitingLookHours = 6, AtSeaLookHours = 24;
@@ -71,5 +76,17 @@ public static class SeaVoyageRule
     }
 
     /// <summary>The hours ahead to read: the hours left of her trip, at least one step and at most <see cref="MostHoursAhead"/>.</summary>
-    public static int HoursAhead(double hoursLeft) => (int)Math.Clamp(Math.Ceiling(hoursLeft), HoursStep, MostHoursAhead);
+    public static int HoursAhead(double hoursLeft) => HoursAhead(hoursLeft, MostHoursAhead);
+
+    /// <summary>The hours ahead to read: the hours left of her trip, at least one step and at most <paramref name="mostHours"/> (what she can see).</summary>
+    public static int HoursAhead(double hoursLeft, int mostHours) =>
+        (int)Math.Clamp(Math.Ceiling(hoursLeft), HoursStep, Math.Clamp(mostHours, HoursStep, MostHoursAhead));
+
+    /// <summary>How far she can see (LR52): her own look, or a forecast's hours where she heard one in port that reads further, never past
+    /// <see cref="MostHoursAhead"/>.</summary>
+    public static int LookHours(int forecastHours) => Math.Clamp(Math.Max(OwnLookHours, forecastHours), OwnLookHours, MostHoursAhead);
+
+    /// <summary>Whether a forecast held her (LR52): in port, her own look would have sailed her, and the forecast's longer look found the sea ahead
+    /// above her limit, so she waits. Only such a wait is the forecast's saving; one her own eyes would have called is not.</summary>
+    public static bool ForecastHeld(bool inPort, bool roughByOwnLook, bool roughByForecast) => inPort && !roughByOwnLook && roughByForecast;
 }

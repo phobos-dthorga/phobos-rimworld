@@ -85,6 +85,22 @@ public class SeaTradeRuleTests
     }
 
     [Fact]
+    public void CargoTheSeaCostIsAStormLossAndIsKept()
+    {
+        // LR52: a voyage caught out costs her port cargo, counted with the turned-back trips, kept in the saved line and cleared at the turn.
+        EconomyPlace calm = Town(1), caught = Town(2);
+        calm.now.trade = caught.now.trade = 1000;
+        caught.now.seaLost = 40;
+        Assert.Equal(40, caught.now.StormLoss(F), 5);
+        Assert.Equal(40, EconomyPlace.Parse(caught.ToLine())!.now.seaLost, 5);
+        Assert.Equal(0, EconomyPlace.Parse(calm.ToLine())!.now.seaLost);
+        double a = calm.Turn(50, F, new Dictionary<int, double>());
+        double b = caught.Turn(50, F, new Dictionary<int, double>());
+        Assert.Equal(40, a - b, 5);
+        Assert.Equal(0, caught.now.seaLost);
+    }
+
+    [Fact]
     public void StormsNameTheQuadrumWhenTheirsIsTheLargestChange()
     {
         var q = new EconomyQuadrum { stormbound = 4, supplied = 100, spill = -50, tradeChange = -200 };

@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.672.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A coaster's own look is 12 hours** (LR52): by herself a skipper reads the sea 12 hours ahead (SeaVoyageRule.OwnLookHours), where every
+  coaster read 48 before. A forecast heard in port reads further (SeaVoyageRule.LookHours), and where her own look would have sailed and the
+  forecast does not, the forecast held her (ForecastHeld).
+- **A coaster caught out at sea is noticed**: once a voyage, when the waves where she is pass her limit (SeaTrade.CaughtOut), and a hold the
+  forecast made raises SeaTrade.ForecastHeld.
+- **For modders**: SeaTravellers.ForecastHours and BoardHours, for a mod that sends or reads a forecast; the ship's InPort, CaughtOut and
+  ForecastWouldHold; EconomyQuadrum's seaLost, kept in a town's saved line and counted in StormLoss; EconomyFigures' seaCaughtOutShare.
+
+### Save compatibility
+
+- Safe to add. A ship at sea when the game was saved starts with her own short look; a town's older saved line reads no cargo lost.
+
 ## [0.671.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

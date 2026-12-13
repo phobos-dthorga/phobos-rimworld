@@ -148,6 +148,9 @@ public sealed class EconomyFigures
     /// <summary>What a trip the sea turned back costs its port, as a share of <see cref="arrivalSilver"/> (ST3) [A]: the trip was sailed and paid for,
     /// and brought nothing.</summary>
     public float seaTurnedBackShare = 0.5f;
+    /// <summary>What a coaster out in a sea above her limit costs her port, as a share of what she carries (LR52; the owner's card of 14 Dec 2026,
+    /// "Caught out costs cargo": a quarter [A], goods spoiled by the sea or thrown over to lighten her). Counted once a voyage.</summary>
+    public float seaCaughtOutShare = 0.25f;
     /// <summary>The share of food landed by ship that counts in a port's next output as recovery, up to what its harvest fell short (LR49) [A: as the
     /// colony's supplies, <see cref="supplyRecovery"/>].</summary>
     public float seaFoodRecovery = 0.5f;
@@ -360,6 +363,9 @@ public sealed class EconomyQuadrum
     /// the trips to or from it the sea turned back (ST3), each costing <see cref="EconomyRule.StormLoss"/>.</summary>
     public double bySea;
     public int stormbound;
+    /// <summary>What the sea cost this quadrum's cargo (LR52), in silver: each voyage of the town's caught out in a sea above her limit, a share of
+    /// what she carried (<see cref="EconomyFigures.seaCaughtOutShare"/>). A part of <see cref="StormLoss"/>.</summary>
+    public double seaLost;
     /// <summary>What food landed by ship is worth to the town's recovery this quadrum (LR49), already the rule's share of what came
     /// (<see cref="CargoRule.FoodRecovery"/>).</summary>
     public double fedBySea;
@@ -393,8 +399,8 @@ public sealed class EconomyQuadrum
 
     public float Damage(EconomyFigures f) => EconomyRule.Damage(hits, newOwner, nuclear, peopleLost, warDays, neighboursFallen, f);
 
-    /// <summary>What the trips the sea turned back cost this quadrum's trade (ST3).</summary>
-    public double StormLoss(EconomyFigures f) => EconomyRule.StormLoss(stormbound, f);
+    /// <summary>What the sea cost this quadrum's trade (ST3): the trips it turned back, and the cargo of voyages caught out in it (LR52).</summary>
+    public double StormLoss(EconomyFigures f) => EconomyRule.StormLoss(stormbound, f) + Math.Max(0, seaLost);
 
     /// <summary>The share of this quadrum's trade so far that came by sea (ST2), 0 to 1.</summary>
     public double SeaShare => trade > 0 ? Math.Clamp(bySea / trade, 0.0, 1.0) : 0.0;
@@ -402,7 +408,7 @@ public sealed class EconomyQuadrum
     public void Clear()
     {
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
-        (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound, fedBySea) = (0, 0, 0, 0, 0, 0, 0, 0, 0);
+        (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound, fedBySea, seaLost) = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
     }
 }
@@ -653,7 +659,7 @@ public sealed class EconomyPlace
         line.Append('|').Append(insured ? 1 : 0).Append(';').Append(N(reserve)).Append(';').Append(N(paidIn)).Append(';').Append(N(paidOut)).Append(';').Append(N(q.cover));
         line.Append('|').Append(string.Join(";", shares.Select(static s => G(s))));
         line.Append('|').Append(N(q.supplied));
-        line.Append('|').Append(N(q.bySea)).Append(';').Append(q.stormbound);
+        line.Append('|').Append(N(q.bySea)).Append(';').Append(q.stormbound).Append(';').Append(N(q.seaLost));
         line.Append('|').Append(string.Join(";", seaPartners.Where(partners.ContainsKey).Select(static id => id.ToString(CultureInfo.InvariantCulture))));
         line.Append('|').Append(N(q.fedBySea));
         return line.ToString();
@@ -711,6 +717,8 @@ public sealed class EconomyPlace
         if (Part(14) is { Length: >= 1 } s) q.supplied = Math.Max(0, D(s[0]));
         // Trade by sea and trips the sea turned back (ST2, ST3), and the partners by sea, since Framework 0.609.0.
         if (Part(15) is { Length: >= 2 } sea) (q.bySea, q.stormbound) = (Math.Max(0, D(sea[0])), Math.Max(0, I(sea[1])));
+        // Cargo the sea cost voyages caught out (LR52), since Framework 0.672.0: a line from before has none.
+        if (Part(15) is { Length: >= 3 } lost) q.seaLost = Math.Max(0, D(lost[2]));
         foreach (string id in Part(16))
             if (place.partners.ContainsKey(I(id))) place.seaPartners.Add(I(id));
         // Food landed by ship (LR49), since Framework 0.652.0.

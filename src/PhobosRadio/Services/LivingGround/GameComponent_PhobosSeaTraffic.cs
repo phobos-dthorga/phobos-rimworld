@@ -33,6 +33,8 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
         // LR46: a coaster in trouble is told of on the air, and her loss costs her town her cargo.
         SeaDistress.Told = SeaDistressWords.Told;
         SeaDistress.Foundered = SeaDistressWords.Foundered;
+        // LR52: a ship in a port that heard the coast station's forecast reads it before she sails.
+        SeaTravellers.ForecastHours = SeaForecasts.HoursFor;
     }
 
     public static GameComponent_PhobosSeaTraffic? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosSeaTraffic>();
@@ -44,6 +46,9 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
         if (Find.TickManager.TicksGame % LookTicks != 0) return;
         ships.RemoveAll(static ship => ship == null || ship.Destroyed);
         looks++;
+        // LR52: once an hour, whether each ship at sea is out in a sea above her limit; every few hours, the coast stations' sending.
+        foreach (WorldObject_PhobosShip ship in ships) ship.LookCaughtOut();
+        if (looks % System.Math.Max(1, RadioRulesDef.Current.seaForecastHours) == 0) SeaForecasts.Send(ships);
         if (looks % LookEvery == 0)
         {
             foreach (WorldObject_PhobosShip ship in ships)

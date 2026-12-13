@@ -26,8 +26,11 @@ public static class Program
     /// <summary>The figures a run may change, with the rule's own values.</summary>
     static Dictionary<string, double> Defaults() => new()
     {
-        // How far ahead in time a skipper looks, at most: the rule's 48 hours, cut to the hours left of her trip.
-        ["lookHours"] = SeaVoyageRule.MostHoursAhead,
+        // How far ahead in time a skipper looks by herself, at most: the rule's 12 hours (LR52), cut to the hours left of her trip.
+        ["lookHours"] = SeaVoyageRule.OwnLookHours,
+        // How far ahead the forecast she hears in port reads (LR52: the colony's harbour board, sent by its coast station); 0 is none.
+        // In port she reads the further of the two, as SeaVoyageRule.LookHours gives; at sea only her own look.
+        ["forecastHours"] = 0,
         // The highest waves she was made for, where the boats' own reading is not to hand (the replay has no vehicles).
         ["limitMetres"] = SeaVoyageRule.FallbackLimitMetres,
         // How often a coaster sets out on each lane, in hours [A]: one a day, so every day's weather is sailed in.
@@ -226,7 +229,8 @@ public static class Program
                 {
                     double share = way.Count < 2 ? 1 : Math.Clamp((step + along) / (way.Count - 1), 0, 1);
                     double hoursLeft = (way.Count - 1 - step - along) / tilesPerDay * 24;
-                    int hours = Math.Min(SeaVoyageRule.HoursAhead(hoursLeft), (int)f["lookHours"]);
+                    int look = inPort ? Math.Max((int)f["lookHours"], (int)f["forecastHours"]) : (int)f["lookHours"];
+                    int hours = SeaVoyageRule.HoursAhead(hoursLeft, look);
                     bool rough = false;
                     foreach (int index in SeaVoyageRule.Readings(way.Count, step))
                     {

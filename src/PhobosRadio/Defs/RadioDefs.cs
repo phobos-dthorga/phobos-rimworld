@@ -1040,6 +1040,10 @@ public class RadioRulesDef : Def
     /// in tiles; the farthest trip; how near a home on the coast or a caravan sees one; their pace as a share of a walking caravan's.</summary>
     public int seaTrafficFew = 2, seaTrafficSome = 4, seaTrafficMany = 8;
     public float seaTrafficRegionTiles = 30f, seaTrafficTripTiles = 25f, seaTrafficSeenTiles = 1f, seaTrafficPace = 2f;
+    /// <summary>Sea forecasts sent to ships (Radio 0.464.0; living region LR52) [A]: hours between a coast station's sendings (each NAVTEX station has a slot every
+    /// four hours: the IMO's NAVTEX Manual, section 5.2.5), and the farthest port a home tells, in tiles (past it the link sum would fail anyway; this spares the sums).</summary>
+    public int seaForecastHours = 4;
+    public float seaForecastFarthestTiles = 70f;
     /// <summary>MD17 #3, rescue on the road (Radio 0.349.0) [A]: hours the couriers hold out; days the place stays after; the share of the goods
     /// left there then; goodwill for saving them; their number by caravan and by truck; the attackers' strength as a share of the home's raid points.</summary>
     public float townGoodsRescueHours = 6f, townGoodsLateDays = 3f, townGoodsLateShare = 0.5f, townGoodsRescuePoints = 0.6f;

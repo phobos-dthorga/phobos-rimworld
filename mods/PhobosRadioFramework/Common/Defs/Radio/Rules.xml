@@ -333,6 +333,10 @@
     <seaTrafficTripTiles>25</seaTrafficTripTiles>
     <seaTrafficSeenTiles>1</seaTrafficSeenTiles>
     <seaTrafficPace>2</seaTrafficPace>
+    <!-- Sea forecasts sent to ships (Radio 0.464.0; living region LR52) [A]: a coast station sends every four hours (each NAVTEX station's slot: the IMO's NAVTEX Manual, section 5.2.5), to
+         ports at most this many tiles from its home. -->
+    <seaForecastHours>4</seaForecastHours>
+    <seaForecastFarthestTiles>70</seaForecastFarthestTiles>
     <!-- MD17 #3, rescue on the road (Radio 0.349.0) [authored, from the design of 8 Dec 2026, for the owner to revise]. -->
     <townGoodsRescueHours>6</townGoodsRescueHours>
     <townGoodsLateDays>3</townGoodsLateDays>
