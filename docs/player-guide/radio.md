@@ -91,6 +91,11 @@ Research **local radio** (after Microelectronics). The buildings are in the Arch
 **How much of the working you see** is a setting. **Plain** shows bars and one reason in words. **Operator** adds the band, the signal and what is to spare. **Engineer** shows every gain and loss. The
 window behind a Radio button can switch between the three.
 
+**The round trip** is how long a signal takes to get there and back. On one map it is under a millisecond, shown in Operator and Engineer
+only. A call between tiles says it above its hops, naming the one that adds most: about **0.48 s through a geostationary satellite**,
+a few milliseconds through a low pass or a ground relay. Plain says it only past 0.2 s. It changes nothing yet; a later version will make
+aiming by hand through long links feel it.
+
 ### Words that get through
 
 **A voice line is as good as the words that get through it.** The link window shows it as **Words heard**.

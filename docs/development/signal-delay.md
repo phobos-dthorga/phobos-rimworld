@@ -1,6 +1,7 @@
 # Signal delay (14 Dec 2026)
 
-**Status (14 Dec 2026):** designed, rows LT1 to LT7; nothing built. It designs in full the delay row of
+**Status (14 Dec 2026):** LT1 (the delay sum) and LT2 (showing it) built in Radio Framework 0.461.0, changing no outcome; LT3 to LT7 designed, not
+built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
 accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md) (14 Dec 2026).
@@ -130,6 +131,30 @@ This record leans on [relays](radio-advice-and-relays.md#relays): **each hop of 
 adds a frame's time** (LT1). Chains stay at most three relays (`maxRelayHops`), so a chain adds at most three hops' worth. Satellites'
 crosslinks are hops like any other. It needs nothing new of the relays themselves: only the slant ranges and modes the link evaluation
 already has.
+
+**Which relays rebuild the signal, as built in LT1** [A, each for the owner to revise; `RoundTrips.Rebuilds`]:
+
+| Relay source | What it models | Kind | Adds |
+| --- | --- | --- | --- |
+| `SatelliteRelaySource` (every satellite) | A transponder in orbit | Repeats as it hears (a bent pipe) | Light time only |
+| `RelayMastSource`, `RelayPostSource` | A relay radio; with the data relay fitted, a modem | Speech alone: repeats as it hears. With data: rebuilds | Light time; with data, a frame's time too |
+| `HomeStationRelaySource` | A station with the repeater upgrade; with a data modem it sends data on | As the mast | As the mast |
+| `VehicleRelaySource`, `AircraftRelaySource` | A vehicle's or aircraft's repeater kit, which passes speech alone | Repeats as it hears | Light time only |
+
+The split is the one the road cameras already make (`RoadCameras.Search`: only data relays and satellites carry a picture), so a chain
+that could carry hands-on control is judged the way it carries the picture.
+
+## What the build found (LT1 and LT2, 14 Dec 2026)
+
+- **Worked out only when shown**, as the hand-off leaned: `RoundTrips.Of` sums the hops the world link sheet already holds, while it is
+  open, and the map sheet's tile sums one distance. Nothing sits in the link evaluation, so its cost in play is nothing; no `perf.py`
+  recording was needed for LT1 and LT2. **LT3 will need one**, as "Its cost" says, once the aim reads the delay.
+- **The two ends' own frame time is left out** [A]: it is the same on every link, a map's included, where at the picture's 158 kbit/s it
+  would be 3 ms and break "nothing on one map shows a delay". Only relays that rebuild add it.
+- **The hop that adds most** owns the frame time of the digital relay it leads into. The line names the hop by its two ends ("most of it
+  between your colony and the satellite"), since a geostationary relay's delay is two hops of nearly equal length.
+- **The map's sheet shows the round trip as a tile in Operator and Engineer**, always "under 1 ms" on one map; Plain never shows it there.
+- One speed of light: `LinkDelay` reads `EmeRule.SpeedOfLight`.
 
 ## Its cost (the radio's performance rule)
 

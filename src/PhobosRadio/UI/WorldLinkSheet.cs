@@ -342,6 +342,7 @@ public class Dialog_WorldLink : KitPanel
             Widgets.Label(new Rect(0f, y, view.width, 40f), "PhobosRadioWorld_NoPath".Translate());
             y += 40f;
         }
+        y = RoundTrip(current, view.width, y);
         for (int i = 0; i < current.Count; i++)
         {
             WorldLinkPath hop = current[i];
@@ -382,6 +383,28 @@ public class Dialog_WorldLink : KitPanel
         float buttonsY = inRect.yMax - 32f;
         DepthToggles.Draw(0f, buttonsY + 4f, 24f, ref depth);
         if (Widgets.ButtonText(new Rect(inRect.width - 120f, buttonsY, 120f, 32f), "CloseButton".Translate())) Close();
+    }
+
+    /// <summary>
+    /// The whole way's round trip (Radio 0.461.0; docs/development/signal-delay.md, LT2), naming the hop that adds most where there is more than one: always
+    /// in Operator and Engineer, in Plain only once people would notice it. Nothing where a hop has no line. Worked out here, while the window is open.
+    /// </summary>
+    float RoundTrip(IReadOnlyList<WorldLinkPath> current, float width, float y)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (RoundTrips.Of(current, rules) is not { } delay) return y;
+        bool felt = RoundTrips.Felt(delay, rules);
+        if (depth == DisplayMode.Plain && !felt) return y;
+        NamedArgument time = LinkSheetView.Delay(delay.RoundTripSeconds).Named("TIME");
+        WorldLinkPath most = current[delay.LargestHop];
+        string text = current.Count > 1
+            ? "PhobosRadioWorld_RoundTripMost".Translate(time, most.A.Label.Named("FROM"), most.B.Label.Named("TO")).Resolve()
+            : "PhobosRadioWorld_RoundTrip".Translate(time).Resolve();
+        string variant = felt ? "felt" : "short";
+        if (Seen.Wants("radio.round-trip", null, variant))
+            Seen.Note("radio.round-trip", null, most.A.Label + " to " + most.B.Label, variant,
+                new[] { new KeyValuePair<string, double>("seconds", delay.RoundTripSeconds), new KeyValuePair<string, double>("hops", current.Count) });
+        return LinkSheetView.Note(text, felt ? PhobosWidgets.Caution : ColoredText.SubtleGrayColor, width, y);
     }
 
 }

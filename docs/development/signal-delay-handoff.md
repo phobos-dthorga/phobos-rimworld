@@ -1,6 +1,6 @@
 # Hand-off: signal delay, LT1 and LT2 (14 Dec 2026)
 
-**Status (14 Dec 2026):** not started. Build rows **LT1** (the delay sum) and **LT2** (showing it) of [signal delay](signal-delay.md).
+**Status (14 Dec 2026):** done: LT1 and LT2 built in Radio Framework 0.461.0 (rows 2481 and 2482); what the build found is in the record. Build rows **LT1** (the delay sum) and **LT2** (showing it) of [signal delay](signal-delay.md).
 The owner asked for this hand-off (14 Dec 2026): "A handoff for another session to start on LT1 and LT2 then, please?"
 
 From the phobos-rimworld session that wrote the signal delay record and put its two cards, both answered the same day.

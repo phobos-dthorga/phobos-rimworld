@@ -1239,6 +1239,12 @@ public class RadioRulesDef : Def
     public float pictureLeastShare = 0.4f;
     public float pictureWorstAim = 0.5f;
 
+    /// <summary>Signal delay (Radio 0.461.0; docs/development/signal-delay.md, LT1 and LT2): a control frame's size, in bytes [authored, from UA24], sent at the full
+    /// picture's speed, as hands-on control needs a picture; and the round trip, in seconds, past which Plain names the delay (people notice it from about
+    /// 0.1 to 0.2 s, the record's sources) [authored].</summary>
+    public float controlFrameBytes = 64f;
+    public float delayFeltSeconds = 0.2f;
+
     // Radar slice 3 (Radio 0.79.0; RD4 and RD5; the owner's cards of 29 Nov 2026).
 
     /// <summary>
