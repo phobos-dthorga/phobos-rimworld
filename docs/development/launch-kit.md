@@ -285,6 +285,9 @@ Framework 0.651.0 and Radio Framework 0.439.0. **The owner's card of 13 Dec 2026
 - **Not taken**: the burst at a hit keeps its own colours, since a warhead's fire is not its motor's; side jets stay white gas.
 - **Cost, stated before it was built**: one humidity reading as a motor lights, and a colour blend for each tick's puffs; nothing is laid
   that was not laid before.
+- **Where the fuel itself would come from** is designed in [fractional-distillation.md](fractional-distillation.md) (13 Dec 2026): rocket
+  kerosene from a still or a crude column, and liquid oxygen from a cryogenic air plant, when D'thorga Chemistry is active; without it, the
+  rocket needs no fuel, as now [O].
 
 ## Launch telemetry (13 Dec 2026)
 
