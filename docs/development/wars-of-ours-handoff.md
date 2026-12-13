@@ -4,8 +4,8 @@
 0.664.0; WA3, WA13's first two settings: Radio Framework 0.458.0, Framework 0.667.0; WA4, WA5: Radio Framework 0.459.0, Framework 0.668.0;
 and step 4, WA6, by the session "Wars of ours step 4": Radio Framework 0.463.0, Framework 0.671.0, which also fixed step 3's occupied
 towns; the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
-starts at step 5**: [Starting step 4](#starting-step-4-14-dec-2026) still holds its practical notes. Steps 5 and 6 are not built, and step 3's measure with perf.py waits
-for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
+starts at step 5**: read [Starting step 5](#starting-step-5-14-dec-2026) first; [Starting step 4](#starting-step-4-14-dec-2026) still holds
+practical notes. Steps 5 and 6 are not built, and step 3's measure with perf.py waits for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
 - slice 3, a World War of ours (WW1 to WW12), whole by Radio Framework 0.428.0 with D'thorga Framework 0.641.0;
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
   phobos-modkit 1.237.0.
@@ -17,6 +17,98 @@ is built that slice 6 stands on, and what to build in what order.
 This hand-off comes from the session that built slice 4 and designed slice 6 (named "RimPacts conversion"). **The owner asked for it** (13 Dec
 2026): "Create a handoff for another session to get building with Slice #6. This session has already grown quite large." Read only what each
 step names, and use the tools before reading code.
+
+## Starting step 5 (14 Dec 2026)
+
+**The owner asked for this** (14 Dec 2026): "Create a handoff for another session to begin step 5". The session "Wars of ours step 4" built
+step 4 and wrote this section. The gotchas further down still hold; so do the practical notes under Starting step 4.
+
+### Where things stand
+
+- **Step 4 is built** (Radio Framework, now named **D'thorga Signals and Society** for players, 0.463.0; Framework 0.671.0): wars between two
+  other factions end from weariness, a cause answered, or a side beaten, with WW7's terms and a 60-day truce. What differs from the design is
+  in the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built), step 4. **The owner's card `wa6-cause-answered`
+  is answered** ("A quarter of the foe's facing towns", as built) and off the list.
+- **Step 4 also fixed a fault of step 3**: occupations were all kept on the World War. **Each war now keeps its own towns**
+  (`PhobosWar.occupiers`); `GameComponent_PhobosWars.Occupy(town, occupier, fell, war)` takes the war a town fell in. Use that overload for
+  every town the colony takes or loses in its own wars.
+- **The owner's game**: save **PG23**, moved off RimPacts on 14 Dec 2026 (its save checks are clean), with the World War of ours (the Rim
+  Accord against the Red Horizon Bloc) and one carried war (Faction_46 against Faction_48). The owner was told it is safe to turn **"Wars may
+  begin among the world's factions"** back on.
+- **Versions move fast**: when this was written main had **Framework 0.674.0 and Signals and Society 0.466.0**. Fetch, take the next free
+  versions with a claim, and fetch again just before committing.
+- **Work in the owner's D: checkout** (the owner, 14 Dec 2026, now a rule in `AGENTS.md`): edit, commit and push there, never a K: worktree
+  or another clone, unless the work truly needs one, and then say so.
+- **A new record touches this step**: [Mail and data from anywhere](remote-mail-and-data.md), cross-link **X20**: orders to client states
+  from any desk on the data network, and in a war a cut cable or a taken desk matters. Nothing there is built; read X20 before deciding where
+  a declaration or a peace may be sent from, so step 5 does not block it.
+
+### What step 5 needs (WA7, WA8, WA9, and WA13's third setting)
+
+The rows are WA7 to WA9 in the record's slice 6 table, with cards 3, 4 and 5. In short:
+
+- **WA7, a cause, then a declaration.** The colony may declare war on a faction that has given it a cause **within the last year**: raided
+  one of its maps; took or holds a town of its client; attacked its caravan or its people at a town; or is at war with its client or its
+  ally. Declared **at the radio desk** to the faction's nearest town with a set (the message travels, CS12), or **from the Ledger by
+  courier**. No silver price, no spy. **Other factions may declare on the colony** (card 3, on): from their tension with it, told by radio
+  before it comes, behind the setting **"Factions may declare war on the colony"** (on, risk moderate). It never adds a raid.
+- **WA8, the score**: moved **only by deeds** (card 5, no daily drift): a town taken by the colony's side +18, by the colony's own people +25,
+  a defence or a raid repelled +5, a town the colony held lost -20, a client's town lost -25 [A]. Shown on the war's line in the Ledger.
+- **WA9, peace at the desk** (card 4): asked at the radio desk and **accepted from facts**, never a roll: the foe accepts when its weariness
+  (WA6) passes its line or the score is **30 or more**, and **offers peace itself at 30**. Terms from the score: **won**, reparations from what
+  the foe really has (its towns' savings, LR29, and goods) and the colony's held towns through WW7's window (to a client, an ally, or back);
+  **close**, a white peace, occupations given back; **lost**, the colony pays from its own silver or gives back what it holds. Then the same
+  **60-day truce** (`WarFigures.truceDays`).
+- **WA4's last line comes here too**: a battle the colony or a client fights on a map counts at once in an ordinary war, as in a World War.
+
+**What is there to build on** (read before writing anything):
+
+| Need | Where it is now |
+| --- | --- |
+| Calling someone to the desk | `RadioDeskCall.Choose` and `Send` with a `DeskErrand` (`src/PhobosRadio/Services/RadioDeskCall.cs`), held by the `radio-desk-call` code guard. `ClientOrderErrand` in `ClientOrders.cs` is the pattern |
+| A message that travels, or a rider | `ClientOrders.Send` (by radio from the desk, else by rider; CS12) |
+| A war on the list | `GameComponent_PhobosWars.Begin(a, b, now, cause)`, `war.starter`, `war.before`. **`WarRelations.Declare` and `Restore` refuse the colony** on purpose: the colony's goodwill moves through the game's own goodwill changes, so its letters, quests and thresholds follow |
+| Tension with the colony | `WarTensions` already measures pairs with the colony (`WarTension.Colony`, `Other`); `StandingOf` returns `Colony` for them, which step 5 replaces with a real standing |
+| Fronts | `WarFronts` already counts the colony's client states on its side, and never makes the colony's homes fronts. `WorldWarKeeper.Hold` (the colony holding a town it beat) is the World War's only: an ordinary war needs its own, through `Occupy(..., war: war)` |
+| Weariness and terms | `WarPeace.Stand` (private; `Stands()` is public) gives each side's weariness; `WarPeace` deliberately skips any war with the colony (`EndedHere`). `WorldWarKeeper.Hand` hands a town over for good |
+| Where a raid came from (for the cause "raided one of its maps") | `RaidHomePatches` (`src/PhobosFramework/WorldMap/RaidHomePatches.cs`) already knows a raid's home town. Nothing yet keeps a ledger of wrongs done to the colony |
+| What a town has saved | LR29: `TownChangeRule` and `TownRadioDefs` ("what a town has saved towards"); the living economy's towns |
+| The war's line in the Ledger | `ClientStatesUI.cs` (`ClientsPage`, `ClientIcons`, `WorldWarSides`) |
+| Settings | `src/PhobosRadio/RadioMod.cs`: the field near line 425, `Scribe_Values` near 564, the Companion's `Tick` list near 727, and the window. Each new setting goes in all four places, with its explanation |
+| Dev actions | `src/PhobosRadio/Debug/WorldWarDebugActions.cs` |
+| The figures | `WarFigures` (`src/PhobosFramework/Rules/WarTensionRule.cs`) on the radio's rules Def (`wars`), every one [A] |
+
+**Open points the next session decides**, each marked [A] in the record (or put on a card in `config/decisions.json` where the owner
+would want to choose):
+
+- **A ledger of wrongs done to the colony**, kept a year: what counts as each cause, and where each is noticed (a raid's arrival with its
+  home town, a client's town falling, an attack on a caravan or on colonists at a town). Keep it small and saved, as the loss ledger is.
+- **How the colony's goodwill turns hostile when it declares** and comes back at peace, through the game's own goodwill changes (vanilla
+  precedence), never by setting it directly as `WarRelations` does between other factions.
+- **The bands of the score** for won, close and lost, and how big the reparations are from the foe's real savings and goods.
+- **How long the radio warns before another faction declares on the colony**, and from what tension (WA1's parts with the colony as one
+  side are already measured).
+- **Client states stay on the colony's side automatically for now** (step 3 built it that way). Step 6 makes joining depend on loyalty and
+  reach (WA11): say in the record that step 5 leaves it as it is.
+- **Where a declaration and a peace may be sent from**, with X20 in mind (above): the desk for now, with a seam a networked desk can use.
+
+**Tell it** (WA10): a declaration either way, a deed that moves the score (quietly, on the war's line), an offer of peace and its terms, by
+the notice kind `PhobosRadio_WarNews`, the radio log's world news and the gazette. **Seen notes** with variants and values for each, their
+rows and evidence. **Dev actions**: declare on a faction with a cause, have a faction declare on the colony, move the score, and ask for
+peace now.
+
+**Report every setting** you add in the reply that delivers it (`python scripts/mod-settings.py changes --since REV`). **Measure after step
+5** with `python scripts/perf.py`, on the owner's colony, after asking them and asking them to save (the hand-off's plan, and step 3's
+measure still waits too).
+
+### Practical notes from step 4's session
+
+- **Several sessions share the D: checkout and its git index.** Commit with explicit paths, `git commit -F msg -- path1 path2`, so another
+  session's staged files never ride in yours, and chain it on the gate.
+- **The gate checks the working tree first, then what is staged**, so another session's unfinished work can fail your gate (their tests,
+  their unmapped seen-note keys, an index line too long). Message the session that owns it, and agree an order; never edit their files. A
+  shared file holding two sessions' changes goes in one commit that names both.
+- **A gate step that fails reading a file or an assembly** is often another session building or stashing at that moment: run it again.
 
 ## Starting step 4 (14 Dec 2026)
 
