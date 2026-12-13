@@ -300,6 +300,7 @@ Settle these while playing; tick each one off and record the answer beside it.
 - [ ] How harsh should direction-finding by raiders be by default?
 - [ ] Should licence tiers be on by default, or an option?
 - [ ] Name: keep "D'thorga Radio Framework", or something neutral for a public release?
+  **Answered 14 Dec 2026 (owner, by card): D'thorga Signals and Society** (Radio 0.462.0); see "Public name" at the end.
 
 **Notes from play**
 
@@ -331,3 +332,24 @@ Starting figures for implementation. All are approximate, from memory rather tha
 
 - [Ludeon: Announcing the Waylith Engine and Update 1.7](https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/)
 - [Surveillance Shift source (GitHub)](https://github.com/fernyrepos/Surveillance-Shift)
+
+## Public name (14 Dec 2026, added after the snapshot)
+
+**The owner's choice, by card: the mod's display name is D'thorga Signals and Society**, with the subtitle **"radio, diplomacy and the
+world"** on its Workshop title and README heading, and "Formerly D'thorga Radio Framework." beside it. The owner's reason: the mod had
+grown far past radio, and building it showed them how much radio carried diplomacy, culture and social progress. Display names only:
+the package ID PhobosDthorga.RadioFramework, the folder, assemblies, log lines, code and saves keep the old name (the brand rule),
+and so do dated records and old changelog entries. The rename reaches player-facing text only (the owner's card).
+
+The cards as put, the chosen option first:
+
+1. **The name** (first round). *D'thorga Contact* (agent's lean: keeping in contact with the world, and a QSO is "a contact") was liked
+   but felt too thin ("there should be a bit more to it"). Also offered: *D'thorga Comms* (plainest, but technical), *D'thorga Radio*
+   (drop the misleading "Framework"), *D'thorga Airwaves* (warm, cultural, less about diplomacy).
+2. **The shape** (second round). **Chosen: D'thorga Signals and Society**, which bends the one-plain-word rule to put the owner's insight
+   in the name. Also offered: *Contact with a subtitle* (agent's lean), *D'thorga Making Contact*, *D'thorga World Contact*.
+3. **The subtitle**. **Chosen: "Radio, diplomacy and the world"**. Also offered: "Radio and all it carries" (agent's lean), "The world,
+   by radio", "Signals and society".
+4. **"and" or "&"**. **Chosen: "and"** (agent's lean: plainer to search and safe in XML). Also offered: "&".
+5. **How far the rename reaches**. **Chosen: player-facing text** (About, README, settings, in-game text, Workshop page, player guide).
+   Also offered: also the living docs; everything that says it, dated records included.

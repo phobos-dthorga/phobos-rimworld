@@ -12,7 +12,7 @@ changelog.
 | D'thorga Framework | [PhobosFramework/page.bbcode](PhobosFramework/page.bbcode) |
 | D'thorga Medical | [PhobosMedical/page.bbcode](PhobosMedical/page.bbcode) |
 | D'thorga Patches | [PhobosPatches/page.bbcode](PhobosPatches/page.bbcode) |
-| D'thorga Radio Framework | [PhobosRadioFramework/page.bbcode](PhobosRadioFramework/page.bbcode) |
+| D'thorga Signals and Society | [PhobosRadioFramework/page.bbcode](PhobosRadioFramework/page.bbcode) |
 | D'thorga Vehicles | [PhobosVehicles/page.bbcode](PhobosVehicles/page.bbcode) |
 | D'thorga Water Tap | [PhobosWaterTap/page.bbcode](PhobosWaterTap/page.bbcode) |
 | D'thorga Weather | [PhobosWeather/page.bbcode](PhobosWeather/page.bbcode) |

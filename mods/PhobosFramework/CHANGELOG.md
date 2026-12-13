@@ -4,6 +4,10 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+### Changed
+
+- **D'thorga Radio Framework is now D'thorga Signals and Society**: two settings' descriptions and the README use its new name.
+
 ## [0.669.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

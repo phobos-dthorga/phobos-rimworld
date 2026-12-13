@@ -2,12 +2,12 @@
 
 **Found towns of your own people out in the world, or take beaten towns for them, and keep them as client states: their own factions under your
 protection, loyal for as long as you treat them well. They grow, rise from tribe to federation as you teach them, and give goods and people when
-asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+asked.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 
 - **Research Statecraft first** (medieval, 1,200, no prerequisite). Until then the caravan button is greyed and says so.
-- **The setting is Client states** (Radio Framework settings), **on**. It is new: **try it in a temporary game first**, not your main colony.
+- **The setting is Client states** (Signals and Society settings), **on**. It is new: **try it in a temporary game first**, not your main colony.
 - **With RimPacts installed, a beaten town is never taken for a client of ours**: RimPacts keeps its own. Founding works with or without it.
   RimPacts may also treat our clients as factions to war or trade with.
 - **The people who stay to found a town leave your colony for good.** They become the client's people. A governor stays as one of yours, and can
@@ -18,7 +18,7 @@ asked.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
   the rider arrives. A **radio station** built in one of its towns fixes that.
 - **Answer its calls for help in time.** A call left unanswered lowers its loyalty; bringing what it needs raises it, and letting it fetch the
   goods by radio raises it by half as much.
-- **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Radio Framework leaves a faction whose type no
+- **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Signals and Society leaves a faction whose type no
   longer exists, and the save may not load.
 - **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
 - **A world war can grow out of a war between neighbours** ([below](#a-world-war)), without RimPacts. **Joining a side makes half the world
@@ -176,7 +176,7 @@ leave.
 
 **The news.** The coming war, its start and its peace are in the radio log's world news and in your gazette.
 
-**The setting World wars may begin** (Radio Framework settings, after Client states; on). Switched off, no new world war grows by itself;
+**The setting World wars may begin** (Signals and Society settings, after Client states; on). Switched off, no new world war grows by itself;
 one already looming or fought goes on.
 
 ## Tensions between neighbours
@@ -209,7 +209,7 @@ The stronger declares, over the largest part of their tension. Their goodwill fa
 **war news** notice, the radio log and the gazette ("War on the border"). Pirates never start one. No war begins this way with your
 colony or your client states: those come later.
 
-**The line is a setting**, **How warlike the world is**, in the Radio Framework's settings (Calling other people, under Other factions):
+**The line is a setting**, **How warlike the world is**, in Signals and Society's settings (Calling other people, under Other factions):
 
 | Choice | Tension | Wars |
 | --- | --- | --- |

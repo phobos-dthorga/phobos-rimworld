@@ -3,7 +3,7 @@
   <!-- This mod's card in the setup wizard's "What we found" step (D'thorga Framework 0.362.0 as a page; a card since round two, 10 Dec 2026: docs/development/first-load-setup-wizard.md). Its choices are in SetupQuestions.xml, and what it does with other authors' mods in SetupTieIns.xml. -->
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Radio</defName>
-    <label>D'thorga Radio Framework</label>
+    <label>D'thorga Signals and Society</label>
     <description>Radio that works like radio: base stations, hand-helds and relay masts, where distance, height, walls and hills decide who can hear whom. Colonists chat, give advice, call other factions and keep in touch with convoys away from home.</description>
     <order>20</order>
     <!-- 2 (Radio 0.74.0): the radar's early warning joined the page. -->

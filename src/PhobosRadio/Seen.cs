@@ -11,7 +11,7 @@ namespace Phobos.Radio;
 /// </summary>
 public static class Seen
 {
-    static readonly SeenNotes Notes = SeenNotes.ForAssembly("D'thorga Radio Framework", typeof(Seen).Assembly);
+    static readonly SeenNotes Notes = SeenNotes.ForAssembly("D'thorga Signals and Society", typeof(Seen).Assembly);
 
     /// <summary>Whether notes are being taken: check it before building a note's key at the call.</summary>
     public static bool On => Notes.On;

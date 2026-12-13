@@ -27,7 +27,7 @@ Version 0.3.0, built 13 December 2026 for House D'thorga.
   under a roof.
 - **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
   own.
-- **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
+- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
   from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps.
 - **Safe to add to a running colony.**

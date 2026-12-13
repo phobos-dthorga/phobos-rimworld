@@ -1,9 +1,25 @@
-# D'thorga Radio Framework changelog
+# D'thorga Signals and Society changelog
 
 Maintained from 19 October 2026. Draft entries record preparation, not Steam publication; nothing is
 published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
+
+## [0.462.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.668.0. No setting is new or changed.
+
+### Changed
+
+- **A new name: D'thorga Signals and Society** (the owner's choice), formerly D'thorga Radio Framework, because the mod now carries far
+  more than radio: mail, newspapers, banking, friendships, joint research, diplomacy, client states and wars. The mod list, the settings
+  window, the setup wizard, the README, the Workshop page and the player guide use the new name; the About description now says what
+  the mod covers.
+
+### Save compatibility
+
+- Safe: only the name players see changes. The package ID stays PhobosDthorga.RadioFramework, so saves, settings and load order carry
+  on as before.
 
 ## [0.461.0] - 2026-12-14 - Draft
 

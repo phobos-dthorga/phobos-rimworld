@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Mod settings. -->
-  <PhobosRadio_SettingsCategory>D'thorga Radio Framework</PhobosRadio_SettingsCategory>
+  <PhobosRadio_SettingsCategory>D'thorga Signals and Society</PhobosRadio_SettingsCategory>
   <!-- The settings window's pages and their headings (Radio 0.72.1). -->
   <PhobosRadio_PageGeneral>General</PhobosRadio_PageGeneral>
   <PhobosRadio_PageColonists>Colonists on the air</PhobosRadio_PageColonists>

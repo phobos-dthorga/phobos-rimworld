@@ -1,6 +1,6 @@
 # Research together
 
-**Share a research project with a town's researcher. They work on your papers and send back notes worth up to 40% of the work you sent, more as they come to know you.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+**Share a research project with a town's researcher. They work on your papers and send back notes worth up to 40% of the work you sent, more as they come to know you.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 

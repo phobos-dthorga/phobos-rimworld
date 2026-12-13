@@ -1,7 +1,7 @@
 # Help from other factions
 
 **D'thorga Framework** lets you ask other factions for goods at a comms console: a supply drop from an ally, and parts or fuel for a
-gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Radio Framework** you can ask by radio too, for less. [Back to the guide](README.md).
+gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Signals and Society** you can ask by radio too, for less. [Back to the guide](README.md).
 
 ![A colonist sitting by a broken-down truck in the desert as a helicopter lands and a man walks over with a part](banners/help-from-other-factions.png)
 
@@ -88,7 +88,7 @@ out, walk over and work through it one thing at a time, then leave the way they 
 
 ## By radio
 
-Needs **D'thorga Radio Framework**. Any radio that [reaches a faction's town](radio-people.md#calling-other-factions) can ask, from a desk, a
+Needs **D'thorga Signals and Society**. Any radio that [reaches a faction's town](radio-people.md#calling-other-factions) can ask, from a desk, a
 vehicle's radio, a hand-held or a convoy on the road. The same lines are on the call.
 
 - **Cheaper on a clear line**: about two thirds of the prices above, rising to the full price as the line gets worse.
@@ -114,7 +114,7 @@ them on the way to you, and a mechanic on the way home as well.
 
 ### Your own missiles
 
-With **D'thorga Radio Framework**'s missile batteries and **Air defences sometimes fire at friends by mistake** on, **a battery of yours may take a friend for
+With **D'thorga Signals and Society**'s missile batteries and **Air defences sometimes fire at friends by mistake** on, **a battery of yours may take a friend for
 an enemy** as they fly in: about 6 times in 100. **A working search radar makes it a quarter of that, and somebody at its console half again.** Put the
 batteries on **Hold fire** until they have come, and it can't happen. If it does, it costs 15 goodwill.
 
@@ -166,10 +166,10 @@ home and cost it nothing.
 - **Its pane on the world map says so**: about how many fighters it lost lately, and when it will be at full strength again, **30 days after
   its last loss**. The number falls day by day.
 - **Attack or visit it before then and it has fewer defenders**, never fewer than half its usual. A big town feels the same losses less.
-- **With D'thorga Radio Framework, its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
-- **With D'thorga Radio Framework, raiders your missiles shoot down on their way in count too**, before they ever land. A raid that
+- **With D'thorga Signals and Society, its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
+- **With D'thorga Signals and Society, raiders your missiles shoot down on their way in count too**, before they ever land. A raid that
   turns back says in its letter which town will feel it, once your radar has made out who they are.
-- **With D'thorga Radio Framework, you may hear of it on the air**: from six hours after its last loss, for two days, a town with a
+- **With D'thorga Signals and Society, you may hear of it on the air**: from six hours after its last loss, for two days, a town with a
   radio talks of the fighters who did not come back. If one of your stations reaches it and somebody is listening, you get a message,
   with about how many on a good line. A friendly town's news by mail also names a weakened town near it.
 - **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.

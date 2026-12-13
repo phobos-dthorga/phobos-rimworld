@@ -40,7 +40,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | [D'thorga Chemistry] | A works that makes lime and fertiliser from stone, wood, water and air, by the real chemistry | D'thorga Framework | [Chemistry] |
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
-| [D'thorga Radio Framework] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
+| [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
 list of what each mod needs, loads after and works with** is [in getting started](getting-started.md#what-each-mod-needs), made
@@ -60,7 +60,7 @@ flowchart LR
         Chemistry["D'thorga Chemistry"]
         Weather["D'thorga Weather"]
         Tap["Water Tap"]
-        Radio["Radio Framework"]
+        Radio["Signals and Society"]
     end
     subgraph theirs["Other authors' mods"]
         Harmony["Harmony"]
@@ -113,7 +113,7 @@ the same way; each mod's README lists its own.
 [D'thorga Chemistry]: ../../mods/PhobosChemistry/README.md
 [D'thorga Weather]: ../../mods/PhobosWeather/README.md
 [D'thorga Water Tap]: ../../mods/PhobosWaterTap/README.md
-[D'thorga Radio Framework]: ../../mods/PhobosRadioFramework/README.md
+[D'thorga Signals and Society]: ../../mods/PhobosRadioFramework/README.md
 [Vehicles]: vehicle-systems.md
 [Camping]: camping.md
 [Identity]: identity.md
@@ -137,7 +137,7 @@ the same way; each mod's README lists its own.
 | [Vehicle damage and repairs](vehicle-damage-and-repairs.md) | D'thorga Framework, with VF | Hits, knocked-out weapons, glass, fire, replacing parts, hulls |
 | [The vehicle workshop](vehicle-workshop.md) | D'thorga Framework, with VF | The parts bench and dyno bay, parts and kits, fittings, tunes, grades |
 | [Vehicles on the road](vehicles-on-the-road.md) | D'thorga Framework, with VF | Grip, drivers, hills, fuel, thin air, towing and winching |
-| [Convoys and remote driving](convoys-and-remote.md) | D'thorga Framework, with VF; Radio Framework to drive by radio | Driving from a station, convoys, loops, aircraft rounds, supply runs, mechlinks |
+| [Convoys and remote driving](convoys-and-remote.md) | D'thorga Framework, with VF; Signals and Society to drive by radio | Driving from a station, convoys, loops, aircraft rounds, supply runs, mechlinks |
 | [Journeys](journeys.md) | D'thorga Framework, with VF | The world map: reach, trouble, depots, contracts, work on the road, town help, ambushes |
 | [The fleet and the service yard](fleet-and-yard.md) | D'thorga Framework, with VF | The fleet board, parks, trips to the dyno bay and the service yard |
 | [The harbour](harbour.md) | D'thorga Vehicles, with VF | The harbour board that reads the sea, and mooring posts that show their berth |
@@ -145,9 +145,9 @@ the same way; each mod's README lists its own.
 | [Drops and rescue from the air](air-drops-and-rescue.md) | D'thorga Framework, with VF | Parachute drops, allies' supply drops, water drops, the air ambulance |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts, fuel or a mechanic for a gravship, vehicle or convoy that cannot go on |
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
-| [Setting up a supply network](supply-network.md) | D'thorga Framework and Radio Framework, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
+| [Setting up a supply network](supply-network.md) | D'thorga Framework and Signals and Society, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
-| [Identity](identity.md) | D'thorga Framework; Radio Framework for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
+| [Identity](identity.md) | D'thorga Framework; Signals and Society for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
 | [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
 | [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |
@@ -170,21 +170,21 @@ the same way; each mod's README lists its own.
 | [Jets, bombs and rockets](patches-aircraft.md) | D'thorga Patches | The Harrier, aircraft built from real parts, bombs and missiles under Combat Extended |
 | [Nuclear strikes and radiation](patches-nuclear.md) | D'thorga Patches | InterRim Ballistic Missile's blast and fallout, radiation from other weapons, RimPacts |
 | [Colony work](patches-colony.md) | D'thorga Patches | Rearm and refuel, soldiers' guns, drone platforms, mech rechargers, turret hulls |
-| [Radio](radio.md) | D'thorga Radio Framework | The first station: what to build, noise, antennas and reach |
-| [Talking on the radio](radio-people.md) | D'thorga Radio Framework | Calls to factions, advice, radio watch, calls for help, chats and school |
-| [Towns and neighbours](radio-towns.md) | D'thorga Radio Framework | Which radios each town has, what it remembers, how it changes, favours |
-| [Radio on the road](radio-convoys.md) | D'thorga Radio Framework | Caravans, convoys, aircraft and boats; relays, microwave links, road cameras |
-| [HF radio](radio-hf.md) | D'thorga Radio Framework | Round the world: antennas, bands, HF in vehicles, Morse and digital |
-| [Radar, missiles and jamming](radar.md) | D'thorga Radio Framework | Early warning, missile batteries, the over-the-horizon radar, jammers |
-| [Satellites and orbit](radio-satellites.md) | D'thorga Radio Framework | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
-| [Radio telescopes](radio-telescopes.md) | D'thorga Radio Framework | The great telescopes and the one in orbit: research, finds, falling rocks |
-| [Computers](computers.md) | D'thorga Radio Framework | A desktop computer and a server rack, the parts you make and fit in them, their heat and wear |
-| [Mail and data](radio-mail.md) | D'thorga Radio Framework | The inbox, writing and asking, reports from your own people, code books |
-| [Research together](joint-research.md) | D'thorga Radio Framework | Sharing research projects with towns' researchers |
-| [Client states](client-states.md) | D'thorga Radio Framework | Founding or taking towns for clients of yours, their loyalty, asks and tiers |
-| [Care letters and tapes](care-and-tapes.md) | D'thorga Radio Framework | A far doctor's letter, and tapes for a bad day |
-| [Friends by letter](friends-by-letter.md) | D'thorga Radio Framework | Pen pals, gifts, visits, love, somebody who asks to live with you, and frenemies |
-| [The logbook, cards and pictures](radio-log.md) | D'thorga Radio Framework | The Log tab, QSL cards, awards, contests and SSTV |
+| [Radio](radio.md) | D'thorga Signals and Society | The first station: what to build, noise, antennas and reach |
+| [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
+| [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
+| [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; relays, microwave links, road cameras |
+| [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
+| [Radar, missiles and jamming](radar.md) | D'thorga Signals and Society | Early warning, missile batteries, the over-the-horizon radar, jammers |
+| [Satellites and orbit](radio-satellites.md) | D'thorga Signals and Society | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
+| [Radio telescopes](radio-telescopes.md) | D'thorga Signals and Society | The great telescopes and the one in orbit: research, finds, falling rocks |
+| [Computers](computers.md) | D'thorga Signals and Society | A desktop computer and a server rack, the parts you make and fit in them, their heat and wear |
+| [Mail and data](radio-mail.md) | D'thorga Signals and Society | The inbox, writing and asking, reports from your own people, code books |
+| [Research together](joint-research.md) | D'thorga Signals and Society | Sharing research projects with towns' researchers |
+| [Client states](client-states.md) | D'thorga Signals and Society | Founding or taking towns for clients of yours, their loyalty, asks and tiers |
+| [Care letters and tapes](care-and-tapes.md) | D'thorga Signals and Society | A far doctor's letter, and tapes for a bad day |
+| [Friends by letter](friends-by-letter.md) | D'thorga Signals and Society | Pen pals, gifts, visits, love, somebody who asks to live with you, and frenemies |
+| [The logbook, cards and pictures](radio-log.md) | D'thorga Signals and Society | The Log tab, QSL cards, awards, contests and SSTV |
 
 ## Words this guide uses
 

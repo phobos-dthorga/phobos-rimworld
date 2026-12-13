@@ -96,7 +96,7 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
 Without Dubs Bad Hygiene nothing feeds phosphorus yet.
 
 5. **Plough between crops** for a little more. Ploughing also burns off some humus. **Peas and chickpeas** need no nitrogen and leave some for the next crop.
-6. **With D'thorga Radio Framework, write about your fields by post.** Answer a town's news with **Send our soil readings** once a field has been tested in the last 60 days, and the town's next good harvest is likelier for 15 days. A town on rich land that knows you can be asked for **its growers' advice**: for 15 days your fields in care at that home give 8% more. [Radio mail](radio-mail.md#answer-a-letter) has the detail.
+6. **With D'thorga Signals and Society, write about your fields by post.** Answer a town's news with **Send our soil readings** once a field has been tested in the last 60 days, and the town's next good harvest is likelier for 15 days. A town on rich land that knows you can be asked for **its growers' advice**: for 15 days your fields in care at that home give 8% more. [Radio mail](radio-mail.md#answer-a-letter) has the detail.
 
 **Straw**, where a crop leaves any, lies in heaps where each row ends, as a combine leaves it; fit the **straw chopper** to chop it
 into the field instead. Only straw is chopped: a second product people can eat is always kept.
@@ -128,7 +128,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
    seasons they become humus. While fresh they hold back a little nitrogen, which they give back as they rot.
 3. **The button's tooltip says how much of the field is covered** and what a full cover adds there.
 
-**Pulp and paper** (with D'thorga Framework and the Radio Framework; the colony gazette's paper)
+**Pulp and paper** (with D'thorga Framework and Signals and Society; the colony gazette's paper)
 
 1. **Make wood pulp.** With nothing built, add **Beat pulp by hand** at a **crafting spot** or a **stonecutter's table**: 10 logs make 6
    units of **wood pulp**, slowly. Better, build a **pulp vat** under **Architect > D'thorga > Farming** (no research, no power): its
@@ -144,7 +144,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
    never dries.
 5. **Newsprint** burns wherever logs do, a unit as long as a log.
 
-**The colony's newspaper** (the Radio Framework; the colony gazette)
+**The colony's newspaper** (Signals and Society; the colony gazette)
 
 1. **Research Typewriting** (after Smithing), then build a **typewriter desk** under **Architect > D'thorga > Radio**. An issue is due
    every **five days**; the desk's inspect text says when. Its bills wait until then.
@@ -163,7 +163,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
    pulp; and **File old copies** puts one copy of each old issue in a **newspaper file**, one book on a shelf. Copies of one issue stack, up
    to 25.
 
-**Printing dozens and hundreds** (the Radio Framework; the colony gazette)
+**Printing dozens and hundreds** (Signals and Society; the colony gazette)
 
 1. **Research Duplicating** (after Typewriting and Electricity). At the powered **ink and coating bench**: **Make lampblack** (10
    chemfuel: 2 lampblack), **Make paraffin wax** (5 chemfuel: 1 wax), **Grind printing ink** (1 lampblack and 4 chemfuel: 5 tins), and
@@ -180,7 +180,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
 5. **Setting**: **The duplicator prints from typed stencils** (on). Off, the duplicator prints the newest issue with no stencil, and the
    stencil bills are not offered; it takes effect after a restart.
 
-**Selling the paper, and what towns learn from it** (the Radio Framework; the colony gazette)
+**Selling the paper, and what towns learn from it** (Signals and Society; the colony gazette)
 
 1. **Read it on the evening air**: when a broadcast evening ends, the newest issue was read on it. The colonist on its front page gets their
    pride, and every friendly town your stations reach by voice (relays included) learns the issue.

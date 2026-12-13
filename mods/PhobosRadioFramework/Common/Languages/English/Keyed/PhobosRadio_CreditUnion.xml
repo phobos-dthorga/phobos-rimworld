@@ -24,7 +24,7 @@
   <PhobosRadioBank_Leave>Leave, take everything</PhobosRadioBank_Leave>
 
   <!-- Refusals -->
-  <PhobosRadioBank_Off>Town credit unions are switched off in the Radio Framework's settings.</PhobosRadioBank_Off>
+  <PhobosRadioBank_Off>Town credit unions are switched off in Signals and Society's settings.</PhobosRadioBank_Off>
   <PhobosRadioBank_NoTown>The town is gone.</PhobosRadioBank_NoTown>
   <PhobosRadioBank_Hostile>{TOWN} is hostile to you.</PhobosRadioBank_Hostile>
   <PhobosRadioBank_FrozenHostile>Your account at {TOWN} is frozen while the town is hostile to you. Nothing is lost; it opens again with peace.</PhobosRadioBank_FrozenHostile>

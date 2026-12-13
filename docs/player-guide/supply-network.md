@@ -2,7 +2,7 @@
 
 A worked example from start to finish: keeping a far outpost stocked by truck, by radio and by helicopter, with nobody driving if you
 like. Each step names the button to press and says where its chapter explains more. For **D'thorga Framework** with Vehicle Framework;
-the radio parts also need **D'thorga Radio Framework**.
+the radio parts also need **D'thorga Signals and Society**.
 
 ![A radio mast on a rise at dusk, a helicopter carrying a crate and a truck driving up](banners/supply-network.png)
 
@@ -10,7 +10,7 @@ the radio parts also need **D'thorga Radio Framework**.
 
 
 1. **A truck runs supplies only with the route kit fitted** (vehicle workshop). **With nobody aboard, it drives only while its route kit
-   works and, with the Radio Framework, while home's radio reaches it** (or reached it to set off, if you choose that in the settings).
+   works and, with Signals and Society, while home's radio reaches it** (or reached it to set off, if you choose that in the settings).
 2. **Radio between places reaches about 20 world tiles** from a vehicle radio to a station's mast on level ground. **Hills reach further;
    relays stretch it.** Select a convoy, a relay mast or a relay post on the world map to see its reach as a ring and the convoy's chain home.
 3. **A relay has only two channels**: five convoys talking by turns, or two vehicles driven by radio. **Orders push talk aside.**
@@ -18,7 +18,7 @@ the radio parts also need **D'thorga Radio Framework**.
    net, a round waits and says why** rather than strain the hook.
 5. **Two settings to decide**: **Crewless supply runs need radio reach** (all the way, or only to set off and at stops) and **A crewless
    supply truck out of reach** (holds, carries on, or turns back): both in D'thorga Vehicle Systems settings, Remote section. With the
-   Radio Framework, **Relay masts and radar sites wear and can be raided** starts **off**.
+   Signals and Society, **Relay masts and radar sites wear and can be raided** starts **off**.
 
 ## The example
 

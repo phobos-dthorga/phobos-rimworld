@@ -1,6 +1,6 @@
 # Friends by letter
 
-**Your people make friends out in the world and write to them in their own time.** You read along, and now and then something comes of it: a gift, a visit, a quarrel, a love, somebody who wants to live with you. At home, two who cannot stand each other may [leave each other notes](#frenemies). Part of D'thorga Radio Framework, with D'thorga Framework.
+**Your people make friends out in the world and write to them in their own time.** You read along, and now and then something comes of it: a gift, a visit, a quarrel, a love, somebody who wants to live with you. At home, two who cannot stand each other may [leave each other notes](#frenemies). Part of D'thorga Signals and Society, with D'thorga Framework.
 [Back to Radio](radio.md).
 
 ## Read this first (gotchas)

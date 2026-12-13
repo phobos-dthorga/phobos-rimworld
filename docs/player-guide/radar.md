@@ -1,6 +1,6 @@
 # Radar, missiles and jamming
 
-**A radar sees drop pods and aircraft long before they land, and holds the raid back so that you have time to prepare.** Missile batteries shoot at what it sees; jammers blind it. Part of D'thorga Radio Framework.
+**A radar sees drop pods and aircraft long before they land, and holds the raid back so that you have time to prepare.** Missile batteries shoot at what it sees; jammers blind it. Part of D'thorga Signals and Society.
 [Back to Radio](radio.md).
 
 ![A radar dish on its tower at night, two colonists watching and a green screen glowing in a hut](banners/radar.png)

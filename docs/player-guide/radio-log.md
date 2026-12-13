@@ -1,6 +1,6 @@
 # The logbook, cards and pictures
 
-**Every contact goes in the station's logbook, and the first with each place earns its QSL card. Swap pictures, chase rare stations and work contests.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+**Every contact goes in the station's logbook, and the first with each place earns its QSL card. Swap pictures, chase rare stations and work contests.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 

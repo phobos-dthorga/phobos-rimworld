@@ -1,7 +1,7 @@
 # Convoys and remote driving
 
 **Vehicles that drive with nobody at the wheel: by radio from a station, behind a leader, on a loop, on a supply run, or linked to a
-mechanitor.** Part of D'thorga Framework, with D'thorga Radio Framework for driving by radio. [Back to vehicles on the
+mechanitor.** Part of D'thorga Framework, with D'thorga Signals and Society for driving by radio. [Back to vehicles on the
 road](vehicles-on-the-road.md).
 
 ## Read this first (gotchas)
@@ -18,7 +18,7 @@ road](vehicles-on-the-road.md).
 
 ## Driven from a station
 
-**With D'thorga Radio Framework, a vehicle with the remote control kit is driven from a radio station with nobody aboard.** Fit the
+**With D'thorga Signals and Society, a vehicle with the remote control kit is driven from a radio station with nobody aboard.** Fit the
 kit at the vehicle workshop (**Fittings and tunes**), after **remote vehicle control** research. On the five service trucks it puts a
 whip antenna on the cab.
 
@@ -77,7 +77,7 @@ the depot's goods** or **only wait**, and how long; a town stop **trades by radi
 run** and it goes round and round.
 
 - **With a driver aboard, the driver drives. With nobody aboard, its route kit does.**
-- **With D'thorga Radio Framework, a crewless run needs radio reach**: **all the way** (the default; relays stretch it) or only **to set
+- **With D'thorga Signals and Society, a crewless run needs radio reach**: **all the way** (the default; relays stretch it) or only **to set
   off and at stops**. Out of reach it **holds**, **carries on** or **turns back**.
 - **At a colony, give a stop a loading list** (**Its stops**, the stop, **Loading list**): your people carry those things to it. It leaves
   once all is loaded, or with part when its wait is up, and says which. **Where it parks here** picks its spot.
@@ -93,7 +93,7 @@ run** and it goes round and round.
 **Select it on the world map and right-click where it should go**, as any caravan. Several can go together.
 
 - **Each needs a working route kit or remote control kit**, fuel, and some battery.
-- **With a route kit, one radio call is enough** (with D'thorga Radio Framework), and it drives the whole way. Anyone free makes the
+- **With a route kit, one radio call is enough** (with D'thorga Signals and Society), and it drives the whole way. Anyone free makes the
   call, on their hand-held, from a caravan's radio or at a station.
 - **With only a remote control kit, somebody drives it by radio until it arrives**: a colonist with **Remote operation**, at **a station
   in reach**, or **riding in a convoy** whose vehicle has the **slow-scan console** and a voice radio with a clean signal to the truck
@@ -102,7 +102,7 @@ run** and it goes round and round.
 - **If it cannot go, a message and its panel say why**, and it goes as soon as that changes.
 - **On a supply run**: right-click one of its stops and the run goes there now; anywhere else, it goes there, stays a day, and takes up
   its run again. Stop the run to keep it there.
-- **Without D'thorga Radio Framework**, or with its setting off, a truck with a route kit goes by itself; with it, only in radio
+- **Without D'thorga Signals and Society**, or with its setting off, a truck with a route kit goes by itself; with it, only in radio
   reach of home.
 - **Trucks with nobody aboard in a convoy that has people** still wait for drivers.
 

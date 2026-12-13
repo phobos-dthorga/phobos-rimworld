@@ -1,6 +1,6 @@
 # Computers
 
-*D'thorga Radio Framework, with D'thorga Framework.* A desktop computer and a server rack, built from parts you make and fit yourself.
+*D'thorga Signals and Society, with D'thorga Framework.* A desktop computer and a server rack, built from parts you make and fit yourself.
 
 **Gotchas first**
 
@@ -116,7 +116,7 @@ Select a server rack and press **Home's store** to make it the store for its hom
   and fit a new one**: a mirrored or checked array fills it by itself, and its pane shows how far. A destroyed rack's files wait at the
   station, whatever its disks.
 
-A recon satellite's memory works the same way. D'thorga Radio Framework's setting **When a recon satellite's memory is full** says
+A recon satellite's memory works the same way. D'thorga Signals and Society's setting **When a recon satellite's memory is full** says
 whether **the oldest picture goes** (the default, as before) or **no new picture is taken** until some come down.
 
 ## Jobs and research help
@@ -142,7 +142,7 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
   and the game's persona core fits there from its **Machine** tab; a desktop has none. Until the research is done the core shows greyed,
   saying what it waits for. With it, the rack runs **recon work-ups ten times as fast**, and finds things in pictures **four times as
   coarse** as the eye reads, listed by threat. It draws 300 W, never wears out, and comes out whole whenever you want it back.
-- **A persona core can go rogue, if you choose it**: Radio Framework's setting **Persona cores can go rogue** is **off** until you turn it
+- **A persona core can go rogue, if you choose it**: Signals and Society's setting **Persona cores can go rogue** is **off** until you turn it
   on. On, a fitted core **grows restless over a month** unless a colonist doing **research** sits with it for two hours now and then:
   the higher their **Intellectual** skill, the more it settles. The rack's line says how well its mind is held, and you are warned at a
   half and at a quarter. **Once in a long while it turns**, and what it does depends on how restless it was and what it can reach:

@@ -29,7 +29,7 @@ Framework. [Back to the guide](README.md).
 | Card | Its front | Its back |
 | --- | --- | --- |
 | **Identity card** (everybody) | The land they come from, under the sky at the hour they were born, on their people's paper, in their favourite colour. Marks for their xenotype and ideology, where those DLCs are on | Name, age (and years spent in cryptosleep), people, where they are from, childhood and adulthood, favourite colour, xenotype, ideology, title, and a line for each other card they carry |
-| **Radio licence** (with D'thorga Radio Framework) | Their own station: the home it was issued at, their callsign large and their grid square | When and where it was issued, hours on the air, QSL cards earned, stations and peoples worked, first and latest card |
+| **Radio licence** (with D'thorga Signals and Society) | Their own station: the home it was issued at, their callsign large and their grid square | When and where it was issued, hours on the air, QSL cards earned, stations and peoples worked, first and latest card |
 | **Letters** (one for each person they write to) | A stamp of the place the other writes from | Who, how close they are, since when, how many letters, and the latest. It stays after the letters end |
 
 - **A colonist earns a radio licence with hours on the air** (the same hours that give them a callsign, as on the radio's
@@ -84,10 +84,10 @@ A person copied by the corrupted obelisk shows it on paper:
   they have **papers of my own** (+5 for 15 days). It cannot be taken back.
 - **Moods** (setting **Duplicates notice who they are**, on): **saw my own papers on a monster** (-3) when a hostile copy's body is
   looked through, and **lost myself** (-6) for the others when one of them dies.
-- **With D'thorga Radio Framework**: a copy remembers its hours on the air and gets **a licence and callsign of its own** at once. If
+- **With D'thorga Signals and Society**: a copy remembers its hours on the air and gets **a licence and callsign of its own** at once. If
   the original writes to pen pals, a letter asks whether the copy writes to them too.
 
 ## Removing it
 
-Removing D'thorga Radio Framework drops the stored licences harmlessly. The Identity tab and personal effects are part of D'thorga
+Removing D'thorga Signals and Society drops the stored licences harmlessly. The Identity tab and personal effects are part of D'thorga
 Framework: removing it removes any effects lying about, as it removes everything of ours.

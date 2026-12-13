@@ -81,13 +81,13 @@ vehicles](../../docs/player-guide/working-vehicles.md) is the front page, with a
 - **Each vehicle has its own research on the D'thorga tab**, after **vehicle parts**, and is built from parts in the Architect's
   **motor pool** tab. Its upgrades need the research they name, and cost what D'thorga Framework's fittings and tunes do.
 - **The bulk bunker and the loading chute** (motor pool tab, after the tipper's research), for trucks to tip into and load from.
-- **The remote control kit's antenna on the five service trucks**, with D'thorga Radio Framework: the kit is a fitting from the
+- **The remote control kit's antenna on the five service trucks**, with D'thorga Signals and Society: the kit is a fitting from the
   vehicle workshop, and a colonist at a radio station drives the truck with nobody aboard ([the guide](../../docs/player-guide/convoys-and-remote.md#driven-from-a-station)).
 - **A gun ring for the Talus, Kelly, Ullage and Busbar**: a gunner's seat on the cab roof and a 7.62 mm, .50 or 40 mm gun on it,
   with a gun shield ([the guide](../../docs/player-guide/truck-armour.md)).
 - **A remote weapon station for the Talus and Busbar**, on the gun ring: a .50 on a powered roof mount, fired with nobody aboard, only while a radio
   station watches through its camera, or by itself with D'thorga Framework's setting **Remote guns fire on their own**; without the
-  Radio Framework, only with that setting ([the guide](../../docs/player-guide/truck-armour.md)).
+  Signals and Society, only with that setting ([the guide](../../docs/player-guide/truck-armour.md)).
 - **Other mods' vehicles get their real counterparts' systems and figures**: air brakes on the Big Rig and HEMTT, gas turbines on
   the aircraft and helicopters, real engines and weights on military vehicles, boilers on steam locomotives, cargo hooks on
   helicopters, climate control on modern vehicles. The full list is [below](#other-mods-vehicles); every figure's source is written beside it in the

@@ -21,7 +21,7 @@ look inside and watch. [Back to the guide](README.md).
   General).
 - **With Dubs Bad Hygiene, the hydrogen cell must be on your plumbing**, with a water tower. Without it, the cell has a shallow well of its own.
 - **Rain spoils quicklime and urea.** Store them under a roof.
-- **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none.
+- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none.
 - **Liquid oxygen boils away in its flasks**, 1.5 % a day. Make it near the time it is needed; in the silo's tank it keeps.
 
 ## Burning lime

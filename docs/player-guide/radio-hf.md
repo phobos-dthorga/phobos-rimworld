@@ -1,6 +1,6 @@
 # HF radio
 
-**HF is the long-distance radio: a tile or two along the ground, and round the world by the sky while a band is open.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+**HF is the long-distance radio: a tile or two along the ground, and round the world by the sky while a band is open.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ![A tall lattice tower with long wires strung from it under a green aurora at night](banners/radio-hf.png)
 
