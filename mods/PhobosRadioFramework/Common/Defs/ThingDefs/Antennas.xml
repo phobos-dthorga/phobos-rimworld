@@ -263,6 +263,19 @@
             <drawOffset>(0,0,2.57)</drawOffset>
           </li>
           <li>
+            <with><li>PhobosRadio_UpgradeMastMfWhip</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastMfWhip</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeMastMfWhip</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastMfWhip</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+          </li>
+          <li>
             <with><li>PhobosRadio_UpgradeMarineAntenna</li></with>
             <without><li>PhobosRadio_UpgradeMastExtension</li></without>
             <texPath>Phobos/Radio/Things/MastMarine</texPath>

@@ -703,6 +703,7 @@
     "2465": ["radio.war-tension-told"],
     "2466": [{"key": "radio.mf-sends"}],
     "2467": [{"key": "radio.mf-receiver"}],
+    "2497": [{"key": "radio.mf-whip", "expect": {"gainDbi": "= -20"}}],
     "2469": {"parts": {"declared": [{"key": "radio.war-declared", "expect": {"tension": ">= 0.4", "hope": ">= 1.25"}}], "told": [{"key": "framework.notice", "variant": "PhobosRadio_WarNews"}]}},
     "2470": [{"key": "radio.war-tension-window", "variant": "Quiet"}],
     "2471": ["radio.wars-off"],

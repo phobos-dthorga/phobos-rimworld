@@ -193,6 +193,8 @@ public class CompRadio : ThingComp
             RadioUpgrades.BandsOf(parent, Props.bands, bands);
             if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "station") && AddsSendingBand(bands))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "station");
+            if (bands.Count > Props.bands.Count && RadioUpgrades.AnyHearsOnlyBand && Seen.Wants("radio.mf-receiver", parent) && AddsHearingBand(bands))
+                Seen.Note("radio.mf-receiver", parent, bands.Count + " bands, the receive-only ones through an antenna on its coax");
             return bands;
         }
     }
@@ -203,15 +205,23 @@ public class CompRadio : ThingComp
         return false;
     }
 
+    private bool AddsHearingBand(List<BandDef> all)
+    {
+        foreach (var band in all) if (band.upgradeHearsOnly && !Props.bands.Contains(band)) return true;
+        return false;
+    }
+
     /// <summary>
-    /// The bands its built-in antenna works: its own Def's, and any receive-only band an upgrade adds (LR51: the MF receiver comes with a
-    /// small aerial of its own, a ferrite rod in the case, so it hears without an antenna on the coax). The Def's own list when there is none.
+    /// The bands its built-in antenna works: its own Def's, and any receive-only band an upgrade adds that brings a small aerial of its own in the
+    /// case (an upgrade setting <see cref="RadioUpgrades.ReceiveAerialGainDbi"/> on the set itself; the MF receiver had a ferrite rod until Radio
+    /// 0.466.0, and now hears through the MF whip on a mast). The Def's own list when there is none.
     /// </summary>
     public List<BandDef> BuiltInBands
     {
         get
         {
-            if (!RadioUpgrades.AnyHearsOnlyBand || parent.DefComp<Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades>() == null) return Props.bands;
+            if (!RadioUpgrades.AnyHearsOnlyBand || parent.DefComp<Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades>() == null
+                || float.IsNaN(RadioUpgrades.Figure(parent, RadioUpgrades.ReceiveAerialGainDbi, float.NaN))) return Props.bands;
             List<BandDef>? withAerial = null;
             foreach (var band in Bands)
             {
@@ -220,8 +230,6 @@ public class CompRadio : ThingComp
                 withAerial ??= new List<BandDef>(Props.bands);
                 withAerial.Add(band);
             }
-            if (withAerial != null && Seen.Wants("radio.mf-receiver", parent))
-                Seen.Note("radio.mf-receiver", parent, withAerial.Count + " bands on its own aerial");
             return withAerial ?? Props.bands;
         }
     }

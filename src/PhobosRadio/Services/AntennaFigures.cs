@@ -17,7 +17,7 @@ public readonly struct AntennaFigures
     private const float UprightOwnMetres = 10f;
 
     private readonly CompProperties_Antenna props;
-    private readonly float gain, added, fanLoss;
+    private readonly float gain, added, fanLoss, hearsOnlyGain;
 
     public float HeightMetres { get; }
     /// <summary>Its feed line runs as an upright now: it works its own band alone, low and far.</summary>
@@ -46,6 +46,8 @@ public readonly struct AntennaFigures
         // Radio 0.194.0 (RU8): coils that lose nothing leave the hats nothing to save.
         added = view.Figure(RadioUpgrades.ColdCoils, 0f) >= 1f ? 0f : view.Figure(RadioUpgrades.GainAddedDb, 0f);
         fanLoss = view.Figure(RadioUpgrades.FanBandLossDb, 0f);
+        // Radio 0.466.0: an aerial an upgrade adds for receive-only bands (the MF whip) has its own gain there; NaN with none.
+        hearsOnlyGain = view.Figure(RadioUpgrades.ReceiveAerialGainDbi, float.NaN);
         CompProperties_Yagi? beam = antenna.parent.GetComp<CompYagi>()?.Props;
         BeamWidthDegrees = beam == null ? 0f : view.Figure(RadioUpgrades.BeamWidthDegrees, beam.halfPowerWidthDegrees);
         FrontToBackDb = beam == null ? 0f : view.Figure(RadioUpgrades.FrontToBackDb, beam.frontToBackDb);
@@ -68,6 +70,7 @@ public readonly struct AntennaFigures
         if (!FedUpright)
         {
             if (fanLoss > 0f && !props.bands.Contains(band)) on = gain - fanLoss;
+            if (band.upgradeHearsOnly && !float.IsNaN(hearsOnlyGain) && !props.bands.Contains(band)) on = hearsOnlyGain;
             foreach (BandGain entry in props.gainByBand) if (entry.band == band) on = entry.gainDbi;
         }
         double ownMetres = FedUpright ? UprightOwnMetres : props.uprightWire ? props.heightMetres : 0.0;

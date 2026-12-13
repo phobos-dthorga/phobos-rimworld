@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.466.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The MF whip** (the owner's card "An MF whip on a mast as well"): a short fibreglass whip with a small amplifier at its foot, fitted to a
+  radio mast as an upgrade, on a side arm low on its left, drawn on the mast and the taller mast. A station with the MF receiver on that
+  mast's coax hears 518 kHz and the 2 MHz marine band through it. It only listens.
+
+### Changed
+
+- **The MF receiver hears only through the MF whip**: the ferrite rod it had in its case is gone, as the marine transceiver needs the marine
+  antenna.
+
+### Save compatibility
+
+- Safe to add. A station that heard MF by its rod hears it no more until a mast on its coax has the whip.
+
 ## [0.465.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.673.0. No setting is new or changed; the economy's figures gain seaHeldDayShare (0.02 of her cargo a day, authored).

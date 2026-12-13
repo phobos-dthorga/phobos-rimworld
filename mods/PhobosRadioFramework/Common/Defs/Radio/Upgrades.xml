@@ -456,14 +456,13 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
   <!-- The MF receiver (living-region.md, LR51; the owner's card of 13 Dec 2026, "Own mast + MF set upgrade"): a station hears NAVTEX on 518 kHz
-       and the 2 MHz marine band, and never sends on them; a coast station's mast sends. It hears by a ferrite rod in its case, as a broadcast
-       set does, so it needs no antenna on the coax and no picture (gear inside a case). The rod's gain, -25 dBi, is authored: at MF the sky's
-       noise is far above a receiver's own, so a weak aerial loses signal and noise alike and the figure barely moves what is heard. Costs and
-       work authored, below the marine transceiver's: a receiver only. -->
+       and the 2 MHz marine band, and never sends on them; a coast station's mast sends. Since Radio 0.466.0 it hears only through the MF whip on
+       a mast on its coax (the owner's card of 14 Dec 2026, "An MF whip on a mast as well"), as the marine transceiver needs the marine antenna; the
+       ferrite rod it had in its case is gone. Gear inside the case, so no picture. Costs and work authored, below the marine transceiver's. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeMfReceiver</defName>
     <label>MF receiver</label>
-    <description>A receiver in the station for the medium waves ships use: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band. It hears by a ferrite rod inside its case, so it needs no antenna outside. It only listens: to send on these waves takes a coast station's tall mast.</description>
+    <description>A receiver in the station for the medium waves ships use: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band. It hears them through an MF whip on a mast on the station's coax. It only listens: to send on these waves takes a coast station's tall mast.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>
@@ -478,7 +477,32 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
       <li><name>mfReceiver</name><value>1</value></li>
-      <li><name>receiveAerialGainDbi</name><value>-25</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The MF whip (Radio 0.466.0; the owner's card of 14 Dec 2026, "An MF whip on a mast as well"): the receiving aerial a ship's or a shore
+       station's NAVTEX set uses, a short active whip, about a metre of fibreglass with an amplifier at its foot, on a side arm of the mast, where
+       it is clear of the colony's own noise. It hears only (receiveAerialGainDbi on the receive-only bands). Its gain, -20 dBi, is authored [A]: a
+       whip a metre long against a 579 m wave gathers little, but at MF the sky's noise is far above a receiver's own, so a weak aerial loses
+       signal and noise alike and the figure barely moves what is heard. Its picture is drawn by assets/phobos-radio/compose_upgrades.py, as the
+       mast's other antennas are. Costs and work authored, as the marine antenna's: a small aerial. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeMastMfWhip</defName>
+    <label>MF whip</label>
+    <description>A short fibreglass whip on a side arm of the mast, with a small amplifier at its foot, for the medium waves ships use: 518 kHz and the 2 MHz marine band. A station with an MF receiver on this mast's coax hears them through it. It only listens.</description>
+    <buildings>
+      <li>PhobosRadio_Mast</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>600</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>mfReceiver</name><value>1</value></li>
+      <li><name>receiveAerialGainDbi</name><value>-20</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 

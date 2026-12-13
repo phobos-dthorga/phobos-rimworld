@@ -1,11 +1,11 @@
 """What fitted upgrades look like on the radio's antennas (Radio 0.167.0; docs/development/radio-upgrades-review.md): a taller mast, a longer collinear, the
 aviation and marine antennas, a preamplifier's box, a taller ground-plane, more radials and a five-element beam. Radio 0.187.0 adds the mast's link beam, one
-picture for each way it points, the microwave dishes' tower and the troposcatter set's cabinet. The owner, 3 Dec 2026, of a tower
+picture for each way it points, the microwave dishes' tower and the troposcatter set's cabinet; Radio 0.466.0 the mast's MF whip. The owner, 3 Dec 2026, of a tower
 offered on an antenna that showed none: "The tower and any like it should resemble visually what the upgrades can offer and vice versa."
 
 Nothing is generated: every picture is put together from our own shipped pictures, which are the owner's picks, with thin wires and arms drawn by script.
 
-    python assets/phobos-radio/compose_upgrades.py [--out FOLDER]
+    python assets/phobos-radio/compose_upgrades.py [--out FOLDER] [--only NAME ...]
 """
 import argparse
 import hashlib
@@ -20,6 +20,7 @@ THINGS = ROOT / "mods" / "PhobosRadioFramework" / "Common" / "Textures" / "Phobo
 CELL = 128          # every picture here is drawn at 128 pixels a cell, as the mast and the ground-planes are
 STEEL_DARK, STEEL, STEEL_LIGHT = (30, 31, 33, 255), (105, 108, 110, 255), (150, 153, 155, 255)
 GUY, COPPER_DARK, COPPER = (52, 54, 54, 255), (66, 36, 22, 255), (132, 80, 52, 255)
+FIBRE_DARK, FIBRE, FIBRE_LIGHT = (70, 66, 56, 255), (222, 216, 196, 255), (246, 243, 232, 255)
 
 # Where things are in Mast.png (384 by 576), in pixels, measured from the picture.
 AXIS = 192          # the mast's middle
@@ -141,6 +142,22 @@ def marine():
     rod(draw, [(AXIS + 8, y), (end, y)], 4)
     tube = load("Mast").crop((AXIS - 10, 20, AXIS + 11, 140)).resize((10, 78), Image.LANCZOS)
     out.alpha_composite(tube, (end - 5, y - 74))
+    return out
+
+
+def mf_whip():
+    """The MF whip (Radio 0.466.0): a slim pale fibreglass rod, about a metre at the mast's scale, tapering to its tip, on the box of its
+    amplifier (our wire antennas' feed box, small) at the end of a low side arm on the left, clear of the aviation and marine antennas."""
+    out = Image.new("RGBA", (384, 576))
+    draw = ImageDraw.Draw(out)
+    y = 340
+    end = AXIS - 58
+    rod(draw, [(width_at(y)[0] + 1, y), (end, y)], 4)
+    box = load("HfParts/HfFeed").crop((8, 2, 34, 30)).resize((14, 14), Image.LANCZOS)
+    out.alpha_composite(box, (end - 7, y - 12))
+    top = y - 12 - 78
+    rod(draw, [(end, y - 12), (end, top + 30)], 3, FIBRE_DARK, FIBRE, FIBRE_LIGHT)
+    rod(draw, [(end, top + 30), (end, top)], 2, FIBRE_DARK, FIBRE, FIBRE_LIGHT)
     return out
 
 
@@ -304,6 +321,7 @@ def build():
         "MastAviation": (aviation(), None),
         "MastMarine": (marine(), "Mast"),
         "MastPreamp": (preamp((AXIS, 180, (384, 576)), 22), "HfParts/HfFeed"),
+        "MastMfWhip": (mf_whip(), "HfParts/HfFeed"),
         "WhipTall": (lengthen(load("Whip"), (124, 194), 64, (84, 109)), "Whip"),
         "WhipFullSizeTall": (lengthen(load("WhipFullSize"), (128, 179), 64, (82, 110)), "WhipFullSize"),
         "WhipPreamp": (preamp((96, 148, (192, 288)), 26), "HfParts/HfFeed"),
@@ -320,11 +338,14 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", help="another folder to draw into, to look at; no records are written there")
+    parser.add_argument("--only", nargs="+", metavar="NAME", help="draw only these pictures (as MastMfWhip), leaving the rest as they are")
     args = parser.parse_args()
     out = Path(args.out) if args.out else THINGS
     sys.path.insert(0, str(ROOT / "scripts" / "art"))
     import art_paths
     for name, (picture, source) in build().items():
+        if args.only and name not in args.only:
+            continue
         target = out / (f"{name}.png" if source is None or "/" in name or args.out is None else f"{name}.png")
         target.parent.mkdir(parents=True, exist_ok=True)
         picture.save(target)
@@ -336,7 +357,7 @@ def main():
                 "with the thin arms and wires drawn by script. Nothing new was generated.")
         record = art_paths.record_path(target.with_suffix(".record.md"))
         record.parent.mkdir(parents=True, exist_ok=True)
-        since = "0.187.0" if name.startswith(("MastLinkBeam", "Microwave")) else "0.167.0"
+        since = "0.466.0" if name == "MastMfWhip" else "0.187.0" if name.startswith(("MastLinkBeam", "Microwave")) else "0.167.0"
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
         record.write_text(f"# {target.stem}\n\n{made} Made by `assets/phobos-radio/compose_upgrades.py` (Radio {since}), for the look of a fitted upgrade.\n\n"
                           f"- `{target.name}`: SHA-256 `{digest}`\n", encoding="utf-8", newline="\n")

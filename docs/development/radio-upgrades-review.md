@@ -39,7 +39,7 @@ Read from the Defs by a script (40 upgrades, 3 Dec 2026) [D]:
 | Radio terminal | 14: as the desk, less the Morse key, repeater, preamplifier, second transceiver and all-mode set |
 | HF station | 10: Morse key, ALE controller, noise blanker, two batteries, solar panel, second transceiver, digital interface, beacon monitor, ferrite chokes |
 | Compact and full-size ground-planes | 1: taller pole |
-| Mast antenna | 4: mast extension, longer collinear, aviation antennas, marine antenna |
+| Mast antenna | 5: mast extension, longer collinear, aviation antennas, marine antenna, MF whip (Radio 0.466.0, drawn by `compose_upgrades.py`) |
 | 22 dipoles and the inverted L | 2: telescopic mast, lattice tower; the eight full-size 160, 80, 40 and 20 m dipoles also take fan wires |
 | Sky antennas and tracking beams, two of each (in play since Radio 0.163.0) | 1: antenna preamplifier |
 | Three radars | 3 each: a tower, the automatic plot extractor, the radar data link; the long-range one also space surveillance |

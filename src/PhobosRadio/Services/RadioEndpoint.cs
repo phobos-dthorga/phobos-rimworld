@@ -373,6 +373,9 @@ public sealed class RadioEndpoint
         // The antenna's own figures, or what its fitted upgrades set (Radio 0.4.0).
         var figures = AntennaFigures.Now(antenna);
         var skyGain = antenna.SkyGainDbi;
+        // Radio 0.466.0: a receive-only band heard through an aerial on the coax (the MF whip on a mast).
+        if (RadioUpgrades.AnyHearsOnlyBand && Seen.Wants("radio.mf-whip", station.parent) && HearsOnlyBand(bands, antenna) is { } heard)
+            Seen.Note("radio.mf-whip", station.parent, antenna.parent.LabelCap + ": " + heard.LabelCap, null, new[] { new KeyValuePair<string, double>("gainDbi", figures.GainOn(heard)) });
         return new RadioEndpoint(station.parent, antenna.parent.Position, station, bands,
             figures.HeightMetres, figures.GainDbi, feedline, antenna.parent.LabelCap,
             path.Amplifiers)
@@ -388,6 +391,13 @@ public sealed class RadioEndpoint
             AntennaPreampDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.AntennaPreampDb, 0f), PreampNoiseFigureDb = PreampFigureOf(antenna.parent),
             ArrayDbi = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.ArrayDbi, 0f), ArrayNullDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.ArrayNullDb, 0f),
         };
+    }
+
+    /// <summary>The first receive-only band an antenna's upgrade adds among these (the MF whip's), or null.</summary>
+    private static BandDef? HearsOnlyBand(List<BandDef> bands, CompAntenna antenna)
+    {
+        foreach (var band in bands) if (band.upgradeHearsOnly && !antenna.Props.bands.Contains(band)) return band;
+        return null;
     }
 
     /// <summary>

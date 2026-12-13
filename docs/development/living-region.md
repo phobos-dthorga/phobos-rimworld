@@ -738,8 +738,11 @@ on them and an upgrade that hears them. Nothing in LR51 yet sends to a ship or a
 - **The MF receiver** (`Upgrades.xml`, on the base station, the radio terminal and the HF station): it hears by a **ferrite rod in its
   case** [A], so it needs no antenna on the coax and no picture (gear inside a case), at −25 dBi [A]. At MF the sky's noise is far above a
   receiver's own, and the link sum takes outside noise through a weak aerial's loss too (`NoiseFloor.ToInputDb`), so the figure barely
-  moves what is heard. **The owner may revise this**: the decision `mf-receiver-aerial` in `config/decisions.json` offers an MF whip on a
-  mast instead.
+  moves what is heard. **Revised by the owner** (card of 14 Dec 2026, "An MF whip on a mast as well"; Radio 0.466.0): the rod is gone,
+  and the receiver hears only through the **MF whip** (`PhobosRadio_UpgradeMastMfWhip`), a short active whip on a side arm of a radio mast
+  on the station's coax, at −20 dBi [A], as the marine transceiver needs the marine antenna. Its picture is drawn by
+  `assets/phobos-radio/compose_upgrades.py` from our own mast and feed box, as the mast's other antennas are: no paid try, though the card's
+  option had said one (row 2497).
 - **The ground wave** (`scripts/radio/ground_wave.py`, NTIA's LFMF, ITU-R P.368): 518 and 2182 kHz added, and the tables now reach
   **2,000 km** (700, 1,000, 1,500 and 2,000 km added), past NAVTEX's 400 nautical miles. 518 kHz over sea loses 88.7 dB at 500 km and
   142.2 dB at 2,000 km.
