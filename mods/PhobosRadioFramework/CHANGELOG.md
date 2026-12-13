@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.452.2] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.661.0. No setting is new or changed.
+
+### Fixed
+
+- **Eight newspaper and computer buildings turn** (the owner's answer "Make all fifteen turn", 13 Dec 2026): the coating bench, the
+  typewriter desk, the news rack, the paper press, the drying rack, the stencil duplicator, the rotary press and the desktop computer.
+  Press the rotate key while placing one; its work spot turns with it, and the duplicator's motor too. Each is drawn from straight above,
+  so it looks right turned.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.452.1] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.661.0. No setting is new or changed.

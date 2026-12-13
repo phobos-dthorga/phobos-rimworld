@@ -222,7 +222,8 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
         foreach (PhobosUpgradeLook look in looks)
         {
             if (!look.Shows(now)) continue;
-            float turn = look.turns ? parent.Rotation.AsAngle : 0f;
+            // An upright picture is drawn facing north when the building faces south, and its looks with it (Framework 0.661.2).
+            float turn = look.turns ? Phobos.Framework.Buildings.Graphic_PhobosUpright.ShownFor(parent).AsAngle : 0f;
             Vector3 at = parent.DrawPos + (turn == 0f ? look.drawOffset : look.drawOffset.RotatedBy(turn));
             at.y = parent.DrawPos.y + look.altitude;
             Printer_Plane.PrintPlane(layer, at, look.drawSize, look.Material, turn);

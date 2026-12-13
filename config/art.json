@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [],
+  "waiting": ["assets/phobos-vehicles/requests/harbour-sides-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",

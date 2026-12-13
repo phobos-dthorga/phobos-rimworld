@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The machines of a works (docs/development/building-systems.md). What each does is in its plant; here is the building. Costs, work, weights and hit points are authored. The
-       pictures are painted from straight above and lit from one side, with their flanges and hatches where the plant has its ports, so they are not turned. A few watts run
+       pictures are painted from straight above and lit from one side, with their flanges and hatches where the plant has its ports. The hydrogen cell and the air separator
+       turn (Chemistry 0.2.2, the owner's answer "Make all fifteen turn"): their ports and pictures turn with them, and the offset of each picture is given for each side. A few watts run
        their gauges; the rest of the power is what the works draws from moment to moment. -->
   <ThingDef ParentName="BuildingBase" Name="PhobosChemistry_MachineBase" Abstract="True">
     <altitudeLayer>Building</altitudeLayer>
@@ -80,8 +81,12 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.262,2.175)</drawSize>
       <drawOffset>(0.025,0,-0.014)</drawOffset>
+      <drawOffsetEast>(-0.014,0,-0.025)</drawOffsetEast>
+      <drawOffsetSouth>(-0.025,0,0.014)</drawOffsetSouth>
+      <drawOffsetWest>(0.014,0,0.025)</drawOffsetWest>
     </graphicData>
     <size>(3,2)</size>
+    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <WorkToBuild>12000</WorkToBuild>
@@ -100,7 +105,7 @@
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
-          <li><with><li>PhobosChemistry_UpgradeSecondStack</li></with><texPath>Phobos/Chemistry/Upgrades/Map/SecondStack</texPath><drawSize>(0.443,0.861)</drawSize><drawOffset>(-0.054,0,-0.478)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeSecondStack</li></with><texPath>Phobos/Chemistry/Upgrades/Map/SecondStack</texPath><turns>true</turns><drawSize>(0.443,0.861)</drawSize><drawOffset>(-0.054,0,-0.478)</drawOffset><altitude>0.02</altitude></li>
         </looks>
       </li>
     </modExtensions>
@@ -115,8 +120,12 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.272,2.181)</drawSize>
       <drawOffset>(0.068,0,-0.006)</drawOffset>
+      <drawOffsetEast>(-0.006,0,-0.068)</drawOffsetEast>
+      <drawOffsetSouth>(-0.068,0,0.006)</drawOffsetSouth>
+      <drawOffsetWest>(0.006,0,0.068)</drawOffsetWest>
     </graphicData>
     <size>(3,2)</size>
+    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <WorkToBuild>10000</WorkToBuild>

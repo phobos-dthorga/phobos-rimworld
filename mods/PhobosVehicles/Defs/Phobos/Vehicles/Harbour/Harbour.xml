@@ -160,7 +160,9 @@
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Vehicles/Harbour/BoardChalk</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <!-- Drawn from the front, standing: it turns on its side facing east or west, and upright facing south (Vehicles 0.156.2), until it has
+           pictures drawn from the side. -->
+      <graphicClass>Phobos.Framework.Buildings.Graphic_PhobosUpright</graphicClass>
       <drawSize>(2.2,2.2)</drawSize>
       <drawOffset>(0,0,0.5)</drawOffset>
     </graphicData>
@@ -170,7 +172,6 @@
     <fillPercent>0.4</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <size>(2,1)</size>
-    <rotatable>false</rotatable>
     <tickerType>Rare</tickerType>
     <costList>
       <WoodLog>40</WoodLog>
@@ -205,6 +206,7 @@
               <li>PhobosUpgrade_HarbourSignalMast</li>
             </with>
             <texPath>Phobos/Vehicles/Harbour/BoardMast</texPath>
+            <turns>true</turns>
             <drawSize>(2.4,3.6)</drawSize>
             <drawOffset>(0,0,1.2)</drawOffset>
             <replaces>true</replaces>
@@ -214,6 +216,7 @@
               <li>PhobosUpgrade_HarbourScreen</li>
             </with>
             <texPath>Phobos/Vehicles/Harbour/BoardScreen</texPath>
+            <turns>true</turns>
             <drawSize>(2.2,2.2)</drawSize>
             <drawOffset>(0,0,0.5)</drawOffset>
             <replaces>true</replaces>

@@ -194,7 +194,6 @@
       <drawSize>(2,1)</drawSize>
     </graphicData>
     <size>(2,1)</size>
-    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
@@ -278,7 +277,6 @@
       <drawSize>(2,1)</drawSize>
     </graphicData>
     <size>(2,1)</size>
-    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
@@ -594,7 +592,6 @@
       <drawSize>(2,1)</drawSize>
     </graphicData>
     <size>(2,1)</size>
-    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>

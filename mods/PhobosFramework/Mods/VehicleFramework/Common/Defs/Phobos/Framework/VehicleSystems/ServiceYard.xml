@@ -33,7 +33,6 @@
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <tickerType>Rare</tickerType>
     <size>(1,2)</size>
-    <rotatable>false</rotatable>
     <costList>
       <Steel>50</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>

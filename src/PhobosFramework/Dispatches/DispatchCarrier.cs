@@ -98,20 +98,41 @@ public static class DispatchCarriers
         return why.NullOrEmpty() ? "PhobosDispatch_VisitNoWay".Translate(sender.Name.Named("FACTION")).Resolve() : why;
     }
 
-    /// <summary>The nearest open ground of this size that somebody could walk from to the place, or Invalid. Never through a roof, and in space on the deck alone.</summary>
+    /// <summary>The nearest open ground of this size that somebody could walk from to the place, or Invalid. Never through a roof, and in space on the deck alone.
+    /// It lies as drawn (north) where it fits, else turned a quarter (east), so a long carrier lands in a narrow gap too (Framework 0.661.2).</summary>
     /// <param name="reach">How far from the place it may be, cells.</param>
+    /// <param name="facing">The way it lies there.</param>
+    public static IntVec3 LandingSpot(DispatchPlace place, IntVec2 size, float reach, out Rot4 facing)
+    {
+        Map map = place.Map;
+        facing = Rot4.North;
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(place.Near, reach, useCenter: false))
+        {
+            foreach (Rot4 rot in Facings)
+            {
+                if (!Fits(GenAdj.OccupiedRect(cell, rot, size), place, map)) continue;
+                facing = rot;
+                return cell;
+            }
+        }
+        return IntVec3.Invalid;
+    }
+
+    /// <summary>The same, for a carrier that lands only as drawn (an aircraft, whose landing picks its own heading).</summary>
     public static IntVec3 LandingSpot(DispatchPlace place, IntVec2 size, float reach)
     {
         Map map = place.Map;
         foreach (IntVec3 cell in GenRadial.RadialCellsAround(place.Near, reach, useCenter: false))
-        {
-            CellRect rect = GenAdj.OccupiedRect(cell, Rot4.North, size);
-            if (!rect.InBounds(map) || !rect.All(c => Open(c, map))) continue;
-            if (rect.ExpandedBy(1).EdgeCells.Any(c => c.InBounds(map) && c.Standable(map)
-                && map.reachability.CanReach(c, place.Near, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors)))) return cell;
-        }
+            if (Fits(GenAdj.OccupiedRect(cell, Rot4.North, size), place, map)) return cell;
         return IntVec3.Invalid;
     }
+
+    static readonly Rot4[] Facings = { Rot4.North, Rot4.East };
+
+    static bool Fits(CellRect rect, DispatchPlace place, Map map) =>
+        rect.InBounds(map) && rect.All(c => Open(c, map))
+        && rect.ExpandedBy(1).EdgeCells.Any(c => c.InBounds(map) && c.Standable(map)
+            && map.reachability.CanReach(c, place.Near, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors)));
 
     static bool Open(IntVec3 cell, Map map) =>
         cell.Standable(map) && DropCellFinder.IsGoodDropSpot(cell, map, allowFogged: false, canRoofPunch: false)
@@ -142,18 +163,20 @@ public sealed class DispatchCarrier_Shuttle : DispatchCarrier
     /// <summary>How far from the work it lands, cells (authored).</summary>
     const float ReachCells = 20f;
 
-    static IntVec3 Spot(DispatchPlace place) => DispatchCarriers.LandingSpot(place, DispatchShuttleDefOf.PhobosDispatch_Shuttle.size, ReachCells);
+    static IntVec3 Spot(DispatchPlace place, out Rot4 facing) => DispatchCarriers.LandingSpot(place, DispatchShuttleDefOf.PhobosDispatch_Shuttle.size, ReachCells, out facing);
 
     public override string? Refusal(Faction sender, DispatchPlace place) =>
-        Spot(place).IsValid ? null : (place.Space ? "PhobosDispatch_VisitNoDeck" : "PhobosDispatch_VisitNoGround").Translate(ReachCells.Named("CELLS")).Resolve();
+        Spot(place, out _).IsValid ? null : (place.Space ? "PhobosDispatch_VisitNoDeck" : "PhobosDispatch_VisitNoGround").Translate(ReachCells.Named("CELLS")).Resolve();
 
     public override bool Arrive(DispatchVisit visit, DispatchPlace place)
     {
-        if (Spot(place) is not { IsValid: true } cell) return false;
+        if (Spot(place, out Rot4 facing) is not { IsValid: true } cell) return false;
         Thing shuttle = ThingMaker.MakeThing(DispatchShuttleDefOf.PhobosDispatch_Shuttle);
         shuttle.SetFaction(visit.Order.sender);
+        // The skyfaller is drawn its own way and lands the shuttle the shuttle's way, so both are given the facing (Framework 0.661.2).
+        shuttle.Rotation = facing;
         visit.ComesIn(shuttle, visit.Visitor);
-        SkyfallerMaker.SpawnSkyfaller(DispatchShuttleDefOf.PhobosDispatch_ShuttleIncoming, shuttle, cell, place.Map);
+        GenSpawn.Spawn(SkyfallerMaker.MakeSkyfaller(DispatchShuttleDefOf.PhobosDispatch_ShuttleIncoming, shuttle), cell, place.Map, facing);
         return true;
     }
 
@@ -171,8 +194,9 @@ public sealed class DispatchCarrier_Shuttle : DispatchCarrier
         if (visit.Ride is not { Spawned: true } shuttle) return;
         Map map = shuttle.Map;
         IntVec3 cell = shuttle.Position;
+        Rot4 facing = shuttle.Rotation;
         shuttle.Destroy(DestroyMode.Vanish);
-        SkyfallerMaker.SpawnSkyfaller(DispatchShuttleDefOf.PhobosDispatch_ShuttleLeaving, cell, map);
+        GenSpawn.Spawn(SkyfallerMaker.MakeSkyfaller(DispatchShuttleDefOf.PhobosDispatch_ShuttleLeaving), cell, map, facing);
     }
 }
 

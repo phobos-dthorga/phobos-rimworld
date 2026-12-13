@@ -4,6 +4,20 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.629.0. No setting is new.
+
+### Fixed
+
+- **The pulp vat and the wood chipper turn** (the owner's answer "Make all fifteen turn", 13 Dec 2026): press the rotate key while placing
+  one. The work spot, the vat's motor, the chipper's engine and feed rollers turn with it, and the feed rollers drop their chips from the
+  chute wherever it now points.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.16.1] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.629.0. No setting is new.
