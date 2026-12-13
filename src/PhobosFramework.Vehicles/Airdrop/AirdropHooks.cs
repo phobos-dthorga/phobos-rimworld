@@ -39,6 +39,8 @@ public static class AirdropHooks
         {
             if (thing is VehiclePawn v && v.Spawned && OnMapFlight.Airborne(v)) global::Phobos.VehicleSystems.AirCombat.AutoSalvo(v);
         };
+        // Framework 0.662.0 (RD14 on the map): the Radio Framework's enemy batteries tell a working warning receiver of their radar and launches.
+        AirTargets.Warns = thing => thing is VehiclePawn v && v.Faction == Faction.OfPlayer && global::Phobos.VehicleSystems.AirCombat.Works(v, global::Phobos.VehicleSystems.AirCombat.WarningQuantity);
         AirTargets.Lure = (thing, seeker) =>
             thing is VehiclePawn v && v.Spawned && global::Phobos.VehicleSystems.AirCombat.SalvoActive(v) ? global::Phobos.VehicleSystems.AirCombat.LureChance(v, seeker, int.MaxValue) : 0.0;
     }

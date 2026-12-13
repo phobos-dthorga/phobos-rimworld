@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.453.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.662.0. No setting is new; the one this uses is D'thorga Framework's "Enemy air defences fire at your
+aircraft", off by default.
+
+### Added
+
+- **Enemy batteries stand on their towns' maps.** A town whose missiles reach your aircraft on the world map has them on its own map
+  too: the battery of its kind (short, medium or long range), and short-range launchers guarding the bigger ones, since only short-range
+  missiles arm within a map's distances, as real long-range batteries are guarded by short-range ones. They are wired to the town's own
+  power, so destroying its generators silences them, and they stand loaded, with nobody to reload them.
+- **They fire at your aircraft in the air over the map**, by the same rules as your own batteries fire at raiders. Your jammers blind
+  their radars by the same sums, and your flares and chaff can draw their missiles off. They fire only at aircraft that fly over the
+  map: an aircraft landing from the world map was already shot at by the town's missiles on its way in.
+- **Your warning receiver tells you** when a battery's radar is tracking your aircraft, and from which direction, and when a missile is
+  launched at it. An aircraft without a working one learns of it only from a hit, and a message says when one of yours is hit.
+- **Destroy the radar of the town's own battery** (the first one placed, of its kind) and the town's missiles are off the world map
+  until they put up another (D'thorga Framework's letter says so).
+
+### Changed
+
+- **The message when chaff and flares draw a missile off** reads right when the aircraft is yours and the missile theirs.
+
+### Save compatibility
+
+- Safe to add to a save: only towns' maps made from now on get batteries. Removing this mod while such a map is open leaves its
+  batteries' buildings missing, as it does with any building of ours.
+
 ## [0.452.1] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.661.0. No setting is new or changed.

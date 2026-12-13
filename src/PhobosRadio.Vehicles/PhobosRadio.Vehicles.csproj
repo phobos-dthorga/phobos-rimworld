@@ -9,7 +9,7 @@
     <AssemblyName>PhobosRadio.Vehicles</AssemblyName>
     <ModFolder>PhobosRadioFramework</ModFolder>
     <TieInFolder>Mods/VehicleFramework/</TieInFolder>
-    <Version>0.452.1</Version>
+    <Version>0.453.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

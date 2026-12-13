@@ -326,7 +326,7 @@ enemies field no surface-to-air missiles yet; and the owner's word the same day,
   guiding radar itself is not placed [simplification]). Every reader of that list today takes only jammers or leaves the colony's own side out,
   so ours change nothing; an enemy's would be heard by the colony's direction finding. **What enemy SAMs will still need**: an aircraft's
   warning receiver reads emitters over the world map, not a map's, so a warning while one of our aircraft flies over an enemy's map is a
-  small follow-up there.
+  small follow-up there. **Built in Radio 0.453.0** ([enemy batteries on a town's map](radar-and-air-defence.md#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)): over a map, the warning receiver now hears a battery's radar and its launches.
 - **Cost, stated before it was built**: a set add and remove a missile; the emitter list reads the set at most once a second a map; the scope
   draws a few lines a missile, only while it is open on the colony view.
 

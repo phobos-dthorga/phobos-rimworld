@@ -8,7 +8,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
+[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
 RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
 radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
@@ -630,6 +630,59 @@ On the owner's word of 8 Dec 2026 [O] ("let's get started on #1"). Every figure 
   (a few); for each one sending, one walk of the world's towns; again once when a raid's letter is written. Nothing per tick; `Working` adds one
   modulo while in bursts.
 - **Not built**: anti-radiation missiles (RD18), which would strike what is found; enemy radars hunted by ours is EW12's direction finding.
+
+## RD14 on the map as built (Radio 0.453.0, Framework 0.662.0, 13 Dec 2026)
+
+**The owner, 13 Dec 2026**: "We will be introducing enemy SAMs, soon", then, picking what to build next by card: "Enemy SAM sites". RD14's
+world-map half was built in Framework 0.458.0 (towns' and stations' missiles, [the way there](faction-dispatches.md)); this is its other
+half, **a battery on the map of a base the player attacks**. Test rows 2455 to 2457.
+
+**What was built:**
+
+- **A town's batteries stand on its map** (`GenStep_PhobosTownBatteries`, Radio, run between the game's town step and its power step, so
+  the game's own `GenStep_Power` wires them to the town's generators [code]). What stands is the town's world-map site, read from
+  `SkyTowns.Of`: the map shows what the world map says the town has, no dice of its own. A `PhobosTownBatteryDef` per site names the
+  batteries [A]: short-range, a radar and 2 launchers; medium-range, a radar and 2 launchers guarded by a short-range radar and 1;
+  long-range, a radar and 2 launchers guarded by a short-range radar and 2. **Only short-range missiles arm within a map's distances**
+  (`samMapMinimumRangeMetres`, 500 m, against minimum ranges of 400, 1,500 and 7,000 m [D]), so the bigger ones are targets, not
+  shooters, on their own map, guarded the way real long-range batteries are by point defence [C].
+- **Another side's batteries fire at aircraft hostile to them in the air over the map** (`MapComponent_PhobosAirDefence.LookForeign`).
+  These are the player's batteries' sums with the side turned round: the same envelope, chance, channels and jamming (the player's
+  jammers are hostile to theirs, so `RadarJamming.ThroughMetres` already counts them [code]). No watch officer's skill and no
+  friend-or-foe wait are counted for them [A]: they know their enemies. **An aircraft landing from the world map is not shot at again
+  on the map**: the town's missiles already had their chance on its way in.
+- **The player's warning receiver tells of them** (`AirTargets.Warns`, filled by the vehicles' part): once per radar while it keeps
+  tracking an aircraft, with the compass direction, and at each launch. Without a working receiver nothing is said until a hit, and a
+  hit on one of the player's aircraft is now always a message. The flares and chaff were already fired at a launch (ACM14).
+- **Destroying the town's own radar** (the first battery's) takes the town's missiles off the world map for the site's `rebuildDays`
+  (60), saved in `WorldComponent_PhobosSkies.townsDown`, with a letter. Only a destroyed or deconstructed radar counts.
+- **Our launches already registered every radar-guided missile in flight on the emitter list** (Radio 0.443.0), so the player's
+  direction finding hears theirs too.
+
+**The four questions.** **Lets** a raid on a defended town be planned around its batteries: their power, their radar, jamming and
+flares. **Stops** flying over an enemy town's map without a thought. **Changes** how a raid goes: knock out the radar or the
+generators first, keep aircraft low or away, carry a jammer. **Noticed by** the town's faction (its battery fires, and losing its
+radar costs it its world-map missiles, with a letter), the player's aircraft (warnings, salvo, damage), the player's direction finding
+(the missiles' guidance links) and the world map (the town's site goes quiet).
+
+**Risk: high** (an aircraft and its crew can be lost at once), so it follows RD14's own setting, D'thorga Framework's **"Enemy air
+defences fire at your aircraft"**, which is off by default; its description now names the towns' maps too. With it off no battery is
+placed. The grade is the agent's proposal, as RD14's was.
+
+**Cost.** Placing: once, as a town's map is made. Firing: nothing on a map with no other side's working radar or with none of the
+player's pawns on it; otherwise one pass over what is in the air over the map each `samLookTicks` (15 ticks), and a distance for each
+radar [code]. The warning receiver's "told" pairs are a small set, not saved: after a load a receiver tells of a radar once more.
+
+**Agent defaults [A], for the owner to revise:** the batteries per site above; only the game's `Base_Faction` map generator gets the
+step (another mod's town generator does not, until it is added); a radar claimed rather than destroyed does not take the town's
+missiles off the world map; nobody reloads a town's launchers.
+
+**What a next game would need:** the placement is RimWorld's map generation and stays here; the rule that a map shows what the world map
+says a place has, and that knocking it out on the map clears it on the world map for a rebuild time, is game-free and could be one
+line in phobos-modkit's rules.
+
+**Not built, and owed:** raiders bringing shoulder-launched missiles (RD14's third part); enemy batteries at a watch station's map
+(it has a radar, no launchers); a town putting up its radar again on the map itself after the rebuild time.
 
 ## Questions for the owner
 

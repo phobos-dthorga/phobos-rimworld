@@ -225,8 +225,14 @@ public class MapComponent_PhobosAirDefence : MapComponent
         if (target != null) engaged.Remove(target);
     }
 
+    /// <summary>A launcher answers to a radar of its own system within reach, and of its own side (Radio 0.453.0: a town's batteries stand on
+    /// maps the player's may also be on).</summary>
     public static bool Linked(CompFireControlRadar control, CompSamLauncher launcher) =>
-        launcher.Props.system == control.Props.system && launcher.parent.Position.InHorDistOf(control.parent.Position, control.Props.linkCells);
+        launcher.Props.system == control.Props.system && launcher.parent.Faction == control.parent.Faction
+        && launcher.parent.Position.InHorDistOf(control.parent.Position, control.Props.linkCells);
+
+    /// <summary>Whether it is the player's: only the player's fire by the colony's radar picture, at raids on their way in and by mistake.</summary>
+    static bool Ours(ThingComp comp) => comp.parent.Faction == Faction.OfPlayer;
 
     public IEnumerable<CompSamLauncher> LaunchersOf(CompFireControlRadar control)
     {
@@ -252,7 +258,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
     {
         foreach (CompFireControlRadar control in controls)
         {
-            if (!control.Working || control.HoldFire) continue;
+            if (!Ours(control) || !control.Working || control.HoldFire) continue;
             foreach (CompSamLauncher launcher in launchers)
                 if (launcher.Working && launcher.Missiles > 0 && Linked(control, launcher) && heightMetres >= launcher.Props.minHeightMetres && heightMetres <= launcher.Props.maxHeightMetres) return (control, launcher);
         }
@@ -277,6 +283,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
         int now = Find.TickManager.TicksGame;
         if ((now + map.uniqueID) % Math.Max(1, RadioRulesDef.Current.samLookTicks) != 0) return;
         Look(now);
+        LookForeign(now);
     }
 
     /// <summary>Whether a battery's camera sees this far from it what jamming hides from its radar (Radio 0.192.0, RU29).</summary>
@@ -284,14 +291,14 @@ public class MapComponent_PhobosAirDefence : MapComponent
     {
         float metresPerCell = RadioMod.Settings.metresPerCell;
         foreach (CompFireControlRadar control in controls)
-            if (control.Working && control.CameraTracks((control.parent.Position - at).LengthHorizontal * metresPerCell)) return true;
+            if (Ours(control) && control.Working && control.CameraTracks((control.parent.Position - at).LengthHorizontal * metresPerCell)) return true;
         return false;
     }
 
     private bool AnyReadyOverMap(int now)
     {
         foreach (CompSamLauncher launcher in launchers)
-            if (launcher.FiresOverMap && launcher.Ready(now)) return true;
+            if (Ours(launcher) && launcher.FiresOverMap && launcher.Ready(now)) return true;
         return false;
     }
 
@@ -317,45 +324,100 @@ public class MapComponent_PhobosAirDefence : MapComponent
 
     private bool TryLaunchAt(Thing target, double heightMetres, bool aircraft, int now, RadioRulesDef rules, double watch)
     {
-        float metresPerCell = RadioMod.Settings.metresPerCell;
         foreach (CompFireControlRadar control in controls)
+            if (Ours(control) && TryLaunchFrom(control, target, heightMetres, aircraft, now, rules, watch) is not null) return true;
+        return false;
+    }
+
+    /// <summary>One radar's try at a target: a missile from the nearest ready launcher of its battery whose envelope the target is in; the
+    /// launcher, or null when this radar cannot.</summary>
+    private CompSamLauncher? TryLaunchFrom(CompFireControlRadar control, Thing target, double heightMetres, bool aircraft, int now, RadioRulesDef rules, double watch)
+    {
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        if (!control.Working || control.HoldFire || control.FreeChannels(now) == 0) return null;
+        double away = (control.parent.Position - target.Position).LengthHorizontal * metresPerCell;
+        if (!control.Tracks(away)) return null;
+        CompSamLauncher? pick = null;
+        float nearest = float.MaxValue;
+        foreach (CompSamLauncher launcher in launchers)
         {
-            if (!control.Working || control.HoldFire || control.FreeChannels(now) == 0) continue;
-            double away = (control.parent.Position - target.Position).LengthHorizontal * metresPerCell;
-            if (!control.Tracks(away)) continue;
-            CompSamLauncher? pick = null;
-            float nearest = float.MaxValue;
-            foreach (CompSamLauncher launcher in launchers)
+            if (!launcher.FiresOverMap || !launcher.Ready(now) || !Linked(control, launcher)) continue;
+            float cells = (launcher.parent.Position - target.Position).LengthHorizontal;
+            double ground = cells * metresPerCell;
+            double slant = Math.Sqrt(ground * ground + heightMetres * heightMetres);
+            CompProperties_SamLauncher p = launcher.Props;
+            // Over a map the minimum range is not applied (the rules' simplification: the map stands for the last of the way in).
+            if (!AirDefenceRule.InEnvelope(slant, heightMetres, 0.0, p.maxRangeMetres, p.minHeightMetres, p.maxHeightMetres)) continue;
+            if (cells < nearest)
             {
-                if (!launcher.FiresOverMap || !launcher.Ready(now) || !Linked(control, launcher)) continue;
-                float cells = (launcher.parent.Position - target.Position).LengthHorizontal;
-                double ground = cells * metresPerCell;
-                double slant = Math.Sqrt(ground * ground + heightMetres * heightMetres);
-                CompProperties_SamLauncher p = launcher.Props;
-                // Over a map the minimum range is not applied (the rules' simplification: the map stands for the last of the way in).
-                if (!AirDefenceRule.InEnvelope(slant, heightMetres, 0.0, p.maxRangeMetres, p.minHeightMetres, p.maxHeightMetres)) continue;
-                if (cells < nearest)
+                nearest = cells;
+                pick = launcher;
+            }
+        }
+        if (pick == null) return null;
+        double chance = AirDefenceRule.HitChance(pick.Props.singleShotKill, aircraft ? rules.samAircraftTargetFactor : 1.0, 1.0, watch);
+        if (PhobosSamMissile.LaunchAt(pick, target, (float)chance) == null) return null;
+        int arrives = now + Mathf.CeilToInt(nearest / Mathf.Max(0.1f, rules.samMissileCellsPerTick)) + rules.samLookTicks;
+        control.TryTakeChannel(now, arrives);
+        control.AimAt((target.DrawPos - control.parent.DrawPos).AngleFlat(), arrives);
+        pick.Launched(now, (target.DrawPos - pick.parent.DrawPos).AngleFlat());
+        engaged.Add(target);
+        string kind = !Ours(control) ? "enemy" : aircraft ? "aircraft" : "pod";
+        if (Seen.Wants("radio.sam-launch", pick.parent, kind))
+            Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind);
+        if (away > control.BurnThroughMetres && Seen.Wants("radio.camera-track", control.parent, "missile"))
+            Seen.Note("radio.camera-track", control.parent, AirDefence.Distance(away) + " off, jammed past " + AirDefence.Distance(control.BurnThroughMetres), "missile");
+        return pick;
+    }
+
+    private readonly List<MapRadarTarget> inAir = new();
+    /// <summary>Which radar has told which aircraft's warning receiver it tracks it: [radar ID number, aircraft ID number]. Not saved: after a
+    /// load a receiver tells it once more.</summary>
+    private readonly HashSet<(int Radar, int Aircraft)> told = new();
+    private readonly HashSet<(int Radar, int Aircraft)> trackedNow = new();
+
+    /// <summary>
+    /// Another faction's batteries on this map (Radio 0.453.0; RD14 on the map: a town's, put there as its map was made): each radar fires at the
+    /// aircraft in the air over the map whose side is hostile to its own, through the jamming round it, as the player's fire. They know their
+    /// enemies without asking, and no watch officer's skill is counted for them [agent's simplification].
+    /// <para>Cost: nothing on a map with no other side's radar, or with none of the player's people or vehicles on it; otherwise one pass over
+    /// what is in the air over the map each look (<see cref="RadioRulesDef.samLookTicks"/>), and a distance for each radar.</para>
+    /// </summary>
+    private void LookForeign(int now)
+    {
+        bool any = false;
+        foreach (CompFireControlRadar control in controls)
+            if (!Ours(control) && control.parent.Faction != null && control.Working) any = true;
+        if (!any || map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Count == 0) return;
+        inAir.Clear();
+        RadarTargets.OverMap(map, inAir);
+        trackedNow.Clear();
+        if (inAir.Count > 0)
+        {
+            var rules = RadioRulesDef.Current;
+            float metresPerCell = RadioMod.Settings.metresPerCell;
+            engaged.RemoveWhere(t => !t.Spawned);
+            foreach (MapRadarTarget target in inAir)
+            {
+                if (target.Kind != RadarContactKind.Aircraft || target.Faction is not { } theirs || !target.Thing.Spawned || target.Thing.Map != map) continue;
+                foreach (CompFireControlRadar control in controls)
                 {
-                    nearest = cells;
-                    pick = launcher;
+                    if (Ours(control) || control.parent.Faction is not { } side || !control.Working || !theirs.HostileTo(side)) continue;
+                    if (!control.Tracks((control.parent.Position - target.Thing.Position).LengthHorizontal * metresPerCell)) continue;
+                    var pair = (control.parent.thingIDNumber, target.Thing.thingIDNumber);
+                    trackedNow.Add(pair);
+                    if (told.Add(pair)) TownBatteries.Tracked(target.Thing, control.parent);
+                    if (engaged.Contains(target.Thing)) continue;
+                    if (TryLaunchFrom(control, target.Thing, target.HeightMetres, true, now, rules, 0.0) is { } launcher)
+                    {
+                        TownBatteries.Launched(target.Thing, launcher.parent, launcher.Props.missileFlyingDef?.label ?? launcher.parent.def.label);
+                        break;
+                    }
                 }
             }
-            if (pick == null) continue;
-            double chance = AirDefenceRule.HitChance(pick.Props.singleShotKill, aircraft ? rules.samAircraftTargetFactor : 1.0, 1.0, watch);
-            if (PhobosSamMissile.LaunchAt(pick, target, (float)chance) == null) return false;
-            int arrives = now + Mathf.CeilToInt(nearest / Mathf.Max(0.1f, rules.samMissileCellsPerTick)) + rules.samLookTicks;
-            control.TryTakeChannel(now, arrives);
-            control.AimAt((target.DrawPos - control.parent.DrawPos).AngleFlat(), arrives);
-            pick.Launched(now, (target.DrawPos - pick.parent.DrawPos).AngleFlat());
-            engaged.Add(target);
-            string kind = aircraft ? "aircraft" : "pod";
-            if (Seen.Wants("radio.sam-launch", pick.parent, kind))
-                Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind);
-            if (away > control.BurnThroughMetres && Seen.Wants("radio.camera-track", control.parent, "missile"))
-                Seen.Note("radio.camera-track", control.parent, AirDefence.Distance(away) + " off, jammed past " + AirDefence.Distance(control.BurnThroughMetres), "missile");
-            return true;
         }
-        return false;
+        // Out of a radar's track, a receiver tells of it again when it is tracked again.
+        told.IntersectWith(trackedNow);
     }
 
     /// <summary>
@@ -371,7 +433,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
         double watch = MapComponent_PhobosRadar.For(map).WatchSkill() != null ? rules.samWatchBonus : 0.0;
         foreach (CompFireControlRadar control in controls)
         {
-            if (!control.Working || control.HoldFire) continue;
+            if (!Ours(control) || !control.Working || control.HoldFire) continue;
             while (control.FreeChannels(now) > 0)
             {
                 CompSamLauncher? pick = null;

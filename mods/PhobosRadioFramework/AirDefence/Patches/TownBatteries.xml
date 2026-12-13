@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Radio 0.453.0: a town's batteries on its map (Defs/TownBatteries.xml). The game's own generator for faction towns. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/MapGeneratorDef[defName="Base_Faction"]/genSteps</xpath>
+    <value>
+      <li>PhobosRadio_TownBatteries</li>
+    </value>
+  </Operation>
+</Patch>

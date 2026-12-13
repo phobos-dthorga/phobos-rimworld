@@ -147,6 +147,13 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         MapComponent_PhobosAirDefence.For(map).Remove(this);
     }
 
+    /// <summary>Destroyed on a town's map, a town's site's own radar takes its missiles off the world map (Radio 0.453.0).</summary>
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        if (mode is DestroyMode.KillFinalize or DestroyMode.KillFinalizeLeavingsOnly or DestroyMode.Deconstruct) Services.TownBatteries.Destroyed(parent, previousMap);
+    }
+
     public override void CompTickRare()
     {
         base.CompTickRare();

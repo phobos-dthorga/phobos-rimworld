@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What stands on the map of a town that has missiles on the world map (Radio 0.453.0; RD14 on the map in docs/development/radar-and-air-defence.md),
+    with the setting "Enemy air defences fire at your aircraft" on. The first battery is the site's own: destroy its radar and the town's missiles
+    are off the world map until it puts up another. Only short-range missiles arm within a map's distances, so the medium and long sites are guarded
+    by short-range batteries, as real long-range systems are by point defence. How many of each is authored.
+  -->
+  <Phobos.Radio.Services.PhobosTownBatteryDef>
+    <defName>PhobosRadio_TownBatteryShort</defName>
+    <label>town's short-range battery</label>
+    <site>PhobosSky_ShortRange</site>
+    <batteries>
+      <li>
+        <control>PhobosRadio_FireControlShortRange</control>
+        <launcher>PhobosRadio_LauncherShortRange</launcher>
+        <launchers>2</launchers>
+      </li>
+    </batteries>
+  </Phobos.Radio.Services.PhobosTownBatteryDef>
+
+  <Phobos.Radio.Services.PhobosTownBatteryDef>
+    <defName>PhobosRadio_TownBatteryMedium</defName>
+    <label>town's medium-range battery</label>
+    <site>PhobosSky_MediumRange</site>
+    <batteries>
+      <li>
+        <control>PhobosRadio_FireControlMediumRange</control>
+        <launcher>PhobosRadio_LauncherMediumRange</launcher>
+        <launchers>2</launchers>
+      </li>
+      <li>
+        <control>PhobosRadio_FireControlShortRange</control>
+        <launcher>PhobosRadio_LauncherShortRange</launcher>
+        <launchers>1</launchers>
+      </li>
+    </batteries>
+  </Phobos.Radio.Services.PhobosTownBatteryDef>
+
+  <Phobos.Radio.Services.PhobosTownBatteryDef>
+    <defName>PhobosRadio_TownBatteryLong</defName>
+    <label>city's long-range battery</label>
+    <site>PhobosSky_LongRange</site>
+    <batteries>
+      <li>
+        <control>PhobosRadio_FireControlLongRange</control>
+        <launcher>PhobosRadio_LauncherLongRange</launcher>
+        <launchers>2</launchers>
+      </li>
+      <li>
+        <control>PhobosRadio_FireControlShortRange</control>
+        <launcher>PhobosRadio_LauncherShortRange</launcher>
+        <launchers>2</launchers>
+      </li>
+    </batteries>
+  </Phobos.Radio.Services.PhobosTownBatteryDef>
+
+  <!-- After the town is built (Settlement, order 400) and before its power is wired (SettlementPower, 401). -->
+  <GenStepDef>
+    <defName>PhobosRadio_TownBatteries</defName>
+    <order>400.5</order>
+    <genStep Class="Phobos.Radio.Services.GenStep_PhobosTownBatteries"/>
+  </GenStepDef>
+</Defs>
