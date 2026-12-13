@@ -17,7 +17,7 @@ so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on t
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
 the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
 also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
-**Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)), not built.
+**Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)), not built. Its build is handed to another session: [the hand-off](wars-of-ours-handoff.md).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
