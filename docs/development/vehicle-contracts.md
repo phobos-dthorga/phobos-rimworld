@@ -248,3 +248,5 @@ still in the player's care when the mod is removed would stay in the colony as t
   `NaturalRandomQuestChooser.GetNaturalRandomSelectionWeight`, `CaravanVisitUtility.SettlementVisitedNow`, `QuestGenUtility.AddSlateVars`,
   `WorldObject.Tick`. The game's `TradeRequest` quest Def and `Settlement` world object Def, read with `query-defs.py`. Summarised in our
   own words.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X16, the yard's office: a vehicle's logbook as a record file, read at a desk on the data network.

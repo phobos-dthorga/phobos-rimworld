@@ -60,3 +60,5 @@ performance first (`src/PhobosRadio/AGENTS.md`): nothing ticks.
 - **[O]** all four effects; radios for NPCs, from the living towns; "expand on this later in many, MANY, ways".
 - **[A]** a raid's net as its town's whole kit (NR1); 3 hours to regroup; 1 hour behind; the hold first in the chain; a band covered as a band drowned;
   rows NR4 and NR6 to NR11 as the ways forward.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X40: a town's own cells used by its leave; the town knows you are there.

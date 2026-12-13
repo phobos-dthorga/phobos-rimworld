@@ -177,3 +177,5 @@ flowchart LR
 - **RimWorld 1.7's code** (Ludeon Studios), summarised in our own words: `IncidentWorker_Infestation`, `IncidentWorker_DeepDrillInfestation`, `IncidentWorker_PitGate`, `InfestationUtility`, `GroundSpawner`.
 
 [usgs-slides]: https://nctr.pmel.noaa.gov/education/ITTI/seismic/EQ_location_USGS.pdf
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X41: a device that sends can be found.

@@ -647,6 +647,7 @@ Each list has a name and a row type that other mods can rely on once released ([
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD2 (a networked desktop sends mail), RMD21 (a letter's home may be a caravan) and X43 (devices sealed by the code books of ML28).
 - **[Mail that answers back](radio-mail-answers.md#b-answer-becomes-a-reply)** (7 Dec 2026, design only): what ML4's Answer would become (a reply tied to its letter, with results shown), a Sent folder, more kinds, and pictures of ties. It also records the news letter's empty brackets and three more faults seen in play, found and not yet fixed. **ML24, the weather chart, is no longer blocked**: the weather station's first slice is built since (Framework 0.451.0); that record's MA33 takes it up.
 - **[Data over the radio](radio-data-links.md)**: this record takes over DL48 (a mailbox station) and DL51 (data carried by road), and gives DL33, DL34, DL36, DL39 to DL41 and DL49 a place to arrive.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay mast or post gains a mailbox; data relays and their channels are used as they are.

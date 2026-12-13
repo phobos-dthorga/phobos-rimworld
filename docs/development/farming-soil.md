@@ -489,3 +489,5 @@ flowchart LR
   [Manor Lords' fertility](https://gamerguides.com/manor-lords/guide/resources/farming/farming-fertility-explained).
 - **The first round's nutrient pages** (Incitec Pivot's "nutrient removal after hay or grain harvesting" and Nutrient Advantage's
   winter crop page) now return "not found"; their figures are not used.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X24: soil readings kept as a record file, read at a desk by the fields.

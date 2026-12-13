@@ -95,3 +95,5 @@ is kept for the pane and the menu. The shower calendar is three numbers a world,
 - **Seen in play**: `radio.meteor-open` (variant shower or usual, with the best pings an hour and minutes), `radio.meteor-worked`, and
   `radio.meteor-shower-letter`, for test rows 2461 and 2462.
 - **Cost as built**: as stated above. Nothing runs per tick; the hourly look does nothing unless a map's hour is 18:00.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X39: meteor scatter weighed as one of a device's ways home.

@@ -1157,3 +1157,5 @@ truck waits for an operator, at its 250-tick look; a reach is one relay search, 
   the sum, the tick budget and its figures, the cost of 8, the seam, the setting and its default, the risk grade.
 - **Agent (24 Nov 2026), for the owner to revise:** the two kinds and their modes, pre-emption, the work type, two vehicles per
   operator, the delay, the risk grades, other factions' vehicles always in control, where the code goes, the steps.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: an operator's console at a desk on the data network, the control link still taking its station's channel.

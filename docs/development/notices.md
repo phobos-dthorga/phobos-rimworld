@@ -70,3 +70,5 @@ works on, is the next small step [A].
 
 The rule (`NoticeRule`, `MailboxRule`'s grades and ways) is game-free and would carry over as it is. A next game needs its own `Show` (its
 own letter and line at the top of the screen) and a keeper where it has a mailbox; the kind Def is the game's own Def type.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X27: a notice may name the desk or device that can act on it, and open there.

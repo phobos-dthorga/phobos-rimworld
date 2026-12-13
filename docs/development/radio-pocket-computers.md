@@ -245,6 +245,7 @@ laptop, one battery draw every 250 ticks. Not measured yet: a recording with `sc
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD21 to RMD29 take the pocket terminal and the phone onto the move, under one way-finder with the owner's pin, with a memory of their own; the laptop stays at camp.
 - **[Radio mail](radio-mail.md)**: what all of it shows, and slice 6 for a laptop that falls into other hands.
 - **[Care, friends and frenemies by mail](radio-care-mail.md#c-tapes-the-shelf-the-wallet-and-the-recorder-step-2)** (design approved 5 Dec 2026): what counts as a screen for a video is a list in XML (its row CL20), so a laptop becomes one by data alone.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a pocket terminal's text goes by the relays that carry data, and the phone's masts stand beside them.

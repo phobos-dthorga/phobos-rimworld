@@ -529,3 +529,5 @@ its two outcome classes) and of Vanilla Factions Expanded - Medieval 2 (github.c
 its use-effect comp), both by the Vanilla Expanded team; the game's own market value rule, read through `query-code.py`; and the same
 patched Defs file, read with a throwaway script for every item that gives a condition through a use effect, or slows bleeding or raises
 consciousness or a blood capacity.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: prevention planned from the patient's chart; RMD9 to RMD15 are the chart itself, a paper one at the bed in D'thorga Medical.

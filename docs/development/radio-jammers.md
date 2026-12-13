@@ -391,3 +391,5 @@ net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the m
 3. **Places in a band** (JAM8), the pirate's band (JAM9), and the **spot jammer** (JAM3).
 4. **The follower** (JAM4), with direction finding (EW12).
 5. **The protected gap** (JAM5), over-printing (JAM10), aimed antennas (JAM6) and the radar jammer (JAM7).
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: jamming cuts devices as it cuts every link; text holds on longer than voice.

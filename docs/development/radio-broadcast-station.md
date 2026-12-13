@@ -284,6 +284,7 @@ Where this record's own rows stand in that order: **On the air** is slice 3, **T
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X23: the station plays from the store's music.
 - **[A living region](living-region.md)**: what each town has to hear you with, and what there is to put in the news.
 - **[Life on the air](radio-life-on-the-air.md#rn12-broadcast-evenings-0800)** (RN12): the first rung.
 - **[Everyday radio](radio-everyday-and-radar.md#ideas-recreation-recorded-only)** (RE2, RE6) and **[ties with other mods](radio-ties-with-other-mods.md#the-rows)** (RT17): the receivers.

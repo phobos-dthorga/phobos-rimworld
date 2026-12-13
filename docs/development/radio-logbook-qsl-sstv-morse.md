@@ -156,3 +156,5 @@ four times the reach between tiles where the ground's curve and plane-earth fadi
   key and a vehicle's key a reason to be fitted together; what outside notices is the convoy's in-touch mood and the advice it can get.
 - **Risk: none.** **Cost** [A]: one more link budget, a direct one, only when a convoy's voice search finds no way home and both ends have
   a key, kept as the convoy's reach is kept.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X26: the station's log kept from a desk in another room.

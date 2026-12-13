@@ -127,3 +127,5 @@ stand's floor marking (a painted outline and a facing arrow, tinted, so one text
 4. AO1 Fly a mission, this map and the world together [O].
 5. AO2 Taxi to the start.
 6. AO6 checked across all of them.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.

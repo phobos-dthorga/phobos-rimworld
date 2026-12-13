@@ -117,3 +117,5 @@ A convoy calls home by radio, and an aircraft with stretchers flies out, takes t
 - **As built (Framework 0.345.0)**: as above. Of several aircraft ready, the one with the most free stretchers answers [A]. The button's
   answer is kept 250 ticks. The airdrop's way home is shared (`ReturnFlight`). Downed people and animals of the player's, and the
   colony's prisoners, are taken [A]. The button borrows the litter's "take casualties aboard" picture until its own is drawn.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X4 (a medevac called from a device sends the patient's chart ahead) and X22 (a classroom desk for School of the Air).

@@ -249,6 +249,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by mail and data from anywhere** ([RMD16 and RMD20](remote-mail-and-data.md#relays), design only, 14 Dec 2026): a pocket device's
+way home may be a relay chain, weighed by one way-finder beside its other ways; where a device has no way, its page names the relay that
+would give it one. It needs nothing new of them. The patient's chart sent ahead of radio advice is that record's X2.
+
 **Leaned on by signal delay** ([LT1](signal-delay.md#relays), built in Radio 0.461.0): each hop of a chain adds its light time, and a relay
 that sends data on through its modem a frame's time; a satellite and a speech repeater add light time only. A longer chain is a slower one
 for aiming by hand (from LT3). It needs nothing new of them.

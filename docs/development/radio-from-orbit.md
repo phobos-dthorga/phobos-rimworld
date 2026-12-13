@@ -220,3 +220,5 @@ station, CubeSat deployment, HALCA and RadioAstron, ARISS) are for scale only, a
 [the reference checks](radio-reference-checks.md) before any figure from them is used. The secant law for oblique incidence is a
 textbook approximation [unverified here]. As built (agent's correction, slice 2): the record first divided the table's MUF by an
 M-factor of 3, which belongs to a 3,000 km hop; at the table's 50 km the MUF is foF2 itself, so nothing is divided.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: satellites as one of a device's ways home.

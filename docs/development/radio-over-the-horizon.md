@@ -348,6 +348,7 @@ Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X39: weighed with HF among a device's ways home.
 - **[A living region](living-region.md)** says that traffic must pass within a few tiles of you to be seen, since radars reach no farther. **This radar changes that**: it would see flights 17 to 100 tiles away and none of the near ones. So a flight of that record (LR6 to LR9) should also be drawn for a radar's quarter, or the greatest radar there is will show an empty sky. Missiles between enemies (LR11) are mostly too small, except while their engine burns: a rising ballistic missile is about 10 m² for some 40 seconds [N].
 - **[The radio station](radio-broadcast-station.md)**: broadcast bands are not in our HF tables, so nothing here spoils it. If it ever sends on HF, its listeners hear this radar.
 - **[Radar and air defence](radar-and-air-defence.md)**: RD32 is this record. Its rule of drop and air raids only, its 30 km to a tile, and its one hold for a raid all stand. The four hours stand for every other radar.

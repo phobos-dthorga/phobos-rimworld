@@ -49,3 +49,5 @@ Risk: it lowers the risk of losing a vehicle to a flat battery, so it has no set
 A caller needs a reading on any scale, a floor on the same scale and ranked loads: that is all `ChargeReserveRule` asks. Our RimWorld
 buildings draw on the game's own power net, whose batteries are not ours to model; a building of ours with its own modelled battery
 would call the rule the same way.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X49: a device's charge follows the same rule, and it charges aboard a vehicle.

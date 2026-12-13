@@ -196,3 +196,5 @@ design above, each the agent's choice [A] for the owner to revise:
 Painting from seeds and the card registry are game-free in shape: a next game needs its own facts (a person's name, home, group) fed
 into the same rule, and its own tab or window. The QSL painter's rule is already game-free; the card registry would follow the same
 split, rule apart from the game.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X11: the card names whose patient chart it is, and a stranger's chart can be asked for from their home town by mail.

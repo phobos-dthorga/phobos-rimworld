@@ -216,3 +216,5 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 - **Met Office**, ["What is an ensemble forecast?"](https://www.metoffice.gov.uk/research/weather/ensemble-forecasting/what-is-an-ensemble-forecast): many runs from slightly different starts, each equally likely; where real odds come from.
 - **Bureau of Meteorology**, ["About frost"](https://www.bom.gov.au/climate/map/frost/what-is-frost.shtml) [S, summary: the page refuses automated reading].
 - **RimWorld 1.7's code** (Ludeon Studios), summarised in our own words: `WeatherDecider`, `TileTemperaturesComp`, `Plant`.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X24, the farm office: the forecast and frost warning at a desk by the fields.

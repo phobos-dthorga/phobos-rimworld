@@ -232,3 +232,5 @@ fleet is owed a `perf.py` recording already (SPL5); it should be made before SK1
 
 The game-free rules (SK3) could serve any game with a round world. The base, the Defs, the comps and the planner are RimWorld's. If
 a second game wants orbits, the rules go to phobos-modkit's shared code then, in one move, with their tests.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a satellite is one of a device's ways home under the way-finder (RMD16 to RMD20), and may be pinned or forbidden.

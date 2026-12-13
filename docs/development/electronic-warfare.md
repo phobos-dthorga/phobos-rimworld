@@ -572,3 +572,5 @@ python scripts/vehicle-bindings.py
   Environments", from search results on 27 Nov 2026; the documents themselves were not opened.
 - The US Navy's own fact file on the AN/ALQ-99 refused an automated read (27 Nov 2026).
 - Every sum in the worked example and the flying relay is ours, from the radio's own rules (`src/PhobosRadio/Physics`).
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: devices are links like any other under jamming.

@@ -65,3 +65,5 @@ sickness (its Defs as patched, read 26 Nov 2026), not separate diseases as the f
 
 The game's Defs (Core `Drugs/Penoxycyline.xml`, read 7 Nov 2026) and Biological Warfare's Defs (its `CombatDiseases` folder, 1.6), read
 locally; no outside figures are used.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: who has had what, and when the next is due, read from the patient's chart.

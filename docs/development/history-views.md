@@ -145,6 +145,7 @@ Not measured yet. It is to be recorded with `python scripts/perf.py` before it i
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X50: a device's ways home over time, drawn as links and signals are.
 - **[A living region](living-region.md)**: the sky it was built with, and the towns of HV3.
 - **[Radar and air defence](radar-and-air-defence.md)** (RD6, RD8): the scope and the world map as they were.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: HV4 would show what a relay did for a link, before and after. It needs nothing new of them.

@@ -231,6 +231,7 @@ All on 4 Dec 2026. Three were answered on the Decisions page, the rest as cards.
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X36: phone base stations in the wild need the same power.
 - [The over-the-horizon radar](radio-over-the-horizon.md): the first thing that would use it.
 - [Radioisotope power](rtg.md): the generators that do the work now.
 - [Working boats](working-boats.md): a harbour far from home, and lighthouses.

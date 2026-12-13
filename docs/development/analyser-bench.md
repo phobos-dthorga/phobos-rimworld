@@ -88,3 +88,5 @@ vehicle. AB4 runs on the camp's existing set-out code.
   `UpgradeTree_SeabedCrawler.xml`), `src/PhobosFramework.Vehicles/Defs/FittingDefs.cs`, `mods/PhobosMedical/Common/Patches/Phobos/Medical/Beds.xml`,
   `mods/PhobosFarming/Common/Patches/Traders_Seed.xml`.
 - The game's own Defs, read with `python scripts/query-defs.py show MultiAnalyzer` and `show HiTechResearchBench`.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X9: the bench's findings arrive as pages of the patient's chart.

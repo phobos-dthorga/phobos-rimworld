@@ -786,3 +786,5 @@ design intent, not a survey or an endorsement of these proposals. The four other
 MD16; their mods are possible partners, not evidence that any interaction here exists. Our own behaviour is cited through its guides and
 records. The original record was written by a Codex session on 8 Dec 2026 and reworked by a Claude session the same evening, after
 reading the latest commits, the mail records and code, and the NPC radio record.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): the patient record (RMD9 to RMD15) is what MD8's referral would send; X3, X8, X9, X16, X19, X47 and X48 meet MD8, MD9, MD2, MD5, MD3/MD17/MD18, MD10 and MD16.

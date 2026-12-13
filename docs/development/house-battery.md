@@ -122,3 +122,5 @@ battery's XML to them, so a change here that is not made there fails the gate.
 
 The two generic pieces need nothing game-specific beyond RimWorld's item comps: a game with items that hold a charge and fittings
 made from them would need its own form of `CompPhobosCharges` and of the taking hook, and the same two fields on its fittings.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X49: devices charge from the house battery aboard.

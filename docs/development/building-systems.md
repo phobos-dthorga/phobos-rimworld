@@ -423,3 +423,5 @@ the heat capacities of liquid ammonia and the melts, the speed of every reaction
 - **Nitrogen's price** (1,420 kJ a kilogram at 99.9%) was seen only in a search summary. It is small beside the hydrogen's, and is to be read before it ships.
 - **Not measured in the game**: the time a look takes, the cost of the window, the cost of layers on the map.
 - **The owner is the chemist.** Where a figure or a behaviour looks wrong to them, it is.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X15, a control room: the plant's machines read from a desk on the data network.

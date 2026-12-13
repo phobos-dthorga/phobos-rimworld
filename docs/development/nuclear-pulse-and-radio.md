@@ -307,3 +307,5 @@ The owner, 7 Dec 2026: **"Okay, let's implement Slices #1 and #2"**, meaning the
 - **NASA, on Starfish Prime's toll on spacecraft** [P]: [NTRS 20150018896](https://ntrs.nasa.gov/api/citations/20150018896/downloads/20150018896.pdf);
   the satellites named from [Wikipedia's list of artificial radiation belts](https://en.wikipedia.org/wiki/List_of_artificial_radiation_belts) [S].
 - **IRBM's warheads** [code]: its `1.6/Defs/MissileDefs/MissileWarhead.xml`, read 7 Dec 2026 from the owner's install.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X13: after a pulse the paper chart at the bed is the copy that survives; the file is the copy that travels.

@@ -482,3 +482,5 @@ m. Nothing runs per tick.
 - Our records: [radio ties](radio-ties-with-other-mods.md) (RT6, RT18), [the comms console](radio-comms-console.md) (S3),
   [radio visuals](radio-visuals.md) (RV9 to RV13), [world elevation](world-elevation-and-descents.md) ("HF does not care" about
   elevation), [project direction](project-direction.md) (the tile scales).
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X39: HF as the slow way home for a device where nothing else reaches.

@@ -252,6 +252,10 @@ Most rows still owe a `perf.py` recording.
 
 ## Limits and known gaps
 
+- **No one service answers "from this tile to that one, by which way, at what speed"**: reach is spread over `HomeReach`,
+  `RelayNodes.BestChain`, `DataWays`, `Backbone`, `SatelliteReach` and `HfReach`. Planned as the way-finder, RMD16 to RMD20 of
+  [mail and data from anywhere](../remote-mail-and-data.md), which adds no link sum of its own; voice at a networked desk (RMD4) and
+  pocket devices (RMD22, RMD27) are Planned there too, each a use of the ledger and modes above.
 - No signal delay (UA24).
 - No crewless aircraft data link yet (EW9, taken up as UA4).
 - Two world scales: see the gotcha and the decision log.

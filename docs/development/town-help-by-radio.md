@@ -131,3 +131,5 @@ captured one is the player's and is served like any other.
 | The figures (times, weights) | `TownHelpRule`, game-free and tested, in the vehicles' rules |
 | The call, the help, the saved work, the buttons, the window | D'thorga Framework (vehicles): `TownCalls`, `TownHelp`, `TownWorks`, `Dialog_PhobosTownCargo` |
 | The shared line, the calling | Radio Framework (`RadioDuties`) |
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X46: help asked for from a device in the field.

@@ -537,3 +537,5 @@ None of these is a test in game.
 - **Sources**: the archived record's Sources section lists every source read, and what was looked for and not verified.
 - **Records kept in place** (they cover radiation and another system): [nuclear strikes, vehicles and
   people](../nuclear-strike-effects.md), [soft-dependency cross-links](../soft-dependency-crosslinks.md) (SD21).
+
+**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X7: a lifetime dose history in the patient's chart (design only).

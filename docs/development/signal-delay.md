@@ -209,3 +209,5 @@ Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve
   too much (14 Dec 2026); mostly slower, a little less accurate (by card, 14 Dec 2026).
 - **Agent's choices [A]**: the curve and its four figures; hands-on riding the picture link's speed;
   a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X28: voice at a networked desk through a satellite carries the same delay.

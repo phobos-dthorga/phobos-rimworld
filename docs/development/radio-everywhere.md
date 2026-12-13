@@ -167,3 +167,5 @@ Stated before building; **to be measured in the game** with `scripts/perf.py` wh
   advice by radio, which follows a person's way home.
 
 **Risk: none.** Nothing here can lose a thing or a person, so it has no setting of its own. Calls to hostile factions keep theirs.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD22 and RMD23: the pocket terminal on the move, with its button in the world view.

@@ -126,3 +126,5 @@ The facts below are the agent's understanding, **to be sourced from primary refe
   US Department of Defense and Department of Energy, 1977 (OSTI 6852629, TID-28061): chapter IX, residual radiation and fallout, the
   t^-1.2 decline and its idealised fallout patterns.
 - The game's wind, read from RimWorld 1.7's `Verse.WindManager` (30 Nov 2026): a speed, no direction.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X7: doses taken on fallen ground as lines of the patient's chart.

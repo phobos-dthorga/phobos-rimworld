@@ -664,3 +664,5 @@ agent's [A] unless marked.
 
 The three rules (heat, work, transfer) are game-free and would serve any game with machines. Rooms, power nets, comps and the bench
 are RimWorld's. A second game brings its own "what is the room's temperature" and "who is on this network".
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 to RMD8 make a desktop on the network a full mail and voice desk, which needs what crosses the way out (CK18, CK28); RMD26 leans on the wireless access point (CK22); X30 notes that remote access is the rogue core's way out.

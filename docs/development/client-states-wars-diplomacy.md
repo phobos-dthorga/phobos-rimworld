@@ -919,3 +919,5 @@ Def (`wars`), every one [A].
 8. **Then RimPacts can go**, on the owner's word.
 
 Each slice waits for the owner's word.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X20: orders to client states from any desk on the data network; in a war, a cut cable or a taken desk matters.

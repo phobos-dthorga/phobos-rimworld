@@ -1085,6 +1085,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 ## Links with other records
 
+- **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X40: a town's own cells used by its leave, where the region's towns have them.
 - **[Mail that answers back](radio-mail-answers.md#c-the-new-features-in-the-mail)** (7 Dec 2026, design only): towns that write what really happened to them, with answers that mend them (MA17, MA18: the letters of LR13 and LR14); listeners who write, and mail that feeds the news (MA36, MA37: LR20 to LR23); a fate told by mail (MA38). Each says which slice here it waits for.
 - **[Dispatches](faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) is built in part in Framework 0.458.0, for anything here that flies: the sites and the sums (`Skies`), and **the storyteller's say in trouble that is not on its own list (`StoryMercy`), which LR17 and LR18 should use**. **LR10's place exists** (0.459.0, `CrashSites.Make`): what is left of LR10 is the distress call and why it fell. [The way there](faction-dispatches.md#the-way-there-and-what-is-on-it).
 - **[How things changed](history-views.md)** (5 Dec 2026): what the radars remember, trails, and what is planned for towns, links, prices and the log.

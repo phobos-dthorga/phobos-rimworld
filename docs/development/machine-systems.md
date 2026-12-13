@@ -311,3 +311,5 @@ here.
 - Every figure here is ours: the costs are from [architecture](architecture.md) and [building systems](building-systems.md); the guess under "Cost to run"
   is labelled [A].
 - The code facts were read on 11 Dec 2026 [code], at commit 656547b41.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X15, a control room: any machine's tab, log and alert read from a desk on its data network; whether a desk may switch a machine is an open question.

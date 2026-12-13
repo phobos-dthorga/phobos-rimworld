@@ -621,3 +621,5 @@ Every option offered is here; what was chosen is bold.
 | GZ-d | How many issues does the Ledger keep? | All · The last 5 years · The last year | **The last year** (against the agent's lean of all). **Corrected by the owner the same day**: "the Almanac and the number of years it is archived for are already a setting as determined by the player. I just thought the setting for newspaper archival years were to now be based off that as well." The almanac's 20 years was a fixed figure in code (`AlmanacRule.YearsKept`, the owner's card of 10 Dec), so on the owner's card it becomes a player setting, and the paper follows it |
 | GZ-e | The paper's name? | The player names it at the first issue · A name of ours, renamable · No name | **The player names it at the first issue** (the agent's lean) |
 | GZ-f | Enemies learning: what can they learn? | Raid timing only · Timing and what to target · Nothing; drop GZ12 | **Timing and what to target** (against the agent's lean of timing only) |
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X23: the paper read on a screen at any desk.

@@ -439,3 +439,5 @@ None of these is a test in game.
 - **Records kept in place** (they cover camping and another system): [the world map and the
   cab](../vehicle-world-map-design.md), [the field kitchen trailer](../vehicle-field-kitchen.md), [crew
   machines](../vehicle-crew-machines.md), [working trailers](../vehicle-trailers.md).
+
+**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X35: the camp's laptop desk and pocket devices ask one way-finder (design only).

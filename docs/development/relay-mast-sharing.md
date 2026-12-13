@@ -131,3 +131,5 @@ is the combiner's loss on both radios, or a second antenna and the room for it.
 - **A data relay on a two-radio mast** takes a modem for each radio, fitted before or after the second radio.
 - **Not built**: Strengthen the mast and the load rule (the mast's world icon is one picture; a visible upgrade waits for its picture,
   the shared rule); fitting time (optional, not chosen); a UHF second radio. The button reuses the relay mast's own icon [A].
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X36: phone base stations share a mast through the combiner.

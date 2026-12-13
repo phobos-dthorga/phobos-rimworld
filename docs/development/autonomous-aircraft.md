@@ -375,3 +375,5 @@ reported to the owner when added.
   three control bands' reading of the margins; "high-priority" traffic for HF; the delay curve and frame size; light aircraft only for
   the mechanitor tier; tiredness; friends-only transponder; missions avoiding heavy rain; the drone's own radar size; the mission cap;
   where the code goes.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: an operator's console at a desk on the data network, the control link still taking its station's channel.

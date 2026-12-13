@@ -117,3 +117,5 @@ says when one is queued. **Off by default all the same, by the owner's card.**
 
 Nothing generic was made: what a body part is, how an operation fits one and how beliefs are read are RimWorld's own systems. The
 grade rule (`PartGradeRule`, game-free) would serve any game that rates replacement parts by efficiency.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X5: the triage mark and the parts fitted as lines of the patient's chart.

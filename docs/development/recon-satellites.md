@@ -354,3 +354,5 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   satellite when it arrives and sends a letter. The silo upgrade (`PhobosRadio_UpgradeMissileSilo`) swaps the picture and gives the cold
   launch. Four paid pictures, one high-quality try each (US$0.82 in all).
 - **Still open**: nothing of RS23. The passes window and planner show the fast downlink since Radio 0.418.0.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X25: RS17's distortion on a poor link applies to every screen, a desk's and a device's alike.

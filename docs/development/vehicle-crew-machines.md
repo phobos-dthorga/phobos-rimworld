@@ -276,3 +276,4 @@ Rows 438 to 440 of [the in-game test pass](in-game-test-pass.md).
 machine: the camp order does not reach a cabin. A remembered spot from an earlier camp is used first, as for other gear, even if it no
 longer faces a bed.
 
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X31: a vehicle as a moving gateway for its crew's devices, which charge aboard.

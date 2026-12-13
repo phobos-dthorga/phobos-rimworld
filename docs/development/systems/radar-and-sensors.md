@@ -220,3 +220,5 @@ The sums are ours, built on these (read 28 Nov 2026 for the radar record; its [S
 [air-defence tie-ins](../air-defence-tie-ins.md), [aircraft countermeasures](../aircraft-countermeasures.md),
 [electronic warfare](../electronic-warfare.md), [radio jammers](../radio-jammers.md), [over the horizon](../radio-over-the-horizon.md) and
 [autonomous aircraft](../autonomous-aircraft.md).
+
+**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD28 and X41: a device that sends is an emitter, heard and found like any other; the pin "stay unheard" (design only).

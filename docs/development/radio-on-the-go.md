@@ -211,3 +211,5 @@ serving station, and the vehicle's way home as it is already kept (250 ticks). N
   work out their links from a spawned station's antennas; a manpack worn by a colonist needs its own ends there. Next step if the owner
   wants it.
 - **A picture of where the colonist stands**, wherever the screen is: the map shot reads the screen, so it can show only what is on it.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD4 (voice at a networked desk) and RMD22 (text on the move): calls and text from wherever somebody is.

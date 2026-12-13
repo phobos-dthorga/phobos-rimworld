@@ -468,3 +468,5 @@ dBm in 12.5 kHz:
 3. **MN4, MN5**: kinds of noise and bands (after P.372 is read into `radio-reference-checks.md`).
 4. **MN9, MN10**: the grid and its filters.
 5. **MN3, MN11, MN12**: the player's word, arcing, the Elmer.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X29: desktops, switches and racks as noise sources; moving desks out of the radio room quietens its floor.

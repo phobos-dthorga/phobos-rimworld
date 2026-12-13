@@ -1686,3 +1686,5 @@ inference, simplified models and authored figures are marked as such where they 
 
 **Not found, and so not claimed:** the tones of the old packet modem; the signal the fastest HF modem speeds need; a primary source
 for the East–West route; a title for the ITU's recommendation on designing line-of-sight links.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD1 and RMD16: what crosses the way out is a DL2 transfer, and the way-finder gives `DataWays` an end with no map.

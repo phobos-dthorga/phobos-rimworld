@@ -306,3 +306,5 @@ Neither is a reason to shrink the design; both make the first remote-farm build 
 - **Other games** [S]: the [Weaver mod's page](https://thunderstore.io/c/dyson-sphere-program/p/Loom/Weaver/) for Dyson Sphere
   Program; the [Unloaded Activity mod's page](https://modrinth.com/mod/unloaded-activity) for Minecraft; the
   [Captain of Industry wiki on fertility](https://wiki.coigame.com/Fertility).
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X24 and X48: a remote farm's records read at a desk, or on a device on the way there.

@@ -242,3 +242,5 @@ The questions as they were written:
   restraints, "sweat box".
 - RimWorld 1.7 (Ludeon Studios), Vehicle Framework 1.6 build (Smash Phil), Prison Labor (decompiled 1.7 build): read from our
   decompiles, summarised in our own words.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X12: a prisoner's chart travels with them.

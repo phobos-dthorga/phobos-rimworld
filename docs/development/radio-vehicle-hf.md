@@ -226,3 +226,5 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 - [HF, the radio's Phase 2](radio-hf.md#sources) and [the HF station's upgrades](radio-hf-upgrades.md#sources): VOACAP, LFMF, the
   FT8 paper, the band plan.
 - Named, not read: MIL-STD-188-141 (ALE). No source was read for mobile whip efficiency; those figures are authored.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X31: a vehicle's HF set as a way home for its crew's devices.

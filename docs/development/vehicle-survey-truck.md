@@ -368,3 +368,5 @@ Icon: the truck from the north with the boom raised, on the house palette. Body 
   only; the game's instrument models none of it.
 - **Vehicle grounding (secondary, approximate):** Mercedes-Benz Unimog U4000 class, about 130 kW (OM 904 LA) and a 4.5 to 5 t chassis
   mass; the 4,500 kg is the owner's round figure.
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X47: survey packages sent from the cab as files.

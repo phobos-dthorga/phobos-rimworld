@@ -192,3 +192,5 @@ limits are authored and may move, then tox gas first. Each needs its four questi
 
 The rules are game-free (`BadAirRule`, `FireAirRule`, `FlareUpRule`, `CreatureExposureRule`). Another game needs a reading of its smoke, and its own
 question of the kind "is this place too dangerous for this person".
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X8: a real exposure written into the patient's chart, tied to the incident that caused it.

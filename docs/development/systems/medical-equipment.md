@@ -487,3 +487,5 @@ None of these is a test in game.
   hydrogen](../ventilation-and-hydrogen.md) (designed, not built), [soft-dependency cross-links](../soft-dependency-crosslinks.md)
   (SD22, SD23). Also cited: [the sound catalogue](../sound-catalogue.md) (the machines' sounds) and [the research gates
   audit](../research-gates-audit-2026-11-17.md) (what is left off the tree).
+
+**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X1: the vitals monitor writes its readings into the patient's chart (design only).

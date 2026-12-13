@@ -167,3 +167,5 @@ it. It ties to direction finding (EW15, "we can be found too") in [electronic wa
   read.
 - [Radio ties with other mods](radio-ties-with-other-mods.md) (RT6, RT9), [electronic warfare](electronic-warfare.md) (EW15), the radio
   [design](radio-framework-design.md) (scheduled ally check-ins; the open question "replace the vanilla comms console, or upgrade it?").
+
+**Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X18: whether a networked desktop with voice (RMD4) counts as a comms console for calls to factions.
