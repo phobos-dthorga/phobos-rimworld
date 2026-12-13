@@ -135,6 +135,14 @@ serves lower order first; a kind that pre-empts puts off the weakest radio of th
 From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
 upgrade); marine 156–162.025; HF 160, 80, 40, 30, 20, 17, 15, 12 and 10 m (25 kHz channels on VHF/UHF, 3 kHz on HF). Built.
 
+**Marine MF** (Radio 0.457.0, [LR51](../living-region.md#lr51-marine-mf-as-built-radio-04570)): NAVTEX on 518 kHz and the 2 MHz marine
+band on 2182 kHz, both on the HF path. **A band marked `upgradeHearsOnly` is heard, never sent, by a station that gains it by an upgrade**
+(the MF receiver, which hears by a ferrite rod in its case, so its bands join the station's built-in antenna, `CompRadio.BuiltInBands`):
+`RadioEndpoint.SendsOn` sends nothing there, so a two-way call on it fails by its reverse direction. Only a set with the band in its own
+Def sends on it (the coast station, 1 kW, its aerial counted 30 m high). **2182 kHz's sky wave is VOACAP's; 518 kHz's is ITU-R P.1147's**,
+worked out per path (`Physics/MfSkyWave.cs`), as VOACAP's is wrong below 2 MHz; 518 kHz takes only its noise from VOACAP, and stays out of
+the HF forecast. The ground-wave tables reach 2,000 km for both. Built.
+
 ### Radios
 
 | Radio | Bands | Mode | Power | NF | Antenna | Status |

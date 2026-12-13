@@ -39,9 +39,12 @@ public static class HfForecast
 
     static readonly Dictionary<Map, (int hour, List<Outlook> outlooks, List<Rose> roses)> kept = new();
 
-    /// <summary>The HF bands the map's stations work, in their Def order.</summary>
+    /// <summary>
+    /// The HF bands the map's stations work, in their Def order: those VOACAP's table forecasts. 518 kHz is left out (LR51): VOACAP's sky wave
+    /// is wrong below 2 MHz, so its night sky wave is worked out per link by ITU-R P.1147 (<see cref="Physics.MfSkyWave"/>) and has no forecast.
+    /// </summary>
     public static List<BandDef> BandsOf(Map map) =>
-        RadioNet.For(map).Stations.SelectMany(s => s.Bands).Where(b => b.path == BandPath.Hf).Distinct().OrderBy(b => b.centreMHz).ToList();
+        RadioNet.For(map).Stations.SelectMany(s => s.Bands).Where(b => b.path == BandPath.Hf && !HfService.IsMf(b)).Distinct().OrderBy(b => b.centreMHz).ToList();
 
     /// <summary>For one band, the share of days it is open to one distance at each hour of the colony's own day, from midnight: for anything that
     /// gets through, and for speech.</summary>

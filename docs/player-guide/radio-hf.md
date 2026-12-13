@@ -84,6 +84,7 @@
 | **Diversity reception** (after the second transceiver) | 3 dB easier to hear. **Needs two antennas that both work the band** | 10 steel, 2 components |
 | **Harmonic filter** (after linear amplifiers) | No more complaints from the television. **With an amplifier, fit it on the amplifier** | 10 steel, 1 component |
 | **Beacon monitor** | Hears which far places come in ([below](#is-the-band-open)); digital needs it for the right time | 10 steel, 2 components |
+| **MF receiver** (also on the base station and radio terminal) | Hears ships' medium waves, 518 kHz and 2 MHz, with nothing outside ([the coast station](#the-coast-station-and-the-medium-waves)) | 10 steel, 2 components |
 <!-- end generated -->
 
 There is no receive preamplifier for HF: the sky's own hiss is louder than any set.
@@ -111,6 +112,19 @@ broken, and nothing is lost**: it all clears by itself. Small nukes leave the sk
 dev menu's **Nuclear sky blackout over this home** darkens the sky without striking anything.
 
 **An over-the-horizon radar can look at the true sky for you, or fill the bands with noise**: see [its job](radar.md#its-job-the-air-or-the-hf-bands).
+
+## The coast station and the medium waves
+
+**Ships listen on two medium waves**: 518 kHz, where coast stations send forecasts and warnings, and the 2 MHz marine calling band.
+
+- **To hear them, fit the MF receiver** to a base station, a radio terminal or the HF station. It has its own small aerial inside, so
+  nothing goes outside. **It only listens.**
+- **To send on them, build a coast station** (after HF radio): a tall mast on a 2 by 2 pad, with its transmitter hut and a desk. It sends a
+  kilowatt. **By day its signal runs along the sea for hundreds of kilometres**, much less far over land, so build it near the shore. **By
+  night it also comes down from the sky, farther away.**
+- **Nothing sends to ships yet.** Forecasts for them, ships on a chart and their distress calls come later; for now the station and
+  the bands show on the radio pane.
+- 518 kHz has no row on the HF bands board: the board's forecast does not cover it.
 
 ## HF in a vehicle
 

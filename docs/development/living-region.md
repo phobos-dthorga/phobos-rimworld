@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **its second, seen and weathered (LR41 whole, LR42)** (Radio Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)), and **its third, met and calling (LR44, LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)): LR39 to LR45 are built. LR46 waits on its own word. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **Traffic at sea** (LR39 to LR46, section H) was designed on 11 Dec 2026 on the owner's word, for the living economy's ST4; its four questions were answered the same day, and **its first slice, ships that sail (LR39, LR40, LR43, and LR41's coast watch), is built** (Radio Framework 0.397.0 with Framework 0.612.0; [what differs](#traffic-at-sea-slice-1-as-built-radio-03970)), and **its second, seen and weathered (LR41 whole, LR42)** (Radio Framework 0.399.0 with Framework 0.614.0; [what differs](#traffic-at-sea-slice-2-as-built-radio-03990)), and **its third, met and calling (LR44, LR45)** (Radio Framework 0.400.0 with Framework 0.615.0; [what differs](#traffic-at-sea-slice-3-as-built-radio-04000)): LR39 to LR45 are built. LR46 waits on its own word. **Slice I2's first row, LR51, marine MF, is built** (Radio Framework 0.457.0 with Framework 0.665.0; [what differs](#lr51-marine-mf-as-built-radio-04570)); LR52 to LR56 and LR66 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -717,6 +717,50 @@ need, in any unit.
 
 **Cost**: the forecast is the one the colony already makes; a sending is a look over coasters in port within reach, every four hours.
 **What a next game needs**: a forecast of the sea, and ships that read it.
+
+##### LR51, marine MF, as built (Radio 0.457.0)
+
+Built on the owner's "You may proceed" of 13 Dec 2026, with cards 2 and 6 as answered. **What it is**: two bands, a coast station that sends
+on them and an upgrade that hears them. Nothing in LR51 yet sends to a ship or a town: the forecasts (LR52), the chart (LR53) and the alerts
+(LR54) are what use it, so **in play it shows as the station and the bands on the radio pane**, and the night sky wave first shows with LR52.
+
+- **The bands** (`Bands.xml`): NAVTEX, 518 kHz, and marine MF, 2182 kHz, both on the HF path and both `upgradeHearsOnly`: a station that
+  gains one by an upgrade only hears on it (`RadioEndpoint.SendsOn`, which sends nothing there, so a two-way call on it never works; a
+  broadcast's one-way hearing comes with LR52). The frequencies: 518 kHz "is used exclusively by the international NAVTEX system" (ITU
+  [Radio Regulations](https://www.itu.int/pub/R-REG-RR-2024), 2024, Appendix 15); 2182 kHz is "an international distress frequency for
+  radiotelephony" (the same, No. 52.189).
+- **The coast station** (`CoastStation.xml`): a 2 by 2 building with a tall guyed mast, top-loaded by an umbrella of wires, and a hut with
+  a desk. 1 kW: the IMO's [NAVTEX Manual](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/Documents%20relevant%20to%20GMDSS/MSC.1-Circ.1403-Rev.2.pdf)
+  (MSC.1/Circ.1403/Rev.2, sections 4.3.6 and 14.6) gives 250 to 400 nautical miles from "no more than 1 kW during daylight", with at least
+  60% less at night; **the night cut is left out**, a simplification. Its aerial is counted 30 m high, the tables' tallest (a real mast is
+  taller), at −1 dBi [A]. Its power, 400 W, is an average [A]. Its picture is one paid try (US$0.042), shipped for the first test and offered
+  on the Picks page.
+- **The MF receiver** (`Upgrades.xml`, on the base station, the radio terminal and the HF station): it hears by a **ferrite rod in its
+  case** [A], so it needs no antenna on the coax and no picture (gear inside a case), at −25 dBi [A]. At MF the sky's noise is far above a
+  receiver's own, and the link sum takes outside noise through a weak aerial's loss too (`NoiseFloor.ToInputDb`), so the figure barely
+  moves what is heard. **The owner may revise this**: the decision `mf-receiver-aerial` in `config/decisions.json` offers an MF whip on a
+  mast instead.
+- **The ground wave** (`scripts/radio/ground_wave.py`, NTIA's LFMF, ITU-R P.368): 518 and 2182 kHz added, and the tables now reach
+  **2,000 km** (700, 1,000, 1,500 and 2,000 km added), past NAVTEX's 400 nautical miles. 518 kHz over sea loses 88.7 dB at 500 km and
+  142.2 dB at 2,000 km.
+- **The night sky wave on 518 kHz** (card 6): [Rec. ITU-R P.1147-4](https://www.itu.int/rec/R-REC-P.1147/en) (2007, in force, 150 to
+  1,700 kHz), worked out per path in game (`Physics/MfSkyWave.cs`, 12 tests), never rolled: the median every night. Its terms: the slant
+  path over an E layer at 100 km, the latitude's absorption, the coupling loss (Lp), the sea gain at each end on the open sea
+  (`TileSea.OnOpenSea`, Fig. 2 read by eye), the sunspot loss beyond 45 degrees, and the hourly loss by Appendix 1 from the midpoint's
+  sunset and sunrise, capped at 30 dB at midday. **Our inference**: the field strength is turned into a loss by Lb = 141.97 − E +
+  20 log f (MHz). It is used where it beats the ground wave. At 800 km over sea at 50 degrees, about 94.5 dB at night.
+- **2182 kHz takes VOACAP's sky wave**: it lies within VOACAP's 2 to 30 MHz, so it joins the VOACAP tables (`hf_tables.py`; 11
+  frequencies, VOACAP's most in one deck). **518 kHz takes only its noise from VOACAP** (the CCIR 322 fit spans 10 kHz to 30 MHz); its sky
+  wave there was wrong, losing less by day than 2 MHz's, so it is never read, and **518 kHz is left out of the HF forecast** (the bands
+  tab, the week's openings, the over-the-horizon radar), which is VOACAP's.
+
+**Cost.** The ground-wave table grew from 62 KB to 95 KB and the VOACAP table from about 13.2 MB to 16.1 MB, shipped once, both read at
+load as before. In play, a path on 518 kHz is P.1147's sum (a few logarithms and a sun's times), worked out and kept as every HF path is;
+nothing runs until something works out a link on it. The MF receiver adds a short loop over a station's bands when its ends are made,
+only for a station that has an upgrade comp.
+
+**What a next game needs**: a band's sky-wave model is per band in `HfService.WorkOutPath`; another game's medium waves take the same
+P.1147 sum and its own sea test in place of `TileSea`.
 
 #### Slice I3: sea raiders, blockades and smuggling (LR57 to LR61, LR65)
 

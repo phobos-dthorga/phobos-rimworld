@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Phobos.Framework;
 using Phobos.Framework.Items;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -183,16 +184,45 @@ public class CompRadio : ThingComp
 
     /// <summary>
     /// The bands this set works through an antenna on its coax: its own, and any its fitted upgrades add (Radio 0.49.0: the aviation
-    /// transceiver). Its built-in antenna works its own Def's bands only. Read when the net works its links out.
+    /// transceiver). Its built-in antenna works its own Def's bands, and a receive-only band's whip (<see cref="BuiltInBands"/>). Read when the net works its links out.
     /// </summary>
     public List<BandDef> Bands
     {
         get
         {
             RadioUpgrades.BandsOf(parent, Props.bands, bands);
-            if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "station"))
+            if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "station") && AddsSendingBand(bands))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "station");
             return bands;
+        }
+    }
+
+    private bool AddsSendingBand(List<BandDef> all)
+    {
+        foreach (var band in all) if (!band.upgradeHearsOnly && !Props.bands.Contains(band)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// The bands its built-in antenna works: its own Def's, and any receive-only band an upgrade adds (LR51: the MF receiver comes with a
+    /// small aerial of its own, a ferrite rod in the case, so it hears without an antenna on the coax). The Def's own list when there is none.
+    /// </summary>
+    public List<BandDef> BuiltInBands
+    {
+        get
+        {
+            if (!RadioUpgrades.AnyHearsOnlyBand || parent.DefComp<Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades>() == null) return Props.bands;
+            List<BandDef>? withAerial = null;
+            foreach (var band in Bands)
+            {
+                if (!band.upgradeHearsOnly || Props.bands.Contains(band)) continue;
+                // A list of its own, as an end keeps the list it was given.
+                withAerial ??= new List<BandDef>(Props.bands);
+                withAerial.Add(band);
+            }
+            if (withAerial != null && Seen.Wants("radio.mf-receiver", parent))
+                Seen.Note("radio.mf-receiver", parent, withAerial.Count + " bands on its own aerial");
+            return withAerial ?? Props.bands;
         }
     }
 

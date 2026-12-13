@@ -206,6 +206,40 @@
     <upgradeFigure>hf160Band</upgradeFigure>
   </Phobos.Radio.BandDef>
 
+  <!-- Marine MF (living region LR51; the owner's cards of 13 Dec 2026). Two bands that only a coast station sends on, and a station with the MF receiver
+       hears (upgradeHearsOnly). By the ground wave over the sea from NTIA's LFMF tables, to 2,000 km; by the sky, 518 kHz by ITU-R P.1147-4 (night
+       and day) and 2,182 kHz by VOACAP, whose noise both take. The edges and channel widths are authored around each frequency [A]; the frequencies
+       themselves are marked unverified until docs/development/radio-reference-checks.md shows their source. -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Navtex</defName>
+    <label>NAVTEX (518 kHz)</label>
+    <shortLabel>518 kHz</shortLabel>
+    <description>518 kHz, where coast stations send sea forecasts and warnings to ships as printed text, each in its turn on a timetable. Along the sea it reaches hundreds of kilometres by day, and further by night. A station hears it with an MF receiver; only a coast station sends.</description>
+    <lowMHz>0.5175</lowMHz>
+    <highMHz>0.5185</highMHz>
+    <centreMHz>0.518</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>500</channelWidthHz>
+    <upgradeFigure>mfReceiver</upgradeFigure>
+    <upgradeHearsOnly>true</upgradeHearsOnly>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_MarineMF</defName>
+    <label>marine MF (2 MHz)</label>
+    <shortLabel>2 MHz</shortLabel>
+    <description>About 2,182 kHz, where ships and coast stations call each other and send distress calls, by voice and by short digital alerts. It reaches well over a hundred kilometres along the sea by day, and far more by night. A station hears it with an MF receiver; only a coast station sends.</description>
+    <lowMHz>2.1735</lowMHz>
+    <highMHz>2.1905</highMHz>
+    <centreMHz>2.182</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
+    <upgradeFigure>mfReceiver</upgradeFigure>
+    <upgradeHearsOnly>true</upgradeHearsOnly>
+  </Phobos.Radio.BandDef>
+
   <!-- X-band, for a satellite's fast downlink (Radio 0.410.0; docs/development/recon-satellites.md, RS7; the owner's card of 11 Dec 2026, "Add a microwave
        downlink"). 8,025 to 8,400 MHz is the Earth exploration-satellite service's space-to-Earth allocation in the ITU Radio Regulations, where satellites that
        image the planet send their pictures down [to the agent's knowledge, unverified]. It works only between the ground and orbit (skyOnly); a station needs

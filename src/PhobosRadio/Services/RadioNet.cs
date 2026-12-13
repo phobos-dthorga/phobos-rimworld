@@ -973,6 +973,9 @@ public sealed class RadioNet : MapComponent
             if (end.Bands.Count > 0) ends.Add(end);
         }
         RadioDiversity.Fit(station, ends);
+        // LR51: a coast station, sending on a band the others can only hear.
+        if (Seen.Wants("radio.mf-sends", station.parent) && station.Props.bands.Exists(static band => band.upgradeHearsOnly))
+            Seen.Note("radio.mf-sends", station.parent, station.Props.transmitPowerWatts.ToString("0") + " W");
         return ends;
     }
 }

@@ -19,11 +19,15 @@ GROUNDS = [
     ("dry", 3.0, 0.0001),
     ("ice", 3.0, 0.00006),
 ]
-# The same frequencies as the skywave tables (hf_tables.BANDS), so a band reads both at one frequency.
-BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
+# The same frequencies as the skywave tables (hf_tables.BANDS), so a band reads both at one frequency. Since the coast station (living region
+# LR51, 13 Dec 2026), marine MF too: 518 kHz (NAVTEX) and 2182 kHz (the MF calling band); LFMF is ITU-R P.368's, stated from 10 kHz.
+BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50,
+         "518k": 0.518, "2182k": 2.182}
 POLARISATIONS = [0, 1]  # LFMF: 0 horizontal, 1 vertical
 HEIGHTS = [2, 10, 30]   # metres; LFMF takes antennas under 50 m
-DISTANCES = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500]  # km
+# km. To 2,000 since LR51: beyond the last point the game carries on the last step's slope, which understates the loss where a ground wave
+# falls away fastest, and MF over the sea reaches past 500 km.
+DISTANCES = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000]
 # LFMF's surface refractivity, as its own example uses (agent's choice).
 N_S = 301
 POWER_W = 1000

@@ -26,7 +26,12 @@ DISTANCES = [50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 50
 # The amateur HF bands, at a frequency in each. VOACAP is stated for 2 to 30 MHz; 160 m (Radio 0.109.0) is run at 1.84 MHz, below that
 # floor: its absorption term varies smoothly there, and on a probe of 30 Nov 2026 its 1.85 MHz losses came within 2 dB of its own 2.0 MHz
 # ones, so the figures are a mild extrapolation, labelled as such (docs/development/radio-hf.md).
-BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
+# Marine MF since the coast station (living region LR51, 13 Dec 2026): 2182 kHz is inside VOACAP's range and read whole. 518 kHz is far below
+# it: only its noise is used, from VOACAP's CCIR Report 322 fit (GENFAM, whose frequency term spans 10 kHz to 30 MHz); a probe of 13 Dec
+# 2026 gave its daytime sky loss below 2 MHz's, the wrong way round, so its sky wave comes from ITU-R P.1147 in the game instead. Eleven
+# frequencies are VOACAP's most for one deck; the deck's two decimals run them at 0.52 and 2.18 MHz, the table keys them 518 and 2182 kHz.
+BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50,
+         "518k": 0.518, "2182k": 2.182}
 LONGITUDES = [-90, 0, 90, 180]
 BEARINGS = [0, 90]
 # Man-made noise at 3 MHz in VOACAP's scale (-dBW/Hz): 164 is "remote", leaving mostly natural noise; a colony's own sources are the

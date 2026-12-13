@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The coast station (living-region.md, LR51; the owner's card of 13 Dec 2026, "Own mast + MF set upgrade"). Physics sets the kit: at 518 kHz
+       a quarter wave is about 145 m, so a sending station is a tall top-loaded mast, a building of its own, never a fitting; a station only
+       hears these bands, by the MF receiver upgrade (Upgrades.xml).
+       - 1 kW: the NAVTEX Manual (IMO MSC.1/Circ.1403/Rev.2, sections 4.3.6 and 14.6) gives "no more than 1 kW during daylight" for its
+         250 to 400 nautical miles, with at least 60% less at night; the night cut is left out, a simplification. The Radio Regulations cap
+         a coast station's MF voice at 5 kW peak north of 32 degrees N and 10 kW south of it (Nos. 52.184 to 52.186); no typical power found.
+       - Its aerial's gain, -1 dBi, is authored: a monopole over good ground is about 5 dBi, less its losses, here about a quarter of the
+         power as Rec. ITU-R M.1467-1 takes for a ship's MF aerial (25% efficiency; a coast mast's figure is not given).
+       - 30 m high: the ground-wave tables' tallest aerial (scripts/radio/ground_wave.py); a real mast is taller, so this is a simplification.
+       - Its power, 400 W, is authored: a 1 kW transmitter draws about twice that while sending, and NAVTEX sends ten minutes in four hours,
+         so the average is far below; the game's power is steady, so an average.
+       - Its voice is SSB (J3E on 2182 kHz, Radio Regulations No. 52.183); NAVTEX's own FSK broadcasts come with LR52.
+       Drawn steeply from above as the game draws trees, at 128 px a cell, its pad on the 2 by 2 footprint (measured from the picture:
+       the pad's middle 0.36 cells west and 5.87 cells below the picture's). Costs and work authored, above the HF station's: a tall mast. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_CoastStation</defName>
+    <label>coast station</label>
+    <description>A tall steel mast with a spread of wires from its top, and the transmitter hut at its foot: a kilowatt on the medium waves ships listen to: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band. By day its signal runs along the sea's surface for hundreds of kilometres, and much less far over land; by night it also comes down from the sky, farther away. Its hut has a desk to work it from. Radio stations with an MF receiver can hear it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/CoastStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8,16)</drawSize>
+      <drawOffset>(0.36,0,5.87)</drawOffset>
+      <shadowData>
+        <volume>(1.8,0.6,1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>true</rotatable>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>450</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2114</uiOrder>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <isStation>true</isStation>
+        <bands>
+          <li>PhobosRadio_Navtex</li>
+          <li>PhobosRadio_MarineMF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <transmitPowerWatts>1000</transmitPowerWatts>
+        <channels>1</channels>
+        <noiseFigureDb>10</noiseFigureDb>
+        <antennaGainDbi>-1</antennaGainDbi>
+        <antennaHeightMetres>30</antennaHeightMetres>
+        <engageSound>PhobosRadio_SquelchStation</engageSound>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>Phobos.Radio.UI.ITab_RadioNet</li>
+      <li>Phobos.Radio.UI.ITab_RadioLog</li>
+      <li>Phobos.Radio.UI.ITab_RadioHfBands</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>PhobosRadio_HfRadio</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+  </ThingDef>
+</Defs>

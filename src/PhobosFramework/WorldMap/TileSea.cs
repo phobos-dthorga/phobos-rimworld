@@ -76,6 +76,10 @@ public static class TileSea
 
     static bool IsLake(Tile water) => water.PrimaryBiome?.defName == "Lake";
 
+    /// <summary>Whether a place is on the open sea or its coast, never a lake's (the coast station's MF, living region LR51: ITU-R P.1147's sea gain
+    /// is for the sea alone).</summary>
+    public static bool OnOpenSea(PlanetTile tile) => WaterFor(tile) is { Valid: true } water && !IsLake(Find.WorldGrid[water]);
+
     /// <summary>The place at sea for a tile, read once a day: its water's latitude, longitude and season, and where land lies round that water.</summary>
     static SeaPlace? Place(PlanetTile tile)
     {

@@ -52,6 +52,32 @@ headline figures. If tiers ship, a mode-aware cap would be both more faithful an
 voice gets the full power, while CW and digital modes (which need far less signal) are held to roughly a
 third. That is a design choice for the owner, not a finding.
 
+## Marine figures (13 Dec 2026, for the coast station)
+
+Checked for slice I2 of [the living region](living-region.md#slice-i2-the-colonys-coast-station-lr51-to-lr56) (LR51 to LR54), by an agent
+that read each source's own text, downloaded from itu.int, imo.org and govinfo.gov. **Four of the figures the hand-off carried were
+wrong or loose**, marked "Corrected" below. navcen.uscg.gov, amsa.gov.au, acma.gov.au and bom.gov.au refused automated reads, so their
+rows are from search summaries only and stay unverified.
+
+| Figure | Status | What the source says | Source |
+| --- | --- | --- | --- |
+| NAVTEX frequencies | Checked | 518 kHz international, in English; 490 and 4209.5 kHz national. "518 kHz is used exclusively by the international NAVTEX system" | IMO [NAVTEX Manual](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/Documents%20relevant%20to%20GMDSS/MSC.1-Circ.1403-Rev.2.pdf) (MSC.1/Circ.1403/Rev.2, 2022) §3.1.1; ITU [Radio Regulations](https://www.itu.int/pub/R-REG-RR-2024) 2024, Appendix 15 |
+| NAVTEX slots | Checked | Each station letter, A to X, has at most 10 minutes every four hours, six times a day; stations share the one frequency by time | NAVTEX Manual §5.2.5 and Table 2 |
+| NAVTEX range and power | Checked; the two IMO texts differ on power | A designed range of about 400 nautical miles; 250 to 400 from "no more than 1 kW during daylight" with at least 60% less at night (the Manual), or "between 100 and 1,000 W" (MSC.509(105)) | NAVTEX Manual §5.2.3, §4.3.6; IMO [MSC.509(105)](https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.509(105).pdf) Annex 4 |
+| NAVTEX signal | Checked | FSK at 100 baud, 170 Hz shift (F1B or J2B), the collective B-mode with forward error correction ("SITOR" is a trade name, in neither text) | Rec. ITU-R [M.625-4](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.625-4-201203-I!!PDF-E.pdf) §1.2 and §1.3; [M.540-2](https://itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.540-2-199006-I!!PDF-E.pdf) |
+| AIS channels | **Corrected** | Named "AIS 1" (161.975 MHz) and "AIS 2" (162.025 MHz) in the 2024 Radio Regulations, not 87B and 88B | Rec. ITU-R [M.1371-6](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1371-6-202602-I!!PDF-E.pdf) (2026, in force) §A1-5; Radio Regulations Appendix 18 |
+| AIS power and rate | Checked | Class A 12.5 W (or 1 W); Class B "CS" 2 W; 9,600 bit/s GMSK in 25 kHz; Class A reports every 2 to 10 s under way, 3 minutes at anchor | M.1371-6 §A2-2.12.2, §A2-2.3, Table 1 |
+| AIS range | **Corrected** | "A typical value to be expected at sea is 20 to 30 nautical miles depending on antenna height", not about 20 | IMO [A.1106(29)](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf) Annex ¶10 |
+| DSC frequencies | Checked | 2187.5, 4207.5, 6312, 8414.5, 12577 and 16804.5 kHz, and 156.525 MHz (channel 70); distress voice pairs on 2182, 4125, 6215, 8291, 12290 and 16420 kHz | Rec. ITU-R [M.541-11](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.541-11-202311-I!!PDF-E.pdf) (2023) Annex 7; [M.493-16](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.493-16-202312-I!!PDF-E.pdf) (2023) |
+| 2182 kHz | Checked | Still "an international distress frequency for radiotelephony", J3E | Radio Regulations No. 52.189, Appendix 15 |
+| The end of the 2182 kHz watch | **Corrected** | Many countries ended their shore watch in 1999 with the GMDSS; the US Coast Guard kept its until 1 August 2013 | [Federal Register 78 FR 42093](https://www.govinfo.gov/content/pkg/FR-2013-07-15/html/2013-16801.htm), 15 Jul 2013 |
+| MF coast station power | Checked, a legal cap only | Peak envelope power at most 5 kW north of 32 degrees N and 10 kW south of it, 1606.5 to 4000 kHz; no typical power found | Radio Regulations Nos. 52.184 to 52.186 |
+| Sea area A2 | **Corrected** | No standard radius: each coast station's is calculated, at 2182 kHz voice to a ship of 60 W with a 25% efficient aerial, then checked by measurement. M.1467-1's one worked example reaches just over 200 nautical miles | MSC.509(105) Annex 3; Rec. ITU-R [M.1467-1](https://itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1467-1-200603-I!!PDF-E.pdf) §2.4, §3.6 |
+| MF sky wave | Checked, as built in LR51 | The field strength method for 150 to 1700 kHz, with its coupling, absorption, sea gain, sunspot and hourly losses | Rec. ITU-R [P.1147-4](https://www.itu.int/rec/R-REC-P.1147/en) (2007, in force) |
+| Weather radar range | Checked for NEXRAD; BoM's unverified | WSR-88D reflectivity to 460 km (124 nautical miles in its short-range product), Doppler velocity to 230 km, on S-band 2.7 to 3.0 GHz. BoM's 64 to 512 km views, 5 to 200 km best: summary only | NWS [glossary](https://forecast.weather.gov/glossary.php?word=reflectivity); NCEI [NEXRAD Level 3](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00708/html) |
+
+MSC.509(105) supersedes A.801(19) from 1 Jan 2024; the NAVTEX Manual and M.1467-1 still cite the older one.
+
 ## Notes for later phases
 
 - **Aurora and FT8.** Table 6's high-latitude row shows why the design's "aurora can add flutter" is

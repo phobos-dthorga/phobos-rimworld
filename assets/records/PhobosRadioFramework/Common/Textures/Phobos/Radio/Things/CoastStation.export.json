@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+  "source": "assets/phobos-radio/generated/coast-station/coast-station-1.png",
+  "source_sha256": "b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0",
+  "target_sha256": "4f56827916016153b6a1ee4b2c533ab2da691727ee67b342fc958edcde900686",
+  "size": [
+    1024,
+    2048
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": true,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-13T16:51:56",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

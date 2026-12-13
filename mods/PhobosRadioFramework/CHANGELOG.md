@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.457.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.665.0. No setting is new or changed.
+
+### Added
+
+- **Marine MF, and a coast station to send on it** (living region LR51; your card "Own mast + MF set upgrade"): two new bands, 518 kHz
+  for forecasts and warnings to ships and the 2 MHz marine calling band. The **coast station** (after HF radio) is a tall top-loaded mast on
+  a 2 by 2 pad with its transmitter hut and a desk, and sends a kilowatt. Its picture is one paid try, offered on the Picks page.
+- **The MF receiver**, an upgrade for the base station, the radio terminal and the HF station: it hears both bands by a small aerial in its
+  case, with nothing outside, and never sends on them. Whether it should need an aerial outside instead is a decision on your Decisions page.
+- **MF's night sky wave** (your card "Model night sky wave"): by day these bands run along the ground, far along the sea; by night 518 kHz
+  also comes down from the sky, by ITU-R P.1147, and 2 MHz by VOACAP. The ground-wave tables now reach 2,000 km. Nothing sends to ships
+  yet: forecasts for them, a chart of them and their distress calls come in the next steps.
+
+### Changed
+
+- **518 kHz has no row on the HF bands board**, the week's openings or the over-the-horizon radar's bands: their forecast does not cover it.
+
+### Save compatibility
+
+- Safe to add.
+
 ## [0.456.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.664.0. No setting is new or changed.

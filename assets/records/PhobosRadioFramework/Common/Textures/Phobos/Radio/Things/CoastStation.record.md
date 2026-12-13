@@ -1,0 +1,6 @@
+# CoastStation
+
+Made with OpenAI gpt-image-2 through the OpenAI image API (paid per image): **AI-generated**. Coast station, a tall top-loaded MF mast with its transmitter hut (PhobosRadio_CoastStation; living-region.md, LR51). The request is `assets/phobos-radio/requests/coast-station-paid.json`, one try (about US$0.042). Its reference was our own approved mast (`MastTall.png`), for style only; no game or other author's art was uploaded or used. Shipped by the session that built it, the one try, so the coast station has its picture for the first test; it is offered on the Picks page, where the owner may pick again. Exported by `scripts/art/export_sprite.py --all-white` at 1024 by 2048 (128 px a cell over its drawn 8 by 16 cells), after the background AI had looked at the master: the mast's lattice encloses white the edge flood cannot reach. Its thin guy and top-loading wires are mid-grey in the master, so they read pale on dark ground. The master and its record go to the `art-masters` branch.
+
+- Master: `coast-station-1`, SHA-256 `b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0`
+- `CoastStation.png`: SHA-256 `4f56827916016153b6a1ee4b2c533ab2da691727ee67b342fc958edcde900686` (see its export.json)

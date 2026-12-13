@@ -241,9 +241,16 @@ public sealed class RadioEndpoint
     public EndSide Side(BandDef band)
     {
         float feed = FeedLossDb(band) + MatchLossOn(band);
-        return new EndSide(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), feed, PreampOn(band) ? -feed : ReceiveThroughAmplifiersDb,
-            JamRejectDb: JamRejectDb(band));
+        return new EndSide(SendsOn(band) ? Physics.Decibels.FromWatts(TransmitPowerWatts) : SilentDbm, GainOn(band), feed,
+            PreampOn(band) ? -feed : ReceiveThroughAmplifiersDb, JamRejectDb: JamRejectDb(band));
     }
+
+    /// <summary>What a set that only hears sends, in dBm: so little that no sum hears it, and finite, so no sum turns it into a fault.</summary>
+    public const double SilentDbm = -300;
+
+    /// <summary>Whether it sends on a band (LR51): every band but one its upgrade only lets it hear (<see cref="BandDef.upgradeHearsOnly"/>),
+    /// unless its own radio names that band.</summary>
+    public bool SendsOn(BandDef band) => !band.upgradeHearsOnly || Radio.Props.bands.Contains(band);
 
     /// <summary>Whether a preamplifier at its antenna works on a band: from VHF up, as on HF the sky's own noise is far above any receiver's.</summary>
     public bool PreampOn(BandDef band) => AntennaPreampDb > 0 && band.path != BandPath.Hf;
@@ -309,12 +316,15 @@ public sealed class RadioEndpoint
     }
 
     /// <summary>An endpoint using the radio's own built-in antenna at the radio's cell.</summary>
-    public static RadioEndpoint BuiltIn(Thing thing, IntVec3 cell, CompRadio radio) =>
-        new(thing, cell, radio, radio.Props.bands, radio.Props.antennaHeightMetres, radio.Props.antennaGainDbi, NoFeedline,
+    public static RadioEndpoint BuiltIn(Thing thing, IntVec3 cell, CompRadio radio)
+    {
+        var bands = radio.BuiltInBands;
+        return new(thing, cell, radio, bands, radio.Props.antennaHeightMetres, radio.Props.antennaGainDbi, NoFeedline,
             "PhobosRadio_AntennaBuiltIn".Translate())
         {
-            GainByBand = BuiltInGains(radio.Props),
+            GainByBand = BuiltInGains(radio, bands),
         };
+    }
 
     /// <summary>
     /// The same, its transmitter feeding the antenna through a loss (Radio 0.250.0: a relay mast's combiner, <see cref="RadioRulesDef.combinerLossDb"/>);
@@ -327,6 +337,21 @@ public sealed class RadioEndpoint
             GainByBand = BuiltInGains(radio.Props),
             TransmitPowerWatts = radio.Props.transmitPowerWatts * UnityEngine.Mathf.Pow(10f, -transmitLossDb / 10f),
         };
+
+    /// <summary>
+    /// The same for a radio as fitted (LR51): a receive-only band an upgrade adds is heard by that upgrade's own small aerial, at its figure
+    /// <see cref="RadioUpgrades.ReceiveAerialGainDbi"/>. Where outside noise limits a receiver, as at MF, a weak aerial loses signal and noise
+    /// alike (<see cref="Physics.NoiseFloor.ToInputDb"/>), so the figure barely moves what is heard.
+    /// </summary>
+    public static Dictionary<BandDef, float>? BuiltInGains(CompRadio radio, List<BandDef> bands)
+    {
+        var own = BuiltInGains(radio.Props);
+        if (ReferenceEquals(bands, radio.Props.bands)) return own;
+        var byBand = own ?? new Dictionary<BandDef, float>();
+        float aerial = RadioUpgrades.Figure(radio.parent, RadioUpgrades.ReceiveAerialGainDbi, radio.Props.antennaGainDbi);
+        foreach (var band in bands) if (band.upgradeHearsOnly && !byBand.ContainsKey(band)) byBand[band] = aerial;
+        return byBand;
+    }
 
     /// <summary>The built-in antenna's own figures by band (Radio 0.113.0, whips per band); null when it has none, so nothing is allocated.</summary>
     public static Dictionary<BandDef, float>? BuiltInGains(CompProperties_Radio props)

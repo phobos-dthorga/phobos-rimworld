@@ -149,7 +149,8 @@ public static class HfService
         bool flatB, double overheadDbA = 0, double overheadDbB = 0)
     {
         if (OpenLossDb(band, tileA, tileB, km) is not { } loss) return null;
-        double angle = Skywave.TakeoffDegrees(km);
+        // LR51: MF turns back in the E layer, lower than HF's F layer, so it leaves at a steeper angle.
+        double angle = IsMf(band) ? Skywave.TakeoffDegrees(km, MfSkyWave.LayerKm) : Skywave.TakeoffDegrees(km);
         return loss - Skywave.ElevationDb(flatA, heightA, band.centreMHz, angle) - Skywave.ElevationDb(flatB, heightB, band.centreMHz, angle)
             - WireAntennaRule.TowardDb(overheadDbA, angle) - WireAntennaRule.TowardDb(overheadDbB, angle);
     }
@@ -174,9 +175,45 @@ public static class HfService
         return path.LossDb + NuclearSky.AddedDb(band.centreMHz, path.Midpoint, TicksAbs);
     }
 
+    /// <summary>Whether a band is below VOACAP's range and inside ITU-R P.1147's (living region LR51: 518 kHz): its sky wave is
+    /// <see cref="MfSkyWave"/>'s, and the HF tables give only its noise.</summary>
+    public static bool IsMf(BandDef band) => band.path == BandPath.Hf && band.centreMHz < MfSkyWave.TopMHz;
+
+    /// <summary>
+    /// MF's sky wave between two tiles now (LR51): P.1147's median, for the path's midpoint, its two ends' latitudes, its bearing from east-west,
+    /// whether each end is on the open sea or its coast, the sun's cycle and the midpoint's hours since its sunset and sunrise. The sun's times
+    /// come from Earth's calendar at the HF tables' year fraction, as VOACAP's months do. Never shut, and never rolled: the median every night.
+    /// </summary>
+    static SkyPath MfPath(BandDef band, PlanetTile tileA, PlanetTile tileB, double km, Vector3 mid, float lat, float lon)
+    {
+        long now = TicksAbs;
+        float latA = Find.WorldGrid.LongLatOf(tileA).y, latB = Find.WorldGrid.LongLatOf(tileB).y;
+        double fromEastWest = Math.Abs(Find.WorldGrid.GetHeadingFromTo(tileA, tileB) % 180 - 90);
+        int day = 1 + (int)(YearFraction(now, lon) * 365);
+        double hour = GenDate.HourFloat(now, lon);
+        double? sinceSet = null, sinceRise = null;
+        bool sunUp;
+        if (MfSkyWave.SunTimes(day, lat, out bool polarDay) is { } sun)
+        {
+            sinceSet = MfSkyWave.HoursSince(hour, sun.Set);
+            sinceRise = MfSkyWave.HoursSince(hour, sun.Rise);
+            sunUp = sun.Rise < sun.Set ? hour >= sun.Rise && hour < sun.Set : hour >= sun.Rise || hour < sun.Set;
+        }
+        else sunUp = polarDay;
+        double? loss = MfSkyWave.LossDb(KHz(band), km, lat, latA, latB, fromEastWest, TileSea.OnOpenSea(tileA), TileSea.OnOpenSea(tileB),
+            SunspotsNow(), sinceSet, sinceRise, sunUp);
+        return new SkyPath(loss ?? double.NaN, mid);
+    }
+
     static SkyPath WorkOutPath(BandDef band, PlanetTile tileA, PlanetTile tileB, double km)
     {
         var shut = new SkyPath(double.NaN, default);
+        if (IsMf(band))
+        {
+            Vector3 ma = Find.WorldGrid.GetTileCenter(tileA), mb = Find.WorldGrid.GetTileCenter(tileB);
+            Vector3 m = (ma.normalized + mb.normalized).normalized;
+            return MfPath(band, tileA, tileB, km, m, Mathf.Asin(Mathf.Clamp(m.y, -1f, 1f)) * Mathf.Rad2Deg, Mathf.Atan2(m.x, -m.z) * Mathf.Rad2Deg);
+        }
         if (Sky is not { } table || table.BandIndex(KHz(band)) is var index && index < 0) return shut;
         Vector3 a = Find.WorldGrid.GetTileCenter(tileA), b = Find.WorldGrid.GetTileCenter(tileB);
         Vector3 mid = (a.normalized + b.normalized).normalized;

@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.665.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **For modders: whether a world tile is on the open sea** (TileSea.OnOpenSea): its water is the sea, not a lake. D'thorga Radio Framework's
+  MF sky wave reads it for the sea's gain at each end of a path.
+
 ## [0.664.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

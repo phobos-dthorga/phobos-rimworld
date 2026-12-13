@@ -179,11 +179,14 @@ public static class Skywave
     public const double FloorDb = -20;
 
     /// <summary>The takeoff angle in degrees for a path of this length: one hop up to the longest, more after it.</summary>
-    public static double TakeoffDegrees(double km)
+    public static double TakeoffDegrees(double km) => TakeoffDegrees(km, LayerKm);
+
+    /// <summary>The same off a layer this high, in km: MF's sky wave turns back in the E layer, about 100 km up (<see cref="MfSkyWave.LayerKm"/>).</summary>
+    public static double TakeoffDegrees(double km, double layerKm)
     {
         int hops = Math.Max(1, (int)Math.Ceiling(km / LongestHopKm));
         double half = km / hops / 2 / EarthKm;
-        double angle = Math.Atan((Math.Cos(half) - EarthKm / (EarthKm + LayerKm)) / Math.Sin(Math.Max(half, 1e-6)));
+        double angle = Math.Atan((Math.Cos(half) - EarthKm / (EarthKm + layerKm)) / Math.Sin(Math.Max(half, 1e-6)));
         return Math.Max(1.0, angle * 180 / Math.PI);
     }
 

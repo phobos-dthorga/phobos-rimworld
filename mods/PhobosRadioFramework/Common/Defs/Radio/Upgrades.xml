@@ -455,6 +455,32 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
       <li><name>xBand</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+  <!-- The MF receiver (living-region.md, LR51; the owner's card of 13 Dec 2026, "Own mast + MF set upgrade"): a station hears NAVTEX on 518 kHz
+       and the 2 MHz marine band, and never sends on them; a coast station's mast sends. It hears by a ferrite rod in its case, as a broadcast
+       set does, so it needs no antenna on the coax and no picture (gear inside a case). The rod's gain, -25 dBi, is authored: at MF the sky's
+       noise is far above a receiver's own, so a weak aerial loses signal and noise alike and the figure barely moves what is heard. Costs and
+       work authored, below the marine transceiver's: a receiver only. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeMfReceiver</defName>
+    <label>MF receiver</label>
+    <description>A receiver in the station for the medium waves ships use: 518 kHz, the band for forecasts and warnings, and the 2 MHz marine calling band. It hears by a ferrite rod inside its case, so it needs no antenna outside. It only listens: to send on these waves takes a coast station's tall mast.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>mfReceiver</name><value>1</value></li>
+      <li><name>receiveAerialGainDbi</name><value>-25</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- The marine kit (Radio 0.57.0; the owner's answer of 28 Nov 2026, "Add the marine band"). As the aviation kit: a station hears boats
        only with both, the transceiver for the desk or terminal and the marine antenna on the mast; a built-in whip never does. Costs and

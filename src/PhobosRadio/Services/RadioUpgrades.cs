@@ -31,6 +31,8 @@ public static class RadioUpgrades
     public const string JammerWattsFactor = "jammerWattsFactor", JammerCoolingFactor = "jammerCoolingFactor", JammerMastFactor = "jammerMastFactor";
     /// <summary>An antenna's gain, in dBi: a longer collinear.</summary>
     public const string GainDbi = "gainDbi";
+    /// <summary>The gain of a receive-only set's own small aerial, in dBi (LR51: the MF receiver's ferrite rod), on the bands it adds to hear.</summary>
+    public const string ReceiveAerialGainDbi = "receiveAerialGainDbi";
     /// <summary>What an antenna's own improvement adds to its gain on every band, in dB (Radio 0.167.0): more radials, spokes at the ends of a shortened
     /// wire, a counterpoise. Added, where <see cref="GainDbi"/> takes the place of the antenna's own.</summary>
     public const string GainAddedDb = "gainAddedDb";
@@ -137,6 +139,11 @@ public static class RadioUpgrades
 
     private static List<BandDef> UpgradeBands => upgradeBands ??=
         DefDatabase<BandDef>.AllDefsListForReading.Where(band => !string.IsNullOrEmpty(band.upgradeFigure)).ToList();
+
+    private static bool? anyHearsOnlyBand;
+
+    /// <summary>Whether any upgrade gives a band to hear only (LR51: the MF receiver), so a radio's built-in bands need a look. Read once.</summary>
+    public static bool AnyHearsOnlyBand => anyHearsOnlyBand ??= UpgradeBands.Any(band => band.upgradeHearsOnly);
 
     /// <summary>
     /// A building's own bands with those its fitted upgrades add (Radio 0.49.0), into <paramref name="into"/>: the aviation transceiver on a
