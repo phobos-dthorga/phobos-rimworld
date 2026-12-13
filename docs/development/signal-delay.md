@@ -2,7 +2,8 @@
 
 **Status (14 Dec 2026):** designed, rows LT1 to LT7; nothing built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
-14 Dec 2026 that it must not hurt play too much.
+14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
+accurate; and no setting.
 
 ## Read this first
 
@@ -18,9 +19,10 @@
   the floor (LT4). A long link makes hands-on slower, never useless.
 - **Delay slows; it hardly spoils.** People working through a delay "move and wait" (Ferrell, 1965): they move, then wait to see the
   result. So delay mostly makes aiming and landing take longer, with only a small loss of accuracy against moving targets (LT3). This is
-  the agent's proposal, for the owner to choose on the Decisions page.
-- **No setting**: the owner's choice of 8 Dec 2026, "as physics dictates", with `dataSpeed` staying the only physics setting. The
-  risk is graded low (below), so the shared rule asks for no setting either; the owner is asked to confirm.
+  **the owner's choice** (14 Dec 2026, by card: "Mostly slower, a little less accurate").
+- **No setting**: the owner's choice of 8 Dec 2026, "as physics dictates", with `dataSpeed` staying the only physics setting,
+  **confirmed by card on 14 Dec 2026** ("No setting: physics"). The risk is graded low (below), so the shared rule asks for none either.
+  If it feels too harsh in play, the curve is made gentler, not switched off.
 
 ## What the owner chose
 
@@ -28,6 +30,8 @@
 | --- | --- | --- |
 | 8 Dec 2026 | Signal delay follows physics, with no setting (UA24) | "It should be as physics dictates. If that's an issue with the underlying code, then fix it so the simulation is more life-like" |
 | 14 Dec 2026 | Delay must not hurt play too much | "With the guidance that the gameplay shouldn't be affected too negatively by such a thing" |
+| 14 Dec 2026, by card | How delay is felt: mostly slower, a little less accurate against moving targets (LT3) | "Mostly slower, a little less accurate" |
+| 14 Dec 2026, by card | No setting, confirming 8 Dec against the shared rule on risky behaviours | "No setting: physics" |
 
 The conversation that led here: the owner compared Starlink's round trip of about 25 to 40 ms with older satellite internet, and asked
 whether our mods should have latency, and whether it would hurt play.
@@ -118,7 +122,7 @@ below the picture's own worst, `pictureWorstAim` (0.5 today). Jamming moves a li
 
 | Behaviour | What the player can lose | Grade [A] | Its setting |
 | --- | --- | --- | --- |
-| Slower hands-on aim and landing over long links | A little accuracy against moving targets, and time; nothing at once, and shown before and while flying | Low | **None**: the owner's choice of 8 Dec 2026, "as physics dictates"; asked to confirm against the shared rule |
+| Slower hands-on aim and landing over long links | A little accuracy against moving targets, and time; nothing at once, and shown before and while flying | Low | **None** [O]: the owner's choice of 8 Dec 2026, "as physics dictates", confirmed by card on 14 Dec 2026 |
 
 ## Relays
 
@@ -153,13 +157,7 @@ LT6 at any time. Each on the owner's word, as the radio's slices are.
 
 ## Still open
 
-On the Decisions page (`signal-delay-feel` and `signal-delay-no-setting`, asked 14 Dec 2026):
-
-- **How delay is felt**: slower aim (move and wait), lower accuracy, or both a little (the agent's lean: mostly slower, a little less
-  accurate against moving targets, as the table above).
-- **No setting**: confirm the 8 Dec choice against the shared rule that a riskier behaviour has a setting (the grade here is low).
-
-Left for play: the curve's four figures (`delayFeltSeconds` 0.2 s, `delayHandOverSeconds` 2 s, `delaySlowestAim` 2, `delayWorstAim`
+Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve's four figures (`delayFeltSeconds` 0.2 s, `delayHandOverSeconds` 2 s, `delaySlowestAim` 2, `delayWorstAim`
 0.8), all authored from the sources above.
 
 ## Sources
@@ -182,6 +180,7 @@ Left for play: the curve's four figures (`delayFeltSeconds` 0.2 s, `delayHandOve
 
 ## Who chose what
 
-- **Owner**: delay as physics dictates, with no setting (8 Dec 2026, UA24); that it must not hurt play too much (14 Dec 2026).
-- **Agent's choices [A]**: the curve and its four figures; move and wait as the main effect; hands-on riding the picture link's speed;
+- **Owner**: delay as physics dictates, with no setting (8 Dec 2026, UA24; confirmed by card, 14 Dec 2026); that it must not hurt play
+  too much (14 Dec 2026); mostly slower, a little less accurate (by card, 14 Dec 2026).
+- **Agent's choices [A]**: the curve and its four figures; hands-on riding the picture link's speed;
   a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.

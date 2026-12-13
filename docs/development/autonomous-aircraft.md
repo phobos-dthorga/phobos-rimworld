@@ -294,7 +294,7 @@ is why scouting is graded moderate here [A].
 | Guns fire on their own | Rounds fired with nobody watching, a fight started early, a shot through friends | High | "Crewless aircraft guns fire on their own", off [O] |
 | Enemies strip or capture a downed aircraft | Its cargo, parts, or the aircraft itself | Moderate | "Enemies go after downed aircraft", on |
 | Disable before destroy | Nothing: it lowers losses; it changes how other mods' aircraft crash | Low | "Aircraft are forced down before they are destroyed", on |
-| Signal delay | Hands-on precision over long links (physics) | None | No setting: physics (`dataSpeed` stays the only physics setting) |
+| Signal delay | Hands-on precision over long links (physics) | None | No setting: physics (`dataSpeed` stays the only physics setting; confirmed by card, 14 Dec 2026) |
 
 ## Other factions
 
@@ -347,7 +347,7 @@ reported to the owner when added.
 
 - **The risk grades and defaults** above are the agent's [A] for the owner to confirm (the owner asked for soft landings instead of
   answering scouting's grade).
-- **The delay curve** (UA24): proposed, with its sources, in [signal delay](signal-delay.md#how-the-delay-is-felt-the-curve); its feel is on the Decisions page.
+- **The delay curve** (UA24): proposed, with its sources, in [signal delay](signal-delay.md#how-the-delay-is-felt-the-curve); the owner chose its feel by card on 14 Dec 2026: mostly slower, a little less accurate, and no setting.
 - **The control frame's size** (64 bytes [A]) and the data link's faster modes on aircraft.
 - **A cap on missions at once** [A].
 - **Whether the whole world scale is revisited** in its own record; until then, the squeeze stands [O].
