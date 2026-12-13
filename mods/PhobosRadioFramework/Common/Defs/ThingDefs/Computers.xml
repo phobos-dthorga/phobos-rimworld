@@ -110,7 +110,7 @@
   <ThingDef ParentName="PhobosRadio_ComputerBase">
     <defName>PhobosRadio_Desktop</defName>
     <label>desktop computer</label>
-    <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nOn the same data network as its home's store (a server rack marked as the store), a researcher can sit at it to read the recon pictures kept there, and anyone can print the copies kept there, with the cloth or wood each takes.</description>
+    <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nOn the same data network as its home's store (a server rack marked as the store), a researcher can sit at it to read the recon pictures kept there, and anyone can print the copies kept there, with the cloth or wood each takes.\n\nOn a data network with a working radio station, it is a radio desk too: mail can be written and sent from it, a colonist can call another faction or keep the radio watch at it, and colonists called to a radio desk may be sent to it. The call goes out through the station and takes one of its channels.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Computers/Desktop</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -143,6 +143,10 @@
     </researchPrerequisites>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <uiOrder>2112</uiOrder>
+    <comps>
+      <!-- Radio 0.467.0: a radio desk through a station on its data network (the networked desk, RMD2 to RMD8). -->
+      <li Class="Phobos.Radio.CompProperties_PhobosNetworkDesk" />
+    </comps>
     <modExtensions>
       <!-- CK1 [authored]: 1 processor, 1 graphics, 2 memory, 2 storage, 1 network; one supply and one cooler. -->
       <li Class="Phobos.Framework.Computing.PhobosComputerChassisExtension">

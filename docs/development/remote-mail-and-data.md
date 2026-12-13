@@ -1,6 +1,6 @@
 # Mail and data from anywhere: the networked desk, patient records and devices far from home (14 Dec 2026)
 
-**Status (14 Dec 2026):** design only; no code, Def, setting or picture is added by this record. The owner's seven cards and the four that followed are answered ([below](#the-owners-cards-14-dec-2026)); rows RMD1 to RMD29 and the cross-links X1 to X50 are proposals, each waiting for the owner's word, with the networked desk chosen as the first slice.
+**Status (14 Dec 2026):** slice 1, the networked desk, is built (Signals and Society 0.467.0): a desktop on a data cable with a working station sends mail, calls factions, keeps the watch and takes desk errands, through the station and on its channels (RMD2 to RMD8; RMD6 was the store's already). Not built: RMD1's transfers across the way out (CK28), RMD5's alert (the greyed buttons say why instead), and the other desk jobs, which stay at the station; slices 2 to 5 are design only. The owner's seven cards and the four that followed are answered ([below](#the-owners-cards-14-dec-2026)); rows RMD1 to RMD29 and the cross-links X1 to X50 are proposals, each waiting for the owner's word, with the networked desk chosen as the first slice.
 
 **Where it came from.** The owner, 14 Dec 2026 [O]: "I want to introduce the idea of being able to use a computer (via our computers
 and servers) to be able to access/read/write/etc Mail & Data, remotely, but on the same map, without having to access a radio terminal

@@ -329,7 +329,12 @@ public sealed class RadioNet : MapComponent
     /// Whether one more call at this desk would find a channel of the local voice kind, by the last pass's ledger (Radio 0.51.0); true before
     /// the first pass has counted the station.
     /// </summary>
-    public bool DeskHasRoom(Thing desk) => !channelsOf.ContainsKey(desk) || ChannelsOf(desk).Of(ChannelKindDef.LocalVoice).Room > 0;
+    public bool DeskHasRoom(Thing desk)
+    {
+        // Radio 0.467.0: a desktop's call takes a channel of the station it goes out through.
+        if (NetworkDesks.IsDesktop(desk)) desk = NetworkDesks.StationFor(desk);
+        return !channelsOf.ContainsKey(desk) || ChannelsOf(desk).Of(ChannelKindDef.LocalVoice).Room > 0;
+    }
 
     public StationChannels ChannelsOf(Thing station)
     {
@@ -918,7 +923,13 @@ public sealed class RadioNet : MapComponent
             // A colonist working a station's console is its operator (Radio 0.12.0).
             if (pawn.jobs?.curDriver is Work.JobDriver_RemoteOperation { AtConsole: true, Station: { } station }) operatorAt[station] = pawn;
             // A call made at a desk (Radio 0.51.0) asks that station for a channel, as a hand-held does.
-            if (pawn.jobs?.curDriver is IRadioDeskCall { CallingFrom: { } desk }) deskCalls.Add((pawn, desk));
+            // Radio 0.467.0: one at a desktop asks the station its network goes out through.
+            if (pawn.jobs?.curDriver is IRadioDeskCall { CallingFrom: { } desk })
+            {
+                Thing through = NetworkDesks.StationFor(desk);
+                if (through != desk) NetworkDesks.NoteUse(desk, through, "call");
+                deskCalls.Add((pawn, through));
+            }
             if (!Counts(pawn)) continue;
             // Worn, or with none worn the best one carried in the inventory, as a Combat Extended loadout leaves it (Radio 0.67.0).
             handhelds.Clear();

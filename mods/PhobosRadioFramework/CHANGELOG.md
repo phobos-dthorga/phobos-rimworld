@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.467.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A desktop as a radio desk** (the owner's word "Go ahead and build the networked desk", and the cards "A full desk, voice too" and
+  "Every desktop carries voice"): a desktop computer on the same data cable as a working radio station sends mail, calls factions and
+  keeps the radio watch, and colonists called to a radio desk may go to the nearest desktop. The call goes out through the station and
+  takes one of its channels. Its pane names the station, or the one thing it waits for; with the station off the air or the cable cut,
+  its buttons stay in view, greyed, saying why.
+
+### Save compatibility
+
+- Safe to add. Desktops already built become desks at once where a station is on their cable.
+
 ## [0.466.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

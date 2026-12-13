@@ -25,7 +25,7 @@ public class JobDriver_PhobosDeskErrand : JobDriver_PhobosAtDesk
     protected override IEnumerable<Toil> MakeNewToils()
     {
         errand ??= RadioDeskCall.Take(job);
-        this.FailOn(() => !RadioFlare.Works(Desk));
+        this.FailOn(() => !NetworkDesks.Works(Desk));
         AddFinishAction(_ =>
         {
             if (!done && errand != null) Messages.Message(errand.Interrupted(pawn), new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);

@@ -138,7 +138,7 @@ public static class RadarOnTheNet
         int now = Find.TickManager.TicksGame;
         var stations = new List<Thing>(1);
         if (RadioNet.For(map).ServedBy(caller) is { } station) stations.Add(station);
-        else if (RadioWatch.DeskOf(caller) is { } desk) stations.Add(desk);
+        else if (RadioWatch.DeskOf(caller) is { } desk) stations.Add(NetworkDesks.StationFor(desk));
         RadioAir.Begin(new Over(caller, null, null, OverKind.Sighting, now, now + rules.urgentOverTicks, false, stations));
     }
 }

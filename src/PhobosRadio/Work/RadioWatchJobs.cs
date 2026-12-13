@@ -28,10 +28,12 @@ public class WorkGiver_RadioWatch : WorkGiver_Scanner
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false) => !pawn.Spawned || !RadioWatch.WantsWatcher(pawn.Map, pawn, forced);
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadioNet.For(pawn.Map).Stations.Select(station => (Thing)station.parent);
+    // Radio 0.467.0 (RMD4): and the desktops on the data network, whose watch is kept through the station they go out through.
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) =>
+        RadioNet.For(pawn.Map).Stations.Select(station => (Thing)station.parent).Concat(NetworkDesks.On(pawn.Map));
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        t.Spawned && RadioFlare.Works(t) && !t.IsForbidden(pawn) && !RadioNet.For(pawn.Map).WantsOperator(t) && RadioSeats.CanSit(pawn, t);
+        t.Spawned && NetworkDesks.Works(t) && !t.IsForbidden(pawn) && !RadioNet.For(pawn.Map).WantsOperator(t) && RadioSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
@@ -66,13 +68,14 @@ public class JobDriver_PhobosRadioWatch : JobDriver_PhobosAtDesk
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOn(() => !RadioFlare.Works(job.targetA.Thing));
+        this.FailOn(() => !NetworkDesks.Works(job.targetA.Thing));
         yield return GoToDesk(forbiddenFails: true);
         Toil watch = Seated("PhobosRadio_RadioWatch", () =>
         {
             atDesk = true;
             RadioWatch.MarkDirty(pawn.Map);
             if (Seen.Wants("radio.watch-on", pawn)) Seen.Note("radio.watch-on", pawn, job.targetA.Thing.LabelShort);
+            if (NetworkDesks.IsDesktop(job.targetA.Thing)) NetworkDesks.NoteUse(job.targetA.Thing, NetworkDesks.StationFor(job.targetA.Thing), "watch");
         }, delta =>
         {
             if (!pawn.IsHashIntervalTick(LookTicks, delta)) return;

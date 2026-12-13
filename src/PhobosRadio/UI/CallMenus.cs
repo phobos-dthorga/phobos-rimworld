@@ -71,6 +71,22 @@ public static class CallMenus
     }
 
     /// <summary>
+    /// A desktop's right-click line for a colonist (Radio 0.467.0, RMD4): calling a faction, as a station's desk does, through a station on its
+    /// data network; greyed with the one thing it waits for while it is not a desk. What only a radio set does stays at the station.
+    /// </summary>
+    public static IEnumerable<FloatMenuOption> ForDesktop(Thing desktop, Pawn pawn)
+    {
+        if (!pawn.IsColonistPlayerControlled || desktop.Map != pawn.Map) yield break;
+        string label = "PhobosRadioCalls_Factions".Translate(InReach(desktop.Map, pawn).Named("COUNT")).Resolve();
+        if (NetworkDesks.Refusal(desktop) is { } why)
+        {
+            yield return Greyed(label, why, RadioTextures.RadioCalls);
+            yield break;
+        }
+        yield return Opens("Factions", label, RadioTextures.RadioCalls, () => Work.CallFactionMenu.Options(desktop, pawn));
+    }
+
+    /// <summary>
     /// A station's right-click lines for a colonist (Radio 0.252.0, MC7): call a faction, what is on the air, ships overhead, pictures, and what
     /// only a desk does (a bounce, lessons and masterworks, tapes, code books) under "At the desk...". Each menu that offers a call is the
     /// one it always was; this only gathers them.

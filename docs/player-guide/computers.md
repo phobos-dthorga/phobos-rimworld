@@ -119,6 +119,21 @@ Select a server rack and press **Home's store** to make it the store for its hom
 A recon satellite's memory works the same way. D'thorga Signals and Society's setting **When a recon satellite's memory is full** says
 whether **the oldest picture goes** (the default, as before) or **no new picture is taken** until some come down.
 
+## A desktop as a radio desk
+
+**A desktop on the same data cable as a working radio station is a radio desk too.** A doctor in a far ward, or anyone in a workshop or
+a study, can do desk work there without walking to the radio room.
+
+- **What works at it**: the **Mail and data** button (write and send mail, as at the station), **Call a faction...** when you right-click it
+  with a colonist selected, and the **radio watch**. When a feature calls a colonist to a radio desk (a client's order, goods from a
+  town), they may be sent to the nearest desktop instead of the station.
+- **The call goes out through the station.** Its radio, antennas and reach decide the call, and it takes one of the station's channels,
+  so many desks share one station. A call needing HF goes out only through an HF station on the cable.
+- **Its pane says which station it uses**, or the one thing it waits for: the computer not running, no data network, no station on the
+  network, or the station off the air. **If the station loses power or the cable is cut, every desktop on it stops being a desk at once**:
+  its buttons stay in view, greyed, saying why.
+- What only a radio set does (bounces off the moon, contests, pictures by radio, tapes, code books) is still done at the station.
+
 ## Jobs and research help
 
 - **A computer does one job at a time**, in the order they were given. Its pane says what it is working on, how far it has come, how

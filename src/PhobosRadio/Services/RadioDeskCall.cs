@@ -37,8 +37,9 @@ public static class RadioDeskCall
     public static (Pawn? Pawn, Thing? Desk, string? Refused) Choose(Map map, CallNeeds needs, SkillDef? skill = null)
     {
         skill ??= SkillDefOf.Social;
+        // Radio 0.467.0 (RMD3): the desktops on the data network weigh in with the stations, so whoever is called walks to the nearest of either.
         List<Thing> desks = RadioNet.For(map).Stations.Select(static s => (Thing)s.parent)
-            .Where(desk => desk.Spawned && desk.Map == map && RadioFlare.Works(desk)).ToList();
+            .Where(desk => desk.Spawned && desk.Map == map && RadioFlare.Works(desk)).Concat(NetworkDesks.On(map)).ToList();
         if (desks.Count == 0) return (null, null, "PhobosRadioDeskCall_NoDesk".Translate().Resolve());
         foreach (Pawn seated in RadioWatch.Of(map).AtDesks)
             if (RadioWatch.DeskOf(seated) is { } at && desks.Contains(at) && RadioRoutes.AtDesk(seated, at, needs) == null) return (seated, at, null);
@@ -82,6 +83,7 @@ public static class RadioDeskCall
         Job job = JobMaker.MakeJob(RadioDeskCallDefOf.PhobosRadio_DeskErrand, desk);
         Handed.AddOrUpdate(job, errand);
         if (!pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return "PhobosRadioDeskCall_Nobody".Translate().Resolve();
+        if (NetworkDesks.IsDesktop(desk)) NetworkDesks.NoteUse(desk, NetworkDesks.StationFor(desk), "errand");
         Messages.Message(errand.Going(pawn), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, historical: false);
         return null;
     }

@@ -61,9 +61,12 @@ public static class RadioRoutes
     /// <summary>Why this colonist cannot make the call from this desk now, or null: the checks every desk menu made by itself before.</summary>
     public static string? AtDesk(Pawn pawn, Thing desk, CallNeeds needs)
     {
-        if (!RadioFlare.Works(desk)) return "CannotUseNoPower".Translate();
+        // Radio 0.467.0 (RMD2 to RMD8): a desktop on the data network is a desk too, its call carried by a station on its network.
+        bool desktop = NetworkDesks.IsDesktop(desk);
+        if (desktop && NetworkDesks.Refusal(desk) is { } off) return off;
+        if (!desktop && !RadioFlare.Works(desk)) return "CannotUseNoPower".Translate();
         if (CallerRefusal(pawn, needs) is { } caller) return caller;
-        if (needs.Carrier?.Invoke(desk) is { } carrier) return carrier;
+        if (needs.Carrier is { } carries && (desktop ? DesktopCarrierRefusal(desk, carries) : carries(desk)) is { } carrier) return carrier;
         if (!RadioSeats.CanSit(pawn, desk)) return "PhobosRadioCall_NoSeat".Translate();
         if (needs.TakesChannel && !RadioNet.For(desk.Map).DeskHasRoom(desk)) return "PhobosRadioCall_NoChannel".Translate();
         return null;
@@ -169,11 +172,25 @@ public static class RadioRoutes
         return needs.Carrier?.Invoke(carrier);
     }
 
+    /// <summary>Why none of a desktop's stations can carry the call (the first's reason), or null when one can.</summary>
+    private static string? DesktopCarrierRefusal(Thing desktop, Func<Thing, string?> carries)
+    {
+        string? first = null;
+        foreach (Thing station in NetworkDesks.Carriers(desktop))
+        {
+            if (carries(station) is not { } why) return null;
+            first ??= why;
+        }
+        return first;
+    }
+
     /// <summary>The stations a radio served by <paramref name="serving"/> can pass a call into: that station first, then every other working
     /// station in its room, then, with the cross-band link, every other on its map. Without the link, a station standing outdoors passes calls
     /// only through itself.</summary>
     public static List<Thing> Carriers(Thing serving)
     {
+        // Radio 0.467.0: a desktop's call goes out through the stations on its data network, and those they pass calls to.
+        if (NetworkDesks.IsDesktop(serving)) return NetworkDesks.Carriers(serving);
         var found = new List<Thing>();
         if (IsCarrier(serving)) found.Add(serving);
         if (serving.Map is not { } map) return found;

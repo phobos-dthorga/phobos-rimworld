@@ -137,7 +137,7 @@ public static class RadioWatch
                 continue;
             }
             if (pawn.InMentalState) continue;
-            if (DeskOf(pawn) is { } desk && RadioFlare.Works(desk))
+            if (DeskOf(pawn) is { } desk && NetworkDesks.Works(desk))
             {
                 state.AtDesks.Add(pawn);
                 continue;

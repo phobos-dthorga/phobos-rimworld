@@ -28,7 +28,7 @@ public static class RadioUsers
     /// full station is still heard), or through a cross-band vehicle. Needs a pawn on a map.
     /// </summary>
     public static bool InTouch(Pawn pawn) =>
-        (RadioWatch.DeskOf(pawn) is { } desk && RadioFlare.Works(desk)) || RadioAdvice.InTouch(pawn) || RadioNet.For(pawn.Map).IsBusy(pawn);
+        (RadioWatch.DeskOf(pawn) is { } desk && NetworkDesks.Works(desk)) || RadioAdvice.InTouch(pawn) || RadioNet.For(pawn.Map).IsBusy(pawn);
 
     /// <summary>
     /// Who hears the colony's news on the radio (Radio 0.135.0; the owner's card of 1 Dec 2026, "who hears colony news"): awake, able to hear,

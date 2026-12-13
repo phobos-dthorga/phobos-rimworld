@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A desktop computer as a radio desk (Radio 0.467.0, the networked desk). -->
+  <PhobosNetworkDesk_Through>Radio desk: calls go out through {STATION}.</PhobosNetworkDesk_Through>
+  <PhobosNetworkDesk_Waits>Not a radio desk now: {WHY}</PhobosNetworkDesk_Waits>
+  <PhobosNetworkDesk_Off>the computer is not running.</PhobosNetworkDesk_Off>
+  <PhobosNetworkDesk_NoNetwork>the computer is not on a data network.</PhobosNetworkDesk_NoNetwork>
+  <PhobosNetworkDesk_NoStation>no radio station is on its data network. Lay data cable from it to a station.</PhobosNetworkDesk_NoStation>
+  <PhobosNetworkDesk_StationDown>{STATION}, on its data network, is off the air.</PhobosNetworkDesk_StationDown>
+</LanguageData>
