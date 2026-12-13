@@ -27,6 +27,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [In-game test pass](in-game-test-pass.md) (from 8 Nov 2026): the checks for the owner's next session, and what passes. Living.
 - [Seen-in-play checks](seen-in-play-checks.md) (18 Nov 2026): figures, order, parts and staleness for test notes. Built, untested in game.
 - [Test automation](test-automation.md) (25 and 26 Nov 2026): checks, saved histories and figures as evidence. Built, untested in game.
+- [Gate and CI improvements](gate-improvements.md) (13 Dec 2026): why CI failed after the gate passed, what reaches play, 12 checks. First batch built.
 - [Rows still without evidence](test-automation-rows.md) (25 Nov 2026): 188 waiting rows sorted by what would stand for them. Record only.
 - [Patches for other authors' faults](temporary-patches.md) (10 Nov 2026): each such patch, temporary or permanent, and how to retire it. Living.
 - [Tie-ins with other mods](tie-in-register.md) (13 Nov 2026): every tie-in folder and C# tie-in, by our mod. Living.
