@@ -330,7 +330,9 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   --root ../../..` gives the texts most worth a look, `show --id` one with the code beside it, and `judge` keeps an answer. **After adding
   or changing texts, run `words list --in mods/<Mod> --finding nobody-asks --finding names-nothing --finding avoided`** and put right what is
   ours. Judge only what you read against its code, by your session's name; `--by owner` is for the owner's own answer. A name of the
-  game's, and words our texts avoid, go in `config/words.json`.
+  game's, and words our texts avoid, go in `config/words.json`. **The gate's "words" step fails** (kit 1.234.0, gate review item 6) on a
+  text with words to avoid, one nothing asks for, or a word twice in a row ("in in"): put it right, or, when it is right anyway, add it
+  to `config/words.json`'s `accept` with its id, the finding and why.
 - **Every mod of ours has one fixed ID, in `config/products.json`** (the owner's choice of 5 Dec 2026, "Yes, a fixed ID each"; kit 1.177.0,
   `external/phobos-modkit/docs/products.md`), with its folder, package ID, changelog and every name it has had. **A new mod gets an entry
   in the commit that starts it**, with how the test list writes it before a version in `inRows`; a renamed one gets its new name first in

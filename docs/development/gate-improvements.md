@@ -2,7 +2,7 @@
 
 **Status (13 Dec 2026):** the first batch is built: the satellite mail fault and its code guard (Framework 0.659.1, Radio Framework
 0.450.1), the CI timing test made fair, a ruff step in the gate, and the kit's attribution fix (phobos-modkit 1.233.1, item 11).
-Items 3, 4 and 6 to 10 are not built yet; item 5 waits for the owner's answer on the Decisions page
+Item 6 is built in a narrower form: the gate's "words" step (phobos-modkit 1.234.0). Items 3, 4 and 7 to 10 are not built yet; item 5 waits for the owner's answer on the Decisions page
 (`game-run-findings-block-commits`).
 
 The owner, 13 Dec 2026: **"Is there anything more we can do to improve our gate process, our CI/CD, etc.? I wish to potentially catch
@@ -63,7 +63,7 @@ of these changes, eventually?"). The "would have caught" column is the agent's e
 | 3 | Checks that ask whether a file exists read what git will commit, or the commit guard runs the quick Python steps on a copy of what is staged | 9 of the 15 CI failures | kit first | Not built |
 | 4 | The start-up run for our mods alone also starts a game (a new colony, or the standard save), not only the main menu ([smoke run design](smoke-run-design.md)) | This fault; faults on load, about 15 | kit first | Not built |
 | 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Waiting on the owner**: Decisions page, `game-run-findings-block-commits` |
-| 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Not built |
+| 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Built, narrower (1.234.0): see As built |
 | 7 | Every field of something that saves is saved, or marked as not saved | About 4, more over time | here (`scripts/_csharp.py`) | Not built; noisy at first, an allow-list settles it |
 | 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | Not built |
 | 9 | Small data checks: every tab of ours listed in a Def, a building with an interaction cell rotatable, no kit offered twice | About 5 | here | Not built |
@@ -85,6 +85,16 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
 - **Item 12.** The "python lint" step in `config/gate.json` runs `ruff check scripts tests assets --no-cache` with the rules in
   `ruff.toml`: a file that does not parse, an undefined name, a name defined twice, a repeated dictionary key, a comparison that is
   always the same, and pylint's errors. All 290 files passed on the first run, in a tenth of a second. CI installs ruff 0.16.0.
+
+- **Item 6.** The gate's "words" step runs `words check` (phobos-modkit 1.234.0). It fails on three findings that are wrong whatever a
+  text means: words `config/words.json` says to avoid (its patterns hold "(authored)", version numbers and modder words), a text nothing
+  asks for, and the new `repeated`, a word twice in a row in the same case, never across a placeholder. A text that is right anyway is
+  accepted in `config/words.json`'s `accept`, with why; an accept that excuses nothing is named. On its first run over 17,726 texts it
+  failed on one: "goes in in better condition" in the bay trips setting, reworded in Framework 0.659.2. **Narrower than planned,
+  agent's choice:** rendering each text with sample values was tried on the doubled words and dropped. Matching a text's opening against
+  another text's words gave 293 false alarms, and the real case ("Year of the Year of", made by the code joining two texts that are
+  right alone) needs the code that joins them, not the texts. Empty brackets (`bracket-hole`, 118 today) stay a report in `words list`,
+  too many to fail on until they are worked through.
 
 ## What a next game would need
 
