@@ -106,6 +106,16 @@
     <grade>Priority</grade>
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
 
+  <!-- A war of ours begun between two of the world's factions from their tension (WA3, Radio 0.458.0): news of the world, routine by default,
+       as the player may choose in the mail's settings. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_WarNews</defName>
+    <label>war news</label>
+    <description>Two of the world's factions have gone to war with each other.</description>
+    <groupLabel>wars</groupLabel>
+    <grade>Routine</grade>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
   <!-- A World War to come (WW4, WW9, Radio 0.428.0): join a side or stay out, until the prelude ends. -->
   <LetterDef ParentName="CustomChoiceLetterBase">
     <defName>PhobosRadio_WorldWarPrelude</defName>

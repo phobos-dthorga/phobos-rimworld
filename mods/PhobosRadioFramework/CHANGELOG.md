@@ -5,6 +5,42 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.458.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.667.0. Two settings are new, on the settings page Calling other people, under Other factions, beside World
+wars may begin: Wars may begin among the world's factions (on), and How warlike the world is (Grudges and hard borders).
+
+### Added
+
+- **A war begins** (wars of ours, step 2): at each quadrum's turn, two neighbouring factions whose tension has reached the line you chose go
+  to war, when the stronger along their border is at least a quarter stronger than the other, no truce holds between them and it is losing
+  no world war. The stronger declares, over the largest part of their tension (their border, towns lost to each other, hunger, their faiths
+  or old ill will). Their goodwill falls to -100, so the game makes them hostile. Pirates never begin one, and no war begins here with your
+  colony or a client state of yours: those wars come later.
+- **War news**: a war begun is told by a notice of a new kind, war news (quiet by default; louder in the mail's settings), by a line in the
+  radio log's world news, and by "War on the border" in the gazette.
+- **How warlike the world is**, a setting with three choices, each explained when you hover over it: Quiet (a tension of 0.6: wars almost
+  only where towns were taken from each other), Grudges and hard borders (0.5, the default: old losses, and long hostile borders where a
+  faith of conquest presses) and Restless (0.4: any long border pressing on another).
+- **Wars may begin among the world's factions**, a setting, on. Off, no war begins between other factions; wars already begun go on.
+- **A War column** in Tensions between neighbours: whether each pair is at war, or would go to war at the quadrum's turn, and if not, why
+  not (under the line, no hope, losing another war, a truce, allies in the world war, your own quarrel, a client state, goodwill a quest
+  holds, or the setting off). The dev action is now Wars: measure tension now and begin wars, and Wars: show tension between neighbours
+  writes each pair's standing.
+
+### Changed
+
+- **A world war grows only from a war on the list**: until now every pair of hostile neighbours could grow into one, as a stand-in until
+  wars began from tension. Now a world war grows from a war begun this way, or carried across from the old treaties.
+- **Being hostile is no longer being at war, once the first war begins** in a game that never had the old treaties: from then on only the
+  wars on the list count, for the living economy's war days, strikes from the sky and supply contracts' enemies. A game moved off the old
+  treaties already counted this way.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version, the wars begun stay on the list and are fought there as hostile pairs, but who began each
+  and the goodwill from before it are forgotten.
+
 ## [0.457.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.665.0. No setting is new or changed.

@@ -488,6 +488,8 @@ public static class WarStage
     public const string Prelude = "prelude", Began = "began", Peace = "peace", Ceasefire = "ceasefire", Cooled = "cooled";
     /// <summary>Two neighbours' tension past half (WA10, Radio 0.456.0).</summary>
     public const string Tension = "tension";
+    /// <summary>A war of ours begun from tension between two factions (WA10, Radio 0.458.0).</summary>
+    public const string Declared = "declared";
 }
 
 public static class GazetteDefOf

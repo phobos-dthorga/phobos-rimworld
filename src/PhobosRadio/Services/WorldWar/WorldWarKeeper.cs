@@ -151,8 +151,7 @@ public static partial class WorldWarKeeper
     /// <summary>Each bloc's weariness (WW6), its hardship counted on, and how the war stands.</summary>
     static WorldWarEnd Measure(PhobosWorldWar war, int now)
     {
-        var holders = new Dictionary<int, Faction?>();
-        foreach (Settlement town in Find.WorldObjects.Settlements) holders[town.ID] = TownHolders.Of(town);
+        Dictionary<int, Faction?> holders = Holders();
         BlocWeariness first = Weariness(war.first, war.second, holders, war), second = Weariness(war.second, war.first, holders, war);
         int stillFor = (now - (war.lastMoved >= 0 ? war.lastMoved : war.begun)) / GenDate.TicksPerQuadrum;
         WorldWarEnd end = WorldWarRule.End(first, second, stillFor, F);
@@ -162,10 +161,31 @@ public static partial class WorldWarKeeper
         return end;
     }
 
+    /// <summary>Every town's holder now, by world-object ID.</summary>
+    static Dictionary<int, Faction?> Holders()
+    {
+        var holders = new Dictionary<int, Faction?>();
+        foreach (Settlement town in Find.WorldObjects.Settlements) holders[town.ID] = TownHolders.Of(town);
+        return holders;
+    }
+
+    /// <summary>The share of a bloc's starting towns it has lost (WW6): a starting town gone from the map is counted lost, as it is no longer the bloc's.</summary>
+    static double LostShare(PhobosBloc bloc, PhobosBloc other, Dictionary<int, Faction?> holders) => WorldWarRule.Share(
+        bloc.startingTowns.Count(id => !holders.TryGetValue(id, out Faction? holder) || holder != null && other.Has(holder)), bloc.startingTowns.Count);
+
+    /// <summary>
+    /// How much of what each bloc of the World War of ours began with it has lost now, or null with none fought: what tells a faction losing it, which
+    /// begins no other war (WA3). Reads only.
+    /// </summary>
+    public static (double First, double Second)? LostShares()
+    {
+        if (Fought is not { } war) return null;
+        Dictionary<int, Faction?> holders = Holders();
+        return (LostShare(war.first, war.second, holders), LostShare(war.second, war.first, holders));
+    }
+
     static BlocWeariness Weariness(PhobosBloc bloc, PhobosBloc other, Dictionary<int, Faction?> holders, PhobosWorldWar war)
     {
-        // A starting town gone from the map is counted lost, as it is no longer the bloc's.
-        int lost = bloc.startingTowns.Count(id => !holders.TryGetValue(id, out Faction? holder) || holder != null && other.Has(holder));
         int taken = other.startingTowns.Count(id => holders.TryGetValue(id, out Faction? holder) && holder != null && bloc.Has(holder));
         int held = 0, hard = 0;
         foreach (Settlement town in Find.WorldObjects.Settlements)
@@ -175,7 +195,7 @@ public static partial class WorldWarKeeper
             if (ClientStates.VerdictOf(town) < 0) hard++;
         }
         bloc.hardRun = WorldWarRule.HardRunAfter(bloc.hardRun, WorldWarRule.Share(hard, held), F);
-        return new BlocWeariness(WorldWarRule.Share(lost, bloc.startingTowns.Count), bloc.hardRun, WorldWarRule.Share(taken, other.startingTowns.Count));
+        return new BlocWeariness(LostShare(bloc, other, holders), bloc.hardRun, WorldWarRule.Share(taken, other.startingTowns.Count));
     }
 
     // ---- A battle the colony wins (WW5) ----
@@ -485,6 +505,8 @@ public static class WorldWarDefOf
     public static LetterDef PhobosRadio_WorldWarTowns = null!;
     public static LetterDef PhobosRadio_WorldWarPrelude = null!;
     public static Phobos.Framework.Notices.PhobosNoticeKindDef PhobosRadio_WorldWarNews = null!;
+    /// <summary>A war of ours begun between two of the world's factions (WA3, Radio 0.458.0).</summary>
+    public static Phobos.Framework.Notices.PhobosNoticeKindDef PhobosRadio_WarNews = null!;
 
     static WorldWarDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldWarDefOf));
 }

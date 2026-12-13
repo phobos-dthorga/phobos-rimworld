@@ -33,6 +33,33 @@ public sealed class WarFigures
     public float pastHalf = 0.5f;
     /// <summary>How much goodwill a pair past half loses each quadrum: a little, so trade and the game's own relations feel it first.</summary>
     public int goodwillFall = 5;
+
+    // A war begins (WA3, WA13): the line is the player's choice, "How warlike the world is".
+    /// <summary>
+    /// The tension a pair must reach for a war to begin, by the setting's three choices: Quiet, Grudges and hard borders (the default, the owner's
+    /// 0.5 of 13 Dec 2026), and Restless. Tried on PG22 at 0.6, 0.5 and 0.4: 2, 7 and 10 pairs of other factions past the line.
+    /// </summary>
+    public float quietLine = 0.6f, grudgesLine = 0.5f, restlessLine = 0.4f;
+    /// <summary>
+    /// Hope: how many times the other's strength along their shared front the side that would begin a war must have. A quarter more, so a war is begun
+    /// by the side that expects to win it, never by an even match.
+    /// </summary>
+    public float hopeMargin = 1.25f;
+    /// <summary>A faction that has lost this share of what it began a war with is losing it, and starts no other (WA3).</summary>
+    public float losingShare = 0.25f;
+    /// <summary>Goodwill set between two factions when a war of ours begins between them: as a World War sets it across its blocs (WW8).</summary>
+    public int warGoodwill = -100;
+}
+
+/// <summary>How warlike the world is (WA13): the player's choice of the line a pair's tension must pass for a war to begin. Saved by name.</summary>
+public enum Warlike
+{
+    /// <summary>Wars almost only where towns were taken from each other.</summary>
+    Quiet,
+    /// <summary>Old losses, and long hostile borders where a faith of conquest presses: the default.</summary>
+    Grudges,
+    /// <summary>Any pressing border.</summary>
+    Restless,
 }
 
 /// <summary>What a pair's tension is made of (WA1), each part already weighed, so they add up to the whole.</summary>
@@ -116,4 +143,55 @@ public static class WarTensionRule
 
     /// <summary>Whether a pair's tension is past half (<see cref="WarFigures.pastHalf"/>): its goodwill falls each quadrum, and its quarrel is news.</summary>
     public static bool PastHalf(double tension, WarFigures f) => tension >= f.pastHalf;
+
+    /// <summary>The line a pair's tension must reach for a war to begin (WA3), by the player's choice (WA13).</summary>
+    public static double Line(Warlike warlike, WarFigures f) => warlike switch
+    {
+        Warlike.Quiet => f.quietLine,
+        Warlike.Restless => f.restlessLine,
+        _ => f.grudgesLine,
+    };
+
+    /// <summary>Whether a pair's tension has reached the line for a war to begin.</summary>
+    public static bool PastLine(double tension, Warlike warlike, WarFigures f) => tension >= Line(warlike, f);
+
+    /// <summary>
+    /// Whether the side that would begin a war has hope (WA3): along their shared front it is at least <see cref="WarFigures.hopeMargin"/> times as
+    /// strong as the other, no truce holds between them, and it is losing no war of its own.
+    /// </summary>
+    public static bool Hope(double own, double other, bool truce, bool losing, WarFigures f) =>
+        !truce && !losing && own > 0.0 && own >= Math.Max(0.0, other) * f.hopeMargin;
+
+    /// <summary>Whether a faction that has lost so much of what it began a war with is losing it (WA3): a quarter or more.</summary>
+    public static bool Losing(double lostShare, WarFigures f) => lostShare >= f.losingShare;
+
+    /// <summary>
+    /// Which side of a pair would begin their war (WA3): the one stronger along their shared front, 1 for the first and 2 for the second, or 0 when
+    /// neither has hope. Only the stronger can have hope, since hope is being a quarter stronger.
+    /// </summary>
+    public static int Starter(double strengthA, double strengthB, bool truce, bool losingA, bool losingB, WarFigures f) =>
+        strengthA >= strengthB
+            ? Hope(strengthA, strengthB, truce, losingA, f) ? 1 : 0
+            : Hope(strengthB, strengthA, truce, losingB, f) ? 2 : 0;
+
+    /// <summary>What a war begun from a pair's tension is over, as the war list keeps it: the largest part's name.</summary>
+    public static string CauseWord(TensionCause cause) => cause switch
+    {
+        TensionCause.Losses => "losses",
+        TensionCause.Hunger => "hunger",
+        TensionCause.Faith => "faith",
+        TensionCause.Goodwill => "goodwill",
+        _ => "border",
+    };
+
+    /// <summary>The cause a war list's word names, or null for a war not begun from tension (one carried across, or a truce kept).</summary>
+    public static TensionCause? CauseOf(string word) => word switch
+    {
+        "border" => TensionCause.Border,
+        "losses" => TensionCause.Losses,
+        "hunger" => TensionCause.Hunger,
+        "faith" => TensionCause.Faith,
+        "goodwill" => TensionCause.Goodwill,
+        _ => null,
+    };
 }

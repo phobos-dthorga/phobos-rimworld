@@ -19,8 +19,8 @@ the move's one button with the mercenaries, the marks on people and the check af
 also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
-Framework 0.664.0; [as built](#slice-6-as-built)). Not yet: a war begins (WA3, WA13), fronts, ending, the colony's own wars and clients
-in wars (WA4 to WA11).
+Framework 0.664.0), and step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
+0.667.0; [as built](#slice-6-as-built)). Not yet: fronts, ending, the colony's own wars and clients in wars (WA4 to WA11).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -634,8 +634,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
 ## Slice 6: wars of ours, designed (13 Dec 2026)
 
 The owner's go: "Go ahead with the wars design while I test" [O], after slice 4's move was built. Rows WA1 to WA13 fill in
-[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1 and WA2 are built** (Radio Framework 0.456.0,
-[as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
+[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1, WA2 and WA3 are built**, with two of WA13's
+settings (Radio Framework 0.456.0 and 0.458.0, [as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
 
 ### Gotchas first
 
@@ -800,7 +800,38 @@ Def (`wars`), every one [A].
   the towns held by factions that may be a pair, with the game's quick distance; then a walk of the loss ledger for each pair found.
   Nothing per tick. Not yet measured with `perf.py`: the hand-off measures after steps 3 and 5.
 
-## An order of slices [A]
+**Step 2: a war begins (WA3, WA13's first two settings, WA10's next lines; Radio Framework 0.458.0, Framework 0.667.0).**
+
+- **The rule** is in `WarTensionRule` (`Line`, `PastLine`, `Hope`, `Starter`, `Losing`), with tests; the beginning is `WarTensions.Begin`,
+  at the end of the same quadrum's turn as the tension it reads, the tensest pairs first. The war goes on our list with the starter as its
+  first side, its cause the largest part's word ("border", "losses", "hunger", "faith", "goodwill"; `CauseWord` and `CauseOf`).
+- **Relations** [A]: the pair's goodwill is set to -100, as a World War sets it across its blocs (WW8), through `WarRelations.Declare`, and
+  the goodwill and standing from before are kept on the war (`PhobosWar.before`) for its peace (step 4) to give back. A pair whose goodwill
+  a quest holds is shown "held" and begins no war [A]: a war the game would not let turn them hostile would be a war nobody saw.
+- **Who may begin one** [A]: two other factions only. A pair with the colony is shown as its own (step 5, behind the third setting), and a
+  pair with a client of the colony as the client's (step 6: a client goes to war only on the colony's order). Allies on one side of a World
+  War of ours begin none while it is fought [A]. **No cap on wars at once** (the design): one faction may begin several in one quadrum while
+  step 3 has not yet split its strength between them.
+- **Losing, for now** [A]: a faction is losing when its bloc of a World War of ours has lost a quarter of its starting towns
+  (`WorldWarKeeper.LostShares`, which shares the count with the World War's weariness). An ordinary war's weariness comes with its ending
+  (step 4) and counts then.
+- **The third setting waits for step 5** [A]: "Factions may declare war on the colony" is added when it is read, so its explanation is
+  true from the day it is shown. The hand-off had all three added now.
+- **Told** [A] by a notice of its own kind, **war news** (`PhobosRadio_WarNews`, routine, so a quiet line unless the player chooses louder
+  in the mail's settings), a line in the radio log's world news, and the gazette's "War on the border" (`WarStage.Declared`). A war begun
+  in the first measure of a save is told too: unlike an old quarrel, it is new.
+- **Shown**: the tensions window gains a War column, each pair's standing (`WarStanding`: at war, soon, no hope, losing, a truce, allied,
+  yours, a client, held, off, or under the line) with why in its tooltip, worked out by `WarTensions.StandingOf` from the setting as it is
+  now. The dev action is now **Wars: measure tension now and begin wars**, and **show tension** writes each pair's standing.
+- **WW4's stand-in is retired**: `WorldWarKeeper.Wars` in `WorldWarKeeper.Growth.cs` reads only the wars on our list, fought between two
+  factions that may lead a side. WA12's check (a World War still grows from listed wars through goodwill) is the same code with the list
+  as its only source.
+- **Once the first war begins, our list says who is at war** (`GameComponent_PhobosWars.Keeping`), in a game that never had RimPacts: from
+  then on a hostile pair off the list is not at war for `FactionWars.AtWar`'s readers (the economy's war days, the living sky's strikes,
+  supply contracts' enemies). This is the design's [C] gotcha, now in play; `FactionWars.AtWar` keeps its shape.
+- **Cost, as built** [C, our code]: nothing new is measured. The beginning reads the pairs the quadrum's tension already measured, plus, per
+  pair, a walk of the war list for a truce and, while a World War is fought, one pass over the world's towns for the blocs' losses.
+
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
 2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel). **Built, Radio Framework 0.411.0.**

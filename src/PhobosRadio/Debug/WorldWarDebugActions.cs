@@ -141,21 +141,28 @@ public static class WorldWarDebugActions
                 + ", losses " + pair.parts.Losses.ToString("0.000") + " (" + pair.lostByA.ToString("0.0") + " and " + pair.lostByB.ToString("0.0") + " lost)"
                 + ", faith " + pair.parts.Faith.ToString("0.000") + ", goodwill " + pair.parts.Goodwill.ToString("0.000") + " (" + pair.goodwill + ")"
                 + "; stronger " + pair.Stronger.Name + ", hope " + (System.Math.Max(pair.strengthA, pair.strengthB) / System.Math.Max(1e-9, System.Math.Min(pair.strengthA, pair.strengthB))).ToString("0.00")
-                + "; over " + pair.parts.Cause + ".");
+                + "; over " + pair.parts.Cause + "; war: " + WarTensions.StandingOf(pair) + ".");
         int past = pairs.Count(pair => WarTensionRule.PastHalf(pair.Tension, WarTensions.F));
-        Say(pairs.Count + " pairs of neighbours meet; " + past + " are past half. Each pair's parts are in the log (tick " + ticks + ").");
+        int ready = pairs.Count(pair => WarTensions.StandingOf(pair) == WarStanding.WouldBegin);
+        Say(pairs.Count + " pairs of neighbours meet; " + past + " are past half; " + ready + " would go to war at the line of " + WarTensions.Line.ToString("0.##")
+            + ". Each pair's parts are in the log (tick " + ticks + ").");
     }
 
-    /// <summary>The quadrum's measure of tension now (WA1, WA2): goodwill falls for pairs past half, and a newly past pair is told.</summary>
-    [DebugAction(Category, "Wars: measure tension now, as at a quadrum's turn (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    /// <summary>
+    /// The quadrum's measure of tension now (WA1, WA2, WA3): goodwill falls for pairs past half, a newly past pair is told, and each pair past the line
+    /// whose stronger side has hope goes to war.
+    /// </summary>
+    [DebugAction(Category, "Wars: measure tension now and begin wars, as at a quadrum's turn (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void MeasureTension()
     {
         if (Refused()) return;
         int losses = GameComponent_PhobosWars.Current?.Losses.Count ?? 0;
+        int fought = GameComponent_PhobosWars.Current?.Wars.Count(static war => war.Fought) ?? 0;
         if (!WarTensions.TurnNow()) { Say("Tension was not measured: nothing changed."); return; }
         int past = WarTensions.Now.Count(pair => WarTensionRule.PastHalf(pair.Tension, WarTensions.F));
-        Say("Tension measured: " + WarTensions.Now.Count + " pairs meet, " + past + " past half; old losses on the ledger: "
-            + (GameComponent_PhobosWars.Current?.Losses.Count ?? 0) + " (" + losses + " before).");
+        int foughtNow = GameComponent_PhobosWars.Current?.Wars.Count(static war => war.Fought) ?? 0;
+        Say("Tension measured: " + WarTensions.Now.Count + " pairs meet, " + past + " past half; wars fought on our list: " + foughtNow + " (" + fought
+            + " before); old losses on the ledger: " + (GameComponent_PhobosWars.Current?.Losses.Count ?? 0) + " (" + losses + " before).");
     }
 
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]

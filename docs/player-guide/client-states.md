@@ -194,12 +194,41 @@ other have a **tension** from 0 to 1. There are no dice: it is made of five thin
 
 **Past half**, two other factions lose 5 goodwill with each other each quadrum, and the radio log's world news and your gazette tell of
 their quarrel once, the quadrum it first passes half. A faction quarrelling with **your colony** is told too, but your goodwill with anyone
-never moves from tension. Pirates and others who never make peace are left out, and so are your client states with you. **No war begins
-from tension yet**: that comes next.
+never moves from tension. Pirates and others who never make peace are left out, and so are your client states with you.
+
+### When a war begins
+
+At a quadrum's turn, two other factions whose tension has reached **the line you chose** go to war, if the stronger along their border
+has **hope**:
+
+- it is at least **a quarter stronger** than the other along their border;
+- **no truce** holds between them;
+- it is **not losing** a world war (a quarter of its side's towns lost).
+
+The stronger declares, over the largest part of their tension. Their goodwill falls to -100, so they turn hostile. You hear of it in a
+**war news** notice, the radio log and the gazette ("War on the border"). Pirates never start one. No war begins this way with your
+colony or your client states: those come later.
+
+**The line is a setting**, **How warlike the world is**, in the Radio Framework's settings (Calling other people, under Other factions):
+
+| Choice | Tension | Wars |
+| --- | --- | --- |
+| **Quiet** | 0.6 | almost only where towns were taken from each other |
+| **Grudges and hard borders** (the default) | 0.5 | over old losses, and long hostile borders where a faith of conquest presses |
+| **Restless** | 0.4 | any long border pressing on another |
+
+**Wars may begin among the world's factions** (on) turns it off: no new war between other factions, though wars already begun go on.
+
+**Gotcha:** in a game that never had RimPacts, once the first war begins, **only the wars on the list count as wars**. Two factions that are
+hostile but not at war no longer count as at war for the economy's war days, strikes from the sky or supply contracts. A game moved off
+RimPacts already worked this way.
+
+### The window
 
 On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with its five parts.
 Hover over a column heading for what it counts, and over a row for the facts: towns on the border, how many are in hard times, towns lost
-each way, their faiths and goodwill, and which side is stronger along the border.
+each way, their faiths and goodwill, and which side is stronger along the border. The **War** column says whether they are at war, or go
+to war at the next quadrum's turn (**soon**), and if not, why not; hover over it for the reason.
 
 ## Moving off RimPacts
 

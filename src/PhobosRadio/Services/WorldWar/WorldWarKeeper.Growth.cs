@@ -35,40 +35,19 @@ public static partial class WorldWarKeeper
     /// <summary>The World War to come, in its prelude, or null.</summary>
     public static WarPrelude? Prelude => StandsDown ? null : GameComponent_PhobosWarEngine.Current?.prelude;
 
-    /// <summary>
-    /// Whether two factions could ever make peace (the owner's card of 13 Dec 2026, "Hostile neighbours"): neither is a permanent enemy by its kind,
-    /// nor beaten, hidden or without goodwill; the game's own test of whether their goodwill can move.
-    /// </summary>
-    static bool MayMakePeace(Faction a, Faction b) => !a.defeated && !b.defeated && !a.Hidden && !b.Hidden && a.HasGoodwill && b.HasGoodwill
-        && a.CanChangeGoodwillFor(b, -1);
-
     /// <summary>Whether a faction may be a war's own side as it grows: never the colony (it is asked, WW9) nor one of its clients (they follow it, WW10).</summary>
     static bool MayLead(Faction faction) => !faction.IsPlayer && !faction.defeated && !faction.Hidden && faction.def.humanlikeFaction && ClientStates.Of(faction) == null;
 
     /// <summary>
-    /// The wars a World War may grow from (WW4): those on our list, and, until the wars slice gives us wars of their own (the owner's card of 13 Dec
-    /// 2026), every pair of hostile neighbours: hostile, able to make peace, not at truce, with towns within a front's reach of each other.
+    /// The wars a World War may grow from (WW4): those on our list, fought between two factions that may lead a side. Until Radio 0.458.0 every pair
+    /// of hostile neighbours counted too, as a stand-in (the owner's card of 13 Dec 2026, "until the wars slice"); wars now begin from tension (WA3),
+    /// so a World War grows only from a war begun or carried.
     /// </summary>
-    static List<(Faction A, Faction B)> Wars(GameComponent_PhobosWars store, int now)
+    static List<(Faction A, Faction B)> Wars(GameComponent_PhobosWars store)
     {
         var wars = new List<(Faction, Faction)>();
         foreach (PhobosWar war in store.Wars)
             if (war is { Fought: true, a: { } a, b: { } b } && MayLead(a) && MayLead(b)) wars.Add((a, b));
-        var towns = new Dictionary<Faction, List<PlanetTile>>();
-        foreach (Settlement town in Find.WorldObjects.Settlements)
-            if (TownHolders.Of(town) is { } holder && MayLead(holder))
-            {
-                if (!towns.TryGetValue(holder, out List<PlanetTile>? tiles)) towns[holder] = tiles = new List<PlanetTile>();
-                tiles.Add(town.Tile);
-            }
-        List<Faction> leaders = towns.Keys.OrderBy(static f => f.loadID).ToList();
-        for (int i = 0; i < leaders.Count; i++)
-        for (int j = i + 1; j < leaders.Count; j++)
-        {
-            Faction a = leaders[i], b = leaders[j];
-            if (!a.HostileTo(b) || !MayMakePeace(a, b) || store.InTruce(a, b, now) || wars.Contains((a, b))) continue;
-            if (towns[a].Any(x => towns[b].Any(y => WorldPlaces.TilesApart(x, y) < F.frontTiles))) wars.Add((a, b));
-        }
         return wars;
     }
 
@@ -102,7 +81,7 @@ public static partial class WorldWarKeeper
         int now = Find.TickManager.TicksGame;
         (Faction A, Faction B)? best = null;
         double most = 0;
-        foreach ((Faction a, Faction b) in Wars(store, now))
+        foreach ((Faction a, Faction b) in Wars(store))
         {
             (int drawn, int all) = TownsDrawn(a, b);
             if (!WorldWarRule.Grows(drawn, all, F)) continue;

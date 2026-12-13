@@ -419,6 +419,13 @@ public class RadioSettings : ModSettings
     /// two factions may grow into a World War of ours, with a prelude and the colony's choice to join or stay out. Risk moderate. Never while RimPacts
     /// is active. On.</summary>
     public bool worldWarsMayBegin = true;
+    /// <summary>Wars may begin among the world's factions (Radio 0.458.0; client-states-wars-diplomacy.md, WA13): a pair of other factions whose tension
+    /// passes the line, the stronger with hope, goes to war. Risk low: it changes the world around the colony, never its homes. Off, none begins between
+    /// other factions; wars already begun go on. On.</summary>
+    public bool warsMayBegin = true;
+    /// <summary>How warlike the world is (Radio 0.458.0; WA13, the owner's words of 13 Dec 2026: "This should most definitely be a setting with
+    /// explanations given for each and 0.5 is the default"): the line a pair's tension must pass for a war to begin. Grudges and hard borders (0.5).</summary>
+    public Phobos.Framework.Rules.Warlike warlike = Phobos.Framework.Rules.Warlike.Grudges;
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
@@ -554,6 +561,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref gazetteStencils, "gazetteStencils", true);
         Scribe_Values.Look(ref clientStates, "clientStates", true);
         Scribe_Values.Look(ref worldWarsMayBegin, "worldWarsMayBegin", true);
+        Scribe_Values.Look(ref warsMayBegin, "warsMayBegin", true);
+        Scribe_Values.Look(ref warlike, "warlike", Phobos.Framework.Rules.Warlike.Grudges);
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
@@ -715,6 +724,10 @@ public class RadioMod : SettingsBookMod
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
         Tick("radio.clientStates", "PhobosRadio_SettingClientStates", () => Settings.clientStates, x => Settings.clientStates = x, defaults.clientStates);
         Tick("radio.worldWarsMayBegin", "PhobosRadio_SettingWorldWarsMayBegin", () => Settings.worldWarsMayBegin, x => Settings.worldWarsMayBegin = x, defaults.worldWarsMayBegin);
+        Tick("radio.warsMayBegin", "PhobosRadio_SettingWarsMayBegin", () => Settings.warsMayBegin, x => Settings.warsMayBegin = x, defaults.warsMayBegin);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.warlike", this, () => "PhobosRadio_SettingWarlike".Translate(), WarlikeTip,
+            () => Settings.warlike, x => Settings.warlike = x, defaults.warlike, (Phobos.Framework.Rules.Warlike[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.Warlike)),
+            x => ("PhobosRadio_Warlike" + x).Translate());
         Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
         Tick("radio.supplyContracts", "PhobosRadio_SettingSupplyContracts", () => Settings.supplyContracts, x => Settings.supplyContracts = x, defaults.supplyContracts);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
@@ -734,6 +747,26 @@ public class RadioMod : SettingsBookMod
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
         Tick("radio.orbitalHomesCircle", "PhobosRadio_SettingOrbitalHomesCircle", () => Settings.orbitalHomesCircle, x => Settings.orbitalHomesCircle = x,
             defaults.orbitalHomesCircle);
+    }
+
+    /// <summary>How warlike the world is (WA13): the setting's explanation, its three lines from the rules Def.</summary>
+    static string WarlikeTip()
+    {
+        Phobos.Framework.Rules.WarFigures f = RadioRulesDef.Current.wars;
+        return "PhobosRadio_SettingWarlikeDesc".Translate(f.quietLine.ToString("0.##").Named("QUIET"), f.grudgesLine.ToString("0.##").Named("GRUDGES"),
+            f.restlessLine.ToString("0.##").Named("RESTLESS")).Resolve();
+    }
+
+    /// <summary>One choice of how warlike the world is, explained, with its line from the rules Def.</summary>
+    static string WarlikeChoiceTip(Phobos.Framework.Rules.Warlike warlike)
+    {
+        string line = Phobos.Framework.Rules.WarTensionRule.Line(warlike, RadioRulesDef.Current.wars).ToString("0.##");
+        return warlike switch
+        {
+            Phobos.Framework.Rules.Warlike.Quiet => "PhobosRadio_WarlikeQuietDesc".Translate(line.Named("LINE")).Resolve(),
+            Phobos.Framework.Rules.Warlike.Restless => "PhobosRadio_WarlikeRestlessDesc".Translate(line.Named("LINE")).Resolve(),
+            _ => "PhobosRadio_WarlikeGrudgesDesc".Translate(line.Named("LINE")).Resolve(),
+        };
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -945,6 +978,11 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingClientStates".Translate(), ref s.clientStates, Defaults.clientStates, "PhobosRadio_SettingClientStatesDesc".Translate());
         // Radio 0.428.0: a war may grow into a World War of ours (WW12), on (the owner's card of 12 Dec 2026: "Grow from a war, setting on").
         list.Check("PhobosRadio_SettingWorldWarsMayBegin".Translate(), ref s.worldWarsMayBegin, Defaults.worldWarsMayBegin, "PhobosRadio_SettingWorldWarsMayBeginDesc".Translate());
+        // Radio 0.458.0: wars of ours between two factions, from their tension (WA3, WA13), on; and how warlike the world is, each choice explained.
+        list.Check("PhobosRadio_SettingWarsMayBegin".Translate(), ref s.warsMayBegin, Defaults.warsMayBegin, "PhobosRadio_SettingWarsMayBeginDesc".Translate());
+        list.Radio("PhobosRadio_SettingWarlike".Translate(), ref s.warlike, Defaults.warlike,
+            (Phobos.Framework.Rules.Warlike[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.Warlike)), w => ("PhobosRadio_Warlike" + w).Translate(),
+            WarlikeChoiceTip, tip: WarlikeTip());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.

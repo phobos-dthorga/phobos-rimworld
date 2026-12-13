@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.667.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A war remembers how it began** (wars of ours, step 2): who declared it, and the two factions' goodwill and standing from before, for its
+  peace to give back.
+- **For modders**: the rules of a war beginning in WarTensionRule (Line, PastLine, Hope, Starter, Losing, CauseWord, CauseOf), the Warlike
+  choice, WarFigures' three lines, hope margin, losing share and war goodwill, and WarRelations.Declare, which sets a war's goodwill
+  through the game's own thresholds and keeps what it was.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version forgets who began each war and the goodwill from before it.
+
 ## [0.665.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

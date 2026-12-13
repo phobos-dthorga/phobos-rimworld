@@ -21,6 +21,13 @@ public sealed class PhobosWar : IExposable
     public int ended = -1;
     /// <summary>When the truce that ended it runs out, or -1 for none.</summary>
     public int truceEnds = -1;
+    /// <summary>
+    /// Which of the two began it (WA3, Framework 0.666.0): <see cref="a"/> always, for a war begun from tension; null for one carried across or kept as
+    /// a truce.
+    /// </summary>
+    public Faction? starter;
+    /// <summary>The pair's goodwill and standing before the war set it (WA3), given back at its peace (WA6); null where the war set none.</summary>
+    public PhobosGoodwillBefore? before;
 
     public PhobosWar() { }
 
@@ -44,6 +51,8 @@ public sealed class PhobosWar : IExposable
         Scribe_Values.Look(ref cause, "cause", "");
         Scribe_Values.Look(ref ended, "ended", -1);
         Scribe_Values.Look(ref truceEnds, "truceEnds", -1);
+        Scribe_References.Look(ref starter, "starter");
+        Scribe_Deep.Look(ref before, "before");
     }
 }
 
@@ -490,6 +499,21 @@ public static class WarRelations
             Seen.Note("framework.war-relations-restored", null, restored + " of " + kept + " pairs given back",
                 values: new[] { new KeyValuePair<string, double>("pairs", restored), new KeyValuePair<string, double>("kept", kept) });
         return restored;
+    }
+
+    /// <summary>
+    /// Sets a war's relations when it begins (WA3): both sides to <paramref name="goodwill"/>, keeping what they had for its peace, and the game's own
+    /// thresholds then make them hostile. Never between the colony and another (the colony's wars set their own, WA7). Whether it moved.
+    /// </summary>
+    public static bool Declare(PhobosWar war, int goodwill)
+    {
+        if (war is not { a: { } a, b: { } b } || a.IsPlayer || b.IsPlayer || a.RelationWith(b, allowNull: true) is not { } relation) return false;
+        int goal = System.Math.Clamp(goodwill, WorldWarRule.GoodwillLeast, WorldWarRule.GoodwillMost);
+        if (goal == relation.baseGoodwill || !a.CanChangeGoodwillFor(b, goal - relation.baseGoodwill)) return false;
+        war.before ??= new PhobosGoodwillBefore(a, b, relation.baseGoodwill, relation.kind);
+        bool moved = Set(a, b, goal, null);
+        Recalculate();
+        return moved;
     }
 
     /// <summary>

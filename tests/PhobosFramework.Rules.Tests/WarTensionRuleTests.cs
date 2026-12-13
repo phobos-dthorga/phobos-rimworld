@@ -108,4 +108,81 @@ public class WarTensionRuleTests
     [InlineData(2, 0.0, 4, true, 12, 0.438)]
     public void TheRuleGivesTheScratchRunsTension(int facing, double hunger, double lost, bool faith, int goodwill, double tension) =>
         Assert.Equal(tension, WarTensionRule.Parts(facing, hunger, 0.0, lost, faith, faith, goodwill, F).Total, 3);
+
+    // ---- A war begins (WA3, WA13) ----
+
+    [Theory]
+    [InlineData(Warlike.Quiet, 0.6)]
+    [InlineData(Warlike.Grudges, 0.5)]
+    [InlineData(Warlike.Restless, 0.4)]
+    public void EachChoiceHasItsLine(Warlike warlike, double line) => Assert.Equal(line, WarTensionRule.Line(warlike, F), 5);
+
+    [Fact]
+    public void AnUnknownChoiceTakesTheDefaultLine() => Assert.Equal(0.5, WarTensionRule.Line((Warlike)99, F), 5);
+
+    [Theory]
+    // The scratch run's pairs against the three lines: 0.583 passes 0.5 and 0.4 but not 0.6; 0.438 passes only the restless line.
+    [InlineData(0.800, true, true, true)]
+    [InlineData(0.583, false, true, true)]
+    [InlineData(0.525, false, true, true)]
+    [InlineData(0.5, false, true, true)]
+    [InlineData(0.438, false, false, true)]
+    [InlineData(0.39, false, false, false)]
+    public void ATensionPassesTheLinesItReaches(double tension, bool quiet, bool grudges, bool restless)
+    {
+        Assert.Equal(quiet, WarTensionRule.PastLine(tension, Warlike.Quiet, F));
+        Assert.Equal(grudges, WarTensionRule.PastLine(tension, Warlike.Grudges, F));
+        Assert.Equal(restless, WarTensionRule.PastLine(tension, Warlike.Restless, F));
+    }
+
+    [Fact]
+    public void HopeIsAQuarterStronger()
+    {
+        Assert.True(WarTensionRule.Hope(125, 100, truce: false, losing: false, F));
+        Assert.False(WarTensionRule.Hope(124, 100, truce: false, losing: false, F));
+        // Something against nothing is hope; nothing against nothing is not.
+        Assert.True(WarTensionRule.Hope(1, 0, truce: false, losing: false, F));
+        Assert.False(WarTensionRule.Hope(0, 0, truce: false, losing: false, F));
+    }
+
+    [Fact]
+    public void ATruceOrAWarBeingLostTakesHopeAway()
+    {
+        Assert.False(WarTensionRule.Hope(300, 100, truce: true, losing: false, F));
+        Assert.False(WarTensionRule.Hope(300, 100, truce: false, losing: true, F));
+    }
+
+    [Fact]
+    public void LosingIsAQuarterLost()
+    {
+        Assert.True(WarTensionRule.Losing(0.25, F));
+        Assert.False(WarTensionRule.Losing(0.24, F));
+    }
+
+    [Fact]
+    public void TheStrongerSideStartsWhenItHasHope()
+    {
+        Assert.Equal(1, WarTensionRule.Starter(150, 100, false, false, false, F));
+        Assert.Equal(2, WarTensionRule.Starter(100, 150, false, false, false, F));
+        // An even match starts nothing.
+        Assert.Equal(0, WarTensionRule.Starter(110, 100, false, false, false, F));
+        // The stronger losing another war starts nothing, and the weaker never starts in its place.
+        Assert.Equal(0, WarTensionRule.Starter(150, 100, false, true, false, F));
+        Assert.Equal(0, WarTensionRule.Starter(100, 150, true, false, false, F));
+    }
+
+    [Theory]
+    [InlineData(TensionCause.Border)]
+    [InlineData(TensionCause.Losses)]
+    [InlineData(TensionCause.Hunger)]
+    [InlineData(TensionCause.Faith)]
+    [InlineData(TensionCause.Goodwill)]
+    public void ACausesWordNamesItBack(TensionCause cause) => Assert.Equal(cause, WarTensionRule.CauseOf(WarTensionRule.CauseWord(cause)));
+
+    [Fact]
+    public void AWarNotBegunFromTensionHasNoCause()
+    {
+        Assert.Null(WarTensionRule.CauseOf("carried"));
+        Assert.Null(WarTensionRule.CauseOf("truce"));
+    }
 }
