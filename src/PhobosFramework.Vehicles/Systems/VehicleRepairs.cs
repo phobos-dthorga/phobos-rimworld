@@ -220,7 +220,10 @@ public sealed class VehicleRepairs
     {
         // A spall liner is never mended for free, at any health and whatever the setting: only liner panels put it right, and one not
         // fitted sits at nothing by design (Framework 0.207.0; owner, 21 Nov 2026).
-        // Glass likewise: only its own goods re-glaze it (Framework 0.238.0).
+        // Glass is a part like any other (Framework 0.680.0; the owner's card of 14 Dec 2026, "Like any part", after every vehicle's glass
+        // stayed broken waiting for panes nobody kept): cracked glass is mended free, as any damaged part is; glass that is gone waits for
+        // its panes as a destroyed part waits for supplies, under the same setting. From 0.238.0 only its own goods mended it, at any damage.
+        if (part.props.key == Glass.Key) return part.Health <= 0f && Settings.destroyedPartsNeedSupplies && PlayersVehicle;
         if (OwnGoodsParts.Is(part.props.key)) return true;
         if ((part.Health > 0f && !Refitted(part)) || !Settings.destroyedPartsNeedSupplies || !PlayersVehicle) return false;
         return ReplacementOptions(part, out _).Count > 0;
@@ -331,8 +334,9 @@ public sealed class VehicleRepairs
                 pending.Add(repair);
             }
         }
-        // Cracked or broken glass (Framework 0.238.0, VG7): its own goods by the share missing, by its kind.
-        if (Glass.PartOf(comp.Vehicle) is { } glass && Glass.ReglazeGoods(comp.Vehicle, glass) is { } goods)
+        // Broken glass (Framework 0.238.0, VG7): its own goods, by its kind. Since 0.680.0 only glass that is gone, and only while destroyed
+        // parts need supplies, as PartBlocked says: cracked glass is mended free with the vehicle's other parts.
+        if (Glass.PartOf(comp.Vehicle) is { } glass && PartBlocked(glass) && Glass.ReglazeGoods(comp.Vehicle, glass) is { } goods)
         {
             var repair = new RepairWork
             {

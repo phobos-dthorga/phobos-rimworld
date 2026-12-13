@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.680.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **Vehicle glass is repaired like any other part** (the owner's card of 14 Dec 2026, "Like any part": nearly every vehicle's glass stayed
+  broken, waiting for glass panes and armoured panes nobody kept). Cracked glass is mended for free with the rest of the vehicle's
+  damage. Glass that is gone needs its panes, as a destroyed part needs its supplies, and needs nothing with Destroyed parts need
+  replacing off. Spall liners still need their panels (the owner's choice).
+
+### Save compatibility
+
+- Safe both ways. A vehicle whose glass is cracked now is mended at its next repair.
+
 ## [0.679.0] - 2026-12-14 - Draft
 
 One setting's figure changed: **Aircraft fly at real speeds between places** (Aircraft section, still on by default) now slows an

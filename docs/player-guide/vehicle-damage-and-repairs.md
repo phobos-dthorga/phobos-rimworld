@@ -145,11 +145,13 @@ it.
   **Breaking glass cuts the people behind it** (on by default) switches it.
 - **The driver slows** with cracked glass in the dark or in bad weather, and a tank with broken vision blocks crawls with the
   driver head-out. **An aircraft with a cracked canopy** loses its pressure: it flies low unless everyone aboard has oxygen.
-- **Re-glazing:** load the goods into the vehicle's cargo and a mechanic re-glazes it. **Nothing mends glass for free.**
+- **Re-glazing:** **cracked glass is mended for free** with the rest of the vehicle, like any damaged part. **Glass that is gone needs
+  its panes**, as a destroyed part needs its supplies (and needs nothing with **Destroyed parts need replacing** off): haulers bring them
+  from your stores and a mechanic re-glazes it.
 
 | Glass | Mended with |
 | --- | --- |
-| A cracked windscreen | A **laminated pane** |
+| The windscreen | A **laminated pane** |
 | Side windows | **Glass panes** |
 | Armoured glass | **Armoured panes** |
 | A tank's vision blocks | **Vision blocks** |
