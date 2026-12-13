@@ -5,7 +5,10 @@
 Item 6 is built in a narrower form: the gate's "words" step (phobos-modkit 1.234.0). Item 3 is built: the commit guard checks
 what is staged when a commit leaves files out (phobos-modkit 1.235.0). Item 4 is built, not yet run: the game runs' `colony` kind
 (Framework 0.660.0). Item 5 is built in the owner's chosen form (phobos-modkit 1.236.0): a night run's finding holds commits to
-the mod it names. Items 7 to 10 are not built yet.
+the mod it names. Item 9 is built: `tests/test_def_checks.py`, with one question for the owner
+(`buildings-that-cannot-turn`). Item 7 is built: `tests/test_saved_fields.py`, which found 12 fields a load lost, fixed in
+Framework 0.661.1, Radio Framework 0.452.1 and Farming 0.16.1, and one question for the owner (`machine-graphs-after-load`). Item 10
+is built: the gate's advisory "GitHub checks" step (phobos-modkit 1.238.0). Item 8 is measured, not built: see As built.
 
 The owner, 13 Dec 2026: **"Is there anything more we can do to improve our gate process, our CI/CD, etc.? I wish to potentially catch
 more bugs"**, then **"Wouldn't it be prudent to do all of these changes, eventually?"** and **"Yes, write the record and start the Now
@@ -66,10 +69,10 @@ of these changes, eventually?"). The "would have caught" column is the agent's e
 | 4 | The start-up run for our mods alone also starts a game (a new colony, or the standard save), not only the main menu ([smoke run design](smoke-run-design.md)) | This fault; faults on load, about 15 | kit first | Built (Framework 0.660.0): see As built |
 | 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Built** (1.236.0), the owner's choice "Block commits to that mod only": see As built |
 | 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Built, narrower (1.234.0): see As built |
-| 7 | Every field of something that saves is saved, or marked as not saved | About 4, more over time | here (`scripts/_csharp.py`) | Not built; noisy at first, an allow-list settles it |
-| 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | Not built |
-| 9 | Small data checks: every tab of ours listed in a Def, a building with an interaction cell rotatable, no kit offered twice | About 5 | here | Not built |
-| 10 | Sessions told when Checks on `main` goes red (Companion's Home, or a step after each push) | Shortens every red spell; one lasted three commits | Companion or kit | Not built |
+| 7 | Every field of something that saves is saved, or marked as not saved | About 4, more over time | here (`scripts/_csharp.py`) | **Built**: see As built |
+| 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | Measured: none today; see As built |
+| 9 | Small data checks: every tab of ours listed in a Def, a building with an interaction cell rotatable, no kit offered twice | About 5 | here | **Built**: see As built |
+| 10 | Sessions told when Checks on `main` goes red (Companion's Home, or a step after each push) | Shortens every red spell; one lasted three commits | Companion or kit | **Built**: phobos-modkit 1.238.0 |
 | 11 | A game-run finding pinned on the mod it names: the Framework's "passed through D'thorga code: Method (Mod name)" line gets that mod, not none | The PhobosVehicles hold | kit (`game_runs.py`) | **Built**: phobos-modkit 1.233.1 |
 | 12 | ruff's bug-finding rules as a gate step, on the PC and on CI | Future slips in our Python; none today | here | **Built** |
 
@@ -110,6 +113,52 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
   the fixing commit cannot wait for a run that has not happened). A finding that names no mod holds no commit, as the decision card
   said. A finding that is right anyway goes in `config/game-runs.json`'s `accepted`, with its id, the mod and why, and then holds
   neither commits nor uploads. Today nothing is held: the satellite mail finding was on Radio 0.427.0, and Radio is 0.450.1.
+- **Item 9.** `tests/test_def_checks.py` reads our Defs for 1.7 with our patches applied and inheritance resolved (the kit's
+  RimWorld XML readers), in the Python tests (about 11 seconds). Three checks, each from a fault that reached the owner:
+  - **Every inspect tab of ours is listed or added.** All 15 are today; 8 of them are added by code, which the check reads.
+  - **A building that is not square, or has an interaction cell, can be turned.** 15 cannot: the owner's card
+    `buildings-that-cannot-turn` asks what to do, and `config/def-checks.json` lists them until then.
+  - **Nothing is offered both as a fitting and an upgrade.** No fitting's `replacesUpgradeNodes` is still offered. Two fittings
+    share a name with an upgrade node, engine and crew fire suppression, and are right: `FireFighting.cs` gives our trucks the
+    node's part and never the fitting's mount, so they never meet on one vehicle; their reason is in `config/def-checks.json`.
+    A name is only a hint, so a new pair needs a written reason rather than failing outright on a real duplicate.
+- **Item 7.** `tests/test_saved_fields.py` reads every class of ours that saves (it has ExposeData, PostExposeData or
+  CompExposeData) with the kit's C# declaration scanner, in the Python tests (about 7 seconds). A field counts as saved when the save,
+  or a method or property of the same type that it reaches, passes it by `ref` (every `Scribe_*.Look`) or calls its own save
+  (`ExposeData`, `Expose`), or copies it into a local it saves. Static and const fields, `[Unsaved]` fields and fields whose comment
+  says so ("not saved", "a cache", "worked out again") are left alone; a comment covers the fields straight under it.
+  - **On its first run it found 361 fields**, judged one by one by reading each (three agents, then two). **12 were really lost
+    at a load**, all small: a plant's care work in progress; message and letter cooldowns on vehicles and on building machines;
+    a standby battery's three warnings and a crew water tank's; a bulk store's warning; a drill rig's work toward its next piped
+    unit; the stretch an aircraft flew over enemy skies just before a save; a radio telescope stowed for wind; a seed drill short
+    of seed, and the crop of its row. All are saved now (Framework 0.661.1, Radio Framework 0.452.1, Farming 0.16.1).
+  - **One is the owner's call**: a building machine's graphs empty at each load, an agent's choice when the machine model was
+    built, while vehicles and plants keep theirs. The card `machine-graphs-after-load` asks.
+  - **The other 318 need no saving**, each with its reason in `config/saved-fields.json`: caches, sibling comps found again in
+    PostSpawnSetup, drawing objects, throttles, and fields saved another way (a town's text line, a gazette's lines). Five are
+    lost on purpose by earlier, written choices (a loaded aircraft's rotors start from rest; a game loaded mid-start finds its
+    engines lit; a searchlight's aim is dropped; a delivery's end message falls back to the general line; stood-down repairs try
+    again), and their reasons say so. **A new field that needs no saving says so in its comment or is marked `[Unsaved]`**, rather
+    than joining the list.
+  - **The check found a fault in the kit's scanner too**: a lambda passed to a call, inside an expression-bodied property, was cut
+    short at its first `;`, so its locals were read as fields (fixed in phobos-modkit 1.238.0).
+  - Not checked: a subclass that adds fields with no save of its own, and a field saved under another name by another type.
+- **Item 10.** The gate's advisory "GitHub checks" step runs the kit's `repos red` (phobos-modkit 1.238.0): a note in every gate
+  report, never a failed commit, when GitHub's checks failed for the last push to `main`, or a workflow's last finished run failed
+  while the newest push's is still going. It asks GitHub as D'thorga Companion's gate lights do (keyless, one call at most, only
+  when the push moved, a run was going or a day has passed), counts an unknown light as not red, and is skipped on CI. **Advisory,
+  agent's choice**: a session cannot always put right what another session's push broke, and a failed step would hold its own
+  unrelated commit.
+- **Item 8, measured (13 Dec 2026).** Every element of our 2,615 Defs of known types (1.7, patched, resolved) was read against the
+  fields of the classes they fill, from our assemblies and, on the owner's PC, the game's own (`Assembly-CSharp.dll`, which the
+  game's Waylith build keeps in its own folder): **none names a field that does not exist**, and no class or type named in a value
+  is missing. The game logs both at start-up, which the start-up game run reads. Of 84 Def references (a defName in a field of a Def
+  type) not found among our Defs and the game's, every one is another mod's Def named from a folder loaded only with that mod,
+  or a blueprint the game makes in code. **So there is nothing to fix today**, and the check's worth is the next fault, before it is
+  committed. Its plan: the kit's field checker (today run only on other authors' mods by `check-vehicle-schemas.py --mod`) run on
+  our own Defs as a gate step, with the game's types where the game is installed (short type names resolved as the game does);
+  unknown short `Class` names; and Def references checked against our Defs, the game's and those of the mods a load folder needs,
+  with the game's made-in-code Defs (blueprints, frames) known. Not built in this batch.
 - **Item 6.** The gate's "words" step runs `words check` (phobos-modkit 1.234.0). It fails on three findings that are wrong whatever a
   text means: words `config/words.json` says to avoid (its patterns hold "(authored)", version numbers and modder words), a text nothing
   asks for, and the new `repeated`, a word twice in a row in the same case, never across a placeholder. A text that is right anyway is

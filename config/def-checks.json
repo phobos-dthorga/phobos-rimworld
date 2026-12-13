@@ -1,0 +1,24 @@
+{
+  "description": "Defs that tests/test_def_checks.py would point at and that are right, or waiting on the owner, each with why (gate review item 9, docs/development/gate-improvements.md). Take an entry out once its Def changes; the test says when one excuses nothing.",
+  "notRotatable": {
+    "PhobosChemistry_HydrogenCell": "Waiting on the owner's card buildings-that-cannot-turn (13 Dec 2026), with the 14 below: found when the check was written.",
+    "PhobosChemistry_AirSeparator": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosFarming_PulpVat": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosFarming_WoodChipper": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosDispatch_Shuttle": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosVehicles_FuelPump": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_CoatingBench": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_TypewriterDesk": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_NewsRack": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_PaperPress": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_DryingRack": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_StencilDuplicator": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_RotaryPress": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosRadio_Desktop": "Waiting on the owner's card buildings-that-cannot-turn.",
+    "PhobosVehicles_HarbourBoard": "Waiting on the owner's card buildings-that-cannot-turn."
+  },
+  "sameNameAsUpgrade": {
+    "PhobosFitting_SuppressionEngine": "The upgrade node is for our armoured trucks and the fitting for other authors' vehicles: FireFighting.cs gives a vehicle with the node the node's part, never the fitting's mount, so the two never meet on one vehicle.",
+    "PhobosFitting_SuppressionCrew": "As the engine's: the node on our trucks, the fitting on other authors' vehicles, never both (FireFighting.cs)."
+  }
+}

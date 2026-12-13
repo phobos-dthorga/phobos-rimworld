@@ -47,6 +47,7 @@
         {"name": "words", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "words", "check", "--root", "../../.."]},
         {"name": "products", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "products", "check", "--root", "../../.."]},
         {"name": "game runs", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "game-runs", "list", "--root", "../../..", "--gate"]},
+        {"name": "GitHub checks", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "repos", "red", "--root", "../../..", "--gate"]},
         {"name": "kit pictures", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "pictures", "list", "--root", "../../..", "--gate"]},
         {"name": "vehicle armour", "run": ["{python}", "scripts/check-vehicle-armour.py"]},
         {"name": "research tree", "run": ["{python}", "scripts/check-research.py"]},
