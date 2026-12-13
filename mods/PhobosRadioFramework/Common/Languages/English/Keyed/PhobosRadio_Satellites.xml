@@ -76,6 +76,12 @@
   <PhobosRadioEme_Inspect>Bounce open off {OBJECT}: {COUNT} far stations in reach.</PhobosRadioEme_Inspect>
   <PhobosRadioEme_Worked>{NAME} worked {SETTLEMENT} of {FACTION} by a bounce off {OBJECT}, {MARGIN} dB to spare.</PhobosRadioEme_Worked>
   <PhobosRadioEme_Gone>{NAME} listened for an hour, but the bounce had gone.</PhobosRadioEme_Gone>
+  <PhobosRadioMeteor_Menu>Work meteor scatter with {SETTLEMENT}, about {MINUTES} minutes ({COUNT} far stations open)</PhobosRadioMeteor_Menu>
+  <PhobosRadioMeteor_Inspect>Meteor scatter open: {COUNT} far stations in reach, the best in about {MINUTES} minutes.</PhobosRadioMeteor_Inspect>
+  <PhobosRadioMeteor_Worked>{NAME} worked {SETTLEMENT} of {FACTION} by meteor scatter, the pings coming in over {MINUTES} minutes.</PhobosRadioMeteor_Worked>
+  <PhobosRadioMeteor_Gone>{NAME} listened for pings, but no path stayed open.</PhobosRadioMeteor_Gone>
+  <PhobosRadioMeteor_ShowerLabel>Meteor shower tomorrow</PhobosRadioMeteor_ShowerLabel>
+  <PhobosRadioMeteor_Shower>A meteor shower peaks tomorrow over {PLACE}, with up to {TIMES} times the usual meteors. A station that can send weak-signal digital on VHF can work far towns by meteor scatter far faster, best before dawn.</PhobosRadioMeteor_Shower>
   <PhobosRadioQsl_AwardBounce>Worked by bounce</PhobosRadioQsl_AwardBounce>
 
   <!-- The satellite planner (Radio 0.238.0; SPL5, SPL7, SPL10). -->

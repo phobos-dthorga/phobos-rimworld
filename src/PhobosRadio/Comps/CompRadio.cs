@@ -376,6 +376,10 @@ public class CompRadio : ThingComp
             sb.AppendLine((bounces[0].ByValley is { } valley
                 ? "PhobosRadioTelescope_BounceInspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT"), valley.LabelCap.Named("VALLEY"))
                 : "PhobosRadioEme_Inspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT"))).Resolve());
+        // Radio 0.455.0 (MS3): meteor-scatter paths open from this station, and how long the best takes.
+        if (System.Linq.Enumerable.FirstOrDefault(RadioMeteorScatter.From(parent)) is { } meteor)
+            sb.AppendLine("PhobosRadioMeteor_Inspect".Translate(System.Linq.Enumerable.Count(RadioMeteorScatter.From(parent)).Named("COUNT"),
+                meteor.Minutes.ToString("0").Named("MINUTES")).Resolve());
         // Radio 0.130.0 (RE10): a tune-up holding.
         if (Tuned)
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),

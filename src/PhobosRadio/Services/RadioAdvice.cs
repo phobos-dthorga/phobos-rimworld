@@ -843,6 +843,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioWeatherNet.Clear();
         RadioFoundRadios.Clear();
         RadioEme.Clear();
+        RadioMeteorScatter.Clear();
         RadioSstv.Clear();
         RadioPropaganda.Clear();
         ShipTalk.Clear();

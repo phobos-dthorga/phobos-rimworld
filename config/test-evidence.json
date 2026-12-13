@@ -697,6 +697,8 @@
     }},
     "2389": [{"key": "radio.recon-memory-waits"}],
     "2417": [{"key": "radio.recon-fused"}],
+    "2461": {"parts": {"open": [{"key": "radio.meteor-open", "expect": {"pingsPerHour": "> 0"}}], "worked": ["radio.meteor-worked"]}},
+    "2462": {"parts": {"letter": ["radio.meteor-shower-letter"], "a shower": [{"key": "radio.meteor-open", "variant": "shower"}]}},
     "2460": {"parts": {"lightning": [{"key": "radio.launch-hold", "variant": "Lightning"}], "wind": [{"key": "radio.launch-hold", "variant": "Wind"}], "cold": [{"key": "radio.launch-hold", "variant": "Cold"}]}},
     "2455": ["radio.town-batteries"],
     "2456": {"parts": {"tracked": ["radio.enemy-radar-warned"], "a launch": [{"key": "radio.sam-launch", "variant": "enemy"}]}},

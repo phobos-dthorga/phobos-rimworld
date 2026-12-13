@@ -229,6 +229,8 @@ public enum QslContact
     Bounce,
     /// <summary>A ship passing overhead (Radio 0.182.0): a station with no tile. Counts toward no award but its own.</summary>
     Ship,
+    /// <summary>A settlement worked by meteor scatter (Radio 0.455.0); its own card, beside any other of that settlement, as a bounce's.</summary>
+    MeteorScatter,
 }
 
 /// <summary>
@@ -528,9 +530,10 @@ public static class RadioQsl
                 Seen.Note("radio.satellite-call", colonist, settlement.LabelCap + " through " + way.Names + ", " + link.MarginDb.ToString("0") + " dB" + (way.Ground is { } ground ? ", from " + ground.Label : ""), how);
         }
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
-        // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other.
+        // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other; Radio 0.455.0: and meteor scatter.
         if (settlement.Faction is not { } faction
-            || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener && (kind != QslContact.Bounce || card.Kind == QslContact.Bounce))) return;
+            || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener
+                && (kind is not (QslContact.Bounce or QslContact.MeteorScatter) || card.Kind == kind))) return;
         // Radio 0.249.0: from orbit, the ground from the point beneath (docs/development/radio-from-orbit.md, OH1).
         float apart = SpacePath.Apart(from, settlement.Tile);
         int tiles = float.IsInfinity(apart) ? 0 : (int)apart;

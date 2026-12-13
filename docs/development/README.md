@@ -262,6 +262,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
+- [Meteor scatter](radio-meteor-scatter.md) (13 Dec 2026): VHF off meteor trails, the world's showers; MS1 to MS3 built (0.455.0), MS4 and MS5 wait.
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Sharing a relay mast](relay-mast-sharing.md) (6 Dec 2026): a second relay radio and a busy mast's costs. Built (Radio 0.250.0), bar Strengthen the mast.
 - [Hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md) (6 Dec 2026): every hidden button, greyed out or kept hidden on the owner's cards.
@@ -289,7 +290,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Care, friends and frenemies by mail](radio-care-mail.md) (5 Dec 2026): therapy, tapes, pen pals; CL1-CL44. Built whole (0.227.0), untested.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' radios, air, crossfire, traffic by land and sea. Slices 1, 2, 4, G, H, I1 built.
-- [Coast station hand-off](coast-station-handoff.md) (13 Dec 2026): slice I2 of traffic at sea (LR51 to LR56), its cards and its order; not started.
+- [Coast station hand-off](coast-station-handoff.md) (13 Dec 2026): slice I2 of traffic at sea (LR51 to LR56, LR66); cards answered; not built yet.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4 built; slice 6 (wars) designed.
