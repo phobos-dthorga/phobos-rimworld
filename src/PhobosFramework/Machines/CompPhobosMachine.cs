@@ -35,8 +35,8 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     const int LogLines = 40, LogSameGapTicks = GenDate.TicksPerHour;
     /// <summary>How long the same message, and the same letter, wait before they are sent again [A: the vehicles' defaults].</summary>
     const float MessageCooldown = 6f, LetterCooldown = 48f;
-    /// <summary>How many hours of each shown reading the tab's graphs keep [A]: two days, hourly. Not saved: a reading's past is kept only
-    /// while the game runs, so a save holds nothing new.</summary>
+    /// <summary>How many hours of each shown reading the tab's graphs keep [A]: two days, hourly. Saved with the game (the owner's card,
+    /// 14 Dec 2026), as a vehicle's and a plant's are.</summary>
     public const int HistoryHours = 48;
 
     public CompProperties_PhobosMachine Props => (CompProperties_PhobosMachine)props;
@@ -65,6 +65,9 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     Dictionary<string, int> lastNotice = new();
     Dictionary<string, HistoryRing>? history;
     int lastHistoryHour = -1;
+    /// <summary>The graphs as saved, each one compact string (HistoryCodec), until EnsureStates knows their ranges and reads them back (the owner's
+    /// card machine-graphs-after-load, 14 Dec 2026: "Save them, as vehicles' and plants' are").</summary>
+    Dictionary<string, string>? savedHistory;
 
     /// <summary>What happened to it: its stages, and its services.</summary>
     public readonly MachineLog<MachineLine> Log = new(LogLines, 0, LogSameGapTicks);
@@ -226,6 +229,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
                 if (savedValues.TryGetValue(ValueKey(state, i), out float saved)) state.values[i] = SystemIntegrator.Clamp(saved, state.min[i], state.max[i]);
             }
             system.Worker.UpdateDerived(context);
+            ReadSavedHistory(state);
             // The stages the readings give, taken quietly: only a change after this is an event.
             for (int i = 0; i < state.values.Length; i++) state.stage[i] = MachineStages.StageOf(state, i, true);
             states.Add(state);
@@ -233,7 +237,39 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
             staging.Add(new BuildingContext(this, state));
         }
         if (lastUpdateTick < 0 && Current.Game != null) lastUpdateTick = Find.TickManager.TicksGame;
+        savedHistory = null;
         RecacheStageEffects();
+    }
+
+    /// <summary>Reads a system's saved graphs back; one missing or unreadable comes back empty.</summary>
+    void ReadSavedHistory(MachineSystemState state)
+    {
+        if (savedHistory == null) return;
+        for (int q = 0; q < state.values.Length; q++)
+        {
+            QuantitySpec quantity = state.Spec.quantities[q];
+            string key = ValueKey(state, q);
+            if (quantity.hidden || !savedHistory.TryGetValue(key, out string? text)) continue;
+            history ??= new Dictionary<string, HistoryRing>();
+            history[key] = HistoryCodec.Decode(text, HistoryHours, quantity.min, quantity.max);
+        }
+    }
+
+    /// <summary>The graphs to save: those kept since spawning, or those loaded and never read back, as they were.</summary>
+    Dictionary<string, string>? HistoryToSave()
+    {
+        if (states == null || history == null) return savedHistory;
+        var texts = new Dictionary<string, string>();
+        foreach (MachineSystemState state in states)
+        {
+            for (int q = 0; q < state.values.Length; q++)
+            {
+                QuantitySpec quantity = state.Spec.quantities[q];
+                if (history.TryGetValue(ValueKey(state, q), out HistoryRing? ring) && ring.Count > 0)
+                    texts[ValueKey(state, q)] = HistoryCodec.Encode(ring, quantity.min, quantity.max);
+            }
+        }
+        return texts;
     }
 
     /// <summary>Catches its systems up to now: flows, stages and their effects, then its draw, its batteries' watch and its service.</summary>
@@ -529,7 +565,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
 
     // ---- Graphs (MS11) ----
 
-    /// <summary>The last two days of a shown reading, hourly, or null before its first hour; kept only while the game runs.</summary>
+    /// <summary>The last two days of a shown reading, hourly, or null before its first hour; saved with the game.</summary>
     public HistoryRing? HistoryOf(MachineSystemState state, int quantity) =>
         history != null && history.TryGetValue(ValueKey(state, quantity), out HistoryRing? ring) ? ring : null;
 
@@ -752,6 +788,10 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         Scribe_Values.Look(ref shed, "PhobosMachine_Shed");
         Scribe_Values.Look(ref keepOn, "PhobosMachine_KeepOn");
         Scribe_Collections.Look(ref lastNotice, "PhobosMachine_LastNotice", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.Saving) savedHistory = HistoryToSave();
+        Scribe_Collections.Look(ref savedHistory, "PhobosMachine_History", LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref lastHistoryHour, "PhobosMachine_HistoryHour", -1);
+        if (Scribe.mode == LoadSaveMode.Saving && states != null) savedHistory = null;
         if (HasServices)
         {
             service ??= new MachineService(this);

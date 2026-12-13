@@ -1,15 +1,6 @@
 {
   "schemaVersion": 1,
   "decisions": [
-    {"id": "machine-graphs-after-load",
-     "question": "Should a building machine's graphs survive a load, as a vehicle's and a plant's do?",
-     "context": "The new check that every field a saving class holds is saved (gate review item 7) found that a building machine's tab (the wood chipper's blades, a generator) keeps two days of hourly readings for its graphs, and that a load empties them: they take 48 game hours to fill again. An agent chose that when the shared machine model was built, marked [A] in CompPhobosMachine.cs. Vehicles keep theirs, by your exception of 8 Nov 2026 (\"a graph cannot be rebuilt\"), and plants keep theirs too. Saving them adds a little to each machine in a save. Until you answer, config/saved-fields.json lists the two fields so the gate passes.",
-     "options": [{"id": "save", "label": "Save them, as vehicles' and plants' are", "detail": "A building machine's graphs come back whole after a load; each machine's save grows by its hourly readings, two days of each shown quantity"},
-                 {"id": "keep", "label": "Leave them as they are", "detail": "The graphs start empty after every load; the reason stays written beside the fields"}],
-     "lean": "save",
-     "why": "Your reason for the vehicles holds for machines: a graph cannot be rebuilt, and a player opening the tab after a load sees nothing for two days. The cost is small, the same ring the vehicles already save",
-     "from": "docs/development/gate-improvements.md",
-     "asked": "2026-12-13"},
     {"id": "fd4-bigger-column",
      "question": "Should an upgrade let the crude column fire past double, to triple?",
      "context": "Your answer of 14 Dec 2026 gave the column a firing control (Chemistry 0.5.0): off, half, full, one and a half and double, each working more crude through it for more power, as Rimefeller's cracker does, and you added that it \"could tie-in further with upgrades too\". At triple the test column took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling, so more needs a bigger column. Today a firing step cannot wait on an upgrade: that is a small new feature in the Framework's plants (an option that needs an upgrade fitted), then one upgrade for the column.",

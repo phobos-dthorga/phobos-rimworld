@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.674.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **A building machine's graphs survive a load** (the owner's card machine-graphs-after-load, 14 Dec 2026: "Save them, as vehicles' and
+  plants' are"): the graphs in a machine's tab (the wood chipper's blades, a generator) keep their two days of hourly readings across a
+  save and load, as a vehicle's and a plant's do. Each machine's save grows by a short line for each reading it shows.
+
+### Save compatibility
+
+- Safe both ways. A save from before this starts its machines' graphs empty, as before; an older version ignores the saved graphs.
+
 ## [0.673.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

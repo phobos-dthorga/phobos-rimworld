@@ -134,7 +134,7 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
     unit; the stretch an aircraft flew over enemy skies just before a save; a radio telescope stowed for wind; a seed drill short
     of seed, and the crop of its row. All are saved now (Framework 0.661.1, Radio Framework 0.452.1, Farming 0.16.1).
   - **One is the owner's call**: a building machine's graphs empty at each load, an agent's choice when the machine model was
-    built, while vehicles and plants keep theirs. The card `machine-graphs-after-load` asks.
+    built, while vehicles and plants keep theirs. The card `machine-graphs-after-load` asked; **the owner answered "Save them" (14 Dec 2026), built in Framework 0.674.0**.
   - **The other 318 need no saving**, each with its reason in `config/saved-fields.json`: caches, sibling comps found again in
     PostSpawnSetup, drawing objects, throttles, and fields saved another way (a town's text line, a gazette's lines). Five are
     lost on purpose by earlier, written choices (a loaded aircraft's rotors start from rest; a game loaded mid-start finds its
