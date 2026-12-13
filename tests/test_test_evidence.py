@@ -12,6 +12,11 @@ two claims is how rows 121 and 124 were once flagged on nothing.
 
 Since kit 1.129.0 (26 Nov 2026, test automation round two) a save check's ``note`` in ``config/checks.json`` writes notes too, one
 per thing per save, under a ``check.`` key: those keys count as noted, and each must stand for a row.
+
+It reads through phobos-modkit's tree (kit 1.235.0), so the commit guard can run it again on what is staged ("atCommit" on the
+python tests step): a key mapped here and noted only in C# nobody committed, or the other way round, held on the PC and failed on
+CI (docs/development/gate-improvements.md, item 3). The two checks that go through other kit readers (products, repeated rows) still
+read the working tree.
 """
 import json
 import re
@@ -25,29 +30,41 @@ import _modkit  # noqa: E402  (the shared tools' import path)
 
 _modkit.ensure()
 from phobos_modkit import products, testpass  # noqa: E402
+from phobos_modkit.gate import tree  # noqa: E402
+
+FILES = tree.at(ROOT)
 
 NOTE = re.compile(r'\bSeen\.Note\(\s*"([^"]+)"')
 ROW = re.compile(r'^\| (\w+) \|', re.M)
 
 
+def read(name):
+    return FILES.read_text(name, 'utf-8-sig')
+
+
+def code(pattern):
+    names = FILES.glob(pattern)
+    if hasattr(FILES, 'prefetch'):
+        FILES.prefetch(names)
+    return [read(name) for name in names]
+
+
 def noted_keys():
     keys = set()
-    for path in (ROOT / 'src').rglob('*.cs'):
-        if 'obj' in path.parts or 'bin' in path.parts:
-            continue
-        keys.update(NOTE.findall(path.read_text(encoding='utf-8')))
+    for text in code('src/**/*.cs'):
+        keys.update(NOTE.findall(text))
     return keys
 
 
 def check_note_keys():
     """The keys the save checks' notes write (kit 1.129.0); a key with a {placeholder} counts up to it, as a prefix."""
-    checks = json.loads((ROOT / 'config' / 'checks.json').read_text(encoding='utf-8'))['checks']
+    checks = json.loads(read('config/checks.json'))['checks']
     return {c['note']['key'].split('{')[0] for c in checks if c.get('note')}
 
 
 class TestEvidenceMapTests(unittest.TestCase):
     def setUp(self):
-        self.map = json.loads((ROOT / 'config' / 'test-evidence.json').read_text(encoding='utf-8'))
+        self.map = json.loads(read('config/test-evidence.json'))
         self.mapped = testpass.mapped_keys(self.map)
         self.prefixes = tuple(self.map.get('prefixes', {}))
         self.noted = noted_keys()
@@ -71,7 +88,7 @@ class TestEvidenceMapTests(unittest.TestCase):
             self.assertTrue(any(k.startswith(prefix) for k in self.mapped), prefix)
 
     def test_every_row_exists_in_the_test_pass(self):
-        rows = set(ROW.findall((ROOT / 'docs' / 'development' / 'in-game-test-pass.md').read_text(encoding='utf-8')))
+        rows = set(ROW.findall(read('docs/development/in-game-test-pass.md')))
         named = list(self.map['rows']) + [r['row'] for r in self.map.get('order', []) if r.get('row')]
         self.assertEqual([], sorted(r for r in named if r not in rows), 'rows the test pass does not have')
 
@@ -90,14 +107,13 @@ class TestEvidenceMapTests(unittest.TestCase):
 
     def test_every_mod_that_writes_notes_has_its_name_in_the_rows(self):
         # Each Seen.cs names its mod where it makes its SeenNotes (Framework 0.475.0): new("Name", ...) or ForAssembly("Name", ...).
-        mods = set(re.findall(r'SeenNotes Notes = (?:[\w.]*ForAssembly|new)\("([^"]+)"', ''.join(
-            p.read_text(encoding='utf-8') for p in (ROOT / 'src').rglob('Seen.cs'))))
+        mods = set(re.findall(r'SeenNotes Notes = (?:[\w.]*ForAssembly|new)\("([^"]+)"', ''.join(code('src/**/Seen.cs'))))
         self.assertTrue(mods)
         self.assertEqual([], sorted(mods - set(products.row_names(products.load(ROOT)))),
                          'mods with no inRows in config/products.json: a sighting from before their row changed would not be told apart')
 
     def test_no_two_rows_share_a_number(self):
-        rows = testpass.parse_rows((ROOT / 'docs' / 'development' / 'in-game-test-pass.md').read_text(encoding='utf-8'))
+        rows = testpass.parse_rows(read('docs/development/in-game-test-pass.md'))
         self.assertEqual([], testpass.row_problems(rows))
 
     def test_the_map_names_each_row_once(self):

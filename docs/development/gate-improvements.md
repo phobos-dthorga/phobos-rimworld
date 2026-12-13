@@ -2,7 +2,9 @@
 
 **Status (13 Dec 2026):** the first batch is built: the satellite mail fault and its code guard (Framework 0.659.1, Radio Framework
 0.450.1), the CI timing test made fair, a ruff step in the gate, and the kit's attribution fix (phobos-modkit 1.233.1, item 11).
-Item 6 is built in a narrower form: the gate's "words" step (phobos-modkit 1.234.0). Items 3, 4 and 7 to 10 are not built yet; item 5 waits for the owner's answer on the Decisions page
+Item 6 is built in a narrower form: the gate's "words" step (phobos-modkit 1.234.0). Item 3 is built: the commit guard checks
+what is staged when a commit leaves files out (phobos-modkit 1.235.0). Items 4 and 7 to 10 are not built yet; item 5 waits for the
+owner's answer on the Decisions page
 (`game-run-findings-block-commits`).
 
 The owner, 13 Dec 2026: **"Is there anything more we can do to improve our gate process, our CI/CD, etc.? I wish to potentially catch
@@ -60,7 +62,7 @@ of these changes, eventually?"). The "would have caught" column is the agent's e
 | --- | --- | --- | --- | --- |
 | 1 | The satellite mail fix, a shared safe clock (`GameNow`) and the code guard "game-clock-while-no-game" | This fault and every copy of it | here | **Built**: Framework 0.659.1, Radio Framework 0.450.1 |
 | 2 | The timing test warmed up and timed at its best of several rounds | 6 of the 15 CI failures | here | **Built** |
-| 3 | Checks that ask whether a file exists read what git will commit, or the commit guard runs the quick Python steps on a copy of what is staged | 9 of the 15 CI failures | kit first | Not built |
+| 3 | Checks that ask whether a file exists read what git will commit, or the commit guard runs the quick Python steps on a copy of what is staged | 9 of the 15 CI failures | kit first | Built (1.235.0): see As built |
 | 4 | The start-up run for our mods alone also starts a game (a new colony, or the standard save), not only the main menu ([smoke run design](smoke-run-design.md)) | This fault; faults on load, about 15 | kit first | Not built |
 | 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Waiting on the owner**: Decisions page, `game-run-findings-block-commits` |
 | 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Built, narrower (1.234.0): see As built |
@@ -86,6 +88,14 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
   `ruff.toml`: a file that does not parse, an undefined name, a name defined twice, a repeated dictionary key, a comparison that is
   always the same, and pylint's errors. All 290 files passed on the first run, in a tenth of a second. CI installs ruff 0.16.0.
 
+- **Item 3.** The second of the two ways: the commit guard runs a few marked steps again on what is staged, and only when the
+  commit is not the tree the passing run saw (it leaves out a file the run saw, or HEAD moved since). The steps marked `atCommit`
+  in `config/gate.json` are the doc links (`scripts/check-doc-links.py`, the whole check, about a second) and the test-evidence keys
+  (`tests/test_test_evidence.py`, about four seconds, run on its own in place of the whole Python suite). Both read through the kit's
+  new `phobos_modkit.gate.tree`, which gives either the working tree or git's index. A planted doc linking to a picture nobody staged
+  passed on the working tree and was refused on what was staged. **Not covered yet:** the evidence test's two checks that go through
+  other kit readers (products, repeated rows) still read the working tree, and every other step reads the working tree as before; a
+  check that fails on CI for the same reason gets `atCommit` and the tree when it is next met.
 - **Item 6.** The gate's "words" step runs `words check` (phobos-modkit 1.234.0). It fails on three findings that are wrong whatever a
   text means: words `config/words.json` says to avoid (its patterns hold "(authored)", version numbers and modder words), a text nothing
   asks for, and the new `repeated`, a word twice in a row in the same case, never across a placeholder. A text that is right anyway is

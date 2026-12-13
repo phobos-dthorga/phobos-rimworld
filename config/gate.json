@@ -17,7 +17,7 @@
          "run": ["dotnet", "build", "examples/DthorgaSatelliteExample/Source/DthorgaSatelliteExample.csproj", "--nologo", "-v", "q"]},
         {"name": "build the economy replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
          "run": ["dotnet", "build", "tools/EconomyReplay/EconomyReplay.csproj", "--nologo", "-v", "q"]},
-        {"name": "doc links", "run": ["{python}", "scripts/check-doc-links.py"]},
+        {"name": "doc links", "run": ["{python}", "scripts/check-doc-links.py"], "atCommit": true},
         {"name": "doc status", "run": ["{python}", "scripts/check-doc-status.py"]},
         {"name": "doc index", "run": ["{python}", "scripts/check-doc-index.py"]},
         {"name": "player guide figures", "run": ["{python}", "scripts/art/guide_figures.py", "--check"]},
@@ -56,7 +56,8 @@
         {"name": "shared rules", "cwd": "external/phobos-modkit/python",
          "run": ["{python}", "-m", "phobos_modkit", "rules", "check", "--root", "../../.."]},
         {"name": "python tests", "parser": "unittest", "cwd": "external/phobos-modkit/python",
-         "run": ["{python}", "-m", "phobos_modkit", "python-tests", "--root", "../../.."]}
+         "run": ["{python}", "-m", "phobos_modkit", "python-tests", "--root", "../../.."],
+         "atCommit": ["{python}", "-m", "unittest", "discover", "-s", "../../../tests", "-t", "../../../tests", "-p", "test_test_evidence.py"]}
       ]
     },
     {

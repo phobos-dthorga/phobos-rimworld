@@ -4,12 +4,21 @@ Checks tracked and untracked (non-ignored) Markdown. Fenced examples are ignored
 validated. An anchor into a Markdown file must name one of its headings as GitHub spells them (or an
 explicit <a id> / <a name>); two links to a heading renamed away survived until 17 Nov 2026 because
 anchors went unchecked.
+
+It reads through phobos-modkit's tree (kit 1.235.0): the working tree, or what is staged when the commit guard runs it again
+("atCommit" in config/gate.json), so a link to a file the commit leaves out is refused before CI sees it (nine CI failures of
+7-12 Dec 2026 were links and keys that held only because of files never committed; docs/development/gate-improvements.md, item 3).
 """
 from pathlib import Path
 import re
-import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _modkit  # noqa: E402  (the shared tools' import path)
+
+_modkit.ensure()
+from phobos_modkit.gate import tree  # noqa: E402
 
 # Link text may run onto the next line (wrapped prose); a link left pointing at a merged-away record hid that way.
 LINK = re.compile(r"\[[^\]]{0,400}\]\((<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")?\)")
@@ -53,31 +62,48 @@ def anchors(content):
     return found
 
 
-def listed_files(root):
-    """Tracked and untracked, non-ignored files, as POSIX paths relative to root."""
-    out = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root)
-    return [name for name in out.decode("utf-8").split("\0") if name]
+class Named:
+    """Only the files named, read from disk: the tests' folders, which are not repositories."""
+
+    def __init__(self, root, names):
+        self.root, self.names = Path(root), set(names)
+
+    def files(self):
+        return sorted(self.names)
+
+    def is_file(self, name):
+        return name in self.names and (self.root / name).is_file()
+
+    def exists(self, name):
+        listed = name in ("", ".") or name in self.names or any(other.startswith(name + "/") for other in self.names)
+        return listed and (self.root / name).exists()
+
+    def read_text(self, name, encoding="utf-8"):
+        return (self.root / name).read_text(encoding=encoding)
 
 
-def check(root, names=None):
-    """Return (links checked, failures) for the Markdown files among names (default: git's file list)."""
+def check(root, names=None, files=None):
+    """Return (links checked, failures) for the Markdown files of a tree: the one phobos-modkit's tree.at gives (the working tree,
+    or what is staged at commit), or only the files named."""
     root = Path(root).resolve()
-    published = set(listed_files(root) if names is None else names)
+    files = files or (Named(root, names) if names is not None else tree.at(root))
+    documents = [name for name in files.files() if name.endswith(".md")]
+    if hasattr(files, "prefetch"):
+        files.prefetch(documents)
     failures = []
     checked = 0
     offered = {}
 
-    def anchors_of(target):
-        key = target.resolve()
-        if key not in offered:
-            offered[key] = anchors(FENCE.sub("", target.read_text(encoding="utf-8-sig")))
-        return offered[key]
+    def anchors_of(relative):
+        if relative not in offered:
+            offered[relative] = anchors(FENCE.sub("", files.read_text(relative, "utf-8-sig")))
+        return offered[relative]
 
-    for name in sorted(published):
+    for name in documents:
         path = root / name
-        if not name.endswith(".md") or not path.is_file():
+        if not files.is_file(name):
             continue
-        content = FENCE.sub("", path.read_text(encoding="utf-8-sig"))
+        content = FENCE.sub("", files.read_text(name, "utf-8-sig"))
         for match in [*LINK.finditer(content), *references(content)]:
             link = match.group(1).strip("<>")
             parsed = urlsplit(link)
@@ -86,7 +112,7 @@ def check(root, names=None):
             if not parsed.path:
                 if parsed.fragment:
                     checked += 1
-                    if unquote(parsed.fragment).lower() not in anchors_of(path):
+                    if unquote(parsed.fragment).lower() not in anchors_of(name):
                         failures.append(f"{name}: no heading for {link}")
                 continue
             if parsed.path.startswith("/"):
@@ -99,12 +125,10 @@ def check(root, names=None):
             except ValueError:
                 failures.append(f"{name}: {link} points outside the repository")
                 continue
-            available = (relative == "." or relative in published
-                         or any(other.startswith(relative + "/") for other in published))
-            if not available or not target.exists():
+            if not files.exists(relative):
                 failures.append(f"{name}: missing {link}")
-            elif parsed.fragment and target.is_file() and target.suffix == ".md":
-                if unquote(parsed.fragment).lower() not in anchors_of(target):
+            elif parsed.fragment and relative.endswith(".md") and files.is_file(relative):
+                if unquote(parsed.fragment).lower() not in anchors_of(relative):
                     failures.append(f"{name}: no heading for {link}")
     return checked, failures
 
