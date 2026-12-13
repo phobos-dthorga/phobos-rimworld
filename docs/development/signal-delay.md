@@ -182,6 +182,11 @@ LT6 at any time. Each on the owner's word, as the radio's slices are.
 
 ## Still open
 
+**For LT3: the delay along the way control really takes** [A, 14 Dec 2026]. LT1 sums only the hops a link sheet holds. LT3 needs the same
+sum where the picture's way is chosen (`RadioNet.PictureAim`, `RemoteGuns.PictureAim`, the road camera's search), worked out when that way
+is, never every tick. If the planned way-finder of [mail and data from anywhere](remote-mail-and-data.md) (RMD16 to RMD20) is built first,
+each way it returns should carry its round trip from `RoundTrips` and `LinkDelay`, so there is one delay sum, not two.
+
 Both questions put on 14 Dec 2026 are answered (above). Left for play: the curve's four figures (`delayFeltSeconds` 0.2 s, `delayHandOverSeconds` 2 s, `delaySlowestAim` 2, `delayWorstAim`
 0.8), all authored from the sources above.
 
