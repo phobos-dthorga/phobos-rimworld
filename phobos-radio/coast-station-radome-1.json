@@ -1,0 +1,51 @@
+{
+  "file": "coast-station-radome-1.png",
+  "sha256": "171a89009646da81d2779811d918e91d929ae23f3d08d81bce032be83b53f643",
+  "date": "2026-12-14T10:09:27",
+  "prompt": "IMAGE EDIT. Image 1 is our approved coast station: a very tall guyed lattice radio mast with an umbrella of wires, a small equipment hut on a concrete pad at its foot, and concrete anchor blocks, seen steeply from above as the game draws tall things.\n\nReturn image 1 UNCHANGED: the same objects, the same position, size, angle, colours, outline, wires and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: a WEATHER RADAR standing just to the RIGHT of the main concrete pad, its foot level with the bottom edge of that pad: a short square steel lattice tower about one and a half times as tall as the hut, on its own small grey concrete footing, with a round steel platform and thin railing at its top, and on the platform a large WHITE BALL-SHAPED RADOME about as wide as the hut, its shell made of many flat faceted panels with thin grey seams, a small red warning lamp on its very top, and a thick black cable running along the ground from the tower's foot to the main pad. Draw it in the same style: a thick near-black outline, flat cel shading, muted steel greys.\n\nThe new tower may stand in front of the thin guy wires behind it. Do not move, redraw, recolour or resize anything else. No text, letters, numbers, logos, people, vehicles, plants, sea, floor or cast shadow.",
+  "seed": 1,
+  "size": [
+    1024,
+    2048
+  ],
+  "request_file": "assets/phobos-radio/requests/coast-station-radome-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1759,
+    "input_tokens_details": {
+      "image_tokens": 1458,
+      "text_tokens": 301
+    },
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "image_tokens": 1180,
+      "text_tokens": 0
+    },
+    "total_tokens": 2939
+  },
+  "cost_usd": 0.0486,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x2048",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    2048
+  ],
+  "seconds": 25.5,
+  "references": [
+    {
+      "image": "assets/phobos-radio/generated/coast-station/coast-station-1.png",
+      "sha256": "b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0",
+      "role": "our approved coast station, the master of the shipped CoastStation.png: redraw it unchanged, adding only the weather radar, so the radar can be cut out as an overlay that lines up with the shipped picture"
+    }
+  ]
+}
