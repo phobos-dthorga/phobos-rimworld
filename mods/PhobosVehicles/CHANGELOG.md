@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.157.1] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.675.0. No setting is new.
+
+### Fixed
+
+- **The C-17's cabin is pressurised**, as the real one is: it cruises at its 8,534 m with passengers aboard, where before anyone
+  without an oxygen mask held it down at 3,810 m, slower and burning more fuel.
+
+### Save compatibility
+
+- Safe both ways. A C-17 already in the air takes it from its next stretch of flight.
+
 ## [0.157.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.675.0. No setting is new.

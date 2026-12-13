@@ -84,6 +84,8 @@
       <designMetres>8534</designMetres>
       <ceilingMetres>13716</ceilingMetres>
       <lift>Jet</lift>
+      <!-- Vehicles 0.157.1: written down, as the note above always said; without it anyone aboard with no oxygen held it at 3,810 m. -->
+      <pressurised>true</pressurised>
     </cruise>
     <avionics>
       <!-- A glass cockpit with inertial and satellite navigation, an autopilot and a head-up display for each pilot (secondary: FAS). -->
