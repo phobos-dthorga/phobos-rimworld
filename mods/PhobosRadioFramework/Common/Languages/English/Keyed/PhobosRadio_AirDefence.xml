@@ -38,6 +38,10 @@
   <PhobosRadio_SettingSamCountermeasures>Chaff and flares can draw your missiles off</PhobosRadio_SettingSamCountermeasures>
   <PhobosRadio_SettingSamCountermeasuresDesc>On by default. Aircraft with chaff and flares (with D'thorga Framework's vehicles) fire them when your batteries launch at them, and a missile that homes on heat or radar may go for them instead, as missiles fired at your own aircraft do. The short-range missile's tracker can be confused by flares; the medium- and long-range missiles are guided by radar and can be drawn by chaff. Off: your missiles ignore countermeasures.</PhobosRadio_SettingSamCountermeasuresDesc>
   <PhobosRadio_SamLured>The {AIRCRAFT}'s chaff and flares drew our {MISSILE} off.</PhobosRadio_SamLured>
+  <PhobosRadio_SamLuredOwn>{AIRCRAFT}'s chaff and flares drew the {MISSILE} off.</PhobosRadio_SamLuredOwn>
+  <PhobosRadio_EnemyRadarTracks>{AIRCRAFT}'s warning receiver: a {RADAR} is tracking it, to the {DIRECTION}.</PhobosRadio_EnemyRadarTracks>
+  <PhobosRadio_EnemyLaunch>{AIRCRAFT}'s warning receiver: a {MISSILE} launched at it, from the {DIRECTION}!</PhobosRadio_EnemyLaunch>
+  <PhobosRadio_OwnAircraftHit>{AIRCRAFT} is hit by a {MISSILE}.</PhobosRadio_OwnAircraftHit>
 
   <!-- Orbital surveillance (Radio 0.96.0, RD33). -->
   <PhobosOrbit_Found>{RADAR} has found something in orbit: {WHAT}.</PhobosOrbit_Found>

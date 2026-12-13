@@ -1,7 +1,7 @@
 # Hand-off: the fifteen buildings that cannot turn (13 Dec 2026)
 
-**Status (13 Dec 2026, done):** all fifteen turn: Chemistry 0.2.2, Farming 0.16.2, Framework 0.661.2, Vehicles 0.156.2 and Radio
-Framework 0.452.2, test rows 2458 and 2459. The card is out of `config/decisions.json` and `notRotatable` is empty. One thing waits: **the
+**Status (13 Dec 2026, done):** all fifteen turn: Chemistry 0.2.2, Farming 0.16.2, Framework 0.662.1, Vehicles 0.156.2 and Radio
+Framework 0.453.1, test rows 2458 and 2459. The card is out of `config/decisions.json` and `notRotatable` is empty. One thing waits: **the
 harbour board's pictures from the side** (below, "Tonight"). The owner answered the Decisions
 card `buildings-that-cannot-turn` with **"Make all fifteen turn"**: every one turns, and any picture that looks wrong turned is
 redrawn.

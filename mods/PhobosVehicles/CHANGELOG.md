@@ -6,7 +6,7 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.156.2] - 2026-12-13 - Draft
 
-Needs D'thorga Framework 0.661.2. No setting is new.
+Needs D'thorga Framework 0.662.1. No setting is new.
 
 ### Fixed
 

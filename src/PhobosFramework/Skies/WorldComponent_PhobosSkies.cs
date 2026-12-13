@@ -52,6 +52,8 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
     List<SkyStation> stations = new();
     HashSet<int> knownTowns = new();
     HashSet<int> placedFor = new();
+    /// <summary>Towns whose missiles are down, until when (Radio Framework 0.453.0: their battery's radar was destroyed on their map): [town ID, tick].</summary>
+    Dictionary<int, int> townsDown = new();
     int nextId = 1;
 
     List<SkySite>? sites;
@@ -113,7 +115,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
             PlaceStations();
             sites = new List<SkySite>();
             foreach (Settlement town in Find.WorldObjects.Settlements)
-                if (WorldPlaces.OnSurface(town.Tile) && SkyTowns.Of(town) is { } def) sites.Add(new SkySite(def, town));
+                if (WorldPlaces.OnSurface(town.Tile) && SkyTowns.Of(town) is { } def && TownStands(town)) sites.Add(new SkySite(def, town));
             foreach (SkyStation station in stations)
                 if (station.Stands) sites.Add(new SkySite(station));
             sitesMade = now;
@@ -213,6 +215,24 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
 
     public SkyStation? StationOf(int id) => stations.Find(s => s.id == id);
 
+    /// <summary>Whether a town's missiles stand: not knocked out on its map, or put up again since.</summary>
+    public bool TownStands(Settlement town) => !townsDown.TryGetValue(town.ID, out int until) || Find.TickManager.TicksGame >= until;
+
+    /// <summary>
+    /// Its battery's radar was destroyed on its map (Radio Framework 0.453.0, RD14 on the map): its missiles fire at nothing on the world map
+    /// until the town puts up another, the same time a station takes. A letter says so.
+    /// </summary>
+    public void DownTown(Settlement town, PhobosSkySiteDef def)
+    {
+        if (!TownStands(town)) return;
+        int ticks = def.rebuildDays * GenDate.TicksPerDay;
+        townsDown[town.ID] = Find.TickManager.TicksGame + ticks;
+        sites = null;
+        if (Seen.Wants("sky.town-down", null, def.defName)) Seen.Note("sky.town-down", null, town.Label + ", " + def.label, def.defName);
+        Find.LetterStack.ReceiveLetter("PhobosSky_TownDownLabel".Translate(), "PhobosSky_TownDown".Translate(town.Faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"),
+            def.label.Named("SITE"), ticks.ToStringTicksToPeriod().Named("TIME")).Resolve(), LetterDefOf.PositiveEvent, town, town.Faction);
+    }
+
     /// <summary>Its radar is destroyed: it warns nobody, until they put up another somewhere else.</summary>
     public void Down(SkyStation station)
     {
@@ -227,6 +247,11 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
     public override void WorldComponentTick()
     {
         if (Find.TickManager.TicksGame % LookTicks != 0 || !InUse) return;
+        if (townsDown.Count > 0)
+        {
+            int now = Find.TickManager.TicksGame;
+            townsDown.RemoveAll(down => now >= down.Value);
+        }
         foreach (SkyStation station in stations)
         {
             if (!station.Stands && Find.TickManager.TicksGame >= station.downUntil && station.place is not { Destroyed: false }) Rebuild(station);
@@ -264,6 +289,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         Scribe_Collections.Look(ref stations, "PhobosSky_Stations", LookMode.Deep);
         Scribe_Collections.Look(ref knownTowns, "PhobosSky_KnownTowns", LookMode.Value);
         Scribe_Collections.Look(ref placedFor, "PhobosSky_PlacedFor", LookMode.Value);
+        Scribe_Collections.Look(ref townsDown, "PhobosSky_TownsDown", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref nextId, "PhobosSky_NextId", 1);
         Scribe_Collections.Look(ref heard, "PhobosSky_Heard", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -272,6 +298,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         stations.RemoveAll(static s => s?.def == null || s.faction == null);
         knownTowns ??= new HashSet<int>();
         placedFor ??= new HashSet<int>();
+        townsDown ??= new Dictionary<int, int>();
         heard ??= new List<SkyHeard>();
         heard.RemoveAll(static h => h == null);
     }

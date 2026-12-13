@@ -99,7 +99,7 @@ public static class DispatchCarriers
     }
 
     /// <summary>The nearest open ground of this size that somebody could walk from to the place, or Invalid. Never through a roof, and in space on the deck alone.
-    /// It lies as drawn (north) where it fits, else turned a quarter (east), so a long carrier lands in a narrow gap too (Framework 0.661.2).</summary>
+    /// It lies as drawn (north) where it fits, else turned a quarter (east), so a long carrier lands in a narrow gap too (Framework 0.662.1).</summary>
     /// <param name="reach">How far from the place it may be, cells.</param>
     /// <param name="facing">The way it lies there.</param>
     public static IntVec3 LandingSpot(DispatchPlace place, IntVec2 size, float reach, out Rot4 facing)
@@ -173,7 +173,7 @@ public sealed class DispatchCarrier_Shuttle : DispatchCarrier
         if (Spot(place, out Rot4 facing) is not { IsValid: true } cell) return false;
         Thing shuttle = ThingMaker.MakeThing(DispatchShuttleDefOf.PhobosDispatch_Shuttle);
         shuttle.SetFaction(visit.Order.sender);
-        // The skyfaller is drawn its own way and lands the shuttle the shuttle's way, so both are given the facing (Framework 0.661.2).
+        // The skyfaller is drawn its own way and lands the shuttle the shuttle's way, so both are given the facing (Framework 0.662.1).
         shuttle.Rotation = facing;
         visit.ComesIn(shuttle, visit.Visitor);
         GenSpawn.Spawn(SkyfallerMaker.MakeSkyfaller(DispatchShuttleDefOf.PhobosDispatch_ShuttleIncoming, shuttle), cell, place.Map, facing);

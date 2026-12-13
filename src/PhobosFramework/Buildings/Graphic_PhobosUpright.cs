@@ -5,7 +5,7 @@ using Verse;
 namespace Phobos.Framework.Buildings;
 
 /// <summary>
-/// A picture drawn standing up, seen from the front (a chalkboard in its case, a sign), for a building that turns (Framework 0.661.2, the owner's
+/// A picture drawn standing up, seen from the front (a chalkboard in its case, a sign), for a building that turns (Framework 0.662.1, the owner's
 /// answer "Make all fifteen turn" of 13 Dec 2026). Facing east or west it is turned a quarter, lying on its side with its top to the side it faces;
 /// facing south it is drawn as facing north, upright, so it is never upside down (agent's choice, as the QSL wall since Radio Framework 0.113.1).
 /// Its <c>drawOffset</c> is written for north and turns with it. Use it as a <c>graphicClass</c> in place of <c>Graphic_Single</c> until the thing

@@ -4,7 +4,7 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
-## [0.661.2] - 2026-12-13 - Draft
+## [0.662.1] - 2026-12-13 - Draft
 
 No setting is new or changed.
 
@@ -20,6 +20,25 @@ No setting is new or changed.
 ### Save compatibility
 
 - Safe both ways. Pumps already built face north and stay as they are; a shuttle already on the ground stays as it landed.
+
+## [0.662.0] - 2026-12-13 - Draft
+
+One setting's description is changed; its default is not (below).
+
+### Added
+
+- **A town's missiles can be knocked out on its map.** With D'thorga Radio Framework's batteries standing there, destroy the radar of
+  the town's own battery and its missiles fire at nothing that flies past on the world map, until the town puts up another in about
+  60 days, as long as a radar station takes. A letter says so, and a save keeps it.
+
+### Changed
+
+- **"Enemy air defences fire at your aircraft" now covers the towns' own maps too** (Gameplay settings, off by default as before). Its
+  description says so: their batteries stand on those maps and fire at your aircraft in the air over them.
+
+### Save compatibility
+
+- Safe both ways. An older version ignores the record of knocked-out towns, and their missiles stand again at once.
 
 ## [0.661.1] - 2026-12-13 - Draft
 

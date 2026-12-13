@@ -217,6 +217,10 @@ public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
         if (aircraft)
         {
             AirTargets.Hit?.Invoke(hitThing, aircraftDamage);
+            // Radio 0.453.0: another side's battery hit one of the player's own; the crew knows it at once, warning receiver or none.
+            if (hitThing.Faction == Faction.OfPlayer)
+                Messages.Message("PhobosRadio_OwnAircraftHit".Translate(hitThing.LabelShort.Named("AIRCRAFT"), def.label.Named("MISSILE")).Resolve(),
+                    new LookTargets(hitThing), MessageTypeDefOf.ThreatBig);
             if (Seen.Wants("radio.sam-hit", launcher, kind)) Seen.Note("radio.sam-hit", launcher, hitThing.LabelShort + ", " + aircraftDamage.ToString("0") + " damage", kind);
         }
         else
@@ -237,7 +241,7 @@ public class PhobosSamMissile : Thing, IPhobosLaunchCarrier
         if (!aircraft || seeker == Phobos.Framework.Rules.SeekerKind.None || !RadioMod.Settings.samCountermeasures || AirTargets.Lure == null) return false;
         double lure = AirTargets.Lure(aircraftThing, seeker);
         if (lure <= 0.0 || !Rand.Chance((float)lure)) return false;
-        Messages.Message("PhobosRadio_SamLured".Translate(aircraftThing.LabelShort.Named("AIRCRAFT"), def.label.Named("MISSILE")).Resolve(),
+        Messages.Message((aircraftThing.Faction == Faction.OfPlayer ? "PhobosRadio_SamLuredOwn" : "PhobosRadio_SamLured").Translate(aircraftThing.LabelShort.Named("AIRCRAFT"), def.label.Named("MISSILE")).Resolve(),
             new LookTargets(aircraftThing), MessageTypeDefOf.NeutralEvent, false);
         if (Seen.Wants("radio.sam-lured", launcher, seeker.ToString())) Seen.Note("radio.sam-lured", launcher, "by " + aircraftThing.LabelShort, seeker.ToString());
         return true;
