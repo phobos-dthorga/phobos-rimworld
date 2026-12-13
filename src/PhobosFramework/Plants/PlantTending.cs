@@ -83,5 +83,9 @@ public sealed class PlantTending
     public string? InspectLine() =>
         Care != null && comp.Run is { ShutOff: false } run && run.HealthOf(Part) < PlantCareRule.LongLeft ? "PhobosPlant_CareLongLeft".Translate().Resolve() : null;
 
-    public void ExposeData() => Scribe_Values.Look(ref left, "PhobosPlant_careLeft");
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref left, "PhobosPlant_careLeft");
+        Scribe_Values.Look(ref workDone, "PhobosPlant_careWork", 0f);
+    }
 }

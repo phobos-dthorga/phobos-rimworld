@@ -109,6 +109,7 @@ public class CompTelescope : ThingComp, ITelescope, ISkyAim
     {
         base.PostExposeData();
         Scribe_Deep.Look(ref state, "PhobosTelescope");
+        Scribe_Values.Look(ref stowed, "PhobosTelescopeStowed");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) state ??= new TelescopeState();
     }
 

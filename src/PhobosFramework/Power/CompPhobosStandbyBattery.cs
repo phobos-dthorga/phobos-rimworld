@@ -257,6 +257,9 @@ public class CompPhobosStandbyBattery : ThingComp
         Scribe_Values.Look(ref crack, "PhobosStandbyBattery_Crack", 0);
         Scribe_Values.Look(ref warnedWorn, "PhobosStandbyBattery_WarnedWorn", false);
         Scribe_Values.Look(ref recovering, "PhobosStandbyBattery_Recovering", false);
+        Scribe_Values.Look(ref onBattery, "PhobosStandbyBattery_OnBattery", false);
+        Scribe_Values.Look(ref warnedLow, "PhobosStandbyBattery_WarnedLow", false);
+        Scribe_Values.Look(ref warnedFreezing, "PhobosStandbyBattery_WarnedFreezing", false);
         if (Scribe.mode == LoadSaveMode.LoadingVars) state = new BatteryState(charge, capacity, crack);
     }
 }

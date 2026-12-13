@@ -4,6 +4,23 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.629.0. No setting is new.
+
+### Fixed
+
+- **A seed drill short of seed stops at the row's end after a load too.** A save made partway along a row the hopper ran short on
+  forgot it, so the loaded drill drove one more row sowing nothing before it stopped. Found by the new check that every field a
+  saving class holds is saved (the gate review's item 7).
+- **A seed drill keeps the crop of the row it is on over a load.** With the paddock's crop changed partway along a row and the
+  game saved and loaded before the row ended, the drill skipped its check of the new crop (its research, season and the driver's
+  skill) at the row's end.
+
+### Save compatibility
+
+- Safe both ways. A save from before loads as before; an older version ignores the new entries.
+
 ## [0.16.0] - 2026-12-12 - Draft
 
 Needs D'thorga Framework 0.629.0. No setting is new.

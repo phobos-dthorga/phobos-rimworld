@@ -269,6 +269,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         Scribe_Collections.Look(ref skyContacts, "PhobosFlight_SkyContacts", LookMode.Deep);
         Scribe_Collections.Look(ref heardSites, "PhobosFlight_HeardSites", LookMode.Value);
         Scribe_Collections.Look(ref heardAboard, "PhobosFlight_HeardAboard", LookMode.Value);
+        Scribe_Values.Look(ref skyFrom, "PhobosFlight_SkyFrom", PlanetTile.Invalid);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
     }
 

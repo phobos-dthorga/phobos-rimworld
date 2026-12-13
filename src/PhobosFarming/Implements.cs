@@ -465,7 +465,9 @@ public class CompPhobosSeedDrill : CompPhobosImplement
         Scribe_Values.Look(ref owedKilograms, "PhobosFarming_DrillOwedKilograms");
         Scribe_Values.Look(ref sown, "PhobosFarming_DrillSown");
         Scribe_Values.Look(ref blocked, "PhobosFarming_DrillPassedOver");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) runCrop = Crop;
+        Scribe_Values.Look(ref shortOfSeed, "PhobosFarming_DrillShortOfSeed");
+        Scribe_Defs.Look(ref runCrop, "PhobosFarming_DrillRunCrop");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) runCrop ??= Crop;
     }
 
     /// <summary>Whether this cell can be sown now, by the game's own checks for a hand, short of anything a hand would cut first.</summary>

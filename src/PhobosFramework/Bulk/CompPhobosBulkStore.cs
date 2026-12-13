@@ -132,6 +132,7 @@ public class CompPhobosBulkStore : ThingComp, IBulkHold
         base.PostExposeData();
         Scribe_Deep.Look(ref contents, "PhobosBulkContents");
         Scribe_Deep.Look(ref pouring, "PhobosBulkPouring");
+        Scribe_Values.Look(ref warnedOfDeconstruction, "PhobosBulkWarnedOfDeconstruction");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             contents ??= new BulkContents();

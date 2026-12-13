@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.452.1] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.661.0. No setting is new or changed.
+
+### Fixed
+
+- **A radio telescope laid down by the wind stays down after a load** until the wind falls below 85% of its limit, as it does
+  without one. A load forgot that the dish was down, so in a wind between 85% and 100% of the limit it rose again at once. Found by
+  the new check that every field a saving class holds is saved (the gate review's item 7).
+
+### Save compatibility
+
+- Safe both ways. A save from before loads as before; an older version ignores the new entry.
+
 ## [0.452.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.661.0. No setting is new or changed.

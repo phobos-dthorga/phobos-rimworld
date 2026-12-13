@@ -200,6 +200,7 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
         Scribe_Defs.Look(ref bufferKind, "PhobosDrillBufferKind");
         Scribe_Values.Look(ref SideProgress, "PhobosDrillSideProgress");
         Scribe_Values.Look(ref SideSteps, "PhobosDrillSideSteps");
+        Scribe_Values.Look(ref pipedProgress, "PhobosDrillPipedProgress");
     }
 
     public override string? CannotDeploy()

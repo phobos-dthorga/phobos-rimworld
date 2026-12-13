@@ -206,6 +206,7 @@ public sealed class CompPhobosCrewWater : ThingComp, IVehicleCarriedLoad, IVehic
         Scribe_Values.Look(ref quality, "PhobosCrewWater_Quality");
         Scribe_Values.Look(ref atLay, "PhobosCrewWater_AtLay");
         Scribe_References.Look(ref tower, "PhobosCrewWater_Tower");
+        Scribe_Values.Look(ref saidLow, "PhobosCrewWater_SaidLow");
     }
 }
 

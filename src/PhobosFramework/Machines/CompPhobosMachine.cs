@@ -62,7 +62,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     bool shed;
     bool keepOn;
     bool lastPowered;
-    readonly Dictionary<string, int> lastNotice = new();
+    Dictionary<string, int> lastNotice = new();
     Dictionary<string, HistoryRing>? history;
     int lastHistoryHour = -1;
 
@@ -751,6 +751,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         Scribe_Values.Look(ref shedDepth, "PhobosMachine_ShedDepth");
         Scribe_Values.Look(ref shed, "PhobosMachine_Shed");
         Scribe_Values.Look(ref keepOn, "PhobosMachine_KeepOn");
+        Scribe_Collections.Look(ref lastNotice, "PhobosMachine_LastNotice", LookMode.Value, LookMode.Value);
         if (HasServices)
         {
             service ??= new MachineService(this);
@@ -766,6 +767,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             savedValues ??= new Dictionary<string, float>();
+            lastNotice ??= new Dictionary<string, int>();
             Log.lines ??= new List<MachineLine>();
             Log.lines.RemoveAll(line => line == null);
             parts ??= new List<MachinePart>();

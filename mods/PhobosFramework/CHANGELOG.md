@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.661.1] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+Each of these was forgotten by a save, so a load quietly put it back. Found by the new check that every field a saving class holds
+is saved (the gate review's item 7), which read 361 such fields across our mods; these were the ones a load really lost.
+
+- **A plant's care keeps the work done on it over a load.** Care work partway through started again from nothing, and its bar with it.
+- **Messages and letters keep their wait over a load**, on vehicles and on building machines: the same stage's message (6 hours) or
+  letter (48 hours) could come again straight after a load, as could a slipping belt's.
+- **A standby battery's warnings come once over a load**: "on battery", "low" and "freezing" were given again after loading in an
+  outage, and its inspect text lost "on battery" until its next step.
+- **A crew water tank says it is low once**, and a bulk store warns once of an order to take it down, not again after a load.
+- **A drill rig keeps its work toward the next unit it pipes**, and its bar, over a load.
+- **An aircraft over enemy skies is tested from where it last was**, not only from where it stands after a load, so a stretch flown
+  just before a save is still tested against the sites below it.
+
+### Save compatibility
+
+- Safe both ways. A save from before loads as before; an older version ignores the new entries.
+
 ## [0.661.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

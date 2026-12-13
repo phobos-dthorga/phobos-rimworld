@@ -144,7 +144,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     Dictionary<string, float> savedValues = new();
     Dictionary<string, bool> loadSwitches = new();
     Dictionary<string, float> savedPartHealth = new();
-    readonly Dictionary<string, int> lastNotice = new();
+    Dictionary<string, int> lastNotice = new();
     readonly Dictionary<VehicleStatDef, float> statFactors = new();
     readonly HashSet<string> servicedThisRequest = new();
     List<string> servicedSaved = new();
@@ -833,11 +833,13 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Scribe_Deep.Look(ref Trip, "PhobosVehicleSystems_Trip");
         Practised.ExposeData();
         Scribe_Values.Look(ref ArrivalFuelSet, "PhobosVehicleSystems_ArrivalFuelSet", false);
+        Scribe_Collections.Look(ref lastNotice, "PhobosVehicleSystems_LastNotice", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             savedValues ??= new Dictionary<string, float>();
             loadSwitches ??= new Dictionary<string, bool>();
             savedPartHealth ??= new Dictionary<string, float>();
+            lastNotice ??= new Dictionary<string, int>();
             servicedSaved ??= new List<string>();
             servicedThisRequest.Clear();
             servicedThisRequest.AddRange(servicedSaved);
