@@ -31,9 +31,10 @@ public class RocketFuelPlantTests
 
     /// <summary>Runs a plant for warm-up days, then counts what reaches two stores over the counted days; the stores are emptied each look, as haulers would.</summary>
     static (double first, double second, double kilowatts, PlantRun run) Make(string plant, string vesselOne, string[] one, string vesselTwo, string[] two, int warmUp, int counted,
-        string? firing = null)
+        string? firing = null, string? upgrade = null)
     {
         PlantRun run = ShippedPlants.Make(plant);
+        if (upgrade != null) run.Fit(ShippedPlants.Upgrades[upgrade].changes);
         if (firing != null) run.Choose(0, run.Spec.controls[0].options.FindIndex(option => option.key == firing));
         double first = 0, second = 0, joules = 0;
         int looks = (int)Math.Round((warmUp + counted) * 24 / Look), from = (int)Math.Round(warmUp * 24 / Look);
@@ -109,6 +110,51 @@ public class RocketFuelPlantTests
         Assert.InRange(asphalt / fullAsphalt, times * 0.8, times * 1.2);
         Assert.InRange(kilowatts / fullKw, times * 0.8, times * 1.3);
         Assert.InRange(purity, 0.85, 1);
+    }
+
+    const string TallerColumn = "PhobosChemistry_UpgradeTallerColumn";
+
+    /// <summary>The owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple": with it the column takes three times the crude and keeps its kerosene clean,
+    /// and fitting it costs nothing at full.</summary>
+    [Fact]
+    public void The_taller_column_lets_the_crude_column_fire_at_triple()
+    {
+        const string Column = "PhobosPlant_CrudeColumn";
+        string[] kerosene = { "PhobosMatter_Kerosene" }, residue = { "PhobosMatter_Residue" };
+        (double fullKerosene, double fullAsphalt, double fullKw, _) = Make(Column, "kerosene", kerosene, "residue", residue, 2, 3);
+        (double fitted, _, _, _) = Make(Column, "kerosene", kerosene, "residue", residue, 2, 3, null, TallerColumn);
+        (double made, double asphalt, double kilowatts, PlantRun run) = Make(Column, "kerosene", kerosene, "residue", residue, 2, 3, "triple", TallerColumn);
+        (double drum, _, _, _) = Make(Column, "kerosene", Cuts, "residue", Cuts, 2, 3, "triple", TallerColumn);
+        double purity = made / drum;
+        output.WriteLine($"full, fitted: kerosene {fitted:F1} ({fitted / fullKerosene:F2} x unfitted); triple: kerosene {made:F1} ({made / fullKerosene:F2} x full, {purity:P1}), " +
+            $"asphalt {asphalt:F1} ({asphalt / fullAsphalt:F2} x), {kilowatts:F2} kW ({kilowatts / fullKw:F2} x), furnace {C(run, "kettle"):F0} C");
+        Assert.True(fitted >= fullKerosene * 0.95, $"fitted at full {fitted / fullKerosene:F2} x");
+        Assert.True(made / fullKerosene >= 3 * 0.8, $"kerosene {made / fullKerosene:F2} x");
+        Assert.InRange(asphalt / fullAsphalt, 3 * 0.8, 3 * 1.2);
+        Assert.InRange(kilowatts / fullKw, 3 * 0.8, 3 * 1.3);
+        Assert.InRange(purity, 0.85, 1);
+    }
+
+    /// <summary>An option that needs an upgrade (Framework 0.677.0) names a shipped one that changes its plant, and no control starts at it: what the game's
+    /// start-up check says, held here too.</summary>
+    [Fact]
+    public void Every_option_that_needs_an_upgrade_names_one_for_its_plant()
+    {
+        int found = 0;
+        foreach ((string plant, PlantSpec spec) in ShippedPlants.Plants)
+        {
+            foreach (ControlSpec control in spec.controls)
+            {
+                foreach (ControlOption option in control.options.Where(option => option.needs != ""))
+                {
+                    found++;
+                    Assert.True(ShippedPlants.Upgrades.TryGetValue(option.needs, out var upgrade), $"{plant} {control.key} {option.key}: no upgrade {option.needs}");
+                    Assert.Contains(plant, upgrade.plants);
+                    Assert.NotEqual(control.start, option.key);
+                }
+            }
+        }
+        Assert.True(found > 0);
     }
 
     [Fact]

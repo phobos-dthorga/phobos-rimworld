@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/TallerColumn.png",
+  "source": "assets/phobos-chemistry/generated/taller-column-top/taller-column-top-2.png",
+  "source_sha256": "d26d66cda2dea5d36d696c8fb8bf915ff16cf58e2a061f8e5ec0e422857d3209",
+  "target_sha256": "248ba8faf1202f2fb0e28200c99f4c3659a621009ac256ceb72ff0e2ab30ff0e",
+  "size": [
+    512,
+    512
+  ],
+  "date": "2026-12-14T10:06:49",
+  "tool": "an agent's script: fitted to the crude column's circle and cut inside its handrail (see the record)"
+}

@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/TallerColumn.png",
+  "source": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CrudeColumn.png",
+  "source_sha256": "c0bc682b87d78a943be8f89a3ca0606e09b94cb07b9a2d420f605b65f547cec5",
+  "target_sha256": "1f3f64eb76fd26f77e10b3f2e5c19c71c522219e9ea902c20faceabd335fdba6",
+  "size": [
+    154,
+    21
+  ],
+  "date": "2026-12-14T10:10:15",
+  "tool": "an agent's crop of the cutaway: one tray plate, pixels (608, 203) to (762, 224)"
+}

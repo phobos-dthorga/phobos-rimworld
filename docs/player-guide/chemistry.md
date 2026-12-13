@@ -107,6 +107,8 @@ pipeline: lay a pipe to any part of it.
   column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;
   double makes about 72 kg of kerosene and 279 blocks of asphalt a day at about 10 kW. **Half saves power, but makes only a quarter of the kerosene.**
+- **Triple needs the taller column**, an upgrade of 220 steel and 3 components; its button stays grey until then. At triple the column
+  makes about 100 kg of kerosene and 418 blocks of asphalt a day at about 12.5 kW. Taken off again, a column at triple steps back to double.
 - **Rimefeller's own refinery makes more chemfuel from the same crude** (about 202 units from 405, at its default 2 to 1). The column gives
   a little less chemfuel and the rest as kerosene, asphalt and gas.
 

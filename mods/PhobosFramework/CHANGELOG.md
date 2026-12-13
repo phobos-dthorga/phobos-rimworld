@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.677.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A machine's control can have a step that needs an upgrade** (the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks
+  triple"; first used by D'thorga Chemistry 0.6.0): until the upgrade is fitted, that button in the machine's window is greyed, and its
+  tip says which upgrade it needs. If the upgrade comes off, the control steps back to the nearest step below that needs nothing missing.
+- For modders: a control option's needs names the upgrade's defName. The game says at start-up if no upgrade has that name, if that
+  upgrade does not change the plant, or if the control starts at that option.
+
+### Save compatibility
+
+- Safe both ways. Nothing new is saved.
+
 ## [0.676.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

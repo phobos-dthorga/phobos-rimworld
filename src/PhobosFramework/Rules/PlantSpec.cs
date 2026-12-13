@@ -226,6 +226,11 @@ public class ControlOption
     public string key = "", label = "";
     /// <summary>The plant is meant to stand still with it: what it lacks then is no trouble.</summary>
     public bool off;
+    /// <summary>
+    /// The defName of an upgrade it needs fitted (Framework 0.677.0; the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple"): until then
+    /// its button is greyed, and once the upgrade comes off the control goes back to the nearest option before it that needs nothing missing.
+    /// </summary>
+    public string needs = "";
     public List<PlantChange> changes = new();
 }
 

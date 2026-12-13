@@ -9,15 +9,6 @@
      "lean": "before",
      "why": "A peace ends the war the colony declared, not the quarrel that came before it; the other choice lets a colony buy any raider's friendship with one short war",
      "from": "docs/development/client-states-wars-diplomacy.md",
-     "asked": "2026-12-14"},
-    {"id": "fd4-bigger-column",
-     "question": "Should an upgrade let the crude column fire past double, to triple?",
-     "context": "Your answer of 14 Dec 2026 gave the column a firing control (Chemistry 0.5.0): off, half, full, one and a half and double, each working more crude through it for more power, as Rimefeller's cracker does, and you added that it \"could tie-in further with upgrades too\". At triple the test column took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling, so more needs a bigger column. Today a firing step cannot wait on an upgrade: that is a small new feature in the Framework's plants (an option that needs an upgrade fitted), then one upgrade for the column.",
-     "options": [{"id": "upgrade", "label": "A taller column upgrade unlocks triple", "detail": "A Framework feature (options that need an upgrade), an upgrade with its research and cost, a bigger vessel set and a paid picture for its look: half as much again as double, for half as much power again (to be measured once built)"},
-                 {"id": "two-columns", "label": "No upgrade: build a second column", "detail": "Nothing new; two columns at double give four times full, at twice the steel and room"}],
-     "lean": "upgrade",
-     "why": "It is what your answer pointed to, and the options-need-an-upgrade feature is small and would serve every plant (the kiln, the converter) as well",
-     "from": "docs/development/fractional-distillation.md",
      "asked": "2026-12-14"}
   ]
 }

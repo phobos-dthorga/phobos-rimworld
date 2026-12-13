@@ -175,11 +175,24 @@ authored [A].
 | Full | 28.1 kg | 139 kg | 5.1 kW |
 | One and a half | 49.8 kg | 209 kg | 7.1 kW |
 | Double | 71.7 kg | 279 kg | 9.8 kW |
+| Triple, with the taller column | 99.6 kg | 418 kg | 12.5 kW |
 
   Kerosene grows faster than the firing: worked harder, the condenser cuts it cleaner. At half the furnace keeps 0.65 of its rating, as its
   lagging loses the same heat at every step, and the walls stay as they are; even so it cuts poorly, as a real column turned down does.
-  **Past double the column cannot keep up**: at triple it took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling, so more needs a bigger column, the upgrade the owner's answer
-  points to (a card in config/decisions.json).
+  **Past double the column cannot keep up**: at triple it took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling.
+- **The taller column** [O, card of 14 Dec 2026: "A taller column upgrade unlocks triple"] (Chemistry 0.6.0, Framework 0.677.0): an upgrade
+  of 220 steel and 3 components [A], with the column's own research. It doubles the column's room and gives it more trays, and more trays cut
+  sharper, so its kerosene draw holds back 0.99 of the other cuts in place of 0.97 [A]. Then the firing's triple step can be chosen (a
+  Framework feature: a control's option may need an upgrade, greyed until it is fitted). Measured by `RocketFuelPlantTests` [code]: triple
+  makes 3.57 times full's kerosene at 91.7 %, takes 3.00 times the crude and draws 2.47 times the power; fitted at full it makes 1.04 times
+  what it did. Tried and not chosen [code]: a bigger side stripper too gave triple 97 % kerosene but cost a third of full's kerosene; a
+  bigger furnace kettle changed nothing.
+  - **Its pictures**: on the map, the column's top redrawn with a higher platform, a handrail, a ladder and a davit (paid, try 2 of two,
+    the agent's pick for the owner to change on the Picks page; US$0.37 of the cap with two tries of the stripper's top, left unused as
+    both came on a dark ground). From straight above a taller column keeps its circle, so what shows is what its height adds at the top.
+    In its window, one more tray plate through each tray space, cut from the cutaway itself. The paid pictures of FD4 have now cost
+    US$0.71 of the owner's US$2.50 [O].
+  - When it comes off, a column at triple steps back to double (agent's choice: the nearest step below, rather than full).
 
 ### Tie-ins to come (the owner, 14 Dec 2026)
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The crude column's taller column (the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple"; docs/development/fractional-distillation.md, FD4).
+       Twice the height is twice the column's room and more trays, and more trays cut the kerosene sharper: its draw holds back 0.99 of the other cuts in place
+       of 0.97. That lets the firing go to triple, at about 3.6 times full's kerosene, still above 90 per cent kerosene; at full or double it changes little.
+       The figures, cost, work and skill are authored (agent's choice, measured by RocketFuelPlantTests). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeTallerColumn</defName>
+    <label>taller column</label>
+    <description>More sections bolted onto the column, with a higher platform, a ladder and a davit for lifting trays at its top. It holds twice the vapour and has more trays, so it cuts the kerosene cleaner, and its firing can go up to triple.</description>
+    <buildings><li>PhobosChemistry_CrudeColumn</li></buildings>
+    <costList><Steel>220</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <work>6000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosResearch_CrudeDistillation</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_CrudeColumn</li></plants>
+        <changes>
+          <li><at>column</at><figure>Litres</figure><times>2</times></li>
+          <li><at>keroseneDraw</at><figure>HeldBack</figure><set>0.99</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

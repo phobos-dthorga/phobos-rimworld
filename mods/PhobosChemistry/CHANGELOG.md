@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.677.0. No setting is new.
+
+### Added
+
+- **A taller column for the crude column** (the owner's answer of 14 Dec 2026: "a taller column upgrade unlocks triple"), 220 steel and
+  3 components: more sections and more trays, with a higher platform, a ladder and a davit at its top, seen on the map and in its
+  window. Its firing can then go to triple: about 100 kg of kerosene, still above 90 % kerosene, and 418 blocks of asphalt a day, at
+  about 12.5 kW. At the other steps it cuts its kerosene a little cleaner and makes much as it did.
+
+### Save compatibility
+
+- Safe both ways. Take the taller column off and a column at triple steps back to double; going back to 0.5.0 drops the upgrade, and a
+  column at triple goes back to full.
+
 ## [0.5.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.670.0. No setting is new.

@@ -55,7 +55,16 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CrudeColumn</plant></li>
       <!-- Rimefeller's own pipe part: the column joins the pipeline under it, as Rimefeller's power plants do. -->
       <li Class="Rimefeller.CompProperties_Pipe" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <!-- Over the column's own top, fitted to its circle (assets/records/.../Upgrades/Map/TallerColumn.record.md): the base's pipes stay on top. -->
+          <li><with><li>PhobosChemistry_UpgradeTallerColumn</li></with><texPath>Phobos/Chemistry/Upgrades/Map/TallerColumn</texPath><turns>true</turns><drawSize>(2.844,2.844)</drawSize><drawOffset>(-0.368,0,0.531)</drawOffset><altitude>0.02</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ResearchProjectDef>

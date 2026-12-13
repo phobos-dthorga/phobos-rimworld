@@ -1,0 +1,56 @@
+[
+  {
+    "name": "taller-column-top",
+    "title": "Taller column upgrade: the column's top, from above",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png",
+        "role": "our approved crude column seen from above: match its camera, outline weight, shading, steel and grating; the big round column top in its centre is what to redraw, with more on it"
+      }
+    ],
+    "art_plan": {
+      "item": "the crude column's taller column upgrade (PhobosChemistry_UpgradeTallerColumn; the owner's answer \"A taller column upgrade unlocks triple\", 14 Dec 2026): drawn over the column's top on the map",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/TallerColumn.png",
+      "size": "laid over the column's round top and its platform ring, about 2.3 cells across in game; requested at 1024 by 1024",
+      "why": "drawn on a building in the game world, so the paid service (assets/AGENTS.md); drawn alone on white and laid on by script",
+      "note": "from straight above a taller column keeps its circle, so what shows is what its height adds at the top: a raised top platform with a handrail, a lifting davit and a caged ladder"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nImage 1 is our approved crude oil distillation column building seen from above. Draw ONLY its big round DISTILLATION COLUMN TOP from the centre of Image 1, alone, as it looks once the column has been built TALLER, with the same camera, outline weight, shading, steel and grating as Image 1.\n\nSquare canvas, plain pure white background, one perfect circle centred and filling about 94 percent of the canvas. From the outside in: (1) the outer ring of dark steel GRATING sectors with bolted steel ribs between them, exactly like Image 1's platform ring; (2) a thin round steel HANDRAIL running all the way round just inside the grating, drawn as a thin grey ring on short posts; (3) the pale cream-grey steel column top with a ring of bolts, as in Image 1; (4) on that top, a second, smaller raised PLATFORM of steel grating covering about one third of the circle on its upper left, with its own short handrail; (5) a slim steel LIFTING DAVIT: a short post near the centre and a straight arm reaching out over the edge to the upper right, with a small hook block at its tip; (6) a CAGED LADDER coming up over the lower left edge: two thin rails with rungs, inside a cage of thin curved hoops; (7) the round flange in the middle with its bolts, as in Image 1.\n\nMaterials: pale cream-grey column steel, dark grey grating, worn grey steel for the rails, cage, davit and posts, one small faded safety-orange band on the davit arm.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo pipes, furnace, drums, concrete, ground, people, text, letters, numbers, logos, dials, gauges, lamps, fire, smoke or shadow outside the circle. No perspective or tilt."
+  },
+  {
+    "name": "taller-column-stripper",
+    "title": "Taller column upgrade: the side stripper's top, from above",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png",
+        "role": "our approved crude column seen from above: match its camera, outline weight, shading and steel; the small grey round side stripper below the column, on its lower right, is what to redraw, with more on it"
+      }
+    ],
+    "art_plan": {
+      "item": "the crude column's taller column upgrade (PhobosChemistry_UpgradeTallerColumn): drawn over the side stripper's top on the map, as the upgrade makes the stripper taller too",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/TallerStripper.png",
+      "size": "laid over the side stripper's round top, about 0.85 cells across in game; requested at 1024 by 1024",
+      "why": "drawn on a building in the game world, so the paid service (assets/AGENTS.md); drawn alone on white and laid on by script",
+      "note": "keeps the stripper's circle; what shows is a raised top with a handrail ring and a caged ladder; tries 1 and 2 came on a dark vignette, which spoils the white cut-out, so the background line leads tries 3 and 4"
+    },
+    "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nImage 1 is our approved crude oil distillation column building seen from above. Draw ONLY the small grey round SIDE STRIPPER top that sits below the big column in Image 1, on its lower right, alone, as it looks once it has been built TALLER, with the same camera, outline weight, shading and steel as Image 1.\n\nSquare canvas, plain pure white background, one perfect circle centred and filling about 94 percent of the canvas. From the outside in: (1) the worn grey steel rim with its ring of bolts, as in Image 1; (2) a thin round steel HANDRAIL just inside the rim, drawn as a thin grey ring on four short posts; (3) a flat top of worn grey steel with a small square hatch with a hinge on its upper side; (4) a CAGED LADDER coming up over the lower left edge: two thin rails with rungs inside a cage of thin curved hoops; (5) a small round flange with bolts just right of the centre.\n\nMaterials: worn grey steel, darker grey rails and cage, one small faded safety-orange band on the handrail.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few clean large details, no texture noise. It must read when drawn only 110 pixels wide. Not a photograph, not a 3D render, not pixel art.\n\nNo pipes, drums, concrete, ground, people, text, letters, numbers, logos, dials, gauges, lamps, fire, smoke or shadow outside the circle. No perspective or tilt."
+  }
+]

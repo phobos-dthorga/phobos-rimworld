@@ -112,6 +112,9 @@ On the building:
 - **A `from` or `to` left empty is the open air**, as the relief's `to` is.
 - **`parts`**: what a part `does` multiplies a figure, from `sound` (1) at health `from` (0.6) to `failed` (0) at health `to` (0.05). Never write what a worn part costs: it follows.
 - **`controls`** are rows of buttons. An option with `<off>true</off>` means the machine is meant to stand still, so nobody is called about it.
+  An option with `<needs>` (an upgrade's defName; Framework 0.677.0) is greyed until that upgrade is fitted, and when it comes off the
+  control steps back to the nearest option before it that needs nothing missing. The upgrade must change this plant, and no control may
+  start at such an option: the game says so at start-up. The crude column's triple, which needs its taller column, is the example.
 
 ## Looking after it
 

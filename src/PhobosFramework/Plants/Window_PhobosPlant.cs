@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -172,7 +173,14 @@ public sealed class Window_PhobosPlant : KitPanel
             float x = label.xMax, width = Mathf.Min(OptionWidth, (left.xMax - x) / Mathf.Max(1, control.options.Count) - 4f);
             for (int o = 0; o < control.options.Count; o++, x += width + 4f)
             {
-                if (KitRows.Toggle(new Rect(x, y, width, ControlHeight), control.options[o].label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
+                ControlOption option = control.options[o];
+                var button = new Rect(x, y, width, ControlHeight);
+                if (!comp.Allows(option))
+                {
+                    string upgrade = DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(option.needs)?.label ?? option.needs;
+                    KitRows.Unusable(button, option.label.CapitalizeFirst(), "PhobosPlant_OptionNeeds".Translate(upgrade.Named("UPGRADE")).Resolve());
+                }
+                else if (KitRows.Toggle(button, option.label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
             }
             y += ControlHeight + 4f;
         }

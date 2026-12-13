@@ -154,6 +154,19 @@ public static class KitRows
         return !lit && Widgets.ButtonInvisible(rect);
     }
 
+    /// <summary>A button of a set of toggles that cannot be chosen yet (Framework 0.677.0): drawn faint, pressing does nothing, and its tip says why.</summary>
+    public static void Unusable(Rect rect, string label, string why)
+    {
+        GUI.color = UnusableEdge;
+        Widgets.DrawBox(rect);
+        GUI.color = Color.white;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, UnusableLabel)) Widgets.Label(rect, label);
+        TooltipHandler.TipRegion(rect, why);
+    }
+
+    static readonly Color UnusableEdge = new(1f, 1f, 1f, 0.1f);
+    static readonly Color UnusableLabel = new(0.62f, 0.64f, 0.66f, 0.45f);
+
     /// <summary>One button that is on or off by itself, lit while on (Framework 0.426.0). True when the player presses it, either way.</summary>
     public static bool Switch(Rect rect, string label, bool on, string? tip = null) => Toggle(rect, label, on, tip) || (on && Widgets.ButtonInvisible(rect));
 

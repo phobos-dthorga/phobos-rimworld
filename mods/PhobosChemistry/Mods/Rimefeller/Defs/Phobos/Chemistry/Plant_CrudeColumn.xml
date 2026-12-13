@@ -130,7 +130,8 @@
         <!-- Firing (the owner's answer of 14 Dec 2026: "configure its production capacity" as Rimefeller's cracker does): every step scales the crude
              pump, the furnace, the stripper's heater, the column's and condenser's walls and the draws together, so the cuts stay clean and the power
              drawn grows with what is made. At half the furnace keeps 0.65 of its rating, as its lagging loses the same at every step, and the walls stay
-             as they are. Past double the column cannot keep up: more than that needs a bigger column (agent's figures, measured by RocketFuelPlantTests). -->
+             as they are. Past double the column cannot keep up: it takes in too little crude, and its kerosene comes off dirty. Triple needs the taller column
+             (the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple"; Upgrades_CrudeColumn.xml here). Agent's figures, measured by RocketFuelPlantTests. -->
         <li>
           <key>rate</key><label>firing</label><description>How hard the column is worked: more crude through it, for more power.</description><start>full</start>
           <options>
@@ -139,6 +140,7 @@
             <li><key>full</key><label>full</label></li>
             <li><key>more</key><label>one and a half</label><changes><li><at>feedPump</at><figure>Rating</figure><times>1.5</times></li><li><at>furnace</at><figure>Rating</figure><times>1.5</times></li><li><at>stripperHeat</at><figure>Rating</figure><times>1.5</times></li><li><at>jacket</at><figure>Rating</figure><times>1.5</times></li><li><at>firstPass</at><figure>Rating</figure><times>1.5</times></li><li><at>tail</at><figure>Rating</figure><times>1.5</times></li><li><at>bottoms</at><figure>Rating</figure><times>1.5</times></li><li><at>heavyReturn</at><figure>Rating</figure><times>1.5</times></li></changes></li>
             <li><key>double</key><label>double</label><changes><li><at>feedPump</at><figure>Rating</figure><times>2</times></li><li><at>furnace</at><figure>Rating</figure><times>2</times></li><li><at>stripperHeat</at><figure>Rating</figure><times>2</times></li><li><at>jacket</at><figure>Rating</figure><times>2</times></li><li><at>firstPass</at><figure>Rating</figure><times>2</times></li><li><at>tail</at><figure>Rating</figure><times>2</times></li><li><at>bottoms</at><figure>Rating</figure><times>2</times></li><li><at>heavyReturn</at><figure>Rating</figure><times>2</times></li></changes></li>
+            <li><key>triple</key><label>triple</label><needs>PhobosChemistry_UpgradeTallerColumn</needs><changes><li><at>feedPump</at><figure>Rating</figure><times>3</times></li><li><at>furnace</at><figure>Rating</figure><times>3</times></li><li><at>stripperHeat</at><figure>Rating</figure><times>3</times></li><li><at>jacket</at><figure>Rating</figure><times>3</times></li><li><at>firstPass</at><figure>Rating</figure><times>3</times></li><li><at>tail</at><figure>Rating</figure><times>3</times></li><li><at>bottoms</at><figure>Rating</figure><times>3</times></li><li><at>heavyReturn</at><figure>Rating</figure><times>3</times></li></changes></li>
           </options>
         </li>
       </controls>
@@ -158,7 +160,7 @@
             <li><from>85</from><label>clean</label></li>
           </stages>
         </li>
-        <li><key>power</key><label>heat drawn</label><kind>Kilowatts</kind><device>furnace</device><decimals>2</decimals><least>0</least><most>10</most></li>
+        <li><key>power</key><label>heat drawn</label><kind>Kilowatts</kind><device>furnace</device><decimals>2</decimals><least>0</least><most>15</most></li>
         <li>
           <key>crude</key><label>crude left</label><kind>Kilograms</kind><vessel>feed</vessel><least>0</least><most>400</most>
           <stages>
@@ -186,6 +188,14 @@
         <li><kind>Space</kind><vessel>column</vessel><box><x>609</x><y>488</y><w>150</w><h>77</h></box></li>
         <li><kind>Space</kind><vessel>column</vessel><box><x>609</x><y>577</y><w>150</w><h>75</h></box></li>
         <li><kind>Space</kind><vessel>column</vessel><box><x>609</x><y>665</y><w>150</w><h>76</h></box></li>
+        <!-- The taller column has twice the trays: one more plate through the middle of each space (cut from this painting). -->
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>152</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>244</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>336</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>426</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>516</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>604</y><w>154</w><h>21</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/TallerColumn</picture><with>PhobosChemistry_UpgradeTallerColumn</with><box><x>608</x><y>692</y><w>154</w><h>21</h></box></li>
         <li><kind>Smoke</kind><device>vapour</device><substance>PhobosMatter_GasOilVapour</substance><box><x>619</x><y>132</y><w>130</w><h>600</h></box></li>
         <li><kind>Space</kind><vessel>stripper</vessel><box><x>861</x><y>438</y><w>59</w><h>57</h></box></li>
         <li><kind>Space</kind><vessel>stripper</vessel><box><x>861</x><y>507</y><w>59</w><h>51</h></box></li>

@@ -83,6 +83,22 @@ public class PhobosPlantDef : Def
     /// <summary>The part that is an adjustment, which somebody sees to with their head (Framework 0.438.0); none, and it needs nobody.</summary>
     public PlantCare? care;
 
+    /// <summary>An option that needs an upgrade needs one that exists and changes this plant, and a control cannot start at it.</summary>
+    IEnumerable<string> NeededUpgradeProblems()
+    {
+        foreach (ControlSpec control in plant.controls)
+        {
+            foreach (ControlOption option in control.options.Where(option => option.needs != ""))
+            {
+                string where = "control " + control.key + "'s option " + option.key;
+                PhobosBuildingUpgradeDef? upgrade = DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(option.needs);
+                if (upgrade == null) yield return where + " needs an upgrade no Def is called: " + option.needs;
+                else if (upgrade.GetModExtension<PhobosPlantChangesExtension>()?.plants.Contains(this) != true) yield return where + " needs " + option.needs + ", which does not change this plant";
+                if (option.key == control.start) yield return where + " needs an upgrade, so the control cannot start at it";
+            }
+        }
+    }
+
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
@@ -91,6 +107,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in map.Problems(plant)) yield return problem;
         foreach (string problem in sounds.SelectMany(sound => sound.ConfigErrors(plant))) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in NeededUpgradeProblems()) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in links.SelectMany(link => link.ConfigErrors(plant))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;

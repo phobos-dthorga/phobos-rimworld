@@ -18,6 +18,7 @@
   <PhobosPlant_StateFireOut>its fire is out</PhobosPlant_StateFireOut>
   <PhobosPlant_Readings>Readings</PhobosPlant_Readings>
   <PhobosPlant_Parts>Parts</PhobosPlant_Parts>
+  <PhobosPlant_OptionNeeds>Needs the {UPGRADE} fitted first.</PhobosPlant_OptionNeeds>
   <PhobosPlant_PartTip>{PART}: {HEALTH}\n\n{DESCRIPTION}</PhobosPlant_PartTip>
   <PhobosPlant_GraphTitle>{READING}, last two days</PhobosPlant_GraphTitle>
   <PhobosPlant_GraphEmpty>Nothing recorded yet.</PhobosPlant_GraphEmpty>

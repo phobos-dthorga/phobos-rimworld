@@ -157,6 +157,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Refit();
         if (saved != null) PlantRecord.Read(run, saved);
         saved = null;
+        KeepAllowed();
         int count = def.plant.readings.Count;
         if (histories.Length != count) histories = new HistoryRing?[count];
         readings = new double[count];
@@ -179,7 +180,28 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             if (def?.GetModExtension<PhobosPlantChangesExtension>() is { } extension && extension.plants.Contains(Props.plant!)) changes.AddRange(extension.changes);
         }
         run.Fit(changes);
+        KeepAllowed();
     }
+
+    /// <summary>
+    /// A control standing at an option whose upgrade has come off goes back to the nearest option before it that needs nothing missing, else to where it starts.
+    /// Before it is set down its upgrades are not known yet, so nothing is moved then.
+    /// </summary>
+    void KeepAllowed()
+    {
+        if (run == null || (upgrades == null && !parent.Spawned)) return;
+        for (int c = 0; c < run.Chosen.Length; c++)
+        {
+            ControlSpec control = run.Spec.controls[c];
+            if (Allows(control.options[run.Chosen[c]])) continue;
+            int back = run.Chosen[c] - 1;
+            while (back >= 0 && !Allows(control.options[back])) back--;
+            run.Choose(c, back >= 0 ? back : control.Start);
+        }
+    }
+
+    /// <summary>Whether an option may be chosen: one that needs an upgrade has it fitted.</summary>
+    public bool Allows(ControlOption option) => option.needs == "" || Fitted(option.needs);
 
     /// <summary>Whether it glows enough to light the ground round it.</summary>
     public bool Shines => Run is { } plant && Props.plant!.map.Shines(plant);
@@ -191,8 +213,11 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     // ---- The player's choices ----
 
-    /// <summary>Chooses a control's option.</summary>
-    public void Choose(int control, int option) => Run?.Choose(control, option);
+    /// <summary>Chooses a control's option, unless it needs an upgrade not fitted.</summary>
+    public void Choose(int control, int option)
+    {
+        if (Run is { } plant && Allows(plant.Spec.controls[control].options[option])) plant.Choose(control, option);
+    }
 
     static string KeyOf(PlantHatch hatch, PlantGood good) => hatch.vessel + " " + good.thing!.defName;
 
