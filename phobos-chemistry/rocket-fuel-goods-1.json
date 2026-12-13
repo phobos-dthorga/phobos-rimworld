@@ -1,0 +1,51 @@
+{
+  "file": "rocket-fuel-goods-1.png",
+  "sha256": "1cf499d7ef63f55d2d14f869aec48df02c76b212c4eb10a866766130f425c4a0",
+  "date": "2026-12-13T16:51:56",
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved sheet of goods of the same works: match its view, outline weight, shading and the layout of six well-spaced squares only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, ROCKET KEROSENE: upright steel fuel DRUMS painted deep slate blue, each with two raised rolling rings round its middle, a pale grey band near its top and two small screw bungs on its lid. Left: one drum. Middle: two drums side by side. Right: four drums standing close together in a square.\nBOTTOM ROW, LIQUID OXYGEN: tall rounded upright vacuum flasks for cold liquid, glossy white steel bodies with a pale sky blue band round the shoulder, and on top a small bright steel valve with a round handwheel inside a protective steel ring with a carrying handle. Left: one flask. Middle: two flasks side by side. Right: four flasks standing close together in a square.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the kerosene is squat dark blue drums, the oxygen is tall white flasks with a ring on top.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, frost, mist, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/rocket-fuel-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1989,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 453
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3361
+  },
+  "cost_usd": 0.0557,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 31.7,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/goods/goods-1.png",
+      "sha256": "8ee95dd6ea2a3a69affc2bcdbb0853daef547a5602493de393c2372f6aa81ebb",
+      "role": "our approved sheet of goods of the same works: match its view, outline weight, shading, layout of six squares and white space only; do not copy its objects"
+    }
+  ]
+}
