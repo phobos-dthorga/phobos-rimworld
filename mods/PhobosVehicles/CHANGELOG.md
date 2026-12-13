@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.156.2] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.662.1. No setting is new.
+
+### Fixed
+
+- **The harbour board turns** (the owner's answer "Make all fifteen turn", 13 Dec 2026): press the rotate key while placing it. It is
+  drawn from the front, so facing east or west it lies on its side, and facing south it is drawn as facing north, never upside down; the
+  signal mast and the screen follow it. Pictures of it from the side are asked for, to take the place of the turned one.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.156.1] - 2026-12-12 - Draft
 
 ### Balance

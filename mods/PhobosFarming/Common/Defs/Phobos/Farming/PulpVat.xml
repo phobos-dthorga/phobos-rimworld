@@ -20,7 +20,6 @@
       <drawSize>(3,2)</drawSize>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
@@ -83,7 +82,7 @@
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
           <!-- On the empty concrete pad, bottom right, beside the crank wheel's shaft. -->
-          <li><with><li>PhobosFarming_UpgradeVatMotor</li></with><texPath>Phobos/Farming/PulpVat/Motor</texPath><drawSize>(0.72,0.72)</drawSize><drawOffset>(1.12,0,-0.45)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosFarming_UpgradeVatMotor</li></with><texPath>Phobos/Farming/PulpVat/Motor</texPath><turns>true</turns><drawSize>(0.72,0.72)</drawSize><drawOffset>(1.12,0,-0.45)</drawOffset><altitude>0.02</altitude></li>
         </looks>
       </li>
     </modExtensions>

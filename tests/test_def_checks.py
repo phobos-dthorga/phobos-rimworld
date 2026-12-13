@@ -5,6 +5,7 @@ Each guards a fault that once reached the owner:
 - **Every inspect tab of ours is listed somewhere**: in a Def's or patch's inspectorTabs, or added by our code (its name beside
   inspectorTabs or InspectTabManager). The HF station's bands tab was left off its list (Radio Framework 0.64.0).
 - **A building that is not square, or has an interaction cell, can be turned**: the QSL wall could not be (Radio Framework 0.113.1).
+  **And a building that turns turns its upgrade looks too**: the fifteen made to turn on 13 Dec 2026 had looks drawn one way.
 - **Nothing is offered twice**: a fitting that names the upgrade nodes it replaced (replacesUpgradeNodes) while a tree still offers
   one, or a fitting with the same name as an upgrade node. The remote control kit was both on five trucks (Vehicles 0.136.2).
 
@@ -88,17 +89,30 @@ def tab_problems(code, listed):
     return problems
 
 
+def worth_turning(node):
+    """A building a player turns to fit a room: one not square, or with an interaction cell."""
+    size = [part.strip() for part in text(node, 'size', '(1,1)').strip('()').split(',')]
+    square = len(size) == 2 and size[0] == size[1]
+    return not square or text(node, 'hasInteractionCell') == 'true' or node.find('interactionCellOffset') is not None
+
+
 def unturnable(things):
     """defNames of buildings set not to rotate though they are not square or have an interaction cell."""
+    return [text(node, 'defName') for node in things if text(node, 'rotatable') == 'false' and worth_turning(node)]
+
+
+def looks_that_stay(things):
+    """'defName: texPath' of the upgrade looks on a building that turns (of those the check above asks to turn), drawn the one way whichever way it faces (no <turns>true</turns>)."""
     found = []
     for node in things:
-        if text(node, 'rotatable') != 'false':
+        if text(node, 'rotatable') == 'false' or not worth_turning(node):
             continue
-        size = [part.strip() for part in text(node, 'size', '(1,1)').strip('()').split(',')]
-        square = len(size) == 2 and size[0] == size[1]
-        cell = text(node, 'hasInteractionCell') == 'true' or node.find('interactionCellOffset') is not None
-        if not square or cell:
-            found.append(text(node, 'defName'))
+        for extension in node.findall('modExtensions/li'):
+            if not (extension.get('Class') or '').endswith('PhobosUpgradeLooksExtension'):
+                continue
+            for look in extension.findall('looks/li'):
+                if text(look, 'turns') != 'true':
+                    found.append(f"{text(node, 'defName')}: {text(look, 'texPath')}")
     return found
 
 
@@ -151,6 +165,11 @@ class DefChecks(unittest.TestCase):
                          'player cannot turn them to fit a room (the QSL wall). Let them turn, or list them in '
                          'config/def-checks.json\'s notRotatable with why')
         self.assertEqual([], sorted(set(allowed) - set(found)), 'listed in notRotatable, and now turning or gone: take them out')
+
+    def test_a_turning_building_turns_its_upgrade_looks(self):
+        self.assertEqual([], looks_that_stay(self.defs.get('ThingDef', [])),
+                         'upgrade looks on a building that turns, drawn north whichever way it faces: give each <turns>true</turns> '
+                         '(the fifteen buildings made to turn, 13 Dec 2026)')
 
     def test_nothing_is_offered_both_as_a_fitting_and_an_upgrade(self):
         replaced, named = offered_twice(self.defs)

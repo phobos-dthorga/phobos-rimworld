@@ -14,6 +14,20 @@ Needs D'thorga Framework 0.663.0. No setting is new or changed.
 - **The satellite rocket holds for the weather** (your card "Launch weather rules"): for lightning, for wind at the pad over 30
   knots, and below -10 °C, the coldest its kerosene and oxygen are launched in. The Launch button says which, with the figures, and a
   planned launch waits a day for its window.
+## [0.453.1] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.661.0. No setting is new or changed.
+
+### Fixed
+
+- **Eight newspaper and computer buildings turn** (the owner's answer "Make all fifteen turn", 13 Dec 2026): the coating bench, the
+  typewriter desk, the news rack, the paper press, the drying rack, the stencil duplicator, the rotary press and the desktop computer.
+  Press the rotate key while placing one; its work spot turns with it, and the duplicator's motor too. Each is drawn from straight above,
+  so it looks right turned.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
 
 ## [0.453.0] - 2026-12-13 - Draft
 

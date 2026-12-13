@@ -1,8 +1,10 @@
 # Hand-off: the fifteen buildings that cannot turn (13 Dec 2026)
 
-**Status (13 Dec 2026):** a hand-off for the next session; none of the fifteen is changed yet. The owner answered the Decisions
+**Status (13 Dec 2026, done):** all fifteen turn: Chemistry 0.2.2, Farming 0.16.2, Framework 0.662.1, Vehicles 0.156.2 and Radio
+Framework 0.453.1, test rows 2458 and 2459. The card is out of `config/decisions.json` and `notRotatable` is empty. One thing waits: **the
+harbour board's pictures from the side** (below, "Tonight"). The owner answered the Decisions
 card `buildings-that-cannot-turn` with **"Make all fifteen turn"**: every one turns, and any picture that looks wrong turned is
-redrawn. The question came from gate review item 9 ([gate-improvements.md](gate-improvements.md)), whose Def check found them.
+redrawn.
 
 From the phobos-rimworld session that finished Companion 0.171.0 to 0.173.0. **The owner asked for it** (13 Dec 2026): "make it a
 handoff for another session to work on, this session has already grown quite big".
@@ -78,3 +80,31 @@ down (agent's choice). Walls already built kept their place.
    adds nothing. The commit that takes the last entry out of `notRotatable` also takes the card out of `config/decisions.json`.
 6. **Update this record's status line**, and tell the owner each mod's new version, which buildings got new pictures, and that
    all five are ready for them in Companion. A setting is not involved, so nothing to report under the settings rule.
+
+## What was done (13 Dec 2026)
+
+Every choice below is the **agent's choice**, for the owner to revise.
+
+| Building | How its picture turns | What else turns with it |
+| --- | --- | --- |
+| Hydrogen cell, air separator | Drawn from straight above: the game turns the picture. Lit from one side, so a turned one is lit from another; kept, not redrawn | Pipe ports (already turned with the facing); each picture's small offset, given per side; the second stack |
+| Pulp vat, wood chipper | From above: turned | Work spot; the motor, engine and feed rollers (looks now turn); the chipper's chute cell, which was fixed to the north layout |
+| Dispatch shuttle | The game's own shuttle, from above: turned | It lands as before where it fits, else north to south (a 3-wide gap takes it); the skyfaller is given the same facing landing and leaving |
+| Fuel pump | From above: turned | The charging cable overlay (a single picture drawn with the pump's facing) |
+| Coating bench, typewriter desk, news rack, paper press, drying rack, stencil duplicator, rotary press, desktop | From above: turned. A top-down typewriter turned to face north still faces its typist | Work spots (the game turns them); the duplicator's motor |
+| Harbour board | **Drawn from the front, so it looks wrong turned**: the new `Graphic_PhobosUpright` lays it on its side east and west and draws it upright facing south, as the QSL wall. Side pictures are asked for | The signal mast and the screen, which replace its picture, follow it the same way |
+
+- **A new check**: `tests/test_def_checks.py` now also fails when a building that turns has an upgrade look without `turns`.
+- **Two 1 by 1 things it leaves out, for the owner**: the mooring post and the recon satellite turn (1 by 1 things turn by default) but
+  their upgrade looks do not; the mooring post's picture is drawn from the front too. Not in the fifteen, so not changed.
+- **Built ones**: the owner's PG22 holds three wood chippers, all facing north (no facing saved), so they stay as they were.
+
+## Tonight
+
+1. **The paid side pictures, the owner's press** (no graphics card): `assets/phobos-vehicles/requests/harbour-sides-paid.json` is in
+   `config/art.json`'s `waiting`: three side views (chalkboard, mast, screen), two tries each, at most about US$2.78 by the dry run.
+   Pick one each on the Picks page.
+2. **Graphics card, a few minutes, after the picks**: the background AI over the picked masters (`clean_backgrounds.py masks`, or
+   `--cpu` while playing), then export as `BoardChalk_east.png`, `BoardMast_east.png` and `BoardScreen_east.png`.
+3. **Then a session**: rename the three front pictures to `_north`, set the board to `Graphic_Multi` (south falls back to north, west to
+   east mirrored), and give the two looks side pictures, which needs `PhobosUpgradeLook` to take a picture per side.

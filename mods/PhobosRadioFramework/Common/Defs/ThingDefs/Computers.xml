@@ -120,6 +120,8 @@
       </shadowData>
     </graphicData>
     <size>(2,1)</size>
+    <!-- Turns, its work spot with it (Radio Framework 0.453.1); the rest of the family is square. -->
+    <rotatable>true</rotatable>
     <!-- Radio 0.427.0: a seat in front, for reading the home's files at it (CK15, "Read anywhere"). -->
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>

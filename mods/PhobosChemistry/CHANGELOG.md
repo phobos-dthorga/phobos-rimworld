@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.662.1. No setting is new.
+
+### Fixed
+
+- **The hydrogen cell and the air separator turn** (the owner's answer "Make all fifteen turn", 13 Dec 2026): press the rotate key while
+  placing one, to fit it along a wall. Its pipe ports, its picture and the hydrogen cell's second stack turn with it. The pictures are lit
+  from one side, so a turned one is lit from another (agent's choice to keep them, for the owner to revise).
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.2.1] - 2026-12-10 - Draft
 
 ### Changed

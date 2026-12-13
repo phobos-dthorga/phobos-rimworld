@@ -703,7 +703,7 @@ need, in any unit.
 
 #### Slice I2: the colony's coast station (LR51 to LR56)
 
-**A hand-off for the session that builds it** (13 Dec 2026): [coast-station-handoff.md](coast-station-handoff.md), with its cards, its order and what to know first. Most of all: coasters already read the true sea 48 hours ahead, so LR52's forecast saves nothing until a skipper without one sees less.
+**A hand-off for the session that builds it** (13 Dec 2026): [coast-station-handoff.md](coast-station-handoff.md), with its cards, its order and what to know first. Most of all: coasters already read the true sea 48 hours ahead, so LR52's forecast saves nothing until a skipper without one sees less. **The cards are answered** (13 Dec 2026, [the owner's answers](#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours, a weather radar that warns ships at sea (LR66, new), a mast of its own, the ports paying, a button to relay, AIS on the map and the scope, and MF's night sky wave modelled.
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
@@ -713,6 +713,7 @@ need, in any unit.
 | LR54 | **Distress by DSC** [unverified: VHF channel 70; 2187.5 kHz on MF]: LR46's call is heard as a digital alert, by VHF within its reach and **by MF far beyond it** with LR51's set, so the incident's reach is the station's, not a fixed 30 tiles | **Changes** how far trouble is heard | The incident's look, unchanged in kind | None |
 | LR55 | **Mayday relay**: when no convoy of the colony's can reach her in time, the station may **relay** her call: the coaster or friendly ship really nearest her that can take the sea is diverted; if she comes in time, the crew are saved and the colony gains goodwill for coordinating [A, less than a rescue]. With no ship near, nobody comes | **Lets** the colony save lives without a boat. **Noticed by** her side, the radio log | One look over ships at the call | **Question**: a button on the letter, or always relayed when the station hears it |
 | LR56 | **The station's log**: what it sent, who heard, what it saved, on the Ledger | **Noticed by** the Ledger | None | None |
+| LR66 | **The weather radar warns ships at sea** (the owner's answer on card 1, 13 Dec 2026, [chosen on card 1b](#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a weather radar on the coast station's mast sees the sea within its range [unverified: a few hundred km, about 8 tiles; real basis RD28's, a nowcast of where the weather is and a couple of hours ahead], and when rough sea lies on the lane of a ship at sea within it, the station warns her at once: she looks again now (in place of her next daily look) and turns back or runs on for the nearer shelter. Ties to the weather station's own radar (RD28, [weather-station.md](weather-station.md)) where that is built | **Lets** the colony keep ships at sea out of a gale. **Noticed by** the ships' ports, the radio log | One look over ships at sea within range, at each of the radar's looks | None |
 
 **Cost**: the forecast is the one the colony already makes; a sending is a look over coasters in port within reach, every four hours.
 **What a next game needs**: a forecast of the sea, and ships that read it.
@@ -778,6 +779,31 @@ that hear a place.
 - **Not built**: prices by goods kind (EC8, the owner's "prices later"); smuggling (LR65, in I3).
 - **Cost as built**: five figures saved on each ship; at a new trip one look over the ports in reach and at most three lane searches (each kept
   for the session); goods made once per ship, at a meeting; food landed is one sum per arrival.
+
+#### Traffic at sea: the coast station, slice I2's answers (13 Dec 2026)
+
+**Seven cards, answered by card in the session on 13 Dec 2026** [O]: the five the [hand-off](coast-station-handoff.md#ask-the-owner-first-the-cards)
+listed, and two that followed from reading the code. Every option offered is kept, the answer in bold and first.
+
+**What reading the code showed first** [code]: a coaster looks ahead for **the hours left of her trip**, at least 6 and at most 48
+(`SeaVoyageRule.HoursAhead`), not always 48. She sails about **one tile an hour** (a walking caravan's 12.1 tiles a day, `radioTraderTravelFactor`
+1.5, twice over by `seaTrafficPace`), on trips of up to 25 tiles apart, so a trip takes roughly 5 to 40 hours. A look of 12 hours of her own
+misses most of a long trip's sea, so a forecast has something real to save. **The economy replay cannot measure it**: it replays harvests and never
+sails a coaster, so a sea replay (the same `SeaRule` over the save's past, for real lanes) is built before LR52 to measure ST3's storm losses
+before and after.
+
+| Card | Question | Options offered | The owner's answer |
+| --- | --- | --- | --- |
+| 1 (LR52) | What does a skipper see without the colony's forecast? | **Her own 12-hour look** (the agent's lean: with the colony's forecast she reads as far as its harbour board reads) · Each port's own look, by its tech and radio mix, the colony's forecast filling in for ports with none · Keep the 48 hours; the forecast earns goodwill only | **"Own 12-hour look and perhaps with the addition of a weather RADAR fitting, there's further room for improvement here where appropriate."** → card 1b and LR66 |
+| 1b (LR66) | What should a weather radar add to the coast station's forecast? A weather radar shows where the weather is now and a couple of hours ahead, within a few hundred km (about 8 tiles, unverified) | **Warn ships at sea** (the agent's lean: the station warns ships within its range at once, and one at sea looks again and runs for shelter, instead of waiting for her next daily look) · Longer forecast hours (past 48; simplest, but a radar shows rain now, not days ahead) · Wider forecast reach (without a radar the colony forecasts only its own waters; the radar widens it along the lanes) | **Warn ships at sea** |
+| 2 (LR51) | One building or an upgrade? | **A coast station mast of its own** (tall, top-loaded, real power; sends on MF), and a receive-only MF set as an upgrade any radio station can take (the agent's lean) · Sending on MF as an upgrade of the existing radio mast | **A mast of its own, and the MF set as an upgrade** |
+| 3 (LR52) | Who pays for forecasts? | **The ports, through the forecast trade** (WF2 to WF6: a share of what was really saved, measured as WF4 measures the frost saving; the agent's lean) · Goodwill only | **The ports, through the forecast trade** |
+| 4 (LR55) | How is a Mayday relayed? | **A button on the letter**, which calls the best colonist to a desk (`RadioDeskCall`; the agent's lean) · Always relayed when a station of the colony's hears it | **A button on the letter** |
+| 5 (LR53) | Where are AIS ships shown? | **The world map and the radar's scope both** (as real ships lay AIS over radar; the agent's lean) · The world map only | **The world map and the radar's scope** |
+| 6 (LR51) | MF by night: the sky-wave tables (VOACAP) are for HF only. Does night sky wave on MF matter? | **Model the night sky wave** (an MF sky-wave model, for example ITU-R P.1147's method [unverified until read], made offline once, before LR51) · Ground wave only, day and night, labelled as a simplification (the agent's lean: over sea the ground wave alone reaches hundreds of km) | **Model the night sky wave** (not the agent's lean) |
+
+**What the answers change in the rows above**: LR52's skipper without the forecast reads only 12 hours of her own [O]; LR66 is new, in slice I2's table; LR51
+gains a night sky-wave model for MF, built before the band. **Setting expected** [A]: how often the station sends, every four hours by default.
 
 ## Rules it must keep
 

@@ -8,7 +8,8 @@ what is staged when a commit leaves files out (phobos-modkit 1.235.0). Item 4 is
 the mod it names. Item 9 is built: `tests/test_def_checks.py`, with one question for the owner
 (`buildings-that-cannot-turn`). Item 7 is built: `tests/test_saved_fields.py`, which found 12 fields a load lost, fixed in
 Framework 0.661.1, Radio Framework 0.452.1 and Farming 0.16.1, and one question for the owner (`machine-graphs-after-load`). Item 10
-is built: the gate's advisory "GitHub checks" step (phobos-modkit 1.238.0). Item 8 is measured, not built: see As built.
+is built: the gate's advisory "GitHub checks" step (phobos-modkit 1.238.0). Item 8 is built: the gate's "Def check" step
+(phobos-modkit 1.239.0), which found nothing to fix today. **Every item is built.**
 
 The owner, 13 Dec 2026: **"Is there anything more we can do to improve our gate process, our CI/CD, etc.? I wish to potentially catch
 more bugs"**, then **"Wouldn't it be prudent to do all of these changes, eventually?"** and **"Yes, write the record and start the Now
@@ -70,7 +71,7 @@ of these changes, eventually?"). The "would have caught" column is the agent's e
 | 5 | A night run's finding in a mod of ours refuses commits that touch that mod, until it is fixed or accepted with a reason (agent's narrow form: never every commit) | This fault; Defs dropped at load, about 12 | kit first | **Built** (1.236.0), the owner's choice "Block commits to that mod only": see As built |
 | 6 | The words check fails the gate for its sure patterns ("(authored)", version numbers), and each English Keyed text is rendered with sample values to catch doubled words, empty brackets and keys nothing uses | About 10 | kit first | Built, narrower (1.234.0): see As built |
 | 7 | Every field of something that saves is saved, or marked as not saved | About 4, more over time | here (`scripts/_csharp.py`) | **Built**: see As built |
-| 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | Measured: none today; see As built |
+| 8 | XML read against the classes it fills: each element a real field, each class, worker and defName found | About 5 | kit (it is any game's Defs) | **Built**: phobos-modkit 1.239.0, none found today; see As built |
 | 9 | Small data checks: every tab of ours listed in a Def, a building with an interaction cell rotatable, no kit offered twice | About 5 | here | **Built**: see As built |
 | 10 | Sessions told when Checks on `main` goes red (Companion's Home, or a step after each push) | Shortens every red spell; one lasted three commits | Companion or kit | **Built**: phobos-modkit 1.238.0 |
 | 11 | A game-run finding pinned on the mod it names: the Framework's "passed through D'thorga code: Method (Mod name)" line gets that mod, not none | The PhobosVehicles hold | kit (`game_runs.py`) | **Built**: phobos-modkit 1.233.1 |
@@ -149,7 +150,19 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
   when the push moved, a run was going or a day has passed), counts an unknown light as not red, and is skipped on CI. **Advisory,
   agent's choice**: a session cannot always put right what another session's push broke, and a failed step would hold its own
   unrelated commit.
-- **Item 8, measured (13 Dec 2026).** Every element of our 2,615 Defs of known types (1.7, patched, resolved) was read against the
+- **Item 8, built (13 Dec 2026; the owner's "Build item 8 in the kit").** The gate's "Def check" step runs the kit's new
+  `rimworld-def-check` over all our mods, in the build lane after the builds, so it reads the assemblies just built. With the game
+  installed it reads the game's own assembly and Defs and the installed mods our files name (83 today), applies our 592 patch
+  operations, follows inheritance through the game's parents, and checks each element of ours: a real field, a value the field can
+  take, every class found (short names looked up in the game's namespaces as the game does), every Def a field names defined (the
+  game's blueprints, frames and the like, made in code, included), and `costList`, `statBases` and skill items by their tags. What
+  loads only with a mod that is not installed is not judged (five today). Without the game, as on CI, it checks our own classes
+  only. **On its first run over our 2,819 Defs it found nothing**; a made-up mod with ten planted faults gave all ten, each at its
+  line. Findings that are right anyway go in `config/def-check.json`'s `accept`, with why (none today). It runs in under 10 s once
+  the assemblies are in the kit's cache (34 s at first: the kit's patcher now keeps its parent map and a defName index as it goes).
+  The field checker the vehicle schema script carried moved into the kit (`def_fields.py`), so both read Def XML one way, held there
+  by the code guard "def-field-checker".
+- **Item 8, measured first (13 Dec 2026).** Every element of our 2,615 Defs of known types (1.7, patched, resolved) was read against the
   fields of the classes they fill, from our assemblies and, on the owner's PC, the game's own (`Assembly-CSharp.dll`, which the
   game's Waylith build keeps in its own folder): **none names a field that does not exist**, and no class or type named in a value
   is missing. The game logs both at start-up, which the start-up game run reads. Of 84 Def references (a defName in a field of a Def
@@ -158,7 +171,7 @@ assemblies there, which `THIRD_PARTY_NOTICES.md` rules out, and the PC's gate bu
   committed. Its plan: the kit's field checker (today run only on other authors' mods by `check-vehicle-schemas.py --mod`) run on
   our own Defs as a gate step, with the game's types where the game is installed (short type names resolved as the game does);
   unknown short `Class` names; and Def references checked against our Defs, the game's and those of the mods a load folder needs,
-  with the game's made-in-code Defs (blueprints, frames) known. Not built in this batch.
+  with the game's made-in-code Defs (blueprints, frames) known: built so, above.
 - **Item 6.** The gate's "words" step runs `words check` (phobos-modkit 1.234.0). It fails on three findings that are wrong whatever a
   text means: words `config/words.json` says to avoid (its patterns hold "(authored)", version numbers and modder words), a text nothing
   asks for, and the new `repeated`, a word twice in a row in the same case, never across a placeholder. A text that is right anyway is

@@ -1,0 +1,6 @@
+{
+  "about": "What the kit's rimworld-def-check reads (gate step \"Def check\"; gate review item 8, 13 Dec 2026): every Def of our mods against the classes it fills, the classes it names and the Defs it names. version is the game version whose load folders are read. accept holds findings that are right anyway, each with says (words of the problem), def or file when needed, and why; the check lists an entry that no longer excuses anything. Its doc: external/phobos-modkit/docs/rimworld-def-check.md.",
+  "mods": "mods/*",
+  "version": "1.7",
+  "accept": []
+}

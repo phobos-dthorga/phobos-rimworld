@@ -153,8 +153,10 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
 
     // ---- The feed rollers ----
 
-    /// <summary>The cell the chips fall on from the chute, top right.</summary>
-    IntVec3 ChuteCell => Position + new IntVec3(1, 0, 2);
+    /// <summary>The cell the chips fall on from the chute, top right facing north; it turns with the chipper as its work spot does (Farming 0.16.2).</summary>
+    IntVec3 ChuteCell => Position + ChuteOffset.RotatedBy(Rotation);
+
+    static readonly IntVec3 ChuteOffset = new(1, 0, 2);
 
     IEnumerable<Building> Hoppers()
     {

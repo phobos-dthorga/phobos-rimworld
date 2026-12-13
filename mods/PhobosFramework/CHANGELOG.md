@@ -17,6 +17,22 @@ No setting is new or changed.
 - **Each propellant has its coldest launch**: 2 °C for aluminised solids (the solid-booster rule after Challenger), -10 °C for kerosene
   or hydrogen with oxygen, and -9 °C for hypergolic fuels, whose nitrogen tetroxide freezes at -11.2 °C. Missiles do not hold for
   the weather.
+## [0.662.1] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **The helpers' shuttle lands turned where it only fits that way** (the owner's answer "Make all fifteen turn", 13 Dec 2026): it lands as
+  before where there is room, and otherwise lies north to south, so a gap three cells wide takes it too. It leaves facing the way it landed.
+- **The fuel pump turns**: press the rotate key while placing it. Its charging cable turns with it.
+- **An upgrade's picture can follow a building drawn standing up** (for modders: the new picture class
+  Phobos.Framework.Buildings.Graphic_PhobosUpright). Facing east or west the picture lies on its side; facing south it is drawn as facing
+  north, so it is never upside down, as the QSL wall is. Looks with turns set follow it.
+
+### Save compatibility
+
+- Safe both ways. Pumps already built face north and stay as they are; a shuttle already on the ground stays as it landed.
 
 ## [0.662.0] - 2026-12-13 - Draft
 

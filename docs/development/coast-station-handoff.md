@@ -1,7 +1,12 @@
 # Hand-off: the colony's coast station, slice I2 of traffic at sea (13 Dec 2026)
 
-**Status (13 Dec 2026):** a hand-off for the next session. None of slice I2 (LR51 to LR56) is built yet, and its cards are not yet asked. What it
-stands on is built and pushed:
+**Status (13 Dec 2026):** none of slice I2 (LR51 to LR56, and LR66) is built yet. **Its cards are answered** (13 Dec 2026, seven of them;
+[the owner's answers](living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours; a
+weather radar on the station's mast that warns ships at sea (LR66, new); a mast of its own with a receive-only MF set as an upgrade; the ports
+paying through the forecast trade; a button on the letter to relay a Mayday; AIS on the world map and the radar's scope; and **MF's night sky
+wave modelled**, before the band. Two things found on reading the code: a coaster looks ahead only for the hours left of her trip (6 to 48), and
+**the economy replay cannot measure storm losses** (it never sails a coaster), so a sea replay is built before LR52. What it stands on is built
+and pushed:
 - section H, traffic at sea, whole by Radio Framework 0.438.0;
 - slice I1, real cargo, in Radio Framework 0.440.0 with D'thorga Framework 0.652.0.
 
@@ -19,8 +24,8 @@ the tools before reading code.
   before she sails (`WorldObject_PhobosShip.LookAtSea` and `TooRough`, in `src/PhobosFramework/WorldMap/SeaTravellers.cs`). **So a forecast sent
   to her can save nothing today**:
   - For the forecast to help, a skipper without it must see less: for example, only the sea now and a short look of her own.
-  - That change raises ST3's storm losses in every save, before any station is built. **Run `python scripts/economy-replay.py` before and after**
-    (with `--set` or `--sweep` on the new figure), and put it to the owner as the first card (below).
+  - That change raises ST3's storm losses in every save, before any station is built. **Measure it before and after**, and put it to the owner.
+    **The economy replay cannot do this** (found 13 Dec 2026): it replays harvests and never sails a coaster. A sea replay is built first (step 3).
 - **The ground-wave tables stop at 160 m (1.84 MHz).** `scripts/radio/hf_tables.py`'s `BANDS` holds nine amateur bands. 518 kHz and the 2 MHz marine
   band are not in them, and neither is in the shipped `mods/PhobosRadioFramework/Common/Data/HF/ground-wave.bin`.
   - LR51 needs both added to `BANDS`.
@@ -58,8 +63,9 @@ the tools before reading code.
 
 ## Ask the owner first: the cards
 
-Ask every card at once, in one batch, recording every option offered. Each card's options and the agent's lean are below; they are the last
-session's, for the next session to revise after reading the code.
+**Asked and answered on 13 Dec 2026**, with two more cards (the weather radar, and MF by night): the answers are in
+[living-region.md](living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026). The table below is the cards as this
+hand-off proposed them.
 
 | # | Question | Options (lean first) | Why the lean |
 | --- | --- | --- | --- |
@@ -101,23 +107,33 @@ Read `external/phobos-modkit/rules/designs.md` and `external/phobos-modkit/rules
 
 1. **LR51, marine MF: the band and its reach.**
    - Add 518 kHz and the 2 MHz band to the tables (the gotcha above), and an MF `BandDef`.
+   - **The ground-wave tables reach only 500 km** (`ground_wave.py`, 1 to 500 km), about 17 world tiles at HF's 30 km a tile. NAVTEX's real reach is
+     a few hundred nautical miles [unverified], which may lie beyond it: check whether the tables must reach further for MF, and write the size it adds.
+   - **Model MF's night sky wave** (card 6, the owner's answer): read ITU-R P.1147 (sky-wave field strength, 150 to 1 700 kHz) and what covers 2 MHz,
+     before citing either; made offline once, as the ground-wave tables are.
    - Add the coast station's mast (card 2) and the receive-only MF set.
    - Write the cost of the tables' size, and what is looked at, into the record before building.
-2. **LR53, ships on a chart (AIS).** It needs no card but card 5. Coasters within reach are found by the ordinary link sum from their own set to the
-   station's aerial, in the existing two-hourly listen. They are shown with name, port and course. Raiders (I3) will sail dark, so leave a seam for
-   that (a ship that sends no AIS).
-3. **LR52, forecasts sent to ships.** This step depends on card 1, and the economy replay comes first and after.
+2. **LR53, ships on a chart (AIS).** Card 5: the world map and the radar's scope. Coasters within reach are found by the ordinary link sum from their
+   own set to the station's aerial, in the existing two-hourly listen. They are shown with name, port and course. Raiders (I3) will sail dark, so leave
+   a seam for that (a ship that sends no AIS). **AIS is VHF, so it follows VHF's settled 1 km a tile** ([the world scale](decisions/radio-links.md)),
+   as the marine channel's hearing already does: its reach in tiles is far more than a real 20 nautical miles. Say so on the link sheet.
+3. **The sea replay, before LR52.** The economy replay never sails a coaster, so it cannot show what a 12-hour look does to ST3's storm losses. Build a
+   replay of sailings in the kit's replay tool (the same `SeaRule` and `SeaVoyageRule`, compiled from `Rules/`), over the save's past for real lanes;
+   run it at 48 hours and at 12, and give the owner the difference before LR52 changes anything.
+4. **LR52, forecasts sent to ships.** Card 1: without the forecast a skipper sees only 12 hours of her own; card 3: the ports pay.
    - Every four hours [A], the station's sending reaches the ports within MF reach.
    - A coaster in port that heard it reads the harbour board's horizon instead of her own short look.
    - What she saved her port is measured, and paid by card 3's answer.
-4. **LR54, distress by DSC.** LR46's call is heard by VHF within its reach and by MF far beyond it, so the incident's region becomes the
+5. **LR66, the weather radar warns ships at sea** (card 1b). A weather radar upgrade of the coast station's mast; ships at sea within its range
+   whose lane holds rough sea are warned, and look again at once. Measured by the sea replay too.
+6. **LR54, distress by DSC.** LR46's call is heard by VHF within its reach and by MF far beyond it, so the incident's region becomes the
    station's reach instead of a fixed 30 tiles. The storyteller still picks when trouble comes.
-5. **LR55, the Mayday relay.** When no convoy of the colony's can reach her in time, the nearest ship that can take the sea is diverted, by card 4's
-   answer. If she comes in time, the crew are saved and the colony gains goodwill for coordinating [A, less than a rescue]. With no ship near,
-   nobody comes. Do the relays cross-link here.
-6. **LR56, the station's log on the Ledger**: what it sent, who heard it, and what it saved.
+7. **LR55, the Mayday relay.** When no convoy of the colony's can reach her in time, the nearest ship that can take the sea is diverted, by a button
+   on the letter (card 4) that calls the best colonist to a desk. If she comes in time, the crew are saved and the colony gains goodwill for
+   coordinating [A, less than a rescue]. With no ship near, nobody comes. Do the relays cross-link here.
+8. **LR56, the station's log on the Ledger**: what it sent, who heard it, and what it saved.
 
-LR53 comes before LR52 because it is the smallest and needs only card 5. LR52 waits for the replay.
+LR53 comes before LR52 because it is the smallest and needs no MF. LR52 waits for the sea replay.
 
 ## After I2
 

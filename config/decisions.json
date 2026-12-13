@@ -1,16 +1,6 @@
 {
   "schemaVersion": 1,
   "decisions": [
-    {"id": "buildings-that-cannot-turn",
-     "question": "Fifteen of our buildings cannot be turned, though they are not square or have a work spot. Should they turn?",
-     "context": "The new Def check (gate review item 9) found them: the hydrogen cell and air separator (Chemistry); the pulp vat and wood chipper (Farming); the dispatch shuttle (Framework); the fuel pump and harbour board (Vehicles); and the coating bench, typewriter desk, news rack, paper press, drying rack, stencil duplicator, rotary press and desktop computer (Radio Framework). The QSL wall was the same until 0.113.1, after your report that it could not be turned. Each has a single picture, so turning one may need its picture drawn turned or a picture per side, as the QSL wall did. Until you answer, config/def-checks.json lists them so the gate passes.",
-     "options": [{"id": "look", "label": "Look at each, and turn those that should", "detail": "A session checks each building's picture and how it is used; those a player would want to turn are made to turn, with their pictures handled, and the rest keep a reason in config/def-checks.json"},
-                 {"id": "all", "label": "Make all fifteen turn", "detail": "Every one turns, and any picture that looks wrong turned is redrawn"},
-                 {"id": "keep", "label": "Keep them as they are", "detail": "Each stays fixed, with a reason written beside it in config/def-checks.json"}],
-     "lean": "look",
-     "why": "Benches with a work spot and long racks are what players turn to fit a room, as the QSL wall showed; a landing shuttle or a pump may be right fixed. One look each costs little and keeps the pictures right",
-     "from": "docs/development/gate-improvements.md",
-     "asked": "2026-12-13"},
     {"id": "machine-graphs-after-load",
      "question": "Should a building machine's graphs survive a load, as a vehicle's and a plant's do?",
      "context": "The new check that every field a saving class holds is saved (gate review item 7) found that a building machine's tab (the wood chipper's blades, a generator) keeps two days of hourly readings for its graphs, and that a load empties them: they take 48 game hours to fill again. An agent chose that when the shared machine model was built, marked [A] in CompPhobosMachine.cs. Vehicles keep theirs, by your exception of 8 Nov 2026 (\"a graph cannot be rebuilt\"), and plants keep theirs too. Saving them adds a little to each machine in a save. Until you answer, config/saved-fields.json lists the two fields so the gate passes.",

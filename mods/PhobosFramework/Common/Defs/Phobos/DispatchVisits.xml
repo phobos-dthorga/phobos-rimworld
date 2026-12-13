@@ -64,7 +64,6 @@
     <blockWind>true</blockWind>
     <fillPercent>1</fillPercent>
     <size>(5,3)</size>
-    <rotatable>false</rotatable>
     <selectable>true</selectable>
     <tickerType>Normal</tickerType>
     <drawerType>RealtimeOnly</drawerType>

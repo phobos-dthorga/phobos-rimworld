@@ -58,7 +58,6 @@
       <drawSize>(3,2)</drawSize>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
@@ -151,9 +150,9 @@
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
           <!-- Over the motor's pad, bottom right, covering the electric motor it stands in for. -->
-          <li><with><li>PhobosFarming_UpgradeChipperEngine</li></with><texPath>Phobos/Farming/WoodChipper/Engine</texPath><drawSize>(0.66,0.72)</drawSize><drawOffset>(1.095,0,-0.39)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosFarming_UpgradeChipperEngine</li></with><texPath>Phobos/Farming/WoodChipper/Engine</texPath><turns>true</turns><drawSize>(0.66,0.72)</drawSize><drawOffset>(1.095,0,-0.39)</drawOffset><altitude>0.02</altitude></li>
           <!-- On the feed tray's floor, its orange safety bar at the tray's mouth. -->
-          <li><with><li>PhobosFarming_UpgradeChipperFeedRollers</li></with><texPath>Phobos/Farming/WoodChipper/FeedRollers</texPath><drawSize>(0.56,0.44)</drawSize><drawOffset>(-0.95,0,-0.18)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosFarming_UpgradeChipperFeedRollers</li></with><texPath>Phobos/Farming/WoodChipper/FeedRollers</texPath><turns>true</turns><drawSize>(0.56,0.44)</drawSize><drawOffset>(-0.95,0,-0.18)</drawOffset><altitude>0.02</altitude></li>
         </looks>
       </li>
     </modExtensions>
