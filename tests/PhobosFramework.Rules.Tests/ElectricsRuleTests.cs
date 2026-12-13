@@ -22,6 +22,16 @@ public class ElectricsRuleTests
     }
 
     [Fact]
+    public void AGridCarriesEveryLoadOnlyWithinItsRating()
+    {
+        Assert.True(ElectricsRule.GridCarriesAll(true, 40, 60));
+        Assert.True(ElectricsRule.GridCarriesAll(true, 60, 60));
+        // The C-17's radar dome alone draws 120 A against a 60 A hook-up: the rest is the battery's, so the reserves must stay on watch.
+        Assert.False(ElectricsRule.GridCarriesAll(true, 130, 60));
+        Assert.False(ElectricsRule.GridCarriesAll(false, 1, 60));
+    }
+
+    [Fact]
     public void NothingIsShedWithTheEngineStopped()
     {
         Assert.Equal(0, ElectricsRule.ShedDepth(false, 0, 0.1, true, 3, 6));

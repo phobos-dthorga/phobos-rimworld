@@ -59,6 +59,15 @@ public static class ElectricsRule
         gridCarries || GeneratorCarries(engineRunning, generator, generatorLost);
 
     /// <summary>
+    /// Whether a grid hook-up carries every load the vehicle wants now (Framework 0.670.1): it is hooked up, and what the loads would draw,
+    /// those the reserves hold out included, is within the hook-up's rating. Past the rating the rest comes from the battery, so the battery
+    /// does run flat: before, a hook-up counted as carrying everything, the reserves stood down, and a parked C-17 with its 120 A radar dome
+    /// switched on went flat on a powered grid (the owner's report, 14 Dec 2026). The held loads are counted so the answer does not change
+    /// as the reserve puts them out and back.
+    /// </summary>
+    public static bool GridCarriesAll(bool hookedUp, double wantedAmps, double ratingAmps) => hookedUp && wantedAmps <= ratingAmps;
+
+    /// <summary>
     /// Whether a vehicle's loads have power now (Framework 0.129.1; docs/development/vehicle-engine-loads.md, check C1): with no battery,
     /// a grid carrying them, or the engine turning a working generator, always; otherwise only while the battery holds charge. A battery
     /// that went flat comes back at <see cref="FlatRecoveryFactor"/> times the line. The one rule for every load, switch, weapon drive and

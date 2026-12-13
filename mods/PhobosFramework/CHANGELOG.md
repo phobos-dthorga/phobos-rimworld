@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.670.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **A vehicle plugged into the grid no longer goes flat when its loads draw more than the hook-up gives**: a hook-up carries 60 A, and
+  past that the battery pays the rest, yet the battery reserve stood down for any vehicle on a grid. A parked C-17 with its radar dome on
+  ran its battery to nothing on a powered grid. Now the reserve switches the big loads off first, unless the grid carries all of them.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved. A flat battery charges again from the grid once the reserve switches its loads off.
+
 ## [0.670.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

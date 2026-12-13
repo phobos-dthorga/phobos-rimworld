@@ -1897,6 +1897,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         float amps = 0f;
         float camp = 0f;
         float baseline = 0f;
+        float held = 0f;
         switchedLoadsOn.Clear();
         shedLoads.Clear();
         deadLoads.Clear();
@@ -1921,6 +1922,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             if (KeptForStart(load))
             {
                 keptForStartLoads.Add(load.label);
+                held += AmpsNow(load, context);
                 continue;
             }
             if (ElectricsRule.IsShed(load.shedOrder, ShedDepth))
@@ -1942,6 +1944,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         }
         CampLoadAmps = camp;
         BaselineLoadAmps = baseline;
+        WantedLoadAmps = amps + held;
         return amps;
     }
 
@@ -1967,6 +1970,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// <summary>What the standing loads of a running engine draw now (Framework 0.243.0: its electronics), in amps: part of the loads' sum.
     /// Derived, never saved.</summary>
     public float BaselineLoadAmps { get; private set; }
+
+    /// <summary>What the loads on the starting battery would draw now with none held out by the reserves, in amps (Framework 0.670.1), so a
+    /// hook-up is asked whether it carries all of them (ElectricsRule.GridCarriesAll). Derived, never saved.</summary>
+    public float WantedLoadAmps { get; private set; }
 
     /// <summary>What a load draws now: its amps, times its inputs where it has any (a fridge by the heat, an outlet by what the camp asks).</summary>
     public float AmpsNow(ElectricalLoadSpec load, SystemContext context)
@@ -2264,7 +2271,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         bool charging = Electrics.Trend is ElectricalTrend.Charging or ElectricalTrend.ChargingFromGrid;
         // Framework 0.573.2: while a grid or the engine's working generator carries the loads, the battery is not running flat, so neither
         // reserve holds anything out (ElectricsRule.SupplyCarries); a generator that cannot keep up is UpdateShedding's to answer.
-        bool carried = ElectricsRule.SupplyCarries(EngineRunning, GeneratorShare(), GridCarriesLoads, Rules.shedGeneratorLost);
+        // Framework 0.670.1: a grid only while its hook-up's rating covers every load wanted; past it the battery pays the rest and runs flat.
+        bool gridCarriesAll = ElectricsRule.GridCarriesAll(GridCarriesLoads, WantedLoadAmps, Rules.hookUpRatingAmps);
+        bool carried = ElectricsRule.SupplyCarries(EngineRunning, GeneratorShare(), gridCarriesAll, Rules.shedGeneratorLost);
         if (carried && (startHeld.Count > 0 || ReserveDepth > 0) && Vehicle?.Faction == Faction.OfPlayer)
             Seen.Note("vehicles.reserve-carried", Vehicle, EngineRunning ? "engine" : "grid");
         IReadOnlyList<ElectricalLoadSpec> loads = Loads;
