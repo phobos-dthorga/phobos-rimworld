@@ -15,8 +15,8 @@ into a World War, the player joins a side or stays out, the news, the setting; R
 so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
 ([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) and the client's move to ours
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
-the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0). Not yet:
-the check as a phobos-modkit save check, and the look as a Companion page from the save.
+the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
+also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -613,8 +613,12 @@ Asked by card in the session [O]. The options as put, the chosen one first:
   - **A moved save loaded without RimPacts** notes itself (`radio.rimpacts-gone`, row 2449).
   - **Gotcha** [A]: RimPacts re-creates its hired mercenaries' faction when the player hires again; the move is meant to be followed at once by
     a save and RimPacts switched off, and the window says so.
-  - **Still to come**: the check as a phobos-modkit save check (no faction's type missing), so a save can be checked before loading, and
-    the look as a Companion page from the save.
+  - **The check from the save** (phobos-modkit 1.237.0, the `factions` kind of its save checks; two rows of `config/checks.json`):
+    `python scripts/query-save.py checks --check "faction-types*"`. `faction-types` finds a faction whose type no active mod defines;
+    `faction-types-without-rimpacts` counts RimPacts as switched off, so it can be run **before** RimPacts is turned off. On PG22, before
+    the move, the first finds all 42 factions' types and the second names the three RimPacts factions (the Ryūmon Protectorate, Ryūga
+    and Hired mercenaries) [C]. After the move and a save, the second should find nothing.
+  - **Still to come**: the look as a Companion page from the save.
 - **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
   of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an

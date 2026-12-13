@@ -58,13 +58,29 @@ def git(args, repo, env=None, data=None):
     return result.stdout.decode('utf-8').strip()
 
 
+def commit_at(repo, ref):
+    """The commit a ref names, or None when there is no such ref."""
+    result = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref], cwd=repo, capture_output=True, check=False)
+    return result.stdout.decode('utf-8').strip() if result.returncode == 0 else None
+
+
+def contains(repo, newer, older):
+    """Whether older is in newer's history."""
+    return subprocess.run(['git', 'merge-base', '--is-ancestor', older, newer], cwd=repo, capture_output=True, check=False).returncode == 0
+
+
 def tip(repo, branch):
-    """The branch's newest commit, local first, then the fetched remote; None when it has never existed."""
-    for ref in (f'refs/heads/{branch}', f'refs/remotes/origin/{branch}'):
-        result = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref], cwd=repo, capture_output=True, check=False)
-        if result.returncode == 0:
-            return result.stdout.decode('utf-8').strip()
-    return None
+    """The branch's newest commit: the local branch or the fetched remote, whichever holds the other; None when it has never existed.
+    A local branch left behind by another PC's or session's push used to win (13 Dec 2026: the night-30 masters were built on a tip one
+    commit behind GitHub's, and the push was refused). Two that have each gone their own way are refused, to be joined by hand."""
+    local, remote = commit_at(repo, f'refs/heads/{branch}'), commit_at(repo, f'refs/remotes/origin/{branch}')
+    if not local or not remote or local == remote:
+        return local or remote
+    if contains(repo, remote, local):
+        return remote
+    if contains(repo, local, remote):
+        return local
+    raise SystemExit(f'{branch}: the local branch and origin/{branch} have each gone their own way; join them first')
 
 
 def archive(repo, branch, entries, message):
@@ -95,7 +111,7 @@ def archive(repo, branch, entries, message):
         print(f'{branch}: nothing new')
         return base
     commit = git(['commit-tree', tree, *(['-p', base] if base else []), '-F', '-'], repo, data=message.encode('utf-8'))
-    git(['update-ref', f'refs/heads/{branch}', commit, *([base] if base else [])], repo)
+    git(['update-ref', f'refs/heads/{branch}', commit, *([old] if (old := commit_at(repo, f'refs/heads/{branch}')) else [])], repo)
     print(f'{branch}: {commit[:7]}, {len(entries)} files')
     return commit
 
@@ -109,6 +125,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     repo = git(['rev-parse', '--show-toplevel'], '.')
     entries = json.loads(Path(args.manifest).read_text(encoding='utf-8'))
+    if args.push:  # The newest tip GitHub has, so the commit goes on top of it; a branch GitHub does not have yet fails here harmlessly.
+        subprocess.run(['git', 'fetch', '-q', 'origin', f'refs/heads/{args.branch}:refs/remotes/origin/{args.branch}'], cwd=repo,
+                       capture_output=True, check=False)
     archive(repo, args.branch, entries, args.message)
     if args.push:
         git(['push', 'origin', f'refs/heads/{args.branch}:refs/heads/{args.branch}'], repo)

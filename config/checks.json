@@ -484,6 +484,23 @@
       "says": "no radio fitted; fittings ordered {ordered}, lost and waiting for their part {lost}",
       "row": "1531",
       "why": "The vehicle standard's VS3 says what a vehicle leaves the factory with; scripts/vehicle-bindings.py checks designs only, so it passed the owner's Mongoose while it flew without a radio (4 Dec 2026). A player may take a radio off, so this is worth a look, not a fault."
+    },
+    {
+      "id": "faction-types",
+      "title": "Every faction's type is defined by an active mod",
+      "source": "save",
+      "kind": "factions",
+      "why": "The game cannot make a faction whose type is gone when the save loads: it drops it, with errors, and its towns, people and relations go with it. The move off RimPacts' check afterwards (MV7 in docs/development/client-states-wars-diplomacy.md), for any mod taken out of a colony."
+    },
+    {
+      "id": "faction-types-without-rimpacts",
+      "title": "Every faction keeps its type once RimPacts is switched off",
+      "source": "save",
+      "level": "look",
+      "kind": "factions",
+      "without": ["wowgag.rimpacts"],
+      "row": "2449",
+      "why": "Run before switching RimPacts off: until the move off RimPacts (MV7) it names RimPacts' own factions, which is expected; after the move and a save it should find nothing. Worth a look, not a fault, as a colony may keep RimPacts."
     }
   ]
 }

@@ -70,6 +70,33 @@ class ArchiveBranchTests(unittest.TestCase):
         self.assertEqual(self.files('art-masters'), ['a.png', 'b.png'])
         self.assertEqual(git(self.repo, 'rev-list', '--count', 'art-masters'), '2')
 
+    def test_a_local_branch_behind_the_fetched_remote_builds_on_the_remote(self):
+        self.write('gen/a.png', 'a')
+        self.write('gen/b.png', 'b')
+        self.write('gen/c.png', 'c')
+        first = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/a.png', 'dest': 'a.png'}], 'first')
+        ahead = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/b.png', 'dest': 'b.png'}], 'pushed elsewhere')
+        git(self.repo, 'update-ref', 'refs/remotes/origin/art-masters', ahead)
+        git(self.repo, 'update-ref', 'refs/heads/art-masters', first)
+        archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/c.png', 'dest': 'c.png'}], 'third')
+        self.assertEqual(self.files('art-masters'), ['a.png', 'b.png', 'c.png'])
+        self.assertEqual(git(self.repo, 'rev-parse', 'art-masters~1'), ahead)
+
+    def test_a_local_branch_and_remote_gone_their_own_ways_are_refused(self):
+        self.write('gen/a.png', 'a')
+        self.write('gen/b.png', 'b')
+        self.write('gen/c.png', 'c')
+        first = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/a.png', 'dest': 'a.png'}], 'first')
+        remote = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/b.png', 'dest': 'b.png'}], 'remote')
+        git(self.repo, 'update-ref', 'refs/remotes/origin/art-masters', remote)
+        git(self.repo, 'update-ref', 'refs/heads/art-masters', first)
+        git(self.repo, 'update-ref', '-d', 'refs/remotes/origin/art-masters')
+        local = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/c.png', 'dest': 'c.png'}], 'local')
+        git(self.repo, 'update-ref', 'refs/remotes/origin/art-masters', remote)
+        with self.assertRaises(SystemExit):
+            archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/a.png', 'dest': 'x.png'}], 'no')
+        self.assertEqual(git(self.repo, 'rev-parse', 'art-masters'), local)
+
     def test_nothing_new_makes_no_commit(self):
         self.write('gen/a.png', 'a')
         first = archive_branch.archive(self.repo, 'art-masters', [{'source': 'gen/a.png', 'dest': 'a.png'}], 'first')
