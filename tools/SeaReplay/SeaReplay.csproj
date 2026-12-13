@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The sea replay (docs/development/living-region.md, "The sea replay"; the coast station hand-off's step 3): a console program that compiles
+       the game-free sea rules straight from src/, as the rule tests do, and sails coasters over a save's past with them. It needs no RimWorld and
+       ships in no mod. python scripts/sea-replay.py runs it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Phobos.Tools.SeaReplay</RootNamespace>
+    <OutputPath>bin/</OutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PhobosFramework/Rules/SeaRule.cs" Link="Rules/SeaRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SeaVoyageRule.cs" Link="Rules/SeaVoyageRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SeaLaneRule.cs" Link="Rules/SeaLaneRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/TileRouteRule.cs" Link="Rules/TileRouteRule.cs" />
+  </ItemGroup>
+</Project>

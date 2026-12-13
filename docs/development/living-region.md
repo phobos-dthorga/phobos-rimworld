@@ -796,6 +796,65 @@ what is kept. A home with no AIS receiver pays one look at its stations' upgrade
 **What a next game needs**: the ship's set is a Def and a mod extension, and the hearing is the radio's own link sum; another game's ships
 need a set Def and the extension on their Def, and its own world object in place of `WorldObject_PhobosShip`.
 
+##### The sea replay, as built (14 Dec 2026, before LR52)
+
+**What it is.** `python scripts/sea-replay.py` sails coasters over a save's whole past through the mod's own sea rules, so that what a change
+to the skipper's look would do to ST3's storm losses is measured before LR52 makes it. It is the kit's replay command, as the economy replay
+is (`config/replays.json`, "sea-voyages"): `scripts/sea-replay.py inputs` reads the save, and `tools/SeaReplay` compiles `SeaRule`,
+`SeaVoyageRule`, `SeaLaneRule` and `TileRouteRule` straight from `src/PhobosFramework/Rules`, so no rule is written a second time. The gate
+builds it ("build the sea replay"). `totals --set lookHours=12` puts the rule's own figures and the changed one side by side, every voyage
+counted; `--sweep` and D'thorga Companion's What If page take its three figures (`lookHours`, `limitMetres`, `sailEveryHours`).
+
+**How it sails.** The lanes are found as `SeaTraffic.Pick` and `SeaLanes` find them: trading towns within `seaTrafficRegionTiles` of a home
+whose tile touches water (`TileSea.WaterFor`), each to every port within `seaTrafficTripTiles` of a side not hostile to it, by the game's own
+lane search over the save's elevation and biomes. Every lane sails one coaster a day since the game began, hour by hour, as
+`WorldObject_PhobosShip.LookAtSea` sails her: the wind of every past hour from the world's seed (`SeaWindPattern`, the seed worked out from
+the seed string as the game does), her look before sailing every 6 hours and once a day at sea, waiting, turning back or pressing on by
+`SeaVoyageRule.Decide`, and every hour out on the water in a sea above her limit counted as an hour caught out. Tile centres, headings and
+distances are the game's own, from phobos-modkit's `planet` (kit 1.240.0, which added them for this).
+
+**What it found in PG23** [measured, 14 Dec 2026; 79 quadrums, 19.7 years]:
+
+- **PG23 sails no coaster at all.** No trading town within 30 tiles of Amber Anchorage touches water: the nearest coastal one, Assassin's
+  Pond, is 35.6 tiles out, and its side sends no traders. So the game has never started a ship for this colony, which is why none is at sea.
+- **So the measure is taken on the nearest real lanes**, with `--region 120`: Lindinis to Lycia and back (688th Logistic Division), 2,350
+  voyages under the world's real weather. A region of 75 finds one way of it, and 200 finds no more.
+- **A 12-hour look is eight times as dangerous** as today's 48 (which a lane this long cuts to about 44, by `HoursAhead`):
+
+| Over the whole past, two lanes | 48 hours (the rule) | 12 hours | Change |
+| --- | --- | --- | --- |
+| Voyages caught out in a sea above her limit | 32 (1.4%) | 259 (11.0%) | +227 |
+| Hours out in that sea | 53 | 2,564 | +2,511 |
+| Voyages held in port | 1,112 (47%) | 724 (31%) | −388 |
+| Hours held in port | 79,008 | 28,632 | −64% |
+| Turned back | 13 | 89 | +76 |
+| Pressed on past halfway into rough sea | 2 | 282 | +280 |
+
+- **The look's whole range** (`--sweep lookHours`), as the share of lane-quadrums with a voyage caught out: 6 hours 89%, 12 hours 82%, 24 hours
+  45%, 36 hours 9%, 48 hours 6%. The step is between 24 and 36 hours: a lane of a day and a half is safe only when the skipper sees its whole.
+- **What it means for LR52** (agent's reading, owner to revise): card 1 makes her own look 12 hours, so ships sail into weather they cannot
+  see, and are held in port far less. A forecast heard before sailing gives back the long look, and with it about 227 voyages and 2,500 hours
+  in heavy sea over these 19.7 years on these two lanes: **that difference is what the station's forecast is worth**, and what LR52 measures
+  and the ports pay for. It also gives back the waiting: at 48 hours nearly half of all sailings are held at least once.
+- **The limit matters as much as the look** (`--sweep limitMetres`): lane-quadrums with a voyage caught out fall from 8% at 2 m to 1% at 6 m.
+  Every coaster here is held to the rules' fallback 4 m (see below), so LR52's measure in play will differ by the faction's own boat.
+
+**What it leaves out** (each a reason the game's figures will differ):
+
+- **No harbour is sheltered**: the replay reads no landforms, so the extra a sheltered harbour adds to the limit (`LimitAt`) is never given.
+- **Every coaster has the fallback limit**, 4 m (`SeaVoyageRule.FallbackLimitMetres`): her faction's typical boat (`SeaCallers.TypicalBoat`)
+  is Vehicle Framework's, which the replay does not load.
+- **Today's towns and sides for the whole past**: the save keeps no history of which towns were hurt, held or hostile years ago.
+- **One coaster a day on every lane** (`sailEveryHours`): the counts are of voyages, not of the ships the game sends (two to eight near home).
+- **Hour by hour**, where the game moves her every 250 ticks (a tenth of an hour): she reaches a tile up to an hour later.
+- **The lake is the biome named `Lake`**, by its short hash in the save.
+
+**Cost.** None in play: it is a tool. On PG23, gathering the history takes about 15 seconds once the save is indexed (3,283 water tiles read),
+and each run of the rules about 5 seconds.
+
+**What a next game needs**: its own `inputs` (its ports, its water and where each tile lies) and a runner compiling its own sea rules; the
+replay command, the figures' sliders and the totals are the kit's.
+
 #### Slice I3: sea raiders, blockades and smuggling (LR57 to LR61, LR65)
 
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |

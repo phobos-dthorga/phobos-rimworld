@@ -17,6 +17,8 @@
          "run": ["dotnet", "build", "examples/DthorgaSatelliteExample/Source/DthorgaSatelliteExample.csproj", "--nologo", "-v", "q"]},
         {"name": "build the economy replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
          "run": ["dotnet", "build", "tools/EconomyReplay/EconomyReplay.csproj", "--nologo", "-v", "q"]},
+        {"name": "build the sea replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
+         "run": ["dotnet", "build", "tools/SeaReplay/SeaReplay.csproj", "--nologo", "-v", "q"]},
         {"name": "Def check", "lane": "dotnet", "cwd": "external/phobos-modkit/python",
          "run": ["{python}", "-m", "phobos_modkit", "rimworld-def-check", "--root", "../../..", "--gate"]},
         {"name": "doc links", "run": ["{python}", "scripts/check-doc-links.py"], "atCommit": true},
