@@ -506,6 +506,32 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The weather radar (living-region.md, LR66; the owner's cards of 14 Dec 2026): a radome on a short lattice tower beside the coast
+       station. It sees the sea's weather within 12 tiles (SeaVoyageRule.RadarTiles, card D: half NAVTEX's 400 nautical miles), and the station
+       warns a ship at sea and outward on NAVTEX, one way, when the sea on her lane ahead within that reach will rise above her limit in the
+       next 12 hours (SeaVoyageRule.WarningAheadHours, card E: the radar shows the weather now, the warning carries the station's forecast).
+       Real weather radars read rain to 460 km and the wind in it to 230 km (NEXRAD) and sweep every 5 to 10 minutes; the warnings are judged
+       hourly. Its power is left inside the station's own average draw, a simplification. Its picture is a paid edit of the station's
+       master, cut as an overlay (CoastStationRadome.png). Costs, work and research authored [A]: a radar, below the gap-filler's tower. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeCoastWeatherRadar</defName>
+    <label>weather radar</label>
+    <description>A white radome on a short steel tower beside the coast station, with a radar dish turning inside it. It sees rain and squalls over the sea for about 370 km. When rough weather lies on the way of a ship already at sea within that reach, the station warns her at once, and she makes for the nearer port before it reaches her.</description>
+    <buildings>
+      <li>PhobosRadio_CoastStation</li>
+    </buildings>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Radar</researchPrerequisite>
+    <figures>
+      <li><name>weatherRadar</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- The marine kit (Radio 0.57.0; the owner's answer of 28 Nov 2026, "Add the marine band"). As the aviation kit: a station hears boats
        only with both, the transceiver for the desk or terminal and the marine antenna on the mast; a built-in whip never does. Costs and
        work authored, a little below the aviation kit's: one band, not two. -->

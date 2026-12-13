@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.678.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A ship at sea can be warned of the weather ahead** (living region LR66, for D'thorga Signals and Society's weather radar): warned, she
+  looks at the sea at once instead of at her next daily look, and makes for the nearer port. Her logbook says she was warned, once a voyage.
+- **A turn back on a warning costs her port by her hours back** (the owner's card "Cost by hours lost"): as a wait in port costs, never more
+  than a trip turned back, and it no longer counts as a whole stormbound trip.
+
+### Save compatibility
+
+- Three new saved values on each ship at sea; older saves load with none warned.
+
 ## [0.677.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

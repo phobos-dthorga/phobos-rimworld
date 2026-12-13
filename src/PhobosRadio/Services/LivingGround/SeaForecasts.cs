@@ -37,9 +37,9 @@ public static class SeaForecasts
 
     static RadioRulesDef Rules => RadioRulesDef.Current;
     static GameComponent_PhobosEconomy? Store => RadioMod.Settings.livingEconomy ? GameComponent_PhobosEconomy.Current : null;
-    static ModeDef? Mode => mode ??= DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_Navtex");
+    internal static ModeDef? Mode => mode ??= DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_Navtex");
     static BandDef? Band => band ??= DefDatabase<BandDef>.GetNamedSilentFail("PhobosRadio_Navtex");
-    static ThingDef? Receiver => receiver ??= DefDatabase<ThingDef>.GetNamedSilentFail("PhobosRadio_ShipNavtexReceiver");
+    internal static ThingDef? Receiver => receiver ??= DefDatabase<ThingDef>.GetNamedSilentFail("PhobosRadio_ShipNavtexReceiver");
 
     static void Reset()
     {
@@ -60,14 +60,15 @@ public static class SeaForecasts
         return since < 0 || since > Rules.seaForecastHours ? 0 : Math.Max(0, word.Hours - since);
     }
 
-    /// <summary>A home's coast stations: each end that sends on NAVTEX, of a station that works.</summary>
-    static List<RelayNode> Ends(Map map)
+    /// <summary>A home's coast stations: each end that sends on NAVTEX, of a station that works (and, with <paramref name="only"/>, that it
+    /// allows: LR66's weather radar).</summary>
+    internal static List<RelayNode> Ends(Map map, Func<CompRadio, bool>? only = null)
     {
         var list = new List<RelayNode>();
         if (Band is not { } navtex || map.Parent == null) return list;
         foreach (CompRadio station in RadioNet.For(map).Stations)
         {
-            if (!RadioFlare.Works(station.parent)) continue;
+            if (!RadioFlare.Works(station.parent) || only != null && !only(station)) continue;
             foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
                 if (end.Bands.Contains(navtex) && end.SendsOn(navtex)) list.Add(new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: RelayNode.SiteOf(map.Tile)));
         }
@@ -124,7 +125,7 @@ public static class SeaForecasts
     }
 
     /// <summary>The margin, in dB, by which the best of a home's coast stations reaches a port's receiver, one way; null where none does.</summary>
-    static double? Heard(List<RelayNode> stations, RelayNode port, RadioRulesDef rules, ModeDef navtex)
+    internal static double? Heard(List<RelayNode> stations, RelayNode port, RadioRulesDef rules, ModeDef navtex)
     {
         double? best = null;
         foreach (RelayNode station in stations)

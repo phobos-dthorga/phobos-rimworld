@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.469.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.678.0.
+
+### Added
+
+- **The coast station's weather radar warns ships at sea** (living region LR66; the owner's cards of 14 Dec 2026): a new upgrade of the coast
+  station, after radar research, a white radome on a short tower beside it. Once an hour it looks at the coasters at sea within about 12 tiles
+  of home; where rough weather lies on a ship's way within that reach in the next 12 hours, the station warns her on the medium waves, and she
+  turns back before halfway or runs on past it. The radio log says what the radar saw and what she did. Its picture is a paid edit of the
+  station's own.
+- **A turn back on a warning costs by its hours** (the owner's card "Cost by hours lost"): her port loses only her days getting back, at a
+  wait's rate, never the whole trip. Rows 2509 and 2510; the player guide's harbour chapter.
+
+### Compatibility and limits
+
+- A weather radar sees rain and the wind in it, not the waves: the warning reads the sea the game's weather gives. Its power is counted in
+  the station's own draw.
+
 ## [0.468.0] - 2026-12-14 - Draft
 
 One setting is new: **Factions may declare war on the colony** (on), under Calling other people, Other factions.

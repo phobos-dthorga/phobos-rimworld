@@ -13,6 +13,7 @@
   <PhobosSea_LogTurnedBack>turned back for {PLACE} in rising seas, {AGO} ago.</PhobosSea_LogTurnedBack>
   <PhobosSea_LogCameHome>came back in to {PLACE}, {AGO} ago.</PhobosSea_LogCameHome>
   <PhobosSea_LogRanOn>ran on for {PLACE} before the weather, {AGO} ago.</PhobosSea_LogRanOn>
+  <PhobosSea_LogWarned>warned by radio from {PLACE} of rough weather ahead, {AGO} ago.</PhobosSea_LogWarned>
   <!-- Meeting her at sea, and calling (Framework 0.615.0, LR44, LR45). -->
   <PhobosSea_LogBoarded>was boarded by {PLACE} and her hold taken, {AGO} ago.</PhobosSea_LogBoarded>
   <PhobosSea_LogCalled>called at {PLACE}, {AGO} ago.</PhobosSea_LogCalled>

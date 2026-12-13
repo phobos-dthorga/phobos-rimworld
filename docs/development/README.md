@@ -294,7 +294,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' radios, air, crossfire, traffic by land and sea. Slices 1, 2, 4, G, H, I1 built.
 - [Coast station hand-off](coast-station-handoff.md) (13 Dec 2026): slice I2 of traffic at sea (LR51 to LR56, LR66); steps 1 to 4 built, LR66 next.
-- [LR66 weather radar hand-off](lr66-weather-radar-handoff.md) (14 Dec 2026): step 5, a weather radar warning ships at sea; four cards first; not started.
+- [LR66 weather radar hand-off](lr66-weather-radar-handoff.md) (14 Dec 2026): step 5, a weather radar warning ships at sea; built (Radio 0.469.0).
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4 built; slice 6 (wars): steps 1-4 of 6.

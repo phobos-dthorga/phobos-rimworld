@@ -129,7 +129,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
 {
     /// <summary>The logbook's kinds of line, as saved keys.</summary>
     public const string LogSailed = "sailed", LogArrived = "arrived", LogWeatherbound = "weatherbound", LogTurnedBack = "turned back", LogCameHome = "came home",
-        LogRanOn = "ran on", LogBoarded = "boarded", LogCalled = "called";
+        LogRanOn = "ran on", LogBoarded = "boarded", LogCalled = "called", LogWarned = "warned";
 
     /// <summary>The longest she may be away calling at a jetty before she goes on by herself (LR45; authored [A]: a stay is a day or so).</summary>
     public const int CallingMostDays = 10;
@@ -146,6 +146,10 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     /// <summary>LR52: out in a sea above her limit on this voyage, already counted against her port's cargo.</summary>
     bool caughtOut;
     int nextSeaLook;
+    /// <summary>LR66: warned by a coast station's weather radar on this voyage (once a voyage); turned back by that warning, and when.
+    /// <c>warning</c> is only while she acts on it, never saved.</summary>
+    bool warned, warnedBack, warning;
+    int warnedBackAt = -1;
     /// <summary>LR44: boarded and emptied, sailing home with nothing; LR45: away calling at a colony's jetty as a boat, since when.</summary>
     bool plundered, calling;
     int callingSince;
@@ -285,7 +289,14 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
                 homeward = true;
                 Reroute(back);
                 Told(LogTurnedBack, fromName);
-                SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
+                // LR66 (the owner's card A, "Cost by hours lost"): turned back by a radar warning, she costs her port by her hours back, told when
+                // she is home (ReachedEnd); any other turn back costs the trip.
+                if (warning)
+                {
+                    warnedBack = true;
+                    warnedBackAt = Find.TickManager.TicksGame;
+                }
+                else SeaTrade.TurnedBack?.Invoke(from, Tile, SeaTrade.TooRough);
                 break;
             case SeaChoice.PressOn:
                 Told(LogRanOn, toName);
@@ -345,9 +356,48 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     /// <summary>Whether she has been out in a sea above her limit on this voyage (LR52).</summary>
     public bool CaughtOut => caughtOut;
 
+    /// <summary>Whether a coast station's weather radar has warned her on this voyage (LR66).</summary>
+    public bool Warned => warned;
+
+    /// <summary>
+    /// LR66: whether a weather radar that sees the tiles <paramref name="inReach"/> finds the sea on her lane ahead within them above her limit in
+    /// the next <see cref="SeaVoyageRule.WarningAheadHours"/>: asked once an hour of a ship at sea and outward, not yet warned on this voyage. At
+    /// most <see cref="SeaVoyageRule.MostReadings"/> sea readings; her last rough reading is kept as it was unless the radar sees one.
+    /// </summary>
+    public bool RadarSees(Func<PlanetTile, bool> inReach)
+    {
+        if (warned || calling || InTrouble || Way.Count < 2 || from == null) return false;
+        bool atSeaOutward = Step > 0 && !homeward;
+        if (!atSeaOutward) return false;
+        (float waves, float limit) = (roughWaves, roughLimit);
+        bool sees = TooRough(SeaVoyageRule.WarningAheadHours, inReach);
+        if (!sees) (roughWaves, roughLimit) = (waves, limit);
+        return SeaVoyageRule.RadarWarns(inPort: false, homeward, sees);
+    }
+
+    /// <summary>
+    /// LR66: a coast station of <paramref name="station"/> warned her of the sea ahead. She looks now, in place of her next daily look (the owner's
+    /// card B, "look first"), and makes for the nearer port: back home before halfway, on past it. What she did, as a logbook key.
+    /// </summary>
+    public string Warn(string station)
+    {
+        warned = true;
+        Log(LogWarned, station);
+        warning = true;
+        try
+        {
+            LookAtSea();
+        }
+        finally
+        {
+            warning = false;
+        }
+        return homeward ? LogTurnedBack : LogRanOn;
+    }
+
     /// <summary>Whether any reading ahead, as far as she can see (<paramref name="lookHours"/>), is above her limit there; the worst such is kept
-    /// for the words.</summary>
-    bool TooRough(int lookHours)
+    /// for the words. With <paramref name="onlyAt"/>, only the readings at tiles it allows (LR66: a radar's reach).</summary>
+    bool TooRough(int lookHours, Func<PlanetTile, bool>? onlyAt = null)
     {
         double limit = WaveLimit;
         bool shelteredFrom = from != null && Ports.Sheltered(from), shelteredTo = to != null && Ports.Sheltered(to);
@@ -356,7 +406,9 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         double worstOver = 0;
         foreach (int index in SeaVoyageRule.Readings(Way.Count, Step))
         {
-            if (TileSea.WorstAhead(new PlanetTile(Way[index], Tile.Layer), hours, SeaVoyageRule.HoursStep) is not { } sea) continue;
+            var at = new PlanetTile(Way[index], Tile.Layer);
+            if (onlyAt != null && !onlyAt(at)) continue;
+            if (TileSea.WorstAhead(at, hours, SeaVoyageRule.HoursStep) is not { } sea) continue;
             bool sheltered = (index <= 1 && shelteredFrom) || (index >= Way.Count - 2 && shelteredTo);
             double there = SeaVoyageRule.LimitAt(limit, sheltered);
             if (sea.Waves <= there || sea.Waves - there <= worstOver && rough) continue;
@@ -383,8 +435,10 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
     {
         if (homeward)
         {
-            // LR42: home again; her turning back was raised when she turned.
+            // LR42: home again; her turning back was raised when she turned, unless a radar warning turned her (LR66): then by her hours back.
             Log(LogCameHome, fromName);
+            if (warnedBack && warnedBackAt >= 0)
+                SeaTrade.WarnedHome?.Invoke(this, (double)(Find.TickManager.TicksGame - warnedBackAt) / GenDate.TicksPerHour);
             SeaTravellers.Arrived?.Invoke(this);
             return;
         }
@@ -442,6 +496,7 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
             LogRanOn => "PhobosSea_LogRanOn".Translate(place, ago).Resolve(),
             LogBoarded => "PhobosSea_LogBoarded".Translate(place, ago).Resolve(),
             LogCalled => "PhobosSea_LogCalled".Translate(place, ago).Resolve(),
+            LogWarned => "PhobosSea_LogWarned".Translate(place, ago).Resolve(),
             LogInTrouble => "PhobosSea_LogInTrouble".Translate(place, ago).Resolve(),
             LogMayday => "PhobosSea_LogMayday".Translate(place, ago).Resolve(),
             LogCrewTakenOff => "PhobosSea_LogCrewTakenOff".Translate(place, ago).Resolve(),
@@ -463,6 +518,9 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         Scribe_Values.Look(ref homeward, "PhobosSea_Homeward");
         Scribe_Values.Look(ref caughtOut, "PhobosSea_CaughtOut");
         Scribe_Values.Look(ref nextSeaLook, "PhobosSea_NextSeaLook");
+        Scribe_Values.Look(ref warned, "PhobosSea_Warned");
+        Scribe_Values.Look(ref warnedBack, "PhobosSea_WarnedBack");
+        Scribe_Values.Look(ref warnedBackAt, "PhobosSea_WarnedBackAt", -1);
         Scribe_Values.Look(ref roughWaves, "PhobosSea_RoughWaves");
         Scribe_Values.Look(ref roughLimit, "PhobosSea_RoughLimit");
         Scribe_Values.Look(ref plundered, "PhobosSea_Plundered");

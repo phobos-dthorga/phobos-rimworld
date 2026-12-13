@@ -44,7 +44,10 @@
         {"name": "lookHours", "label": "Skipper's look ahead", "about": "The most hours of weather a coaster's skipper looks ahead, before sailing and once a day at sea.", "steps": [6, 12, 24, 36, 48]},
         {"name": "forecastHours", "label": "Forecast heard in port", "about": "How many hours ahead the forecast a coaster hears in port reads (the colony's harbour board, sent by its coast station); 0 is no forecast. In port she reads the further of it and her own look.", "steps": [0, 12, 24, 48]},
         {"name": "limitMetres", "label": "Coaster's wave limit", "about": "The highest sea a coaster is made for, in metres.", "steps": [2, 3, 4, 5, 6]},
-        {"name": "sailEveryHours", "label": "A sailing every", "about": "Hours between one coaster setting out on a lane and the next.", "steps": [12, 24, 48]}
+        {"name": "sailEveryHours", "label": "A sailing every", "about": "Hours between one coaster setting out on a lane and the next.", "steps": [12, 24, 48]},
+        {"name": "radarTiles", "label": "Weather radar's reach", "about": "How far the coast station's weather radar sees, in tiles; 0 is none fitted. A ship at sea and outward within it is warned of rough sea on her lane ahead, and looks again at once.", "steps": [0, 6, 9, 12]},
+        {"name": "radarAtPort", "label": "Radar stands at", "about": "0 at the colony's homes, as in the game; 1 at each lane's own home port, as if a colony stood beside every port.", "steps": [0, 1]},
+        {"name": "warningHours", "label": "Warning reads ahead", "about": "How many hours ahead a radar warning reads the sea on a ship's lane within its reach: the radar shows the weather now, the station's forecast the hours after.", "steps": [2, 6, 12, 24]}
       ]
     }
   ]

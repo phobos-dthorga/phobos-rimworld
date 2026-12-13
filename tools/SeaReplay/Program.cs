@@ -37,6 +37,15 @@ public static class Program
         ["sailEveryHours"] = 24,
         // A voyage still out after this many days is given up and counted as never arriving [A].
         ["mostDays"] = 30,
+        // LR66: how far the coast station's weather radar sees, in tiles; 0 is none fitted (the game's default, as it is an upgrade). The
+        // rule's own reach is SeaVoyageRule.RadarTiles. At each of its looks (SeaVoyageRule.RadarLookHours) a ship at sea and outward, with the
+        // sea above her limit on her lane ahead within its reach over the next SeaVoyageRule.WarningAheadHours, is warned and looks now.
+        ["radarTiles"] = 0,
+        // Where the radar stands: 0 at the colony's homes, as in the game; 1 at each lane's own home port, a stand-in for a colony beside
+        // every port, to see what the radar is worth where a colony does sail coasters.
+        ["radarAtPort"] = 0,
+        // How far ahead in time a warning reads the sea within the radar's reach, in hours: the rule's 12 (SeaVoyageRule.WarningAheadHours).
+        ["warningHours"] = SeaVoyageRule.WarningAheadHours,
     };
 
     sealed class Tile
@@ -50,13 +59,14 @@ public static class Program
 
     sealed class Tally
     {
-        public int Voyages, Caught, Waited, Turned, RanOn, Lost;
-        public double CaughtHours, WaitHours, TripHours;
+        public int Voyages, Caught, Waited, Turned, RanOn, Lost, Warned, WarnedBack;
+        public double CaughtHours, WaitHours, TripHours, WarnedBackHours;
 
         public void Add(Tally other)
         {
             Voyages += other.Voyages; Caught += other.Caught; Waited += other.Waited; Turned += other.Turned; RanOn += other.RanOn; Lost += other.Lost;
-            CaughtHours += other.CaughtHours; WaitHours += other.WaitHours; TripHours += other.TripHours;
+            Warned += other.Warned; WarnedBack += other.WarnedBack;
+            CaughtHours += other.CaughtHours; WaitHours += other.WaitHours; TripHours += other.TripHours; WarnedBackHours += other.WarnedBackHours;
         }
 
         /// <summary>0 fair, 1 stormbound (held or turned back, never caught out), 2 caught out (a voyage spent hours above her limit); -1 none sailed.</summary>
@@ -132,6 +142,8 @@ public static class Program
         }
         var ports = new Dictionary<string, (int Tile, int Water)>(StringComparer.Ordinal);
         foreach (JsonNode? p in inputs["ports"]!.AsArray()) ports[p!["key"]!.GetValue<string>()] = (p["tile"]!.GetValue<int>(), p["water"]!.GetValue<int>());
+        // The colony's homes, as tile centres (LR66's radar stands at them).
+        var homes = (inputs["homes"]?.AsArray() ?? new JsonArray()).Select(static h => h!.AsArray().Select(static v => v!.GetValue<double>()).ToArray()).ToList();
 
         // A day's season at a water tile, held for the day as TileSea holds it.
         var held = new Dictionary<(int, long), SeaPlace>();
@@ -149,12 +161,14 @@ public static class Program
             return held[(water, day)] = new SeaPlace(t.Latitude, t.Longitude, winter, t.Land, t.Lake);
         }
 
-        double Apart(int a, int b)
+        double ApartFrom(int a, double[] c)
         {
-            Tile p = tiles[a], q = tiles[b];
-            double lp = Math.Sqrt(p.X * p.X + p.Y * p.Y + p.Z * p.Z), lq = Math.Sqrt(q.X * q.X + q.Y * q.Y + q.Z * q.Z);
-            return Math.Acos(Math.Clamp((p.X * q.X + p.Y * q.Y + p.Z * q.Z) / (lp * lq), -1, 1)) / tileSize;
+            Tile p = tiles[a];
+            double lp = Math.Sqrt(p.X * p.X + p.Y * p.Y + p.Z * p.Z), lq = Math.Sqrt(c[0] * c[0] + c[1] * c[1] + c[2] * c[2]);
+            return Math.Acos(Math.Clamp((p.X * c[0] + p.Y * c[1] + p.Z * c[2]) / (lp * lq), -1, 1)) / tileSize;
         }
+
+        double Apart(int a, int b) => ApartFrom(a, new[] { tiles[b].X, tiles[b].Y, tiles[b].Z });
 
         foreach (JsonNode? node in inputs["places"]!.AsArray())
         {
@@ -168,11 +182,16 @@ public static class Program
             {
                 // The tile she reads at each place of her lane: its own water, or a port's water beside it (TileSea.WaterFor).
                 var reads = lane.Select(t => t == fromTile ? fromWater : t == toTile ? toWater : t).ToList();
+                // LR66: which places of her lane lie within the radar's reach (none with no radar).
+                double reach = f["radarTiles"];
+                var stations = reach <= 0 ? new List<double[]>()
+                    : f["radarAtPort"] >= 1 ? new List<double[]> { new[] { tiles[fromWater].X, tiles[fromWater].Y, tiles[fromWater].Z } } : homes;
+                var seen = reads.Select(w => stations.Any(c => ApartFrom(w, c) <= reach)).ToList();
                 for (double tick = startTick; tick < endTick; tick += f["sailEveryHours"] * TicksPerHour)
                 {
                     int period = (int)(tick / TicksPerQuadrum) - firstQuadrum;
                     if (period < 0 || period >= periods) continue;
-                    tallies[period].Add(Voyage(lane, reads, tick / TicksPerHour, tilesPerDay, f, pattern, Place));
+                    tallies[period].Add(Voyage(lane, reads, seen, tick / TicksPerHour, tilesPerDay, f, pattern, Place));
                 }
             }
             if (!groups.TryGetValue(group, out Tally[]? sum)) groups[group] = sum = NewTallies(periods);
@@ -205,14 +224,15 @@ public static class Program
     }
 
     /// <summary>One coaster from her home port, as WorldObject_PhobosShip sails: what the sea did to her on the way.</summary>
-    static Tally Voyage(List<int> lane, List<int> reads, double setOut, double tilesPerDay, Dictionary<string, double> f, SeaWindPattern pattern,
+    static Tally Voyage(List<int> lane, List<int> reads, List<bool> seen, double setOut, double tilesPerDay, Dictionary<string, double> f, SeaWindPattern pattern,
         Func<int, double, SeaPlace> place)
     {
         var tally = new Tally { Voyages = 1 };
         var way = new List<int>(Enumerable.Range(0, lane.Count));
         int step = 0;
         double along = 0, next = setOut, limit = f["limitMetres"], perHour = tilesPerDay / 24;
-        bool homeward = false, weatherbound = false, caught = false, waited = false;
+        bool homeward = false, weatherbound = false, caught = false, waited = false, anySeen = seen.Contains(true), warnedBack = false;
+        double turnedAt = 0;
         double end = setOut + f["mostDays"] * 24;
         for (double hour = setOut; ; hour += 1)
         {
@@ -220,6 +240,25 @@ public static class Program
             {
                 tally.Lost = 1;
                 break;
+            }
+            // LR66: at each of the radar's looks, a ship at sea within its reach is warned of rough sea on her lane ahead, and looks now.
+            bool warning = false;
+            if (anySeen && hour < next && (hour - setOut) % SeaVoyageRule.RadarLookHours == 0)
+            {
+                bool roughSeen = false;
+                foreach (int index in SeaVoyageRule.Readings(way.Count, step))
+                {
+                    int at = way[index];
+                    if (!seen[at]) continue;
+                    SeaHour sea = SeaRule.Worst(pattern, place(reads[at], hour), hour, (int)f["warningHours"], 1);
+                    if (sea.Waves > SeaVoyageRule.LimitAt(limit, false)) { roughSeen = true; break; }
+                }
+                if (SeaVoyageRule.RadarWarns(step == 0 && !homeward, homeward, roughSeen))
+                {
+                    warning = true;
+                    next = hour;
+                    tally.Warned = 1;
+                }
             }
             if (hour >= next)
             {
@@ -252,6 +291,11 @@ public static class Program
                             var back = new List<int>();
                             for (int i = step; i >= 0; i--) back.Add(way[i]);
                             homeward = true;
+                            if (warning)
+                            {
+                                warnedBack = true;
+                                turnedAt = hour;
+                            }
                             if (back.Count >= 2)
                             {
                                 way = back;
@@ -280,6 +324,11 @@ public static class Program
             if (step >= way.Count - 1)
             {
                 tally.TripHours = hour + 1 - setOut;
+                if (warnedBack)
+                {
+                    tally.WarnedBack = 1;
+                    tally.WarnedBackHours = hour + 1 - turnedAt;
+                }
                 break;
             }
             // Out on the water: the sea where she is now, against her limit.
@@ -313,6 +362,9 @@ public static class Program
                 ["ran on"] = Figures(tallies, static t => t.RanOn),
                 ["given up"] = Figures(tallies, static t => t.Lost),
                 ["hours sailing"] = Figures(tallies, static t => t.TripHours),
+                ["warned"] = Figures(tallies, static t => t.Warned),
+                ["turned back on a warning"] = Figures(tallies, static t => t.WarnedBack),
+                ["hours back on a warning"] = Figures(tallies, static t => t.WarnedBackHours),
             },
         };
         if (key != null) row["key"] = key;

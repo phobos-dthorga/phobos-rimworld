@@ -37,6 +37,11 @@ public static class SeaTrade
     /// of 14 Dec 2026, "A wait costs by the hours held"). Her port loses by the hours (the economy's <c>seaHeldDayShare</c>).</summary>
     public static Action<WorldObject_PhobosShip, double>? HeldInPort { get; set; }
 
+    /// <summary>LR66: a ship a coast station's weather radar turned back is home, after this many hours on her way back (the owner's card A of 14 Dec
+    /// 2026, "Cost by hours lost"). Her port loses by those hours (the economy's <c>seaHeldDayShare</c>), never more than a trip turned back; such a
+    /// turn back raises no <see cref="TurnedBack"/>.</summary>
+    public static Action<WorldObject_PhobosShip, double>? WarnedHome { get; set; }
+
     /// <summary>The home port of a ship's skipper who is trading ashore, or null for anyone else. Set by the Vehicles assembly, so the trade window
     /// credits a caller's trade to the town she sailed from, not the nearest town of her side.</summary>
     public static Func<Pawn, Settlement?>? HomePortOf { get; set; }

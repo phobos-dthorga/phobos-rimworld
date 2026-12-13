@@ -86,6 +86,26 @@ public static class SeaVoyageRule
     /// <see cref="MostHoursAhead"/>.</summary>
     public static int LookHours(int forecastHours) => Math.Clamp(Math.Max(OwnLookHours, forecastHours), OwnLookHours, MostHoursAhead);
 
+    /// <summary>How far a coast station's weather radar sees, in world tiles (LR66; the owner's card D of 14 Dec 2026, "half NAVTEX"): half of
+    /// NAVTEX's designed reach of about 400 nautical miles (IMO NAVTEX Manual §5.2.3), so about 370 km at 30 km a tile. A real radar reads rain to
+    /// 460 km and the wind in it to 230 km (NEXRAD); the owner's reach sits between.</summary>
+    public const double RadarTiles = 12;
+
+    /// <summary>How often the radar's warnings are judged, in game hours (LR66). A real radar sweeps every 5 to 10 minutes (NEXRAD, the Bureau of
+    /// Meteorology); hourly is the most our performance rules allow, and the sea changes slowly next to a sweep.</summary>
+    public const int RadarLookHours = 1;
+
+    /// <summary>How far ahead in time a warning reads the sea on her lane within the radar's reach, in hours (LR66; the owner's card E of 14 Dec
+    /// 2026, "Radar now, forecast 12h"): the radar shows where the weather is now, and the warning carries the station's own forecast for her lane,
+    /// as real coast stations send gale warnings from forecasts. A radar's nowcast alone holds its skill for about two hours, and the sea replay
+    /// found two hours saved no voyage: by then the gale is on her. Twelve is her own look, so a warned look agrees with the warning.</summary>
+    public const int WarningAheadHours = OwnLookHours;
+
+    /// <summary>Whether the station warns her (LR66): she is at sea and still outward (a ship already making for home needs no warning), and the
+    /// radar sees the sea above her limit somewhere on her lane ahead within its reach. Warned, she looks now (card B: "look first") and makes for
+    /// the nearer port by <see cref="Decide"/>.</summary>
+    public static bool RadarWarns(bool inPort, bool homeward, bool roughSeen) => !inPort && !homeward && roughSeen;
+
     /// <summary>Whether a forecast held her (LR52): in port, her own look would have sailed her, and the forecast's longer look found the sea ahead
     /// above her limit, so she waits. Only such a wait is the forecast's saving; one her own eyes would have called is not.</summary>
     public static bool ForecastHeld(bool inPort, bool roughByOwnLook, bool roughByForecast) => inPort && !roughByOwnLook && roughByForecast;

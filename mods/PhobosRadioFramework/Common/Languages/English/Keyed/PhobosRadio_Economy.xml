@@ -136,6 +136,8 @@
   <PhobosForecastTrade_FeeGoodwill>{GOODWILL} goodwill, having no account of yours to pay into or little put by</PhobosForecastTrade_FeeGoodwill>
   <PhobosForecastTrade_Ledger>Takes your frost forecasts: {FEE} silver a year; they kept {SAVED} silver of its harvest this year; {HITS} right and {MISSES} wrong.</PhobosForecastTrade_Ledger>
   <PhobosSeaForecast_GaleWord>{HOME}'s coast station warned {TOWN} of a gale on its ships' way.</PhobosSeaForecast_GaleWord>
+  <PhobosSeaRadar_WarnedBack>{HOME}'s weather radar saw seas of {WAVES} m rising ahead of the coaster {SHIP}. The coast station warned her, and she has turned back for {PORT}.</PhobosSeaRadar_WarnedBack>
+  <PhobosSeaRadar_WarnedOn>{HOME}'s weather radar saw seas of {WAVES} m rising ahead of the coaster {SHIP}. The coast station warned her; past halfway, she is running on for the port she was bound for.</PhobosSeaRadar_WarnedOn>
   <PhobosSeaForecast_Saved>Your gale warning kept a ship of {TOWN} in port, out of a sea she was not made for, and spared about {SILVER} silver of her cargo. {TOWN} thinks better of you (+{GOODWILL}).</PhobosSeaForecast_Saved>
   <PhobosSeaForecast_AskLabel>{TOWN} asks for sea forecasts</PhobosSeaForecast_AskLabel>
   <PhobosSeaForecast_AskText>{TOWN} writes: your gale warning kept one of our ships in port, and spared about {SILVER} silver of her cargo. Would you send us your sea forecast every {HOURS} hours? We would pay {FEE} a year, for as long as your forecasts keep sparing us something.\n\nYour coast station must reach our port by radio, and your harbour boards must read the sea further ahead than a skipper can by herself: a chalkboard alone sees no further than she does.</PhobosSeaForecast_AskText>

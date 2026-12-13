@@ -1,0 +1,30 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStationRadome.png",
+  "base_master": "assets/phobos-radio/generated/coast-station/coast-station-1.png",
+  "base_master_sha256": "b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0",
+  "edit_master": "assets/phobos-radio/generated/coast-station-radome/coast-station-radome-1.png",
+  "edit_master_sha256": "171a89009646da81d2779811d918e91d929ae23f3d08d81bce032be83b53f643",
+  "target_sha256": "7c9b988f811386dca31cceb9cf5a34fc2cfff81dcfc75ce44c966a18dac953ee",
+  "size": [
+    1024,
+    2048
+  ],
+  "draw_size_for_base_aspect": [
+    1.0,
+    2.0
+  ],
+  "centre": [
+    700,
+    1436
+  ],
+  "radius": 76,
+  "box": [
+    588,
+    1336,
+    789,
+    1915
+  ],
+  "speck": 400,
+  "date": "2026-12-14T10:22:41",
+  "tool": "assets/phobos-radio/cut_coast_radome.py: the radar whole from the edit inside its box, framed and scaled as export_sprite framed the station"
+}

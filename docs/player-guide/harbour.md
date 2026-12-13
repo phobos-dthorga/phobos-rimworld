@@ -106,6 +106,11 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   page lists what each one pays and what it was spared.
 - A ship held in port loses her town a little trade for each day she waits (about 2 silver in every 100 of her cargo a day), far less than a
   trip turned back or a cargo caught out.
+- **A weather radar on the coast station warns ships already at sea** (its Upgrades button, after radar research): a white radome on a short
+  tower beside the station. Once an hour it looks at every coaster at sea within about 12 tiles of home. When rough weather lies on her way
+  within its reach in the next 12 hours, the station warns her: **before halfway she turns back for her port, past it she runs on**. The
+  radio log and her logbook say so, once a voyage. Turned back by a warning, she costs her town only her days getting back, at the same
+  rate as a wait in port, not the whole trip. It helps most the ports that do not take your forecast.
 
 ## Ships that call
 

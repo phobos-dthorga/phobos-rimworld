@@ -77,4 +77,24 @@ public class SeaVoyageRuleTests
         Assert.False(SeaVoyageRule.ForecastHeld(inPort: true, roughByOwnLook: false, roughByForecast: false));
         Assert.False(SeaVoyageRule.ForecastHeld(inPort: false, roughByOwnLook: false, roughByForecast: true));
     }
+
+    [Fact]
+    public void TheRadarWarnsOnlyAnOutwardShipAtSeaWithRoughSeaAhead()
+    {
+        // LR66: in port she hears the forecast (LR52); homeward she is already making for shelter.
+        Assert.True(SeaVoyageRule.RadarWarns(inPort: false, homeward: false, roughSeen: true));
+        Assert.False(SeaVoyageRule.RadarWarns(inPort: true, homeward: false, roughSeen: true));
+        Assert.False(SeaVoyageRule.RadarWarns(inPort: false, homeward: true, roughSeen: true));
+        Assert.False(SeaVoyageRule.RadarWarns(inPort: false, homeward: false, roughSeen: false));
+    }
+
+    [Fact]
+    public void TheRadarsFiguresAreTheOwnersCards()
+    {
+        // Card D: half NAVTEX's 400 nautical miles at 30 km a tile; card E: the warning reads as far as her own look, so a warned look agrees.
+        Assert.Equal(12, SeaVoyageRule.RadarTiles);
+        Assert.InRange(400 * 1.852 / 2 / WorldScaleRule.KilometresPerTile, SeaVoyageRule.RadarTiles - 0.5, SeaVoyageRule.RadarTiles + 0.5);
+        Assert.Equal(SeaVoyageRule.OwnLookHours, SeaVoyageRule.WarningAheadHours);
+        Assert.InRange(SeaVoyageRule.RadarLookHours, 1, SeaVoyageRule.AtSeaLookHours - 1);
+    }
 }

@@ -49,6 +49,8 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
         // LR52: once an hour, whether each ship at sea is out in a sea above her limit; every few hours, the coast stations' sending.
         foreach (WorldObject_PhobosShip ship in ships) ship.LookCaughtOut();
         if (looks % System.Math.Max(1, RadioRulesDef.Current.seaForecastHours) == 0) SeaForecasts.Send(ships);
+        // LR66: a coast station's weather radar warns ships at sea of the weather on their lanes.
+        if (looks % Phobos.Framework.Rules.SeaVoyageRule.RadarLookHours == 0) SeaRadar.Look(ships);
         if (looks % LookEvery == 0)
         {
             foreach (WorldObject_PhobosShip ship in ships)

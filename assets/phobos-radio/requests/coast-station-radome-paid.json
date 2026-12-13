@@ -1,0 +1,27 @@
+[
+  {
+    "name": "coast-station-radome",
+    "title": "Weather radar on the coast station (building upgrade overlay, PhobosRadio_UpgradeCoastWeatherRadar)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 2048,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-radio/generated/coast-station/coast-station-1.png",
+        "role": "our approved coast station, the master of the shipped CoastStation.png: redraw it unchanged, adding only the weather radar, so the radar can be cut out as an overlay that lines up with the shipped picture"
+      }
+    ],
+    "art_plan": {
+      "item": "the coast station's weather radar (LR66), an upgrade on PhobosRadio_CoastStation; the overlay is the difference between this edit and the pick, registered to the shipped CoastStation.png",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStationRadome.png",
+      "size": "the station's own canvas, drawSize (8, 16), 1024 by 2048, with the station's drawOffset",
+      "why": "drawn on a building in the world, so the paid service; the owner's card C of 14 Dec 2026, \"Paid try on Picks\", one try (owner, 5 Dec 2026); living-region.md, LR66"
+    },
+    "prompt": "IMAGE EDIT. Image 1 is our approved coast station: a very tall guyed lattice radio mast with an umbrella of wires, a small equipment hut on a concrete pad at its foot, and concrete anchor blocks, seen steeply from above as the game draws tall things.\n\nReturn image 1 UNCHANGED: the same objects, the same position, size, angle, colours, outline, wires and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: a WEATHER RADAR standing just to the RIGHT of the main concrete pad, its foot level with the bottom edge of that pad: a short square steel lattice tower about one and a half times as tall as the hut, on its own small grey concrete footing, with a round steel platform and thin railing at its top, and on the platform a large WHITE BALL-SHAPED RADOME about as wide as the hut, its shell made of many flat faceted panels with thin grey seams, a small red warning lamp on its very top, and a thick black cable running along the ground from the tower's foot to the main pad. Draw it in the same style: a thick near-black outline, flat cel shading, muted steel greys.\n\nThe new tower may stand in front of the thin guy wires behind it. Do not move, redraw, recolour or resize anything else. No text, letters, numbers, logos, people, vehicles, plants, sea, floor or cast shadow."
+  }
+]

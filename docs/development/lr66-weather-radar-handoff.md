@@ -1,6 +1,9 @@
 # Hand-off: LR66, the coast station's weather radar warns ships at sea (14 Dec 2026)
 
-**Status (14 Dec 2026):** not started. This is **step 5 of the [coast station hand-off](coast-station-handoff.md)**; steps 1 to 4 are built and
+**Status (14 Dec 2026):** **built** (Radio Framework 0.469.0 with Framework 0.678.0; [what differs](living-region.md#lr66-the-weather-radar-warns-ships-at-sea-as-built-radio-04690), [the five
+cards' answers](living-region.md#lr66-the-weather-radar-the-answers-14-dec-2026)): 12 tiles, a warning that reads 12 hours (card E, after the
+sea replay found a radar's own 2 hours saved nothing), a turn back costing by its hours, and a paid picture on the Picks page. This page is
+kept as written below. This is **step 5 of the [coast station hand-off](coast-station-handoff.md)**; steps 1 to 4 are built and
 pushed (LR51, LR53, the sea replay, LR52). **The owner asked for this page** (14 Dec 2026): "Create a handoff for another session to begin with
 LR66, the weather radar for ships." It comes from the session that built LR52, its follow-ups and the MF whip, which had grown too big to go on.
 

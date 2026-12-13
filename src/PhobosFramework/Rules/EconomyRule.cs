@@ -217,6 +217,11 @@ public static class EconomyRule
     public static double HeldLoss(double hours, double cargo, EconomyFigures f) =>
         Math.Min(Math.Max(0f, f.seaTurnedBackShare), Math.Max(0f, f.seaHeldDayShare) * Math.Max(0, hours) / 24) * Math.Max(0, cargo);
 
+    /// <summary>What a coaster turned back by the colony's radar warning cost her port (LR66; the owner's card A of 14 Dec 2026, "Cost by hours
+    /// lost"): <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day of her way back, by the hour, and never more than a trip
+    /// turned back, as a wait in port costs. Her cargo comes home whole; she lost the days.</summary>
+    public static double WarnedBackLoss(double hoursBack, double cargo, EconomyFigures f) => HeldLoss(hoursBack, cargo, f);
+
     public static float Damage(int hits, bool newOwner, bool nuclear, int peopleLost, int warDays, int neighboursFallen, EconomyFigures f) =>
         Math.Clamp(Math.Max(0, hits) * f.damagePerHit + (newOwner ? f.damageNewOwner : 0f) + (nuclear ? f.damageNuclear : 0f)
             + Math.Max(0, peopleLost) * f.damagePerPersonLost + Math.Clamp(warDays, 0, QuadrumDays) * f.damagePerWarDay

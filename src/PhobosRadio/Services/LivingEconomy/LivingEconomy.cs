@@ -425,6 +425,20 @@ public static partial class LivingEconomy
             });
     }
 
+    /// <summary>A ship of a port that a weather radar warning turned back is home (LR66; the owner's card A, "Cost by hours lost"): her hours back
+    /// cost her port as a wait would, never more than a trip turned back.</summary>
+    internal static void SeaWarnedHome(WorldObject_PhobosShip ship, double hours)
+    {
+        if (ship.HomePort is not { } from || Measured(from) is not { } port) return;
+        double lost = EconomyRule.WarnedBackLoss(hours, Cargo(ship), F);
+        port.now.seaLost += lost;
+        if (Seen.Wants("radio.economy-measured", null, "warned home"))
+            Seen.Note("radio.economy-measured", null, from.LabelCap, "warned home", new[]
+            {
+                new KeyValuePair<string, double>("silver", lost), new KeyValuePair<string, double>("hours", hours),
+            });
+    }
+
     /// <summary>A ship of a port was out in a sea above her limit (LR52): the sea cost her port a share of her cargo, once a voyage.</summary>
     internal static void SeaCaughtOut(WorldObject_PhobosShip ship)
     {
@@ -780,6 +794,8 @@ public static class LivingEconomyStartup
         SeaTrade.CaughtOut += LivingEconomy.SeaCaughtOut;
         SeaTrade.ForecastHeld += LivingEconomy.SeaForecastHeld;
         SeaTrade.HeldInPort += LivingEconomy.SeaHeld;
+        // LR66: a ship a weather radar warning turned back costs her port by her hours back.
+        SeaTrade.WarnedHome += LivingEconomy.SeaWarnedHome;
         TownLosses.Lost += LivingEconomy.Lost;
         SkyBlackouts.Happened += LivingEconomy.Burst;
         // The planting calendar (PC1, PC2): the colony's frosts measured by the same figures as the towns', and the forecast window's way to the almanac.

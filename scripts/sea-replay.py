@@ -11,6 +11,8 @@ held in port, turned back, or caught out in a sea above what they were made for.
     python scripts/sea-replay.py --sweep lookHours=6,12,24,48     one line of results for each value
     python scripts/sea-replay.py totals --set forecastHours=48    what the colony's 48-hour forecast, heard in port, would save
     python scripts/sea-replay.py totals --set lookHours=12        every voyage counted, at the rules' figures and with the change
+    python scripts/sea-replay.py totals --set radarTiles=12 --set radarAtPort=1 --region 120
+                                                                  LR66's weather radar, stood at each lane's home port
     python scripts/sea-replay.py inputs --save PG23               only print the history, as JSON
     python scripts/sea-replay.py --region 75                      towns this many tiles from home, where the rules' region holds none
                                                                   by the sea: real lanes of the world the game does not sail for you
@@ -240,12 +242,14 @@ def build_inputs(save=None, region=None):
         'places': [{'key': f"{a['id']}>{b['id']}", 'name': f"{a['name']} to {b['name']}", 'group': a['group'],
                     'measures': {'from': str(a['id']), 'to': str(b['id'])}} for a, b in pairs],
         'ports': [{'key': str(town['id']), 'tile': town['tile'], 'water': town['water']} for town in ports.values()],
+        'homes': [[round(v, 7) for v in shape.centre(home)] for home in homes],
         'tiles': tiles, 'seed': stable_hash(seed_text), 'tilesPerDay': tiles_per_day(), 'tileSize': shape.tile_size(),
         'gameStartAbsTick': start_tick, 'ticksGame': ticks_game, 'firstQuadrum': first_quadrum,
     }
 
 
-SERIES = ('voyages', 'caught out', 'hours caught out', 'held in port', 'hours held', 'turned back', 'ran on', 'given up', 'hours sailing')
+SERIES = ('voyages', 'caught out', 'hours caught out', 'held in port', 'hours held', 'turned back', 'ran on', 'given up', 'hours sailing',
+          'warned', 'turned back on a warning', 'hours back on a warning')
 
 
 def _result(envelope):

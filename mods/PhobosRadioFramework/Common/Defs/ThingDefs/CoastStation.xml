@@ -74,7 +74,25 @@
         <antennaHeightMetres>30</antennaHeightMetres>
         <engageSound>PhobosRadio_SquelchStation</engageSound>
       </li>
+      <!-- LR66: the weather radar (Upgrades.xml). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <!-- The radome on its tower, cut from a paid edit of the station's own master in the station's frame, so it shares its drawSize and
+           drawOffset (CoastStationRadome.png's record). -->
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeCoastWeatherRadar</li></with>
+            <texPath>Phobos/Radio/Things/CoastStationRadome</texPath>
+            <drawSize>(8,16)</drawSize>
+            <drawOffset>(0.36,0,5.87)</drawOffset>
+            <!-- The station's own picture turns with it, so its radome does too. -->
+            <turns>true</turns>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <inspectorTabs>
       <li>Phobos.Radio.UI.ITab_RadioNet</li>
       <li>Phobos.Radio.UI.ITab_RadioLog</li>
