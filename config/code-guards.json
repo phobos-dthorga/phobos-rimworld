@@ -624,6 +624,18 @@
         "src/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "def-field-checker",
+      "rule": "Def XML is read against the classes it fills by the kit's field checker, never by a copy of it in a script of ours.",
+      "use": "phobos_modkit.games.rimworld.def_fields (check_fields, FieldChecker), or the kit's rimworld-def-check",
+      "pattern": "^\\s*def check_(?:value|object|fields)\\(",
+      "files": [
+        "scripts/**/*.py",
+        "tests/**/*.py",
+        "assets/**/*.py"
+      ],
+      "except": []
     }
   ]
 }

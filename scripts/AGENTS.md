@@ -51,6 +51,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Whether a fitting, tune or upgrade node declares a grant, figure, mount or key nothing reads | the kit's `effects` (gate step "declared effects") | `effects.md` |
 | What asks for each text a player reads, what looks wrong in it, and what was judged of it | the kit's `words` | `words.md` |
 | Harmony targets and by-name lookups | `check-targets.py` | `rimworld-targets.md` |
+| Whether every element of our Defs fills a real field, and every class and Def it names exists (the gate's "Def check") | the kit's `rimworld-def-check` | `rimworld-def-check.md` |
 | The generated tables in our docs: projects, Harmony patches, what each mod needs, each mod's settings, the player guide's fact columns (costs, power, research, recipes, defaults) | `doc-tables.py` | `doc-tables.md` |
 | What the tools, builds and tests left behind | `cleanup.py` | `cleanup.md` |
 | The vehicle schema checker as one file for modders, the kit's readers inside (from `external/phobos-modkit/python`: `python -m phobos_modkit bundle ../../../scripts/check-vehicle-schemas.py --python 3.9 --out FILE`); its readers (.NET metadata, load folders, inheritance, XML patches) are the kit's, so a fix to them goes there | the kit's `bundle` | `bundle.md` |
@@ -302,6 +303,13 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   its save never passes by `ref`. **Save it**, or, when it is worked out again after a load, **say so in its comment** ("not saved",
   "a cache", "worked out again") or mark it `[Unsaved]`; `config/saved-fields.json` holds only what the check found when it was
   written, each with why.
+- **Every element of our Defs fills a real field, and every class and Def it names exists** (gate review item 8, the owner's
+  "Build item 8 in the kit", 13 Dec 2026; kit 1.239.0): the gate's "Def check" step runs the kit's `rimworld-def-check` in the build
+  lane, after the builds. **Fix a finding in the Def**; when it is right anyway (a Def another mod makes in code), accept it in
+  `config/def-check.json` with why. With the game installed it also checks the game's classes, short class names and every Def a
+  field names, through the game's and the tied mods' own files; on CI it checks our own classes only. Answer "is this element
+  read?" or "does this Def exist?" with it, from `external/phobos-modkit/python`: `python -m phobos_modkit rimworld-def-check --root
+  ../../..`.
 - **The gate notes when GitHub's checks are red on `main`** (gate review item 10; kit 1.238.0): its advisory "GitHub checks" step.
   **A note there is for the session that sees it**: look at the failed run's link, and put main right, or tell the session whose
   push broke it, before committing more on top.

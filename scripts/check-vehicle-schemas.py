@@ -33,7 +33,6 @@ from the pinned submodule. The one file for modders is this script with those mo
 """
 import argparse
 import copy
-import difflib
 import json
 import re
 import sys
@@ -49,6 +48,7 @@ if 'phobos_modkit' not in sys.modules:  # a bundled copy (the one file for modde
     except _modkit.MissingModKit as missing:
         sys.exit(str(missing))
 
+from phobos_modkit.games.rimworld.def_fields import check_fields, short  # noqa: E402
 from phobos_modkit.games.rimworld.loading import load_folders_by_version, version_key  # noqa: E402
 from phobos_modkit.games.rimworld.mod_xml import (FROM, DefTypeIndex, ModXml, items, line_of, package_id,  # noqa: E402
                                                   resolve_defs, text)
@@ -535,88 +535,6 @@ class TypeIndex(DefTypeIndex):
         return {name[len(OUR_NAMESPACE):] for name in self.types if name.startswith(OUR_NAMESPACE)}
 
 
-def short(type_name):
-    return (type_name or '').split('#')[0].rsplit('.', 1)[-1]
-
-
-def check_value(element, kind, index, report):
-    """One element's value against the field it fills: a number, a true or false, an enum's value, or an object of ours whose
-    own fields are then checked in turn."""
-    if element.attrib.get('IsNull') == 'True':
-        return
-    class_name = element.attrib.get('Class')
-    if class_name is not None:
-        if class_name in index.types:
-            check_object(element, class_name, index, report)
-        elif index.ours(class_name):
-            report(element, f'no class {class_name}')
-        return
-    what, of = kind
-    value = (element.text or '').strip()
-    if what == 'prim':
-        if len(element) or not value:
-            return
-        if of == 'float':
-            try:
-                float(value)
-            except ValueError:
-                report(element, f'<{element.tag}> is not a number ({value})')
-        elif of == 'int' and not re.fullmatch(r'[+-]?\d+', value):
-            report(element, f'<{element.tag}> is not a whole number ({value})')
-        elif of == 'bool' and value.lower() not in ('true', 'false'):
-            report(element, f'<{element.tag}> is not true or false ({value})')
-    elif what == 'list':
-        for li in element:
-            if li.tag == 'li':
-                check_value(li, of, index, report)
-    elif what == 'type' and of in index.types:
-        info = index.types[of]
-        if info['enum']:
-            members = info['members']
-            wrong = [part.strip() for part in value.split(',') if part.strip() and part.strip() not in members
-                     and not re.fullmatch(r'-?\d+', part.strip())]
-            if value and not len(element) and wrong:
-                report(element, f'<{element.tag}> {", ".join(wrong)} is not one of: {", ".join(members)}')
-        elif info['abstract']:
-            report(element, f'<{element.tag}> needs a Class: {short(of)} is only a base for other classes')
-        else:
-            check_object(element, of, index, report)
-
-
-def check_object(element, type_name, index, report):
-    """Every child element names a field of the class, and holds what that field can take."""
-    info = index.types.get(type_name)
-    if info is None or info['custom']:
-        return
-    fields, complete = index.fields(type_name)
-    for child in element:
-        if not isinstance(child.tag, str) or child.tag == 'li':
-            continue
-        kind = fields.get(child.tag)
-        if kind is None:
-            if complete:
-                near = difflib.get_close_matches(child.tag, list(fields), n=1) or \
-                    [name for name in fields if name.lower() == child.tag.lower()]
-                hint = f' (did you mean <{near[0]}>?)' if near else ''
-                report(child, f'<{child.tag}> is not a field of {short(type_name)}{hint}')
-            continue
-        check_value(child, kind, index, report)
-
-
-def check_fields(node, index, report):
-    """A whole Def: its own fields when it is one of our Def types, else every object of ours placed inside it."""
-    if node.tag in index.types:
-        check_object(node, node.tag, index, report)
-        return
-    if index.ours(node.tag):
-        report(node, f'no Def type {node.tag}')
-        return
-    for element in node.iter():
-        class_name = element.attrib.get('Class')
-        if class_name and (class_name in index.types or index.ours(class_name)):
-            check_value(element, ('other', None), index, report)
-
-
 # --- Reading mods ----------------------------------------------------------------------------------------------------------
 
 class ModFiles(ModXml):
@@ -765,7 +683,7 @@ def check_mod_version(ours, ours_baseline, mod, index):
                         findings.append(finding('error', element.attrib[FROM], line_of(element), text(node, 'defName'),
                                                 KINDS.get(node.tag), f'what your patch adds to {whose}{KINDS.get(node.tag)} '
                                                                      f'{text(node, "defName")}: {problem}'))
-                check_object(node, node.tag, index, report)
+                check_fields(node, index, report)  # node.tag is a type of the index: its own fields
     return findings
 
 
