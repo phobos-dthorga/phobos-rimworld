@@ -263,9 +263,12 @@ static class ClientsPage
     static Vector2 listScroll, detailScroll;
     static float detailHeight = 900f;
 
+    // Shown with the research, a client or a plan of ours; and, whatever the research (Radio 0.459.1, the owner's report of 14 Dec 2026: a save
+    // with RimPacts' client and no statecraft had no page, so no way to move), while RimPacts can be moved off or old treaties are on the record.
     static ClientsPage() => LedgerPages.Register(new LedgerPage(Key, static () => "PhobosRadioClients_PageLabel".Translate().Resolve(),
         static () => "PhobosRadioClients_PageTip".Translate().Resolve(), Draw,
-        static () => ClientStates.Enabled && (ClientStates.Researched || ClientStates.All.Count > 0 || ClientStates.Plans.Count > 0)));
+        static () => ClientStates.Enabled && (ClientStates.Researched || ClientStates.All.Count > 0 || ClientStates.Plans.Count > 0
+            || RimPactsMove.Possible || GameComponent_PhobosWars.Current is { Treaties.Count: > 0 })));
 
     /// <summary>A button with its picture, greyed with its reason; true only when pressed and allowed (a refusal is said as a message).</summary>
     internal static bool Button(Rect rect, string label, Texture2D icon, string? refused, string? tip)

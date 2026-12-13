@@ -48,7 +48,7 @@ public class WorldComponent_PhobosRadarView : WorldComponent
         {
             if (!WorldPlaces.PlayersPlace(map) || !WorldPlaces.OnSurface(map.Tile) || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || RadarTracks.Of(map) is not { } tracks) continue;
             int? then = tracks.Wound;
-            if (then == null && !picture.AnyEyes) continue;
+            if (then == null && !picture.AnyPicture) continue;
             List<RadarContact> contacts = then is { } past ? tracks.Then(past) : picture.Contacts();
             foreach (RadarTrail trail in tracks.Trails(then ?? Find.TickManager.TicksGame, then == null ? contacts : null))
                 KitGlobe.Arc(trail.From, trail.To, RadarSymbols.TrailMaterial(trail.Identity, trail.Age), TrailWidth);

@@ -711,6 +711,8 @@
     "2474": [{"key": "radio.war-ordinary-fronts", "expect": {"mostWars": ">= 2"}}],
     "2477": ["framework.boil-off"],
     "2478": {"parts": {"short": ["framework.launch-not-fuelled"], "spent": ["framework.launch-fuelled"]}},
+    "2479": {"parts": {"heard": [{"key": "radio.ais-heard", "expect": {"marginDb": ">= 0"}}], "found": [{"key": "radio.sea-traffic", "variant": "ais"}]}},
+    "2480": ["radio.ais-chart"],
     "2462": {"parts": {"letter": ["radio.meteor-shower-letter"], "a shower": [{"key": "radio.meteor-open", "variant": "shower"}]}},
     "2460": {"parts": {"lightning": [{"key": "radio.launch-hold", "variant": "Lightning"}], "wind": [{"key": "radio.launch-hold", "variant": "Wind"}], "cold": [{"key": "radio.launch-hold", "variant": "Cold"}]}},
     "2455": ["radio.town-batteries"],

@@ -133,8 +133,16 @@ internal sealed class RadarContactSelection : IKitGlobeSelection
         };
         if (RadarTracks.Of(home)?.MotionOf(contact.Key) is { } motion)
             lines.Add("PhobosRadarMark_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve());
+        // LR53 (Radio 0.460.0): what a ship's AIS says of her.
+        if (contact.Says is { } says) lines.Add(says);
         if (contact.ReportedBy is { } town)
             lines.Add("PhobosRadarMark_ReportedBy".Translate(town.Named("TOWN"), contact.AgeTicks.ToStringTicksToPeriod().Named("AGO")).Resolve());
+        else if (contact.Ais)
+        {
+            lines.Add("PhobosRadarMark_HeardByAis".Translate(home.Parent.LabelCap.Named("HOME"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
+                RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
+            if (Seen.Wants("radio.ais-chart")) Seen.Note("radio.ais-chart", null, contact.Title + " from " + home.Parent.LabelCap);
+        }
         else if (contact.By is { } vehicle)
             lines.Add("PhobosRadarMark_SeenByVehicleLink".Translate(home.Parent.LabelCap.Named("HOME"), vehicle.Named("VEHICLE"),
                 AirDefence.Distance(contact.RangeMetres).Named("RANGE"), RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());

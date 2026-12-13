@@ -26,6 +26,12 @@
   <PhobosRadioSea_Heard>{LISTENER} heard the coaster {SHIP}, of {FACTION}, on the marine channel, bound from {FROM} to {TO}.</PhobosRadioSea_Heard>
   <PhobosRadioSea_KnownRadar>Your radar saw her.</PhobosRadioSea_KnownRadar>
   <PhobosRadioSea_KnownRadio>Your radio heard her on the marine channel.</PhobosRadioSea_KnownRadio>
+  <!-- Ships on a chart (Radio 0.460.0, LR53): found by her AIS, the set that sends a ship's name and course. -->
+  <PhobosRadioSea_OnAis>Your AIS receiver picked up the coaster {SHIP}, of {FACTION}, at sea, bound from {FROM} to {TO}.</PhobosRadioSea_OnAis>
+  <PhobosRadioSea_KnownAis>Your AIS receiver heard her: she sends her name and course to anyone listening.</PhobosRadioSea_KnownAis>
+  <PhobosRadioSea_AisNow>Her AIS says: {SAYS}</PhobosRadioSea_AisNow>
+  <PhobosRadioSea_AisSays>{SHIP}, out of {FROM}, bound for {TO}.</PhobosRadioSea_AisSays>
+  <PhobosRadioSea_AisCourse>Heading {HEADING}.</PhobosRadioSea_AisCourse>
   <!-- The sea decides (Radio 0.399.0, LR42). -->
   <PhobosRadioSea_Weatherbound>The coaster {SHIP} is staying in {PORT} for the weather: {WAVES} m seas ahead.</PhobosRadioSea_Weatherbound>
   <PhobosRadioSea_TurnedBack>The coaster {SHIP} has turned back for {PORT} in {WAVES} m seas.</PhobosRadioSea_TurnedBack>

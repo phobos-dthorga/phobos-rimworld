@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Ships on a chart (Radio 0.460.0; docs/development/living-region.md, LR53; the owner's card 5 of 13 Dec 2026, "World map and radar scope").
+    A coaster sends her name, port and course by AIS, which a station with an AIS receiver hears by the ordinary link sum, from her set to the
+    station's marine antenna, without a radar. A ship whose Def names no set (a raider, LR57) sails dark.
+
+    Real figures (ITU-R M.1371-6, checked 13 Dec 2026; docs/development/radio-reference-checks.md, "Marine figures"): two 25 kHz channels at 161.975 and
+    162.025 MHz, inside the marine band; GMSK at 9,600 bit/s; a Class A set sends at 12.5 W. Authored [A]: the 10 dB the receiver needs (GMSK
+    at 9,600 bit/s in 25 kHz decodes at about 6 dB, and a real receiver's quoted sensitivity leaves some margin), the share of time keyed (a slot
+    of 26.7 ms every few seconds), the set's 15 m mast and its 2 dBi aerial.
+  -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_Ais</defName>
+    <label>AIS</label>
+    <description>The short data bursts ships send of themselves: name, port, course and speed, every few seconds, on two channels of the marine band.</description>
+    <bandwidthHz>25000</bandwidthHz>
+    <requiredSnrDb>10</requiredSnrDb>
+    <dutyCycle>0.01</dutyCycle>
+    <transmitEfficiency>0.5</transmitEfficiency>
+  </Phobos.Radio.ModeDef>
+
+  <!-- A coaster's AIS set, as the link sum weighs it: never on a map, as a town's radio is not. -->
+  <ThingDef>
+    <defName>PhobosRadio_ShipAisSet</defName>
+    <label>ship's AIS set</label>
+    <description>The AIS set aboard a ship. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_Marine</li>
+        </bands>
+        <mode>PhobosRadio_Ais</mode>
+        <transmitPowerWatts>12.5</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>2</antennaGainDbi>
+        <antennaHeightMetres>15</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

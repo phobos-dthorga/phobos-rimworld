@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Ships on a chart (Radio 0.460.0; living region LR53): D'thorga Framework's coaster carries an AIS set. A ship Def without this extension
+       sails dark, sending nothing (LR57's raiders); another mod's ship Def may add one the same way. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>/Defs/WorldObjectDef[defName="PhobosSea_Coaster"]</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.ShipAisExtension">
+        <set>PhobosRadio_ShipAisSet</set>
+      </li>
+    </value>
+  </Operation>
+</Patch>

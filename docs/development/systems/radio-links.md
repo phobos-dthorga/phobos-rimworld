@@ -92,6 +92,7 @@ modem shortfalls, steps and fixed speeds are authored.
 | RadarPicture | 2.4 kHz | 10 dB | 1.2k to 9.6k (shortfall 20 dB) | Built |
 | PictureVideo | 50 kHz | 15 dB | a moving picture, about 158 kbit/s whole (Shannon at 9 dB, arithmetic) | Built |
 | DigitalWeak | 2.5 kHz | −21 dB | about 6 bit/s | Built |
+| Ais | 25 kHz | 10 dB [A] | a ship's name, port and course, heard one way (LR53, `ShipAis.xml`) | Built |
 
 Microwave (`mods/PhobosRadioFramework/Backbone/Defs/Microwave.xml`): 6, 10 and 24 GHz beams (10, 28 and 56 MHz channels; modems to 60,
 168 and 336 Mbit/s) and 4.7 GHz troposcatter (6 Mbit/s). Radio units 0.1 W. Microwave bands are never jammed. Built.

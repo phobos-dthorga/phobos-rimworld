@@ -523,6 +523,29 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- Ships on a chart (Radio 0.460.0; living region LR53): an AIS receiver beside the marine transceiver, hearing through the same marine antenna.
+       Gear inside the case, so no picture (the rule in designs.md). Costs and work authored, a little below the data modem's: a receiver only. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeAisReceiver</defName>
+    <label>AIS receiver</label>
+    <description>A receiver for the data ships send of themselves: name, port, course and speed. It hears through the marine antenna, and puts every ship it hears on the world map and the radar scope by name, with no radar. A ship that keeps her set switched off is not heard.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>600</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <prerequisite>PhobosRadio_UpgradeMarineTransceiver</prerequisite>
+    <figures>
+      <li><name>aisReceiver</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- EW12's station set (Radio Framework 0.331.0; docs/development/electronic-warfare.md, "Slice 5: direction finding, as built"): the
        vehicles' direction-finding set on a radio mast, with the picture the owner picked on 8 Dec 2026. It grants DirectionFinder, read by the
        Radio core's DirectionFinding. Real basis: an Adcock array, four upright aerials on a cross-arm and a receiver that compares them. Cost,

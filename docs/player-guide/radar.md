@@ -119,8 +119,12 @@ know of it**:
 | **A radar** at home | Coasters within its reach over the sea, by its own sum (a mast on the coast sees farthest) |
 | **A marine radar** on a boat of yours, transmitting | Coasters on its scope |
 | **A radio station** and somebody listening | Coasters whose port keeps a radio, heard on the marine channel |
+| **An AIS receiver** on a station (after its marine transceiver, with the marine antenna on its mast) | Every coaster within its reach, by name, with **no radar and nobody listening** |
 | **People nearby** (a home on the coast or a caravan) | Coasters within **1 tile** |
 
+- **A coaster your AIS receiver hears is named on the world map's radar marks and the scope from the start**, never "unknown vessel": her
+  mark and her panel say what her AIS says (her name, her port and where she is bound), and her heading once she has moved. A ship that
+  keeps her AIS switched off is not heard by it; only a radar or an eye finds her.
 - **Click one** to see her name, her home port, where she is bound and why, how far along she is, and the last line of her logbook.
 - **They attack nobody.**
 - **Meet one with a convoy of your boats.** Stop on her tile while she is out on the water and you get two buttons:

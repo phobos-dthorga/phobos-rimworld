@@ -53,6 +53,8 @@ public readonly record struct RadarTarget(object Key, PlanetTile Tile, double He
     public string? Unknown { get; init; }
     /// <summary>Where it is exactly, on the globe; null where only its tile is known.</summary>
     public Vector3? At { get; init; }
+    /// <summary>What it says of itself (Radio 0.460.0, LR53: a ship's AIS, her name, port and where she is bound), or null.</summary>
+    public string? Says { get; init; }
 }
 
 /// <summary>
@@ -122,6 +124,10 @@ public sealed class RadarContact
     public Vector3? At;
     /// <summary>How fast and which way it goes, from its last two plots (UA2, a vehicle's own picture), or null where not followed.</summary>
     public (float Kmh, float Heading)? Motion;
+    /// <summary>What it says of itself by AIS (Radio 0.460.0, LR53), or null.</summary>
+    public string? Says;
+    /// <summary>Known only by its AIS (LR53): no radar holds it, so it does not count as seen by one.</summary>
+    public bool Ais;
 
     /// <summary>What it is called, with how many for a raid.</summary>
     public string Title => Count != null ? Label + " (" + Count + ")" : Label;
@@ -441,6 +447,29 @@ public class MapComponent_PhobosRadar : MapComponent
         }
     }
 
+    private readonly List<SentPicture> ais = new();
+    private int aisTick = -999999;
+
+    /// <summary>
+    /// What the home's AIS receivers hear (Radio 0.460.0; docs/development/living-region.md, LR53): ships by name, with no radar. Looked at again
+    /// every 250 ticks. Kept apart from <see cref="AnyEyes"/>, which says a radar watches: raid and missile warnings ask that, and AIS is no radar.
+    /// </summary>
+    public List<SentPicture> AisPictures
+    {
+        get
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - aisTick < GenTicks.TickRareInterval && now >= aisTick) return ais;
+            aisTick = now;
+            ais.Clear();
+            ShipAis.Collect(map, ais);
+            return ais;
+        }
+    }
+
+    /// <summary>Whether there is a picture to draw at all: a radar's, or what an AIS receiver hears (LR53).</summary>
+    public bool AnyPicture => AnyEyes || AisPictures.Count > 0;
+
     private readonly List<OverHorizonPicture> overHorizon = new();
     private static readonly List<OverHorizonPicture> NoPictures = new();
     private int overHorizonTick = -999999;
@@ -617,7 +646,7 @@ public class MapComponent_PhobosRadar : MapComponent
         contacts.Clear();
         List<CompRadar> eyes = Watching();
         List<PassiveEye> passive = Passive;
-        if (eyes.Count == 0 && passive.Count == 0 && OverHorizonPictures.Count == 0 && SentHome.Count == 0) return contacts;
+        if (eyes.Count == 0 && passive.Count == 0 && OverHorizonPictures.Count == 0 && SentHome.Count == 0 && AisPictures.Count == 0) return contacts;
         int? skill = WatchSkill();
         PlanetTile home = map.Tile;
         eyes.RemoveAll(radar => radar.parent.Map != map && far.Any(p => p.Home == radar.parent.Map && !p.Live));
@@ -657,7 +686,7 @@ public class MapComponent_PhobosRadar : MapComponent
     /// </summary>
     private void AddFarContacts(PlanetTile home, int now, int? skill, RadioRulesDef rules)
     {
-        List<SentPicture> all = far.Where(static sent => !sent.Live).Concat<SentPicture>(OverHorizonPictures).Concat(SentHome).ToList();
+        List<SentPicture> all = far.Where(static sent => !sent.Live).Concat<SentPicture>(OverHorizonPictures).Concat(SentHome).Concat(AisPictures).ToList();
         if (all.Count == 0) return;
         foreach (SentPicture sent in all)
         {
@@ -677,7 +706,12 @@ public class MapComponent_PhobosRadar : MapComponent
             int age = now - sent.TakenTick;
             foreach (RadarTarget target in sent.Held)
             {
-                if (!held.Add(target.Key)) continue;
+                if (!held.Add(target.Key))
+                {
+                    // LR53: a ship a radar holds and her AIS names is known at once, and says where she is bound.
+                    if (target.Says != null) Named(target);
+                    continue;
+                }
                 AddContact(target, home, now, skill, sent is FarRadarPicture || sent.Sender != null, age, rules, sent);
                 if (sent is OverHorizonPicture && Seen.Wants("radio.over-horizon-contact", null, target.Kind.ToString()))
                     Seen.Note("radio.over-horizon-contact", null, target.Label + ", "
@@ -688,6 +722,17 @@ public class MapComponent_PhobosRadar : MapComponent
                         new[] { new KeyValuePair<string, double>("ageTicks", age), new KeyValuePair<string, double>("everyTicks", sent.RefreshTicks) });
             }
         }
+    }
+
+    /// <summary>A contact already held, named by what it says of itself (LR53).</summary>
+    private void Named(RadarTarget target)
+    {
+        RadarContact? contact = contacts.Find(c => c.Key == target.Key);
+        if (contact == null || contact.Says != null) return;
+        contact.Says = target.Says;
+        if (!target.Civil || contact.Identity != RadarIdentity.Unknown) return;
+        contact.Identity = Standing(target.Faction);
+        contact.Label = target.Label;
     }
 
     private void AddContact(RadarTarget target, PlanetTile home, int now, int? skill, bool remote, int age, RadioRulesDef rules, SentPicture? by)
@@ -720,6 +765,8 @@ public class MapComponent_PhobosRadar : MapComponent
             Rough = by is { Rough: true },
             By = by?.Sender,
             ReportedBy = by?.ReportedBy,
+            Says = target.Says,
+            Ais = by is AisPicture,
         });
     }
 

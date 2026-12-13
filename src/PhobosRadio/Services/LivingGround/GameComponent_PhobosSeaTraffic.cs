@@ -141,6 +141,8 @@ public static class SeaTraffic
         if (Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && WorldPlaces.TilesApart(c.Tile, tile) <= seen)
             || Find.Maps.Any(map => map.IsPlayerHome && WorldPlaces.TilesApart(map.Tile, tile) <= seen)) Found(ship, GameComponent_PhobosGroundTraffic.FoundSeen, null);
         else if (GroundTraffic.OnRadar(ship)) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadar, null);
+        // LR53 (Radio 0.460.0): a home's AIS receiver hears her own set, with nobody listening; a ship that sails dark sends nothing.
+        else if (ShipAis.HeardBy(ship) != null) Found(ship, GameComponent_PhobosGroundTraffic.FoundAis, null);
         else if (GroundTraffic.Hears(ship) is { } listener) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadio, listener);
     }
 
@@ -156,6 +158,7 @@ public static class SeaTraffic
         NamedArgument name = ship.ShipName.Named("SHIP"), faction = ship.Faction.Name.Named("FACTION"), from = ship.fromName.Named("FROM"), to = ship.toName.Named("TO");
         RadioLog.Add(RadioLogKind.World, (how == GameComponent_PhobosGroundTraffic.FoundRadio ? "PhobosRadioSea_Heard".Translate(listener!.LabelShort.Named("LISTENER"), name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundRadar ? "PhobosRadioSea_OnRadar".Translate(name, faction, from, to)
+            : how == GameComponent_PhobosGroundTraffic.FoundAis ? "PhobosRadioSea_OnAis".Translate(name, faction, from, to)
             : "PhobosRadioSea_Seen".Translate(name, faction, from, to)).Resolve());
         // LR50 (Radio 0.440.0): what she carries, as her crew or her papers say it.
         if (ship.CargoNow is { Empty: false } hold)
@@ -206,9 +209,15 @@ public static class SeaTraffic
             GameComponent_PhobosGroundTraffic.FoundSeen => "PhobosRadioSea_KnownSeen".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundRadar => "PhobosRadioSea_KnownRadar".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundRadio => "PhobosRadioSea_KnownRadio".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundAis => "PhobosRadioSea_KnownAis".Translate().Resolve(),
             _ => "PhobosRadioSea_KnownAll".Translate().Resolve(),
         };
-        return why + "\n" + known;
+        // LR53: while a home's AIS receiver hears her, what she says of herself, and her course as the home's tracks follow it.
+        if (ShipAis.HeardBy(ship) is not { } home) return why + "\n" + known;
+        string says = "PhobosRadioSea_AisNow".Translate(ShipAis.Says(ship).Named("SAYS")).Resolve();
+        if (RadarTracks.Of(home)?.MotionOf(ship) is { } motion)
+            says += "\n" + "PhobosRadioSea_AisCourse".Translate(RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve();
+        return why + "\n" + known + "\n" + says;
     }
 }
 
@@ -227,15 +236,17 @@ public sealed class SeaTrafficTargets : IRadarTargetSource
     {
         if (GameComponent_PhobosSeaTraffic.Current is not { Ships.Count: > 0 } traffic) return;
         foreach (WorldObject_PhobosShip ship in traffic.Ships)
-        {
-            // LR45: a coaster calling at a colony is the boat at its harbour, seen there; she is not a second contact at sea.
-            if (ship is not { Destroyed: false, Calling: false } || !ship.Tile.Valid) continue;
-            into.Add(new RadarTarget(ship, ship.Tile, HeightMetres, SquareMetres, ship.Faction, ship.Label, RadarContactKind.Vessel, Transponder: false)
+            if (TargetOf(ship) is { } target) into.Add(target);
+    }
+
+    /// <summary>A ship as a radar meets her, or null where she is not at sea. LR45: a coaster calling at a colony is the boat at its harbour, seen
+    /// there; she is not a second contact at sea. The AIS picture (LR53) gives the same, known by name.</summary>
+    internal static RadarTarget? TargetOf(WorldObject_PhobosShip ship) =>
+        ship is not { Destroyed: false, Calling: false } || !ship.Tile.Valid ? null
+            : new RadarTarget(ship, ship.Tile, HeightMetres, SquareMetres, ship.Faction, ship.Label, RadarContactKind.Vessel, Transponder: false)
             {
                 Ordinary = true, Unknown = "PhobosCarriedRadar_UnknownVessel".Translate().Resolve(), At = ship.DrawPos,
-            });
-        }
-    }
+            };
 }
 
 [StaticConstructorOnStartup]

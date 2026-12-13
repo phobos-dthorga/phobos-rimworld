@@ -24,7 +24,7 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     public const string ReasonOwn = "own", ReasonFriend = "friend", ReasonWeekly = "weekly";
 
     /// <summary>How it was found out, as saved keys.</summary>
-    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail";
+    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail", FoundAis = "ais";
 
     const int LookTicks = GenDate.TicksPerHour, ListenEvery = 2;
 
@@ -182,7 +182,7 @@ public static class GroundTraffic
     /// by a vehicle's radar (RMV4's ground mast) count too.
     /// </summary>
     internal static bool OnRadar(WorldObject_PhobosRoadTraveller party) =>
-        Find.Maps.Any(map => map.IsPlayerHome && MapComponent_PhobosRadar.For(map) is { AnyEyes: true } radar && radar.Contacts().Exists(contact => contact.Key == party));
+        Find.Maps.Any(map => map.IsPlayerHome && MapComponent_PhobosRadar.For(map) is { AnyEyes: true } radar && radar.Contacts().Exists(contact => contact.Key == party && !contact.Ais));
 
     /// <summary>A found party's talk is listened for once it is this far along its way, so it is not heard as it sets out (authored [A]).</summary>
     internal const float ChatterFrom = 0.3f;

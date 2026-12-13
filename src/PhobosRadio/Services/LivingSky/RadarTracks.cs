@@ -121,7 +121,7 @@ public sealed class RadarTracks : MapComponent
         }
         next = now + (GameComponent_PhobosSky.Current?.AnythingFast == true ? FastTicks : LookTicks);
         MapComponent_PhobosRadar picture = MapComponent_PhobosRadar.For(map);
-        if (picture.AnyEyes) Look(picture, now);
+        if (picture.AnyPicture) Look(picture, now);
         else if (tracks.Count > 0) Forget(now);
     }
 

@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.460.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.668.0. No setting is new or changed.
+
+### Added
+
+- **Ships on a chart** (living region LR53, the owner's card "World map and radar scope"): a new **AIS receiver** upgrade for a base station
+  or radio terminal, after its marine transceiver. It hears the name, port and course each coaster sends of herself, through the marine
+  antenna on the station's mast, with no radar and nobody listening. A coaster it hears is found, written in the radio log, and shown on the
+  world map by name, with what she is bound for and her heading on her panel.
+- **Named on the radar scope**: a coaster your AIS receiver hears is known at first sight on the scope and the world map's radar marks, as a
+  civil aircraft is, and her mark says what her AIS says. With a radar as well, the ship it holds is named at once.
+- Every coaster carries an AIS set, weighed by the ordinary link sum from her 15 m mast to your marine antenna. A ship without one sails
+  dark: only an eye or a radar finds her, which raiders will use.
+
+### Fixed
+
+- **The Client states page shows while RimPacts can be moved off** (the owner's report of 14 Dec 2026): a save with RimPacts' client and
+  no Statecraft research had no Client states page in the Ledger, so the button for moving off RimPacts could not be reached. The page now
+  also shows while RimPacts can be moved off, or while old treaties are on the record.
+
+### Save compatibility
+
+- Safe to add and to remove: nothing new is saved. Going back to an older version, a ship found by AIS stays found, and her panel says only that every
+  trader is shown.
+
 ## [0.459.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.668.0. No setting is new or changed.
