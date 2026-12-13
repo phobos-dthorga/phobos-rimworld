@@ -1,0 +1,33 @@
+{
+  "file": "n30-move-flag-poles-3011.png",
+  "sha256": "0a3b9f9175fe65a259e846e3be132c14b3839cb86086c00b3b0c979bddb457fb",
+  "date": "2026-12-13T06:26:21",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A small cloth flag, red and cream, lowered on one short flagpole on the left while a matching flag rises on a second short flagpole on the right, a thick curved arrow between them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 3011,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/night-30-client-states.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 152.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "sha256": "220cc5e915f4018ad146da041372b8ccefa8cd9ebf0411b90fd11c1a19ea6a89"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+      "sha256": "a1bdc8f164fc86594950c97eaf44cb36c321f068647d54bad8dd53b770d17993"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
