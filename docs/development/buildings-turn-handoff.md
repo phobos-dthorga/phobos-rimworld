@@ -1,0 +1,80 @@
+# Hand-off: the fifteen buildings that cannot turn (13 Dec 2026)
+
+**Status (13 Dec 2026):** a hand-off for the next session; none of the fifteen is changed yet. The owner answered the Decisions
+card `buildings-that-cannot-turn` with **"Make all fifteen turn"**: every one turns, and any picture that looks wrong turned is
+redrawn. The question came from gate review item 9 ([gate-improvements.md](gate-improvements.md)), whose Def check found them.
+
+From the phobos-rimworld session that finished Companion 0.171.0 to 0.173.0. **The owner asked for it** (13 Dec 2026): "make it a
+handoff for another session to work on, this session has already grown quite big".
+
+## Read this first (gotchas)
+
+- **Read the folder rules before starting**: `mods/AGENTS.md` (Defs, changelogs, versions) and `assets/AGENTS.md` (before drawing,
+  cutting or exporting any picture, and before touching a texture or paint mask). `src/AGENTS.md` too if a building needs C#.
+- **The answer is "all", not "look at each"**: the card's lean was to look first and keep some fixed, and the owner chose
+  otherwise. Do not leave any fixed. If one truly cannot turn (an engine limit, not a taste), report it to the owner with the
+  reason instead of quietly keeping it.
+- **Act on the answer and take the card out in the same commit** (the shared rules): remove `buildings-that-cannot-turn` from
+  `config/decisions.json`, and remove each building's entry under `notRotatable` in `config/def-checks.json` in the commit that makes
+  it turn. `tests/test_def_checks.py` fails on an entry that excuses nothing, so the two must move together.
+- **Five mods are touched, so five versions**: each is a fix (the last number) in that mod's own `CHANGELOG.md`, with a
+  "Save compatibility" line. **Take a claim for each version** before choosing it (`python -m phobos_modkit claims take "D'thorga
+  Radio Framework 0.x.y" --by <your session>`), and fetch again just before committing. When this was written the RimPacts session
+  held "RimPacts move slice 4", which may raise the Radio Framework's version: message it rather than picking round it.
+- **Check which way buildings already built face after the change**, on a copy of a save (`python scripts/query-save.py`), before
+  writing each changelog's Save compatibility line: a building that could never turn was saved with one facing, and its work spot
+  and picture must still be right that way.
+- **A work spot turns with its building**: the game turns an `interactionCellOffset` with the building's facing (read
+  `ThingDef.InteractionCellOffset` and `ThingUtility.InteractionCellWhenAt` with `query-code.py` for which facing it is written for). Check each bench's spot is still reachable and sensible on all four sides, especially where `hasInteractionCell` sits
+  against a wall or a footprint that is not square.
+- **The gate takes several minutes**: run `python scripts/check-all.py` with the commit chained on it, in the background, and do not
+  edit the files it checks until it ends. Commit named paths only: the D: checkout often holds other sessions' uncommitted work.
+- **Picture work uses the owner's GPU**: never while they are playing (wait for their "go"), and keep generation to small batches in
+  the moment. Prefer turning or re-cutting an existing picture to generating a new one.
+
+## The fifteen
+
+| Mod | Def | Building |
+| --- | --- | --- |
+| D'thorga Chemistry | `PhobosChemistry_HydrogenCell` | hydrogen cell |
+| D'thorga Chemistry | `PhobosChemistry_AirSeparator` | air separator |
+| D'thorga Farming | `PhobosFarming_PulpVat` | pulp vat |
+| D'thorga Farming | `PhobosFarming_WoodChipper` | wood chipper |
+| D'thorga Framework | `PhobosDispatch_Shuttle` | dispatch shuttle |
+| D'thorga Vehicles | `PhobosVehicles_FuelPump` | fuel pump |
+| D'thorga Vehicles | `PhobosVehicles_HarbourBoard` | harbour board |
+| D'thorga Radio Framework | `PhobosRadio_CoatingBench` | coating bench |
+| D'thorga Radio Framework | `PhobosRadio_TypewriterDesk` | typewriter desk |
+| D'thorga Radio Framework | `PhobosRadio_NewsRack` | news rack |
+| D'thorga Radio Framework | `PhobosRadio_PaperPress` | paper press |
+| D'thorga Radio Framework | `PhobosRadio_DryingRack` | drying rack |
+| D'thorga Radio Framework | `PhobosRadio_StencilDuplicator` | stencil duplicator |
+| D'thorga Radio Framework | `PhobosRadio_RotaryPress` | rotary press |
+| D'thorga Radio Framework | `PhobosRadio_Desktop` | desktop computer |
+
+Find each Def, and anything that patches it, with `python scripts/query-defs.py` before reading XML. Each has a single picture
+(`Graphic_Single`), which is why the card said turning may need a picture drawn turned, or one per side.
+
+## How the QSL wall did it (the precedent)
+
+The QSL wall was the same until **D'thorga Radio Framework 0.113.1** (commit a6d9d4f3b, the owner's report of 30 Nov 2026 that it
+could not be rotated). Read that commit first: it is the pattern to follow. Facing east or west, its cork board lies on its side with
+its top to the wall and its cards turned with it. Facing south it is drawn upright, as facing north, so the cards are never upside
+down (agent's choice). Walls already built kept their place.
+
+## Suggested order
+
+1. **For each building, decide how its picture turns**, from the picture itself:
+   - **Looks right turned as it is** (round, top-down, symmetric): set `rotatable` to true and keep `Graphic_Single`. The game turns
+     the picture.
+   - **Has a front, text or a light source that would read wrong turned**: give it a picture per side (`Graphic_Multi`: `_north`,
+     `_east`, `_south`, and `_west` where it is not a mirror of east), or draw it like the QSL wall.
+   - Write the choice for each in a table here, labelled agent's choice, so the owner can revise it.
+2. **Make the Defs turn**, mod by mod, checking each work spot (above).
+3. **Draw or cut any new pictures** under `assets/AGENTS.md`, then `python scripts/textures.py` to see what needs encoding.
+4. **Check a save** for buildings already built (`query-save.py`), and write each mod's changelog entry: what turns now, how its
+   picture looks each way, and that built ones keep their facing.
+5. **One commit per mod is fine, or one for all five**: they are one piece of work (one card), so one commit is right if splitting
+   adds nothing. The commit that takes the last entry out of `notRotatable` also takes the card out of `config/decisions.json`.
+6. **Update this record's status line**, and tell the owner each mod's new version, which buildings got new pictures, and that
+   all five are ready for them in Companion. A setting is not involved, so nothing to report under the settings rule.
