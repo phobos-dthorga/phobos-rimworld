@@ -30,9 +30,11 @@ public class RocketFuelPlantTests
     static Substance Substance(PlantRun run, string name) => run.Plant.Substances[run.SubstanceOf(name)];
 
     /// <summary>Runs a plant for warm-up days, then counts what reaches two stores over the counted days; the stores are emptied each look, as haulers would.</summary>
-    static (double first, double second, double kilowatts, PlantRun run) Make(string plant, string vesselOne, string[] one, string vesselTwo, string[] two, int warmUp, int counted)
+    static (double first, double second, double kilowatts, PlantRun run) Make(string plant, string vesselOne, string[] one, string vesselTwo, string[] two, int warmUp, int counted,
+        string? firing = null)
     {
         PlantRun run = ShippedPlants.Make(plant);
+        if (firing != null) run.Choose(0, run.Spec.controls[0].options.FindIndex(option => option.key == firing));
         double first = 0, second = 0, joules = 0;
         int looks = (int)Math.Round((warmUp + counted) * 24 / Look), from = (int)Math.Round(warmUp * 24 / Look);
         for (int i = 0; i < looks; i++)
@@ -85,6 +87,28 @@ public class RocketFuelPlantTests
         Assert.InRange(asphalt / residueDrum, 0.9, 1);
         Assert.InRange(chemfuel / crude, 0.3, 0.55);
         Assert.InRange(kilowatts, 1, 6);
+    }
+
+    /// <summary>The owner's answer of 14 Dec 2026: the column's capacity is set by its firing, as Rimefeller's cracker's is, and every step keeps its cuts clean.</summary>
+    [Theory]
+    [InlineData("half", 0.5)]
+    [InlineData("more", 1.5)]
+    [InlineData("double", 2)]
+    public void The_crude_column_makes_more_for_more_power_and_keeps_its_cuts_clean(string firing, double times)
+    {
+        const string Column = "PhobosPlant_CrudeColumn";
+        (double fullKerosene, double fullAsphalt, double fullKw, _) = Make(Column, "kerosene", new[] { "PhobosMatter_Kerosene" }, "residue", new[] { "PhobosMatter_Residue" }, 2, 3);
+        (double kerosene, double asphalt, double kilowatts, PlantRun run) = Make(Column, "kerosene", new[] { "PhobosMatter_Kerosene" }, "residue", new[] { "PhobosMatter_Residue" }, 2, 3, firing);
+        (double drum, _, _, _) = Make(Column, "kerosene", Cuts, "residue", Cuts, 2, 3, firing);
+        double purity = kerosene / drum;
+        output.WriteLine($"{firing}: kerosene {kerosene:F1} kg/day ({kerosene / fullKerosene:F2} x full, {purity:P1}), asphalt {asphalt:F1} ({asphalt / fullAsphalt:F2} x), " +
+            $"{kilowatts:F2} kW ({kilowatts / fullKw:F2} x), furnace {C(run, "kettle"):F0} C, column {C(run, "column"):F0} C, first pass {C(run, "hot"):F0} C");
+        // Kerosene grows faster than the firing: worked harder, the condenser cuts it cleaner. Turned down to half it cuts poorly, and its furnace's
+        // lagging loses the same heat, so half is for saving power, not for making kerosene: as a real column turned down.
+        if (times >= 1) Assert.True(kerosene / fullKerosene >= times * 0.8, $"kerosene {kerosene / fullKerosene:F2} x");
+        Assert.InRange(asphalt / fullAsphalt, times * 0.8, times * 1.2);
+        Assert.InRange(kilowatts / fullKw, times * 0.8, times * 1.3);
+        Assert.InRange(purity, 0.85, 1);
     }
 
     [Fact]

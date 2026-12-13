@@ -105,6 +105,8 @@ pipeline: lay a pipe to any part of it.
 - **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
 - **Bottled gas goes out of the port on its west side** into a gas pipe, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
   column flares it** and goes on working.
+- **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;
+  double makes about 72 kg of kerosene and 279 blocks of asphalt a day at about 10 kW. **Half saves power, but makes only a quarter of the kerosene.**
 - **Rimefeller's own refinery makes more chemfuel from the same crude** (about 202 units from 405, at its default 2 to 1). The column gives
   a little less chemfuel and the rest as kerosene, asphalt and gas.
 

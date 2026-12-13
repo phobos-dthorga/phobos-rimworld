@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.4.0, built 14 December 2026 for House D'thorga.
+Version 0.5.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -33,6 +33,7 @@ Version 0.4.0, built 14 December 2026 for House D'thorga.
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
   back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
 - **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
+- **The column's firing goes up to double**, for twice the crude and power. **Half saves power but makes little kerosene.**
 - **Safe to add to a running colony.**
 - **Removing it** takes its machines, pipes and holders and all that is in them. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).

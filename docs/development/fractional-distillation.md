@@ -160,8 +160,26 @@ authored [A].
   gameplay simplification), never on a campfire or a stove, and sells.
 - **The gas** [O, card of 14 Dec 2026: "Pipe it, else flare"]: it goes out of its port (west side) to the gas pipes as bottled gas; when
   its drum is full a valve flares it, and the column goes on.
-- **Pictures and sound**: the agent's picks are in the mod while the owner's wait on the Picks page (map try 2, cutaway try 1, asphalt
-  try 2, sound S259 try 292); the paid pictures cost US$0.34, under the owner's cap of US$2.50 [O].
+- **Pictures and sound** [O, picked 14 Dec 2026]: cutaway try 2, asphalt try 2, sound S259 try 292; the map is try 2 (the agent's pick,
+  its card gone from the Picks page). The paid pictures cost US$0.34, under the owner's cap of US$2.50 [O].
+- **The owner's cards of 14 Dec 2026** [O]: a medium crude, one block of asphalt for one log, and "Electric, as built, and perhaps like the
+  Rimfeller ones, we should be able to configure its production capacity because with my colony, I have an extreme over-abundance of
+  electricity. This could tie-in further with upgrades too."
+- **Firing** (Chemistry 0.5.0, the answer above): off, half, full, one and a half and double. Each step scales the crude pump, the furnace,
+  the stripper's heater, the column's and condenser's walls and the draws together [A], as Rimefeller's cracker scales its output and power
+  together [code]. Measured by `RocketFuelPlantTests` [code]:
+
+| Firing | Kerosene a day | Asphalt a day | Power |
+| --- | --- | --- | --- |
+| Half | 6.6 kg | 70 kg | 3.2 kW |
+| Full | 28.1 kg | 139 kg | 5.1 kW |
+| One and a half | 49.8 kg | 209 kg | 7.1 kW |
+| Double | 71.7 kg | 279 kg | 9.8 kW |
+
+  Kerosene grows faster than the firing: worked harder, the condenser cuts it cleaner. At half the furnace keeps 0.65 of its rating, as its
+  lagging loses the same heat at every step, and the walls stay as they are; even so it cuts poorly, as a real column turned down does.
+  **Past double the column cannot keep up**: at triple it took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling, so more needs a bigger column, the upgrade the owner's answer
+  points to (a card in config/decisions.json).
 
 ### Tie-ins to come (the owner, 14 Dec 2026)
 

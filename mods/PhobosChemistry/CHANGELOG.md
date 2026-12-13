@@ -4,6 +4,25 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.670.0. No setting is new.
+
+### Added
+
+- **The crude column's firing goes up to double** (the owner's answer of 14 Dec 2026: "configure its production capacity", as Rimefeller's
+  cracker does): off, half, full, one and a half, and double, in its window. Each step works more crude through it for more power: one and
+  a half makes about 50 kg of kerosene and 209 blocks of asphalt a day at about 7 kW, double about 72 kg and 279 blocks at about 10 kW.
+  Half is for saving power: it makes half the asphalt but only a quarter of the kerosene, as a real column turned down cuts poorly.
+
+### Changed
+
+- **The crude column's cutaway is the owner's pick** (try 2), with its window laid out to match.
+
+### Save compatibility
+
+- Safe both ways. A column left at half or full stays there; going back to 0.4.0, a column at one and a half or double goes back to full.
+
 ## [0.4.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.670.0. No setting is new.
