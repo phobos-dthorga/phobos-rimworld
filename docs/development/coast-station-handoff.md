@@ -126,7 +126,8 @@ Read `external/phobos-modkit/rules/designs.md` and `external/phobos-modkit/rules
    - A coaster in port that heard it reads the harbour board's horizon instead of her own short look.
    - What she saved her port is measured, and paid by card 3's answer.
 5. **LR66, the weather radar warns ships at sea** (card 1b). A weather radar upgrade of the coast station's mast; ships at sea within its range
-   whose lane holds rough sea are warned, and look again at once. Measured by the sea replay too.
+   whose lane holds rough sea are warned, and look again at once. Measured by the sea replay too. **Its own hand-off**:
+   [lr66-weather-radar-handoff.md](lr66-weather-radar-handoff.md) (14 Dec 2026), with four cards to ask first.
 6. **LR54, distress by DSC.** LR46's call is heard by VHF within its reach and by MF far beyond it, so the incident's region becomes the
    station's reach instead of a fixed 30 tiles. The storyteller still picks when trouble comes.
 7. **LR55, the Mayday relay.** When no convoy of the colony's can reach her in time, the nearest ship that can take the sea is diverted, by a button
