@@ -85,7 +85,8 @@ research or design with nothing built; **living** means kept current by every ch
 - [Working boats hand-off](working-boats-handoff.md) (10 Dec 2026): the rest of slice 1, in order; done, all four built (Framework 0.586.0 to 0.589.0).
 - [Working boats slice 2a hand-off](working-boats-2a-handoff.md) (10 Dec 2026): slice 2a from her name (WB58); done as far as passage (Framework 0.600.0).
 - [Working boats, rest of slice 2a hand-off](working-boats-2a-rest-handoff.md) (10 Dec 2026): WB51, WB4, WB5, WB9, WB12, WB24, WB52; not started.
-- [Buildings that cannot turn hand-off](buildings-turn-handoff.md) (13 Dec 2026): the owner's "Make all fifteen turn"; not started.
+- [Buildings that cannot turn hand-off](buildings-turn-handoff.md) (13 Dec 2026): the owner's "Make all fifteen turn"; done but the harbour board's sides.
+- [Signal delay hand-off](signal-delay-handoff.md) (14 Dec 2026): LT1 and LT2, working out the delay and showing it, changing no outcome; not started.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
 - [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
 

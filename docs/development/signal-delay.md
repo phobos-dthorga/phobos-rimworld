@@ -3,7 +3,7 @@
 **Status (14 Dec 2026):** designed, rows LT1 to LT7; nothing built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
-accurate; and no setting.
+accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md) (14 Dec 2026).
 
 ## Read this first
 
