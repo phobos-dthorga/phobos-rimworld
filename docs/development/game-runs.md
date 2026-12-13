@@ -132,6 +132,24 @@ flowchart LR
 - **Release**: `workshop.py` refuses an upload of a mod whose newest start-up check found a fault of ours, until it is fixed or the
   owner accepts the finding with a reason (kept beside the run, as `performance-notes.json` keeps accepted costs).
 
+### The colony run (gate review item 4, 13 Dec 2026)
+
+- **What**: the kind `colony`, with our mods alone (`"mods": ["ours"]`). From the main menu it starts a new colony as the game's own
+  dev quick test does (`Root_Play.SetupForQuickTestPlay`, then `PageUtility.InitGameStart`: Crashlanded, a new world at 30%, a
+  250-cell map), runs it 30,000 ticks at full speed, saves it in the run's own data folder, loads it again and runs 2,500 ticks more
+  (`RunColony`). Windows that hold the game paused are closed, as nobody is there to read them. **Agent's defaults**, to revise: the
+  tick counts, 15 minutes for the colony to reach its map and 10 for each stretch of ticking.
+- **Why**: the start-up run stops at the main menu, so it never meets what only a new game, a ticking map or a save and load does.
+  Satellite mail's GameComponent failed in every new colony from Radio Framework 0.398.0 to 0.450.0 and no run saw it
+  ([gate improvements](gate-improvements.md)).
+- **Findings**: as the start-up run's. A step it could not take is an error of D'thorga Framework's in the log, so it is a finding
+  too; `run.json` says `colonyStarted`, `startSeconds`, `ticked`, `tickSeconds`, `saved`, `reloaded` and `tickedAfterLoad`.
+- **When**: due like the start-up run of ours, after an install of ours or a new game build. **A night plan names it as a step of its
+  own**: `{"run": ["scripts/game-runs.py", "take", "--kind", "colony", "--stale", "--apply"]}`. It starts RimWorld: the night queue or
+  the owner's word only, never while they play.
+- **Not yet**: spawning one of every thing of ours, as the [smoke run design](smoke-run-design.md) planned, and a colony with the
+  whole mod list.
+
 ### GR2, text that does not fit
 
 - The kit's helpers (`KitText`, `KitRows`, `KitButtons`) already know each label's room: while a run is on, they compare

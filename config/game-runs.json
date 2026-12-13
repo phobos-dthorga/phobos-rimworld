@@ -19,6 +19,12 @@
       "timeout": 1800
     },
     {
+      "name": "colony",
+      "what": "Our mods alone start a new colony as the game's dev quick test does, run it half a day, save it, load it and run an hour more; its log is read for errors and warnings of ours (gate review item 4).",
+      "mods": ["ours"],
+      "timeout": 3600
+    },
+    {
       "name": "screens",
       "what": "GR3: loads the standard save (a copy of the owner's newest) with the whole list and saves a picture of each screen of ours.",
       "mods": ["all"],

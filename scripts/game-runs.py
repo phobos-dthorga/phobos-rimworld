@@ -14,6 +14,7 @@ gate; it refuses a Workshop upload of that mod's version.
     python scripts/game-runs.py                                          each run: fresh or due, and its findings
     python scripts/game-runs.py take --kind startup                      what a run of our mods would start
     python scripts/game-runs.py take --kind startup --stale --apply      the runs that are due: ours, and the whole list weekly
+    python scripts/game-runs.py take --kind colony --stale --apply       a new colony of ours alone: ticks, saves, loads (its own night step)
     python scripts/game-runs.py standard --apply                         copy the owner's newest save as the standard (GR3)
     python scripts/game-runs.py take --kind screens --apply              load it and save a picture of each screen of ours
     python scripts/game-runs.py screens                                  each screen against the accepted picture; then accept, flag, publish

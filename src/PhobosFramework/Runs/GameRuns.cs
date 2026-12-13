@@ -20,7 +20,8 @@ namespace Phobos.Framework.Runs;
 /// what went wrong on the way, as only a full start shows; and <c>kit-pictures</c>, the UI kit's gallery pictures
 /// (<see cref="KitPictures"/>, which still answers its own argument as well); and <c>screens</c> (GR3), which loads the save its
 /// request names and saves a picture of each screen on its list (<see cref="RunScreens"/>; the request is FOLDER/request.txt,
-/// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over. The tools (phobos-modkit's <c>game-runs</c>) start the
+/// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over; and <c>colony</c>
+/// (gate review item 4), which starts a new colony, runs it, saves it and loads it again (<see cref="RunColony"/>). The tools (phobos-modkit's <c>game-runs</c>) start the
 /// game with a data folder of its own, so a run never writes the player's saves, settings or mod list.
 /// </remarks>
 [StaticConstructorOnStartup]
@@ -60,6 +61,9 @@ public static class GameRuns
         switch (kind)
         {
             case "startup":
+                break;
+            case "colony":
+                yield return RunColony.Run(found);
                 break;
             case "kit-pictures":
                 yield return KitPictures.Take(folder, closeAfter: false);

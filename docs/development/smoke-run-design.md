@@ -1,7 +1,9 @@
 # Smoke run on a lean profile (design, 18 Nov 2026)
 
-**Status (18 Nov 2026):** design only; nothing is built. Proposed by the agent on 18 Nov 2026 when asked which tools the kit lacks;
-the owner asked for it to be documented the same day, without a go-ahead to build it yet.
+**Status (13 Dec 2026):** parts are built another way. The launch on a data folder of its own, the log kept safe and the report are
+the game runs (`game-runs.md`, from 6 Dec 2026), and a new quick-test colony that ticks half a day, saves and loads is their
+`colony` kind (Framework 0.660.0, gate review item 4). Spawning one of every thing of ours is not built. Proposed by the agent on
+18 Nov 2026 when asked which tools the kit lacks; the owner asked for it to be documented the same day.
 
 **What it is, in one line:** a script starts RimWorld on its own small profile with only our mods and what they need, lets a
 dev routine of D'thorga Framework spawn and tick every thing of ours on the game's own quick-test map, then quits and reports every

@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.660.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### For modders
+
+- **A colony run for the tools.** The tools' game runs gain a kind, colony: with our mods alone, the game starts a new colony as its
+  own dev quick test does, runs it half an in-game day at full speed, saves it, loads it again and runs an hour more, then closes
+  itself. The start-up run stops at the main menu, so a fault that only a new game, a ticking map or a save and load meets went
+  unseen; satellite mail's failure in every new colony (Radio Framework 0.450.1) was one. A step it could not take is logged as an
+  error, and what each step took goes into the run's run.json. Players never meet it: it runs only when the game is started with
+  the run argument, on a data folder of its own.
+
 ## [0.659.2] - 2026-12-13 - Draft
 
 No setting is new or changed.
