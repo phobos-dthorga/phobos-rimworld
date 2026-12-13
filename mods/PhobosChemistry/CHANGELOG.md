@@ -18,6 +18,10 @@ Needs D'thorga Framework 0.670.0. No setting is new.
 - **Bottled gas** goes out of the column's port into the gas pipes, and a gas holder keeps it. When nothing takes it the column flares
   it and goes on working.
 
+### Changed
+
+- **D'thorga Radio Framework is now D'thorga Signals and Society**: the README uses its new name.
+
 ### Save compatibility
 
 - Safe to add. Without Rimefeller none of it loads. Removing this mod, or Rimefeller, loses the column, what it holds and the asphalt.

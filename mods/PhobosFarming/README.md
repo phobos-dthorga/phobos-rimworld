@@ -63,7 +63,7 @@ How to plough, sow and harvest, step by step, is in the player guide's [Farming 
   chemfuel, and its feed rollers take logs from a hopper beside it. Its blades dull as it works, slowing it, until a builder
   sharpens them.
 - **A pulp vat**: wood chips and water in, **wood pulp** out, 9 units from 10, cranked by hand with no power; its motor upgrade turns it
-  faster while there is power. Pulp is the start of paper: the Radio Framework's paper press and drying rack make it into newsprint.
+  faster while there is power. Pulp is the start of paper: Signals and Society's paper press and drying rack make it into newsprint.
 - **Upgrades** on every machine (below).
 
 | Machine | What it is | Holds |

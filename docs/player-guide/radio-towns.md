@@ -1,6 +1,6 @@
 # Towns and neighbours
 
-**Every town has its own radios, its own past and its own troubles. What you give, mend and answer comes back as goodwill, favours and calls.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+**Every town has its own radios, its own past and its own troubles. What you give, mend and answer comes back as goodwill, favours and calls.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 
@@ -236,7 +236,7 @@ is a recovery, not a boom.
 - **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.
 - **A besieged town** (its people at war, struck from the air in the last ten days, and no traders through for ten) **freezes its credit
   union** until the roads open.
-- **People leave long hard times** (from Radio Framework 0.386.0): once a town has been in hard times for two quadrums, some of its people
+- **People leave long hard times** (from Signals and Society 0.386.0): once a town has been in hard times for two quadrums, some of its people
   leave each quadrum, more the deeper and the longer it lasts (about 2 in 100 a quadrum at a fifth below its usual, rising), at most a tenth
   a quadrum. Most go to the nearest towns of their own faction that are doing better, and the town shrinks: its usual is then a smaller
   town's, so it is not held in hard times for having fewer people. **When its hard times end, a quarter of those living elsewhere come home
@@ -244,7 +244,7 @@ is a recovery, not a boom.
 - **A few may come to your door**: a town within reach of one of your homes, and not hostile to you, sends some of its leavers your way. Each
   whole person comes as the game's own wanderer who asks to join, with a letter naming the town they left. **Never as a threat.** The
   setting **People who may come to your door from hard times, a year** caps it (2; 0 for none).
-- **Crop insurance** (from Radio Framework 0.391.0): **Insure** on an account in the Ledger (with a picture of rice) insures your colony's
+- **Crop insurance** (from Signals and Society 0.391.0): **Insure** on an account in the Ledger (with a picture of rice) insures your colony's
   harvest at that town's credit union. Choose the cover with the slider; its text gives **the premium a quadrum**, the line (your land's
   growing weather at **85% of its usual**), how often your land fell below it and by how much. **Each quadrum's premium is taken in advance**
   from the account, the first when you take it, and **the cover starts next quadrum**. When a quadrum's growing weather at home falls below
@@ -254,7 +254,7 @@ is a recovery, not a boom.
 - **Towns insure each other**: after a year of harvests, a town in ordinary or good times joins its people's pool and pays a little each
   quadrum; a town whose harvest fails is paid from it, and recovers sooner. A pool keeps two years of premiums and hands the rest back.
   Setting: **Crop insurance**, on.
-- **Supply contracts** (from Radio Framework 0.392.0): after a hard quadrum, **a town you have heard of may write to ask for medicine,
+- **Supply contracts** (from Signals and Society 0.392.0): after a hard quadrum, **a town you have heard of may write to ask for medicine,
   lime, fertiliser or fuel**, with how much silver's worth, **15 days** to bring it, and the price. Say yes and it is a promise in your mail;
   say no and that is the end of it. At most three towns ask a quadrum, the nearest first. **Any goods that do the job count**: anything that
   is medicine, lime or fertiliser for fields, fuel a chemfuel generator burns. Bring it by **a caravan's trade or gift at the town, a sale
@@ -262,7 +262,7 @@ is a recovery, not a boom.
   what it paid you in trade**: to your caravan there, into your account with its people, or it owes you. Half its worth helps the town
   recover the next quadrum. **Fuel to a town at war costs 3 goodwill with each of its enemies**, said in the letter before you choose;
   medicine and lime never do. Setting: **Supply contracts**, on.
-- **Ports and trade by sea** (from Radio Framework 0.396.0): a town by the sea or a lake is **a port**, and with Odyssey one on a bay, an
+- **Ports and trade by sea** (from Signals and Society 0.396.0): a town by the sea or a lake is **a port**, and with Odyssey one on a bay, an
   archipelago, a fjord and the like has **a sheltered harbour**; its card on the economy page says so. **What you trade with the skipper of
   a ship that calls counts for her own home port**, as trade by sea, and the card says how much of its trade came by sea. **When the sea is
   too rough for a ship to come in, her port loses half of what a trading party brings (75 silver)**, the trip sailed for nothing; a ship

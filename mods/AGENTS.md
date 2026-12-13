@@ -85,8 +85,8 @@ for word; the root's rules apply here too.
   IDs grow at every load and overflow; `scripts/check-mod-layout.py` enforces it): `PhobosBombMk82Case`, not `PhobosBombCaseMk82`.
 - **Names and public pages follow the shared `external/phobos-modkit/rules/brand.md`**: D'thorga the one brand, plain
   `D'thorga <Plain Word>` names, and the "dthorga" spelling on every public page, which `scripts/check-mod-layout.py` enforces in
-  every mod's About description and its README before the first section. The radio framework's public name is an open question
-  in its design.
+  every mod's About description and its README before the first section. **The radio framework's public name is D'thorga Signals
+  and Society** (owner, 14 Dec 2026, by card; the cards are in `docs/development/radio-framework-design.md`, "Public name").
 
 ## Materials, chemistry and balance
 

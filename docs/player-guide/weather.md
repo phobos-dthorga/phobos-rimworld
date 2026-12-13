@@ -35,7 +35,7 @@ furniture research; on the vehicle's weather mast mount). Wherever the vehicle s
 counts as that place's barometer, so the card appears there too. **On the road between places it tells nothing**: the weather only
 exists where a map is open.
 
-**Help by radio** (with D'thorga Radio Framework): help from afar makes the forecast see further, and the station's page names it.
+**Help by radio** (with D'thorga Signals and Society): help from afar makes the forecast see further, and the station's page names it.
 
 - **The weather chart by HF.** With an HF station at home, the chart of the nearest industrial (or more advanced) town you can hear comes in
   by itself, once a day. **A chart alone is a forecast**: the card appears even with no barometer or screen, but without a screen it gives no
@@ -70,7 +70,7 @@ Open it by the card, or select an instrument and press **Forecast**.
 - **The bands**: how likely each sky is, hour by hour. A wide blue band at four tomorrow afternoon is likely rain then. Rest the mouse on an hour for its figures.
 - **The temperature to come**, with the part below freezing in blue. Your own crops' limits are in the frost warning.
 - **The frost calendar** (from D'thorga Framework 0.591.0): when killing frost usually ends and returns at this home, as dates, how many days that
-  leaves to grow in the open, and this year's frosts against it. See [the frost calendar](#the-frost-calendar) below. With D'thorga Radio Framework's
+  leaves to grow in the open, and this year's frosts against it. See [the frost calendar](#the-frost-calendar) below. With D'thorga Signals and Society's
   living economy on, its **Almanac** button opens the Ledger's Almanac page.
 - **The last 30 days**: a bar for the chance it gave the evening before, with what came under each, and how often it was right. **This is how you learn what it is worth.**
 
@@ -97,7 +97,7 @@ midwinter**, before it says anything; until then the station's page says it is s
   for good. A southern home's spring is in Septober, as it should be.
 - **Safe to sow**: once a spring, when the usual last frost has passed, none has come since, and the station sees no frost tonight, a letter
   says so, with the date frost usually returns. It needs a weather screen that is read. Switch it off with the setting **Say when it is safe to sow**.
-- **In the almanac**: with D'thorga Radio Framework's living economy, each year the almanac tells keeps every home's last whole year of frosts
+- **In the almanac**: with D'thorga Signals and Society's living economy, each year the almanac tells keeps every home's last whole year of frosts
   against the usual.
 
 ## What it does to the weather

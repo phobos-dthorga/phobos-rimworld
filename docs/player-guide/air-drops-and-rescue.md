@@ -103,7 +103,7 @@ nearer than their bed, until every litter is taken.
 
 ### A medevac from a convoy
 
-**A convoy whose radio reaches home can press Call a medevac** (D'thorga Radio Framework).
+**A convoy whose radio reaches home can press Call a medevac** (D'thorga Signals and Society).
 
 - **What answers**: at the colony it reaches, an aircraft with stretchers (the litter kit, or the C-27J's), **its crew already aboard**,
   and the fuel to fly out and back. The button says why when none is ready.

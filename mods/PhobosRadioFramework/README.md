@@ -1,14 +1,15 @@
-# D'thorga Radio Framework
+# D'thorga Signals and Society: radio, diplomacy and the world
 
 ![A colonist calling on a hand-held radio beside an old truck with a whip aerial, a lattice mast and a lit settlement far off at sunset](About/Preview.png)
 
 Radio that works like radio: distance, walls, rock, roofs and your own machines' noise decide every contact, by a real link budget
 (doubling the distance costs 6 dB). From a hand-held and a first mast it grows to towns, convoys, the far side of the planet,
-satellites, radar, radio telescopes and mail.
+satellites, radar and radio telescopes, and with them the life of the wider world that radio carries: mail and newspapers, pen
+pals, savings and loans, joint research, help from other factions, client states and wars.
 
-One of House D'thorga's mods (also spelt dthorga).
+One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.460.0, built 14 December 2026 for House D'thorga.
+Version 0.462.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

@@ -39,6 +39,12 @@
   <PhobosRadio_SheetTileAboveNoise>Above the noise</PhobosRadio_SheetTileAboveNoise>
   <PhobosRadio_SheetTileAboveNoiseTip>The signal-to-noise ratio: how far the signal arriving is above the noise at the receiver.</PhobosRadio_SheetTileAboveNoiseTip>
   <PhobosRadio_SheetTileDistance>Distance</PhobosRadio_SheetTileDistance>
+  <!-- Radio 0.461.0 (signal delay, LT2): how long a signal takes there and back. -->
+  <PhobosRadio_SheetTileRoundTrip>Round trip</PhobosRadio_SheetTileRoundTrip>
+  <PhobosRadio_SheetTileRoundTripTip>How long a signal takes to get there and back, at the speed of light. On one map it is far too short to notice.</PhobosRadio_SheetTileRoundTripTip>
+  <PhobosRadio_DelaySeconds>{SECONDS} s</PhobosRadio_DelaySeconds>
+  <PhobosRadio_DelayMilliseconds>{MS} ms</PhobosRadio_DelayMilliseconds>
+  <PhobosRadio_DelayUnderMillisecond>under 1 ms</PhobosRadio_DelayUnderMillisecond>
   <PhobosRadio_SheetTileLimitedBy>Limited by</PhobosRadio_SheetTileLimitedBy>
   <PhobosRadio_SheetTileLimitedByTip>A link works both ways. The direction with less to spare decides it.</PhobosRadio_SheetTileLimitedByTip>
   <PhobosRadio_SheetAntennasLabel>Antennas</PhobosRadio_SheetAntennasLabel>

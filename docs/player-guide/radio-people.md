@@ -1,7 +1,7 @@
 # Talking on the radio
 
 **What your colonists do with their radios: call other factions, talk each other through work, keep a watch, call for help and keep each other company.** Most of it happens by itself once people have
-[hand-helds and a station](radio.md#your-first-station-step-by-step). Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+[hand-helds and a station](radio.md#your-first-station-step-by-step). Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ![A smiling operator in headphones at a radio desk at sunset, a map of the world on the wall](banners/radio-people.png)
 

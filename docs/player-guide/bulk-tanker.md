@@ -75,7 +75,7 @@ a [bowser](trailers.md#pintle-bowsers) this way, and a bowser fills the tanker.
   pay for. **Untreated water fetches 75% and contaminated water 40%** (Dubs Bad Hygiene). A fluid traded is dealt in again after 15
   days.
 - **With nobody aboard**, the colonist on the radio to that town deals instead: press **Call** on the convoy, or let its supply run
-  ask ([trading by radio](radio-people.md#trading-by-radio), with D'thorga Radio Framework).
+  ask ([trading by radio](radio-people.md#trading-by-radio), with D'thorga Signals and Society).
 - **At a friendly town, its people pump from one tanker to another** with no one of yours there
   ([help from a friendly town](journeys.md#help-from-a-friendly-town)).
 

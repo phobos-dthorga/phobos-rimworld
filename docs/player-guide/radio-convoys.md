@@ -1,6 +1,6 @@
 # Radio on the road
 
-**How caravans, convoys, aircraft and boats stay in touch with home, and how to build the relays and links that carry them further.** Part of D'thorga Radio Framework; convoys need Vehicle Framework.
+**How caravans, convoys, aircraft and boats stay in touch with home, and how to build the relays and links that carry them further.** Part of D'thorga Signals and Society; convoys need Vehicle Framework.
 [Back to Radio](radio.md). For a worked example, see [setting up a supply network](supply-network.md).
 
 ## Read this first (gotchas)

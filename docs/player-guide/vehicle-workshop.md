@@ -84,7 +84,7 @@ under Mass. **Packing one up while an upgrade is being fitted cancels that work*
 | Depot bay | **Faster pump** | none | Fills its vehicle at 60 an hour, where it fills at 30 |
 <!-- end generated -->
 
-The charging cable shows on the pump, and the grid pays for what it gives. D'thorga Radio Framework's desk and antennas use the
+The charging cable shows on the pump, and the grid pays for what it gives. D'thorga Signals and Society's desk and antennas use the
 same upgrades window: see [radio](radio.md).
 
 ## Parts and kits
@@ -237,7 +237,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Vehicle extinguisher** | extinguisher bracket | [Fire](vehicle-damage-and-repairs.md#fire) |
 | **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles) | [Fire](vehicle-damage-and-repairs.md#fire) |
 
-#### Radio (with D'thorga Radio Framework)
+#### Radio (with D'thorga Signals and Society)
 
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
@@ -256,7 +256,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
-| **Remote control kit** (with D'thorga Radio Framework) | control radio bay | [Driven from a station](convoys-and-remote.md#driven-from-a-station) |
+| **Remote control kit** (with D'thorga Signals and Society) | control radio bay | [Driven from a station](convoys-and-remote.md#driven-from-a-station) |
 | **Mech control link** (with Biotech) | control radio bay (the same bay: one or the other) | [Mechlinked vehicles](convoys-and-remote.md#mechlinked-vehicles-biotech) |
 | **Route kit** | sensor bar (on the cab roof) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |
 | **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |

@@ -29,6 +29,9 @@
   <PhobosRadioWorld_ShowGroundTip>Looks at the tile whose high ground stands in the way, on the world map.</PhobosRadioWorld_ShowGroundTip>
   <!-- Radio 0.99.0: the world sheet in the link window's look (the owner's card of 30 Nov 2026). -->
   <PhobosRadioWorld_HopCount>hop {HOP} of {HOPS}</PhobosRadioWorld_HopCount>
+  <!-- Radio 0.461.0 (signal delay, LT2): the whole way's round trip, above its hops. -->
+  <PhobosRadioWorld_RoundTrip>A signal takes {TIME} to get there and back.</PhobosRadioWorld_RoundTrip>
+  <PhobosRadioWorld_RoundTripMost>A signal takes {TIME} to get there and back, most of it between {FROM} and {TO}.</PhobosRadioWorld_RoundTripMost>
   <PhobosRadioWorld_TileHorizon>Horizon</PhobosRadioWorld_TileHorizon>
   <PhobosRadioWorld_TileHorizonTip>How far apart the two aerials can be and still see each other over the curve of the planet. Further apart than this, the hop is past the horizon.</PhobosRadioWorld_TileHorizonTip>
   <!-- Radio 0.151.1: a hop to or between satellites, drawn and judged as one through the sky. -->

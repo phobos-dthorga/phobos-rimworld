@@ -43,7 +43,7 @@ public static class LinkSheetView
         var distance = new SheetTile("PhobosRadio_SheetTileDistance".Translate(), Distance(link.DistanceMetres), Color.white);
         y = depth == DisplayMode.Plain
             ? Tiles(new[] { distance, limitedBy }, width, y)
-            : Tiles(new[] { Spare(link), AboveNoise(link), distance, limitedBy }, width, y);
+            : Tiles(new[] { Spare(link), AboveNoise(link), distance, limitedBy, RoundTrip(link) }, width, y);
         // Radio 0.142.0 (DL1): what the link would carry as data, each way.
         y = Tiles(DataTiles(link, "PhobosRadio_DataHandheld".Translate(), "PhobosRadio_DataStation".Translate(), depth), width, y);
         y = Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
@@ -67,6 +67,25 @@ public static class LinkSheetView
     public static string Distance(double metres) => metres >= 1000.0
         ? "PhobosRadio_SheetKm".Translate((metres / 1000.0).ToString("0.0").Named("KM")).Resolve()
         : "PhobosRadio_SheetMetres".Translate(metres.ToString("0").Named("METRES")).Resolve();
+
+    /// <summary>
+    /// The map link's round trip (Radio 0.461.0; docs/development/signal-delay.md, LT2), in Operator and Engineer only: light time over a map is far
+    /// under a millisecond, so Plain, which names a delay only once it is felt, never shows it here.
+    /// </summary>
+    public static SheetTile RoundTrip(LinkEvaluation link)
+    {
+        double seconds = LinkDelay.Direct(link.DistanceMetres).RoundTripSeconds;
+        if (Seen.Wants("radio.round-trip", null, "map"))
+            Seen.Note("radio.round-trip", null, "map", "map", new[] { new System.Collections.Generic.KeyValuePair<string, double>("seconds", seconds) });
+        return new SheetTile("PhobosRadio_SheetTileRoundTrip".Translate(), Delay(seconds), Color.white, "PhobosRadio_SheetTileRoundTripTip".Translate());
+    }
+
+    /// <summary>A delay as the sheets write it: seconds to two places from a tenth of a second, whole milliseconds from one, and "under 1 ms" below that.</summary>
+    public static string Delay(double seconds) => seconds >= 0.1
+        ? "PhobosRadio_DelaySeconds".Translate(seconds.ToString("0.00").Named("SECONDS")).Resolve()
+        : seconds >= 1e-3
+            ? "PhobosRadio_DelayMilliseconds".Translate((seconds * 1000.0).ToString("0").Named("MS")).Resolve()
+            : "PhobosRadio_DelayUnderMillisecond".Translate().Resolve();
 
     /// <summary>The tile with what is to spare in the direction that decides, in the outcome's colour.</summary>
     public static SheetTile Spare(LinkEvaluation link) => new("PhobosRadio_SheetTileMargin".Translate(), LinkText.Db(link.Budget.Limiting.MarginDb, false),

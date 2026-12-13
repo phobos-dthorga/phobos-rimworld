@@ -1,9 +1,10 @@
 # Hand-off: wars of ours, slice 6 of client states, wars and diplomacy (13 Dec 2026)
 
-**Status (13 Dec 2026):** being built by the session "Wars of ours". **Steps 1 to 3 are built** (WA1, WA2: Radio Framework 0.456.0, Framework
+**Status (14 Dec 2026):** **steps 1 to 3 are built and pushed** by the session "Wars of ours" (WA1, WA2: Radio Framework 0.456.0, Framework
 0.664.0; WA3, WA13's first two settings: Radio Framework 0.458.0, Framework 0.667.0; WA4, WA5: Radio Framework 0.459.0, Framework 0.668.0;
-the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). Steps 4 to 6 are not, and
-step 3's measure with perf.py waits for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
+the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session starts at
+step 4**: read [Starting step 4](#starting-step-4-14-dec-2026) first. Steps 4 to 6 are not built, and step 3's measure with perf.py waits
+for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
 - slice 3, a World War of ours (WW1 to WW12), whole by Radio Framework 0.428.0 with D'thorga Framework 0.641.0;
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
   phobos-modkit 1.237.0.
@@ -15,6 +16,88 @@ is built that slice 6 stands on, and what to build in what order.
 This hand-off comes from the session that built slice 4 and designed slice 6 (named "RimPacts conversion"). **The owner asked for it** (13 Dec
 2026): "Create a handoff for another session to get building with Slice #6. This session has already grown quite large." Read only what each
 step names, and use the tools before reading code.
+
+## Starting step 4 (14 Dec 2026)
+
+**The owner asked for this** (14 Dec 2026): "Create a handoff for another session to begin Step #4, please, as this session has grown quite
+large." The session "Wars of ours" built steps 1 to 3 and wrote this section; the gotchas below it still hold.
+
+### Where the owner's game stands
+
+- **The owner's save PG22 is still on RimPacts** when this is written, with RimPacts' World War active (the Rim Accord against the Red
+  Horizon Bloc) and one war the move would carry (Faction_46 against Faction_48, a pirate war). The owner force-researched Statecraft to reach the
+  Ledger's Client states page and may move off RimPacts at any time. **If they report a fault in the move, it comes before step 4**:
+  `python scripts/triage-log.py` first.
+- **The owner turned "Wars may begin among the world's factions" off** until step 4 lands, because a war of ours can begin but not yet end.
+  **When step 4 is pushed, tell them it is safe to turn it back on** (the Radio Framework's settings, "Calling other people" page, "Other
+  factions" section).
+- **Radio Framework 0.460.0** is the coast station's (AIS) and carries one fix of ours: the Client states page shows while RimPacts can be
+  moved off or old treaties are on the record (`src/PhobosRadio/UI/ClientStatesUI.cs`, `ClientsPage`). Fetch first: take the next free
+  version after whatever main holds, with a claim. Other sessions raise Radio and Framework versions often (the fd-fuel session held
+  Framework 0.666.0 and could not be messaged, so 0.667.0 and 0.668.0 were used).
+
+### What step 4 needs (WA6, card 6)
+
+The row is WA6 in the record's slice 6 table. In short: each side's weariness as a World War bloc's (WW6), plus **its cause answered** for
+the side that began it; a side past its line asks for peace, a side whose cause is answered offers it; terms by WW7's rule (the side that
+asked gives back what it holds, the other keeps its occupations for good); a faction left with no towns is beaten; then a truce of **60
+days** [O], for the colony's wars too.
+
+**What is there to build on** (all read before writing anything):
+
+| Need | Where it is now |
+| --- | --- |
+| Weariness, asking, the end | `WorldWarRule`: `BlocWeariness`, `HardRunAfter`, `AsksForPeace`, `Weary`, `End`, `TruceHolds` (`src/PhobosFramework/Rules/WorldWarRule.cs`, near line 200). The World War's use of them: `WorldWarKeeper.Weariness` and `Peace` (`src/PhobosRadio/Services/WorldWar/WorldWarKeeper.cs`, lines 158 to 231) |
+| Ending a war, its truce | `GameComponent_PhobosWars.End(war, now, truceTicks)` and `InTruce` (`src/PhobosFramework/WorldMap/WorldWars.cs`, near line 324); `PhobosWar.truceEnds` |
+| Goodwill to give back | `PhobosWar.before` (a `PhobosGoodwillBefore`, saved as "before"), set by `WarRelations.Declare` when a war of ours begins. Carried wars have none (`before` null): leave their goodwill to the game |
+| Who began it, and why | `PhobosWar.starter` (saved as "starter") and `cause` (the cause word from `WarTensionRule.CauseWord`: "border", "losses", "hunger", "faith", "goodwill"; a carried war's cause is RimPacts' own text or empty) |
+| Occupied towns | `TownHolders.Occupied` and `OccupierOf`; `GameComponent_PhobosWars.Occupy` writes a fall (and the old losses' ledger) |
+| Losses a side has had | `WarTensions`' old-loss ledger, and `WorldWarKeeper.LostShares` for World War blocs |
+| Where it runs | `GameComponent_PhobosWarEngine`'s quadrum turn: WarShares, then `WorldWarKeeper.Turn(shares)`, then `WarFronts.Turn(this, shares)`, then `WarTensions.Turn`, then Grow. **The ending belongs after `WarFronts.Turn`** (a fall this quadrum counts) and before tension (so a peace's truce is seen by this quadrum's `Begin`) [agent's lean] |
+| The figures | `WarFigures` on the radio's rules Def (`wars`; `RadioDefs.cs`), every one [A]. A 60-day truce is `truceDays` or the like, there |
+
+**Open points the next session decides, each marked [A] in the record's "Step 4" lines:**
+
+- **An ordinary war has no list of starting towns**, unlike a World War bloc (`PhobosBloc.startingTowns`). The agent's lean: count a side's
+  own towns the foe holds now (`TownHolders.OccupierOf(town) == foe` over towns whose `Faction` is the side), out of the side's towns plus
+  those, which needs nothing new saved. Saving the towns at the war's start is the other way.
+- **The hard-times run per side** (WW6's "quadrums with most of its towns in hard times") needs saving per war and side, as the bloc's
+  `hardRun` is; the engine's `sieges` dictionary (saved as "PhobosWarEngine_Sieges") shows the pattern for a small saved table.
+- **"Cause answered"** per cause word: the agent's lean is "border": the starter holds at least one of the foe's towns it faced; "losses":
+  the starter's own towns the foe held at the start are back (or none are held now); "hunger", "faith", "goodwill": answered once it holds
+  any of the foe's towns. Say in the record that this is a reading of the design, for the owner.
+- **Step 2's "losing" reads only World War blocs** (`WarTensionRule.Losing` fed by `LostShares`): once ordinary wars have weariness, a
+  faction losing an ordinary war should count as losing too (hope needs "no war it is losing").
+- **Peace gives `before` back** through `WarRelations` (a new `Restore`, using the game's Set and Recalculate, never for the player), so
+  relations return through the game's own thresholds. A town given back at peace is no loss (`Occupy`'s `fell` false).
+
+**Tell it** (WA10): a peace and its terms in the radio log's world news, a notice of kind `PhobosRadio_WarNews` (as `WarTensions.TellBegun`
+does), and the gazette (a new `WarStage`, e.g. "Peace", with its line in `PhobosRadio_Gazette.xml`). **Seen notes**: one for a peace asked,
+one for terms settled, with variant (asked, offered, beaten) and values; add rows and evidence (a generic key used by two rows needs a
+"shared" entry or narrowing by variant). **A dev action** "Wars: end a war now (test)" helps the owner's test.
+
+**The colony's wars** get their truce here too, but their peace (asked at the desk, the score) is step 5. Keep this step to wars between two
+other factions plus the shared truce figure; say so in the record.
+
+### Practical notes from the last session
+
+- **Python runs from script files only**: write it into the scratchpad and run `python -I script.py "$(pwd)" </dev/null`. A lone `python -`
+  or a heredoc into Python is refused by the owner's guard hook.
+- **Files mix CRLF and LF.** Edit by script with `splitlines(keepends=True)`, or keep each file's own ending; row inserts into
+  `docs/development/in-game-test-pass.md` failed once on this.
+- **Versions**: `python scripts/release.py constants --set PhobosFramework.version=X --expect PhobosFramework.version=OLD --set
+  PhobosRadioFramework.version=Y --expect PhobosRadioFramework.version=OLD --apply`. Changelog entries go under "## [Unreleased]", with no
+  backticks.
+- **Claims**, from `external/phobos-modkit/python`: `python -m phobos_modkit claims take "phobos-rimworld Radio Framework X" --by NAME` (no
+  `--root`). Take "wars of ours slice 6" (released for you on 14 Dec 2026), and claim the test rows too.
+- **The gate**: `python scripts/check-all.py > gate.md && git add <named files> && git commit -F msg`. **Never add
+  `config/workshop-publishing.json`**: it is the owner's upload record. Run `python scripts/doc-tables.py --write` after setting or text
+  changes; the words tool's judge (`python -m phobos_modkit words judge ...` from `external/phobos-modkit/python`) for new player texts.
+- **Shared files** (`config/test-evidence.json`, `docs/development/in-game-test-pass.md`, the Radio CHANGELOG) are often dirty with another
+  session's work: message its holder and agree who commits what. Never stage part of a file.
+- **Rule tests** live in `tests/PhobosFramework.Rules.Tests/WarTensionRuleTests.cs` (68 WarTension and WorldWar tests passed after step 3).
+- **If the power is cut** (the owner's 'parents' at the breaker), run `python -m phobos_modkit power-cut --no-fsck` from
+  `external/phobos-modkit/python` before anything else, then re-run the gate.
 
 ## Read this first (gotchas)
 

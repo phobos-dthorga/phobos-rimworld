@@ -69,7 +69,7 @@ vehicle of yours within 6 cells.
 | Setting | What it does |
 | --- | --- |
 | **Radar** | For 18 cells around, other factions' aircraft and vehicles lose their radar and their warning of attack |
-| **Radios** (with D'thorga Radio Framework) | 400 W of noise drowns every radio for a long way around, **your own as well**. Remote-driven trucks and radio-linked turrets lose their link, video first; a radio close to its station still gets through, and Morse lasts longest. Turrets on a cable are untouched ([jamming](radar.md#jamming)) |
+| **Radios** (with D'thorga Signals and Society) | 400 W of noise drowns every radio for a long way around, **your own as well**. Remote-driven trucks and radio-linked turrets lose their link, video first; a radio close to its station still gets through, and Morse lasts longest. Turrets on a cable are untouched ([jamming](radar.md#jamming)) |
 | **Radar and radios** | Each at half strength (radar for about 13 cells) |
 | **Off** | Takes nothing |
 

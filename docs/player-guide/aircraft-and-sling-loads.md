@@ -58,7 +58,7 @@ guide](README.md).
 | **Weather radar** | Instead of the radar: shows the rain where the aircraft is, and aircraft within 15 km. No help with aim |
 | **Early-warning dome** (big transports only: the C-17 and the C-27J) | Instead of the radar: a turning dome over the fuselage that sees aircraft all round and far, looking down past the ground's echo; a target standing still is lost. Made at the parts bench, fitted from its part. Draws a great deal of power. No help with aim |
 
-**An aircraft's own radar** (with the Radio Framework, for its scope):
+**An aircraft's own radar** (with Signals and Society, for its scope):
 
 - **It starts on standby.** Switch it on with its load's switch. **On standby it sees nothing**, and the radar's help with aim goes too.
 - **Running costs**: it draws its power (the battery with the engines off), and slowly wears its mount.

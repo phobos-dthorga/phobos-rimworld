@@ -74,7 +74,7 @@ on an aircraft in flight.
   fittings), **armed by upgrade** (civilian by design, but a gun can be mounted through its upgrades: the L-ATV, the MaxxPro, the Humvee,
   our trucks with gun kits), **civilian** or **mechanical** (a steam locomotive). Rest the mouse on it to see what it means.
 - **Rest the mouse on any reading or part** to learn what it means, what moves it, and what losing it costs.
-- **Comms** (with D'thorga Radio Framework): every vehicle with a battery has it on the Systems tab. **Radio** says whether a radio is
+- **Comms** (with D'thorga Signals and Society): every vehicle with a battery has it on the Systems tab. **Radio** says whether a radio is
   fitted and working; **link home** whether it is in touch with a radio station on the same map, faint, out of touch or **jammed**
   (away from home's map, the convoy's own radio button says how it reaches home). The radios themselves sit in the **radio bays** on
   the Fittings tab, and those bays are parts on the Health tab. **Aircraft, military vehicles and boats leave the factory with a

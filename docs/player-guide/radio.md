@@ -1,6 +1,6 @@
 # Radio
 
-**D'thorga Radio Framework** gives colonists hand-held radios and a base station, joined to antennas by coax. Distance, walls, rock, roofs and your own machines'
+**D'thorga Signals and Society** gives colonists hand-held radios and a base station, joined to antennas by coax. Distance, walls, rock, roofs and your own machines'
 noise decide who hears whom, as with real radios. From that first mast you can go on to towns, convoys, the far side of the planet, satellites, radar and mail.
 [Back to the guide](README.md).
 
@@ -90,6 +90,11 @@ Research **local radio** (after Microelectronics). The buildings are in the Arch
 
 **How much of the working you see** is a setting. **Plain** shows bars and one reason in words. **Operator** adds the band, the signal and what is to spare. **Engineer** shows every gain and loss. The
 window behind a Radio button can switch between the three.
+
+**The round trip** is how long a signal takes to get there and back. On one map it is under a millisecond, shown in Operator and Engineer
+only. A call between tiles says it above its hops, naming the one that adds most: about **0.48 s through a geostationary satellite**,
+a few milliseconds through a low pass or a ground relay. Plain says it only past 0.2 s. It changes nothing yet; a later version will make
+aiming by hand through long links feel it.
 
 ### Words that get through
 
@@ -263,4 +268,4 @@ and power cables: sets cut out, fuses blow. A letter lists what went off.
 3. Stand near a running generator and see what is to spare fall.
 4. Open the **Engineer** sheet: every term adds up.
 
-Every figure and setting is in [the mod's README](../../mods/PhobosRadioFramework/README.md). Modders: [Radio Framework for modders](../modding/radio-framework.md).
+Every figure and setting is in [the mod's README](../../mods/PhobosRadioFramework/README.md). Modders: [Signals and Society for modders](../modding/radio-framework.md).

@@ -1,6 +1,6 @@
 # Care letters and tapes
 
-**Help your people through hard days: a far doctor's advice, a counsellor who comes to know them, and a friend's voice on tape that lifts somebody's mood or ends a breakdown.** Part of D'thorga Radio Framework, with D'thorga Framework.
+**Help your people through hard days: a far doctor's advice, a counsellor who comes to know them, and a friend's voice on tape that lifts somebody's mood or ends a breakdown.** Part of D'thorga Signals and Society, with D'thorga Framework.
 [Back to Radio](radio.md).
 
 ![A colonist wrapped in a blanket on a rainy evening, smiling as a tape plays on the recorder beside the bed](banners/care-and-tapes.png)

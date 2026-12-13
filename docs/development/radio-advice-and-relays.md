@@ -249,8 +249,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
-**Leaned on by signal delay** ([LT1](signal-delay.md#relays), designed 14 Dec 2026): each hop of a chain adds its light time, and a digital
-relay a frame's time, so a longer chain is a slower one for aiming by hand. It needs nothing new of them.
+**Leaned on by signal delay** ([LT1](signal-delay.md#relays), built in Radio 0.461.0): each hop of a chain adds its light time, and a relay
+that sends data on through its modem a frame's time; a satellite and a speech repeater add light time only. A longer chain is a slower one
+for aiming by hand (from LT3). It needs nothing new of them.
 
 **Leaned on by the colony's paper on the evening air** ([GZ9 and GZ10](colony-gazette.md#the-evening-air-selling-and-towns-learning-the-owners-answers-and-the-design-4b-12-dec-2026),
 Radio 0.407.0): the towns that hear an issue read on a broadcast evening, and the subscribers it reaches, are those a call reaches

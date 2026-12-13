@@ -17,6 +17,10 @@ No setting is new or changed.
 - **For modders**: a plant blueprint's links (PlantLink: vessel, network, substance or a mixture by mass, kilograms a unit, gives, units an
   hour), IPlantNetwork and PlantNetworks.Register for any mod's network, and PlantLinkRule.Units.
 
+### Changed
+
+- **D'thorga Radio Framework is now D'thorga Signals and Society**: two settings' descriptions and the README use its new name.
+
 ### Save compatibility
 
 - Safe both ways: a link keeps nothing of its own in the save.

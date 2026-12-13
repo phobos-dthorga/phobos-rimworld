@@ -1478,6 +1478,11 @@
       "VHF or UHF": [{"key": "radio.space-path", "variant": "vhf-up"}],
       "HF from 20 m up": [{"key": "radio.space-path", "variant": "hf"}]
     }},
+    "2481": [{"key": "radio.round-trip", "variant": "map", "expect": {"seconds": "0..0.001"}}],
+    "2482": {"parts": {
+      "felt": [{"key": "radio.round-trip", "variant": "felt", "expect": {"seconds": "0.2..1"}}],
+      "short": [{"key": "radio.round-trip", "variant": "short", "expect": {"seconds": "0..0.2"}}]
+    }},
     "884": {"parts": {
       "Plain": [{"key": "radio.world-sheet-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],

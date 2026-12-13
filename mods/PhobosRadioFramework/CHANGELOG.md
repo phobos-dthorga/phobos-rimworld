@@ -1,9 +1,40 @@
-# D'thorga Radio Framework changelog
+# D'thorga Signals and Society changelog
 
 Maintained from 19 October 2026. Draft entries record preparation, not Steam publication; nothing is
 published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
+
+## [0.462.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.668.0. No setting is new or changed.
+
+### Changed
+
+- **A new name: D'thorga Signals and Society** (the owner's choice), formerly D'thorga Radio Framework, because the mod now carries far
+  more than radio: mail, newspapers, banking, friendships, joint research, diplomacy, client states and wars. The mod list, the settings
+  window, the setup wizard, the README, the Workshop page and the player guide use the new name; the About description now says what
+  the mod covers.
+
+### Save compatibility
+
+- Safe: only the name players see changes. The package ID stays PhobosDthorga.RadioFramework, so saves, settings and load order carry
+  on as before.
+
+## [0.461.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.668.0. No setting is new or changed.
+
+### Added
+
+- **The round trip on the link sheets** (signal delay, LT1 and LT2): how long a signal takes to get there and back, from the speed of light
+  over each hop, plus a frame's wait at each relay that sends data on through its modem; a satellite and a speech repeater pass it on as they
+  hear it. A call between tiles says it above its hops, naming the hop that adds most; a link on one map shows it as a tile. In Plain it is said
+  only past 0.2 s, as through a geostationary satellite (about 0.48 s). Shown now, felt from a later version, when aiming by hand through long links.
+
+### Save compatibility
+
+- Safe to add and to remove: nothing new is saved.
 
 ## [0.460.0] - 2026-12-14 - Draft
 

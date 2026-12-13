@@ -1,6 +1,6 @@
 # Satellites and orbit
 
-**Launch satellites that pass on calls and mail round the world, hail trade ships from your own station, and bounce signals off what circles overhead.** Part of D'thorga Radio Framework. No DLC is needed unless it says so.
+**Launch satellites that pass on calls and mail round the world, hail trade ships from your own station, and bounce signals off what circles overhead.** Part of D'thorga Signals and Society. No DLC is needed unless it says so.
 [Back to Radio](radio.md).
 
 ## Read this first (gotchas)

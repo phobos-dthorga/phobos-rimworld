@@ -71,7 +71,7 @@ a short stop. The fuel line and the reach count the cans. World map only. Aircra
 | **Pay them to let you pass** (people only) | **3 silver for each point of their strength, at least 200.** About **60%** they agree with an ordinary speaker, more with a good one. **If they refuse, you keep the silver** |
 
 - **If a chance fails, the ambush goes ahead.** A convoy with a vehicle that cannot move can only fight or pay.
-- **With D'thorga Radio Framework**, both chances are **10 points better** when home is in radio reach, and **10 more** when home sees
+- **With D'thorga Signals and Society**, both chances are **10 points better** when home is in radio reach, and **10 more** when home sees
   the road through a [road camera](radio-convoys.md#road-cameras). None goes over 90%.
 - **A convoy at a halt or camped** is caught standing and fights. **Choose how to meet an ambush** (Camps, on) turns the choice off.
 
@@ -117,7 +117,7 @@ stationed there mends them from steel and components you bring.
    faster. **Leaving stops it and keeps what is done.**
 4. **Cargo by sea**: sail a convoy with a boat to the town the quest names, press **Take aboard** there, then bring the goods back and
    press **Fulfil contract**. The goods are the asking town's: taken aboard and never brought, they cost goodwill.
-5. It pays the game's usual rewards and **12 goodwill** (at 100, with D'thorga Radio Framework, [a favour owed](radio-towns.md#favours-owed-to-you)).
+5. It pays the game's usual rewards and **12 goodwill** (at 100, with D'thorga Signals and Society, [a favour owed](radio-towns.md#favours-owed-to-you)).
 
 **Some contracts wait at a place on the world map**, with 7 to 15 days and the reward by drop pod:
 
@@ -142,7 +142,7 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 | **Drill a test hole** | A Kelly, on a read tile | About 12 hours by day: **3 portions of the read ore**, into a Talus if one rides along. One a tile |
 | **Quarry stone** | A Kelly with the RC hammer | Stone chunks of the tile's rock by day, more on hills, until the convoy is full |
 | **Tip the load here** | A Talus | Its whole load into a depot on the tile, to lighten for a climb or stock the way back |
-| **Raise the mast** | A Datum (D'thorga Radio Framework) | The boom becomes a 10 m radio mast, for [reach home](radio-convoys.md#how-far-it-reaches) |
+| **Raise the mast** | A Datum (D'thorga Signals and Society) | The boom becomes a 10 m radio mast, for [reach home](radio-convoys.md#how-far-it-reaches) |
 
 - **The Kelly's work burns fuel and wears its bit**: about a dozen bores to a new bit. Mining skill speeds it.
 - **Treat water on the way**: a water bowser or Ullage with the [reverse-osmosis kit](trailers.md#upgrades) cleans bore or river water
@@ -154,7 +154,7 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 ## Help from a friendly town
 
 **The people of a friendly town work on your vehicles there, for nothing but time.** Select a convoy there and press **Ask the
-townsfolk**. Somebody must ask: anyone aboard who can talk, or with nobody aboard, press **Call** first (D'thorga Radio Framework).
+townsfolk**. Somebody must ask: anyone aboard who can talk, or with nobody aboard, press **Call** first (D'thorga Signals and Society).
 
 | Job | How long |
 | --- | --- |
