@@ -19,8 +19,9 @@ the move's one button with the mercenaries, the marks on people and the check af
 also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
-Framework 0.664.0), and step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
-0.667.0; [as built](#slice-6-as-built)). Not yet: fronts, ending, the colony's own wars and clients in wars (WA4 to WA11).
+Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
+0.667.0), and step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0; [as built](#slice-6-as-built)). Not yet:
+ending, the colony's own wars and clients in wars (WA6 to WA11).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -634,8 +635,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
 ## Slice 6: wars of ours, designed (13 Dec 2026)
 
 The owner's go: "Go ahead with the wars design while I test" [O], after slice 4's move was built. Rows WA1 to WA13 fill in
-[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1, WA2 and WA3 are built**, with two of WA13's
-settings (Radio Framework 0.456.0 and 0.458.0, [as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
+[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1 to WA5 are built**, with two of WA13's
+settings (Radio Framework 0.456.0 to 0.459.0, [as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
 
 ### Gotchas first
 
@@ -832,6 +833,33 @@ Def (`wars`), every one [A].
 - **Cost, as built** [C, our code]: nothing new is measured. The beginning reads the pairs the quadrum's tension already measured, plus, per
   pair, a walk of the war list for a truce and, while a World War is fought, one pass over the world's towns for the blocs' losses.
 
+**Step 3: fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0).**
+
+- **The fronts** are `WarFronts.Turn` in the war engine's folder, run at each quadrum's turn after the World War's and before tension, so a
+  town lost this quadrum counts in this quadrum's tension. Each war on the list is weighed by `WorldWarRule.Fronts` itself, its sides
+  being each faction with, where it is the colony, its client states; a war whose sides have no towns is skipped. A fall goes through
+  `GameComponent_PhobosWars.Occupy`, so it is on the old losses' ledger and is `TownHolders`' occupation until the peace (WA5, card 1).
+- **Strength split between wars** (`WarShares`, `WarTensionRule.Share`) [A]: a faction's share for a war is the count of its towns facing
+  that war's enemy, out of the count for all its wars, a town facing two wars counted in each. **The World War of ours is one of them**, so
+  its fronts take the same share; a World War member at no other war keeps all of its strength there, as before. Tension's hope (step 2)
+  still weighs each pair's whole strength along their border [A]: it is the expectation that starts a war, before the split is felt.
+- **The siege** [A]: the design said "with its supply cut (EC5's measure)", but EC5 needs a town hit within 10 days, which a front never
+  does, so it would almost never fire [C]. **A town is counted towards a siege when it held pressed** (`WarTensionRule.Pressed`: attacked by
+  at least its own defence, short of the half again that takes it) **or when EC5 calls it besieged**. Two quadrums in a row
+  (`siegeQuadrums`) make it besieged; its own strength then counts three quarters (`siegeStrength`) until it is relieved, so it falls the
+  sooner. **Its output's fall is left to the living economy's war days** [A], which already count for a town whose faction is at war: no
+  second penalty. The runs are saved on the war engine (`sieges`, by town ID); a town that falls or is relieved leaves it.
+- **Pirates defend but never take** (card 2): a fall whose taker is a permanent enemy is not made. **The colony's homes are never fronts**
+  (WW5); the towns the colony holds, and its clients', are.
+- **Not yet**: a battle the colony or a client fights on a map counting at once in an ordinary war, as in a World War (WA4's last line):
+  it waits for the colony's own wars (step 5), since only the colony fights on maps.
+- **Told**: a town newly besieged in the radio log's world news and the gazette ("Under siege", `WarStage.Besieged`); a fall is
+  `TownOwners`' news, as before.
+- **Cost, as built** [C, our code]: once a quadrum, one pass over the world's towns, then for each war on the list a pass over the pairs of
+  its two sides' towns, twice (once for the shares, once for its fronts), and once more for the World War's share. Nothing per tick.
+  **To be measured with `perf.py`** on the owner's colony, after asking them (the hand-off's measure after step 3).
+
+## An order of slices [A]
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
 2. **The sphere's reach**: CS9, CS11, CS12 (works, calls for help, orders that travel). **Built, Radio Framework 0.411.0.**

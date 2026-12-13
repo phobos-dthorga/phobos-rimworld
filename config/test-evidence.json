@@ -706,6 +706,9 @@
     "2469": {"parts": {"declared": [{"key": "radio.war-declared", "expect": {"tension": ">= 0.4", "hope": ">= 1.25"}}], "told": [{"key": "framework.notice", "variant": "PhobosRadio_WarNews"}]}},
     "2470": [{"key": "radio.war-tension-window", "variant": "Quiet"}],
     "2471": ["radio.wars-off"],
+    "2472": {"parts": {"weighed": [{"key": "radio.war-ordinary-fronts", "expect": {"wars": "> 0"}}], "a fall": ["radio.war-ordinary-fell"]}},
+    "2473": ["radio.war-besieged"],
+    "2474": [{"key": "radio.war-ordinary-fronts", "expect": {"mostWars": ">= 2"}}],
     "2477": ["framework.boil-off"],
     "2478": {"parts": {"short": ["framework.launch-not-fuelled"], "spent": ["framework.launch-fuelled"]}},
     "2462": {"parts": {"letter": ["radio.meteor-shower-letter"], "a shower": [{"key": "radio.meteor-open", "variant": "shower"}]}},
@@ -3819,6 +3822,7 @@
      "then": {"key": "vehicles.route-leader", "variant": "back"}}
   ],
   "shared": {
+    "radio.war-ordinary-fronts": "rows 2472 and 2474 both read the quadrum of the wars on our list: 2472 that the wars were weighed, 2474 that a faction fought two wars at once (Radio 0.459.0)",
     "radio.vehicle-hf-untuned": "rows 868 and 1963 both see an antenna lose behind a set with no tuner: 868 the antennas fitted at all, 1963 the losses band by band by SWR (Radio 0.242.0)",
     "vehicles.turret-hand-cranked": "rows 124 and 137 both test a gun cranked by hand: 124 the turret drive on a flat battery, 137 each gun on its own mount",
     "vehicles.spall-liner-caught": "rows 304 and 394 both see a liner catch spall: 304 on our trucks, 394 on another author's vehicle marked as lined (the Bradley)",

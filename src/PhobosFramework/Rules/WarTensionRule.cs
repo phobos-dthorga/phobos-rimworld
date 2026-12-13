@@ -49,6 +49,12 @@ public sealed class WarFigures
     public float losingShare = 0.25f;
     /// <summary>Goodwill set between two factions when a war of ours begins between them: as a World War sets it across its blocs (WW8).</summary>
     public int warGoodwill = -100;
+
+    // Fought by fronts (WA4).
+    /// <summary>Quadrums in a row a town must hold while pressed or cut off before it is besieged: two, a half year.</summary>
+    public int siegeQuadrums = 2;
+    /// <summary>What a besieged town's own strength counts for: three quarters, so it falls the sooner.</summary>
+    public float siegeStrength = 0.75f;
 }
 
 /// <summary>How warlike the world is (WA13): the player's choice of the line a pair's tension must pass for a war to begin. Saved by name.</summary>
@@ -183,6 +189,25 @@ public static class WarTensionRule
         TensionCause.Goodwill => "goodwill",
         _ => "border",
     };
+
+    /// <summary>
+    /// The share of a faction's strength one of its wars has (WA4): the towns of its that face that war's enemy, out of the towns facing every
+    /// enemy of all its wars together, a town facing two wars counted in each. All of it where it faces no enemy at all.
+    /// </summary>
+    public static double Share(int facingThisWar, int facingAllWars) =>
+        facingAllWars <= 0 ? 1.0 : Math.Clamp(Math.Max(0, facingThisWar) / (double)facingAllWars, 0.0, 1.0);
+
+    /// <summary>Whether a town that held is pressed (WA4): attacked by at least its defence, though short of what takes it.</summary>
+    public static bool Pressed(double attack, double defence) => attack > 0 && attack >= defence;
+
+    /// <summary>A town's quadrums in a row pressed or cut off, after one more quadrum: one more while it is, none once it is not.</summary>
+    public static int SiegeRunAfter(int run, bool pressedOrCut) => pressedOrCut ? Math.Max(0, run) + 1 : 0;
+
+    /// <summary>Whether a town is besieged (WA4): it has held, pressed or cut off, for <see cref="WarFigures.siegeQuadrums"/> in a row.</summary>
+    public static bool Besieged(int run, WarFigures f) => run >= f.siegeQuadrums;
+
+    /// <summary>What a town's own strength counts for at a front: less while it is besieged.</summary>
+    public static double SiegeStrength(bool besieged, WarFigures f) => besieged ? f.siegeStrength : 1.0;
 
     /// <summary>The cause a war list's word names, or null for a war not begun from tension (one carried across, or a truce kept).</summary>
     public static TensionCause? CauseOf(string word) => word switch

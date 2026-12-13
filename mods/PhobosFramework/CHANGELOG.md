@@ -24,6 +24,16 @@ No setting is new or changed.
 
 - Safe to add. Going back to an older version drops what a launcher's propellant part and a flask's boil-off kept.
 
+## [0.668.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **For modders**: WorldWarRule.Fronts can now list every town on a front that held, with the attack and defence that decided it; and the
+  rules of a war fought by fronts in WarTensionRule (Share, Pressed, SiegeRunAfter, Besieged, SiegeStrength), with WarFigures' siege
+  quadrums and siege strength.
+
 ## [0.667.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

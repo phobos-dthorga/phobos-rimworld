@@ -165,6 +165,18 @@ public static class WorldWarDebugActions
             + " before); old losses on the ledger: " + (GameComponent_PhobosWars.Current?.Losses.Count ?? 0) + " (" + losses + " before).");
     }
 
+    /// <summary>A quadrum of the wars on our list now (WA4, WA5): each war's fronts weighed, falls made, sieges counted.</summary>
+    [DebugAction(Category, "Wars: weigh a quadrum of the wars on our list now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void WeighListedWars()
+    {
+        if (Refused()) return;
+        int fought = GameComponent_PhobosWars.Current?.Wars.Count(static war => war.Fought) ?? 0;
+        int fell = WarFronts.TurnNow();
+        int sieges = GameComponent_PhobosWarEngine.Current?.sieges.Count ?? 0;
+        Say(fell < 0 ? "The wars on our list were not weighed: nothing changed."
+            : fought + " wars on our list weighed: " + fell + " towns changed hands; " + sieges + " towns held pressed or cut off.");
+    }
+
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void ShowList()
     {

@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.459.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.668.0. No setting is new or changed.
+
+### Added
+
+- **Wars fought by fronts** (wars of ours, step 3): every war on the list now moves each quadrum as a world war does. Towns of the two sides
+  within 40 tiles of each other are a front, and a town falls when the enemy near it is half again as strong as it and its own side's help.
+  A town won is held by its taker until the peace, as in a world war; nothing is razed. A war with your colony counts your client states on
+  your side, but your own homes are never fronts. Pirates defend their towns but never take one.
+- **Wars carried across from the old treaties move too**: they had stood still since the move, waiting for this.
+- **A faction at several wars splits its strength**, the world war among them: it brings to each the share of its towns that faces it.
+- **A town besieged**: a town that holds for two quadrums in a row while pressed (attacked by at least its own defence) or cut off from its
+  supplies is besieged, and its own strength counts for three quarters until it is relieved, so it falls the sooner. The radio log's world
+  news and the gazette's "Under siege" tell of it.
+- A dev action: Wars: weigh a quadrum of the wars on our list now.
+
+### Changed
+
+- **A world war's members at other wars bring it less**: only the share of their strength that faces it, so a faction fighting a war of
+  its own beside the world war is weaker on both.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version forgets which towns are besieged, and the wars on the list stand still again.
+
 ## [0.458.0] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.667.0. Two settings are new, on the settings page Calling other people, under Other factions, beside World

@@ -97,19 +97,22 @@ public static partial class WorldWarKeeper
 
     // ---- A quadrum of war (WW5, WW6) ----
 
-    /// <summary>A quadrum of the World War: its fronts weighed, then each bloc's weariness, and the peace where one is worn out.</summary>
-    internal static void Turn()
+    /// <summary>
+    /// A quadrum of the World War: its fronts weighed, then each bloc's weariness, and the peace where one is worn out. A member at other wars of
+    /// ours brings to it only the share of its strength that faces it (WA4, Radio 0.459.0); the shares are measured now where none are given.
+    /// </summary>
+    internal static void Turn(WarShares? shares = null)
     {
         if (Store is not { } store || store.WorldWar is not { Fought: true } war) return;
         int now = Find.TickManager.TicksGame;
-        int fell = Fronts(store, war, now);
+        int fell = Fronts(store, war, now, shares ?? WarFronts.Shares(store));
         if (fell > 0) war.lastMoved = now;
         WorldWarEnd end = Measure(war, now);
         if (end != WorldWarEnd.None) Peace(store, war, end, now);
     }
 
     /// <summary>The towns a bloc's member holds, with what the fronts weigh of each; the colony's own homes are never fronts.</summary>
-    static List<(Settlement Town, Faction Holder, FrontTown Front)> FrontTowns(PhobosWorldWar war)
+    static List<(Settlement Town, Faction Holder, FrontTown Front)> FrontTowns(PhobosWorldWar war, WarShares shares)
     {
         var towns = new List<(Settlement, Faction, FrontTown)>();
         foreach (Settlement town in Find.WorldObjects.Settlements)
@@ -118,16 +121,16 @@ public static partial class WorldWarKeeper
             int side = war.SideOf(holder);
             if (side == 0) continue;
             int people = TownKinds.Of(town)?.People ?? 0;
-            double strength = WorldWarRule.TownStrength(people, (int)holder.def.techLevel, ClientStates.VerdictOf(town), F);
+            double strength = WorldWarRule.TownStrength(people, (int)holder.def.techLevel, ClientStates.VerdictOf(town), F) * shares.Of(holder, war);
             towns.Add((town, holder, new FrontTown(side, holder.loadID, strength, town.HasMap)));
         }
         return towns;
     }
 
     /// <summary>One quadrum's fronts (WW5): every fall weighed on the towns as they stood, then made. How many towns changed hands.</summary>
-    static int Fronts(GameComponent_PhobosWars store, PhobosWorldWar war, int now)
+    static int Fronts(GameComponent_PhobosWars store, PhobosWorldWar war, int now, WarShares shares)
     {
-        var towns = FrontTowns(war);
+        var towns = FrontTowns(war, shares);
         var fronts = towns.Select(static each => each.Front).ToList();
         List<FrontFall> falls = WorldWarRule.Fronts(fronts, (a, b) => WorldPlaces.TilesApart(towns[a].Town.Tile, towns[b].Town.Tile),
             t => WorldSeasons.WinterOnDay(towns[t].Town.Tile, 0), F, out int onFronts);
@@ -430,6 +433,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     internal List<long> pastHalf = new();
     /// <summary>Whether tension has been measured in this game yet: the first measure tells nothing (WA10).</summary>
     internal bool tensionRead;
+    /// <summary>Each town on a front of a war of ours that held pressed or cut off: its quadrums in a row so far (WA4), by world-object ID.</summary>
+    internal Dictionary<int, int> sieges = new();
 
     public GameComponent_PhobosWarEngine(Game game) { }
 
@@ -456,7 +461,10 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         else if (now != quadrum)
         {
             quadrum = now;
-            WorldWarKeeper.Turn();
+            // WA4: every war's share of each faction's strength, measured once on the towns as they stand, for the World War and the wars on the list.
+            WarShares? shares = GameComponent_PhobosWars.Current is { } store ? WarFronts.Shares(store) : null;
+            WorldWarKeeper.Turn(shares);
+            if (shares != null) WarFronts.Turn(this, shares);
             WarTensions.Turn(this);
             WorldWarKeeper.Grow(this);
         }
@@ -469,9 +477,11 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         Scribe_Deep.Look(ref prelude, "PhobosWarEngine_Prelude");
         Scribe_Collections.Look(ref pastHalf, "PhobosWarEngine_PastHalf", LookMode.Value);
         Scribe_Values.Look(ref tensionRead, "PhobosWarEngine_TensionRead");
+        Scribe_Collections.Look(ref sieges, "PhobosWarEngine_Sieges", LookMode.Value, LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         if (prelude is { a: null } or { b: null }) prelude = null;
         pastHalf ??= new List<long>();
+        sieges ??= new Dictionary<int, int>();
     }
 }
 

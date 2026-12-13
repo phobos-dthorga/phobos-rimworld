@@ -223,6 +223,18 @@ colony or your client states: those come later.
 hostile but not at war no longer count as at war for the economy's war days, strikes from the sky or supply contracts. A game moved off
 RimPacts already worked this way.
 
+### How a war is fought
+
+Each quadrum, every war moves as a world war does. Towns of the two sides within 40 tiles of each other are a **front**. A town falls
+when the enemy near it is **half again as strong** as the town and its own side's help near it. A town won is **held by its taker until
+the peace**; nothing is razed, and its people stay.
+
+- **A faction at several wars splits its strength**, the world war among them, by how many of its towns face each.
+- **A town besieged**: a town that holds for **two quadrums in a row** while pressed (attacked by at least its own defence) or cut off from
+  its supplies is besieged. It counts for three quarters until relieved, so it falls the sooner. The radio and the gazette tell of it.
+- **Pirates** defend their towns but never take one. **Your own homes are never fronts.**
+- **Wars carried across from RimPacts move too**, from this version on.
+
 ### The window
 
 On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with its five parts.

@@ -490,6 +490,8 @@ public static class WarStage
     public const string Tension = "tension";
     /// <summary>A war of ours begun from tension between two factions (WA10, Radio 0.458.0).</summary>
     public const string Declared = "declared";
+    /// <summary>A town on a front of a war of ours besieged (WA10, Radio 0.459.0): who is the town, what its besieger.</summary>
+    public const string Besieged = "besieged";
 }
 
 public static class GazetteDefOf
