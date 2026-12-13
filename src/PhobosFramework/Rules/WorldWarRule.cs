@@ -147,7 +147,12 @@ public static class WorldWarRule
     /// <param name="tilesApart">Tiles between two towns of the list, by place.</param>
     /// <param name="winter">The game's winter figure at a town of the list, by place.</param>
     /// <param name="fronts">The number of towns found on a front.</param>
-    public static List<FrontFall> Fronts(IReadOnlyList<FrontTown> towns, Func<int, int, float> tilesApart, Func<int, float> winter, WorldWarFigures f, out int fronts)
+    /// <param name="held">
+    /// Where given, filled with every town on a front that held this quadrum, with the attack and defence that decided it and no taker (-1): what a
+    /// siege is measured from (WA4, Framework 0.668.0).
+    /// </param>
+    public static List<FrontFall> Fronts(IReadOnlyList<FrontTown> towns, Func<int, int, float> tilesApart, Func<int, float> winter, WorldWarFigures f, out int fronts,
+        List<FrontFall>? held = null)
     {
         var falls = new List<FrontFall>();
         var brought = new Dictionary<int, double>();
@@ -176,7 +181,11 @@ public static class WorldWarRule
             if (!front) continue;
             fronts++;
             attack *= WinterAttack(winter(t), f);
-            if (town.Fixed || !Falls(attack, defence, f)) continue;
+            if (town.Fixed || !Falls(attack, defence, f))
+            {
+                held?.Add(new FrontFall(t, -1, attack, defence));
+                continue;
+            }
             int taker = -1;
             double most = -1;
             foreach (KeyValuePair<int, double> each in brought)

@@ -185,4 +185,51 @@ public class WarTensionRuleTests
         Assert.Null(WarTensionRule.CauseOf("carried"));
         Assert.Null(WarTensionRule.CauseOf("truce"));
     }
+
+    // ---- Fought by fronts (WA4) ----
+
+    [Fact]
+    public void AFactionSplitsItsStrengthByTheTownsEachWarFaces()
+    {
+        Assert.Equal(0.75, WarTensionRule.Share(3, 4), 5);
+        Assert.Equal(0.25, WarTensionRule.Share(1, 4), 5);
+        // A faction facing no enemy at all keeps all of it; a war it faces nothing of gets none.
+        Assert.Equal(1.0, WarTensionRule.Share(0, 0), 5);
+        Assert.Equal(0.0, WarTensionRule.Share(0, 4), 5);
+    }
+
+    [Fact]
+    public void ATownIsPressedWhenTheAttackMatchesItsDefence()
+    {
+        Assert.True(WarTensionRule.Pressed(100, 100));
+        Assert.False(WarTensionRule.Pressed(99, 100));
+        Assert.False(WarTensionRule.Pressed(0, 0));
+    }
+
+    [Fact]
+    public void ASiegeTakesTwoQuadrumsInARowAndEndsWhenRelieved()
+    {
+        int run = WarTensionRule.SiegeRunAfter(0, true);
+        Assert.False(WarTensionRule.Besieged(run, F));
+        run = WarTensionRule.SiegeRunAfter(run, true);
+        Assert.True(WarTensionRule.Besieged(run, F));
+        Assert.Equal(0.75, WarTensionRule.SiegeStrength(true, F), 5);
+        Assert.Equal(0, WarTensionRule.SiegeRunAfter(run, false));
+        Assert.Equal(1.0, WarTensionRule.SiegeStrength(false, F), 5);
+    }
+
+    [Fact]
+    public void TheFrontsListTheTownsThatHeld()
+    {
+        WorldWarFigures w = new();
+        // Two towns a tile apart: 117 against 100 presses the first without taking it (it needs 150); 97.5 against 120 does not press the second.
+        var towns = new[] { new FrontTown(1, 1, 100, false), new FrontTown(2, 2, 120, false) };
+        var held = new System.Collections.Generic.List<FrontFall>();
+        Assert.Empty(WorldWarRule.Fronts(towns, static (a, b) => System.Math.Abs(a - b), static _ => 0f, w, out int fronts, held));
+        Assert.Equal(2, fronts);
+        Assert.Equal(2, held.Count);
+        Assert.All(held, static each => Assert.Equal(-1, each.Taker));
+        Assert.True(WarTensionRule.Pressed(held[0].Attack, held[0].Defence));
+        Assert.False(WarTensionRule.Pressed(held[1].Attack, held[1].Defence));
+    }
 }

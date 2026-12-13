@@ -79,6 +79,7 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_DeclaredLabel>{FIRST} goes to war with {SECOND}</PhobosRadioWar_DeclaredLabel>
   <PhobosRadioWar_DeclaredText>{FIRST} has declared war on {SECOND}, over {CAUSE}. The tension between them had reached {TENSION}, with {FACING} of their towns facing each other, and {FIRST} is the stronger along their border.</PhobosRadioWar_DeclaredText>
   <PhobosRadioWar_DeclaredLine>{FIRST} declares war on {SECOND}, over {CAUSE}.</PhobosRadioWar_DeclaredLine>
+  <PhobosRadioWar_BesiegedLine>{TOWN} of {HOLDER} is besieged by {ENEMY}.</PhobosRadioWar_BesiegedLine>
   <PhobosRadioWar_TensionsCommand>Tensions between neighbours</PhobosRadioWar_TensionsCommand>
   <PhobosRadioWar_TensionsCommandTip>Which neighbouring factions are quarrelling, and over what: their border, hunger beside plenty, towns lost to each other, their faiths and their goodwill. Measured each quadrum.</PhobosRadioWar_TensionsCommandTip>
   <PhobosRadioWar_TensionsStandDown>While the old treaties keep the world's wars, nobody here measures who is quarrelling.</PhobosRadioWar_TensionsStandDown>
