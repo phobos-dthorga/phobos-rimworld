@@ -136,8 +136,12 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 
 - **The repository is public, and its mods are for public release** on the Steam Workshop (owner,
   18 October 2026). Never change the repository's visibility.
-- External contributors use forks (`CONTRIBUTING.md`). Edit in the base checkout, not `.claude/worktrees`, so the owner can
-  follow the work.
+- External contributors use forks (`CONTRIBUTING.md`).
+- **Work in the owner's own checkout of this repository, the base checkout, wherever possible** (owner, 14 Dec 2026: "I like to
+  keep track of the changes as they happen and when it's all over the place, it becomes really hard. I know there can be situations
+  where another, extraneous, repository can be called for but just try and stick to that one where you can before you do the commit
+  and then push"). Edit, commit and push from it, not from a worktree (`.claude/worktrees` or one on another drive) or a second
+  clone. Take one of those only when the work truly needs it, and tell the owner when you do and why.
 - **Steam Workshop: agents never run a real upload, handle credentials, subscribe, announce or change an item's visibility.**
   The rest is in `mods/AGENTS.md`.
 - Besides what the shared rules never commit, never commit extracted game textures or sounds. Resolve game paths from local settings
