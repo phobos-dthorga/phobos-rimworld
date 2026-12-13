@@ -5,7 +5,7 @@
   <PhobosRadio_SettingWorldWarsMayBegin>World wars may begin</PhobosRadio_SettingWorldWarsMayBegin>
   <PhobosRadio_SettingWorldWarsMayBeginDesc>A war between two factions that could ever make peace may draw in their friends, and when the two sides hold more than two in five of the world's towns it becomes a great war. You hear of it days before it begins, and choose to join a side or stay out. Its fronts move by measured strength, and it ends when one side is worn out. Off: no new great war begins, though one already fought goes on to its end. Never while RimPacts is active, which keeps its own.</PhobosRadio_SettingWorldWarsMayBeginDesc>
   <PhobosRadio_SettingWarsMayBegin>Wars may begin among the world's factions</PhobosRadio_SettingWarsMayBegin>
-  <PhobosRadio_SettingWarsMayBeginDesc>Two neighbouring factions whose tension passes the line chosen below go to war, when the stronger of them is at least a quarter stronger along their border, no truce holds and it is losing no world war. Tension is measured from facts (their border, hunger beside plenty, towns lost to each other, their faiths, their goodwill), shown under Tensions between neighbours on the Ledger's Client states page. Such a war changes the world around your colony, never your homes. Off: no war begins between other factions; wars already begun go on. Never while RimPacts is active, which keeps its own.</PhobosRadio_SettingWarsMayBeginDesc>
+  <PhobosRadio_SettingWarsMayBeginDesc>Two neighbouring factions whose tension passes the line chosen below go to war, when the stronger of them is at least a quarter stronger along their border, no truce holds and it is losing no war of its own. Tension is measured from facts (their border, hunger beside plenty, towns lost to each other, their faiths, their goodwill), shown under Tensions between neighbours on the Ledger's Client states page. Such a war changes the world around your colony, never your homes. Off: no war begins between other factions; wars already begun go on until they end. Never while RimPacts is active, which keeps its own.</PhobosRadio_SettingWarsMayBeginDesc>
   <PhobosRadio_SettingWarlike>How warlike the world is</PhobosRadio_SettingWarlike>
   <PhobosRadio_SettingWarlikeDesc>The tension two neighbours must reach before the stronger goes to war with the other.\n\nQuiet ({QUIET}): wars almost only where towns were taken from each other.\n\nGrudges and hard borders ({GRUDGES}): old losses, and long hostile borders where a faith of conquest presses.\n\nRestless ({RESTLESS}): any long border pressing on another can start one.</PhobosRadio_SettingWarlikeDesc>
   <PhobosRadio_WarlikeQuiet>Quiet</PhobosRadio_WarlikeQuiet>
@@ -80,6 +80,19 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_DeclaredText>{FIRST} has declared war on {SECOND}, over {CAUSE}. The tension between them had reached {TENSION}, with {FACING} of their towns facing each other, and {FIRST} is the stronger along their border.</PhobosRadioWar_DeclaredText>
   <PhobosRadioWar_DeclaredLine>{FIRST} declares war on {SECOND}, over {CAUSE}.</PhobosRadioWar_DeclaredLine>
   <PhobosRadioWar_BesiegedLine>{TOWN} of {HOLDER} is besieged by {ENEMY}.</PhobosRadioWar_BesiegedLine>
+  <PhobosRadioWar_AskedLabel>{LOSER} asks {WINNER} for peace</PhobosRadioWar_AskedLabel>
+  <PhobosRadioWar_AskedText>{LOSER} has had enough. Worn out by the towns it has lost and its hard years at home, it has asked {WINNER} for peace, and {WINNER} sets the terms.</PhobosRadioWar_AskedText>
+  <PhobosRadioWar_OfferedLabel>{WINNER} offers {LOSER} peace</PhobosRadioWar_OfferedLabel>
+  <PhobosRadioWar_OfferedText>{WINNER} has what it went to war for, over {CAUSE}, and offers {LOSER} peace on its own terms. {LOSER} takes it.</PhobosRadioWar_OfferedText>
+  <PhobosRadioWar_BeatenLabel>{LOSER} is beaten by {WINNER}</PhobosRadioWar_BeatenLabel>
+  <PhobosRadioWar_BeatenText>{LOSER} can fight no more: {WINNER} holds almost all of its towns. The war is over, on {WINNER}'s terms.</PhobosRadioWar_BeatenText>
+  <PhobosRadioWar_TermsText>{WINNER} keeps the {KEPT} towns it holds, and {RETURNED} towns go back to their owners.</PhobosRadioWar_TermsText>
+  <PhobosRadioWar_TruceLabel>{FIRST} and {SECOND} stop fighting</PhobosRadioWar_TruceLabel>
+  <PhobosRadioWar_TruceText>{FIRST} and {SECOND} are both worn out, and their fronts have not moved for a year. They stop where they stand, and each keeps what it holds: {KEPT} towns change owner.</PhobosRadioWar_TruceText>
+  <PhobosRadioWar_GoodwillBack>The goodwill between them from before the war returns.</PhobosRadioWar_GoodwillBack>
+  <PhobosRadioWar_TruceDays>They are at truce for {DAYS} days, and neither may go to war with the other before it ends.</PhobosRadioWar_TruceDays>
+  <PhobosRadioWar_PeaceLine>{LOSER} makes peace with {WINNER}, on {WINNER}'s terms.</PhobosRadioWar_PeaceLine>
+  <PhobosRadioWar_TruceLine>{FIRST} and {SECOND} stop fighting where they stand.</PhobosRadioWar_TruceLine>
   <PhobosRadioWar_TensionsCommand>Tensions between neighbours</PhobosRadioWar_TensionsCommand>
   <PhobosRadioWar_TensionsCommandTip>Which neighbouring factions are quarrelling, and over what: their border, hunger beside plenty, towns lost to each other, their faiths and their goodwill. Measured each quadrum.</PhobosRadioWar_TensionsCommandTip>
   <PhobosRadioWar_TensionsStandDown>While the old treaties keep the world's wars, nobody here measures who is quarrelling.</PhobosRadioWar_TensionsStandDown>

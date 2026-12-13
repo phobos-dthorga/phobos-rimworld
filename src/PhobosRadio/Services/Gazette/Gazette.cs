@@ -492,6 +492,8 @@ public static class WarStage
     public const string Declared = "declared";
     /// <summary>A town on a front of a war of ours besieged (WA10, Radio 0.459.0): who is the town, what its besieger.</summary>
     public const string Besieged = "besieged";
+    /// <summary>A war of ours between two factions ended by terms (WA6, Radio 0.463.0): who is the side that won, what the other.</summary>
+    public const string Settled = "settled";
 }
 
 public static class GazetteDefOf

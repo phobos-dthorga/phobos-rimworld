@@ -232,4 +232,73 @@ public class WarTensionRuleTests
         Assert.True(WarTensionRule.Pressed(held[0].Attack, held[0].Defence));
         Assert.False(WarTensionRule.Pressed(held[1].Attack, held[1].Defence));
     }
+
+    // ---- Ending (WA6) ----
+
+    static WarSide Side(double lost = 0, int hard = 0, double taken = 0, int holds = 5, bool answered = false) =>
+        new(new BlocWeariness(lost, hard, taken), holds, answered);
+
+    [Fact]
+    public void ACauseOverTheBorderIsAnsweredByAQuarterOfTheFoesFacingTowns()
+    {
+        Assert.False(WarTensionRule.CauseAnswered(TensionCause.Border, 0.0, 0, 0, 0, F));
+        Assert.False(WarTensionRule.CauseAnswered(TensionCause.Border, 0.2, 0, 0, 0, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Border, 0.25, 0, 0, 0, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Hunger, 0.5, 0, 0, 3, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Faith, 1.0, 0, 0, 0, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Goodwill, 0.3, 0, 0, 0, F));
+    }
+
+    [Fact]
+    public void ACauseOverOldLossesNeedsEveryLostTownBackAndNoneHeld()
+    {
+        Assert.False(WarTensionRule.CauseAnswered(TensionCause.Losses, 1.0, 3, 2, 0, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Losses, 0.0, 3, 3, 0, F));
+        Assert.False(WarTensionRule.CauseAnswered(TensionCause.Losses, 0.0, 3, 3, 1, F));
+        // With no lost town still standing, it is answered as any other cause.
+        Assert.False(WarTensionRule.CauseAnswered(TensionCause.Losses, 0.1, 0, 0, 0, F));
+        Assert.True(WarTensionRule.CauseAnswered(TensionCause.Losses, 0.25, 0, 0, 0, F));
+    }
+
+    [Fact]
+    public void AWarWithNoCauseOfOursHasNoneToAnswer() => Assert.False(WarTensionRule.CauseAnswered(null, 1.0, 0, 0, 0, F));
+
+    [Fact]
+    public void ASideWithNoTownsIsBeaten()
+    {
+        WorldWarFigures w = new();
+        Assert.Equal((WorldWarEnd.FirstWins, PeaceWay.Beaten), WarTensionRule.Ending(Side(), Side(holds: 0), 0, w));
+        Assert.Equal((WorldWarEnd.SecondWins, PeaceWay.Beaten), WarTensionRule.Ending(Side(holds: 0), Side(), 0, w));
+        Assert.Equal((WorldWarEnd.FirstWins, PeaceWay.Beaten), WarTensionRule.Ending(Side(taken: 0.9), Side(lost: 0.9), 0, w));
+    }
+
+    [Fact]
+    public void ASidePastItsLineAsksForPeace()
+    {
+        WorldWarFigures w = new();
+        Assert.Equal((WorldWarEnd.SecondWins, PeaceWay.Asked), WarTensionRule.Ending(Side(lost: 0.5), Side(), 0, w));
+        Assert.Equal((WorldWarEnd.FirstWins, PeaceWay.Asked), WarTensionRule.Ending(Side(), Side(hard: w.peaceHardQuadrums), 0, w));
+        Assert.Equal((WorldWarEnd.None, PeaceWay.None), WarTensionRule.Ending(Side(lost: 0.4), Side(hard: w.peaceHardQuadrums - 1), 0, w));
+    }
+
+    [Fact]
+    public void AskingComesBeforeACauseAnswered()
+    {
+        WorldWarFigures w = new();
+        // The starter has its border towns but has lost half its own: it asks, and gives back what it took.
+        Assert.Equal((WorldWarEnd.SecondWins, PeaceWay.Asked), WarTensionRule.Ending(Side(lost: 0.5, answered: true), Side(), 0, w));
+        Assert.Equal((WorldWarEnd.FirstWins, PeaceWay.Offered), WarTensionRule.Ending(Side(answered: true), Side(lost: 0.3), 0, w));
+        Assert.Equal((WorldWarEnd.SecondWins, PeaceWay.Offered), WarTensionRule.Ending(Side(), Side(answered: true), 0, w));
+    }
+
+    [Fact]
+    public void BothWornOutWithStillFrontsStopWhereTheyStand()
+    {
+        WorldWarFigures w = new();
+        Assert.Equal((WorldWarEnd.Ceasefire, PeaceWay.Ceasefire), WarTensionRule.Ending(Side(lost: 0.3), Side(lost: 0.3), w.stillQuadrums, w));
+        Assert.Equal((WorldWarEnd.None, PeaceWay.None), WarTensionRule.Ending(Side(lost: 0.3), Side(lost: 0.3), w.stillQuadrums - 1, w));
+    }
+
+    [Fact]
+    public void TheTruceIsTheOwnersYear() => Assert.Equal(60, F.truceDays);
 }

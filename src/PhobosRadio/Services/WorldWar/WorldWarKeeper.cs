@@ -269,7 +269,7 @@ public static partial class WorldWarKeeper
     }
 
     /// <summary>A town goes to a new owner for good. Its old owner, if it was its last town, is beaten, and given back.</summary>
-    static Faction? Hand(Settlement town, Faction to)
+    internal static Faction? Hand(Settlement town, Faction to)
     {
         if (town.Faction is not { } old || old == to) return null;
         town.SetFaction(to);
@@ -443,8 +443,16 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     /// <summary>A save moved off RimPacts, loaded with RimPacts switched off (MV7): noted once, with what our war list holds, as the move's evidence.</summary>
     public override void FinalizeInit()
     {
-        // WA2: a save from before Radio 0.456.0 carries its grudges from the towns its World War holds, before tension is first read.
-        if (!WorldWarKeeper.StandsDown && GameComponent_PhobosWars.Current is { } store) store.SeedLosses(Find.TickManager.TicksGame);
+        if (!WorldWarKeeper.StandsDown && GameComponent_PhobosWars.Current is { } store)
+        {
+            // WA6: towns an ordinary war took while a World War was fought, kept on the World War by Radio 0.459.0 to 0.462.x, go to their own war.
+            int sorted = store.SortOccupations();
+            if (sorted > 0 && Seen.Wants("radio.war-occupations-sorted"))
+                Seen.Note("radio.war-occupations-sorted", null, sorted + " towns moved to the war they were taken in", null,
+                    new[] { new KeyValuePair<string, double>("moved", sorted) });
+            // WA2: a save from before Radio 0.456.0 carries its grudges from the towns its World War holds, before tension is first read.
+            store.SeedLosses(Find.TickManager.TicksGame);
+        }
         if (!Seen.Wants("radio.rimpacts-gone") || ClientStates.RimPactsActive || GameComponent_PhobosWars.Current is not { CarriedFromRimPacts: true } wars) return;
         Seen.Note("radio.rimpacts-gone", null, wars.Wars.Count + " wars and truces, " + (wars.WorldWar != null ? "a World War" : "no World War"), null, new[]
         {
@@ -465,6 +473,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
             WarShares? shares = GameComponent_PhobosWars.Current is { } store ? WarFronts.Shares(store) : null;
             WorldWarKeeper.Turn(shares);
             if (shares != null) WarFronts.Turn(this, shares);
+            // WA6: after the fronts, so a fall this quadrum counts; before tension, so a peace's truce is seen by this quadrum's beginnings.
+            WarPeace.Turn();
             WarTensions.Turn(this);
             WorldWarKeeper.Grow(this);
         }

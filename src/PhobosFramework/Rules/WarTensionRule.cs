@@ -55,7 +55,36 @@ public sealed class WarFigures
     public int siegeQuadrums = 2;
     /// <summary>What a besieged town's own strength counts for: three quarters, so it falls the sooner.</summary>
     public float siegeStrength = 0.75f;
+
+    // Ending (WA6). Weariness is measured by the World War's own lines (WorldWarFigures: half the towns lost, two years of hard times).
+    /// <summary>
+    /// Days of truce after a war of ours between two factions, and after the colony's (WA6): the owner's card 6 of 13 Dec 2026, "One year, 60 days".
+    /// </summary>
+    public int truceDays = 60;
+    /// <summary>
+    /// The share of the foe's towns facing its own that the side that began a war must hold for its cause to be answered (a border, hunger, faith or
+    /// ill will): a quarter, so a war is not over with its first town.
+    /// </summary>
+    public float causeShare = 0.25f;
 }
+
+/// <summary>How a war of ours between two factions came to an end (WA6): the case its peace is told and noted by.</summary>
+public enum PeaceWay
+{
+    /// <summary>Not ending.</summary>
+    None,
+    /// <summary>A side past its line asked for peace, and gives back what it holds.</summary>
+    Asked,
+    /// <summary>The side that began it has what it went to war over, and offers peace on its own terms.</summary>
+    Offered,
+    /// <summary>A side holds no towns, or nearly all of its towns are held by the other: it is beaten.</summary>
+    Beaten,
+    /// <summary>Both are worn out and their fronts have not moved for a year: each keeps what it holds.</summary>
+    Ceasefire,
+}
+
+/// <summary>One side of a war between two factions as it stands (WA6): its weariness as a World War bloc's, the towns it holds, and its cause answered.</summary>
+public readonly record struct WarSide(BlocWeariness Weariness, int Holds, bool CauseAnswered);
 
 /// <summary>How warlike the world is (WA13): the player's choice of the line a pair's tension must pass for a war to begin. Saved by name.</summary>
 public enum Warlike
@@ -208,6 +237,64 @@ public static class WarTensionRule
 
     /// <summary>What a town's own strength counts for at a front: less while it is besieged.</summary>
     public static double SiegeStrength(bool besieged, WarFigures f) => besieged ? f.siegeStrength : 1.0;
+
+    // ---- Ending (WA6, Framework 0.671.0) ----
+
+    /// <summary>
+    /// Whether the cause of the side that began a war is answered (WA6; the agent's reading of the design, for the owner): over old losses, the foe
+    /// holds none of its towns and it has back every town it lost to the foe that still stands (or, where none is named any more, it holds a share of
+    /// the foe's facing towns, as any other cause); over the border, hunger, faith or ill will, it holds <see cref="WarFigures.causeShare"/> of the
+    /// foe's towns that face its own. A war begun for no cause of ours (carried across, a truce kept) has none to answer.
+    /// </summary>
+    /// <param name="heldShare">The share of the foe's towns facing its own that it holds now.</param>
+    /// <param name="lostNamed">Towns it lost to the foe that still stand.</param>
+    /// <param name="lostBack">Of those, how many it holds again.</param>
+    /// <param name="ownHeldByFoe">Its own towns the foe holds now.</param>
+    public static bool CauseAnswered(TensionCause? cause, double heldShare, int lostNamed, int lostBack, int ownHeldByFoe, WarFigures f)
+    {
+        bool share = heldShare > 0.0 && heldShare >= f.causeShare;
+        return cause switch
+        {
+            null => false,
+            TensionCause.Losses => ownHeldByFoe <= 0 && (lostNamed > 0 ? lostBack >= lostNamed : share),
+            _ => share,
+        };
+    }
+
+    /// <summary>
+    /// How a war between two factions stands (WA6), the first side <c>a</c> of the war: a side that holds no town is beaten, and so is one whose towns
+    /// the other nearly all holds (the World War's victory share); then a side past its line asks for peace (the one that has lost more, when both
+    /// would) and the other keeps what it holds; then both worn out with still fronts make a ceasefire; then the side that began it, its cause
+    /// answered, offers peace on its terms. Asking comes before offering: a worn-out starter gives back what it took, whatever it went to war for.
+    /// </summary>
+    public static (WorldWarEnd End, PeaceWay Way) Ending(WarSide first, WarSide second, int stillQuadrums, WorldWarFigures w)
+    {
+        bool firstGone = first.Holds <= 0, secondGone = second.Holds <= 0;
+        if (firstGone && secondGone) return (WorldWarEnd.Ceasefire, PeaceWay.Ceasefire);
+        if (firstGone != secondGone) return (firstGone ? WorldWarEnd.SecondWins : WorldWarEnd.FirstWins, PeaceWay.Beaten);
+        WorldWarEnd end = WorldWarRule.End(first.Weariness, second.Weariness, stillQuadrums, w);
+        switch (end)
+        {
+            case WorldWarEnd.FirstWins:
+                return (end, first.Weariness.Taken >= w.victoryShare ? PeaceWay.Beaten : PeaceWay.Asked);
+            case WorldWarEnd.SecondWins:
+                return (end, second.Weariness.Taken >= w.victoryShare ? PeaceWay.Beaten : PeaceWay.Asked);
+            case WorldWarEnd.Ceasefire:
+                return (end, PeaceWay.Ceasefire);
+        }
+        if (first.CauseAnswered != second.CauseAnswered) return (first.CauseAnswered ? WorldWarEnd.FirstWins : WorldWarEnd.SecondWins, PeaceWay.Offered);
+        return (WorldWarEnd.None, PeaceWay.None);
+    }
+
+    /// <summary>The word a peace's case is noted by: "asked", "offered", "beaten" or "ceasefire".</summary>
+    public static string PeaceWord(PeaceWay way) => way switch
+    {
+        PeaceWay.Asked => "asked",
+        PeaceWay.Offered => "offered",
+        PeaceWay.Beaten => "beaten",
+        PeaceWay.Ceasefire => "ceasefire",
+        _ => "none",
+    };
 
     /// <summary>The cause a war list's word names, or null for a war not begun from tension (one carried across, or a truce kept).</summary>
     public static TensionCause? CauseOf(string word) => word switch

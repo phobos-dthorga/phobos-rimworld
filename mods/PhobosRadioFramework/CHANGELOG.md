@@ -5,6 +5,40 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.463.0] - 2026-12-14 - Draft
+
+Needs D'thorga Framework 0.671.0. No setting is new or changed; the explanation of Wars may begin among the world's factions now says a
+faction losing any war of its own begins no other, and that wars already begun go on until they end.
+
+### Added
+
+- **Wars end from exhaustion** (wars of ours, step 4): each quadrum, after the fronts move, each side of a war between two other factions is
+  weighed, never rolled. A side holding no towns, or nearly none of its own, is beaten. A side with half its own towns held by the enemy, or
+  two years of hard times, asks for peace and gives back what it holds. Both worn out with fronts still for a year stop where they stand,
+  each keeping what it holds. The side that began it offers peace once it has what it went to war for: a quarter of the enemy's towns facing
+  its own, or, over towns lost to each other, every one of them back.
+- **The terms of a peace**: the side that won keeps the towns it holds for good, and the other's go back to their owners; a faction left
+  with no towns is gone from the world. Goodwill from before the war returns, and a truce of 60 days (a year) holds. Told by a war news
+  notice, the radio log's world news and the gazette's "Peace on the border".
+- Two dev actions: Wars: weigh weariness and make peace now, and Wars: end a war now. Wars: what our war list holds now shows each war's
+  weariness and how it would end.
+
+### Changed
+
+- **A faction losing any war begins no other**: a quarter of its own towns held by the enemy counts as losing, as a quarter of its side's
+  towns lost in a world war already did.
+
+### Fixed
+
+- **A town won in a war between two factions is held again**: since 0.459.0 it was held only while a world war was fought, and then on the
+  world war's list, so the world war's peace would have settled it. Each war now keeps its own towns, and at load a town on the wrong list
+  moves to the war it was taken in.
+
+### Save compatibility
+
+- Safe to add. The colony's own wars do not end this way: they wait for peace at the radio desk (step 5). Going back to an older version
+  leaves the wars on the list without an end, and the towns they hold are forgotten.
+
 ## [0.462.0] - 2026-12-14 - Draft
 
 Needs D'thorga Framework 0.668.0. No setting is new or changed.

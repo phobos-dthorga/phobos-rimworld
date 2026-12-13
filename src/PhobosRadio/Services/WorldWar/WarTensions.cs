@@ -162,6 +162,7 @@ public static class WarTensions
         }
         PhobosWorldWar? worldWar = store.WorldWar;
         (double First, double Second)? lostShares = met.Count > 0 ? WorldWarKeeper.LostShares() : null;
+        Dictionary<Faction, double>? ordinaryLost = met.Count > 0 ? WarPeace.LostShares() : null;
         foreach ((Faction a, Faction b, Facing facing) in met.Values)
         {
             var pair = new WarTension { a = a, b = b, facingA = facing.nearA.Count, facingB = facing.nearB.Count };
@@ -169,8 +170,8 @@ public static class WarTensions
             pair.truce = store.InTruce(a, b, now);
             pair.allied = worldWar is { Fought: true } && worldWar.SideOf(a) != 0 && worldWar.SideOf(a) == worldWar.SideOf(b);
             pair.held = QuestUtility.IsGoodwillLockedByQuest(a, b);
-            pair.losingA = Losing(worldWar, lostShares, a);
-            pair.losingB = Losing(worldWar, lostShares, b);
+            pair.losingA = Losing(worldWar, lostShares, ordinaryLost, a);
+            pair.losingB = Losing(worldWar, lostShares, ordinaryLost, b);
             (pair.hardA, pair.strengthA) = Side(towns, facing.nearA, reach);
             (pair.hardB, pair.strengthB) = Side(towns, facing.nearB, reach);
             foreach (PhobosTownLoss loss in store.Losses)
@@ -193,11 +194,12 @@ public static class WarTensions
     }
 
     /// <summary>
-    /// Whether a faction is losing a war it fights (WA3): its bloc of a World War of ours has lost a quarter of its starting towns. An ordinary war's
-    /// weariness comes with its ending (WA6, step 4), and counts here then.
+    /// Whether a faction is losing a war it fights (WA3): its bloc of a World War of ours has lost a quarter of its starting towns, or (Radio 0.463.0,
+    /// WA6) the foe in one of its wars on our list holds a quarter of its own towns.
     /// </summary>
-    static bool Losing(PhobosWorldWar? war, (double First, double Second)? lost, Faction faction)
+    static bool Losing(PhobosWorldWar? war, (double First, double Second)? lost, Dictionary<Faction, double>? ordinary, Faction faction)
     {
+        if (ordinary != null && ordinary.TryGetValue(faction, out double share) && WarTensionRule.Losing(share, F)) return true;
         if (war is not { Fought: true } || lost is not { } shares) return false;
         int side = war.SideOf(faction);
         return side != 0 && WarTensionRule.Losing(side == 1 ? shares.First : shares.Second, F);

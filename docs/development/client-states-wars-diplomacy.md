@@ -1,6 +1,6 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
-**Status (13 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
+**Status (14 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
 CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
 reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
 [as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
@@ -20,8 +20,8 @@ also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
-0.667.0), and step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0; [as built](#slice-6-as-built)). Not yet:
-ending, the colony's own wars and clients in wars (WA6 to WA11).
+0.667.0), step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0), and step 4, ending from exhaustion (WA6; Radio Framework
+0.463.0, Framework 0.671.0; [as built](#slice-6-as-built)). Not yet: the colony's own wars and clients in wars (WA7 to WA11).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -635,8 +635,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
 ## Slice 6: wars of ours, designed (13 Dec 2026)
 
 The owner's go: "Go ahead with the wars design while I test" [O], after slice 4's move was built. Rows WA1 to WA13 fill in
-[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1 to WA5 are built**, with two of WA13's
-settings (Radio Framework 0.456.0 to 0.459.0, [as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
+[WR2 to WR7](#c-wars-directions-wr1-to-wr8); WR1 and WR8 were built in slice 3. **WA1 to WA6 are built**, with two of WA13's
+settings (Radio Framework 0.456.0 to 0.463.0, [as built](#slice-6-as-built)); the rest is not. The owner's answers are [below](#slice-6-the-owners-answers-13-dec-2026).
 
 ### Gotchas first
 
@@ -858,6 +858,51 @@ Def (`wars`), every one [A].
 - **Cost, as built** [C, our code]: once a quadrum, one pass over the world's towns, then for each war on the list a pass over the pairs of
   its two sides' towns, twice (once for the shares, once for its fronts), and once more for the World War's share. Nothing per tick.
   **To be measured with `perf.py`** on the owner's colony, after asking them (the hand-off's measure after step 3).
+
+**Step 4: ending from exhaustion (WA6, WA10's peace lines; Radio Framework 0.463.0, Framework 0.671.0).**
+
+- **The rule** is in `WarTensionRule` (`Ending`, `CauseAnswered`, `PeaceWord`, with `PeaceWay` and `WarSide`), with tests; the measure is
+  `WarPeace` in the war engine's folder, run at each quadrum's turn after the fronts (a fall this quadrum counts) and before tension (a
+  peace's truce is seen by this quadrum's beginnings), as the hand-off leaned.
+- **A side's weariness is a World War bloc's, by its own lines** [A]: `WorldWarRule.End` with the World War's figures (half its towns lost or
+  two years of hard times to ask; a quarter or a year to be weary; fronts still for a year for a ceasefire; nine in ten taken to win). **What a
+  side began with** is the hand-off's lean, needing nothing new saved: its own towns (those it owns), and of those, the ones its foe holds
+  now. A town of its own held by a third faction is not this war's loss.
+- **The hard-times run is saved on the war** (`PhobosWar.hardRunA`, `hardRunB`) [A], rather than in a table on the war engine as the hand-off
+  suggested, since it belongs to the war and goes with it; so is when its fronts last moved (`lastMoved`).
+- **Cause answered, a reading of the design for the owner** [A] (card `wa6-cause-answered`): over the border, hunger, faith or ill will, the
+  side that began it holds **a quarter of the foe's towns that face its own** (`causeShare`; a foe's town within a front's reach of one it
+  holds). The hand-off leaned to any one town, but then a war would end at its first fall. Over old losses: it has back **every town it lost
+  to the foe** that still stands, and the foe holds none of its towns; with none of them standing, as the other causes. A war carried across
+  has no cause of ours to answer.
+- **The order** [A]: a side holding no towns, or with nine in ten of its own held, is beaten; then a side past its line asks (the one that has
+  lost more, when both would); then both weary with still fronts stop where they stand; then the side that began it, its cause answered,
+  offers. **Asking comes before offering**: a worn-out starter gives back what it took, whatever it went to war for. **An offered peace is
+  always taken** [A], since the other side only gives back what it holds.
+- **Terms by WW7's rule**: the winner keeps what it holds for good (`WorldWarKeeper.Hand`, so a faction left with no towns is beaten and gone,
+  as in a World War); the other's towns go back to their owners, as no loss; in a ceasefire each keeps what it holds. **Goodwill from before the
+  war comes back** through `WarRelations.Restore`, by the game's own thresholds, never for the colony, never where the pair stands opposed in
+  a World War of ours (whose peace gives theirs back), and not for a carried war, which kept none. Then a truce of **60 days** (`truceDays`,
+  the owner's card 6), the figure the colony's wars will use too.
+- **The colony's own wars are left to step 5** [A]: a war with the colony as a side never ends here; it waits for peace at the radio desk
+  (WA9). This step keeps to wars between two other factions and the shared truce figure.
+- **Step 3's fault, fixed here** [C, our code]: every occupation was kept on the World War (`PhobosWorldWar.occupiers`), so with no World War
+  fought a town won in an ordinary war was never held, and with one fought (the owner's game) the World War's peace would have settled it.
+  **Each war now keeps its own towns** (`PhobosWar.occupiers`, read by `TownHolders` through `GameComponent_PhobosWars.OccupierOf`), a town is
+  held in one war at most, and `SortOccupations` moves a save's misfiled towns to the war they were taken in, once at each load. A war ended
+  another way (a World War's peace makes a truce between its blocs, which ends their other wars) gives its towns back [A].
+- **Step 2's "losing" now counts ordinary wars**: a faction with a quarter of its own towns held by a foe in any war on the list is losing it
+  (`WarPeace.LostShares`), and begins no other.
+- **Told**: a notice of the kind war news, saying who asked whom or who offered, the terms, the goodwill and the truce; a line in the radio
+  log's world news; and the gazette's "Peace on the border" (`WarStage.Settled`), or for a ceasefire the World War's own line, which fits
+  both. **Seen notes**: `radio.war-peace-made` (variant asked, offered, beaten or ceasefire; "by hand" from the dev action, so a row about wars
+  ending by themselves is not lit by a button), `radio.war-terms` and `radio.war-occupations-sorted`; rows 2486 to 2490.
+- **Dev actions**: **Wars: weigh weariness and make peace now** and **Wars: end a war now**; **Wars: what our war list holds** shows each war's
+  weariness and how it would end.
+- **Cost, as built** [C, our code]: once a quadrum, one pass over the world's towns, then for each war between two other factions a pass over
+  the towns for each side, the foe's towns against those the side holds for facing, and a walk of the loss ledger; a peace makes the pass
+  again for the wars after it. Tension's measure adds one pass over the towns for each war on the list. Nothing per tick. Not yet measured:
+  the measure after step 3 waits for the owner's word.
 
 ## An order of slices [A]
 

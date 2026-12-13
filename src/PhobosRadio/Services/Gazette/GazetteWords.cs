@@ -82,6 +82,7 @@ public static class GazetteWords
                 WarStage.Tension => "PhobosGazette_WarTension".Translate(who, what),
                 WarStage.Declared => "PhobosGazette_WarDeclared".Translate(who, what),
                 WarStage.Besieged => "PhobosGazette_WarBesieged".Translate(who, what),
+                WarStage.Settled => "PhobosGazette_WarSettled".Translate(who, what),
                 _ => "PhobosGazette_WarCooled".Translate(who, what),
             },
             _ => "PhobosGazette_Deed".Translate(who, what),

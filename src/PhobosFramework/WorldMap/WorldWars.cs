@@ -28,6 +28,18 @@ public sealed class PhobosWar : IExposable
     public Faction? starter;
     /// <summary>The pair's goodwill and standing before the war set it (WA3), given back at its peace (WA6); null where the war set none.</summary>
     public PhobosGoodwillBefore? before;
+    /// <summary>
+    /// A town's world-object ID to the faction that holds it against its owner in this war (WA5, Framework 0.671.0): kept on the war itself, so its
+    /// peace settles its own towns (WA6). Read through <see cref="TownHolders"/>.
+    /// </summary>
+    public Dictionary<int, Faction> occupiers = new();
+    /// <summary>Each side's quadrums in a row with most of the towns it holds in hard times (WA6, as a World War bloc's <see cref="PhobosBloc.hardRun"/>).</summary>
+    public int hardRunA, hardRunB;
+    /// <summary>When a town last changed hands in it, or -1 for never (WA6's still fronts).</summary>
+    public int lastMoved = -1;
+
+    List<int>? occupierKeys;
+    List<Faction>? occupierValues;
 
     public PhobosWar() { }
 
@@ -53,6 +65,15 @@ public sealed class PhobosWar : IExposable
         Scribe_Values.Look(ref truceEnds, "truceEnds", -1);
         Scribe_References.Look(ref starter, "starter");
         Scribe_Deep.Look(ref before, "before");
+        Scribe_Collections.Look(ref occupiers, "occupiers", LookMode.Value, LookMode.Reference, ref occupierKeys, ref occupierValues);
+        Scribe_Values.Look(ref hardRunA, "hardRunA");
+        Scribe_Values.Look(ref hardRunB, "hardRunB");
+        Scribe_Values.Look(ref lastMoved, "lastMoved", -1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            occupiers ??= new Dictionary<int, Faction>();
+            foreach (int town in occupiers.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) occupiers.Remove(town);
+        }
     }
 }
 
@@ -339,9 +360,13 @@ public sealed class GameComponent_PhobosWars : GameComponent
         return war;
     }
 
-    /// <summary>Ends a war, with a truce of the given ticks (0 for none).</summary>
+    /// <summary>
+    /// Ends a war, with a truce of the given ticks (0 for none). Towns it still holds go back to their owners, as no loss: its own peace settles
+    /// them first (WA6), so any left are a war ended another way (a World War's truce between its blocs, a dev action).
+    /// </summary>
     public void End(PhobosWar war, int now, int truceTicks)
     {
+        war.occupiers.Clear();
         war.ended = now;
         war.truceEnds = truceTicks > 0 ? now + truceTicks : -1;
         Prune(now);
@@ -359,22 +384,62 @@ public sealed class GameComponent_PhobosWars : GameComponent
     /// <summary>Ends the World War: its occupations end with it (the war engine settles who keeps what first, WW7) and it is gone from the list.</summary>
     public void EndWorldWar() => worldWar = null;
 
-    /// <summary>The faction a World War of ours has put in a town, or null (WW2; read through <see cref="TownHolders"/>).</summary>
-    public Faction? OccupierOf(Settlement town) =>
-        worldWar is { occupiers.Count: > 0 } war && war.occupiers.TryGetValue(town.ID, out Faction? occupier) ? occupier : null;
+    /// <summary>
+    /// The faction a war of ours has put in a town, or null (WW2, WA5; read through <see cref="TownHolders"/>): the World War's occupations, then each
+    /// war's own. A town is held in one war at most (<see cref="Occupy"/>).
+    /// </summary>
+    public Faction? OccupierOf(Settlement town)
+    {
+        Faction? occupier;
+        if (worldWar is { occupiers.Count: > 0 } world && world.occupiers.TryGetValue(town.ID, out occupier)) return occupier;
+        for (int i = 0; i < wars.Count; i++)
+            if (wars[i].occupiers.Count > 0 && wars[i].occupiers.TryGetValue(town.ID, out occupier)) return occupier;
+        return null;
+    }
 
     /// <summary>
-    /// A town taken in the World War, or given back to its owner (a null occupier, or its owner). A change of holder this way is a fall in war, so the
-    /// holder before has lost the town to the holder after (WA2). A town given back by agreement passes <paramref name="fell"/> false and is no loss.
+    /// A town taken in a war, or given back to its owner (a null occupier, or its owner): in the World War where <paramref name="war"/> is null, else
+    /// in that war of the list (Framework 0.671.0; before it, every occupation went on the World War, and none was kept with no World War fought). A
+    /// town held in any other war is let go first, so one town has one holder. A change of holder this way is a fall in war, so the holder before has
+    /// lost the town to the holder after (WA2). A town given back by agreement passes <paramref name="fell"/> false and is no loss.
     /// </summary>
-    public void Occupy(Settlement town, Faction? occupier, bool fell = true)
+    public void Occupy(Settlement town, Faction? occupier, bool fell = true, PhobosWar? war = null)
     {
-        if (worldWar == null) return;
+        Dictionary<int, Faction>? into = war != null ? war.occupiers : worldWar?.occupiers;
+        if (into == null) return;
         Faction? before = OccupierOf(town) ?? town.Faction;
-        if (occupier == null || occupier == town.Faction) worldWar.occupiers.Remove(town.ID);
-        else worldWar.occupiers[town.ID] = occupier;
+        LetGo(town.ID);
+        if (occupier != null && occupier != town.Faction) into[town.ID] = occupier;
         Faction? after = occupier ?? town.Faction;
         if (fell && before != null && after != null && before != after) NoteLoss(before, after, town.ID, Find.TickManager.TicksGame);
+    }
+
+    /// <summary>A town no longer held in any war.</summary>
+    void LetGo(int town)
+    {
+        worldWar?.occupiers.Remove(town);
+        for (int i = 0; i < wars.Count; i++) wars[i].occupiers.Remove(town);
+    }
+
+    /// <summary>
+    /// Once at each load: a town an ordinary war took while a World War was fought, which Framework 0.668.0 to 0.670.x kept on the World War, goes to
+    /// the war it was taken in (the fought war between its owner and its holder), where that war's peace settles it (WA6). A town whose owner and
+    /// holder stand opposed in the World War stays the World War's. Changes nothing a second time. How many moved.
+    /// </summary>
+    public int SortOccupations()
+    {
+        if (worldWar is not { Fought: true, occupiers.Count: > 0 } world) return 0;
+        var towns = Find.WorldObjects.Settlements.ToDictionary(static town => town.ID);
+        int moved = 0;
+        foreach (KeyValuePair<int, Faction> held in world.occupiers.ToList())
+        {
+            if (!towns.TryGetValue(held.Key, out Settlement? town) || town.Faction is not { } owner || world.Opposed(owner, held.Value)) continue;
+            if (wars.FirstOrDefault(each => each.Fought && each.Between(owner, held.Value)) is not { } war) continue;
+            world.occupiers.Remove(held.Key);
+            war.occupiers[held.Key] = held.Value;
+            moved++;
+        }
+        return moved;
     }
 
     // ---- Old losses (WA2) ----
@@ -512,6 +577,23 @@ public static class WarRelations
         if (goal == relation.baseGoodwill || !a.CanChangeGoodwillFor(b, goal - relation.baseGoodwill)) return false;
         war.before ??= new PhobosGoodwillBefore(a, b, relation.baseGoodwill, relation.kind);
         bool moved = Set(a, b, goal, null);
+        Recalculate();
+        return moved;
+    }
+
+    /// <summary>
+    /// Gives a war's pair back the goodwill and standing it had before the war set it (WA6, Framework 0.671.0), where the game lets it move, and
+    /// forgets it; the game's own thresholds then say what they become. A war that set none (one carried across) leaves goodwill to the game, and so
+    /// does a pair a World War of ours holds opposed, whose own peace gives theirs back. Never between the colony and another. Whether it moved.
+    /// </summary>
+    public static bool Restore(PhobosWar war, PhobosWorldWar? world)
+    {
+        if (war.before is not { } pair) return false;
+        war.before = null;
+        if (pair.a is not { defeated: false } a || pair.b is not { defeated: false } b || a.IsPlayer || b.IsPlayer) return false;
+        if (world != null && world.Opposed(a, b) || a.RelationWith(b, allowNull: true) is not { } relation) return false;
+        if (!a.CanChangeGoodwillFor(b, pair.goodwill - relation.baseGoodwill)) return false;
+        bool moved = Set(a, b, pair.goodwill, pair.kind);
         Recalculate();
         return moved;
     }

@@ -203,7 +203,8 @@ has **hope**:
 
 - it is at least **a quarter stronger** than the other along their border;
 - **no truce** holds between them;
-- it is **not losing** a world war (a quarter of its side's towns lost).
+- it is **not losing** a war it already fights (a quarter of its side's towns lost in a world war, or a quarter of its own towns held by
+  the enemy in any other war).
 
 The stronger declares, over the largest part of their tension. Their goodwill falls to -100, so they turn hostile. You hear of it in a
 **war news** notice, the radio log and the gazette ("War on the border"). Pirates never start one. No war begins this way with your
@@ -217,7 +218,8 @@ colony or your client states: those come later.
 | **Grudges and hard borders** (the default) | 0.5 | over old losses, and long hostile borders where a faith of conquest presses |
 | **Restless** | 0.4 | any long border pressing on another |
 
-**Wars may begin among the world's factions** (on) turns it off: no new war between other factions, though wars already begun go on.
+**Wars may begin among the world's factions** (on) turns it off: no new war between other factions, though wars already begun go on
+until they end.
 
 **Gotcha:** in a game that never had RimPacts, once the first war begins, **only the wars on the list count as wars**. Two factions that are
 hostile but not at war no longer count as at war for the economy's war days, strikes from the sky or supply contracts. A game moved off
@@ -234,6 +236,29 @@ the peace**; nothing is razed, and its people stay.
   its supplies is besieged. It counts for three quarters until relieved, so it falls the sooner. The radio and the gazette tell of it.
 - **Pirates** defend their towns but never take one. **Your own homes are never fronts.**
 - **Wars carried across from RimPacts move too**, from this version on.
+
+### How a war ends
+
+Each quadrum, after the fronts move, each side of a war between two other factions is weighed. Nothing is rolled: a war ends when the
+facts say so.
+
+| What happens | When | Terms |
+| --- | --- | --- |
+| **A side is beaten** | It holds no towns, or the enemy holds almost all of them (nine in ten) | The winner keeps every town it holds |
+| **A side asks for peace** | Half its own towns are held by the enemy, or most of its towns have had hard times for two years running | The side that asked gives back what it holds; the other keeps what it holds |
+| **Both stop where they stand** | Both are worn out (a quarter of their towns lost, or a year of hard times) and no town has changed hands for a year | Each keeps what it holds |
+| **The side that began it offers peace** | It has what it went to war for (see below) | It keeps what it holds; the other gives back what it holds |
+
+**What the side that began it went to war for** is the cause named when it declared:
+
+- **over their border, hunger, their faiths or old ill will**: it holds a quarter of the enemy's towns that face its own;
+- **over towns lost to each other**: it has back every town it lost to the enemy, and the enemy holds none of its towns.
+
+A town kept goes to its new owner for good. A faction left with no towns at all is gone from the world. A town given back is not counted as
+a loss against anyone. Their **goodwill from before the war returns** (a war carried across from RimPacts leaves goodwill to the game), and
+they are at **truce for 60 days** (a year): no war begins between them until it ends. You hear of it in a **war news** notice, the radio log and the gazette ("Peace on the border").
+
+**Gotcha:** your colony's own wars do not end this way. You make peace at the radio desk, which comes in a later version.
 
 ### The window
 

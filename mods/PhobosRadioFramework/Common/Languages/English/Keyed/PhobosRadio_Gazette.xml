@@ -33,6 +33,7 @@
   <PhobosGazette_WarTension>Bad blood on the border: {WHO} and {WHAT} trade hard words.</PhobosGazette_WarTension>
   <PhobosGazette_WarDeclared>War on the border: {WHO} marches against {WHAT}.</PhobosGazette_WarDeclared>
   <PhobosGazette_WarBesieged>Under siege: {WHO} holds out against {WHAT}.</PhobosGazette_WarBesieged>
+  <PhobosGazette_WarSettled>Peace on the border: {WHAT} lays down its arms, and {WHO} sets the terms.</PhobosGazette_WarSettled>
   <PhobosGazette_WarCooled>The quarrel between {WHO} and {WHAT} has cooled, and the great war feared did not come.</PhobosGazette_WarCooled>
   <PhobosGazette_Robbed>A party from {PLACE} was robbed on the road, losing {SILVER} of goods.</PhobosGazette_Robbed>
   <PhobosGazette_PoorHarvest>Crops at {PLACE} grew {SHARE} less than usual this week.</PhobosGazette_PoorHarvest>

@@ -177,6 +177,50 @@ public static class WorldWarDebugActions
             : fought + " wars on our list weighed: " + fell + " towns changed hands; " + sieges + " towns held pressed or cut off.");
     }
 
+    /// <summary>A quadrum's weariness and peace for the wars on our list now (WA6): each side measured, and each war that is over ended with its terms.</summary>
+    [DebugAction(Category, "Wars: weigh weariness and make peace now, as at a quadrum's turn (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void WeighPeace()
+    {
+        if (Refused()) return;
+        int fought = WarPeace.Stands().Count;
+        int ended = WarPeace.TurnNow();
+        Say(ended < 0 ? "Weariness was not weighed: nothing changed."
+            : fought + " wars between two factions weighed: " + ended + " ended with their terms. Each side's run of hard times moved on by a quadrum.");
+    }
+
+    /// <summary>Ends a war on our list now (WA6), picked with how it ends: one side asks the other for peace, or both stop where they stand.</summary>
+    [DebugAction(Category, "Wars: end a war now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void EndWar()
+    {
+        if (Refused()) return;
+        List<WarStand> stands = WarPeace.Stands();
+        if (stands.Count == 0) { Say("No war between two factions is fought on our list (the colony's own wars end at the radio desk): nothing changed."); return; }
+        var options = stands.Select(stand => new DebugMenuOption(stand.war.a?.Name + " and " + stand.war.b?.Name, DebugMenuOptionMode.Action, () => PickEnd(stand.war))).ToList();
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
+    static void PickEnd(PhobosWar war)
+    {
+        void End(WorldWarEnd end)
+        {
+            Say(WarPeace.EndNow(war, end) ? "The war between " + war.a?.Name + " and " + war.b?.Name + " ended (" + end + "), with its terms: see the war news."
+                : "That war could not be ended here: nothing changed.");
+        }
+        var options = new List<DebugMenuOption>
+        {
+            new(war.b?.Name + " asks for peace (" + war.a?.Name + " sets the terms)", DebugMenuOptionMode.Action, () => End(WorldWarEnd.FirstWins)),
+            new(war.a?.Name + " asks for peace (" + war.b?.Name + " sets the terms)", DebugMenuOptionMode.Action, () => End(WorldWarEnd.SecondWins)),
+            new("Both stop where they stand (each keeps what it holds)", DebugMenuOptionMode.Action, () => End(WorldWarEnd.Ceasefire)),
+        };
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
+    static string Describe(WarStand stand) =>
+        "lost " + stand.a.Weariness.Lost.ToString("P0") + " and " + stand.b.Weariness.Lost.ToString("P0") + " of their own towns, hard times "
+        + stand.a.Weariness.HardRun + " and " + stand.b.Weariness.HardRun + " quadrums, fronts still " + stand.stillQuadrums + " quadrums"
+        + (stand.a.CauseAnswered || stand.b.CauseAnswered ? ", the starter's cause answered" : "")
+        + (stand.way == PeaceWay.None ? "; not ending" : "; ends at the next turn: " + stand.end + ", " + WarTensionRule.PeaceWord(stand.way));
+
     [DebugAction(Category, "Wars: what our war list holds", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void ShowList()
     {
@@ -193,8 +237,14 @@ public static class WorldWarDebugActions
         else if (store.WorldWar is { } war)
             text.Append("World War since tick ").Append(war.begun).Append(": ").Append(Describe(war.first)).Append(" against ").Append(Describe(war.second))
                 .Append("; ").Append(war.occupiers.Count).Append(" towns occupied, ").Append(war.before.Count).Append(" pairs' goodwill kept. ");
+        Dictionary<PhobosWar, WarStand> stands = WarPeace.Stands().ToDictionary(static stand => stand.war);
         foreach (PhobosWar each in store.Wars)
-            text.Append(each.a?.Name).Append(" and ").Append(each.b?.Name).Append(each.Fought ? ": at war" : ": truce until tick " + each.truceEnds).Append(". ");
+        {
+            text.Append(each.a?.Name).Append(" and ").Append(each.b?.Name).Append(each.Fought ? ": at war" : ": truce until tick " + each.truceEnds);
+            if (each.Fought) text.Append(", ").Append(each.occupiers.Count).Append(" towns occupied");
+            if (stands.TryGetValue(each, out WarStand? stand)) text.Append(", ").Append(Describe(stand));
+            text.Append(". ");
+        }
         Say(text.ToString().TrimEnd());
     }
 }

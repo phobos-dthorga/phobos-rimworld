@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.671.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **For modders**: the rules of a war's end in WarTensionRule (CauseAnswered, Ending, PeaceWord, with PeaceWay and WarSide), and WarFigures'
+  truce days (60) and cause share (a quarter); WarRelations.Restore for a war between two factions; and each war on the list keeps its own
+  occupied towns, its sides' runs of hard times and when its fronts last moved.
+
+### Fixed
+
+- **A war between two factions keeps the towns it wins**: GameComponent_PhobosWars.Occupy now takes the war a town fell in, so a town is held
+  with no world war fought, and a world war's peace no longer settles another war's towns. SortOccupations moves a save's misfiled towns
+  across once at load. A war ended another way gives its towns back.
+
 ## [0.670.1] - 2026-12-14 - Draft
 
 No setting is new or changed.
