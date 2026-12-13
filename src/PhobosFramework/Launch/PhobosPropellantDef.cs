@@ -29,4 +29,9 @@ public class PhobosPropellantDef : Def
     public Color ignitionFlashColour = Color.clear;
     /// <summary>How much humid air thickens the smoke: its puffs grow by up to this share, and grow denser by half of it, in saturated air.</summary>
     public float humidThickens;
+    /// <summary>
+    /// The coldest air, in °C, a launch on it goes in (Framework 0.663.0), for a launcher that holds for the weather; far below anything a map
+    /// has by default: no limit. Each kind's figure, and why, is beside its Def.
+    /// </summary>
+    public float coldestCelsius = -273f;
 }

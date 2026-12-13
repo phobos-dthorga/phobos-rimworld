@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.663.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Launch weather rules for the launch kit's launchers**, read from the weather the game already has, with no dice. A launcher that
+  holds for the weather keeps its Launch button greyed out, and says why: **lightning** (while a storm is overhead, and for half an
+  hour after the last of it, the real Eastern Range rule), **wind** at the pad over the launcher's limit, and air **colder** than its
+  propellant takes. A planned launch that meets a hold waits for the same window the next day, as a scrubbed launch does.
+- **Each propellant has its coldest launch**: 2 °C for aluminised solids (the solid-booster rule after Challenger), -10 °C for kerosene
+  or hydrogen with oxygen, and -9 °C for hypergolic fuels, whose nitrogen tetroxide freezes at -11.2 °C. Missiles do not hold for
+  the weather.
+
 ## [0.662.0] - 2026-12-13 - Draft
 
 One setting's description is changed; its default is not (below).

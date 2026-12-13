@@ -7,6 +7,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Phobos.Framework.Launch;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 
 namespace Phobos.Framework.Space;
@@ -55,7 +56,19 @@ public static class Orbit
 }
 
 /// <summary>Why a launcher cannot launch now, in the order it is asked.</summary>
-public enum LaunchBlock { None, NoMap, NotOnGround, NotLoaded, NoPower, Roofed }
+public enum LaunchBlock { None, NoMap, NotOnGround, NotLoaded, NoPower, Roofed, Weather }
+
+/// <summary>
+/// The weather a launcher holds for (Framework 0.663.0; docs/development/launch-kit.md, "Launch weather"): lightning, wind at the pad, and air colder than
+/// its look's propellant takes. A launcher that names none launches in any weather, as a missile does.
+/// </summary>
+public class LaunchWeatherLimits
+{
+    /// <summary>The strongest wind at the pad it launches in, in knots; 0: no limit.</summary>
+    public float windKnots;
+    /// <summary>Whether it holds while lightning is about, and for half an hour after.</summary>
+    public bool lightning = true;
+}
 
 /// <summary>A launcher's figures (D'thorga Framework 0.598.0, SK8): what rises from it, what it launches when nothing was noted, and the key it saves its load under.</summary>
 public class CompProperties_PhobosLauncher : CompProperties
@@ -67,6 +80,8 @@ public class CompProperties_PhobosLauncher : CompProperties
     /// flame and smoke, in place of <see cref="rocket"/> and the old puffs. None: the old way, so a launcher that names no look is unchanged.
     /// </summary>
     public PhobosLaunchLookDef? look;
+    /// <summary>The weather it holds for (Framework 0.663.0); none: it launches in any.</summary>
+    public LaunchWeatherLimits? weather;
     /// <summary>The rising rocket's picture for a <see cref="look"/>, pointing up the screen; empty: only its flame and smoke are seen.</summary>
     [NoTranslate] public string bodyTexPath = "";
     /// <summary>The payload launched when a load was not noted (one loaded before the launcher noted loads).</summary>
@@ -156,7 +171,34 @@ public class CompPhobosLauncher : ThingComp
         if (parent.TryGetComp<CompRefuelable>() is not { } load || load.Fuel < 1f) return LaunchBlock.NotLoaded;
         if (parent.TryGetComp<CompPowerTrader>() is { PowerOn: false }) return LaunchBlock.NoPower;
         if (parent.OccupiedRect().Cells.Any(c => c.Roofed(map))) return LaunchBlock.Roofed;
+        if (WeatherNow(map).Hold != LaunchHold.None) return LaunchBlock.Weather;
         return LaunchBlock.None;
+    }
+
+    /// <summary>The weather at the pad now, as the launch rules read it: what holds it, and the figures that say why.</summary>
+    public (LaunchHold Hold, double SinceLightning, double Knots, float Celsius) WeatherNow(Map map)
+    {
+        if (Props.weather is not { } limits) return (LaunchHold.None, double.PositiveInfinity, 0.0, 0f);
+        double since = LaunchWeather.MinutesSinceLightning(map);
+        double knots = WindRule.KnotsForGameWind(map.windManager.WindSpeed);
+        float celsius = map.mapTemperature.OutdoorTemp;
+        LaunchHold hold = LaunchRule.Hold(limits.lightning, since, knots, limits.windKnots, celsius, Props.look?.propellant?.coldestCelsius ?? -273f);
+        return (hold, since, knots, celsius);
+    }
+
+    /// <summary>The weather's hold in words, for the button and a planned launch's message.</summary>
+    protected string WeatherSays()
+    {
+        if (parent.Map is not { } map) return "";
+        var now = WeatherNow(map);
+        return now.Hold switch
+        {
+            LaunchHold.Lightning => "PhobosSpace_HoldLightning".Translate(LaunchRule.LightningMinutesLeft(now.SinceLightning).Named("MINUTES")).Resolve(),
+            LaunchHold.Wind => "PhobosSpace_HoldWind".Translate(now.Knots.ToString("0").Named("WIND"), Props.weather!.windKnots.ToString("0").Named("LIMIT")).Resolve(),
+            LaunchHold.Cold => "PhobosSpace_HoldCold".Translate(now.Celsius.ToStringTemperature("F0").Named("TEMP"), Props.look!.propellant!.label.Named("PROPELLANT"),
+                Props.look.propellant.coldestCelsius.ToStringTemperature("F0").Named("LIMIT")).Resolve(),
+            _ => "",
+        };
     }
 
     /// <summary>Why it cannot launch now, in words, or null. A mod gives its own words by overriding <see cref="Says"/>.</summary>
@@ -170,6 +212,7 @@ public class CompPhobosLauncher : ThingComp
         LaunchBlock.NotLoaded => "PhobosSpace_NotLoaded".Translate().Resolve(),
         LaunchBlock.NoPower => "PhobosSpace_NoPower".Translate().Resolve(),
         LaunchBlock.Roofed => "PhobosSpace_Roofed".Translate().Resolve(),
+        LaunchBlock.Weather => WeatherSays(),
         _ => "",
     };
 
@@ -229,3 +272,34 @@ public static class LauncherLoadPatch
         launcher.NoteLoaded(fuelThings[0]);
     }
 }
+
+/// <summary>
+/// Lightning over a map, as the launch rules need it (Framework 0.663.0): how long since the weather last had lightning in it. A weather has lightning
+/// when it makes the game's lightning flashes or strikes; the weather before the present one counts from when the present one began.
+/// <para>Cost: one look at a weather's event makers the first time it is asked about, then a dictionary read.</para>
+/// </summary>
+public static class LaunchWeather
+{
+    static readonly Dictionary<WeatherDef, bool> stormy = new();
+
+    public static bool HasLightning(WeatherDef? weather)
+    {
+        if (weather == null) return false;
+        if (!stormy.TryGetValue(weather, out bool has))
+        {
+            has = weather.eventMakers?.Any(static m => m.eventClass != null && typeof(WeatherEvent_LightningFlash).IsAssignableFrom(m.eventClass)) == true;
+            stormy[weather] = has;
+        }
+        return has;
+    }
+
+    /// <summary>Game minutes since lightning over this map; 0 while it storms, infinite when neither this weather nor the one before had any.</summary>
+    public static double MinutesSinceLightning(Map map)
+    {
+        WeatherManager weather = map.weatherManager;
+        if (HasLightning(weather.curWeather)) return 0.0;
+        if (!HasLightning(weather.lastWeather)) return double.PositiveInfinity;
+        return weather.curWeatherAge * 60.0 / GenDate.TicksPerHour;
+    }
+}
+

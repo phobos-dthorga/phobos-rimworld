@@ -75,6 +75,9 @@
     <defName>PhobosLaunch_SolidAluminised</defName>
     <label>aluminised solid propellant</label>
     <description>Ammonium perchlorate and aluminium powder in a rubbery binder. It burns white-hot, and its exhaust of aluminium oxide dust and hydrogen chloride makes a thick white column, thicker still in wet air, as the hydrogen chloride draws water into an acid mist.</description>
+    <!-- Framework 0.663.0: no launch below 2 °C, the rule for solid boosters after Challenger's O-rings failed in the cold (Rogers Commission, 1986;
+         the Space Shuttle's launch commit criteria held it at 36 °F). -->
+    <coldestCelsius>2</coldestCelsius>
     <coreColour>(1, 1, 0.95, 1)</coreColour>
     <flameColour>(1, 0.85, 0.55, 0.95)</flameColour>
     <puffColour>(0.93, 0.93, 0.91, 0.7)</puffColour>
@@ -86,6 +89,8 @@
     <defName>PhobosLaunch_Kerolox</defName>
     <label>kerosene and liquid oxygen</label>
     <description>Refined kerosene burnt with liquid oxygen. Glowing soot makes its flame orange; it leaves little smoke of its own, a dark puff as the engine starts rich, and a green flash from the igniter that lights it.</description>
+    <!-- Framework 0.663.0: valve and engine seals, and the kerosene thickening [authored]. -->
+    <coldestCelsius>-10</coldestCelsius>
     <coreColour>(1, 0.93, 0.7, 1)</coreColour>
     <flameColour>(1, 0.55, 0.15, 0.9)</flameColour>
     <puffColour>(0.72, 0.7, 0.67, 0.4)</puffColour>
@@ -100,6 +105,8 @@
     <defName>PhobosLaunch_Hydrolox</defName>
     <label>liquid hydrogen and oxygen</label>
     <description>Liquid hydrogen burnt with liquid oxygen. Its flame is almost unseen, faintly blue, and it leaves only steam, which condenses into white cloud in wet air.</description>
+    <!-- Framework 0.663.0: valve and engine seals, and ice on the cold tanks [authored]. -->
+    <coldestCelsius>-10</coldestCelsius>
     <coreColour>(0.85, 0.9, 1, 0.55)</coreColour>
     <flameColour>(0.6, 0.7, 1, 0.22)</flameColour>
     <puffColour>(0.97, 0.97, 0.98, 0.3)</puffColour>
@@ -111,6 +118,8 @@
     <defName>PhobosLaunch_Hypergolic</defName>
     <label>hypergolic propellant</label>
     <description>A hydrazine fuel and nitrogen tetroxide, which light the moment they meet. A pale orange flame, and a reddish-brown puff of nitrogen dioxide as the engine starts.</description>
+    <!-- Framework 0.663.0: nitrogen tetroxide freezes at -11.2 °C, so its lines must stay above that [textbook]; -9 °C keeps a margin [authored]. -->
+    <coldestCelsius>-9</coldestCelsius>
     <coreColour>(1, 0.9, 0.75, 0.9)</coreColour>
     <flameColour>(1, 0.68, 0.4, 0.75)</flameColour>
     <puffColour>(0.8, 0.76, 0.7, 0.4)</puffColour>

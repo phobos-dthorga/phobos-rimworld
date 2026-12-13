@@ -148,4 +148,34 @@ public class LaunchRuleTests
         Assert.Equal(2.05f, LaunchRule.TrailPersistence(-40f, 1f, 0.7f), 3);
         Assert.Equal(1.375f, LaunchRule.TrailPersistence(-5f, 1f, 0.5f), 3);
     }
+
+    [Fact]
+    public void LightningHoldsFirstAndForHalfAnHour()
+    {
+        Assert.Equal(LaunchHold.Lightning, LaunchRule.Hold(true, 0, 50, 30, -40, -10));
+        Assert.Equal(LaunchHold.Lightning, LaunchRule.Hold(true, 29.9, 0, 30, 10, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, 30, 0, 30, 10, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(false, 0, 0, 30, 10, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, double.PositiveInfinity, 0, 30, 10, -10));
+    }
+
+    [Fact]
+    public void WindThenColdHold()
+    {
+        Assert.Equal(LaunchHold.Wind, LaunchRule.Hold(true, double.PositiveInfinity, 31, 30, -40, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, double.PositiveInfinity, 30, 30, 0, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, double.PositiveInfinity, 80, 0, 0, -10));
+        Assert.Equal(LaunchHold.Cold, LaunchRule.Hold(true, double.PositiveInfinity, 5, 30, -10.5, -10));
+        Assert.Equal(LaunchHold.None, LaunchRule.Hold(true, double.PositiveInfinity, 5, 30, -10, -10));
+    }
+
+    [Fact]
+    public void MinutesLeftAfterLightningRoundUp()
+    {
+        Assert.Equal(30, LaunchRule.LightningMinutesLeft(0));
+        Assert.Equal(1, LaunchRule.LightningMinutesLeft(29.95));
+        Assert.Equal(11, LaunchRule.LightningMinutesLeft(19.5));
+        Assert.Equal(0, LaunchRule.LightningMinutesLeft(30));
+        Assert.Equal(0, LaunchRule.LightningMinutesLeft(double.PositiveInfinity));
+    }
 }
