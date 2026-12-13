@@ -189,6 +189,7 @@ Nothing else here rolls. Where RimPacts rolls (offensives, peace, alliances, eve
 | --- | --- | --- |
 | Client states may break away (CS7) | **Moderate**: a whole client can be lost, but only after seasons of readable warnings | On |
 | Towns may ask to join (CS3) | **Low**: the colony chooses; the old faction's anger is told before the choice | On |
+| How warlike the world is (WA13) [O] | **Moderate at Restless**: more wars, and more who may declare on the colony; each choice explained | Grudges and hard borders (0.5) |
 | Wars may begin among the world's factions (WA13) | **Low**: changes the world around the colony, never its homes | On |
 | Factions may declare war on the colony (WA13) [O, card 3] | **Moderate**: a wronged faction turns hostile with a cause; raids stay the storyteller's | On |
 | Moving from RimPacts (MV) | **High**: a fault could lose a faction at once | Not a setting: a one-off choice, never automatic, with a look first |
@@ -684,9 +685,9 @@ Each row answers the four questions: what it **lets** the player do, what it **s
 
 | Row | What | The four questions | Cost |
 | --- | --- | --- | --- |
-| WA1 | **Tension between neighbours** (WR2) [A]. A figure from 0 to 1 for each pair of factions with towns within the front reach of each other (40 tiles, WW5), worked out once a quadrum from facts: **the border** (how many of their towns face each other, 0.3), **hunger beside plenty** (one side's border towns in recession by the economy's verdict while the other's boom, 0.2), **old losses** (towns each has taken from the other, fading over three years, 0.3), **ideology at odds** (different primary ideoligions, 0.1) and **their goodwill** (hostile adds, allied takes away, 0.1). Each part shown where the pair is shown | **Lets** a player see a war coming and why. **Stops** wars from nowhere. **Changes** what a border town, a ruined harvest or an old conquest means. **Noticed by** the radio and gazette (WA10), and by goodwill: past half, the pair's goodwill falls a little each quadrum [A], so trade and the game's own relations feel it first | Once a quadrum, the pairs WW4 already measures |
+| WA1 | **Tension between neighbours** (WR2) [A]. A figure from 0 to 1 for each pair of factions with towns within the front reach of each other (40 tiles, WW5), worked out once a quadrum from facts: **the border** (how many of their towns face each other, full at 12, 0.3), **hunger beside plenty** (one side's border towns in recession by the economy's verdict beside the other's not in recession, 0.2), **old losses** (towns each has taken from the other, full at 4, fading over three years, 0.3), **faiths at odds** (two different faiths, one of them a faith of conquest, Supremacist or Raider, 0.1) and **their goodwill** (hostile adds, allied takes away, 0.1). A client and its patron are never a pair. Each part shown where the pair is shown. The figures as tried on the owner's world [below](#tried-on-the-owners-world-13-dec-2026) | **Lets** a player see a war coming and why. **Stops** wars from nowhere. **Changes** what a border town, a ruined harvest or an old conquest means. **Noticed by** the radio and gazette (WA10), and by goodwill: past half, the pair's goodwill falls a little each quadrum [A], so trade and the game's own relations feel it first | Once a quadrum, the pairs WW4 already measures |
 | WA2 | **Old losses, remembered** [A]. A small saved ledger per pair: each change of holder between them (`TownOwners`) adds a loss to the side that lost the town, fading over three years [A]. It also gives a war its cause when one begins over old losses | **Lets** a world carry its grudges. **Noticed by** WA1, the war's cause | One entry per pair with a loss |
-| WA3 | **A war begins** (WR2) [A]. When a pair's tension passes 0.6 and the side that would start it has **hope**: its strength along their shared front (WW5's sum) at least a quarter more than the other's, no truce between them, and no war of its own it is losing (weariness under a quarter). The stronger, more aggrieved side declares; the war's cause is the largest part of the tension ("over the border", "over old losses", "from hunger", "over faith"). No cap on wars at once: tension and hope cap them. **Permanent enemies** (pirates and the like, who can never make peace) **stay the game's hostility** [O, card 2]: they raid as the game has them do, but never start a war of ours or take towns | **Lets** wars start for reasons the player watched build. **Stops** a weighted draw of who attacks whom. **Changes** a hostile faction from a constant into a story. **Noticed by** the war list, relations (the pair turns hostile through the game's thresholds), the news | Once a quadrum, pairs past the line |
+| WA3 | **A war begins** (WR2) [A]. When a pair's tension passes **the line the player chose** (a setting, WA13: 0.5 by default [O]) and the side that would start it has **hope**: its strength along their shared front (WW5's sum) at least a quarter more than the other's, no truce between them, and no war of its own it is losing (weariness under a quarter). The stronger, more aggrieved side declares; the war's cause is the largest part of the tension ("over the border", "over old losses", "from hunger", "over faith"). No cap on wars at once: tension and hope cap them. **Permanent enemies** (pirates and the like, who can never make peace) **stay the game's hostility** [O, card 2]: they raid as the game has them do, but never start a war of ours or take towns | **Lets** wars start for reasons the player watched build. **Stops** a weighted draw of who attacks whom. **Changes** a hostile faction from a constant into a story. **Noticed by** the war list, relations (the pair turns hostile through the game's thresholds), the news | Once a quadrum, pairs past the line |
 | WA4 | **Fought by fronts** (WR3) [A]. Each war's fronts are weighed once a quadrum by WW5's rule, the two sides being each faction with its client states. **A faction at several wars splits its strength between them**, by the towns each front faces [A]. A town attacked that holds for two quadrums in a row with its supply cut is **besieged** (EC5's measure): its output falls, and it falls the sooner. Battles the colony or a client fights on a map count at once, as in a World War | **Lets** ordinary wars move without dice. **Stops** a faction fighting two wars at full strength in both. **Changes** what helping a front (goods, levies, aircraft) is worth in any war. **Noticed by** `TownHolders`, the economy, the news | Fronts of the wars on the list, once a quadrum |
 | WA5 | **What a won town becomes** [O, card 1]: **occupied until peace**, as in a World War: its holder changes, its owner does not, and the peace settles it (WA6). No razing in ordinary wars: a town falls to whoever brought most, and its people stay | **Lets** a war's gains be undone or kept at the table. **Stops** half the world razed by a second roll. **Changes** what a peace is worth. **Noticed by** `TownHolders`, the economy, the radio (a town's voice speaks for its holder) | None beyond WA4 |
 | WA6 | **Ending from exhaustion** (WR4) [A]. Each side's weariness as WW6 measures a bloc's: its starting towns the enemy holds, quadrums with most of its towns in hard times, plus **its cause answered** for the side that began it (it holds the border towns it fought for, or what it lost is back). A side past its line asks for peace; a side whose cause is answered offers it. Terms by WW7's rule: the side that asked gives back what it holds, the other keeps its occupations for good. A faction left with no towns is beaten, as now. Then a truce of **60 days, one year** [O, card 6], for the colony's wars too | **Lets** wars end the way wars do. **Stops** a quarterly peace roll. **Changes** what a blockade or a ruined harvest does. **Noticed by** the news, relations restored through the game's thresholds | Two figures per side, once a quadrum |
@@ -696,7 +697,7 @@ Each row answers the four questions: what it **lets** the player do, what it **s
 | WA10 | **Felt on the radio and in print** (WR6) [A]. A pair's tension past half, a war begun and its cause, a town besieged, a town fallen (already `TownOwners`' news), a peace and its terms, a truce's end: to the radio log's world news and the gazette's `War` kind, as slice 3's are. Flights stopping and strikes already follow `FactionWars` (the living sky). **The storyteller-picked beats** (LR17 to LR19: flights stop, then a strike, then people on the road) stay the living region's, to be built there, reading these wars | **Lets** a player follow a far war on the air. **Noticed by** the player | Per event |
 | WA11 | **Client states in wars** (WR7) [A]. A client joins the colony's war when its loyalty is above half and it has a town within reach of the foe; otherwise it stays out and says why (its governor's report). Joining weighs on its burden (CS6), as a levy does. **A war against a client** comes from tension like any war; its call for help (CS11) reaches the colony, and the colony may join it as its own war (the cause of WA7). A client declares war only on the colony's order (an ask, CS10), never by itself | **Lets** a sphere fight together, or refuse to. **Stops** clients dragged into every war. **Changes** what a loyal client is worth. **Noticed by** the client's loyalty, the foe | When a war begins or is asked |
 | WA12 | **Allies in ordinary wars** [O, card 7]: **only by treaty**, the defence treaties of the diplomacy slice (DY1); until then an ordinary war is two factions and their client states. A war that draws in many through goodwill is how a World War grows (WW4, built) | **Stops** every war growing into a tangle. **Noticed by** WW4 | None |
-| WA13 | **Two settings** [A]. **"Wars may begin among the world's factions"**, risk **low**: wars between other factions change the world around the colony, never its homes; on. Off, no war of ours begins between other factions; the colony's own wars, and wars already begun, go on. **"Factions may declare war on the colony"** [O, card 3: on], risk **moderate**: a wronged faction turns hostile with a war's cause, though it never adds raids, which stay the storyteller's; told by radio first. Off, only the colony declares | **Lets** a player who wants a quiet world, or no wars on them, say so | None |
+| WA13 | **Three settings** [A]. **"How warlike the world is"** [O, 13 Dec 2026: "This should most definitely be a setting with explanations given for each and 0.5 is the default"]: **Quiet** (0.6: wars almost only where towns were taken from each other), **Grudges and hard borders** (0.5, the default: old losses, and long hostile borders where a faith of conquest presses) and **Restless** (0.4: any pressing border, nearer RimPacts' pace), each choice explained in the settings window. **"Wars may begin among the world's factions"**, risk **low**: wars between other factions change the world around the colony, never its homes; on. Off, no war of ours begins between other factions; the colony's own wars, and wars already begun, go on. **"Factions may declare war on the colony"** [O, card 3: on], risk **moderate**: a wronged faction turns hostile with a war's cause, though it never adds raids, which stay the storyteller's; told by radio first. Off, only the colony declares | **Lets** a player who wants a quiet world, or no wars on them, say so | None |
 
 **Retired by this slice** [A]: WW4's stand-in, "hostile neighbours" (step 4's card, "until the wars slice"). A World War then grows only from
 wars on our list.
@@ -710,12 +711,44 @@ supplies (towns, distance, output, beliefs); the town lookups, relations and the
   with no towns in reach), each tension a handful of sums; the fronts of the wars on the list (WW5's rule, already measured at about 93 fronts
   for the owner's World War). Nothing per tick, nothing per frame.
 - **Moved by events**: old losses (a change of holder), the war score (a deed).
-- **Measured before and after with `perf.py`** on the owner's colony when built (ask first). **Before building**, the figures above (0.6,
-  a quarter more, three years, the parts' weights) are tried on the owner's save as slice 3's fronts were, to see how many wars they start.
+- **Measured before and after with `perf.py`** on the owner's colony when built (ask first).
+
+### Tried on the owner's world (13 Dec 2026)
+
+The owner's go: "Go ahead with the scratch run of the tension figures" [O]. A scratch run over PG22 (tick 70,931,405) read the save's index
+(482 towns, 42 factions, 153 occupied towns, RimPacts' kept pre-war goodwill), the economy's verdicts, the faiths' memes from the save
+itself, and the town kinds' sizes from the Defs (each tech level's average, weighted by commonality, rather than each town's own draw);
+distances as the game reckons them, on the kit's planet shape [C]. Not built code: the figures below are for tuning.
+
+- **Only 45 pairs of factions have towns within 40 tiles of each other** (26 between two other factions, 10 with the colony, 9 with a
+  permanent enemy, left out by card 2) [C]. Most of the world never meets.
+- **The first figures started no war at all**: the highest tension was 0.56 against a line of 0.6 [C]. Three parts were wrong, and were changed [A]:
+  - **The border** was the share of all a pair's towns that face each other, so a large faction with a long border still scored low (at most
+    0.09 of 0.3). Now facing towns count up to 12.
+  - **Faith** scored the same for every pair: every faction has its own faith, and 78 in 100 pairs share no meme at all. Now it counts only a
+    faith of conquest: 12 of 36 faiths hold Supremacist or Raider. **The colony's own faith is Supremacist** (with the Chthonian cult
+    structure), so every pair with the colony scores it [C].
+  - **Hunger** needed one side in recession facing the other booming, and only 25 towns were in recession and 17 booming (440 ordinary), so
+    it almost never fired. Now it is recession beside a neighbour not in recession.
+- **With those changes** (hope at a quarter stronger), the pairs ready for war now [C]:
+
+| Line | Other factions: past the line, with hope | Of those with hope, World War enemies | The colony: with hope, stronger than it |
+| --- | --- | --- | --- |
+| 0.6, quiet | 2, 0 | 0 | 2 (Anlium 0.71, the Cannibal Lineup 0.67) |
+| **0.5, the default** | 7, 4 | 3 | 4 (also Moinmoil 0.51, Hinistia 0.50) |
+| 0.4, restless | 10, 5 | 3 | 5 |
+
+- **What drives them** [C]: the World War's occupations (old losses) and long borders. The tensest pairs are Esdio and Moinmoil (0.80: 18
+  towns facing, 11 lost between them) and the Cannibal Lineup and the Ryūmon Protectorate (0.75: 17 lost). Pairs outside both blocs reach
+  only 0.38; pairs inside one bloc 0.53.
+- **The colony's figures are high for now**: it holds 43 towns (42 occupied in the World War), which press on many borders and count as
+  losses to their owners. At the peace they go to a client, an ally or back (WW7), and its borders shrink [A].
+- **Not yet known**: how many wars a world keeps going over years. This was one moment, mid-World War; the World War's enemies get two-year
+  truces at its peace. A run over time waits for wars of ours to run in play.
 
 ### Slice 6: the owner's answers (13 Dec 2026)
 
-Asked by card in the session; all seven as the agent leaned [O]. The options as put, the chosen one first:
+Asked by card in the session; all seven as the agent leaned [O], and an eighth after the run on the owner's world. The options as put, the chosen one first:
 
 | Card | Question | Chosen | Also offered |
 | --- | --- | --- | --- |
@@ -726,6 +759,7 @@ Asked by card in the session; all seven as the agent leaned [O]. The options as 
 | 5 (WA8) | Does the war score drift daily? | **Only by deeds**; time is felt through weariness | **Drift as RimPacts**, toward the side that has done more |
 | 6 (WA6) | The truce after a war | **One year, 60 days**, for ordinary wars and the colony's | **As RimPacts**, 15 and 7 days. **Two years**, as the World War |
 | 7 (WA12) | Do allies join ordinary wars? | **Only by treaty, later** (the diplomacy slice's defence treaties) | **Close allies join now**: allied or goodwill 75 or more, with towns in reach |
+| 8 (WA3, WA13), after the run on PG22 | How warlike the world is: the tension line a war needs | **"This should most definitely be a setting with explanations given for each and 0.5 is the default"**, in the owner's own words | The three lines as offered: 0.5 grudges and hard borders, 0.6 grudges only, 0.4 a restless world |
 
 ## An order of slices [A]
 
