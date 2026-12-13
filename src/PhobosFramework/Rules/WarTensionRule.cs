@@ -63,7 +63,8 @@ public sealed class WarFigures
     public int truceDays = 60;
     /// <summary>
     /// The share of the foe's towns facing its own that the side that began a war must hold for its cause to be answered (a border, hunger, faith or
-    /// ill will): a quarter, so a war is not over with its first town.
+    /// ill will): a quarter, so a war is not over with its first town. The owner's choice [O], by card on 14 Dec 2026: "A quarter of the foe's
+    /// facing towns".
     /// </summary>
     public float causeShare = 0.25f;
 }

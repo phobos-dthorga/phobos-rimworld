@@ -870,7 +870,7 @@ Def (`wars`), every one [A].
   now. A town of its own held by a third faction is not this war's loss.
 - **The hard-times run is saved on the war** (`PhobosWar.hardRunA`, `hardRunB`) [A], rather than in a table on the war engine as the hand-off
   suggested, since it belongs to the war and goes with it; so is when its fronts last moved (`lastMoved`).
-- **Cause answered, a reading of the design for the owner** [A] (card `wa6-cause-answered`): over the border, hunger, faith or ill will, the
+- **Cause answered** [O, the owner's card of 14 Dec 2026, "A quarter of the foe's facing towns", as the agent leaned; also offered: any one town, or half]: over the border, hunger, faith or ill will, the
   side that began it holds **a quarter of the foe's towns that face its own** (`causeShare`; a foe's town within a front's reach of one it
   holds). The hand-off leaned to any one town, but then a war would end at its first fall. Over old losses: it has back **every town it lost
   to the foe** that still stands, and the foe holds none of its towns; with none of them standing, as the other causes. A war carried across
