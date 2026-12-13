@@ -127,7 +127,7 @@ public static class IdentityCards
     /// </summary>
     public static IReadOnlyList<IdentityCard> For(Pawn pawn)
     {
-        int now = Find.TickManager?.TicksGame ?? 0;
+        int now = GameNow.Ticks();
         if (pawn == gatheredFor && gatheredVersion == Version && now - gatheredAt < FreshTicks) return gathered;
         gathered.Clear();
         gatheredFor = pawn;

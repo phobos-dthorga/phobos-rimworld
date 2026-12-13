@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.659.1] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **The game's clock is read safely while there is no game.** Eleven places that asked the game's clock or letter stack with a check
+  that could never work (the game's own shortcut fails before the check is reached when no game exists) now go through one safe
+  reader. None was known to fail in play; the same mistake in the Radio Framework broke satellite mail in new colonies (Radio 0.450.1).
+
+### For modders
+
+- GameNow.Ticks, GameNow.TicksAbs and GameNow.Letters read the clock and letter stack, answering a default while no game exists. A
+  code guard now refuses Find.TickManager?. and the like for the 23 Find getters that have no null check of their own.
+
 ## [0.659.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

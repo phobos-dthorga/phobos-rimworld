@@ -152,7 +152,7 @@ public class CompPhobosTiltrotor : VehicleComp
         Quaternion turn = Quaternion.AngleAxis(facing, Vector3.up);
         float baseY = transform.position.y;
         bool running = Running();
-        int ticks = Find.TickManager?.TicksGame ?? 0;
+        int ticks = Phobos.Framework.GameNow.Ticks();
         if (float.IsNaN(reachCells)) reachCells = Reach();
         bool noted = false;
         string nacelle = Props.nacellePath + angle + suffix;

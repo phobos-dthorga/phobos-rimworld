@@ -614,6 +614,16 @@
         "src/PhobosFramework/Computing/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "game-clock-while-no-game",
+      "rule": "A read of the game's clock or letter stack that must survive there being no game (the main menu, or a new Game building its components) goes through GameNow, never Find.TickManager?. or Find.LetterStack?.: those Find getters are Current.Game.x with no null check, so they throw before the ?. or ?? is reached (Radio 0.450.1's satellite mail fault). The same holds for the other 21 Find getters listed in the pattern, read from RimWorld 1.7's Verse.Find.",
+      "use": "GameNow.Ticks, GameNow.TicksAbs or GameNow.Letters (src/PhobosFramework/GameNow.cs); for the other getters, Current.Game?.theField",
+      "pattern": "\\bFind\\.(?:AnalysisManager|Autosaver|BattleLog|CurrentGravship|CustomXenogermDatabase|DateNotifier|EntityCodex|GameEnder|GameInfo|HiddenItemsManager|LetterStack|PlayLog|PlaySettings|QuestManager|RelationshipRecords|ResearchManager|SignalManager|StoryWatcher|StudyManager|TaleManager|TickManager|TransportShipManager|TutorialState)\\s*\\?",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

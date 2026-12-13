@@ -55,7 +55,7 @@ public static class TurretPace
     {
         if (faulted || turret?.vehicle == null) return Full;
         Pace pace = paces.GetOrCreateValue(turret);
-        int now = Find.TickManager?.TicksGame ?? 0;
+        int now = Phobos.Framework.GameNow.Ticks();
         if (now - pace.tick < RecheckTicks) return pace;
         pace.tick = now;
         try

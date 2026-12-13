@@ -29,7 +29,7 @@ public sealed class GameComponent_PhobosVersionLedger : GameComponent
     public override void FinalizeInit()
     {
         base.FinalizeInit();
-        int now = Find.TickManager?.TicksGame ?? 0;
+        int now = GameNow.Ticks();
         foreach (ModContentPack mod in LoadedModManager.RunningModsListForReading)
         {
             if (mod?.PackageId == null || !mod.PackageId.StartsWith(PackagePrefix, StringComparison.OrdinalIgnoreCase)) continue;

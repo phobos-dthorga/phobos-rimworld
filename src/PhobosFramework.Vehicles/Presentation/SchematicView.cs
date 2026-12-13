@@ -72,7 +72,7 @@ public sealed class SchematicView
     /// <summary>The view of a page, with its per-engine nodes showing engine <paramref name="engine"/> (from 0).</summary>
     public static SchematicView Build(CompPhobosVehicleSystems comp, PhobosVehicleSchematicDef page, int engine = 0)
     {
-        var view = new SchematicView(page, Find.TickManager?.TicksGame ?? 0, comp.HealthViewVersion, comp.EngineRunning, engine);
+        var view = new SchematicView(page, GameNow.Ticks(), comp.HealthViewVersion, comp.EngineRunning, engine);
         for (int i = 0; i < page.nodes.Count; i++) Fill(comp, page.nodes[i], view.Nodes[i], engine);
         view.Ambient = comp.Ambient;
         if (comp.TryGetQuantity(TurbineTemperatureQuantity, out float turbine)) view.TurbineTemperature = turbine;

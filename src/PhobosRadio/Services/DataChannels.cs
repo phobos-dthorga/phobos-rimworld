@@ -33,7 +33,7 @@ public static class DataChannels
     public static void Begin()
     {
         uses.Clear();
-        begunTick = Find.TickManager?.TicksGame ?? -1;
+        begunTick = Phobos.Framework.GameNow.Ticks(-1);
     }
 
     static int begunTick = -1;

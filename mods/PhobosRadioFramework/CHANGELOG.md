@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.450.1] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Satellite mail starts with every new colony again** (found by the night's game run of 12 Dec 2026). Since 0.398.0 the part that
+  keeps satellite mail, joint research, home printing, desk work, the sky survey and the recon pictures threw an error while a game was
+  being made, as it asked the game's clock before there was a game. A new colony then went its whole first session without it; a
+  loaded save only logged the error. It now reads the clock through D'thorga Framework 0.659.1's safe clock.
+
+### Save compatibility
+
+- Safe with saves. A colony started on 0.398.0 to 0.450.0 saved none of that state in its first session, before it was first loaded:
+  what it had then cannot be brought back, and it starts again empty, as it already did at that first load. Saves made after a load
+  were never affected.
+
 ## [0.450.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

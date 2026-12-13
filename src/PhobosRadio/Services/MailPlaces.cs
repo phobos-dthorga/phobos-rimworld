@@ -47,7 +47,7 @@ public static class MailPlaces
     {
         get
         {
-            int now = Find.TickManager?.TicksGame ?? 0;
+            int now = Phobos.Framework.GameNow.Ticks();
             if (now == allTick && Version == allVersion) return all;
             (allTick, allVersion) = (now, Version);
             all.Clear();

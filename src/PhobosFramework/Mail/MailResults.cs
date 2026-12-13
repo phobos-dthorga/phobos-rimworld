@@ -66,7 +66,7 @@ public sealed class MailResult : IExposable
         this.place = place;
         this.count = count;
         this.days = days;
-        at = Find.TickManager?.TicksAbs ?? 0;
+        at = GameNow.TicksAbs();
     }
 
     /// <summary>The line it is shown as.</summary>

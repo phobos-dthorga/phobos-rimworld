@@ -2828,7 +2828,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     void NoteTaken(Thing thing)
     {
-        int now = Find.TickManager?.TicksGame ?? 0;
+        int now = GameNow.Ticks();
         if (now != takenTick)
         {
             takenKits.Clear();
@@ -2843,7 +2843,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     internal List<TakenKit> TakeTakenKits(IEnumerable<ThingDef> defs)
     {
         var kits = new List<TakenKit>();
-        if (takenTick != (Find.TickManager?.TicksGame ?? 0)) return kits;
+        if (takenTick != (GameNow.Ticks())) return kits;
         var wanted = new HashSet<ThingDef>(defs);
         for (int i = takenKits.Count - 1; i >= 0; i--)
         {

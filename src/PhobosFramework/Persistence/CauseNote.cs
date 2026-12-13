@@ -41,7 +41,7 @@ public sealed class CauseNote : IExposable
     /// <summary>The words of a strain told in its own words; null for any other cause.</summary>
     public string? OwnWords() => kind == CauseKind.Strain && detail.StartsWith(WordsPrefix) ? detail.Substring(WordsPrefix.Length).Translate().Resolve() : null;
 
-    static int Now => Find.TickManager?.TicksGame ?? 0;
+    static int Now => GameNow.Ticks();
 
     /// <summary>A hit in words ("a bullet hit"); an unknown kind of damage reads as a plain hit.</summary>
     public string HitText() => damage != null ? "PhobosCause_HitBy".Translate(damage.label.Named("DAMAGE")) : "PhobosCause_Hit".Translate();

@@ -27,7 +27,7 @@ public sealed class Letter_PhobosMail : Letter
     /// <summary>Takes a message's letter off the screen, if it is there.</summary>
     internal static void Drop(PhobosMessage message)
     {
-        if (Find.LetterStack?.LettersListForReading.OfType<Letter_PhobosMail>().FirstOrDefault(letter => letter.message == message.id) is { } letter) Find.LetterStack.RemoveLetter(letter);
+        if (GameNow.Letters?.LettersListForReading.OfType<Letter_PhobosMail>().FirstOrDefault(letter => letter.message == message.id) is { } letter) Find.LetterStack.RemoveLetter(letter);
     }
 
     protected override string GetMouseoverText() => words;

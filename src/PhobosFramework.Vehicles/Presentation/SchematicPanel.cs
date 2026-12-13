@@ -81,7 +81,7 @@ public sealed class SchematicPanel
     /// <summary>Draws the page into <paramref name="rect"/>; <paramref name="compact"/> leaves out the legend, for the inspect tab.</summary>
     public void Draw(Rect rect, bool compact)
     {
-        int now = Find.TickManager?.TicksGame ?? 0;
+        int now = GameNow.Ticks();
         List<string> engines = Page.HasEngineTabs ? EngineFigures.Roles(Comp).ToList() : new List<string>();
         if (engine >= engines.Count) engine = 0;
         if (view == null || view.Stale(Comp, now) || view.Engine != engine) view = SchematicView.Build(Comp, Page, engine);
