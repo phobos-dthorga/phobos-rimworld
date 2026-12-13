@@ -283,6 +283,10 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   phobos_modkit python-tests --root ../../.. --json` (from `external/phobos-modkit/python`) names the slowest five to speed up
   first. The reference site step names its `inputs` and is not run again while they are unchanged since its last pass: **a new
   file it reads goes into that list in `config/gate.json`**, or a change to it goes unseen; `check-all.py --fresh` runs everything.
+- **Our Python is linted for faults by ruff** (the owner's "Yes, write the record and start the Now batch", 13 Dec 2026;
+  `docs/development/gate-improvements.md`, item 12): the gate's "python lint" step, with the rules in `ruff.toml`, each one a real
+  fault (an undefined name, a test method defined twice, a repeated key), never style. **A finding is fixed, not excused**; a rule
+  that flags right code is taken out of `ruff.toml` with the reason beside it, as B023 was. CI installs the same ruff version.
 - **The commit guard enforces it** (owner's go-ahead, 18 Nov 2026): `.githooks/pre-commit` refuses a commit whose staged files
   no full, un-narrowed passing gate run saw exactly as staged. **After cloning, run `git config core.hooksPath .githooks`**;
   never pass `--no-verify`. It cannot pass a commit that stages only part of a file: when another session has uncommitted

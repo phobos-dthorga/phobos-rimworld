@@ -1,0 +1,17 @@
+# The gate's "python lint" step (config/gate.json; docs/development/gate-improvements.md, item 12): ruff's rules that find faults,
+# never style, over our Python in scripts/, tests/ and assets/. Each rule here flags code that is wrong, so a finding is fixed,
+# never excused. B023 (a function using a loop's variable) is left out: it flags a helper called in the same round as well,
+# which is right (scripts/radio/hf_tables.py).
+target-version = "py314"
+extend-exclude = ["external", ".local"]
+
+[lint]
+select = [
+    "E9",    # the file does not parse
+    "F63",   # a comparison that is always the same: "is" with a literal, an assert on a tuple
+    "F7",    # a statement in the wrong place: break or return outside its loop or function
+    "F82",   # a name used that is never defined, or used in a function before it is set there
+    "F811",  # a name defined twice with no use between: a second test method of the same name hides the first
+    "F601",  # a dictionary given the same key twice
+    "PLE",   # pylint's errors: calls and statements that fail when run
+]
