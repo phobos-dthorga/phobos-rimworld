@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.659.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Computers share work by themselves** (your card of 13 Dec 2026, "Automatic"). A computer with no job of its own joins a job running on
+  another computer on the same data network, adding nine tenths of its own speed at it, and leaves the moment it gets a job of its own. The
+  job's pane says how many share it, and the sharer's says what it shares. Sharing comes before Help research when idle, and a sharing
+  computer draws its whole power and warms its room as if the job were its own.
+  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/computers-kit.md#shared-work-as-built-framework-0659))
+
+### For modders
+
+- CompPhobosComputerJobs gains Sharing, Helping and SharedRateOf; ComputerJobRule gains SharedShare and Shared.
+
 ## [0.658.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

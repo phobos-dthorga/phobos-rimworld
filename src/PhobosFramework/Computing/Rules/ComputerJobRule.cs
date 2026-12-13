@@ -22,6 +22,13 @@ public static class ComputerJobRule
 
     public const double TicksPerHour = 2500;
 
+    /// <summary>The share of its own speed each extra machine sharing a job adds (CK11 [authored]: nine tenths, the rest lost to splitting the work).</summary>
+    public const double SharedShare = 0.9;
+
+    /// <summary>A shared job's speed (Framework 0.659.0, CK11): its own machine's, and <see cref="SharedShare"/> of the speeds the machines sharing it would
+    /// each run it at alone.</summary>
+    public static double Shared(double ownRate, double helpersRate) => Math.Max(0, ownRate) + SharedShare * Math.Max(0, helpersRate);
+
     /// <summary>Whether a job needs more memory than the machine has.</summary>
     public static bool Short(double needGb, double haveGb) => needGb > haveGb + 1e-9;
 

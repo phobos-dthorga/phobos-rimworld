@@ -18,8 +18,9 @@ waiting to be printed as files, printed at a desktop too (Framework 0.643.0, Rad
 **The persona core analyst is built** (Framework 0.653.0, Radio Framework 0.441.0; [as built](#the-persona-core-analyst-as-built-framework-0653)): a mind
 part role, a rack's mind slot, and the game's persona core as the part. **The rogue persona core is built** (Framework 0.656.0, Radio Framework 0.446.0;
 [as built](#the-rogue-persona-core-as-built-framework-0656)), behind a setting that starts off. **Track prediction is built** (Radio
-Framework 0.448.0; [as built](#track-prediction-as-built-radio-framework-0448)), from the owner's fourth round of cards. Not built: what crosses
-the way out (the rest of slice 6's second part), arrays (its third), shared work (the rest of slice 7),
+Framework 0.448.0; [as built](#track-prediction-as-built-radio-framework-0448)), from the owner's fourth round of cards. **Shared work is built**
+(Framework 0.659.0; [as built](#shared-work-as-built-framework-0659)), the rest of slice 7. Not built: what crosses
+the way out (the rest of slice 6's second part), arrays (its third),
 a satellite's memory fitted before launch (the owner's answer of 13 Dec 2026, [below](#the-owners-cards-of-13-dec-2026)),
 and MS15's measured cost. The owner's cards of 13 Dec 2026 are [below](#the-owners-cards-of-13-dec-2026). Rows CK1 to CK39 (computers) and MH1
 to MH8 (machine heat). Both rounds of the owner's cards of 10 Dec and the build order are in
@@ -133,8 +134,8 @@ changes. What the rule does to each:
 **What this means for a disk's data** [O, the owner's card of 12 Dec 2026, "Decide when arrays (CK37) are built"; not the agent's
 lean, which was to let the setting reach disks for good]: under the model, "Parts of working machines wear" off means nothing wears
 through use, so **until arrays are built, disks follow the wear setting like every part**: with it off a disk never fails of age and
-loses no data that way, while fire, a raid or a hit still can. **When CK37 (arrays) is built, the question is put to the owner again**,
-with RAID as the player's insurance in view. The owner's card of 10 Dec 2026 gave data loss no setting of its own, and that still
+loses no data that way, while fire, a raid or a hit still can. **Asked again on 13 Dec 2026, with RAID as the player's insurance in view,
+the owner chose "Follow the wear setting"** (the fifth round, [below](#the-owners-cards-of-13-dec-2026)): so it stays so once arrays are built. The owner's card of 10 Dec 2026 gave data loss no setting of its own, and that still
 holds: no setting is added.
 
 ## The machine: a chassis with slots (CK1 to CK9)
@@ -399,6 +400,14 @@ the kit's storage parts at the silo, a bigger memory costing more, by a fitting 
 **Not built yet**; it touches satellite saves, and its own cards come first (which parts fit, and how the existing satellite upgrades move onto the
 step).
 
+The fifth round, for shared work, arrays and slice 9, on 13 Dec 2026 (asked by the session that built track prediction):
+
+| Question | The owner's choice | The other options offered |
+| --- | --- | --- |
+| **How a job comes to be shared** (CK11: each extra machine adds nine tenths of its speed [authored]) | **Automatic** (the agent's lean): a job spreads by itself to any idle computer on the same network, and pulls back when that machine gets its own work; the queue page shows how many share it | **By hand, per job** (a Share button on each job). **Automatic, with a per-job "keep on one machine"** |
+| **Failed disks, once arrays come** (CK37; asked again, as the card of 12 Dec 2026 asked) | **Follow the wear setting** (the agent's lean): with "Parts of working machines wear" off no disk fails of age; fire, raids and hits can still lose data, so arrays still matter. No new setting | **Disks always wear**, whatever the setting. **Always wear once arrays exist** (follow the setting until the array research is done) |
+| **Overhearing wireless** (slice 9, CK22 to CK27) | The owner's words, in place of a choice: **"Perhaps we can create a codebook(s) for this?"** So a wireless network is sealed by **code books**, as radio mail is (ML28 in [radio mail](radio-mail.md)): unsealed, what crosses it can be overheard as plain mail can, under that setting; sealed, it cannot. How a network takes its book (one at the access point, one for each device, or one for the network's router) is for slice 9's own cards | **Follow the plain-mail setting** (the agent's lean). **Its own setting** |
+
 ## The persona core analyst, as built (Framework 0.653)
 
 The third far-future project, on Framework 0.653.0 and Radio Framework 0.441.0, with the owner's cards above. Figures and placements are the
@@ -526,13 +535,27 @@ kilobytes, so a store with one disk holds some 500 close looks or millions of le
 its pictures; the full-store setting matters most for satellites, whose memories are 16 MB to 2 GB.
 
 **Still to do in slice 6's second part** [A, the plan]: **what crosses the way out** (CK18, CK28), another home fetching a file from this
-one. Its third part: arrays (CK16, CK37), with the
-failed-disk question put to the owner again.
+one. Its third part: arrays (CK16, CK37); the failed-disk question is answered (disks follow the wear setting).
 
 **CK18 as it stands** [C, the code]: **a file sent from one home to another goes by the home-to-home data mail**
 ([radio data links](radio-data-links.md)) and **ends on the receiving home's store**: a print through `HomePrinting`, mail that carries
 a file through `PhobosMail`, each by `DataFiles.Arrive`, so the receiving store's full-store setting applies to it. Nothing here copies a
 file between homes at once. What is still to build is the other way round: another home **fetching** a file from this one's store.
+
+## Shared work, as built (Framework 0.659)
+
+The rest of slice 7: CK11's shared work, with the owner's card of 13 Dec 2026, "Automatic" (the fifth round, [above](#the-owners-cards-of-13-dec-2026)).
+Row 2447. Placements are the agent's [A] unless marked.
+
+| Piece | As built |
+| --- | --- |
+| **Who shares** | At each look of a computer with a running job, every other of the colony's computers **on the same data network** that has no job of its own, runs, could run this job (its speed at it above nought), and is not sharing another job counted in the last two looks. **The first running job to look takes a free machine** [A]: no balancing between two jobs that both want one |
+| **How much it adds** | `ComputerJobRule.Shared`: the job's own machine's speed, plus **nine tenths** [authored, CK11] of the speed each sharer would run it at alone, with the sharer's own memory, graphics and mind. A job is never slower for being shared |
+| **When it leaves** | The moment it is given a job of its own: the job it shared is settled first at the speed it had with it. A sharer that joined since the job's last look counts from that look [simplification: at most a look, 250 ticks, apart]. When the shared job ends, its sharers go back to idle or research help at their next look |
+| **What it costs the sharer** | It is busy: its whole draw, its room's warming and its parts' wear, as if the job were its own. **Sharing comes before Help research when idle** [A] |
+| **What the player sees** | The job's line: "Shared with N more computers on its network"; the sharer's line: "No job of its own: sharing ... with ..., until it gets one" |
+| **Its cost** | At each look (every 250 ticks) of a computer with a job, one walk of its network's ports and a speed sum for each idle computer on it; nothing more for a computer with no job |
+| **Where it lives** | `CompPhobosComputerJobs.Gather`, `SharedRateOf` and `Helping`; the sum in `ComputerJobRule.Shared`, with tests |
 
 ## Jobs and research help, as built (Framework 0.649)
 
@@ -543,7 +566,7 @@ round above). Placements and figures are the agent's [A] unless marked.
 | --- | --- |
 | **A job** (CK10) | `Computing/Rules/ComputerJobRule.cs`, game-free with tests: speed is the machine's work an hour, times its graphics' multiplier for a wide job, a quarter without its memory (CK4 [authored]), times the share of full speed the shared model gives it (heat, wear, nought while stopped); a job keeps its units done and the tick it was settled to, as a transfer does |
 | **Kinds of job are Defs with a worker** (CK12) | `PhobosComputerJobDef` (work, memory, wide, standing, the kind of notice that tells of its end) and `ComputerJobWorker` (still wanted, finish, offers for the player to add, a standing kind's work) in `Computing/ComputerJobs.cs`, open to other mods. **Research help** is the first kind; the recon work-up the second |
-| **A queue per machine** (CK11) | `CompPhobosComputerJobs` on the desktop and the rack: one job at a time, in order; **Add a job** (the kinds' offers), **Queue** (run one first, or cancel it), and the pane's line: what runs, how far, how long left, and why it is slow ("short of memory", "stopped"). Settled at each look and whenever the queue changes. `ComputerJobKinds.Best` picks the working computer of a home that would have a job done soonest, for work that queues itself. **Shared work across a network** (nine tenths a machine [authored]) is not built yet |
+| **A queue per machine** (CK11) | `CompPhobosComputerJobs` on the desktop and the rack: one job at a time, in order; **Add a job** (the kinds' offers), **Queue** (run one first, or cancel it), and the pane's line: what runs, how far, how long left, and why it is slow ("short of memory", "stopped"). Settled at each look and whenever the queue changes. `ComputerJobKinds.Best` picks the working computer of a home that would have a job done soonest, for work that queues itself. **Shared work across a network** is built in Framework 0.659.0 ([as built](#shared-work-as-built-framework-0659)) |
 | **Busy and idle** (CK9; a behaviour change) | **A computer draws its parts' whole draw while a job runs, and its idle third only while it has nothing to do**, replacing the "idle until jobs come" of 12 Dec 2026, so a busy machine warms its room and its heat stages come into play. The fitting window's heat and chip figures are now at work, the most a machine reaches |
 | **Research help** (CK29; the owner's cards) | `ResearchHelpWorker`, a standing kind, behind **Help research when idle** on each computer: while nothing is queued, the current project, if it is of the industrial age or later and not of knowledge from the unknown [A], gains 5 points for each 100 units of work, reckoned as a researcher's are (the storyteller's research speed, the project's cost for the colony's age, the dev setting), until **machines have done a quarter of it**, a tally kept per project (`GameComponent_PhobosMachineResearch`) however many computers help. **The switch starts off** [A], so no computer in a colony draws more until asked; whether it should start on is in `config/decisions.json` |
 | **Its notices** | On [the notice layer](notices.md): **research help** when machines have done their share of a project, and **computer jobs short of memory** once for each job that starts short; a finished job by its kind's notice (one sender per kind of job, the owner's card) |

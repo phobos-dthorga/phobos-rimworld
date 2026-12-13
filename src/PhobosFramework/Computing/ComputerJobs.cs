@@ -135,6 +135,12 @@ public class CompPhobosComputerJobs : ThingComp
     bool busy;
     string standingLine = "";
     CompPhobosMachine? machine;
+    /// <summary>Shared work (Framework 0.659.0, CK11; the owner's card of 13 Dec 2026, "Automatic"): the computer whose running job this one shares while
+    /// it has none of its own, and when that one last counted it; and the computers sharing this one's running job, as its last look found them. Not
+    /// saved: each look finds them again.</summary>
+    CompPhobosComputerJobs? helping;
+    long helpingAt;
+    readonly List<CompPhobosComputerJobs> helpers = new();
 
     public IReadOnlyList<ComputerJob> Jobs => jobs;
 
@@ -163,7 +169,51 @@ public class CompPhobosComputerJobs : ThingComp
         Look();
     }
 
-    /// <summary>Work units an hour this job runs at here now.</summary>
+    /// <summary>How many other computers share its running job (Framework 0.659.0).</summary>
+    public int Sharing => helpers.Count;
+
+    /// <summary>The computer whose running job this one shares now, while it has none of its own (Framework 0.659.0); null when it shares none.</summary>
+    public CompPhobosComputerJobs? Helping => HelpingAt(Find.TickManager.TicksGame);
+
+    CompPhobosComputerJobs? HelpingAt(long now)
+    {
+        if (helping == null) return null;
+        if (jobs.Count == 0 && helping.parent.Spawned && helping.jobs.Count > 0 && now - helpingAt <= 2L * GenTicks.TickRareInterval) return helping;
+        helping = null;
+        return null;
+    }
+
+    /// <summary>The speed a job runs at here now with the computers that share it (<see cref="ComputerJobRule.Shared"/>).</summary>
+    public double SharedRateOf(ComputerJob job)
+    {
+        double others = 0;
+        foreach (CompPhobosComputerJobs other in helpers) others += other.RateOf(job);
+        return ComputerJobRule.Shared(RateOf(job), others);
+    }
+
+    /// <summary>
+    /// Finds the computers that share its running job (Framework 0.659.0, CK11): every other of the colony's on its data network that has no job of its own,
+    /// runs, could run this one, and shares no other job counted since. The first running job to look takes a free machine [A]. Cost: a walk of the
+    /// network's ports at each look of a computer with a job.
+    /// </summary>
+    void Gather(ComputerJob job, long now)
+    {
+        int before = helpers.Count;
+        helpers.Clear();
+        if (RateOf(job) > 0 && parent.GetComp<CompPhobosDataPort>()?.Network(out _) is { } network && parent.Map?.GetComponent<MapComponent_PhobosDataNet>() is { } net)
+            foreach (CompPhobosDataPort port in net.On(network))
+            {
+                if (port.parent == parent || port.parent.Faction != Faction.OfPlayer || port.parent.GetComp<CompPhobosComputerJobs>() is not { } other) continue;
+                if (other.jobs.Count > 0 || other.HelpingAt(now) is { } elsewhere && elsewhere != this || other.RateOf(job) <= 0) continue;
+                (other.helping, other.helpingAt) = (this, now);
+                helpers.Add(other);
+            }
+        if (helpers.Count != before && Seen.Wants("computing.job-shared", parent, helpers.Count > before ? "more" : "fewer"))
+            Seen.Note("computing.job-shared", parent, job.label + " on " + parent.LabelShort + " with " + helpers.Count + " more", helpers.Count > before ? "more" : "fewer",
+                new[] { new KeyValuePair<string, double>("machines", helpers.Count + 1) });
+    }
+
+    /// <summary>Work units an hour this job runs at here now, on this machine alone.</summary>
     public double RateOf(ComputerJob job)
     {
         ComputerSums sums = Sums;
@@ -207,6 +257,7 @@ public class CompPhobosComputerJobs : ThingComp
             bool was = busy;
             busy = false;
             standingLine = "";
+            bool gathered = false;
             while (jobs.Count > 0)
             {
                 ComputerJob job = jobs[0];
@@ -215,7 +266,10 @@ public class CompPhobosComputerJobs : ThingComp
                     jobs.RemoveAt(0);
                     continue;
                 }
-                double rate = RateOf(job);
+                if (!gathered) Gather(job, now);
+                gathered = true;
+                // Framework 0.659.0: with the computers that share it. One that joined since the last look counts from it [simplification: a look apart].
+                double rate = SharedRateOf(job);
                 var progress = new JobProgress(job.done, job.at);
                 bool whole = ComputerJobRule.Settle(ref progress, job.work, now, rate);
                 (job.done, job.at) = (progress.Done, progress.At);
@@ -228,7 +282,14 @@ public class CompPhobosComputerJobs : ThingComp
                 Finish(job);
                 if (jobs.Count > 0) jobs[0].at = now;
             }
-            if (jobs.Count == 0) busy = Standing(now) || busy;
+            if (jobs.Count == 0 && helpers.Count > 0) helpers.Clear();
+            // Framework 0.659.0: sharing another's job, it works for it, before helping research [A].
+            if (jobs.Count == 0 && HelpingAt(now) != null)
+            {
+                busy = true;
+                standingAt = now;
+            }
+            else if (jobs.Count == 0) busy = Standing(now) || busy;
             else standingAt = now;
             if (busy) Machine?.Worked(GenTicks.TickRareInterval);
             if (busy != was && Seen.Wants("computing.busy", parent, busy ? "busy" : "idle")) Seen.Note("computing.busy", parent, parent.LabelShort, busy ? "busy" : "idle");
@@ -272,6 +333,9 @@ public class CompPhobosComputerJobs : ThingComp
     /// <summary>Puts a job on the end of the queue (or first). The queue is settled first, so what ran so far is counted at the speed it ran at.</summary>
     public void Add(ComputerJob job, bool first = false)
     {
+        // Framework 0.659.0: leaving the job it shared, that job is settled first, at the speed it had with this machine.
+        if (Helping is { } was) was.Look();
+        helping = null;
         Look();
         if (first && jobs.Count > 0) jobs[0].at = 0;
         if (first) jobs.Insert(0, job);
@@ -320,16 +384,19 @@ public class CompPhobosComputerJobs : ThingComp
         if (jobs.Count > 0)
         {
             ComputerJob job = jobs[0];
-            double rate = RateOf(job);
+            double rate = SharedRateOf(job);
             double left = ComputerJobRule.HoursLeft(job.work, job.done, rate);
             string line = "PhobosComputing_JobRunning".Translate(job.label.Named("JOB"), ((float)ComputerJobRule.Share(job.work, job.done)).ToStringPercent().Named("DONE"),
                 (double.IsInfinity(left) ? "-" : ((int)Math.Ceiling(left * ComputerJobRule.TicksPerHour)).ToStringTicksToPeriod()).Named("LEFT")).Resolve();
+            if (helpers.Count > 0) line += " " + "PhobosComputing_JobShared".Translate(helpers.Count.Named("COUNT")).Resolve();
             if (rate <= 0) line += " " + "PhobosComputing_JobStopped".Translate().Resolve();
             else if (ComputerJobRule.Short(job.memoryGb, Sums.MemoryGb))
                 line += " " + "PhobosComputing_JobShort".Translate(job.memoryGb.ToString("0").Named("NEED"), Sums.MemoryGb.ToString("0").Named("HAVE")).Resolve();
             if (jobs.Count > 1) line += "\n" + "PhobosComputing_JobsQueued".Translate((jobs.Count - 1).Named("COUNT")).Resolve();
             return line;
         }
+        if (Helping is { jobs.Count: > 0 } target)
+            return "PhobosComputing_JobHelping".Translate(target.parent.LabelShort.Named("MACHINE"), target.jobs[0].label.Named("JOB")).Resolve();
         if (standingLine.Length > 0) return standingLine;
         // Off, without power or unable to run, it draws nothing: the machine's own lines say why.
         return Speed > 0 ? "PhobosComputing_JobsNone".Translate().Resolve() : null;

@@ -7,6 +7,17 @@ namespace PhobosFramework.Rules.Tests;
 public class ComputerJobRuleTests
 {
     [Fact]
+    public void Each_machine_sharing_a_job_adds_nine_tenths_of_its_speed()
+    {
+        Assert.Equal(100, ComputerJobRule.Shared(100, 0), 6);
+        Assert.Equal(190, ComputerJobRule.Shared(100, 100), 6);
+        Assert.Equal(370, ComputerJobRule.Shared(100, 300), 6);
+        // Its own machine at nought leaves the sharers' share (the kit gathers none then), and a share never takes speed away.
+        Assert.Equal(90, ComputerJobRule.Shared(0, 100), 6);
+        Assert.Equal(100, ComputerJobRule.Shared(100, -5), 6);
+    }
+
+    [Fact]
     public void A_plain_processor_does_a_wide_look_in_half_an_hour()
     {
         // CK10: a recon wide look is 50 units and 2 GB; a plain processor 100 units an hour; 8 GB of memory.

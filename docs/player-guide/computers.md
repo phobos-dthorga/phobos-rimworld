@@ -105,6 +105,10 @@ whether **the oldest picture goes** (the default, as before) or **no new picture
 - **A computer does one job at a time**, in the order they were given. Its pane says what it is working on, how far it has come, how
   long is left, and why it is slow: **short of memory** (it runs at a quarter of its speed), or stopped.
 - **Add a job** gives it work of your choosing; **Queue** lets you run a waiting job first, or cancel one.
+- **Computers share work by themselves**: a computer with no job of its own joins a job running on another computer **on the same data
+  network**, adding **nine tenths of its own speed** at that job (its own memory and mind count). The job's pane says how many share it;
+  the sharer's pane says what it is sharing. It leaves the moment it gets a job of its own. Sharing comes before **Help research when
+  idle**, and a sharing computer draws its whole power and warms its room as if the job were its own.
 - **A job needs its memory free**: one that needs more than the computer has runs at a quarter of its speed, and you are told once.
 - **Help research when idle**: while nothing is queued, the computer works on your current project, if it is of the industrial age or
   later. **100 units of work make 5 points**: a plain processor gives 5 points an hour, a fast one 12.5, a rack of two fast ones about

@@ -715,6 +715,7 @@
     "2440": [{"key": "radio.track-predicted"}],
     "2441": [{"key": "radio.track-coming"}],
     "2442": [{"key": "radio.track-patch"}],
+    "2447": {"parts": {"shared": [{"key": "computing.job-shared", "variant": "more", "expect": {"machines": ">= 2"}}], "left": [{"key": "computing.job-shared", "variant": "fewer"}]}},
     "2416": [{"key": "radio.recon-workup-neural"}],
     "2409": {"parts": {"nothing changed": [{"key": "radio.recon-workup-compared", "variant": "same"}], "what changed": [{"key": "radio.recon-workup-compared", "variant": "changed"}]}},
     "2408": {"parts": {"queued by itself": [{"key": "radio.recon-workup-queued"}], "worked up": [{"key": "radio.recon-workup"}]}},
