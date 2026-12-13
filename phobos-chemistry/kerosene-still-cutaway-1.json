@@ -1,0 +1,51 @@
+{
+  "file": "kerosene-still-cutaway-1.png",
+  "sha256": "2ca7592a20fadbc6366d135ff38bcf9018723bd58dbd6cd1bd2a9c7f4e456a56",
+  "date": "2026-12-13T16:49:50",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's KEROSENE STILL, which boils fuel and catches its middle cut as rocket kerosene, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a squat upright FEED TANK painted dull rust red, cut open, with a hinged hatch lid on top; a pipe leaves its foot to the right through a small round closed pump into the kettle. CENTRE, the largest: a wide squat KETTLE cut open, with thick steel walls and a jacket of pale quilted lagging, and a coil of copper heating element across its floor, drawn in front of its hollow as four neat flat horizontal tubes; a ribbed closed electric heater box stands against its left side. Standing on top of the kettle and opening into it, a tall slim DISTILLATION COLUMN cut open, as tall as the canvas allows, with five thin flat steel trays drawn across its inside at even heights, in front of its hollow. From the column's top a pipe runs right and goes into a CONDENSER: a closed horizontal steel cylinder with thin cooling fins, high up. From the condenser's lower end a pipe goes down to one square valve block, which branches to TWO upright RECEIVER DRUMS side by side, each cut open: the left one muted slate blue, the right one dull rust red. A thin pipe from the kettle's very bottom runs low along the slab to the rust red drum. Each drum has a small pipe to an open flange near its foot. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the feed tank, the inside of the kettle behind its heating coil, the whole inside of the column behind its trays, and the inside of each receiver drum. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey column, worn grey steel with rivets and bolted flanges, pale quilted lagging, copper coil, one muted slate blue drum, two dull rust red vessels, pale concrete, one small faded safety-orange band on the condenser pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/rocket-fuel-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2256,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 720
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3628
+  },
+  "cost_usd": 0.057,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 39.1,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "cryogenic-air-plant-map-1.png",
+  "sha256": "b32d9bd9047045704e38732bcf660cbff3a180c08c6ae4418b847d5cec875837",
+  "date": "2026-12-13T16:50:37",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's CRYOGENIC AIR PLANT, which chills air until it turns liquid and boils off its nitrogen to leave liquid oxygen. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) UPPER RIGHT, the largest: the flat square roof of a tall COLD BOX, a steel cabinet seen from straight above as a big square of pale blue-grey ribbed steel panels with bolted seams and a small square access hatch. (2) UPPER LEFT: an AIR COMPRESSOR: a round snail-shell shaped steel casing beside a ribbed motor body, with a round drum-shaped air filter with pleats. (3) LOWER LEFT: the round tops of TWO small equal upright PURIFIER VESSELS side by side, worn grey steel, each a perfect circle with a ring of bolts, joined to the compressor and the cold box by short pipes. (4) LOWER RIGHT: the large domed round top of an upright STORAGE TANK for liquid oxygen, glossy white with a pale sky blue band round it and a small round valve cluster at its centre, seen as ONE PERFECT CIRCLE with no side wall. One capped pipe flange points right at the right edge. Between the purifiers and the tank, an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale blue-grey cold box, worn grey steel, a glossy white tank with a pale sky blue band, pale concrete, one small faded safety-orange band on the right flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, frost, mist, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/rocket-fuel-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1571,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 547
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3327
+  },
+  "cost_usd": 0.0636,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 46.7,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+      "sha256": "6ee88b1cc397c1cd14edf90d847db949a787d03c826fcbea5b66151424c5ed21",
+      "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
