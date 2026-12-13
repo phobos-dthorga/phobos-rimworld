@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A rocket's propellants (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD1 and FD2): the kerosene still and the cryogenic air plant make them,
+       and a launch silo fuels its rocket with them while D'thorga Chemistry is in the game. One of each is a kilogram, in a stainless steel flask (agent's choice).
+       Prices and stack sizes are authored. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRocketKerosene</defName>
+    <label>rocket kerosene</label>
+    <description>Kerosene cut narrow from chemfuel and kept clean, in a steel flask. A rocket burns it in liquid oxygen. Like any fuel it burns, and a flask in a fire bursts.</description>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/RocketKerosene</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>25</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>4</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>1.1</explosiveRadius>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <explosiveExpandPerStackcount>0.05</explosiveExpandPerStackcount>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <startWickHitPointsPercent>0.333</startWickHitPointsPercent>
+        <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+        <preExplosionSpawnChance>1</preExplosionSpawnChance>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosLiquidOxygen</defName>
+    <label>liquid oxygen</label>
+    <description>Oxygen chilled until it runs, pale blue, at minus 183 °C, in a vacuum flask. However well the flask is made, a little boils away each day through its neck, so make it near the time it is needed.</description>
+    <tickerType>Long</tickerType>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/LiquidOxygen</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>25</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>3</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <!-- 1.5 % a day: a small vacuum flask's loss, near the 1 to 3 % a day that small dewars are sold with (agent's figure). -->
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosFlaskBoilOff"><sharePerDay>0.015</sharePerDay></li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
@@ -14,8 +15,18 @@ public class PlantGood
     public float kilograms;
     /// <summary>Not brought until the player says so: marble makes lime as limestone does, and is worth more.</summary>
     public bool startOff;
+    /// <summary>What one of it is made of, by mass, when it is more than the hatch's one substance (Framework 0.669.0): chemfuel is a light, a middle and a
+    /// heavy cut. Each names the hatch's substance or one of its <see cref="PlantHatch.with"/>. None: all of it is the hatch's substance.</summary>
+    public List<PlantGoodPart> mixture = new();
 
     public double Kilograms => kilograms > 0f ? kilograms : thing?.BaseMass ?? 0f;
+}
+
+/// <summary>One substance of a <see cref="PlantGood"/> that is a mixture, and its share of the good by mass.</summary>
+public class PlantGoodPart
+{
+    [NoTranslate] public string substance = "";
+    public float share;
 }
 
 /// <summary>
@@ -26,6 +37,9 @@ public class PlantHatch
 {
     [NoTranslate] public string vessel = "";
     [NoTranslate] public string substance = "";
+    /// <summary>More substances that are the same goods (Framework 0.669.0): counted with <see cref="substance"/> in the store, and taken out with it. A still's
+    /// chemfuel holds its light and heavy cuts as well as its middle one.</summary>
+    [NoTranslate] public List<string> with = new();
     /// <summary>What is brought, the first that can be had first; or, for an outlet, the one thing that comes out.</summary>
     public List<PlantGood> goods = new();
     /// <summary>Goods come out here.</summary>
@@ -46,6 +60,30 @@ public class PlantHatch
         if (goods.Count == 0 || goods.Any(good => good.thing == null)) yield return who + " names no goods, or goods that are not there";
         if (gives && goods.Count != 1) yield return who + " gives more than one kind of thing";
         if (goods.Any(good => good.thing != null && good.Kilograms <= 0)) yield return who + " has goods that weigh nothing";
+        foreach (string other in with.Where(other => !plant.substances.Contains(other))) yield return who + " counts " + other + ", which the plant has not";
+        foreach (PlantGood good in goods.Where(good => good.mixture.Count > 0))
+        {
+            if (good.mixture.Any(part => part.substance != substance && !with.Contains(part.substance)))
+                yield return who + " has " + good.thing?.defName + " made of a substance the hatch does not count";
+            if (Math.Abs(good.mixture.Sum(part => part.share) - 1f) > 0.001f) yield return who + " has " + good.thing?.defName + " whose shares do not make one";
+        }
+    }
+
+    /// <summary>Every substance counted as these goods, the hatch's own first.</summary>
+    public List<int> Substances(PlantRun run)
+    {
+        var all = new List<int> { run.SubstanceOf(substance) };
+        foreach (string other in with) all.Add(run.SubstanceOf(other));
+        return all;
+    }
+
+    /// <summary>The shares by mass of one good over <see cref="Substances"/>, or null where it is all the hatch's substance.</summary>
+    public List<double>? Shares(PlantGood? good)
+    {
+        if (good == null || good.mixture.Count == 0) return null;
+        var shares = new List<double>();
+        foreach (string name in new[] { substance }.Concat(with)) shares.Add(good.mixture.Where(part => part.substance == name).Sum(part => (double)part.share));
+        return shares;
     }
 }
 

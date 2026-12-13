@@ -1,6 +1,6 @@
 # Fractional distillation: crude oil split into its cuts, in D'thorga Chemistry (13 Dec 2026)
 
-**Status (13 Dec 2026):** designed, nothing built. **The owner's cards of 13 Dec 2026 are answered** ([below](#the-owners-cards-of-13-dec-2026)); the slices wait for their pictures.
+**Status (14 Dec 2026):** **FD1 to FD3 built** in D'thorga Chemistry 0.3.0 and Framework 0.669.0 ([as built](#fd1-to-fd3-as-built)); FD4 to FD7 designed only. **The owner's cards of 13 Dec 2026 are answered** ([below](#the-owners-cards-of-13-dec-2026)).
 
 **Where it came from:** the owner, 13 Dec 2026, asked where rocket kerosene should come from (for [rocket fuel from your
 chemistry](launch-kit.md)): "I've sort of been wanting to add petrochemical fractional distillation for a while. But if we do this, what
@@ -102,6 +102,36 @@ Each new building needs its picture before it ships ("whole before first test", 
 | FD5 | **Asphalt floors**, then roads where Rails and Roads of the Rim is active | FD4 |
 | FD6 | **Hydrogen from naphtha** by steam reforming, for the ammonia chain | FD4 |
 | FD7 | **The deep column** in the deep preset: furnace, trays, reflux, movable cut points | FD4 |
+
+## FD1 to FD3 as built
+
+Chemistry 0.3.0 and Framework 0.669.0, 13 and 14 Dec 2026. The figures are what the tuning test `RocketFuelPlantTests` measures on the
+shipped blueprints, fed as haulers feed them [code]; every size, rating and set point behind them is authored [A].
+
+| Machine | Makes | Purity | Power | Other |
+| --- | --- | --- | --- | --- |
+| **Kerosene still** (3 by 2) | 20.9 kg of rocket kerosene a day | 93.5 % kerosene | 1.93 kW (2.4 kWh/kg) | 116 kg of chemfuel a day back, of about 137 in |
+| **Cryogenic air plant** (3 by 3) | 31.4 kg of liquid oxygen a day | 97.1 % oxygen | 4.15 kW (3.2 kWh/kg) | 209 kg of nitrogen a day out by pipe, with a little oxygen |
+
+- **Chemfuel is three compounds** [A]: 30 % heptane (the light cut), 45 % dodecane (kerosene) and 25 % hexadecane (the heavy cut) by mass,
+  0.8 kg to a unit. Each liquid is placed from its vapour to boil at its compound's own boiling point with its heat of boiling there
+  (NIST Chemistry WebBook), and liquid oxygen and nitrogen likewise. A hatch's goods may now be such a mixture (Framework).
+- **The still**: kettle (2.4 kW heater to 275 °C), column (jacket to 205 °C) with reflux, condenser's first pass (135 °C), a **side
+  stripper** at 140 °C that boils the light cut back out of the kerosene (as a refinery's kerosene draw has), and a tail. The stripper
+  returns its heavy cut to the kettle, and its draw **holds back 90 % of the heavy cut**: a few vessels stand for a column's many trays,
+  and this share is the trays' work [A]. Without it the drum was about 62 % kerosene.
+- **The air plant**: compressor to about 6 bar, the main heat exchanger as two vessels, a high-pressure column cooled by the expansion
+  turbine (0.8 kW of cold, set to -181 °C, 35 % of Carnot), a low-pressure column, its lowest trays and its sump. The sump is boiled by the
+  high-pressure column (the condenser-reboiler) and its drain **holds back 97 % of the liquid nitrogen**, the same simplification [A]: with
+  one well-mixed vessel for each stage, the tank was 58 % oxygen without it. **Argon is left out** of the air it takes: with no liquid of
+  its own it built up in the column [A].
+- **Boil-off**: 1.5 % a day in a stack of flasks, worked out exactly over time (BoilOffRule) [A]. The silo's tank keeps it: a store
+  keeps the weather's heat and nothing reacts in it, a gameplay simplification.
+- **FD3**: Chemistry patches two tanks (a small plant with hatches) and the Framework's new launch propellant part onto the Radio's silo:
+  **40 kg of rocket kerosene and 100 kg of liquid oxygen a launch** [A], near the 2.6 to 1 kerosene engines burn them in. The silo says
+  which is short and by how much (LaunchBlock.NotFuelled), and spends them as it launches. Without Chemistry the patch matches nothing.
+- **A next game** would need only the propellant part's two lines in its launcher, and its own plant for the tanks: the part reads
+  any plant's stores.
 
 ## Limits and unknowns
 

@@ -7,7 +7,8 @@ pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts
 (a ring's hole) goes too, unless art_plan.white_goods is true, as for things that are white themselves. With "square": true a piece is centred in a square, as the
 game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it; "turn" turns the piece that many degrees clockwise (90, 180
 or 270), where it lies on its machine another way than it was drawn. With art_plan.cut "ai" the sheet is cut as the sprite exporter cuts a master, through the
-background AI's masks, for a sheet whose background came out dark rather than white (run clean_backgrounds.py masks first). --to writes them all in a folder for looking at, with no records. The master is never changed.
+background AI's masks, for a sheet whose background came out dark rather than white (run clean_backgrounds.py masks first). A sheet the generator made
+transparent itself (13 Dec 2026: gpt-image-2 chose it for the rocket fuel goods) is cut by its own alpha, whatever art_plan.cut says. --to writes them all in a folder for looking at, with no records. The master is never changed.
 """
 import argparse
 import datetime as _dt
@@ -49,6 +50,15 @@ def objects(picture, columns, rows):
         bounds = Image.fromarray((own[..., 3] >= FAINT).astype(np.uint8) * 255).getbbox()
         found.append(Image.fromarray(own).crop(bounds) if bounds else None)
     return found
+
+
+def transparent(source):
+    """The sheet itself, where the generator gave it a real transparent background: more than a fifth of it fully clear."""
+    picture = Image.open(source)
+    if picture.mode != 'RGBA':
+        return None
+    alpha = np.asarray(picture)[..., 3]
+    return picture.copy() if (alpha == 0).mean() > 0.2 else None
 
 
 def ai_cut(source):
@@ -98,12 +108,13 @@ def main(argv=None):
     entry = next(e for e in json.loads(request_file.read_text(encoding='utf-8')) if e['name'] == name)
     plan = entry['art_plan']
     source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
-    picture = ai_cut(source) if plan.get('cut') == 'ai' else painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))[0]
+    own = transparent(source)
+    picture = own if own is not None else ai_cut(source) if plan.get('cut') == 'ai' else painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))[0]
     parts = objects(picture, *plan['sheet'])
     if len(plan['pieces']) != len(parts):
         raise SystemExit(f'{name} has {len(parts)} squares and art_plan.pieces names {len(plan["pieces"])}')
     made = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
-    how = "through the background AI's masks" if plan.get('cut') == 'ai' else 'by colour alone'
+    how = 'by its own transparency' if own is not None else "through the background AI's masks" if plan.get('cut') == 'ai' else 'by colour alone'
     for number, (piece, part) in enumerate(zip(plan['pieces'], parts), 1):
         if piece is None or (args.only and args.only != piece['name']):
             continue

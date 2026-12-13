@@ -1,0 +1,26 @@
+[
+  {
+    "name": "rf-kerosene-still",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [281, 282, 283],
+    "loop": true,
+    "prompt": "A small industrial still boiling fuel in a closed steel kettle: a low, soft rolling boil of thick liquid, a faint steady electric heater hum, and now and then a gentle trickle of liquid running through a pipe into a drum, heard from a few metres away. Low pitched, even and unbroken, no high whine, no hiss bursts. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "why": "S257, the kerosene still boiling (loop) (docs/development/fractional-distillation.md, FD1). Candidates only, 13 Dec 2026: nothing is wired until the owner picks",
+      "sound": "S257"
+    }
+  },
+  {
+    "name": "rf-cryogenic-air-plant",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [281, 282, 283],
+    "loop": true,
+    "prompt": "A small cryogenic air plant at work: a deep, smooth centrifugal air compressor drone, a soft steady rush of very cold gas through insulated pipes, and a faint low hum of a small expansion turbine underneath, heard from a few metres away. Low pitched, steady and unbroken, no high whine, no beeps. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "why": "S258, the cryogenic air plant liquefying air (loop) (docs/development/fractional-distillation.md, FD2). Candidates only, 13 Dec 2026: nothing is wired until the owner picks",
+      "sound": "S258"
+    }
+  }
+]

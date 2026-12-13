@@ -230,4 +230,59 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_GasHolder</plant></li>
     </comps>
   </ThingDef>
+
+  <!-- The rocket's propellants (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD1 and FD2). -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_KeroseneStill</defName>
+    <label>kerosene still</label>
+    <description>A heated kettle under a short column. Chemfuel goes in and boils; the column sends the heavy cut back down, a side stripper boils the light cut out of what comes over, and what is left runs off as rocket kerosene. The light and heavy cuts come back out as chemfuel, so nothing is lost but a little of the whole.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/KeroseneStill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,2.133)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>350</Mass>
+    </statBases>
+    <costList><Steel>160</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RocketPropellants</li></researchPrerequisites>
+    <uiOrder>70</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_KeroseneStill</plant></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CryogenicAirPlant</defName>
+    <label>cryogenic air plant</label>
+    <description>A compressor, a heat exchanger and two columns in a cold box. The air is squeezed, chilled until it runs, and boiled again: nitrogen boils first and goes out of its pipe, and liquid oxygen stays behind for the flasks. It takes some hours to grow cold, and a great deal of power.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CryogenicAirPlant</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+      <drawOffset>(-0.023,0,-0.017)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <costList><Steel>280</Steel><ComponentIndustrial>8</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RocketPropellants</li></researchPrerequisites>
+    <uiOrder>80</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CryogenicAirPlant</plant></li>
+    </comps>
+  </ThingDef>
 </Defs>

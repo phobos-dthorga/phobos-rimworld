@@ -4,6 +4,26 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13 - Draft
+
+Needs D'thorga Framework 0.669.0. No setting is new.
+
+### Added
+
+- **A kerosene still** (FD1 in fractional-distillation.md, new research "rocket propellants"): chemfuel goes in, and about 21 kg a day of
+  rocket kerosene comes out, nearly all kerosene, at about 1.9 kW. The light and heavy cuts come back out as chemfuel.
+- **A cryogenic air plant** (FD2): about 31 kg a day of liquid oxygen, nearly all oxygen, at about 4 kW, with its nitrogen sent out by pipe.
+  It takes some hours to grow cold.
+- **Rocket kerosene and liquid oxygen**, a kilogram to a steel flask. Liquid oxygen boils away at 1.5 % a day, so make it near the time it
+  is needed.
+- **The Radio's launch silo needs propellant** while this mod is in the game (FD3): colonists fill its two tanks, 40 kg of rocket kerosene
+  and 100 kg of liquid oxygen, and a launch waits until both are full. Without this mod the rocket needs none, as before.
+
+### Save compatibility
+
+- Safe to add. A silo already built gains its tanks empty, so its next launch waits for propellant. Removing the mod loses the machines,
+  the flasks and what the tanks hold.
+
 ## [0.2.2] - 2026-12-13 - Draft
 
 Needs D'thorga Framework 0.662.1. No setting is new.

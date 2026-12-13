@@ -58,4 +58,23 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_RocketPropellants</defName>
+    <label>rocket propellants</label>
+    <description>What a rocket burns: a kerosene still that cuts rocket kerosene out of chemfuel, and a cryogenic air plant that makes liquid oxygen and sends its nitrogen out by pipe.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2400</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

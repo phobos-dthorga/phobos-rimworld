@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The launch silo's propellant tanks (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD3), patched onto the Radio's silo by
+       Patches/LaunchSilo.xml. Two stores a little over a launch's worth, filled at their hatches with flasks. A store keeps the weather's heat and nothing
+       reacts in it, so the oxygen in the silo's tank does not boil away: its tank stands for a well-lagged one, a gameplay simplification. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_SiloTanks</defName>
+    <label>propellant tanks</label>
+    <description>The silo's two tanks: one for rocket kerosene, one for liquid oxygen.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_LiquidOxygen</li>
+      </substances>
+      <vessels>
+        <!-- 260 mol of dodecane is 44 kg; 3,300 mol of oxygen is 106 kg. -->
+        <li><key>kerosene</key><label>kerosene tank</label><litres>60</litres><store>true</store><room>260</room></li>
+        <li><key>oxygen</key><label>liquid oxygen tank</label><litres>100</litres><store>true</store><room>3300</room></li>
+      </vessels>
+    </plant>
+    <!-- Nothing of its own on the map: it is inside the silo, whose picture is the Radio's; and nothing heard but the silo. -->
+    <map><looks /></map>
+    <sounds />
+    <hatches>
+      <li><vessel>kerosene</vessel><substance>PhobosMatter_Kerosene</substance><goods><li><thing>PhobosRocketKerosene</thing><kilograms>1</kilograms></li></goods></li>
+      <li><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><goods><li><thing>PhobosLiquidOxygen</thing><kilograms>1</kilograms></li></goods></li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.669.0] - 2026-12-13 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A launcher can need propellant** (FD3 in fractional-distillation.md): a launcher with the new launch propellant part holds its launch
+  until the stores of its own plant hold what a launch takes, says which is short and by how much, and spends them as it launches. D'thorga
+  Chemistry gives the Radio's silo one; a launcher without it needs nothing, as before.
+- **Liquid oxygen boils off its flasks** (FD2): a stack loses a share of itself each day, as small vacuum flasks do, and says how fast when
+  looked at.
+- **For modders**: a plant hatch's goods may be a mixture of substances by mass (chemfuel into a still is three cuts), and a hatch may count
+  more substances as its goods (with). IPhobosLaunchNeeds (anything a launch needs filled first), LaunchPropellantRule, BoilOffRule,
+  CompProperties_PhobosLaunchPropellant, CompProperties_PhobosFlaskBoilOff,
+  and PlantRun's Stock and Shovel for several substances.
+
+### Save compatibility
+
+- Safe to add. Going back to an older version drops what a launcher's propellant part and a flask's boil-off kept.
+
 ## [0.667.0] - 2026-12-13 - Draft
 
 No setting is new or changed.

@@ -408,6 +408,45 @@ public sealed class PlantRun
         return into;
     }
 
+    /// <summary>
+    /// The kilograms of several substances a store holds as one good, and the kilograms more of it there is room for (Framework 0.669.0, a still's chemfuel:
+    /// light, middle and heavy cuts together). The room is the free moles at the good's mean weight, its substances in the shares given (by mass), or equal
+    /// shares where none are.
+    /// </summary>
+    public (double held, double room) Stock(int vessel, IReadOnlyList<int> substances, IReadOnlyList<double>? shares = null)
+    {
+        if (substances.Count == 1) return Stock(vessel, substances[0]);
+        ProcessVessel store = Plant.Vessels[vessel];
+        double held = 0, molesPerKilogram = 0, whole = 0;
+        for (int i = 0; i < substances.Count; i++)
+        {
+            Substance what = Plant.Substances[substances[i]];
+            held += what.Kilograms(store.Moles[substances[i]]);
+            double share = shares != null && i < shares.Count ? shares[i] : 1;
+            molesPerKilogram += share * what.MolesIn(1);
+            whole += share;
+        }
+        if (double.IsInfinity(store.Room)) return (held, double.PositiveInfinity);
+        double free = Math.Max(0, store.Room - store.AllMoles());
+        return (held, whole <= 0 || molesPerKilogram <= 0 ? 0 : free * whole / molesPerKilogram);
+    }
+
+    /// <summary>Takes several substances out of a store by the shovel as one good, and the same share of whatever else lies in it (Framework 0.669.0).</summary>
+    public double Shovel(int vessel, IReadOnlyList<int> substances, double kilograms)
+    {
+        if (substances.Count == 1) return Shovel(vessel, substances[0], kilograms);
+        ProcessVessel store = Plant.Vessels[vessel];
+        double held = Stock(vessel, substances).held;
+        if (held <= 0 || kilograms <= 0) return 0;
+        double share = Math.Min(1, kilograms / held);
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0 && Plant.Substances[i].Phase != MatterPhase.Gas) store.Take(i, store.Moles[i] * share);
+        }
+        Touch();
+        return held * share;
+    }
+
     /// <summary>Takes a substance out of a store by the shovel, and the same share of whatever else lies in it: wet fertiliser is taken with its water.</summary>
     public double Shovel(int vessel, int substance, double kilograms)
     {

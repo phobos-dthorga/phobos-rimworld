@@ -2,15 +2,16 @@
 
 ![A small works yard at dusk: a worker feeding logs to a red brick kiln, steel cylinders and pipes, and a round cream gas holder](About/Preview.png)
 
-Make fertiliser from stone, wood, water and air, in machines worked out from the real chemistry that you can look inside.
+Make fertiliser from stone, wood, water and air, and a rocket's propellants from chemfuel and air, in machines worked out from the real
+chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.2.2, built 13 December 2026 for House D'thorga.
+Version 0.3.0, built 13 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.438.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.669.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
   with no working kiln makes no urea.
@@ -26,6 +27,9 @@ Version 0.2.2, built 13 December 2026 for House D'thorga.
   under a roof.
 - **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
   own.
+- **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
+  from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none.
+- **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps.
 - **Safe to add to a running colony.**
 - **Removing it** takes its machines, pipes and holders and all that is in them. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -44,6 +48,8 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Gas pipe**, and one **under the floor** | Joins the machines; one kind serves for every gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
+| **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
+| **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 
 | Upgrade | For | What it is worth | Research |
 | --- | --- | --- | --- |
@@ -65,7 +71,8 @@ and a few speeds with no published figure are ours. Every one is named, with its
 [the design record](../../docs/development/building-systems.md#where-the-figures-come-from).
 
 **What we made simpler:** each vessel has one heat all through, gases are ideal, gas flows down a pipe at once, and a hydrogen or
-ammonia leak harms nobody yet.
+ammonia leak harms nobody yet. Chemfuel is taken as three compounds, one for each cut, and a column's many trays are a few vessels,
+with the trays' work on the heaviest cut and on the nitrogen given as a share held back.
 
 ## Settings
 

@@ -56,7 +56,22 @@ public static class Orbit
 }
 
 /// <summary>Why a launcher cannot launch now, in the order it is asked.</summary>
-public enum LaunchBlock { None, NoMap, NotOnGround, NotLoaded, NoPower, Roofed, Weather }
+/// <para><see cref="NotFuelled"/> (Framework 0.669.0, FD3): something on it that a launch needs is short (<see cref="IPhobosLaunchNeeds"/>).</para>
+public enum LaunchBlock { None, NoMap, NotOnGround, NotLoaded, NotFuelled, NoPower, Roofed, Weather }
+
+/// <summary>
+/// A comp on a launcher that a launch needs filled first (Framework 0.669.0, FD3; the Framework's plant-held propellant is one,
+/// CompPhobosLaunchPropellant). The launcher asks every such comp before it launches and spends them as it does; it knows nothing else of them.
+/// </summary>
+public interface IPhobosLaunchNeeds
+{
+    /// <summary>Whether it has what a launch takes.</summary>
+    bool Ready { get; }
+    /// <summary>What is short, in words; null when it is ready.</summary>
+    string? ShortSays();
+    /// <summary>Takes what a launch uses; called once the launch is sure.</summary>
+    void Spend();
+}
 
 /// <summary>
 /// The weather a launcher holds for (Framework 0.663.0; docs/development/launch-kit.md, "Launch weather"): lightning, wind at the pad, and air colder than
@@ -169,10 +184,19 @@ public class CompPhobosLauncher : ThingComp
         if (parent.Map is not { } map) return LaunchBlock.NoMap;
         if (!WorldPlaces.OnSurface(map.Tile)) return LaunchBlock.NotOnGround;
         if (parent.TryGetComp<CompRefuelable>() is not { } load || load.Fuel < 1f) return LaunchBlock.NotLoaded;
+        if (FirstShort() != null) return LaunchBlock.NotFuelled;
         if (parent.TryGetComp<CompPowerTrader>() is { PowerOn: false }) return LaunchBlock.NoPower;
         if (parent.OccupiedRect().Cells.Any(c => c.Roofed(map))) return LaunchBlock.Roofed;
         if (WeatherNow(map).Hold != LaunchHold.None) return LaunchBlock.Weather;
         return LaunchBlock.None;
+    }
+
+    /// <summary>The first comp of its that a launch needs and that is not ready (Framework 0.669.0); null when none is short.</summary>
+    IPhobosLaunchNeeds? FirstShort()
+    {
+        if (parent is not ThingWithComps withNeeds) return null;
+        foreach (ThingComp comp in withNeeds.AllComps) if (comp is IPhobosLaunchNeeds { Ready: false } need) return need;
+        return null;
     }
 
     /// <summary>The weather at the pad now, as the launch rules read it: what holds it, and the figures that say why.</summary>
@@ -210,6 +234,7 @@ public class CompPhobosLauncher : ThingComp
         LaunchBlock.NoMap => "PhobosSpace_NoMap".Translate().Resolve(),
         LaunchBlock.NotOnGround => "PhobosSpace_NotOnGround".Translate().Resolve(),
         LaunchBlock.NotLoaded => "PhobosSpace_NotLoaded".Translate().Resolve(),
+        LaunchBlock.NotFuelled => FirstShort()?.ShortSays() ?? "",
         LaunchBlock.NoPower => "PhobosSpace_NoPower".Translate().Resolve(),
         LaunchBlock.Roofed => "PhobosSpace_Roofed".Translate().Resolve(),
         LaunchBlock.Weather => WeatherSays(),
@@ -230,6 +255,8 @@ public class CompPhobosLauncher : ThingComp
         Map map = parent.Map;
         List<string> fitted = loadedFitted;
         parent.TryGetComp<CompRefuelable>().ConsumeFuel(1f);
+        // Framework 0.669.0 (FD3): its rocket burns what its stores hold.
+        if (parent is ThingWithComps withNeeds) foreach (ThingComp comp in withNeeds.AllComps) if (comp is IPhobosLaunchNeeds need) need.Spend();
         TakeLoaded();
         T thing = Orbit.Launch<T>(kind, map.Tile, headingRadians, slotDegrees, prepare: one =>
         {

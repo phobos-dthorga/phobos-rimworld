@@ -250,4 +250,151 @@
       </heat>
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <!-- The cuts of a fuel (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD1). Chemfuel is no one compound, so a still takes it as three, each stood
+       for by one straight-chain hydrocarbon of its range: heptane for the light cut, dodecane for kerosene, hexadecane for the heavy cut. Each liquid is placed to
+       boil at its compound's own boiling point with its own heat of boiling, and the vapour and liquid share one heat capacity, so where it boils stays exact. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_NaphthaVapour</defName>
+    <label>naphtha vapour</label>
+    <description>The light cut of a fuel, petrol's range, stood for by heptane. As a vapour, off a hot still.</description>
+    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-heptane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <colour>(226, 214, 168)</colour>
+    <figures>
+      <formula>C7H16</formula>
+      <phase>Gas</phase>
+      <formationKj>-187.6</formationKj>
+      <entropy>427.9</entropy>
+      <heat>
+        <li><from>250</from><to>800</to><a>225</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Naphtha</defName>
+    <label>naphtha</label>
+    <description>The light cut of a fuel, petrol's range, stood for by heptane.</description>
+    <source>Placed to boil at 371.6 K and 1 bar with 31.77 kJ/mol, the heat of boiling of n-heptane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-heptane as a liquid, near 25 °C.</source>
+    <colour>(236, 222, 160)</colour>
+    <figures>
+      <formula>C7H16</formula>
+      <phase>Liquid</phase>
+      <formationKj>-219.37</formationKj>
+      <entropy>342.4</entropy>
+      <density>0.684</density>
+      <heat>
+        <li><from>250</from><to>800</to><a>225</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_KeroseneVapour</defName>
+    <label>kerosene vapour</label>
+    <description>The middle cut of a fuel, stood for by dodecane. Narrowed and kept clean, it is rocket kerosene. As a vapour, off a hot still.</description>
+    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-dodecane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <colour>(196, 210, 226)</colour>
+    <figures>
+      <formula>C12H26</formula>
+      <phase>Gas</phase>
+      <formationKj>-290.9</formationKj>
+      <entropy>622.5</entropy>
+      <heat>
+        <li><from>250</from><to>800</to><a>376</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Kerosene</defName>
+    <label>kerosene</label>
+    <description>The middle cut of a fuel, stood for by dodecane. Narrowed and kept clean, it is rocket kerosene.</description>
+    <source>Placed to boil at 489.5 K and 1 bar with 44.1 kJ/mol, the heat of boiling of n-dodecane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-dodecane as a liquid, near 25 °C.</source>
+    <colour>(206, 218, 232)</colour>
+    <figures>
+      <formula>C12H26</formula>
+      <phase>Liquid</phase>
+      <formationKj>-335.0</formationKj>
+      <entropy>532.41</entropy>
+      <density>0.75</density>
+      <heat>
+        <li><from>250</from><to>800</to><a>376</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_GasOilVapour</defName>
+    <label>heavy cut vapour</label>
+    <description>The heavy cut of a fuel, diesel's range, stood for by hexadecane. It is left in the still. As a vapour, off a hot still.</description>
+    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-hexadecane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <colour>(196, 150, 80)</colour>
+    <figures>
+      <formula>C16H34</formula>
+      <phase>Gas</phase>
+      <formationKj>-374.8</formationKj>
+      <entropy>778.4</entropy>
+      <heat>
+        <li><from>250</from><to>800</to><a>502</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_GasOil</defName>
+    <label>heavy cut</label>
+    <description>The heavy cut of a fuel, diesel's range, stood for by hexadecane. It is left in the still.</description>
+    <source>Placed to boil at 560.0 K and 1 bar with 51.2 kJ/mol, the heat of boiling of n-hexadecane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-hexadecane as a liquid, near 25 °C.</source>
+    <colour>(186, 132, 58)</colour>
+    <figures>
+      <formula>C16H34</formula>
+      <phase>Liquid</phase>
+      <formationKj>-426.0</formationKj>
+      <entropy>686.97</entropy>
+      <density>0.773</density>
+      <heat>
+        <li><from>250</from><to>800</to><a>502</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <!-- Air as liquids (Chemistry 0.3.0; FD2). Each is placed from the gas above with the heat of boiling at its boiling point, so that it boils there at 1 bar as
+       the plant's own sums work it out (the gas's heat capacity below its table's 100 K is held at 100 K's). -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_LiquidOxygen</defName>
+    <label>liquid oxygen</label>
+    <description>Oxygen chilled until it runs, pale blue, at minus 183 °C. A rocket burns its kerosene in it.</description>
+    <source>From the gas above and the heat of its boiling: 6.82 kJ/mol at 90.19 K (NIST Chemistry WebBook), placed to boil there at 1 bar. Heat capacity 53 J/(mol K) and density 1.141: near the published ones.</source>
+    <colour>(132, 186, 240)</colour>
+    <figures>
+      <formula>O2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-1.864</formationKj>
+      <entropy>158.047</entropy>
+      <density>1.141</density>
+      <heat>
+        <li><from>54</from><to>155</to><a>53</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_LiquidNitrogen</defName>
+    <label>liquid nitrogen</label>
+    <description>Nitrogen chilled until it runs, at minus 196 °C. It boils first, so it leaves the oxygen behind.</description>
+    <source>From the gas above and the heat of its boiling: 5.57 kJ/mol at 77.36 K (NIST Chemistry WebBook), placed to boil there at 1 bar. Heat capacity 57 J/(mol K) and density 0.807: near the published ones.</source>
+    <colour>(214, 226, 236)</colour>
+    <figures>
+      <formula>N2</formula>
+      <phase>Liquid</phase>
+      <formationKj>0.588</formationKj>
+      <entropy>157.238</entropy>
+      <density>0.807</density>
+      <heat>
+        <li><from>63</from><to>126</to><a>57</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
 </Defs>

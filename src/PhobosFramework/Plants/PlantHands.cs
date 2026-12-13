@@ -25,8 +25,9 @@ public static class PlantHands
         }
     }
 
-    static (double held, double room) Stock(CompPhobosPlant comp, PlantHatch hatch) =>
-        comp.Run!.Stock(comp.Run.Spec.Vessel(hatch.vessel), comp.Run.SubstanceOf(hatch.substance));
+    /// <summary>What a hatch's store holds of its goods and has room for, of its first goods (Framework 0.669.0: a mixture counts all its substances).</summary>
+    public static (double held, double room) Stock(CompPhobosPlant comp, PlantHatch hatch) =>
+        comp.Run!.Stock(comp.Run.Spec.Vessel(hatch.vessel), hatch.Substances(comp.Run), hatch.Shares(hatch.goods.Count > 0 ? hatch.goods[0] : null));
 
     // ---- In ----
 
@@ -88,7 +89,8 @@ public static class PlantHands
                 if (moved <= 0) break;
                 Thing used = carried.SplitOff(moved);
                 if (!used.Destroyed) used.Destroy();
-                run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
+                if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
+                else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share);
                 PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
                 if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + kind.thing!.label, comp.parent.def.defName);
                 break;
@@ -118,7 +120,7 @@ public static class PlantHands
         if (ToEmpty(comp, forced: true) is not { } hatch || comp.Run is not { } run) return;
         PlantGood good = hatch.goods[0];
         int count = Math.Min(PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
-        run.Shovel(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), count * good.Kilograms);
+        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.Substances(run), count * good.Kilograms);
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         Thing made = ThingMaker.MakeThing(good.thing);

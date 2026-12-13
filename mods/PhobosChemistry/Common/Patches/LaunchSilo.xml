@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The Radio's launch silo fuels its rocket while D'thorga Chemistry is in the game (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD3): two
+       tanks that colonists fill with rocket kerosene and liquid oxygen, and the Framework's launch propellant part, which holds a launch until they are full and
+       spends them as it goes. Without D'thorga Chemistry the rocket needs no fuel, as before (the owner's card of 13 Dec 2026). Without the Radio nothing here
+       matches, and nothing happens. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_LaunchSilo"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="PhobosRadio_LaunchSilo"]/comps</xpath>
+      <value>
+        <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_SiloTanks</plant></li>
+        <li Class="Phobos.Framework.Plants.CompProperties_PhobosLaunchPropellant">
+          <!-- About 40 kg of kerosene and 100 kg of oxygen, near the 2.6 to 1 that kerosene engines burn them in (agent's figures, a gameplay size). -->
+          <needs>
+            <li><vessel>kerosene</vessel><substance>PhobosMatter_Kerosene</substance><kilograms>40</kilograms><good>PhobosRocketKerosene</good></li>
+            <li><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><kilograms>100</kilograms><good>PhobosLiquidOxygen</good></li>
+          </needs>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

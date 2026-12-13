@@ -22,7 +22,7 @@ public sealed class PhobosWar : IExposable
     /// <summary>When the truce that ended it runs out, or -1 for none.</summary>
     public int truceEnds = -1;
     /// <summary>
-    /// Which of the two began it (WA3, Framework 0.666.0): <see cref="a"/> always, for a war begun from tension; null for one carried across or kept as
+    /// Which of the two began it (WA3, Framework 0.669.0): <see cref="a"/> always, for a war begun from tension; null for one carried across or kept as
     /// a truce.
     /// </summary>
     public Faction? starter;

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cryogenic air plant (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD2): the owner's card of 13 Dec 2026, "A cryogenic air plant". A
+       compressor squeezes air to 6 bar. It is cooled against the cold nitrogen going out, then chilled in the high-pressure column until part of it turns to a
+       liquid rich in oxygen, since oxygen boils at 90 K and nitrogen at 77 K. That liquid runs to the low-pressure column at about 1.2 bar, where heat from the
+       column below boils its nitrogen off, and nearly pure liquid oxygen is left to run to the tank. The nitrogen goes out to the gas pipes, warmed against the
+       incoming air; what nobody takes is let out. The refrigerator stands for the plant's expansion turbine. Sizes, ratings and wear are authored [A]; where
+       each gas boils is its own. Argon has no liquid here and leaves with the nitrogen [A, a simplification]. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_CryogenicAirPlant</defName>
+    <label>cryogenic air plant</label>
+    <description>Chills air until it runs, then boils the nitrogen off it and keeps the liquid oxygen. The nitrogen goes to the gas pipes.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_Argon</li>
+        <li>PhobosMatter_LiquidNitrogen</li>
+        <li>PhobosMatter_LiquidOxygen</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_OxygenBoiling</li>
+        <li>PhobosReaction_NitrogenBoiling</li>
+      </reactions>
+      <vessels>
+        <li><key>warm</key><label>main heat exchanger, air side</label><litres>150</litres><wallKj>4</wallKj></li>
+        <li><key>lower</key><label>high-pressure column</label><litres>30</litres><wallKj>80</wallKj></li>
+        <li><key>upper</key><label>low-pressure column</label><litres>120</litres><wallKj>8</wallKj></li>
+        <li><key>sump</key><label>low-pressure column, lowest trays</label><litres>120</litres><wallKj>4</wallKj></li>
+        <li><key>bottom</key><label>low-pressure column sump</label><litres>100</litres><wallKj>100</wallKj></li>
+        <li><key>back</key><label>main heat exchanger, nitrogen side</label><litres>150</litres><wallKj>4</wallKj></li>
+        <li><key>nitrogen</key><label>nitrogen outlet</label><litres>180</litres><store>true</store><room>60</room><fullBar>8</fullBar></li>
+        <li><key>oxygen</key><label>liquid oxygen tank</label><litres>250</litres><store>true</store><room>6000</room></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>compressor</key><kind>Mover</kind><to>warm</to><rating>500</rating><mostBar>6</mostBar><efficiency>0.6</efficiency>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li></only>
+        </li>
+        <li><key>aftercooler</key><kind>Wall</kind><from>warm</from><rating>0.05</rating><setCelsius>30</setCelsius></li>
+        <li><key>exchanger</key><kind>Wall</kind><from>warm</from><to>back</to><rating>0.06</rating></li>
+        <li><key>feedIn</key><kind>Mover</kind><from>warm</from><to>lower</to><rating>800</rating><mostBar>6</mostBar></li>
+        <li><key>turbine</key><kind>Chiller</kind><from>lower</from><rating>0.8</rating><setCelsius>-181</setCelsius><efficiency>0.35</efficiency></li>
+        <li>
+          <key>richLiquid</key><kind>Mover</kind><from>lower</from><to>upper</to><rating>400</rating><leastMoles>5</leastMoles>
+          <only><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></only>
+        </li>
+        <li><key>reflux</key><kind>Valve</kind><from>lower</from><to>upper</to><rating>200</rating><opensAtBar>5.5</opensAtBar></li>
+        <li><key>reboiler</key><kind>Wall</kind><from>lower</from><to>bottom</to><rating>2</rating></li>
+        <li>
+          <key>sumpFeed</key><kind>Mover</kind><from>upper</from><to>sump</to><rating>400</rating><leastMoles>0.5</leastMoles>
+          <only><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></only>
+        </li>
+        <li>
+          <key>stripped</key><kind>Mover</kind><from>sump</from><to>upper</to><rating>2000</rating><inletBar>1</inletBar>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Argon</li></only>
+        </li>
+        <li>
+          <key>boilOff</key><kind>Mover</kind><from>upper</from><to>back</to><rating>2000</rating><inletBar>1</inletBar>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Argon</li></only>
+        </li>
+        <li>
+          <key>nitrogenOut</key><kind>Mover</kind><from>back</from><to>nitrogen</to><rating>400</rating><mostBar>8</mostBar>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Argon</li></only>
+        </li>
+        <li><key>vent</key><kind>Valve</kind><from>nitrogen</from><rating>80</rating><opensAtBar>7.5</opensAtBar></li>
+        <li>
+          <key>sumpDown</key><kind>Mover</kind><from>sump</from><to>bottom</to><rating>400</rating><leastMoles>0.5</leastMoles>
+          <only><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></only>
+        </li>
+        <li>
+          <key>bottomVapour</key><kind>Mover</kind><from>bottom</from><to>sump</to><rating>2000</rating><inletBar>1</inletBar>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Argon</li></only>
+        </li>
+        <li>
+          <key>drain</key><kind>Mover</kind><from>bottom</from><to>oxygen</to><rating>200</rating><leastMoles>5</leastMoles><holdsBack><li>PhobosMatter_LiquidNitrogen</li></holdsBack><heldBack>0.97</heldBack>
+          <only><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></only>
+        </li>
+        <li><key>coldBox</key><kind>Wall</kind><from>lower</from><rating>0.0002</rating></li>
+        <li><key>coldBoxUpper</key><kind>Wall</kind><from>upper</from><rating>0.0002</rating></li>
+        <li><key>coldBoxSump</key><kind>Wall</kind><from>bottom</from><rating>0.0001</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>compressor</key><label>air compressor</label><description>Squeezes the air to six times the air's pressure.</description>
+          <wear><perDay>0.008</perDay><device>compressor</device></wear>
+          <does><li><at>compressor</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>turbine</key><label>expansion turbine</label><description>Makes the cold. As its bearings wear it makes less, and the plant makes less oxygen.</description>
+          <wear><perDay>0.006</perDay><device>turbine</device></wear>
+          <does><li><at>turbine</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>purifier</key><label>purifier beds</label><description>Take the water and carbon dioxide out of the air. Spent, they let ice into the heat exchanger, which then warms the air less well against the nitrogen.</description>
+          <wear><perDay>0.01</perDay><device>compressor</device></wear>
+          <does><li><at>exchanger</at><figure>Rating</figure><failed>0.25</failed></li></does>
+        </li>
+        <li>
+          <key>adjustment</key><label>column balance</label><description>How much nitrogen is sent up between the columns. It drifts as the plant works, and the oxygen comes out less pure.</description>
+          <wear><perDay>0.2</perDay><device>compressor</device></wear>
+          <does><li><at>reflux</at><figure>Rating</figure><from>0.7</from><to>0</to><failed>3</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>rate</key><label>air</label><description>How much air is taken in.</description><start>full</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>compressor</at><figure>Working</figure><set>0</set></li><li><at>turbine</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>half</key><label>half</label><changes><li><at>compressor</at><figure>Rating</figure><times>0.5</times></li></changes></li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>cold</key><label>high-pressure column</label><kind>Celsius</kind><vessel>lower</vessel><least>-200</least><most>40</most>
+          <stages>
+            <li><to>-170</to><label>cold</label></li>
+            <li><from>-170</from><label>cooling down</label></li>
+          </stages>
+        </li>
+        <li><key>made</key><label>liquid oxygen made</label><kind>FlowPerDay</kind><device>drain</device><substance>PhobosMatter_LiquidOxygen</substance><decimals>1</decimals><least>0</least><most>60</most></li>
+        <li>
+          <key>purity</key><label>oxygen in its tank</label><kind>MassShare</kind><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><least>0</least><most>100</most>
+          <stages>
+            <li><to>95</to><label>impure</label><level>Watch</level><entered>The liquid oxygen is taking too much nitrogen: see to the column balance.</entered></li>
+            <li><from>95</from><label>pure</label></li>
+          </stages>
+        </li>
+        <li><key>power</key><label>power drawn</label><kind>Kilowatts</kind><decimals>2</decimals><least>0</least><most>6</most></li>
+        <li><key>perKilogram</key><label>power for a kilogram</label><kind>KilowattHoursPerKilogram</kind><device>drain</device><substance>PhobosMatter_LiquidOxygen</substance><least>0</least><most>10</most></li>
+        <li><key>nitrogen</key><label>nitrogen sent out</label><kind>FlowPerDay</kind><device>nitrogenOut</device><substance>PhobosMatter_Nitrogen</substance><decimals>1</decimals><least>0</least><most>200</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Frost</kind><vessel>lower</vessel><box><x>215</x><y>27</y><w>243</w><h>240</h></box></li>
+        <li><kind>Frost</kind><vessel>upper</vessel><box><x>301</x><y>288</y><w>150</w><h>150</h></box></li>
+      </looks>
+    </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>compressor</li></devices><sound>PhobosChemistry_CryogenicAirPlant</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role><cell>(1,-1)</cell><side>East</side><flange>(1.5,-0.67)</flange></li>
+    </ports>
+    <!-- A unit of liquid oxygen is a kilogram, in its flask. -->
+    <hatches>
+      <li>
+        <vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><with><li>PhobosMatter_LiquidNitrogen</li></with><gives>true</gives><load>25</load>
+        <goods><li><thing>PhobosLiquidOxygen</thing><kilograms>1</kilograms></li></goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>compressor</part><costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>turbine</part><costList><Steel>20</Steel><ComponentIndustrial>3</ComponentIndustrial></costList><work>2400</work><constructionSkill>8</constructionSkill><coolVessel>lower</coolVessel><coolBelow>0</coolBelow>
+      </li>
+      <li>
+        <part>purifier</part><costList><Steel>10</Steel><PhobosGlassSand>20</PhobosGlassSand></costList><work>1200</work><constructionSkill>4</constructionSkill>
+      </li>
+    </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left: the spaces are those painted_cutaway.py printed. -->
+      <picture>Phobos/Chemistry/Cutaways/CryogenicAirPlant</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>upper</vessel><box><x>903</x><y>181</y><w>117</w><h>286</h></box></li>
+        <li><kind>Liquid</kind><vessel>upper</vessel><reaction>PhobosReaction_NitrogenBoiling</reaction><fullMoles>400</fullMoles><box><x>903</x><y>181</y><w>117</w><h>286</h></box></li>
+        <li><kind>Space</kind><vessel>lower</vessel><box><x>903</x><y>572</y><w>117</w><h>288</h></box></li>
+        <li><kind>Drips</kind><vessel>lower</vessel><reaction>PhobosReaction_OxygenBoiling</reaction><substance>PhobosMatter_LiquidOxygen</substance><box><x>903</x><y>572</y><w>117</w><h>288</h></box></li>
+        <li><kind>Liquid</kind><vessel>lower</vessel><reaction>PhobosReaction_OxygenBoiling</reaction><fullMoles>400</fullMoles><box><x>903</x><y>572</y><w>117</w><h>288</h></box></li>
+        <li><kind>Space</kind><vessel>oxygen</vessel><box><x>1234</x><y>403</y><w>184</w><h>428</h></box></li>
+        <li><kind>Liquid</kind><vessel>oxygen</vessel><box><x>1234</x><y>403</y><w>184</w><h>428</h></box></li>
+        <li>
+          <kind>Flow</kind><device>compressor</device><substance>PhobosMatter_Nitrogen</substance><over>true</over>
+          <path><li><x>270</x><y>680</y></li><li><x>350</x><y>680</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>nitrogenOut</device><substance>PhobosMatter_Nitrogen</substance><over>true</over>
+          <path><li><x>1010</x><y>100</y></li><li><x>1500</x><y>100</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>drain</device><substance>PhobosMatter_LiquidOxygen</substance><over>true</over>
+          <path><li><x>1060</x><y>435</y></li><li><x>1120</x><y>435</y></li><li><x>1120</x><y>745</y></li><li><x>1200</x><y>745</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>962</x><y>530</y></at><reading>cold</reading></li>
+        <li><at><x>1326</x><y>370</y></at><reading>made</reading></li>
+        <li><at><x>1326</x><y>870</y></at><reading>purity</reading></li>
+        <li><at><x>760</x><y>950</y></at><reading>power</reading></li>
+        <li><at><x>1260</x><y>60</y></at><reading>nitrogen</reading></li>
+        <li><at><x>170</x><y>930</y></at><part>compressor</part></li>
+        <li><at><x>420</x><y>930</y></at><part>purifier</part></li>
+        <li><at><x>760</x><y>880</y></at><part>turbine</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>upper</vessel><label>low-pressure column</label></li>
+      </portholes>
+    </view>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

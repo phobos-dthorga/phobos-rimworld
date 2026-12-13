@@ -343,4 +343,6 @@
   <PhobosFramework_SizeKilo>{SIZE} kB</PhobosFramework_SizeKilo>
   <PhobosFramework_SizeMega>{SIZE} MB</PhobosFramework_SizeMega>
   <PhobosFramework_SizeGiga>{SIZE} GB</PhobosFramework_SizeGiga>
+  <!-- A cold liquid boiling off its flasks (Framework 0.669.0). -->
+  <PhobosFramework_BoilOff>Boils off: {SHARE}% a day, about one flask every {DAYS} days.</PhobosFramework_BoilOff>
 </LanguageData>

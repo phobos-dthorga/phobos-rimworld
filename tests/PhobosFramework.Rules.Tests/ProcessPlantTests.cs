@@ -37,6 +37,17 @@ static class Chem
         new("Urea", "CO(NH2)2", MatterPhase.Liquid, -318.5, 140.2, 1.25, new HeatRange(298, 600, 140)),
         // Cellulose for wood: 17.3 MJ/kg burned to liquid water gives what it is made with; its entropy and heat capacity are authored.
         new("Wood", "C6H10O5", MatterPhase.Solid, -985, 180, 0.5, new HeatRange(298, 900, 200)),
+        // A fuel's three cuts, each one straight-chain hydrocarbon (Chemistry 0.3.0, FD1): each liquid is placed from its vapour to boil at its compound's
+        // boiling point with its heat of boiling there (NIST Chemistry WebBook); vapour and liquid share one authored heat capacity.
+        new("NaphthaVapour", "C7H16", MatterPhase.Gas, -187.6, 427.9, 0, new HeatRange(250, 800, 225)),
+        new("Naphtha", "C7H16", MatterPhase.Liquid, -219.37, 342.4, 0.684, new HeatRange(250, 800, 225)),
+        new("KeroseneVapour", "C12H26", MatterPhase.Gas, -290.9, 622.5, 0, new HeatRange(250, 800, 376)),
+        new("Kerosene", "C12H26", MatterPhase.Liquid, -335.0, 532.41, 0.75, new HeatRange(250, 800, 376)),
+        new("GasOilVapour", "C16H34", MatterPhase.Gas, -374.8, 778.4, 0, new HeatRange(250, 800, 502)),
+        new("GasOil", "C16H34", MatterPhase.Liquid, -426.0, 686.97, 0.773, new HeatRange(250, 800, 502)),
+        // Air as liquids (FD2): placed from the gas with the heat of boiling at the boiling point (NIST), so each boils there at 1 bar.
+        new("LiquidO2", "O2", MatterPhase.Liquid, -1.864, 158.047, 1.141, new HeatRange(54, 155, 53)),
+        new("LiquidN2", "N2", MatterPhase.Liquid, 0.588, 157.238, 0.807, new HeatRange(63, 126, 57)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

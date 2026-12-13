@@ -142,6 +142,18 @@ public static class ShippedPlants
                 Fill("ammonia", "LiquidAmmonia", 700);
                 Array.Clear(run.VesselOf("sacks").Moles);
                 break;
+            case "PhobosPlant_KeroseneStill":
+                // 135 kg of chemfuel in its tank, split as the still's hatch splits it; both drums emptied.
+                Fill("feed", "Naphtha", 404);
+                Fill("feed", "Kerosene", 357);
+                Fill("feed", "GasOil", 149);
+                Array.Clear(run.VesselOf("kerosene").Moles);
+                Array.Clear(run.VesselOf("ends").Moles);
+                break;
+            case "PhobosPlant_CryogenicAirPlant":
+                Array.Clear(run.VesselOf("nitrogen").Moles);
+                Array.Clear(run.VesselOf("oxygen").Moles);
+                break;
             default:
                 throw new InvalidOperationException("nobody has said how to feed " + plant);
         }

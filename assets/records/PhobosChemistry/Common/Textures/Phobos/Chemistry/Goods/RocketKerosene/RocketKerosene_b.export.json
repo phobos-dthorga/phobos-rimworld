@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/RocketKerosene/RocketKerosene_b.png",
+  "source": "assets/phobos-chemistry/generated/rocket-fuel-goods/rocket-fuel-goods-3.png",
+  "source_sha256": "2039ba42a6018b2b735256b068b3808c4b03e3bb08c2ae806aa34117b5444015",
+  "target_sha256": "5f283bf2d3b422707f90ccef06c6b2966fbf41fde9732d98e263280db2a13923",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-13T17:05:25",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

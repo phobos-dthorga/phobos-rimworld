@@ -1,0 +1,83 @@
+using System;
+using System.Linq;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace Phobos.Framework.Rules.Tests;
+
+/// <summary>
+/// The kerosene still and the cryogenic air plant (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD1 and FD2): run on their shipped blueprints for days,
+/// fed as a well-run colony feeds them, they make what the record says, at about the power it says.
+/// </summary>
+public class RocketFuelPlantTests
+{
+    const string Still = "PhobosPlant_KeroseneStill", AirPlant = "PhobosPlant_CryogenicAirPlant";
+    const double Look = 0.1;
+
+    readonly ITestOutputHelper output;
+    public RocketFuelPlantTests(ITestOutputHelper output) => this.output = output;
+
+    static double C(PlantRun run, string vessel) => run.VesselOf(vessel).Kelvin - 273.15;
+
+    static double Read(PlantRun run, string reading) => PlantReading.Read(run, run.Spec.readings[run.Spec.Reading(reading)]);
+
+    static double Kilograms(PlantRun run, string vessel, params string[] substances) =>
+        substances.Sum(name => run.Spec.substances.Contains(name) ? Substance(run, name).Kilograms(run.VesselOf(vessel).Moles[run.SubstanceOf(name)]) : 0);
+
+    static string Holds(PlantRun run, string vessel) => vessel + ": " + string.Join(", ", run.Spec.substances.Select((name, i) => (name, moles: run.VesselOf(vessel).Moles[i]))
+        .Where(s => s.moles > 0.01).Select(s => $"{s.name.Replace("PhobosMatter_", "")} {s.moles:F1}"));
+
+    static Substance Substance(PlantRun run, string name) => run.Plant.Substances[run.SubstanceOf(name)];
+
+    /// <summary>Runs a plant for warm-up days, then counts what reaches two stores over the counted days; the stores are emptied each look, as haulers would.</summary>
+    static (double first, double second, double kilowatts, PlantRun run) Make(string plant, string vesselOne, string[] one, string vesselTwo, string[] two, int warmUp, int counted)
+    {
+        PlantRun run = ShippedPlants.Make(plant);
+        double first = 0, second = 0, joules = 0;
+        int looks = (int)Math.Round((warmUp + counted) * 24 / Look), from = (int)Math.Round(warmUp * 24 / Look);
+        for (int i = 0; i < looks; i++)
+        {
+            if (i % 240 == 0) ShippedPlants.Tend(run);
+            double before = run.Plant.ElectricJoules;
+            run.Advance(Look, PlantSpec.Kelvin(15), true);
+            if (i >= from)
+            {
+                first += Kilograms(run, vesselOne, one);
+                second += Kilograms(run, vesselTwo, two);
+                joules += run.Plant.ElectricJoules - before;
+            }
+            ShippedPlants.Feed(plant, run);
+        }
+        return (first / counted, second / counted, joules / (counted * 24 * 3600 * 1000), run);
+    }
+
+    static readonly string[] Cuts = { "PhobosMatter_Kerosene", "PhobosMatter_Naphtha", "PhobosMatter_GasOil" };
+
+    [Fact]
+    public void The_still_makes_rocket_kerosene_and_gives_the_rest_back_as_chemfuel()
+    {
+        (double drum, double ends, double kilowatts, PlantRun run) = Make(Still, "kerosene", Cuts, "ends", Cuts, 2, 3);
+        (double kerosene, _, _, _) = Make(Still, "kerosene", new[] { "PhobosMatter_Kerosene" }, "ends", Cuts, 2, 3);
+        double purity = kerosene / drum;
+        output.WriteLine($"kerosene drum {drum:F1} kg/day ({purity:P1} kerosene), chemfuel back {ends:F1} kg/day, {kilowatts:F2} kW, kettle {Read(run, "kettle"):F0} C, " +
+            $"column {C(run, "column"):F0} C, first pass {C(run, "hot"):F0} C, {kilowatts * 24 / kerosene:F2} kWh/kg");
+        foreach (string v in new[] { "kettle", "column", "hot", "stripper", "cold" }) output.WriteLine(Holds(run, v));
+        Assert.InRange(kerosene, 15, 45);
+        Assert.InRange(purity, 0.85, 1);
+        Assert.InRange(kilowatts, 0.5, 3);
+    }
+
+    [Fact]
+    public void The_air_plant_makes_liquid_oxygen_and_sends_its_nitrogen_out()
+    {
+        (double oxygen, double nitrogen, double kilowatts, PlantRun run) = Make(AirPlant, "oxygen", new[] { "PhobosMatter_LiquidOxygen" }, "nitrogen", new[] { "PhobosMatter_Nitrogen" }, 2, 3);
+        (double tank, _, _, _) = Make(AirPlant, "oxygen", new[] { "PhobosMatter_LiquidOxygen", "PhobosMatter_LiquidNitrogen" }, "nitrogen", new[] { "PhobosMatter_Nitrogen" }, 2, 3);
+        double purity = oxygen / tank;
+        output.WriteLine($"liquid oxygen {oxygen:F1} kg/day ({purity:P1} oxygen), nitrogen out {nitrogen:F1} kg/day, {kilowatts:F2} kW, {kilowatts * 24 / oxygen:F2} kWh/kg, " +
+            $"high-pressure column {C(run, "lower"):F1} C {run.VesselOf("lower").Bar():F2} bar, sump {C(run, "bottom"):F1} C {run.VesselOf("bottom").Bar():F2} bar");
+        foreach (string v in new[] { "warm", "lower", "upper", "sump", "bottom", "back" }) output.WriteLine(Holds(run, v));
+        Assert.InRange(oxygen, 15, 45);
+        Assert.InRange(purity, 0.85, 1);
+        Assert.InRange(kilowatts * 24 / oxygen, 1.5, 6);
+    }
+}

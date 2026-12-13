@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/LiquidOxygen/LiquidOxygen_a.png",
+  "source": "assets/phobos-chemistry/generated/rocket-fuel-goods/rocket-fuel-goods-3.png",
+  "source_sha256": "2039ba42a6018b2b735256b068b3808c4b03e3bb08c2ae806aa34117b5444015",
+  "target_sha256": "3d6ba9be3c3141225b46a4d22b75123c0a6b9a2fd95983f07e17002cbf5534a1",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-13T17:05:25",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

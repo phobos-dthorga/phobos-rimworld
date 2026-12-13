@@ -8,7 +8,7 @@ namespace Phobos.Framework.Rules.Tests;
 /// <summary>What the works sound like, from the plants and sounds our mods ship (docs/development/building-systems.md, "What a machine sounds like").</summary>
 public class PlantSoundTests
 {
-    const string Kiln = "PhobosPlant_LimeKiln", Converter = "PhobosPlant_AmmoniaConverter", Holder = "PhobosPlant_GasHolder";
+    const string Kiln = "PhobosPlant_LimeKiln", Converter = "PhobosPlant_AmmoniaConverter", Holder = "PhobosPlant_GasHolder", Tanks = "PhobosPlant_SiloTanks";
     /// <summary>As often as the game looks at a machine.</summary>
     const double Look = 0.1;
 
@@ -45,7 +45,7 @@ public class PlantSoundTests
     [Fact]
     public void A_machine_at_work_is_heard_and_one_without_power_is_silent()
     {
-        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln)))
+        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln or Tanks)))
         {
             (PlantRun run, PlantSoundRun sounds) = Heard(plant);
             int loop = ShippedPlants.Sounds[plant].FindIndex(sound => sound.kind == PlantSoundKind.Works);

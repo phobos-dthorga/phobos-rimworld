@@ -1,0 +1,173 @@
+[
+  {
+    "name": "kerosene-still-map",
+    "title": "Kerosene still as it stands on the map (PhobosChemistry_KeroseneStill)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+        "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the kerosene still, a 3 by 2 building (FD1, docs/development/fractional-distillation.md); what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/KeroseneStill.png",
+      "size": "a 3 by 2 building, about 400 px on its long side in game",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "an upgrade goes on the empty square, or over the part it changes"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's KEROSENE STILL, which boils fuel and catches its middle cut as rocket kerosene. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) LEFT: the long rounded top of a horizontal FEED TANK lying top to bottom, painted dull rust red, with a round filler cap and a hinged hatch lid near its lower end. (2) CENTRE, the largest: the round top of a tall slim DISTILLATION COLUMN seen from straight above as a pale cream-grey steel circle with a ring of bolts and a round flange in its middle, standing exactly in the middle of the wider round top of a squat KETTLE, so that the two read as two neat concentric circles, the kettle's ring dark grey steel with a band of pale quilted heat lagging. A ribbed steel electric HEATER box sits against the kettle's lower side. Each is a PERFECT CIRCLE: only round tops are seen, with no side walls. (3) UPPER RIGHT: a horizontal CONDENSER, a long steel cylinder lying left to right with thin cooling fins along it, joined to the column's flange by one pipe. (4) LOWER RIGHT: the round tops of TWO small upright RECEIVER DRUMS side by side, the left one muted slate blue, the right one dull rust red, each with a small capped flange; a short pipe with one square valve block joins the condenser to both. Beside them, an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey column, worn grey steel, pale quilted lagging, one muted slate blue drum, two dull rust red vessels, pale concrete, one small faded safety-orange band on the condenser pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  },
+  {
+    "name": "kerosene-still-cutaway",
+    "title": "Kerosene still cut open, for its window",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+        "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the kerosene still's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/KeroseneStill.png",
+      "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+    },
+    "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's KEROSENE STILL, which boils fuel and catches its middle cut as rocket kerosene, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a squat upright FEED TANK painted dull rust red, cut open, with a hinged hatch lid on top; a pipe leaves its foot to the right through a small round closed pump into the kettle. CENTRE, the largest: a wide squat KETTLE cut open, with thick steel walls and a jacket of pale quilted lagging, and a coil of copper heating element across its floor, drawn in front of its hollow as four neat flat horizontal tubes; a ribbed closed electric heater box stands against its left side. Standing on top of the kettle and opening into it, a tall slim DISTILLATION COLUMN cut open, as tall as the canvas allows, with five thin flat steel trays drawn across its inside at even heights, in front of its hollow. From the column's top a pipe runs right and goes into a CONDENSER: a closed horizontal steel cylinder with thin cooling fins, high up. From the condenser's lower end a pipe goes down to one square valve block, which branches to TWO upright RECEIVER DRUMS side by side, each cut open: the left one muted slate blue, the right one dull rust red. A thin pipe from the kettle's very bottom runs low along the slab to the rust red drum. Each drum has a small pipe to an open flange near its foot. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the feed tank, the inside of the kettle behind its heating coil, the whole inside of the column behind its trays, and the inside of each receiver drum. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey column, worn grey steel with rivets and bolted flanges, pale quilted lagging, copper coil, one muted slate blue drum, two dull rust red vessels, pale concrete, one small faded safety-orange band on the condenser pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+  },
+  {
+    "name": "cryogenic-air-plant-map",
+    "title": "Cryogenic air plant as it stands on the map (PhobosChemistry_CryogenicAirPlant)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+        "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the cryogenic air plant, a 3 by 3 building (FD2, docs/development/fractional-distillation.md); what moves and shines is drawn live by the game (BS11)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CryogenicAirPlant.png",
+      "size": "a 3 by 3 building, about 400 px on its long side in game",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "an upgrade goes on the empty square, or over the part it changes"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's CRYOGENIC AIR PLANT, which chills air until it turns liquid and boils off its nitrogen to leave liquid oxygen. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) UPPER RIGHT, the largest: the flat square roof of a tall COLD BOX, a steel cabinet seen from straight above as a big square of pale blue-grey ribbed steel panels with bolted seams and a small square access hatch. (2) UPPER LEFT: an AIR COMPRESSOR: a round snail-shell shaped steel casing beside a ribbed motor body, with a round drum-shaped air filter with pleats. (3) LOWER LEFT: the round tops of TWO small equal upright PURIFIER VESSELS side by side, worn grey steel, each a perfect circle with a ring of bolts, joined to the compressor and the cold box by short pipes. (4) LOWER RIGHT: the large domed round top of an upright STORAGE TANK for liquid oxygen, glossy white with a pale sky blue band round it and a small round valve cluster at its centre, seen as ONE PERFECT CIRCLE with no side wall. One capped pipe flange points right at the right edge. Between the purifiers and the tank, an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale blue-grey cold box, worn grey steel, a glossy white tank with a pale sky blue band, pale concrete, one small faded safety-orange band on the right flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, frost, mist, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  },
+  {
+    "name": "cryogenic-air-plant-cutaway",
+    "title": "Cryogenic air plant cut open, for its window",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+        "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "the cryogenic air plant's cutaway, shown large in its window; levels, cold, boiling and flow are drawn live in its hollow spaces (BS9)",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CryogenicAirPlant.png",
+      "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+    },
+    "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's CRYOGENIC AIR PLANT, which chills air until it turns liquid and boils off its nitrogen to leave liquid oxygen, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a drum-shaped AIR FILTER with pleats on top of a round closed snail-shell shaped steel COMPRESSOR casing with a ribbed motor, and beside it TWO small closed upright PURIFIER VESSELS, worn grey steel, joined by pipes. CENTRE, the largest: a very tall upright COLD BOX, a steel cabinet of pale blue-grey ribbed panels, cut open so its inside shows packed with flat pale grey insulation. Inside it stand: on its left, a tall closed rectangular ribbed aluminium HEAT EXCHANGER block; and in its middle a tall DOUBLE COLUMN: a LOWER COLUMN cut open, then above it a short closed squat steel drum, then above that an UPPER COLUMN cut open, the three stacked in one straight line nearly as tall as the cold box. Each column has four thin flat steel trays drawn across its inside at even heights, in front of its hollow. A small closed round steel TURBINE casing sits low beside the heat exchanger. A thin pipe leaves the cold box's top to the right and ends in an open flange at the right edge of the picture. RIGHT: an upright STORAGE TANK for liquid oxygen, two thirds as tall as the cold box, with a glossy white outer shell and a pale sky blue band, cut open to show a DOUBLE WALL: a thick gap of flat pale grey insulation between the outer shell and a rounded inner vessel, standing on short legs inside it. A pipe from the foot of the upper column runs down and right into the tank's inner vessel. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the lower column behind its trays, the whole inside of the upper column behind its trays, and the inside of the tank's inner vessel. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale blue-grey panels, flat pale grey insulation, worn grey steel with rivets and bolted flanges, ribbed aluminium, a glossy white tank with a pale sky blue band, pale concrete, one small faded safety-orange band on the right pipe. Rich, careful detail in the bolts, flanges and ribs.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, frost, mist, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+  },
+  {
+    "name": "rocket-fuel-goods",
+    "title": "Rocket kerosene and liquid oxygen, in three sizes of stack each",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/goods/goods-1.png",
+        "role": "our approved sheet of goods of the same works: match its view, outline weight, shading, layout of six squares and white space only; do not copy its objects"
+      }
+    ],
+    "art_plan": {
+      "item": "the two rocket propellants of D'thorga Chemistry (FD1, FD2), each with a small, a middling and a full stack",
+      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+      "size": "items about 64 px in game; each is near 500 px here",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+      "note": "six on one sheet, to spend less; exported as _a, _b and _c for a stack",
+      "sheet": [
+        3,
+        2
+      ],
+      "white_goods": true,
+      "pieces": [
+        {
+          "name": "RocketKerosene/RocketKerosene_a",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/RocketKerosene/RocketKerosene_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "RocketKerosene/RocketKerosene_b",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/RocketKerosene/RocketKerosene_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "RocketKerosene/RocketKerosene_c",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/RocketKerosene/RocketKerosene_c.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "LiquidOxygen/LiquidOxygen_a",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/LiquidOxygen/LiquidOxygen_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "LiquidOxygen/LiquidOxygen_b",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/LiquidOxygen/LiquidOxygen_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "LiquidOxygen/LiquidOxygen_c",
+          "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/LiquidOxygen/LiquidOxygen_c.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved sheet of goods of the same works: match its view, outline weight, shading and the layout of six well-spaced squares only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, ROCKET KEROSENE: upright steel fuel DRUMS painted deep slate blue, each with two raised rolling rings round its middle, a pale grey band near its top and two small screw bungs on its lid. Left: one drum. Middle: two drums side by side. Right: four drums standing close together in a square.\nBOTTOM ROW, LIQUID OXYGEN: tall rounded upright vacuum flasks for cold liquid, BRUSHED STAINLESS STEEL bodies in mid silver-grey with soft vertical sheen, and a pale sky blue band round the shoulder, and on top a small bright steel valve with a round handwheel inside a protective steel ring with a carrying handle. Left: one flask. Middle: two flasks side by side. Right: four flasks standing close together in a square.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the kerosene is squat dark blue drums, the oxygen is tall silver flasks with a ring on top.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, frost, mist, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+    "correction": "try 1 and try 2 (13 Dec 2026) came on a dark background with a glow, though the prompt and the reference are white, and try 2 said so first: the model darkens it to show the white flasks. Try 3 changes the approach: the flasks are brushed stainless steel, as real liquid cylinders are, not white"
+  }
+]

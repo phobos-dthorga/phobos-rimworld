@@ -1,0 +1,80 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CryogenicAirPlant.png",
+  "source": "assets/phobos-chemistry/generated/cryogenic-air-plant-cutaway/cryogenic-air-plant-cutaway-1.png",
+  "source_sha256": "b9cd37c8dd96467fc7336e4d0a7a0b7f7cf99c2b768272067196d8191527e29c",
+  "target_sha256": "89277a9c5b2d970c3b8a2aeb10bf5bbf325d90af8d73241e6e01bc67121417de",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.5885,
+      0.1777,
+      0.0768,
+      0.0547
+    ],
+    [
+      0.5885,
+      0.2441,
+      0.0768,
+      0.042
+    ],
+    [
+      0.5885,
+      0.2988,
+      0.0768,
+      0.042
+    ],
+    [
+      0.5885,
+      0.3525,
+      0.0768,
+      0.042
+    ],
+    [
+      0.5885,
+      0.4062,
+      0.0768,
+      0.0508
+    ],
+    [
+      0.5885,
+      0.5586,
+      0.0768,
+      0.0547
+    ],
+    [
+      0.5885,
+      0.625,
+      0.0768,
+      0.043
+    ],
+    [
+      0.5885,
+      0.6797,
+      0.0768,
+      0.0439
+    ],
+    [
+      0.5885,
+      0.7354,
+      0.0768,
+      0.0449
+    ],
+    [
+      0.5885,
+      0.792,
+      0.0768,
+      0.0479
+    ],
+    [
+      0.8034,
+      0.3945,
+      0.1204,
+      0.4189
+    ]
+  ],
+  "date": "2026-12-13T17:09:16",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

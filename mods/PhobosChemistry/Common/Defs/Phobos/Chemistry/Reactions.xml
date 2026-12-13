@@ -144,4 +144,66 @@
       <activationKj>100</activationKj>
     </figures>
   </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <!-- The still's cuts and the air's liquids boiling (Chemistry 0.3.0; FD1, FD2). -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_NaphthaBoiling</defName>
+    <label>naphtha boiling</label>
+    <description>The liquid boils, or its vapour turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Naphtha</substance></li></uses>
+      <makes><li><substance>PhobosMatter_NaphthaVapour</substance></li></makes>
+      <rate>50</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_KeroseneBoiling</defName>
+    <label>kerosene boiling</label>
+    <description>The liquid boils, or its vapour turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Kerosene</substance></li></uses>
+      <makes><li><substance>PhobosMatter_KeroseneVapour</substance></li></makes>
+      <rate>50</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_GasOilBoiling</defName>
+    <label>heavy cut boiling</label>
+    <description>The liquid boils, or its vapour turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_GasOil</substance></li></uses>
+      <makes><li><substance>PhobosMatter_GasOilVapour</substance></li></makes>
+      <rate>50</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_OxygenBoiling</defName>
+    <label>oxygen boiling</label>
+    <description>The liquid boils, or its vapour turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_LiquidOxygen</substance></li></uses>
+      <makes><li><substance>PhobosMatter_Oxygen</substance></li></makes>
+      <rate>500</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_NitrogenBoiling</defName>
+    <label>nitrogen boiling</label>
+    <description>The liquid boils, or its vapour turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_LiquidNitrogen</substance></li></uses>
+      <makes><li><substance>PhobosMatter_Nitrogen</substance></li></makes>
+      <rate>500</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
 </Defs>

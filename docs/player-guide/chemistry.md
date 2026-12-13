@@ -1,6 +1,6 @@
 # Chemistry
 
-**D'thorga Chemistry** adds a works that makes lime and fertiliser from stone, wood, water and air. Each machine is worked out from the real chemistry, and you can
+**D'thorga Chemistry** adds a works that makes lime and fertiliser from stone, wood, water and air, and a rocket's propellants from chemfuel and air. Each machine is worked out from the real chemistry, and you can
 look inside and watch. [Back to the guide](README.md).
 
 ![A small works yard at dusk: a worker feeding logs to a red brick kiln, steel cylinders and pipes, and a round cream gas holder](../../mods/PhobosChemistry/About/Preview.png)
@@ -21,6 +21,8 @@ look inside and watch. [Back to the guide](README.md).
   General).
 - **With Dubs Bad Hygiene, the hydrogen cell must be on your plumbing**, with a water tower. Without it, the cell has a shallow well of its own.
 - **Rain spoils quicklime and urea.** Store them under a roof.
+- **With D'thorga Radio Framework, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none.
+- **Liquid oxygen boils away in its flasks**, 1.5 % a day. Make it near the time it is needed; in the silo's tank it keeps.
 
 ## Burning lime
 
@@ -73,6 +75,21 @@ flowchart LR
 - **A gas holder** keeps one gas for later: about three days of one cell's hydrogen. The first gas that comes is the gas it is for, until it is empty or you press **Let the gas
   out**. It fills while the machine that uses the gas rests. Then that machine can go on while the other is mended.
 - **A gas valve** has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
+
+## Rocket propellants
+
+**Research rocket propellants** (after nitrogen fixing). Two machines make what the Radio's launch silo burns:
+
+| Machine | Takes | Gives | Power | Costs |
+| --- | --- | --- | --- | --- |
+| **Kerosene still** | Chemfuel | **Rocket kerosene**, about 21 kg a day; the light and heavy cuts back as chemfuel, about 116 kg a day | About 1.9 kW | 160 steel, 3 components |
+| **Cryogenic air plant** | Air | **Liquid oxygen**, about 31 kg a day; nitrogen to its pipe | About 4.2 kW | 280 steel, 8 components |
+
+- **Haulers bring chemfuel to the still** and carry the flasks and the chemfuel away. About 140 kg of chemfuel a day goes in, and most of it comes back out.
+- **The air plant takes some hours to grow cold**, and its first oxygen comes after that. Its nitrogen goes out by its pipe, with a little oxygen in it.
+- **A launch takes 40 flasks of kerosene and 100 of oxygen.** Colonists fill the silo's two tanks by themselves; the silo says which is short and by how much. One still
+  and one air plant fill them in about three days.
+- **The flasks of oxygen boil away**, 1.5 % a day, so a stack of 100 loses one or two a day. In the silo's tank it keeps.
 
 ## Looking inside
 

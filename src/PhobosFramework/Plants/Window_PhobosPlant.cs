@@ -264,7 +264,7 @@ public sealed class Window_PhobosPlant : KitPanel
     void DrawHatch(ref float y, float width, PlantHatch hatch, PlantRun run)
     {
         int vessel = run.Spec.Vessel(hatch.vessel);
-        (double held, double room) = run.Stock(vessel, run.SubstanceOf(hatch.substance));
+        (double held, double room) = PlantHands.Stock(comp, hatch);
         var row = new Rect(0f, y, width, HatchHeight - 4f);
         Widgets.DrawHighlightIfMouseover(row);
         string amount = "PhobosPlant_HatchAmount".Translate(held.ToString("F0").Named("HELD"), (held + room).ToString("F0").Named("MOST")).Resolve();

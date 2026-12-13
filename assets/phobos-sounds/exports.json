@@ -2575,6 +2575,30 @@
       "offset_db": 0,
       "volume": 14,
       "why": "The owner's pick on the Companion's Picks page (12 Dec 2026), try 273 of three, in place of the agent's stand-in 271. Played whole and again while a run prints. At the game's smithing level (agent choice): a powered press is a loud machine, and its building's loudness setting already tells colonists so."
+    },
+    {
+      "name": "KeroseneStill",
+      "use": "S257: a kerosene still boiling chemfuel into its cuts",
+      "picked": "2026-12-13",
+      "candidate": "rf-kerosene-still/rf-kerosene-still-281.flac",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KeroseneStill.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -6,
+      "volume": 13,
+      "why": "The agent's stand-in, picked overnight by its measurements while the owner slept (13 Dec 2026): try 281 of three, the only one with no gap or sharp attack at its loop (its level changes 3.2 dB there). A small still behind lagging: 6 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
+    },
+    {
+      "name": "CryogenicAirPlant",
+      "use": "S258: a cryogenic air plant's compressor and expansion turbine running",
+      "picked": "2026-12-13",
+      "candidate": "rf-cryogenic-air-plant/rf-cryogenic-air-plant-283.flac",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CryogenicAirPlant.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -3,
+      "volume": 13,
+      "why": "The agent's stand-in, picked overnight by its measurements while the owner slept (13 Dec 2026): try 283 of three, no flags and the closest loop. A compressor and a turbine: 3 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
     }
   ]
 }
