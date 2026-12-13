@@ -1,0 +1,27 @@
+[
+  {
+    "name": "coast-station",
+    "title": "Coast station, a tall top-loaded MF mast with its transmitter hut (PhobosRadio_CoastStation)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 2048,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastTall.png",
+        "role": "our approved guyed lattice radio mast, drawn steeply from above as the game draws trees: match its style, viewpoint, outline weight, steel palette, lattice and guy-wire drawing only; draw a different, much taller mast with a hut at its foot and a spread of wires from its top"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_CoastStation: a coast station, a building 2 by 2 cells (Graphic_Single, no rotation): a tall guyed lattice mast, top-loaded by an umbrella of wires, and its transmitter hut",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+      "size": "drawn steeply from above as the radio mast is, at 8 by 16 cells over a 2 by 2 footprint (its pad measured at 2 cells across), the hut and the mast's foot in the picture's bottom eighth; requested and shipped at 1024 by 2048 (128 pixels a cell), exported with --all-white for the white the lattice encloses",
+      "why": "in the game world, so the paid route (the owner's rule); one try (the owner, 5 Dec 2026: one try, the tries have been very similar), shipped for the first test and offered on the Picks page; living-region.md, LR51"
+    },
+    "prompt": "STEEP OVERHEAD VIEW, AS A TOP-DOWN GAME DRAWS TALL TREES: the camera looks almost straight down, and a tall structure is drawn standing up the canvas from its foot at the bottom to its top near the top edge, exactly as in Image 1.\n\nCreate an ORIGINAL game building sprite of: a very tall, slender, square steel lattice radio mast standing on a concrete pad, its foot in the bottom quarter of the canvas and its top near the top edge, much taller and thinner than the mast in Image 1. From the very top of the mast, six thin dark wires spread down and outwards like the ribs of an umbrella, each ending at a small white ceramic insulator about a third of the way down the canvas, then running on as thin guy lines to small concrete anchor blocks near the bottom corners and sides of the canvas. Two more sets of thin guy wires leave the mast at a third and two thirds of its height and run down to the same anchor blocks. A red aircraft warning lamp sits on the very top. At the mast's foot, on the same grey concrete pad, a small flat-roofed steel equipment hut with a grey door, a small louvred vent and a short thick cable trunk running from the hut into the mast's base; a white ceramic base insulator under the mast's foot.\n\nTall canvas, plain pure white background, the structure centred left to right.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, steel greys, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, brand names, people, animals, plants, sea or boats anywhere. No ground, no scenery and no shadow outside the pad and the anchor blocks."
+  }
+]

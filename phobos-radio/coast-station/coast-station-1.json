@@ -1,0 +1,51 @@
+{
+  "file": "coast-station-1.png",
+  "sha256": "b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0",
+  "date": "2026-12-13T16:49:34",
+  "prompt": "STEEP OVERHEAD VIEW, AS A TOP-DOWN GAME DRAWS TALL TREES: the camera looks almost straight down, and a tall structure is drawn standing up the canvas from its foot at the bottom to its top near the top edge, exactly as in Image 1.\n\nCreate an ORIGINAL game building sprite of: a very tall, slender, square steel lattice radio mast standing on a concrete pad, its foot in the bottom quarter of the canvas and its top near the top edge, much taller and thinner than the mast in Image 1. From the very top of the mast, six thin dark wires spread down and outwards like the ribs of an umbrella, each ending at a small white ceramic insulator about a third of the way down the canvas, then running on as thin guy lines to small concrete anchor blocks near the bottom corners and sides of the canvas. Two more sets of thin guy wires leave the mast at a third and two thirds of its height and run down to the same anchor blocks. A red aircraft warning lamp sits on the very top. At the mast's foot, on the same grey concrete pad, a small flat-roofed steel equipment hut with a grey door, a small louvred vent and a short thick cable trunk running from the hut into the mast's base; a white ceramic base insulator under the mast's foot.\n\nTall canvas, plain pure white background, the structure centred left to right.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, steel greys, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, brand names, people, animals, plants, sea or boats anywhere. No ground, no scenery and no shadow outside the pad and the anchor blocks.",
+  "seed": 1,
+  "size": [
+    1024,
+    2048
+  ],
+  "request_file": "assets/phobos-radio/requests/coast-station-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 920,
+    "input_tokens_details": {
+      "image_tokens": 512,
+      "text_tokens": 408
+    },
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "image_tokens": 1180,
+      "text_tokens": 0
+    },
+    "total_tokens": 2100
+  },
+  "cost_usd": 0.0415,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x2048",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    2048
+  ],
+  "seconds": 23.7,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastTall.png",
+      "sha256": "9fcce5b4c54c18c0a7ba4992d66b62dfc70dfaa1659518905625e8e05bbcdc5b",
+      "role": "our approved guyed lattice radio mast, drawn steeply from above as the game draws trees: match its style, viewpoint, outline weight, steel palette, lattice and guy-wire drawing only; draw a different, much taller mast with a hut at its foot and a spread of wires from its top"
+    }
+  ]
+}
