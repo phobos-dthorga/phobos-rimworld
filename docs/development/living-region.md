@@ -703,6 +703,8 @@ need, in any unit.
 
 #### Slice I2: the colony's coast station (LR51 to LR56)
 
+**A hand-off for the session that builds it** (13 Dec 2026): [coast-station-handoff.md](coast-station-handoff.md), with its cards, its order and what to know first. Most of all: coasters already read the true sea 48 hours ahead, so LR52's forecast saves nothing until a skipper without one sees less.
+
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
 | LR51 | **Marine MF** (a new band): the 2 MHz marine calling band and 518 kHz, by ground wave over the sea from the LFMF tables (`scripts/hf-tables.py ground`). **Physics sets the kit**: at 518 kHz a quarter wave is about 145 m, so a sending station is a tall top-loaded mast, a building of its own with real power, never a fitting; hearing needs only a whip | **Changes** where a coast station is worth building | Tables made once, offline | **Question**: one building that sends and hears both, or the mast as an upgrade of the existing one |
