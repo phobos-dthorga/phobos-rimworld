@@ -1,0 +1,98 @@
+[
+  {
+    "name": "n30-move-flag-arrow",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A folded cloth flag, red and cream, lying on a small flat wooden tray, with a thick curved arrow sweeping over it from left to right. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+    "subject": "a folded cloth flag, red and cream, lying on a small flat wooden tray, with a thick curved arrow sweeping over it from left to right",
+    "references": [
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      3001,
+      3002,
+      3003,
+      11
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ClientMove.png",
+      "why": "the Ledger's Client states page, \"Moving off RimPacts\" button and the move's confirm button (client states slice 4 step 1, ClientIcons.Move in ClientStatesUI.cs; borrows FulfillTradeRequest today). The asking session wanted two hands passing the flag; the house prompt bars hands, so this wording and the next draw the handover without them (agent's choice, for the owner to revise). An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+    }
+  },
+  {
+    "name": "n30-move-flag-poles",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A small cloth flag, red and cream, lowered on one short flagpole on the left while a matching flag rises on a second short flagpole on the right, a thick curved arrow between them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+    "subject": "a small cloth flag, red and cream, lowered on one short flagpole on the left while a matching flag rises on a second short flagpole on the right, a thick curved arrow between them",
+    "references": [
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      3011,
+      3012,
+      3013,
+      11
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ClientMove.png",
+      "why": "second wording for the same button: the handover as one flag lowered and another raised. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+    }
+  },
+  {
+    "name": "n30-treaty-record",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A rolled parchment scroll tied with a red cord and a round red wax seal, lying flat, seen from slightly above. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+    "subject": "a rolled parchment scroll tied with a red cord and a round red wax seal, lying flat, seen from slightly above",
+    "references": [
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      3021,
+      3022,
+      3023,
+      11
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png",
+      "why": "button opening the record of treaties kept from the move (owner chose \"Kept as a record\"); client states slice 4 steps 3-4, not wired yet. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+    }
+  },
+  {
+    "name": "n30-world-war-sides",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, Two crossed banners on wooden poles, one red and one blue, crossed in front of a small blue and green globe. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+    "subject": "two crossed banners on wooden poles, one red and one blue, crossed in front of a small blue and green globe",
+    "references": [
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      3031,
+      3032,
+      3033,
+      11
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldWarSides.png",
+      "why": "the move window's keep-or-end World War choice, and a World War section of the Ledger if it gets one; client states slice 4 steps 3-4, not wired yet. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+    }
+  }
+]
