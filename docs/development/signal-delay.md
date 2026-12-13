@@ -1,0 +1,187 @@
+# Signal delay (14 Dec 2026)
+
+**Status (14 Dec 2026):** designed, rows LT1 to LT7; nothing built. It designs in full the delay row of
+[autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
+14 Dec 2026 that it must not hurt play too much.
+
+## Read this first
+
+- **The owner's guidance (14 Dec 2026): delay must not affect gameplay too negatively.** Every choice below is measured against it.
+  The risk is not realism. It is **a curve that is too steep**, or **a penalty the player cannot see**.
+- **Nothing on one map, or between nearby tiles, changes.** Light crosses a map, or the world between neighbouring tiles, in well
+  under a millisecond, and one game tick at normal speed is about 16.7 ms. The rule is written so that those links come out at
+  exactly no effect (LT5).
+- **Delay only acts where something happens moment to moment**: aiming and landing by hand through a picture (LT3). Orders, mail,
+  trade, the gazette and voice calls are limited by data speed, not delay, so they are left alone (a choice, with its reason, in
+  [Where it shows](#where-it-shows)).
+- **Hands-on is never worse than handing over.** Past the curve's end, the flight computer flies and aims at its own figure, which is
+  the floor (LT4). A long link makes hands-on slower, never useless.
+- **Delay slows; it hardly spoils.** People working through a delay "move and wait" (Ferrell, 1965): they move, then wait to see the
+  result. So delay mostly makes aiming and landing take longer, with only a small loss of accuracy against moving targets (LT3). This is
+  the agent's proposal, for the owner to choose on the Decisions page.
+- **No setting**: the owner's choice of 8 Dec 2026, "as physics dictates", with `dataSpeed` staying the only physics setting. The
+  risk is graded low (below), so the shared rule asks for no setting either; the owner is asked to confirm.
+
+## What the owner chose
+
+| When | What | The owner's words |
+| --- | --- | --- |
+| 8 Dec 2026 | Signal delay follows physics, with no setting (UA24) | "It should be as physics dictates. If that's an issue with the underlying code, then fix it so the simulation is more life-like" |
+| 14 Dec 2026 | Delay must not hurt play too much | "With the guidance that the gameplay shouldn't be affected too negatively by such a thing" |
+
+The conversation that led here: the owner compared Starlink's round trip of about 25 to 40 ms with older satellite internet, and asked
+whether our mods should have latency, and whether it would hurt play.
+
+## The figures
+
+All arithmetic, from the speed of light (299,792,458 m/s, `EmeRule.SpeedOfLight`) and heights already in our Defs. A round trip is
+there and back.
+
+| Link | Distance one way | One way | Round trip | Game ticks (round trip, normal speed) |
+| --- | --- | --- | --- | --- |
+| Across a map, or between nearby tiles | under 300 km | under 1 ms | under 2 ms | **under 1** |
+| Low orbit, 400 km [authored height], overhead | 800 km, up and down | 2.7 ms | 5.3 ms | **under 1** |
+| Low orbit, at the edge of a pass (2,290 km slant each side) | 4,580 km | 15 ms | 31 ms | **about 2** |
+| Geostationary, 35,786 km, overhead | 71,572 km | 0.24 s | 0.48 s | **about 29** |
+| Geostationary, low in the sky (about 41,700 km slant) | about 83,400 km | 0.28 s | 0.56 s | **about 33** |
+| Moonbounce (EME), to the Moon and back to the same station | about 384,400 km | 1.28 s | 2.56 s, the echo of your own signal | **about 154** |
+
+**Sending a frame takes time too.** A control frame of 64 bytes [A, from UA24] takes about **0.43 s** at the control link's
+1,200 bit/s, and about **3 ms** at the full picture's 158 kbit/s. UA24 found that the slow control mode, more than distance, would make
+hands-on flying sluggish. **This record answers that: hands-on control rides the picture link's speed** (LT1), because hands-on is
+only allowed with a picture at all (the bands in [autonomous aircraft](autonomous-aircraft.md#three-bands-of-control-from-the-links-margin)).
+At control speed alone the aircraft flies its mission itself and takes orders, which no delay of under a second harms.
+
+**A relay that rebuilds the signal adds a frame's time; one that only passes it on does not** [A, physics]. A digital relay receives
+a whole frame before sending it on, so each such hop adds the frame time. A satellite that repeats the signal as it hears it (a "bent
+pipe", as real FM satellites are) adds only the light time. UA24 said "at every hop"; this is the agent's refinement of it, by physics.
+
+## How the delay is felt (the curve)
+
+Sources, and what we took from them (findings first, then our inference):
+
+- **People notice delay from about 100 to 200 ms, and their speed and accuracy fall noticeably at about 200 to 300 ms**, with about
+  400 ms where they stop adjusting their speed, in a 2025 study of teleoperated mobile robots (arXiv 2508.18074).
+- **Operators "move and wait"** under delay: they move without feedback, then wait for the result (Sheridan and Ferrell, 1963; Ferrell,
+  1965). Delay mostly lengthens the task rather than ruining it.
+- **One telesurgery path-following study puts the limit for useful work at about 1.5 to 2.0 s** (SRI, via the search summary; the
+  original not read: unverified).
+- **A figure of 170 ms for tracking**, credited to Chen et al. in reviews, was found only second-hand: **unverified, and not used.**
+- **Actions seen through the operator's own eyes are the most sensitive to delay** in games, and those seen from above the least
+  (Claypool and Claypool, 2006). A colonist aiming through a drone's camera is the sensitive kind.
+
+The curve [A], every figure in `RadioRulesDef` for tuning in play:
+
+| Round trip | Aim and landing take | Accuracy against a moving target | What the player sees |
+| --- | --- | --- | --- |
+| Up to **0.2 s** (`delayFeltSeconds`) | as now | as now | Nothing in Plain; the round trip in Operator and Engineer |
+| **0.2 s to 2 s** (`delayHandOverSeconds`) | longer, rising evenly to **twice as long** at 2 s (`delaySlowestAim`) | falling evenly to **0.8** at 2 s (`delayWorstAim`); a still target loses nothing | "Slowed by the delay: 0.5 s there and back, by the geostationary relay" |
+| Over **2 s** | the flight computer aims and lands | the flight computer's own figure, the floor | "Fly by hand" greyed out, with its reason; a message when the computer takes over |
+
+Worked examples, by that curve:
+
+| Case | Round trip | Aim time | Moving-target accuracy |
+| --- | --- | --- | --- |
+| A truck's remote gun on the home map | under 2 ms | as now | as now |
+| A drone through a low-orbit satellite | about 5 to 31 ms | as now | as now |
+| A drone through a geostationary satellite, picture link | about 0.5 s | about 1.17 times | about 0.97 |
+| The same through two digital relays at control speed | not allowed: no picture, so no hands-on | | |
+| A drone at the Moon's distance (an idea only) | about 2.6 s | the flight computer | the computer's figure |
+
+**Stacking is capped** [A]: delay's accuracy factor multiplies the coarse picture's (`PictureRule.Aim`), but the two together never fall
+below the picture's own worst, `pictureWorstAim` (0.5 today). Jamming moves a link down the bands as it does now, and adds no delay.
+
+## Where it shows
+
+| Where | Delay acts? | Why |
+| --- | --- | --- |
+| Hands-on aim and landing of crewless aircraft (UA17) | **Yes** (LT3, LT4) | Moment to moment; the one place a player's choice of relay changes the result |
+| Remote guns on trucks and remote turrets aimed through a picture | **Yes, same rule** (LT5) | The same path as the aircraft (`RemoteGuns.PictureAim`, `RadioNet.PictureAim`); on one map it comes out at no effect |
+| Moonbounce contacts (`EmeRule`) | **Text only** (LT6) | The 2.5-second echo is a real thing hams hear; it costs nothing to say |
+| Orders, recall, lost-link reports | No | Under a second changes nothing in a game whose hour lasts about 41 s at normal speed |
+| Mail, data, trade, the gazette | No | Limited by data speed, which the links already model |
+| Voice calls and talks with towns | No | A half-second gap is real, but nothing in RimWorld acts on it moment to moment |
+
+## The four questions
+
+- **What it lets the player do**: choose a relay for what it is good at: a geostationary satellite for cover that is always there, a
+  low-orbit one or a ground relay for precise work by hand. It gives low orbit a real reason to exist.
+- **What it stops them doing**: fine aiming and landing by hand over very long links (over 2 s there and back); there, the flight
+  computer does it.
+- **How it changes the way they play**: a player who wants to aim by hand far from home waits for a low pass, builds a ground relay,
+  or lets the computer fly. Nothing changes on the home map.
+- **What outside notices**: the colony, through the message when the flight computer takes over, and the round trip on the link sheet.
+  **Other factions: nothing, as a choice**: their crewless flights use a lighter model with no hands-on aiming (UA20), so there is
+  nothing for delay to act on.
+
+## Risk and settings
+
+| Behaviour | What the player can lose | Grade [A] | Its setting |
+| --- | --- | --- | --- |
+| Slower hands-on aim and landing over long links | A little accuracy against moving targets, and time; nothing at once, and shown before and while flying | Low | **None**: the owner's choice of 8 Dec 2026, "as physics dictates"; asked to confirm against the shared rule |
+
+## Relays
+
+This record leans on [relays](radio-advice-and-relays.md#relays): **each hop of a relay chain adds its light time, and a digital relay
+adds a frame's time** (LT1). Chains stay at most three relays (`maxRelayHops`), so a chain adds at most three hops' worth. Satellites'
+crosslinks are hops like any other. It needs nothing new of the relays themselves: only the slant ranges and modes the link evaluation
+already has.
+
+## Its cost (the radio's performance rule)
+
+- **What it touches**: each link evaluation that serves a picture, once per hop of its chain (three at most).
+- **How often**: only when the link is evaluated already (`RadioNet.EnsureFresh`, the picture shares it already keeps). **Nothing runs
+  every tick or every frame.** The aim factor is read where `PictureAim` is read now, from the same cache.
+- **What makes it run again**: what makes the link run again now (a relay, a satellite's pass, a radio on or off).
+- **Measured, never assumed**: a recording with `python scripts/perf.py` before and after LT1 and LT3, on the owner's colony, asking
+  first. Expected: one sum per hop; to be confirmed by that recording.
+
+## The rows
+
+| Row | What | Built on |
+| --- | --- | --- |
+| LT1 | **The delay sum** in the one link-budget service: light time per hop from the slant ranges the evaluation has, plus a frame's time at the speed of the link carrying hands-on (the picture link) for each digital relay; a bent-pipe satellite adds light time only. Both directions; the round trip is their sum. Pure arithmetic, unit-tested | `src/PhobosRadio/Physics/LinkDelay.cs` (new, as UA24 planned); the speed of light kept once, `EmeRule.SpeedOfLight`, never copied |
+| LT2 | **Shown**: the round trip on the link sheet in Operator and Engineer; in Plain only once it is felt (over `delayFeltSeconds`), in in-world words, naming the hop that adds most | `LinkSheet`; the display modes change only what is shown |
+| LT3 | **Hands-on aim and landing, move and wait**: by the curve above, aiming and landing take longer, and accuracy against a moving target falls a little; capped together with the coarse picture's factor | `PictureRule.Aim`, `RadioNet.PictureAim`, `RemoteGuns.PictureAim`, `TurretPace` |
+| LT4 | **Hand-over past the curve's end**: "Fly by hand" stays in view, greyed out with its reason ("Too slow a link to fly by hand: 2.6 s there and back"); the flight computer flies and aims; a message says so once | UA17's console; the shared rule that what is possible stays in view |
+| LT5 | **Remote guns and turrets through relays**: the same rule on the same path; a test holds that every link on one map, and between neighbouring tiles, gives exactly no effect | `RemoteGuns`, `CompRemoteTurret` |
+| LT6 | **The moonbounce echo**: a contact's text says how long the echo took, from the Moon's distance that day | `EmeRule` |
+| LT7 | **The worst cases, in a mock-up running the real rules**, before LT3 ships: a geostationary relay with a coarse picture under jamming, at the curve's end; checked against the guidance that play is not hurt too much | The mock-up pages' practice of running the real rules |
+
+**The steps [A]**: LT1 and LT2 first (the sum and showing it, which change no outcome); then LT7's mock-up; then LT3 to LT5 together;
+LT6 at any time. Each on the owner's word, as the radio's slices are.
+
+## Still open
+
+On the Decisions page (`signal-delay-feel` and `signal-delay-no-setting`, asked 14 Dec 2026):
+
+- **How delay is felt**: slower aim (move and wait), lower accuracy, or both a little (the agent's lean: mostly slower, a little less
+  accurate against moving targets, as the table above).
+- **No setting**: confirm the 8 Dec choice against the shared rule that a riskier behaviour has a setting (the grade here is low).
+
+Left for play: the curve's four figures (`delayFeltSeconds` 0.2 s, `delayHandOverSeconds` 2 s, `delaySlowestAim` 2, `delayWorstAim`
+0.8), all authored from the sources above.
+
+## Sources
+
+- Sheridan, T. B. and Ferrell, W. R., "Remote Manipulative Control with Transmission Delay", *IEEE Transactions on Human Factors in
+  Electronics*, HFE-4 (1), 25-29, 1963 ([index record](https://scilit.com/publications/840726ddb5774e1378b94cdd73ffbd23)); abstract
+  only read.
+- Ferrell, W. R., *Remote manipulation with transmission delay*, NASA TN D-2665, 1965, and the MIT doctoral thesis of the same title,
+  1964 ([MIT DSpace](https://dspace.mit.edu/handle/1721.1/11065); a related [NASA NTRS record](https://ntrs.nasa.gov/citations/19640028459),
+  which of the two it holds not checked): the "move and wait" strategy, as later NASA papers describe it.
+- *The Effects of Communication Delay on Human Performance and Neurocognitive Responses in Mobile Robot Teleoperation*, 2025
+  ([arXiv 2508.18074](https://arxiv.org/abs/2508.18074)): the 100-200, 200-300 and 400 ms figures.
+- Claypool, M. and Claypool, K., "Latency and Player Actions in Online Games", *Communications of the ACM* 49 (11), 2006
+  ([CACM](https://cacm.acm.org/?p=1673); [WPI technical report](https://ftp.cs.wpi.edu/pub/techreports/pdf/06-13.pdf)): first-person
+  actions the most sensitive.
+- SRI, *Determining the Threshold of Time-Delay for Teleoperation Accuracy and Efficiency in Relation to Telesurgery*
+  ([SRI](https://sri.com/?p=8282)): 1.5 to 2.0 s; **unverified**, the original not read.
+- Heights: geostationary 35,786 km (`mods/PhobosRadioFramework/Common/Defs/Satellites.xml`); low orbit 400 km [authored] and its
+  2,290 km slant, from [radio between the ground and orbit](radio-orbit-and-satellites.md).
+
+## Who chose what
+
+- **Owner**: delay as physics dictates, with no setting (8 Dec 2026, UA24); that it must not hurt play too much (14 Dec 2026).
+- **Agent's choices [A]**: the curve and its four figures; move and wait as the main effect; hands-on riding the picture link's speed;
+  a frame's time only at digital relays; the cap on stacking; the hand-over floor; which uses are left alone; the low grade; the steps.
