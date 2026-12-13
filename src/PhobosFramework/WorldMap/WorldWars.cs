@@ -37,6 +37,13 @@ public sealed class PhobosWar : IExposable
     public int hardRunA, hardRunB;
     /// <summary>When a town last changed hands in it, or -1 for never (WA6's still fronts).</summary>
     public int lastMoved = -1;
+    /// <summary>
+    /// The war score of a war with the colony (WA8, Framework 0.676.0): moved only by deeds, never by the days (the owner's card 5); above nothing the
+    /// colony is ahead. Always 0 in a war between two other factions.
+    /// </summary>
+    public int score;
+    /// <summary>When the foe last offered the colony peace (WA9), or -1: so the offer is told once until the score falls back.</summary>
+    public int offered = -1;
 
     List<int>? occupierKeys;
     List<Faction>? occupierValues;
@@ -55,6 +62,12 @@ public sealed class PhobosWar : IExposable
 
     public bool Between(Faction x, Faction y) => a == x && b == y || a == y && b == x;
 
+    /// <summary>Whether the colony is one of its two sides (WA7): its peace is made at the radio desk (WA9), never by weariness alone.</summary>
+    public bool WithColony => a is { IsPlayer: true } || b is { IsPlayer: true };
+
+    /// <summary>The colony's foe in a war with the colony, else null.</summary>
+    public Faction? Foe => a is { IsPlayer: true } ? b : b is { IsPlayer: true } ? a : null;
+
     public void ExposeData()
     {
         Scribe_References.Look(ref a, "a");
@@ -69,11 +82,50 @@ public sealed class PhobosWar : IExposable
         Scribe_Values.Look(ref hardRunA, "hardRunA");
         Scribe_Values.Look(ref hardRunB, "hardRunB");
         Scribe_Values.Look(ref lastMoved, "lastMoved", -1);
+        Scribe_Values.Look(ref score, "score");
+        Scribe_Values.Look(ref offered, "offered", -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             occupiers ??= new Dictionary<int, Faction>();
             foreach (int town in occupiers.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) occupiers.Remove(town);
         }
+    }
+}
+
+/// <summary>What a faction did to the colony that gives it a cause for war (WA7), as the ledger of wrongs keeps it. Saved by name.</summary>
+public enum PhobosWrongKind
+{
+    /// <summary>Its people came to fight on one of the colony's homes: a raid, a siege.</summary>
+    Raid,
+    /// <summary>Its people fell on the colony's people away from home: a caravan ambushed, a camp attacked.</summary>
+    Caravan,
+}
+
+/// <summary>
+/// A wrong done to the colony (Framework 0.676.0; docs/development/client-states-wars-diplomacy.md, WA7): who did it, what kind and when, kept a year,
+/// so the colony may answer it with a war. The other causes (a client's town taken or held, a war on a client) are read from the world as it is,
+/// so they are not kept here. Saved.
+/// </summary>
+public sealed class PhobosWrong : IExposable
+{
+    public Faction? faction;
+    public PhobosWrongKind kind;
+    public int tick = -1;
+
+    public PhobosWrong() { }
+
+    public PhobosWrong(Faction faction, PhobosWrongKind kind, int tick)
+    {
+        this.faction = faction;
+        this.kind = kind;
+        this.tick = tick;
+    }
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref kind, "kind");
+        Scribe_Values.Look(ref tick, "tick", -1);
     }
 }
 
@@ -283,6 +335,7 @@ public sealed class GameComponent_PhobosWars : GameComponent
     List<PhobosTreatyRecord> treaties = new();
     List<PhobosTownLoss> losses = new();
     bool lossesSeeded;
+    List<PhobosWrong> wrongs = new();
 
     public GameComponent_PhobosWars(Game game)
     {
@@ -364,9 +417,15 @@ public sealed class GameComponent_PhobosWars : GameComponent
     /// Ends a war, with a truce of the given ticks (0 for none). Towns it still holds go back to their owners, as no loss: its own peace settles
     /// them first (WA6), so any left are a war ended another way (a World War's truce between its blocs, a dev action).
     /// </summary>
-    public void End(PhobosWar war, int now, int truceTicks)
+    public void End(PhobosWar war, int now, int truceTicks) => End(war, now, truceTicks, keepColonys: false);
+
+    /// <summary>
+    /// Ends a war as above; with <paramref name="keepColonys"/> the towns the colony holds stay held on the ended war until the colony says what becomes
+    /// of each (WA9, Framework 0.676.0, through WW7's window), and the war stays on the list while any does, past its truce.
+    /// </summary>
+    public void End(PhobosWar war, int now, int truceTicks, bool keepColonys)
     {
-        war.occupiers.Clear();
+        foreach (int town in war.occupiers.Where(held => !keepColonys || !held.Value.IsPlayer).Select(static held => held.Key).ToList()) war.occupiers.Remove(town);
         war.ended = now;
         war.truceEnds = truceTicks > 0 ? now + truceTicks : -1;
         Prune(now);
@@ -489,8 +548,28 @@ public sealed class GameComponent_PhobosWars : GameComponent
         else wars.Add(new PhobosWar(a, b, now, "truce") { ended = now, truceEnds = now + truceTicks });
     }
 
-    /// <summary>Ended wars whose truce is over are forgotten; they decide nothing more.</summary>
-    void Prune(int now) => wars.RemoveAll(each => each.a == null || each.b == null || !each.Fought && !WorldWarRule.TruceHolds(now, each.truceEnds));
+    /// <summary>Ended wars whose truce is over are forgotten; they decide nothing more. One still holding towns that wait on the colony's word stays.</summary>
+    void Prune(int now) => wars.RemoveAll(each => each.a == null || each.b == null
+        || !each.Fought && !WorldWarRule.TruceHolds(now, each.truceEnds) && each.occupiers.Count == 0);
+
+    // ---- Wrongs done to the colony (WA7) ----
+
+    /// <summary>The wrongs done to the colony and not yet forgotten (WA7), the oldest first.</summary>
+    public IReadOnlyList<PhobosWrong> Wrongs => wrongs;
+
+    /// <summary>A wrong done to the colony now. One of the same kind by the same faction within a day is the same wrong (a raid's groups), kept once.</summary>
+    public void NoteWrong(Faction faction, PhobosWrongKind kind, int now)
+    {
+        if (faction.IsPlayer) return;
+        PhobosWrong? last = wrongs.LastOrDefault(each => each.faction == faction && each.kind == kind);
+        if (last != null && now - last.tick < GenDate.TicksPerDay) return;
+        wrongs.Add(new PhobosWrong(faction, kind, now));
+        if (Seen.Wants("framework.war-wrong-noted", null, kind.ToString()))
+            Seen.Note("framework.war-wrong-noted", null, faction.Name + ": " + kind, kind.ToString());
+    }
+
+    /// <summary>Wrongs older than so many ticks are forgotten, and those whose faction is gone.</summary>
+    public void ForgetWrongs(int now, int keptTicks) => wrongs.RemoveAll(each => each.faction == null || now - each.tick > keptTicks);
 
     public override void ExposeData()
     {
@@ -502,8 +581,11 @@ public sealed class GameComponent_PhobosWars : GameComponent
         Scribe_Collections.Look(ref treaties, "PhobosWars_Treaties", LookMode.Deep);
         Scribe_Collections.Look(ref losses, "PhobosWars_Losses", LookMode.Deep);
         Scribe_Values.Look(ref lossesSeeded, "PhobosWars_LossesSeeded");
+        Scribe_Collections.Look(ref wrongs, "PhobosWars_Wrongs", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            wrongs ??= new List<PhobosWrong>();
+            wrongs.RemoveAll(static each => each?.faction == null);
             losses ??= new List<PhobosTownLoss>();
             losses.RemoveAll(static each => each?.loser == null || each.taker == null);
             treaties ??= new List<PhobosTreatyRecord>();
@@ -596,6 +678,32 @@ public static class WarRelations
         bool moved = Set(a, b, pair.goodwill, pair.kind);
         Recalculate();
         return moved;
+    }
+
+    /// <summary>
+    /// A war with the colony begins (WA7, Framework 0.676.0): the foe's goodwill with the colony falls to <paramref name="goodwill"/> through the game's own
+    /// goodwill change, so its letters, quests and thresholds follow as for any other fall (vanilla precedence), and what it was is kept for the peace.
+    /// Whether it moved. Never sets the figure directly, as <see cref="Declare(PhobosWar, int)"/> does between two other factions.
+    /// </summary>
+    public static bool DeclareWithColony(PhobosWar war, int goodwill)
+    {
+        if (war.Foe is not { } foe || Faction.OfPlayerSilentFail is not { } player || foe.RelationWith(player, allowNull: true) is not { } relation) return false;
+        int change = System.Math.Clamp(goodwill, WorldWarRule.GoodwillLeast, WorldWarRule.GoodwillMost) - relation.baseGoodwill;
+        war.before ??= new PhobosGoodwillBefore(foe, player, relation.baseGoodwill, relation.kind);
+        return change < 0 && foe.CanChangeGoodwillFor(player, change) && foe.TryAffectGoodwillWith(player, change, canSendMessage: true, canSendHostilityLetter: true);
+    }
+
+    /// <summary>
+    /// A war with the colony ends (WA9): the foe's goodwill with the colony goes back to what it was before the war, through the game's own goodwill change,
+    /// where the game lets it move, and the figure kept is forgotten. Whether it moved.
+    /// </summary>
+    public static bool RestoreWithColony(PhobosWar war)
+    {
+        if (war.before is not { } pair) return false;
+        war.before = null;
+        if (war.Foe is not { defeated: false } foe || Faction.OfPlayerSilentFail is not { } player || foe.RelationWith(player, allowNull: true) is not { } relation) return false;
+        int change = pair.goodwill - relation.baseGoodwill;
+        return change != 0 && foe.CanChangeGoodwillFor(player, change) && foe.TryAffectGoodwillWith(player, change, canSendMessage: true, canSendHostilityLetter: false);
     }
 
     /// <summary>

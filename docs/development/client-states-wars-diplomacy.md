@@ -21,7 +21,8 @@ also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
 0.667.0), step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0), and step 4, ending from exhaustion (WA6; Radio Framework
-0.463.0, Framework 0.671.0; [as built](#slice-6-as-built)). Not yet: the colony's own wars and clients in wars (WA7 to WA11).
+0.463.0, Framework 0.671.0), and step 5, the colony's own wars (WA7 to WA9, WA13's third setting, WA4's last line; Radio Framework 0.468.0,
+Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA11), step 6.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -903,6 +904,77 @@ Def (`wars`), every one [A].
   the towns for each side, the foe's towns against those the side holds for facing, and a walk of the loss ledger; a peace makes the pass
   again for the wars after it. Tension's measure adds one pass over the towns for each war on the list. Nothing per tick. Not yet measured:
   the measure after step 3 waits for the owner's word.
+
+**Step 5: the colony's own wars (WA7, WA8, WA9, WA13's third setting, WA4's last line; Radio Framework 0.468.0, Framework 0.676.0).**
+
+- **The rules** are in `WarTensionRule` (`CauseHolds`, `Points`, `Terms`, `FoeOffers`, `FoeAccepts`, `Reparations`, `ColonyPays`, with
+  `ColonyTerms` and `ScoreDeed`), with tests; the figures are `WarFigures`, every one [A] but the score's points, which are RimPacts' kept as
+  the design says. The service is `ColonyWars` in the war engine's folder; the window is **Your colony's wars**, from the Ledger's Client
+  states page.
+- **The ledger of wrongs** [A] is on the war list (`GameComponent_PhobosWars.Wrongs`, saved as "PhobosWars_Wrongs"), kept a year
+  (`causeDays`, 60): a group of another faction's people sent to attack (the game's `LordJob_AssaultColony`, `LordJob_StageThenAttack` or
+  `LordJob_Siege`) made on a home is a **raid**, and on any other map of the colony's with its colonists on it (a caravan's camp, an
+  ambush) an **attack on its people**. It is noticed where every group is made (`LordMaker.MakeNewLord`, a postfix that only reads;
+  `ColonyHarms`), so raids by any storyteller, any mod's sieges and ambushes count alike. One a day per faction and kind is kept. **An attack on
+  colonists visiting a town is not noticed apart** [A]: the game makes it the same way, so it counts as an attack on the colony's people.
+  **The other causes are read from the world as it is**, never kept: a client's town the faction holds, or took within the year (the old
+  losses' ledger, WA2); a war on our list between the faction and a client; a war between it and a faction allied to the colony.
+- **Who may be a foe** [A]: a faction of people with goodwill that can make peace, never a permanent enemy (card 2: they stay the game's
+  hostility) and never a client of the colony's.
+- **A declaration** goes to the faction's town the colony's stations reach, through `RadioDeskCall.Choose` and `Send` (the best colonist called
+  to the nearest desk), checked by the same reach a request uses (`RadioDiplomacy.RequestReach`), so a hostile faction that parleys can be
+  reached too. With no desk reaching them, **a courier** carries it at a rider's pace (`ClientOrders.RiderTicks`) to their town nearest the
+  colony; it is weighed again when it arrives. **Where the word is sent from**, with X20 in mind: it is whichever desk `RadioDeskCall.Choose`
+  picks, so since Radio 0.467.0 a desktop on the data network is one of its choices; nothing here needs to change when a networked desk can
+  reach further.
+- **Goodwill** [A]: the foe's goodwill with the colony falls to a war's (-100) through the game's own `TryAffectGoodwillWith`, so its letters,
+  quests and thresholds follow as for any other fall (vanilla precedence), and the figure from before is kept on the war (`PhobosWar.before`).
+  At peace it goes back the same way to that figure, **even where that was already hostile** [A]: a card asks the owner. During a long war the
+  game's own pull of goodwill towards its natural level still works on it [C]; a foe whose goodwill so climbs out of hostility is still at war
+  by our list until the peace.
+- **Another faction declares on the colony** (card 3) from WA1's tension with the colony: past the line the player chose, the other side the
+  starter with hope (a quarter stronger along their border, no truce, losing no war), its goodwill free to move. **It warns first, by radio**,
+  at one quadrum's turn (a war news notice and the radio log), and declares at the next if it still stands [A]: so the warning is about 15
+  days, the time between two turns. The warnings are saved on the war engine ("PhobosWarEngine_Warned"). Behind **"Factions may declare war on
+  the colony"** (on, risk moderate): off, no warning and no declaration, and warnings kept are let go. The tensions window shows such a pair as
+  **warning**; another pair with the colony stays **yours**.
+- **The score** (`PhobosWar.score`) moves only by deeds (card 5): a fall on the fronts in a war with the colony (`WarFronts`): taken by
+  anyone of the colony's side +18, lost from a town the colony held -20, lost from a client's town -25; a town the colony's own people beat
+  and hold +25; a raid of the foe's beaten off a home +5 (`ColonyHarms.Repelled`: a group sent to attack, ended on a home with none of its
+  people left and some of them lost in the fighting, the game's own count) [A]. Shown on the war's row in Your colony's wars, with what a peace
+  would bring now.
+- **WA4's last line is built for the colony's own wars**: a town the colony beats on its map, in a war of its own with the town's holder, is held
+  in that war (`WorldWarKeeper.MayHold` and `Hold`, through `ColonyWars.Hold`), as in a World War. **Not yet for a client**: a client fights no
+  battle on a map. A battle the colony fights on its own homes is a raid beaten off, the score's +5.
+- **Peace** (card 4): asked from the window, by the same desk or courier. **The foe accepts** when its weariness (WA6's, the World War's
+  line to ask) is past its line, or the score is 30 or more **either way** [A]: at +30 it gives in, and at -30 it takes a peace on its own terms,
+  the design's "offers peace" mirrored, so a losing colony is not held in a war it cannot end. Otherwise a notice says why they fight on. **The
+  foe offers peace at +30**, told once at the quadrum's turn (and again only after the score falls back); the offer is taken by asking. A foe
+  holding no town is beaten: the colony has won. The colony's wars still wear on by the quadrum (`WarPeace.Turn` counts their hard times),
+  but only the desk ends them.
+- **The terms** [A]: **won** at +30 or more: the foe pays **half of what it really has** (`reparationShare`): its towns' savings (LR29), and
+  the silver in the shops of its three towns nearest the colony (`reparationTowns`), taken from them and sent to the colony's home by drop pod;
+  the clients' towns it held go back; the towns the colony holds stay held on the ended war and **wait on the colony's word in WW7's window**
+  (to a client, an ally or back; with no World War there is no ally, card 7). **Close**: a white peace, every town back. **Lost** at -30 or
+  less: the towns the colony held go back, the foe keeps the clients' towns it holds for good (WW7's rule), and the colony pays **20 silver
+  for each point below nothing** (`lostSilverPerPoint`) from the silver at its homes (not forbidden, in storage or the home area), as far as
+  it has it. Then a truce of 60 days (`truceDays`).
+- **Client states stay on the colony's side automatically** in its wars, as step 3 built it; joining by loyalty and reach is step 6 (WA11).
+- **Told** (WA10): a declaration either way, a warning, an offer and a peace by notices of the kind war news, the radio log's world news and the
+  gazette ("War on the border", "Peace on the border", or the ceasefire's line for a white peace); a refusal by a notice; a deed quietly, on the
+  war's row. **Seen notes**: `framework.war-wrong-noted`, `framework.raid-repelled`, `radio.colony-war-declared` (colony, foe),
+  `radio.colony-war-warned`, `radio.colony-war-word`, `radio.colony-war-score` (by deed), `radio.colony-war-town-held`,
+  `radio.colony-war-offered`, `radio.colony-war-peace-refused`, `radio.colony-war-peace` (won, close, lost; "by hand" from the dev action),
+  `radio.colony-war-window`; rows 2502 to 2507.
+- **Dev actions**: **Wars: the colony declares war on a faction, with a cause given**, **Wars: a faction declares war on the colony now**,
+  **Wars: move a colony war's score by 10** (and by -10), and **Wars: the colony asks a foe for peace now, answered at once**; **Wars: what our
+  war list holds** shows each colony war's score.
+- **Shown only with the Client states page** [A]: Your colony's wars sits on the Ledger's Client states page, which shows with statecraft
+  researched, a client or a plan. A colony without them cannot declare war yet; a faction can still declare on it.
+- **Cost, as built** [C, our code]: nothing per tick. One look at each group of people the game makes or ends on a map; once an hour, a look
+  along the couriers on their way; once a quadrum, the colony's wars on the list (one pass over the towns each, for weariness) and the pairs with
+  the colony that tension already measured; when the window opens, one pass over the factions with their causes. **To be measured with
+  `perf.py`** on the owner's colony, after asking them (the hand-off's measure after step 5).
 
 ## An order of slices [A]
 

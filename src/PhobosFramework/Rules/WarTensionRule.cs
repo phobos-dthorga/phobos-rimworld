@@ -67,6 +67,52 @@ public sealed class WarFigures
     /// facing towns".
     /// </summary>
     public float causeShare = 0.25f;
+
+    // The colony's own wars (WA7 to WA9, Framework 0.676.0).
+    /// <summary>Days a wrong done to the colony gives it a cause for war: a year (WA7, the design's "within the last year").</summary>
+    public int causeDays = 60;
+    /// <summary>The war score's deeds (WA8), RimPacts' points kept as starting figures: a town taken by the colony's side (a client, or a town the colony holds).</summary>
+    public int scoreTownBySide = 18;
+    /// <summary>A town of the foe's taken by the colony's own people, on its map.</summary>
+    public int scoreTownByColony = 25;
+    /// <summary>A raid of the foe's beaten off one of the colony's homes.</summary>
+    public int scoreRepelled = 5;
+    /// <summary>A town the colony held, lost to the foe.</summary>
+    public int scoreHeldLost = -20;
+    /// <summary>A town of a client of the colony's, lost to the foe.</summary>
+    public int scoreClientLost = -25;
+    /// <summary>
+    /// The score at which the foe offers peace, and at or past which (either way) it accepts the colony's asking (WA9, the owner's card 4: "the foe offers at
+    /// 30"): at +30 it gives in, at -30 it takes a peace on its own terms. The bands of the terms too: won at +30 or more, lost at -30 or less, close between.
+    /// </summary>
+    public int peaceScore = 30;
+    /// <summary>Won: the share of what the foe's towns have put by (LR29) and of the silver in its nearest towns' shops paid as reparations.</summary>
+    public float reparationShare = 0.5f;
+    /// <summary>How many of the foe's towns nearest the colony pay from their shops' silver; the rest pay from their savings only.</summary>
+    public int reparationTowns = 3;
+    /// <summary>Lost: the silver the colony pays for each point the score is below nothing, from what it has at home.</summary>
+    public int lostSilverPerPoint = 20;
+}
+
+/// <summary>The terms of a peace with the colony, from the war score (WA9).</summary>
+public enum ColonyTerms
+{
+    /// <summary>The colony is ahead by the peace score or more: reparations, and its held towns are its to place.</summary>
+    Won,
+    /// <summary>Neither is far ahead: a white peace, every town given back.</summary>
+    Close,
+    /// <summary>The foe is ahead by the peace score or more: the colony gives back what it holds and pays.</summary>
+    Lost,
+}
+
+/// <summary>A deed that moves the war score of a war with the colony (WA8).</summary>
+public enum ScoreDeed
+{
+    TownBySide,
+    TownByColony,
+    Repelled,
+    HeldLost,
+    ClientLost,
 }
 
 /// <summary>How a war of ours between two factions came to an end (WA6): the case its peace is told and noted by.</summary>
@@ -295,6 +341,47 @@ public static class WarTensionRule
         PeaceWay.Beaten => "beaten",
         PeaceWay.Ceasefire => "ceasefire",
         _ => "none",
+    };
+
+    // ---- The colony's own wars (WA7 to WA9, Framework 0.676.0) ----
+
+    /// <summary>Whether a wrong so many ticks old still gives the colony a cause for war (WA7): within <see cref="WarFigures.causeDays"/>.</summary>
+    public static bool CauseHolds(int ageTicks, int ticksPerDay, WarFigures f) => ageTicks >= 0 && ageTicks <= (long)f.causeDays * ticksPerDay;
+
+    /// <summary>What a deed moves the war score by (WA8): the colony's side's gains up, its losses down. Never by the days (card 5).</summary>
+    public static int Points(ScoreDeed deed, WarFigures f) => deed switch
+    {
+        ScoreDeed.TownBySide => f.scoreTownBySide,
+        ScoreDeed.TownByColony => f.scoreTownByColony,
+        ScoreDeed.Repelled => f.scoreRepelled,
+        ScoreDeed.HeldLost => f.scoreHeldLost,
+        _ => f.scoreClientLost,
+    };
+
+    /// <summary>The terms a peace would have at this score (WA9): won at the peace score or more, lost at minus it or less, close between.</summary>
+    public static ColonyTerms Terms(int score, WarFigures f) => score >= f.peaceScore ? ColonyTerms.Won : score <= -f.peaceScore ? ColonyTerms.Lost : ColonyTerms.Close;
+
+    /// <summary>Whether the foe offers the colony peace by itself (WA9, card 4): the colony is ahead by the peace score, so it gives in.</summary>
+    public static bool FoeOffers(int score, WarFigures f) => score >= f.peaceScore;
+
+    /// <summary>
+    /// Whether the foe accepts the peace the colony asks for (WA9, card 4: "from facts, at the desk", never a roll): it is worn past its line to ask for
+    /// peace itself (WA6), or the score is far enough either way, so it gives in or takes a peace on its own terms. Otherwise it fights on.
+    /// </summary>
+    public static bool FoeAccepts(int score, bool foeWorn, WarFigures f) => foeWorn || Math.Abs(score) >= f.peaceScore;
+
+    /// <summary>Won: the reparations, in whole silver, from what the foe really has (its towns' savings and its nearest shops' silver), by the share.</summary>
+    public static int Reparations(double foeHas, WarFigures f) => (int)Math.Floor(Math.Max(0.0, foeHas) * Math.Clamp(f.reparationShare, 0f, 1f));
+
+    /// <summary>Lost: the silver the colony is asked for, by how far below nothing the score is; none at a score of nothing or above.</summary>
+    public static int ColonyPays(int score, WarFigures f) => score >= 0 ? 0 : -score * Math.Max(0, f.lostSilverPerPoint);
+
+    /// <summary>The word a peace's terms are noted by: "won", "close" or "lost".</summary>
+    public static string TermsWord(ColonyTerms terms) => terms switch
+    {
+        ColonyTerms.Won => "won",
+        ColonyTerms.Lost => "lost",
+        _ => "close",
     };
 
     /// <summary>The cause a war list's word names, or null for a war not begun from tension (one carried across, or a truce kept).</summary>

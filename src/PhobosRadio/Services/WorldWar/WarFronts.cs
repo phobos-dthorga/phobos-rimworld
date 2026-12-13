@@ -133,11 +133,13 @@ public static class WarFronts
                 Settlement town = sided[fall.Town].Town;
                 // Card 2: a permanent enemy defends what it has, but takes nothing.
                 if (!factions.TryGetValue(fall.Taker, out Faction? taker) || taker.def.permanentEnemy) continue;
-                Faction leader = fronts[fall.Town].Side == 1 ? b : a;
+                Faction leader = fronts[fall.Town].Side == 1 ? b : a, before = sided[fall.Town].Holder;
                 // Taken back by its owner's own side, it is its owner's again; taken by the other, the taker holds it until the peace (WA5), in this
                 // war's own occupations, which its peace settles (WA6).
                 store.Occupy(town, OnSide(town.Faction, leader) ? null : taker, war: war);
                 war.lastMoved = Find.TickManager.TicksGame;
+                // WA8 (Radio 0.468.0): in a war with the colony, a town that changes hands is a deed on its score.
+                if (war.WithColony) ColonyWars.Fell(war, town, before, taker);
                 runs.Remove(town.ID);
                 fell++;
                 if (Seen.Wants("radio.war-ordinary-fell"))

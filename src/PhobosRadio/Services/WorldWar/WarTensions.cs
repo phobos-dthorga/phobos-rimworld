@@ -24,8 +24,10 @@ public enum WarStanding
     Truce,
     /// <summary>Allies in a World War of ours, who fight no war between them while it lasts.</summary>
     Allied,
-    /// <summary>A pair with the colony: its wars are its own to declare (WA7, to come).</summary>
+    /// <summary>A pair with the colony that would not declare on it: the colony's to declare, with a cause (WA7, Radio 0.468.0).</summary>
     Colony,
+    /// <summary>A pair with the colony past the line, the other a quarter stronger: it warns, then declares at the next quadrum (WA7, card 3).</summary>
+    Threat,
     /// <summary>A pair with a client of the colony, which declares war only on the colony's order (WA11, to come).</summary>
     Client,
     /// <summary>Their goodwill is held where it is (by a quest), so a war could not turn them hostile.</summary>
@@ -251,7 +253,12 @@ public static class WarTensions
         if (pair.atWar) return WarStanding.AtWar;
         if (pair.truce) return WarStanding.Truce;
         if (pair.allied) return WarStanding.Allied;
-        if (pair.Colony) return WarStanding.Colony;
+        if (pair.Colony)
+        {
+            // WA7 (Radio 0.468.0): the colony's neighbour past the line, with hope against it, warns and then declares, behind the setting (card 3).
+            if (!WarTensionRule.PastLine(pair.Tension, Warlike, F) || !RadioMod.Settings.factionsMayDeclareOnColony || pair.held) return WarStanding.Colony;
+            return pair.Starter(F) == (pair.a.IsPlayer ? 2 : 1) ? WarStanding.Threat : WarStanding.Colony;
+        }
         if (ClientStates.Of(pair.a) != null || ClientStates.Of(pair.b) != null) return WarStanding.Client;
         if (!WarTensionRule.PastLine(pair.Tension, Warlike, F)) return WarStanding.Below;
         if (!RadioMod.Settings.warsMayBegin) return WarStanding.Off;
@@ -293,12 +300,15 @@ public static class WarTensions
         }
         engine.pastHalf = past;
         int begun = Begin(store, pairs, now);
+        // WA7 (Radio 0.468.0): a neighbour of the colony's past the line with hope warns, and one that warned last quadrum declares.
+        int onColony = ColonyWars.Threats(engine, pairs);
         if (Seen.Wants("radio.war-tension"))
             Seen.Note("radio.war-tension", null, pairs.Count + " pairs meet, " + past.Count + " past half", quietly ? "first" : null, new[]
             {
                 new KeyValuePair<string, double>("pairs", pairs.Count), new KeyValuePair<string, double>("pastHalf", past.Count),
                 new KeyValuePair<string, double>("goodwillFell", fell), new KeyValuePair<string, double>("told", told),
                 new KeyValuePair<string, double>("top", pairs.Count > 0 ? pairs[0].Tension : 0), new KeyValuePair<string, double>("begun", begun),
+                new KeyValuePair<string, double>("onColony", onColony),
             });
     }
 

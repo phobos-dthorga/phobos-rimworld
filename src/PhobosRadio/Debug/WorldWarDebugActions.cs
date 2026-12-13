@@ -242,9 +242,66 @@ public static class WorldWarDebugActions
         {
             text.Append(each.a?.Name).Append(" and ").Append(each.b?.Name).Append(each.Fought ? ": at war" : ": truce until tick " + each.truceEnds);
             if (each.Fought) text.Append(", ").Append(each.occupiers.Count).Append(" towns occupied");
+            if (each.WithColony) text.Append(", score ").Append(each.score.ToString("+0;-0;0"));
             if (stands.TryGetValue(each, out WarStand? stand)) text.Append(", ").Append(Describe(stand));
             text.Append(". ");
         }
         Say(text.ToString().TrimEnd());
+    }
+
+    // ---- The colony's own wars (WA7 to WA9, Radio 0.468.0) ----
+
+    static IEnumerable<Faction> Foes() => Find.FactionManager.AllFactionsListForReading.Where(ColonyWars.MayBeFoe);
+
+    static void PickFoe(System.Func<Faction, bool> may, System.Action<Faction> then)
+    {
+        var options = Foes().Where(may).Select(f => new DebugMenuOption(f.Name, DebugMenuOptionMode.Action, () => then(f))).ToList();
+        if (options.Count == 0) { Say("No faction fits: nothing changed."); return; }
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(options));
+    }
+
+    /// <summary>A raid by a faction noted now, so the colony has a cause, and the colony declares on it at once, with no desk or courier.</summary>
+    [DebugAction(Category, "Wars: the colony declares war on a faction, with a cause given (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void ColonyDeclares()
+    {
+        if (Refused()) return;
+        PickFoe(f => ColonyWars.WarWith(f) == null, foe =>
+        {
+            ColonyWars.WrongNow(foe);
+            if (ColonyWars.DeclareRefusal(foe) is { } no) { Say("A raid by " + foe.Name + " was noted, but the colony may not declare: " + no); return; }
+            Say(ColonyWars.Declare(foe) is { } why ? "A raid by " + foe.Name + " was noted; the declaration was not sent: " + why
+                : "A raid by " + foe.Name + " was noted, and the declaration is on its way (by radio from the desk, or by courier).");
+        });
+    }
+
+    [DebugAction(Category, "Wars: a faction declares war on the colony now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void FoeDeclares()
+    {
+        if (Refused()) return;
+        PickFoe(f => ColonyWars.WarWith(f) == null, foe => Say(ColonyWars.FoeDeclaresNow(foe) ? foe.Name + " declared war on the colony." : foe.Name + " could not declare: nothing changed."));
+    }
+
+    [DebugAction(Category, "Wars: move a colony war's score by 10 (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void ScoreUp() => MoveScore(10);
+
+    [DebugAction(Category, "Wars: move a colony war's score by -10 (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void ScoreDown() => MoveScore(-10);
+
+    static void MoveScore(int by)
+    {
+        if (Refused()) return;
+        PickFoe(f => ColonyWars.WarWith(f) != null, foe =>
+        {
+            PhobosWar war = ColonyWars.WarWith(foe)!;
+            ColonyWars.MoveScore(war, by);
+            Say("The war with " + foe.Name + " now stands at " + war.score.ToString("+0;-0;0") + ".");
+        });
+    }
+
+    [DebugAction(Category, "Wars: the colony asks a foe for peace now, answered at once (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void AskPeaceNow()
+    {
+        if (Refused()) return;
+        PickFoe(f => ColonyWars.WarWith(f) != null, foe => Say(ColonyWars.AnswerNow(foe) ? foe.Name + " answered: see the notice." : "The colony is not at war with " + foe.Name + "."));
     }
 }

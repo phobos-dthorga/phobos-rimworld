@@ -321,6 +321,11 @@ static class ClientsPage
                 WorldWarKeeper.StandsDown ? "PhobosRadioWar_TensionsStandDown".Translate().Resolve() : null, "PhobosRadioWar_TensionsCommandTip".Translate().Resolve()))
             Find.WindowStack.Add(new Dialog_PhobosWarTensions());
         y += 38f;
+        // The colony's own wars (WA7 to WA9, Radio 0.468.0): always in view, greyed while the old treaties keep the world's wars.
+        if (Button(new Rect(list.x, y, list.width, 32f), "PhobosRadioColonyWar_Command".Translate().Resolve(), ClientIcons.WorldWarSides,
+                WorldWarKeeper.StandsDown ? "PhobosRadioWar_TensionsStandDown".Translate().Resolve() : null, "PhobosRadioColonyWar_CommandTip".Translate().Resolve()))
+            Find.WindowStack.Add(new Dialog_PhobosColonyWars());
+        y += 38f;
         float plansHeight = ClientStates.Plans.Count * Row;
         var rows = new Rect(list.x, y, list.width, list.height - (y - list.y) - plansHeight);
         if (clients.Count == 0)

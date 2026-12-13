@@ -206,8 +206,17 @@ public static partial class WorldWarKeeper
     /// <summary>The colony's bloc in the World War being fought, or null where it stands in neither.</summary>
     public static PhobosBloc? ColonySide => Fought is { } war && Faction.OfPlayerSilentFail is { } player ? war.BlocOf(player) : null;
 
-    /// <summary>Whether the colony may hold a town it beat for its side (WW5): a World War of ours is fought, and the town's holder stands in the other bloc.</summary>
-    public static bool MayHold(Settlement town) => Fought is { } war && Faction.OfPlayerSilentFail is { } player && TownHolders.Of(town) is { } holder && war.Opposed(player, holder);
+    /// <summary>
+    /// Whether the colony may hold a town it beat (WW5): a World War of ours is fought and the town's holder stands in the other bloc, or (Radio 0.468.0,
+    /// WA4's last line) the colony fights a war of its own with the town's holder.
+    /// </summary>
+    public static bool MayHold(Settlement town) => ForWorldWar(town) || ColonyWars.WarFor(town) != null;
+
+    /// <summary>Whether a town the colony beat would be held for its side of the World War of ours.</summary>
+    static bool ForWorldWar(Settlement town) => Fought is { } war && Faction.OfPlayerSilentFail is { } player && TownHolders.Of(town) is { } holder && war.Opposed(player, holder);
+
+    /// <summary>Who a town the colony beat is held for, as players read it: its side of the World War, or the colony itself in a war of its own.</summary>
+    public static string HoldSide(Settlement town) => ForWorldWar(town) ? ColonySide?.name ?? "" : Faction.OfPlayer.Name;
 
     /// <summary>
     /// The colony holds a town it beat on its map (WW5): at once, as a front would; it is neither razed nor the colony's home, and at peace the colony
@@ -215,7 +224,9 @@ public static partial class WorldWarKeeper
     /// </summary>
     public static bool Hold(Settlement town)
     {
-        if (!MayHold(town) || Store is not { } store) return false;
+        // WA4's last line (Radio 0.468.0): a foe's town in one of the colony's own wars is held in that war, and counts on its score.
+        if (!ForWorldWar(town)) return ColonyWars.Hold(town);
+        if (Store is not { } store) return false;
         store.Occupy(town, Faction.OfPlayer);
         Messages.Message("PhobosRadioWar_Held".Translate(town.LabelCap.Named("TOWN"), (ColonySide?.name ?? "").Named("SIDE")), town, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("radio.war-town-held")) Seen.Note("radio.war-town-held", null, town.LabelCap);
@@ -318,8 +329,13 @@ public static partial class WorldWarKeeper
     /// <summary>The towns the colony holds that wait on its word, since the war's peace.</summary>
     public static List<Settlement> Waiting()
     {
-        if (Current is not { Fought: false } war) return new List<Settlement>();
-        return Find.WorldObjects.Settlements.Where(town => war.occupiers.TryGetValue(town.ID, out Faction? occupier) && occupier.IsPlayer).OrderBy(static t => t.Label).ToList();
+        var ids = new HashSet<int>();
+        if (Current is { Fought: false } world) ids.UnionWith(world.occupiers.Where(static held => held.Value.IsPlayer).Select(static held => held.Key));
+        // WA9 (Radio 0.468.0): a war of the colony's own that it won keeps the towns it holds on the ended war until the colony's word.
+        if (Store is { } store)
+            foreach (PhobosWar war in store.Wars)
+                if (!war.Fought) ids.UnionWith(war.occupiers.Where(static held => held.Value.IsPlayer).Select(static held => held.Key));
+        return ids.Count == 0 ? new List<Settlement>() : Find.WorldObjects.Settlements.Where(town => ids.Contains(town.ID)).OrderBy(static t => t.Label).ToList();
     }
 
     /// <summary>The ally of the colony's bloc nearest a town, by its nearest town: never the colony or one of its clients.</summary>
@@ -348,7 +364,7 @@ public static partial class WorldWarKeeper
     /// <summary>The colony's word for a town it holds at peace. Once every town has had its word, the war is over and gone from the list.</summary>
     public static bool Settle(Settlement town, WarTownChoice choice)
     {
-        if (SettleRefusal(town, choice) != null || Store is not { WorldWar: { } war } store) return false;
+        if (SettleRefusal(town, choice) != null || Store is not { } store) return false;
         Faction? to = choice switch
         {
             WarTownChoice.Client => ClientStates.NearestClient(town)?.faction,
@@ -357,11 +373,13 @@ public static partial class WorldWarKeeper
         };
         string old = town.Faction?.Name ?? "";
         if (to != null) Hand(town, to);
-        war.occupiers.Remove(town.ID);
+        store.WorldWar?.occupiers.Remove(town.ID);
+        foreach (PhobosWar ended in store.Wars)
+            if (!ended.Fought) ended.occupiers.Remove(town.ID);
         Messages.Message(to == null ? "PhobosRadioWar_TownBack".Translate(town.LabelCap.Named("TOWN"), old.Named("OWNER"))
             : "PhobosRadioWar_TownHanded".Translate(town.LabelCap.Named("TOWN"), to.Name.Named("TO")), town, MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("radio.war-town-settled", null, choice.ToString())) Seen.Note("radio.war-town-settled", null, town.LabelCap, choice.ToString());
-        if (Waiting().Count == 0) store.EndWorldWar();
+        if (store.WorldWar is { Fought: false } world && !world.occupiers.Values.Any(static holder => holder.IsPlayer)) store.EndWorldWar();
         return true;
     }
 
@@ -435,6 +453,10 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     internal bool tensionRead;
     /// <summary>Each town on a front of a war of ours that held pressed or cut off: its quadrums in a row so far (WA4), by world-object ID.</summary>
     internal Dictionary<int, int> sieges = new();
+    /// <summary>The factions that warned the colony at the last quadrum's turn that they would declare war on it (WA7), by load ID, with when.</summary>
+    internal Dictionary<int, int> warned = new();
+    /// <summary>Words to factions about a war with the colony on their way by courier (WA7, WA9).</summary>
+    internal List<ColonyWarWord> colonyWords = new();
 
     public GameComponent_PhobosWarEngine(Game game) { }
 
@@ -464,6 +486,7 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     {
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 47 || WorldWarKeeper.StandsDown) return;
         if (prelude != null && Find.TickManager.TicksGame >= prelude.ends) WorldWarKeeper.PreludeEnds(this);
+        ColonyWars.Hourly(this);
         int now = GameComponent_PhobosEconomy.QuadrumNow;
         if (quadrum < 0) quadrum = now;
         else if (now != quadrum)
@@ -475,6 +498,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
             if (shares != null) WarFronts.Turn(this, shares);
             // WA6: after the fronts, so a fall this quadrum counts; before tension, so a peace's truce is seen by this quadrum's beginnings.
             WarPeace.Turn();
+            // WA9 (Radio 0.468.0): the colony's own wars: a foe beaten, or one far behind offering peace.
+            ColonyWars.Turn();
             WarTensions.Turn(this);
             WorldWarKeeper.Grow(this);
         }
@@ -488,7 +513,12 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         Scribe_Collections.Look(ref pastHalf, "PhobosWarEngine_PastHalf", LookMode.Value);
         Scribe_Values.Look(ref tensionRead, "PhobosWarEngine_TensionRead");
         Scribe_Collections.Look(ref sieges, "PhobosWarEngine_Sieges", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref warned, "PhobosWarEngine_Warned", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref colonyWords, "PhobosWarEngine_ColonyWords", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        warned ??= new Dictionary<int, int>();
+        colonyWords ??= new List<ColonyWarWord>();
+        colonyWords.RemoveAll(static word => word?.foe == null);
         if (prelude is { a: null } or { b: null }) prelude = null;
         pastHalf ??= new List<long>();
         sieges ??= new Dictionary<int, int>();

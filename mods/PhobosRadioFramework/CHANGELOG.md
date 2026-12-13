@@ -5,6 +5,36 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.468.0] - 2026-12-14 - Draft
+
+One setting is new: **Factions may declare war on the colony** (on), under Calling other people, Other factions.
+
+### Added
+
+- **Your colony's own wars** (wars of ours, step 5; the owner's cards 3, 4 and 5 of 13 Dec 2026): your colony may declare war on a faction
+  that has given it a cause in the last year (a raid on your colony, an attack on your people away from home, a town of your client state
+  taken or held, a war on your client state or an ally). Open **Your colony's wars** on the Ledger's Client states page: the word goes from a
+  radio desk that reaches them, said by the colonist best suited, or else a courier carries it. They turn hostile through the game's own
+  goodwill, so the game's own letter says so.
+- **A faction may declare war on your colony**: a neighbour whose tension with your colony is past the line, and a quarter stronger along your
+  border, warns you on the radio, then declares at the next quadrum if nothing has changed. It never adds a raid: the storyteller still
+  chooses those. Behind the new setting, on by default.
+- **A war's score moves only by deeds**: a town taken by your side +18, by your own people +25, a raid beaten off +5, a town you held lost
+  -20, a client's town lost -25. It never drifts by the day. Shown on the war's row in Your colony's wars.
+- **Peace asked at the desk, accepted from facts**: the foe accepts when it is worn out, or when the score is 30 or more either way, and offers
+  peace itself at +30; never by chance. Won, it pays from what its towns have put by and its shops' silver, sent by drop pod, and the towns
+  your colony holds wait on your word; close, a white peace gives every town back; lost, your colony gives back what it holds, the foe keeps
+  your clients' towns it holds, and your colony pays 20 silver a point below nothing, as far as it has silver at home. Then goodwill from
+  before the war comes back, and a truce of 60 days.
+- **A town your colony beats in its own war is held**, as in a World War: it stays its owner's in name until the peace, and counts +25.
+- **Dev actions** for the colony's wars: declare on a faction with a cause given, a faction declaring on the colony, the score moved by 10
+  either way, and a peace asked and answered at once.
+
+### Save compatibility
+
+- Safe to add. A save keeps the war engine's warnings and couriers on their way; nothing changes until a cause is given or a tension passes
+  the line.
+
 ## [0.467.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

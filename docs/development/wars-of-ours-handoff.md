@@ -1,11 +1,12 @@
 # Hand-off: wars of ours, slice 6 of client states, wars and diplomacy (13 Dec 2026)
 
-**Status (14 Dec 2026):** **steps 1 to 4 are built and pushed**: steps 1 to 3 by the session "Wars of ours" (WA1, WA2: Radio Framework 0.456.0, Framework
+**Status (14 Dec 2026):** **steps 1 to 5 are built and pushed**: steps 1 to 3 by the session "Wars of ours" (WA1, WA2: Radio Framework 0.456.0, Framework
 0.664.0; WA3, WA13's first two settings: Radio Framework 0.458.0, Framework 0.667.0; WA4, WA5: Radio Framework 0.459.0, Framework 0.668.0;
 and step 4, WA6, by the session "Wars of ours step 4": Radio Framework 0.463.0, Framework 0.671.0, which also fixed step 3's occupied
-towns; the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
-starts at step 5**: read [Starting step 5](#starting-step-5-14-dec-2026) first; [Starting step 4](#starting-step-4-14-dec-2026) still holds
-practical notes. Steps 5 and 6 are not built, and step 3's measure with perf.py waits for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
+towns; and step 5, WA7 to WA9 and WA13's third setting, by the session "Wars of ours handoff": Radio Framework 0.468.0, Framework
+0.676.0; the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
+starts at step 6** (WA11, clients in wars; there is no hand-off of its own yet): [Starting step 5](#starting-step-5-14-dec-2026) and
+[Starting step 4](#starting-step-4-14-dec-2026) still hold practical notes. Step 6 is not built, and the measures with perf.py after steps 3 and 5 wait for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
 - slice 3, a World War of ours (WW1 to WW12), whole by Radio Framework 0.428.0 with D'thorga Framework 0.641.0;
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
   phobos-modkit 1.237.0.

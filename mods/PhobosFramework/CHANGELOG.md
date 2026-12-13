@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.676.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **For modders**: the colony's own wars on the war list: each war keeps its score (moved only by deeds) and when its foe last offered peace;
+  a small saved ledger of wrongs done to the colony (a raid on a home, an attack on its people away from home), kept a year; ColonyHarms,
+  which notes those wrongs and says when a raid is beaten off a home (its Repelled event); WarRelations.DeclareWithColony and
+  RestoreWithColony, which move the colony's goodwill only through the game's own goodwill change; an ended war that keeps the colony's held
+  towns until it says what becomes of them; the rules in WarTensionRule (CauseHolds, Points, Terms, FoeOffers, FoeAccepts, Reparations,
+  ColonyPays) with their figures in WarFigures; and Stacks.Silver, the power lines' silver piles made shared.
+
+### Save compatibility
+
+- Safe to add.
+
 ## [0.675.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

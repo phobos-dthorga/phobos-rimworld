@@ -426,6 +426,10 @@ public class RadioSettings : ModSettings
     /// <summary>How warlike the world is (Radio 0.458.0; WA13, the owner's words of 13 Dec 2026: "This should most definitely be a setting with
     /// explanations given for each and 0.5 is the default"): the line a pair's tension must pass for a war to begin. Grudges and hard borders (0.5).</summary>
     public Phobos.Framework.Rules.Warlike warlike = Phobos.Framework.Rules.Warlike.Grudges;
+    /// <summary>Factions may declare war on the colony (Radio 0.468.0; client-states-wars-diplomacy.md, WA7, WA13, the owner's card 3 of 13 Dec 2026: "Yes,
+    /// with a setting, on"): a neighbour past the line with hope against the colony warns by radio, then declares at the next quadrum. Risk moderate: it turns
+    /// a faction hostile with a cause, but never adds a raid, which stays the storyteller's. Off, only the colony declares. On.</summary>
+    public bool factionsMayDeclareOnColony = true;
     /// <summary>PL2 (Radio 0.386.0): how many people a year may come to the colony's door from towns they left in long hard times, through the game's
     /// own "wanderer joins"; 0 sends none. The owner's answer "yes, a few, behind a setting"; 2, agent default.</summary>
     public float peopleToColony = 2f;
@@ -563,6 +567,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref worldWarsMayBegin, "worldWarsMayBegin", true);
         Scribe_Values.Look(ref warsMayBegin, "warsMayBegin", true);
         Scribe_Values.Look(ref warlike, "warlike", Phobos.Framework.Rules.Warlike.Grudges);
+        Scribe_Values.Look(ref factionsMayDeclareOnColony, "factionsMayDeclareOnColony", true);
         Scribe_Values.Look(ref peopleToColony, "peopleToColony", 2f);
         Scribe_Values.Look(ref cropInsurance, "cropInsurance", true);
         Scribe_Values.Look(ref supplyContracts, "supplyContracts", true);
@@ -728,6 +733,8 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("radio.warlike", this, () => "PhobosRadio_SettingWarlike".Translate(), WarlikeTip,
             () => Settings.warlike, x => Settings.warlike = x, defaults.warlike, (Phobos.Framework.Rules.Warlike[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.Warlike)),
             x => ("PhobosRadio_Warlike" + x).Translate());
+        Tick("radio.factionsMayDeclareOnColony", "PhobosRadio_SettingFactionsMayDeclare", () => Settings.factionsMayDeclareOnColony,
+            x => Settings.factionsMayDeclareOnColony = x, defaults.factionsMayDeclareOnColony);
         Tick("radio.cropInsurance", "PhobosRadio_SettingCropInsurance", () => Settings.cropInsurance, x => Settings.cropInsurance = x, defaults.cropInsurance);
         Tick("radio.supplyContracts", "PhobosRadio_SettingSupplyContracts", () => Settings.supplyContracts, x => Settings.supplyContracts = x, defaults.supplyContracts);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
@@ -983,6 +990,9 @@ public class RadioMod : SettingsBookMod
         list.Radio("PhobosRadio_SettingWarlike".Translate(), ref s.warlike, Defaults.warlike,
             (Phobos.Framework.Rules.Warlike[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.Warlike)), w => ("PhobosRadio_Warlike" + w).Translate(),
             WarlikeChoiceTip, tip: WarlikeTip());
+        // Radio 0.468.0: other factions may declare war on the colony (WA7, WA13, the owner's card 3), on.
+        list.Check("PhobosRadio_SettingFactionsMayDeclare".Translate(), ref s.factionsMayDeclareOnColony, Defaults.factionsMayDeclareOnColony,
+            "PhobosRadio_SettingFactionsMayDeclareDesc".Translate());
         list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
             "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
         // Radio 0.391.0: crop insurance (CI1 to CI5), on.

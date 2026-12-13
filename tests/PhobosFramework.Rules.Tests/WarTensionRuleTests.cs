@@ -301,4 +301,57 @@ public class WarTensionRuleTests
 
     [Fact]
     public void TheTruceIsTheOwnersYear() => Assert.Equal(60, F.truceDays);
+
+    // ---- The colony's own wars (WA7 to WA9) ----
+
+    [Fact]
+    public void AWrongGivesACauseForAYear()
+    {
+        Assert.True(WarTensionRule.CauseHolds(0, TicksPerDay, F));
+        Assert.True(WarTensionRule.CauseHolds(F.causeDays * TicksPerDay, TicksPerDay, F));
+        Assert.False(WarTensionRule.CauseHolds(F.causeDays * TicksPerDay + 1, TicksPerDay, F));
+        Assert.False(WarTensionRule.CauseHolds(-1, TicksPerDay, F));
+    }
+
+    [Fact]
+    public void TheScoreMovesByDeedsAsRimPactsCountedThem()
+    {
+        Assert.Equal(18, WarTensionRule.Points(ScoreDeed.TownBySide, F));
+        Assert.Equal(25, WarTensionRule.Points(ScoreDeed.TownByColony, F));
+        Assert.Equal(5, WarTensionRule.Points(ScoreDeed.Repelled, F));
+        Assert.Equal(-20, WarTensionRule.Points(ScoreDeed.HeldLost, F));
+        Assert.Equal(-25, WarTensionRule.Points(ScoreDeed.ClientLost, F));
+    }
+
+    [Fact]
+    public void TheTermsComeFromTheScoreBands()
+    {
+        Assert.Equal(ColonyTerms.Won, WarTensionRule.Terms(F.peaceScore, F));
+        Assert.Equal(ColonyTerms.Close, WarTensionRule.Terms(F.peaceScore - 1, F));
+        Assert.Equal(ColonyTerms.Close, WarTensionRule.Terms(0, F));
+        Assert.Equal(ColonyTerms.Close, WarTensionRule.Terms(1 - F.peaceScore, F));
+        Assert.Equal(ColonyTerms.Lost, WarTensionRule.Terms(-F.peaceScore, F));
+    }
+
+    [Fact]
+    public void TheFoeAcceptsFromFactsNeverARoll()
+    {
+        Assert.True(WarTensionRule.FoeAccepts(0, foeWorn: true, F));
+        Assert.False(WarTensionRule.FoeAccepts(F.peaceScore - 1, foeWorn: false, F));
+        Assert.True(WarTensionRule.FoeAccepts(F.peaceScore, foeWorn: false, F));
+        Assert.True(WarTensionRule.FoeAccepts(-F.peaceScore, foeWorn: false, F));
+        Assert.True(WarTensionRule.FoeOffers(F.peaceScore, F));
+        Assert.False(WarTensionRule.FoeOffers(F.peaceScore - 1, F));
+        Assert.False(WarTensionRule.FoeOffers(-F.peaceScore, F));
+    }
+
+    [Fact]
+    public void ReparationsComeFromWhatTheFoeHasAndTheLosingColonyPaysByThePoint()
+    {
+        Assert.Equal(500, WarTensionRule.Reparations(1000.9, F));
+        Assert.Equal(0, WarTensionRule.Reparations(-5, F));
+        Assert.Equal(0, WarTensionRule.ColonyPays(10, F));
+        Assert.Equal(0, WarTensionRule.ColonyPays(0, F));
+        Assert.Equal(40 * F.lostSilverPerPoint, WarTensionRule.ColonyPays(-40, F));
+    }
 }

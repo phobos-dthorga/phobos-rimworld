@@ -230,18 +230,7 @@ public static class PowerTowns
         return true;
     }
 
-    static List<Thing> Piles(int silver)
-    {
-        var piles = new List<Thing>();
-        while (silver > 0)
-        {
-            Thing pile = ThingMaker.MakeThing(ThingDefOf.Silver);
-            pile.stackCount = Mathf.Min(silver, ThingDefOf.Silver.stackLimit);
-            silver -= pile.stackCount;
-            piles.Add(pile);
-        }
-        return piles;
-    }
+    static List<Thing> Piles(int silver) => Stacks.Silver(silver);
 
     /// <summary>A caravan at the town takes what is owed.</summary>
     public static void Collect(WorldComponent_PhobosPowerLines lines, Caravan caravan, PowerContract contract)

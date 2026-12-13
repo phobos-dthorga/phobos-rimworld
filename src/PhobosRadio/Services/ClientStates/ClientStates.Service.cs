@@ -587,7 +587,7 @@ public static class ClientStates
         }
         var letter = (ChoiceLetter_PhobosBeatenTown)LetterMaker.MakeLetter(ClientStatesDefOf.PhobosRadio_ClientBeatenTown);
         letter.Set(town, "PhobosRadioClients_BeatenLabel".Translate(town.LabelCap.Named("TOWN")), takers.Count == 0
-            ? "PhobosRadioWar_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), (WorldWarKeeper.ColonySide?.name ?? "").Named("SIDE")).Resolve()
+            ? "PhobosRadioWar_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), WorldWarKeeper.HoldSide(town).Named("SIDE")).Resolve()
             : "PhobosRadioClients_BeatenText".Translate(town.LabelCap.Named("TOWN"), old.Name.Named("OLD"), takers[0].Name.Named("CLIENT")).Resolve());
         Find.LetterStack.ReceiveLetter(letter);
         if (Seen.Wants("radio.client-beaten-asked", null))
@@ -838,7 +838,7 @@ public class ChoiceLetter_PhobosBeatenTown : ChoiceLetter_PhobosOffer
         {
             if (town == null) yield break;
             if (WorldWarKeeper.MayHold(town))
-                yield return Answer("PhobosRadioWar_BeatenHold".Translate((WorldWarKeeper.ColonySide?.name ?? "").Named("SIDE")).Resolve(), () => WorldWarKeeper.Hold(town));
+                yield return Answer("PhobosRadioWar_BeatenHold".Translate(WorldWarKeeper.HoldSide(town).Named("SIDE")).Resolve(), () => WorldWarKeeper.Hold(town));
             foreach (ClientState client in ClientStates.Takers(town))
                 yield return Answer("PhobosRadioClients_BeatenGive".Translate(client.Name.Named("CLIENT"), ClientStates.TilesTo(client, town).ToString("0").Named("TILES")),
                     () => ClientStates.Give(town, client), ClientStates.GiveRefusal(town, client));

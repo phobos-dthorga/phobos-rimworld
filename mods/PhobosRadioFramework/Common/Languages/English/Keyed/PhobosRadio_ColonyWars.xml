@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The colony's own wars (Radio 0.468.0; docs/development/client-states-wars-diplomacy.md, slice 6, WA7 to WA9, WA13's third setting). -->
+
+  <PhobosRadio_SettingFactionsMayDeclare>Factions may declare war on the colony</PhobosRadio_SettingFactionsMayDeclare>
+  <PhobosRadio_SettingFactionsMayDeclareDesc>A neighbouring faction whose tension with your colony passes the line chosen above, and which is at least a quarter stronger along your border, warns you on the radio, and if nothing has changed by the next quadrum it declares war. It becomes hostile through the game's own goodwill, and the storyteller chooses any raids as it always does: this never adds a raid. Peace is made at the radio desk. Off: only your colony declares war, on a faction that has given it a cause.</PhobosRadio_SettingFactionsMayDeclareDesc>
+
+  <!-- The Ledger's button, and the window -->
+  <PhobosRadioColonyWar_Command>Your colony's wars</PhobosRadioColonyWar_Command>
+  <PhobosRadioColonyWar_CommandTip>The factions your colony may go to war with, and why, and the wars it fights now with their score. Declare war or ask for peace here: the word goes from a radio desk that reaches them, or by a courier.</PhobosRadioColonyWar_CommandTip>
+  <PhobosRadioColonyWar_Title>Your colony's wars</PhobosRadioColonyWar_Title>
+  <PhobosRadioColonyWar_Intro>A faction that raided you, fell on your people away from home, took or holds a town of one of your client states, or is at war with a client or an ally, has given you a cause for war for {DAYS} days. The score of a war moves only by what is done: a town taken by your side +{SIDE}, by your own people +{COLONY}, a raid beaten off +{REPELLED}, a town you held lost {HELD}, a client's town lost {CLIENT}. At +{PEACE} the foe offers peace, and at {PEACE} either way, or when it is worn out, it accepts yours.</PhobosRadioColonyWar_Intro>
+  <PhobosRadioColonyWar_None>No faction has given your colony a cause for war, and it fights none.</PhobosRadioColonyWar_None>
+  <PhobosRadioColonyWar_Faction>Faction</PhobosRadioColonyWar_Faction>
+  <PhobosRadioColonyWar_Standing>Where it stands</PhobosRadioColonyWar_Standing>
+  <PhobosRadioColonyWar_AtWarRow>at war, over {CAUSE}; score {SCORE}, {TERMS}</PhobosRadioColonyWar_AtWarRow>
+  <PhobosRadioColonyWar_AtWarRowTip>The score moves only by deeds. Peace now would be {TERMS}. {WORN}</PhobosRadioColonyWar_AtWarRowTip>
+  <PhobosRadioColonyWar_Worn>They are worn out, and would take peace whatever the score.</PhobosRadioColonyWar_Worn>
+  <PhobosRadioColonyWar_NotWorn>They are not worn out: they take peace only at a score of {PEACE} either way.</PhobosRadioColonyWar_NotWorn>
+  <PhobosRadioColonyWar_TermsWon>won: they pay from what their towns have, and the towns you hold are yours to place</PhobosRadioColonyWar_TermsWon>
+  <PhobosRadioColonyWar_TermsClose>close: a white peace, every town given back</PhobosRadioColonyWar_TermsClose>
+  <PhobosRadioColonyWar_TermsLost>lost: you give back what you hold and pay {SILVER} silver</PhobosRadioColonyWar_TermsLost>
+  <PhobosRadioColonyWar_CauseRow>a cause: {CAUSES}</PhobosRadioColonyWar_CauseRow>
+  <PhobosRadioColonyWar_WarnedRow>has warned it will declare war</PhobosRadioColonyWar_WarnedRow>
+  <PhobosRadioColonyWar_Declare>Declare war</PhobosRadioColonyWar_Declare>
+  <PhobosRadioColonyWar_DeclareTip>Declare war on them, over the cause they gave. They become hostile through the game's own goodwill.</PhobosRadioColonyWar_DeclareTip>
+  <PhobosRadioColonyWar_AskPeace>Ask for peace</PhobosRadioColonyWar_AskPeace>
+  <PhobosRadioColonyWar_AskPeaceTip>Ask them for peace. They answer from where the war stands, never by chance.</PhobosRadioColonyWar_AskPeaceTip>
+
+  <!-- Causes -->
+  <PhobosRadioColonyWar_CauseRaid>a raid on your colony</PhobosRadioColonyWar_CauseRaid>
+  <PhobosRadioColonyWar_CauseCaravan>an attack on your people away from home</PhobosRadioColonyWar_CauseCaravan>
+  <PhobosRadioColonyWar_CauseClientTown>a town of your client state taken</PhobosRadioColonyWar_CauseClientTown>
+  <PhobosRadioColonyWar_CauseClientWar>a war on your client state</PhobosRadioColonyWar_CauseClientWar>
+  <PhobosRadioColonyWar_CauseAllyWar>a war on your ally</PhobosRadioColonyWar_CauseAllyWar>
+
+  <!-- Refusals -->
+  <PhobosRadioColonyWar_NoGame>There is no war list in this game yet.</PhobosRadioColonyWar_NoGame>
+  <PhobosRadioColonyWar_IsClient>{FACTION} is your client state: it does not go to war with you.</PhobosRadioColonyWar_IsClient>
+  <PhobosRadioColonyWar_NeverPeace>{FACTION} can never make peace, so a war with it would never end: it stays the game's enemy as it is.</PhobosRadioColonyWar_NeverPeace>
+  <PhobosRadioColonyWar_AtWar>Your colony is already at war with {FACTION}.</PhobosRadioColonyWar_AtWar>
+  <PhobosRadioColonyWar_Truce>A truce holds with {FACTION}: no war until it ends.</PhobosRadioColonyWar_Truce>
+  <PhobosRadioColonyWar_Allied>{FACTION} stands on your side of the world war.</PhobosRadioColonyWar_Allied>
+  <PhobosRadioColonyWar_NoCause>{FACTION} has given your colony no cause for war in the last {DAYS} days.</PhobosRadioColonyWar_NoCause>
+  <PhobosRadioColonyWar_WordOnTheWay>A word to {FACTION} is already on its way.</PhobosRadioColonyWar_WordOnTheWay>
+  <PhobosRadioColonyWar_NotAtWar>Your colony is not at war with {FACTION}.</PhobosRadioColonyWar_NotAtWar>
+  <PhobosRadioColonyWar_NoTown>{FACTION} has no town a courier could reach.</PhobosRadioColonyWar_NoTown>
+
+  <!-- Sending a word -->
+  <PhobosRadioColonyWar_WhatWar>a declaration of war</PhobosRadioColonyWar_WhatWar>
+  <PhobosRadioColonyWar_WhatPeace>your asking for peace</PhobosRadioColonyWar_WhatPeace>
+  <PhobosRadioColonyWar_GoingToDesk>{PAWN} is going to the radio desk to give {FACTION} {WHAT}.</PhobosRadioColonyWar_GoingToDesk>
+  <PhobosRadioColonyWar_DeskInterrupted>{PAWN} never reached the radio desk, so nothing was said to {FACTION}.</PhobosRadioColonyWar_DeskInterrupted>
+  <PhobosRadioColonyWar_CourierGoes>No radio desk of yours reaches {FACTION}, so a courier carries {WHAT} to {TOWN}: about {DAYS} days.</PhobosRadioColonyWar_CourierGoes>
+  <PhobosRadioColonyWar_CouldNot>{WHAT} reached {FACTION}, but came to nothing: {REASON}</PhobosRadioColonyWar_CouldNot>
+
+  <!-- A war begun -->
+  <PhobosRadioColonyWar_DeclaredLabel>Your colony goes to war with {FACTION}</PhobosRadioColonyWar_DeclaredLabel>
+  <PhobosRadioColonyWar_DeclaredText>Your colony has declared war on {FACTION}, over {CAUSE}. The war's score moves only by what is done in it; at +{PEACE} they will offer peace. Ask for peace from Your colony's wars on the Ledger.</PhobosRadioColonyWar_DeclaredText>
+  <PhobosRadioColonyWar_OnUsLabel>{FACTION} declares war on your colony</PhobosRadioColonyWar_OnUsLabel>
+  <PhobosRadioColonyWar_OnUsText>{FACTION} has declared war on your colony, over {CAUSE}. The war's score moves only by what is done in it; at +{PEACE} they will offer peace. Ask for peace from Your colony's wars on the Ledger.</PhobosRadioColonyWar_OnUsText>
+  <PhobosRadioColonyWar_WarnLabel>{FACTION} warns your colony</PhobosRadioColonyWar_WarnLabel>
+  <PhobosRadioColonyWar_WarnText>{FACTION} has come on the radio with a warning, over {CAUSE}. The tension between you has reached {TENSION}, past the line of {LINE}, and they are the stronger along your border. If nothing changes by the next quadrum, they will declare war.</PhobosRadioColonyWar_WarnText>
+
+  <!-- Peace -->
+  <PhobosRadioColonyWar_RefusedLabel>{FACTION} fights on</PhobosRadioColonyWar_RefusedLabel>
+  <PhobosRadioColonyWar_Refused>{FACTION} heard your colony ask for peace and will not have it. The score stands at {SCORE}, and they are not worn out: they take peace only at a score of {PEACE} either way, or once the war has worn them down.</PhobosRadioColonyWar_Refused>
+  <PhobosRadioColonyWar_OfferLabel>{FACTION} offers your colony peace</PhobosRadioColonyWar_OfferLabel>
+  <PhobosRadioColonyWar_OfferText>{FACTION} has had the worst of the war, with the score at {SCORE}, and offers peace. Ask for peace from Your colony's wars on the Ledger, and they will accept it on your terms.</PhobosRadioColonyWar_OfferText>
+  <PhobosRadioColonyWar_WonLabel>Peace with {FACTION}, on your terms</PhobosRadioColonyWar_WonLabel>
+  <PhobosRadioColonyWar_WonText>The war with {FACTION} is over, won, with the score at {SCORE}. They pay {SILVER} silver from what their towns have, sent to your colony by drop pod, and the towns your colony holds are yours to place.</PhobosRadioColonyWar_WonText>
+  <PhobosRadioColonyWar_CloseLabel>A white peace with {FACTION}</PhobosRadioColonyWar_CloseLabel>
+  <PhobosRadioColonyWar_CloseText>The war with {FACTION} is over, with the score at {SCORE}: neither side is far ahead, so it ends as a white peace, and every town either side held goes back to its owner.</PhobosRadioColonyWar_CloseText>
+  <PhobosRadioColonyWar_LostLabel>Peace with {FACTION}, on their terms</PhobosRadioColonyWar_LostLabel>
+  <PhobosRadioColonyWar_LostText>The war with {FACTION} is over, lost, with the score at {SCORE}. The towns your colony held go back to their owners, {FACTION} keeps the {KEPT} towns of your client states it held, and your colony paid {SILVER} of the {ASKED} silver they asked, from what it had at home.</PhobosRadioColonyWar_LostText>
+  <PhobosRadioColonyWar_GoodwillBack>Their goodwill towards your colony goes back to what it was before the war.</PhobosRadioColonyWar_GoodwillBack>
+  <PhobosRadioColonyWar_TruceDays>A truce holds with {FACTION} for {DAYS} days, and neither may go to war with the other before it ends.</PhobosRadioColonyWar_TruceDays>
+
+  <!-- The tensions window's standing for a pair with the colony -->
+  <PhobosRadioWar_StandingThreat>warning</PhobosRadioWar_StandingThreat>
+  <PhobosRadioWar_StandingThreatTip>Past the line, and {STRONGER} is a quarter stronger along your border: it warns your colony on the radio, and declares war at the next quadrum's turn if nothing changes.</PhobosRadioWar_StandingThreatTip>
+</LanguageData>

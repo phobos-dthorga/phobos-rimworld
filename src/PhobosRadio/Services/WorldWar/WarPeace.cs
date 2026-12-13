@@ -145,9 +145,12 @@ public static class WarPeace
     {
         if (WorldWarKeeper.StandsDown || GameComponent_PhobosWars.Current is not { } store) return 0;
         List<PhobosWar> wars = store.Wars.Where(EndedHere).ToList();
-        if (wars.Count == 0) return 0;
+        List<PhobosWar> colonys = store.Wars.Where(static war => war is { Fought: true, WithColony: true, a: not null, b: not null }).ToList();
+        if (wars.Count == 0 && colonys.Count == 0) return 0;
         int now = Find.TickManager.TicksGame, ended = 0;
         var towns = Towns();
+        // WA9 (Radio 0.468.0): the colony's wars end at the desk, but their sides wear on by the quadrum all the same.
+        foreach (PhobosWar war in colonys) Stand(war, towns, store, now, turn: true);
         foreach (PhobosWar war in wars)
         {
             WarStand stand = Stand(war, towns, store, now, turn: true);
@@ -294,6 +297,14 @@ public static class WarPeace
         int now = Find.TickManager.TicksGame;
         var towns = Towns();
         return store.Wars.Where(EndedHere).Select(war => Stand(war, towns, store, now, turn: false)).ToList();
+    }
+
+    /// <summary>One side's weariness in a war as WA6 measures it, read as the war stands (Radio 0.468.0, for the colony's own wars, WA9). Reads only.</summary>
+    internal static BlocWeariness? WearinessOf(PhobosWar war, Faction side)
+    {
+        if (WorldWarKeeper.StandsDown || GameComponent_PhobosWars.Current is not { } store || war.a == null || war.b == null) return null;
+        WarStand stand = Stand(war, Towns(), store, Find.TickManager.TicksGame, turn: false);
+        return side == war.a ? stand.a.Weariness : stand.b.Weariness;
     }
 
     /// <summary>A quadrum's weariness and peace now (the dev action's), as at the quadrum's turn. How many wars ended, or -1 where ours stands down.</summary>

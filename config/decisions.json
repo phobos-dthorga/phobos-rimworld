@@ -1,6 +1,15 @@
 {
   "schemaVersion": 1,
   "decisions": [
+    {"id": "colony-war-peace-goodwill",
+     "question": "When the colony makes peace with a foe, where does that faction's goodwill go?",
+     "context": "Step 5 of wars of ours (Signals and Society 0.468.0): a war with the colony drops the foe's goodwill to -100 through the game's own goodwill, keeping the figure from before. At peace it goes back to that figure. A faction that was already hostile before the war (a raider that gave the colony its cause) is then hostile again straight after the peace, and may raid as before.",
+     "options": [{"id": "before", "label": "Back to its goodwill before the war", "detail": "As built: a peace undoes the war and nothing more; a hostile raider stays hostile"},
+                 {"id": "neutral", "label": "At least neutral (0)", "detail": "A peace always ends hostility for now; the game's own pull of goodwill then moves it as usual"}],
+     "lean": "before",
+     "why": "A peace ends the war the colony declared, not the quarrel that came before it; the other choice lets a colony buy any raider's friendship with one short war",
+     "from": "docs/development/client-states-wars-diplomacy.md",
+     "asked": "2026-12-14"},
     {"id": "fd4-bigger-column",
      "question": "Should an upgrade let the crude column fire past double, to triple?",
      "context": "Your answer of 14 Dec 2026 gave the column a firing control (Chemistry 0.5.0): off, half, full, one and a half and double, each working more crude through it for more power, as Rimefeller's cracker does, and you added that it \"could tie-in further with upgrades too\". At triple the test column took in only about 2.3 times full's crude, and letting its furnace hold more stopped it boiling, so more needs a bigger column. Today a firing step cannot wait on an upgrade: that is a small new feature in the Framework's plants (an option that needs an upgrade fitted), then one upgrade for the column.",

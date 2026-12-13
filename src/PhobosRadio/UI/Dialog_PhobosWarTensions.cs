@@ -79,6 +79,7 @@ public class Dialog_PhobosWarTensions : KitDialog
             WarStanding.Truce => ("PhobosRadioWar_StandingTruce".Translate(), "PhobosRadioWar_StandingTruceTip".Translate()),
             WarStanding.Allied => ("PhobosRadioWar_StandingAllied".Translate(), "PhobosRadioWar_StandingAlliedTip".Translate()),
             WarStanding.Colony => ("PhobosRadioWar_StandingColony".Translate(), "PhobosRadioWar_StandingColonyTip".Translate()),
+            WarStanding.Threat => ("PhobosRadioWar_StandingThreat".Translate(), "PhobosRadioWar_StandingThreatTip".Translate(stronger).Resolve()),
             WarStanding.Client => ("PhobosRadioWar_StandingClient".Translate(), "PhobosRadioWar_StandingClientTip".Translate()),
             WarStanding.Held => ("PhobosRadioWar_StandingHeld".Translate(), "PhobosRadioWar_StandingHeldTip".Translate()),
             WarStanding.Off => ("PhobosRadioWar_StandingOff".Translate(), "PhobosRadioWar_StandingOffTip".Translate()),
@@ -88,7 +89,7 @@ public class Dialog_PhobosWarTensions : KitDialog
 
     static Color ColourOf(WarStanding standing) => standing switch
     {
-        WarStanding.AtWar or WarStanding.WouldBegin => KitColours.Bad,
+        WarStanding.AtWar or WarStanding.WouldBegin or WarStanding.Threat => KitColours.Bad,
         WarStanding.NoHope or WarStanding.Losing or WarStanding.Off or WarStanding.Held => KitColours.Caution,
         WarStanding.Below => KitColours.Quiet,
         _ => Color.white,

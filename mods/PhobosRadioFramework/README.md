@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.467.0, built 14 December 2026 for House D'thorga.
+Version 0.468.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -256,6 +256,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Client states | Towns your colony founds, or takes in battle, become its client states, with a loyalty measured from how they are treated. Off: none can be founded or taken, and those you have stand still. New: try it in a temporary game first. Moderate risk (a client is a faction of its own in your save) | On |
 | World wars may begin | A war between two factions may draw in their friends and become a great war, with days of warning and your choice to join a side or stay out. Off: no new one begins. Never while RimPacts is active. Moderate risk (joining sets half the world against you) | On |
 | Wars may begin among the world's factions | Two neighbouring factions whose tension passes the line below go to war, when the stronger is a quarter stronger along their border, no truce holds and it is losing no war of its own. Shown under Tensions between neighbours on the Ledger's Client states page. Off: none begins between other factions; wars already begun go on until they end. Never while RimPacts is active. Low risk (it changes the world around your colony, never your homes) | On |
+| Factions may declare war on the colony | A faction whose tension with your colony passes the line below, a quarter stronger along your border, warns you by radio at one quadrum's turn and declares war at the next if it still stands. Off: only your colony declares, from Your colony's wars on the Ledger's Client states page; wars already begun go on until a peace. Moderate risk (a war with your colony brings that faction's goodwill to -100) | On |
 | How warlike the world is | The tension two neighbours must reach before the stronger goes to war: Quiet (0.6, almost only where towns were taken from each other), Grudges and hard borders (0.5: old losses, and long hostile borders where a faith of conquest presses) or Restless (0.4: any long border pressing on another). Hover over each choice for what it brings | Grudges and hard borders |
 | Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
 | The duplicator prints from typed stencils | On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints from it. Off: the duplicator prints the newest issue with no stencil, and the stencil bills are not offered. Takes effect after a restart | On |
