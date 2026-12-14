@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.697.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Signals and Society 0.484.0 lets enemies bluff your air defence with it.
+
+### Changed
+
+- **An aircraft's bluff on guard picks whom to claim as before**, now from the Framework's core, so an enemy calling your colony
+  claims the same way.
+
+### For modders
+
+- **For modders: BluffClaims picks whom a bluff on guard claims**: Against, HasRadios, Plausible and Pick, with who flies near and a
+  faction never to claim. IffRule gains SeeThroughBar and SeesThrough, the colony's listener against an enemy's claim. The names are
+  not yet promised.
+
 ## [0.696.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Signals and Society 0.483.0 builds air defence zones on it.

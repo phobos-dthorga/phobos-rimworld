@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.484.0] - 2026-12-15 - Draft
+
+One new setting, under Air defence: Enemies may bluff your air defence (on). Needs D'thorga Framework 0.697.0.
+
+### Added
+
+- **Enemies may call your station pretending to be someone else's flight.** An enemy's air raid, as your radar first sees it, calls on
+  the guard frequency as a flight of the likeliest faction that is no enemy of yours. Tribal and medieval factions never do: they have
+  no radios.
+- **Whoever keeps radio watch judges the call.** They see through it if their Social reaches 6 against an industrial enemy, 10 against
+  a spacer one or 14 against an ultra-tech one; 4 more when the faction claimed really has a flight plan due with you, and 2 less for
+  each of the moving-target filter, the plot extractor and the optical tracker at that home. A subpersona only logs it, unconfirmed.
+- **Believed, your batteries hold their fire**, and the radar names the raid only once it is four fifths of the way in, so its warning
+  comes late and it lands whole. **Seen through, it is named at once**, and the faction it pretended to be thinks less of the raider
+  (10 goodwill, where the game lets it move) and trusts you more for the warning.
+- **An enemy's scout over your air defence zone calls the same way**: believed, it is let pass as the claimed faction's flight; seen
+  through, your batteries fire at it.
+
+### For modders
+
+- **For modders: EnemyClaims is one call any attack can make.** Weigh(home, liar, named) says what the colony made of a claim (no
+  claim, unheard, unconfirmed, believed or seen through), Logged writes it to the radio log, and Caught settles a caught one; FliesNear
+  and Aids are public too. A held raid keeps its claim. The names are not yet promised.
+
 ## [0.483.0] - 2026-12-15 - Draft
 
 One new setting, under Air defence: Air defence zones fire at silent flights (on). Needs D'thorga Framework 0.696.0.

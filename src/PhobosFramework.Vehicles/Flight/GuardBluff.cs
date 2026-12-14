@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
 using Phobos.Framework.WorldMap;
@@ -41,67 +40,25 @@ public static class GuardBluff
         if (Seen.Wants("vehicles.guard-bluff-mode", systems.Vehicle, variant)) Seen.Note("vehicles.guard-bluff-mode", systems.Vehicle, variant, variant);
     }
 
-    /// <summary>How far on the enemy's air defence is, by its faction's tech level.</summary>
-    public static BluffAgainst Against(Faction faction) => faction.def.techLevel switch
-    {
-        >= TechLevel.Ultra => BluffAgainst.Ultra,
-        TechLevel.Spacer => BluffAgainst.Spacer,
-        _ => BluffAgainst.Industrial,
-    };
-
     /// <summary>The faction this contact's bluff claims, picked once and saved with it; null where none fits, and the crew keeps silent.</summary>
     public static Faction? ClaimFor(SkyContact met, SkySite site, PlanetTile here)
     {
         if (met.claim == SkyContact.NotPicked)
         {
-            met.claim = Pick(site.Faction, here)?.loadID ?? SkyContact.NoClaim;
+            met.claim = BluffClaims.Pick(site.Faction, here, GuardChallenge.FliesNear)?.loadID ?? SkyContact.NoClaim;
             return met.claim == SkyContact.NoClaim ? null : Find.FactionManager.AllFactionsListForReading.Find(f => f.loadID == met.claim);
         }
         if (met.claim == SkyContact.NoClaim) return null;
         // A faction gone since (defeated, or now at war with the site) is passed off no longer; another is picked.
         Faction? kept = Find.FactionManager.AllFactionsListForReading.Find(f => f.loadID == met.claim);
-        if (kept != null && Plausible(kept, site.Faction)) return kept;
+        if (kept != null && BluffClaims.Plausible(kept, site.Faction)) return kept;
         met.claim = SkyContact.NotPicked;
         return ClaimFor(met, site, here);
     }
 
-    /// <summary>A faction the site would not shoot at and that flies aircraft at all: not hostile to it, industrial or above, and still in the world (the owner's card: "Best plausible faction").</summary>
-    static bool Plausible(Faction faction, Faction site) =>
-        faction != site && !faction.IsPlayer && !faction.Hidden && !faction.defeated && !faction.temporary && faction.def.techLevel >= TechLevel.Industrial && !faction.HostileTo(site);
-
-    /// <summary>
-    /// The best faction to claim: one with flights in the sky nearby first, then the one whose nearest town is closest, then the oldest (agent's default order). The same
-    /// world gives the same pick.
-    /// </summary>
-    static Faction? Pick(Faction site, PlanetTile here)
-    {
-        var nearest = new Dictionary<Faction, float>();
-        foreach (Settlement town in Find.WorldObjects.Settlements)
-        {
-            if (town.Faction is not { } owner || !Plausible(owner, site) || !WorldPlaces.SameLayer(town.Tile, here)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(town.Tile, here);
-            if (!nearest.TryGetValue(owner, out float best) || tiles < best) nearest[owner] = tiles;
-        }
-        Faction? pick = null;
-        bool pickFlies = false;
-        float pickTiles = float.MaxValue;
-        foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
-        {
-            if (!Plausible(faction, site)) continue;
-            bool flies = GuardChallenge.FliesNear(faction, here);
-            float tiles = nearest.TryGetValue(faction, out float t) ? t : float.MaxValue;
-            bool better = pick == null || flies && !pickFlies || flies == pickFlies && (tiles < pickTiles || tiles == pickTiles && faction.loadID < pick.loadID);
-            if (!better) continue;
-            pick = faction;
-            pickFlies = flies;
-            pickTiles = tiles;
-        }
-        return pick;
-    }
-
     /// <summary>What the site weighs: who answered, how far on it is, and what gives the aircraft away.</summary>
     public static BluffLook Look(SkySite site, GuardAnswer answer, IffLook look) =>
-        new(answer.Social, Against(site.Faction), look.Armed, look.Closing, look.RadarHeard || look.AnswersEveryone || look.Jamming);
+        new(answer.Social, BluffClaims.Against(site.Faction), look.Armed, look.Closing, look.RadarHeard || look.AnswersEveryone || look.Jamming);
 
     /// <summary>The site believed the bluff and holds its fire.</summary>
     public static void Believed(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, Faction claim, GuardAnswer answer, BluffLook bluff)

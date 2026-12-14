@@ -15,6 +15,10 @@ public static class GuardWatch
     {
         RadioWatchState watch = RadioWatch.Of(map);
         if (!watch.AnyListening && watch.Operator == null) return false;
-        return RadioNet.For(map).Stations.Any(static station => station.parent.Spawned && RadioFlare.Works(station.parent) && station.Bands.Any(static band => band.guardMHz > 0f));
+        return HasGuardStation(map);
     }
+
+    /// <summary>Whether the home has a working station that works a band with a guard frequency, whoever listens (Radio 0.484.0: an enemy's call needs one to be heard).</summary>
+    public static bool HasGuardStation(Map map) =>
+        RadioNet.For(map).Stations.Any(static station => station.parent.Spawned && RadioFlare.Works(station.parent) && station.Bands.Any(static band => band.guardMHz > 0f));
 }

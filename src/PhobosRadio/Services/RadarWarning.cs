@@ -347,6 +347,12 @@ public sealed class PhobosInboundRaid : IExposable
     public bool air;
     public bool remote;
     public bool identified;
+    /// <summary>Radio 0.484.0 (EB1 to EB5): what the colony made of its call on guard as another faction's flight, weighed once as it first comes in sight; and whether the
+    /// listener believed it, so the batteries hold and the radar names it only once it is close.</summary>
+    public ClaimOutcome claim = ClaimOutcome.NoClaim;
+    public bool claimWeighed, claimBelieved;
+    /// <summary>The faction it claimed to be, for the warning's letter.</summary>
+    public Faction? claimed;
     /// <summary>Raiders air defence has shot out of it on its way in (Radio 0.85.0).</summary>
     public int shotDown;
     public WorldObject_PhobosRadarContact? marker;
@@ -412,6 +418,10 @@ public sealed class PhobosInboundRaid : IExposable
         Scribe_Values.Look(ref air, "air");
         Scribe_Values.Look(ref remote, "remote");
         Scribe_Values.Look(ref identified, "identified");
+        Scribe_Values.Look(ref claim, "claim");
+        Scribe_Values.Look(ref claimWeighed, "claimWeighed");
+        Scribe_Values.Look(ref claimBelieved, "claimBelieved");
+        Scribe_References.Look(ref claimed, "claimed");
         Scribe_Values.Look(ref shotDown, "shotDown");
         Scribe_Values.Look(ref overHorizon, "overHorizon");
         Scribe_Values.Look(ref squareMetres, "squareMetres");
@@ -530,14 +540,17 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
             if (!raid.identified && raid.InSight)
             {
                 int? skill = MapComponent_PhobosRadar.For(raid.map).WatchSkill();
-                if (now >= raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) / raid.Sooner * (raid.fireTick - raid.heldTick))
+                // Radio 0.484.0 (EB1 to EB6): an air raid calls on guard as another faction's flight as it first comes in sight.
+                if (!raid.claimWeighed) Claimed(raid);
+                if (!raid.identified && (raid.claimBelieved ? raid.Progress >= EnemyClaims.CloseShare
+                    : now >= raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) / raid.Sooner * (raid.fireTick - raid.heldTick)))
                 {
                     raid.identified = true;
                     Identified(raid, skill);
                 }
             }
-            // Radio 0.85.0: the colony's missile batteries fire at it while it is inside their envelopes.
-            AirDefence.EngageInbound(raid, now);
+            // Radio 0.85.0: the colony's missile batteries fire at it while it is inside their envelopes; Radio 0.484.0 (EB5): not while a believed claim holds them.
+            if (raid.identified || !raid.claimBelieved) AirDefence.EngageInbound(raid, now);
         }
     }
 
@@ -560,7 +573,23 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
         }
     }
 
-    private static void Identified(PhobosInboundRaid raid, int? skill)
+    /// <summary>
+    /// An air raid's claim on guard, weighed once (EB1 to EB6): believed, the batteries hold and the radar names it only once it is close; seen through, it is named at once, and the
+    /// faction it claimed to be hears of it.
+    /// </summary>
+    private static void Claimed(PhobosInboundRaid raid)
+    {
+        raid.claimWeighed = true;
+        if (!raid.air || raid.faction == null || raid.map == null) return;
+        ClaimVerdict verdict = EnemyClaims.Weigh(raid.map, raid.faction, named: false);
+        (raid.claim, raid.claimed, raid.claimBelieved) = (verdict.Outcome, verdict.Claimed, verdict.Outcome == ClaimOutcome.Believed);
+        EnemyClaims.Logged(raid.map, verdict);
+        if (verdict.Outcome != ClaimOutcome.SeenThrough) return;
+        raid.identified = true;
+        Identified(raid, MapComponent_PhobosRadar.For(raid.map).WatchSkill(), EnemyClaims.Caught(raid.map, raid.faction, verdict));
+    }
+
+    private static void Identified(PhobosInboundRaid raid, int? skill, string? caught = null)
     {
         string who = raid.faction?.Name ?? "PhobosRadar_UnknownFaction".Translate().Resolve();
         string time = (raid.fireTick - Find.TickManager.TicksGame).ToStringTicksToPeriod();
@@ -568,6 +597,9 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
             RadarWarning.CompassOf(raid.bearing).Named("BEARING"), time.Named("TIME")).Resolve();
         // Framework 0.534.0 (VR2): a faction VehicleRaid Framework has vehicles set for may bring them; never more than "may".
         if (RaidVehicles.MayBring(raid.faction)) text += "\n\n" + "PhobosRadio_RaidMayBringVehicles".Translate(who.Named("FACTION")).Resolve();
+        // Radio 0.484.0 (EB5, EB6): how its call on guard was seen through, or that it had been believed until now.
+        if (caught != null) text += "\n\n" + caught;
+        else if (raid.claimBelieved && raid.claimed != null) text += "\n\n" + "PhobosEnemyClaim_WasBelieved".Translate(raid.claimed.Name.Named("CLAIMED")).Resolve();
         LetterDef letter = MapComponent_PhobosRadar.Standing(raid.faction) == RadarIdentity.Hostile ? LetterDefOf.ThreatBig : LetterDefOf.NeutralEvent;
         Find.LetterStack.ReceiveLetter("PhobosRadar_IdentifiedLabel".Translate(who.Named("FACTION")), text, letter,
             new LookTargets(raid.marker is { Destroyed: false } ? new GlobalTargetInfo(raid.marker) : new GlobalTargetInfo(raid.map.Parent)));

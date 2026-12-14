@@ -63,17 +63,8 @@ public sealed class GuardCalls : IGuardChallengeSource
     /// <summary>The Social level of whoever answers, for a bluff (RD36); -1 where it is wholly disabled.</summary>
     static int Social(Pawn pawn) => pawn.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: false } skill ? skill.Level : -1;
 
-    /// <summary>The living sky's flights of the faction aloft within <see cref="NearTiles"/> of the tile, by each flight's own path (RD36).</summary>
-    public bool FliesNear(Faction faction, PlanetTile tile)
-    {
-        if (GameComponent_PhobosSky.Current is not { } sky) return false;
-        foreach (SkyFlight flight in sky.Flights)
-            if (flight.faction == faction && flight.Aloft && WorldPlaces.SameLayer(flight.from, tile) && flight.Way.TilesFrom(tile, out _) <= NearTiles) return true;
-        return false;
-    }
-
-    /// <summary>How near a faction's flight must be to make it the likeliest claim (authored, for the owner to revise).</summary>
-    const double NearTiles = 10.0;
+    /// <summary>The living sky's flights of the faction aloft near the tile (RD36), as an enemy's claim at the colony reads them too (Radio 0.484.0).</summary>
+    public bool FliesNear(Faction faction, PlanetTile tile) => EnemyClaims.FliesNear(faction, tile);
 
     /// <summary>The home a crewless flight's orders come from, while its link carries them.</summary>
     static Map? HomeOf(AerialVehicleInFlight flight) =>

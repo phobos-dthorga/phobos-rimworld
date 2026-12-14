@@ -37,6 +37,7 @@
   <PhobosAirZone_EntryUnheard>Called, but nobody heard.</PhobosAirZone_EntryUnheard>
   <PhobosAirZone_EntrySilent>Said nothing.</PhobosAirZone_EntrySilent>
   <PhobosAirZone_EntryNamed>Known by its transponder or your radar.</PhobosAirZone_EntryNamed>
+  <PhobosAirZone_EntryCaught>It claimed to be a flight of {CLAIMED}, and was seen through.</PhobosAirZone_EntryCaught>
   <PhobosAirZone_EntryHit>Fired on, and shot down.</PhobosAirZone_EntryHit>
   <PhobosAirZone_EntryMissed>Fired on, and missed.</PhobosAirZone_EntryMissed>
 
@@ -50,7 +51,17 @@
   <PhobosAirZone_Resented>Your air defence zone is resented by those whose aircraft had to cross it this season: {FACTIONS} (goodwill -{GOODWILL} each).</PhobosAirZone_Resented>
   <PhobosAirZone_Defies>{FACTION} means to fly through it without calling, to show it does not accept your claim.</PhobosAirZone_Defies>
 
+  <!-- Enemies calling as another faction's flight (Radio 0.484.0; EB1 to EB8). -->
+  <PhobosEnemyClaim_Believed>{HOME} took a call on guard from an aircraft coming in: a flight of {CLAIMED}, it said. {LISTENER} believed it.</PhobosEnemyClaim_Believed>
+  <PhobosEnemyClaim_Unconfirmed>{HOME}'s station logged a call on guard from an aircraft coming in, claiming to be a flight of {CLAIMED}. Unconfirmed: nobody was listening to judge it.</PhobosEnemyClaim_Unconfirmed>
+  <PhobosEnemyClaim_SeenThrough>{LISTENER} saw through its call on guard: it claimed to be a flight of {CLAIMED}, and it is {LIAR}'s (Social {SOCIAL}, needed {BAR}).</PhobosEnemyClaim_SeenThrough>
+  <PhobosEnemyClaim_Grudge>{CLAIMED} has heard of it, and thinks less of {LIAR} (goodwill -{GOODWILL} between them), and better of you for the warning.</PhobosEnemyClaim_Grudge>
+  <PhobosEnemyClaim_WasBelieved>It had called on guard as a flight of {CLAIMED}, and was believed until now.</PhobosEnemyClaim_WasBelieved>
+  <PhobosEnemyClaim_TrustAbout>you warned them that {LIAR} flew under their name</PhobosEnemyClaim_TrustAbout>
+
   <!-- The setting. -->
   <PhobosRadio_SettingAirZonesFire>Air defence zones fire at silent flights</PhobosRadio_SettingAirZonesFire>
   <PhobosRadio_SettingAirZonesFireDesc>With a zone declared, your batteries fire at aircraft that cross it without saying who they are, when they come at one of your homes, or are an enemy's warplanes. Firing at a faction that is no enemy of yours costs goodwill with it, hit or miss. Off, the zone still asks aircraft to call and keeps its log, but nothing is fired at.</PhobosRadio_SettingAirZonesFireDesc>
+  <PhobosRadio_SettingEnemiesBluff>Enemies may bluff your air defence</PhobosRadio_SettingEnemiesBluff>
+  <PhobosRadio_SettingEnemiesBluffDesc>An enemy's air raid, or its scout over your air defence zone, may call your station on the guard frequency as another faction's flight. Whoever keeps radio watch sees through it if their Social is high enough, easier with radar upgrades that tell aircraft apart and harder when that faction really has a flight due. Believed, your batteries hold their fire and the raid is named only once it is close. Off, enemies never call.</PhobosRadio_SettingEnemiesBluffDesc>
 </LanguageData>

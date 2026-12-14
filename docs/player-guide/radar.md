@@ -240,6 +240,19 @@ The figures are approximate, after the Rapier, the Hawk and the S-75.
   did (green called or known, pale unheard, amber silent, red an enemy or fired on), with the day's figures, the plans and a log. Hover
   a blip or a row for who it was.
 
+### Enemies who pretend to be someone else
+
+**An enemy's air raid may call your station on the guard frequency as another faction's flight**, as your radar first sees it; so may
+an enemy's scout over your zone. Tribal and medieval factions never do. **Whoever keeps radio watch judges it**:
+
+- **They see through it if their Social reaches the bar**: 6 against an industrial enemy, 10 against a spacer one, 14 against an
+  ultra-tech one. **4 more** when the faction claimed really has a flight plan due with you; **2 less** for each of the moving-target
+  filter, the plot extractor and the optical tracker at that home.
+- **Believed**: your batteries hold their fire, and the radar names the raid only once it is four fifths of the way in.
+- **Seen through**: it is named at once, and the faction it pretended to be thinks less of the raider and trusts you more.
+- **A subpersona only logs it, unconfirmed**, and nobody listening means nobody heard it: the radar then identifies the raid as usual.
+- **Enemies may bluff your air defence** (Signals and Society, Air defence) turns it off.
+
 The real thing: North America's first air defence identification zones date from 1950, and the US rule today asks for a filed flight
 plan and a working two-way radio to fly into one.
 

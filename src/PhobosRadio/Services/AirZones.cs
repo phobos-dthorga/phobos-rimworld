@@ -19,6 +19,9 @@ public sealed class AirZoneEntry : IExposable
     public string faction = "", label = "";
     public ZoneEntry entry;
     public bool enemy, fired, hit;
+    /// <summary>Radio 0.484.0 (EB1): the faction an enemy's scout claimed to be, and whether the claim was seen through; empty for no claim.</summary>
+    public string claimed = "";
+    public bool caught;
     /// <summary>Where it was from the home that saw it: degrees clockwise from north, and world tiles.</summary>
     public float bearing, tiles;
     /// <summary>Its point on the globe as it came in, and the tile under it.</summary>
@@ -36,6 +39,8 @@ public sealed class AirZoneEntry : IExposable
         Scribe_Values.Look(ref enemy, "enemy");
         Scribe_Values.Look(ref fired, "fired");
         Scribe_Values.Look(ref hit, "hit");
+        Scribe_Values.Look(ref claimed!, "claimed", "");
+        Scribe_Values.Look(ref caught, "caught");
         Scribe_Values.Look(ref bearing, "bearing");
         Scribe_Values.Look(ref tiles, "tiles");
         Scribe_Values.Look(ref at, "at");
@@ -271,22 +276,32 @@ public static class AirZones
         int now = Find.TickManager.TicksGame;
         bool enemy = flight.faction.HostileTo(Faction.OfPlayer);
         bool defiant = zones.Defiant == flight.faction;
-        ZoneEntry entry = AirZoneRule.Entry(enemy, defiant, flight.def.transponder, contact.Identity != RadarIdentity.Unknown, GuardWatch.Keeps(map));
+        bool radarNamed = contact.Identity != RadarIdentity.Unknown;
+        // Radio 0.484.0 (EB1): an enemy's scout sent to look at the colony calls as another faction's flight. Believed, it reads as a call heard and is let pass; seen through, it is
+        // named, and fired on as any named enemy.
+        ClaimVerdict claim = enemy && flight.lookAt >= 0 && !radarNamed ? EnemyClaims.Weigh(map, flight.faction, named: false) : ClaimVerdict.None;
+        EnemyClaims.Logged(map, claim);
+        if (claim.Outcome != ClaimOutcome.NoClaim && Seen.Wants("radio.air-zone-scout-claim", null, claim.Outcome.ToString()))
+            Seen.Note("radio.air-zone-scout-claim", null, flight.faction.Name + " as " + claim.Claimed?.Name, claim.Outcome.ToString());
+        bool believed = claim.Outcome == ClaimOutcome.Believed, caught = claim.Outcome == ClaimOutcome.SeenThrough;
+        ZoneEntry entry = believed ? ZoneEntry.Called : AirZoneRule.Entry(enemy, defiant, flight.def.transponder, radarNamed || caught, GuardWatch.Keeps(map));
         bool armed = flight.def.reason is SkyReason.Patrol or SkyReason.Strike;
         bool closing = Find.Maps.Any(home => declared.Contains(home.uniqueID) && (flight.to == home.Tile || flight.Way.TilesFrom(home.Tile, out _) <= AirZoneRule.CloseTiles));
         Vector3 at = RadarPlaces.Of(contact, map);
         (float bearing, float tiles) = RadarPlaces.From(Find.WorldGrid.GetTileCenter(map.Tile), at);
         var made = new AirZoneEntry
         {
-            flight = flight.id, tick = now, map = map.uniqueID, faction = flight.faction.Name, label = flight.craft, entry = entry, enemy = enemy, bearing = bearing, tiles = tiles, at = at, tile = contact.Tile,
+            flight = flight.id, tick = now, map = map.uniqueID, faction = believed ? claim.Claimed!.Name : flight.faction.Name, label = flight.craft, entry = entry, enemy = enemy && !believed,
+            bearing = bearing, tiles = tiles, at = at, tile = contact.Tile, claimed = caught ? claim.Claimed!.Name : "", caught = caught,
         };
         if (!enemy) zones.Crossed(flight.faction);
-        if (entry == ZoneEntry.Called)
+        if (caught) Messages.Message(EnemyClaims.Caught(map, flight.faction, claim), map.Parent, MessageTypeDefOf.ThreatSmall, historical: false);
+        if (entry == ZoneEntry.Called && !believed)
         {
             flight.heard = true;
             RadioLog.Add(RadioLogKind.World, "PhobosAirZone_CallHeard".Translate(map.Parent.LabelCap.Named("HOME"), flight.Label(places: true).Named("FLIGHT")).Resolve());
         }
-        if (RadioMod.Settings.airZonesFire && AirZoneRule.Fires(enemy, entry, armed, closing))
+        if (RadioMod.Settings.airZonesFire && AirZoneRule.Fires(enemy && !believed, entry, armed, closing))
             Fire(map, flight, contact, made, enemy, now);
         zones.Add(made);
         if (Seen.Wants("radio.air-zone-call", null, entry.ToString())) Seen.Note("radio.air-zone-call", null, flight.Label(places: false), entry.ToString());
@@ -383,6 +398,7 @@ public static class AirZones
             ZoneEntry.Silent => "PhobosAirZone_EntrySilent".Translate(),
             _ => "PhobosAirZone_EntryNamed".Translate(),
         }).Resolve();
+        if (entry.caught) did += " " + "PhobosAirZone_EntryCaught".Translate(entry.claimed.Named("CLAIMED")).Resolve();
         if (entry.fired) did += " " + (entry.hit ? "PhobosAirZone_EntryHit".Translate() : "PhobosAirZone_EntryMissed".Translate()).Resolve();
         return did;
     }

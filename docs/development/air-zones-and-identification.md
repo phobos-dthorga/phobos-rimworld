@@ -1,8 +1,8 @@
 # Air defence zones, bluffs at your own batteries, and codebooks (15 Dec 2026)
 
-**Status (15 Dec 2026):** zones (AZ1 to AZ9) are built (Framework 0.696.0, Signals and Society 0.483.0; [as built](#as-built-air-defence-zones)).
-Enemies' bluffs at your batteries (EB1 to EB8) are to be built next, on the owner's word; codebooks (CB1 to CB8) and the two borrowed
-icons (IC1, IC2) are designed only. The owner's sixteen answers by card are [below](#the-cards). Numbers stations have [a record of their own](numbers-stations.md).
+**Status (15 Dec 2026):** zones (AZ1 to AZ9) are built (Framework 0.696.0, Signals and Society 0.483.0; [as built](#as-built-air-defence-zones)),
+and so are enemies' bluffs at your batteries (EB1 to EB8; Framework 0.697.0, Signals and Society 0.484.0; [as built](#as-built-enemies-bluff-your-batteries)).
+Codebooks (CB1 to CB8) and the two borrowed icons (IC1, IC2) are designed only. The owner's sixteen answers by card are [below](#the-cards). Numbers stations have [a record of their own](numbers-stations.md).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -114,6 +114,24 @@ filed flight plan is also cover an enemy can use.
 starts on.
 
 **Cost** [A]: one sum when a held raid or a scout first comes in sight; nothing kept beyond two flags on the raid.
+
+### As built: enemies bluff your batteries
+
+What differs from the rows above, each the agent's choice [A] for the owner to revise:
+
+- **Air raids only, of the held raids** (EB1, the card's "Air raids and scouts"): a drop raid's carrier does not call. A scout calls only
+  into a declared zone (an enemy's flight of the living sky with somewhere to look, `lookAt`), since nothing else asks it to.
+- **The call needs a working station on a guard frequency at the home**, as the zone's calls do; without one, or with nobody and no
+  subpersona on watch, it is unheard and the radar identifies the raid as before.
+- **The pick moved to the Framework's core** (`BluffClaims`), so the vehicles' guard bluff (RD36) and an enemy's claim pick alike; the
+  raider itself is never claimed. Who flies near is the radio's `EnemyClaims.FliesNear`, which the guard bluff's source now reads too.
+- **The grudge moves goodwill between the claimed faction and the raider only where the game lets it** (`CanChangeGoodwillFor`), as the
+  regional net's does; the trust deed is booked either way.
+- **EB8's call targets a home map today**: `EnemyClaims.Weigh(home, liar, named)` takes the home the attack comes at. An attack on a
+  caravan or an outpost with no map would need the same call with a tile and the nearest station in reach; that is the follow-up the
+  emergent attacks session would take on.
+- **Cost, as built**: one pick (a pass over the factions and the world's towns) and one look at the home's radars and fire-control radars,
+  once a raid, as it first comes in sight; three saved fields on the raid. Not yet measured with a recording.
 
 ## Part 3: codebooks (designed only)
 

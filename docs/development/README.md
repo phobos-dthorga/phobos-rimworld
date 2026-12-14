@@ -264,7 +264,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 4 built.
 - [Power for far places](remote-power.md) (4 Dec 2026): power lines and power places, RP1 to RP12. All built (Framework 0.457.0), untested.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures, RD1 to RD36 (RD35, RD36 built). Research.
-- [Air defence zones and identification](air-zones-and-identification.md) (15 Dec 2026): zones, enemies' bluffs, codebooks. Designed; AZ, EB to build.
+- [Air defence zones and identification](air-zones-and-identification.md) (15 Dec 2026): zones and enemy bluffs built; codebooks designed.
 - [Numbers stations](numbers-stations.md) (15 Dec 2026): factions' HF numbers broadcasts, logs, pads, your own station; NS1 to NS10. Design.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.

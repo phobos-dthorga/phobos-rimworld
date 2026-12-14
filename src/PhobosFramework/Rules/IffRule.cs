@@ -96,6 +96,25 @@ public static class IffRule
     public static bool Believes(BluffLook look) =>
         !look.GivenAway && look.Social >= 0 && look.Social >= BluffBar(look.Against, look.Armed, look.Closing);
 
+    // ---- An enemy's bluff at the colony (EB2 and EB3, Framework 0.697.0; the owner's cards of 15 Dec 2026: "Your listener vs a bar", and the radar's own aids) ----
+
+    /// <summary>What a faction's flight plan standing with the colony adds to the bar (authored): an expected flight is easy cover.</summary>
+    public const int BarPlanDue = 4;
+
+    /// <summary>What each of the colony's radar aids takes off the bar (authored): the moving-target filter, the plot extractor, the optical tracker.</summary>
+    public const int BarPerAid = 2;
+
+    /// <summary>The Social level the colony's listener needs to see through an enemy's claim: the same bars as a bluff at an enemy's site, by how far on the liar is.</summary>
+    public static int SeeThroughBar(BluffAgainst liar, bool planDue, int aids) =>
+        (liar switch { BluffAgainst.Spacer => BarSpacer, BluffAgainst.Ultra => BarUltra, _ => BarIndustrial }) + (planDue ? BarPlanDue : 0) - BarPerAid * System.Math.Max(0, aids);
+
+    /// <summary>
+    /// Whether the colony's listener sees through an enemy's claim: always once the radar has named it hostile; otherwise a listener who can talk at all, at or above the bar.
+    /// A subpersona is never asked (it never names a liar): its caller gives -1.
+    /// </summary>
+    public static bool SeesThrough(int social, BluffAgainst liar, bool planDue, int aids, bool named) =>
+        named || social >= 0 && social >= SeeThroughBar(liar, planDue, aids);
+
     /// <summary>Whether the site fires: at an enemy it can name, or at anything it cannot name that looks hostile.</summary>
     public static bool Fires(bool enemy, IffLook look) => Judge(enemy, look) switch
     {
