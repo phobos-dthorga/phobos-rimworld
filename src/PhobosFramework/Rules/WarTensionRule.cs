@@ -21,6 +21,11 @@ public sealed class WarFigures
     /// <summary>Goodwill's weight: hostile adds, allied takes away.</summary>
     public float goodwillWeight = 0.1f;
     /// <summary>
+    /// The colony's defence treaty or alliance with a faction's enemy (Framework 0.694.0, slice 7's DS13): added on top of the five, only in a pair with the
+    /// colony, so the whole may be clamped at 1.
+    /// </summary>
+    public float pactWeight = 0.15f;
+    /// <summary>
     /// Facing towns (of both sides together) at which the border part is full. Tried on PG22: a share of all a pair's towns scored a large faction's
     /// long border at most 0.09 of 0.3, so a count it is.
     /// </summary>
@@ -92,6 +97,27 @@ public sealed class WarFigures
     public int reparationTowns = 3;
     /// <summary>Lost: the silver the colony pays for each point the score is below nothing, from what it has at home.</summary>
     public int lostSilverPerPoint = 20;
+
+    // Client states in the colony's wars (WA11, Framework 0.694.0; the owner's cards S8 and S9 of 15 Dec 2026).
+    /// <summary>A client joins the colony's war only with its loyalty above this (WA11: "above half").</summary>
+    public float clientJoinLoyalty = 50f;
+    /// <summary>The share of its year's output a client's war costs it for each quadrum it fights, counted towards its burden (card S9: a tenth).</summary>
+    public float clientWarShare = 0.1f;
+}
+
+/// <summary>How a client state answers the colony's war (WA11): why it joins, or why it stays out.</summary>
+public enum ClientWarAnswer
+{
+    /// <summary>Loyal enough, with a town within a front's reach of the foe: it fights.</summary>
+    Joins,
+    /// <summary>Every town of its own is held by another: it stays on the colony's side, with nothing to fight from (the owner's card bh-occupied-client).</summary>
+    Occupied,
+    /// <summary>Its own war with the foe was folded into the colony's: it fights for its own towns.</summary>
+    Defending,
+    /// <summary>Its loyalty is not above the line.</summary>
+    Loyalty,
+    /// <summary>None of its towns is within a front's reach of a town the foe holds.</summary>
+    NoReach,
 }
 
 /// <summary>The terms of a peace with the colony, from the war score (WA9).</summary>
@@ -145,10 +171,12 @@ public enum Warlike
 }
 
 /// <summary>What a pair's tension is made of (WA1), each part already weighed, so they add up to the whole.</summary>
-public readonly record struct TensionParts(double Border, double Hunger, double Losses, double Faith, double Goodwill)
+/// <para><see cref="Pact"/> (Framework 0.694.0, slice 7's DS13): the colony's defence treaty or alliance with this faction's enemy; only a pair with the
+/// colony has it.</para>
+public readonly record struct TensionParts(double Border, double Hunger, double Losses, double Faith, double Goodwill, double Pact = 0.0)
 {
     /// <summary>The pair's tension: the parts added, from 0 to 1 (allied goodwill may take a little away).</summary>
-    public double Total => Math.Clamp(Border + Hunger + Losses + Faith + Goodwill, 0.0, 1.0);
+    public double Total => Math.Clamp(Border + Hunger + Losses + Faith + Goodwill + Pact, 0.0, 1.0);
 
     /// <summary>The largest part: what a war between them would be over (WA3).</summary>
     public TensionCause Cause
@@ -160,7 +188,8 @@ public readonly record struct TensionParts(double Border, double Hunger, double 
             if (Losses > most) (cause, most) = (TensionCause.Losses, Losses);
             if (Hunger > most) (cause, most) = (TensionCause.Hunger, Hunger);
             if (Faith > most) (cause, most) = (TensionCause.Faith, Faith);
-            if (Goodwill > most) cause = TensionCause.Goodwill;
+            if (Goodwill > most) (cause, most) = (TensionCause.Goodwill, Goodwill);
+            if (Pact > most) cause = TensionCause.Pact;
             return cause;
         }
     }
@@ -174,6 +203,8 @@ public enum TensionCause
     Hunger,
     Faith,
     Goodwill,
+    /// <summary>The colony's pact with this faction's enemy (DS13).</summary>
+    Pact,
 }
 
 /// <summary>
@@ -216,12 +247,13 @@ public static class WarTensionRule
 
     /// <summary>A pair's tension by its parts (WA1), each share weighed.</summary>
     public static TensionParts Parts(int facing, double hardShareA, double hardShareB, double fadedLosses, bool differentFaiths, bool eitherConquers,
-        int goodwill, WarFigures f) => new(
+        int goodwill, WarFigures f, bool pactWithEnemy = false) => new(
         f.borderWeight * Border(facing, f),
         f.hungerWeight * Hunger(hardShareA, hardShareB),
         f.lossWeight * Losses(fadedLosses, f),
         f.faithWeight * Faith(differentFaiths, eitherConquers),
-        f.goodwillWeight * Goodwill(goodwill));
+        f.goodwillWeight * Goodwill(goodwill),
+        pactWithEnemy ? f.pactWeight : 0.0);
 
     /// <summary>Whether a pair's tension is past half (<see cref="WarFigures.pastHalf"/>): its goodwill falls each quadrum, and its quarrel is news.</summary>
     public static bool PastHalf(double tension, WarFigures f) => tension >= f.pastHalf;
@@ -263,6 +295,7 @@ public static class WarTensionRule
         TensionCause.Hunger => "hunger",
         TensionCause.Faith => "faith",
         TensionCause.Goodwill => "goodwill",
+        TensionCause.Pact => "pact",
         _ => "border",
     };
 
@@ -370,6 +403,26 @@ public static class WarTensionRule
     /// </summary>
     public static bool FoeAccepts(int score, bool foeWorn, WarFigures f) => foeWorn || Math.Abs(score) >= f.peaceScore;
 
+    // ---- Client states in the colony's wars (WA11) ----
+
+    /// <summary>
+    /// How a client answers the colony's war (WA11), from facts alone: a client defending its own towns, or with every town held by another, stands with the
+    /// colony; otherwise it joins with its loyalty above the line and a town within a front's reach of the foe's, and says which is short.
+    /// </summary>
+    public static ClientWarAnswer ClientJoins(float loyalty, bool facesFoe, bool allTownsHeld, bool defending, WarFigures f)
+    {
+        if (defending) return ClientWarAnswer.Defending;
+        if (allTownsHeld) return ClientWarAnswer.Occupied;
+        if (loyalty <= f.clientJoinLoyalty) return ClientWarAnswer.Loyalty;
+        return facesFoe ? ClientWarAnswer.Joins : ClientWarAnswer.NoReach;
+    }
+
+    /// <summary>Whether an answer puts the client on the colony's side of the war.</summary>
+    public static bool OnColonySide(ClientWarAnswer answer) => answer is ClientWarAnswer.Joins or ClientWarAnswer.Occupied or ClientWarAnswer.Defending;
+
+    /// <summary>What one quadrum of fighting costs a client towards its burden, in silver (WA11, card S9): a share of its year's output.</summary>
+    public static double ClientWarCost(double outputYear, WarFigures f) => Math.Max(0.0, outputYear) * Math.Clamp(f.clientWarShare, 0f, 1f);
+
     /// <summary>Won: the reparations, in whole silver, from what the foe really has (its towns' savings and its nearest shops' silver), by the share.</summary>
     public static int Reparations(double foeHas, WarFigures f) => (int)Math.Floor(Math.Max(0.0, foeHas) * Math.Clamp(f.reparationShare, 0f, 1f));
 
@@ -392,6 +445,7 @@ public static class WarTensionRule
         "hunger" => TensionCause.Hunger,
         "faith" => TensionCause.Faith,
         "goodwill" => TensionCause.Goodwill,
+        "pact" => TensionCause.Pact,
         _ => null,
     };
 }

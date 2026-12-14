@@ -118,4 +118,24 @@ Turn it on for a flight through neutral skies, and off again over enemy ground.<
   <PhobosIff_CueJamming>it was jamming</PhobosIff_CueJamming>
   <PhobosIff_CueClosing>it came in close</PhobosIff_CueClosing>
   <PhobosIff_CueArmed>it is armed</PhobosIff_CueArmed>
+  <!-- A bluff on guard (Framework 0.693.0, RD36): the crew answers an enemy's call as another faction's aircraft. -->
+  <PhobosIff_BluffButton>Bluff when enemies call</PhobosIff_BluffButton>
+  <PhobosIff_BluffButtonDesc>Off, as it comes: when an enemy's air defence calls this aircraft on guard, the crew keeps radio silence.
+
+On: whoever answers the radio claims to be flying for another faction, one the enemy is not at war with, and preferably one with its own aircraft in the sky near by. Nobody can answer for an aircraft with nobody aboard and nobody at home keeping radio watch.
+
+They are believed if their Social skill reaches the enemy's bar: {INDUSTRIAL} against an industrial air defence, {SPACER} against a spacer one, {ULTRA} against an ultra-tech one, {ARMED} more if the aircraft carries guns or missiles, and {CLOSING} more if it comes in close. Nobody is believed once the aircraft has given itself away: the enemy heard its radar, its transponder answers everyone, or it is jamming.
+
+Believed, the site holds its fire. Seen through, it fires as at any enemy, even where silence might have let a quiet aircraft pass, and the faction you claimed hears of it: {GOODWILL} goodwill with you.</PhobosIff_BluffButtonDesc>
+  <PhobosIff_BluffSetOn>The {VEHICLE}'s crew now answers an enemy's call on guard as another faction's aircraft.</PhobosIff_BluffSetOn>
+  <PhobosIff_BluffSetOff>The {VEHICLE}'s crew now keeps radio silence when an enemy calls on guard.</PhobosIff_BluffSetOff>
+  <PhobosIff_Bluffed>{FACTION} at {PLACE} called the {VEHICLE} on guard ({MHZ} MHz). {WHO} answered as one of {CLAIM}'s aircraft.</PhobosIff_Bluffed>
+  <PhobosIff_BluffNoClaim>{FACTION} at {PLACE} called the {VEHICLE} on guard ({MHZ} MHz). {WHO} kept radio silence: there is no faction here the {VEHICLE} could pass for, as every one that flies is at war with {FACTION}.</PhobosIff_BluffNoClaim>
+  <PhobosIff_BluffBelieved>{FACTION} at {PLACE} believed {WHO}: they took the {VEHICLE} for one of {CLAIM}'s aircraft and held their fire.</PhobosIff_BluffBelieved>
+  <PhobosIff_BluffBelowBar>{WHO}'s Social skill is {SOCIAL}, and it would have taken {BAR} to convince them</PhobosIff_BluffBelowBar>
+  <PhobosIff_BluffGivenAway>{CUE}, so nothing said on the radio could convince them</PhobosIff_BluffGivenAway>
+  <PhobosIff_CueRadarHeard>they had heard its radar</PhobosIff_CueRadarHeard>
+  <PhobosIff_CueTransponder>its transponder answers everyone</PhobosIff_CueTransponder>
+  <PhobosIff_BluffCaught>{FACTION} saw through the {VEHICLE}'s claim to be flying for {CLAIM}: {WHY}. Word reaches {CLAIM}, who lose {GOODWILL} goodwill with you.</PhobosIff_BluffCaught>
+  <PhobosIff_WhyBluffFailed>They did not believe it was flying for {CLAIM}.</PhobosIff_WhyBluffFailed>
 </LanguageData>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The windows D'thorga Framework opens by itself on the main menu at start-up, in its main menu queue (Framework 0.692.0): lower
+    order first, one at a time, each once the one before has closed. Any mod adds its own the same way; leave room between orders.
+    How to add one: docs/framework-modding.md, "A window on the main menu at start-up".
+  -->
+  <Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+    <defName>PhobosMainMenu_SetupWizard</defName>
+    <label>setup wizard</label>
+    <order>100</order>
+    <workerClass>Phobos.Framework.Setup.SetupWizardMenuWindow</workerClass>
+  </Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+
+  <Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+    <defName>PhobosMainMenu_News</defName>
+    <label>news from the mods you play</label>
+    <order>200</order>
+    <workerClass>Phobos.Framework.News.NewsMenuWindow</workerClass>
+  </Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+</Defs>

@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.692.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Nothing changes on screen: the setup wizard still opens first and the news after it.
+
+### For modders
+
+- **For modders: any mod can open a window by itself on the main menu at start-up**, with a PhobosMainMenuWindowDef (order,
+  workerClass) and a MainMenuWindowWorker whose MakeIfDue returns the window or null. The queue waits for the main menu to settle,
+  then opens each due window in order, one at a time; the setup wizard (100) and the news (200) are its first two. The names are
+  not yet promised ([how](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/framework-modding.md#a-window-on-the-main-menu-at-start-up-framework-06920)).
+
 ## [0.691.1] - 2026-12-15 - Draft
 
 No setting is new or changed.

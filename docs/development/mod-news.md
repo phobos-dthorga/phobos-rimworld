@@ -6,6 +6,9 @@ promised to modders, on the owner's cards of 11 Dec 2026, and the screens run ta
 2026) our mods' update news is generated, never hand-written**: the welcome kit (phobos-modkit 1.244.0) makes one page per Workshop upload
 from each changelog, the past uploads archived and what came since opening by itself, with a For modders tab (`modderSections`);
 `deploy.py` writes it into installed copies and `workshop.py prepare` into uploads. Its design record is [welcome-kit.md](welcome-kit.md).
+**Until 0.691.1 (15 Dec 2026) it never opened by itself**: it was opened before the game made the main menu
+([the mistake](../modding/mistakes.md#a-window-that-never-opens-at-start-up)). **From 0.692.0 the main menu queue opens it**, after
+the setup wizard, as one `PhobosMainMenuWindowDef` among any mod's ([for modders](../framework-modding.md#a-window-on-the-main-menu-at-start-up-framework-06920)).
 
 ## Read this first
 

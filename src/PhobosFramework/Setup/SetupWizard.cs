@@ -128,14 +128,16 @@ public static class SetupWizard
 
     internal static bool Due(Def def, int version) => SetupRule.Due(Seen, def.defName, version);
 
-    /// <summary>At start-up, on the main menu: opens the wizard when anything is new to the player. A game started straight into a save waits.</summary>
-    public static void OpenIfDue()
+    /// <summary>
+    /// At start-up, when the main menu queue reaches it (Framework 0.692.0, <see cref="SetupWizardMenuWindow"/>): the wizard when anything
+    /// is new to the player, else null. A game started straight into a save waits for the next start.
+    /// </summary>
+    public static Dialog_PhobosSetup? MakeIfDue()
     {
-        if (Current.ProgramState != ProgramState.Entry || Find.WindowStack == null) return;
         var session = new SetupSession(everything: false);
-        if (!session.HasAnything) return;
-        Find.WindowStack.Add(new Dialog_PhobosSetup(session));
+        if (!session.HasAnything) return null;
         Note("opened", () => session.FirstTime ? "first time" : "new questions or mods");
+        return new Dialog_PhobosSetup(session);
     }
 
     /// <summary>From D'thorga Framework's settings: everything, at any time.</summary>

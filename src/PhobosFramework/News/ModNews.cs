@@ -29,7 +29,7 @@ public static class ModNews
 
     /// <summary>
     /// At start-up, before the setup wizard looks: counts as read what the rule says need not be shown (a new mod's older news), and keeps
-    /// the rest for <see cref="ShowWaiting"/>. A game started for one of the tools' runs shows nothing, and counts nothing as read.
+    /// the rest for <see cref="MakeWaiting"/>. A game started for one of the tools' runs shows nothing, and counts nothing as read.
     /// </summary>
     public static void AtStartup()
     {
@@ -46,18 +46,16 @@ public static class ModNews
     }
 
     /// <summary>
-    /// Opens the news worked out at start-up, on the main menu, unless the setup wizard is open: it calls here again as it closes. A game
-    /// started straight into a save keeps it for the next start.
+    /// The news worked out at start-up, when the main menu queue reaches it (Framework 0.692.0, <see cref="NewsMenuWindow"/>, after the
+    /// setup wizard has closed), else null. A game started straight into a save keeps it for the next start.
     /// </summary>
-    public static void ShowWaiting()
+    public static Window_PhobosNews? MakeWaiting()
     {
-        if (waiting == null || waiting.Count == 0) return;
-        if (Current.ProgramState != ProgramState.Entry || Find.WindowStack == null) return;
-        if (Find.WindowStack.IsOpen<Setup.Dialog_PhobosSetup>()) return;
+        if (waiting == null || waiting.Count == 0) return null;
         List<PhobosNewsDef> shown = waiting;
         waiting = null;
-        Kit.KitWindow.Open(new Window_PhobosNews(shown, archive: false));
         if (Seen.Wants("framework.news", variant: "opened")) Seen.Note("framework.news", what: string.Join(", ", shown.Select(n => n.defName)), variant: "opened");
+        return new Window_PhobosNews(shown, archive: false);
     }
 
     /// <summary>Every piece of news, mod by mod in the load order and each mod's newest first: the archive.</summary>

@@ -1152,6 +1152,36 @@ Phobos.Framework.Setup.SetupSettings.Tick("farming.handsMayHelp", this, () => "P
 - Finishing writes each mod's settings file and asks for a restart where a registered setting says it needs one; skipping puts every
   setting back as it was.
 
+## A window on the main menu at start-up (Framework 0.692.0)
+
+D'thorga Framework keeps a queue of the windows that open by themselves on the main menu when the game starts. It waits until the
+main menu has settled, then opens each window that is due, one at a time, each once the one before has closed. Its own two come
+first: the setup wizard (order 100), then the news (200). To add one of yours:
+
+```xml
+<Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+  <defName>YourMod_WelcomeBack</defName>
+  <label>welcome back</label>
+  <order>300</order>
+  <workerClass>YourMod.WelcomeBackMenuWindow</workerClass>
+</Phobos.Framework.MainMenu.PhobosMainMenuWindowDef>
+```
+
+```csharp
+public sealed class WelcomeBackMenuWindow : Phobos.Framework.MainMenu.MainMenuWindowWorker
+{
+    // Return the window when it is due this start, or null. Only make it: the queue opens it.
+    public override Window? MakeIfDue() => YourService.ShouldWelcome() ? new Dialog_WelcomeBack() : null;
+}
+```
+
+- **Don't open a window yourself from your mod's constructor or `LongEventHandler.ExecuteWhenFinished`.** The game makes the main
+  menu after the Defs load, so `Find.WindowStack` is still null then ([why](modding/mistakes.md#a-window-that-never-opens-at-start-up)).
+- **Lower `order` opens first**; the same order goes by defName. Leave room between yours and ours.
+- **Your worker is asked once a start, when its turn comes.** A game started straight into a save asks none, and one started by
+  our tools' runs asks none either. A worker that throws is logged and passed over, so the windows after it still open.
+- **These names are new in 0.692.0 and not yet promised** on the [stability page](modding/stability.md); they may still change.
+
 ## The colony's mail (Framework 0.439.0)
 
 One mailbox for all the colony's homes, that **any mod can post to**: something a person or a place has written, that the player may read when they like. It knows nothing about how a message travelled. D'thorga Radio

@@ -27,9 +27,13 @@ public static class FactionThanks
         else faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: false, canSendHostilityLetter: false);
     }
 
+    /// <summary>Raised for every thanks given (Framework 0.694.0): the trust ledger books the help (DS7).</summary>
+    public static event Action<Faction, int>? Given;
+
     public static void Give(Faction faction, int goodwill, HistoryEventDef reason)
     {
         if (goodwill <= 0) return;
+        Given?.Invoke(faction, goodwill);
         if (keeper != null) keeper(faction, goodwill, reason);
         else faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason);
     }

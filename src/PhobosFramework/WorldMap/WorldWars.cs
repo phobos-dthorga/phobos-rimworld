@@ -44,6 +44,18 @@ public sealed class PhobosWar : IExposable
     public int score;
     /// <summary>When the foe last offered the colony peace (WA9), or -1: so the offer is told once until the score falls back.</summary>
     public int offered = -1;
+    /// <summary>
+    /// The colony's client states fighting in a war with the colony (WA11, Framework 0.694.0): each weighed when the war begins and at every quadrum's turn,
+    /// by its loyalty and its reach to the foe. Only these stand on the colony's side of its fronts. Always empty in a war between two other factions.
+    /// </summary>
+    public List<Faction> joined = new();
+    /// <summary>
+    /// Clients whose own war with the foe was folded into this one when the colony joined it (WA11): they fight for their own towns, so they stay in
+    /// <see cref="joined"/> whatever their loyalty.
+    /// </summary>
+    public List<Faction> defended = new();
+    /// <summary>Whether its clients have been weighed once (WA11): the first weighing tells every client's answer, later ones only a change.</summary>
+    public bool clientsWeighed;
 
     List<int>? occupierKeys;
     List<Faction>? occupierValues;
@@ -84,8 +96,15 @@ public sealed class PhobosWar : IExposable
         Scribe_Values.Look(ref lastMoved, "lastMoved", -1);
         Scribe_Values.Look(ref score, "score");
         Scribe_Values.Look(ref offered, "offered", -1);
+        Scribe_Collections.Look(ref joined, "joined", LookMode.Reference);
+        Scribe_Collections.Look(ref defended, "defended", LookMode.Reference);
+        Scribe_Values.Look(ref clientsWeighed, "clientsWeighed");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            joined ??= new List<Faction>();
+            joined.RemoveAll(static f => f == null);
+            defended ??= new List<Faction>();
+            defended.RemoveAll(static f => f == null);
             occupiers ??= new Dictionary<int, Faction>();
             foreach (int town in occupiers.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) occupiers.Remove(town);
         }
@@ -324,7 +343,7 @@ public sealed class PhobosWorldWar : IExposable
 /// It also keeps the record of the colony's treaties the move carried (MV4).
 /// <para>Cost: a question is a walk over a few dozen pairs at most, or two list look-ups for a World War; nothing ticks.</para>
 /// </summary>
-public sealed class GameComponent_PhobosWars : GameComponent
+public sealed partial class GameComponent_PhobosWars : GameComponent
 {
     static GameComponent_PhobosWars? instance;
 
@@ -560,6 +579,9 @@ public sealed class GameComponent_PhobosWars : GameComponent
 
     // ---- Wrongs done to the colony (WA7) ----
 
+    /// <summary>Raised when a new wrong is noted (Framework 0.694.0): the trust ledger books it (DS7), so it outlives the wrongs' one-year ledger.</summary>
+    public static event System.Action<Faction, PhobosWrongKind>? WrongNoted;
+
     /// <summary>The wrongs done to the colony and not yet forgotten (WA7), the oldest first.</summary>
     public IReadOnlyList<PhobosWrong> Wrongs => wrongs;
 
@@ -570,6 +592,7 @@ public sealed class GameComponent_PhobosWars : GameComponent
         PhobosWrong? last = wrongs.LastOrDefault(each => each.faction == faction && each.kind == kind);
         if (last != null && now - last.tick < GenDate.TicksPerDay) return;
         wrongs.Add(new PhobosWrong(faction, kind, now));
+        WrongNoted?.Invoke(faction, kind);
         if (Seen.Wants("framework.war-wrong-noted", null, kind.ToString()))
             Seen.Note("framework.war-wrong-noted", null, faction.Name + ": " + kind, kind.ToString());
     }
@@ -588,6 +611,7 @@ public sealed class GameComponent_PhobosWars : GameComponent
         Scribe_Collections.Look(ref losses, "PhobosWars_Losses", LookMode.Deep);
         Scribe_Values.Look(ref lossesSeeded, "PhobosWars_LossesSeeded");
         Scribe_Collections.Look(ref wrongs, "PhobosWars_Wrongs", LookMode.Deep);
+        ExposeDiplomacy();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             wrongs ??= new List<PhobosWrong>();

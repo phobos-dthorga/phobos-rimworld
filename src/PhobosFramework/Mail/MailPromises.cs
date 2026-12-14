@@ -184,10 +184,17 @@ public static class MailPromises
         if (ended > EndedKept) promises.RemoveAll(promise => !promise.Open && ended-- > EndedKept);
     }
 
+    /// <summary>
+    /// Raised when a promise ends (Framework 0.694.0; slice 7 step 1, DS7): kept, broken or let go. Every promise ends here, so the trust ledger books who
+    /// kept or broke their word.
+    /// </summary>
+    public static event Action<MailPromise, MailPromiseState>? Ended;
+
     static void End(MailPromise promise, MailPromiseState state)
     {
         promise.state = state;
         Version++;
+        Ended?.Invoke(promise, state);
         PhobosMessage? letter = promise.letter > 0 ? PhobosMail.WithId(promise.letter) : null;
         Map? there = promise.to is MapParent { HasMap: true } home ? home.Map : null;
         if (there != null) Forget(there, MailPromiseDefOf.PhobosMail_PromiseHope);

@@ -37,6 +37,25 @@ public enum IffVerdict
 /// <param name="Closing">It comes in close, as if to land or strike: within the share of the site's reach it fires at once inside.</param>
 public readonly record struct IffLook(bool AnswersEveryone, bool RadarHeard, GuardReply Reply, bool Jamming, bool Armed, bool Closing);
 
+/// <summary>An enemy's air defence, how far on it is: what a bluff on guard must get past (RD36).</summary>
+public enum BluffAgainst
+{
+    /// <summary>Radio and radar, and people at them who check what they hear by ear.</summary>
+    Industrial = 0,
+    /// <summary>Codes and flight lists to check an answer against.</summary>
+    Spacer = 1,
+    /// <summary>Machines that know every aircraft's voice; past the best liar's reach once anything else gives it away.</summary>
+    Ultra = 2,
+}
+
+/// <summary>What a bluff on guard is weighed on, all from the game's own state (RD36: honest data, not dice).</summary>
+/// <param name="Social">The Social level of whoever answers, or below 0 when they cannot talk their way through anything (disabled, or a subpersona).</param>
+/// <param name="Against">How far on the enemy's air defence is.</param>
+/// <param name="Armed">It carries guns or missiles: hard to pass off as somebody else's peaceful flight.</param>
+/// <param name="Closing">It comes in close, which nobody's flight on its own business does.</param>
+/// <param name="GivenAway">The enemy knows it already, whatever is said: it heard the aircraft's radar, its transponder answers everyone, or it is jamming.</param>
+public readonly record struct BluffLook(int Social, BluffAgainst Against, bool Armed, bool Closing, bool GivenAway);
+
 /// <summary>
 /// Identification before an air defence fires (Framework 0.691.0; docs/development/radar-and-air-defence.md, RD35; the owner, 15 Dec 2026: "contact over agreed, open
 /// frequencies, is made in an attempt and if that fails, only then are combat maneuvers attempted"). Game-free. In the order real air defence works: the transponder,
@@ -59,6 +78,23 @@ public static class IffRule
 
     public static IffVerdict Judge(bool enemy, IffLook look) =>
         Identifies(enemy, look) ? IffVerdict.Identified : LooksHostile(enemy, look) ? IffVerdict.UnknownThreat : IffVerdict.UnknownHarmless;
+
+    // ---- A bluff on guard (RD36, Framework 0.694.0; the owner's cards of 15 Dec 2026: a Social level against a bar a player can read) ----
+
+    /// <summary>The Social level an answer must have against each kind of air defence (authored, for the owner to revise; 20 is the most a colonist has).</summary>
+    public const int BarIndustrial = 6, BarSpacer = 10, BarUltra = 14;
+
+    /// <summary>What guns, and coming in close, add to the bar (authored).</summary>
+    public const int BarArmed = 3, BarClosing = 4;
+
+    /// <summary>The Social level a bluff needs here: past 20, nobody's.</summary>
+    public static int BluffBar(BluffAgainst against, bool armed, bool closing) =>
+        (against switch { BluffAgainst.Spacer => BarSpacer, BluffAgainst.Ultra => BarUltra, _ => BarIndustrial })
+        + (armed ? BarArmed : 0) + (closing ? BarClosing : 0);
+
+    /// <summary>Whether the enemy believes the answer: nothing gave the aircraft away, and the one who answered is at or above the bar. The same facts give the same answer.</summary>
+    public static bool Believes(BluffLook look) =>
+        !look.GivenAway && look.Social >= 0 && look.Social >= BluffBar(look.Against, look.Armed, look.Closing);
 
     /// <summary>Whether the site fires: at an enemy it can name, or at anything it cannot name that looks hostile.</summary>
     public static bool Fires(bool enemy, IffLook look) => Judge(enemy, look) switch
