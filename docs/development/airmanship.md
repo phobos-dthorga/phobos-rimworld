@@ -1,0 +1,234 @@
+# Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
+
+**Status (14 Dec 2026):** design only; nothing in AM1 to AM9 is built. Seven questions wait on the owner's decision cards (ids `am-*`). It
+grows from the C-17's forced landing of 14 Dec 2026 and its fix in D'thorga Framework 0.683.1.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]**
+read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read for this record (listed under [Sources](#sources));
+**[C]** general knowledge, unsourced.
+
+## Read this first
+
+- **Where it came from.** The owner's C-17 had "fuel near freezing" warnings for about an hour, then its fuel froze and all four engines
+  stopped [code: its saved event log]. Nobody aboard did anything about the warnings, because nothing in our code lets a crew act on them.
+  Real crews do act: they descend into warmer air, fly faster, or go round the cold air [S, summary: Veillette]. The owner, 14 Dec 2026 [O]: "Yes,
+  start the airmanship design record ^ ^", after the agent suggested it.
+- **Four pieces, built one at a time**: a real glide when every engine is out (AM1, AM2); a Mayday on the radio (AM3, AM4); a crew that acts
+  on cold fuel (AM5, AM6); engines that relight only where real ones can (AM7, AM8). The agent's lean on order: glide, Mayday, cold fuel,
+  relight.
+- **One thing is already settled**: since Framework 0.683.1, an aircraft with every engine out comes down on the tile it is over, not back
+  where it took off. AM1 builds on that.
+- **A correction to that fix's story.** On 14 Dec 2026 the agent told the owner the C-17's engines "restarted". The save does not show that: the
+  events after the engines stopped are the battery's starting power falling, with no alternator turning [code: Systems_Turbine.xml,
+  turbineStart]. What the code does do is worse in its own way: a starved engine counts as running again the moment the fuel thaws, an
+  instant and free relight at any height [code: EngineFeeds.Starved]. AM7 is about that.
+- **Winds aloft are left out** until the owner says otherwise (question 7 below). The vehicle rules allow only height, and lopsided thrust,
+  to change an aircraft's speed and fuel.
+- **Only the player's aircraft are affected.** Other factions' vehicles stand still in their systems while off a map [code:
+  WorldObjectComp_PhobosFlightSystems], so none of this can reach them. See [Other factions' aircraft](#other-factions-aircraft).
+
+## What is there now [code]
+
+| Piece | Where | What it does today |
+| --- | --- | --- |
+| Fuel temperature | `fuelTemperature` in Systems_EngineFeed.xml; `Input_FuelAir` | The fuel cools or warms toward the air it meets at height, warmed by the speed (ram rise, the textbook 1 + 0.2 M² on the air's kelvins). Since 0.683.1, the air and the ground height are those beneath the aircraft. |
+| Warning | `fuelTemperature`'s stage below -40 °C | "Near freezing", shown and noted. Nothing acts on it. |
+| Freezing | `fuelFrozen`, `EngineFeeds` | From -47 °C (Jet A-1's freezing point) to solid at -57 °C. Half way, every engine is starved and stops. |
+| Every engine out | `DeadStick` | Comes down on the tile beneath as a caravan; over water, impassable mountains or space it crashes through Vehicle Framework. |
+| Some engines out | `CruiseHeight.FlightLook`, `CruiseRule.AfterEngineLost` | Flies on if the engines left can climb over the ground ahead; else turns back to where it took off if it can land there; else struggles on. |
+| Relight | `EngineFeeds.Starved` | None as such: a starved engine runs again as soon as its feed is back. |
+| Height | `CruiseRule` | Each leg's height is the design height, brought down to the ceiling the engines reach and the oxygen line, never below the ground plus 300 m (600 m over mountains). The C-17 cruises at 8,534 m. |
+| Distress | `SeaDistressRule`, `SeaDistressCalls` | A coaster caught out at sea calls Pan-Pan or Mayday on the marine channel, heard by whoever is listening; the storyteller picks when. |
+| Landing places | `CargoRefuel.NoLandingReason` | Open land only: no water, no impassable mountains, no ground held by a faction hostile to the player. |
+
+The world map's tiles are taken as 30 km across [code: StoryRules.KilometresPerTile].
+
+## The real thing [S, summary] [C]
+
+- **Fuel freezing.** Jet A-1's freezing point is -47 °C at most, Jet A's -40 °C [S, summary: ExxonMobil, Shell, St1; DEF STAN 91-091 and ASTM D1655].
+  Flight manuals typically keep the fuel in the main tanks at least 3 °C above its freezing point [S, summary: Veillette].
+- **What crews do.** When the fuel nears its limit, the crew raises the total air temperature: fly faster, descend into warmer air, or go
+  round the cold air mass, and each costs fuel [S, summary: Veillette]. As figures, **indicative only**: descending about 7,000 ft gave about 7 °C
+  more, and 0.01 Mach more gave 0.5 to 0.7 °C; the fuel follows the air slowly [S, summary: Veillette; pilots on PPRuNe].
+- **Gliding.** A transport jet with no engines glides some 15 to 20 times as far as it falls [C]. Air Transat 236, an A330 out of fuel over
+  the Atlantic in 2001, glided about 120 km after its second engine stopped and landed at Lajes [S, summary: Wikipedia, Flight Global].
+- **Relighting.** British Airways 9, a 747 whose four engines stopped in volcanic ash in 1982, tried to restart them high up and failed. The
+  first one relit at about 13,500 ft (4,100 m), lower down in denser air, and then the rest [S, summary: Wikipedia, code7700]. Engines have a published
+  height and speed band for an in-flight start [C].
+
+## The pieces
+
+### AM1 and AM2: a real glide
+
+**AM1 [A].** With every engine out, the aircraft glides. How far is its height above the ground times its **glide figure**, a figure in
+each loadout's XML (question 1). The crew picks where to set down within that reach, in this order (question 2):
+
+1. A place of the colony's with a map (home, an outpost with one);
+2. A friendly settlement;
+3. The nearest open land that `NoLandingReason` allows.
+
+It flies there on the flight it already has, and lands as a caravan or onto the map. **The player may pick another spot within reach**: the
+destination picker opens limited to the glide's reach, and refuses farther tiles with the reason. With nothing in reach it crashes, as now.
+Over water with land in reach, it reaches the land.
+
+The C-17 at 8,534 m over ground at 300 m, with a figure of 17 [A]: about 140 km, a little under five tiles.
+
+**AM2 [A].** The glide is told: a letter naming where the crew is heading and why (a base, a friendly town, open ground), a line in the
+aircraft's logbook, and the landing itself in the logbook ("dead-stick landing at ..."). A crash is already a letter of Vehicle Framework's.
+
+### AM3 and AM4: Mayday
+
+**AM3 [A].** An aircraft with every engine out calls Mayday on the air band, as a coaster does on the marine channel, through the same
+machinery (`SeaDistressCalls`). Who hears it is the radio's question, as for any call: the colony's own sets in range and listening, the towns
+of the living region that keep a radio. A crew with some engines lost calls Pan-Pan instead. **The call says what really happened** (frozen
+fuel, a shot-up engine) and where they are going.
+
+**AM4 [A].** What answering does (question 5): a friendly town in range may send a party to the landing place, and the colony gets a letter,
+with the downed crew counted as people a friend helped (goodwill, the relations the living region already keeps). Whether a hostile faction can
+also come is an **ordinary incident the storyteller may pick**, never ours (the rules on the storyteller): a salvage party, available only
+while the downed aircraft really sits within that faction's reach. The colony gazette carries the story at its next issue. The gazette lives in
+Signals and Society, which the Framework cannot call, so the Framework raises an event and Signals and Society listens, as it does for the
+other stories it carries.
+
+### AM5 and AM6: a crew that acts on cold fuel
+
+**AM5 [A].** At the "near freezing" stage (-40 °C, a 7 °C margin over Jet A-1's freezing point, more than the manuals' 3 °C), the crew acts,
+in the order of question 3:
+
+1. **Descend**: the next height in steps of 1,000 m [A] toward warmer air, never below the leg's floor (the ground and its clearance), each step
+   judged by `EngineFeedRule.AirAtHeight` and `RamRise` until the fuel's air is above -40 °C again;
+2. **Faster**, where the loadout has room above its cruising Mach [A];
+3. **Neither helps**: the crew turns for the nearest place it can land in reach of its fuel, and says why.
+
+Each choice costs what `CruiseRule` already charges: lower is thicker air, more fuel and a different speed. **A crew that lacks the fuel to
+fly lower does not**, and says so; the player decides. The player is told each time, once per leg ("descending to 6,500 m to warm the fuel").
+
+**AM6 [A].** The destination picker warns before the launch, as it already warns of the ground and of threats: "fuel near freezing over ...
+at the planned height". It reads the same rules over the tiles of the route. When the weather station's later slices are built, its
+forecast can stand in for today's temperature (weather-station.md).
+
+### AM7 and AM8: relighting where real engines can
+
+**AM7 [A].** An engine starved by frozen fuel, a blocked filter or a starved pump does not run again on its own the moment its feed is back.
+It takes a **relight**, which works only (question 4):
+
+- below the loadout's **relight height** [A: 6,000 m for jets, from British Airways 9's ~4,100 m with a margin; propellers and rotors at any
+  height the aircraft reaches];
+- with something to turn the engine: air going through it fast enough (gliding does that), or a battery with starting power (the existing
+  `turbineStart`);
+- with its feed back (the fuel thawed, the filter clear).
+
+A relight takes time [A: a quarter of an hour of game time per engine], one engine after another, as a crew works through it. There is no
+dice roll: it works when the conditions are met (the shared rule on honest data). A glide (AM1) then becomes the window for it: an aircraft
+that relights engines on the way down flies on and takes back its journey.
+
+**AM8 [A].** When engines relight, the crew picks up where it left off: the journey as it was before the glide, if its fuel still reaches,
+else the place it can land. Kept as derived state on the flight, saved where a load could otherwise strand it.
+
+### AM9: what the player sees and reads
+
+**AM9 [A].** The aircraft's Systems tab shows, for each engine out, why it stopped and what it waits for ("waits to relight: below 6,000 m";
+"waits for the fuel to thaw"). Every text here stays in the game world: no mod, setting or signal named (the rules on words).
+
+## How it flows
+
+```mermaid
+flowchart TD
+    A[Fuel near freezing] --> B{Crew can act? AM5}
+    B -- descend or faster --> C[Fuel warms, flight goes on]
+    B -- no fuel to spare --> D[Told; the player decides]
+    D --> E[Fuel freezes, every engine out]
+    A -. warnings ignored .-> E
+    E --> F[Mayday on the air band AM3]
+    E --> G[Glide to the best place in reach AM1]
+    G --> H{Below relight height and fuel thawed? AM7}
+    H -- yes --> I[Engines relight; journey resumes AM8]
+    H -- no --> J[Dead-stick landing, letter and logbook AM2]
+    F --> K[Friends may come; the storyteller may send others AM4]
+    J --> K
+```
+
+## The four questions
+
+- **What it lets the player do:** keep an aircraft and its crew through an engine failure that today ends in landing wherever it happens to be
+  over; choose the landing spot within reach; plan routes that avoid freezing fuel.
+- **What it stops them doing:** relighting at any height for free, and flying through hours of cold-fuel warnings with nothing happening.
+- **How it changes the way they play:** cold, high routes take planning (lower and slower costs fuel and time); a forced landing becomes a
+  story with a place, a call and someone who may come, rather than a teleport to the nearest tile.
+- **What outside the aircraft notices:** the radio (Mayday and Pan-Pan heard by the colony and by towns that keep a radio), friendly towns (help
+  and goodwill), the storyteller (a salvage incident it may pick), the colony gazette, letters, and the aircraft's logbook.
+
+## Risk and settings
+
+The shared rule: a behaviour that puts the player's things or people at risk has its own setting, on unless the risk is high or higher.
+All four pieces sit under the existing **aircraft engine faults** setting (`aircraftEngineFaults`, on), so with it off none of them acts. The
+agent's grades [A], for the owner to confirm (question 6):
+
+| Piece | What the player can lose | Grade [A] | Own setting [A] |
+| --- | --- | --- | --- |
+| AM1 glide | Less than today: it reaches a better place more often | Lowers risk | None needed |
+| AM3, AM4 Mayday | Nothing of theirs; a hostile salvage party only by the storyteller's choice | Low | None needed |
+| AM5, AM6 cold fuel | Fuel and time spent descending | Low | None needed |
+| AM7, AM8 relight | An aircraft and its crew that today relights for free may now land or crash; an hour of warnings comes first | Moderate | **Yes, on** |
+
+## Other factions' aircraft
+
+The vehicle rules ask each mechanic what it does on a vehicle in a raid on us, on one parked at a base we attack, and on one we capture.
+
+- **In a raid on us, and parked at a base we attack:** nothing. These pieces act only on the world map, between tiles, and other factions'
+  aircraft run no systems there [code]. On a map, an engine-out aircraft already falls under the flight model's own rules.
+- **Captured:** it becomes the player's, and all of this applies to it from its next flight.
+- **What a next game would need** (the shared rule on building for every game): the glide reach, the cold-fuel rule and the relight envelope
+  are game-free figures and belong in the Framework's `Rules/` (a `GlideRule`, an `AirmanshipRule`), tested outside the game. Only the
+  world-map flight and its orders are RimWorld's.
+
+## Its cost
+
+The looks run where the in-flight looks already run: once every 250 ticks per aircraft in flight [code: CaravanComp], a handful of numbers
+each. The glide's pick is made once, when the engines go out: the tiles within reach of a few tiles, through the world grid's neighbours,
+then a short list of places. The picker's warning (AM6) walks the route's tiles as the picker already does for the ground. Nothing new is
+saved except AM8's journey to resume.
+
+## The rows
+
+AM1 to AM9 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
+
+## Still open
+
+The decision cards, all asked on 14 Dec 2026 (ids in `config/decisions.json`):
+
+1. **am-glide-figure**: one glide figure per kind of aircraft, a figure for each type, or keep landing on the spot.
+2. **am-glide-pick**: where the crew glides to, and whether the player may choose another spot within reach.
+3. **am-cold-fuel**: descend first, faster first, or only warn.
+4. **am-relight**: relight only below a height once the feed is back; keep today's instant relight; or relight only on the ground.
+5. **am-mayday-answer**: who answers a Mayday.
+6. **am-relight-risk**: the relight rules' grade and setting.
+7. **am-winds-aloft**: winds aloft, as a new exception to the speed rule, in their own record, or not at all.
+
+## Sources
+
+- Patrick Veillette, "Factors That Lead To Fuel Freezing", parts 1 and 2, *Aviation Week* (Business Aviation):
+  [part 1](https://aviationweek.com/business-aviation/factors-lead-fuel-freezing-part-1),
+  [part 2](https://aviationweek.com/business-aviation/safety-ops-regulation/factors-lead-fuel-freezing-part-2). Read as a search summary
+  [S, summary]: the 3 °C margin, the crew's three choices, the indicative figures.
+- Pilots on PPRuNe, "Very cold fuel A320F", [thread](https://www.pprune.org/tech-log/605403-very-cold-fuel-a320f.html). A forum: anecdote, not
+  a source of figures; read as a search summary [S, summary].
+- Jet fuel grades: ExxonMobil, [Jet Fuel series](https://www.mobil.com/en-us/commercial-fuel/pds/gl-xx-jetfuel-series); Shell,
+  [civil jet fuel grades](https://www.shell.com/business-customers/aviation/aviation-fuel/civil-jet-fuel-grades.html); St1,
+  [Jet A-1 product sheet](https://content.st1.fi/sites/default/files/2019-05/St1%20Jet%20A1.pdf), citing ASTM D1655-18b; Exolum,
+  [Jet A-1 specification, issue 16](https://exolum.com/wp-content/uploads/2024/02/JETA1-Specification_Issue-16_14122023_English.pdf) (DEF STAN
+  91-091). Read as a search summary [S, summary].
+- Air Transat Flight 236: [Wikipedia](https://en.wikipedia.org/wiki/Air_Transat_Flight_236); Flight Global,
+  [A330 lands safely after gliding for 20 minutes](https://www.flightglobal.com/a330-lands-safely-after-gliding-for-20-minutes/39389.article).
+  Read as a search summary [S, summary].
+- British Airways Flight 9: [Wikipedia](https://en.wikipedia.org/wiki/British_Airways_Flight_009); code7700,
+  [case study](https://code7700.com/case_study_british_airways_9.htm). Read as a search summary [S, summary]; sources give the first relight
+  at about 13,500 ft.
+
+## Who chose what
+
+| What | Who |
+| --- | --- |
+| Writing this record | The owner [O], 14 Dec 2026 |
+| The four pieces, their order, every figure marked [A], the risk grades | The agent [A], for the owner to revise |
+| Winds aloft left out until asked | The agent's default, after the vehicle rules on speed [A] |
