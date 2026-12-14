@@ -15,7 +15,8 @@
     "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/",
     "imageBaseAt": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/{ref}/",
     "imageTag": "{mod}-v{version}",
-    "welcome": true
+    "welcome": true,
+    "commitRecords": true
   },
   "mods": {
     "PhobosWeather": {

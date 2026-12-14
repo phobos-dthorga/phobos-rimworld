@@ -40,7 +40,9 @@ for word; the root's rules apply here too.
   **An upload freezes the page's pictures at the tag `<Mod>-v<version>`** (kit 1.243; the owner's card of 14 Dec 2026, a tag per
   upload from now on): preparing writes the sent page with its pictures at the tag and refuses a picture not committed as it is on
   disk, so **commit pictures before preparing**; the upload makes and pushes the tag, never moves one, and the page budget is held
-  to the page as sent (kit 1.243.1).
+  to the page as sent (kit 1.243.1). **The upload then commits and pushes its own record** (the catalogue's `commitRecords`; the
+  owner, 15 Dec 2026; kit 1.257.0), by name, through the commit guard; a session commits `config/workshop-publishing.json` by hand
+  only when the upload says it could not.
 - **Ludeon's EULA** governs every mod: free, with no ads or calls to action of any kind (no donation links
   inside a mod), clearly presented as community-created, and never bundled with the game or its expansions. Every
   mod's description carries the EULA's disclaimer word for word, which `scripts/check-mod-layout.py` enforces:
