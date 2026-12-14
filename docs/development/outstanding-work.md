@@ -292,7 +292,7 @@ The owner asked whether walk-in cabins belong anywhere else, then asked for the 
 
 ## The strategic submarine (15 Dec 2026)
 
-The owner asked for a design, research and record only ([the hub record](strategic-submarine.md), rows SB1 to SB72). **Nothing is built,
+The owner asked for a design, research and record only ([the hub record](strategic-submarine.md), rows SB1 to SB73). **Nothing is built,
 and nothing starts without the owner's word**; other submarine building stays set aside.
 
 | # | Item | Mod | Owner's decision | Status |

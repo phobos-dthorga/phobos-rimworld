@@ -1,7 +1,7 @@
 # The strategic submarine: a hub record (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only, rows SB1 to SB72: no code, Def, picture, setting or mod folder exists for any of it. The owner's
-four card answers and three directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026); nine cards wait on the
+**Status (15 Dec 2026):** design only, rows SB1 to SB73: no code, Def, picture, setting or mod folder exists for any of it. The owner's
+four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026); nine cards wait on the
 Decisions page ([the cards](#the-cards)). Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
@@ -81,6 +81,8 @@ need to look a few generations ahead".
 - **Her own things, heavily** [O]: the mod "would benefit HEAVILY from custom artwork/furniture/objects/etc in many places, just maybe
   not so heavily in the engine room as much anymore, now that we are moving forward with a more genericized approach there"
   ([her own things](#her-own-things)).
+- **The VLF station and the ELF line as two things** [O]: asked whether the far lower band should be its own row, a place on the
+  world map and not a building, the owner said "Yes, split SB43 into VLF station and ELF line!" (SB43, SB73).
 
 ## What is there already
 
@@ -213,20 +215,21 @@ kind is about four times as long as ours is drawn [S].
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| SB38 | **Depth, as a short ladder** [A] | Surfaced; periscope depth (masts up: she can send, fix her place, run a snorkel, and be seen by radar); launch depth; deep (quiet; only the very low frequencies reach her, by a wire or buoy trailed up toward the surface). Data, not code, so another boat may have other rungs. The submersibles record's yes-or-no dive becomes its first and last rungs, and its slice 5 | **Lets** each thing she does have a depth it is done at. **Stops** sending from deep, or hiding at periscope depth. **Changes** a patrol into a rhythm of going up and down. **Noticed by** SB40, SB43, SB49 | None |
+| SB38 | **Depth, as a short ladder** [A] | Surfaced; periscope depth (masts up: she can send, fix her place, run a snorkel, and be seen by radar); launch depth; deep (quiet; the VLF station reaches her only by a wire or buoy trailed up toward the surface, and the ELF line's bell at any depth: SB43, SB73). Data, not code, so another boat may have other rungs. The submersibles record's yes-or-no dive becomes its first and last rungs, and its slice 5 | **Lets** each thing she does have a depth it is done at. **Stops** sending from deep, or hiding at periscope depth. **Changes** a patrol into a rhythm of going up and down. **Noticed by** SB40, SB43, SB49 | None |
 | SB39 | **Under the ice** [A; S] | Where the world has sea ice she can lie under it [S: the real boats did]. Nothing in the air finds her there. To launch or to send she must find thin ice and come up through it, which takes time and is heard | **Lets** the safest patrol there is. **Stops** a quick answer from under ice. **Noticed by** hunters, who must come under too | Moderate: a boat in trouble under ice cannot simply surface |
 | SB40 | **Found by sums, never by a roll** [A] | On the world map each listener within reach adds up what she gives away each hour: her noise at her speed (SB16), masts up, every transmission, every launch. She is found when the sum passes what that listener can hear at that range; it fades when she is quiet. A world service of the Framework for **any** vessel, hers and theirs | **Lets** the player see why she was found, and have avoided it. **Stops** hiding while doing everything. **Noticed by** every hunter, and by the player's own listeners for the other side's boats | Honest data: no dice. The older on-map spotting chance follows this when it is next touched |
 | SB41 | **One picture of contacts** [A] | What sonar hears, what radar sees and what a recon satellite marked are the same kind of contact, on the plot the radar already draws. Never a fourth model of "what we know is where" | **Lets** a bearing from her and a bearing from home make a place. **Noticed by** the radar console, her window | None |
 | SB42 | **Damage both ways** [A] | The hull's parts outside map to compartments inside. A hit while closed lands in a compartment and on things the ledger lists there; opened, the damage is there to see and mend. A compartment can be shut off by its watertight doors, at the cost of what is in it | **Lets** a fight at sea leave marks the crew then live with. **Stops** closing her wiping damage away. **Noticed by** the weight budget (water is heavy), the sick bay | With SB63 |
 
-## Part G: signals and knowing where she is (SB43 to SB46)
+## Part G: signals and knowing where she is (SB43 to SB46, and SB73)
 
 All of it through D'thorga Signals and Society, on its own performance rules. Every figure will be labelled source, approximation or
 authored, as the radio's rules ask.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| SB43 | **Very low frequencies** [A; S] | A new band. A shore station with a very large antenna sends; a boat with a wire or a buoy trailed behind her hears it down to about 30 metres, as slow text (about 300 bits a second), and cannot answer [S]. Deeper still, only a far lower band reaches her, at a few characters a minute: enough to say "come up and listen" and no more [S: the real "bell ringer"]; ours could be a later upgrade of the station. The colony's orders, the news and the mail reach her so. The station is a land building of the radio's, useful with no boat at all for its reach | **Lets** a boat on patrol be commanded. **Stops** a conversation with her. **Changes** how orders are written: short, and trusted to be carried out. **Noticed by** [signal delay](signal-delay.md), the mail, and anyone who strikes the station | None |
+| SB43 | **The VLF station** [O for the split; the rest A; S] | A new band, the very low frequencies. A land building of the radio's: a ring of tall masts round a taller one, over a mat of copper buried beneath, taking about a megawatt [S: Australia's own at North West Cape has 13 towers, the tallest 387 metres, and 386 km of buried copper]. A boat with a wire or a buoy trailed behind her hears it down to about 30 metres, as slow text (about 300 bits a second), and cannot answer [S]. The colony's orders, the news and the mail reach her so. Useful with no boat at all, for its reach [A] | **Lets** a boat on patrol be commanded. **Stops** a conversation with her. **Changes** how orders are written: short, and trusted to be carried out. **Noticed by** [signal delay](signal-delay.md), the mail, and anyone who strikes the station | None |
+| SB73 | **The ELF line** [O for the split; the rest A; S] | **Not a building: a place on the world map.** A line many kilometres long, earthed at both ends, so the ground between is part of the antenna [S]. It works only over rock that conducts badly [S]; here, a tile whose rock is a hard kind such as granite [A: an authored stand-in; C: the game gives each tile two or three kinds of rock, fixed by the tile, `World.NaturalRockTypesIn`]. It takes megawatts and radiates a few watts [S: the real one took 2.6 megawatts and radiated about 8 watts]. **It carries a bell, never a message**: one short code group, slow to send [S: reportedly 15 minutes for three letters; our time authored], heard by a boat at any depth and under ice. The code means "come up and listen"; the text then comes by SB43. Its pictures: a mark on the world map and a hut at each end [A]. Built after the station, as a later slice | **Lets** a deep boat stay deep without being deaf. **Stops** nothing: with no line, a boat comes up to listen by her own timetable. **Changes** where a faction that wants one must hold land ([territories](territories.md)). **Noticed by** the towns whose land it crosses, who may object, from honest data (whose land, and their trust): the first real design, over two-fifths of an American state, was stopped by the people who would have lived on it [S]. Also by the power budget, by a recon satellite (a line that long is seen), and by anyone who cuts it | None to the player's things |
 | SB44 | **Masts at periscope depth** [A] | HF, VHF and the satellite dome work with a mast up, as on any vehicle of ours. Each minute of mast is exposure (SB40), and each transmission can be given a bearing | **Lets** her answer. **Stops** answering for nothing. **Noticed by** direction finders, radar | None |
 | SB45 | **A relay in the air** [A; S] | One of our aircraft with a long trailed wire can stand in for the shore station when it is gone or out of reach, as real ones do [S] | **Lets** command survive the loss of the station. **Noticed by** air defences | None |
 | SB46 | **Where she thinks she is** [A; S] | Her navigation drifts with the hours and the distance since her last fix [S]. A fix needs a mast and a satellite, or a star sight on the surface. How far a missile lands from its mark follows from that drift along the track she really sailed: no roll [A: our own reasoning; the real link is unverified] | **Lets** care before a launch be rewarded. **Stops** firing well after a month deep without a fix. **Noticed by** the strike's place on the target map | None |
@@ -352,7 +355,7 @@ dependencies, and a weight of art and code that players of the other mods should
 | **Works with, never needs** | D'thorga Medical (dose), Chemistry (air and fuels), Water Tap, Weather, Patches; Rimatomics, InterRim Ballistic Missile, The Dead Man's Switch, Combat Extended, Hospitality; every DLC |
 | **What does not go into it** | **Anything another mod could use goes to D'thorga Framework's core**, by the rules in `src/AGENTS.md`: rooms that close, the ledger and census, walk-in machines, the bridges between rooms, finding a vessel. The submersible code stays where it is |
 | **The Seabed Crawler** | Stays in D'thorga Vehicles for now: saves hold it. Moving it is a later question |
-| **The land pieces** | The VLF station is the radio's. The silo is the launch kit's. **Our reactor's building** [card]: my lean is D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)), so an inland player needs no submarine mod for a power station |
+| **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **Our reactor's building** [card]: my lean is D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)), so an inland player needs no submarine mod for a power station |
 | **To make it, when the time comes** | Read `rules/builds.md`, `licences.md` and `brand.md` in the shared rules first; a project, an About file, the products list, the release constants, a Workshop page with its cards, a chapter in the player guide. **None of it exists now** |
 
 ## The order of slices
@@ -506,7 +509,7 @@ agent's lean and why; in short:
 - **The owner (15 Dec 2026):** the boat itself and her purpose; a pocket room fitted out by the player, closed for long distances;
   research and record only; a scaled hull at a berth; a fixed hull with free decks; a Typhoon-inspired design of our own; SB61 left
   open; a room of its own for the plant, holding whatever the player builds; her own mod; her own things heavily; to look
-  generations ahead.
+  generations ahead; the VLF station and the ELF line as two things.
 - **The owner, earlier, kept here:** no walkable interiors for submarines (10 Nov), reopened as a thought (22 Nov); every submarine
   mechanic designed for other factions' boats (10 Nov); extreme decisions have their full price (10 Nov); our own rooms, not Vehicle
   Map Framework's (3 Dec, card 15 of working boats); honest data, not dice (9 Dec); parallels from real history (15 Dec).
@@ -529,6 +532,8 @@ agent's lean and why; in short:
 - **How other factions' boats decide** is not designed.
 - **Twenty or more people as one vehicle's riders** has never been tried with our life-aboard rules.
 - **The Workshop was read by titles only**, on one search.
+- **The game has no geology beyond each tile's own rock**: a tile's kinds are drawn from its own seed [C], so rock that suits an ELF
+  line (SB73) is scattered, not a continuous shield as on Earth. Which kinds count is authored.
 - **Sources marked "not opened" or "unverified" below** are not to be cited as fact until someone opens them.
 
 ## The real boats
@@ -580,8 +585,11 @@ unverified** (search results only, and the mechanism is disputed).
 
 **Signals and navigation.** VLF (3 to 30 kHz, reaching about 30 metres into the sea, one way) and ELF (a few characters a minute):
 [Wikipedia, Communication with submarines](https://en.wikipedia.org/wiki/Communication_with_submarines),
-[Project ELF](https://en.wikipedia.org/wiki/Project_ELF). Australia's station at North West Cape (19.8 kHz, 1 MW, a central tower of
-387 metres): [Wikipedia, Naval Communication Station Harold E. Holt](https://en.wikipedia.org/wiki/Naval_Communication_Station_Harold_E._Holt);
+[Project Sanguine](https://en.wikipedia.org/wiki/Project_Sanguine) (the first design of 1968: 6,000 miles of buried cable over 22,500
+square miles, two-fifths of Wisconsin, stopped by protests and cost; as built, 84 miles of line at two sites on 76 Hz, 2.6 megawatts
+in and about 8 watts radiated, earthed lines over rock that conducts badly, reportedly 15 minutes for a three-letter group; running
+1989 to 2004). Australia's station at North West Cape (19.8 kHz, 1 MW, 13 towers, a central tower of 387 metres, 386 km of buried
+copper): [Wikipedia, Naval Communication Station Harold E. Holt](https://en.wikipedia.org/wiki/Naval_Communication_Station_Harold_E._Holt);
 no Australian government page was opened. Aircraft with trailed wires: [Wikipedia, TACAMO](https://en.wikipedia.org/wiki/TACAMO).
 Familygrams: [Wikipedia, Familygram](https://en.wikipedia.org/wiki/Familygram). Navigation that must be updated:
 [Wikipedia, Submarine navigation](https://en.wikipedia.org/wiki/Submarine_navigation); that a boat's position error becomes her
