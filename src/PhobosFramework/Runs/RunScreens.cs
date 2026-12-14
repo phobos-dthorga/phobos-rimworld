@@ -84,6 +84,7 @@ public static class RunScreens
                 yield return null;
             }
             yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame(); // two: see KitPictures.Save
             try
             {
                 Rect? rect = area();

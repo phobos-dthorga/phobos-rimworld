@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.688.3] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **The tools' pictures of the interface kit, the setup wizard and our screens are taken again.** RimWorld 1.7 keeps a frame's
+  picture for reading only when a wait for that frame's end was set as it began, and ours was set part-way through, so every picture
+  read nothing (the night run of 14 Dec 2026 took none). Each picture now waits for two frame ends in a row, the second set in time.
+
 ## [0.688.2] - 2026-12-14 - Draft
 
 No setting is new or changed. Fixes from a bug hunt over the past days' work.

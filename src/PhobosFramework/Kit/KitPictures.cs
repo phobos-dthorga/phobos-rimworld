@@ -116,6 +116,7 @@ public static class KitPictures
             yield return null;
             yield return null;
             yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame(); // two: see Save
             try
             {
                 Save(window.windowRect, Path.Combine(folder, piece.Key + ".png"));
@@ -137,7 +138,10 @@ public static class KitPictures
 
     /// <summary>
     /// Saves what is on the screen under <paramref name="rect"/> (in the interface's units, from the top left, as a window's rect is) as a
-    /// picture, cut to the screen. Call it after <c>WaitForEndOfFrame</c>, so the frame is whole. The run harness's screens run uses it too.
+    /// picture, cut to the screen. Call it right after two <c>WaitForEndOfFrame</c> in a row, in the
+    /// coroutine itself, never a nested one, so the frame is whole and can be read. Framework 0.688.3: RimWorld 1.7's renderer keeps a
+    /// frame's picture for reading only when a wait for its end was already set as the frame began, so one wait, started mid-frame, read
+    /// nothing (the night run of 14 Dec 2026: no kit or setup picture taken); the second wait is set at the first one's end, in time. The run harness's screens run uses it too.
     /// </summary>
     public static void Save(Rect rect, string path)
     {
