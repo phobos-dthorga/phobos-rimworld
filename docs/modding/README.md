@@ -9,6 +9,7 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
   [`examples/DthorgaExampleMod`](../../examples/DthorgaExampleMod/README.md), dev mode, the log and the offline checks.
 - [Stability: what you can rely on](stability.md): which names are kept for saves, what may still change before the first public
   release, and how you are told.
+- [Mistakes we've made, and how to avoid them](mistakes.md): real faults from our mods, each with what you see, why and the fix.
 
 - **The shared library**: [D'thorga Framework for modders](../framework-modding.md) (rooms, gases, health, parts bills, settings,
   logging) and [vehicle systems for modders](../vehicle-systems-modding.md) (batteries, coolant, fittings and tunes on your own vehicles) and

@@ -1,0 +1,148 @@
+# Mistakes we've made, and how to avoid them
+
+Real faults from the D'thorga mods (also spelt dthorga), written up so your mod can skip them. Each one says what you see, why it
+happens and how to fix it. The game's behaviour described here was read from the code of RimWorld 1.7, by Ludeon Studios; the faults and fixes are ours.
+Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hunt-2026-12-14.md)).
+
+## At a glance
+
+| What you see | The cause | The fix |
+| --- | --- | --- |
+| Red "Could not resolve cross-reference" errors at start-up, only when another mod is missing | Your XML names that mod's Defs | `MayRequire` on the line, or move the line into that mod |
+| The wrong text, with blank placeholders, in a letter or message | Two language entries with the same key | One key, one text; prefix every key with your mod's name |
+| Something works until a save is loaded, then quietly forgets | A field with no `Scribe` line | Add the `Scribe` line in `ExposeData` |
+| "Collection was modified; enumeration operation may not execute" | A list changed while `foreach` went through it | Loop by index, or loop over a copy |
+| "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
+| Items lost when a building is taken down | The building held them as data, not as things | Give them back in `PostDestroy` |
+| Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
+
+## Red errors when another mod is missing
+
+**What you see.** At start-up, one red error for each name, such as "Could not resolve cross-reference to Verse.ThingDef named
+PhobosRadio_BandJammer". It only happens when a player runs your mod without the other one.
+
+**Why.** Your XML (often a patch adding stock to a trader) names a Def that belongs to another mod. When that mod isn't running, the
+game looks for the name, can't find it, and logs an error for each one.
+
+**The fix, two ways:**
+
+- **Mark the line with `MayRequire`**, giving the other mod's `packageId`. The game skips that line when the mod isn't active:
+
+  ```xml
+  <li MayRequire="PhobosDthorga.Medical">PhobosMedical_Ventilator</li>
+  ```
+
+  `MayRequire` takes several IDs separated by commas, and needs all of them. `MayRequireAnyOf` needs any one.
+- **Move the line into the other mod**, if you write both. As a rule, the mod that owns the goods says where they're sold. Its
+  file only loads when it does.
+
+**Ours:** D'thorga Framework's trader patch named about 25 Defs from two other mods of ours.
+
+## The wrong text, with blanks
+
+**What you see.** A letter or message shows another message's words, with its placeholders, such as `{TOWN}`, left blank.
+
+**Why.** Two entries in your `Languages/<Language>/Keyed/` files have the same key. What the game does depends on where they are:
+
+- **In one file**, it keeps the first and skips the second. The only sign in the log is a warning that the language "has N errors",
+  pointing you to the translation report.
+- **In two files**, the one that loads later **replaces the earlier one silently**. There's no error at all.
+- **Keys are shared by every mod.** If another mod uses the same key, one of you gets the other's text.
+
+**The fix.** Give each text its own key, and start every key with your mod's name (ours start `PhobosRadio_`, `PhobosRadioWar_` and
+so on). To find clashes in one file, turn on dev mode, open the debug actions on the main menu, and run **Translation → Save
+translation report**. It writes `TranslationReport.txt` to the game's save data folder. In English, it only runs when there is an error to
+report.
+
+**Ours:** the news of a beaten side making peace used the same key as the letter about a town falling to the colony.
+
+## Something forgotten after a load
+
+**What you see.** It all works, until a save is loaded. Then something quietly goes back to its default: a flag is off, a count is
+zero, a list is empty. Players tend to blame the save.
+
+**Why.** RimWorld saves only what your `ExposeData()` method names. Each `Scribe_Values.Look(ref field, "Name")` line writes the
+value when saving and reads it back when loading. A field with no such line is never saved, and comes back as its default.
+
+**The fix.** For every field, ask: **is it still needed after a load?** If it is, give it a `Scribe` line:
+
+```csharp
+Scribe_Values.Look(ref keepOnArrival, "PhobosKeepOnArrival");
+```
+
+Be wary of a comment that says a field doesn't need saving. Check it against every place that reads the field.
+
+**Ours:** a letter with choices still to make was marked to be kept when a computer's store filled up. The mark wasn't saved, so
+after a load the store could throw the letter out.
+
+## "Collection was modified"
+
+**What you see.** An error: "Collection was modified; enumeration operation may not execute".
+
+**Why.** C# doesn't allow a list to change while a `foreach` loop is going through it. The change is often hidden: a method
+called inside the loop removes something from the same list.
+
+**The fix, two ways:**
+
+- **Loop by index.** `Count` is read again on every pass, so a shorter list is no problem:
+
+  ```csharp
+  for (int i = 0; i < waiting.Count; i++)
+      if (waiting[i] is { } print && print.HomeMap == map) return print;
+  ```
+
+  If items earlier in the list are removed, the loop can skip one on that pass. That's fine when you're only looking for one item.
+- **Loop over a copy**, with `.ToList()`, when the loop itself may add or remove items: `foreach (var war in wars.ToList())`.
+
+**Ours:** a check for whether a file was still on a computer's store could find a failed disk, and remove its lost files from the
+very list being looped over.
+
+## "Inspect string contains empty lines"
+
+**What you see.** "Inspect string for <your thing> contains empty lines", with the text between START and END.
+
+**Why.** The text in the box at the bottom left, when something is selected, must have no empty lines. In a `StringBuilder`,
+`AppendLine` adds text and a line break, and `Append` adds text alone. Use `AppendLine` where the code that follows also adds a
+break, and you get two breaks, and so an empty line.
+
+**The fix.** Use the same call as the branches beside yours. Look at the text between START and END, which shows where the empty
+line is.
+
+**Watch out:** the game logs this error only **once per session, for all things together**. Fix one, and the next thing with the
+same fault may only show up in your next session.
+
+**Ours:** one branch of a radio desk's details used `AppendLine` where its neighbours used `Append`.
+
+## Items lost when a building is taken down
+
+**What you see.** A colonist brings an item to a building to be used or fitted. The building is taken down before the job is
+finished, and the item is gone.
+
+**Why.** If the building took the item in and kept it as data (a Def and a number) rather than as a real thing, nothing else will
+give it back. The game only drops real things.
+
+**The fix.** In your Comp's `PostDestroy(DestroyMode mode, Map previousMap)`, put down everything the building holds as data, at its
+position on `previousMap`, then clear the list so nothing is given back twice.
+
+**Ours:** a machine gave back the parts it had fitted, but not the ones brought and waiting to be fitted.
+
+## Something at the very end never ends
+
+**What you see.** A process that should finish at its last step, such as a war ending once the enemy has no towns left, never
+finishes.
+
+**Why.** The code that checks for the end goes through a filtered list, and the filter leaves out exactly the case that matters.
+In RimWorld, when a faction loses its last settlement, the game marks it defeated (`Faction.defeated`). A helper that leaves out
+defeated factions will never see the war in which the enemy was beaten.
+
+**The fix.** For each filter, ask: **what does it leave out, and could that be the final state?** In the code that checks for the
+end, include the final state on purpose.
+
+**Ours:** a war against a faction that was beaten down to its last town never ended in peace.
+
+## Catching these before players do
+
+- **Run the game with only your mod and its hard dependencies**, as well as with your usual list. Missing-mod errors only appear
+  that way.
+- **Save, load, and check again.** Anything that depends on state should survive a load.
+- **Watch the log in dev mode**, and run the translation report once in a while.
