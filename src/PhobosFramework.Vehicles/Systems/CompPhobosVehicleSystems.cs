@@ -3713,6 +3713,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     public void SetSwitch(ElectricalLoadSpec load, bool on)
     {
+        // A switch is a change from outside the look: a resting vehicle is looked at fully next time, so a load switched on is felt at once.
+        BreakRest();
         if (on) OverrideReserve(load);
         loadSwitches[Automatic(load) ? AutoKey(load) : load.name] = on;
         if (states != null && states.Count > 0) loadAmps = SumLoads(ReadingContext(states[0]));

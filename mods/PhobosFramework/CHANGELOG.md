@@ -22,6 +22,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   named their jammers, amplifier, missiles and medical machines, so each missing name logged a red error at start-up (0.688.0).
 - **A launcher's hatch stays open its full while after a second launch**: it shut on the first launch's time, so a later launch
   could find it shutting, and its picture waited for the hatch to open again.
+- **A load switched on in a parked vehicle is felt at once**: a vehicle at rest went on resting for up to 750 ticks, so its battery
+  and the grid hook-up's 60 A did not see the new load until then.
 
 ### Save compatibility
 
