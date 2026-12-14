@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The first-steps letter (D'thorga Framework 0.683.0, the welcome kit): in-world words, no mod or setting named. Agent-authored, held for the
+       owner's review. Each {KEY} is filled with the label of the Def its name gives. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>PhobosFirstSteps_Weather</defName>
+    <order>30</order>
+    <steps>
+      <li>
+        <text>A {BAROMETER} needs no power and no research: build one on the first day to see the next change in the weather coming.</text>
+        <names>
+          <li><key>BAROMETER</key><thing>PhobosWeather_Barometer</thing></li>
+        </names>
+      </li>
+      <li>
+        <text>A {SCREEN} on open ground, read each morning, tells the three days ahead and warns of frost the evening before.</text>
+        <names>
+          <li><key>SCREEN</key><thing>PhobosWeather_Screen</thing></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

@@ -130,6 +130,9 @@ public class FrameworkSettings : ModSettings
     /// the owner's card of 14 Dec 2026: "a wizard ... that, given a new game and its start, should guide the player through setting up their
     /// individual settings"). On by default, agent default: it changes nothing unless the player picks an answer, and Next passes it by.</summary>
     public bool offerColonySetup = true;
+    /// <summary>One letter in a new colony, a while after landing, with the loaded mods' first steps (Setup/PhobosFirstStepsDef; Framework 0.683.0,
+    /// the owner's card of 14 Dec 2026, "Add a first-steps letter"). On by default, agent default: one letter, once, in a new colony only.</summary>
+    public bool firstStepsLetter = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -266,6 +269,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref markWhatIsNew, "PhobosFramework_MarkWhatIsNew", true);
         Scribe_Values.Look(ref showNews, "PhobosFramework_ShowNews", true);
         Scribe_Values.Look(ref offerColonySetup, "PhobosFramework_OfferColonySetup", true);
+        Scribe_Values.Look(ref firstStepsLetter, "PhobosFramework_FirstStepsLetter", true);
         Scribe_Collections.Look(ref newsSeen, "PhobosFramework_NewsSeen", LookMode.Value, LookMode.Value);
         newsSeen ??= new Dictionary<string, int>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
@@ -300,7 +304,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.682.0";
+    public const string ModVersion = "0.683.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -378,6 +382,9 @@ public class FrameworkMod : SettingsBookMod
         Setup.SetupSettings.Tick("framework.offerColonySetup", this, () => "PhobosFramework_SettingOfferColonySetup".Translate(),
             () => "PhobosFramework_SettingOfferColonySetupDesc".Translate(), () => Settings.offerColonySetup, x => Settings.offerColonySetup = x,
             Defaults.offerColonySetup);
+        Setup.SetupSettings.Tick("framework.firstStepsLetter", this, () => "PhobosFramework_SettingFirstStepsLetter".Translate(),
+            () => "PhobosFramework_SettingFirstStepsLetterDesc".Translate(), () => Settings.firstStepsLetter, x => Settings.firstStepsLetter = x,
+            Defaults.firstStepsLetter);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -529,6 +536,8 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingShowNews".Translate(), ref s.showNews, Defaults.showNews, "PhobosFramework_SettingShowNewsDesc".Translate());
         list.Check("PhobosFramework_SettingOfferColonySetup".Translate(), ref s.offerColonySetup, Defaults.offerColonySetup,
             "PhobosFramework_SettingOfferColonySetupDesc".Translate());
+        list.Check("PhobosFramework_SettingFirstStepsLetter".Translate(), ref s.firstStepsLetter, Defaults.firstStepsLetter,
+            "PhobosFramework_SettingFirstStepsLetterDesc".Translate());
         list.Section("PhobosFramework_SectionGases".Translate());
         list.Radio("PhobosFramework_SettingGasSourceMode".Translate(), ref s.gasSourceMode, Defaults.gasSourceMode,
             (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), mode => ("PhobosFramework_GasSourceMode" + mode).Translate(),

@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.682.0, built 14 December 2026 for House D'thorga.
+Version 0.683.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -144,6 +144,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Signals and Society | On |
 | General | Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits for you under **News** on the main menu and **Read the news** beside **Setup and introduction**, which show every mod's news at any time | On |
 | General | Offer the D'thorga setup when starting a colony | A page among a new colony's steps, after the storyteller, with the play style and the setup's questions. Next passes it by and changes nothing; **Keep my settings** goes on without changes. The settings are the same for every colony, and answers that need a restart are greyed there, set from the main menu | On |
+| General | Send a first-steps letter in a new colony | One letter, a couple of hours after landing, with the few things worth doing in the first days for the mods you have. Only in a new colony, once | On |
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |
 | General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
 | General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards. As often as your storyteller allows | Off |

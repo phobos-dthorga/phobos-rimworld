@@ -2,7 +2,8 @@
 
 **Status (14 Dec 2026):** the generator (phobos-modkit 1.244.0), the News window's For modders tab and the setup cards' What it does
 lists (Framework 0.681.0), the upload history back-filled from the receipts, and the new-colony settings page (Framework 0.682.0) are
-built. The first-steps letter (slice 5) and the modders' guide and example mod (slice 6) are not built yet.
+built, and so is the first-steps letter (Framework 0.683.0, with first steps for nine of our ten mods). The modders' guide and example
+mod (slice 6) are not built yet.
 
 ## Read this first
 
@@ -58,7 +59,7 @@ only when the player picks an answer, and Next passes it by. So both new setting
 | The For modders tab | `PhobosNewsDef.modderSections`, `Window_PhobosNews` (`KitViews`) | Framework 0.681.0 |
 | What it does on each card | `PhobosSetupFeaturesDef`, `SetupView` (`KitRows`) | Framework 0.681.0 |
 | The new-colony page | `Page_PhobosColonySetup`, `ColonySetup`, a postfix on `Scenario.GetFirstConfigPage`; `SetupView` shared with the wizard's window; `SetupSession(noRestart: true)` | Framework 0.682.0 |
-| The first-steps letter | `PhobosFirstStepsDef` | not yet |
+| The first-steps letter | `PhobosFirstStepsDef`, `GameComponent_PhobosFirstSteps`; each mod's `FirstSteps.xml` | Framework 0.683.0 |
 | The modders' guide and example | `docs/modding/welcome-kit.md`, `examples/DthorgaWelcomeExample`, a bundled `dthorga-welcome.py` | not yet |
 
 ### News pages
@@ -88,6 +89,20 @@ modder's) gets one page per version, the newest opening by itself.
   unwritten, as the game's own settings windows would (an approximation, recorded rather than worked around).
 - **Setting**: **Offer the D'thorga setup when starting a colony** (D'thorga Framework, General page, Setup section; on). The wizard asks
   it in its Basics topic.
+
+### The first-steps letter
+
+- **What**: one letter, **First steps**, two in-game hours after a new colony starts (agent default: after the game's own first letters),
+  with a line per step from every loaded mod's `PhobosFirstStepsDef`, by its `order`, then load order. An old colony loaded with this
+  version gets none: only `StartedNewGame` sets it waiting, and that is saved (`PhobosFirstSteps_Pending`).
+- **Words**: in the colony's own words; a letter in play never names a mod or a setting. A step names the things and research it speaks
+  of as `{KEY}` placeholders, filled from those Defs' labels, so a rename never leaves it stale; the load check refuses a name its text
+  never uses. A step naming a Def from a mod not loaded (written with `MayRequire`) is left out rather than shown with a hole.
+- **Our steps** (agent-authored, for the owner's review): Framework (smoke in roofed rooms), Medical (the gas alarm), Signals and
+  Society (what decides who hears whom), Weather (barometer, screen), Chemistry (the lime kiln), Farming (the paddock), Water Tap (the
+  bottle tap), Factory Additions (the belts switch), Vehicles (setting up, air brakes). Patches has none: it only fixes other mods.
+- **Setting**: **Send a first-steps letter in a new colony** (D'thorga Framework, General page, Setup section; on). The wizard asks it in
+  its Basics topic.
 
 ## What a next game would need
 

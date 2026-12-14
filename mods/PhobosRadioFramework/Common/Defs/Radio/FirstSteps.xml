@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The first-steps letter (D'thorga Framework 0.683.0, the welcome kit): in-world words, no mod or setting named. Agent-authored, held for the
+       owner's review. Each {KEY} is filled with the label of the Def its name gives. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>PhobosFirstSteps_Radio</defName>
+    <order>20</order>
+    <steps>
+      <li>
+        <text>Distance, height, walls and hills decide who can hear whom on the radio. A {STATION} keeps the colony in touch; a {HANDHELD} goes with whoever carries it.</text>
+        <names>
+          <li><key>STATION</key><thing>PhobosRadio_BaseStation</thing></li>
+          <li><key>HANDHELD</key><thing>PhobosRadio_HandheldVHF</thing></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

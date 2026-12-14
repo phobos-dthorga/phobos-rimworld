@@ -93,6 +93,9 @@ can set them for the colony ahead. **Next** goes through its steps and on to the
 nothing. The settings are the same for every colony. Answers that need a restart are greyed there: set them from the main menu.
 **Offer the D'thorga setup when starting a colony** turns the page off.
 
+**A new colony gets one letter, First steps**, a couple of hours after landing: a line for each D'thorga mod you have, saying what is
+worth building or watching for in the first days. It never comes again, and **Send a first-steps letter in a new colony** turns it off.
+
 **A mod's big news opens on the main menu once**, after the setup wizard, when a mod you have brings some: a new feature, or something to
 do before you carry on with a colony. **News** on the main menu, and **Read the news** beside **Setup and introduction**, show every
 mod's news again at any time, and **Show a mod's big news when it updates** turns the window off.

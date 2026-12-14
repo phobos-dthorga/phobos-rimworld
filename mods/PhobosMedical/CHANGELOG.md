@@ -6,6 +6,19 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.683.0.
+
+### Added
+
+- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
+  first-steps letter"): the carbon monoxide and smoke alarm for bedrooms. Agent-authored, for the owner's review.
+
+### Save compatibility
+
+- Safe both ways. Only a new colony gets the letter.
+
 ## [0.50.0] - 2026-12-10 - Draft
 
 ### Changed

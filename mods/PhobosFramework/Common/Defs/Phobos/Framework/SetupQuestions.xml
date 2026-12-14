@@ -146,4 +146,13 @@
     <order>62</order>
     <setting>framework.offerColonySetup</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FrameworkFirstStepsLetter</defName>
+    <label>Should a new colony get a letter with its first steps?</label>
+    <description>One letter, a couple of hours after landing, with the few things worth doing in the first days for the mods you have: what to build first, and what to watch for. Only in a new colony, never again.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>63</order>
+    <setting>framework.firstStepsLetter</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

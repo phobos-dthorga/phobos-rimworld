@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The first-steps letter (D'thorga Framework 0.683.0, the welcome kit): in-world words, no mod or setting named. Agent-authored, held for the
+       owner's review. Each {KEY} is filled with the label of the Def its name gives. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>PhobosFirstSteps_Medical</defName>
+    <order>10</order>
+    <steps>
+      <li>
+        <text>Carbon monoxide has no smell or colour. A {ALARM} on the ceiling of each bedroom wakes anyone asleep there when the air turns bad.</text>
+        <names>
+          <li><key>ALARM</key><thing>PhobosMedical_GasAlarm</thing></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

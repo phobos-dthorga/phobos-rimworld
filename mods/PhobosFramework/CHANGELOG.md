@@ -4,6 +4,38 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.683.0] - 2026-12-14 - Draft
+
+One setting is new: **Send a first-steps letter in a new colony** (General page, Setup section, on). Also carries 0.682.1 below, which
+was never built on its own.
+
+### Added
+
+- **A new colony gets a first-steps letter** (the owner's card of 14 Dec 2026, "Add a first-steps letter"). Two in-game hours after
+  landing, one letter, First steps, says what is worth building or watching for in the first days, a line for each D'thorga mod you
+  have, in the colony's own words. It never comes again, and an old colony loaded with this version gets none. Framework's own line
+  is about smoke in roofed rooms (agent-authored, for the owner's review).
+
+### For modders
+
+- A new PhobosFirstStepsDef (order, steps: text, names: key, thing or research) adds a mod's steps to the letter, in XML. Each {KEY}
+  in a step's text is filled with its Def's label; a step naming a Def that is not loaded (MayRequire) is left out, and the load check
+  refuses a name the text never uses.
+
+### Save compatibility
+
+- Safe both ways. A new colony saves whether its letter is still to come (PhobosFirstSteps_Pending); without the mod it is ignored.
+
+## [0.682.1] - 2026-12-14 - Draft
+
+No setting is new or changed; two settings' descriptions are reworded.
+
+### Fixed
+
+- **A vehicle's repairs no longer say their supplies must be in its cargo** (the owner's report of 14 Dec 2026: glass "must be present
+  within the cargo", and many aircraft have none). They never had to: haulers lay them out beside the vehicle, taking no cargo room. The
+  waiting line now says what it waits to be brought, and the guide says gone glass takes a laminated pane and three glass panes.
+
 ## [0.682.0] - 2026-12-14 - Draft
 
 One setting is new: **Offer the D'thorga setup when starting a colony** (General page, Setup section, on).

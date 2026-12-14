@@ -74,4 +74,10 @@
   <PhobosFramework_ColonySetupNeedsRestart>Needs a restart, so it is set from the main menu: Options > Mod settings > D'thorga Framework, "Setup and introduction".</PhobosFramework_ColonySetupNeedsRestart>
   <PhobosFramework_ColonySetupFinishText>Next keeps these and goes on to the world. To turn this page off, untick "Offer the D'thorga setup when starting a colony" in D'thorga Framework's settings.</PhobosFramework_ColonySetupFinishText>
   <PhobosFramework_ColonySetupKeep>Keep my settings</PhobosFramework_ColonySetupKeep>
+
+  <!-- Framework 0.683.0, the welcome kit: the first-steps letter (Setup/PhobosFirstStepsDef). Words in play: no mod or setting is named. -->
+  <PhobosFramework_SettingFirstStepsLetter>Send a first-steps letter in a new colony</PhobosFramework_SettingFirstStepsLetter>
+  <PhobosFramework_SettingFirstStepsLetterDesc>One letter, a couple of hours after landing, with the few things worth doing in the first days for the mods you have. Only in a new colony, once.</PhobosFramework_SettingFirstStepsLetterDesc>
+  <PhobosFramework_FirstStepsLabel>First steps</PhobosFramework_FirstStepsLabel>
+  <PhobosFramework_FirstStepsText>A few things worth knowing in the first days here:</PhobosFramework_FirstStepsText>
 </LanguageData>

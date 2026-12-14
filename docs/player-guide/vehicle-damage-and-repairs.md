@@ -10,7 +10,7 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 ## Read this first
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicle-damage-and-repairs), for this chapter.
-1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for supplies in the vehicle's cargo and
+1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for its supplies, which haulers bring to it, and
    a mechanic. **An engine or transmission costs the whole part**, made at the vehicle parts bench, and **a vehicle whose engine
    is destroyed cannot move** until it has a new one.
 2. **Put a vehicle fire out fast.** A small one put out at once costs little. Put a big one out within an in-game hour or expect a
@@ -71,8 +71,10 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 
 ### A destroyed part
 
-At 0% a part waits for supplies in the vehicle's cargo and a mechanic. Once fitted it comes back at **25%** health (**60%** when
-it is fitted within reach of a dyno bay), and ordinary repair carries on from there.
+At 0% a part waits for supplies and a mechanic. **Haulers bring the supplies from your stores and lay them out beside the
+vehicle**, so a vehicle with little or no cargo room is repaired like any other; a caravan away from home uses what its cargo
+carries. Supplies already in another vehicle's cargo are not taken: unload them first. Once fitted it comes back at **25%** health
+(**60%** when it is fitted within reach of a dyno bay), and ordinary repair carries on from there.
 
 | Destroyed part | What replaces it |
 | --- | --- |
@@ -147,7 +149,8 @@ it.
   driver head-out. **An aircraft with a cracked canopy** loses its pressure: it flies low unless everyone aboard has oxygen.
 - **Re-glazing:** **cracked glass is mended for free** with the rest of the vehicle, like any damaged part. **Glass that is gone needs
   its panes**, as a destroyed part needs its supplies (and needs nothing with **Destroyed parts need replacing** off): haulers bring them
-  from your stores and a mechanic re-glazes it.
+  from your stores, lay them out beside the vehicle (no cargo room is needed) and a mechanic re-glazes it. **Gone ordinary glass
+  takes a laminated pane and three glass panes**, so make glass panes at an electric smelter first.
 
 | Glass | Mended with |
 | --- | --- |
