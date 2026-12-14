@@ -26,6 +26,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   and the grid hook-up's 60 A did not see the new load until then.
 - **A part brought to a computer or machine for fitting comes back when the machine is taken down**, as its fitted parts do. It was
   lost if the fitting was not finished.
+- **A letter with choices still to make is kept on a full home store after a save and load**, as it was before: a load forgot that
+  it must be kept, so a full store, or a failed disk, could throw it out.
 
 ### Save compatibility
 

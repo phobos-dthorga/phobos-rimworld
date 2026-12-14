@@ -110,7 +110,8 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     public bool isSealed;
 
     public bool read, pinned;
-    /// <summary>It came with choices of its own, or must be heard: never lost to a full store (Framework 0.640.0). Not saved: it matters only as it comes.</summary>
+    /// <summary>It came with choices of its own, or must be heard: never lost to a full store (Framework 0.640.0). Saved: the store reads it again whenever
+    /// it drops or loses files, so a load that forgot it let such a letter go.</summary>
     internal bool keepOnArrival;
     /// <summary>
     /// What it brought is a file of its own (Framework 0.643.0: a copy waiting to be printed, the Radio's), so its size is shown but counted there, never
@@ -190,6 +191,7 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         Scribe_Values.Look(ref isSealed, "PhobosSealed");
         Scribe_Values.Look(ref read, "PhobosRead");
         Scribe_Values.Look(ref pinned, "PhobosPinned");
+        Scribe_Values.Look(ref keepOnArrival, "PhobosKeepOnArrival");
         Scribe_Values.Look(ref sizeKeptApart, "PhobosSizeKeptApart");
         Scribe_Values.Look(ref stranger, "PhobosStranger");
         Scribe_Values.Look(ref told, "PhobosTold", MailTelling.Lamp);
