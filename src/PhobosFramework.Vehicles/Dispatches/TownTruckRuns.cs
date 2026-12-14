@@ -217,7 +217,9 @@ public sealed class TownTruckRun : IExposable
         Map map = v.Map;
         if (bySea) SeaCallers.Sailing(this, v, driver);
         if (!v.Drafted) v.ignition.Drafted = true;
-        if (CellFinder.TryFindRandomEdgeCellWith(c => v.CanReachVehicle(c, PathEndMode.OnCell, Danger.Deadly, TraverseMode.ByPawn), map, CellFinder.EdgeRoadChance_Neutral, out IntVec3 edge))
+        // Framework 0.694.1: the way out is the shared one (VehicleMapExit), padded for the truck's size as Vehicle Framework keeps it; a raw edge
+        // cell, as before, could not be reached by a wide truck, which then stood for an hour before leaving where it was.
+        if (VehicleMapExit.TryFindExit(v, null, out IntVec3 edge, out _) && edge != v.Position)
             v.vehiclePather.StartPath(new LocalTargetInfo(edge), PathEndMode.OnCell);
         if (Seen.Wants("vehicles.town-truck", v, "left")) Seen.Note("vehicles.town-truck", v, town, "left");
     }
@@ -240,7 +242,8 @@ public sealed class TownTruckRun : IExposable
                 if (Board()) Leave();
                 return false;
             case Leaving:
-                if (v.Position.x <= 1 || v.Position.z <= 1 || v.Position.x >= v.Map.Size.x - 2 || v.Position.z >= v.Map.Size.z - 2 || (!moving && now - since > GenDate.TicksPerHour)
+                if (v.Position.x <= 1 || v.Position.z <= 1 || v.Position.x >= v.Map.Size.x - 2 || v.Position.z >= v.Map.Size.z - 2 || VehicleMapExit.SideAt(v).IsValid
+                    || (!moving && now - since > GenDate.TicksPerHour)
                     || now - since > TownTruckRuns.DriveLimitTicks)
                 {
                     v.ExitMap(allowedToJoinOrCreateCaravan: false, Rot4.Invalid);

@@ -17,6 +17,7 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
 | Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
 | A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
+| A vehicle sent off the map waits for ever, or vanishes where it stands | It was sent to a cell on the very edge, which a vehicle's body can't reach | Keep the cell a vehicle's padding inside the edge, and try other ways out |
 
 ## Red errors when another mod is missing
 
@@ -177,6 +178,23 @@ window.
 
 **Ours:** D'thorga Framework's news and its setup wizard both did this until 0.691.1, so they opened only from their buttons. They
 now wait in `KitPictures.SettleAtMainMenu`, the same wait the tools' runs use.
+
+## A vehicle that can't find its way off the map
+
+**What you see.** A vehicle of Vehicle Framework's that your code sends off the map stands still, says it found no way out, or (if your
+code gives up after a while) disappears where it stands, though open ground runs to the edge.
+
+**Why.** A vehicle is wider than one cell, so Vehicle Framework keeps its centre a few cells inside each edge (`PadForHitbox`: about half
+its length, plus one for an even length). A cell on the very edge, from `CellFinder.TryFindRandomEdgeCellWith`, can't be reached by its
+centre, so the path fails, and a check such as "within a cell of the edge" is never true. Relying on one random spot is fragile too: if
+it, or the drive there, fails, nothing else is tried.
+
+**The fix.** Pad the cell for the vehicle's size (`cell.PadForHitbox(map, vehicle)`), and test it as Vehicle Framework's own caravan
+window does: not fogged, `DrivableRectOnCell`, `CanReachVehicle`. Try more than one side and place, nearest first, and let a vehicle that
+already stands within its length of that padded line leave from where it is.
+
+**Ours:** D'thorga Framework's supply runs took one spot and gave up, and a town's truck leaving our map drove to a raw edge cell and
+left only after an hour's wait. Since 0.694.1 both use `VehicleMapExit`, which works this way.
 
 ## Catching these before players do
 

@@ -545,6 +545,40 @@ its list"**.
   Framework's own tests, ring by ring out to 8 [A]. Only then does its stop begin (delivery, loading, waiting). Refused, blocked or stuck
   three times [A], it parks where it stands.
 
+## Leaving a map (Framework 0.694.1)
+
+The owner, 15 Dec 2026: "Vehicles, especially ones being driven (semi-)automatically over radio link, need to be more flexible about how
+they leave the map", after a tractor on a supply run, driven over a radio link with a cultivator hitched, kept waiting with "it could not
+find a way off the map". The save showed it parked at its home stop 6 cells from the south edge, on open soil, its wait over. Round two's
+departure took one spot from Vehicle Framework's random search and gave up when that, or the drive there, said no, with one message for all
+of them. Which step failed for the tractor could not be read from the save or the log; the new departure has a way past each.
+
+- **The way out is one service** (`VehicleMapExit`, its figures in `MapExitRule`), in this order:
+  1. **Already at an edge, it leaves from where it stands**: its centre within its own length [A] of the line Vehicle Framework keeps a
+     vehicle's centre to (its padding, `PadForHitbox`), with every cell straight out to the edge drivable by Vehicle Framework's own test.
+     That is the allowance a vehicle driving to its exit already had on arriving there; the tractor, at 6 cells with a padding of 4, leaves.
+  2. **Vehicle Framework's own pick**, as before.
+  3. **A wider search**: every side, the nearest first, a place every 4 cells [A] along it, nearest first, at most 12 tested a side [A],
+     each with the tests Vehicle Framework's caravan window makes of an exit spot (not fogged, the vehicle fits, it can reach it). One
+     region search first says whether any edge can be reached at all.
+- **A drive that fails tries another way**: one that ends short of the edge, or is refused, sets that place aside and takes the next, up
+  to 4 [A]; then it waits, says so, and tries afresh at its next look.
+- **It says which step failed**: no way to any edge for a vehicle its size (walls, doors, fences or water); an edge in reach but no stretch
+  open and wide enough; the engine would not start; it could not set off; every way tried; or, at the edge, no setting out onto the world
+  map.
+- **A town's truck leaving our map uses it too**: it used a raw edge cell, which a wide truck can never reach, as Vehicle Framework keeps it
+  a padding in, and only counted itself out within a cell of the edge, so it stood an hour and then left where it was.
+- **What it lets the player do**: send a crewless or crewed vehicle off from wherever a vehicle its size can reach an edge, and from close
+  to an edge without a drive. **What it stops**: nothing new; a vehicle with no way out still waits, now saying why. **How it changes
+  play**: the message points at what to clear. **What outside it notices**: the player, through the message, and the world map, which gets
+  the convoy; a town's truck leaves by the edge instead of vanishing where it stood.
+- **Other factions**: the service reads nothing of the faction; the town's truck is the first other faction's vehicle to use it.
+- **Risk**: none to the player's things or people, so no setting.
+- **Cost**: nothing while no vehicle leaves. Each departure: one region search and up to 12 reach tests a side, once; while driving out, a
+  look at about 10 cells every second.
+- **Not covered**: Vehicle Framework's own caravan window keeps its own exit search; a crewless vehicle in it is still the open step 10c of
+  the autonomous vehicles' record.
+
 ## Who chose what
 
 - **Owner (26 Nov 2026):** the batch; the six answers above; the reverse-osmosis kit's idea, its vehicles and its timing; documenting

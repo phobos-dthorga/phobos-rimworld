@@ -48,7 +48,13 @@
   <PhobosSupplyRun_WaitNoFuel>it is out of fuel.</PhobosSupplyRun_WaitNoFuel>
   <PhobosSupplyRun_WaitNoReach>with nobody aboard, it sets off only in radio reach of home, over a line clear enough for orders.</PhobosSupplyRun_WaitNoReach>
   <PhobosSupplyRun_WaitFlat>its battery is flat, so it cannot start its engine and its own radio is silent. It needs a jump-start.</PhobosSupplyRun_WaitFlat>
-  <PhobosSupplyRun_WaitCannotLeave>it could not find a way off the map.</PhobosSupplyRun_WaitCannotLeave>
+  <PhobosSupplyRun_WaitCannotLeave>it reached the edge of the map, but could not set out from this place onto the world map.</PhobosSupplyRun_WaitCannotLeave>
+  <!-- Framework 0.694.1: leaving a map. Each says which step of the way out failed. It tries again at its next look. -->
+  <PhobosSupplyRun_WaitCannotStart>it could not start its engine to drive out.</PhobosSupplyRun_WaitCannotStart>
+  <PhobosSupplyRun_WaitCannotSetOff>it could not set off for the edge of the map.</PhobosSupplyRun_WaitCannotSetOff>
+  <PhobosSupplyRun_WaitEdgeUnreached>it tried {COUNT} ways to the edge of the map and could not get along any of them. It tries again soon.</PhobosSupplyRun_WaitEdgeUnreached>
+  <PhobosMapExit_NoEdgeInReach>there is no way from where it stands to any edge of the map for a vehicle its size. Something closes every way out, such as walls, doors, fences or water. Open a way out for it.</PhobosMapExit_NoEdgeInReach>
+  <PhobosMapExit_NoRoomAtEdge>it can reach the edge of the map, but found no open stretch there wide enough for a vehicle its size. Clear a stretch of the edge for it.</PhobosMapExit_NoRoomAtEdge>
   <PhobosSupplyRun_WaitOthers>other vehicles have joined its convoy; split them off to run it alone.</PhobosSupplyRun_WaitOthers>
   <PhobosSupplyRun_LostHold>{VEHICLE} drove out of radio reach of home and holds where it is until reach comes back.</PhobosSupplyRun_LostHold>
   <PhobosSupplyRun_LostCarryOn>{VEHICLE} drove out of radio reach of home and carries on to its next stop.</PhobosSupplyRun_LostCarryOn>

@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.694.1] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **A vehicle on a supply run finds its way off a map far more readily.** Close to an edge, it now leaves from where it stands; if the
+  one way out it was given fails, it searches every side, nearest first, and tries up to four ways before it waits. Its message now says
+  which step failed: no way out for a vehicle its size, no open stretch of the edge, or every way tried. It used to give up on the
+  first try with "it could not find a way off the map" (the owner's tractor, 6 cells from the edge).
+- **A town's truck leaving your map drives off at the edge.** It aimed for a cell a truck that wide can never reach, then waited an
+  hour and left from wherever it stood.
+
 ## [0.694.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Signals and Society 0.480.0 uses it.

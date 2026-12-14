@@ -128,6 +128,12 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     PlanetTile detour = PlanetTile.Invalid;
     /// <summary>The edge cell it drives to before leaving a colony's map (Framework 0.332.0), or invalid.</summary>
     IntVec3 exitCell = IntVec3.Invalid;
+    /// <summary>
+    /// Ways out it set off for and could not get along, this departure (Framework 0.694.1), and whether the drive to <see cref="exitCell"/> was
+    /// ordered: not saved, as after a load it simply sets off again for the cell it saved.
+    /// </summary>
+    readonly List<IntVec3> exitAvoid = new();
+    bool exitOrdered;
     /// <summary>Whether colonists are loading it from its stop's list.</summary>
     bool loading;
     /// <summary>Where it is driving to park at a colony stop (Framework 0.335.0), or invalid; and whether it has parked there.</summary>
@@ -275,6 +281,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (exitCell.IsValid && Vehicle.Spawned) VehicleAutoDrive.Halt(Vehicle, exitCell);
         if (parkTarget.IsValid && Vehicle.Spawned) VehicleAutoDrive.Halt(Vehicle, parkTarget);
         exitCell = IntVec3.Invalid;
+        exitAvoid.Clear();
+        exitOrdered = false;
         parkTarget = IntVec3.Invalid;
         parked = false;
         if (Vehicle.Spawned || !RemoteControl.CrewDrives(Vehicle) && Vehicle.GetVehicleCaravan() is { } convoy && !convoy.vehiclePather.Moving) crewless = false;
@@ -385,14 +393,20 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         LeaveMap(map);
     }
 
-    /// <summary>Framework 0.332.0: it drives to the map's edge before leaving, as any convoy does (Vehicle Framework's own exit spot).</summary>
+    /// <summary>
+    /// Framework 0.332.0: it drives to the map's edge before leaving, as any convoy does. Framework 0.694.1: the way out is
+    /// <see cref="VehicleMapExit"/>'s, so a vehicle already at an edge leaves from where it stands, and a wider search follows Vehicle
+    /// Framework's own pick.
+    /// </summary>
     void LeaveMap(Map map)
     {
         crewless = !RemoteControl.CrewDrives(Vehicle);
-        if (!CellFinderExtended.TryFindBestExitSpot(Vehicle, out IntVec3 edge))
+        exitAvoid.Clear();
+        exitOrdered = false;
+        if (!VehicleMapExit.TryFindExit(Vehicle, exitAvoid, out IntVec3 edge, out VehicleMapExit.Failure why))
         {
             crewless = false;
-            Waits("PhobosSupplyRun_WaitCannotLeave".Translate().Resolve());
+            Waits(VehicleMapExit.Reason(why));
             return;
         }
         exitCell = edge;
@@ -401,12 +415,16 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     /// <summary>
     /// A look while it drives to the edge: at the edge it leaves as a convoy of its own; otherwise it keeps (or takes again) its drive there,
-    /// starting its engine as a driver would. A crewless run's crew check answers yes from here (RemoteControlOperatorsPatch).
+    /// starting its engine as a driver would. A crewless run's crew check answers yes from here (RemoteControlOperatorsPatch). Framework
+    /// 0.694.1: it is at the edge once it is near its exit cell or can leave from where it stands (<see cref="VehicleMapExit.SideAt"/>), and a
+    /// drive that ends short of the edge, or is refused, sets that way aside and tries another, up to <see cref="MapExitRule.MostDriveTries"/>.
     /// </summary>
     void DriveOut(Map map)
     {
-        if (Vehicle.Position.InHorDistOf(exitCell, Vehicle.VehicleDef.Size.z))
+        if (Vehicle.Position.InHorDistOf(exitCell, Vehicle.VehicleDef.Size.z) || VehicleMapExit.SideAt(Vehicle).IsValid)
         {
+            exitAvoid.Clear();
+            exitOrdered = false;
             VehicleAutoDrive.Halt(Vehicle, exitCell);
             exitCell = IntVec3.Invalid;
             parked = false;
@@ -423,13 +441,57 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             Head(convoy, next);
             return;
         }
-        if (VehicleAutoDrive.HeadingFor(Vehicle, exitCell) && VehicleMotion.Moving(Vehicle)) return;
-        if (VehicleAutoDrive.CannotDrive(Vehicle) is { } refused || !VehicleAutoDrive.StartEngine(Vehicle, out _) || !VehicleAutoDrive.DriveTo(Vehicle, exitCell))
+        bool heading = VehicleAutoDrive.HeadingFor(Vehicle, exitCell);
+        if (heading && VehicleMotion.Moving(Vehicle)) return;
+        if (VehicleAutoDrive.CannotDrive(Vehicle) is { } refused)
         {
-            exitCell = IntVec3.Invalid;
-            crewless = false;
-            Waits(VehicleAutoDrive.CannotDrive(Vehicle) ?? "PhobosSupplyRun_WaitCannotLeave".Translate().Resolve());
+            StopDrivingOut();
+            Waits(refused);
+            return;
         }
+        if (!VehicleAutoDrive.StartEngine(Vehicle, out _))
+        {
+            StopDrivingOut();
+            Waits("PhobosSupplyRun_WaitCannotStart".Translate().Resolve());
+            return;
+        }
+        // The drive it was given ended short of the edge (it found no way there, or was stopped for good): that way out is set aside.
+        if (exitOrdered && !heading && !TryAnotherWayOut()) return;
+        exitOrdered = VehicleAutoDrive.DriveTo(Vehicle, exitCell);
+        if (!exitOrdered && TryAnotherWayOut()) exitOrdered = VehicleAutoDrive.DriveTo(Vehicle, exitCell);
+        if (!exitOrdered)
+        {
+            StopDrivingOut();
+            Waits("PhobosSupplyRun_WaitCannotSetOff".Translate().Resolve());
+        }
+    }
+
+    /// <summary>
+    /// Sets the way out it could not get along aside and takes the next (Framework 0.694.1). False, after it has told why and given up this
+    /// departure, when it has tried <see cref="MapExitRule.MostDriveTries"/> ways or none is left; the next look at the stop sets off afresh.
+    /// </summary>
+    bool TryAnotherWayOut()
+    {
+        exitAvoid.Add(exitCell);
+        exitOrdered = false;
+        if (exitAvoid.Count < MapExitRule.MostDriveTries && VehicleMapExit.TryFindExit(Vehicle, exitAvoid, out IntVec3 other, out _))
+        {
+            exitCell = other;
+            return true;
+        }
+        int tried = exitAvoid.Count;
+        StopDrivingOut();
+        Waits("PhobosSupplyRun_WaitEdgeUnreached".Translate(tried.Named("COUNT")).Resolve());
+        return false;
+    }
+
+    void StopDrivingOut()
+    {
+        if (exitCell.IsValid && Vehicle.Spawned) VehicleAutoDrive.Halt(Vehicle, exitCell);
+        exitCell = IntVec3.Invalid;
+        exitAvoid.Clear();
+        exitOrdered = false;
+        crewless = false;
     }
 
     // ---- Parking at a colony (Framework 0.335.0) ----
