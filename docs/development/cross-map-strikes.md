@@ -5,6 +5,9 @@ mods, with ballistic submarines and similar weapons in mind. It records a fault 
 it happened, and the rules it suggests for any weapon of ours that leaves one map and lands on another. Agent-authored, for the
 owner's review.
 
+**15 Dec 2026:** the boat these rules were written for now has a design:
+[the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (design only), whose launch follows them.
+
 ## Read this first
 
 - **A shell that leaves the map through the game's "landing" step can be deleted without a trace.** The game destroys any high-flying

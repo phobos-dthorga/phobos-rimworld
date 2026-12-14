@@ -1,0 +1,625 @@
+# The strategic submarine: a hub record (15 Dec 2026)
+
+**Status (15 Dec 2026):** design only, rows SB1 to SB72: no code, Def, picture, setting or mod folder exists for any of it. The owner's
+four card answers and three directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026); nine cards wait on the
+Decisions page ([the cards](#the-cards)). Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
+`scripts/query-code.py`, the game's 1.7 build), **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference.
+
+**This is a hub.** Every row is at overview depth. Each part gets a record of its own when it is taken up, as the satellites and
+computers records did; this one stays the map of what waits on what.
+
+## Where it came from
+
+The owner, 15 Dec 2026 [O]: "I wish to introduce a very large, strategic-weapon capable, nuclear submarine into the game of Rimworld
+via our mods. You'll have the capability to enter it via the pocket room functionality and it'll be decked out as such, according to the
+player's own whims and what necessitates as functionally required for the sub to operate, through custom objects and paid artwork
+created by us, plus possible interoperability with other, third-party mods and perhaps vanilla functionality at that. In order to save
+performance, like when travelling long-distances, the pocket room will be minimized/closed and certain assumptions about the vehicle
+itself and the pawns inside will be made instead." And: "strictly a research and record purview", with the expectation that "it will
+have further, downstream effects onto the rest of our Rimworld mods and how we work".
+
+Later the same day [O]: "this is going to be such an AWESOME feature, an accumulation of everything we have achieved so far", and "We
+need to look a few generations ahead".
+
+## Read this first
+
+- **She cannot be life-size on a map.** A real missile boat is some 170 metres long ([the boats](#the-real-boats)); the largest ordinary
+  map is 325 cells, and the owner's own sea loses a stretch to a hull 11 cells wide
+  ([measured for the workboat](working-boats.md#how-large-she-can-be)). She is modest outside and large inside.
+- **An open room is a whole map, and every installed mod runs on it too.** The game ticks every map, pocket maps among them, whether
+  anyone looks or not [C: `TickManager.DoSingleTick`]. Our own mods alone bring 40 map components [C: `src/`]. That is why the room
+  closes, and why the whole design starts from the closed boat.
+- **Nothing is measured.** Even the Osprey's little cabin has never been recorded (row CB0 of
+  [outstanding work](outstanding-work.md)). **That recording comes before any build**, and it is asked for first.
+- **Removing a pocket map reports the player's people still on it as lost** [C: `PocketMapUtility.DestroyPocketMap`,
+  `MapDeiniter.PassPawnsToWorld`]. Closing therefore moves everyone and everything off first, and checks, before the map goes.
+- **A map holds more than things**: zones, areas, floors, roofs, room temperatures, gases, designations. The game's own gravship
+  carries all of those when it lifts off [C]; ours must too (SB5).
+- **People do not walk between maps by themselves.** A second room needs explicit bridges of ours (SB20). Rooms beyond the main deck
+  are for a watch or a job, never for living.
+- **It reverses a rule of the owner's for this boat.** "Submarines get no walkable gravship-style interior, because of its
+  performance cost" (10 Nov 2026). On 22 Nov the owner reopened it as a thought ("engineer with that performance constraint in mind
+  and take the hit in realism with grace"); today's request is that engineering.
+- **She stands on unfinished things**: rooms that close ([WB35](working-boats.md#rooms-that-close-wb35), designed), a large hull
+  (unmeasured), the later slices of [the machine model](machine-systems.md), and other factions' boats that think (not designed).
+  [The order of slices](#the-order-of-slices) builds each on land or on a smaller boat first.
+- **Nothing of ours shoots down a ballistic or cruise missile today** [C: [radar and air defence](radar-and-air-defence.md): the
+  SAMs fire at aircraft, pods and held air raids]. The CIWS and interceptors in the owner's game are other authors'. It bears on the
+  one card the owner left open (SB61).
+- **She needs a coast.** An inland colony gets her land pieces (the power station, the silo, the VLF station) and no boat; the mod's
+  page must say so.
+
+## The four questions, for the whole
+
+| | |
+| --- | --- |
+| **What it lets the player do** | Build, fit out and crew a great boat of their own; live in her and walk her decks; send her out for a season; keep a peace by being known to have her; and, if it comes to it, strike anywhere on the planet |
+| **What it stops them doing** | Having it for nothing: she takes a coast, a dry dock, a crew the colony must spare for months, and a plant that fits her five budgets (SB15). Firing costs what the world then thinks of them |
+| **How it changes the way they play** | The colony gains a second home that leaves. Whom to send, what to build aboard and when to bring her back become the season's questions. Wars are weighed against a weapon nobody wants used |
+| **Who else notices** | Every faction that learns of her (SB52), their hunters, the trust ledger and the treaties, towns she calls at, the living economy while she is built, recon satellites, the radar picture, the crew's families by mail, and the colony's own moods |
+
+## The owner's choices (15 Dec 2026)
+
+**By card**, every option offered recorded:
+
+| Card | Offered | The owner chose |
+| --- | --- | --- |
+| **Her hull on a colony map** | A scaled hull at a berth (the lean); offshore only, never on a colony map; as large as the game bears | **"Scaled hull at a berth"** [O]: about 9 by 45 cells [A, to be measured], larger inside than outside, anchoring offshore where a coast cannot take her |
+| **Fitting out her inside** | A fixed hull with free decks (the lean); a fixed plan with only furniture the game can pack; wholly free like a gravship | **"Fixed hull, free decks"** [O]: her pressure hull, bulkheads and tubes come from her plan; all other floor is the player's, for any building |
+| **Another faction's boat firing on the player** | A setting, off at first (the lean); never; only in a World War of ours; at allies and clients but never home | **Left open, in the owner's words** [O]: "We'll weigh-up the negatives and positives as we approach them, because given the conflict presented now, we do have such alternatives as CIWS and SAM, for instance. So the player does have the opportunity to fight back. We've got to measure the 'overall' risk, I suppose, and whether the average player is going to take the appropriate precautions to prepare themselves or not. We can't always be holding their hand" (SB61) |
+| **Real basis** | Our own design, Typhoon-inspired (the lean); the Typhoon as she was; the Ohio as she was; our own from the best of each | **"Our own, Typhoon-inspired"** [O]: two hulls side by side, tubes ahead of the sail, a pool and a sauna, patrols under ice |
+
+**In conversation:**
+
+- **A room of its own for the plant** [O]: "we could have the nuclear reactor in one pocket map, and just a simplification of it (i.e.
+  exterior) when viewing it inside the hull view pocket map". Then: "the 'reactor' pocket map can be literally anything the player
+  decides it to be, a Rimatomics reactor, a bunch of chemfuel generators to simulate a diesel sub, etc." (SB17, SB21 to SB27).
+- **Her own mod** [O]: "we should make this sub its own, fully dedicated, mod, that pulls from our other mods and third-party ones as
+  necessary, either as soft or hard dependencies" ([her own mod](#her-own-mod)).
+- **Her own things, heavily** [O]: the mod "would benefit HEAVILY from custom artwork/furniture/objects/etc in many places, just maybe
+  not so heavily in the engine room as much anymore, now that we are moving forward with a more genericized approach there"
+  ([her own things](#her-own-things)).
+
+## What is there already
+
+| What | Where | State |
+| --- | --- | --- |
+| Diving, being spotted, the reserve, stale air, the listening array, active sonar | [The submersibles framework](submarine-framework.md); `src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs` | Built; set aside 20 Nov 2026 |
+| Walk-in cabins on pocket maps, opened on demand and removed when empty | `src/PhobosFramework.Vehicles/Cabins/VehicleCabins.cs`; [the cabins' record](archive/vehicle-cabins.md) | Built for the Osprey. A cabin already stays open while its aircraft is off every map, in flight [C: `VehicleCabins.RareLook`] |
+| Rooms that close: a ship's rooms held as a list, the map only a view | [Working boats, WB35](working-boats.md#rooms-that-close-wb35) | Designed for the 9 by 25 workboat |
+| Life aboard without a map: bunks, meals, water, watches at the wheel | [Camping and life aboard](systems/camping-and-life-aboard.md) | Built |
+| One model for a vehicle's and a building's systems, with shedding | [Machine systems](machine-systems.md) | Slices 1 and 2 built. **No reactor of ours exists**; the RTG and the diesel set do |
+| Leaving a map by our own code, straight up | [Striking another map](cross-map-strikes.md) | Research |
+| Silos, hatches, cold and hot launches, propellants | [The launch kit](launch-kit.md) | LK1 to LK10 built |
+| What a strike does: blast, dose, fallout with a plume, the pulse and the radio blackout | [Strike effects](nuclear-strike-effects.md), [radiation bursts](radiation-bursts.md), [ground fallout](ground-fallout.md), [the pulse](nuclear-pulse-and-radio.md) | Mostly built |
+| Wars, treaties, the trust ledger, client states | [Client states, wars and diplomacy](client-states-wars-diplomacy.md) | Built to diplomacy step 1 |
+| Land, with 2 tiles of coastal water | [Territories](territories.md) | Designed |
+| Radar with one picture of contacts; SAMs; recon satellites with dated marks on the world map | [Radar and air defence](radar-and-air-defence.md), [recon satellites](recon-satellites.md) | Built in part. No VLF band, no navigation satellite |
+| The sea at any tile and hour; harbours; a sinking of our own | [Working boats](working-boats.md) | Part built |
+| The Seabed Crawler, a research submarine | [Its record](vehicle-seabed-crawler.md) | Built; off the build menu since 20 Nov 2026 |
+
+**On the Workshop** (the search for "submarine", read in the owner's browser on 15 Dec 2026): 19 items, none of them named for
+submarines and none, by its title, a submarine on Vehicle Framework. Titles only were read; "Ocean Overhaul – Vehicles" and "Ocean Floor"
+are the nearest and are to be read before a name is fixed. The gap found on 9 Nov 2026
+([the research record](military-vehicles-research.md)) still looks open.
+
+## The idea in one picture
+
+**The boat is a ledger of what she holds. A pocket map is a way to look at it and walk about in it.** [A]
+
+```mermaid
+flowchart LR
+    subgraph Closed["Closed: nothing of hers ticks but her sums"]
+        L[The ledger: every thing, person, zone and floor she holds]
+        C[The census: what those things add up to]
+        S[Her sums, each game hour: power, air, food, quiet, posts]
+        L --> C --> S
+    end
+    subgraph Open["Open: one small map"]
+        M[Her main deck, walked and worked]
+    end
+    Closed -- "open her: set everything out, then settle up" --> Open
+    Open -- "close her: lift everything off, check, count" --> Closed
+    S -- "the same sums run her either way" --> M
+    E[Another faction's boat] -. "only ever the closed side" .-> Closed
+```
+
+## Part A: closed first (SB1 to SB8)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB1 | **The ledger** [A] | She holds her rooms as a saved list: every thing and person with its place, and what the map held that is no thing (SB5). It has a version number and conversions from its first save | **Lets** her cost nothing of her own while closed. **Stops** nothing. **Changes** where her state lives: on her, never on a map. **Noticed by** saves, and `query-save.py` | None |
+| SB2 | **The census** [A] | At closing, and at each look while open, what the player built is counted by what it does: berths, meals a day, stores, benches, air made and cleaned, watts, noise, weight. Counted by effect, never by a thing's name, so another mod's bed is a bed | **Lets** the assumptions come from the player's own boat. **Stops** a boat with a poor galley feeding her crew well by being closed. **Changes** what is worth building aboard. **Noticed by** her window (SB8) | None |
+| SB3 | **Her sums** [A] | Closed, she runs once a game hour on the census: power made and used, air, food and water, who stands which watch, her quiet. Game-free rules in the Framework's `Rules/`, with tests | **Lets** a season at sea pass at the cost of a caravan. **Stops** nothing. **Noticed by** moods, stores, the reserve | None |
+| SB4 | **Settling up** [A] | At opening, what happened while closed is applied to the real things: food eaten and spoilt, fuel burnt, stores used, crops grown, wear, dirt. A stated list of what is settled and what is frozen | **Lets** nothing be had free by closing, and nothing be lost by it. **Stops** a closed room being a free freezer. **Noticed by** whoever opens her after a patrol | Low: a figure settled wrongly is a fault, found by SB6 |
+| SB5 | **Everything a map holds** [C for the game's list] | The game's gravship carries, besides things and people: roofs, floors and their colours, floor designations, gases, room temperatures, power switches, wire connections, stockpiles, growing zones, allowed areas, the home and roof areas, storage groups, and blueprints and frames [C: `RimWorld.Planet.Gravship`, `MoveableAreas`, `ShouldBringOnGravship`]; it repoints bills afterwards [C: `GravshipUtility.UpdateBillDestinations`]. Ours carries the same list, in our own code | **Lets** a layout come back exactly. **Stops** a silent loss of zones or areas. **Noticed by** nobody, if it works | Low |
+| SB6 | **The round trip** [A, from WB35] | A full boat is closed and opened a hundred times on the owner's own mod list and compared, thing by thing. No release without it. `game-runs.py` runs it | **Lets** the owner trust closing. **Noticed by** the gate | None |
+| SB7 | **The closed boat is the other side's boat** [A] | Another faction's boat is only ever a ledger and its sums, made from a plan. She gets a map only when someone boards her (SB59) | **Lets** several hostile boats cost almost nothing. **Stops** the player seeing inside a boat their people have not entered. **Noticed by** the rule "design every submarine mechanic for enemy submarines" | None |
+| SB8 | **Her window** [A] | Closed is most of her life, so this is her main screen: a cutaway with her compartments, who is at which post, the five budgets (SB15), her plant, the plot of contacts. Built on [the vehicle schematic](vehicle-schematic.md). Every action a visible button; every sound cue a sight cue as well | **Lets** her be run without opening her. **Stops** nothing. **Changes** how often she needs opening: for pleasure and for trouble, not for every order. **Noticed by** the player | None |
+
+**What is lifted off, and how [A].** Things and people are taken off the map and held, as the gravship does it [C: `Thing.PreSwapMap`,
+`DeSpawn(DestroyMode.WillReplace)`, then `PostSwapMap` on setting down], not packed into boxes. So **any building may stand on her free
+floor**, the game's or another mod's, which WB35's "only furniture the game can pack" could not allow. Held things do not tick: the
+game's gravship does not tick what it carries either [C: `Gravship.TickInterval`]. A thing whose Def says it is not brought along on a
+gravship (`bringAlongOnGravship`) is refused on her floor with that reason [A].
+
+**What is settled and what is frozen [A]**, to be completed in the part's own record:
+
+| Settled at opening | Frozen while closed (a stated limit) |
+| --- | --- |
+| Food eaten, by our life-aboard rules; spoiling, from the hours closed and whether the cold room had power | Another mod's machine with its own inner state: it is as it was left (SB26) |
+| Fuel burnt and battery charge, from the plant's sums | Plants, unless a sunlamp room was counted in the census |
+| Stores used by posts that work closed (bench bills, medicine) | Art, books and other slow things with no figure in the census |
+| Dirt, wear on her own machines, people's needs and skills | Anything the census does not know. The window lists these by name, so nothing is frozen in secret |
+
+## Part B: the hull and her rooms (SB9 to SB20)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB9 | **The hull outside** [O for the kind; the figures A] | A Sea vehicle of Vehicle Framework, about **9 by 45 cells**, to the [vehicle standard](vehicle-standard.md), with the submersible comp she already has a framework for. 9 wide is what the owner's sea takes; the length is to be measured on a plain hull before any picture is paid for | **Lets** her lie at the colony, seen. **Stops** at rivers, coves and small coasts: she is refused a map that cannot take her, before she sails. **Noticed by** raiders, recon satellites, anyone looking at the harbour | The large hull's cost on a map is unmeasured |
+| SB10 | **Her berth and basin** [A] | She moors at a jetty of [the harbour](working-boats.md#part-six-harbours-passage-and-work-wb16-to-wb19-wb32-wb33) long enough for her, on shore power and shore pipes. The mooring shows her berth, her basin and her way out, and refuses a bad place | **Lets** her be a building with a hull at home. **Changes** where a coastal colony builds. **Noticed by** the power net | None |
+| SB11 | **Anchoring off** [O] | Where a coast cannot take her she lies off it in deep water, a place on the world map, as WB39's ship does. A ship's boat or a helicopter is the way ashore | **Lets** her visit any coast. **Stops** her crew walking ashore. **Noticed by** the town whose bay it is | None |
+| SB12 | **One deck, two hulls** [A] | Her inside is **one continuous floor**: two long pressure hulls side by side, joined by cross passages, with the tubes standing between them forward and the control room amidships. It is the Typhoon's own shape [S] and it means **nobody needs a ladder**: the game's path finder has no step that jumps within a map [I], and people change maps only by a job (SB20). About 21 by 62 cells [A], on a map of 23 by 64 with its wall | **Lets** people live aboard by the game's own ways. **Stops** a second deck. **Changes** nothing else | None |
+| SB13 | **Her fixed pieces** [O] | From her plan, never moved by the player: the pressure hull's wall, the bulkheads and watertight doors, the tubes, the torpedo tubes, the control room's stations, the main switchboard (SB22), the hatches | **Lets** her always be able to sail and dive. **Stops** a boat with no helm. **Noticed by** her look | None |
+| SB14 | **Her free floor** [O] | Everything else is the player's: any building, zone and stockpile, ours or another mod's. Each place on the plan says what it is for (living, stores, working), as advice and never a rule [A] | **Lets** "the player's own whims". **Stops** only what the five budgets stop (SB15). **Noticed by** the census | None |
+| SB15 | **Five budgets** [A] | **Weight and trim, power, cooling, air, and quiet**, each worked out from what is built and shown where the player builds, before they pay. Over weight she dives slowly or not at all; short of air her crew cannot all be aboard below; short of cooling her plant is held back | **Lets** freedom mean something. **Stops** an impossible boat, with the figure and the reason. **Changes** what "a good layout" is. **Noticed by** her dive control, her reserve, her finders | Low |
+| SB16 | **Quiet comes from what is built** [A] | Each machine adds to her noise while it runs. "Silent running" is the machine model's shedding, ordered by noise instead of by charge: the workshop, the galley and the laundry stop; the plant is held low | **Lets** the player choose between comfort and not being found. **Stops** a floating factory being a quiet boat. **Noticed by** SB40 | None |
+| SB17 | **Her rooms** [O for the plant's room; how many is a card] | The main deck, and **a room of its own for her plant** (the owner's idea). Each room is a ledger of its own, open or closed by itself. [Card: how many rooms she is](#the-cards) | **Lets** the plant be open for a repair while the decks stay closed, or the other way. **Stops** nothing. **Noticed by** her window | The bridges (SB20) |
+| SB18 | **Walk-in machines** [O for the idea; the rest A] | A machine of ours may have an inside: in the room where it stands it is one block, drawn from outside with its state shown; its inside is laid out fresh from a Def each time someone goes in, as the Osprey's cabin is, and removed when they leave. Its state lives on the machine model, so nothing inside needs saving. First: our own reactor (SB25) | **Lets** work inside a machine be seen and walked: where a person stands and for how long. **Stops** nothing: the machine runs the same, opened or not. **Noticed by** dose, repairs | Per machine |
+| SB19 | **Siblings, and one at a time** [A; C for the reason] | The game takes any map as a pocket map's source [C: `PocketMapUtility.GeneratePocketMap`], but looks only one level up for threat points, transport ships and wealth [C: the uses of `PocketMapParent.sourceMap`]. So no room hangs from another room: every room of hers hangs from the same real map, and only its door stands in the room beside it. One room besides the main deck is open at a time, and she does not close while someone is in one: she waits, and says why | **Lets** the game's own code keep working. **Stops** two or three maps running for one boat. **Noticed by** the cost | None |
+| SB20 | **Three bridges between rooms** [A] | **A watch bill**: a job of ours takes a person to their post in the other room and home again. **A trunk**: goods hauled to it arrive in the other room, as the game's own portal already does [C: `PortalContainerProxy.TryAdd`, `WorkGiver_HaulToPortal`]. **A bus**: power, and later pipes, by the census (SB22). Nothing else crosses | **Lets** a second room work. **Stops** general reaching between rooms, which another framework needs about 375 patches for ([weighed here](working-boats.md#vehicle-map-framework-weighed)). **Noticed by** whoever hauls fuel | The watch bill is new work-giving, the hardest code in this part |
+
+**Why the hull is not bigger [A].** The outside is what Vehicle Framework must move and every map must make room for; the inside is
+only a map's size. So the outside stays at what the owner's sea takes, and the inside is where "very large" lives. A real boat of her
+kind is about four times as long as ours is drawn [S].
+
+## Part C: her plant (SB21 to SB27)
+
+**The owner's rule [O]: the plant's room is whatever the player builds in it.**
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB21 | **She is electric drive** [A] | Whatever makes watts moves her: her motors take power from her switchboard, and her speed comes from the watts given to them. It is the one rule under which any mod's generator can drive her. Real boats have been built so [S: diesel-electric boats] | **Lets** a reactor, chemfuel generators or anything else be her plant. **Stops** a plant too small moving her fast. **Changes** nothing for a player who builds none: she lies at her berth on shore power | None |
+| SB22 | **The census is the cable** [A] | Power does not cross maps. At each look the plant room's net is counted (watts spare, fuel burnt an hour, charge held) and the fixed switchboard on the main deck gives out that figure. Closed, the same figure runs her | **Lets** two rooms share power, open or closed. **Stops** nothing. **Noticed by** every machine aboard | Low: a look is a rare tick, so a change shows a few seconds late |
+| SB23 | **Her reserve is her real batteries** [A] | The dive reserve of [the submersibles record](submarine-framework.md) becomes the charge in the batteries the player built, as that record's next slice 2 asked. Things shed themselves before she is flat, comforts first, what starts the plant last (the shared rule on stored charge) | **Lets** a bigger battery well buy a longer silence. **Stops** a boat with no batteries staying down without a plant that needs no air. **Noticed by** the reserve bar | None |
+| SB24 | **Fire needs air** [A] | A generator that burns fuel runs surfaced, or at periscope depth with the snorkel mast up. Deeper it is held off, and says so. Told by a mark in XML on the generator, first guessed from what it burns [I: to be tried on the owner's list with `query-defs.py`]. Run anyway by order, it eats the boat's air: stale air comes fast | **Lets** "a bunch of chemfuel generators" be an honest diesel boat [O]. **Stops** a diesel boat staying deep for weeks. **Changes** a patrol into dives between charges. **Noticed by** SB40: a snorkel is a mast, and masts are seen | Moderate, on: stale air has stages and warnings |
+| SB25 | **Our own reactor** [A] | A machine of the shared model and a walk-in machine (SB18): heat to the sea, heat that goes on after a shutdown and must be carried away, a wait before it will start again [S for both effects in reactors in general; our figures authored], and a core that outlasts a colony, so there is no refuelling job [A; real naval cores last 30 to 40 years, S]. It needs no air. Nobody enters its room while it runs, as on real boats [S]; work inside is by time, distance and shielding, on [our dose model](systems/medical-radiation.md). On land the same machine is a power station | **Lets** her stay deep for months: "nuclear" is earned. **Stops** a careless shutdown at the wrong hour. **Noticed by** the cooling budget, the crew's dose, anyone downstream of an accident | Faults: moderate, on. Losing the plant or the boat to it: high, off at first |
+| SB26 | **Another mod's plant, as it was left** [A] | Rimatomics' reactor, or any other, works in her plant room as it does on land while that room is open. Closed, we can count its output and fuel but not its inner state (heat, wear of its rods): it is frozen as it was left, and the window says so. A tie-in of ours for one such mod may settle more | **Lets** the player use what they own [O]. **Stops** nothing. **Noticed by** the window's list of what is frozen | Low: a stated limit, never a surprise |
+| SB27 | **What a plant can do to her** [A; the cases S in part] | Hydrogen from charging batteries [S]; chlorine when seawater reaches them [unverified: the chemistry is disputed, so it waits for a source before it is designed]; a fire in a sealed hull. Each is a chain with warnings and a way out, on [our gases](systems/gases-and-air.md), never one roll | **Lets** damage control be play. **Stops** ignoring the air monitor. **Noticed by** the sick bay | Each graded in [the settings](#settings-with-their-risk) |
+
+## Part D: air, water and food (SB28 to SB31)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB28 | **Air made and air cleaned** [A; the machines S] | Machines of ours on the free floor: an electrolyser makes oxygen from water, a scrubber takes carbon dioxide out, a burner deals with the rest. Each takes power and gives the air budget a number of people. The one figure for the whole boat stays our stale air; no model of gases by pressure (the rule in `src/AGENTS.md`) | **Lets** a boat with a plant that needs no air stay down as long as her food lasts. **Stops** more people aboard below than her air plant serves. **Noticed by** stale air, the window | Moderate, on: stale air's stages |
+| SB29 | **Air for a bad day** [A; S] | Chlorate candles give oxygen and lithium hydroxide takes carbon dioxide, with no power at all, for some days. Both are goods that [D'thorga Chemistry](chemistry.md) could make, and both are carried in lockers. A candle that meets oil is a fire [S] | **Lets** a boat with a dead plant live long enough to be reached. **Stops** nothing. **Noticed by** the rescuers' clock (SB64) | Low |
+| SB30 | **Water** [A] | A still makes fresh water from the sea with power, for drinking, washing and the electrolyser. With Dubs Bad Hygiene or D'thorga Water Tap it feeds their tanks; without, it is one figure | **Lets** months away. **Noticed by** the power budget | None |
+| SB31 | **Food is the clock** [A] | With air and water made aboard, a patrol ends when the stores do. Real patrols run 70 to 90 days [S]; that food is what ends them is unverified. The cold room, the stores lockers and the galley set the figure; the census reads them | **Lets** a patrol's length be the player's to plan. **Stops** a patrol longer than her stores. **Changes** what a long-range boat is: a pantry with a hull. **Noticed by** the galley, moods, the window's "days left" | Low: hunger has stages and the way home is known |
+
+## Part E: her people (SB32 to SB37)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB32 | **Posts and watches** [A] | Posts at the fixed stations: the helm, the planes and ballast, sonar, the plant, signals. A watch bill shares them round the clock; [the night watches](systems/camping-and-life-aboard.md#driving-through-the-night) are its start. Four on watch to sail her deep, two in harbour; upgrades cut posts, never to none | **Lets** her sail on while people sleep. **Stops** two people taking her across an ocean. **Changes** whom the colony can spare for a season. **Noticed by** the empty beds at home | None |
+| SB33 | **Who may be aboard** [A] | Anyone a caravan may carry. The record's own part says what each means closed: children, animals, prisoners (a brig is a room on the free floor), guests, and crew who do not breathe and so cost the air budget nothing. Births, deaths and operations happen while closed by the same rules a caravan has; an operation under way holds her open, as in WB35 | **Lets** her be a home. **Stops** nothing. **Noticed by** the census | Low |
+| SB34 | **Months without daylight** [C for the game's need; the rest A] | On her decks the game's own need for the outdoors falls as it does under any roof [C: `Need_Outdoors.NeedInterval`]. But the game **raises** that need for anyone not on a map, as if they stood under open sky [C: the same method], so a closed boat would cure it. Ours holds it to what her decks would give. A sunlamp room is the cure aboard; surfacing with the hatch open is the cure at sea | **Lets** a long patrol weigh on a crew honestly. **Stops** closing her being a holiday. **Changes** who likes going. **Noticed by** moods | Low: one need, with its own warnings |
+| SB35 | **Mail that cannot be answered** [A; S] | Deep, she receives and cannot send (SB43). [Radio mail](radio-mail-answers.md) reaches her crew a few lines at a time, as the real "familygrams" did [S]; answers wait for periscope depth, and are heard (SB40) | **Lets** the colony stay in the crew's days. **Stops** a chat. **Noticed by** moods on both sides, the mail window | None |
+| SB36 | **Comforts** [A; S] | The real boat she is drawn from had a pool and a sauna for patrols of months [S]. Ours are things on the free floor, each moving a need that the census counts. Space is the price: a pool is the room of six bunks | **Lets** a happy boat be a choice with a cost. **Noticed by** moods, the weight budget | None |
+| SB37 | **Sick at sea** [A] | The sick bay berth and [D'thorga Medical](systems/medical-injuries-and-care.md)'s care work aboard as on land. A sickness that spreads does so faster in shared air [A: one factor, authored]. There is no hospital to send for | **Lets** a doctor aboard matter. **Changes** who must go. **Noticed by** the watch bill, when half of it is in bed | Moderate, on |
+
+## Part F: depth, being found, being hit (SB38 to SB42)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB38 | **Depth, as a short ladder** [A] | Surfaced; periscope depth (masts up: she can send, fix her place, run a snorkel, and be seen by radar); launch depth; deep (quiet; only the very low frequencies reach her, by a wire or buoy trailed up toward the surface). Data, not code, so another boat may have other rungs. The submersibles record's yes-or-no dive becomes its first and last rungs, and its slice 5 | **Lets** each thing she does have a depth it is done at. **Stops** sending from deep, or hiding at periscope depth. **Changes** a patrol into a rhythm of going up and down. **Noticed by** SB40, SB43, SB49 | None |
+| SB39 | **Under the ice** [A; S] | Where the world has sea ice she can lie under it [S: the real boats did]. Nothing in the air finds her there. To launch or to send she must find thin ice and come up through it, which takes time and is heard | **Lets** the safest patrol there is. **Stops** a quick answer from under ice. **Noticed by** hunters, who must come under too | Moderate: a boat in trouble under ice cannot simply surface |
+| SB40 | **Found by sums, never by a roll** [A] | On the world map each listener within reach adds up what she gives away each hour: her noise at her speed (SB16), masts up, every transmission, every launch. She is found when the sum passes what that listener can hear at that range; it fades when she is quiet. A world service of the Framework for **any** vessel, hers and theirs | **Lets** the player see why she was found, and have avoided it. **Stops** hiding while doing everything. **Noticed by** every hunter, and by the player's own listeners for the other side's boats | Honest data: no dice. The older on-map spotting chance follows this when it is next touched |
+| SB41 | **One picture of contacts** [A] | What sonar hears, what radar sees and what a recon satellite marked are the same kind of contact, on the plot the radar already draws. Never a fourth model of "what we know is where" | **Lets** a bearing from her and a bearing from home make a place. **Noticed by** the radar console, her window | None |
+| SB42 | **Damage both ways** [A] | The hull's parts outside map to compartments inside. A hit while closed lands in a compartment and on things the ledger lists there; opened, the damage is there to see and mend. A compartment can be shut off by its watertight doors, at the cost of what is in it | **Lets** a fight at sea leave marks the crew then live with. **Stops** closing her wiping damage away. **Noticed by** the weight budget (water is heavy), the sick bay | With SB63 |
+
+## Part G: signals and knowing where she is (SB43 to SB46)
+
+All of it through D'thorga Signals and Society, on its own performance rules. Every figure will be labelled source, approximation or
+authored, as the radio's rules ask.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB43 | **Very low frequencies** [A; S] | A new band. A shore station with a very large antenna sends; a boat with a wire or a buoy trailed behind her hears it down to about 30 metres, as slow text (about 300 bits a second), and cannot answer [S]. Deeper still, only a far lower band reaches her, at a few characters a minute: enough to say "come up and listen" and no more [S: the real "bell ringer"]; ours could be a later upgrade of the station. The colony's orders, the news and the mail reach her so. The station is a land building of the radio's, useful with no boat at all for its reach | **Lets** a boat on patrol be commanded. **Stops** a conversation with her. **Changes** how orders are written: short, and trusted to be carried out. **Noticed by** [signal delay](signal-delay.md), the mail, and anyone who strikes the station | None |
+| SB44 | **Masts at periscope depth** [A] | HF, VHF and the satellite dome work with a mast up, as on any vehicle of ours. Each minute of mast is exposure (SB40), and each transmission can be given a bearing | **Lets** her answer. **Stops** answering for nothing. **Noticed by** direction finders, radar | None |
+| SB45 | **A relay in the air** [A; S] | One of our aircraft with a long trailed wire can stand in for the shore station when it is gone or out of reach, as real ones do [S] | **Lets** command survive the loss of the station. **Noticed by** air defences | None |
+| SB46 | **Where she thinks she is** [A; S] | Her navigation drifts with the hours and the distance since her last fix [S]. A fix needs a mast and a satellite, or a star sight on the surface. How far a missile lands from its mark follows from that drift along the track she really sailed: no roll [A: our own reasoning; the real link is unverified] | **Lets** care before a launch be rewarded. **Stops** firing well after a month deep without a fix. **Noticed by** the strike's place on the target map | None |
+
+## Part H: her tubes (SB47 to SB51)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB47 | **A tube is a bay** [A] | Eight tubes [A; the real boat had twenty, S], each a bay of the vehicle standard that takes one load. What a tube may hold is a Def, so another mod can add a load in XML | **Lets** one boat be several, by what she carries. **Stops** her carrying everything at once. **Noticed by** the weight budget, and anyone who counts tubes (SB54) | None |
+| SB48 | **Our own missile first** [A, the rule of 19 Nov 2026 on mounts] | A missile of ours built on [the launch kit](launch-kit.md), with our own warheads, plain ones first. An installed mod's warhead (InterRim Ballistic Missile's, The Dead Man's Switch's) is an optional load, never needed | **Lets** a player with only our mods arm her. **Noticed by** [the strike's effects](nuclear-strike-effects.md), which are already ours | With the warhead |
+| SB49 | **Launch from the world, in our own code** [A, from [striking another map](cross-map-strikes.md)] | At launch depth, on the world map or on a map, the missile leaves straight up and is handed to the world by us, never through a projectile's landing. Her hatch, the water and the smoke are the launch kit's. Every launch is exposure (SB40) and is seen on radar by whoever has one [C: [our radar already sees such missiles](air-defence-tie-ins.md)] | **Lets** her strike any tile in reach. **Stops** a launch from deep, from under thick ice, or with no fix worth having (SB46). **Changes** the hour after: she must be gone from where she fired. **Noticed by** every radar, the target, the trust ledger | The strike's own |
+| SB50 | **Two keys, and a letter** [A; S] | A launch needs the order (by SB43 or given aboard) and two people at the panel agreeing, as real crews must [S]. Before she sails the player writes **her standing order for a silent home**: retaliate, hold fire, the captain's judgement, or put herself under an ally, the four choices of the real letters of last resort [S]. It is read only if home falls silent for a set time | **Lets** a deterrent work when the colony is gone, which is its point. **Stops** one person, or one mental break, firing her. **Changes** what is decided in peace. **Noticed by** the two at the panel, whose traits may weigh on them afterwards | None: it only ever does what the player wrote |
+| SB51 | **Other loads** [A; S] | A cruise missile; a chamber that lets a landing party out below the surface (the framework's "nobody lands while under" gets its one exception); a small satellite for [the satellite kit](satellite-kit.md), as real boats have launched [S]; a decoy. The four American boats rebuilt this way carry 154 cruise missiles and up to 66 troops [S] | **Lets** a boat with no war still earn her keep. **Noticed by** the coast she lands people on, orbit | Per load |
+
+## Part I: what the world makes of her (SB52 to SB57)
+
+**Each row is named for what really happened** (the owner's wish for parallels from real periods). The parallels are our reading of the
+sources, and the figures are authored.
+
+| # | Row | The real parallel [S] | What it is here [A] | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| SB52 | **What each faction knows** | Boats were found by seabed arrays, patrol aircraft and by being trailed; one was followed for 47 days | Each faction holds what it has seen of her, with its date: her hull at her berth in a recon picture, a launch on radar, a port call, a transmission. No faction knows what it never saw | **Lets** secrecy be played. **Stops** a secret weapon deterring anyone. **Noticed by** SB53, the gazette |
+| SB53 | **Deterrence** [card] | A boat at sea was valued as the part of a force that survives a first blow. Britain keeps one at sea at all times and needs four boats to do it | A faction that knows of her, and cannot find her, is less ready for war with the colony: a part in [war tension](client-states-wars-diplomacy.md) of its own. **Only while she is at sea and unfound**; at her berth she is a target. One boat cannot be out all year (stores, wear, her crew), so the gap is real | **Lets** a peaceful colony build her for peace. **Stops** her deterring from the harbour. **Changes** what her patrols are for. **Noticed by** every war that did not begin |
+| SB54 | **Treaties that count tubes** | The first such treaty set limits on launch tubes and missile boats, each side checking the other by satellite, with a rule against interfering or hiding | A treaty kind for the Diplomacy page: a limit on tubes. It is checked by what each side's recon satellites see. Hiding her under a roof, or dazzling their satellite, is a breach in the trust ledger | **Lets** an arms race be ended on paper. **Stops** quiet cheating being free. **Noticed by** the trust ledger, both sides' satellites |
+| SB55 | **Caught in someone's water** | A Soviet boat ran aground near a Swedish base in 1981: guns were manned, the captain was questioned, and she was towed off and handed back ten days later | A boat found or aground within a faction's coastal water ([territories](territories.md), 2 tiles) is an incident with stages: challenged, held, questioned, returned, each with what it costs in trust. Without a passage treaty, being there at all is the breach | **Lets** spying on a coast be a risk with a price. **Stops** treating others' water as empty. **Noticed by** that faction, the trust ledger, the news |
+| SB56 | **Port calls, and ports that refuse** | Navies visit ports to send a message. New Zealand barred nuclear ships in 1984 and refused one whose navy would not say what she carried; an alliance cooled over it | Calling at a friendly town shows her (SB52) and warms that town. A town or faction may hold that such ships are not welcome and refuse her a berth; the player may decline to say what she carries, and be refused for that | **Lets** her be shown on purpose. **Changes** which friends she may visit. **Noticed by** towns, goodwill |
+| SB57 | **After a strike** | (none sought: our own records) | What a strike does is already ours: [the blast and dose](nuclear-strike-effects.md), [fallout with a plume](ground-fallout.md), [the pulse and the quiet towns](nuclear-pulse-and-radio.md). New here: who it was laid to (SB52: whoever saw the launch), what every other faction then thinks, and a town's lost harvests in [the living economy](living-region.md) | **Lets** the last resort exist. **Stops** it being used lightly, by its price and never by a rule. **Noticed by** the whole world |
+
+**More parallels kept for the parts' own records [S]:** a navy told it was being tracked by the sound of its propellers improved them
+(quiet as research, SB16); a boat's officers refused to fire in 1962 when one of three would not agree (SB50); peace camps stood for
+years outside missile boat bases (a camp of visitors at the colony's gate, from honest data, never a threat); a neighbour called a
+rival's first such boat "a matter of concern" (tension rises with those who learn of her and are not friends).
+
+## Part J: other factions' boats (SB58 to SB62)
+
+Under the rule that every submarine mechanic is designed for other factions' boats, and the storyteller rule: **no boat exists to
+balance the game**. A faction has one because it has a coast, the research and the means, by the living region's own figures [A].
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB58 | **Patrols and hunters** [A] | Another faction's boat is a ledger on the world map (SB7), found by the same sums (SB40). Its attack boats, patrol aircraft and listening posts hunt ours by those sums too. How such a boat decides (when to dive, trail, settle, come up) is a design of its own, not yet begun | **Lets** the sea be contested. **Stops** nothing by itself. **Noticed by** the plot | With SB63 |
+| SB59 | **Boarding and capture** [A; O for boarding maps, [WB](working-boats.md#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb57)] | A boat that is boarded gets her map then, made from her ledger. Taken, she is ours to refit or return. One standing at a base we attack can be taken or wrecked at her berth. The other side may board ours at the pier | **Lets** the best prize in the game be won. **Stops** nothing. **Noticed by** her faction, the trust ledger | High for the player's boat at her berth; its switch follows the rule |
+| SB60 | **A crew that changes sides** [A; S for the caution] | From honest data only: a faction losing a war, with towns in hard times, may have a boat whose crew will talk. The famous real case was a mutiny for reform at home, not a defection [S], so the offer here is rare and never certain | **Lets** a story nobody planned. **Noticed by** both factions | None to the player |
+| SB61 | **Firing on the player: left open** [O] | The owner's words are [above](#the-owners-choices-15-dec-2026): weigh it as it comes, measure the overall risk, and do not always hold the player's hand. [Both sides are set out below](#firing-on-the-player-both-sides) for that day | — | To be measured |
+| SB62 | **A missile defence of ours** [A] | Today our SAMs fire at aircraft, pods and held air raids; nothing of ours stops a ballistic or a cruise missile [C]. A battery that can, on our radar's picture, with the warning time following from how far off the launch was [S: a boat close to a coast gives little]. A treaty kind may limit such batteries, as a real treaty did [S] | **Lets** the player fight back with our mods alone. **Stops** nothing. **Changes** SB61's answer more than anything else. **Noticed by** every launch at the colony, the Diplomacy page | None |
+
+### Firing on the player: both sides
+
+| For allowing it | Against |
+| --- | --- |
+| The owner: the player can fight back, and should not always be led by the hand [O] | The storyteller rule: our mods never add a threat without a strong reason, the owner's word and a setting |
+| Deterrence means little if the other side can never fire | With only our mods, the player cannot stop a missile today (SB62) |
+| A launch is seen on radar and a warning follows from honest sums: there is time to act, more of it the further off the boat | Losing a colony's heart at once is the highest risk grade, so by the shared rule its setting would start off |
+| It would come only from a faction at war with the colony that has such a boat and has not been deterred | A player who never built a radar would get no warning |
+
+**What would settle it [A]:** SB62 built; a recording of what warning a colony really gets; and a count, from the owner's own saves,
+of how often a faction would have had the boat, the war and the wish.
+
+## Part K: loss, escape and salvage (SB63 to SB65)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB63 | **She can be lost** [O, 10 Nov 2026: extreme decisions have their full price] | Found and hit, flooded past her trim, or kept down past her air by order: she goes, by [a sinking of our own](working-boats.md#part-four-a-sinking-of-our-own-wb40-to-wb44) with its chain of warnings and choices | **Lets** the stakes be real. **Stops** nothing. **Noticed by** the colony, for good | High: its switch follows the rule, unless the owner says "on", as for the sea |
+| SB64 | **Escape and rescue** [A; S] | Escape chambers beside her sail that carry the crew up, as the real boat had [S]. A boat on the bottom in shallow enough water can be reached while her candles and canisters last (SB29) | **Lets** a lost boat not be a lost crew. **Changes** what is packed before a patrol. **Noticed by** the Seabed Crawler and the large workboat, who are the rescuers | None |
+| SB65 | **Raising her** [A; S] | A lost boat stays where she lies, with her ledger. Recovery is work for the Crawler and the workboat's crane, in stages, and can fail in part: the real attempt on a sunk Soviet boat in 1974 brought up a third of her [S] | **Lets** a loss become later play. **Noticed by** whoever else wants what she carried | None |
+
+## Part L: building her, keeping her, and the tools (SB66 to SB72)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| SB66 | **A dry dock, and a build in stages** [A] | A harbour building that takes her whole length. Hull sections, then her fixed pieces, then fitting out: each stage is work for many hands at once (the rule of 7 Dec 2026), and each is drawn | **Lets** her be the colony's great work, seen growing. **Stops** a boat by next week. **Noticed by** every visitor and every recon satellite | None |
+| SB67 | **Parts and research** [A] | Her shell in her own cost; everything else a [parts bill by role](systems/upgrades-and-fittings.md#parts-the-parts-bench-and-parts-bills), ours first, another mod's part where it suits. Her research joins the Submarines tab and a field of [joint research](radio-data-links.md) (which field, or a new one for strategic weapons, is for that part's own record), so towns that share research learn of it | **Lets** other mods' parts be used. **Changes** what neighbours know before she is launched (SB52) | None |
+| SB68 | **Keeping her** [A] | Stores, fuel or a plant's upkeep, wear on her machines by the machine model, a refit between patrols | **Stops** a boat at sea for ever. **Noticed by** SB53's gap | None |
+| SB69 | **Who sells what** [the shared rule on trade] | Every new item gets its row in `config/trade-stock.json` when it is made: candles and canisters at ordinary traders, parts at shipwrights, missiles and warheads sold by nobody | **Noticed by** the gate's trade stock step | None |
+| SB70 | **What building her does to a region** [A] | The steel, parts and food she takes are bought somewhere. The [living economy](living-region.md) shows it, and so learns that something large is being built | **Noticed by** prices, and SB52 | None |
+| SB71 | **Tools** [A] | A patrol replay over a save's past, as `sea-replay.py` is for coasters, to set SB40's figures from the owner's own world; her ledger read by `query-save.py`, with checks for states it must never hold; SB6's round trip in `game-runs.py`; a page in D'thorga Companion. All game-free where they can be, in phobos-modkit | **Lets** figures be set from data before the owner plays them | None |
+| SB72 | **A contract for other authors** [A] | Hull plans, compartments, tube loads, walk-in machines and census marks are Defs and extensions in XML, their names promised on the [stability page](../modding/stability.md) once she is public | **Lets** another author add a boat, a load or a machine without code | None |
+
+## Her own things
+
+The owner [O]: custom artwork, furniture and objects "in many places", less so in the plant's room.
+
+**What makes a thing of ours worth making [A]:**
+
+- **Space is the scarce thing aboard, so ours are narrow.** A triple bunk in the room of one bed; a mess table that folds away. That
+  is the player's reason to build ours, and it feeds the five budgets.
+- **Each does something the game's furniture cannot**: fits the hull's curve, runs by known figures while she is closed, or does a job
+  only a submarine has. None is decoration alone.
+- **The game's and other mods' furniture stay welcome** on the free floor, counted by what they do, never by their names.
+- **Her fixed pieces carry her look**: they come from her plan, so they must be ours.
+- **What is fitted is drawn, and seen before paying** (the shared rule on upgrades and their pictures).
+
+| Place | Ours [A, a first list] |
+| --- | --- |
+| **Outside** | The bare hull and an overlay for each visible upgrade (masts, the towed array's fairing, a sail strengthened for ice, open tube hatches); her berth and the dry dock's stages; her mark on the world map; her dark shape when found |
+| **Her structure inside** | The curved hull wall, bulkheads, watertight doors, hatches, deck plating |
+| **Control room** | Helm and planes, the periscope stand, the plotting table, sonar consoles, fire control, the navigation cabinet, radio racks and the VLF receiver, the ballast panel, the two-key panel |
+| **Between the hulls** | The tubes as columns people walk between, their access doors, the handling gear |
+| **Torpedo room** | Tubes, racks, bunks among the racks |
+| **Living** | Triple bunks, the captain's cabin, folding mess tables, the galley range, a cold room, stores lockers, washrooms, a sick bay berth; and the comforts: a pool, a sauna, a sunlamp room, a shelf of books |
+| **Air and water** | The electrolyser, the scrubber, the burner, the candle furnace, lithium hydroxide lockers, the still, the air monitor |
+| **Damage control** | Lockers, pumps, breathing points, the escape chambers |
+| **The plant's room (few)** | Only what must be ours: the switchboard that is the cable between rooms, her motors and shaft, battery cells denser than the game's, the snorkel valve, our own reactor. The rest is the player's |
+| **Things carried** | Chlorate candles, lithium hydroxide canisters, breathing sets, escape suits, missiles, torpedoes, decoys |
+| **Screens and sounds** | Her window's cutaway; buttons and icons; sounds, each with a sight cue |
+
+**By the art rules** ([`assets/AGENTS.md`](../../assets/AGENTS.md)): what is seen in the world goes the paid route, two tries each, one
+card each for the owner's pick; icons and buttons are made locally. **About seventy pictures in the world [A, counted from this
+list]**; going by the harbour's nine for about US$0.92, perhaps US$10 to 20 in all, to be set by dry runs. The hull and her structure
+come first in the order, so she is whole at her first test (the owner's wish of 18 Nov 2026). **Nothing is generated or bought by this
+record.**
+
+## Her own mod
+
+The owner [O]: "its own, fully dedicated, mod, that pulls from our other mods and third-party ones as necessary, either as soft or
+hard dependencies." The rule on [fewer, broader mods](mod-consolidation.md) asks a new mod for its reason: **different hard
+dependencies, and a weight of art and code that players of the other mods should not carry.**
+
+| | The agent's lean [A], each for the owner to revise |
+| --- | --- |
+| **Name** | **D'thorga Submarines** [card]: plain, and room for generation 2's boats. The Workshop's search of 15 Dec 2026 showed no mod of that name; folder `mods/PhobosSubmarines`, package ID `PhobosDthorga.Submarines` |
+| **Needs** | Harmony; D'thorga Framework; Vehicle Framework; D'thorga Vehicles (the harbour and her berth); **D'thorga Signals and Society** [card]: signals, the picture of contacts, treaties and deterrence are her point. It brings Vanilla Expanded Framework with it |
+| **Works with, never needs** | D'thorga Medical (dose), Chemistry (air and fuels), Water Tap, Weather, Patches; Rimatomics, InterRim Ballistic Missile, The Dead Man's Switch, Combat Extended, Hospitality; every DLC |
+| **What does not go into it** | **Anything another mod could use goes to D'thorga Framework's core**, by the rules in `src/AGENTS.md`: rooms that close, the ledger and census, walk-in machines, the bridges between rooms, finding a vessel. The submersible code stays where it is |
+| **The Seabed Crawler** | Stays in D'thorga Vehicles for now: saves hold it. Moving it is a later question |
+| **The land pieces** | The VLF station is the radio's. The silo is the launch kit's. **Our reactor's building** [card]: my lean is D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)), so an inland player needs no submarine mod for a power station |
+| **To make it, when the time comes** | Read `rules/builds.md`, `licences.md` and `brand.md` in the shared rules first; a project, an About file, the products list, the release constants, a Workshop page with its cards, a chapter in the player guide. **None of it exists now** |
+
+## The order of slices
+
+**Every part is first a thing on land or on a smaller boat [A]**, so each slice gives players something by itself, inland players get
+most of it, and the boat is the last assembly. Each waits for the owner's word. [Card: which comes first.](#the-cards)
+
+```mermaid
+flowchart TD
+    M0["Measure an open room: the Osprey's cabin, row CB0 (asked for first)"]
+    R1["Rooms that close: the ledger, census and round trip, on the workboat's quarters (WB35)"]
+    R2["Walk-in machines, and our reactor as a land power station"]
+    R3["The bridges between rooms: watch bill, trunk, bus"]
+    V1["The VLF band and shore station"]
+    T1["Our missile in a land silo; a missile defence of ours"]
+    W1["Finding a vessel by sums; one picture of contacts"]
+    H1["The large hull, measured plain"]
+    D1["Depth as a ladder; the reserve from real batteries"]
+    B["The boat: her plan, her things, her window"]
+    P["What the world makes of her: knowledge, deterrence, treaties"]
+    E["Other factions' boats that think"]
+    M0 --> R1 --> R3 --> B
+    R1 --> R2 --> B
+    H1 --> B
+    D1 --> B
+    V1 --> B
+    T1 --> B
+    W1 --> P
+    B --> P --> E
+```
+
+## Generations ahead
+
+The owner [O]: "We need to look a few generations ahead". This record designs the first and names the rest, so today's choices do
+not block them.
+
+| Generation | What it is [A] | What it reuses |
+| --- | --- | --- |
+| **1. The boat** | This record | Everything above |
+| **2. Her family and her hunters** | A smaller attack boat; her own refit to cruise missiles and landing parties; torpedoes; other factions' boats that think; a missile defence of ours; a satellite that sees a launch by its heat [S: such satellites exist] | The same rooms at another size; the tubes as bays; the satellite kit |
+| **3. The sea as a theatre** | Covered pens under a mountain, where no recon satellite sees her; the large workboat as her tender; forward berths at client towns; listening arrays laid on the seabed by the Crawler [S: the real arrays]; patrol aircraft with buoys that listen [S] | Working boats, client states, autonomous aircraft, the picture of contacts |
+| **4. The world order** | Silos and bombers as the other two legs; treaties checked by satellite; inspectors aboard; such weapons spreading through trade and joint research; years of poor harvests after a strike | The launch kit, treaties and trust, recon satellites, the living economy, ground fallout |
+| **5. The ledger everywhere** | Far camps and second maps put to sleep the same way; a crewed station in orbit; a bunker; and other games | "A place is a ledger, a map is a view", as game-free rules |
+
+**Choices made now so those stay cheap [A]:**
+
+- **Rooms that close take any host and any size**: a vehicle or a building, its plan as data. Nothing in the service names a submarine.
+- **The ledger has a version number and conversions from its first save.**
+- **Compartments, walk-in machines and tube loads are Defs**; a tube is a general bay.
+- **Depth is a ladder in data**, and **finding a vessel is a world service for any vessel**, feeding the one picture of contacts.
+- **The sums are game-free**, in the Framework's `Rules/` with tests: census, settling up, the plant, trim, quiet, deterrence.
+- **For another game** (the shared rule on building for every game): the census and settling-up rules need only a list of what a
+  place holds and what each thing does; a game's adapter would supply that list and the hours passed. Lifting things off a map and
+  setting them back is RimWorld's own and stays here.
+
+## What it changes elsewhere
+
+The owner expected "downstream effects onto the rest of our Rimworld mods and how we work". The agent's list [A], each a proposal:
+
+| Where | The change |
+| --- | --- |
+| **Every interior of ours** | Designed closed first. The Osprey's cabin, the workboat's rooms, the proposed crew room and flying hospital (CB1, CB2) all become users of one service |
+| **Far camps and second maps** | The same ledger could put a mining camp or an outpost map to sleep and settle it on return: the largest performance gain in reach for a player with several maps. A record of its own |
+| **The living region** | A town is already a place that exists as sums with no map. A closed room is the same idea from the player's side; in time one service could describe both |
+| **The machine model** | Gains walk-in machines, shedding by noise, and a plant counted across rooms |
+| **The radio** | Gains a band, a one-way link, and a reason for the slowest mail there is |
+| **Diplomacy** | Gains treaties that are checked by what satellites see, and knowledge that each faction holds with a date |
+| **The rules** | The line "submarines get no walkable interior" now has one exception, in design (`src/PhobosFramework.Vehicles/AGENTS.md`). If rooms that close prove themselves, "every interior is designed closed first" is a rule to propose |
+| **How records are kept** | A hub with a map of what waits on what, and a record for each part, for any design that crosses this many mods |
+| **The kit** | A round-trip check and a replay for any game whose places can be put to sleep |
+
+## Other factions' boats, by the vehicle rule
+
+The rule of 11 Nov 2026 asks what each mechanic does on a vehicle in a raid on us, on one parked at a base we attack, and on one we
+capture.
+
+| Mechanic | In a raid on us | At a base we attack | Captured |
+| --- | --- | --- | --- |
+| Diving, depth, being found (SB38, SB40) | Hers as ours: the same sums both ways | Surfaced at her berth; she may try to leave | Ours to use |
+| Rooms and the ledger (SB1 to SB7) | No map: a ledger made from a plan | The same, until boarded | Her ledger becomes ours, with what her crew built |
+| Her plant, air and stores (Parts C, D) | Sums only | Sums only | As found: perhaps low on food, perhaps damaged |
+| Her tubes (Part H) | Whatever SB61 decides | Loaded tubes are a prize, and a danger if she is wrecked | Hers to refit; other factions learn of it (SB52) |
+| Cost with several about | One sum each a game hour; unmeasured | The same | A second boat of ours |
+
+## Cost to run
+
+Stated first; **nothing here is measured.**
+
+| Work | How often [A] |
+| --- | --- |
+| A closed boat's sums | Once a game hour, a few dozen figures |
+| Finding a vessel (SB40) | Once a game hour for each listener within reach of each vessel; nothing when none is at sea |
+| An open main deck | **One map of about 1,500 cells, for as long as it is open.** Every mod's map parts run on it; ours are to be listed and made to stand down there (40 of them [C]) |
+| A second open room | The same again, smaller. One at a time (SB19) |
+| Closing or opening | Once: lifting a few hundred things off or setting them down, in one go, with the game's own pause for a long job |
+| The census while open | A rare tick's count of one room |
+| Her hull on a colony map | As [the workboat's](working-boats.md#what-vehicle-framework-does-with-a-hull-this-size-code): finding a way costs as any boat's; moving costs by her cells |
+| The world's picture, treaties, knowledge | When something changes, and once a game hour |
+| Nobody owns one, nobody is at sea | **Nothing at all** |
+
+**To be measured first, in this order, each asked for before anything attaches to the owner's game:** the Osprey's cabin with someone
+in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map.
+
+## Settings with their risk
+
+Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
+at risk has its own switch, on unless the risk is high). **No setting exists yet.**
+
+| Behaviour | What can be lost, and how it is seen coming | Grade [A] | Starts |
+| --- | --- | --- | --- |
+| Stale air, hunger, months without daylight | Health and mood, slowly, with stages | Low to moderate | On |
+| Faults in our reactor; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On |
+| Our reactor or a tube can sink her | The boat and those aboard | High | Off, by the rule |
+| Found and sunk by hunters (SB63) | The boat and those aboard; warned by the plot | High | Off by the rule; the owner chose "everything on" for the sea on 4 Dec 2026 and may here too |
+| Boarded at her berth (SB59) | The boat | High | Off, by the rule |
+| Held in another's water (SB55) | The boat for a while, trust | Moderate | On |
+| Another faction firing on the player (SB61) | A colony's heart | Highest | **Open, on the owner's word** |
+| A launch refused at the panel (SB50) | Nothing of the player's | None | No switch |
+
+## Saves and removal
+
+- **Safe to add** to a running colony: nothing exists until she is built.
+- **Her ledger is saved on her**, with a version number. Things and people held in it are saved as the game's gravship saves its own.
+- **Removal is not safe while she is crewed or stocked**: her people and goods are held in her. The uninstall sweep sets everyone
+  ashore and unloads her first, and the README says so plainly. With the mod gone, the Framework still knows how to empty a ledger [A],
+  so a boat's people are not lost with her Def.
+- **Rooms that close, in the Framework**, must load a save whose host mod has gone: the ledger empties to the nearest map of the
+  player's, with a letter.
+
+## The cards
+
+Nine questions wait on the Decisions page (`config/decisions.json`, ids starting `sb-`). Every option is recorded there with the
+agent's lean and why; in short:
+
+| Card | Options | The agent's lean [A] |
+| --- | --- | --- |
+| **How many rooms she is** (SB17) | One deck with the plant aft on the same floor; the main deck and a room for the plant; every compartment its own room | The main deck and a room for the plant: the owner's idea, and the first proof of the bridges |
+| **When she may be open** (SB8, the cost) | Only at a berth or at anchor; whenever she is stopped, at sea too; always, under way too | Whenever she is stopped. The owner's first word was that she closes for long distances |
+| **What our reactor's room is for** (SB25) | Routine work at the hatch by sums, the room for large repairs and accidents; all work inside the room | Routine work at the hatch: "they open only when you open them" |
+| **Where our reactor's building lives** | D'thorga Framework, beside the radioisotope generators; the new mod; Factory Additions | D'thorga Framework |
+| **Must she have Signals and Society?** | Needs it; works with it | Needs it: her signals, treaties and deterrence are her point, and one design is tested instead of two |
+| **Her mod's name** | D'thorga Submarines; D'thorga Naval; D'thorga Undersea | D'thorga Submarines |
+| **Deterrence** (SB53) | Only at sea and unfound (Britain's "continuous at-sea deterrence"); any boat owned counts; no effect on war tension | Only at sea and unfound |
+| **A strike on a place with no map open** (SB49) | Settled by sums on the town's own record; only where a map is open; a map is made for it | By sums, for our living region's towns; an open map is struck as it stands |
+| **Which slice first** | Rooms that close, on the workboat; our reactor as a land power station; the VLF station; our missile in a silo | Rooms that close, after the measurement: the riskiest piece, already designed and wanted for itself |
+
+**Not a card, by the owner's word:** another faction's boat firing on the player (SB61).
+
+## Who chose what
+
+- **The owner (15 Dec 2026):** the boat itself and her purpose; a pocket room fitted out by the player, closed for long distances;
+  research and record only; a scaled hull at a berth; a fixed hull with free decks; a Typhoon-inspired design of our own; SB61 left
+  open; a room of its own for the plant, holding whatever the player builds; her own mod; her own things heavily; to look
+  generations ahead.
+- **The owner, earlier, kept here:** no walkable interiors for submarines (10 Nov), reopened as a thought (22 Nov); every submarine
+  mechanic designed for other factions' boats (10 Nov); extreme decisions have their full price (10 Nov); our own rooms, not Vehicle
+  Map Framework's (3 Dec, card 15 of working boats); honest data, not dice (9 Dec); parallels from real history (15 Dec).
+- **The agent's, for the owner to revise:** everything marked [A]: the ledger, census and settling up; lifting things off as the
+  gravship does; one deck; the five budgets; quiet from the census; siblings and one room at a time; the three bridges; electric
+  drive; the census as the cable; fire needs air; the depth ladder; finding by sums; the standing order; every figure (9 by 45,
+  21 by 62, eight tubes, four on watch); the dependency list; the order of slices; the generations; every risk grade.
+
+## Limits and unknowns
+
+- **No cost is measured.** The whole design rests on a figure nobody has.
+- **Other mods' buildings, lifted off and set down**: the game's gravship does it to them in any Odyssey game, which is the best
+  evidence there is [I]; a mod that never met a gravship may still misbehave. SB6 is the answer, on the owner's list.
+- **A jump within a map**: we found none in the game's path finder by what we know of it [I]; not read line by line.
+- **Whether a room may stay open with its boat on the world map** is shown only by our own cabin in flight [C]; a room of 1,500
+  cells with twenty people is another matter.
+- **How well "burns fuel" can be told from a generator's Def** is untried.
+- **Vehicle Framework and a hull 45 cells long**: its author's own caution is that hulls past 6 or 7 are not officially supported
+  ([quoted here](working-boats.md#how-large-she-can-be)).
+- **How other factions' boats decide** is not designed.
+- **Twenty or more people as one vehicle's riders** has never been tried with our life-aboard rules.
+- **The Workshop was read by titles only**, on one search.
+- **Sources marked "not opened" or "unverified" below** are not to be cited as fact until someone opens them.
+
+## The real boats
+
+All from the sources below; "about" where sources differ. Ours is drawn from the first, at about a quarter of her length [A].
+
+| | Typhoon (Project 941) | Ohio | Borei | Vanguard |
+| --- | --- | --- | --- | --- |
+| Length by beam, metres | about 172 by 23 | 170 by 13 | 170 by 13.5 | 149.9 by 12.8 |
+| Crew | 150 to 160 | 155 | 107 | 135 |
+| Tubes | 20 | 24 (20 since 2017) | 16 | 16 |
+| Reactors | 2 | 1 | 1 | 1 |
+| Patrol | 90 to 120 days and more | 70 to 90 days | about 100 days | planned 99 days |
+| Of note | Two main hulls side by side, five habitable hulls and 19 compartments in all; tubes in two rows ahead of the sail, between the hulls; a sail shaped to break ice; two escape chambers; a gym, a pool and a sauna | Four rebuilt to carry 154 cruise missiles and up to 66 troops, two tubes as chambers for swimmers | | Britain's boat at sea at all times since 1969 is one of four |
+
+## Sources
+
+Read on 15 Dec 2026 unless marked. "Wikipedia" is a secondary source and is named as such; nothing here implies any of these authors
+endorses our design. Our figures are authored unless a row says otherwise.
+
+**The boats.** Typhoon: [Federation of American Scientists, Project 941](https://nuke.fas.org/guide/russia/slbm/941.htm) (hulls,
+compartments, tubes, the sail); [H I Sutton, Covert Shores](https://www.hisutton.com/The-20REAL-20Red-20October-20-20Typhoon-20SSBN.html)
+(the three centre-line hulls, escape chambers, gym, pool and sauna);
+[Wikipedia, Typhoon-class submarine](https://en.wikipedia.org/wiki/Typhoon-class_submarine). A solarium and an aviary are claimed
+only by an enthusiasts' site and are **unverified**. [Wikipedia, Ohio-class submarine](https://en.wikipedia.org/wiki/Ohio-class_submarine)
+and [FAS, SSGN-726](https://man.fas.org/dod-101/sys/ship/ssgn-726.htm) (the rebuilt four);
+[Wikipedia, Borei-class submarine](https://en.wikipedia.org/wiki/Borei-class_submarine);
+[Wikipedia, Vanguard-class submarine](https://en.wikipedia.org/wiki/Vanguard-class_submarine).
+
+**The plant.** Heat after shutdown (about 6.5% of power at shutdown, 1.5% after an hour, 0.4% after a day):
+[Wikipedia, Decay heat](https://en.wikipedia.org/wiki/Decay_heat). The wait before a restart (xenon, peaking about 11 hours after
+shutdown): [Wikipedia, Iodine pit](https://en.wikipedia.org/wiki/Iodine_pit); how naval cores deal with it was **not found**, so our
+wait is authored after the effect in general. Core life of 30 to 40 years:
+[World Nuclear Association, Nuclear-powered ships](https://world-nuclear.org/information-library/non-power-nuclear-applications/transport/nuclear-powered-ships).
+No entry to the reactor compartment while it runs:
+[US Environmental Protection Agency, RadTown](https://www.epa.gov/radtown/nuclear-submarines-and-aircraft-carriers). A shielded tunnel
+past it: **unverified** (a memoir and a forum only). Diesel boats, the snorkel and their short reach submerged:
+[Wikipedia, Submarine snorkel](https://en.wikipedia.org/wiki/Submarine_snorkel),
+[Type XXI submarine](https://en.wikipedia.org/wiki/Type_XXI_submarine).
+
+**Air.** Electrolysis, the amine scrubber, the burner, candles and lithium hydroxide:
+[Wikipedia, Submarine](https://en.wikipedia.org/wiki/Submarine). Candle chemistry:
+[Wikipedia, Chemical oxygen generator](https://en.wikipedia.org/wiki/Chemical_oxygen_generator). HMS Tireless, 2007 (a candle
+contaminated with oil): [UK Ministry of Defence release, on WiredGov](https://www.wired-gov.net/wg/wg-news-1.nsf/0/EE7AA5BE508462CC80257466004C4B98);
+[NASA Engineering and Safety Center bulletin 09-05](https://www.nasa.gov/wp-content/uploads/2015/04/nesctechbulscog09-05final.pdf).
+Carbon dioxide limits aboard: [National Research Council, 2007, hosted by NIOSH](https://www.cdc.gov/niosh/docket/archive/pdfs/NIOSH-125/125-NationalAcademyofSciences2007.pdf).
+Hydrogen from batteries is supported by the Submarine page (its catalyst recombines it); **chlorine from seawater on batteries is
+unverified** (search results only, and the mechanism is disputed).
+
+**Signals and navigation.** VLF (3 to 30 kHz, reaching about 30 metres into the sea, one way) and ELF (a few characters a minute):
+[Wikipedia, Communication with submarines](https://en.wikipedia.org/wiki/Communication_with_submarines),
+[Project ELF](https://en.wikipedia.org/wiki/Project_ELF). Australia's station at North West Cape (19.8 kHz, 1 MW, a central tower of
+387 metres): [Wikipedia, Naval Communication Station Harold E. Holt](https://en.wikipedia.org/wiki/Naval_Communication_Station_Harold_E._Holt);
+no Australian government page was opened. Aircraft with trailed wires: [Wikipedia, TACAMO](https://en.wikipedia.org/wiki/TACAMO).
+Familygrams: [Wikipedia, Familygram](https://en.wikipedia.org/wiki/Familygram). Navigation that must be updated:
+[Wikipedia, Submarine navigation](https://en.wikipedia.org/wiki/Submarine_navigation); that a boat's position error becomes her
+missile's is **unverified** (search results only), and no drift figure was found.
+
+**Accidents and people.** [K-219](https://en.wikipedia.org/wiki/Soviet_submarine_K-219),
+[Kursk](https://en.wikipedia.org/wiki/Kursk_submarine_disaster), [Thresher](https://en.wikipedia.org/wiki/USS_Thresher_(SSN-593)),
+[K-19](https://en.wikipedia.org/wiki/Soviet_submarine_K-19) (all Wikipedia). Satellites launched from a boat:
+[Wikipedia, Shtil'](https://en.wikipedia.org/wiki/Shtil%27). Watches:
+[The Day, New London, 25 Oct 2015, hosted by the State of Connecticut](https://portal.ct.gov/oma/in-the-news/2015-news/submariners-on-new-24-hour-watch-schedule?archived=true).
+That food sets a patrol's length is **unverified** (a search result only); the patrol lengths above are sourced.
+
+**The Cold War.** Survivable forces and the two-crew system: [Wikipedia, Ballistic missile submarine](https://en.wikipedia.org/wiki/Ballistic_missile_submarine).
+Britain's boat always at sea, and four to keep one out:
+[UK Government, Successor submarine programme factsheet](https://www.gov.uk/government/publications/successor-submarine-programme-factsheet/successor-submarine-programme-factsheet).
+Bastions under the ice: [Wikipedia, Bastion (naval)](https://en.wikipedia.org/wiki/Bastion_(naval)). Seabed arrays:
+[Wikipedia, SOSUS](https://en.wikipedia.org/wiki/SOSUS); propellers improved after a spy's reports:
+[Wikipedia, John Anthony Walker](https://en.wikipedia.org/wiki/John_Anthony_Walker); buoys:
+[Wikipedia, Sonobuoy](https://en.wikipedia.org/wiki/Sonobuoy); trailed for 47 days:
+[Wikipedia, USS Lapon](https://en.wikipedia.org/wiki/USS_Lapon_(SSN-661)); satellites that see a launch:
+[Wikipedia, Defense Support Program](https://en.wikipedia.org/wiki/Defense_Support_Program). That a launch from below gives a boat's
+place away was **not found**; SB40 counts it by our own reasoning. Treaties:
+[Arms Control Association, agreements at a glance](https://www.armscontrol.org/factsheets/us-russian-nuclear-arms-control-agreements-glance);
+[US Department of State, Office of the Historian, SALT](https://history.state.gov/milestones/1969-1976/salt);
+[Wikipedia, National technical means of verification](https://en.wikipedia.org/wiki/National_technical_means_of_verification);
+[Wikipedia, Anti-Ballistic Missile Treaty](https://en.wikipedia.org/wiki/Anti-Ballistic_Missile_Treaty). Sweden, 1981:
+[Wikipedia, Soviet submarine S-363](https://en.wikipedia.org/wiki/Soviet_submarine_S-363). Two keys:
+[Wikipedia, Two-man rule](https://en.wikipedia.org/wiki/Two-man_rule); the letters:
+[Wikipedia, Letters of last resort](https://en.wikipedia.org/wiki/Letters_of_last_resort); 1962:
+[National Security Archive, George Washington University](https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis).
+The mutiny of 1975: [Wikipedia, Soviet frigate Storozhevoy](https://en.wikipedia.org/wiki/Soviet_frigate_Storozhevoy). The raising of
+1974: [Wikipedia, Project Azorian](https://en.wikipedia.org/wiki/Project_Azorian). New Zealand:
+[Wikipedia, New Zealand nuclear-free zone](https://en.wikipedia.org/wiki/New_Zealand_nuclear-free_zone),
+[ANZUS](https://en.wikipedia.org/wiki/ANZUS). A neighbour's concern: [Dawn, 8 Nov 2018](https://www.dawn.com/news/1444377). Peace
+camps: [Wikipedia, Faslane Peace Camp](https://en.wikipedia.org/wiki/Faslane_Peace_Camp). Short flights from close to a coast:
+[Gronlund and Wright, Science and Global Security 3, 1992](https://scienceandglobalsecurity.org/archive/1992/06/depressed_trajectory_slbms_a_t.html)
+(the abstract only; no figure in minutes was found).
+
+**Code.** The game's 1.7 build and Vehicle Framework by SmashPhil, read with `scripts/query-code.py` from decompiles kept in
+`.local/`, never committed, and described in our own words. Vehicle Map Framework by OELS as weighed in
+[working boats](working-boats.md#vehicle-map-framework-weighed).

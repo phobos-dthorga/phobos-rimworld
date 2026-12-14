@@ -637,6 +637,9 @@ say so. Either way **nothing of ours may break beside it**: WB40 leaves its ship
 
 ### Rooms that close (WB35)
 
+**15 Dec 2026:** [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8) takes these rooms further (design
+only): things lifted off as the game's gravship does instead of packed, a census that runs her while closed, and one service for any host.
+
 **What we have.** The Osprey's walk-in cabin is a **pocket map**, one of the game's small maps that lie on no world tile. Ours is made when the first person
 walks in and removed soon after the last one leaves, laid out afresh from the Def each time, so **nothing about the room is kept**
 ([how](systems/camping-and-life-aboard.md#walk-in-cabins)) [code]. There is no order to close it. **Her rooms need three new things: memory, an order, and work

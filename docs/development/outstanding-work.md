@@ -290,6 +290,17 @@ The owner asked whether walk-in cabins belong anywhere else, then asked for the 
 | CB1 | A crew room on the Goliath (Vanilla Vehicles Expanded), bunks then a workbench | Vehicles | Write down for later | Open, after CB0 |
 | CB2 | A flying hospital on the C-17, litters in its hold; first check its author's updates for an interior of their own | Vehicles | Write down for later | Open, after CB0 and the author's updates |
 
+## The strategic submarine (15 Dec 2026)
+
+The owner asked for a design, research and record only ([the hub record](strategic-submarine.md), rows SB1 to SB72). **Nothing is built,
+and nothing starts without the owner's word**; other submarine building stays set aside.
+
+| # | Item | Mod | Owner's decision | Status |
+| --- | --- | --- | --- | --- |
+| SB-A | **Nine cards on the Decisions page** (ids `sb-`): her rooms, when she may be open, the reactor's room and its home, whether she needs Signals and Society, her mod's name, deterrence, a strike where no map is open, which slice first | docs | Asked 15 Dec 2026 | Open, the owner's answers |
+| SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a larger room and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open, after CB0 |
+| SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Open, not a card |
+
 ## Garage and fleet tools (from 8 Nov 2026)
 
 The design is [the vehicle garage and fleet tools](archive/vehicle-stations.md#the-vehicle-garage-and-fleet-tools-design-8-nov-2026).

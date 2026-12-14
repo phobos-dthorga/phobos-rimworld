@@ -6,6 +6,10 @@ tested in game** as merged mods. The player guides are [D'thorga Medical](../../
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps its history.
 
+**15 Dec 2026, a new mod by the owner's decision:** the strategic submarine is to be "its own, fully dedicated, mod". Its reason under
+"Fewer, broader mods": different hard dependencies, and a weight of art and code other mods' players should not carry
+([her own mod](strategic-submarine.md#her-own-mod)). Nothing of it exists yet.
+
 ## The decision
 
 | | Before (11 mods) | After (6 mods) |

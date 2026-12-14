@@ -52,6 +52,8 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
 - **Design every submarine mechanic for enemy submarines** (owner, 10 Nov 2026: coming "not later, but very soon"). Each mechanic works for any
   faction's boat, costs little per hull with several hostile ones on a map, and never shows the player what their own crew could not know.
   Submarines get no walkable gravship-style interior, because of its performance cost; our own interfaces and mechanics stand in for it.
+  **One exception, in design only** (owner, 15 Dec 2026): the strategic submarine's rooms, which close and then cost nothing
+  (`docs/development/strategic-submarine.md`); nothing of it is built, and the rule stands for every other boat.
   `docs/development/submarine-framework.md` lists what already works for a hostile boat and what is missing.
 - **Vehicle parts are ours, and other mods' are substitutes** (owner, 9 Nov 2026, reversing "providers first"): our part items always
   exist in D'thorga Framework and set what a repair costs, whichever mods are installed; RimThunder's and Vanilla Vehicles Expanded's
@@ -64,4 +66,5 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   and even partially retire it out of view for now"): no new submarine features or reviews until the owner picks it up again. The
   Seabed Crawler is off the build menu and its parts off the bench, and its research tab is out of view in a colony that never started
   it ("visible for colonies with pre-existing data"). Nothing is removed: a boat already built keeps working, and a fix to something
-  broken is still fine when the owner reports it.
+  broken is still fine when the owner reports it. **The strategic submarine is open as a record only** (owner, 15 Dec 2026: "strictly a
+  research and record purview"): `docs/development/strategic-submarine.md`; building any of it still waits for the owner's word.

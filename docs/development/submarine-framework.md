@@ -103,6 +103,9 @@ Two things needed no patch. Caravan buttons and text come from a `WorldObjectCom
 
 ## Ready for enemy submarines?
 
+**15 Dec 2026:** [the strategic submarine](strategic-submarine.md) is designed on top of this record (design only): its depth ladder
+takes up next slice 5, its batteries next slice 2, and its closed boat is how another faction's boat is held.
+
 **Owner, 10 Nov 2026: enemy submarines are coming "not later, but very soon", and everything from now on is designed with them in mind.** Every mechanic must work for any faction's boat, cost little per hull with several hostile ones on a map, and never show the player what their own crew could not know. Read from our code on 10 Nov 2026; nothing here is tested in game.
 
 | Piece | Works for a hostile boat? | What is missing |
