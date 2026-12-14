@@ -5,8 +5,8 @@ docs" built diplomacy step 1 (Signals and Society 0.480.0, Framework 0.694.0) an
 that builds them.
 
 **Status (15 Dec 2026):** territories are designed in full (TE1 to TE17, the owner's seven answers T1 to T7, in
-[territories.md](territories.md)); none of it is built yet. **Building waits for the owner's go**: this hand-off prepares it and does not
-give it. **Check first** for another session already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`),
+[territories.md](territories.md)); none of it is built yet. **The owner gave the go** (15 Dec 2026: "Create a handoff for another session to get
+going with building territories, please"): build it, in the two commits below. **Check first** for another session already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`),
 `git log --oneline -20`, and the record's status line.
 
 ## Read first
