@@ -60,19 +60,19 @@ answered:
 - **The page's look**: the kit's pages and buttons (`ClientsPage` in `ClientStatesUI.cs` is the pattern), every button with an icon, every
   greyed one with its reason.
 
-## Answer these first: the bug hunt's cards (14 Dec 2026)
+## The bug hunt's answers, already built (15 Dec 2026)
 
-A bug hunt over the past days' work ([bug-hunt-2026-12-14.md](bug-hunt-2026-12-14.md)) fixed 21 faults, the wars and client states among
-them (Framework 0.688.2, Signals and Society 0.475.2), and left questions on the Decisions page. **Five touch this step**; read the owner's
-answers (`python -m phobos_modkit decisions list --root ../../..`) and act on them, or leave them be if still waiting:
+A bug hunt over the past days' work ([bug-hunt-2026-12-14.md](bug-hunt-2026-12-14.md)) left ten questions. **The owner answered all
+ten, and their answers are built** (Framework 0.688.4, Signals and Society 0.475.3, commit 72e79a4dd). **Five touch this step**:
+design to them, as they stand now:
 
-| Card | Why it matters to step 1 |
-| --- | --- |
-| `bh-declare-hostile` | Whether the colony may declare on a faction already hostile: the same question as "may a treaty be proposed to a hostile faction" |
-| `bh-colony-war-truce` | A World War's truce ending a war of the colony's own: treaties after a truce |
-| `bh-foe-in-own-bloc` | The colony's foe drawn into its own bloc: alliances must not make the same tangle |
-| `bh-occupied-client` | A client whose towns are all occupied: WA11's joining and staying out |
-| `bh-handon-calls` | A client town handed on, and its open calls: the ledger's calls answered or ignored |
+| Card | The owner's answer, as built | What it means for step 1 |
+| --- | --- | --- |
+| `bh-declare-hostile` | The colony may declare a war of ours on a faction already hostile; plain hostility is not a war | A treaty may be proposed to a hostile faction too, and non-aggression is how hostility ends without a war |
+| `bh-colony-war-truce` | A war of the colony's with the other bloc ends with the World War's peace, on close terms: towns back, goodwill back, a letter | Treaties may be offered after that peace, as after any other |
+| `bh-foe-in-own-bloc` | A faction at war with the colony is never drawn into the colony's bloc; it goes to the other side | An alliance must never pull the colony's foe onto its side either |
+| `bh-occupied-client` | A client whose towns are all occupied stays a client until the peace | WA11: such a client counts on the colony's side but has no towns to call up or fight from |
+| `bh-handon-calls` | A client town handed to another client takes its open calls and set-aside goods with it | The ledger's calls follow the town: an answered or ignored call is booked to the client that holds it then |
 
 ## What is built that step 1 stands on
 
@@ -115,7 +115,7 @@ answers (`python -m phobos_modkit decisions list --root ../../..`) and act on th
 - **Another session's unfinished work can fail your gate** (a build break, an unmapped seen key): message its session and agree an order;
   never edit their files. If yours blocks theirs, park it (a patch in the scratchpad) and put it back with its evidence rows and test rows
   together, so the tree passes at once.
-- **Versions move fast** (Framework 0.688.2, Signals and Society 0.475.2 when this was written). Take the next free ones with a claim
+- **Versions move fast** (Framework 0.689.1, Signals and Society 0.476.1 by 15 Dec 2026). Take the next free ones with a claim
   (`claims take "phobos-rimworld Framework 0.X.0" --by <session>`), test rows too, set them with `python scripts/release.py constants --set
   ... --expect ... --apply`, and fetch again just before committing. Release the claims once pushed.
 - **Python from script files only**: the owner's guard blocks `python -` (it has filled the disk twice). Write a script with the Write tool,
