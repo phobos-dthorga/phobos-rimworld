@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.681.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Aircraft kept off the ground can land at a relay mast** (the owner's report of 14 Dec 2026: the C-17 "has nothing it can do at Relay
+  mast"). A mark on the world map with no map of its own (a relay mast, a caravan, a traveller) now offers Land here and wait, as an open
+  tile does, behind Aircraft kept off the ground may attack and land. Other aircraft already could.
+
 ## [0.681.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

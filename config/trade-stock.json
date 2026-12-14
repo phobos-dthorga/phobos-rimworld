@@ -1,0 +1,871 @@
+{
+  "game": "rimworld",
+  "description": "Who sells each of our goods, or why nobody does (the owner's plan of 14 Dec 2026: our items at traders across the world, as a regular part of making each one). Run: python -m phobos_modkit trade-stock list --root ../../.. from external/phobos-modkit/python. A new item fails the gate until it has a row here.",
+  "entries": {
+    "PhobosAsphalt": {
+      "undecided": true
+    },
+    "PhobosLiquidOxygen": {
+      "undecided": true
+    },
+    "PhobosRocketKerosene": {
+      "undecided": true
+    },
+    "PhobosFarming_Seed": {
+      "sellers": [
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "stocked by PhobosFarming's Traders_Seed.xml (owner, 20 Nov 2026: \"bulk traders\")"
+    },
+    "PhobosFarming_WoodChips": {
+      "undecided": true
+    },
+    "PhobosArmouredPane": {
+      "undecided": true
+    },
+    "PhobosCamp_Heater": {
+      "undecided": true
+    },
+    "PhobosCamp_KitchenBox": {
+      "undecided": true
+    },
+    "PhobosCamp_Lantern": {
+      "undecided": true
+    },
+    "PhobosCamp_PoleLight": {
+      "undecided": true
+    },
+    "PhobosCamp_SleepInducer": {
+      "undecided": true
+    },
+    "PhobosCamp_Stool": {
+      "undecided": true
+    },
+    "PhobosCamp_Swag": {
+      "undecided": true
+    },
+    "PhobosCamp_Table": {
+      "undecided": true
+    },
+    "PhobosFramework_LineTransformer": {
+      "undecided": true
+    },
+    "PhobosFramework_Radioisotope1200W": {
+      "undecided": true
+    },
+    "PhobosFramework_Radioisotope150W": {
+      "undecided": true
+    },
+    "PhobosFramework_Radioisotope300W": {
+      "undecided": true
+    },
+    "PhobosFramework_Radioisotope600W": {
+      "undecided": true
+    },
+    "PhobosFramework_WoodPulp": {
+      "undecided": true
+    },
+    "PhobosGlassPane": {
+      "undecided": true
+    },
+    "PhobosGlassSand": {
+      "undecided": true
+    },
+    "PhobosIdentity_Effects": {
+      "undecided": true
+    },
+    "PhobosLaminatedPane": {
+      "undecided": true
+    },
+    "PhobosPlasticFilm": {
+      "undecided": true
+    },
+    "PhobosPotash": {
+      "undecided": true
+    },
+    "PhobosQuicklime": {
+      "sellers": [
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "stocked by PhobosFarming's Traders_Soil.xml"
+    },
+    "PhobosSodaAsh": {
+      "undecided": true
+    },
+    "PhobosSoilTestKit": {
+      "sellers": [
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "stocked by PhobosFarming's Traders_Soil.xml"
+    },
+    "PhobosUrea": {
+      "sellers": [
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "stocked by PhobosFarming's Traders_Soil.xml"
+    },
+    "PhobosVehicleSystems_AwningRoll": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_AwningWallKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_BoosterPack": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_CabStereoKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_CamperKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_CargoNet": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_CountermeasureCartridge": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_CrewWaterTankKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_DeckTentKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_EarlyWarningDomeKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_ExtinguisherKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_ExtinguisherRefill": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_FireBucket": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_FridgeUnit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_GroundRadarMastKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_HouseBatteryLithiumUnit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_HouseBatteryUnit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_JumpStartKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_PowerInverter": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_ReadingLightKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_RearTentKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_RoofTentKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_SalvagedParts": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_SideFlyKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_SlingSet": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_SolarPanelKit": {
+      "undecided": true
+    },
+    "PhobosVehicleSystems_SuppressantBottle": {
+      "undecided": true
+    },
+    "PhobosVehicles_BrakePadSet": {
+      "undecided": true
+    },
+    "PhobosVehicles_ClutchKit": {
+      "undecided": true
+    },
+    "PhobosVehicles_DriveBelt": {
+      "undecided": true
+    },
+    "PhobosVehicles_DrivetrainKit": {
+      "undecided": true
+    },
+    "PhobosVehicles_ElectricMotor": {
+      "undecided": true
+    },
+    "PhobosVehicles_ElectricalKit": {
+      "undecided": true
+    },
+    "PhobosVehicles_EngineAssembly": {
+      "undecided": true
+    },
+    "PhobosVehicles_FlightComputer": {
+      "undecided": true
+    },
+    "PhobosVehicles_HotSectionKit": {
+      "undecided": true
+    },
+    "PhobosVehicles_HydraulicActuator": {
+      "undecided": true
+    },
+    "PhobosVehicles_MembraneCartridge": {
+      "undecided": true
+    },
+    "PhobosVehicles_PartsBench": {
+      "undecided": true
+    },
+    "PhobosVehicles_ReductionGearbox": {
+      "undecided": true
+    },
+    "PhobosVehicles_ServiceKit": {
+      "undecided": true
+    },
+    "PhobosVehicles_Transmission": {
+      "undecided": true
+    },
+    "PhobosVehicles_TuningRig": {
+      "undecided": true
+    },
+    "PhobosVehicles_TurbineAssembly": {
+      "undecided": true
+    },
+    "PhobosVehicles_TurbineBlades": {
+      "undecided": true
+    },
+    "PhobosVehicles_TyreSet": {
+      "undecided": true
+    },
+    "PhobosVisionBlock": {
+      "undecided": true
+    },
+    "Phobos_AnkleBraces": {
+      "undecided": true
+    },
+    "Phobos_CargoParachute": {
+      "undecided": true
+    },
+    "Phobos_DropZoneMarker": {
+      "undecided": true
+    },
+    "Phobos_GuidedCargoParachute": {
+      "undecided": true
+    },
+    "Phobos_HeavyDropRig": {
+      "undecided": true
+    },
+    "Phobos_PersonnelParachute": {
+      "undecided": true
+    },
+    "Phobos_RiggersTable": {
+      "undecided": true
+    },
+    "Phobos_SpentCargoParachute": {
+      "undecided": true
+    },
+    "Phobos_SpentDropPlatform": {
+      "undecided": true
+    },
+    "Phobos_SpentParachute": {
+      "undecided": true
+    },
+    "Phobos_Tape": {
+      "undecided": true
+    },
+    "Phobos_TapeWallet": {
+      "undecided": true
+    },
+    "PhobosMedical_AnaesthesiaMachine": {
+      "undecided": true
+    },
+    "PhobosMedical_BedsideOxygenStand": {
+      "undecided": true
+    },
+    "PhobosMedical_BronchodilatorVial": {
+      "undecided": true
+    },
+    "PhobosMedical_BurnDressing": {
+      "undecided": true
+    },
+    "PhobosMedical_BurnUnitBed": {
+      "undecided": true
+    },
+    "PhobosMedical_DecompressionKit": {
+      "undecided": true
+    },
+    "PhobosMedical_FieldOxygenKit": {
+      "undecided": true
+    },
+    "PhobosMedical_FluidsKit": {
+      "undecided": true
+    },
+    "PhobosMedical_GasAlarm": {
+      "undecided": true
+    },
+    "PhobosMedical_HyperbaricChamber": {
+      "undecided": true
+    },
+    "PhobosMedical_IntubationKit": {
+      "undecided": true
+    },
+    "PhobosMedical_ManualResuscitator": {
+      "undecided": true
+    },
+    "PhobosMedical_Nebuliser": {
+      "undecided": true
+    },
+    "PhobosMedical_OxygenConcentrator": {
+      "undecided": true
+    },
+    "PhobosMedical_OxygenTrolley": {
+      "undecided": true
+    },
+    "PhobosMedical_SafetyShower": {
+      "undecided": true
+    },
+    "PhobosMedical_Steriliser": {
+      "undecided": true
+    },
+    "PhobosMedical_VaccineBacterial": {
+      "undecided": true
+    },
+    "PhobosMedical_VaccineProtozoan": {
+      "undecided": true
+    },
+    "PhobosMedical_VaccineViral": {
+      "undecided": true
+    },
+    "PhobosMedical_VaccineWorms": {
+      "undecided": true
+    },
+    "PhobosMedical_Ventilator": {
+      "undecided": true
+    },
+    "PhobosRadiation_Antiemetic": {
+      "undecided": true
+    },
+    "PhobosRadiation_MarrowStimulant": {
+      "undecided": true
+    },
+    "PhobosRadiation_PrussianBlue": {
+      "undecided": true
+    },
+    "PhobosRadio_AlmanacBook": {
+      "undecided": true
+    },
+    "PhobosRadio_AwardPaper": {
+      "undecided": true
+    },
+    "PhobosRadio_BandJammer": {
+      "undecided": true
+    },
+    "PhobosRadio_BandJammerLight": {
+      "undecided": true
+    },
+    "PhobosRadio_BarrageJammer": {
+      "undecided": true
+    },
+    "PhobosRadio_BarrageJammerLight": {
+      "undecided": true
+    },
+    "PhobosRadio_BaseStation": {
+      "undecided": true
+    },
+    "PhobosRadio_Beacon": {
+      "undecided": true
+    },
+    "PhobosRadio_BookCopy": {
+      "undecided": true
+    },
+    "PhobosRadio_BounceArray": {
+      "undecided": true
+    },
+    "PhobosRadio_CarbonPaper": {
+      "undecided": true
+    },
+    "PhobosRadio_CoatingBench": {
+      "undecided": true
+    },
+    "PhobosRadio_CodeBook": {
+      "undecided": true
+    },
+    "PhobosRadio_DataRelayPostUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_DataRelayUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_DataSwitch": {
+      "undecided": true
+    },
+    "PhobosRadio_Desktop": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole10Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole10Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole12Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole12Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole15Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole15Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole160Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole160Short": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole160Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole17Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole17Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole20Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole20Short": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole20Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole30Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole30Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole40Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole40Short": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole40Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole80Flat": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole80Short": {
+      "undecided": true
+    },
+    "PhobosRadio_Dipole80Vee": {
+      "undecided": true
+    },
+    "PhobosRadio_DualBandUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_Expedition": {
+      "undecided": true
+    },
+    "PhobosRadio_GazetteCopy": {
+      "undecided": true
+    },
+    "PhobosRadio_GazetteFile": {
+      "undecided": true
+    },
+    "PhobosRadio_GroundStationUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_HandBeam": {
+      "undecided": true
+    },
+    "PhobosRadio_HandheldUHF": {
+      "undecided": true
+    },
+    "PhobosRadio_HandheldVHF": {
+      "undecided": true
+    },
+    "PhobosRadio_HeavyLinearAmplifier": {
+      "undecided": true
+    },
+    "PhobosRadio_HfCompactUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_HfInvertedL": {
+      "undecided": true
+    },
+    "PhobosRadio_HfLongWire": {
+      "undecided": true
+    },
+    "PhobosRadio_HfMobileUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_HfRackUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_HfStation": {
+      "undecided": true
+    },
+    "PhobosRadio_HfVertical": {
+      "undecided": true
+    },
+    "PhobosRadio_HfYagi": {
+      "undecided": true
+    },
+    "PhobosRadio_JammerConsole": {
+      "undecided": true
+    },
+    "PhobosRadio_JointCase": {
+      "undecided": true
+    },
+    "PhobosRadio_JointPaper": {
+      "undecided": true
+    },
+    "PhobosRadio_Lampblack": {
+      "undecided": true
+    },
+    "PhobosRadio_Laptop": {
+      "undecided": true
+    },
+    "PhobosRadio_LinearAmplifier": {
+      "undecided": true
+    },
+    "PhobosRadio_Mailbag": {
+      "undecided": true
+    },
+    "PhobosRadio_Manpack": {
+      "undecided": true
+    },
+    "PhobosRadio_Mast": {
+      "undecided": true
+    },
+    "PhobosRadio_MedicalChest": {
+      "undecided": true
+    },
+    "PhobosRadio_Microwave10Unit": {
+      "undecided": true
+    },
+    "PhobosRadio_Microwave24Unit": {
+      "undecided": true
+    },
+    "PhobosRadio_Microwave4ScatterUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_Microwave6Unit": {
+      "undecided": true
+    },
+    "PhobosRadio_MicrowaveDish": {
+      "undecided": true
+    },
+    "PhobosRadio_MicrowaveDishLarge": {
+      "undecided": true
+    },
+    "PhobosRadio_MissileLongRange": {
+      "undecided": true
+    },
+    "PhobosRadio_MissileMediumRange": {
+      "undecided": true
+    },
+    "PhobosRadio_MissileShortRange": {
+      "undecided": true
+    },
+    "PhobosRadio_NewsRack": {
+      "undecided": true
+    },
+    "PhobosRadio_Newsprint": {
+      "undecided": true
+    },
+    "PhobosRadio_PackedWireAntenna": {
+      "undecided": true
+    },
+    "PhobosRadio_PaperFolder": {
+      "undecided": true
+    },
+    "PhobosRadio_ParaffinWax": {
+      "undecided": true
+    },
+    "PhobosRadio_PartCoolerLiquid": {
+      "undecided": true
+    },
+    "PhobosRadio_PartCoolerStock": {
+      "undecided": true
+    },
+    "PhobosRadio_PartCoolerTower": {
+      "undecided": true
+    },
+    "PhobosRadio_PartGraphicsCard": {
+      "undecided": true
+    },
+    "PhobosRadio_PartHardDisk": {
+      "undecided": true
+    },
+    "PhobosRadio_PartMemoryLarge": {
+      "undecided": true
+    },
+    "PhobosRadio_PartMemorySmall": {
+      "undecided": true
+    },
+    "PhobosRadio_PartNetworkCard": {
+      "undecided": true
+    },
+    "PhobosRadio_PartProcessorFast": {
+      "undecided": true
+    },
+    "PhobosRadio_PartProcessorPlain": {
+      "undecided": true
+    },
+    "PhobosRadio_PartSolidState": {
+      "undecided": true
+    },
+    "PhobosRadio_PartSupplyLarge": {
+      "undecided": true
+    },
+    "PhobosRadio_PartSupplyMedium": {
+      "undecided": true
+    },
+    "PhobosRadio_PartSupplySmall": {
+      "undecided": true
+    },
+    "PhobosRadio_PartTapeModern": {
+      "undecided": true
+    },
+    "PhobosRadio_PartTapeOld": {
+      "undecided": true
+    },
+    "PhobosRadio_PilotRadio": {
+      "undecided": true
+    },
+    "PhobosRadio_PilotRadioMilitary": {
+      "undecided": true
+    },
+    "PhobosRadio_PrintingInk": {
+      "undecided": true
+    },
+    "PhobosRadio_QslCard": {
+      "undecided": true
+    },
+    "PhobosRadio_QslCertificate": {
+      "undecided": true
+    },
+    "PhobosRadio_QslWall": {
+      "undecided": true
+    },
+    "PhobosRadio_RadarSiteHf": {
+      "undecided": true
+    },
+    "PhobosRadio_RadioTerminal": {
+      "undecided": true
+    },
+    "PhobosRadio_RecordedLesson": {
+      "undecided": true
+    },
+    "PhobosRadio_RelayPostUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_RelayUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_RemoteTurretGun": {
+      "undecided": true
+    },
+    "PhobosRadio_RocketTelemetryRadio": {
+      "undecided": true
+    },
+    "PhobosRadio_SSTVKit": {
+      "undecided": true
+    },
+    "PhobosRadio_Satellite": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteBigDish": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteDish": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteGeo": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteLinear": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteMail": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteMailRadio": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteMailRadioBigDish": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteMailRadioGeo": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteManpack": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteMissile": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteRecon": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteReconDownlinkX": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteReconRadio": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteTelescope": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteTransponder": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteTransponderBigDish": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteTransponderGeo": {
+      "undecided": true
+    },
+    "PhobosRadio_SatelliteTransponderLinear": {
+      "undecided": true
+    },
+    "PhobosRadio_ServerRack": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadio": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadioEmpire": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadioEmpireMain": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadioMain": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadioSpacer": {
+      "undecided": true
+    },
+    "PhobosRadio_SettlementRadioSpacerMain": {
+      "undecided": true
+    },
+    "PhobosRadio_ShipAisSet": {
+      "undecided": true
+    },
+    "PhobosRadio_ShipNavtexReceiver": {
+      "undecided": true
+    },
+    "PhobosRadio_ShipSet": {
+      "undecided": true
+    },
+    "PhobosRadio_SkyAntenna": {
+      "undecided": true
+    },
+    "PhobosRadio_SkyAntennaLarge": {
+      "undecided": true
+    },
+    "PhobosRadio_SstvPrint": {
+      "undecided": true
+    },
+    "PhobosRadio_Stencil": {
+      "undecided": true
+    },
+    "PhobosRadio_StencilSheet": {
+      "undecided": true
+    },
+    "PhobosRadio_TapeCase": {
+      "undecided": true
+    },
+    "PhobosRadio_TapeRecorder": {
+      "undecided": true
+    },
+    "PhobosRadio_TapeShelf": {
+      "undecided": true
+    },
+    "PhobosRadio_TrackingBeam": {
+      "undecided": true
+    },
+    "PhobosRadio_TrackingBeamHeavy": {
+      "undecided": true
+    },
+    "PhobosRadio_TypewriterDesk": {
+      "undecided": true
+    },
+    "PhobosRadio_ValleyBounceUnit": {
+      "undecided": true
+    },
+    "PhobosRadio_WetPaper": {
+      "undecided": true
+    },
+    "PhobosRadio_Whip": {
+      "undecided": true
+    },
+    "PhobosRadio_WhipFullSize": {
+      "undecided": true
+    },
+    "PhobosRadio_WorkedDrawings": {
+      "undecided": true
+    },
+    "PhobosMeal_PasteBakeFine": {
+      "undecided": true
+    },
+    "PhobosMeal_PasteBakeSimple": {
+      "undecided": true
+    },
+    "PhobosVehicles_AnalyserBench": {
+      "undecided": true
+    },
+    "PhobosVehicles_BottomingWheelSet": {
+      "undecided": true
+    },
+    "PhobosVehicles_HydrophoneArray": {
+      "undecided": true
+    },
+    "PhobosVehicles_LaboratoryFittings": {
+      "undecided": true
+    },
+    "PhobosVehicles_LaboratoryHullSection": {
+      "undecided": true
+    },
+    "PhobosVehicles_ScrubberRack": {
+      "undecided": true
+    },
+    "PhobosVehicles_SensorSail": {
+      "undecided": true
+    },
+    "PhobosVehicles_SonarTransducer": {
+      "undecided": true
+    },
+    "PhobosVehicles_SpallLinerPanel": {
+      "undecided": true
+    },
+    "PhobosWaterTap_BottleTap": {
+      "undecided": true
+    },
+    "PhobosWeather_Barometer": {
+      "undecided": true
+    },
+    "PhobosWeather_Screen": {
+      "undecided": true
+    }
+  }
+}

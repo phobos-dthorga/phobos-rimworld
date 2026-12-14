@@ -19,12 +19,18 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class AircraftDestinations
 {
-    /// <summary>What the target is: a tile with nothing on it, a town, or another place.</summary>
+    /// <summary>
+    /// What the target is: a tile with nothing on it, a town, a place with a map, or a mark with none (the owner's report of 14 Dec 2026: the
+    /// C-17 could not land at a relay mast). As Vehicle Framework sorts them: what is not a map's place is landed on as its tile, unless it is
+    /// in space, where Vehicle Framework offers nothing.
+    /// </summary>
     public static DestinationKind Kind(GlobalTargetInfo target) => target.WorldObject switch
     {
         null => DestinationKind.OpenTile,
         Settlement => DestinationKind.Town,
-        _ => DestinationKind.OtherPlace,
+        MapParent => DestinationKind.OtherPlace,
+        { } mark when mark.def.GetModExtension<SpaceObjectDefModExtension>() != null => DestinationKind.OtherPlace,
+        _ => DestinationKind.MarkOnTile,
     };
 
     /// <summary>Whether the world's own ground is open at the tile: not mountains or water, and not in orbit.</summary>

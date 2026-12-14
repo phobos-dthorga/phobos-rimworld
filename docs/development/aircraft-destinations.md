@@ -31,6 +31,10 @@ across the world as a caravan) and over only a better refusal.
 - **Land here on an open tile**: Vehicle Framework's own landing to a caravan (`ArrivalAction_LandToCaravan`). The caravan stands on a
   tile closed to it, so it cannot drive; it can take off, make camp (D'thorga's vehicle camp) or have its people step out, which Vehicle
   Framework allows on any tile the world itself does not close.
+- **Land here at a mark with no map of its own** (Framework 0.681.1; the owner's report of 14 Dec 2026: the C-17 "has nothing it can do
+  at Relay mast"): a relay mast, a caravan or a traveller is not a map's place, and Vehicle Framework lands on its tile as on an open one
+  ("Form caravan here", only where its grid is open). So this rule offers the same landing there. A mark in space still gets nothing, as
+  in Vehicle Framework.
 - **Never a silent refusal**: where an aircraft of the player's has no choice at a target, the targeter fails with a reason beside the
   mouse (`AircraftDestinationRule.Refusal`): the ground is mountains or water; the place was left too lately; it cannot land on open
   ground; or it has nothing it can do at the place. This holds for every aircraft, whatever made the list empty.

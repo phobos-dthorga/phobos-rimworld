@@ -7,8 +7,13 @@ public enum DestinationKind
     OpenTile,
     /// <summary>Another faction's town (or the player's own, which is never attacked).</summary>
     Town,
-    /// <summary>Anything else: a quest site, a camp, a caravan, a ruin.</summary>
+    /// <summary>A place with a map of its own, or one to be made: a quest site, a camp, a ruin.</summary>
     OtherPlace,
+    /// <summary>
+    /// A mark on a tile with no map of its own: a relay mast, a caravan, a traveller (Framework 0.681.1). Vehicle Framework lands on its tile
+    /// as on an open one, so this rule does too.
+    /// </summary>
+    MarkOnTile,
 }
 
 /// <summary>The destination this rule adds where Vehicle Framework offered none for the aircraft's own ground rule.</summary>
@@ -57,7 +62,7 @@ public static class AircraftDestinationRule
         return kind switch
         {
             DestinationKind.Town => attackable && !tooSoon ? DestinationAdd.AttackTown : DestinationAdd.None,
-            DestinationKind.OpenTile => DestinationAdd.LandHere,
+            DestinationKind.OpenTile or DestinationKind.MarkOnTile => DestinationAdd.LandHere,
             _ => DestinationAdd.None,
         };
     }
@@ -70,6 +75,6 @@ public static class AircraftDestinationRule
     {
         if (!worldGroundOpen) return DestinationRefusal.Ground;
         if (tooSoon) return DestinationRefusal.TooSoon;
-        return kind == DestinationKind.OpenTile ? DestinationRefusal.OpenGround : DestinationRefusal.NothingAtPlace;
+        return kind is DestinationKind.OpenTile or DestinationKind.MarkOnTile ? DestinationRefusal.OpenGround : DestinationRefusal.NothingAtPlace;
     }
 }

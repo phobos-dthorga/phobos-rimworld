@@ -22,6 +22,14 @@ public class AircraftDestinationRuleTests
     }
 
     [Fact]
+    public void AMarkWithNoMapOfItsOwnIsLandedOnAsItsTile()
+    {
+        // The owner's report of 14 Dec 2026: the C-17 had nothing it could do at a relay mast.
+        Assert.Equal(DestinationAdd.LandHere, ClosedByItsOwnRule(DestinationKind.MarkOnTile));
+        Assert.Equal(DestinationRefusal.OpenGround, AircraftDestinationRule.Refusal(DestinationKind.MarkOnTile, true, false));
+    }
+
+    [Fact]
     public void ATownThatCannotBeAttackedOrWasLeftLatelyGetsNothing()
     {
         Assert.Equal(DestinationAdd.None, ClosedByItsOwnRule(DestinationKind.Town, attackable: false));
