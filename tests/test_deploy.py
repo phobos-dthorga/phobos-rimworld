@@ -424,6 +424,18 @@ class WelcomeFilesTests(unittest.TestCase):
             self.assertFalse((Path(ROOT) / 'mods' / mod / 'Defs' / 'PhobosWorkshopNews.xml').exists(), mod)
             self.assertFalse((Path(ROOT) / 'mods' / mod / 'Defs' / 'PhobosSetupFeatures.xml').exists(), mod)
 
+    def test_the_install_comparison_leaves_the_files_out(self):
+        # The Mods page showed both files as "removed" from every mod after an install (the owner's screen note of 14 Dec 2026):
+        # every file only an install writes must be named in config/installs.json's installOnly, which matches by file name.
+        import json
+        from fnmatch import fnmatch
+        install_only = json.loads((Path(ROOT) / 'config' / 'installs.json').read_text(encoding='utf-8'))['installOnly']
+        for mod in deploy.all_mods():
+            for path in deploy.welcome_files(mod):
+                name = Path(path).name
+                self.assertTrue(any(fnmatch(name.lower(), p.lower()) for p in install_only), f'{mod}: {path}')
+        self.assertTrue(any(fnmatch(deploy.TEST_ROWS_FILE.lower(), p.lower()) for p in install_only))
+
     def test_a_failure_is_reported_and_the_install_stands(self):
         lines = []
         def broken(mod, root):
