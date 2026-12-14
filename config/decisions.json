@@ -1,6 +1,16 @@
 {
   "schemaVersion": 1,
   "decisions": [
+    {"id": "study-at-work-more-books",
+     "question": "Which other books should colonists read as part of their work, as the joint research papers now are?",
+     "context": "Framework 0.684.0 lets any book be read as work while it gives something now (the papers and their folders, under Research). Two more of ours give something when read, and the game reads both only for recreation: recorded lessons (skill experience in one skill, like the game's textbooks) and printed copies of the game's books (a copied schematic gives research, as the game's own schematic does). The game's own textbooks and schematics are read for recreation only.",
+     "options": [{"id": "papers-only", "label": "Only the papers and folders", "detail": "As built: lessons and copies are read for fun, as the game's own textbooks and schematics are"},
+                 {"id": "lessons-too", "label": "Recorded lessons too", "detail": "Read as work by whoever does the lesson's skill's work type: a cooking lesson under Cooking, an Intellectual one under Research"},
+                 {"id": "copies-too", "label": "Lessons and copied schematics too", "detail": "A copied schematic read as research, which would then do more than the game's own schematic it was copied from"}],
+     "lean": "papers-only",
+     "why": "A lesson and a copy stand beside the game's own textbooks and schematics, and doing more than the originals would break the game's precedence; the papers are ours alone, and their start is tied to the research in hand",
+     "from": "docs/development/radio-data-links.md",
+     "asked": "2026-12-14"},
     {"id": "colony-war-peace-goodwill",
      "question": "When the colony makes peace with a foe, where does that faction's goodwill go?",
      "context": "Step 5 of wars of ours (Signals and Society 0.468.0): a war with the colony drops the foe's goodwill to -100 through the game's own goodwill, keeping the figure from before. At peace it goes back to that figure. A faction that was already hostile before the war (a raider that gave the colony its cause) is then hostile again straight after the peace, and may raid as before.",

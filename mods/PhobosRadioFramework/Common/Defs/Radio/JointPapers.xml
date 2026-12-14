@@ -55,6 +55,10 @@
         </doers>
       </li>
     </comps>
+    <!-- Read as research too (Radio 0.470.1), while its start would go to the research in hand: not only when somebody picks it for fun. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosStudiedAtWorkExtension" />
+    </modExtensions>
   </ThingDef>
 
   <!-- It exists only with papers in it, which keep their own worth: it has none, and cannot be bought, made or burnt at a bench. Its weight is fixed, a simplification. -->
@@ -103,6 +107,10 @@
         </doers>
       </li>
     </comps>
+    <!-- Read as research too, for the papers inside it (Radio 0.470.1). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosStudiedAtWorkExtension" />
+    </modExtensions>
   </ThingDef>
 
   <ThoughtDef>

@@ -405,8 +405,8 @@ public class JobDriver_PhobosFileBook : JobDriver
         });
     }
 
-    /// <summary>To wherever a thing is now, on the ground or inside something.</summary>
-    static Toil Walk(string name, Func<Thing?> to)
+    /// <summary>To wherever a thing is now, on the ground or inside something. Also the start of reading a book as work (<see cref="JobDriver_PhobosStudyBook"/>).</summary>
+    internal static Toil Walk(string name, Func<Thing?> to)
     {
         Toil toil = ToilMaker.MakeToil(name);
         toil.initAction = () =>

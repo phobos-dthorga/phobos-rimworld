@@ -14,9 +14,13 @@ namespace Phobos.Radio;
 /// What it does as a holder is the Framework's from Radio 0.221.0, shared with the tape wallet; its class, Def and saved names are as they were, so a folder in a save
 /// stays as it is. What goes in and comes out is <see cref="JointPapers"/>'.
 /// </summary>
-public class PaperFolder : PhobosBookHolder<JointPaper>
+public class PaperFolder : PhobosBookHolder<JointPaper>, IPhobosStudyProgress
 {
     public List<JointPaper> Papers => Held;
+
+    /// <summary>How far through the paper being read for its start the reading is, for the bar over the bench (Radio 0.470.1).</summary>
+    public float StudyProgress(Pawn reader) =>
+        Papers.FirstOrDefault(paper => !paper.StartSpent && paper.BookComp.TryGetDoer(out JointPaperDoer doer) && doer.DoesProvidesOutcome(reader))?.StudyProgress(reader) ?? 0f;
     public override int Holds => BookComp.TryGetDoer(out PaperFolderDoer doer) ? doer.Props.room : 0;
 
     protected override string SavedHeld => "PhobosFolderPapers";

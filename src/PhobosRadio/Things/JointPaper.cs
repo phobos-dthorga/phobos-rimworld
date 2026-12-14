@@ -21,7 +21,7 @@ public sealed record JointPaperFacts(JointPaperStage Stage, string ProjectName, 
 /// book, so it stands on a shelf and is read as one. Its words are put together when it is written and kept; its figure is drawn from its seed. Read through for the
 /// first time, it gives a small start to other research in its field, once.
 /// </summary>
-public class JointPaper : Book
+public class JointPaper : Book, IPhobosStudyProgress
 {
     JointPaperStage stage;
     string projectName = "", projectLabel = "?", home = "?", homeAuthor = "?", homeAuthorId = "", town = "?", townAuthor = "?", faction = "";
@@ -84,6 +84,9 @@ public class JointPaper : Book
     public override void GenerateBook(Pawn? author = null, long? fixedDate = null) { }
 
     public bool ReadThrough(BookOutcomeProperties_JointPaper props) => read >= props.readHours * GenDate.TicksPerHour;
+
+    /// <summary>How far through it the reading is, for the bar over the bench when it is read as research (Radio 0.470.1).</summary>
+    public float StudyProgress(Pawn reader) => BookComp.TryGetDoer(out JointPaperDoer doer) ? Mathf.Clamp01(read / System.Math.Max(1f, doer.Props.readHours * GenDate.TicksPerHour)) : 0f;
 
     /// <summary>
     /// Some reading of it, by anyone, on its own or in a folder. When it has been read through, the start it gives goes to the research in hand; while that is not

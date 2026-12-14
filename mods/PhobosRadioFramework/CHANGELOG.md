@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.470.1] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.684.0.
+
+### Fixed
+
+- **Joint research papers are read as research, not only for fun** (the owner's report of 14 Dec 2026). While research in a paper's
+  field is in hand, a researcher now takes the paper, or the folder it is in, to a bench and reads it until its small start is given,
+  with a bar showing how far through it they are. Before, a paper waited for somebody to pick it for recreation.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.470.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

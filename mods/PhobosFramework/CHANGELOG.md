@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.684.0] - 2026-12-14 - Draft
+
+A work task is new: "read papers for research", in Research, just above the game's own research. No setting is new or changed.
+
+### Added
+
+- **Researchers read the papers that help the research in hand as part of their work** (the owner's report of 14 Dec 2026: D'thorga
+  Signals and Society's joint research papers were only ever read for fun). A researcher fetches the nearest one worth reading now,
+  reads it at a research bench and puts it back on its shelf. Reading them for recreation goes on as before.
+
+### For modders
+
+- Any book joins this work with the extension Phobos.Framework.Items.PhobosStudiedAtWorkExtension on its ThingDef (its workType,
+  Research when none is given). It is read while one of its outcome parts says it gives something now. A book that keeps its own
+  reading progress can show it over the bench through IPhobosStudyProgress.
+
+### Save compatibility
+
+- Safe both ways. Removing this version while somebody is reading leaves that job to end, and the book where it was dropped.
+
 ## [0.683.2] - 2026-12-14 - Draft
 
 No setting is new or changed.

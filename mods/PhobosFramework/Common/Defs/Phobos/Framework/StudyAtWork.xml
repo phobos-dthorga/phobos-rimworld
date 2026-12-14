@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Books read as work (D'thorga Framework 0.684.0; the owner's report of 14 Dec 2026, that research papers were only ever read for recreation). A book's ThingDef
+    opts in with the extension Phobos.Framework.Items.PhobosStudiedAtWorkExtension (its workType, Research when none is given); a researcher then fetches the nearest
+    one worth reading now, reads it at a research bench and puts it away. Above the game's own research (100) and below the joint research's own bench work (105):
+    reading a paper is about an hour, and what it gives goes to the research in hand. Agent's choice of place in the list, for the owner to revise.
+    Another work type has a work giver of its own like this one, with its workType, and a Phobos.Framework.Items.PhobosStudyPlaceExtension naming where it is read.
+  -->
+  <JobDef>
+    <defName>Phobos_StudyBook</defName>
+    <driverClass>Phobos.Framework.Items.JobDriver_PhobosStudyBook</driverClass>
+    <reportString>reading TargetA at TargetB.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>Phobos_StudyBooksResearch</defName>
+    <label>read papers for research</label>
+    <giverClass>Phobos.Framework.Items.WorkGiver_PhobosStudyBooks</giverClass>
+    <workType>Research</workType>
+    <verb>read</verb>
+    <gerund>reading</gerund>
+    <priorityInType>104</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosStudyPlaceExtension">
+        <seats>ResearchBench</seats>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+</Defs>
