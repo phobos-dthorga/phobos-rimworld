@@ -69,7 +69,8 @@ public static class CruisePicker
     static PlanetTile StartTile(VehiclePawn vehicle)
     {
         if (vehicle.Spawned) return vehicle.Map.Tile;
-        if (vehicle.ParentHolder is AerialVehicleInFlight aerial) return aerial.Tile;
+        // Framework 0.682.2: a journey picked in flight starts where it is, not at the last place it reached.
+        if (vehicle.ParentHolder is AerialVehicleInFlight aerial) return FlightPlace.TileUnder(aerial) is { Valid: true } under ? under : aerial.Tile;
         return vehicle.GetCaravan()?.Tile ?? PlanetTile.Invalid;
     }
 

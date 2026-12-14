@@ -751,7 +751,9 @@ public class Input_FuelAir : VehicleSystemInput
         {
             return comp.Ambient;
         }
-        double air = EngineFeedRule.AirAtHeight(comp.Ambient, Phobos.Framework.WorldMap.TileAir.ElevationMetres(aerial.Tile), leg.HeightMetres);
+        // Framework 0.682.2: the ground beneath it now, not the last place it reached (see FlightPlace).
+        RimWorld.Planet.PlanetTile under = FlightPlace.TileUnder(aerial);
+        double air = EngineFeedRule.AirAtHeight(comp.Ambient, Phobos.Framework.WorldMap.TileAir.ElevationMetres(under.Valid ? under : aerial.Tile), leg.HeightMetres);
         double mach = context.Parameter(comp.Props.roleKeys.ContainsKey("RotorDrive") ? "rotorMach" : "cruiseMach");
         return (float)(air + EngineFeedRule.RamRise(air, mach));
     }

@@ -10,7 +10,7 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// An aircraft of ours on the world map with every engine stopped comes down (Framework 0.360.0; the vehicle standard, batch 3; the owner's
 /// card of 27 Nov 2026: a twin flies on one engine, a single-engine aircraft must land). Before, it struggled on across the leg. Now it
-/// glides down onto the tile it is over and lands there as a caravan; where it cannot land (water, impassable mountains, space) it
+/// glides down onto the tile it is over (FlightPlace.TileUnder, from 0.682.2) and lands there as a caravan; where it cannot land (water, impassable mountains, space) it
 /// crashes, through Vehicle Framework's own crash, as when it runs out of fuel or is shot down. Only with the player's
 /// <c>aircraftEngineFaults</c> setting on and not figures only. A twin that still has one engine is left to the cruising height's
 /// own judgement (fly on, turn back or struggle). Looked at every rare tick, before the cruising height and the hold-station order.
@@ -32,7 +32,10 @@ public static class DeadStick
             return false;
         }
         if (!sentDown.Add(vehicle.thingIDNumber)) return true;
-        PlanetTile below = flight.Tile;
+        // Framework 0.682.2: the tile it is over. The flight's own Tile is the last place it reached, so part way along a leg it named the
+        // place it took off from, and an aircraft with every engine out flew the whole way back there to land (the owner's C-17, 14 Dec 2026).
+        PlanetTile below = FlightPlace.TileUnder(flight);
+        if (!below.Valid) below = flight.Tile;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
         string? refusal = CargoRefuel.NoLandingReason(below);
         if (refusal == null)

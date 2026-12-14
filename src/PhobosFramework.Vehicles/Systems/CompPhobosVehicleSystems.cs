@@ -1366,7 +1366,11 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     void RefreshCaches()
     {
         VehiclePawn vehicle = Vehicle;
-        Ambient = vehicle.AmbientTemperature;
+        // Framework 0.682.2: in flight, the air of the tile it is over. The game finds a flight's temperature at the flight's own Tile, the
+        // last place it reached, so a whole leg was flown in the air of the place it took off from (the owner's C-17, 14 Dec 2026).
+        Ambient = vehicle.ParentHolder is Vehicles.World.AerialVehicleInFlight aerial && FlightPlace.TileUnder(aerial) is { Valid: true } under
+            ? GenTemperature.GetTemperatureAtTile(under)
+            : vehicle.AmbientTemperature;
         CompFueledTravel? fuel = vehicle.CompFueledTravel;
         bool hasFuel = fuel == null || !fuel.EmptyTank;
         bool flying = vehicle.CompVehicleLauncher?.inFlight ?? false;

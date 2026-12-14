@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.683.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **An aircraft whose engines all stop now comes down where it is, not back where it took off** (the owner's report of 14 Dec 2026: the
+  C-17 and other vehicles "start moving back to their original location"). Part way along a leg, the place an aircraft was last at is
+  the one it left, so with every engine out it flew the whole way back there to land, and kept going after the engines restarted. It now
+  lands on the tile beneath it.
+- **Fuel and engine air in flight follow the ground beneath the aircraft.** They took the temperature and height of the place it took
+  off from for the whole leg, which is how the C-17's fuel froze on a flight from a cold relay mast. Choosing a new destination in flight
+  now also prices the journey from where the aircraft is.
+
+### Save compatibility
+
+- Safe both ways. Nothing new is saved; an aircraft already turned back in a save keeps its last order.
+
 ## [0.683.0] - 2026-12-14 - Draft
 
 One setting is new: **Send a first-steps letter in a new colony** (General page, Setup section, on). Also carries 0.682.1 below, which
