@@ -16,6 +16,7 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | Items lost when a building is taken down | The building held them as data, not as things | Give them back in `PostDestroy` |
 | Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
 | Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
+| A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
 
 ## Red errors when another mod is missing
 
@@ -160,6 +161,22 @@ and test it with a long name.
 **Ours:** the side view of a radio path wrote two long relay names and the distance over one another, and a section heading too
 long for its bar lost its first line. D'thorga Framework's `KitText.Spread` now sets out such a line (the middle label moves to a
 second line when there is no room), and its `KitRows.SectionBar` cuts a long heading to fit.
+
+## A window that never opens at start-up
+
+**What you see.** A window your mod should open on the main menu when the game starts (news, a welcome, a setup wizard) never
+appears, and the log says nothing.
+
+**Why.** `LongEventHandler.ExecuteWhenFinished`, called from your `Mod` constructor, runs when the game finishes loading the Defs.
+The game makes the main menu, and its list of windows, in the step after that ("InitializingInterface"). So at that moment
+`Find.WindowStack` is null, and a careful `if (Find.WindowStack == null) return;` gives up quietly.
+
+**The fix.** Start a coroutine instead (`Find.Root.StartCoroutine`), and have it wait until `Current.ProgramState` is
+`ProgramState.Entry` and `LongEventHandler.AnyEventNowOrWaiting` is false, plus a few frames for the menu to settle. Then open the
+window.
+
+**Ours:** D'thorga Framework's news and its setup wizard both did this until 0.691.1, so they opened only from their buttons. They
+now wait in `KitPictures.SettleAtMainMenu`, the same wait the tools' runs use.
 
 ## Catching these before players do
 
