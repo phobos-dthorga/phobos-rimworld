@@ -982,9 +982,18 @@ public static class JointResearch
         JointPartner? partner = PartnerOf(town);
         float given = partner?.project == project ? partner!.given : 0f;
         // With no mail between the two, it is reckoned with somebody who stays in the town and reads it all out.
-        bool mail = !JointJourneys.NoRadio(town) && MailHours(LeastWork(project, JointWay.Mail), project.Cost, home, town) != null;
+        // Radio 0.480.1 (the owner's recording of 15 Dec 2026: a 266 ms freeze opening the window): the plan steps hour by hour and asks how long
+        // a round of each size would be away whenever one could set out, again every hour while the answer is "never". Each size's answer is
+        // kept for this plan, as nothing it is worked out from changes while the plan is made.
+        var mailFor = new Dictionary<double, double?>();
+        double? Mail(double work)
+        {
+            if (mailFor.TryGetValue(work, out double? hours)) return hours;
+            return mailFor[work] = MailHours(work, project.Cost, home, town);
+        }
+        bool mail = !JointJourneys.NoRadio(town) && Mail(LeastWork(project, JointWay.Mail)) != null;
         return JointWorkRule.Plan(project.Cost, Find.ResearchManager.GetProgress(project), given, partner?.Trust ?? 0f, BestPerHour(home, project), RadioRulesDef.Current.jointBenchHoursADay,
-            work => mail ? MailHours(work, project.Cost, home, town) : JointJourneys.VoiceHours(work, project.Cost), Figures,
+            work => mail ? Mail(work) : JointJourneys.VoiceHours(work, project.Cost), Figures,
             PartOfExtra(partner?.Trust ?? 0f, JointFields.ExtraFor(town, project), StretchOf(town, project)), mail ? null : MostWork(JointWay.Voice));
     }
 

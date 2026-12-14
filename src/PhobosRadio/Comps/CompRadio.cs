@@ -304,9 +304,23 @@ public class CompRadio : ThingComp
         }
     }
 
+    /// <summary>
+    /// A station joins its map's list as it spawns (Radio 0.480.1; the owner's recording of 15 Dec 2026), so finding a map's stations reads that
+    /// list instead of every building the colony owns. Buildings only, as that walk was; whose station it is, is asked when the list is read, as a
+    /// station can change hands.
+    /// </summary>
+    public static IReadOnlyList<CompRadio> StationsOn(Map? map) => Phobos.Framework.Environment.MapRegistry<CompRadio>.On(map);
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        if (Props.isStation && parent is Building) Phobos.Framework.Environment.MapRegistry<CompRadio>.Add(parent.Map, this);
+    }
+
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         squelch.End();
+        if (Props.isStation) Phobos.Framework.Environment.MapRegistry<CompRadio>.Remove(map, this);
         base.PostDeSpawn(map, mode);
     }
 

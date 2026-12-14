@@ -565,7 +565,15 @@ public static class SatelliteMail
     }
 
     /// <summary>Why this kind cannot go to this town, or this other home, now; or null.</summary>
-    public static string? Refusal(SatelliteMailDef def, Map home, MapParent far)
+    public static string? Refusal(SatelliteMailDef def, Map home, MapParent far) => Refusal(def, home, far, null, estimated: false);
+
+    /// <summary>
+    /// The same, for a caller that has just had <see cref="Estimate(SatelliteMailDef, Map, MapParent)"/> answer for this kind, home and place: it is not worked out a second
+    /// time (Radio 0.480.1; the owner's recording of 15 Dec 2026, where the mail's list of kinds asked it twice for each kind).
+    /// </summary>
+    public static string? Refusal(SatelliteMailDef def, Map home, MapParent far, int? estimate) => Refusal(def, home, far, estimate, estimated: true);
+
+    static string? Refusal(SatelliteMailDef def, Map home, MapParent far, int? estimate, bool estimated)
     {
         if (HomeRefusal(home, def) is { } why) return why;
         if (OwnHome(far)) return HomeToHomeRefusal(def, home, far);
@@ -573,7 +581,7 @@ public static class SatelliteMail
         if (far is not Settlement town) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TurnRefusal(def, town, faction) is { } turn) return turn;
-        return Estimate(def, home, town) == null ? NoEstimate(def.RequestBits, def.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : OwnRefusal(def, home, town);
+        return (estimated ? estimate : Estimate(def, home, town)) == null ? NoEstimate(def.RequestBits, def.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : OwnRefusal(def, home, town);
     }
 
     /// <summary>Why a town's faction would not be asked for this kind now, whatever carries it: their goodwill, or that it is too soon. Or null.</summary>

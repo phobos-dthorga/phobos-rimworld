@@ -895,10 +895,11 @@ public sealed class RadioNet : MapComponent
 
     private void CollectStations()
     {
-        foreach (var building in map.listerBuildings.allBuildingsColonist)
+        // Radio 0.480.1: from the map's own list of stations (CompRadio.StationsOn), not a walk of every building the colony owns.
+        foreach (var radio in CompRadio.StationsOn(map))
         {
-            var radio = building.DefComp<CompRadio>();
-            if (radio == null || !radio.Props.isStation) continue;
+            var building = radio.parent;
+            if (building.Faction != Faction.OfPlayer) continue;
             // Flicked off, broken down or unwired: it reaches nobody. Since Radio 0.72.0 a solar flare alone does not stop it (the radio's own
             // flare, RadioFlare.Works).
             if (!Phobos.Radio.Services.RadioFlare.Works(building))

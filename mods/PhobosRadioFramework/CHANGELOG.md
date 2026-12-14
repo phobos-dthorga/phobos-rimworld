@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.480.1] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.694.0.
+
+### Fixed
+
+- **A selected station no longer slows every frame.** Its Unplug all button looked through every building the colony owns to find
+  the stations; each map now keeps its own list of them, which the radio net reads too.
+- **Opening the joint research window no longer stalls the game** for a quarter of a second: the plan worked out how long a round of
+  each size would be away many times over, and now keeps each answer while it is made.
+- **The mail window no longer hitches every few seconds while open**: each kind of mail's time was worked out twice, and now once.
+
 ## [0.480.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.694.0.

@@ -297,23 +297,24 @@ public static class RadioPulse
 
     /// <summary>The colony's stations on a map, plugged in or not. Since Radio 0.402.1 through <see cref="Phobos.Framework.DefComps"/>, which answers "no"
     /// at once for a kind of building with no radio: the station's buttons ask this every frame while one is selected (the owner's recording of 10
-    /// Dec 2026: 5% of the frame, most of it asking every building for its comps).</summary>
+    /// Dec 2026: 5% of the frame, most of it asking every building for its comps). Since Radio 0.480.1 from the map's own list of stations
+    /// (<see cref="CompRadio.StationsOn"/>): that walk of every building was still 565 ms of the owner's recording of 15 Dec 2026.</summary>
     static IEnumerable<CompRadio> Stations(Map map)
     {
-        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
-        for (int i = 0; i < buildings.Count; i++)
+        // A copy, as unplugging marks the net, and nothing here may change the list while it is walked.
+        foreach (CompRadio station in new List<CompRadio>(CompRadio.StationsOn(map)))
         {
-            if (Phobos.Framework.DefComps.DefComp<CompRadio>(buildings[i]) is { Props.isStation: true } radio) yield return radio;
+            if (station.parent.Faction == Faction.OfPlayer) yield return station;
         }
     }
 
     /// <summary>Whether any of the colony's stations on a map is plugged in, without making a list.</summary>
     static bool AnyPluggedIn(Map map)
     {
-        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
-        for (int i = 0; i < buildings.Count; i++)
+        IReadOnlyList<CompRadio> stations = CompRadio.StationsOn(map);
+        for (int i = 0; i < stations.Count; i++)
         {
-            if (Phobos.Framework.DefComps.DefComp<CompRadio>(buildings[i]) is { Props.isStation: true } radio && !Unplugged(radio.parent)) return true;
+            if (stations[i].parent.Faction == Faction.OfPlayer && !Unplugged(stations[i].parent)) return true;
         }
         return false;
     }

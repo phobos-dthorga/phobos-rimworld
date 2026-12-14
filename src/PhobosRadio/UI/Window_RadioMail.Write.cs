@@ -63,7 +63,7 @@ public sealed partial class Window_RadioMail
             {
                 bool bag = Mailbags.Offers(def, home, place);
                 int? takes = SatelliteMail.Estimate(def, home, place);
-                kinds.Add(new KindRow(def, SatelliteMail.Refusal(def, home, place), takes is { } ticks
+                kinds.Add(new KindRow(def, SatelliteMail.Refusal(def, home, place, takes), takes is { } ticks
                     ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve(), bag, bag ? Mailbags.Refusal(def, home, place) : null, takes ?? int.MaxValue));
             }
     }

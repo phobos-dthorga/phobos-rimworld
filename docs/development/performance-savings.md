@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (11 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is [built in part](#what-round-two-built-12-dec-2026) (Framework 0.617.1, Radio Framework 0.402.1, Factory Additions 0.19.1: R1, R2, R4, R6, R10, R11, R12; R5 and R7 in Framework 0.618.1, on the owner's answers of 12 Dec 2026), not yet measured; R3 waits on a design; U1 to U7 come with one systems model.
+**Status (15 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is [built in part](#what-round-two-built-12-dec-2026) (Framework 0.617.1, Radio Framework 0.402.1, Factory Additions 0.19.1: R1, R2, R4, R6, R10, R11, R12; R5 and R7 in Framework 0.618.1, on the owner's answers of 12 Dec 2026), not yet measured; R3 waits on a design; U1 to U7 come with one systems model. [Round three](#round-three-the-recording-of-15-dec-2026), read from the recording of 15 Dec 2026, built S1 to S3 (Signals and Society 0.480.1), not yet measured; [the radio net's design](#the-radio-net-kept-and-spread-design-15-dec-2026) (N1 to N4) waits for the owner's word.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -264,6 +264,57 @@ same save measures them, against `20261210-054831`.
 | R7 | **Built, on the owner's answer of 12 Dec 2026**: "Stay on briefly" (the others offered: "Stay on an in-game hour", "As now: off at once"). A light stays on 600 ticks after its room empties (`StandbyPowerRule.LightHoldTicks`), only if it was on | Framework 0.618.1 |
 | R8 | **Not needed**: triage already asks once a recipe in each pass (`TriagePlanner.IngredientsPresent` keeps its answers for the pass); what is left is the game's own search for ingredients | |
 | R9 | **Not built: nothing worth gaining.** An unextended comp already answers from one set lookup; only an extended one asks the runtime too | |
+
+## Round three: the recording of 15 Dec 2026
+
+The owner's recording `20261215-062932` ("2 x maps, many new features/changes/improvements/etc, much lower TPS/FPS though"), read the same day against
+`20261212-232527`. **The two are not like for like**: save PG24 against PG21, 489 spawned pawns against 383, 402 mods against 405, 11 mods' settings changed.
+Ticking rose from 21.3 to 36.3 ms a tick (31 to 18 ticks a second). **Most of that is the game's own** (RimWorld +8.5 ms a tick, Combat Extended +2.1 ms), which fits
+the extra pawns.
+
+**Signals and Society's ticking did not grow**: 1,264 ms in the 60 seconds against Radio Framework's 1,272 ms before. Its share a tick rose (0.67 to 1.19 ms) because the
+game ticked fewer times. **Its main-thread total did grow**, from 1.4 s to 4.1 s, all of it in what draws while something is selected or a window is open:
+
+| What | ms in 60 s | Why | What became of it |
+| --- | --- | --- | --- |
+| The station's "Unplug all" button | 565 | Asked every frame while a station is selected, it walked every building the colony owns | **S1, built**: a station joins its map's list as it spawns (`CompRadio.StationsOn`, through the Framework's `MapRegistry`); the button and `RadioNet.CollectStations` read that list. Buildings only, the player's only, as before |
+| Opening the joint research window | one stall of 266 | The plan steps hour by hour and asked how long a round would be away each time one could set out, again every hour while the answer was "never" (up to 14,400 times); and the road to the town (107 ms of world pathing the first time, kept a day after) | **S2, built**: each round size's answer is kept for the plan. The first road look is left as it is: it is kept a day already |
+| The mail window's list of kinds | one stall of 73, every 250 ticks while open | Each kind's time was worked out twice: once for its line, once inside its refusal | **S3, built**: `SatelliteMail.Refusal` takes the estimate the caller already has |
+| The mail map's picture | 423 | Painted at most 2 ms a frame, only when the mail needs a new stretch of the planet | **Left alone**: as designed |
+| The coverage overlay | 1,221 | At most 1.5 ms a frame while a station or antenna is selected, then 0.5 ms a frame to finish | **Left alone**: as designed, and the player's choice |
+| The radio net's recompute | 932 (about 52 ms a run, the longest 83 ms) | See below | **N1 to N4, designed below; not built** |
+
+S1 to S3 are Signals and Society 0.480.1. The owner's next recording on the same save measures them.
+
+### The radio net, kept and spread (design, 15 Dec 2026)
+
+**What it does today.** Every 60 ticks, and at once when marked dirty, `RadioNet.Recompute` throws away every link and works them all out again in that one tick:
+the noise snapshot, the stations, every worn and carried radio and base turret, then **one link budget for every radio against every antenna of every station**
+(an obstruction walk and the link sums each). It grows with the radios and the antennas multiplied together, so a larger colony pays twice over. On the owner's
+colony that is about 52 ms a run, once a second at normal speed: a small hitch the player can feel.
+
+**The design (agent's proposal, for the owner to revise):**
+
+| # | What | What it costs | What makes it run again |
+| --- | --- | --- | --- |
+| N1 | **Keep each link while its two ends and the map are unchanged.** A link is kept by its radio and its station antenna, with what it was worked out from: each end's cell, the radio's own gear (its kind, power and upgrades, as a version number), the map's change count (walls, doors, rock, roofs, coax, antenna ports, upgrades: `RadioCoverage.ChangeCount`, which the coverage picture already trusts), the noise snapshot's signature (machines and jammers) and the cell scale. Where all of these match, the kept link is used as it is | One small record a link, as `pairs` holds now; a comparison of six numbers a link a run | Either end moving a cell, a gear change, a change on the map, the noise changing |
+| N2 | **Spread what is left over the 60 ticks.** The links to work out again are worked through a few a tick, at most a time budget a tick (an authored 0.5 ms in `RadioRulesDef`), and the new set takes the old one's place only when the round is done, so everything that reads the net sees one whole set | At most the budget a tick, whatever the colony's size | As now: the 60-tick round |
+| N3 | **A change at a station works out only that station's links at once.** A station built, switched off, unplugged or broken (the cases that mark the net dirty today) has its own links done in the tick it happens; the rest keep theirs | That station's links only | The events that mark the net dirty today |
+| N4 | **Timed under its own section**, `PhobosTiming` "radio net", so its cost is visible in every recording | None | |
+
+**What it costs in truth** [A]: a link to a colonist who walked a cell may stand up to 60 ticks old (about a second at normal speed), as it can today. With N2, what changed
+early in the round is seen when the round ends, not at its start, so at most two rounds (about two seconds) at worst. **A sitting, working or sleeping colony costs
+almost nothing**; a colony where everybody walks costs what it does now, spread so no single tick carries it.
+
+**What the build must check first**: everything `LinkBudgetService.Evaluate` reads for a map link joins the kept link's signature. Rain fade is read only for
+microwave links between tiles, not on the map, but the build lists every input before it is relied on.
+
+**For the owner to decide**:
+
+1. **Build N1 to N4 as written?**
+2. **The budget a tick**: 0.5 ms (the agent's lean: about what the net costs a tick on average today, so the worst case is never worse than now) or something else.
+3. **Exact cells or near enough**: N1 keeps a link only while both ends stay in their cells. Keeping it while a colonist stays within a few cells, with no wall built
+   between, would save far more on a busy colony but makes the link slightly wrong for a moment. The agent's lean is exact cells first, measured, then decided.
 
 ## Measuring it
 
