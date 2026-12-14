@@ -1,7 +1,8 @@
 # Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
 
-**Status (14 Dec 2026):** design only; nothing in AM1 to AM9 is built. Seven questions wait on the owner's decision cards (ids `am-*`). It
-grows from the C-17's forced landing of 14 Dec 2026 and its fix in D'thorga Framework 0.683.1.
+**Status (15 Dec 2026):** design only; nothing in AM1 to AM9 is built. The owner answered all seven questions on 14 Dec 2026, each the
+agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
+D'thorga Framework 0.683.1.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]**
 read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read for this record (listed under [Sources](#sources));
@@ -22,7 +23,7 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
   events after the engines stopped are the battery's starting power falling, with no alternator turning [code: Systems_Turbine.xml,
   turbineStart]. What the code does do is worse in its own way: a starved engine counts as running again the moment the fuel thaws, an
   instant and free relight at any height [code: EngineFeeds.Starved]. AM7 is about that.
-- **Winds aloft are left out** until the owner says otherwise (question 7 below). The vehicle rules allow only height, and lopsided thrust,
+- **Winds aloft are left out of this record** (the owner's answer, `am-winds-aloft`): they come later, in a record of their own. The vehicle rules allow only height, and lopsided thrust,
   to change an aircraft's speed and fuel.
 - **Only the player's aircraft are affected.** Other factions' vehicles stand still in their systems while off a map [code:
   WorldObjectComp_PhobosFlightSystems], so none of this can reach them. See [Other factions' aircraft](#other-factions-aircraft).
@@ -162,7 +163,7 @@ flowchart TD
 
 The shared rule: a behaviour that puts the player's things or people at risk has its own setting, on unless the risk is high or higher.
 All four pieces sit under the existing **aircraft engine faults** setting (`aircraftEngineFaults`, on), so with it off none of them acts. The
-agent's grades [A], for the owner to confirm (question 6):
+agent's grades [A]; the owner confirmed the relight grade and its setting on 14 Dec 2026 (`am-relight-risk`) [O]:
 
 | Piece | What the player can lose | Grade [A] | Own setting [A] |
 | --- | --- | --- | --- |
@@ -193,17 +194,19 @@ saved except AM8's journey to resume.
 
 AM1 to AM9 above. Each gets a row in the test pass, and a `Seen.Note` where it happens, when it is built.
 
-## Still open
+## The owner's answers
 
-The decision cards, all asked on 14 Dec 2026 (ids in `config/decisions.json`):
+All seven cards were answered on 14 Dec 2026, on the Companion's Decisions page [O], each the agent's lean:
 
-1. **am-glide-figure**: one glide figure per kind of aircraft, a figure for each type, or keep landing on the spot.
-2. **am-glide-pick**: where the crew glides to, and whether the player may choose another spot within reach.
-3. **am-cold-fuel**: descend first, faster first, or only warn.
-4. **am-relight**: relight only below a height once the feed is back; keep today's instant relight; or relight only on the ground.
-5. **am-mayday-answer**: who answers a Mayday.
-6. **am-relight-risk**: the relight rules' grade and setting.
-7. **am-winds-aloft**: winds aloft, as a new exception to the speed rule, in their own record, or not at all.
+| Card | The owner's answer |
+| --- | --- |
+| `am-glide-figure` | One glide figure per kind of aircraft |
+| `am-glide-pick` | Home, then friends, then open land; the player may pick another spot within reach |
+| `am-cold-fuel` | Descend first, then fly faster |
+| `am-relight` | A stopped engine relights only below a height, once the fuel is back |
+| `am-mayday-answer` | Friends come; the storyteller may send others |
+| `am-relight-risk` | Moderate: the relight rules get their own setting, on |
+| `am-winds-aloft` | Later, in a record of their own |
 
 ## Sources
 
@@ -231,4 +234,5 @@ The decision cards, all asked on 14 Dec 2026 (ids in `config/decisions.json`):
 | --- | --- |
 | Writing this record | The owner [O], 14 Dec 2026 |
 | The four pieces, their order, every figure marked [A], the risk grades | The agent [A], for the owner to revise |
-| Winds aloft left out until asked | The agent's default, after the vehicle rules on speed [A] |
+| The seven answers above | The owner [O], 14 Dec 2026 |
+| Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |

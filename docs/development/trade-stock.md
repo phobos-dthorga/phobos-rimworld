@@ -51,6 +51,7 @@ Every answer was the agent's lean but one.
 | `ts-heavy-machines` | Rarely: generators at exotic traders, jammers and heavy amplifiers at combat suppliers |
 | `ts-weapons` | Missiles at combat suppliers; the remote gun made only |
 | `ts-satellites` | **Only our parts trader's ship** (not the lean, which added the game's exotic trade ships) |
+| `ts-wet-paper` | Nobody: made only, as slice 4 left it |
 | The twelve story-item cards | Nobody sells them |
 
 ## What slice 4 built (14 Dec 2026)
@@ -72,7 +73,8 @@ Every answer was the agent's lean but one.
 
 ### Agent choices in slice 4, for the owner to revise
 
-- **Wet paper is sold by nobody**: it is paper still drying, a step between pulp and newsprint (card `ts-wet-paper`).
+- **Wet paper is sold by nobody**: it is paper still drying, a step between pulp and newsprint. **The owner kept it so on 14 Dec 2026**
+  (card `ts-wet-paper`: "Nobody").
 - **Rations (paste bakes) are camp gear**, not vehicle parts as the catalogue below first proposed.
 - **The line transformer, cargo net, parts bench and dyno bay are vehicle parts**, the nearest kind for workshop machinery.
 - **Paper, ink and stencil sheets are lab chemicals**, the bulk materials kind.
