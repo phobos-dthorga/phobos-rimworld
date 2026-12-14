@@ -9,6 +9,10 @@
   -->
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicleSystems_FireBucket</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>fire bucket</label>
     <description>A collapsible bucket of heavy coated fabric on a steel frame, with a dump valve worked from the cockpit. Hung from a helicopter's cargo hook, it is filled by dipping it into open water and emptied over a fire. It is not used up.</description>
     <graphicData>

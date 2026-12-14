@@ -9,6 +9,7 @@
   <!-- A printed copy of a book. Its figures here only stand in until it takes its original's (BookCopy); it is worth less than the cloth or wood in it. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_BookCopy</defName>
+    <techLevel>Industrial</techLevel>
     <label>printed copy</label>
     <description>A book that came as data from another of your homes, printed and bound at the radio desk. It reads like the book it was made from, a little less well, and is worth no more than its paper.</description>
     <thingClass>Phobos.Radio.BookCopy</thingClass>
@@ -56,6 +57,7 @@
   <!-- A recorded lesson: no quality of its own, its teacher's level says how good it is. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_RecordedLesson</defName>
+    <techLevel>Industrial</techLevel>
     <label>recorded lesson</label>
     <description>A skilled colonist's lesson, recorded at a radio station and kept with the notes that go with it. Others read and listen to it in their own time and learn from it, up to a level below what the teacher knew. Each person can learn only so much from one lesson. It can be copied to your other homes as data.</description>
     <thingClass>Phobos.Radio.RecordedLesson</thingClass>
@@ -106,6 +108,7 @@
   <!-- Drawings of a masterwork: not a book, as there is nothing in them for a reader. -->
   <ThingDef>
     <defName>PhobosRadio_WorkedDrawings</defName>
+    <techLevel>Industrial</techLevel>
     <label>worked drawings</label>
     <description>Every measure of one fine piece, drawn up by someone who knows how it is made. At another of your homes, whoever next makes such a piece works from them and has a better chance of making it well: the quality is rolled twice and the better one kept. One piece uses them up. Keep them anywhere on the map, not forbidden.</description>
     <thingClass>Phobos.Radio.WorkedDrawings</thingClass>

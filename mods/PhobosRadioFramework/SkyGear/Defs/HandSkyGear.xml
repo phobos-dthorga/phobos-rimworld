@@ -7,6 +7,9 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_HandBeam</defName>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>hand-pointed beam</label>
     <description>A light folding antenna on a grip, for a hand-held radio on the 2 m or 70 cm band. Pointed at a satellite by hand, it makes a hand-held heard over most of a pass. It takes both hands, so it works for a caravan that has stopped, or for somebody standing in the open with nothing else to do. Too weak for a satellite that stands still far above. Carry it in the inventory or pack it in a caravan's goods, beside a hand-held.</description>
     <graphicData>

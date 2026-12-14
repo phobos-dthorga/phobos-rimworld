@@ -1,15 +1,31 @@
 {
   "game": "rimworld",
   "description": "Who sells each of our goods, or why nobody does (the owner's plan of 14 Dec 2026: our items at traders across the world, as a regular part of making each one). Run: python -m phobos_modkit trade-stock list --root ../../.. from external/phobos-modkit/python. A new item fails the gate until it has a row here.",
+  "requireTech": true,
   "entries": {
     "PhobosAsphalt": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosLiquidOxygen": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRocketKerosene": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosFarming_Seed": {
       "sellers": [
@@ -19,80 +35,197 @@
       "note": "stocked by PhobosFarming's Traders_Seed.xml (owner, 20 Nov 2026: \"bulk traders\")"
     },
     "PhobosFarming_WoodChips": {
-      "undecided": true
-    },
-    "PhobosArmouredPane": {
-      "undecided": true
-    },
-    "PhobosCamp_Heater": {
-      "undecided": true
-    },
-    "PhobosCamp_KitchenBox": {
-      "undecided": true
-    },
-    "PhobosCamp_Lantern": {
-      "undecided": true
-    },
-    "PhobosCamp_PoleLight": {
-      "undecided": true
-    },
-    "PhobosCamp_SleepInducer": {
-      "undecided": true
-    },
-    "PhobosCamp_Stool": {
-      "undecided": true
-    },
-    "PhobosCamp_Swag": {
-      "undecided": true
-    },
-    "PhobosCamp_Table": {
-      "undecided": true
-    },
-    "PhobosFramework_LineTransformer": {
-      "undecided": true
-    },
-    "PhobosFramework_Radioisotope1200W": {
-      "undecided": true
-    },
-    "PhobosFramework_Radioisotope150W": {
-      "undecided": true
-    },
-    "PhobosFramework_Radioisotope300W": {
-      "undecided": true
-    },
-    "PhobosFramework_Radioisotope600W": {
-      "undecided": true
-    },
-    "PhobosFramework_WoodPulp": {
-      "undecided": true
-    },
-    "PhobosGlassPane": {
-      "undecided": true
-    },
-    "PhobosGlassSand": {
-      "undecided": true
-    },
-    "PhobosIdentity_Effects": {
-      "undecided": true
-    },
-    "PhobosLaminatedPane": {
-      "undecided": true
-    },
-    "PhobosPlasticFilm": {
-      "undecided": true
-    },
-    "PhobosPotash": {
-      "undecided": true
-    },
-    "PhobosQuicklime": {
       "sellers": [
+        "Base_Outlander_Standard",
         "Caravan_Outlander_BulkGoods",
         "Orbital_BulkGoods"
       ],
-      "note": "stocked by PhobosFarming's Traders_Soil.xml"
+      "note": "by its trade tag FarmGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosArmouredPane": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_Heater": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_KitchenBox": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_Lantern": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_PoleLight": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_SleepInducer": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_Stool": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_Swag": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosCamp_Table": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosFramework_LineTransformer": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosFramework_Radioisotope1200W": {
+      "sellers": [
+        "Caravan_Outlander_Exotic",
+        "Orbital_Exotic"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
+    },
+    "PhobosFramework_Radioisotope150W": {
+      "sellers": [
+        "Caravan_Outlander_Exotic",
+        "Orbital_Exotic"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
+    },
+    "PhobosFramework_Radioisotope300W": {
+      "sellers": [
+        "Caravan_Outlander_Exotic",
+        "Orbital_Exotic"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
+    },
+    "PhobosFramework_Radioisotope600W": {
+      "sellers": [
+        "Caravan_Outlander_Exotic",
+        "Orbital_Exotic"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
+    },
+    "PhobosFramework_WoodPulp": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosGlassPane": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosGlassSand": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosIdentity_Effects": {
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-personal-effects)"
+    },
+    "PhobosLaminatedPane": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosPlasticFilm": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosPotash": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
+    },
+    "PhobosQuicklime": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); by name before Farming 0.18.0"
     },
     "PhobosSodaAsh": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosSoilTestKit": {
       "sellers": [
@@ -103,301 +236,825 @@
     },
     "PhobosUrea": {
       "sellers": [
+        "Base_Outlander_Standard",
         "Caravan_Outlander_BulkGoods",
         "Orbital_BulkGoods"
       ],
-      "note": "stocked by PhobosFarming's Traders_Soil.xml"
+      "note": "by its trade tag FarmGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); by name before Farming 0.18.0"
     },
     "PhobosVehicleSystems_AwningRoll": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_AwningWallKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_BoosterPack": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_CabStereoKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_CamperKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_CargoNet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_CountermeasureCartridge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_CrewWaterTankKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_DeckTentKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_EarlyWarningDomeKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_ExtinguisherKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_ExtinguisherRefill": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_FireBucket": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_FridgeUnit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_GroundRadarMastKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_HouseBatteryLithiumUnit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_HouseBatteryUnit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_JumpStartKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_PowerInverter": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_ReadingLightKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_RearTentKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_RoofTentKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_SalvagedParts": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_SideFlyKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_SlingSet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_SolarPanelKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicleSystems_SuppressantBottle": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_BrakePadSet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ClutchKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_DriveBelt": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_DrivetrainKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ElectricMotor": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ElectricalKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_EngineAssembly": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_FlightComputer": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_HotSectionKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_HydraulicActuator": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_MembraneCartridge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_PartsBench": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ReductionGearbox": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ServiceKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_Transmission": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_TuningRig": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_TurbineAssembly": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_TurbineBlades": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_TyreSet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVisionBlock": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_AnkleBraces": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_CargoParachute": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_DropZoneMarker": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_GuidedCargoParachute": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_HeavyDropRig": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_PersonnelParachute": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_RiggersTable": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_SpentCargoParachute": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_SpentDropPlatform": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_SpentParachute": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "Phobos_Tape": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-tapes)"
     },
     "Phobos_TapeWallet": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-tapes)"
     },
     "PhobosMedical_AnaesthesiaMachine": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_BedsideOxygenStand": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_BronchodilatorVial": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_BurnDressing": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_BurnUnitBed": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_DecompressionKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_FieldOxygenKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_FluidsKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_GasAlarm": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_HyperbaricChamber": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_IntubationKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_ManualResuscitator": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_Nebuliser": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_OxygenConcentrator": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_OxygenTrolley": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_SafetyShower": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_Steriliser": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosMedical_VaccineBacterial": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_VaccineProtozoan": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_VaccineViral": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_VaccineWorms": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMedical_Ventilator": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); not the exotic caravan, which carries supplies only (card ts-vanilla-traders)"
     },
     "PhobosRadiation_Antiemetic": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadiation_MarrowStimulant": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadiation_PrussianBlue": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_AlmanacBook": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-almanac)"
     },
     "PhobosRadio_AwardPaper": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-radio-award)"
     },
     "PhobosRadio_BandJammer": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_BandJammerLight": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_BarrageJammer": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_BarrageJammerLight": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_BaseStation": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Beacon": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_BookCopy": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-home-data)"
     },
     "PhobosRadio_BounceArray": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_CarbonPaper": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_CoatingBench": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_CodeBook": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-code-book)"
     },
     "PhobosRadio_DataRelayPostUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -406,76 +1063,198 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_DataSwitch": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Desktop": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole10Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole10Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole12Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole12Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole15Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole15Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole160Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole160Short": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole160Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole17Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole17Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole20Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole20Short": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole20Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole30Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole30Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole40Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole40Short": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole40Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole80Flat": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole80Short": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Dipole80Vee": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_DualBandUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -484,34 +1263,72 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_GazetteCopy": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-newspaper)"
     },
     "PhobosRadio_GazetteFile": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-newspaper)"
     },
     "PhobosRadio_GroundStationUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HandBeam": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HandheldUHF": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HandheldVHF": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HeavyLinearAmplifier": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_HfCompactUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HfInvertedL": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HfLongWire": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HfMobileUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -520,43 +1337,105 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HfStation": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HfVertical": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_HfYagi": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_JammerConsole": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "rarely, one at a time (owner, 14 Dec 2026, card ts-heavy-machines)"
     },
     "PhobosRadio_JointCase": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-research-papers)"
     },
     "PhobosRadio_JointPaper": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-research-papers)"
     },
     "PhobosRadio_Lampblack": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Laptop": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tags Computing, RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_LinearAmplifier": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Mailbag": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-mailbag)"
     },
     "PhobosRadio_Manpack": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Mast": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_MedicalChest": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Microwave10Unit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -571,82 +1450,223 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_MicrowaveDish": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_MicrowaveDishLarge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_MissileLongRange": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "as the game's combat suppliers sell mortar shells (owner, 14 Dec 2026, card ts-weapons)"
     },
     "PhobosRadio_MissileMediumRange": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "as the game's combat suppliers sell mortar shells (owner, 14 Dec 2026, card ts-weapons)"
     },
     "PhobosRadio_MissileShortRange": {
-      "undecided": true
+      "sellers": [
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "as the game's combat suppliers sell mortar shells (owner, 14 Dec 2026, card ts-weapons)"
     },
     "PhobosRadio_NewsRack": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Newsprint": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PackedWireAntenna": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PaperFolder": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-research-papers)"
     },
     "PhobosRadio_ParaffinWax": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartCoolerLiquid": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartCoolerStock": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartCoolerTower": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartGraphicsCard": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartHardDisk": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartMemoryLarge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartMemorySmall": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartNetworkCard": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartProcessorFast": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartProcessorPlain": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartSolidState": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartSupplyLarge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartSupplyMedium": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartSupplySmall": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartTapeModern": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PartTapeOld": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_PilotRadio": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -655,25 +1675,46 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_PrintingInk": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_QslCard": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-qsl-card)"
     },
     "PhobosRadio_QslCertificate": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-radio-award)"
     },
     "PhobosRadio_QslWall": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_RadarSiteHf": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_RadioTerminal": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_RecordedLesson": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-home-data)"
     },
     "PhobosRadio_RelayPostUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -682,31 +1723,49 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_RemoteTurretGun": {
-      "undecided": true
+      "nobody": "part of the remote gun turret, made only (owner, 14 Dec 2026, card ts-weapons)"
     },
     "PhobosRadio_RocketTelemetryRadio": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SSTVKit": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_Satellite": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteBigDish": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteDish": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_SatelliteGeo": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteLinear": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteMail": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteMailRadio": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -718,13 +1777,23 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteManpack": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_SatelliteMissile": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteRecon": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteReconDownlinkX": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -733,7 +1802,8 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteTelescope": {
-      "undecided": true
+      "undecided": true,
+      "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, once that merchant is built (slice 5)"
     },
     "PhobosRadio_SatelliteTransponder": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -748,7 +1818,13 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_ServerRack": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag Computing (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_SettlementRadio": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -778,94 +1854,241 @@
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SkyAntenna": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_SkyAntennaLarge": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_SstvPrint": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-sstv-print)"
     },
     "PhobosRadio_Stencil": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-newspaper)"
     },
     "PhobosRadio_StencilSheet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_TapeCase": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-telescope-tapes)"
     },
     "PhobosRadio_TapeRecorder": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_TapeShelf": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_TrackingBeam": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_TrackingBeamHeavy": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_TypewriterDesk": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_ValleyBounceUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_WetPaper": {
-      "undecided": true
+      "nobody": "paper still drying, a step between pulp and newsprint: made only (agent choice, 14 Dec 2026, for the owner to revise)"
     },
     "PhobosRadio_Whip": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_WhipFullSize": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag Antennas (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosRadio_WorkedDrawings": {
-      "undecided": true
+      "nobody": "a story item: it comes only from what happens in the colony (owner, 14 Dec 2026, card ts-home-data)"
     },
     "PhobosMeal_PasteBakeFine": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosMeal_PasteBakeSimple": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_AnalyserBench": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_BottomingWheelSet": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_HydrophoneArray": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_LaboratoryFittings": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_LaboratoryHullSection": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_ScrubberRack": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_SensorSail": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_SonarTransducer": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosVehicles_SpallLinerPanel": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosWaterTap_BottleTap": {
-      "undecided": true
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag CampGear (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosWeather_Barometer": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     },
     "PhobosWeather_Screen": {
-      "undecided": true
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml)"
     }
   }
 }

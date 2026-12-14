@@ -97,6 +97,10 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_DataSwitch</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>network switch</label>
     <description>A small box of sockets that joins the runs of data cable that touch it, and lets three or more computers share one run. It needs power: without it, the runs it joined fall apart and the computers on them lose one another.</description>
     <thingClass>Building</thingClass>

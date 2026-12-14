@@ -8,6 +8,7 @@
   -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_AlmanacBook</defName>
+    <techLevel>Industrial</techLevel>
     <label>almanac</label>
     <description>A year of the region's fortunes, written down from what was heard on the radio: how the towns fared, what hurt them and what helped. It stands on a shelf and is read like a book, for the pleasure of it.</description>
     <thingClass>Phobos.Radio.AlmanacBook</thingClass>

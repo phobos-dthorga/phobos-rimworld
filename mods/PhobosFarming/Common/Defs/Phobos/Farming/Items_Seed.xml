@@ -6,6 +6,7 @@
        pick of 20 Nov 2026 (assets/phobos-vehicles/requests/farming-batch2-parts-record.md). -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosFarming_Seed</defName>
+    <techLevel>Neolithic</techLevel>
     <label>seed grain</label>
     <description>Cleaned, certified seed grain in sacks, bred and treated for sowing. A seed drill sows any crop with it, where the crop's own kept-back grain would also do. It cannot be eaten.</description>
     <graphicData>

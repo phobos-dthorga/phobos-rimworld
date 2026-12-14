@@ -11,6 +11,7 @@
   <!-- No quality and no worth: a tape is somebody's own, and cannot be sold. Its colour is its kind's. -->
   <ThingDef ParentName="BookBase">
     <defName>Phobos_Tape</defName>
+    <techLevel>Industrial</techLevel>
     <label>tape</label>
     <description>A tape in its case: somebody's voice, or their voice and moving pictures, recorded for one person. It is played, never read, on anything that plays tapes. It stands on a shelf like a book, and many can be kept together in a tape wallet.\n\nA tape goes stale when it is played often and freshens with rest. Every copy of one recording shares the wear. Fire and weather destroy it as they would a book.</description>
     <thingClass>Phobos.Framework.Tapes.PhobosTape</thingClass>
@@ -58,6 +59,7 @@
   <!-- It exists only with tapes in it: it has no worth of its own, and cannot be bought, made or burnt at a bench. Its weight is fixed, a simplification. -->
   <ThingDef ParentName="BookBase">
     <defName>Phobos_TapeWallet</defName>
+    <techLevel>Industrial</techLevel>
     <label>tape wallet</label>
     <description>A zip-up case with sleeves, with tapes in it. It takes one place on a shelf however many it holds, and a tape in it can be played like any other. Any tape can be taken out again, and the wallet is gone when the last one is.\n\nWhat becomes of the wallet becomes of the tapes in it.</description>
     <thingClass>Phobos.Framework.Tapes.PhobosTapeWallet</thingClass>

@@ -62,6 +62,9 @@
 
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_HandheldVHF</defName>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>hand-held radio (VHF)</label>
     <description>A five-watt hand-held on the 2 m band, worn on the belt. Reaches the base station across open ground with ease; heavy walls and rock cut it down. A colonist carrying one who can reach home feels in touch.</description>
     <comps>
@@ -87,6 +90,9 @@
 
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_HandheldUHF</defName>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>hand-held radio (UHF)</label>
     <description>A five-watt hand-held on the 70 cm band, worn on the belt. Shorter reach outdoors than VHF, but it copes better with walls, so it suits life inside a mountain.</description>
     <comps>

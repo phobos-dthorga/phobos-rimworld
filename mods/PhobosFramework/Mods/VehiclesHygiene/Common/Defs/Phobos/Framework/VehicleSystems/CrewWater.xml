@@ -10,6 +10,9 @@
   <ThingDef ParentName="PhobosCampKitBase">
     <!-- An empty 120 L under-tray tank with its straps and hose: about 12 kg (authored, a polyethylene tank's). -->
     <defName>PhobosVehicleSystems_CrewWaterTankKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>crew water tank</label>
     <description>A flat polyethylene water tank with straps, a tap and a hose, for a vehicle's water tank bay. Fitted, it carries water for the crew: they drink and wash from it on the road, and parked with the engine off it feeds a basin and a shower set out with the camp. Fill it by parking beside plumbing or a water bowser.</description>
     <graphicData>

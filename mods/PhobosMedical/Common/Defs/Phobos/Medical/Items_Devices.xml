@@ -4,6 +4,9 @@
        long as the patient needs it, one in-game hour per turn before the doctor checks their other work. Cost, work and skill authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_ManualResuscitator</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>manual resuscitator</label>
     <description>A self-inflating bag with a one-way valve and a face mask, for squeezing air into the lungs of someone who can barely breathe. Doctors use it by themselves on a patient lying down whose breathing is very weak, for as long as it is needed, and keep it afterwards.\n\nSomeone has to keep squeezing it, and it cannot push air past an airway that is shut: that has to be opened first.</description>
     <graphicData>
@@ -57,6 +60,9 @@
        (authored skill check). The tube is used up. Cost, work and skill authored. Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_IntubationKit</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>intubation kit</label>
     <description>A laryngoscope and a single-use breathing tube. A doctor slides the tube past the tongue and the vocal cords into the windpipe, so air gets past an airway that is swelling shut, and a ventilator can breathe through it. Doctors with Medicine 4 or better use it by themselves when it is needed. The tube is used up.</description>
     <graphicData>
@@ -107,6 +113,9 @@
        one neutroamine makes four vials (authored). Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_BronchodilatorVial</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>bronchodilator vial</label>
     <description>A small plastic vial of a drug that relaxes tightened airways, made to be turned into a mist by a nebuliser. Load it into a nebuliser; it does nothing on its own.</description>
     <graphicData>
@@ -149,6 +158,9 @@
        work, one service). Cost, work and skill authored. Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_FluidsKit</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>fluids kit</label>
     <description>A bag of fluid with a needle and a giving set, for replacing the fluid a badly burned patient loses through their burns. Doctors hang one by themselves on a patient in burn shock who has had no fluids yet, or poorer ones. Used up.</description>
     <graphicData>
@@ -200,6 +212,9 @@
        it on any wound, as on real dressings. Potency between herbal (0.6) and industrial (1.0) medicine; figures authored. -->
   <ThingDef ParentName="MedicineBase">
     <defName>PhobosMedical_BurnDressing</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>silver burn dressing</label>
     <description>A pad soaked in silver sulfadiazine cream behind a non-stick layer, the kind of dressing burn units use to keep germs out of damaged skin. Doctors use it like any other medicine: it gives a better tend than herbal medicine, so wounds are less likely to become infected. It works on any wound, but it is made for burns.</description>
     <possessionCount>3</possessionCount>

@@ -6,6 +6,24 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell medical supplies and equipment**: outlander towns, exotic trade ships and imperial traders carry them, and
+  outlander exotic caravans carry the supplies, not the machines (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md).
+
+### Changed
+
+- **Tribal traders no longer sell vaccines or radiation drugs**: every good of this mod now has a tech level, Industrial, so a tribal
+  shaman or war merchant no longer stocks them. Industrial traders and up still do.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.51.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

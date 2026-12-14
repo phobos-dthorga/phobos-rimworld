@@ -6,6 +6,10 @@
        Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_Nebuliser</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>nebuliser</label>
     <description>A small bedside compressor that turns a liquid drug into a fine mist breathed through a mask. Loaded with bronchodilator vials, it opens airways that have tightened after breathing smoke, so the patient breathes easier. Build it against a hospital bed: anyone in that bed whose airways are in spasm gets it by themselves.
 
@@ -90,6 +94,10 @@ It does not repair damaged lungs or clear carbon monoxide.</description>
        surgery, through the game's own surgery success factor on the bed (+8%, authored; the vitals monitor gives +5%). Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_AnaesthesiaMachine</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>anaesthesia machine</label>
     <description>Vaporisers, flow meters and a breathing circuit on a trolley, for keeping a patient safely asleep through an operation and watching their breathing while they are under. Build it against a hospital bed: operations in that bed go better.</description>
     <graphicData>
@@ -159,6 +167,10 @@ It does not repair damaged lungs or clear carbon monoxide.</description>
        burner, so it needs no power (agent choice). Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_Steriliser</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>steriliser</label>
     <description>A pressure steam steriliser, an autoclave, for cleaning instruments and dressings between patients. A room with one in it counts as cleaner, so wounds tended and operations done there are less likely to become infected.</description>
     <graphicData>

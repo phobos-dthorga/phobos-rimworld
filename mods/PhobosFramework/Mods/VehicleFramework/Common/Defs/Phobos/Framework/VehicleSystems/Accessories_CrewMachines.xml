@@ -14,6 +14,10 @@
          it, rest +35%, hunger +20% in the bed it faces. Packs up as camp gear; the camp order sets it at a camp bed's head. Cost, work and
          skill the game's own machine's. -->
     <defName>PhobosCamp_SleepInducer</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>sleep inducer</label>
     <description>A bedside unit that steadies a sleeper's breathing and brain rhythm so they rest deeply in less time. It must stand against the head of a bed, facing it, and the sleeper wakes hungrier. It packs up small enough to travel in a vehicle's cargo, where the camp order sets it out beside a camp bed, and it can be fitted to a cab bunk. It draws a little power standing by and a lot while someone sleeps.</description>
     <graphicData>

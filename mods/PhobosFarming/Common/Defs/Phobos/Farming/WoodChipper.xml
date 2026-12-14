@@ -11,6 +11,10 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosFarming_WoodChips</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_FarmGoods</li>
+    </tradeTags>
     <label>wood chips</label>
     <description>Logs cut into chips by a wood chipper. They burn in anything that burns wood, as well as the logs they came from, and growers spread them on a field as a cover that keeps the ground from drying out and rots into humus. Being small, they rot outside faster than logs.</description>
     <graphicData>

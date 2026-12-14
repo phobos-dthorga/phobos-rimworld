@@ -21,6 +21,7 @@
   <!-- The satellite, packed for launch: the silo's fuel, one at a time. Paid art (satellites-paid.json); the owner picks. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_Satellite</defName>
+    <techLevel>Spacer</techLevel>
     <label>communications satellite</label>
     <description>A small communications satellite on its transport cradle: a foil-wrapped body, folded solar panels and a radio repeater that hears on VHF and answers on UHF. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -75,6 +76,7 @@
        channel, so several calls pass at once [authored: 8; a simplification: every mode is relayed, not SSB and CW alone]. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteLinear</defName>
+    <techLevel>Spacer</techLevel>
     <label>linear-transponder satellite</label>
     <description>A small communications satellite on its transport cradle, with a linear transponder: instead of repeating one channel it relays a whole slice of the band, so several calls can pass through it at once. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -129,6 +131,7 @@
        memory are authored, an agent default for the owner to revise. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteMail</defName>
+    <techLevel>Spacer</techLevel>
     <label>mail satellite</label>
     <description>A small satellite on its transport cradle with modems and a memory instead of a voice repeater. It takes letters, pictures and books up as it passes over one station, and gives them down as it passes over another, anywhere along its path round the planet. It passes no calls on. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -197,6 +200,7 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteGeo</defName>
+    <techLevel>Spacer</techLevel>
     <label>geostationary satellite</label>
     <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. It carries UHF calls, aircraft on military UHF, and mail. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -268,6 +272,7 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteBigDish</defName>
+    <techLevel>Spacer</techLevel>
     <label>big-dish satellite</label>
     <description>A very large geostationary satellite on a long transport cradle, its dish of about ten metres folded shut like an umbrella. Once it opens, over the equator, an ordinary 70 cm hand-held radio reaches the satellite from a third of the world, with no antenna pointed at it. It carries twelve conversations at once, aircraft on military UHF, and mail. Now and then such a dish sticks for some days before it opens. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -346,6 +351,7 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteTelescope</defName>
+    <techLevel>Spacer</techLevel>
     <label>radio telescope satellite</label>
     <description>A radio telescope on its transport cradle, its dish of five metres folded shut. In orbit it listens to the cold hydrogen between the stars, along one strip of the sky after another, and sends each strip down as data when it passes over a home whose radio station has a data modem. A researcher works the strips out at a research bench, and a map of the galaxy grows, with now and then something nobody has seen before. It passes on no calls and no mail. Load it into a launch silo to put it in orbit.</description>
     <graphicData>

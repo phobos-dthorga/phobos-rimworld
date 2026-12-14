@@ -5,6 +5,19 @@ yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell the water bottle tap**, with the camp gear: outlander bulk goods caravans, outlander towns, bulk goods trade
+  ships and imperial traders (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md). It now has a tech level, Industrial.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.5.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.475.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell radios, antennas and computers**: hand-helds, manpacks, laptops, base stations, dipoles, dishes and computer
+  parts, from outlander caravans and towns, trade ships and imperial traders (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md). Paper and ink are sold with the materials.
+- **Combat suppliers sell missiles for your launchers**, as they sell mortar shells, and now and then a jammer or the heavy
+  amplifier.
+
+### Changed
+
+- **Every good of this mod now has a tech level**, so tribal traders no longer stock them. QSL cards, awards, newspapers, research
+  papers, the code book, the almanac, mailbags, telescope tapes and the remote gun are never sold; satellites wait for a trader ship of ours.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.474.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.687.0.

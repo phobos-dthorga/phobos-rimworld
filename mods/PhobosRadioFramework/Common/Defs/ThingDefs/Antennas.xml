@@ -34,6 +34,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_Whip</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>compact ground-plane</label>
     <description>A quarter-wave whip on a short pole, three metres up. No gain, but it gets the antenna outside, which is what a shack under a roof needs most. Connect it to the base station with coax.</description>
     <graphicData>
@@ -92,6 +96,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_WhipFullSize</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>full-size ground-plane</label>
     <description>A ground-plane antenna with a full quarter-wave radiator and four radials, three metres up: about 2 dB more than the compact ground-plane on both bands, for a little more steel and work. Connect it to a station with coax.</description>
     <graphicData>
@@ -151,6 +159,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_Mast</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <!-- Drawn each frame too, for its warning light at night (Radio 0.6.0). -->
     <drawerType>MapMeshAndRealTime</drawerType>
     <label>mast antenna</label>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Our goods at the game's traders, by trade tag (Framework; docs/development/trade-stock.md, the owner's cards of 14 Dec 2026:
+       eight tags by kind, read by the traders the record's table names; heavy machines rarely, missiles as mortar shells are sold).
+       Every mod of ours depends on this one, so each tag is read here once, and a good joins by carrying its tag.
+       How many kinds of good and how many of each are authored [A], a gameplay choice. A count range below zero is a chance, as the
+       game's own (-4~1: one time in six). Tech levels keep tribal traders out, since every good of ours writes one. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_Tag">
+          <tradeTag>DThorga_RadioGoods</tradeTag>
+          <thingDefCountRange>1~2</thingDefCountRange>
+          <countRange>1~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Base_Empire_Standard"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Base_Empire_Standard"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_Tag">
+          <tradeTag>DThorga_RadioGoods</tradeTag>
+          <thingDefCountRange>2~3</thingDefCountRange>
+          <countRange>1~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Antennas</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Antennas</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Antennas</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Computing</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Computing</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Computing</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_Tag">
+          <tradeTag>DThorga_Computing</tradeTag>
+          <thingDefCountRange>1~2</thingDefCountRange>
+          <countRange>1~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Medical</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~3</countRange>
+        <excludedThingDefs>
+          <li>PhobosMedical_AnaesthesiaMachine</li>
+          <li>PhobosMedical_BedsideOxygenStand</li>
+          <li>PhobosMedical_BurnUnitBed</li>
+          <li>PhobosMedical_GasAlarm</li>
+          <li>PhobosMedical_HyperbaricChamber</li>
+          <li>PhobosMedical_Nebuliser</li>
+          <li>PhobosMedical_OxygenConcentrator</li>
+          <li>PhobosMedical_OxygenTrolley</li>
+          <li>PhobosMedical_SafetyShower</li>
+          <li>PhobosMedical_Steriliser</li>
+          <li>PhobosMedical_Ventilator</li>
+        </excludedThingDefs>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Medical</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Medical</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_Tag">
+          <tradeTag>DThorga_Medical</tradeTag>
+          <thingDefCountRange>1~3</thingDefCountRange>
+          <countRange>1~3</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <totalPriceRange>100~400</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <totalPriceRange>100~400</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <totalPriceRange>200~600</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_FarmGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <totalPriceRange>100~300</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_FarmGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <totalPriceRange>100~300</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_FarmGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <totalPriceRange>100~300</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_Tag">
+          <tradeTag>DThorga_CampGear</tradeTag>
+          <thingDefCountRange>1~2</thingDefCountRange>
+          <countRange>1~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <!-- a radioisotope generator, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosFramework_Radioisotope150W</li>
+          <li>PhobosFramework_Radioisotope300W</li>
+          <li>PhobosFramework_Radioisotope600W</li>
+          <li>PhobosFramework_Radioisotope1200W</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <value>
+      <!-- a radioisotope generator, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosFramework_Radioisotope150W</li>
+          <li>PhobosFramework_Radioisotope300W</li>
+          <li>PhobosFramework_Radioisotope600W</li>
+          <li>PhobosFramework_Radioisotope1200W</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+          <li>PhobosRadio_JammerConsole</li>
+          <li>PhobosRadio_HeavyLinearAmplifier</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_MissileShortRange</li>
+          <li>PhobosRadio_MissileMediumRange</li>
+          <li>PhobosRadio_MissileLongRange</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+          <li>PhobosRadio_JammerConsole</li>
+          <li>PhobosRadio_HeavyLinearAmplifier</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_MissileShortRange</li>
+          <li>PhobosRadio_MissileMediumRange</li>
+          <li>PhobosRadio_MissileLongRange</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

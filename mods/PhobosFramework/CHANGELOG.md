@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.688.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The world's traders now sell D'thorga goods**: outlander caravans and towns, trade ships and imperial traders carry our radios,
+  antennas, computers, medical supplies, materials, farm goods, vehicle parts and camp gear, each kind from the traders who would
+  deal in it. A radioisotope generator turns up rarely at exotic goods traders (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md). The player guide's new chapter, Buying
+  from traders, says who sells what.
+- **For modders: eight trade tags of ours**, DThorga_RadioGoods, DThorga_Antennas, DThorga_Computing, DThorga_Medical,
+  DThorga_LabChemicals, DThorga_FarmGoods, DThorga_VehicleParts and DThorga_CampGear. A mod's good that carries one is stocked by
+  the traders that read it; their stock lines are in this mod's Traders_Tags.xml.
+
+### Changed
+
+- **Every good of this mod now has a tech level**, so a tribal trader no longer stocks our vehicle parts, camp gear or materials;
+  plain materials (glass sand, potash, soda ash, quicklime) stay Neolithic. Tapes and personal effects are never sold.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.687.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

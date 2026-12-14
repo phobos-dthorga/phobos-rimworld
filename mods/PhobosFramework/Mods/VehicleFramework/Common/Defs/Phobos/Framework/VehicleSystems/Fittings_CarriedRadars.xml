@@ -19,6 +19,9 @@
     <!-- A rotodome with its turntable and struts, crated: 1,500 kg [authored; a big transport's dome is several tonnes, a light one under
          one]. -->
     <defName>PhobosVehicleSystems_EarlyWarningDomeKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>early-warning dome</label>
     <description>A flat, round radar dome on its turntable and struts, strapped to a cradle. Fitted on the back of a big transport aircraft, it turns slowly in flight and sees other aircraft all round and far off, looking down past the clutter of the ground.</description>
     <graphicData>
@@ -48,6 +51,9 @@
   <ThingDef ParentName="PhobosCampKitBase">
     <!-- A telescopic mast with the radar head on top, folded: 220 kg [authored]. -->
     <defName>PhobosVehicleSystems_GroundRadarMastKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>ground surveillance mast</label>
     <description>A telescopic mast folded beside its radar head. Fitted to a truck, it is raised whenever the truck halts with the radar switched on, and from the top it sees aircraft low over the hills and convoys moving on the roads.</description>
     <graphicData>

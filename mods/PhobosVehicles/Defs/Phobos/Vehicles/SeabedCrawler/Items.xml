@@ -3,6 +3,10 @@
   <!-- The parts the Seabed Crawler's upgrades are made from, one for each upgrade (owner, 10 Nov 2026; docs/development/vehicle-seabed-crawler.md). Every figure is authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_BottomingWheelSet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>bottoming wheel set</label>
     <description>A pair of retractable rubber-tyred wheels and their struts, for resting a submersible on the bottom.</description>
     <graphicData>
@@ -48,6 +52,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_ScrubberRack</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>scrubber canister rack</label>
     <description>A rack of canisters and fans that takes the carbon dioxide out of the air in a sealed hull.</description>
     <graphicData>
@@ -93,6 +101,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_HydrophoneArray</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>hydrophone array</label>
     <description>A string of underwater microphones in a faired housing, with the amplifier and headphones that go with them, for listening from inside a submersible's hull.</description>
     <graphicData>
@@ -138,6 +150,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_LaboratoryFittings</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>laboratory fittings</label>
     <description>A fold-down bench, sample racks, glassware and a sealed fume cupboard, sized to fit a submersible's hull.</description>
     <graphicData>
@@ -183,6 +199,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_AnalyserBench</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>analyser bench</label>
     <description>A compact analyser, sample freezer and clean bench, built to stand in for a hi-tech research bench inside a submersible's laboratory.</description>
     <graphicData>
@@ -229,6 +249,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_SonarTransducer</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>sonar transducer</label>
     <description>A ceramic transducer in a faired dome that sends a pulse of sound into the water and hears its echoes, with the screen that shows them, for fitting under a submersible's bow.</description>
     <graphicData>
@@ -274,6 +298,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_SensorSail</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>faired sensor sail</label>
     <description>A smooth sail fairing in sections, with mounts and cabling for the listening array and the sonar set, to rebuild a submersible's sail around its sensors.</description>
     <graphicData>
@@ -319,6 +347,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_LaboratoryHullSection</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>laboratory hull section</label>
     <description>A ring of pressure hull with its frames, fittings and a third scientist's station, to be let into a submersible amidships.</description>
     <graphicData>

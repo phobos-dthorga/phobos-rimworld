@@ -6,7 +6,7 @@ A small weather station that tells you the days ahead, with odds you can trust.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.4.0, built 14 December 2026 for House D'thorga.
+Version 0.5.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

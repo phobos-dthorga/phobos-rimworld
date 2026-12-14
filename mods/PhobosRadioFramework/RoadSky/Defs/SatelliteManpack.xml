@@ -10,6 +10,9 @@
   -->
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_SatelliteManpack</defName>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>satellite manpack</label>
     <description>A twenty-watt radio on the 70 cm band, carried on the back, with a folding antenna on a tripod that is set up and pointed at a satellite. A caravan that has stopped, or somebody standing still in the open, reaches a satellite that stands still far above at any hour, and calls home from a third of the world. On the move its antenna is folded away, and it is an ordinary radio on a short whip. Worn on the belt, or packed in a caravan's goods.</description>
     <graphicData>

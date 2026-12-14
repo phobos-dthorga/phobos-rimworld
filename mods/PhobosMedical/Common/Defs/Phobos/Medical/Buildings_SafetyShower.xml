@@ -5,6 +5,10 @@
        it assumed. Cost and work authored. Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_SafetyShower</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>safety shower and eyewash</label>
     <description>A drench shower with a pull handle over an eyewash bowl, for washing acid off the skin and out of the eyes. Anyone with acid on them who can walk runs here by themselves and rinses for a quarter of an hour; doctors draw water here to rinse patients who can't walk. Rinsing stops the acid burning deeper and the cool water eases the pain.
 

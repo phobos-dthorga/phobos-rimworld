@@ -100,7 +100,8 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-    <tradeability>Sellable</tradeability>
+    <!-- Sold by the combat suppliers, as the game's sell mortar shells (the owner's card ts-weapons, 14 Dec 2026; the Framework's Traders_Tags.xml). -->
+    <tradeability>All</tradeability>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
       <workSkill>Crafting</workSkill>

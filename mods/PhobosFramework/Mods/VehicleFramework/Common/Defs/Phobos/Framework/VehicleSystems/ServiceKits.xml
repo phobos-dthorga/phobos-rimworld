@@ -29,6 +29,10 @@
 
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_TyreSet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>tyre set</label>
     <description>A vehicle's worth of tyres or track pads, with their beads, valves and fixings, ready to fit. A mechanic renews a vehicle's worn tyres or tracks with one loaded aboard.</description>
     <graphicData>
@@ -52,6 +56,10 @@
 
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_BrakePadSet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>brake pad set</label>
     <description>Brake pads and shoes for every wheel of a vehicle. A mechanic fits new brakes with one loaded aboard.</description>
     <graphicData>
@@ -75,6 +83,10 @@
     <!-- Framework 0.123.0 (cross-links round two T4): a clutch wears with take-offs and is renewed with this. Its own picture since Framework 0.210.2
          (paid redraw, the owner's pick of 21 Nov 2026); it borrowed the drivetrain kit's before. Materials, work, mass and value authored. -->
     <defName>PhobosVehicles_ClutchKit</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>clutch kit</label>
     <description>A clutch plate, pressure plate and release bearing for one vehicle. A mechanic fits a new clutch with one loaded aboard.</description>
     <graphicData>
@@ -97,6 +109,10 @@
 
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_ServiceKit</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>engine service kit</label>
     <description>Oil, filters and seals for one engine service. A mechanic services an engine with one loaded aboard.</description>
     <graphicData>
@@ -119,6 +135,10 @@
 
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_DriveBelt</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>drive belt</label>
     <description>A rubber drive belt that turns an engine's water pump and alternator. A spare one in the cargo puts a vehicle back on the road when its belt snaps far from home.</description>
     <graphicData>
@@ -142,6 +162,10 @@
        other kits were. Worth near its materials; work, skill and mass authored. -->
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_HotSectionKit</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>hot-section kit</label>
     <description>A combustion liner, a few spare turbine blades and seals for overhauling one gas turbine's hot section. A mechanic overhauls a worn hot section with one loaded aboard, by a tuning rig.</description>
     <graphicData>

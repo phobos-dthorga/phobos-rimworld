@@ -9,6 +9,10 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>Phobos_DropZoneMarker</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>drop zone marker</label>
     <description>A bright signal panel staked flat on open ground, marking where aircraft should drop their loads. By day it puts up violet smoke as an aircraft drops on it, showing the crew the wind; by night its small lights show the spot. Parachute drops aimed near it land closer together, closer still by day, and allies dropping supplies aim at it.</description>
     <graphicData>

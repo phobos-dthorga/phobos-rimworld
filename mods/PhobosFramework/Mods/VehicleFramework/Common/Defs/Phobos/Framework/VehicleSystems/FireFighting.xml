@@ -96,6 +96,9 @@
        for its powder and charge, a gameplay simplification. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_ExtinguisherKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>vehicle extinguisher</label>
     <description>A dry-powder fire extinguisher in its bracket, to fit in a vehicle's cab. Fitted, its three charges let the crew, or a colonist beside the vehicle, knock down a fire on it; a small fire goes out. A mechanic refills it at the vehicle with an extinguisher refill. Taken off, it keeps the charges it has left.</description>
     <graphicData>
@@ -127,6 +130,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_ExtinguisherRefill</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>extinguisher refill</label>
     <description>A charge of extinguishing powder and a gas cartridge, enough to refill a vehicle's extinguisher to its full three charges. A mechanic puts it in at the vehicle.</description>
     <graphicData>
@@ -150,6 +156,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_SuppressantBottle</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>suppressant bottle</label>
     <description>A pressurised bottle of fire suppressant with its valve, for an armoured vehicle's automatic fire suppression. Fitting the system's upgrade takes one; recharging a spent system takes another, put in by a mechanic at the vehicle.</description>
     <graphicData>

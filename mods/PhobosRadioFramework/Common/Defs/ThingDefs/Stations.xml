@@ -5,6 +5,10 @@
        on coax (next version). Twenty-five watts, authored. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_BaseStation</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <!-- Drawn each frame too, for its transmit lamp and meter needle (Radio 0.6.0). -->
     <drawerType>MapMeshAndRealTime</drawerType>
     <label>radio base station</label>
@@ -125,6 +129,10 @@
        terminals make radio noise" can switch off. A linear amplifier in its coax raises what it sends. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_RadioTerminal</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <!-- Drawn each frame too, for its mail lamp (Radio 0.184.0). -->
     <drawerType>MapMeshAndRealTime</drawerType>
     <label>radio terminal</label>

@@ -4,6 +4,10 @@
        building whose fuel filter takes a canister to VGE_OxygenNet, so piping needs no code of ours. The rate is authored. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_BedsideOxygenStand</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>bedside oxygen stand</label>
     <description>A regulator, a flowmeter and a mask on a pole. It runs on oxygen canisters, and it fills itself from an oxygen pipe laid to it. Build it against a hospital bed: anyone in that bed who needs oxygen gets it by themselves.\n\nIt helps with low breathing and clears carbon monoxide faster. It does not repair damaged lungs, and it cannot help if the airway is closed. Canisters explode when they burn.</description>
     <graphicData>

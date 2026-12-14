@@ -5,6 +5,7 @@
        sold or given as a reward (it carries its logbook card). Figures authored. -->
   <ThingDef>
     <defName>PhobosRadio_QslCard</defName>
+    <techLevel>Industrial</techLevel>
     <label>QSL card</label>
     <description>A card from another station, confirming a contact by radio. Radio operators like to read them.</description>
     <thingClass>Phobos.Radio.QslCardBook</thingClass>
@@ -89,6 +90,7 @@
        one, and hangs on a wall by itself. Pictures reuse the certificate's and the card's (agent default). Figures authored. -->
   <ThingDef>
     <defName>PhobosRadio_AwardPaper</defName>
+    <techLevel>Industrial</techLevel>
     <label>radio award</label>
     <description>A certificate for one of your station's radio awards, on good paper. It can go on a QSL wall with the cards, and colonists like to take it down and read it.</description>
     <thingClass>Phobos.Radio.QslAwardBook</thingClass>
@@ -171,6 +173,10 @@
        their own cell only; six cards still fit. The sliver is cut from the board's picture by script; the front view stays as its icon. -->
   <ThingDef ParentName="BookcaseBase">
     <defName>PhobosRadio_QslWall</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>QSL wall</label>
     <description>A cork board in a wooden frame, hung on a wall, for the QSL cards and awards your stations have received: six to a board. Colonists take a card down to read it, as from a bookcase, and the cards make the room a little more beautiful. A room with a radio station and a QSL wall is a ham shack.</description>
     <thingClass>Phobos.Radio.Building_QslWall</thingClass>
@@ -245,6 +251,7 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_QslCertificate</defName>
+    <techLevel>Industrial</techLevel>
     <label>radio award certificate</label>
     <description>A framed certificate for one of your station's radio awards, hung on a wall. Colonists admire it as art.</description>
     <thingClass>Building</thingClass>

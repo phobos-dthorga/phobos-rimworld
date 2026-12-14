@@ -275,6 +275,7 @@ Its walls keep out most of the colony's own noise, which a telescope in the open
   <!-- Full tapes on their way home from the valley with a caravan. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_TapeCase</defName>
+    <techLevel>Industrial</techLevel>
     <label>case of telescope tapes</label>
     <description>A padded steel case of full tapes from a telescope far away. At any home of the colony's it is unpacked by itself, and its tapes wait there to be worked out.</description>
     <graphicData>

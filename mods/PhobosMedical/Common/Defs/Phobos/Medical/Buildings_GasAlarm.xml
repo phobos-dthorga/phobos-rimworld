@@ -5,6 +5,10 @@
        from the hydrogen detector planned with the vents (owner: two alarms, as in Ostranauts). Power, cost and work authored; art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_GasAlarm</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>carbon monoxide and smoke alarm</label>
     <description>A small alarm fixed to the ceiling. When smoke or carbon monoxide in the room passes a dangerous level it sounds, wakes anyone asleep in the room and warns you which room it is. Carbon monoxide has no smell or colour, so this is the only warning you get. It stays on until the air clears. Switch it off to silence it.</description>
     <graphicData>

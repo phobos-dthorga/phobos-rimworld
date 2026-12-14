@@ -13,6 +13,9 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_BoosterPack</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>booster pack</label>
     <description>A heavy battery in a carrying case, with its own short leads and clamps. A colonist carries it to a vehicle whose battery is too flat to turn the engine and starts it without a second vehicle. It holds a few starts; it charges again slowly in the cargo of a running vehicle, or fully from the mains at a machining table.</description>
     <graphicData>

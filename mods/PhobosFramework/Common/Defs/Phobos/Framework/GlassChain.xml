@@ -11,6 +11,10 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosGlassSand</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>glass sand</label>
     <description>Sandstone crushed fine, almost pure silica: the body of any glass.</description>
     <graphicData>
@@ -31,6 +35,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosPotash</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>potash</label>
     <description>Potassium carbonate, leached from wood ash with water and boiled down in iron pots, which gave it its name. The alkali that lets sand melt into glass at a furnace's heat: forest glass, as medieval glassmakers made it.</description>
     <graphicData>
@@ -60,6 +68,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosSodaAsh</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>soda ash</label>
     <description>Sodium carbonate, the alkali of modern window glass, made from salt and limestone. It takes the place of potash in a glass melt.</description>
     <graphicData>
@@ -80,6 +92,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosGlassPane</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>glass pane</label>
     <description>A sheet of toughened glass, melted from sand, alkali and lime and drawn flat. A vehicle's side window, and the starting point of every other kind of vehicle glass.</description>
     <graphicData>
@@ -100,6 +116,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosPlasticFilm</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>plastic film</label>
     <description>A clear, tough plastic sheet made from chemfuel. Laid between panes it holds broken glass together; built up thick, it is the inner layer of armoured glass and the body of a vision block.</description>
     <graphicData>
@@ -120,6 +140,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosLaminatedPane</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>laminated pane</label>
     <description>Two glass panes bonded to a plastic film between them: a windscreen. Struck, it cracks into a web and holds together, so the driver can still see to stop.</description>
     <graphicData>
@@ -140,6 +164,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosArmouredPane</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>armoured pane</label>
     <description>Many panes and films bonded into one thick block, with a clear plastic layer on the inside to catch splinters: an armoured cab's window, which stops rifle fire and keeps its shape when it cracks.</description>
     <graphicData>
@@ -160,6 +188,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVisionBlock</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>vision block</label>
     <description>A thick prism of clear plastic in a steel mount, through which a tank's crew see out without opening a hatch. Small and tough; a hit clouds it rather than breaking through.</description>
     <graphicData>

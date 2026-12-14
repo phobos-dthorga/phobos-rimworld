@@ -6,6 +6,10 @@
        liner is re-lined with one for each quarter missing. Mass, value, cost and work authored. -->
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_SpallLinerPanel</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>spall liner panel</label>
     <description>A stiff panel of layered synthetic fibre set in resin, shaped to bolt inside an armoured cab. When a round gets through the armour, the shattered inside of the plate flies at the crew; a lining of these panels catches most of it. Four line a truck's cab, and a worn lining is renewed with fresh panels.</description>
     <graphicData>

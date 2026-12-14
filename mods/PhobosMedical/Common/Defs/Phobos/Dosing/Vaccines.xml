@@ -9,6 +9,10 @@
   -->
   <ThingDef ParentName="MakeableDrugBase">
     <defName>PhobosMedical_VaccineBacterial</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>bacterial vaccine</label>
     <description>A vaccine against diseases caused by bacteria: plague, wound infection, cholera and pneumonia. It does not make anyone immune. For a year, if such a disease takes hold, the body starts fighting it a third of the way there, so most people win the race; the old and the weak can still lose it. The green cap marks the kind.</description>
     <graphicData>
@@ -88,6 +92,10 @@
 
   <ThingDef ParentName="MakeableDrugBase">
     <defName>PhobosMedical_VaccineViral</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>viral vaccine</label>
     <description>A vaccine against diseases caused by viruses: flu and the scaria and necroa viruses. It does not make anyone immune. For a year, if such a disease takes hold, the body starts fighting it a third of the way there, so most people win the race; the old and the weak can still lose it. The blue cap marks the kind.</description>
     <graphicData>
@@ -167,6 +175,10 @@
 
   <ThingDef ParentName="MakeableDrugBase">
     <defName>PhobosMedical_VaccineProtozoan</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>protozoan vaccine</label>
     <description>A vaccine against diseases caused by protozoa: malaria and sleeping sickness. It does not make anyone immune. For a year, if such a disease takes hold, the body starts fighting it a third of the way there, so most people win the race; the old and the weak can still lose it. The amber cap marks the kind.</description>
     <graphicData>
@@ -246,6 +258,10 @@
 
   <ThingDef ParentName="MakeableDrugBase">
     <defName>PhobosMedical_VaccineWorms</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>worm vaccine</label>
     <description>A vaccine against diseases caused by worms: gut worms and muscle parasites. It does not make anyone immune. For a year, if such a disease takes hold, the body starts fighting it a third of the way there, so most people win the race; the old and the weak can still lose it. The violet cap marks the kind.</description>
     <graphicData>

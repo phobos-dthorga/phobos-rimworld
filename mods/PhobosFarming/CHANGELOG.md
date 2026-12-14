@@ -4,6 +4,24 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell wood chips**: outlander bulk goods caravans, outlander towns and bulk goods trade ships carry them (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md).
+
+### Changed
+
+- **Urea and quicklime are sold by the farm goods kind**: the same bulk goods traders, and now outlander towns too, carry them,
+  instead of a line of their own each. Seed grain and the soil test kit are still sold by name, with their own counts.
+- **Seed grain and wood chips now have a tech level**, Neolithic, so tribal towns may still sell them.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.17.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

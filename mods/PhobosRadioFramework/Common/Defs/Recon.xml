@@ -62,6 +62,7 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteRecon</defName>
+    <techLevel>Spacer</techLevel>
     <label>recon satellite</label>
     <description>An earth-watching camera satellite on its transport cradle, its telescope tube capped. In orbit it pictures what lies along its track by day: towns, camps, ruins, convoys and fights. Each picture is a large file, kept in its memory until it passes over a home whose radio station has a data modem, and sent down there at the speed the link allows, a small quick look of each first. A researcher reads the pictures at a research bench, and what was seen goes on the world map with its date. Ask it for a close look of any place, and it takes one the next time it passes over in daylight. It passes on no calls and no mail. Before it goes up, a constructor can fit it with an infra-red camera, an imaging radar or a signals receiver, once each is researched. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
@@ -503,6 +504,7 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteMissile</defName>
+    <techLevel>Spacer</techLevel>
     <label>anti-satellite missile</label>
     <description>A slim two-stage missile with a small seeker head that meets a satellite in orbit and smashes it. It is loaded into an anti-satellite missile launcher, one at a time.</description>
     <graphicData>

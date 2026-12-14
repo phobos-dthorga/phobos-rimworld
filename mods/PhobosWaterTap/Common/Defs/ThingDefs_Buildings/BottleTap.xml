@@ -15,6 +15,10 @@
        bottle's 0.5 kg, since half a kilogram of water is about half a litre. -->
   <ThingDef ParentName="FurnitureBase" DBHThirst="true" DBHLite="true">
     <defName>PhobosWaterTap_BottleTap</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>water bottle tap</label>
     <description>A tap on your plumbing with a rack beneath it, which keeps a stack of bottled water ready and refills it by itself from your water towers. Colonists drink from it and pack bottles from it, and caravans can load from it. It needs a pipe and a water tower, and it won't bottle contaminated water. Each bottle holds whatever water filled it, so untreated water makes untreated bottles.</description>
     <thingClass>Building_Storage</thingClass>

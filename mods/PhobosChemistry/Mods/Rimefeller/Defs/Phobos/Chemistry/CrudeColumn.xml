@@ -7,6 +7,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosAsphalt</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>asphalt</label>
     <description>The black residue of crude oil once everything that boils has gone, cast in paper-wrapped blocks. It burns slowly and hot, and it is what roads were made of.</description>
     <graphicData>

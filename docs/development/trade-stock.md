@@ -1,9 +1,10 @@
 # Our goods at the world's traders (14 Dec 2026)
 
-**Status (14 Dec 2026):** the tool, the table and the gate step are built (phobos-modkit 1.245.0 to 1.248.0, `config/trade-stock.json`,
-the gate's "trade stock"), and so are the rules (kit `rules/trade.md`, `mods/AGENTS.md` "Traders and stock"). This record and its
-decision cards are slice 3. No good of ours has a trade tag yet, no stock patch is new, and no merchant of ours is built: those are
-slices 4 and 5, after the owner's cards.
+**Status (14 Dec 2026):** slices 1 to 4 are built. The tool, table and gate step (phobos-modkit 1.245.0 to 1.248.0), the rules
+(kit `rules/trade.md`, `mods/AGENTS.md` "Traders and stock"), this record and its cards, and slice 4: every good has a tech level
+and a trade tag or a row saying why nobody sells it, and the game's traders read our eight tags (Framework 0.688.0, with Radio
+0.475.0, Medical 0.52.0, Chemistry 0.8.0, Farming 0.18.0, Vehicles 0.159.0, Water Tap 0.6.0, Weather 0.5.0). Not built: merchants
+of our own (slice 5), which also sell the satellites.
 
 ## Read this first
 
@@ -34,6 +35,46 @@ slices 4 and 5, after the owner's cards.
 | How traders reach them | **Our own trade tags, and merchants of our own as well** |
 | Where the rule lives | **A shared kit rule, and the RimWorld detail here**: kit `rules/trade.md`; `mods/AGENTS.md`, "Traders and stock" |
 | Slices | "Yes, start slice 1 now"; "Yes, go on to slice 2"; "Yes, go on to slice 3" |
+
+## The owner's answers to the cards (14 Dec 2026)
+
+Every answer was the agent's lean but one.
+
+| Card | Answer |
+| --- | --- |
+| `ts-tags` | Eight tags by kind |
+| `ts-tech-levels` | A tech level on every good, from its research |
+| `ts-tribal-medicine` | Industrial traders and up; no tribal trader |
+| `ts-vanilla-traders` | As the table below |
+| `ts-other-mods` | Other mods' traders patched only when the owner asks |
+| `ts-merchants` | Three: radio dealer, medical supplier, parts trader (slice 5) |
+| `ts-heavy-machines` | Rarely: generators at exotic traders, jammers and heavy amplifiers at combat suppliers |
+| `ts-weapons` | Missiles at combat suppliers; the remote gun made only |
+| `ts-satellites` | **Only our parts trader's ship** (not the lean, which added the game's exotic trade ships) |
+| The twelve story-item cards | Nobody sells them |
+
+## What slice 4 built (14 Dec 2026)
+
+- **Tech levels**: 181 goods gained one, from their research project (the highest where there are several); 8 plain materials
+  took Neolithic (seed grain, wood chips, glass sand, potash, soda ash, quicklime, lampblack, personal effects), and goods with
+  no research Industrial. Only those plain materials now reach a tribal trader, and only a tribal town.
+- **Tags**: written on each good's own Def, beside any tag the game already gives it (the laptop keeps the game's exotic tag).
+- **The stock lines live once, in the Framework's** `Common/Patches/Phobos/Framework/Traders_Tags.xml`: 31 tag lines and 6
+  lines of named goods. Royalty's traders are patched only where Royalty is loaded. Counts are authored [A]; materials and farm
+  goods are stocked by value, not count (100 to 600 silver of them a visit).
+- **Sold by name, as before**: seed grain (Farming's Traders_Seed.xml) and the soil test kit (Traders_Soil.xml), each with its
+  own count. Urea and quicklime moved from lines of their own to the farm goods tag.
+- **Missiles**: their `tradeability` changed from Sellable to All, so a trader can sell them, not only buy them.
+- **Satellites, and the anti-satellite missile with them**: their rows wait for slice 5, with the owner's answer in their note.
+
+### Agent choices in slice 4, for the owner to revise
+
+- **Wet paper is sold by nobody**: it is paper still drying, a step between pulp and newsprint (card `ts-wet-paper`).
+- **Rations (paste bakes) are camp gear**, not vehicle parts as the catalogue below first proposed.
+- **The line transformer, cargo net, parts bench and dyno bay are vehicle parts**, the nearest kind for workshop machinery.
+- **Paper, ink and stencil sheets are lab chemicals**, the bulk materials kind.
+- **Urea and quicklime carry only the farm goods tag**, so a bulk goods trader reading both tags does not stock them twice.
+- **The barometer and the weather screen are radio goods**, as the catalogue proposed.
 
 ## The four questions
 

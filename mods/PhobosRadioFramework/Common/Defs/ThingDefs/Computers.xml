@@ -109,6 +109,10 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerBase">
     <defName>PhobosRadio_Desktop</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>desktop computer</label>
     <description>A desk with a computer on it: a monitor, a keyboard and a tower case with room for one processor, one graphics card, two sticks of memory, two disks or tape drives, a network card, a power supply and a cooler. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in. It needs at least a processor, a power supply and a cooler to start.\n\nAll the power it draws ends as heat in its room, and its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nOn the same data network as its home's store (a server rack marked as the store), a researcher can sit at it to read the recon pictures kept there, and anyone can print the copies kept there, with the cloth or wood each takes.\n\nOn a data network with a working radio station, it is a radio desk too: mail can be written and sent from it, a colonist can call another faction or keep the radio watch at it, and colonists called to a radio desk may be sent to it. The call goes out through the station and takes one of its channels.</description>
     <graphicData>
@@ -169,6 +173,10 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerBase">
     <defName>PhobosRadio_ServerRack</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>server rack</label>
     <description>A tall steel cabinet of servers, with room for two processors, two graphics cards, eight sticks of memory, eight disks or tape drives, two network cards, a power supply and a cooler, and once researched a persona core as its mind. A builder fits the parts from its Machine tab, which shows what each part adds before it goes in; the cabinet fills with servers as they do. It needs at least a processor, a power supply and a cooler to start.\n\nFull, it draws a great deal of power and all of it ends as heat in its room: give it a cool room. Its parts wear as it runs, faster when hot; a worn part warns before it slows the machine and fails. If the batteries on its power line run low, it switches itself off to save them, and comes back once they charge.\n\nMarked as its home's store, it keeps the home's recon pictures, mail, and copies waiting to be printed on its disks. They come to it from the radio station over the data cable. A desktop computer on its network can then read recon pictures there and print the copies.</description>
     <graphicData>
@@ -274,6 +282,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartProcessorPlain</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>plain processor</label>
     <description>A computer's processor, the chip that does its work: a hundred units of work an hour, drawing 65 watts. It runs hot, so it needs a cooler beside it.</description>
     <graphicData>
@@ -304,6 +315,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartProcessorFast</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>fast processor</label>
     <description>A fast processor: two and a half times the work of a plain one, 250 units an hour, drawing 125 watts. It runs hotter, so give it a good cooler.</description>
     <graphicData>
@@ -338,6 +352,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartGraphicsCard</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>graphics card</label>
     <description>A card of many small processors working side by side. It does four times the work on wide jobs, such as pictures, forecasts and models, and nothing for other work. It draws 250 watts.</description>
     <graphicData>
@@ -368,6 +385,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartMemorySmall</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>small memory</label>
     <description>A stick of memory, eight gigabytes, drawing 3 watts. A job runs at speed only with the memory it needs free.</description>
     <graphicData>
@@ -398,6 +418,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartMemoryLarge</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>large memory</label>
     <description>A pair of large memory sticks, thirty-two gigabytes, drawing 5 watts. A job runs at speed only with the memory it needs free.</description>
     <graphicData>
@@ -428,6 +451,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartHardDisk</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>hard disk</label>
     <description>A spinning disk that keeps things: 500 gigabytes, read at 100 megabytes a second, drawing 8 watts. Its moving parts wear sooner than chips do. It takes the room's temperature, not the chips', and only a very hot room wears it faster.</description>
     <graphicData>
@@ -459,6 +485,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartSolidState</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>solid-state disk</label>
     <description>A disk with no moving parts: 250 gigabytes, four times as quick as a hard disk at 400 megabytes a second, drawing only 3 watts. It takes the room's temperature, not the chips'.</description>
     <graphicData>
@@ -490,6 +519,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartTapeOld</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>old tape drive</label>
     <description>A tape drive for archives, with its tape: 100 gigabytes, slow at 20 megabytes a second, drawing 15 watts. Cheap room for things that are kept but seldom read.</description>
     <graphicData>
@@ -521,6 +553,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartTapeModern</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>modern tape drive</label>
     <description>A modern tape drive for archives, with its tape: two terabytes at 150 megabytes a second, drawing 20 watts. The most room a part gives, for things that are kept but seldom read.</description>
     <graphicData>
@@ -552,6 +587,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartNetworkCard</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>network card</label>
     <description>A card with a socket for a network cable, drawing 3 watts. It lets the machine join the colony's data network where data cable touches it, at a gigabit a second.</description>
     <graphicData>
@@ -583,6 +621,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartSupplySmall</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>small power supply</label>
     <description>A power supply for a computer: it carries up to 300 watts of parts, and four fifths of what it takes from the wall reaches them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
     <graphicData>
@@ -613,6 +654,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartSupplyMedium</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>medium power supply</label>
     <description>A power supply for a computer: it carries up to 600 watts of parts, and 85 of every 100 watts it takes from the wall reach them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
     <graphicData>
@@ -643,6 +687,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartSupplyLarge</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>large power supply</label>
     <description>A large power supply for a full server: it carries up to 1,200 watts of parts, and nine tenths of what it takes from the wall reaches them. The rest is lost as heat. Parts that draw more than it carries will not go in.</description>
     <graphicData>
@@ -673,6 +720,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartCoolerStock</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>stock fan cooler</label>
     <description>A plain fan on a block of fins that sits on the processor. Its chips run 12 degrees warmer than the room for every hundred watts the parts draw. Its fan wears out soonest of all the parts.</description>
     <graphicData>
@@ -701,6 +751,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartCoolerTower</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>tower cooler</label>
     <description>A tall stack of fins on heat pipes, with a big slow fan. Its chips run 8 degrees warmer than the room for every hundred watts the parts draw.</description>
     <graphicData>
@@ -730,6 +783,9 @@
 
   <ThingDef ParentName="PhobosRadio_ComputerPartBase">
     <defName>PhobosRadio_PartCoolerLiquid</defName>
+    <tradeTags>
+      <li>DThorga_Computing</li>
+    </tradeTags>
     <label>liquid loop cooler</label>
     <description>A pump that carries water from a block on the chips to a radiator with two fans. Its chips run only 5 degrees warmer than the room for every hundred watts the parts draw. Its pump draws 5 watts and wears out sooner than fins do.</description>
     <graphicData>

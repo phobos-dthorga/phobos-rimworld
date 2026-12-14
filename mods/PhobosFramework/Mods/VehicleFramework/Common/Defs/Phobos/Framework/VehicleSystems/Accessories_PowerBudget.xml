@@ -39,6 +39,9 @@
   <ThingDef ParentName="PhobosCampKitBase">
     <!-- A 12 V compressor fridge of about 47 L, ARB's size (the record's sources). 20 kg authored. -->
     <defName>PhobosVehicleSystems_FridgeUnit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>12-volt fridge</label>
     <description>A compressor fridge built to run off a vehicle's battery. Fitted to a vehicle's fridge bay, it keeps the food in the cargo that would spoil first cold, as long as the battery holds out.</description>
     <graphicData>
@@ -61,6 +64,9 @@
     <!-- A 100 Ah deep-cycle battery: about 25 kg is typical of a sealed lead-acid one (secondary, unverified). Framework 0.333.0: it holds its
          own charge (CompPhobosCharges as a percentage), which goes with it onto a vehicle and back off again; a new one is full. -->
     <defName>PhobosVehicleSystems_HouseBatteryUnit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>house battery</label>
     <description>A 12-volt lead-acid deep-cycle battery and its isolator. Fitted to a vehicle's house battery tray, it runs the fridge, the power outlet and the camp lights so they never flatten the battery that starts the engine; a 24-volt vehicle takes two. It charges while the engine runs, once the starting battery is full, or from shore power, and keeps its charge when taken off. It stops the camp loads at half its charge to spare itself, and run down in deep cold it freezes. It wears with use, faster when drawn deep or left run down; its condition shows how much it still holds.</description>
     <graphicData>
@@ -90,6 +96,9 @@
          (secondary, manufacturers' figures; unverified), behind microelectronics as well as vehicle electrics. Its cost and work are authored:
          more components than the lead-acid one, for its cells' management board. -->
     <defName>PhobosVehicleSystems_HouseBatteryLithiumUnit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>lithium house battery</label>
     <description>A 12-volt lithium iron phosphate battery with its own management board, and an isolator. Fitted to a vehicle's house battery tray, it runs the fridge, the power outlet and the camp lights so they never flatten the battery that starts the engine; a 24-volt vehicle takes two. It weighs half what a lead-acid one does, gives nearly all its charge, and never freezes, but its board will not let it charge below freezing. It keeps its charge when taken off.</description>
     <graphicData>
@@ -127,6 +136,9 @@
          (secondary, common panels of that size; unverified), behind the game's own solar panel research as well as vehicle electrics. Cost
          and work authored. -->
     <defName>PhobosVehicleSystems_SolarPanelKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>vehicle solar panel</label>
     <description>A rigid 200-watt solar panel in a light frame, with its charge controller. Fitted to a vehicle's solar panel mount, it charges the house battery in daylight while the engine is off, or the starting battery if there is no house battery: most in full sun, less under cloud, nothing at night or under a roof.</description>
     <graphicData>
@@ -152,6 +164,9 @@
 
   <ThingDef ParentName="PhobosCampKitBase">
     <defName>PhobosVehicleSystems_PowerInverter</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>power inverter</label>
     <description>An inverter with a weatherproof outlet. Fitted to a vehicle's outlet panel, it lets the parked vehicle power lamps, a radio or a bench at a camp through a conduit, up to a few hundred watts, from its battery or its idling engine.</description>
     <graphicData>

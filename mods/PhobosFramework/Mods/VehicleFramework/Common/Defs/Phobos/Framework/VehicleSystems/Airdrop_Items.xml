@@ -43,6 +43,9 @@
   <!-- A T-11 assembly, main and reserve, is about 14 kg [S]. -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_PersonnelParachute</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>personnel parachute</label>
     <description>A packed parachute for one person, with its harness and reserve, rigged to open by a static line as the jumper leaves the aircraft. Each person who jumps from an aircraft needs one aboard. It lands as a spent parachute, which can be carried home and repacked at a rigger's table.</description>
     <graphicData>
@@ -67,6 +70,9 @@
   <!-- A G-12 cargo parachute is about 60 kg [S]; its A-22 bag adds about 10 kg [A]. -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_CargoParachute</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>cargo parachute</label>
     <description>A large packed parachute with its cargo bag, slings and padding, for dropping supplies from an aircraft. One carries a bundle of up to 1,000 kg. It lands as a spent cargo parachute, which can be carried home and repacked at a rigger's table.</description>
     <graphicData>
@@ -93,6 +99,9 @@
        approximate, not verified]; the crush pads and straps a little more. About 1,000 kg in all [A]. -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_HeavyDropRig</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>heavy-drop rig</label>
     <description>Everything needed to drop one vehicle from an aircraft: a metal platform, crushable pads that soften the landing, tie-down straps, and a cluster of three large parachutes. Each vehicle dropped needs one aboard. The platform lands under the vehicle as a spent drop platform, which can be carried home and refurbished at a rigger's table.</description>
     <graphicData>
@@ -124,6 +133,9 @@
        [P]; a couple of cells here [A]). Mass and value authored. -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_GuidedCargoParachute</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>guided cargo parachute</label>
     <description>A packed cargo parachute that steers itself: a square canopy, a cargo bag and a small guidance unit that reads its position from satellites and pulls its lines to fly the bundle onto the chosen point, whatever the wind. One carries a bundle of up to 1,000 kg, and an aircraft uses these before plain cargo parachutes. It lands as a spent cargo parachute; the guidance unit is fitted again when it is repacked.</description>
     <graphicData>
@@ -151,6 +163,9 @@
        without one is 1.84 times [P, Knapik and colleagues, 2016]. Mass and value authored. -->
   <ThingDef ParentName="ApparelBase">
     <defName>Phobos_AnkleBraces</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>parachute ankle braces</label>
     <description>A pair of stiff braces worn around the ankles, under boots, to keep them from turning on a parachute landing. Worn when jumping, they nearly halve the chance of being hurt on landing.</description>
     <graphicData>
@@ -206,6 +221,9 @@
   <!-- What lands. Same masses as packed: nothing is lost in a drop. -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_SpentParachute</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>spent parachute</label>
     <description>A used personnel parachute, its canopy and lines gathered up after a jump. Carry it home and repack it at a rigger's table to use it again.</description>
     <graphicData>
@@ -222,6 +240,9 @@
 
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_SpentCargoParachute</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>spent cargo parachute</label>
     <description>A used cargo parachute and its bag, gathered up after a drop. Carry it home and repack it at a rigger's table to use it again.</description>
     <graphicData>
@@ -241,6 +262,9 @@
        whole rig back (agent's choice). -->
   <ThingDef ParentName="PhobosParachuteBase">
     <defName>Phobos_SpentDropPlatform</defName>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>spent drop platform</label>
     <description>A drop platform after a vehicle has landed on it, with its crushed pads, loose straps and used parachutes piled on top. Carry it home and refurbish it at a rigger's table to make a heavy-drop rig again.</description>
     <graphicData>

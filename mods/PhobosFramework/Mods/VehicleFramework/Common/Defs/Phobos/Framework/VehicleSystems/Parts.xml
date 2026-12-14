@@ -5,6 +5,10 @@
        engine block; every figure is authored. Moved here from D'thorga Vehicles in Framework 0.36.0, so any Vehicle Framework vehicle can use them. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_EngineAssembly</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>engine assembly</label>
     <description>A complete diesel engine for a vehicle. A light vehicle takes one, a truck two and the heaviest three.</description>
     <graphicData>
@@ -52,6 +56,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_DrivetrainKit</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>drivetrain kit</label>
     <description>Axles, suspension and wheels for a vehicle: everything under the frame but the gearbox.</description>
     <graphicData>
@@ -99,6 +107,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_ElectricalKit</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>electrical kit</label>
     <description>Alternator, batteries, wiring and a radiator for a heavy vehicle.</description>
     <graphicData>
@@ -146,6 +158,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_Transmission</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>transmission</label>
     <description>A complete gearbox for a vehicle, ready to bolt in.</description>
     <graphicData>
@@ -195,6 +211,10 @@
        beside RimThunder's turbine at 2,500, much of whose worth is 500 steel of casting. Figures authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_TurbineAssembly</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>gas turbine assembly</label>
     <description>A complete gas turbine for an aircraft or a heavy vehicle, built around a set of heat-resistant turbine blades.</description>
     <graphicData>
@@ -249,6 +269,10 @@
        worth are authored, worth near what the part is made of. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_TurbineBlades</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>turbine blade set</label>
     <description>The heat-resistant blades and vanes of one gas turbine's hot section, cast from plasteel and cooled through fine passages. The heart of a gas turbine assembly.</description>
     <graphicData>
@@ -293,6 +317,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_ReductionGearbox</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>reduction gearbox</label>
     <description>A heavy gearbox that slows a turbine's fast shaft down to turn a rotor: a helicopter's main gearbox, or one of a tiltrotor's two proprotor gearboxes.</description>
     <graphicData>
@@ -341,6 +369,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_FlightComputer</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>flight computer</label>
     <description>A sealed, ruggedised box of electronics: one channel of an aircraft's fly-by-wire controls, or the heart of its avionics bay.</description>
     <graphicData>
@@ -390,6 +422,10 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_HydraulicActuator</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>hydraulic actuator</label>
     <description>A hydraulic ram with its fittings and hose: it raises a tipper's body, a drill rig's mast or a survey truck's boom, tilts a tiltrotor's nacelles and lowers its ramp.</description>
     <graphicData>
@@ -439,6 +475,10 @@
        (the game has no copper). Recipe, work, skill, mass and worth authored, worth near what it is made of. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_ElectricMotor</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>electric motor</label>
     <description>A heavy industrial electric motor with its terminal box and cooling fan. It drives a traction axle, a pump, a winch or a hoist; turned by an engine instead, the same machine is a generator.</description>
     <graphicData>

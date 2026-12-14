@@ -38,6 +38,7 @@
   -->
   <ThingDef>
     <defName>PhobosIdentity_Effects</defName>
+    <techLevel>Neolithic</techLevel>
     <label>personal effects</label>
     <description>What somebody carried: a worn wallet and a bundle of papers, with their cards in it, kept when their body was lost. Its Identity tab shows their cards as they were.\n\nGive it to somebody close to them, keep it, or send it home to their people by caravan or by transport pod.</description>
     <thingClass>Phobos.Framework.Identity.PhobosPersonalEffects</thingClass>

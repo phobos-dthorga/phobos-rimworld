@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.159.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell this mod's parts and rations**: vehicle parts at outlander bulk goods caravans, combat suppliers, outlander
+  towns and bulk goods trade ships; paste bakes with the camp gear (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md). Each now has a tech level.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.158.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

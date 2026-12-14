@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.
+
+### Added
+
+- **Traders now sell asphalt, rocket kerosene and liquid oxygen**: outlander bulk goods caravans, outlander towns and bulk goods
+  trade ships carry them (the owner's cards of 14 Dec 2026; docs/development/trade-stock.md). Each now has a tech level, Industrial.
+
+### Save compatibility
+
+- Safe both ways: traders' stock is drawn again at their next visit.
+
 ## [0.7.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0.

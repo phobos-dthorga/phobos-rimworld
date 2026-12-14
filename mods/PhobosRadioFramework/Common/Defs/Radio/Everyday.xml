@@ -246,6 +246,7 @@
   <!-- A framed SSTV print: the award certificate's frame, with the picture drawn in it (CompSstvPrint). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_SstvPrint</defName>
+    <techLevel>Industrial</techLevel>
     <label>framed SSTV picture</label>
     <description>A picture that came over the radio by slow-scan television, printed and framed, static and all. A window on somewhere else.</description>
     <thingClass>Building</thingClass>

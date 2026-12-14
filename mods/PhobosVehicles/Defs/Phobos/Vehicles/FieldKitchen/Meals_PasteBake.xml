@@ -12,6 +12,10 @@
   -->
   <ThingDef ParentName="MealCooked">
     <defName>PhobosMeal_PasteBakeSimple</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>paste bake</label>
     <description>Nutrient paste baked with a little fresh food into a firm, savoury loaf. It is plain fare, but nobody gags on it. It keeps what the paste was made from.</description>
     <graphicData>
@@ -34,6 +38,10 @@
 
   <ThingDef ParentName="MealCooked">
     <defName>PhobosMeal_PasteBakeFine</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>fine paste bake</label>
     <description>Nutrient paste worked into a layered bake with meat and vegetables by a cook who knows what they are doing. People enjoy it. It keeps what the paste was made from.</description>
     <graphicData>

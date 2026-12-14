@@ -14,6 +14,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SkyAntenna</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>sky antenna</label>
     <description>Two small crossed loops on a short pole, looking up. It hears satellites and orbit over the sky, less well when they are low, with no moving parts and no power. Along the ground it hears little, so keep another antenna for hand-helds and neighbours: a station uses whichever is best for each call. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
     <graphicData>
@@ -73,6 +77,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SkyAntennaLarge</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>large sky antenna</label>
     <description>Two large crossed loops over a wide reflector, on a taller pole. It hears satellites and orbit nearly alike over the whole sky, so it holds one from soon after it rises until it sets, where the small one fades low down. No moving parts and no power. Along the ground it hears little, so keep another antenna for that. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
     <graphicData>
@@ -133,6 +141,10 @@
   <!-- The stand is the building's picture and the beams are drawn over it, turned and foreshortened each frame while on screen (CompSkyMount). -->
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_TrackingBeam</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>tracking beam</label>
     <description>Two crossed beams, one for 2 m and one for 70 cm, on a light mount that turns and tilts. It follows each of your satellites across the sky, and rests on one that stands still far above between passes, which it can just hold. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
@@ -214,6 +226,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_TrackingBeamHeavy</defName>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>heavy tracking beam</label>
     <description>Two crossed beams with booms twice as long, on a mount built to carry them. It sends and hears twice as strongly as the lighter tracking beam, so it holds a satellite that stands still far above with strength to spare, and more of the sky's faint things are in reach. It follows each of your satellites by itself, more slowly than the light one. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
@@ -302,6 +318,10 @@
   -->
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SatelliteDish</defName>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>satellite dish</label>
     <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. With an X-band feed fitted, and an X-band receiver in a station on its coax, it hears a recon satellite's fast downlink. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
@@ -447,6 +467,10 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_BounceArray</defName>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>bounce array</label>
     <description>Four long beams for 2 m, side by side and one pair above the other, on a heavy mount. It is built to bounce weak-signal digital off things in orbit, and with it they may stand lower in the sky than for any other antenna, so more of the planet is in reach. It turns by itself to whatever the best bounce comes off, and follows satellites on 2 m when there is none. It does nothing on 70 cm, and along the ground it hears little. An amplifier helps it a great deal. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>

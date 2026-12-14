@@ -10,6 +10,10 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosFramework_WoodPulp</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>wood pulp</label>
     <description>Wood ground and soaked into a damp grey mush of fibres: what paper is made from. A press squeezes it into sheets. Being wet, it goes mouldy in about ten days unless it is kept cold.</description>
     <graphicData>

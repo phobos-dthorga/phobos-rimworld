@@ -7,6 +7,10 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosWeather_Barometer</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>barometer</label>
     <description>A round glass-fronted dial on a small wooden stand. Its needle follows the weight of the air and says whether the weather will stay fair, change or turn stormy, and how soon.\n\nIt needs no power and nobody's help, and works as well indoors as out. With a weather screen that is read each morning, the two see days ahead.</description>
     <thingClass>Building</thingClass>
@@ -53,6 +57,10 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosWeather_Screen</defName>
+    <techLevel>Medieval</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>weather screen</label>
     <description>A white box with slatted sides on tall legs, so that the air blows through and the sun never shines in. Inside hang thermometers, and beside it stand a rain gauge and a wind vane.\n\nSomebody who does research reads it once each morning, between eight and noon, and writes the figures down. After three mornings it sees as far as it can: the chance of rain for three days, the temperature hour by hour, and frost the evening before.\n\nIt must stand under the open sky with open ground round it. Walls, roofs and hot machines near it spoil what it reads.</description>
     <thingClass>Building</thingClass>

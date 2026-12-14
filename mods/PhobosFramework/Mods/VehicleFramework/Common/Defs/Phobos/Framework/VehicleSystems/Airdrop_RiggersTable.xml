@@ -25,6 +25,10 @@
        which takes the wood or steel's colour, black for the canopy) keep the canopy its own colour. -->
   <ThingDef ParentName="BenchBase">
     <defName>Phobos_RiggersTable</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_CampGear</li>
+    </tradeTags>
     <label>rigger's table</label>
     <description>A long, smooth table for packing parachutes. A canopy is laid out along its whole length, its lines straightened and checked, and folded into its pack. Here new parachutes and heavy-drop rigs are made, spent parachutes are repacked, and spent drop platforms are refurbished.</description>
     <thingClass>Building_WorkTable</thingClass>

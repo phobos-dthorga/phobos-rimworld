@@ -9,6 +9,10 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosVehicleSystems_CargoNet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>cargo net</label>
     <description>A square of heavy webbing laid on the ground, with its corners gathered to a ring a helicopter's cargo hook can take. Your haulers fill it like a stockpile, by what you allow it; a helicopter with the sling then lifts the net with everything in it, and lets it all out where the net is set down.</description>
     <thingClass>Phobos.VehicleSystems.Building_PhobosCargoNet</thingClass>

@@ -16,6 +16,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosQuicklime</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_FarmGoods</li>
+    </tradeTags>
     <label>quicklime</label>
     <description>Limestone with its gas burned out of it, in white lumps. It sweetens sour soil. It also takes up water fiercely and grows hot as it does, so keep it dry.</description>
     <graphicData>
@@ -48,6 +52,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosUrea</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_FarmGoods</li>
+    </tradeTags>
     <label>urea</label>
     <description>White pellets, nearly half of them nitrogen by weight. The strongest solid feed there is for a crop, and safe to keep: it does not explode. Rain washes it away.</description>
     <graphicData>
@@ -81,6 +89,7 @@
   <!-- One kit for a field's soil and, later, for samples from the ground round a works (chemistry.md, CH24). D'thorga Farming has its recipe. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosSoilTestKit</defName>
+    <techLevel>Industrial</techLevel>
     <label>soil test kit</label>
     <description>A case of small bottles, a rack of tubes and a colour card. Shaken up with a little soil, the drops turn red for sour ground and blue for chalky, and others show how much food a crop would find in it. One kit does about twenty fields.</description>
     <graphicData>

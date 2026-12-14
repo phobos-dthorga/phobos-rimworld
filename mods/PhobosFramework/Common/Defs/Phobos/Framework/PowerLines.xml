@@ -111,6 +111,10 @@
   <!-- A line's end at home. basePowerConsumption is below 0 so that the game counts a home's net as having a source where this is its only one; what it draws or gives is set by the line. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosFramework_LineTransformer</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>line transformer</label>
     <description>The end of a power line at home. It stands where wire comes in from across the country, and either sends your power out along it or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Lines feed your other homes, far places of yours, and towns that pay for power.</description>
     <thingClass>Building</thingClass>

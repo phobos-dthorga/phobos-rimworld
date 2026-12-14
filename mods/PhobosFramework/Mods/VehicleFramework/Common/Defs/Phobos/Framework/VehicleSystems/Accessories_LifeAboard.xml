@@ -10,6 +10,9 @@
 
   <ThingDef ParentName="PhobosCampKitBase">
     <defName>PhobosVehicleSystems_CabStereoKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>cab stereo</label>
     <description>A rugged car stereo with two speakers and its wiring. Fitted in a vehicle's dash, it plays for everyone aboard while it has power: a little recreation on a long drive.</description>
     <graphicData>
@@ -33,6 +36,9 @@
 
   <ThingDef ParentName="PhobosCampKitBase">
     <defName>PhobosVehicleSystems_ReadingLightKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>cab reading light</label>
     <description>A small gooseneck reading lamp for a vehicle's cab. Fitted, it lets riders read a book from the cargo after dark, drawing a little from the vehicle's electrics while it does.</description>
     <graphicData>

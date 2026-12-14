@@ -8,6 +8,9 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_JumpStartKit</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>jump-start kit</label>
     <description>A pair of heavy leads with sprung clamps, long enough to reach from one vehicle's battery to another's. A colonist fetches it to jump-start a vehicle whose battery is too flat to turn the engine, and keeps it afterwards. Carry one in a caravan: a vehicle that will not start far from home is stranded without it.</description>
     <graphicData>

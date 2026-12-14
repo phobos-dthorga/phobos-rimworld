@@ -9,6 +9,7 @@
   <!-- A book nobody reads, as a tape is, so it stands on a tape shelf or a bookcase. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_CodeBook</defName>
+    <techLevel>Industrial</techLevel>
     <label>code book</label>
     <description>Page after page of numbers, written twice by hand: this is one copy, and its twin stays at the station. Whoever has this one can read what you write to them, and nobody else can.
 
@@ -58,6 +59,7 @@ Take it to the place it is for with a caravan, or send it to a town in a gift. O
 
   <ThingDef>
     <defName>PhobosRadio_Mailbag</defName>
+    <techLevel>Industrial</techLevel>
     <label>mailbag</label>
     <description>A stout bag with a label on it and something in it that no radio here could carry: a whole book, a lesson on tape, a set of drawings. It goes as fast as whoever carries it, and all of it comes at once.
 

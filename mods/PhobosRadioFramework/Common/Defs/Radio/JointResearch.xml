@@ -59,6 +59,7 @@
   -->
   <ThingDef>
     <defName>PhobosRadio_JointCase</defName>
+    <techLevel>Industrial</techLevel>
     <label>case of research papers</label>
     <description>A stiff case, strapped shut, with research papers in it. Take it to the town it is meant for with a caravan, or send it there as a gift by drop pod or supply run. A case of notes from a town is opened by itself once it is at one of your homes.
 

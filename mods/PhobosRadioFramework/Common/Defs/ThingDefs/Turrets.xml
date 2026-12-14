@@ -113,6 +113,7 @@
 
   <ThingDef ParentName="BaseWeaponTurret">
     <defName>PhobosRadio_RemoteTurretGun</defName>
+    <techLevel>Industrial</techLevel>
     <label>remote .50 gun</label>
     <description>The remote gun turret's heavy .50 machine gun, on its powered, camera-sighted mount.</description>
     <graphicData>

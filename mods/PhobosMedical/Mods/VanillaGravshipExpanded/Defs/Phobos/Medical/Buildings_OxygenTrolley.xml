@@ -6,6 +6,10 @@
        canisters. Cost, work and capacity authored; art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_OxygenTrolley</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>oxygen cylinder trolley</label>
     <description>Two oxygen cylinders, a regulator and a mask on a wheeled frame. It needs no bed: set it down beside anyone lying in the next cell, in a bed or on the floor, and if they need oxygen they get it. It is light and quick to pick up and move to where it is needed. It runs on oxygen canisters and fills itself from an oxygen pipe laid to it.
 

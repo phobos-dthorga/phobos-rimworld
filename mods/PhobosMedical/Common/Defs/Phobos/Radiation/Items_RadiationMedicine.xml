@@ -8,6 +8,10 @@
   -->
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PhobosRadiation_Antiemetic</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>anti-sickness tablets</label>
     <description>Tablets against nausea and vomiting, as given to people sick from radiation. Taken during the early sickness, they stop the vomiting and let the person eat again for about half a day. They do nothing for the illness that follows.</description>
     <graphicData>
@@ -51,6 +55,10 @@
 
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PhobosRadiation_PrussianBlue</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>Prussian blue capsules</label>
     <description>Capsules of Prussian blue, the old dye, which binds radioactive caesium in the gut so the body passes it instead of taking it back up. Taken by someone carrying radioactive dust inside, they clear it about three times as fast for three days. They do nothing for radiation from outside.</description>
     <graphicData>
@@ -95,6 +103,10 @@
 
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PhobosRadiation_MarrowStimulant</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>marrow stimulant</label>
     <description>An injection that drives the bone marrow to make white blood cells, after the growth factors given to people dosed with radiation. Started within a day of the sickness beginning, it raises the dose a person can survive; later, it is too late to help much.</description>
     <graphicData>

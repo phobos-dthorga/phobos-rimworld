@@ -274,6 +274,10 @@
 
   <ThingDef ParentName="PhobosRadio_MicrowaveDishBase">
     <defName>PhobosRadio_MicrowaveDish</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>microwave dish</label>
     <description>A 60 cm dish on a turning mount, aimed at one other dish: at another of your homes, on a relay mast or at a relay post. Every call and all data between the two places crosses the beam, and a chain of dishes joins places far apart. Needs power and open sky. Pack it up and a caravan can carry it out to a mast or a post, where it needs no power of yours.</description>
     <graphicData>
@@ -334,6 +338,10 @@
 
   <ThingDef ParentName="PhobosRadio_MicrowaveDishBase">
     <defName>PhobosRadio_MicrowaveDishLarge</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>large microwave dish</label>
     <description>A 1.2 m dish on a turning mount. It sends and hears four times as strongly as the 60 cm one, which is what keeps a long link or a 24 GHz one up in the rain. Needs power and open sky. Packed up it is heavy, but a caravan can carry it out to a relay mast or a relay post.</description>
     <graphicData>

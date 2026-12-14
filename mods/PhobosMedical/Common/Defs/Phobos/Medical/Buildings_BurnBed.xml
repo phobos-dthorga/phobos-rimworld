@@ -5,6 +5,9 @@
        quality does that job with no patch. Power, cost and work are authored. -->
   <ThingDef ParentName="BedWithQualityBase">
     <defName>PhobosMedical_BurnUnitBed</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>burn unit bed</label>
     <description>A hospital bed with a mattress of air-filled cells, kept inflated by a small blower, and a frame that holds the sheets off the patient. While the blower runs, a patient with open burns heals faster and hurts less. It gives doctors a better tend, which also lowers the risk of infection. Without power it is still a good hospital bed.</description>
     <graphicData>

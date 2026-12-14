@@ -23,6 +23,10 @@
        antenna of its own (a stub, -20 dBi, authored): it needs a dipole or a whip on its coax. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_HfStation</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <!-- Drawn each frame too, for its mail lamp (Radio 0.184.0). -->
     <drawerType>MapMeshAndRealTime</drawerType>
     <label>HF station</label>
@@ -149,6 +153,10 @@
        antenna's own picture, up to 86 cells long, would be a hair-thin line at that size. -->
   <ThingDef ParentName="MinifiedThing">
     <defName>PhobosRadio_PackedWireAntenna</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>packed wire antenna</label>
     <thingClass>Phobos.Radio.PackedWireAntenna</thingClass>
   </ThingDef>
@@ -191,6 +199,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole40Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>40 m dipole</label>
     <description>A half-wave wire for the 40 m band strung flat between two ten-metre masts, fed in the middle: the best signal of the three kinds, but a strip twenty-one cells long to keep clear. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -224,6 +236,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole20Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>20 m dipole</label>
     <description>A half-wave wire for the 20 m band strung flat between two ten-metre masts, fed in the middle: the best signal of the three kinds, in a strip eleven cells long. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -257,6 +273,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole40Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>40 m inverted V</label>
     <description>A 40 m dipole hung from one ten-metre mast, its two wires sloping down to pegs in the ground, as field operators rig it: fourteen cells long and one mast to raise, for about a decibel less than a flat dipole. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -291,6 +311,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole20Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>20 m inverted V</label>
     <description>A 20 m dipole hung from one ten-metre mast, its two wires sloping down to pegs in the ground: seven cells long and one mast to raise, for about a decibel less than a flat dipole. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -325,6 +349,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole40Short</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>40 m shortened dipole</label>
     <description>A 40 m dipole only six cells long, made up to the band with a loading coil in each leg, on two short masts: fits where nothing else will, but the coils turn several decibels of the signal into heat. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -359,6 +387,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole20Short</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>20 m shortened dipole</label>
     <description>A 20 m dipole only four cells long, made up to the band with a loading coil in each leg, on two short masts: fits where nothing else will, but the coils turn a little of the signal into heat. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -397,6 +429,10 @@
        Costs and work authored, by length. -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole160Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>160 m dipole</label>
     <description>A half-wave wire for the 160 m band strung flat between two ten-metre masts: the best dipole on the top band, but a strip eighty cells long to keep clear. So low for its wavelength, it throws its signal nearly straight up, for the region round the colony by night. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -430,6 +466,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole160Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>160 m inverted V</label>
     <description>A 160 m dipole hung from one mast, its two long wires sloping down to pegs: fifty-seven cells long and one mast to raise, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -464,6 +504,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole160Short</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>160 m shortened dipole</label>
     <description>A 160 m dipole only twenty-seven cells long, made up to the band with a loading coil in each leg: fits where nothing else on 160 m will, but its coils turn most of the signal into heat. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -504,6 +548,10 @@
        the trap vertical's (authored). -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_HfInvertedL</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>inverted L</label>
     <description>A wire run up a ten-metre mast and across thirty cells to a second one, fed at its foot by a weatherproof tuner against copper radials in the ground: the top band's upright antenna, for 160 m and 80 m. Along the ground it reaches as only an upright antenna can, and by night it throws its signal low for far places. It hears more of the colony's own noise than a wire up high.</description>
     <graphicData>
@@ -553,6 +601,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole80Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>80 m dipole</label>
     <description>A half-wave wire for the 80 m band strung flat between two ten-metre masts: the best signal on the night band, but a strip forty-one cells long to keep clear. Low for its wavelength, it throws its signal upward, for the region round the colony, by day and night alike. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -586,6 +638,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole80Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>80 m inverted V</label>
     <description>An 80 m dipole hung from one mast, its two long wires sloping down to pegs: twenty-nine cells long and one mast to raise, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -620,6 +676,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole80Short</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>80 m shortened dipole</label>
     <description>An 80 m dipole only fourteen cells long, made up to the band with a loading coil in each leg: fits where nothing else on 80 m will, but its coils turn much of the signal into heat. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -654,6 +714,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole15Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>15 m dipole</label>
     <description>A half-wave wire for the 15 m band, flat between two ten-metre masts, seven cells long. Open far across the world on a busy sun's days. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -687,6 +751,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole15Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>15 m inverted V</label>
     <description>A 15 m dipole hung from one mast, its wires sloping to pegs: five cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -721,6 +789,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole10Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>10 m dipole</label>
     <description>A half-wave wire for the 10 m band, flat between two ten-metre masts, five cells long. Worldwide with little power when the sun is busy; shut most of a quiet sun's years. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -754,6 +826,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole10Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>10 m inverted V</label>
     <description>A 10 m dipole hung from one mast, its wires sloping to pegs: four cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -793,6 +869,10 @@
        (hf-vertical-1), drawn upright as the VHF mast is, its footing (about a quarter up the picture) on its cell. -->
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_HfVertical</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>trap vertical</label>
     <description>An eight-metre aluminium tube with two trap coils, standing on a ring of copper radial wires: one antenna for every HF band, upright, so along the ground it reaches tens of kilometres where a flat dipole reaches little, and it throws its signal low for far places. It hears the colony's own noise more than a wire up high, and 80 m costs it some signal. The HF station's tuner matches it on every band.</description>
     <graphicData>
@@ -878,6 +958,10 @@
        0.5 dB. Drawn from the owner's picked tuner (hf-autotuner-2) and the dipoles' pole, by Building_PhobosDipole's layout. -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_HfLongWire</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>long wire</label>
     <description>A long wire strung from a weatherproof automatic tuner on a post up to a ten-metre pole, fifteen cells away: cheap and quick, and its tuner makes it work every HF band, but several decibels below a dipole of its own. The field antenna, for where a dipole for each band will not fit.</description>
     <graphicData>
@@ -941,6 +1025,9 @@
        on 20 m, and since Radio 0.113.0 a figure for each band, far weaker on the low ones (authored). Upright, so its ground wave carries. -->
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_Manpack</defName>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>HF manpack radio</label>
     <description>A twenty-watt HF radio carried on the back with a tall whip, for single-sideband voice on every HF band from 160 m to 10 m (on 160 m barely), with a Morse key and a data modem in its side. Heavy, but along the ground its upright whip carries tens of kilometres: a camp or a convoy a tile or two from home can still be heard, and by Morse, to an HF station with a key, further still.</description>
     <graphicData>
@@ -1010,6 +1097,10 @@
   <!-- The WARC bands (the owner's card of 30 Nov 2026): a 30 m dipole of each kind, sized as the others are. -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole30Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>30 m dipole</label>
     <description>A half-wave wire for the 30 m band, flat between two ten-metre masts, 14 cells long. Open regionally by day and far by night on this quiet band. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -1043,6 +1134,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole30Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>30 m inverted V</label>
     <description>A 30 m dipole hung from one mast, its wires sloping to pegs: 10 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -1078,6 +1173,10 @@
   <!-- The WARC bands (the owner's card of 30 Nov 2026): a 17 m dipole of each kind, sized as the others are. -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole17Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>17 m dipole</label>
     <description>A half-wave wire for the 17 m band, flat between two ten-metre masts, 8 cells long. A daylight band for far places. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -1111,6 +1210,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole17Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>17 m inverted V</label>
     <description>A 17 m dipole hung from one mast, its wires sloping to pegs: 6 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -1146,6 +1249,10 @@
   <!-- The WARC bands (the owner's card of 30 Nov 2026): a 12 m dipole of each kind, sized as the others are. -->
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole12Flat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>12 m dipole</label>
     <description>A half-wave wire for the 12 m band, flat between two ten-metre masts, 6 cells long. A daylight band for far places on a busy sun. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>
@@ -1179,6 +1286,10 @@
 
   <ThingDef ParentName="PhobosRadio_DipoleBase">
     <defName>PhobosRadio_Dipole12Vee</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Antennas</li>
+    </tradeTags>
     <label>12 m inverted V</label>
     <description>A 12 m dipole hung from one mast, its wires sloping to pegs: 4 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
     <graphicData>

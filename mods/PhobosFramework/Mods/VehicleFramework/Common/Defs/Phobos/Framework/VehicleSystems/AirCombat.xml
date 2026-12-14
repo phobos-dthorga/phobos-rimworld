@@ -108,6 +108,9 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_CountermeasureCartridge</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>countermeasure cartridge</label>
     <description>A cartridge for an aircraft's chaff and flare dispensers: a puff of metal-coated strips to confuse a radar, or a flare that burns hotter than the engines to draw a heat seeker. Haulers load them into a parked aircraft's dispensers from storage; the dispensers fire them, two at a time, when a missile comes for it.</description>
     <graphicData>

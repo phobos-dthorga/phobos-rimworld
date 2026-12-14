@@ -6,6 +6,9 @@
        skill authored. Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_DecompressionKit</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>needle decompression kit</label>
     <description>A long, wide needle in a plastic sheath, for letting out air trapped in the chest when a collapsed lung is crushing the heart. It buys roughly a day; the lung still has to be repaired by an operation. Doctors with Medicine 5 or better use it by themselves when it is needed. Used up.</description>
     <graphicData>

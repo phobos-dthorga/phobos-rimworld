@@ -56,6 +56,8 @@
     </thingCategories>
     <tradeability>All</tradeability>
     <tradeTags>
+      <li>DThorga_Computing</li>
+      <li>DThorga_RadioGoods</li>
       <li>ExoticMisc</li>
     </tradeTags>
     <comps>

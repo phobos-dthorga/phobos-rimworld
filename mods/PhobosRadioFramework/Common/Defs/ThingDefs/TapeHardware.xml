@@ -11,6 +11,10 @@
   <!-- Two cells, 240 places. Its picture is one of seven by how full it is (assets/phobos-framework/compose_tapes.py), never a tape at a time. -->
   <ThingDef ParentName="BookcaseBase">
     <defName>PhobosRadio_TapeShelf</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>tape shelf</label>
     <description>A low cabinet with eight narrow shelves, made for tapes: 240 places, for tapes, tape wallets and recorded lessons. A wallet takes one place and holds two dozen tapes, so one cabinet can keep a lifetime of voices.\n\nHaulers fill it and leave it alone. To take something down, open its Contents tab or the tapes window. Taken apart or moved, it puts its loose tapes in wallets first. If it burns down, everything in it is lost, so keep a copy of a voice you could not do without in another room.</description>
     <thingClass>Phobos.Framework.Tapes.Building_PhobosTapeShelf</thingClass>
@@ -92,6 +96,10 @@
   <!-- One cell, worked from its own spot by whoever speaks. It takes no power: its batteries last (a simplification), so it works in a power cut. -->
   <ThingDef ParentName="BookcaseBase">
     <defName>PhobosRadio_TapeRecorder</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>tape recorder</label>
     <description>A sturdy cassette recorder with a microphone on a cord. A colonist sits down at it and records a tape for somebody dear, and it plays any tape aloud to the room it stands in. It runs on its own batteries, so it works in a power cut.\n\nIt holds four tapes, which you choose in the tapes window. With one in a patient's room, and their tapes in it, nobody has to go in for them to hear a voice they know.\n\nFitted with its camera, it records pictures as well as a voice, which do more good where there is a screen in the room. If it burns, the tapes in it are lost.</description>
     <thingClass>Phobos.Framework.Tapes.Building_PhobosTapeShelf</thingClass>

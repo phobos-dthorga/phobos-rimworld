@@ -5,6 +5,9 @@
        is as volatile in a fire as the canister it holds (the canister's own explosion settings). Cost and work authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosMedical_FieldOxygenKit</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>field oxygen kit</label>
     <description>A small oxygen cylinder with a regulator and a face mask, for a patient who can't yet be put in a bed with an oxygen machine. Doctors use it by themselves on a patient lying down who needs oxygen: it eases low breathing and clears carbon monoxide much faster for about an hour, until the cylinder is empty. Each kit is used up.\n\nIt cannot help if the airway is shut. Like any oxygen cylinder, it explodes when it burns.</description>
     <graphicData>

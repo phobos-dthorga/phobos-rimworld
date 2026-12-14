@@ -6,6 +6,7 @@
        skill gap to advice on a clean link only. Never used up. Cost, work, skill and research are agent defaults, authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SSTVKit</defName>
+    <techLevel>Industrial</techLevel>
     <label>slow-scan camera kit</label>
     <description>A rugged case holding a small camera, a scan converter and a little monitor. It sends a still picture down a radio voice channel in about a minute, so a doctor or mechanic giving advice by radio can see what they are talking about. It needs a clean signal: noise ruins a picture long before it ruins speech. Carried, in the convoy, or nearby. It is never used up.</description>
     <graphicData>
@@ -46,6 +47,7 @@
       <li>Manufactured</li>
     </thingCategories>
     <tradeTags>
+      <li>DThorga_RadioGoods</li>
       <li>ExoticMisc</li>
     </tradeTags>
   </ThingDef>

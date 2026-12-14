@@ -6,6 +6,10 @@
        0.191.1 (the owner's pick of 20 Nov 2026). Words agent-authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_SalvagedParts</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>salvaged vehicle parts</label>
     <description>Usable pieces stripped from a wrecked vehicle's hull: a pump that still turns, a length of good wiring, bearings with some life in them. A mechanic can fit them as a salvaged-grade part, cheaper than new and not as good.</description>
     <graphicData>

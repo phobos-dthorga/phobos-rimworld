@@ -30,6 +30,10 @@
 
   <ThingDef ParentName="PhobosRadio_AmplifierBase">
     <defName>PhobosRadio_LinearAmplifier</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>linear amplifier</label>
     <description>A radio power amplifier for the cable between a station and its antennas. It raises what the station sends tenfold, up to 100 watts: the desk's 25 W or the terminal's 10 W both come out at 100 W. It draws power and warms the room while the station is sending, and costs a little on receive. It only helps antennas whose cable passes through it.</description>
     <graphicData>
@@ -81,6 +85,7 @@
 
   <ThingDef ParentName="PhobosRadio_AmplifierBase">
     <defName>PhobosRadio_HeavyLinearAmplifier</defName>
+    <techLevel>Industrial</techLevel>
     <label>heavy linear amplifier</label>
     <description>A heavier radio power amplifier for the cable between a station and its antennas: tenfold, up to 400 watts, at four times the lighter one's draw and heat while the station is sending. It only helps antennas whose cable passes through it.</description>
     <graphicData>

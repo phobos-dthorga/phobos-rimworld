@@ -14,6 +14,7 @@
   <!-- No quality of its own: it is as good as the work it is about. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_JointPaper</defName>
+    <techLevel>Industrial</techLevel>
     <label>research paper</label>
     <description>A short paper on one piece of research, written by two people who worked on it together: one of yours, and one in a far town. Both have signed it.\n\nIt stands on a shelf and is read like a book. Whoever reads it through gives a small start to other research in the same field, once for each paper. Several can be kept together in a folder.</description>
     <thingClass>Phobos.Radio.JointPaper</thingClass>
@@ -64,6 +65,7 @@
   <!-- It exists only with papers in it, which keep their own worth: it has none, and cannot be bought, made or burnt at a bench. Its weight is fixed, a simplification. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_PaperFolder</defName>
+    <techLevel>Industrial</techLevel>
     <label>manila folder</label>
     <description>A card folder with research papers in it, kept whole. It takes one place on a shelf however many it holds, and whoever reads from it reads the papers inside. Any paper can be taken out again, and the folder is gone when the last one is.\n\nWhat becomes of the folder becomes of the papers in it.</description>
     <thingClass>Phobos.Radio.PaperFolder</thingClass>

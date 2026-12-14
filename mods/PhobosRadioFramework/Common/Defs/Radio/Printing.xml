@@ -11,6 +11,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_Lampblack</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>lampblack</label>
     <description>A fine, deep black soot, caught on a cold plate above chemfuel burnt in a smoky flame. Ground into oil, it is the black of printing ink.</description>
     <graphicData>
@@ -37,6 +41,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_ParaffinWax</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>paraffin wax</label>
     <description>A pale, waxy block, the heavy waxes separated from chemfuel. Drawn warm over sheets of newsprint, it makes the stencils a duplicator prints from.</description>
     <graphicData>
@@ -63,6 +71,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_PrintingInk</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>printing ink</label>
     <description>A small tin of thick black ink: lampblack ground into an oil, as newspaper ink really is. One tin prints about twenty-five copies at a stencil duplicator or a rotary press.</description>
     <graphicData>
@@ -89,6 +101,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_StencilSheet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>stencil sheet</label>
     <description>A sheet of newsprint drawn through warm wax, ready to be typed on. The typewriter's keys cut through the wax, and a stencil duplicator pushes ink through the cuts onto paper.</description>
     <graphicData>
@@ -116,6 +132,7 @@
   <!-- A typed stencil: one issue, cut into the wax at the typewriter desk. It prints one batch at the duplicator and is used up. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_Stencil</defName>
+    <techLevel>Industrial</techLevel>
     <label>stencil</label>
     <description>A waxed sheet with one issue of the colony's newspaper typed through it. A stencil duplicator prints a batch of copies from it, and it is worn out by the end of the batch. A stencil of an issue two newer ones have overtaken is left alone by the duplicator's bills, unless told otherwise.</description>
     <thingClass>Phobos.Radio.GazetteStencil</thingClass>

@@ -8,6 +8,10 @@
   <!-- A cartridge: the membrane rolled in its housing sleeve, with its seals. Made like the other service kits at the vehicle parts bench. -->
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_MembraneCartridge</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
     <label>membrane cartridge</label>
     <description>A reverse-osmosis membrane rolled in its cartridge, with new seals and a pre-filter. A mechanic fits it to a vehicle's water treatment kit when the old membrane is spent, with one loaded aboard. A new kit comes with its first.</description>
     <graphicData>

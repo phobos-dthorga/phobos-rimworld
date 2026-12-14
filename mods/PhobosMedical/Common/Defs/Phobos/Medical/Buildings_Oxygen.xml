@@ -4,6 +4,10 @@
        owner's pick (see its record). Power, cost, work and the patient limit are authored; real concentrators draw about 300 to 600 W. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_OxygenConcentrator</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>oxygen concentrator</label>
     <description>A bedside machine that pulls nitrogen out of the air and gives patients what is left, which is nearly pure oxygen. It runs on power alone and stores nothing. Build it against a hospital bed: anyone in that bed who needs oxygen gets it by themselves.\n\nIt helps with low breathing and clears carbon monoxide faster. It does not repair damaged lungs, and it cannot help if the airway is closed.</description>
     <graphicData>

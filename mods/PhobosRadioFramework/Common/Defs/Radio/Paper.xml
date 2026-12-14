@@ -11,6 +11,7 @@
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_WetPaper</defName>
+    <techLevel>Industrial</techLevel>
     <label>wet paper</label>
     <description>Sheets of paper fresh from the press, still damp and soft. Hung on a drying rack they dry into newsprint, in about a day in a mild room and faster where it is warm. Left in a heap they stay wet, and go mouldy in about six days unless kept cold.</description>
     <graphicData>
@@ -46,6 +47,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_Newsprint</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>newsprint</label>
     <description>Bundles of cheap, plain paper made from ground wood, tied with string: what newspapers are printed on. Being mostly wood, it burns wherever logs do, and it yellows and crumbles if left out in the weather.</description>
     <graphicData>

@@ -8,6 +8,9 @@
        Patients inside are harder to reach, hence the small tend penalty (authored); surgery in it is not prevented. -->
   <ThingDef ParentName="BedWithQualityBase">
     <defName>PhobosMedical_HyperbaricChamber</defName>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>hyperbaric chamber</label>
     <description>A clear-topped pressure vessel for one patient, filled with pure oxygen at well above normal air pressure. Under pressure far more oxygen dissolves into the blood, so carbon monoxide clears many times faster than on a mask, and weak breathing is eased. It runs on oxygen canisters and fills itself from an oxygen pipe laid to it.\n\nA patient who needs oxygen gets it by themselves once they lie in it. Without power or oxygen it is still a bed. Canisters explode when they burn.</description>
     <graphicData>

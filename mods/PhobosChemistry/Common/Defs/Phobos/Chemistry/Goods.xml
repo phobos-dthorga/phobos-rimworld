@@ -5,6 +5,10 @@
        Prices and stack sizes are authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRocketKerosene</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>rocket kerosene</label>
     <description>Kerosene cut narrow from chemfuel or crude oil and kept clean, in a steel flask. A rocket burns it in liquid oxygen. Like any fuel it burns, and a flask in a fire bursts.</description>
     <tickerType>Normal</tickerType>
@@ -44,6 +48,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosLiquidOxygen</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>liquid oxygen</label>
     <description>Oxygen chilled until it runs, pale blue, at minus 183 °C, in a vacuum flask. However well the flask is made, a little boils away each day through its neck, so make it near the time it is needed.</description>
     <tickerType>Long</tickerType>

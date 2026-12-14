@@ -5,6 +5,10 @@
        work and the floor are authored; real intensive-care ventilators draw roughly 100 to 300 W (from memory, unverified). Art picked by the owner (12 Nov 2026). -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosMedical_Ventilator</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
     <label>ventilator</label>
     <description>A bedside machine that breathes for a patient whose own breathing has failed, pushing air into the lungs through a breathing tube. Build it against a hospital bed. It needs a tube to breathe through: a doctor places one with an intubation kit, or a tracheotomy leaves one.
 

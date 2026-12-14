@@ -15,6 +15,7 @@
 
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_GazetteCopy</defName>
+    <techLevel>Industrial</techLevel>
     <label>newspaper</label>
     <description>A typed copy of one issue of the colony's own newspaper: the colony's news, the region's and the sky's, as it really happened. Read for recreation, it is a pleasure once; news read before, or two issues old, gives little. Old copies yellow, and wear away quickly outdoors. Every issue is also kept in the Ledger, so nothing is lost when a copy is.</description>
     <thingClass>Phobos.Radio.GazetteCopy</thingClass>
@@ -76,6 +77,10 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_CarbonPaper</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
     <label>carbon paper</label>
     <description>Thin sheets coated on one side with soot. Laid between sheets in a typewriter, each one takes a copy of what is typed: four carbons beside the top copy at one typing. Used up as it is typed through.</description>
     <graphicData>
@@ -185,6 +190,10 @@
 
   <ThingDef ParentName="BenchBase">
     <defName>PhobosRadio_CoatingBench</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>ink and coating bench</label>
     <description>A steel bench with a pair of electrically heated rollers, where newsprint is coated evenly with soot into carbon paper: faster than by hand, and with nothing spoilt. Once the colony knows how to duplicate, it also makes lampblack and paraffin wax from chemfuel, grinds printing ink, and waxes stencil sheets. Needs power while it works.</description>
     <thingClass>Building_WorkTable</thingClass>
@@ -268,6 +277,10 @@
 
   <ThingDef ParentName="BenchBase">
     <defName>PhobosRadio_TypewriterDesk</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>typewriter desk</label>
     <description>A sturdy desk with a heavy office typewriter, where the colony's own newspaper is written. Every five days an issue is due: an editor types it from what really happened since the last, and the more skilled the writer, the more stories fit. Typed with carbon paper, one bundle of newsprint gives five copies; without, only the top copy.</description>
     <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
@@ -502,6 +515,7 @@
        simplification, as the manila folder's is. -->
   <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_GazetteFile</defName>
+    <techLevel>Industrial</techLevel>
     <label>newspaper file</label>
     <description>A box file with old copies of the colony's newspaper in it, kept whole and in order. It takes one place on a shelf however many it holds, and whoever reads from it reads old news. Any copy can be taken out again, and the file is gone when the last one is.\n\nWhat becomes of the file becomes of the copies in it.</description>
     <thingClass>Phobos.Radio.GazetteFile</thingClass>
@@ -583,6 +597,10 @@
        to the next stockpile, as the game does with anything a storage stops accepting. Five copies a cell [A]: two of each of five issues. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_NewsRack</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
     <label>news rack</label>
     <description>A low wooden rack with five pockets, for the colony's newest newspapers. It holds only copies of the five newest issues: when a new one comes out, the oldest are taken away to be read again, pulped, or burnt. Copies in it never wear.</description>
     <thingClass>Building_Storage</thingClass>
