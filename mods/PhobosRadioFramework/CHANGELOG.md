@@ -26,6 +26,8 @@ No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug
   message then says. They were counted against the client's year and never came.
 - **Combat suppliers still sell jammers, the heavy amplifier and missiles, now from this mod's own stock lines**, which moved here
   from D'thorga Framework so that the Framework alone starts with no errors.
+- **A radio desk whose computer locks up from RF in the radio room no longer leaves a blank line in its details**, which the game
+  logged as an error each time it was shown.
 
 ### Save compatibility
 

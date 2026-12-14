@@ -437,7 +437,8 @@ public class CompRadio : ThingComp
         // Radio 0.89.0: RF in the radio room locking up its digital interface's computer, and what cures it.
         else if (Services.RadioUpgrades.Figure(parent, Services.RadioDigital.DigitalModes, 0f) >= 1f && Services.RadioDigital.RfInShack(parent))
         {
-            sb.AppendLine("PhobosRadio_StationRfInShack".Translate());
+            // Append, not AppendLine, like its siblings: the line after them adds the break (an empty line in the pane otherwise).
+            sb.Append("PhobosRadio_StationRfInShack".Translate());
         }
         else
         {
