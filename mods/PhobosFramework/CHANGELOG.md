@@ -18,6 +18,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   entered the map she was cast off at sea to drift and founder.
 - **A coaster waiting in port for the weather sails on once her port is gone.** Loaded after it was destroyed, she held there for
   good, taking one of the few places at sea.
+- **D'thorga Framework without Signals and Society or Medical starts with no errors from the traders' stock.** Its stock lines
+  named their jammers, amplifier, missiles and medical machines, so each missing name logged a red error at start-up (0.688.0).
 
 ### Save compatibility
 

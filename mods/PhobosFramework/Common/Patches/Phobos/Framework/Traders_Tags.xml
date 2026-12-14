@@ -152,17 +152,17 @@
         <thingDefCountRange>1~3</thingDefCountRange>
         <countRange>1~3</countRange>
         <excludedThingDefs>
-          <li>PhobosMedical_AnaesthesiaMachine</li>
-          <li>PhobosMedical_BedsideOxygenStand</li>
-          <li>PhobosMedical_BurnUnitBed</li>
-          <li>PhobosMedical_GasAlarm</li>
-          <li>PhobosMedical_HyperbaricChamber</li>
-          <li>PhobosMedical_Nebuliser</li>
-          <li>PhobosMedical_OxygenConcentrator</li>
-          <li>PhobosMedical_OxygenTrolley</li>
-          <li>PhobosMedical_SafetyShower</li>
-          <li>PhobosMedical_Steriliser</li>
-          <li>PhobosMedical_Ventilator</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_AnaesthesiaMachine</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_BedsideOxygenStand</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_BurnUnitBed</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_GasAlarm</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_HyperbaricChamber</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_Nebuliser</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_OxygenConcentrator</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_OxygenTrolley</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_SafetyShower</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_Steriliser</li>
+          <li MayRequire="PhobosDthorga.Medical">PhobosMedical_Ventilator</li>
         </excludedThingDefs>
       </li>
     </value>
@@ -370,68 +370,6 @@
           <li>PhobosFramework_Radioisotope1200W</li>
         </thingDefs>
         <countRange>-4~1</countRange>
-      </li>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
-    <value>
-      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
-      <li Class="StockGenerator_MultiDef">
-        <thingDefs>
-          <li>PhobosRadio_BandJammer</li>
-          <li>PhobosRadio_BandJammerLight</li>
-          <li>PhobosRadio_BarrageJammer</li>
-          <li>PhobosRadio_BarrageJammerLight</li>
-          <li>PhobosRadio_JammerConsole</li>
-          <li>PhobosRadio_HeavyLinearAmplifier</li>
-        </thingDefs>
-        <countRange>-4~1</countRange>
-      </li>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
-    <value>
-      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
-      <li Class="StockGenerator_MultiDef">
-        <thingDefs>
-          <li>PhobosRadio_MissileShortRange</li>
-          <li>PhobosRadio_MissileMediumRange</li>
-          <li>PhobosRadio_MissileLongRange</li>
-        </thingDefs>
-        <countRange>2~6</countRange>
-      </li>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
-    <value>
-      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
-      <li Class="StockGenerator_MultiDef">
-        <thingDefs>
-          <li>PhobosRadio_BandJammer</li>
-          <li>PhobosRadio_BandJammerLight</li>
-          <li>PhobosRadio_BarrageJammer</li>
-          <li>PhobosRadio_BarrageJammerLight</li>
-          <li>PhobosRadio_JammerConsole</li>
-          <li>PhobosRadio_HeavyLinearAmplifier</li>
-        </thingDefs>
-        <countRange>-4~1</countRange>
-      </li>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
-    <value>
-      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
-      <li Class="StockGenerator_MultiDef">
-        <thingDefs>
-          <li>PhobosRadio_MissileShortRange</li>
-          <li>PhobosRadio_MissileMediumRange</li>
-          <li>PhobosRadio_MissileLongRange</li>
-        </thingDefs>
-        <countRange>2~6</countRange>
       </li>
     </value>
   </Operation>

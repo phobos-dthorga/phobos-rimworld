@@ -59,8 +59,11 @@ Every answer was the agent's lean but one.
   took Neolithic (seed grain, wood chips, glass sand, potash, soda ash, quicklime, lampblack, personal effects), and goods with
   no research Industrial. Only those plain materials now reach a tribal trader, and only a tribal town.
 - **Tags**: written on each good's own Def, beside any tag the game already gives it (the laptop keeps the game's exotic tag).
-- **The stock lines live once, in the Framework's** `Common/Patches/Phobos/Framework/Traders_Tags.xml`: 31 tag lines and 6
-  lines of named goods. Royalty's traders are patched only where Royalty is loaded. Counts are authored [A]; materials and farm
+- **The stock lines live once, in the Framework's** `Common/Patches/Phobos/Framework/Traders_Tags.xml`: 31 tag lines and 2
+  lines of named goods (6 when built). Royalty's traders are patched only where Royalty is loaded. **The four lines naming Signals and Society's
+  jammers, amplifier and missiles moved to its own `Common/Patches/Traders_Stock.xml`** (the bug hunt of 14 Dec 2026: named in the
+  Framework, they logged an error for each name when Framework ran without that mod), and Medical's names in the exclusion list carry
+  `MayRequire`. Counts are authored [A]; materials and farm
   goods are stocked by value, not count (100 to 600 silver of them a visit).
 - **Sold by name, as before**: seed grain (Farming's Traders_Seed.xml) and the soil test kit (Traders_Soil.xml), each with its
   own count. Urea and quicklime moved from lines of their own to the farm goods tag.

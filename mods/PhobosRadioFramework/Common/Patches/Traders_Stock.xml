@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Signals and Society's goods at the game's combat suppliers (docs/development/trade-stock.md, the owner's cards of 14 Dec 2026).
+       Moved here from D'thorga Framework's Traders_Tags.xml, which named these Defs with nothing to say they need this mod: Framework run
+       without Signals and Society logged an error for each name. How many and how often are authored [A], a gameplay choice. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+          <li>PhobosRadio_JammerConsole</li>
+          <li>PhobosRadio_HeavyLinearAmplifier</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_MissileShortRange</li>
+          <li>PhobosRadio_MissileMediumRange</li>
+          <li>PhobosRadio_MissileLongRange</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, its console or the heavy amplifier, rarely (card ts-heavy-machines) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+          <li>PhobosRadio_JammerConsole</li>
+          <li>PhobosRadio_HeavyLinearAmplifier</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <!-- missiles of one kind, as mortar shells are sold (card ts-weapons) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_MissileShortRange</li>
+          <li>PhobosRadio_MissileMediumRange</li>
+          <li>PhobosRadio_MissileLongRange</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

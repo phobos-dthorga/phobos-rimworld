@@ -24,6 +24,8 @@ No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug
 - **A client founded by a party that leaves nobody in its caravan no longer logs an error**: the empty caravan was put away twice.
 - **Goods asked of a client to be brought home, with no home to bring them to, are set aside at its town for collection**, as the
   message then says. They were counted against the client's year and never came.
+- **Combat suppliers still sell jammers, the heavy amplifier and missiles, now from this mod's own stock lines**, which moved here
+  from D'thorga Framework so that the Framework alone starts with no errors.
 
 ### Save compatibility
 
