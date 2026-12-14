@@ -586,16 +586,15 @@ The C-27J's damage looks, its sounds in the air, taxiing and in the cabin, and i
 
 - **The C-27J shows its damage** (the owner saw the parts cut on 27 November 2026: "the damage looks appears to be okay"): each of its
   eleven parts carries the bulk tanker's damage marks below 60% health, clipped to the part's outline, and its cockpit glass cracks
-  below 70%, as every vehicle's does. Row 625.
+  below 70%, as every vehicle's does.
 - **The C-27J sounds like itself in the air, taxiing and inside** (the owner's picks of 26 November 2026): in the air, a generated cruise
   and a real pass with its Doppler fall, played in turn; taxiing, a real recording of it taxiing; and its cabin in flight, a real
   recording, heard on the world map while you follow it. The real recordings are public-domain DVIDS video, credited in each sound's
-  record. Row 626.
+  record.
 
 ### Changed
 
 - **The C-27J's fire-fighting tank fills from a water bowser, a tanker or plumbing as well as open water** (D'thorga Framework 0.331.0).
-  Rows 627 and 628.
 
 
 ## [0.128.0] - 2026-11-26 - Draft
@@ -656,10 +655,9 @@ Smoke dischargers, the ammunition locker and extra gun mounts
 - **Smoke dischargers on all five service trucks** (the owner's cards of 26 November 2026), after truck armour research: two banks of
   four tubes at the cab's front corners, one button for both, blinding smoke ahead and to each side. 5 chemfuel a shot, or with Combat
   Extended a launcher smoke grenade. 50 kg.
-- **An ammunition locker** on the Kelly, Ullage and Busbar, on the gun ring: 150 kg for the truck's own rounds only. 40 kg. Row 574.
+- **An ammunition locker** on the Kelly, Ullage and Busbar, on the gun ring: 150 kg for the truck's own rounds only. 40 kg.
 - **Extra gun mounts from other mods** on the gun ring, either/or with ours: **GTek's MaxxPro's M2HB and Mk 19** (Talus and Kelly), and
   with Combat Extended **Frontline Workshop's M1919, PKM and MG3** (every ring truck) **and its M2HB, DShK and Mk 19** (Talus and Kelly).
-  Row 575.
 
 ## [0.124.0] - 2026-11-26 - Draft
 
@@ -1080,7 +1078,7 @@ The armour kits drawn clean
 ### Fixed
 
 - **The trucks' armoured cab and heavy cab plates are drawn clean.** Thin grey and white lines floated beside the cab on the tanker, the drill rig and the survey truck: pieces of the old cab's outline left over when each kit was cut from its picture, found by the new picture check. They are gone on all five trucks, and each kit now has a thin dark edge, so the truck's pale roof no longer shows as a line beside it. Same kits, same place.
-- **The armour kits lose a pale rim outside their new dark edge.** The kit's edge was softened before the exporter cut it from white, and the soft edge took some white with it: a faint pale line round the kit, found by the picture check's new fringe measure. All five trucks again. Row 368.
+- **The armour kits lose a pale rim outside their new dark edge.** The kit's edge was softened before the exporter cut it from white, and the soft edge took some white with it: a faint pale line round the kit, found by the picture check's new fringe measure. All five trucks again.
 - **The Bulk Tanker's two liquid tanks and the Osprey's rotor lose a pale line round their edges.** White background had been left on outside their dark outlines: the tanks were exported before the background AI looked at every picture, and the rotor's cut kept the drawing's fade to white. Both are exported again; same pictures, same places.
 
 ## [0.105.1] - 2026-11-22 - Draft
@@ -1102,11 +1100,11 @@ Rolled bags on either side, the rear tent drawn
 ### Added
 
 - **The rolled bag on the side rail is drawn on the side the camp is pitched** (needs D'thorga Framework 0.236.0): left or right, following the camp's side button; before a camp is pitched, the side chosen.
-- **A rear tent is drawn too**: on the side rail as the rolled bag; on the roof or the flatbed's tent mount, as the same bag lying across it. Row 366.
+- **A rear tent is drawn too**: on the side rail as the rolled bag; on the roof or the flatbed's tent mount, as the same bag lying across it.
 
 ### Fixed
 
-- **Every rolled bag redrawn clean.** The one shipped in 0.103.0 carried a dashed fringe along one edge, picked up from the vehicle it was cut from; the bag is now drawn on its own and laid on each vehicle. Row 366.
+- **Every rolled bag redrawn clean.** The one shipped in 0.103.0 carried a dashed fringe along one edge, picked up from the vehicle it was cut from; the bag is now drawn on its own and laid on each vehicle.
 
 ## [0.104.0] - 2026-11-22 - Draft
 
@@ -1118,7 +1116,7 @@ Clean roof tents, the owner's picks, and the roomy camper drawn
 
 ### Fixed
 
-- **The roof tents no longer have parts missing or ragged edges.** The ones drawn in 0.103.0 had their latches and ladders partly cut away and dithered edges. The closed roof tent is now drawn on its own and laid on each cab, in two shells: the compact one on the tipper, the drill rig, the Busbar and the flatbed's deck, the bolder one on the bulk tanker and the survey truck. Row 360.
+- **The roof tents no longer have parts missing or ragged edges.** The ones drawn in 0.103.0 had their latches and ladders partly cut away and dithered edges. The closed roof tent is now drawn on its own and laid on each cab, in two shells: the compact one on the tipper, the drill rig, the Busbar and the flatbed's deck, the bolder one on the bulk tanker and the survey truck.
 
 ### Changed
 
@@ -2003,7 +2001,6 @@ The bulk bunker, with D'thorga Framework 0.125.0 (universal hoppers UH2)
 - Haulers fill it with chunks lying about the map, as they would any stockpile that takes them; lower its priority or untick chunks
   to keep it free for a truck.
 - Vanilla Nutrient Paste Expanded's grinder does not read it: the grinder looks only at a hopper's centre cell.
-- New test rows 167 and 169.
 
 ## [0.62.0] - 2026-11-17 - Draft
 
