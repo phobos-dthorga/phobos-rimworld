@@ -82,6 +82,10 @@ for word; the root's rules apply here too.
 - **The bullets under a Workshop page's "What it does" are its setup card's features** (each bold lead is the bullet's label, a `[h3]`
   above them its group): keep each lead short. **A setup card's `description` is one plain line**, since the features carry the detail;
   raise a card's `version` only when existing players must see it again.
+- **What a player must know in a colony's first days goes in that mod's first steps** (its `FirstSteps.xml`, a
+  `PhobosFirstStepsDef` naming its Things and research), never in a new letter of its own. **Before a release, look at the
+  first-steps line** of `python scripts/workshop.py welcome <Mod>` (kit 1.247.0): when the steps last changed, and how many Added
+  items came since.
 - **The catalogue's `uploads` list is written by the uploader and `workshop.py uploads --backfill` only**, never by hand: it is how the
   news knows which versions each upload carried.
 - Every mod has a README that opens with **Read this first (gotchas)**: requirements and load order,

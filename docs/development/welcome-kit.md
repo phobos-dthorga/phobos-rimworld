@@ -102,6 +102,9 @@ modder's) gets one page per version, the newest opening by itself.
 - **Our steps** (agent-authored, for the owner's review): Framework (smoke in roofed rooms), Medical (the gas alarm), Signals and
   Society (what decides who hears whom), Weather (barometer, screen), Chemistry (the lime kiln), Farming (the paddock), Water Tap (the
   bottle tap), Factory Additions (the belts switch), Vehicles (setting up, air brakes). Patches has none: it only fixes other mods.
+- **Upkeep** (kit 1.247.0): `python scripts/workshop.py welcome <Mod>` and `show <Mod>`, and so the Companion's Publish card, say
+  when a mod's first steps last changed in git and how many Added items, not for modders, came in versions dated after, for a look
+  before a release. A report, never a gate failure: a new feature need not be a first step.
 - **Setting**: **Send a first-steps letter in a new colony** (D'thorga Framework, General page, Setup section; on). The wizard asks it in
   its Basics topic.
 
