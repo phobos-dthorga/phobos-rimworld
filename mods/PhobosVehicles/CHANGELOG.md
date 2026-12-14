@@ -1120,7 +1120,7 @@ Clean roof tents, the owner's picks, and the roomy camper drawn
 
 ### Changed
 
-- **The tipper's light deck tent is the owner's pick** (the other of the two bought); the other camp gear pictures are picked as shipped.
+- **The tipper's light deck tent has a new picture**, the other of the two bought; the other camp gear keeps the pictures it shipped with.
 
 ## [0.103.0] - 2026-11-22 - Draft
 
@@ -2338,11 +2338,6 @@ The Busbar generator set is a 3 by 8 truck, heavier, with a bigger generator
 
 - **Park any Busbar in open ground before updating.** A Busbar in a save grows where it stands by a cell in width and two in length, and Vehicle Framework claims the larger footprint without checking what is there, so one parked against a wall or a building ends up overlapping it and may be stuck. Its parts, upgrades and fittings carry over unchanged. A Busbar set up in the save keeps its cable end or conduits; packing it up and setting it up again lays them for its new size.
 
-### Compatibility and limits
-
-- **Tested in game by the owner, 13 November 2026:** the Busbar's new size and look ("looks much better now").
-
-
 ## [0.50.0] - 2026-11-13 - Draft
 
 The thrust pods take D'thorga Framework's flight-controls system
@@ -2626,7 +2621,7 @@ The Seabed Crawler gets its own picture, a sonar set and two hull refits. Agent-
 
 - **The Seabed Crawler has its own picture** in house colours, a grey-blue hull with a muted orange band on the sail, in all four facings; the repaint tool recolours the hull and the band separately. The submarine test hull wears it too. AI-generated with the OpenAI image API, widened by script to fill the boat's 4 by 9 cells.
 - **Sonar set**, after the listening array: its own research (active sonar) and part (sonar transducer). A ping reaches 60 cells. See D'thorga Framework 0.81.0 for what a ping does.
-- **Two hull refits, the owner's idea**, each with its own research and part, and each changing the boat's picture. They exclude each other: a Crawler is a hunter or a laboratory.
+- **Two hull refits**, each with its own research and part, and each changing the boat's picture. They exclude each other: a Crawler is a hunter or a laboratory.
   - **Sensor refit** (faired sensor sail, after the sonar set): a smooth faired sail; hears 20 cells further and pings 30 further, carries 200 less.
   - **Laboratory refit** (laboratory hull section, after the advanced laboratory): a longer hull with a long panelled deck; a third scientist's seat and 15 per cent of a bench faster research, a little slower.
 - New icons for the three upgrades and their parts, drawn in code.

@@ -58,7 +58,7 @@ Needs D'thorga Framework 0.670.0. No setting is new.
 
 ### Changed
 
-- **The crude column's cutaway is the owner's pick** (try 2), with its window laid out to match.
+- **The crude column's cutaway has its final picture**, with its window laid out to match.
 
 ### Save compatibility
 

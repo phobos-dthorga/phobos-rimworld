@@ -969,7 +969,7 @@ page.
   on, lists what the move would carry and what it would lose: your client state with its towns, governor and works, the wars,
   truces and alliances, your treaties, the World War's two sides and occupied towns, and what has no form of ours. Looking changes
   nothing; the move itself comes later.
-- **What the look says follows your four cards of 13 Dec 2026**: barracks and immigration become ours in one town a level, the largest
+- **What the look says the move would do**: barracks and immigration become ours in one town a level, the largest
   first; the fortress, arsenal and labour office give back the silver they cost; your treaties are kept as a record; RimPacts' two
   mercenary factions are ended cleanly.
 
@@ -1576,7 +1576,7 @@ No setting is new.
 
 ### Changed
 
-- **The duplicator and the press sound as the owner picked**: try 272 for the duplicator and try 273 for the press, in place of
+- **The duplicator and the press have their own sounds**, in place of
   the stand-ins.
 
 ## [0.406.0] - 2026-12-12 - Draft
@@ -1615,7 +1615,7 @@ No setting is new.
 
 ### Changed
 
-- **The typewriter sounds as the owner picked**: try 263 of the three, in place of the stand-in.
+- **The typewriter has its own sound**, in place of the stand-in.
 
 ## [0.405.0] - 2026-12-12 - Draft
 
@@ -1666,8 +1666,8 @@ No setting is new.
 
 ### Changed
 
-- **The packed recon satellite has the picture the owner picked**: the second of the two tries, a camera telescope strapped to its
-  cradle, in place of the first, which had shipped earlier.
+- **The packed recon satellite has its final picture**: a camera telescope strapped to its cradle, in place of the one that
+  shipped earlier.
 
 ## [0.403.0] - 2026-12-12 - Draft
 
@@ -6841,7 +6841,7 @@ The owner's satellite pictures
 
 ### Changed
 
-- **The launch silo has the owner's picture**: try 1, the darker doors with the thinner hazard ring, in place of the provisional
+- **The launch silo has its final picture**: the darker doors with the thinner hazard ring, in place of the provisional
   one. The satellite keeps the picture it had.
 
 ## [0.101.0] - 2026-11-30 - Draft
@@ -7414,8 +7414,7 @@ The lattice tower the owner picked
 
 ### Fixed
 
-- **The dipoles' lattice tower was the try the owner had not picked**: Radio 0.64.0 shipped the lattice tower's try 2 before the
-  final choice. The final one is try 1, the taller platform with a ladder up its face. It is drawn now, with the pale background
+- **The dipoles' lattice tower has its final picture**: Radio 0.64.0 shipped an earlier try. The final one is the taller platform with a ladder up its face. It is drawn now, with the pale background
   its master kept behind the ladder cleared by the parts' script.
 
 ## [0.76.0] - 2026-11-28 - Draft

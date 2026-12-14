@@ -89,7 +89,7 @@ Needs D'thorga Framework 0.619.0. No setting is new.
 
 ### Changed
 
-- **The pulp vat sounds as the owner picked**: one of three tries. It has a quiet moment in it, so
+- **The pulp vat has its own sound**. It has a quiet moment in it, so
   it plays whole and then again while the vat is worked, rather than as a loop.
 
 ## [0.15.0] - 2026-12-12 - Draft
@@ -212,7 +212,7 @@ For testing only; nothing in play changes.
 
 ### Changed
 
-- **Field care notes itself for the test list**: a field tested, something spread on it, and a harvest its soil added to are each noted, using the Framework's Note features.
+- **Field care writes seen-in-play notes**: a field tested, something spread on it, and a harvest its soil added to are each noted, using the Framework's Note features.
 - **The guide says where lime and urea can be made in bulk**: D'thorga Chemistry's works.
 
 ## [0.9.0] - 2026-12-04 - Draft

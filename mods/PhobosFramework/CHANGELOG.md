@@ -1544,7 +1544,7 @@ No setting is new.
 
 ### Changed
 
-- **Beating pulp by hand sounds as the owner picked**: its sound replaces the stand-in.
+- **Beating pulp by hand has its own sound**: its sound replaces the stand-in.
 
 ## [0.619.0] - 2026-12-12 - Draft
 
@@ -6264,7 +6264,7 @@ The grid's payments for a house battery and for heaters note themselves, and the
 
 ### Fixed
 
-- **The test list no longer shows a hooked-up vehicle with no house battery or heater as seen with the wrong figures**: the grid paying
+- **A hooked-up vehicle with no house battery or heater no longer writes a seen-in-play note with the wrong figures**: the grid paying
   for a house battery's charge, and for a block heater or battery warmer, each write their own seen-in-play note, only when it happens.
   Nothing in play changes.
 - **The README's settings table lists Run-down house batteries freeze**, left out when the setting was added in 0.333.0.
@@ -7071,7 +7071,7 @@ The last of the test list's mechanics it can see
 
 ### Added
 
-- **Seen-in-play notes for nineteen more test rows** (the owner's word, 26 November 2026: "let's do what's left"), the last batch: a
+- **Seen-in-play notes for nineteen more cases**, the last batch: a
   tune ordered away from the rig, the generator set feeding the grid with or without anyone aboard and stopping when dry, a tank
   leaking in flight, low oil calling a service, a service done with kits or raw materials, fuel above a smaller tank coming back in
   containers, a held trailer set down on arrival, a tank run dry, a tanker's hose filling a generator, a blind take-off refused or
@@ -7118,7 +7118,7 @@ Five more mechanics the test list can see
 
 ### Added
 
-- **Seen-in-play notes for five more test rows** (the owner's word, 26 November 2026: "let's do what's left"): a condition patched
+- **Seen-in-play notes for five more cases**: a condition patched
   in the field, the tipper keeping the rest aboard when the ground behind is full, a vehicle that is no trailer hitched and towed like
   one, every shed load back on after the repair, and a tent or cabin bed slept in without being claimed. Written only with the
   seen-in-play setting on; nothing in play changes.
@@ -7159,7 +7159,7 @@ Twelve more mechanics the test list can see
 
 ### Added
 
-- **Seen-in-play notes for twelve more test rows** (the owner's choice by card, 25 November 2026, "in batches"; the second batch):
+- **Seen-in-play notes for twelve more cases** (the second batch):
   the game's log turned back on after its limit, the drill rig leaving a Rimefeller well head, the radiation-line alert raised and a
   dose fetched before the line, a start from a generator set's service lead, a water-drop run with the fires it put out, a patient
   strapped into the litter, Vehicles at Work kept off a refused truck and Go to bay refused, an EMP stalling a vehicle (never a
@@ -7249,7 +7249,7 @@ Thirteen more mechanics the test list can see
 
 ### Added
 
-- **Seen-in-play notes for thirteen test rows that had none** (the owner's choice by card, 25 November 2026, "in batches"): a part's
+- **Seen-in-play notes for thirteen cases that had none**: a part's
   grade changed, the depot bay refuelling on its own, drill portions and piped resources, overdrive dropping out (worn or hot), a
   set-up truck refusing to move, worn tread on soft ground, a part fitted at the tuning rig, battery drive and what happens when it
   runs flat, set-up refused (no crew, engine off, on a tow), hitching a set-up vehicle refused, rain, snow and ice taking grip, and
@@ -7807,7 +7807,7 @@ Night 12's vehicle sounds
 
 ### Added
 
-- **Five vehicle sounds, the owner's picks of 23 November 2026 on the Companion's Picks page**: a drive belt squeals and slaps loose as it snaps; a clutch worn to slipping grinds as the vehicle pulls away; a fitted exhaust brake rumbles as a running diesel stops; a dyno bay's hoist hums and clunks as a mechanic starts work at a vehicle there; and a turbine lit hot by a weak battery coughs and roars. Each is levelled beside one of the game's own sounds and under the D'thorga sounds volume.
+- **Five new vehicle sounds**: a drive belt squeals and slaps loose as it snaps; a clutch worn to slipping grinds as the vehicle pulls away; a fitted exhaust brake rumbles as a running diesel stops; a dyno bay's hoist hums and clunks as a mechanic starts work at a vehicle there; and a turbine lit hot by a weak battery coughs and roars. Each is levelled beside one of the game's own sounds and under the D'thorga sounds volume.
 
 ## [0.269.0] - 2026-11-23 - Draft
 
@@ -8372,7 +8372,7 @@ The deck tent, roomy or light; the owner's picks for the camp pictures
 
 ### Changed
 
-- **The camp lantern's picture is the owner's pick** (the other of the two bought). The camp light's, the crew water tank kit's, the stereo kit's and the reading light kit's were picked as shipped.
+- **The camp lantern has a new picture**, the other of the two bought. The camp light, the crew water tank kit, the stereo kit and the reading light kit keep the pictures they shipped with.
 
 ## [0.233.0] - 2026-11-22 - Draft
 
@@ -10323,7 +10323,7 @@ Testing notes that cost nothing when they are off, and little when they are on
 ### Fixed
 
 - **With the testing notes off (the default), no note puts any text together.** About two dozen notes built their text before checking the setting, so every player paid a little for them; the busiest were a cold box's, every few seconds while it held food, and a hand-cranked gun's. Each now checks the setting first.
-- **With the testing notes on, a note already written this session costs almost nothing.** Since 0.138.0 every note call put together a name for the vehicle and the case before looking it up, many times a second with the Systems tab open; now it looks it up as a plain value, and builds text only for a note that is new.
+- **With the seen-in-play notes on, a note already written since the game started costs almost nothing.** Since 0.138.0 every note call put together a name for the vehicle and the case before looking it up, many times a second with the Systems tab open; now it looks it up as a plain value, and builds text only for a note that is new.
 
 ### Compatibility and limits
 
@@ -10685,7 +10685,7 @@ The step back before engine loads: one engine picture, one fuel service, lost po
 
 ### Fixed
 
-- **Three costs the owner's recording of 18 Nov 2026 found.** A mechanic repairing a vehicle asked every tick whether a tuning rig was
+- **Three costs a performance recording found, now cut.** A mechanic repairing a vehicle asked every tick whether a tuning rig was
   near, and each asking walked every building the colony owns; depot bays did the same for every vehicle on every rare tick; and the
   game's very frequent question of what a vehicle holds made three component lookups each time. Rigs and bays now come from a list of
   their own on each map, the rig answer is kept for a second, and the held components are found once. Each vehicle's update also
@@ -11098,7 +11098,7 @@ The air-defence tie-in loads; lights can be listed, and a vehicle light left beh
 
 ### Fixed
 
-- **The air-defence tie-in of 0.119.0 never loaded in the owner's game**. The game checks an assembly's types as it loads, and D'thorga
+- **The air-defence tie-in of 0.119.0 could fail to load**. The game checks an assembly's types as it loads, and D'thorga
   Framework loaded before The Dead Man's Switch - Expedition, whose types the tie-in names: the game rejected it with "Could not load
   type" and the aircraft tracks, warning receivers, launch warning and closed skies did nothing. Nothing told a mod sorter to load the
   Framework after that mod. The Framework now asks to load after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded
@@ -11558,7 +11558,7 @@ Health bars that read as health bars, a range circle round aircraft in flight, a
 ### Compatibility and limits
 
 - No settings were added or changed.
-- **None of the errors in the owner's log of 16 November 2026 came from our mods**: every error and warning was read in full, traces included. The 28 that name House D'thorga are Vehicle Framework's, naming the player's faction while it loads other factions' vehicles.
+- **None of the errors in one large mod list's log came from our mods**: every error and warning was read in full, traces included. The 28 that name House D'thorga are Vehicle Framework's, naming the player's faction while it loads other factions' vehicles.
 
 ### Save compatibility
 
@@ -11919,10 +11919,6 @@ Fixes from the owner's test of 13 November 2026: new tyres renew the tread, and 
 
 - **Work lamps start switched off once fitted** (owner, 13 November 2026), so the player switches them on where the work is, and the work lights family no longer switches them on. Lamps already switched on keep their setting.
 - For modders: a fitting Def's renews list names the wear quantities it renews on the parts it goes on, and FittingRule.WearAfterRenewing (game-free, with tests) takes each part's share.
-
-### Compatibility and limits
-
-- **Tested in game by the owner, 13 November 2026, on 0.105.1:** headlights light the ground (part of check 69); work lamps work (check 66), apart from starting switched on; families and tunes ordered several at once queue as they should (check 64).
 
 ## [0.105.1] - 2026-11-13 - Draft
 
@@ -13029,10 +13025,6 @@ A fix from the owner's test.
 
 - **The dev action "Vehicle systems: hit a part" now hits.** It looked for the part's cells in a list that is empty for most parts, so it skipped every vehicle without a word. Each part now offers two hits: straight onto the part, which always takes health off, and as a shot at the part's cells, which goes the way gunfire does and may be stopped by armour or an outer part. Each hit says on screen and in the log what it did, including when the part was untouched. Dev mode only.
 
-### Compatibility and limits
-
-- **Tested in game by the owner, 10 November 2026, on 0.66.2:** a damaged oil pump wears the engine down over time, and a damaged gearbox slows the vehicle.
-
 ## [0.66.2] - 2026-11-10 - Draft
 
 Storage categories (owner, 10 November 2026).
@@ -13137,10 +13129,6 @@ From the owner's test of the research tree.
 ### Fixed
 
 - The message when an upgrade is waiting for research no longer capitalises the project's name in the middle of a sentence.
-
-### Compatibility and limits
-
-- **Tested in game by the owner, 10 November 2026:** an upgrade waiting for its research refuses and names the project (0.61.0).
 
 ## [0.62.0] - 2026-11-10 - Draft
 
