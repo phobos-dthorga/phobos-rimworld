@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.690.0] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Trading by radio can reach a town's shop as well as its trader.** Where a town keeps a radio dealer's shop, the radio trade window
+  can open on either, each with its own goods and prices.
+
+### For modders
+
+- **For modders: TownSellers lists who sells at a town** (its own trader, then each shop it keeps), finds one by its shop Def, and
+  names it for a choice. RemoteTradeAsk.Trader takes the seller the window trades with; a shop keeps its own price seed.
+
 ## [0.689.1] - 2026-12-15 - Draft
 
 No setting is new or changed.

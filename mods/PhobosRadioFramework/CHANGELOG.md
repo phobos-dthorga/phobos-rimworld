@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.477.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.690.0.
+
+### Added
+
+- **Radio trade and goods orders reach a town's shop.** Where a town keeps a radio dealer's shop beside its trader, trading by radio
+  asks which of the two to trade with, and the goods order window has a button for each, with the shop's own stock and prices.
+- **A town's truck brings a shop's goods as that shop's own driver**, who sells what you ordered and what the shop stocks. Goods left
+  unbought go back to the shop, or to the town's trader if the town no longer keeps it.
+
+### Changed
+
+- **Goods can be ordered from a town while its shop trades**, even when its own trader does not; the order window opens on the first
+  that does.
+
 ## [0.476.1] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.689.1.

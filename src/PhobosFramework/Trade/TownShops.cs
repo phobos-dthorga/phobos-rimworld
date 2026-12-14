@@ -54,6 +54,9 @@ public sealed class TownShop : Settlement_TraderTracker
 
     public TraderKindDef? Kind => def?.traderKind;
 
+    /// <summary>The town's price seed, mixed with the shop's own, so the shop's prices are not the town trader's.</summary>
+    public int PriceSeed => Gen.HashCombineInt(RandomPriceFactorSeed, (int)TownShopRule.StableHash(def?.defName ?? ""));
+
     public override string TraderName =>
         "PhobosTownShop_TraderName".Translate((def?.LabelCap ?? "").Named("SHOP"), settlement.LabelCap.Named("TOWN"));
 
@@ -93,8 +96,7 @@ public sealed class TownShopTrader : ITrader
 
     public IEnumerable<Thing> Goods => shop.StockListForReading;
 
-    /// <summary>The town's seed, mixed with the shop's own, so the shop's prices are not the town trader's.</summary>
-    public int RandomPriceFactorSeed => Gen.HashCombineInt(shop.RandomPriceFactorSeed, (int)TownShopRule.StableHash(shop.def?.defName ?? ""));
+    public int RandomPriceFactorSeed => shop.PriceSeed;
 
     public string TraderName => shop.TraderName;
 
@@ -226,4 +228,36 @@ public static class TownShops
         shops[index]?.TryDestroyStock();
         shops.RemoveAt(index);
     }
+}
+
+/// <summary>
+/// Everyone who sells at a town (Framework 0.690.0; docs/development/trade-stock.md, "Radio trade and trucks at a town's shop", the owner's
+/// card of 15 Dec 2026): its own trader first, then its shops. A seller is the game's own town trader either way, so whatever trades with a
+/// town at a distance (by radio, an order of goods, a truck) takes one seller and works the same for both. A shop is named by its Def,
+/// which is what a saved order keeps; null names the town's own trader.
+/// </summary>
+public static class TownSellers
+{
+    /// <summary>The town's own trader, then each shop it keeps now.</summary>
+    public static List<Settlement_TraderTracker> At(Settlement town)
+    {
+        var sellers = new List<Settlement_TraderTracker>();
+        if (town.trader != null) sellers.Add(town.trader);
+        sellers.AddRange(TownShops.At(town));
+        return sellers;
+    }
+
+    /// <summary>The seller a shop's Def names at this town, or the town's own trader for null; null where the town no longer keeps that shop.</summary>
+    public static Settlement_TraderTracker? Of(Settlement town, PhobosTownShopDef? shop) =>
+        shop == null ? town.trader : TownShops.At(town).FirstOrDefault(each => each.def == shop);
+
+    /// <summary>The shop's Def, or null for the town's own trader.</summary>
+    public static PhobosTownShopDef? ShopOf(Settlement_TraderTracker? seller) => (seller as TownShop)?.def;
+
+    /// <summary>The seller as the player reads it in a choice, after "the": the shop's name, or "town's trader".</summary>
+    public static string Name(Settlement_TraderTracker seller) =>
+        seller is TownShop { def: { } def } ? def.label : "PhobosTownShop_TownTrader".Translate().Resolve();
+
+    /// <summary>The seller's price seed: a shop's own, else the town's, as the game's trade window would use.</summary>
+    public static int PriceSeed(Settlement_TraderTracker seller) => seller is TownShop shop ? shop.PriceSeed : seller.RandomPriceFactorSeed;
 }

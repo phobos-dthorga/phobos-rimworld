@@ -4,5 +4,7 @@
   <PhobosTownShop_TraderName>{SHOP} of {TOWN}</PhobosTownShop_TraderName>
   <PhobosTownShop_Trade>Trade with the {SHOP}</PhobosTownShop_Trade>
   <PhobosTownShop_TradeDesc>Trade with the {SHOP} who keeps a shop in {TOWN}, beside the town's own trader. Their stock and silver are their own.</PhobosTownShop_TradeDesc>
+  <!-- The town's own trader, beside its shops, in a choice of whom to trade with at a distance (Framework 0.690.0). -->
+  <PhobosTownShop_TownTrader>town's trader</PhobosTownShop_TownTrader>
   <PhobosTownShop_SoldOut>The {SHOP} has nothing left to trade until new stock comes in.</PhobosTownShop_SoldOut>
 </LanguageData>

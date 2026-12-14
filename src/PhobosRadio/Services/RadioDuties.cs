@@ -171,7 +171,11 @@ public static class RadioDuties
         return null;
     }
 
-    /// <summary>Opens the game's own trade window for this vehicle with the colonist on the line as negotiator (the letter's button).</summary>
+    /// <summary>
+    /// Opens the game's own trade window for this vehicle with the colonist on the line as negotiator (the letter's button). Where the town
+    /// keeps a shop beside its own trader (D'thorga Framework's town shops; Radio 0.477.0, the owner's card of 15 Dec 2026), a menu asks
+    /// whom to trade with, each greyed with its reason when it has nothing to trade.
+    /// </summary>
     public static void OpenTrade(Thing? vehicle)
     {
         if (WhyNoTrade(vehicle) is { } why)
@@ -180,8 +184,38 @@ public static class RadioDuties
             return;
         }
         TradeDuty duty = For(vehicle)!;
-        Find.WindowStack.Add(new Dialog_Trade(duty.Called!, duty.Ask.Trader()));
+        List<Settlement_TraderTracker> sellers = TownSellers.At(duty.Ask.Town);
+        if (sellers.Count <= 1)
+        {
+            OpenTradeWith(duty, null);
+            return;
+        }
+        var options = new List<FloatMenuOption>();
+        foreach (Settlement_TraderTracker seller in sellers)
+        {
+            string label = "PhobosRadioTrade_TradeWith".Translate(TownSellers.Name(seller).Named("SELLER")).Resolve();
+            options.Add(seller.CanTradeNow
+                ? new FloatMenuOption(label, () => OpenTradeWith(duty, seller))
+                : new FloatMenuOption(label + ": " + "PhobosRadioTrade_SellerHasNothing".Translate(TownSellers.Name(seller).Named("SELLER")).Resolve(), null));
+        }
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    /// <summary>The trade window on one seller at the town (null: its own trader), if the line is still open.</summary>
+    static void OpenTradeWith(TradeDuty duty, Settlement_TraderTracker? seller)
+    {
+        string? why = WhyNoTrade(duty.Ask.Shown);
+        if (why == null && seller is { CanTradeNow: false })
+            why = "PhobosRadioTrade_SellerHasNothing".Translate(TownSellers.Name(seller).Named("SELLER")).Resolve().CapitalizeFirst();
+        if (why != null)
+        {
+            Messages.Message(why, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_Trade(duty.Called!, duty.Ask.Trader(seller)));
         if (Seen.Wants("radio.trade-window", duty.Called)) Seen.Note("radio.trade-window", duty.Called, duty.Ask.Town.LabelCap);
+        if (TownSellers.ShopOf(seller) is { } shop && Seen.Wants("radio.trade-window-shop", duty.Called, shop.defName))
+            Seen.Note("radio.trade-window-shop", duty.Called, duty.Ask.Town.LabelCap, shop.defName);
     }
 
     // ---- Choosing and keeping the colonist ----

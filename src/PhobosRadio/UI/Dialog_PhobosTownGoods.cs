@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Trade;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -14,6 +15,8 @@ namespace Phobos.Radio.UI;
 /// Ordering goods from a town (Radio 0.341.0; docs/development/mail-and-data-connections.md, MD17): its real stock with the game's own count box
 /// and arrows, the price agreed for one of each, how the goods come (each way greyed with its reason where the town lacks it), the delivery
 /// charge and the total, all before ordering. Presentation only: the order is one call to <see cref="TownGoods.PlaceFromDesk"/>.
+/// Where the town keeps a shop of its own beside its trader (D'thorga Framework's town shops), a row of buttons picks whose goods are shown
+/// (Radio 0.477.0).
 /// </summary>
 public sealed class Dialog_PhobosTownGoods : KitDialog
 {
@@ -33,6 +36,10 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     int payFrom;
     Vector2 scroll;
     float listHeight;
+    /// <summary>Radio 0.477.0: the shop whose goods are shown, or null for the town's own trader.</summary>
+    PhobosTownShopDef? shop;
+    /// <summary>Who sells at the town, read once when the window opens rather than each frame.</summary>
+    readonly List<Settlement_TraderTracker> sellers;
 
     public Dialog_PhobosTownGoods(Settlement town, Map home, Pawn caller, Thing? desk = null)
     {
@@ -40,10 +47,20 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         this.town = town;
         this.home = home;
         this.caller = caller;
-        foreach (Thing thing in TownGoods.Stock(town)) TransferRows.Add(rows, thing);
-        foreach (TransferableOneWay row in rows) prices[row] = TownGoods.UnitPrice(row.AnyThing, town, caller);
+        sellers = TownSellers.At(town);
+        shop = TownGoods.FirstOpen(town).Shop;
+        Fill();
         way = TownGoods.WayRefusal(town, home, TownGoods.WayCaravan) == null ? TownGoods.WayCaravan : TownGoods.WayCollect;
         payFrom = (CreditUnion.Of(town) ?? CreditUnion.Accounts.FirstOrDefault())?.id ?? 0;
+    }
+
+    /// <summary>The chosen seller's goods and prices, afresh: what was chosen from another seller is let go.</summary>
+    void Fill()
+    {
+        rows.Clear();
+        prices.Clear();
+        foreach (Thing thing in TownGoods.Stock(town, shop)) TransferRows.Add(rows, thing);
+        foreach (TransferableOneWay row in rows) prices[row] = TownGoods.UnitPrice(row.AnyThing, town, caller, shop);
     }
 
     /// <summary>The account chosen to pay ahead, if it still exists.</summary>
@@ -68,6 +85,7 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
             Widgets.Label(new Rect(body.x, y, body.width, height), intro);
             y += height + Gap;
         }
+        if (DrawSellers(new Rect(body.x, y, body.width, ButtonHeight))) y += ButtonHeight + Gap;
         float foot = ButtonHeight + Gap + FootLines * Line + ButtonHeight + Gap;
         var list = new Rect(body.x, y, body.width, body.yMax - y - foot);
         var view = new Rect(0f, 0f, list.width - 16f, Mathf.Max(listHeight, list.height));
@@ -82,6 +100,27 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         DrawSums(new Rect(body.x, y, body.width, FootLines * Line));
         if (RadioMod.Settings.creditUnions) DrawPayAhead(new Rect(body.x, body.yMax - ButtonHeight, body.width - WayWidth - Gap, ButtonHeight));
         DrawPlace(new Rect(body.xMax - WayWidth, body.yMax - ButtonHeight, WayWidth, ButtonHeight));
+    }
+
+    /// <summary>One button for each seller at the town, the chosen one lit, each greyed with its reason when it is not trading; none with one seller.</summary>
+    bool DrawSellers(Rect area)
+    {
+        if (sellers.Count < 2) return false;
+        for (int i = 0; i < sellers.Count; i++)
+        {
+            PhobosTownShopDef? each = TownSellers.ShopOf(sellers[i]);
+            var button = new Rect(area.x + i * (WayWidth + Gap), area.y, WayWidth, area.height);
+            string? refused = TownGoods.Refusal(town, each);
+            if (shop == each) Widgets.DrawHighlightSelected(button);
+            if (refused != null) TooltipHandler.TipRegion(button, refused);
+            string label = TownSellers.Name(sellers[i]).CapitalizeFirst();
+            if (Widgets.ButtonText(button, label, active: refused == null) && refused == null && shop != each)
+            {
+                shop = each;
+                Fill();
+            }
+        }
+        return true;
     }
 
     void DrawWays(Rect area)
@@ -144,7 +183,7 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         string? refused = rows.Any(static row => row.CountToTransfer > 0) ? TownGoods.WayRefusal(town, home, way) : "PhobosRadioGoods_NothingChosen".Translate().Resolve();
         if (refused != null) TooltipHandler.TipRegion(button, refused);
         if (!Widgets.ButtonText(button, "PhobosRadioGoods_Place".Translate().Resolve(), active: refused == null) || refused != null) return;
-        if (TownGoods.PlaceFromDesk(town, home, caller, desk, way, Picks(), payAhead, payAhead && ByTransfer ? payFrom : 0) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        if (TownGoods.PlaceFromDesk(town, home, caller, desk, way, Picks(), payAhead, payAhead && ByTransfer ? payFrom : 0, shop) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
         else Close();
     }
 

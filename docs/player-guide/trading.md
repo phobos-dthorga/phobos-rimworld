@@ -30,6 +30,9 @@ make the goods.
 About one outlander caravan in ten is each of the two outlander ones, and about one trade ship in ten each of the two ships. When you ask
 outlanders for a caravan, you can ask for the radio dealer or the parts trader.
 
+A town's radio dealer can be reached by radio too: trading by radio asks whether you want the town's trader or the dealer, and the
+goods order window has a button for each. A truck sent with the dealer's goods trades as the dealer.
+
 ## Who sells what
 
 The game's own traders, and ours after the semicolon.

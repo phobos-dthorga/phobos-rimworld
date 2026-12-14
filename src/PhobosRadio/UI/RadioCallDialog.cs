@@ -180,7 +180,7 @@ public static class RadioCallDialog
     {
         Settlement town = link.Settlement;
         var option = new DiaOption("PhobosRadioGoods_CallOption".Translate(town.LabelCap.Named("TOWN")).Resolve());
-        if (TownGoods.Refusal(town) is { } refused) option.Disable(refused);
+        if (TownGoods.FirstOpen(town).Refused is { } refused) option.Disable(refused);
         else
         {
             option.action = () => KitWindow.Open(new Dialog_PhobosTownGoods(town, map, negotiator));

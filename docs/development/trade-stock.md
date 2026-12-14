@@ -8,6 +8,9 @@ and a trade tag or a row saying why nobody sells it, and the game's traders read
 trader's ship (Framework 0.689.0, Signals and Society 0.476.0); see "What slice 5 built". Next, by the owner's card: radio trade and
 town trucks reaching a town's shop.
 
+**The shops by radio are built (15 Dec 2026)**: radio trade, goods orders and town trucks reach a town's shop (Framework 0.690.0,
+Signals and Society 0.477.0); see "What the shops-by-radio slice built".
+
 ## Read this first
 
 - **What it is**: the owner's ask of 14 Dec 2026, "make many of our unique items found throughout our mods available at
@@ -159,6 +162,31 @@ not a hack, the cleaner design, since the game's town trader is built to be exte
 
 A second shop at a town is RimWorld's engine; a next game needs what its traders are (Kenshi's shops are already many per town). The
 merchants themselves are data: a row of tags per merchant.
+
+## What the shops-by-radio slice built (15 Dec 2026)
+
+The owner's card of the same day chose "Later, its own slice" for radio trade and town trucks at a town's shop; this is that slice,
+started on the owner's word ("Start the slice for radio trade and trucks reaching town shops").
+
+- **Who sells at a town** is one Framework helper, `TownSellers`: the town's own trader, then each shop it keeps. The radio trade
+  window (`RemoteTrader`) now trades with one seller, taking its kind, goods, silver, price offset and price seed; a shop's seed is its
+  own, so its prices differ from the trader's as a caravan at the town would see them.
+- **Radio trade**: with one seller the window opens as before; with more, a menu names each ("Trade with the radio dealer"), a seller
+  with nothing to trade now greyed with why.
+- **Goods orders**: the order window has a button for each seller, which shows that seller's stock and prices afresh. An order
+  remembers its shop (saved, `PhobosShop`; the desk errand `PhobosRadio_Shop`), takes from that shop's stock, and sells there when held
+  for collection. A truck's driver trades as the shop. Goods left unbought go back to the shop, or to the town's trader when the town
+  no longer keeps that shop.
+- **Cost**: nothing runs on a tick. The sellers are read when a menu or window opens (the window keeps its list), and a shop's stock
+  when its button is pressed. Saves gain one Def name per order.
+
+### Agent choices in this slice, for the owner to revise
+
+- **A menu for radio trade, buttons in the order window**: the trade window cannot switch sellers once open, the order window can.
+- **Goods can be ordered while any seller at the town trades**, and the order window opens on the first that does (the town's trader
+  first).
+- **A caravan bringing an order is still one of the faction's caravans**, chosen by commonality; only a truck takes the shop's kind,
+  as it took the town's before.
 
 ## The four questions
 

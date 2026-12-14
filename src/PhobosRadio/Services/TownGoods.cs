@@ -41,11 +41,17 @@ public static class TownGoods
 
     // ---- What can be ordered ----
 
-    /// <summary>Why nothing can be ordered from this town now, in the player's words, or null.</summary>
-    public static string? Refusal(Settlement town)
+    /// <summary>
+    /// Why nothing can be ordered from this seller at the town now, in the player's words, or null. <paramref name="shop"/>: one of the town's
+    /// shops (D'thorga Framework's town shops; Radio 0.477.0, the owner's card of 15 Dec 2026), or null for its own trader.
+    /// </summary>
+    public static string? Refusal(Settlement town, PhobosTownShopDef? shop = null)
     {
         if (town.Faction is not { IsPlayer: false } faction || faction.HostileTo(Faction.OfPlayer))
             return "PhobosRadioGoods_Hostile".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (shop != null)
+            return TownSellers.Of(town, shop) is { CanTradeNow: true } ? null
+                : "PhobosRadioGoods_ShopNotTrading".Translate(shop.label.Named("SHOP"), town.LabelCap.Named("TOWN")).Resolve();
         if (town.trader is not { CanTradeNow: true } || town.TraderKind == null) return "PhobosRadioGoods_NotTrading".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return null;
     }
@@ -61,15 +67,30 @@ public static class TownGoods
         return null;
     }
 
-    /// <summary>What the town has for sale that can be ordered: its items, silver and people left out.</summary>
-    public static List<Thing> Stock(Settlement town) => town.trader?.StockListForReading
+    /// <summary>
+    /// The first seller at the town that can take an order now (its own trader first, then its shops; Radio 0.477.0), and why none can: the
+    /// town's own refusal when every seller refuses.
+    /// </summary>
+    public static (PhobosTownShopDef? Shop, string? Refused) FirstOpen(Settlement town)
+    {
+        string? first = Refusal(town);
+        if (first == null) return (null, null);
+        foreach (TownShop each in TownShops.At(town))
+            if (Refusal(town, each.def) == null) return (each.def, null);
+        return (null, first);
+    }
+
+    /// <summary>What the seller has for sale that can be ordered (the town's own trader for a null shop): its items, silver and people left out.</summary>
+    public static List<Thing> Stock(Settlement town, PhobosTownShopDef? shop = null) => TownSellers.Of(town, shop)?.StockListForReading
         .Where(static thing => thing.def.category == ThingCategory.Item && thing.def != ThingDefOf.Silver && thing is not Pawn).ToList() ?? new List<Thing>();
 
-    /// <summary>The price for one, by the game's own rules without the trade window (<c>BulkOrders</c>' pattern): the town's trader, the caller's skill.</summary>
-    public static float UnitPrice(Thing thing, Settlement town, Pawn negotiator)
+    /// <summary>The price for one, by the game's own rules without the trade window (<c>BulkOrders</c>' pattern): the seller's kind, the caller's skill.</summary>
+    public static float UnitPrice(Thing thing, Settlement town, Pawn negotiator, PhobosTownShopDef? shop = null)
     {
-        float priceType = town.TraderKind?.PriceTypeFor(thing.def, TradeAction.PlayerBuys).PriceMultiplier() ?? 1f;
-        float price = TradeUtility.GetPricePlayerBuy(thing, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), town.TradePriceImprovementOffsetForPlayer);
+        Settlement_TraderTracker? seller = TownSellers.Of(town, shop) ?? town.trader;
+        float priceType = seller?.TraderKind?.PriceTypeFor(thing.def, TradeAction.PlayerBuys).PriceMultiplier() ?? 1f;
+        float price = TradeUtility.GetPricePlayerBuy(thing, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement),
+            seller?.TradePriceImprovementOffsetForPlayer ?? town.TradePriceImprovementOffsetForPlayer);
         // Radio 0.345.0 (MD17 #4): dearer where neighbours are short of it, a little less for a regular.
         return price * MarketMemory.BuyFactor(town, thing.def);
     }
@@ -124,9 +145,10 @@ public static class TownGoods
 
     /// <summary>Places the order now if the caller sits at the desk, or calls them there first (MD18 slice A): the order is placed, and the
     /// market counts it, only when they sit. With no desk the caller is already on the line (an open call), and it is placed now.</summary>
-    public static string? PlaceFromDesk(Settlement town, Map home, Pawn caller, Thing? desk, int way, List<(Thing Thing, int Count)> picks, bool payAhead, int payFrom = 0) => desk == null
-        ? Place(town, home, caller, way, picks, payAhead, payFrom)
-        : RadioDeskCall.Send(caller, desk, new TownGoodsErrand { town = town, home = home, way = way, payAhead = payAhead, payFrom = payFrom,
+    public static string? PlaceFromDesk(Settlement town, Map home, Pawn caller, Thing? desk, int way, List<(Thing Thing, int Count)> picks, bool payAhead, int payFrom = 0,
+        PhobosTownShopDef? shop = null) => desk == null
+        ? Place(town, home, caller, way, picks, payAhead, payFrom, shop)
+        : RadioDeskCall.Send(caller, desk, new TownGoodsErrand { town = town, home = home, way = way, payAhead = payAhead, payFrom = payFrom, shop = shop,
             things = picks.Select(static p => p.Thing).ToList(), counts = picks.Select(static p => p.Count).ToList() });
 
     // ---- Placing an order ----
@@ -137,21 +159,23 @@ public static class TownGoods
     /// a requested count is not proof it moved).
     /// </summary>
     /// <param name="payFrom">The rest of MD18 slice C: the account paying ahead, by id, when not the one at the ordering town (0: that one).</param>
-    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks, bool payAhead = false, int payFrom = 0)
+    /// <param name="shop">The town's shop the goods come from (Radio 0.477.0), or null for its own trader.</param>
+    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks, bool payAhead = false, int payFrom = 0,
+        PhobosTownShopDef? shop = null)
     {
         if (!RadioMod.Settings.townGoods || Store is not { } store) return null;
-        string? refused = Refusal(town) ?? WayRefusal(town, home, way);
+        string? refused = Refusal(town, shop) ?? WayRefusal(town, home, way);
         if (refused != null) return refused;
-        ThingOwner stock = CurrentStock(town);
+        ThingOwner stock = CurrentStock(town, shop);
         // Radio 0.345.0 (MD17 #4): what the shop held of each good before, for the market's memory.
         var heldBefore = new Dictionary<ThingDef, int>();
         foreach (Thing each in stock) heldBefore[each.def] = heldBefore.TryGetValue(each.def, out int n) ? n + each.stackCount : each.stackCount;
-        var order = new TownGoodsOrder(store.NextId(), town, home, way);
+        var order = new TownGoodsOrder(store.NextId(), town, home, way) { shop = shop };
         foreach ((Thing thing, int count) in picks)
         {
             // Gone from the shop since the window opened (sold, or the stock renewed): left out.
             if (count <= 0 || thing.holdingOwner != stock) continue;
-            float price = UnitPrice(thing, town, caller);
+            float price = UnitPrice(thing, town, caller, shop);
             // Never merged: each thing stays the one ordered, at its price. What moved is judged by where it is now, not by the game's answer.
             stock.TryTransferToContainer(thing, order.held, Math.Min(count, thing.stackCount), out Thing? moved, canMergeWithExistingStacks: false);
             if (moved is { Destroyed: false } && moved.holdingOwner == order.held && !order.goods.Contains(moved))
@@ -197,6 +221,8 @@ public static class TownGoods
         if (Seen.Wants("radio.town-goods", caller, variant))
             Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
                 new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
+        if (shop != null && Seen.Wants("radio.town-goods-shop", caller, shop.defName))
+            Seen.Note("radio.town-goods-shop", caller, variant + ", " + town.LabelCap + " (" + shop.label + "): " + order.goodsText, shop.defName);
         return null;
     }
 
@@ -261,24 +287,30 @@ public static class TownGoods
         if (Seen.Wants("radio.town-goods", null, "pay failed")) Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, "pay failed");
     }
 
-    /// <summary>Puts the order's caravan or truck on the road, to arrive then: a truck's driver sells as the town does, a caravan as one of its caravans.</summary>
+    /// <summary>
+    /// Puts the order's caravan or truck on the road, to arrive then: a truck's driver sells as the seller does (the town's trader, or since
+    /// Radio 0.477.0 the shop the goods came from), a caravan as one of its caravans.
+    /// </summary>
     static void SendOn(TownGoodsOrder order, Settlement town, Map home, int arrive, int ambush, Faction? by)
     {
         Faction faction = town.Faction;
-        TraderKindDef kind = order.way == WayTruck && town.TraderKind != null ? town.TraderKind
+        TraderKindDef? sells = (TownSellers.Of(town, order.shop) ?? town.trader)?.TraderKind;
+        TraderKindDef kind = order.way == WayTruck && sells != null ? sells
             : CaravanKinds.Pick(faction)!;
         GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
             { free = true, goodsOrder = order.id, truckFrom = order.way == WayTruck ? town : null });
     }
 
     /// <summary>
-    /// The town's shop as it is now. Reading the stock makes it where the game has thrown the last away (the stock study: it is renewed every
-    /// 30 days, and an empty one at once), so the owner is asked for only after it.
+    /// The seller's stock as it is now: the town's own trader's, or a shop's (Radio 0.477.0); a shop the town no longer keeps gives way to the
+    /// town's own. Reading the stock makes it where the game has thrown the last away (the stock study: it is renewed every 30 days, and an
+    /// empty one at once), so the owner is asked for only after it.
     /// </summary>
-    static ThingOwner CurrentStock(Settlement town)
+    static ThingOwner CurrentStock(Settlement town, PhobosTownShopDef? shop = null)
     {
-        _ = town.trader.StockListForReading;
-        return town.trader.GetDirectlyHeldThings();
+        Settlement_TraderTracker seller = TownSellers.Of(town, shop) ?? town.trader;
+        _ = seller.StockListForReading;
+        return seller.GetDirectlyHeldThings();
     }
 
     /// <summary>Goods in words: "20 steel and 2 packaged survival meals".</summary>
@@ -554,7 +586,7 @@ public static class TownGoods
         if (order.paid > 0) CreditUnion.Refund(order.town, order.town?.Faction, order.townName, Math.Min(order.paid, order.UnboughtWorth));
         if (order.town is { Destroyed: false } town && town.trader != null)
         {
-            ThingOwner stock = CurrentStock(town);
+            ThingOwner stock = CurrentStock(town, order.shop);
             foreach (Thing thing in order.goods.ToList())
                 if (order.Holds(thing) && order.carrier is not { Dead: true }) thing.holdingOwner.TryTransferToContainer(thing, stock, thing.stackCount);
         }
@@ -578,6 +610,9 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
 
     /// <summary>The rest of MD18 slice C: set aside at the town while a payment from another town's account is on its way, and how much it is.</summary>
     public int awaiting;
+
+    /// <summary>The town's shop the goods come from (Radio 0.477.0, town shops by radio), or null for its own trader.</summary>
+    public PhobosTownShopDef? shop;
 
     /// <summary>MD17 #3: the place of the attack, while it is under attack; and how long the rest of the way takes once saved.</summary>
     public WorldObject? site;
@@ -655,11 +690,12 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
     public bool Holds(Thing thing) => thing is { Destroyed: false } && thing.holdingOwner is { } owner
         && (owner == held || (state == Arrived && carrier != null && owner == carrier.inventory?.innerContainer));
 
-    /// <summary>Whether this trader sells the order's goods: the caravan's trader that brought them, or the town holding them.</summary>
+    /// <summary>Whether this trader sells the order's goods: the caravan's trader that brought them, or the seller at the town holding them
+    /// (the town itself, or since Radio 0.477.0 its shop the goods came from).</summary>
     public bool SoldBy(ITrader trader) => state switch
     {
         Arrived => trader == carrier,
-        Holding => trader == town,
+        Holding => shop == null ? trader == town : trader is TownShopTrader { Shop: { } at } && at.settlement == town && at.def == shop,
         _ => false,
     };
 
@@ -704,6 +740,7 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
         Scribe_Values.Look(ref holdUntil, "PhobosHoldUntil");
         Scribe_References.Look(ref site, "PhobosSite");
         Scribe_Values.Look(ref onwardTicks, "PhobosOnwardTicks");
+        Scribe_Defs.Look(ref shop, "PhobosShop");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             held ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
@@ -836,6 +873,8 @@ public class TownGoodsErrand : DeskErrand
     public int payFrom;
     public List<Thing> things = new();
     public List<int> counts = new();
+    /// <summary>The town's shop the goods come from (Radio 0.477.0), or null for its own trader.</summary>
+    public PhobosTownShopDef? shop;
 
     public override string? Run(Pawn pawn, Thing desk)
     {
@@ -843,7 +882,7 @@ public class TownGoodsErrand : DeskErrand
         var picks = new List<(Thing, int)>();
         for (int i = 0; i < things.Count && i < counts.Count; i++) if (things[i] != null) picks.Add((things[i], counts[i]));
         if (Seen.Wants("radio.desk-call", pawn, "town-goods")) Seen.Note("radio.desk-call", pawn, town.LabelCap + " from " + desk.LabelShort, "town-goods");
-        return TownGoods.Place(town, home, pawn, way, picks, payAhead, payFrom);
+        return TownGoods.Place(town, home, pawn, way, picks, payAhead, payFrom, shop);
     }
 
     public override string Going(Pawn pawn) =>
@@ -861,6 +900,7 @@ public class TownGoodsErrand : DeskErrand
         Scribe_Values.Look(ref payFrom, "PhobosRadio_PayFrom");
         Scribe_Collections.Look(ref things, "PhobosRadio_Things", LookMode.Reference);
         Scribe_Collections.Look(ref counts, "PhobosRadio_Counts", LookMode.Value);
+        Scribe_Defs.Look(ref shop, "PhobosRadio_Shop");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) { things ??= new(); counts ??= new(); }
     }
 }
