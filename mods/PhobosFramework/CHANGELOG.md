@@ -28,6 +28,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   lost if the fitting was not finished.
 - **A letter with choices still to make is kept on a full home store after a save and load**, as it was before: a load forgot that
   it must be kept, so a full store, or a failed disk, could throw it out.
+- **Starting a colony through the D'thorga settings page no longer marks every mod's card as seen**: the page shows none of them, so
+  a card for a newly added mod was never shown by the main menu's window.
 
 ### Save compatibility
 

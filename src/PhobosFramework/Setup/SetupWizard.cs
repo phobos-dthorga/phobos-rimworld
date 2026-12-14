@@ -384,9 +384,11 @@ public sealed class SetupSession
             .Select(c => (c.Setting!, c.Was, c.Setting!.Current))
             .ToList();
 
+    /// <summary>Whether its window shows the mods' cards and tie-ins ("What we found"); a new colony's page does not, so they are not marked seen there.</summary>
+    public bool CardsShown { get; init; } = true;
+
     IEnumerable<(string, int)> Shown() =>
-        Cards.Select(c => (c.defName, c.version))
-            .Concat(TieIns.Select(t => (t.defName, 1)))
+        (CardsShown ? Cards.Select(c => (c.defName, c.version)).Concat(TieIns.Select(t => (t.defName, 1))) : Enumerable.Empty<(string, int)>())
             .Concat(onPathway.Select(q => (q.defName, q.version)));
 
     /// <summary>Keeps the choices: writes each mod's settings file, remembers the answers and the style, marks what was shown as seen, and

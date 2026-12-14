@@ -102,7 +102,8 @@ public static class ColonySetup
         if (storyteller == null) return;
         // Choosing a scenario again builds the steps again: the page from before is left behind.
         last?.Abandon();
-        var session = new SetupSession(everything: true, noRestart: true);
+        // Its steps have no "What we found": a card or tie-in due is left for the main menu's window to show (marked seen unshown before).
+        var session = new SetupSession(everything: true, noRestart: true) { CardsShown = false };
         if (!System.Linq.Enumerable.Any(session.Asked))
         {
             last = null;
