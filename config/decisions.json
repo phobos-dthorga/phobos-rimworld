@@ -13,20 +13,6 @@
       "why": "Only our own two windows use it so far; a third user would show whether order and one MakeIfDue call are enough before the names freeze",
       "from": "docs/framework-modding.md",
       "asked": "2026-12-15"
-    },
-    {
-      "id": "nc-reputation",
-      "question": "When you offer lodging refugees a home at a client town, how should your reputation be at stake?",
-      "context": "On the hard-times card for settling refugees you added \"(and your reputation is at stake?)\". The record's row NC12 reads that as: an offer is a promise. It is kept when those who chose to go arrive at a town of the client. It is broken only when they chose to go and no town took them, because every town was in hard times, no relief camp was stocked and you sent no food. It is never broken by the refugees' own choice, a mutiny or a town falling on the way, and the offer says which it will be before you make it.",
-      "options": [
-        {"id": "both-ways", "label": "A promise both ways", "detail": "Kept: your colony's name rises a little and the client's trust books a promise kept (+3). Broken: your name and the client's loyalty fall, and trust books a promise broken (-6)"},
-        {"id": "broken-only", "label": "Only a broken one counts", "detail": "Keeping the promise is simply expected and gives nothing; breaking it costs as above"},
-        {"id": "none", "label": "No reputation at all", "detail": "Offers are free to make and to fail; the relief camp is only a convenience"}
-      ],
-      "lean": "both-ways",
-      "why": "A word given that can only cost you teaches players never to offer; a small gain for keeping it makes hospitality worth being known for, and the loss can never come by surprise",
-      "from": "docs/development/settling-people-with-clients.md",
-      "asked": "2026-12-15"
     }
   ]
 }

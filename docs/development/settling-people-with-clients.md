@@ -3,7 +3,7 @@
 **Status (15 Dec 2026):** design only, nothing built. Twelve rows, NC1 to NC12, and **the owner's six answers are in**
 ([below](#the-owners-answers-15-dec-2026)): five as the agent leaned, and on hard times the owner asked for the 1930s as the model,
 then chose two ways through, means or moved on **and** a relief camp the colony pays for, with the colony's name at stake
-(NC3, NC11, NC12). One reading of the agent's waits for the owner in `config/decisions.json`. Building waits for the owner's word.
+(NC3, NC11, NC12). The owner confirmed NC12's reading by card the same day: **a promise both ways**. Building waits for the owner's word.
 
 **Where it came from:** the owner, 15 Dec 2026, with a colony suddenly full: **"I have SO MANY MORE pawns than before ... How do you
 suggest and where I should be sending them off towards? Even if it's something new we should be implementing?"** [O] Of three ideas
@@ -79,7 +79,7 @@ and what else **notices** it.
 | NC9 | **Refugees who joined can found a town** [C]. This needs no new code: a refugee who accepted into the colony is a free colonist, and CS2's founding takes them. The player guide says so, beside this | **Noticed by** the guide | None |
 | NC10 | **Other guests, later** (a direction, not designed). Beggars, guests from the Hospitality mod, people rescued from a crashed pod, prisoners set free. Each leaves by a different piece of the game's code and would need its own look | | |
 | NC11 | **A relief camp the colony pays for** [O, the hard-times card: "the option for a relief camp you paid for as well, particularly when there's few other options"]. A work at a client town, of the kind CS9 already builds: the town's people build it in **45 person-days** [A], and **the colony pays its 250 silver** [A] in silver or goods carried there or handed to the client's caravan, unlike the other works, which the client pays from what it could give (the cheapest of those is the immigration office, 300 silver and 60 person-days [C]). The colony then keeps its store of food filled, by caravan, by a supply run or handed to the client's own caravan. **While its store holds five days' food for each newcomer, the town takes them in any times**, means or none, and each draws their five days from it. It serves the colony's own settlers too (NC8). Named after the Federal Transient Program's camps of 1933 to 1935. Its picture and its mark on the town's card follow the works' own rule: nothing shown that is not there | **Lets** the colony keep a way open through hard times, most of all when every town is hungry. **Stops** nothing; an empty camp helps nobody, and says so. **Changes** where the colony sends spare food, and gives a client's worst-off town a use. **Noticed by** the town's card, the client's page, the supply network, the gazette | One work a town; its store is one number |
-| NC12 | **An offer is a promise, and the colony's name is at stake** [O, the same card: "(and your reputation is at stake?)"; the rule below is the agent's reading [A], for the owner to revise]. **Kept** when those who chose to go arrive at a town of the client: the colony's name rises a little (CS6) and the trust ledger books a promise kept with that client (DS6, at DS7's own weight for a promise, +3 [C]). **Broken** when they chose to go and no town took them, because every town was in hard times, no camp was stocked and no food was sent: the colony's name falls, the client's loyalty with it, and the ledger books a promise broken (-6 [C]). **Never broken** by the refugees' own choice (mood below half), by a mutiny, or by a town falling to an enemy on the way. The offer says which it will be before it is made, so the player never breaks one by surprise | **Lets** hospitality count in the world's eyes. **Stops** offers thrown about for nothing. **Changes** an offer from a button into a word given. **Noticed by** every client (loyalty's "colony's name" part), the client's trust in the colony, the gazette | Read once, at the end |
+| NC12 | **An offer is a promise, and the colony's name is at stake** [O, the same card: "(and your reputation is at stake?)", and the owner's answer by card of 15 Dec 2026, **"A promise both ways"**; the figures stay the agent's [A]]. **Kept** when those who chose to go arrive at a town of the client: the colony's name rises a little (CS6) and the trust ledger books a promise kept with that client (DS6, at DS7's own weight for a promise, +3 [C]). **Broken** when they chose to go and no town took them, because every town was in hard times, no camp was stocked and no food was sent: the colony's name falls, the client's loyalty with it, and the ledger books a promise broken (-6 [C]). **Never broken** by the refugees' own choice (mood below half), by a mutiny, or by a town falling to an enemy on the way. The offer says which it will be before it is made, so the player never breaks one by surprise | **Lets** hospitality count in the world's eyes. **Stops** offers thrown about for nothing. **Changes** an offer from a button into a word given. **Noticed by** every client (loyalty's "colony's name" part), the client's trust in the colony, the gazette | Read once, at the end |
 
 ```mermaid
 flowchart TD
@@ -153,8 +153,10 @@ Six cards, put to the owner on 15 Dec 2026. Each lean is the agent's [A].
 | nc-own-people | **In the same slice, colonists and freed slaves** [O], as leaned |
 | nc-reminder | **A letter the day before** [O], as leaned |
 
-**Left for the owner in `config/decisions.json`:** `nc-reputation`, whether NC12 reads "(and your reputation is at stake?)" as the
-owner meant it.
+**Answered on the Decisions page (15 Dec 2026):** `nc-reputation`, whether NC12 reads "(and your reputation is at stake?)" as the
+owner meant it. Offered: a promise both ways (kept: the colony's name rises a little and trust books +3; broken: the name and the
+client's loyalty fall and trust books -6), the agent's lean; only a broken one counts; no reputation at all. **The owner chose
+"A promise both ways"** [O].
 
 ## What the 1930s did with newcomers in hard times
 
@@ -182,5 +184,5 @@ that the offer shows before the player chooses; if every town is in hard times, 
 
 ## What comes next
 
-The rows are settled but for NC12's reading. On the owner's word to build: test rows and versions are claimed, and the build is one
+The rows are settled. On the owner's word to build: test rows and versions are claimed, and the build is one
 slice in Signals and Society with its rule in the Framework, the relief camp (NC11) as its last step since it is the most to build. The player guide's client states chapter gains a section, and NC9's line.
