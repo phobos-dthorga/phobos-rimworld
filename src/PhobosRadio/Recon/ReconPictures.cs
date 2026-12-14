@@ -314,8 +314,10 @@ public static class ReconPictures
     public static ReconPicture? Next(Map home, bool onStoreOnly)
     {
         ReconPicture? best = null;
-        foreach (ReconPicture picture in waiting)
+        // By index, not foreach: asking the store whether a file is on it can find a failed disk and lose files from this list mid-look.
+        for (int i = 0; i < waiting.Count; i++)
         {
+            ReconPicture picture = waiting[i];
             if (picture.home?.Map != home || onStoreOnly && !Phobos.Framework.Computing.DataFiles.OnStore(home, picture) || BeingRead(picture, home)) continue;
             if (best == null || best.quick && !picture.quick || best.quick == picture.quick && picture.taken < best.taken) best = picture;
         }

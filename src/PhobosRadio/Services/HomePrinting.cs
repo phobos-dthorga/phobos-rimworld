@@ -151,8 +151,9 @@ public static class HomePrinting
     public static PrintWaiting? Next(Map? map, bool onStoreOnly)
     {
         if (map == null) return null;
-        foreach (PrintWaiting print in waiting)
-            if (print.HomeMap == map && (!onStoreOnly || DataFiles.OnStore(map, print))) return print;
+        // By index, not foreach: asking the store whether a file is on it can find a failed disk and lose files from this list mid-look.
+        for (int i = 0; i < waiting.Count; i++)
+            if (waiting[i] is { } print && print.HomeMap == map && (!onStoreOnly || DataFiles.OnStore(map, print))) return print;
         return null;
     }
 
