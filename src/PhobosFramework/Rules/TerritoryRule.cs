@@ -1,0 +1,351 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>
+/// The figures of territory (Framework 0.695.0; docs/development/territories.md, TE2 to TE5 and TE13). <b>Every figure here is the agent's [A]</b>, for
+/// the owner to tune in play; they live on <c>PhobosTerritoryRulesDef</c>, so a pack of Defs can change them.
+/// </summary>
+public sealed class TerritoryFigures
+{
+    /// <summary>A town's first steps cost the same over any ground, so a town in the hills still holds the land round it (TE2; RimPacts uses 8).</summary>
+    public int flatSteps = 3;
+    /// <summary>How far each size of town reaches, in steps of flat ground (TE3): a village, a town, a large town, a city.</summary>
+    public float villageReach = 4f, townReach = 6f, largeTownReach = 7f, cityReach = 8f;
+    /// <summary>How far a home or an outpost of the colony's reaches: a village's (TE1, the owner's card T7).</summary>
+    public float homeReach = 4f;
+    /// <summary>The most steps a town's people add to or take from its reach, one for each doubling or halving (TE3, the owner's card T2).</summary>
+    public int peopleStepsMost = 2;
+    /// <summary>How many tiles of sea off a coastal town's land are its holder's (TE2, the owner's card T6).</summary>
+    public int seaTiles = 2;
+    /// <summary>A pocket of nobody's land this size or smaller, wholly inside one faction's land, is theirs (TE5).</summary>
+    public int gapMost = 2;
+    /// <summary>A faction's land that grows or shrinks by this share in one working-out is world news (TE13).</summary>
+    public float newsShare = 0.1f;
+    /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
+    public float leastStep = 1f;
+}
+
+/// <summary>What a node of the graph is: land a town may claim, water that may be claimed only off a coast, or ground never claimed.</summary>
+public enum TerritoryGround : byte
+{
+    Land,
+    Water,
+    Impassable,
+}
+
+/// <summary>
+/// The graph territory spreads over (TE11, TE16): nodes with their neighbours packed in one array (a node's run from <see cref="Offsets"/>[n] to
+/// <see cref="Offsets"/>[n + 1]), what each costs to enter, and what kind of ground it is. Plain arrays, so it may be searched on a worker thread.
+/// A game supplies its own: RimWorld's world tiles, a region map, a sector grid.
+/// </summary>
+public sealed class TerritoryGraph
+{
+    public readonly int[] Offsets;
+    public readonly int[] Neighbours;
+    public readonly float[] Cost;
+    public readonly TerritoryGround[] Ground;
+
+    public int Count => Ground.Length;
+
+    public TerritoryGraph(int[] offsets, int[] neighbours, float[] cost, TerritoryGround[] ground)
+    {
+        if (offsets.Length != ground.Length + 1) throw new ArgumentException("offsets must hold one more entry than there are nodes", nameof(offsets));
+        if (cost.Length != ground.Length) throw new ArgumentException("cost must hold one entry for each node", nameof(cost));
+        if (offsets[^1] != neighbours.Length) throw new ArgumentException("the last offset must be the number of neighbours", nameof(offsets));
+        Offsets = offsets;
+        Neighbours = neighbours;
+        Cost = cost;
+        Ground = ground;
+    }
+
+    /// <summary>A graph from a list of each node's neighbours: for tests, and for games whose maps are small.</summary>
+    public static TerritoryGraph From(IReadOnlyList<int[]> beside, float[] cost, TerritoryGround[] ground)
+    {
+        var offsets = new int[beside.Count + 1];
+        var all = new List<int>();
+        for (int n = 0; n < beside.Count; n++)
+        {
+            offsets[n] = all.Count;
+            all.AddRange(beside[n]);
+        }
+        offsets[beside.Count] = all.Count;
+        return new TerritoryGraph(offsets, all.ToArray(), cost, ground);
+    }
+}
+
+/// <summary>
+/// One seed of land (TE1): the node a town stands on, the faction that holds it now and the one that owns it (the same, unless the town is held against
+/// its owner), its age (the older wins a tie, TE4: the town's world-object ID), and its reach, a cost budget in steps of flat ground (TE3).
+/// </summary>
+public readonly record struct TerritorySeed(int Node, int Holder, int Owner, int Age, float Reach)
+{
+    /// <summary>Whether the town is held by a faction other than its owner (the owner's card T3).</summary>
+    public bool Occupied => Holder != Owner;
+}
+
+/// <summary>What one working-out found: whose seed holds each node, and the areas and borders that follow from it. Read-only once made.</summary>
+public sealed class TerritoryMap
+{
+    /// <summary>Nobody's: the value of <see cref="SeedOf"/> for a node no town claims.</summary>
+    public const int Nobody = -1;
+
+    /// <summary>For each node, the index in <see cref="Seeds"/> of the seed that holds it, or <see cref="Nobody"/>.</summary>
+    public readonly int[] SeedOf;
+    public readonly TerritorySeed[] Seeds;
+    /// <summary>How many nodes each seed holds, by its index.</summary>
+    public readonly int[] SeedArea;
+    /// <summary>How many nodes each holder holds, land and water together.</summary>
+    public readonly Dictionary<int, int> Area;
+    /// <summary>How many edges two holders' land shares, by the pair, lower holder first.</summary>
+    public readonly Dictionary<(int, int), int> Borders;
+    /// <summary>Every node held, land and water.</summary>
+    public readonly int Held;
+
+    public TerritoryMap(int[] seedOf, TerritorySeed[] seeds, int[] seedArea, Dictionary<int, int> area, Dictionary<(int, int), int> borders, int held)
+    {
+        SeedOf = seedOf;
+        Seeds = seeds;
+        SeedArea = seedArea;
+        Area = area;
+        Borders = borders;
+        Held = held;
+    }
+
+    /// <summary>The holder of a node, or <see cref="Nobody"/>.</summary>
+    public int HolderAt(int node) => node < 0 || node >= SeedOf.Length || SeedOf[node] < 0 ? Nobody : Seeds[SeedOf[node]].Holder;
+
+    /// <summary>The seed holding a node, or null for nobody's.</summary>
+    public TerritorySeed? SeedAt(int node) => node < 0 || node >= SeedOf.Length || SeedOf[node] < 0 ? null : Seeds[SeedOf[node]];
+
+    /// <summary>How many nodes a holder holds.</summary>
+    public int AreaOf(int holder) => Area.TryGetValue(holder, out int area) ? area : 0;
+
+    /// <summary>How many edges two holders' land shares.</summary>
+    public int Border(int a, int b) => Borders.TryGetValue(a < b ? (a, b) : (b, a), out int edges) ? edges : 0;
+}
+
+/// <summary>
+/// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
+/// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
+/// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); small pockets of nobody's land inside one holder's are filled
+/// (TE5). Nothing is rolled, so the same world always gives the same land.
+/// <para>Cost: each node inside some seed's reach is pushed onto a heap a few times; nodes beyond every reach are never looked at, apart from the sea
+/// and the pockets next to held land. Every array is the caller's or made here; nothing else is touched, so it may run on a worker thread.</para>
+/// </summary>
+public static class TerritoryRule
+{
+    /// <summary>Two costs closer than this count as the same, so sums of quarter steps never waver.</summary>
+    const float Same = 1e-4f;
+
+    /// <summary>A size's base reach (TE3): 0 a village, 1 a town, 2 a large town, 3 a city; beyond either end, the nearest.</summary>
+    public static float BaseReach(int size, TerritoryFigures f) => size switch
+    {
+        <= 0 => f.villageReach,
+        1 => f.townReach,
+        2 => f.largeTownReach,
+        _ => f.cityReach,
+    };
+
+    /// <summary>
+    /// The steps a town's people add to its reach (TE3): one for each doubling of its people against its kind's usual head count, one less for each
+    /// halving, at most <see cref="TerritoryFigures.peopleStepsMost"/> either way. A town with nobody counted, or a kind with no usual count, adds none.
+    /// </summary>
+    public static int PeopleSteps(double peopleNow, double peopleUsual, TerritoryFigures f)
+    {
+        if (peopleNow <= 0 || peopleUsual <= 0) return peopleNow <= 0 && peopleUsual > 0 ? -f.peopleStepsMost : 0;
+        double doublings = Math.Log(peopleNow / peopleUsual, 2);
+        // Whole doublings only, towards nothing: twice the people is a step, 1.9 times is none. The small allowance keeps exactly twice a step.
+        int steps = (int)Math.Truncate(doublings + (doublings >= 0 ? Same : -Same));
+        return Math.Clamp(steps, -f.peopleStepsMost, f.peopleStepsMost);
+    }
+
+    /// <summary>A town's reach (TE3): its size's base and its people's steps, never below one step.</summary>
+    public static float Reach(int size, double peopleNow, double peopleUsual, TerritoryFigures f) =>
+        Math.Max(1f, BaseReach(size, f) + PeopleSteps(peopleNow, peopleUsual, f));
+
+    /// <summary>Works out whose land every node of the graph is.</summary>
+    public static TerritoryMap Spread(TerritoryGraph graph, IReadOnlyList<TerritorySeed> seeds, TerritoryFigures f)
+    {
+        int count = graph.Count;
+        var seedOf = new int[count];
+        Array.Fill(seedOf, TerritoryMap.Nobody);
+        var best = new float[count];
+        Array.Fill(best, float.PositiveInfinity);
+        var hops = new int[count];
+        var seedArray = new TerritorySeed[seeds.Count];
+        for (int s = 0; s < seeds.Count; s++) seedArray[s] = seeds[s];
+
+        // TE2: one search from every seed at once. A heap entry is (node), keyed by (cost, the seed's age); an entry whose key is no longer the
+        // node's best is passed over.
+        var open = new PriorityQueue<(int Node, int Seed), (float Cost, int Age)>();
+        for (int s = 0; s < seedArray.Length; s++)
+        {
+            TerritorySeed seed = seedArray[s];
+            if (seed.Node < 0 || seed.Node >= count || graph.Ground[seed.Node] == TerritoryGround.Impassable) continue;
+            if (Better(0f, seed.Age, seed.Node, best, seedOf, seedArray))
+            {
+                best[seed.Node] = 0f;
+                seedOf[seed.Node] = s;
+                hops[seed.Node] = 0;
+                open.Enqueue((seed.Node, s), (0f, seed.Age));
+            }
+        }
+        while (open.TryDequeue(out (int Node, int Seed) at, out (float Cost, int Age) key))
+        {
+            if (seedOf[at.Node] != at.Seed || Math.Abs(best[at.Node] - key.Cost) > Same) continue;
+            TerritorySeed seed = seedArray[at.Seed];
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (graph.Ground[next] != TerritoryGround.Land) continue;
+                float step = hops[at.Node] < f.flatSteps ? 1f : Math.Max(f.leastStep, graph.Cost[next]);
+                float cost = key.Cost + step;
+                if (cost > seed.Reach + Same || !Better(cost, seed.Age, next, best, seedOf, seedArray)) continue;
+                best[next] = cost;
+                seedOf[next] = at.Seed;
+                hops[next] = hops[at.Node] + 1;
+                open.Enqueue((next, at.Seed), (cost, seed.Age));
+            }
+        }
+
+        FillGaps(graph, seedOf, seedArray, f);
+        ClaimSea(graph, seedOf, seedArray, f);
+        return Measure(graph, seedOf, seedArray);
+    }
+
+    /// <summary>Whether a claim at this cost and age beats the node's present one (TE4): cheaper wins, and a tie goes to the older seed.</summary>
+    static bool Better(float cost, int age, int node, float[] best, int[] seedOf, TerritorySeed[] seeds)
+    {
+        if (cost < best[node] - Same) return true;
+        if (cost > best[node] + Same) return false;
+        return seedOf[node] < 0 || age < seeds[seedOf[node]].Age;
+    }
+
+    /// <summary>
+    /// TE5: a pocket of nobody's land of <see cref="TerritoryFigures.gapMost"/> nodes or fewer, every held neighbour of which is one holder's, becomes
+    /// that holder's, given to the oldest of its seeds beside it. A sliver between two holders is a border, and stays nobody's. Only pockets beside held
+    /// land are looked at, each at most one node past the limit.
+    /// </summary>
+    static void FillGaps(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        if (f.gapMost <= 0) return;
+        var looked = new HashSet<int>();
+        var pocket = new List<int>();
+        var stack = new Stack<int>();
+        int count = graph.Count;
+        for (int node = 0; node < count; node++)
+        {
+            if (seedOf[node] < 0) continue;
+            for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+            {
+                int start = graph.Neighbours[i];
+                if (seedOf[start] >= 0 || graph.Ground[start] != TerritoryGround.Land || !looked.Add(start)) continue;
+                pocket.Clear();
+                stack.Clear();
+                stack.Push(start);
+                bool tooBig = false;
+                int holder = int.MinValue, heir = -1;
+                bool mixed = false;
+                while (stack.Count > 0)
+                {
+                    int at = stack.Pop();
+                    pocket.Add(at);
+                    if (pocket.Count > f.gapMost)
+                    {
+                        tooBig = true;
+                        break;
+                    }
+                    for (int j = graph.Offsets[at], stop = graph.Offsets[at + 1]; j < stop; j++)
+                    {
+                        int beside = graph.Neighbours[j];
+                        int s = seedOf[beside];
+                        if (s >= 0)
+                        {
+                            if (holder == int.MinValue) holder = seeds[s].Holder;
+                            else if (holder != seeds[s].Holder) mixed = true;
+                            if (seeds[s].Holder == holder && (heir < 0 || seeds[s].Age < seeds[heir].Age)) heir = s;
+                        }
+                        else if (graph.Ground[beside] == TerritoryGround.Land && looked.Add(beside)) stack.Push(beside);
+                    }
+                }
+                if (tooBig || mixed || heir < 0) continue;
+                foreach (int at in pocket) seedOf[at] = heir;
+            }
+        }
+    }
+
+    /// <summary>
+    /// TE2's coastal water: the sea within <see cref="TerritoryFigures.seaTiles"/> nodes of held land goes to the holder of the nearest held coast, a tie
+    /// to the older seed. Open sea beyond is nobody's.
+    /// </summary>
+    static void ClaimSea(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        if (f.seaTiles <= 0) return;
+        var frontier = new List<int>();
+        int count = graph.Count;
+        for (int node = 0; node < count; node++)
+            if (seedOf[node] >= 0 && graph.Ground[node] == TerritoryGround.Land) frontier.Add(node);
+        var reached = new Dictionary<int, int>();
+        for (int ring = 0; ring < f.seaTiles && frontier.Count > 0; ring++)
+        {
+            reached.Clear();
+            foreach (int node in frontier)
+            {
+                int s = seedOf[node];
+                for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+                {
+                    int sea = graph.Neighbours[i];
+                    if (graph.Ground[sea] != TerritoryGround.Water || seedOf[sea] >= 0) continue;
+                    if (!reached.TryGetValue(sea, out int had) || seeds[s].Age < seeds[had].Age) reached[sea] = s;
+                }
+            }
+            frontier.Clear();
+            foreach (KeyValuePair<int, int> each in reached)
+            {
+                seedOf[each.Key] = each.Value;
+                frontier.Add(each.Key);
+            }
+        }
+    }
+
+    static TerritoryMap Measure(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds)
+    {
+        var seedArea = new int[seeds.Length];
+        var area = new Dictionary<int, int>();
+        var borders = new Dictionary<(int, int), int>();
+        int held = 0;
+        for (int node = 0; node < graph.Count; node++)
+        {
+            int s = seedOf[node];
+            if (s < 0) continue;
+            held++;
+            seedArea[s]++;
+            int holder = seeds[s].Holder;
+            area[holder] = area.TryGetValue(holder, out int had) ? had + 1 : 1;
+            for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                // Each edge once, from its lower node.
+                if (next <= node || seedOf[next] < 0) continue;
+                int other = seeds[seedOf[next]].Holder;
+                if (other == holder) continue;
+                var pair = holder < other ? (holder, other) : (other, holder);
+                borders[pair] = borders.TryGetValue(pair, out int edges) ? edges + 1 : 1;
+            }
+        }
+        return new TerritoryMap(seedOf, seeds, seedArea, area, borders, held);
+    }
+
+    /// <summary>
+    /// Whether a holder's land changed enough to be told (TE13): by <see cref="TerritoryFigures.newsShare"/> of what it held, either way. A holder that
+    /// held nothing before, or holds nothing now, is told by its towns' own news, not here.
+    /// </summary>
+    public static int NewsWorthy(int before, int now, TerritoryFigures f)
+    {
+        if (before <= 0 || now <= 0) return 0;
+        double change = (now - before) / (double)before;
+        return change >= f.newsShare - Same ? 1 : change <= -f.newsShare + Same ? -1 : 0;
+    }
+}

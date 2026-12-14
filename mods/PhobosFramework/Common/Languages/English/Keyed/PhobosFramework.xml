@@ -126,6 +126,23 @@
   <PhobosFramework_SettingLandShapesTownsDesc>On (the default): in a world you start with this on, towns on good land (a long growing season, rain, rivers, a coast, roads) are more often big, and on poor land more often small, with somewhat more or fewer people. A town another mod gives a plan of its own keeps its size. A town's pane on the world map says how good its land is. A world already under way is not changed unless you also turn on the setting below.</PhobosFramework_SettingLandShapesTownsDesc>
   <PhobosFramework_SettingLandShapesRunningWorlds>Also in worlds already under way</PhobosFramework_SettingLandShapesRunningWorlds>
   <PhobosFramework_SettingLandShapesRunningWorldsDesc>Off (the default). Turned on, the land shapes the towns of a world you are already playing too. Towns you know may then be bigger or smaller than they were, with more or fewer people. Nothing is lost from your own colony. Turning it off again puts their sizes back as they were.</PhobosFramework_SettingLandShapesRunningWorldsDesc>
+
+  <!-- Territory (Framework 0.695.0; docs/development/territories.md) -->
+  <PhobosFramework_SectionTerritory>Territory</PhobosFramework_SectionTerritory>
+  <PhobosFramework_SettingFactionsHoldLand>Factions hold land</PhobosFramework_SettingFactionsHoldLand>
+  <PhobosFramework_SettingFactionsHoldLandDesc>On (the default): each town holds the land round it, as far as its size and its people reach, and so does each of your homes and outposts. Land beyond every town's reach is nobody's. Land follows whoever holds its town, so it grows and shrinks as towns are taken, founded or lost. Off, no land is worked out or shown. Nothing is saved, so this is safe to change at any time. With RimPacts, its own territory is used instead.</PhobosFramework_SettingFactionsHoldLandDesc>
+  <PhobosFramework_SettingShowTerritory>Show territory on the world map</PhobosFramework_SettingShowTerritory>
+  <PhobosFramework_SettingShowTerritoryDesc>On (the default): each faction's land is shaded in its colour on the world map. The same switch as the button among the world map's buttons, bottom right.</PhobosFramework_SettingShowTerritoryDesc>
+  <PhobosFramework_SettingTerritoryShading>Territory shading</PhobosFramework_SettingTerritoryShading>
+  <PhobosFramework_SettingTerritoryShadingDesc>How strongly the land is shaded: the borders are drawn stronger than the land inside them.</PhobosFramework_SettingTerritoryShadingDesc>
+  <PhobosFramework_TerritoryToggle>Territory: the land each faction holds, shaded in its colour. A town held until the peace is shaded in its holder's colour, paler and cross-hatched, inside its owner's border.</PhobosFramework_TerritoryToggle>
+  <PhobosFramework_TerritoryToggleWaiting>The land is being worked out.</PhobosFramework_TerritoryToggleWaiting>
+  <PhobosFramework_TerritoryToggleHeld>{TILES} tiles held by {HOLDERS} factions, last worked out {PERIOD} ago.</PhobosFramework_TerritoryToggleHeld>
+  <PhobosFramework_TerritoryNobodys>Nobody's land</PhobosFramework_TerritoryNobodys>
+  <PhobosFramework_TerritoryLandOf>Land of {FACTION}, from {TOWN}</PhobosFramework_TerritoryLandOf>
+  <PhobosFramework_TerritoryWatersOf>Waters of {FACTION}, off {TOWN}</PhobosFramework_TerritoryWatersOf>
+  <PhobosFramework_TerritoryLandHeld>Land of {OWNER}, from {TOWN}, held by {FACTION} until the peace</PhobosFramework_TerritoryLandHeld>
+  <PhobosFramework_TerritoryWatersHeld>Waters of {OWNER}, off {TOWN}, held by {FACTION} until the peace</PhobosFramework_TerritoryWatersHeld>
   <!-- Framework 0.499.0 (LM7): the land under a town, on its pane. -->
   <PhobosLand_Pane>Land: {GRADE}</PhobosLand_Pane>
   <PhobosLand_Poor>poor</PhobosLand_Poor>

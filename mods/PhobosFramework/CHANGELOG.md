@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.695.0] - 2026-12-15 - Draft
+
+Three new settings, under Territory: Factions hold land (on), Show territory on the world map (on) and Territory shading (30%).
+Signals and Society 0.482.0 counts each town's people for it and tells its news.
+
+### Added
+
+- **Every faction's land is shaded on the world map.** Each town holds the land round it, as far as its size and its people reach, and
+  so do your homes and outposts; land beyond every reach is nobody's, and the sea just off a coastal town's land is its holder's too.
+  Land follows whoever holds its town, so it grows and shrinks as towns are taken, founded or lost; a town held until the peace is
+  shaded in its holder's colour, paler and cross-hatched, inside its owner's border. A button among the world map's buttons hides or
+  shows it, and a selected tile says whose land it is. How it works: the player guide's client states chapter, Territory.
+
+### For modders
+
+- **For modders: Territory answers whose land a world tile is**, for any mod: HolderAt, OwnerAt, TownAt, Occupied, Area, Border,
+  Version and the Changed event, with PeopleNow and SizeOf for a mod that knows a town's people or size better. TerritoryRule is the
+  game-free search over any graph of nodes, for other games too; its figures are on PhobosTerritoryRulesDef. The names are not yet
+  promised.
+
+### Save compatibility
+
+- Nothing of territory is saved: it is worked out again at each load, so it is safe to add to a game under way and to switch off.
+
+### Compatibility and limits
+
+- With RimPacts, ours stands down and RimPacts' own territory is shown, until you move off RimPacts.
+- The button borrows the game's world features icon until our own is drawn.
+
 ## [0.694.1] - 2026-12-15 - Draft
 
 No setting is new or changed.

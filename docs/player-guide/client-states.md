@@ -352,6 +352,30 @@ where their war on your client is a cause: the client's war then becomes part of
 loyalty is above 50, the target is not on your side, and nothing else holds their goodwill; a greyed choice says which. A client never
 begins a war by itself.
 
+## Territory
+
+Every faction's land is shaded on the world map in its colour, with a stronger line along its edges. It is part of D'thorga Framework, so it works
+without Signals and Society too.
+
+- **Who holds land.** Every town of a faction with people, pirates included, and **your own homes and outposts**. A client state's towns hold
+  land in its own colour. Sites, camps and caravans hold none.
+- **How far.** A town reaches a few tiles round it: a village 4 steps of flat ground, a town 6, a large town 7, a city 8. **A town with twice
+  its usual people reaches a step further**, one with half a step less, at most 2 either way. With Signals and Society its people are counted
+  as they are now; without it, as the town was founded. Your homes and outposts reach as a village. A client state's towns reach by its
+  tier: a tribe as a village, a realm or a state as a town, a commonwealth as a large town, a federation as a city.
+- **Ground matters past the first steps.** The first 3 steps cost the same over any ground; after that, hills, mountains and rough country
+  shorten a town's reach, as they slow a caravan (winter does not, so land does not shift with the seasons). Impassable ground is never held.
+- **Where two towns' land meets**, the one that reaches more easily holds the tile; a tie goes to the older town. Land beyond every town's reach
+  is **nobody's**, wild land between nations. The **sea within 2 tiles of a coastal town's land** is its holder's too.
+- **Land follows its town.** A town taken changes the land round it within a game hour. **A town held until the peace** keeps its owner's
+  border line, with its land shaded in the holder's colour, paler and faintly cross-hatched, so you see who has it now and whose it was.
+- **Select a tile** and its text says whose land it is: "Land of (faction), from (town)", "Waters of ...", or "Nobody's land".
+- **Hide or show it** with the territory button among the world map's buttons, bottom right; its tip says how many tiles are held. Hiding it
+  once keeps it hidden. **Territory shading** in D'thorga Framework's settings sets how strongly it is shaded, and **Factions hold land**
+  turns it off altogether. Nothing is saved, so either is safe to change at any time.
+- **With RimPacts**, its own territory is used instead, and the button is not shown, until you move off RimPacts.
+- **The news**: when a faction's land grows or shrinks by a tenth, the gazette and the radio log tell of it once.
+
 ## Moving off RimPacts
 
 **Gotchas first:**
@@ -389,4 +413,4 @@ whom, when it began and when it would have ended. They bind nobody now.
 
 ## What is coming
 
-Territories (and passage on them), peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Fronts and tension read from territory, passage through another's land, peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

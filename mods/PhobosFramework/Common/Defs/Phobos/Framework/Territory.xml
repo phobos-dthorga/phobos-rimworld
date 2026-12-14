@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Territory (Framework 0.695.0; docs/development/territories.md, TE2 to TE5 and TE13). Every figure is authored, for tuning in play. Reaches are in steps of
+       flat ground; the first steps cost the same over any ground; the rest cost the game's own movement difficulty of the biome and its hills, without the season. -->
+  <Phobos.Framework.WorldMap.PhobosTerritoryRulesDef>
+    <defName>PhobosFramework_TerritoryRules</defName>
+    <label>territory rules</label>
+    <figures>
+      <flatSteps>3</flatSteps>
+      <villageReach>4</villageReach>
+      <townReach>6</townReach>
+      <largeTownReach>7</largeTownReach>
+      <cityReach>8</cityReach>
+      <homeReach>4</homeReach>
+      <peopleStepsMost>2</peopleStepsMost>
+      <seaTiles>2</seaTiles>
+      <gapMost>2</gapMost>
+      <newsShare>0.1</newsShare>
+      <leastStep>1</leastStep>
+    </figures>
+  </Phobos.Framework.WorldMap.PhobosTerritoryRulesDef>
+</Defs>

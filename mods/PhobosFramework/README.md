@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.694.1, built 15 December 2026 for House D'thorga.
+Version 0.695.0, built 15 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -133,6 +133,9 @@ offers to restart). RimWorld saves only what you change.
 | General | A beaten raid weakens the town it came from | Raiders downed, killed or taken prisoner are a loss for the town their raid came from: its pane on the world map says so, it has fewer defenders (half its usual at least) if you attack or visit it soon, and with Signals and Society its radio savings take a share. Back to full strength 30 days after its last loss. Off: none of it | On |
 | General | Land shapes town sizes | In a world started with it on, towns on good land (a long growing season, rain, rivers, a coast) are more often big and on poor land more often small, with somewhat more or fewer people; a town's pane says its land. Towns another mod plans keep their size | On |
 | General | Also in worlds already under way | The same in a world already being played: towns you know may grow or shrink. Off again, their sizes are back | Off |
+| General | Factions hold land | Each town holds the land round it, as far as its size and people reach, and so do your homes and outposts; land beyond every reach is nobody's. Land follows whoever holds its town. Nothing is saved, so it is safe to change at any time. With RimPacts, its own territory is used | On |
+| General | Show territory on the world map (under the one above) | Each faction's land shaded in its colour; a town held until the peace paler and cross-hatched. The same switch as the button among the world map's buttons | On |
+| General | Territory shading (under the one above) | How strongly the land is shaded: 10% to 60% | 30% |
 | General | Help from other factions can be shot down on its way | Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. What you ask for may be lost on the way, with what you paid. You are told the danger first and can have them go round. Off: everything gets through | **Off** |
 | General | Enemies may go after those who came down (under the one above) | Whoever shot a helper down sometimes sends people to the crash site, some hours after you get there. You are told as you arrive | **Off** |
 | General | Enemy air defences fire at your aircraft (with Vehicle Framework) | The missiles at enemy factions' larger towns fire at your aircraft within their reach on the world map. You are asked before it goes where you know of some; one with nobody aboard goes by the two settings below. A hit can bring it down with everybody aboard | **Off** |

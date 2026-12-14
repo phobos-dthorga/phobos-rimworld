@@ -1,0 +1,27 @@
+[
+ {
+  "name": "territory-toggle",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small square piece of green and brown land seen from above, split into three patches shaded in soft red, blue and yellow, each patch edged with a bolder line of its own colour, and a tiny white house on each patch. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small square piece of green and brown land seen from above, split into three patches shaded in soft red, blue and yellow, each patch edged with a bolder line of its own colour, and a tiny white house on each patch",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/PowerLines/PowerLines.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Upgrades/BuildingUpgrades.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   461,
+   462,
+   11,
+   463
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "button": "Territory toggle (the world map's own buttons, bottom right; TerritoryLook.IconPath, D'thorga Framework 0.695.0)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Territory.png",
+   "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path the button borrows the game's world features icon, and picks this one up with no code change. Queued 15 Dec 2026 for the owner's next GPU go (docs/development/territories.md)"
+  }
+ }
+]

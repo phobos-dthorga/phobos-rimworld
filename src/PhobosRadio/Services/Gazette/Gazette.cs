@@ -498,6 +498,10 @@ public static class WarStage
     public const string Treaty = "treaty";
     /// <summary>A treaty of the colony's broken or lapsed (DS13): who is the colony, what its partner.</summary>
     public const string TreatyBroken = "treatyBroken";
+    /// <summary>A faction's land grown by a tenth or more (territory, TE13; Radio 0.482.0): who is the faction, what the town that did it, or empty.</summary>
+    public const string LandGrew = "landGrew";
+    /// <summary>A faction's land shrunk by a tenth or more (TE13): who is the faction, what the town it lost, or empty.</summary>
+    public const string LandShrank = "landShrank";
 }
 
 public static class GazetteDefOf

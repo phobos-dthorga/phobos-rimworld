@@ -35,6 +35,15 @@
   <PhobosGazette_WarBesieged>Under siege: {WHO} holds out against {WHAT}.</PhobosGazette_WarBesieged>
   <PhobosGazette_Treaty>A word given: {WHO} and {WHAT} sign a treaty.</PhobosGazette_Treaty>
   <PhobosGazette_TreatyBroken>A treaty ends: {WHO} and {WHAT} part ways.</PhobosGazette_TreatyBroken>
+  <!-- Territory (Radio 0.482.0; docs/development/territories.md, TE13): a faction's land grown or shrunk by a tenth or more. -->
+  <PhobosGazette_LandGrew>New lands: the realm of {WHO} grows, with {WHAT}.</PhobosGazette_LandGrew>
+  <PhobosGazette_LandGrewPlain>New lands: the realm of {WHO} grows.</PhobosGazette_LandGrewPlain>
+  <PhobosGazette_LandShrank>Lost lands: the realm of {WHO} shrinks, without {WHAT}.</PhobosGazette_LandShrank>
+  <PhobosGazette_LandShrankPlain>Lost lands: the realm of {WHO} shrinks.</PhobosGazette_LandShrankPlain>
+  <PhobosRadio_TerritoryGrewLog>The land of {FACTION} grows, with {TOWN}.</PhobosRadio_TerritoryGrewLog>
+  <PhobosRadio_TerritoryGrewLogPlain>The land of {FACTION} grows.</PhobosRadio_TerritoryGrewLogPlain>
+  <PhobosRadio_TerritoryShrankLog>The land of {FACTION} shrinks, without {TOWN}.</PhobosRadio_TerritoryShrankLog>
+  <PhobosRadio_TerritoryShrankLogPlain>The land of {FACTION} shrinks.</PhobosRadio_TerritoryShrankLogPlain>
   <PhobosGazette_WarSettled>Peace on the border: {WHAT} lays down its arms, and {WHO} sets the terms.</PhobosGazette_WarSettled>
   <PhobosGazette_WarCooled>The quarrel between {WHO} and {WHAT} has cooled, and the great war feared did not come.</PhobosGazette_WarCooled>
   <PhobosGazette_Robbed>A party from {PLACE} was robbed on the road, losing {SILVER} of goods.</PhobosGazette_Robbed>

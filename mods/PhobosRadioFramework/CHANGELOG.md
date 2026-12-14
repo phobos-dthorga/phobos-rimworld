@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.482.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.695.0.
+
+### Added
+
+- **A faction's land growing or shrinking is world news.** When D'thorga Framework's territory finds a faction's land grown or shrunk by
+  a tenth, the gazette and the radio log tell of it once, with the town that did it.
+
+### Changed
+
+- **Each town's territory reaches by its people now.** The living economy's count of who lives there sets how far its land reaches,
+  and a client state's towns reach by its tier: a tribe as a village, up to a federation as a city.
+
 ## [0.481.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.694.0.

@@ -131,7 +131,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 47 | 8 | 1 | 0 |
+| `PhobosFramework` | 48 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 133 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -159,7 +159,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-294 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+295 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -210,7 +210,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 47 patched methods, 8 by name</summary>
+<details><summary><code>PhobosFramework</code>: 48 patched methods, 8 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -247,7 +247,7 @@ Every HarmonyPatch attribute was read.
 | `PawnGroupMakerUtility.GeneratePawns` | prefix | `WorldMap/TownLossPatches.cs` |
 | `PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead (getter)` | postfix | `WorldMap/Passage.cs` |
 | `Plant.MakeLeafless` | prefix, postfix | `Mail/CropNews.cs` |
-| `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs` |
+| `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs`, `WorldMap/TerritoryView.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
 | `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
 | `Scenario.GetFirstConfigPage` | postfix | `Setup/Page_PhobosColonySetup.cs` |
@@ -260,6 +260,7 @@ Every HarmonyPatch attribute was read.
 | `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | `WeatherDecider.ChooseNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | `WeatherDecider.StartNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
+| `WorldInspectPane.TileInspectString (getter)` | postfix | `WorldMap/TerritoryView.cs` |
 | `WorldPawns.PassToWorld` | postfix | `WorldMap/TownLossPatches.cs` |
 | by name in TargetMethod | prefix | `Health/RimatomicsStrikeBurst.cs` |
 | by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |

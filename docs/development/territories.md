@@ -1,7 +1,9 @@
 # Territories of ours (15 Dec 2026)
 
-**Status (15 Dec 2026):** designed, TE1 to TE17, with the owner's seven answers by card (T1 to T7, [below](#the-cards)); nothing is
-built. **The owner gave the go to build** (15 Dec 2026); [the hand-off](territories-handoff.md) is for the session that builds it. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
+**Status (15 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
+button, the inspect line, the news and the service, [as built](#as-built-framework-06950). Part (b), fronts and tension on land (TE17), is not
+built yet: it waits for the replay of the owner's past wars. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
+**the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
 it afterwards.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
@@ -138,6 +140,33 @@ Seven questions, each with the agent's lean first, put by card on 15 Dec 2026 an
   - *Your homes and outposts*: outposts (Vanilla Outposts Expanded's and ours) hold a village's reach too.
   - *No land of your own*: only factions' towns.
   - **The owner: "Homes and outposts"** [O]. TE1.
+
+## As built (Framework 0.695.0)
+
+Part (a), 15 Dec 2026. What differs from the rows above, and the choices the build made, each labelled.
+
+| Where | As built | Label |
+| --- | --- | --- |
+| The rule | `Rules/TerritoryRule.cs`, game-free, with 29 tests (`TerritoryRuleTests`): a graph of packed neighbour arrays (`TerritoryGraph`), seeds with holder, owner, age and reach, and one map out (`TerritoryMap`: each node's seed, areas, borders) | [A] |
+| The service | `WorldMap/Territory.cs`: `Territory.HolderAt`, `OwnerAt`, `TownAt`, `Occupied`, `Area`, `Border`, `Version`, `MarkStale`, and the event `Changed`. The working state is `GameComponent_PhobosTerritory`, which saves nothing | [A] |
+| A large town's reach (TE3) | **7 steps**, between a town's 6 and a city's 8: `TownSize` has four sizes, the record named three | [A] |
+| Reach by people (TE3) | The usual head count is the town's own kind's (`PhobosTownKindDef.people`). Whole doublings only: twice the people is a step, 1.9 times none. A reach is never below one step | [A] |
+| A client's town (TE3) | Sized by its tier through `Territory.SizeOf`, which Signals and Society fills: a tribe a village, a realm and a state a town, a commonwealth a large town, a federation a city | [A] |
+| People now (TE3) | `Territory.PeopleNow`, filled by Signals and Society with the living economy's count; without it, the founding people from `TownKinds` | [A] |
+| Who holds land (TE1) | Every settlement of a shown, undefeated faction that `TownKinds` gives a kind (humanlike, with people), so pirates hold land; the colony's settlements; and every world object of Vanilla Outposts Expanded's `Outposts.Outpost` type (read by name) that is the colony's, our garage among them. Rather than `Treaties.MayTreatWith`, which lives in Signals and Society | [A] |
+| Ground cost (TE2) | The biome's movement difficulty plus the game's hill figures (0.5, 1.5, 3), without winter: the game's own `CalculatedMovementDifficultyAt` always adds winter, so the bake adds the two itself. A step never costs less than 1 (`leastStep`) | [A] |
+| When it is worked out (TE10) | Once a game hour the seeds are gathered and fingerprinted (place, holder, owner, reach); only a changed fingerprint starts a working-out, so the events of TE10 need no hooks of their own and a war's turn that moves forty towns costs one. At load it starts once the world is baked. `MarkStale` asks for one sooner | [A] |
+| The bake (TE11) | 50,000 tiles a frame on the main thread (about 12 frames on the owner's 590,492), kept while the world is the same one; the search on a worker thread (`Task.Run`) over the arrays and copied seeds alone | [A] |
+| The picture (TE7) | One vertex-coloured fill per held tile; the border a strip just inside each edge whose neighbour is held by another, or by another's held town, or by nobody, in the **owner's** colour, a fifth of the way to white and 2.6 times as opaque as the fill; a held town's land in its holder's colour, 45% of the way to white, with hatching | [A] |
+| The hatching (TE7) | Drawn in code at start-up (two sets of diagonal lines on a 64-pixel texture), so no picture file ships for it; laid on by box projection so it runs on between tiles | [A] |
+| The button (TE8) | Among the world map's own buttons. Its icon borrows the game's world features icon until ours is drawn: the request is `assets/phobos-framework/requests/territory-toggle-icon.json`, waiting for the owner's next go for the graphics card | [A] |
+| The inspect line (TE9) | A postfix on the game's `WorldInspectPane.TileInspectString` getter: "Land of", "Waters of", each with "held by ... until the peace" for a held town, or "Nobody's land"; open sea that nobody holds gains no line | [A] |
+| The news (TE13) | A faction told once a working-out, with the town that changed hands where one did (a town now its, or no longer); never for the first working-out after a load. The gazette's stages `landGrew` and `landShrank`, and the radio log's world news | [A] |
+| Settings | **Factions hold land** (on), **Show territory on the world map** (on), **Territory shading** (30%, presets 10% to 60%), in D'thorga Framework's settings under Territory | [A]; on from the start [O] |
+| Figures | On `PhobosTerritoryRulesDef` (`Defs/Phobos/Framework/Territory.xml`), so a pack of Defs can tune them | [A] |
+
+**Still owed:** the count of held tiles on the owner's world (the record's estimate is 40,000 to 60,000; the seen note `world.territory-worked-out`
+gives it in play), and the recording before and after with `perf.py`, on the owner's word.
 
 ## What comes next
 

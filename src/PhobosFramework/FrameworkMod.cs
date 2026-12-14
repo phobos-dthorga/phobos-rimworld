@@ -102,6 +102,13 @@ public class FrameworkSettings : ModSettings
     /// <summary>The same in a world already under way, where towns the player knows may grow or shrink (LM7). Off by default: the owner's answer of
     /// 6 Dec 2026, "unless the player chooses otherwise in a setting", with a plain caution.</summary>
     public bool landShapesRunningWorlds;
+    /// <summary>Factions hold land round their towns, worked out from the towns and who holds them (WorldMap/Territory; docs/development/territories.md,
+    /// Framework 0.695.0). On by default; off, nothing is worked out or drawn and every tile is nobody's. Nothing is saved, so either way is safe.</summary>
+    public bool factionsHoldLand = true;
+    /// <summary>Territory shaded on the world map (TE8): on from the start, the owner's card T4. The same switch as the world map's button.</summary>
+    public bool showTerritory = true;
+    /// <summary>How opaque the territory picture's shading is (TE8), from a tenth to six tenths: a choice of presets.</summary>
+    public float territoryShading = 0.3f;
     /// <summary>What other factions send when asked can be shot down on the way (Skies/; the owner, 4 and 5 Dec 2026; docs/development/faction-dispatches.md, FD20). Off by default: graded
     /// high, as the help paid for and the lives of those who bring it can be lost.</summary>
     public bool helpersShotDown;
@@ -260,6 +267,9 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
         Scribe_Values.Look(ref landShapesTowns, "PhobosFramework_LandShapesTowns", true);
         Scribe_Values.Look(ref landShapesRunningWorlds, "PhobosFramework_LandShapesRunningWorlds", false);
+        Scribe_Values.Look(ref factionsHoldLand, "PhobosFramework_FactionsHoldLand", true);
+        Scribe_Values.Look(ref showTerritory, "PhobosFramework_ShowTerritory", true);
+        Scribe_Values.Look(ref territoryShading, "PhobosFramework_TerritoryShading", 0.3f);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
@@ -304,7 +314,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.694.1";
+    public const string ModVersion = "0.695.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -473,6 +483,10 @@ public class FrameworkMod : SettingsBookMod
         else report.Off(land, "setting");
         if (Settings.landShapesTowns && Settings.landShapesRunningWorlds) report.On(landRunning);
         else report.Off(landRunning, "setting");
+        const string territory = "factions hold land round their towns, shaded on the world map";
+        if (!Settings.factionsHoldLand) report.Off(territory, "setting");
+        else if (WorldMap.Territory.StandsDown) report.Off(territory, "RimPacts keeps its own");
+        else report.On(territory + (Settings.showTerritory ? "" : " (the picture hidden)"));
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
         if (Settings.helpersShotDown) report.On(shotDown);
         else report.Off(shotDown, "setting");
@@ -513,6 +527,8 @@ public class FrameworkMod : SettingsBookMod
     /// <summary>Every setting at its default, for the settings pages' changed marks and their reset.</summary>
     static readonly FrameworkSettings Defaults = new();
 
+    /// <summary>Territory shading's presets (TE8): a tenth to six tenths, the default three.</summary>
+    static readonly float[] TerritoryShadings = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f };
     static readonly float[] PlantWearPaces = System.Array.ConvertAll(WearRule.Paces, pace => (float)pace);
 
     protected override SettingsBook Book => SettingsPages;
@@ -611,6 +627,20 @@ public class FrameworkMod : SettingsBookMod
             list.Indent();
             list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
                 "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
+            list.Outdent();
+        }
+
+        // Framework 0.695.0: territory (docs/development/territories.md, TE8 and its settings).
+        list.Section("PhobosFramework_SectionTerritory".Translate());
+        if (list.Check("PhobosFramework_SettingFactionsHoldLand".Translate(), ref s.factionsHoldLand, Defaults.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLandDesc".Translate()))
+            WorldMap.Territory.MarkStale();
+        if (s.factionsHoldLand)
+        {
+            list.Indent();
+            list.Check("PhobosFramework_SettingShowTerritory".Translate(), ref s.showTerritory, Defaults.showTerritory, "PhobosFramework_SettingShowTerritoryDesc".Translate());
+            if (s.showTerritory)
+                list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
+                    shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
             list.Outdent();
         }
 
