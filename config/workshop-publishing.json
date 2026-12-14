@@ -24,7 +24,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.3.0",
+      "uploadedVersion": "0.5.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -44,6 +44,11 @@
           "date": "2026-12-10",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -53,7 +58,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.6.0",
+      "uploadedVersion": "0.8.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -91,6 +96,11 @@
           "date": "2026-12-14",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.8.0",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -100,7 +110,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.19.1",
+      "uploadedVersion": "0.20.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -126,6 +136,11 @@
           "date": "2026-12-12",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.20.0",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -135,7 +150,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.16.2",
+      "uploadedVersion": "0.18.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -179,6 +194,11 @@
           "date": "2026-12-14",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.18.0",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -186,7 +206,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.681.1",
+      "uploadedVersion": "0.688.1",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -368,6 +388,11 @@
           "date": "2026-12-14",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.688.1",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -377,7 +402,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.50.0",
+      "uploadedVersion": "0.52.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -396,6 +421,11 @@
           "version": "0.50.0",
           "date": "2026-12-10",
           "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.52.0",
+          "date": "2026-12-14",
           "visibility": "private"
         }
       ]
@@ -435,7 +465,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.469.1",
+      "uploadedVersion": "0.475.1",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -605,6 +635,11 @@
           "date": "2026-12-14",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.475.1",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -614,7 +649,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.157.1",
+      "uploadedVersion": "0.159.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -688,6 +723,11 @@
           "date": "2026-12-14",
           "news": "archive",
           "visibility": "private"
+        },
+        {
+          "version": "0.159.0",
+          "date": "2026-12-14",
+          "visibility": "private"
         }
       ]
     },
@@ -697,7 +737,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.4.1",
+      "uploadedVersion": "0.6.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -716,6 +756,11 @@
           "version": "0.4.1",
           "date": "2026-12-10",
           "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-14",
           "visibility": "private"
         }
       ]
