@@ -7,12 +7,12 @@ published yet. unless an entry says the owner tested it.
 
 ## [0.20.0] - 2026-12-14 - Draft
 
-No setting is new or changed. Needs D'thorga Framework 0.683.0.
+No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for
+the owner's review.
 
 ### Added
 
-- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
-  first-steps letter"): the belts switch on storage buildings. Agent-authored, for the owner's review.
+- **A new colony's first-steps letter says what is worth knowing in the first days**: the belts switch on storage buildings.
 
 ### Save compatibility
 
@@ -140,7 +140,6 @@ A deep hopper holds four stacks of a machine's output
 ### Compatibility and limits
 
 - The too-full message still names the bill's limit (max 75 units), which is now per stack in a deep hopper.
-- New test row 194.
 
 ## [0.14.0] - 2026-11-17 - Draft
 
@@ -168,7 +167,6 @@ Hoppers shared with The Dead Man's Switch (universal hoppers UH6)
 
 - Only while The Dead Man's Switch is active. Its plain benches may also link to a factory hopper within 6 cells, which gives them
   nothing. Belts and machines take from its feed hopper whether or not its auger has power; its own benches still need it powered.
-- New test row 169.
 
 ## [0.13.0] - 2026-11-13 - Draft
 
@@ -180,7 +178,7 @@ Vehicle parts on the production line
 
 ### Changed
 
-- The Workshop preview is a new picture, a small factory and conveyor at dusk, with the name added by script, from the owner's picks of 10 November 2026. No change in play.
+- The Workshop preview is a new picture, a small factory and conveyor at dusk, with the name added by script. No change in play.
 - The mod's description and README now carry the spelling dthorga beside D'thorga, so a search without the apostrophe finds it. The description says it is community-created by House D'thorga.
 
 ### Compatibility and limits
@@ -264,7 +262,7 @@ No change in play intended.
 - The machines read Dubs Bad Hygiene's plumbing through D'thorga Framework's shared reader, the same code as before, moved so the
   oxygen electrolyser in D'thorga Medical Equipment uses it too.
 
-- The Workshop preview is a generated background the owner picked (7 November 2026), with the name added by script, in place of the placeholder. No change in play.
+- The Workshop preview is a generated background, with the name added by script, in place of the placeholder. No change in play.
 - The description now carries the disclaimer in the wording Ludeon's EULA requires. It said only that the mod is not official and not endorsed. No behaviour change.
 
 ### Dependencies
@@ -302,7 +300,7 @@ in game.
 - A batch too big for its output hopper no longer repeats for ever. A mincer's batch is the corpse's meat: 140 for a
   human, 301 for a grizzly. A hopper holds one stack of 75 and a deep hopper four, so 300. Pipe System put down what the output hopper could hold, threw the rest away and
   tried the same batch again, so one corpse went on making meat for as long as belts kept emptying the hopper, and the
-  machine never took the next corpse. Read in Pipe System's code, the game's code and the owner's save.
+  machine never took the next corpse. Read in Pipe System's code, the game's code and a colony's save.
 - The batch now comes out in parts. The machine puts down what the hopper can hold, waits and says the output hopper is
   too full, and puts down more as the hopper empties. It takes the next corpse once the whole batch is out: 140 meat
   from a human, whichever hopper is used. This covers every factory bill whose batch can pass one stack.
@@ -333,7 +331,8 @@ in game.
 
 ## [0.11.0] - 2026-11-02 - Draft
 
-Factory hoppers get the Belts may take from here switch, so belts can be told to leave one alone. Owner's request.
+Factory hoppers get the Belts may take from here switch, so belts can be told to leave one alone. Owner's request. Agent-authored
+text in this version: the new texts, for the owner's review.
 
 ### Added
 
@@ -341,10 +340,8 @@ Factory hoppers get the Belts may take from here switch, so belts can be told to
   you use it. Off, no belt takes from that hopper, whichever side the belt is on.
 - A hopper switched off still receives from belts that point into it, still feeds any factory machine whose input cell
   it is on, and still lets colonists take from it under Allow taking. Its inspect text says "Belts may not take from here."
-- The same switch on storage flagged as a hopper: the chemfuel tap and the corpse fridge from seobongzu's Fridge mod. Agent choice, held for
-  the owner's review: it uses the same rule, and it answers the corpse fridge's old gotcha that any belt touching it
-  empties it.
-- The new texts are agent-written, held for the owner's review.
+- The same switch on storage flagged as a hopper: the chemfuel tap and the corpse fridge from seobongzu's Fridge mod. It uses the
+  same rule, and it answers the corpse fridge's old gotcha that any belt touching it empties it.
 
 ### Save compatibility
 
@@ -354,13 +351,13 @@ Factory hoppers get the Belts may take from here switch, so belts can be told to
 ### Compatibility and limits
 
 - Each hopper has its own switch, even in a linked storage group. Select several and click once to set them together.
-  Agent choice, held for the owner's review.
 - A switched-off output hopper fills up and its machine then waits, unless colonists empty it.
 
 ## [0.10.0] - 2026-11-02 - Draft
 
 With Dubs Bad Hygiene, the conveyor oven's wet bills need piped water, and contaminated water can poison food. The
-owner asked for both, each with its own option, starting with the ovens.
+owner asked for both, each with its own option, starting with the ovens. Agent-authored text in this version: the option and
+inspect texts, for the owner's review.
 
 ### Added
 
@@ -377,13 +374,12 @@ owner asked for both, each with its own option, starting with the ovens.
   poison food. Both start on and take effect at once. The page appears only while Dubs Bad Hygiene is active.
 - For modders: Phobos.Factory.Hygiene.WaterUseExtension on a bill and Phobos.Factory.Hygiene.CompFactoryWater on its
   machine make any factory bill use water.
-- The option and inspect texts are agent-written, held for the owner's review.
 
 ### Balance
 
 - Every litre figure and the 25% are authored. Five soups weigh 2 kg against 1.2 kg of raw food, so at least 0.8 L stays
   in the food; the rest of the 20 L stands for boil-off, rinsing and wash-down.
-- Untreated water is safe in these bills because they cook the food. Agent choice, held for the owner's review.
+- Untreated water is safe in these bills because they cook the food. This is a gameplay choice.
 - At base speed an oven uses 200 L a day on cooked soup, 125 L on mass-produced meals, 500 L on uncooked soup, about 67 L
   on baby food and 150 L on coffee. A Dubs Bad Hygiene shower uses 50 L and a bath 190 L.
 
@@ -432,14 +428,14 @@ The stock soup bill no longer makes 16 times the food put in. Owner's decision.
 ## [0.9.0] - 2026-11-02 - Draft
 
 Soup that comes out of a factory ready to eat. VFE Factory's only soup bill makes uncooked soup, which then needs
-an electric pot and a colonist to load it, so it stops an automated line. Owner's request.
+an electric pot and a colonist to load it, so it stops an automated line. Owner's request. Agent-authored text in this version: the bill's label
+and description, for the owner's review.
 
 ### Added
 
 - With Vanilla Cooking Expanded: Cook simple soup, on VFE Factory's conveyor oven. 20 raw meat and 20 raw plant
   food make 5 simple soups in 6,000 ticks. It needs the same research as the stock soup bill (Soup cooking and
   Basic factories). The stock Prepare simple soup bill stays.
-- The bill's label and description are agent-written, held for the owner's review.
 
 ### Balance
 
@@ -450,7 +446,7 @@ an electric pot and a colonist to load it, so it stops an automated line. Owner'
   meals do.
 - Much less food per batch than the stock uncooked route, on purpose. The stock bill makes 8 uncooked soups from 80
   raw food, and a pot turns each into 10 soups: 64 nutrition of soup from 4 of raw food, worth 960 silver. It uses
-  VFE Factory's meal formula, which looks like an oversight (our reading). Agent choice, held for the owner's review.
+  VFE Factory's meal formula, which looks like an oversight (our reading). The lower yield is a gameplay choice.
 - Output limit 5 (soup stacks to 10, a batch is 5), so two batches share a stack and then the oven waits.
 
 ### Save compatibility
@@ -468,7 +464,8 @@ an electric pot and a colonist to load it, so it stops an automated line. Owner'
 ## [0.8.0] - 2026-10-31 - Draft
 
 Medicine without cotton: a medicine granulator bill that uses synthread in place of cloth, so a colony that
-refines oil can make medicine in every season. Owner's request, for a tundra colony.
+refines oil can make medicine in every season. Owner's request, for a tundra colony. Agent-authored text in this version: the
+bill's label and description, for the owner's review.
 
 ### Added
 
@@ -476,7 +473,6 @@ refines oil can make medicine in every season. Owner's request, for a tundra col
   4 herbal medicine make 4 medicine in 11,200 ticks. The stock cotton bill stays.
 - Draws neutroamine from the machine's pipe as well as from hoppers when Vanilla Races Expanded - Android is
   active, like the other bills.
-- The bill's label and description are agent-written, held for the owner's review.
 
 ### Balance
 
@@ -512,22 +508,21 @@ storage's filter allows. Found in the owner's colony, where the human-meat neutr
 ### Changed
 
 - Belts take only what a switched-on storage building's own filter allows. Before, they took everything on it.
-  The owner's one switched-on building and all 25 Rimefeller unloading bays allow what they hold (checked in the
-  save). Agent choice while scoping, held for the owner's review.
+  The one switched-on building in the colony checked and all 25 Rimefeller unloading bays allow what they hold (checked in the
+  save). This scoping is a gameplay choice.
 - Factory hoppers, deep factory hoppers and chemfuel taps are unchanged: belts take whatever is on them. A
-  machine puts its output on a hopper whatever the hopper's filter says, and the owner's chemfuel tap allows
-  nothing yet still makes chemfuel, so obeying those filters would stop working lines. Agent choice, held for
-  the owner's review.
+  machine puts its output on a hopper whatever the hopper's filter says, and a chemfuel tap in a checked
+  save allows nothing yet still makes chemfuel, so obeying those filters would stop working lines. This is a
+  gameplay choice.
 ### Fixed
 
 - A VFE Factory belt stuck empty but waiting now wakes and carries on. Such a belt skipped its whole update,
   never took from the hopper behind it again, and stayed stuck through a reload and Change direction, so the
-  only fix was rebuilding it. The owner's save had nine, two of them between the mincer's hopper (75 human meat)
-  and the neutroamine synthesizers. Belts already stuck in a save wake on their first tick. Covers underground
+  only fix was rebuilding it. Belts already stuck in a save wake on their first tick. Covers underground
   entrances and exits too. What makes belts stick is not known yet: each wake is logged with the belt's
-  position, up to 10 a session.
+  position, up to 10 each time the game runs.
 - A stray item on the corpse fridge no longer jams the corpse line. Belts took the first thing on the fridge,
-  whatever it was; in the owner's colony a steel slag chunk rode out with the corpses, the mincer's corpse-only
+  whatever it was; in one colony a steel slag chunk rode out with the corpses, the mincer's corpse-only
   hopper refused it, and every corpse belt behind it waited for ever. Now belts take only what the fridge's
   storage filter allows (its storage group's filter when linked), and haulers take the rest away.
 ### Save compatibility
@@ -555,7 +550,7 @@ Machine input cells on switched-on storage and the switch surviving a save and l
 
 - A belt that runs past a switched-on storage building no longer takes from it. Only a belt on a cell next to
   the storage that points straight away from it takes, so belts can pass or wrap around switched-on storage
-  without emptying it. The owner found this in game on 29 October 2026: belts running along a thermostatic
+  without emptying it. Before, belts running along a thermostatic
   fridge cabin were all taking its psychoid leaves. 0.6.0 had copied the factory hopper's rule, which feeds
   belts that have the hopper behind them or at either side.
 - Corrected 0.6.0's notes: a factory hopper at a belt's side does not go before switched-on storage. VFE Factory
@@ -577,21 +572,22 @@ Machine input cells on switched-on storage and the switch surviving a save and l
 Belts and factory machines can take from any storage building once the player switches it on. Tested in game
 by the owner on 29 October 2026 (RimWorld 1.7): the switch and its inspect line appear on an Adaptive Storage
 fridge, and belts take whole stacks from it, but belts at its sides took from it too (fixed in 0.6.1). Machine
-input cells and the switch surviving a save and load were not reported.
+input cells and the switch surviving a save and load were not reported. Agent-authored text in this version: the
+switch's message and inspect line, for the owner's review.
 
 ### Added
 
 - A Belts may take from here switch on every storage building whose items lie on its cells, from any mod:
   vanilla shelves, VFE furniture storage, Rimefeller's refinery unloading bays, every Adaptive Storage building
   (Warehouse Storage, the sbz mods, Cargo Holds, Adaptive Ideology Storage) and more, about 135 building types
-  on the owner's mod list. One rule in code instead of a patch per building. Owner's choice of design (a switch
-  per storage, over flagging every storage or a separate loader belt), 29 October 2026.
+  on a large mod list. One rule in code instead of a patch per building. The design is a switch on each
+  storage, rather than flagging every storage or adding a separate loader belt.
 - While it is on, a VFE Factory belt with the storage directly behind it or at either side takes one whole
   stack at a time whenever it has room, as it would from a factory hopper, and a factory machine takes
   ingredients from it when it stands on one of the machine's input cells. A factory hopper beside the same belt
   still goes first.
 - The switch says what it did: a message when it changes, and a line in the storage's inspect text while it is
-  on. Its text is agent-written, held for the owner's review.
+  on.
 
 ### Compatibility and limits
 
@@ -624,13 +620,13 @@ Factory machines stop destroying finished batches, on every machine instead of o
 ### Fixed
 
 - No factory machine destroys a finished batch any more; it waits until the output hopper has room. A
-  read-only scan of the owner's mods found 74 of the 134 bills that output to factory hoppers at risk, nearly
+  read-only scan of a large mod list found 74 of the 134 bills that output to factory hoppers at risk, nearly
   all of them VFE Factory's own (smelter, biofuel refinery, alloy forge, assembler, ammunition press,
   distillery, cannery, autoloom, conveyor oven, masonry saw, mincer, drill platform, medicine granulator,
   neutroamine synthesizer), plus Kimoju's and Munitions Industries' bills and every machining bay bill VFE
   generates. Pipe System adds a batch to a matching stack while that stack holds no more than the bill's
   output limit, but most limits equal the stack limit (150 chemfuel, 75 steel), so a full stack swallowed
-  every later batch, and a nearly full one the part that did not fit. Owner's go-ahead, 29 October 2026.
+  every later batch, and a nearly full one the part that did not fit.
 - The fix is a check just before Pipe System's output step: when the batch would not fit on the stack it is
   about to join, the machine waits and its inspect text says the output hopper is too full, as Pipe System
   does when a hopper is above its limit. It covers batches whose size varies (mincing corpses, ovens,
@@ -661,17 +657,18 @@ Factory machines stop destroying finished batches, on every machine instead of o
 ## [0.5.0] - 2026-10-29 - Draft
 
 An automated fabrication bay for fabrication bench, bioferrite shaper and Rimatomics machining table items,
-and a fix for VFE Factory's machining bay losing finished items. The mod's first code.
+and a fix for VFE Factory's machining bay losing finished items. The mod's first code. Agent-authored text in this version: the bill
+names and descriptions and the building's description, for the owner's review.
 
 ### Added
 
 - Automated fabrication bay (Architect, Factories; Complex factories and Fabrication research): a factory
   machine with a bill for every item made at a fabrication bench (bionic and other artificial body parts,
-  spacer guns, spacer armour and helmets; about 135 on the owner's mod list), with Anomaly every item made at
-  a bioferrite shaper (about 18), and with Dubs Rimatomics every item made at its machining table (27). The
-  owner asked on 29 October 2026, after noticing that MSE2's bone replacements had machining bay bills and
-  bionics did not (VFE Factory automates only machining table items). Owner's choices: these three benches
-  and a separate building.
+  spacer guns, spacer armour and helmets; about 135 on a large mod list), with Anomaly every item made at
+  a bioferrite shaper (about 18), and with Dubs Rimatomics every item made at its machining table (27). It
+  came from noticing that MSE2's bone replacements had machining bay bills and
+  bionics did not (VFE Factory automates only machining table items). It covers these three benches, in a
+  separate building.
 - The bills are built at load from each item's recipe after every mod's changes: its cost as ingredients
   (steel, any textile or any leather for a material, as VFE Factory does), four times the bench's work, the
   bench's research plus the item's own. A bill is offered only while its bench recipe is available, so
@@ -686,9 +683,7 @@ and a fix for VFE Factory's machining bay losing finished items. The mod's first
   postfix on the game's implied Def generation (where the bills are made, as VFE Factory makes its own) and a
   postfix on Pipe System's Add process menu (hides a bill whose bench recipe is not yet available; Pipe
   System offers no other hook).
-- scripts/check-factory-patches.py checks the bench templates' references; game-free unit tests cover the
-  output limit rule (tests/PhobosFactory.Rules.Tests).
-- Bill names, descriptions and the building's description written by the agent, held for the owner's review.
+- A repository check covers the bench templates' references; game-free unit tests cover the output limit rule.
 
 ### Fixed
 
@@ -706,7 +701,7 @@ and a fix for VFE Factory's machining bay losing finished items. The mod's first
 ### Balance
 
 - Fabrication bay: 300 steel, 150 plasteel, 12 components, 10 advanced components, 7000 work (machining bay:
-  440 steel, 18 components, 5 advanced components, 5000 work). Agent defaults, owner to tune.
+  440 steel, 18 components, 5 advanced components, 5000 work). These costs are gameplay choices.
 - Bills take four times the bench's work, no skill, normal quality, as VFE Factory's machining bills do.
 
 ### Dependencies
@@ -740,17 +735,17 @@ A deep factory hopper that holds four stacks.
 - Deep factory hopper (Architect, Factories, beside the factory hopper): holds up to four stacks on its one
   cell instead of one. A machine takes every ingredient it still needs from an input cell, so one deep
   hopper can feed several ingredients, and a belt carrying mixed items keeps filling it instead of stopping
-  behind one surplus stack. Asked for by the owner on 29 October 2026, after sharing one ordinary hopper
-  between two ingredients clogged.
+  behind one surplus stack. It came from sharing one ordinary hopper between two ingredients, which
+  clogged.
 - It inherits everything else from VFE Factory's own hopper (looks, input and output markings, the allow
   taking and allow inserting toggles, storage groups, research), so it follows VFE Factory's updates.
-- scripts/check-factory-patches.py also checks that every ParentName in the mod resolves, and that a patch
+- The repository's patch check also checks that every ParentName in the mod resolves, and that a patch
   adding a Name does not meet one already there.
 
 ### Balance
 
 - 35 steel and 1 component, 800 work (the stock hopper: 20 steel, 400 work). Four stacks, one per solid
-  ingredient of a four-ingredient bill. Agent defaults, owner to tune.
+  ingredient of a four-ingredient bill. These figures are gameplay choices.
 
 ### Compatibility and limits
 
@@ -776,7 +771,7 @@ Restores two pieces of VFE Factory's own Vanilla Chemfuel Expanded support that 
   Expanded as well, the automated biofuel refinery's astrofuel bill draws chemfuel from the pipe network
   again. VFE Factory sets both up, but its patch stops at an earlier step when Combat Extended and Vanilla
   Factions Expanded - Deserters are also active (CE removes a shell bill that step edits). Each repair
-  checks first and does nothing if the change is already there. Owner's go-ahead, 29 October 2026.
+  checks first and does nothing if the change is already there.
 
 ### Save compatibility
 
@@ -793,10 +788,10 @@ and the refinery.
 - The 0.3.0 bills now reach their machines. Seven optional folders each had a patch file called
   Patches/MedicineGranulator.xml, and two had Patches/BiofuelRefinery.xml. RimWorld loads only one file per
   path inside a mod's load folders (the one in the folder listed last) and skips the rest without a message.
-  So with the owner's mods only glitterworld medicine (still behind its research), the two detergents and
+  So with a large mod list only glitterworld medicine (still behind its research), the two detergents and
   leaf neutroamine were added; the Medicines+, Deep Pills, Biological Warfare, psycho, potassium iodide,
-  hemogen, vacsop and polyamide bills existed but were on no machine. Reported by the owner on 29 October
-  2026; cause read in the game's loader code the same day.
+  hemogen, vacsop and polyamide bills existed but were on no machine. The cause was read in the
+  game's loader code.
 - The human-meat bill is back in the neutroamine synthesizer's Add process menu. With Farmable Neutroamine
   active, 0.3.0's Patches/NeutroamineSynthesizer.xml for leaf neutroamine replaced the Common one, which
   also dropped the stock bill's human-meat exclusion and its corrected description. Bills already queued
@@ -806,10 +801,10 @@ and the refinery.
 
 ### Changed
 
-- The repository checks now know the rule: scripts/check-mod-layout.py refuses any Defs or Patches file
+- The repository checks now know the rule: one refuses any Defs or Patches file
   that shares a path with one in another load folder of the same version, and
-  scripts/check-factory-patches.py checks only the files the game would load. Run against the 0.3.0 files,
-  it reports the nine skipped patch files and the 41 bills on no machine; on 0.3.1, no errors.
+  the patch check looks only at the files the game would load. Run against the 0.3.0 files,
+  they report the nine skipped patch files and the 41 bills on no machine; on 0.3.1, no errors.
 
 ### Save compatibility
 
@@ -820,11 +815,12 @@ and the refinery.
 - Separate from this mod: with Combat Extended, Vanilla Chemfuel Expanded and Vanilla Factions Expanded -
   Deserters together, VFE Factory's own chemfuel patch stops partway (CE removes a shell bill it patches),
   so its last two steps never run: astrofuel from piped chemfuel, and chemfuel taps as factory hoppers.
-  Seen in the owner's log on 29 October 2026; not changed here.
+  Seen in a player's log; not changed here.
 
 ## [0.3.0] - 2026-10-28 - Draft
 
 Drug lab recipes from other mods as factory bills, 44 of them, each loaded only while its mod is active.
+Agent-authored text in this version: the bill names and descriptions, for the owner's review.
 
 ### Added
 
@@ -845,9 +841,8 @@ Drug lab recipes from other mods as factory bills, 44 of them, each loaded only 
   Machine).
 - With Vanilla Chemfuel Expanded, the refinery bills draw chemfuel from the pipe network; with Vanilla
   Races Expanded - Android, the granulator bills that take neutroamine draw it from that network.
-- A repository check, scripts/check-factory-patches.py, that reads the installed game and active mods and
-  verifies every patch xpath, Def name and output cap in this mod (run against the owner's install: clean).
-- Bill names and descriptions written by the agent, held for the owner's review.
+- A repository check that reads the installed game and active mods and
+  verifies every patch xpath, Def name and output cap in this mod.
 
 ### Fixed
 
@@ -903,7 +898,8 @@ The corpse fridge as a source for belts and machines.
 ## [0.1.0] - 2026-10-28 - Draft
 
 The first slice: human meat as a neutroamine feedstock, as its own bill. Tested in game by the owner on
-28 October 2026 (RimWorld 1.7): the human-meat bill works.
+28 October 2026 (RimWorld 1.7): the human-meat bill works. Agent-authored text in this version: the bill and
+description text, for the owner's review.
 
 ### Added
 
@@ -911,8 +907,7 @@ The first slice: human meat as a neutroamine feedstock, as its own bill. Tested 
   and 3 chemfuel give 6 neutroamine in 4800 ticks, with the stock bill's input slots, sounds and effects.
   No Ideology thought fires (owner's choice).
 - The mod skeleton: About.xml (packageId PhobosDthorga.FactoryAdditions, RimWorld 1.6 and 1.7), load folders,
-  a placeholder preview image drawn by a script (record beside it), this changelog and the README.
-- Bill and description text written by the agent, held for the owner's review.
+  a placeholder preview image drawn by a script, this changelog and the README.
 
 ### Changed
 

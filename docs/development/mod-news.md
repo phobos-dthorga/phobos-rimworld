@@ -9,6 +9,8 @@ from each changelog, the past uploads archived and what came since opening by it
 **Until 0.691.1 (15 Dec 2026) it never opened by itself**: it was opened before the game made the main menu
 ([the mistake](../modding/mistakes.md#a-window-that-never-opens-at-start-up)). **From 0.692.0 the main menu queue opens it**, after
 the setup wizard, as one `PhobosMainMenuWindowDef` among any mod's ([for modders](../framework-modding.md#a-window-on-the-main-menu-at-start-up-framework-06920)).
+**From phobos-modkit 1.258.0 (15 Dec 2026) the pages read for players**: versions' openings and items' credit brackets stay out, and
+the changelogs' old items are reworded by hand ([the owner's answers](#the-owners-answers-on-what-the-update-news-shows-15-dec-2026-by-card)).
 
 ## Read this first
 
@@ -101,3 +103,36 @@ Each answer went against the agent's lean, and each is built in 0.611.0.
 
 **N5, the screens run** (asked on the Decisions page): the owner's answer, 11 Dec 2026, was "Yes, add it to the screens run", with the
 agent's lean (NW11).
+
+## The owner's answers on what the update news shows (15 Dec 2026, by card)
+
+Seen by the owner on Signals and Society 0.481.0's page: a line repeated for every version, and openings written for the owner ("The
+owner's answers to the bug hunt's questions..."). Asked: "Yes, reword them into words for players". Three cards followed; the chosen
+option is first and marked in each.
+
+**N6, version openings** (426 such lines across eight mods):
+
+1. **Leave openings out of News (chosen; the agent's lean).** The kit keeps only each mod's newest "Needs ..." sentence; the changelogs
+   stay as written (phobos-modkit 1.256.4).
+2. Reword all 426 in the changelogs: a one-line intro for players per version, but the owner's record loses who asked, when and the
+   design link, and a long job by hand.
+3. Out of News, plus a player line: as the first, with a line a version marks for players (starting "For players:") that the News
+   shows.
+
+**N7, items that speak to the owner** (1,766 items across ten mods: credits such as "(the owner's choice of 21 November 2026)",
+record codes, file paths, "the owner's picks"):
+
+1. **Rule, then hand-reword (chosen; the agent's lean).** The kit drops from the News the brackets that are only credits, codes, files,
+   slices or dates, keeping where a setting is and whether it is on (phobos-modkit 1.258.0: 1,453 brackets); the items still speaking
+   to the owner in a sentence (788) are reworded by hand in the changelogs, bold openings kept. Credits that leave an item stay in the
+   design records; an "Agent-authored, for the owner's review" label moves to its version's opening paragraph.
+2. Rule only: the changelogs stay as written, and about 800 items still show the owner in the News.
+3. Hand-reword all 1,766 items, with no kit rule.
+4. A players' line per item: credits kept in a part the News leaves out, the kit rule for old items, and a words warning for new ones.
+
+**N8, new entries**:
+
+1. **Yes, add the rule (chosen; the agent's lean).** phobos-modkit's `rules/changelogs.md`, for every repository: a mod's changelog
+   items are written for players, and who asked goes in the entry's opening or the design record. The welcome report warns when the
+   next page still speaks to maintainers.
+2. No new rule: the News filter alone deals with it.

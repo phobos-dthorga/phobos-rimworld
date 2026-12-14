@@ -19,12 +19,11 @@ No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the 
 
 ## [0.4.0] - 2026-12-14 - Draft
 
-No setting is new or changed. Needs D'thorga Framework 0.683.0.
+No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for the owner's review.
 
 ### Added
 
-- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
-  first-steps letter"): the barometer on the first day, and the weather screen on open ground. Agent-authored, for the owner's review.
+- **A new colony's first-steps letter says what is worth knowing in the first days**: the barometer on the first day, and the weather screen on open ground.
 
 ### Save compatibility
 
@@ -69,4 +68,4 @@ The first whole mod: a weather station of two instruments that tells the days ah
 
 - **The barometer**: a brass dial on a small wooden stand, for 15 wood and 10 steel. It needs no power, no research and nobody's help, and tells what the weather does next and about when.
 - **The weather screen**: a white slatted box on legs with a rain gauge and a wind vane, for 60 wood and 20 steel, after Complex furniture. It stands under the open sky, and somebody who does research reads it each morning.
-- **Its pictures**, both the owner's picks, and a page in the setup wizard with the card's place and the frost warning.
+- **Its pictures**, and a page in the setup wizard with the card's place and the frost warning.

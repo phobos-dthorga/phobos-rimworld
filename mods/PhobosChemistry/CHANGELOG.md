@@ -19,12 +19,11 @@ No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the 
 
 ## [0.7.0] - 2026-12-14 - Draft
 
-No setting is new or changed. Needs D'thorga Framework 0.683.0.
+No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for the owner's review.
 
 ### Added
 
-- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
-  first-steps letter"): the lime kiln for sour soil. Agent-authored, for the owner's review.
+- **A new colony's first-steps letter says what is worth knowing in the first days**: the lime kiln for sour soil.
 
 ### Save compatibility
 
@@ -139,7 +138,7 @@ Needs D'thorga Framework 0.662.1. No setting is new.
 
 ### Fixed
 
-- **The lime kiln no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): built of stone, it kept the
+- **The lime kiln no longer writes a config error at start**: built of stone, it kept the
   other machines' metal building effect, which its stone always overrode. Nothing in play changes.
 
 ### Changed
@@ -165,7 +164,7 @@ The first whole mod: a fertiliser works that makes quicklime and urea from stone
   stone, wood, water and air to fertiliser.
 - **Quicklime and urea as goods, and what each machine is fed and mended with.** The kiln takes logs, and limestone or marble, as chunks or blocks; every part has its bill, and the hottest must cool
   before they are touched.
-- **The pictures of all five machines, on the map and cut open**, as the owner picked them, and each one's live picture for its window: bubbles off the hydrogen cell's plates, the air separator's
+- **The pictures of all five machines, on the map and cut open**, and each one's live picture for its window: bubbles off the hydrogen cell's plates, the air separator's
   towers taking turns, ammonia dripping off the converter's cold coil, and urea heaping up in its bin. Hydrogen's colour is now white.
 - **The five buildings, with their costs, their research and an Architect tab of their own**, and pictures for quicklime and urea. Lime burning comes first and needs no electricity; nitrogen fixing brings
   the other four machines and the gas pipes; works refinement brings the finer upgrades.
@@ -176,7 +175,7 @@ The first whole mod: a fertiliser works that makes quicklime and urea from stone
   in the colour of the gas. It fills while the machine that uses the gas rests, or while a valve keeps it shut off. The valve has a lever somebody must go and turn.
 - **The works are alive on the map.** A burning kiln glows in its mouth, its flue and under its fire door, smokes, and lights its yard at night; lime slides into its tray. The hydrogen cell's fan turns, the
   air separator puffs as its towers change turns, the urea works steams and its bin fills with white pellets, and the converter's cold side grows frost once it has a refrigerator.
-- **Every machine has its sound**, fifteen in all, the owner's picks. A kiln's fire burns, a hydrogen cell bubbles, the air separator's towers change over and urea patters into its bin. The converter hisses
+- **Every machine has its sound**, fifteen in all. A kiln's fire burns, a hydrogen cell bubbles, the air separator's towers change over and urea patters into its bin. The converter hisses
   once its seals are worn, louder the more they are, and a machine whose electricity fails is heard to cut out. All are quiet and follow the volume setting.
 - **Somebody with a head for it keeps each machine well adjusted.** The adjustment drifts as a machine works, and one nobody has seen to for days makes a tenth to a fifth less, or wants so much more
   wood or power. Researchers see to it by themselves; the cleverer they are, the better they set it.
@@ -186,4 +185,4 @@ The first whole mod: a fertiliser works that makes quicklime and urea from stone
 
 ### Changed
 
-- **The air separator works with a charcoal sieve**, as the owner chose and as most real ones do. Its bill is wood and chemfuel in place of glass sand and potash.
+- **The air separator works with a charcoal sieve**, as most real ones do. Its bill is wood and chemfuel in place of glass sand and potash.

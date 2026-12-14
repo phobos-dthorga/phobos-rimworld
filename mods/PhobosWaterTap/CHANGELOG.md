@@ -20,12 +20,11 @@ No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the 
 
 ## [0.5.0] - 2026-12-14 - Draft
 
-No setting is new or changed. Needs D'thorga Framework 0.683.0.
+No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for the owner's review.
 
 ### Added
 
-- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
-  first-steps letter"): the water bottle tap for caravans. Agent-authored, for the owner's review.
+- **A new colony's first-steps letter says what is worth knowing in the first days**: the water bottle tap for caravans.
 
 ### Save compatibility
 
@@ -49,7 +48,7 @@ No setting is new or changed. Needs D'thorga Framework 0.683.0.
 
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
-- The Workshop preview is a new picture, a colonist filling a bottle from a water tower at dusk, with the name added by script, from the owner's picks of 10 November 2026. No change in play.
+- The Workshop preview is a new picture, a colonist filling a bottle from a water tower at dusk, with the name added by script. No change in play.
 - The mod's description and README now carry the spelling dthorga beside D'thorga, so a search without the apostrophe finds it. The description says it is community-created by House D'thorga.
 - The README's dated checks note that RimWorld 1.6 was retired on 8 November 2026. No change in play.
 - The README no longer repeats the player guide: the fill diagram, the inspect text table, water quality and conveyor belts are in the guide's Water tap chapter. No change in play.
@@ -115,8 +114,8 @@ The owner chose to tidy this up on 7 November 2026. No change in play.
 
 ### Changed
 
-- The bottle tap has generated art the owner picked (7 November 2026), redrawn from the hand-drawn tap with the spout and handle still at the back. It passed the near-copy check; the record beside the texture says how it was made.
-- The Workshop preview is a generated background the owner picked, with the name added by script, in place of the placeholder.
+- The bottle tap has generated art, redrawn from the hand-drawn tap with the spout and handle still at the back. It passed the near-copy check; the record beside the texture says how it was made.
+- The Workshop preview is a generated background, with the name added by script, in place of the placeholder.
 - The description now carries the disclaimer in the wording Ludeon's EULA requires. It said only that the mod is not official and not endorsed. No behaviour change.
 
 ## [0.2.1] - 2026-11-04 - Draft

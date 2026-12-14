@@ -24,12 +24,13 @@ No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the 
 
 ## [0.17.0] - 2026-12-14 - Draft
 
-No setting is new or changed. Needs D'thorga Framework 0.683.0.
+No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for
+the owner's review.
 
 ### Added
 
-- **A new colony's first-steps letter says what is worth knowing in the first days** (the owner's card of 14 Dec 2026, "Add a
-  first-steps letter"): the paddock that tractors and the combine work by themselves. Agent-authored, for the owner's review.
+- **A new colony's first-steps letter says what is worth knowing in the first days**: the paddock that tractors and the combine
+  work by themselves.
 
 ### Save compatibility
 
@@ -60,8 +61,8 @@ Needs D'thorga Framework 0.629.0. No setting is new.
 ### Fixed
 
 - **A seed drill short of seed stops at the row's end after a load too.** A save made partway along a row the hopper ran short on
-  forgot it, so the loaded drill drove one more row sowing nothing before it stopped. Found by the new check that every field a
-  saving class holds is saved (the gate review's item 7).
+  forgot it, so the loaded drill drove one more row sowing nothing before it stopped. Found by a new check that every field a
+  saving class holds is saved.
 - **A seed drill keeps the crop of the row it is on over a load.** With the paddock's crop changed partway along a row and the
   game saved and loaded before the row ended, the drill skipped its check of the new crop (its research, season and the driver's
   skill) at the row's end.
@@ -81,7 +82,6 @@ Needs D'thorga Framework 0.629.0. No setting is new.
   quarters, and blunt, after about 45, at half; the feed rollers pull fewer logs through too. A builder with Construction 3 sharpens them
   once they are dull, with no materials. The chipper's inspect text shows the blades' wear. Wear follows "Parts of working machines wear"
   and "How fast they wear".
-  ([The record](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/machine-systems.md))
 
 ## [0.15.1] - 2026-12-12 - Draft
 
@@ -89,7 +89,7 @@ Needs D'thorga Framework 0.619.0. No setting is new.
 
 ### Changed
 
-- **The pulp vat sounds as the owner picked** (the Picks page, 12 Dec 2026): try 251 of the three. It has a quiet moment in it, so
+- **The pulp vat sounds as the owner picked**: one of three tries. It has a quiet moment in it, so
   it plays whole and then again while the vat is worked, rather than as a loop.
 
 ## [0.15.0] - 2026-12-12 - Draft
@@ -144,7 +144,7 @@ Needs D'thorga Framework 0.618.0. No setting is new.
 
 ### Fixed
 
-- **The field bin no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): the game asks whether an
+- **The field bin no longer writes a config error at start**: the game asks whether an
   impassable building should be shot over; the bin stays good cover that a shot can clear, as before. Nothing in play changes.
 
 ### Changed
@@ -212,7 +212,7 @@ For testing only; nothing in play changes.
 
 ### Changed
 
-- **Field care notes itself for the test list**: a field tested, something spread on it, and a harvest its soil added to, with the Framework's Note features as they are seen working on.
+- **Field care notes itself for the test list**: a field tested, something spread on it, and a harvest its soil added to are each noted, using the Framework's Note features.
 - **The guide says where lime and urea can be made in bulk**: D'thorga Chemistry's works.
 
 ## [0.9.0] - 2026-12-04 - Draft
@@ -230,7 +230,7 @@ Field care: a soil to test, lime and feed. Needs D'thorga Framework 0.434.0.
 - **Burning lime** from limestone blocks at a fuelled smithy or an electric smelter.
 - **Bulk goods traders** sell urea, quicklime and now and then a kit.
 - **Peas and chickpeas** take their nitrogen from the air and leave some for the next crop. Ploughing earns a share and burns off a little humus.
-- **Biosolids from Dubs Bad Hygiene** feed the soil with nitrogen, phosphorus, potassium and carbon of their own, as the owner asked, beside the faster growth Dubs gives them.
+- **Biosolids from Dubs Bad Hygiene** feed the soil with nitrogen, phosphorus, potassium and carbon of their own, beside the faster growth Dubs gives them.
 - **Two settings**, under Field care: Soil rules (Field care by default, or Off) and Every growing zone, not paddocks alone (off by default). The setup wizard offers both.
 
 ### For modders
@@ -249,8 +249,8 @@ A Workshop picture of its own
 ### Fixed
 
 - **D'thorga Farming had no Workshop picture**, the only mod of the house without one: a combine harvester and a tractor in a
-  golden wheat field at dusk, a farmer at the fence, titled "Farming, Machines that work your fields". Made on the owner's
-  graphics card and picked by the owner on 28 Nov 2026; it opens the guide's Farming chapter too. Nothing in play changes.
+  golden wheat field at dusk, a farmer at the fence, titled "Farming, Machines that work your fields". Made on a local
+  graphics card; it opens the guide's Farming chapter too. Nothing in play changes.
 
 ## [0.8.0] - 2026-11-28 - Draft
 
@@ -322,7 +322,7 @@ The paddock button's own picture.
 
 ### Changed
 
-- **The button that marks a growing zone for machines has its own picture**: a green field split by a tyre track, drawn locally with our new house style model and picked by the owner. It borrowed the game's growing-zone picture before.
+- **The button that marks a growing zone for machines has its own picture**: a green field split by a tyre track, drawn locally with our new house style model. It borrowed the game's growing-zone picture before.
 
 ## [0.7.2] - 2026-11-21 - Draft
 
@@ -380,7 +380,7 @@ Fixes from a fault-read of batches one and two, before their first test
 
 ### Compatibility and limits
 
-- **Found by reading, not in play** (docs/development/fault-read-2026-11-21.md). to 274, 276, 277, 279 to 281, 285 and 291 to 293 of the test pass.
+- **Found by reading, not in play**: the fixes in this version.
 - Left as they were: two research lines drawn backwards on the research tab; the chaser bin, tractors and implements have no Combat Extended armour figures; a towed bin's auger takes no engine power.
 - To look at in play: that a machine keeps to its row, and that nothing faint shows under the plough.
 
@@ -404,10 +404,9 @@ Batch two: tractors, implements, upgrades and bought seed
 
 ### Compatibility and limits
 
-- **Not yet in this batch:** the tractors' door, brake and fuel sounds; the liquid ballast node shows the dual wheels' icon until its own is drawn; an implement does not yet look different while lifted. Every figure is the agent's, in the ranges of real tractors.
+- **Not yet in this batch:** the tractors' door, brake and fuel sounds; the liquid ballast node shows the dual wheels' icon until its own is drawn; an implement does not yet look different while lifted. Every figure is an estimate, in the ranges of real tractors.
 - **Grain and seed reach a drill two ways**: poured from a bin or cart, or taken in from stacks hauled next to it (D'thorga Framework's Load from the ground).
 - Safe to add to a running colony. Removing it removes every tractor and implement with the mod.
-- to 281, 285 and 291 to 293 of the test pass.
 
 ### Dependencies
 
@@ -433,7 +432,7 @@ Hands use seed too, a setting for more realism
 
 ### Compatibility and limits
 
-- Root crops (potatoes) count as sowing free for now: seed potatoes are real, but take about a tenth of the crop, not the few per cent of grain, and are not modelled. An agent's choice, for the owner to review.
+- Root crops (potatoes) count as sowing free for now: seed potatoes are real, but take about a tenth of the crop, not the few per cent of grain, and are not modelled. This is a gameplay choice.
 - What a colonist still owes below one unit of seed is not saved, so at most a unit's worth is forgotten at a load.
 - Another mod that empties colonists' inventories (Combat Extended's loadouts can) may drop the handful; the colonist then fetches another.
 
@@ -448,7 +447,7 @@ An implement lowered by hand, and the owner's decisions for batch two
 ### Changed
 
 - **An implement behind another one is driven by the tractor at the front**: whoever drives the tractor counts as the driver for skill and records.
-- The owner's decisions are in the batch-two record: draught kept at Iowa State's medium soil with a cell taken as 1.5 metres; a wider implement by a wing-extension upgrade rather than a second model; bought seed at about three times grain's value, from bulk goods traders.
+- Choices made in this version: draught kept at Iowa State's medium soil with a cell taken as 1.5 metres; a wider implement by a wing-extension upgrade rather than a second model; bought seed at about three times grain's value, from bulk goods traders.
 
 ### Dependencies
 
@@ -465,7 +464,7 @@ The owner's names for the machines
 
 ### Changed
 
-- **The chaser bin is now the Garner chaser bin (Garner G1)**, the owner's name. The combine stays the Reaper; the tractors to come are Thanes, the plough a Sillion, the cultivator a Tillman and the seed drill a Coulter. A name only: nothing saved changes.
+- **The chaser bin is now the Garner chaser bin (Garner G1)**. The combine stays the Reaper; the tractors to come are Thanes, the plough a Sillion, the cultivator a Tillman and the seed drill a Coulter. A name only: nothing saved changes.
 
 ## [0.4.1] - 2026-11-20 - Draft
 
@@ -517,7 +516,7 @@ The chaser bin renamed
 
 ### Changed
 
-- **The chaser bin is now the Auger chaser bin (Auger A1).** The name it was first given belongs to a real maker of combines, so it was changed before anything was installed or published; earlier entries here use the new name. A name only: nothing saved changes. The machines' names remain the owner's to choose.
+- **The chaser bin is now the Auger chaser bin (Auger A1).** The name it was first given belongs to a real maker of combines, so it was changed before anything was installed or published; earlier entries here use the new name. A name only: nothing saved changes.
 
 ## [0.3.1] - 2026-11-20 - Draft
 

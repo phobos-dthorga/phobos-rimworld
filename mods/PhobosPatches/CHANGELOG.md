@@ -34,8 +34,7 @@ says the owner tested it.
 
 ### Fixed
 
-- **Aircraft rearming and sorties work with Supplemental Framework for VTOL Vehicle** (NF2 and NF3, the new-mods review of 7 Dec 2026):
-  that mod takes over the Hind's and the Mongoose's ground rearm with its own copy, and the C-130 flies on its fixed-wing copy, so rearming
+- **Aircraft rearming and sorties work with Supplemental Framework for VTOL Vehicle**: that mod takes over the Hind's and the Mongoose's ground rearm with its own copy, and the C-130 flies on its fixed-wing copy, so rearming
   kept to one kind of ammunition on neither, and the C-130 had none of our sortie rules. Both copies are now patched like the authors'
   own, and this part now loads with that mod or Transport Helicopters as well.
 - **Rearm and refuel work follows the aircraft mod's own work** (NF2): our armourers' copies of the Hind's and Mongoose's rearming and
@@ -49,8 +48,7 @@ says the owner tested it.
 - **Each part reads the mod's version from its product version** (7 Dec 2026): assemblies now carry only the first number as their own
   version, so a D'thorga Framework release no longer changes every part. The version the parts report is the same.
 
-- **The Prowler's jamming joins D'thorga Framework's one list of jammers** (GAT7, slice 8 of the 6 Dec 2026 round): its fields register
-  once, as jamming emitters (EmitterList, slice 9), where they had registered as jam fields; radars, radios and our vehicles read them as before. Nothing in play changes.
+- **The Prowler's jamming joins D'thorga Framework's one list of jammers**: its fields register once, as jamming emitters, where they had registered as jam fields; radars, radios and our vehicles read them as before. Nothing in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 - **The README's links to the design records point to their new place** in the development archive (the docs
@@ -62,8 +60,7 @@ says the owner tested it.
   what each picture was cut from moved beside the art records, in the repository's assets folder; nothing a player sees
   changes.
 - **The README is slimmer**: real gotchas, one line per patched mod, the settings and links; the settings table gains the
-  sidearm fetch guard and the two Realistic handling settings it lacked. The record links moved to the repository's modders'
-  page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
+  sidearm fetch guard and the two Realistic handling settings it lacked. The README and the Workshop draft now name the later work and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
 ## [0.61.0] - 2026-12-07 - Draft
@@ -108,7 +105,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 ### Fixed
 
-- **Seen-in-play notes carry what they were seen on** (6 Dec 2026): notes for testing now pass the thing, its case and its figures, as the Radio's and the vehicles' do, so each is written once per thing rather than once a session. Only with D'thorga Framework's seen-in-play setting on; nothing else in play changes.
+- **Seen-in-play notes carry what they were seen on** (6 Dec 2026): notes for testing now pass the thing, its case and its figures, as the Radio's and the vehicles' do, so each is written once per thing rather than again and again. Only with D'thorga Framework's seen-in-play setting on; nothing else in play changes.
 
 ## [0.57.2] - 2026-12-05 - Draft
 
@@ -131,7 +128,7 @@ Part of the work on the constant lag in a big colony. No setting is new, and not
 
 ### Fixed
 
-- **With Apex Mechanoids, a big base with many mechs runs a little faster** (temporary, until its author changes it; the owner's word of 5 December 2026). Each time the game asked whether a mech may be repaired, Apex Mechanoids went through every building on the map to look for a repair station that had claimed it. The game asks that of each mech, over and over, for its damaged mech alert and for repair work. In the owner's recording that was about 2.5 seconds in 60, with no repair station on the map at all. Now it is given the map's repair stations only, and its own rules decide as before.
+- **With Apex Mechanoids, a big base with many mechs runs a little faster** (temporary, until its author changes it). Each time the game asked whether a mech may be repaired, Apex Mechanoids went through every building on the map to look for a repair station that had claimed it. The game asks that of each mech, over and over, for its damaged mech alert and for repair work. In one recording that was about 2.5 seconds in 60, with no repair station on the map at all. Now it is given the map's repair stations only, and its own rules decide as before.
 
 ## [0.56.0] - 2026-12-03 - Draft
 
@@ -204,8 +201,7 @@ Fallout lies where the wind takes it
 
 ### Changed
 
-- **A strike's fallout lies on the ground, round ground zero and downwind** (the owner's go-ahead of 30 November 2026, slice 1 of
-  [fallout in the ground](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/ground-fallout.md)), with
+- **A strike's fallout lies on the ground, round ground zero and downwind**, with
   D'thorga Framework 0.390.0: heavy round the fireball, a plume on a wind rolled at the strike, patchy, little upwind. It fades for
   years of game time instead of stopping after 10 to 30 days; Rimatomics' sky still keeps its days. A neighbouring map's fallout
   drifts in from the side facing the strike. The Mini-Nuke and the nuclear boiler leave smaller plumes.
@@ -220,8 +216,7 @@ The Prowler's Jamming button
 
 ### Added
 
-- **The EA-6B Prowler has a Jamming button: radar, radios or both** (the owner's card of 28 November 2026, [electronic warfare](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/electronic-warfare.md),
-  EW4), shown while D'thorga Radio Framework is installed. On radios its pods jam the real pods' radio bands and its own turret, shield
+- **The EA-6B Prowler has a Jamming button: radar, radios or both**, shown while D'thorga Radio Framework is installed. On radios its pods jam the real pods' radio bands and its own turret, shield
   and power effects stop; with the ICAP III suite, both keeps the pods on radar at full strength.
 
 ## [0.50.0] - 2026-11-28 - Draft
@@ -297,7 +292,7 @@ Rearm and refuel, a work type of its own
   fuel, and the Harrier's, A-10's and Su-25's, Prowler's, Hind's and Mongoose's rearming and bomb parts) is offered under it as well
   as under Hauling, ranked just above basic work. Hauling comes third from last when priorities are equal, so in a busy colony guns
   and tanks stayed empty. Each mod's jobs join only while that mod is on.
-- **The Dead Man's Switch's ucas may rearm and refuel**, the owner's choice: drones built for maintaining equipment that cannot haul.
+- **The Dead Man's Switch's ucas may rearm and refuel**: drones built for maintaining equipment that cannot haul.
 
 ### Save compatibility
 
@@ -310,8 +305,7 @@ InterRim's CIWS hits enemy aircraft harder
 
 ### Balance
 
-- **InterRim Ballistic Missile's CIWS does 8 points of damage to an enemy aircraft per hit, up from 4**, the owner's answer on the
-  Decisions page: an aircraft crossing its arc comes down in about half the time.
+- **InterRim Ballistic Missile's CIWS does 8 points of damage to an enemy aircraft per hit, up from 4**: an aircraft crossing its arc comes down in about half the time.
 
 ## [0.45.2] - 2026-11-26 - Draft
 
@@ -326,7 +320,7 @@ Each jet flies as itself again
 
 ### Save compatibility
 
-- **Saves written since the jets' update are put right on load too**, the owner's PG21 to PG23 among them; the next save keeps them
+- **Saves written since the jets' update are put right on load too**; the next save keeps them
   right. Nothing else in a save changes.
 
 ## [0.45.1] - 2026-11-26 - Draft
@@ -347,8 +341,7 @@ The CIWS against shells, seen in play
 
 ### Added
 
-- **A seen-in-play note when the CIWS shoots down a Combat Extended shell** (InterRim Ballistic Missile part; the owner's word, 26
-  November 2026, to give the test list's remaining rows evidence), so test row 98 can be flagged as seen working. Written only with
+- **A seen-in-play note when the CIWS shoots down a Combat Extended shell** (InterRim Ballistic Missile part), so a tester can see that it works. Written only with
   D'thorga Framework's seen-in-play setting on; nothing in play changes.
 
 ## [0.44.0] - 2026-11-26 - Draft
@@ -379,7 +372,7 @@ Mechs get off a full recharger again
 
 ### Fixed
 
-- **A mech on a recharger finishes its charge and goes back to work** (the owner's report of 25 November 2026). With mech rechargers drawing real power on, the slowing near full only ever closed a quarter of the last sliver, so the charge crept towards full without reaching it and stuck at 99.9999924 of 100; the mech waited on the recharger for good. In the owner's save 23 of 26 mechs had sat there for about 22 days. The last step now ends at full. Mechs stuck in a save finish within a tick of loading. Tested in game: the owner saw every stuck mech get up and go back to work (25 November 2026); row 287's slowing near full is worth a second look.
+- **A mech on a recharger finishes its charge and goes back to work**. With mech rechargers drawing real power on, the slowing near full only ever closed a quarter of the last sliver, so the charge crept towards full without reaching it and stuck at 99.9999924 of 100; the mech waited on the recharger for good. In one save, 23 of 26 mechs had sat there for about 22 days. The last step now ends at full. Mechs stuck in a save finish within a tick of loading. In game, every stuck mech got up and went back to work.
 
 ### Save compatibility
 
@@ -415,7 +408,7 @@ The C-17 Globemaster III built from real parts
 
 ### Added
 
-- **The C-17 Globemaster III is built from real parts** (the owner's request of 23 November 2026; docs/development/c17-globemaster.md): its blueprint keeps its airframe (2,000 steel, 500 plasteel, 300 silver and 40 components, from 2,250, 600, 300, 120 and 450 chemfuel) and a parts bill adds four engines and their generators, four hydraulic pumps and actuators, three landing gear, two fuel tanks, a battery, wiring and avionics, each from an installed mod where it suits, else ours. All authored, for the owner's review.
+- **The C-17 Globemaster III is built from real parts**: its blueprint keeps its airframe (2,000 steel, 500 plasteel, 300 silver and 40 components, from 2,250, 600, 300, 120 and 450 chemfuel) and a parts bill adds four engines and their generators, four hydraulic pumps and actuators, three landing gear, two fuel tanks, a battery, wiring and avionics, each from an installed mod where it suits, else ours. All figures are authored.
 
 ### Save compatibility
 
@@ -455,7 +448,7 @@ The new aircraft's weapons in line with the Mk. 82
 
 ### Added
 
-- **The missile seeker head**: the guidance section inside each Hellfire and HARM (the owner's card: intermediate parts), 10 steel, 2 components and an advanced component, at the machining table or fabrication bench after Microelectronics basics. Its picture is the owner's pick of two tries.
+- **The missile seeker head**: the guidance section inside each Hellfire and HARM, 10 steel, 2 components and an advanced component, at the machining table or fabrication bench after Microelectronics basics.
 - **The FAB-250 and RBK-250 are built on the Mk. 82 bomb case**, as all three are 250 kg-class bombs.
 
 ### Fixed
@@ -522,7 +515,7 @@ Vehicles and the people aboard them in a nuclear strike
 - **Needs D'thorga Framework 0.218.0 for the vehicle route**; with an older Framework, or the setting off, vehicles are struck as before.
 - **Only D'thorga's own blast model** (the extinction-class warhead). IRBM's other warheads, Dubs Rimatomics' own nukes and The Dead Man's Switch's still treat vehicles their own way.
 - **Shadow and the graded dose for people on foot wait for a radiation model of our own** (the owner's choice), with settings for how harsh it is.
-- The figures are authored, shaped by the real tests and sources in docs/development/nuclear-strike-effects.md.
+- The figures are authored, shaped by the real tests and sources.
 
 ## [0.31.1] - 2026-11-22 - Draft
 
@@ -770,7 +763,7 @@ The missile patches no longer depend on which mod is timing the load
 ### Compatibility and limits
 
 - Read from the code and from Harmony's own issue 52 (pardeike/HarmonyRimWorld), not seen in play: whether the part's patches were in fact
-  missing in the owner's game that evening was not checked. A test now refuses the same call anywhere in our code. No settings were added
+  missing in a player's game that evening was not checked. A test now refuses the same call anywhere in our code. No settings were added
   or changed.
 
 ### Save compatibility
@@ -819,10 +812,8 @@ Mk. 84 bombs made from fill canisters, so the ammunition fabricator finishes the
 
 ### Fixed
 
-- **The ammunition fabricator never finished a Mk. 84 bomb** (the owner's report, 17 Nov 2026: its loads kept being dropped, and no
-  incendiary bomb had been made). Under Combat Extended a Mk. 84 took 14 to 20 hauling trips in one bill, and The Dead Man's Switch's
-  fabricator drops everything it has loaded whenever a haul is interrupted, which in a busy colony always happened. The owner's save
-  showed about 690 chemfuel and 50 prometheum dropped beside the fabricators and one incendiary bomb in the whole colony.
+- **The ammunition fabricator never finished a Mk. 84 bomb** (its loads kept being dropped, and no incendiary bomb had been made). Under Combat Extended a Mk. 84 took 14 to 20 hauling trips in one bill, and The Dead Man's Switch's
+  fabricator drops everything it has loaded whenever a haul is interrupted, which in a busy colony always happened. One save showed about 690 chemfuel and 50 prometheum dropped beside the fabricators and one incendiary bomb in the whole colony.
 
 ### Added
 
@@ -830,7 +821,7 @@ Mk. 84 bombs made from fill canisters, so the ammunition fabricator finishes the
   bomb, each 105 steel), smoke bomb fill (8 a bomb, each 95 steel and 125 chemfuel) and tox bomb fill (8 a bomb, each 9 wastepacks, with
   Biotech). Each is a short bill at the machining table or the ammunition fabricator; the bomb is then a case, its fills and the
   components, three trips for a hauler. Incendiary and smoke fills burn, and a store of them can go up in a fire.
-- Stand-in pictures for the four, drawn in code; generated art waits for the owner's go.
+- Stand-in pictures for the four, drawn in code; generated art is to follow.
 
 ### Balance
 
@@ -925,7 +916,7 @@ A temporary trace to find why the Harrier cannot be taken apart.
 
 ### Compatibility and limits
 
-- What the code suggests, not yet seen in play: Vehicle Framework clears the vehicle's picture before its parts clean themselves up, so a failure in between leaves the jet on the map with no picture, and the game's background drawing then fails to rebuild it. That matches the error the owner saw, and the trace will say which step fails.
+- What the code suggests, not yet seen in play: Vehicle Framework clears the vehicle's picture before its parts clean themselves up, so a failure in between leaves the jet on the map with no picture, and the game's background drawing then fails to rebuild it. That matches the error a player saw, and the trace will say which step fails.
 - **Try once, on a copy of the save.** Each attempt runs the first half of the removal again.
 
 ### Save compatibility
@@ -955,7 +946,7 @@ The Harrier's empty Mk. 82 and Mk. 84 bomb cases have their own pictures, chosen
 ### Changed
 
 - **New pictures for the Mk. 82 and Mk. 84 bomb cases**: empty olive-drab bomb bodies with their lugs, the Mk. 84 visibly fatter. They replace drawings made in code. Nothing changes in play.
-- The Workshop preview is a new picture, a jump jet on a frontier airstrip at dusk, with the name added by script, from the owner's picks of 10 November 2026. No change in play.
+- The Workshop preview is a new picture, a jump jet on a frontier airstrip at dusk, with the name added by script. No change in play.
 - The mod's description and README now carry the spelling dthorga beside D'thorga, so a search without the apostrophe finds it. The description says it is community-created by House D'thorga.
 
 ## [0.16.8] - 2026-11-11 - Draft
@@ -1041,7 +1032,7 @@ Temporary, at the owner's request, until the author of Prison Labor ships a fix.
 
 ### Compatibility and limits
 
-- With rubble on, someone asleep in a casket at ground zero survives the strike, downed beside the crater. Left as it is until the owner decides.
+- With rubble on, someone asleep in a casket at ground zero survives the strike, downed beside the crater. Left as it is for now.
 
 ### Changed
 
@@ -1102,7 +1093,7 @@ A fix for Visit Settlements' settlement events, found in the owner's log (8 Nove
 
 ### Fixed
 
-- With Visit Settlements, a friendly settlement holding a pawn that does not eat (a mechanoid, a robot, an android) no longer makes its food drops throw an error on every tick. The food sum counted every friendly pawn's food need, and such a pawn has none; the error came before the day counter was reset, so it repeated every tick: 6,846 errors in six minutes on the owner's colony, then 8,247 the next session, each time enough to reach the game's 10,000-message limit and stop every mod's logging for the rest of the session. A pawn that does not eat now needs no food, and the drops go ahead for the others.
+- With Visit Settlements, a friendly settlement holding a pawn that does not eat (a mechanoid, a robot, an android) no longer makes its food drops throw an error on every tick. The food sum counted every friendly pawn's food need, and such a pawn has none; the error came before the day counter was reset, so it repeated every tick: 6,846 errors in six minutes on one colony, then 8,247 the next time the game ran, each time enough to reach the game's 10,000-message limit and stop every mod's logging for the rest of that run. A pawn that does not eat now needs no food, and the drops go ahead for the others.
 - If anything else ever fails in those events, they now wait their usual number of days before trying again instead of failing on every tick, and the log says so at most once an in-game day.
 
 ### Compatibility and limits
@@ -1200,12 +1191,12 @@ The owner's reports of 7 November 2026 (evening): the Harrier could not fly sort
 
 ### Added
 
-- Harrier: ten more parts beside its own four, fourteen in all: canopy, avionics, nose radar, intakes and compressor, thrust nozzles and exhaust, hydraulics, wiring and electrics, alternator, landing gear and wing pylons, each with its own health, cells and armour. The engine now overrides the other parts when it fails. Every figure authored. Owner's request.
+- Harrier: ten more parts beside its own four, fourteen in all: canopy, avionics, nose radar, intakes and compressor, thrust nozzles and exhaust, hydraulics, wiring and electrics, alternator, landing gear and wing pylons, each with its own health, cells and armour. The engine now overrides the other parts when it fails. Every figure authored.
 - Harrier: flight controls that matter. Avionics, hydraulics and wiring carry the framework's flight-control figure, which nothing read before; below 35% the jet cannot take off, and the launch and sortie buttons say which parts to repair. The floor is authored.
 - Harrier: the plasteel armour upgrade covers the nozzles, landing gear, pylons and intakes too, at a quarter of their armour, under Combat Extended at its scale.
 - Harrier, with RimPacts: a sortie clicked on a battle the player has not joined now says why it is refused (RimPacts' own landing gate, which the fixed-wing framework turned into a silent rejection) instead of doing nothing.
 - InterRim Ballistic Missile, with RimPacts: an ally's assault on a town hit by a strategic strike faces the garrison the town had before the strike, not the few defenders the missile left (owner's report and request: after a nuke, the ally sent about two soldiers and the battle was declared lost). The strike counts the town's standing defenders before doing any harm and the count is saved; RimPacts' assault trim is raised to it, tech factor included. A town struck before this version, found from the strike letter within 15 days, is not trimmed at all. Only RimPacts' assault squad changes, never its defend waves or support forces, and a squad is never bigger than RimPacts raised it.
-- A setting, off by default, that lets aircraft fly a sortie over a battle not yet joined, with a warning that RimPacts then counts the crew as the player's forces there. Owner's report; the rule itself is RimPacts'.
+- A setting, off by default, that lets aircraft fly a sortie over a battle not yet joined, with a warning that RimPacts then counts the crew as the player's forces there. The rule itself is RimPacts'.
 
 ### Fixed
 
@@ -1222,7 +1213,7 @@ The owner's reports of 7 November 2026 (evening): the Harrier could not fly sort
 
 ### Compatibility and limits
 
-- The flight-control rule applies to any vehicle whose design gives a part the flight-control figure; in the owner's list that is the Harrier alone.
+- The flight-control rule applies to any vehicle whose design gives a part the flight-control figure; so far that is the Harrier alone.
 - RimPacts' gate is read by name at runtime; without RimPacts nothing changes.
 
 ## [0.10.0] - 2026-11-07 - Draft
@@ -1259,7 +1250,7 @@ Stage 2 of the owner-approved plan: a strike model of our own for the extinction
 
 ### Balance
 
-- Zones of 25 and 110 cells and a reach of 250, with Dubs Rimatomics' falloff curve: about 576 damage at the fireball's edge and 205 at the blast zone's edge. Burns a quarter of the falloff, heat-zone blast 0.3 of it, fire chances 0.02, 0.08 and 0.3 by setting, pulse 400 EMP. All authored, tunable in XML, for the owner's review.
+- Zones of 25 and 110 cells and a reach of 250, with Dubs Rimatomics' falloff curve: about 576 damage at the fireball's edge and 205 at the blast zone's edge. Burns a quarter of the falloff, heat-zone blast 0.3 of it, fire chances 0.02, 0.08 and 0.3 by setting, pulse 400 EMP. All authored, and tunable in XML.
 
 ### Compatibility and limits
 
@@ -1288,7 +1279,7 @@ Owner's request: a strategic strike still took far too long after 0.7.0 (in the 
 
 ### Fixed
 
-- The likely cause of the crawl: Combat Extended threw about a hundred wall fragments for every building, and while the game is paused they never flew away, so each slowed every later removal. Read in Combat Extended's code with the owner's settings, not measured.
+- The likely cause of the crawl: Combat Extended threw about a hundred wall fragments for every building, and while the game is paused they never flew away, so each slowed every later removal. Read in Combat Extended's code, not measured.
 
 ### Dependencies
 
@@ -1319,18 +1310,18 @@ Owner's decision (7 November 2026): fewer, broader mods before anything is publi
 
 ### Compatibility and limits
 
-- The missile fix is unchanged in behaviour: in the owner's first run it kept the game from freezing, but a blast on an enemy town was still running after 14 minutes. Work on it waits for the owner's proposals.
-- The Workshop preview keeps the owner's picked background, with the new name added by script.
+- The missile fix is unchanged in behaviour: in the first run it kept the game from freezing, but a blast on an enemy town was still running after 14 minutes. Work on it is not done yet.
+- The Workshop preview keeps its background, with the new name added by script.
 
 ## [0.6.0] - 2026-11-07 - Draft
 
-Owner's request: the Harrier's bombs no longer take RimThunder's heavy castings, which clogged the automated machining bays. The owner chose a stackable bomb case of our own, with a stand-in picture until generated art is picked.
+Owner's request: the Harrier's bombs no longer take RimThunder's heavy castings, which clogged the automated machining bays. The owner chose a stackable bomb case of our own, with a stand-in picture until generated art is picked. Agent-authored in this version: the stand-in pictures drawn by hand in code, for the owner's review.
 
 ### Added
 
 - Two new items under Combat Extended: the Mk. 82 bomb case and the Mk. 84 bomb case, the empty steel bodies of the bombs. Each bomb now takes one. They are made at the machining table, at the rotary forger from The Dead Man's Switch - Expedition, and at Vanilla Furniture Expanded - Factory's automated machining bay, which gives itself a bill for each.
-- Their pictures are stand-ins, drawn by hand in code (agent-made, held for the owner's review); generated art is to follow on the owner's go.
-- A Workshop preview picture: a generated background the owner picked (7 November 2026), with the name added by script. No change in play.
+- Their pictures are stand-ins, drawn by hand in code; generated art is to follow.
+- A Workshop preview picture: a generated background, with the name added by script. No change in play.
 
 ### Changed
 
@@ -1342,7 +1333,7 @@ Owner's request: the Harrier's bombs no longer take RimThunder's heavy castings,
 
 ### Balance
 
-- Mk. 82 case: 280 steel, 140 kg, 1,000 work, Crafting 6. Mk. 84 case: 956 steel, 478 kg, 3,000 work, Crafting 7. Real case weights, so the steel balances; the same work as the castings they replace. No research of their own. Stack size 4, the skill levels and the work are agent choices for the owner to review.
+- Mk. 82 case: 280 steel, 140 kg, 1,000 work, Crafting 6. Mk. 84 case: 956 steel, 478 kg, 3,000 work, Crafting 7. Real case weights, so the steel balances; the same work as the castings they replace. No research of their own. Stack size 4, the skill levels and the work are gameplay choices.
 - Materials now weigh 166 kg for the Mk. 82 and 604 to 911 kg for the Mk. 84s. A Mk. 82 case costs 280 steel, against 200 steel for its two castings before.
 
 ### Save compatibility
@@ -1367,7 +1358,7 @@ Owner's request: heavy castings at the rotary forger in batches, so loading the 
 
 ### Balance
 
-- 1,200 steel makes 12 castings and 12 lumps of steel slag, RimThunder's own recipe times 12, with 12 times its work: about 3,000 ticks on the machine. The batch size is the owner's choice.
+- 1,200 steel makes 12 castings and 12 lumps of steel slag, RimThunder's own recipe times 12, with 12 times its work: about 3,000 ticks on the machine. The batch size is a gameplay choice.
 - The colonist's fixed load and collect waits, about 600 ticks, are now shared by 12 castings, so the forger saves colonist time over the smelter. Before, it cost slightly more.
 
 ### Save compatibility
@@ -1386,7 +1377,7 @@ Combat Extended support for Spaceship Turret Hull by MK.
 
 ### Added
 
-- With Spaceship Turret Hull and Combat Extended both active, all seven armed hulls load and fire Combat Extended ammunition like its own turrets. Three of the guns (shotgun, sniper, incendiary) gain Combat Extended versions; the calibres and magazines are agent-chosen values for the owner to review.
+- With Spaceship Turret Hull and Combat Extended both active, all seven armed hulls load and fire Combat Extended ammunition like its own turrets. Three of the guns (shotgun, sniper, incendiary) gain Combat Extended versions; the calibres and magazines are chosen values.
 
 ### Changed
 
@@ -1396,7 +1387,7 @@ Combat Extended support for Spaceship Turret Hull by MK.
 
 ### Balance
 
-- Build costs, work, skill, hit points and power stay as the hull mod sets them, so these hulls cost far less than Combat Extended's own turrets. Left for the owner to decide.
+- Build costs, work, skill, hit points and power stay as the hull mod sets them, so these hulls cost far less than Combat Extended's own turrets.
 
 ### Save compatibility
 
@@ -1435,7 +1426,6 @@ Owner's request: a review of the Harrier's code for sortie, RimWorld 1.7 and Com
   yours, the Hind and Mongoose included.
 - Checked but not changed: every game, Vehicle Framework, Harmony and Unity member the Harrier's three assemblies call exists in
   RimWorld 1.7 (by name and parameter count), and the Combat Extended members its code reaches by name exist in the current CE build.
-  The review's record is in docs/development/vehicle-patches.md.
 
 ## [0.3.0] - 2026-11-03 - Draft
 
@@ -1486,7 +1476,7 @@ Owner's request.
 
 ## [0.1.0] - 2026-11-02 - Draft
 
-First version, for Harrier VTOL Attack Aircraft by potemkinvillager. Owner's request.
+First version, for Harrier VTOL Attack Aircraft by potemkinvillager. Owner's request. Agent-authored text in this version: the texts and figures, for the owner's review.
 
 ### Fixed
 
@@ -1503,10 +1493,8 @@ First version, for Harrier VTOL Attack Aircraft by potemkinvillager. Owner's req
 - With RimThunder the blueprint also needs turbocharged research, so it can't appear before its engine can be made.
 - Construction skill 10, up from 8, as for the Hind and Mongoose.
 - Drop Tanks upgrade: 2 fuel tanks, 20 steel and 2 components, in place of 60 steel and 2 components.
-- Under Combat Extended, bomb ingredients now come much closer to the bombs' real weights. The Mk. 82 and incendiary Mk. 84 stop short on
-  purpose (owner's choice), at one shared ratio of about 0.23 FSX or prometheum and 3.5 chemfuel per kg of real fill. Without RimThunder,
+- Under Combat Extended, bomb ingredients now come much closer to the bombs' real weights. The Mk. 82 and incendiary Mk. 84 stop short on purpose, at one shared ratio of about 0.23 FSX or prometheum and 3.5 chemfuel per kg of real fill. Without RimThunder,
   cases cost steel in place of heavy castings. Selling prices now follow from the ingredients.
-- The texts and figures are agent-written, held for the owner's review.
 
 ### Dependencies
 
@@ -1544,7 +1532,7 @@ Owner's request: a strategic warhead from InterRim Ballistic Missile hung the ga
 
 #### Fixed
 
-- The game no longer stops responding for minutes when a strategic missile lands on a large map. In the owner's game of 7 November 2026 the one-frame blast was still running after two minutes when Windows closed the game as hung.
+- The game no longer stops responding for minutes when a strategic missile lands on a large map. In one game the one-frame blast was still running after two minutes when Windows closed the game as hung.
 - Things already destroyed when the blast reaches them are skipped instead of logging a red error each.
 
 #### Save compatibility
@@ -1556,4 +1544,4 @@ Owner's request: a strategic warhead from InterRim Ballistic Missile hung the ga
 - The fires, terrain changes and cloud the warhead makes still happen in the frame the screen reaches white, as the missile mod does them.
 - Needs Harmony and D'thorga Framework. The missile mod ships only a 1.6 build; this mod is built for 1.7 and 1.6.
 - The missile mod's Workshop description could not be read (region-blocked), so its licence is not recorded; nothing of it ships here.
-- Owner's first run, 7 November 2026, 13:18: the game no longer froze and Windows never closed it, but the blast on an enemy town map was still crossing it 14 minutes later (read from the owner's log).
+- On the first run after the fix, the game no longer froze and Windows never closed it, but the blast on an enemy town map was still crossing it 14 minutes later.

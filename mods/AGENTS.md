@@ -13,7 +13,8 @@ for word; the root's rules apply here too.
   radio voices, contact stories, letters, flavour, QSL card art text) lives in XML Defs and language files,
   never in C#, so other writers and players can add to it. Claude builds the logic, Def types, validators
   and the hooks between data and code, and may write creative content following the same rules as any
-  writer: it is labelled agent-authored in the changelog and held for the owner's review.
+  writer: it is labelled agent-authored in the changelog and held for the owner's review. **The label goes in its version's opening
+  paragraph, never in an item** (owner, 15 Dec 2026, by card: changelog items are written for players, and the News shows them).
 
 ## Git and publication boundaries
 
