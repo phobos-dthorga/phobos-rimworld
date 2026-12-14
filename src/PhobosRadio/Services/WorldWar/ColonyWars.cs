@@ -343,7 +343,8 @@ public static class ColonyWars
         int paid = 0, asked = 0, kept = 0, waiting = 0;
         var beaten = new List<Faction>();
         if (terms == ColonyTerms.Lost)
-            foreach (KeyValuePair<int, Faction> held in war.occupiers.Where(static held => !held.Value.IsPlayer).ToList())
+            // Only the foe keeps what it holds; a foe's town held by one of the colony's clients goes back with the rest at End (clients kept them before).
+            foreach (KeyValuePair<int, Faction> held in war.occupiers.Where(held => held.Value == foe).ToList())
             {
                 if (!towns.TryGetValue(held.Key, out Settlement? town)) continue;
                 war.occupiers.Remove(held.Key);
@@ -468,10 +469,11 @@ public static class ColonyWars
     {
         if (Store is not { } store) return;
         store.ForgetWrongs(Find.TickManager.TicksGame, F.causeDays * GenDate.TicksPerDay);
-        foreach (PhobosWar war in Fought())
+        // Every war the colony fights, a defeated foe's too: Fought() leaves those out, and razing a foe's last town defeats it, so its war never ended.
+        foreach (PhobosWar war in store.Wars.Where(static war => war is { Fought: true, WithColony: true, Foe: not null }).ToList())
         {
             Faction foe = war.Foe!;
-            if (!Find.WorldObjects.Settlements.Any(town => TownHolders.Of(town) == foe))
+            if (foe.defeated || !Find.WorldObjects.Settlements.Any(town => TownHolders.Of(town) == foe))
             {
                 MakePeace(war, ColonyTerms.Won, "beaten");
                 continue;

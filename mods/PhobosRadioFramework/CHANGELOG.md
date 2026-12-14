@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.475.2] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug hunt over the past days' work.
+
+### Fixed
+
+- **A war of the colony's against a foe it beat to its last town now ends in a won peace**: razing that town defeats the foe, and its
+  war was never looked at again, so it stayed fought for good, with no peace, reparations or letter.
+- **A war the colony lost leaves the foe only the client towns it holds**, as the peace letter says. Towns the colony's clients had
+  taken from the foe in it stayed theirs for good before; they now go back to the foe with the rest.
+- **The news of a war two factions ended because one was beaten reads right.** It shared its text's name with the letter about a
+  town the colony beats, so it showed that letter's words, with blanks where the town's names go.
+- **A World War at peace whose waiting towns are all gone ends**, so another can begin. A waiting town destroyed or taken in
+  another war before the colony said what becomes of it kept the war on the list, and no World War could begin again.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.475.1] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.1.

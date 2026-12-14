@@ -544,7 +544,13 @@ public sealed class GameComponent_PhobosWars : GameComponent
     public void Truce(Faction a, Faction b, int now, int truceTicks)
     {
         keeping = true;
-        if (wars.FirstOrDefault(each => each.Fought && each.Between(a, b)) is { } fought) End(fought, now, truceTicks);
+        // A war already fought between them ends with its goodwill from before given back, as its own peace would (it stayed at the war's figure before).
+        // The colony's own war is left to its own peace's terms.
+        if (wars.FirstOrDefault(each => each.Fought && each.Between(a, b)) is { } fought)
+        {
+            if (!fought.WithColony) WarRelations.Restore(fought, null);
+            End(fought, now, truceTicks);
+        }
         else wars.Add(new PhobosWar(a, b, now, "truce") { ended = now, truceEnds = now + truceTicks });
     }
 

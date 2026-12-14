@@ -85,7 +85,7 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_OfferedLabel>{WINNER} offers {LOSER} peace</PhobosRadioWar_OfferedLabel>
   <PhobosRadioWar_OfferedText>{WINNER} has what it went to war for, over {CAUSE}, and offers {LOSER} peace on its own terms. {LOSER} takes it.</PhobosRadioWar_OfferedText>
   <PhobosRadioWar_BeatenLabel>{LOSER} is beaten by {WINNER}</PhobosRadioWar_BeatenLabel>
-  <PhobosRadioWar_BeatenText>{LOSER} can fight no more: {WINNER} holds almost all of its towns. The war is over, on {WINNER}'s terms.</PhobosRadioWar_BeatenText>
+  <PhobosRadioWar_PeaceBeatenText>{LOSER} can fight no more: {WINNER} holds almost all of its towns. The war is over, on {WINNER}'s terms.</PhobosRadioWar_PeaceBeatenText>
   <PhobosRadioWar_TermsText>{WINNER} keeps the {KEPT} towns it holds, and {RETURNED} towns go back to their owners.</PhobosRadioWar_TermsText>
   <PhobosRadioWar_TruceLabel>{FIRST} and {SECOND} stop fighting</PhobosRadioWar_TruceLabel>
   <PhobosRadioWar_TruceText>{FIRST} and {SECOND} are both worn out, and their fronts have not moved for a year. They stop where they stand, and each keeps what it holds: {KEPT} towns change owner.</PhobosRadioWar_TruceText>

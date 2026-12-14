@@ -103,6 +103,13 @@ public static partial class WorldWarKeeper
     /// </summary>
     internal static void Turn(WarShares? shares = null)
     {
+        // A war at peace whose waiting towns are all gone (destroyed, or taken in another war) before the colony's word is over: only Settle ended one
+        // before, so it stayed on the list and no World War could begin again.
+        if (Store is { WorldWar: { Fought: false } done } finished)
+        {
+            var towns = new HashSet<int>(Find.WorldObjects.Settlements.Select(static town => town.ID));
+            if (!done.occupiers.Any(held => held.Value.IsPlayer && towns.Contains(held.Key))) finished.EndWorldWar();
+        }
         if (Store is not { } store || store.WorldWar is not { Fought: true } war) return;
         int now = Find.TickManager.TicksGame;
         int fell = Fronts(store, war, now, shares ?? WarFronts.Shares(store));
@@ -264,11 +271,12 @@ public static partial class WorldWarKeeper
                 kept++;
             }
         }
+        // The World War's own pairs first, then each truce gives back what a war fought before it kept, the older figure, so it is the one that stays.
+        int restored = WarRelations.Restore(war);
         int truceTicks = F.truceDays * GenDate.TicksPerDay;
         foreach (Faction a in war.first.members.Where(static f => !f.defeated))
         foreach (Faction b in war.second.members.Where(static f => !f.defeated))
             store.Truce(a, b, now, truceTicks);
-        int restored = WarRelations.Restore(war);
         war.end = end;
         war.peaceMade = now;
         Tell(war, end, kept, returned, waiting, defeated);

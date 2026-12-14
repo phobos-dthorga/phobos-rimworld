@@ -8,7 +8,7 @@
     <AssemblyName>PhobosFramework.Plants.Rimefeller</AssemblyName>
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/PlantsRimefeller/</TieInFolder>
-    <Version>0.688.1</Version>
+    <Version>0.688.2</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

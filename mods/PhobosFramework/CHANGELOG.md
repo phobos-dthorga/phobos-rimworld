@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.688.2] - 2026-12-14 - Draft
+
+No setting is new or changed. Fixes from a bug hunt over the past days' work.
+
+### Fixed
+
+- **A war between two factions that a World War's truce ends gives back their goodwill from before it**, as its own peace would. It
+  stayed at the war's figure for good before, most often hostile at -100.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.688.1] - 2026-12-14 - Draft
 
 No setting is new or changed.

@@ -267,7 +267,7 @@ public static class WarPeace
                     break;
                 case PeaceWay.Beaten:
                     label = "PhobosRadioWar_BeatenLabel".Translate(w, l).Resolve();
-                    text = "PhobosRadioWar_BeatenText".Translate(w, l).Resolve();
+                    text = "PhobosRadioWar_PeaceBeatenText".Translate(w, l).Resolve();
                     break;
                 default:
                     label = "PhobosRadioWar_AskedLabel".Translate(w, l).Resolve();
