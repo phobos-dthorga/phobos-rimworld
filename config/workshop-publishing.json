@@ -12,7 +12,9 @@
       "--build-only",
       "{mods}"
     ],
-    "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/"
+    "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/",
+    "imageBaseAt": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/{ref}/",
+    "imageTag": "{mod}-v{version}"
   },
   "mods": {
     "PhobosWeather": {
@@ -21,7 +23,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.2.1",
+      "uploadedVersion": "0.3.0",
       "uploadedVisibility": "private"
     },
     "PhobosChemistry": {
@@ -30,7 +32,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.1.1",
+      "uploadedVersion": "0.6.0",
       "uploadedVisibility": "private"
     },
     "PhobosFactoryAdditions": {
@@ -39,7 +41,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.17.2",
+      "uploadedVersion": "0.19.1",
       "uploadedVisibility": "private"
     },
     "PhobosFarming": {
@@ -48,14 +50,14 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.12.1",
+      "uploadedVersion": "0.16.2",
       "uploadedVisibility": "private"
     },
     "PhobosFramework": {
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.564.0",
+      "uploadedVersion": "0.680.0",
       "uploadedVisibility": "private"
     },
     "PhobosMedical": {
@@ -64,7 +66,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.48.1",
+      "uploadedVersion": "0.50.0",
       "uploadedVisibility": "private"
     },
     "PhobosPatches": {
@@ -73,7 +75,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.61.2",
+      "uploadedVersion": "0.62.0",
       "uploadedVisibility": "private"
     },
     "PhobosRadioFramework": {
@@ -82,7 +84,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.363.0",
+      "uploadedVersion": "0.469.0",
       "uploadedVisibility": "private"
     },
     "PhobosVehicles": {
@@ -91,7 +93,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.148.0",
+      "uploadedVersion": "0.157.1",
       "uploadedVisibility": "private"
     },
     "PhobosWaterTap": {
@@ -100,7 +102,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.3.2",
+      "uploadedVersion": "0.4.1",
       "uploadedVisibility": "private"
     }
   },
