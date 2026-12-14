@@ -737,6 +737,7 @@
     "2513": [{"key": "framework.first-steps-letter", "expect": {"steps": "> 0"}}],
     "2514": {"parts": {"a paper": [{"key": "framework.study-at-work", "variant": "PhobosRadio_JointPaper"}], "a folder": [{"key": "framework.study-at-work", "variant": "PhobosRadio_PaperFolder"}]}},
     "2515": [{"key": "framework.study-at-work", "variant": "PhobosRadio_RecordedLesson"}],
+    "2520": [{"key": "framework.town-shop", "variant": "PhobosTownShop_RadioDealer"}],
     "2516": [{"key": "framework.study-at-work", "variant": "PhobosRadio_BookCopy"}],
     "2512": {"parts": {"the page opens after the storyteller": [{"key": "framework.colony-setup", "variant": "opened"}], "Next keeps the answers": [{"key": "framework.colony-setup", "variant": "finished"}], "Keep my settings changes nothing": [{"key": "framework.colony-setup", "variant": "kept"}]}},
     "2511": {"parts": {"a page made from a changelog": [{"key": "framework.news-from-changelog", "detail": "PhobosWorkshopNews_*"}], "the For modders tab": ["framework.news-for-modders"], "a card's What it does list": [{"key": "framework.setup-features", "expect": {"features": "> 0"}}]}},

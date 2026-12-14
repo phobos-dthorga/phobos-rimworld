@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.689.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Three merchants of our own, who carry far more of our goods than the game's traders do.
+
+### Added
+
+- **Three new traders: a radio dealer, a medical supplier and a parts trader.** The radio dealer sells radios, antennas, computer parts
+  and some camp gear; the medical supplier our clinical supplies, vaccines and lab chemicals with the game's medicine; the parts trader
+  vehicle parts and fittings, workshop stock and camp gear. Each also buys what it sells.
+- **They come as outlander caravans, trade ships and imperial caravans**: the radio dealer and parts trader in about 1 outlander caravan in
+  10 each, the medical supplier in about 1 imperial caravan in 3 (Royalty), and the medical supplier and parts trader on about 1 trade
+  ship in 10 each. When you ask outlanders for a caravan, these two can be asked for too.
+- **One outlander town in three keeps a radio dealer's shop beside its own trader.** A caravan at the town has a second Trade button;
+  the town's own trader is unchanged.
+
+### Save compatibility
+
+- Safe to add to a running game: the new caravans and ships start coming, and towns' shops open at a caravan's first visit. A town's
+  own trader is never changed. Removing the mod closes the shops and their stock with them, and nothing else.
+
+### For modders
+
+- **For modders: our merchants are six TraderKindDefs**, PhobosTrader_RadioDealerCaravan, PhobosTrader_RadioDealerShop,
+  PhobosTrader_MedicalSupplierShip, PhobosTrader_MedicalSupplierCaravan, PhobosTrader_PartsTraderCaravan and
+  PhobosTrader_PartsTraderShip, each reading our trade tags, so a good joins them by its tag.
+- **For modders: a town can keep a second shop with a PhobosTownShopDef**: a trader kind, the factions whose towns keep one, and one town
+  in how many. The shop is the game's own town trader with that kind, saved with the town.
+
 ## [0.688.4] - 2026-12-15 - Draft
 
 No setting is new or changed. The owner's answers to the bug hunt's questions of 14 Dec 2026.

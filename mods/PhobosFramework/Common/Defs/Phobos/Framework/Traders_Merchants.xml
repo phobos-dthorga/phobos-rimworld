@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Merchants of our own (Framework 0.689.0; docs/development/trade-stock.md, slice 5, the owner's card ts-merchants of 14 Dec 2026:
+       a radio dealer, a medical supplier and a parts trader). Each carries our trade tags in more depth than the game's traders do, so a
+       good joins them by carrying its tag. Each merchant's stock lines live once, in its abstract parent; a child says only how it
+       arrives and how much silver it brings.
+       How they arrive: a ship is drawn from every orbital trader kind by its commonality, with no other patch; a caravan from its faction's
+       caravanTraderKinds (Patches/Phobos/Framework/Traders_Merchants.xml); a town's radio dealer is a second shop beside the town's own
+       trader (PhobosTownShopDef below).
+       Every count, price range and commonality here is authored [A], a gameplay choice. Commonality 0.5 [A], half the game's own 1, so ours
+       never crowd out the game's traders: about 1 outlander caravan in 10 is each of ours, about 1 imperial caravan in 3 the medical
+       supplier, and about 1 trade ship in 10 each of ours. A count range below zero is a chance, as the game's own: -2~1 is one time in four. -->
+
+  <!-- ===== Radio dealer: radios, antennas, computers, and a little camp gear ===== -->
+
+  <TraderKindDef Name="PhobosTraderRadioDealerBase" Abstract="True">
+    <label>radio dealer</label>
+    <stockGenerators>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>4~7</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Antennas</tradeTag>
+        <thingDefCountRange>4~7</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Computing</tradeTag>
+        <thingDefCountRange>4~6</thingDefCountRange>
+        <countRange>1~4</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+      <!-- what a radio shop's bench is made of -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentIndustrial</thingDef>
+        <countRange>10~25</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentSpacer</thingDef>
+        <countRange>-6~2</countRange>
+      </li>
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- An outlander caravan (OutlanderCivil, OutlanderRough and Biotech's OutlanderRoughPig). -->
+  <TraderKindDef ParentName="PhobosTraderRadioDealerBase">
+    <defName>PhobosTrader_RadioDealerCaravan</defName>
+    <commonality>0.5</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>800~1300</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- The shop at one outlander town in three (the owner's cards of 15 Dec 2026: "Second shop, built now", "1 town in 3"). It is in no
+       faction's lists: a town keeps its own trader, and this shop stands beside it. -->
+  <TraderKindDef ParentName="PhobosTraderRadioDealerBase">
+    <defName>PhobosTrader_RadioDealerShop</defName>
+    <requestable>false</requestable>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>1000~2000</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <Phobos.Framework.Trade.PhobosTownShopDef>
+    <defName>PhobosTownShop_RadioDealer</defName>
+    <label>radio dealer</label>
+    <traderKind>PhobosTrader_RadioDealerShop</traderKind>
+    <oneTownIn>3</oneTownIn>
+    <factions>
+      <li>OutlanderCivil</li>
+      <li>OutlanderRough</li>
+      <li MayRequire="Ludeon.RimWorld.Biotech">OutlanderRoughPig</li>
+    </factions>
+  </Phobos.Framework.Trade.PhobosTownShopDef>
+
+  <!-- ===== Medical supplier: clinical supplies and drugs, the game's medicine, and lab chemicals ===== -->
+
+  <TraderKindDef Name="PhobosTraderMedicalSupplierBase" Abstract="True">
+    <label>medical supplier</label>
+    <stockGenerators>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Medical</tradeTag>
+        <thingDefCountRange>5~9</thingDefCountRange>
+        <countRange>1~4</countRange>
+      </li>
+      <!-- materials by value, as slice 4 stocks them -->
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <totalPriceRange>150~500</totalPriceRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineIndustrial</thingDef>
+        <countRange>10~30</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineHerbal</thingDef>
+        <countRange>5~15</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Neutroamine</thingDef>
+        <countRange>50~150</countRange>
+      </li>
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- A trade ship; with Odyssey, from the Traders' Guild, as the game's own ships are. -->
+  <TraderKindDef ParentName="PhobosTraderMedicalSupplierBase">
+    <defName>PhobosTrader_MedicalSupplierShip</defName>
+    <orbital>true</orbital>
+    <commonality>0.5</commonality>
+    <faction MayRequire="Ludeon.RimWorld.Odyssey">TradersGuild</faction>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>1500~3000</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineUltratech</thingDef>
+        <countRange>2~8</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- An imperial caravan (Royalty). Like the empire's own trader, it deals only with someone the empire has given the right, so this
+       needs Royalty: without it no faction sends one. -->
+  <TraderKindDef ParentName="PhobosTraderMedicalSupplierBase">
+    <defName>PhobosTrader_MedicalSupplierCaravan</defName>
+    <commonality>0.5</commonality>
+    <faction MayRequire="Ludeon.RimWorld.Royalty">Empire</faction>
+    <permitRequiredForTrading MayRequire="Ludeon.RimWorld.Royalty">TradeCaravan</permitRequiredForTrading>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>750~1200</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineUltratech</thingDef>
+        <countRange>3~8</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- ===== Parts trader: vehicle parts and fittings, workshop stock, camp gear; satellites from the ship only ===== -->
+
+  <TraderKindDef Name="PhobosTraderPartsTraderBase" Abstract="True">
+    <label>parts trader</label>
+    <stockGenerators>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>6~10</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <totalPriceRange>100~400</totalPriceRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Steel</thingDef>
+        <countRange>200~400</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentIndustrial</thingDef>
+        <countRange>15~30</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Chemfuel</thingDef>
+        <countRange>150~300</countRange>
+      </li>
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- An outlander caravan (OutlanderCivil, OutlanderRough and Biotech's OutlanderRoughPig). -->
+  <TraderKindDef ParentName="PhobosTraderPartsTraderBase">
+    <defName>PhobosTrader_PartsTraderCaravan</defName>
+    <commonality>0.5</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>800~1300</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- A trade ship; with Odyssey, from the Traders' Guild. The only trader that sells satellites (the owner's card ts-satellites): their
+       line is Signals and Society's, in its Patches/Traders_Stock.xml, since the satellites are its own. -->
+  <TraderKindDef ParentName="PhobosTraderPartsTraderBase">
+    <defName>PhobosTrader_PartsTraderShip</defName>
+    <orbital>true</orbital>
+    <commonality>0.5</commonality>
+    <faction MayRequire="Ludeon.RimWorld.Odyssey">TradersGuild</faction>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>2000~3500</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Plasteel</thingDef>
+        <countRange>50~150</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentSpacer</thingDef>
+        <countRange>1~4</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+</Defs>

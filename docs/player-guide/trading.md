@@ -12,22 +12,39 @@ make the goods.
 - **Some things are never for sale**: QSL cards, radio awards, newspapers, research papers, tapes, personal effects, code books,
   the almanac, data from your other homes, mailbags, framed slow-scan pictures, telescope tapes and the remote gun. They come only
   from what happens in your colony, or are made only.
-- **Satellites are not sold yet.** They will come from a trader ship of our own.
+- **Three traders of our own carry far more of our goods**: a **radio dealer**, a **medical supplier** and a **parts trader**. They
+  come as caravans and trade ships, and one outlander town in three keeps a radio dealer's shop beside its own trader: a caravan
+  there has a second button, **Trade with the radio dealer**.
+- **Satellites come only from the parts trader's trade ship**, about one visit in four.
 - **Heavy machines are rare**: a radioisotope generator turns up now and then at an exotic goods trader, and a jammer or heavy
   amplifier at a combat supplier.
 
+## Our own traders
+
+| Trader | Comes as | Sells |
+| --- | --- | --- |
+| **Radio dealer** | Outlander caravans; a shop at one outlander town in three | Radios, antennas, computers and their parts, some camp gear, components |
+| **Medical supplier** | Trade ships; imperial caravans, trading only with someone the empire has given the right | Medical supplies and equipment, vaccines, materials, and the game's medicine |
+| **Parts trader** | Outlander caravans; trade ships | Vehicle parts and fittings, materials, camp gear, steel, components, chemfuel; satellites from the ship only |
+
+About one outlander caravan in ten is each of the two outlander ones, and about one trade ship in ten each of the two ships. When you ask
+outlanders for a caravan, you can ask for the radio dealer or the parts trader.
+
 ## Who sells what
+
+The game's own traders, and ours after the semicolon.
 
 | Goods | Sold by |
 | --- | --- |
-| **Radios people carry and use**: hand-helds, manpacks, laptops, slow-scan kits, base stations, tape recorders, the barometer and weather screen | Outlander bulk goods and exotic caravans, outlander towns, exotic trade ships, imperial traders and towns |
-| **Antennas**: dipoles, verticals, beams, masts, dishes | Outlander bulk goods caravans, outlander towns, bulk goods trade ships |
-| **Computers and their parts** | Outlander exotic caravans, outlander towns, exotic trade ships, imperial traders |
-| **Medical supplies and equipment**, vaccines and radiation drugs | Outlander towns, exotic trade ships, imperial traders; outlander exotic caravans carry supplies, not machines |
-| **Materials**: glass, chemicals, paper, ink, fuels | Outlander bulk goods caravans, outlander towns, bulk goods trade ships |
+| **Radios people carry and use**: hand-helds, manpacks, laptops, slow-scan kits, base stations, tape recorders, the barometer and weather screen | Outlander bulk goods and exotic caravans, outlander towns, exotic trade ships, imperial traders and towns; our radio dealer |
+| **Antennas**: dipoles, verticals, beams, masts, dishes | Outlander bulk goods caravans, outlander towns, bulk goods trade ships; our radio dealer |
+| **Computers and their parts** | Outlander exotic caravans, outlander towns, exotic trade ships, imperial traders; our radio dealer |
+| **Medical supplies and equipment**, vaccines and radiation drugs | Outlander towns, exotic trade ships, imperial traders; outlander exotic caravans carry supplies, not machines; our medical supplier |
+| **Materials**: glass, chemicals, paper, ink, fuels | Outlander bulk goods caravans, outlander towns, bulk goods trade ships; our medical supplier and parts trader |
 | **Farm goods**: urea, quicklime, wood chips; seed grain and the soil test kit | Outlander bulk goods caravans, outlander towns, bulk goods trade ships; seed grain at tribal towns too |
-| **Vehicle parts and fittings** | Outlander bulk goods caravans and combat suppliers, outlander towns, bulk goods trade ships |
-| **Camp gear**: tents and camp furniture, parachutes, rations, the water bottle tap | Outlander bulk goods caravans, outlander towns, bulk goods trade ships, imperial traders |
+| **Vehicle parts and fittings** | Outlander bulk goods caravans and combat suppliers, outlander towns, bulk goods trade ships; our parts trader |
+| **Camp gear**: tents and camp furniture, parachutes, rations, the water bottle tap | Outlander bulk goods caravans, outlander towns, bulk goods trade ships, imperial traders; our radio dealer and parts trader |
 | **Missiles** for your launchers | Combat suppliers, caravan and trade ship, as they sell mortar shells |
+| **Satellites**, and the missile that brings one down | Our parts trader's trade ship only |
 
 A trader that sells a kind of goods also buys it, so these are also where your colony can sell what it makes.

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Who sends our merchants (Framework 0.689.0; docs/development/trade-stock.md, slice 5; their Defs are Defs/Phobos/Framework/
+       Traders_Merchants.xml). Ships need no patch: the game draws a trade ship from every orbital trader kind.
+       Only the game's own factions, by name (the owner's card ts-other-mods: other mods' factions only when the owner asks). The game's
+       outlanders write their lists in an abstract parent other mods' factions inherit too, so each named faction gets a list of its own,
+       which the game adds to its parent's; where a faction already writes one, ours join it. -->
+
+  <!-- The radio dealer and the parts trader, as outlander caravans. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="OutlanderCivil"]/caravanTraderKinds</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="OutlanderCivil"]/caravanTraderKinds</xpath>
+      <value>
+        <li>PhobosTrader_RadioDealerCaravan</li>
+        <li>PhobosTrader_PartsTraderCaravan</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="OutlanderCivil"]</xpath>
+      <value>
+        <caravanTraderKinds>
+          <li>PhobosTrader_RadioDealerCaravan</li>
+          <li>PhobosTrader_PartsTraderCaravan</li>
+        </caravanTraderKinds>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="OutlanderRough"]/caravanTraderKinds</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="OutlanderRough"]/caravanTraderKinds</xpath>
+      <value>
+        <li>PhobosTrader_RadioDealerCaravan</li>
+        <li>PhobosTrader_PartsTraderCaravan</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="OutlanderRough"]</xpath>
+      <value>
+        <caravanTraderKinds>
+          <li>PhobosTrader_RadioDealerCaravan</li>
+          <li>PhobosTrader_PartsTraderCaravan</li>
+        </caravanTraderKinds>
+      </value>
+    </nomatch>
+  </Operation>
+  <!-- Biotech's pig outlanders: only where Biotech is loaded, as the faction is there. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="OutlanderRoughPig"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/FactionDef[defName="OutlanderRoughPig"]/caravanTraderKinds</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/FactionDef[defName="OutlanderRoughPig"]/caravanTraderKinds</xpath>
+        <value>
+          <li>PhobosTrader_RadioDealerCaravan</li>
+          <li>PhobosTrader_PartsTraderCaravan</li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/FactionDef[defName="OutlanderRoughPig"]</xpath>
+        <value>
+          <caravanTraderKinds>
+            <li>PhobosTrader_RadioDealerCaravan</li>
+            <li>PhobosTrader_PartsTraderCaravan</li>
+          </caravanTraderKinds>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <!-- The medical supplier, as an imperial caravan: only where Royalty is loaded. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionDef[defName="Empire"]/caravanTraderKinds</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/FactionDef[defName="Empire"]/caravanTraderKinds</xpath>
+      <value>
+        <li>PhobosTrader_MedicalSupplierCaravan</li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- A town's second shops (the owner's card of 15 Dec 2026, "Second shop, built now"): every settlement can keep one beside its own
+       trader, as PhobosTownShopDefs say. With none for the town's faction it holds nothing and does nothing. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="Settlement"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Trade.WorldObjectCompProperties_PhobosTownShops" />
+    </value>
+  </Operation>
+</Patch>

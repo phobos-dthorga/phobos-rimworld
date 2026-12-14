@@ -3,8 +3,10 @@
 **Status (14 Dec 2026):** slices 1 to 4 are built. The tool, table and gate step (phobos-modkit 1.245.0 to 1.248.0), the rules
 (kit `rules/trade.md`, `mods/AGENTS.md` "Traders and stock"), this record and its cards, and slice 4: every good has a tech level
 and a trade tag or a row saying why nobody sells it, and the game's traders read our eight tags (Framework 0.688.0, with Radio
-0.475.0, Medical 0.52.0, Chemistry 0.8.0, Farming 0.18.0, Vehicles 0.159.0, Water Tap 0.6.0, Weather 0.5.0). Not built: merchants
-of our own (slice 5), which also sell the satellites.
+0.475.0, Medical 0.52.0, Chemistry 0.8.0, Farming 0.18.0, Vehicles 0.159.0, Water Tap 0.6.0, Weather 0.5.0). **Slice 5 is built
+(15 Dec 2026)**: three merchants of our own, a radio dealer's shop at one outlander town in three, and satellites from the parts
+trader's ship (Framework 0.689.0, Signals and Society 0.476.0); see "What slice 5 built". Next, by the owner's card: radio trade and
+town trucks reaching a town's shop.
 
 ## Read this first
 
@@ -80,6 +82,83 @@ Every answer was the agent's lean but one.
 - **Paper, ink and stencil sheets are lab chemicals**, the bulk materials kind.
 - **Urea and quicklime carry only the farm goods tag**, so a bulk goods trader reading both tags does not stock them twice.
 - **The barometer and the weather screen are radio goods**, as the catalogue proposed.
+
+## What slice 5 built (15 Dec 2026)
+
+- **Six trader kinds, three merchants** (`mods/PhobosFramework/Common/Defs/Phobos/Framework/Traders_Merchants.xml`): each merchant's
+  stock lines live once, in an abstract parent; a child per way it arrives adds its silver and a few goods of its own.
+
+| Merchant | Kind | Arrives as | Carries |
+| --- | --- | --- | --- |
+| Radio dealer | `PhobosTrader_RadioDealerCaravan` | Outlander caravan (OutlanderCivil, OutlanderRough, Biotech's OutlanderRoughPig) | RadioGoods 4~7 kinds, Antennas 4~7, Computing 4~6, CampGear 1~3; components |
+| Radio dealer | `PhobosTrader_RadioDealerShop` | A town's second shop, one outlander town in three | As above, with more silver |
+| Medical supplier | `PhobosTrader_MedicalSupplierShip` | Trade ship (Traders' Guild with Odyssey) | Medical 5~9 kinds, LabChemicals by value; the game's medicine and neutroamine; glitterworld medicine |
+| Medical supplier | `PhobosTrader_MedicalSupplierCaravan` | Imperial caravan (Royalty; the empire's trade permit, as its own trader) | As the ship |
+| Parts trader | `PhobosTrader_PartsTraderCaravan` | Outlander caravan (as the radio dealer) | VehicleParts 6~10 kinds, LabChemicals by value, CampGear 2~4; steel, components, chemfuel |
+| Parts trader | `PhobosTrader_PartsTraderShip` | Trade ship (Traders' Guild with Odyssey) | As the caravan, with plasteel and spacer components; **the satellites**, one of the 8 about one visit in four (Signals and Society's `Traders_Stock.xml`) |
+
+- **How often** [A]: commonality 0.5, half the game's 1, so about 1 outlander caravan in 10 is each of ours, about 1 imperial caravan in 3
+  the medical supplier (the empire has one caravan kind of its own), and about 1 trade ship in 10 each of ours.
+- **A town's second shop** (C#, `src/PhobosFramework/Trade/TownShops.cs`). The game gives a town one trader kind, `baseTraderKinds[town
+  hash % count]` (read in 1.7's `Settlement_TraderTracker.TraderKind`), so adding a kind to the outlanders' list would have turned about
+  half their towns, in running saves too, into radio shops with no general stock. Instead a `PhobosTownShopDef` names a trader kind, the
+  factions and one town in how many; a comp on the game's Settlement (`WorldObjectComp_PhobosTownShops`) offers a caravan at a keeping
+  town a **Trade with the radio dealer** button beside the town's own, and saves the shop with the town. The shop is the game's own
+  `Settlement_TraderTracker`, subclassed, so stock, its 30-day life, buying, selling into a caravan (vehicles too) and saving are the
+  game's; one Harmony postfix on `TraderKind` gives it its own kind. Which towns: `TownShopRule.Keeps`, from the town's ID and the shop's
+  name, fixed for the game (game-free, tested).
+- **Our own traffic**: road parties and radio trade calls already draw from `caravanTraderKinds`, so they meet our caravans; `GoodsWanted`
+  asks a kind's stock lines, so coasters and trucks of our kinds want our goods. Nothing in `src/PhobosFramework/Trade/` assumed only the
+  game's kinds. Radio trade by a waiting vehicle and town trucks still deal with a town's own trader (the owner's card below).
+- **The table**: every tagged good's sellers gained the merchants that read its tag (205 rows), and the 8 satellite rows moved from
+  undecided to `PhobosTrader_PartsTraderShip`; no row is undecided now, and every promise holds in `trade-stock list`.
+- **No setting** (agent default, as before): buying puts nothing of the player's at risk.
+
+### The owner's cards of 15 Dec 2026
+
+Each card as put, the answer first.
+
+**The radio dealer at outlander towns.** First put as "1 town in 4, data only (recommended)", "Half the towns", "No town dealers"; the
+owner asked instead "Could we make use of gizmos to add more traders? Or is this too much of a hack, in your mind?" The agent's answer:
+not a hack, the cleaner design, since the game's town trader is built to be extended. Put again:
+
+- **Second shop, built now** (chosen, the lean): a second Trade button for a caravan at the town, the game's own town-trader code reused,
+  made generic by a Def.
+- 1 town in 4, data only: the standard trader listed three times and the dealer once; a quarter of outlander towns lose their general stock.
+- Caravans now, shop later: ship slice 5 with caravans and ships only.
+
+**How many outlander towns keep a radio dealer.**
+
+- **1 town in 3** (chosen, the lean) [A].
+- Every outlander town.
+- 1 town in 5.
+
+**Radio trade and town trucks at a town's shop.**
+
+- **Later, its own slice** (chosen, the lean): caravans reach the shop now; radio trade and trucks keep the town's own trader.
+- Yes, in this slice: the radio trade window and trucks offer a choice of trader.
+
+**Radio picks of a caravan kind** (the same round). Five radio paths picked a faction's caravan kind evenly, ignoring commonality.
+
+- **Weigh by commonality** (chosen, the lean): one shared pick in the Framework, used by every place that chooses a caravan kind.
+- Leave them even: our merchants would come up about twice as often by radio as by the game's arrivals.
+
+### Agent choices in slice 5, for the owner to revise
+
+- **Only the game's own factions, by name**: the outlanders' lists live in the game's abstract `OutlanderFactionBase`, which other mods'
+  factions inherit (Alpha Genes' civil union, the Saurids); patching it would reach them, which card `ts-other-mods` keeps for the owner's
+  ask. Biotech's pig outlanders are the game's, so they are included.
+- **Counts, silver and the side stock** (components, steel, chemfuel, the game's medicine) are authored [A], chosen as a shop of that kind
+  would carry them.
+- **No tech cap on the caravans' lines**, as the game's outlander kinds have none; the satellites are on the ship alone anyway.
+- **The imperial medical supplier needs the empire's trade permit**, as the empire's own trader does.
+- **A town's shop's stock expires as the game's does** (30 days), checked when a caravan looks rather than each tick.
+- **Each merchant buys** what its lines stock, costly goods (the game's "expensive" buyer) and art, as the game's traders do.
+
+### A next game, for the shops
+
+A second shop at a town is RimWorld's engine; a next game needs what its traders are (Kenshi's shops are already many per town). The
+merchants themselves are data: a row of tags per merchant.
 
 ## The four questions
 

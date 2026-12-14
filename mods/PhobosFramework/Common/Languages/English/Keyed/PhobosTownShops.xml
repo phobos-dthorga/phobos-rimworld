@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A town's second shop, beside its own trader (Framework 0.689.0; docs/development/trade-stock.md, slice 5). -->
+  <PhobosTownShop_TraderName>{SHOP} of {TOWN}</PhobosTownShop_TraderName>
+  <PhobosTownShop_Trade>Trade with the {SHOP}</PhobosTownShop_Trade>
+  <PhobosTownShop_TradeDesc>Trade with the {SHOP} who keeps a shop in {TOWN}, beside the town's own trader. Their stock and silver are their own.</PhobosTownShop_TradeDesc>
+  <PhobosTownShop_SoldOut>The {SHOP} has nothing left to trade until new stock comes in.</PhobosTownShop_SoldOut>
+</LanguageData>

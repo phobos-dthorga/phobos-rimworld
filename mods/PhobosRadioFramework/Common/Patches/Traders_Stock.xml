@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- Signals and Society's goods at the game's combat suppliers (docs/development/trade-stock.md, the owner's cards of 14 Dec 2026).
+  <!-- Signals and Society's goods at the game's combat suppliers, and its satellites at D'thorga Framework's parts trader's ship
+       (docs/development/trade-stock.md, the owner's cards of 14 Dec 2026).
        Moved here from D'thorga Framework's Traders_Tags.xml, which named these Defs with nothing to say they need this mod: Framework run
        without Signals and Society logged an error for each name. How many and how often are authored [A], a gameplay choice. -->
   <Operation Class="PatchOperationAdd">
@@ -62,6 +63,26 @@
           <li>PhobosRadio_MissileLongRange</li>
         </thingDefs>
         <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="PhobosTrader_PartsTraderShip"]/stockGenerators</xpath>
+    <value>
+      <!-- a satellite, or the missile that brings one down, about one visit in four (Signals and Society 0.476.0; the owner's card
+           ts-satellites: only D'thorga Framework's parts trader's ship sells them, no other trader) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_Satellite</li>
+          <li>PhobosRadio_SatelliteBigDish</li>
+          <li>PhobosRadio_SatelliteGeo</li>
+          <li>PhobosRadio_SatelliteLinear</li>
+          <li>PhobosRadio_SatelliteMail</li>
+          <li>PhobosRadio_SatelliteRecon</li>
+          <li>PhobosRadio_SatelliteTelescope</li>
+          <li>PhobosRadio_SatelliteMissile</li>
+        </thingDefs>
+        <countRange>-2~1</countRange>
       </li>
     </value>
   </Operation>

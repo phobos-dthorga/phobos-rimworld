@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.476.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.689.0.
+
+### Added
+
+- **Satellites can be bought from the parts trader's trade ship**, and from no other trader: about one visit in four it carries one
+  satellite, or the missile that brings one down.
+
 ## [0.475.3] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.4. The owner's answers to the bug hunt's questions of 14 Dec 2026.

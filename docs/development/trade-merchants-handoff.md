@@ -1,6 +1,6 @@
 # Hand-off: our own merchants, slice 5 of trade stock (15 Dec 2026)
 
-**Status (15 Dec 2026):** not started. Build slice 5 of [our goods at the world's traders](trade-stock.md): three merchants of our
+**Status (15 Dec 2026):** done: Framework 0.689.0 and Signals and Society 0.476.0, recorded in [the record](trade-stock.md), "What slice 5 built". It asked for slice 5 of [our goods at the world's traders](trade-stock.md): three merchants of our
 own, which also sell the satellites. The owner asked for this hand-off (15 Dec 2026): "Create a handoff for another session to begin
 Step #5, please, as this session has grown quite large."
 

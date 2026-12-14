@@ -1,0 +1,229 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Trade;
+
+/// <summary>
+/// A shop some towns keep beside their own trader (Framework 0.689.0; docs/development/trade-stock.md, slice 5, the owner's cards of
+/// 15 Dec 2026: "Second shop, built now", "1 town in 3"). The game gives each town one trader kind, picked from its ID; adding a kind to a
+/// faction's list would turn a share of its towns into that kind instead. A shop of this Def stands beside the town's own trader, so
+/// every town keeps what it had. Other modders add one with a Def: which factions' towns, which trader kind, one town in how many.
+/// </summary>
+public sealed class PhobosTownShopDef : Def
+{
+    /// <summary>What the shop stocks and buys: a trader kind that is in no faction's lists and never orbital.</summary>
+    public TraderKindDef? traderKind;
+    /// <summary>The factions whose towns may keep one.</summary>
+    public List<FactionDef> factions = new();
+    /// <summary>One town in so many keeps it [A], picked by <see cref="TownShopRule"/>; 1 for every town.</summary>
+    public int oneTownIn = 3;
+
+    /// <summary>Whether this town keeps the shop now: a faction of its list, not the player's, and picked by the rule.</summary>
+    public bool KeptAt(Settlement town) =>
+        traderKind != null && town.Faction is { IsPlayer: false } faction && factions.Contains(faction.def) && TownShopRule.Keeps(town.ID, defName, oneTownIn);
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (traderKind == null) yield return "has no traderKind";
+        else if (traderKind.orbital) yield return $"traderKind {traderKind.defName} is orbital: a town's shop needs a trader kind of the ground";
+        if (factions.Count == 0) yield return "names no factions";
+        if (oneTownIn < 1) yield return "oneTownIn is below 1";
+    }
+}
+
+/// <summary>
+/// One town's shop: the game's own town trader, with the shop's kind (Framework 0.689.0). Everything else is the game's: the stock it
+/// makes and keeps 30 days, what it buys, how a caravan's goods change hands (with any other mod's patches on that), and how it is saved.
+/// The kind it answers is set by <see cref="Patch_SettlementTraderTracker_TraderKind_TownShop"/>, as the game reads it from the town.
+/// </summary>
+public sealed class TownShop : Settlement_TraderTracker
+{
+    public PhobosTownShopDef? def;
+
+    /// <summary>For loading: the town is passed in, the shop's Def read back.</summary>
+    public TownShop(Settlement settlement) : base(settlement) { }
+
+    public TownShop(Settlement settlement, PhobosTownShopDef def) : base(settlement) => this.def = def;
+
+    public TraderKindDef? Kind => def?.traderKind;
+
+    public override string TraderName =>
+        "PhobosTownShop_TraderName".Translate((def?.LabelCap ?? "").Named("SHOP"), settlement.LabelCap.Named("TOWN"));
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Defs.Look(ref def, "PhobosTownShopDef");
+    }
+}
+
+/// <summary>
+/// The game reads a town trader's kind from its town's faction, a property with no way to change it: a postfix gives a shop of ours its
+/// own kind, so the game's stock, prices and trade work for it unchanged. Every other town trader is untouched. <b>Cost:</b> one type test.
+/// </summary>
+[HarmonyPatch(typeof(Settlement_TraderTracker), nameof(Settlement_TraderTracker.TraderKind), MethodType.Getter)]
+public static class Patch_SettlementTraderTracker_TraderKind_TownShop
+{
+    public static void Postfix(Settlement_TraderTracker __instance, ref TraderKindDef __result)
+    {
+        if (__instance is TownShop shop) __result = shop.Kind!;
+    }
+}
+
+/// <summary>
+/// The go-between the game's trade window opens on for a shop (Framework 0.689.0): the town's faction and price seed, the shop's kind,
+/// stock and name. Built as the game's town is a trader, by passing each question to its tracker.
+/// </summary>
+public sealed class TownShopTrader : ITrader
+{
+    readonly TownShop shop;
+
+    public TownShopTrader(TownShop shop) => this.shop = shop;
+
+    public TownShop Shop => shop;
+
+    public TraderKindDef TraderKind => shop.TraderKind;
+
+    public IEnumerable<Thing> Goods => shop.StockListForReading;
+
+    /// <summary>The town's seed, mixed with the shop's own, so the shop's prices are not the town trader's.</summary>
+    public int RandomPriceFactorSeed => Gen.HashCombineInt(shop.RandomPriceFactorSeed, (int)TownShopRule.StableHash(shop.def?.defName ?? ""));
+
+    public string TraderName => shop.TraderName;
+
+    public bool CanTradeNow => shop.CanTradeNow && !shop.settlement.Destroyed;
+
+    public float TradePriceImprovementOffsetForPlayer => shop.TradePriceImprovementOffsetForPlayer;
+
+    public Faction Faction => shop.settlement.Faction;
+
+    public TradeCurrency TradeCurrency => TraderKind.tradeCurrency;
+
+    public IEnumerable<Thing> ColonyThingsWillingToBuy(Pawn playerNegotiator) => shop.ColonyThingsWillingToBuy(playerNegotiator);
+
+    public void GiveSoldThingToTrader(Thing toGive, int countToGive, Pawn playerNegotiator) => shop.GiveSoldThingToTrader(toGive, countToGive, playerNegotiator);
+
+    public void GiveSoldThingToPlayer(Thing toGive, int countToGive, Pawn playerNegotiator) => shop.GiveSoldThingToPlayer(toGive, countToGive, playerNegotiator);
+}
+
+public class WorldObjectCompProperties_PhobosTownShops : WorldObjectCompProperties
+{
+    public WorldObjectCompProperties_PhobosTownShops() => compClass = typeof(WorldObjectComp_PhobosTownShops);
+}
+
+/// <summary>
+/// A town's shops of ours (Framework 0.689.0), saved with the town, so they go when it goes. Holds only shops a caravan has been offered;
+/// a town with none holds nothing. Presentation only: every change goes through <see cref="TownShops"/>.
+/// </summary>
+[StaticConstructorOnStartup]
+public class WorldObjectComp_PhobosTownShops : WorldObjectComp
+{
+    /// <summary>The game's own trade button, which exists in every install.</summary>
+    static readonly Texture2D TradeIcon = ContentFinder<Texture2D>.Get("UI/Commands/Trade");
+
+    internal List<TownShop>? shops;
+
+    public Settlement? Town => parent as Settlement;
+
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
+    {
+        if (Town is not { } town || CaravanVisitUtility.SettlementVisitedNow(caravan) != town) yield break;
+        foreach (TownShop shop in TownShops.At(town))
+        {
+            TraderKindDef kind = shop.TraderKind;
+            Pawn? negotiator = BestCaravanPawnUtility.FindBestNegotiator(caravan, town.Faction, kind);
+            var trade = new Command_Action
+            {
+                defaultLabel = "PhobosTownShop_Trade".Translate(shop.def!.label.Named("SHOP")),
+                defaultDesc = "PhobosTownShop_TradeDesc".Translate(shop.def!.label.Named("SHOP"), town.LabelCap.Named("TOWN")),
+                icon = TradeIcon,
+                action = () => TownShops.Open(shop, negotiator!),
+            };
+            if (TownShops.Refusal(shop, caravan, negotiator) is { } why) trade.Disable(why);
+            yield return trade;
+        }
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Collections.Look(ref shops, "PhobosTownShops", LookMode.Deep, parent);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) TownShops.DropUnknown(this);
+    }
+}
+
+/// <summary>
+/// The towns' shops (Framework 0.689.0): which a town keeps now, opening one's trade window, and why one cannot be traded with.
+/// <para><b>Cost:</b> nothing until a caravan stands at a town; then, while it is selected, a look over the shop Defs (one today) each
+/// frame its buttons are drawn. A shop's stock is made when its window first opens, as the game makes a town's.</para>
+/// </summary>
+public static class TownShops
+{
+    static List<PhobosTownShopDef>? defs;
+
+    static List<PhobosTownShopDef> Defs => defs ??= DefDatabase<PhobosTownShopDef>.AllDefsListForReading.Where(static def => def.traderKind != null).ToList();
+
+    /// <summary>The shops this town keeps now, made on first asking; a shop the town no longer keeps (its faction changed) is closed.</summary>
+    public static IReadOnlyList<TownShop> At(Settlement town)
+    {
+        if (town.GetComponent<WorldObjectComp_PhobosTownShops>() is not { } comp) return [];
+        List<TownShop>? shops = comp.shops;
+        if (shops != null)
+            for (int i = shops.Count - 1; i >= 0; i--)
+                if (shops[i].def is not { } def || !def.KeptAt(town)) Close(shops, i);
+        foreach (PhobosTownShopDef def in Defs)
+        {
+            if (!def.KeptAt(town) || (shops != null && shops.Any(shop => shop.def == def))) continue;
+            (comp.shops ??= new List<TownShop>()).Add(new TownShop(town, def));
+            shops = comp.shops;
+        }
+        if (shops != null)
+            foreach (TownShop shop in shops) shop.TraderTrackerTick(); // the game's own expiry of old stock, run when looked at instead of each tick
+        return (IReadOnlyList<TownShop>?)shops ?? [];
+    }
+
+    /// <summary>Why this caravan cannot trade with the shop now, in the player's words; null when it can. The same reasons as the town's own button.</summary>
+    public static string? Refusal(TownShop shop, Caravan caravan, Pawn? negotiator)
+    {
+        TraderKindDef kind = shop.TraderKind;
+        if (negotiator == null)
+        {
+            if (kind.permitRequiredForTrading != null && !caravan.PawnsListForReading.Any(pawn => pawn.royalty != null && pawn.royalty.HasPermit(kind.permitRequiredForTrading, shop.settlement.Faction)))
+                return "CommandTradeFailNeedPermit".Translate(kind.permitRequiredForTrading.LabelCap);
+            return "CommandTradeFailNoNegotiator".Translate();
+        }
+        if (negotiator.skills?.GetSkill(SkillDefOf.Social).TotallyDisabled == true) return "CommandTradeFailSocialDisabled".Translate();
+        if (!shop.CanTradeNow) return "PhobosTownShop_SoldOut".Translate(shop.def!.label.Named("SHOP"));
+        return null;
+    }
+
+    /// <summary>Opens the game's trade window on the shop.</summary>
+    public static void Open(TownShop shop, Pawn negotiator)
+    {
+        if (Refusal(shop, negotiator.GetCaravan(), negotiator) != null) return;
+        Find.WindowStack.Add(new Dialog_Trade(negotiator, new TownShopTrader(shop)));
+        if (Seen.Wants("framework.town-shop", negotiator, shop.def!.defName)) Seen.Note("framework.town-shop", negotiator, shop.settlement.LabelCap, shop.def!.defName);
+    }
+
+    /// <summary>After a load: a shop whose Def is gone (a mod removed) is closed, its stock with it.</summary>
+    internal static void DropUnknown(WorldObjectComp_PhobosTownShops comp)
+    {
+        if (comp.shops == null) return;
+        for (int i = comp.shops.Count - 1; i >= 0; i--)
+            if (comp.shops[i] == null || comp.shops[i].def?.traderKind == null) Close(comp.shops, i);
+        if (comp.shops.Count == 0) comp.shops = null;
+    }
+
+    static void Close(List<TownShop> shops, int index)
+    {
+        shops[index]?.TryDestroyStock();
+        shops.RemoveAt(index);
+    }
+}
