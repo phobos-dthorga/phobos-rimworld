@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "note": "How a Workshop picture tile with no picture is asked of a night run (phobos-modkit workshop-cards request, 1.253.0; D'thorga Companion's Pictures tab). Taken from night 31's entries, which a session wrote by hand on 14 Dec 2026. Writing a request never starts a run: the run waits for the owner's go (art-run.py night), and its tries reach the Picks page through review_cards.py. A tile's subject is typed in plain shapes (assets/AGENTS.md), never made from its label. references: style references are taken from the same card list's other tile icons, then fallbackReferences.",
+  "requests": "assets/phobos-previews/requests",
+  "file": "night-{night}-workshop.json",
+  "name": "n{night}-{slug}",
+  "tries": "assets/phobos-previews/generated/{name}/{name}-[0-9]*.png",
+  "shipsAs": "{folder}/pictures/{slug}.png",
+  "size": 128,
+  "references": 2,
+  "fallbackReferences": [
+    "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+    "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "entry": {
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "width": 1024,
+    "height": 1024,
+    "seeds": ["{night}01", "{night}02", "{night}03", 11],
+    "lora": "phobos-private-house-v2.safetensors"
+  },
+  "prompt": "phobosdthorga, {Subject}. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); worded by its plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+}

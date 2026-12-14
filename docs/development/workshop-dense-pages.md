@@ -53,7 +53,11 @@ was first on 30 Nov and keeps its three cards.
 1. Draft the page's `workshop/<Mod>/cards.json` tiles from the README and the shipped textures (no GPU).
 2. Draw it into a scratch folder and show the owner (Picks page or a card).
 3. Gaps go into the next night request (`assets/phobos-previews/requests/night-NN-workshop.json`, local icons; `.local/art/night-NN.json`
-   step), scenes to the paid route under its rules (dry run, cap, two tries, owner picks).
+   step), scenes to the paid route under its rules (dry run, cap, two tries, owner picks). **Since 15 Dec 2026 the Companion's
+   Pictures tab writes these entries** (Companion 0.180.0, phobos-modkit 1.253.0 `workshop-cards request`), from the owner's typed
+   subject and `config/workshop-night.json`, which holds night 31's engine, seeds, house model and prompt wording; each entry carries
+   `art_plan.tile` and `art_plan.ships_as`, so `ship_picks.py` ships a pick into `workshop/<Mod>/pictures/` and `workshop-cards fill`
+   names it as the tile's icon. Writing a request never starts a run. A better prompt wording or style reference goes into that file.
 4. After picks: draw into `workshop/<Mod>/images`, add the `[img]` lines and their text twins to `page.bbcode`.
 
 ## Next: a Companion Pictures tab (owner's yes, 14 Dec 2026)
