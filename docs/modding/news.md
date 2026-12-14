@@ -29,6 +29,10 @@ for word from its files. The design is [docs/development/mod-news.md](../develop
   section's `heading`, `text` and `lines`, each link's `label`).
 - **These names are promised from Framework 0.611.0** ([stability](stability.md)): `PhobosNewsDef`, `PhobosNewsSection` and
   `PhobosNewsLink`, their XML fields and what they mean. A field may be added.
+- **Text for other modders goes in `modderSections`** (Framework 0.681.0): the same shape as `sections`, shown on the window's own
+  **For modders** tab, which appears only on a page that has some.
+- **Your news can be made from your changelog** (Framework 0.681.0, phobos-modkit 1.244.0): see
+  [News from your changelog](#news-from-your-changelog) below. You then never write update news by hand.
 
 ## Your first piece of news
 
@@ -118,9 +122,24 @@ Smaller news waits in the archive and never opens by itself:
 | `revision` | Raise it to show the news again to players who read it | `1` |
 | `banner` | A picture across the top: a texture path under your mod's `Textures` folder, such as `YourMod/NewsBanner` for `Textures/YourMod/NewsBanner.png`. About 1000 by 400 pixels suits the window; it is shown no taller than 230 | Your mod's `About/Preview.png`, or no picture |
 | `sections` | Headed parts: `heading`, `text` and `lines`, each optional, but a section needs `text` or `lines` | Nothing |
+| `modderSections` | The same as `sections`, shown only on the **For modders** tab (Framework 0.681.0) | No For modders tab |
 | `links` | Buttons that open a page: `label` and an `http` or `https` `url` | No buttons |
 
 Text may use the game's rich text, such as `<b>bold</b>` and `<i>italic</i>`, written in XML as `&lt;b&gt;bold&lt;/b&gt;`.
+
+## News from your changelog
+
+**The welcome kit's generator writes your news from your `CHANGELOG.md`** (phobos-modkit 1.244.0's `rimworld-welcome`; D'thorga's own
+mods have it done at every install and upload). It reads a Keep a Changelog file (`## [1.2.0] - 2026-12-14`, then `### Added`,
+`### Changed`, `### Fixed` and the like) and writes one `PhobosNewsDef` a version into `Defs/PhobosWorkshopNews.xml`:
+
+- **The headline is the bold opening of the version's first Added item**, else its first Changed, else its first Fixed: start each
+  item with a short bold sentence a player understands.
+- **A "For modders" section**, or an item opening "For modders:", goes to `modderSections`, for the For modders tab.
+- Only the newest version opens by itself; the older ones wait in the archive. `--check` says whether the file is current, so a
+  build script can refuse a stale one.
+
+How to run it, and every option: [the welcome kit's guide](https://github.com/phobos-dthorga/phobos-modkit/blob/main/docs/welcome-kit.md).
 
 ## Checking your news without the game
 

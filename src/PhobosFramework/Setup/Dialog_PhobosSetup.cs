@@ -52,6 +52,8 @@ public class Dialog_PhobosSetup : KitDialog
     readonly KitScroll contentScroll = new();
     readonly HashSet<string> detailsShown = new();
     readonly HashSet<string> tieInGroupsOpen = new();
+    /// <summary>The cards whose What it does list is open (Framework 0.681.0), by defName; shut to start, as the tie-ins are.</summary>
+    readonly HashSet<string> featuresOpen = new();
     string current = Welcome;
     int lastIndex;
 
@@ -205,8 +207,49 @@ public class Dialog_PhobosSetup : KitDialog
         return y;
     }
 
-    /// <summary>A mod's card: its preview beside its title, what it does, and a button for its guide.</summary>
-    static float DrawCard(float width, float y, PhobosSetupPageDef card)
+    /// <summary>A mod's card: its preview beside its title, what it does, and a button for its guide; then, folded, its list of features.</summary>
+    float DrawCard(float width, float y, PhobosSetupPageDef card)
+    {
+        float bottom = DrawCardTop(width, y, card);
+        List<PhobosSetupFeature> features = SetupWizard.FeaturesOf(card);
+        return features.Count == 0 ? bottom : DrawFeatures(width, bottom + 4f, card, features);
+    }
+
+    /// <summary>The folded list of what a card's mod does (Framework 0.681.0, the welcome kit), grouped as its Workshop page groups them.</summary>
+    float DrawFeatures(float width, float y, PhobosSetupPageDef card, List<PhobosSetupFeature> features)
+    {
+        bool open = featuresOpen.Contains(card.defName);
+        var bar = new Rect(0f, y, width, KitRows.SectionHeight);
+        y = KitRows.SectionBar(y, width, null, (open ? "- " : "+ ") + "PhobosFramework_SetupFeatures".Translate(), features.Count.ToString());
+        TooltipHandler.TipRegion(bar, "PhobosFramework_SetupFeaturesDesc".Translate(card.LabelCap.Named("MOD")));
+        if (Widgets.ButtonInvisible(bar))
+        {
+            if (open) featuresOpen.Remove(card.defName);
+            else
+            {
+                featuresOpen.Add(card.defName);
+                if (Seen.Wants("framework.setup-features"))
+                    Seen.Note("framework.setup-features", null, card.defName, values: new[] { new KeyValuePair<string, double>("features", features.Count) });
+            }
+        }
+        if (!open) return y;
+        string? group = null;
+        foreach (PhobosSetupFeature feature in features)
+        {
+            if (!feature.group.NullOrEmpty() && feature.group != group)
+            {
+                group = feature.group;
+                y += 4f;
+                y += KitText.Quiet(new Rect(0f, y, width, 24f), group!);
+            }
+            string line = feature.text.NullOrEmpty() ? "<b>" + feature.label + "</b>" : "<b>" + feature.label + "</b>: " + feature.text;
+            Widgets.Label(new Rect(4f, y, 14f, 24f), "•");
+            y = Label(18f, y, width - 18f, line) + 2f;
+        }
+        return y + 4f;
+    }
+
+    static float DrawCardTop(float width, float y, PhobosSetupPageDef card)
     {
         Texture2D? picture = card.modContentPack?.ModMetaData?.PreviewImage;
         float textX = picture != null ? PictureWidth + ColumnGap : 0f;

@@ -25,6 +25,9 @@
   <PhobosFramework_SetupFoundStandsDownDesc>Where the other mod does the same thing, ours steps back and leaves it to theirs.</PhobosFramework_SetupFoundStandsDownDesc>
   <PhobosFramework_SetupGuide>Read its player guide</PhobosFramework_SetupGuide>
   <PhobosFramework_SetupGuideDesc>Opens this mod's chapter of the player guide in your web browser.</PhobosFramework_SetupGuideDesc>
+  <!-- Framework 0.681.0, the welcome kit: a card's folded list of what its mod does. -->
+  <PhobosFramework_SetupFeatures>What it does</PhobosFramework_SetupFeatures>
+  <PhobosFramework_SetupFeaturesDesc>Click to show or hide what {MOD} does, as its Workshop page lists it.</PhobosFramework_SetupFeaturesDesc>
 
   <PhobosFramework_SetupStyleTitle>How do you like to play?</PhobosFramework_SetupStyleTitle>
   <PhobosFramework_SetupStyleText>Your answer picks a first answer to each question that follows, unless you have already chosen its settings; you can change any of them. Picking a style here changes every answer you have not picked yourself in this window.</PhobosFramework_SetupStyleText>

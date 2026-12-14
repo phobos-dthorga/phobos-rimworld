@@ -19,6 +19,36 @@ public class PhobosSetupPageDef : Def
 }
 
 /// <summary>
+/// What a mod does, as a list on its setup card (Framework 0.681.0, the welcome kit: docs/modding/welcome-kit.md). Write it by hand, or let
+/// the welcome kit's generator make it from your Workshop page's What it does list (our mods' is generated at every build and upload).
+/// It joins the card named by <c>card</c>, or, without one, the first card of the mod it comes from. A change here never shows the card
+/// to a player again: raise the card's <c>version</c> for that.
+/// </summary>
+public class PhobosSetupFeaturesDef : Def
+{
+    /// <summary>The card the list joins; none: the first card (by order) of the mod this Def is in.</summary>
+    public PhobosSetupPageDef? card;
+    /// <summary>The features, in order.</summary>
+    public System.Collections.Generic.List<PhobosSetupFeature> features = new();
+
+    public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (features.Count == 0) yield return "lists no features";
+        for (int i = 0; i < features.Count; i++)
+            if (features[i].label.NullOrEmpty()) yield return "feature " + i + " has no label";
+    }
+}
+
+/// <summary>One thing a mod does: a short label, the text after it, and the group it is listed under (all but the label optional).</summary>
+public class PhobosSetupFeature
+{
+    [MustTranslate] public string? group;
+    [MustTranslate] public string? label;
+    [MustTranslate] public string? text;
+}
+
+/// <summary>
 /// One thing a mod of ours does with another author's mod, as the setup wizard tells it (round two; the owner's card of 10 Dec 2026, "every
 /// tie-in, one line"). It is shown only while every mod it names is loaded; put it inside the tie-in's own <c>Mods/&lt;Other&gt;/</c> folder
 /// and the mod's <c>LoadFolders.xml</c> loads it only then. <c>description</c> is the one plain line; the other mod's name comes from the

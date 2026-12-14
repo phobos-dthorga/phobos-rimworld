@@ -171,6 +171,7 @@
   <PhobosRadio_RelayTakeDown>Take the {KIND} down</PhobosRadio_RelayTakeDown>
   <PhobosRadio_RelayTakeDownDesc>Take this {KIND} down for good. Calls no longer pass through it.</PhobosRadio_RelayTakeDownDesc>
   <PhobosRadio_RelayTakenDown>{MAST} was taken down.</PhobosRadio_RelayTakenDown>
+  <PhobosRadio_RelayNamed>{KIND} {WHERE}</PhobosRadio_RelayNamed>
   <PhobosRadio_RelayInspect>A relay mast, {METRES} m: passes radio calls on toward home.</PhobosRadio_RelayInspect>
   <PhobosRadio_RelayBuildGizmo>Put up a relay mast</PhobosRadio_RelayBuildGizmo>
   <PhobosRadio_RelayBuildGizmoDesc>Put up a small solar relay mast here, {METRES} m tall, from {STEEL} steel and {COMPONENTS} components in the convoy's cargo. It passes radio calls on toward home for any convoy of yours in reach of it, until it is taken down. The convoy must stop.</PhobosRadio_RelayBuildGizmoDesc>

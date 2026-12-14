@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.469.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Each relay mast is named for where it stands** (the owner's report of 14 Dec 2026: a letter from "Relay mast" with eight of them up):
+  "Relay mast 60 km north of Fenit", from the nearest town, so a letter, its postmark, a message and the world map say which mast it
+  is. The name follows the towns as they come and go, looked at once a day. Agent's choice of wording, for the owner to revise.
+
 ## [0.469.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.678.0.

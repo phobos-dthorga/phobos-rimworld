@@ -734,6 +734,7 @@
     "2495": [{"key": "radio.economy-measured", "variant": "held", "expect": {"silver": "> 0", "hours": "> 0"}}],
     "2509": {"parts": {"turned back": [{"key": "radio.sea-radar-warned", "variant": "turned back", "expect": {"marginDb": ">= 0", "tiles": "<= 12"}}], "ran on": [{"key": "radio.sea-radar-warned", "variant": "ran on", "expect": {"marginDb": ">= 0", "tiles": "<= 12"}}]}},
     "2510": [{"key": "radio.economy-measured", "variant": "warned home", "expect": {"silver": "> 0", "hours": "> 0"}}],
+    "2511": {"parts": {"a page made from a changelog": [{"key": "framework.news-from-changelog", "detail": "PhobosWorkshopNews_*"}], "the For modders tab": ["framework.news-for-modders"], "a card's What it does list": [{"key": "framework.setup-features", "expect": {"features": "> 0"}}]}},
     "2483": {"parts": {"crude in": [{"key": "framework.plant-linked", "variant": "Rimefeller:crude in"}], "chemfuel out": [{"key": "framework.plant-linked", "variant": "Rimefeller:chemfuel out"}], "carried out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_CrudeColumn"}]}},
     "2462": {"parts": {"letter": ["radio.meteor-shower-letter"], "a shower": [{"key": "radio.meteor-open", "variant": "shower"}]}},
     "2460": {"parts": {"lightning": [{"key": "radio.launch-hold", "variant": "Lightning"}], "wind": [{"key": "radio.launch-hold", "variant": "Wind"}], "cold": [{"key": "radio.launch-hold", "variant": "Cold"}]}},

@@ -33,6 +33,10 @@ backups does (phobos-modkit's installs.tidy). A failure there is reported and th
 Installing D'thorga Framework also writes TestRows.tsv into the installed copy, never the repository's mod folder (seen-in-play
 checks, E8, 18 Nov 2026): the test rows still waiting for the owner and the notes that stand for each, for the Framework's dev-mode
 test-moment message. A Workshop copy has none and shows no message.
+
+Every install also writes the welcome kit's files into the installed copy (kit 1.244.0, owner, 14 Dec 2026): Defs/PhobosWorkshopNews.xml,
+the in-game news worked out from the changelog and the catalogue's upload history, and Defs/PhobosSetupFeatures.xml, the setup card's
+features from the mod's Workshop page. The same files an upload carries; never in the repository's mod folder.
 """
 import argparse
 import datetime as _dt
@@ -301,6 +305,7 @@ def deploy(mod, game, apply, root=ROOT, backups=BACKUPS, running=game_running, l
         if kept:
             log(f'  kept {kept} encoded textures from the previous install: their pictures are unchanged')
     write_install_record(target, mod, root, log)
+    write_welcome_files(target, mod, root, log)
     if mod == TEST_ROWS_MOD:
         write_test_rows(target, root, log)
     return len(files)
@@ -368,6 +373,41 @@ def write_install_record(target, mod, root=ROOT, log=print, settings_file=SETTIN
 
 
 INSTALL_RECORD = 'InstallRecord.json'
+
+
+def welcome_files(mod, root=ROOT):
+    """
+    The welcome kit's files for one mod (kit 1.244.0): its in-game news, one page per Workshop upload and one for what came since,
+    and its setup card's features from its Workshop page, as {path in the mod: bytes}. The same files an upload carries, worked out
+    from the changelog, the catalogue's upload history and the page; never committed. Empty for a mod the catalogue does not list.
+    """
+    from phobos_modkit.games import publish_adapters
+    from phobos_modkit.steam.publish import welcome_files as welcome
+    from phobos_modkit.steam.publish.project import Project
+    project = Project.load(root, publish_adapters(), validate=False)
+    if mod not in project.mods:
+        return {}
+    return welcome.generated(project, mod)
+
+
+def write_welcome_files(target, mod, root=ROOT, log=print, make=welcome_files):
+    """
+    Writes the welcome kit's files into the installed copy, never the repository's mod folder, so the news and the setup card
+    an install shows are the ones its upload would. A failure is reported, never raised: the install stands without them.
+    Returns how many files it wrote.
+    """
+    try:
+        files = make(mod, root)
+        for relative, data in sorted(files.items()):
+            destination = Path(target) / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+    except Exception as error:  # noqa: BLE001 (the install itself has succeeded; these only feed the news and the setup card)
+        log(f'  the in-game news and setup card features could not be written ({error})')
+        return 0
+    if files:
+        log('  wrote ' + ', '.join(sorted(files)) + ': the in-game news and the setup card\'s features')
+    return len(files)
 
 
 # The test-moment message's rows (seen-in-play checks, E8): read by D'thorga Framework's Rules/TestRowsRule from its installed folder.

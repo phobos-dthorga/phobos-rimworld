@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.681.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **The News window shows every update of every D'thorga mod, as its Workshop change notes say** (the owner's ask of 14 Dec 2026).
+  Each mod's news is now worked out from its changelog at install and at upload, so it can never fall behind: one page for each
+  upload made, kept in the archive, and one page for what came since, which opens by itself on the main menu. Untick Show a mod's
+  big news when it updates to keep it closed.
+- **A For modders tab in the News window** (the owner's card, "a separate tab"): what an update changed for other modders sits
+  there, out of the players' way. The tab shows only on a page that has some.
+- **What it does, on each mod's setup card**: a folded list of what the mod does, as its Workshop page lists it. Click the heading to
+  open it.
+
+### For modders
+
+- PhobosNewsDef gains modderSections, the same shape as sections. A new PhobosSetupFeaturesDef (card, features: group, label, text)
+  lists what a mod does on its setup card; with no card named, it joins the mod's first card. Both can be written by hand, or made by
+  the welcome kit's generator from a changelog and a Workshop page (phobos-modkit 1.244.0, rimworld-welcome).
+
+### Save compatibility
+
+- Safe both ways. Nothing is saved; the news window's read marks are kept as before.
+
 ## [0.680.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

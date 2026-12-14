@@ -18,4 +18,9 @@
   <PhobosNews_All>All news</PhobosNews_All>
   <PhobosNews_AllDesc>Lists every piece of news, to go straight to one.</PhobosNews_AllDesc>
   <PhobosNews_AllEntry>{MOD}: {HEADLINE} ({VERSION})</PhobosNews_AllEntry>
+  <!-- Framework 0.681.0, the welcome kit: the tabs on a page that has news for modders. -->
+  <PhobosNews_ViewPlayers>What's new</PhobosNews_ViewPlayers>
+  <PhobosNews_ViewPlayersDesc>What changed for you as a player.</PhobosNews_ViewPlayersDesc>
+  <PhobosNews_ViewModders>For modders</PhobosNews_ViewModders>
+  <PhobosNews_ViewModdersDesc>What changed for other modders who build on this mod: names, fields and rules in its code and Defs.</PhobosNews_ViewModdersDesc>
 </LanguageData>

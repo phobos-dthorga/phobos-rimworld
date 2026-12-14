@@ -25,6 +25,11 @@ public class PhobosNewsDef : Def
     [NoTranslate] public string? banner;
     /// <summary>The headed parts of the news, in order.</summary>
     public List<PhobosNewsSection> sections = new();
+    /// <summary>
+    /// Headed parts for other modders (Framework 0.681.0, the welcome kit): shown on the window's For modders tab, which appears only when
+    /// a piece of news has some. The welcome kit's generator fills it from a changelog's For modders sections.
+    /// </summary>
+    public List<PhobosNewsSection> modderSections = new();
     /// <summary>Buttons in the window's top line that open a page in the browser: your mod's Workshop page, its source, its guide.</summary>
     public List<PhobosNewsLink> links = new();
 
@@ -32,18 +37,22 @@ public class PhobosNewsDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (label.NullOrEmpty()) yield return "has no label: the headline the news window shows";
-        if (description.NullOrEmpty() && sections.Count == 0) yield return "says nothing: give it a description or a section";
+        if (description.NullOrEmpty() && sections.Count == 0 && modderSections.Count == 0) yield return "says nothing: give it a description or a section";
         if (revision < 1) yield return "has a revision below 1";
-        for (int i = 0; i < sections.Count; i++)
-        {
-            PhobosNewsSection section = sections[i];
-            if (section.text.NullOrEmpty() && section.lines.Count == 0) yield return "section " + i + " (" + (section.heading ?? "no heading") + ") has no text and no lines";
-        }
+        foreach (string error in SectionErrors(sections, "section")) yield return error;
+        foreach (string error in SectionErrors(modderSections, "modder section")) yield return error;
         foreach (PhobosNewsLink link in links)
         {
             if (link.label.NullOrEmpty()) yield return "has a link with no label";
             if (!PhobosNewsLink.IsWebAddress(link.url)) yield return "has a link that is not an http or https address: " + (link.url ?? "(none)");
         }
+    }
+
+    static IEnumerable<string> SectionErrors(List<PhobosNewsSection> list, string kind)
+    {
+        for (int i = 0; i < list.Count; i++)
+            if (list[i].text.NullOrEmpty() && list[i].lines.Count == 0)
+                yield return kind + " " + i + " (" + (list[i].heading ?? "no heading") + ") has no text and no lines";
     }
 }
 

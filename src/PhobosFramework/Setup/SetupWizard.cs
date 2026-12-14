@@ -50,6 +50,19 @@ public static class SetupWizard
             .ThenBy(p => p.modContentPack?.loadOrder ?? int.MaxValue)
             .ToList();
 
+    /// <summary>
+    /// What a card's mod does (Framework 0.681.0, the welcome kit): every features Def naming the card, and those naming none from the card's
+    /// mod when it is that mod's first card. Empty when there are none.
+    /// </summary>
+    public static List<PhobosSetupFeature> FeaturesOf(PhobosSetupPageDef card)
+    {
+        bool first = Cards().FirstOrDefault(c => c.modContentPack == card.modContentPack) == card;
+        return DefDatabase<PhobosSetupFeaturesDef>.AllDefsListForReading
+            .Where(f => f.card == card || (f.card == null && first && f.modContentPack != null && f.modContentPack == card.modContentPack))
+            .SelectMany(f => f.features)
+            .ToList();
+    }
+
     /// <summary>The tie-ins whose every other mod is loaded, by our mod's load order.</summary>
     public static List<PhobosTieInDef> TieIns() =>
         DefDatabase<PhobosTieInDef>.AllDefsListForReading

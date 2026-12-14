@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
@@ -77,10 +78,32 @@ public sealed class Window_PhobosNews : KitDialog
         Widgets.DrawLineHorizontal(body.x, y, body.width);
         y += Gap;
 
+        // Framework 0.681.0 (the welcome kit): a For modders tab, only on a page that has modder sections.
+        bool forModders = false;
+        if (news.modderSections.Count > 0)
+        {
+            forModders = KitViews.Strip(new Rect(body.x, y, body.width, KitViews.Height), ViewStrip, Views()) == ModdersView;
+            y += KitViews.Height + Gap;
+            if (forModders) Seen.Note("framework.news-for-modders", null, news.defName);
+        }
+        if (news.defName.StartsWith(GeneratedPrefix, StringComparison.Ordinal)) Seen.Note("framework.news-from-changelog", null, news.defName);
+
         var foot = new Rect(body.x, body.yMax - FootHeight, body.width, FootHeight);
-        DrawPage(new Rect(body.x, y, body.width, foot.y - Gap - y), news);
+        DrawPage(new Rect(body.x, y, body.width, foot.y - Gap - y), news, forModders);
         DrawFoot(foot);
     }
+
+    const string ViewStrip = "framework.news";
+    /// <summary>The defName every page the welcome kit makes from a changelog starts with (PhobosWorkshopNews_Mod_version).</summary>
+    const string GeneratedPrefix = "PhobosWorkshopNews_";
+    const string PlayersView = "players";
+    const string ModdersView = "modders";
+
+    static List<KitView> Views() => new()
+    {
+        new KitView(PlayersView, "PhobosNews_ViewPlayers".Translate(), "PhobosNews_ViewPlayersDesc".Translate()),
+        new KitView(ModdersView, "PhobosNews_ViewModders".Translate(), "PhobosNews_ViewModdersDesc".Translate()),
+    };
 
     static string VersionLine(PhobosNewsDef news)
     {
@@ -91,14 +114,14 @@ public sealed class Window_PhobosNews : KitDialog
         return hasDate ? news.date! : "";
     }
 
-    void DrawPage(Rect rect, PhobosNewsDef news)
+    void DrawPage(Rect rect, PhobosNewsDef news, bool forModders)
     {
         Rect view = scroll.Begin(rect);
         float y = 0f;
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft))
             y = Label(0f, y, view.width, news.LabelCap) + Gap;
-        if (!news.description.NullOrEmpty()) y = Label(0f, y, view.width, news.description) + Gap;
-        foreach (PhobosNewsSection section in news.sections)
+        if (!forModders && !news.description.NullOrEmpty()) y = Label(0f, y, view.width, news.description) + Gap;
+        foreach (PhobosNewsSection section in forModders ? news.modderSections : news.sections)
         {
             y += Gap;
             if (!section.heading.NullOrEmpty())

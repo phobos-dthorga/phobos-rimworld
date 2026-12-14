@@ -405,6 +405,33 @@ class TestRowsTests(unittest.TestCase):
         self.assertFalse((Path(ROOT) / 'mods' / deploy.TEST_ROWS_MOD / deploy.TEST_ROWS_FILE).exists())
 
 
+class WelcomeFilesTests(unittest.TestCase):
+    """The welcome kit's news and card features (kit 1.244.0), written into the installed copy at install, never committed."""
+
+    def test_every_mod_gets_its_news_and_its_card_features(self):
+        for mod in deploy.all_mods():
+            files = deploy.welcome_files(mod)
+            self.assertEqual(sorted(files), ['Defs/PhobosSetupFeatures.xml', 'Defs/PhobosWorkshopNews.xml'], mod)
+            self.assertIn(b'Phobos.Framework.News.PhobosNewsDef', files['Defs/PhobosWorkshopNews.xml'], mod)
+
+    def test_the_files_go_into_the_installed_copy_never_the_repository(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)
+            made = lambda mod, root: {'Defs/PhobosWorkshopNews.xml': b'<Defs/>'}
+            self.assertEqual(deploy.write_welcome_files(target, 'PhobosWeather', log=lambda *_: None, make=made), 1)
+            self.assertEqual((target / 'Defs' / 'PhobosWorkshopNews.xml').read_bytes(), b'<Defs/>')
+        for mod in deploy.all_mods():
+            self.assertFalse((Path(ROOT) / 'mods' / mod / 'Defs' / 'PhobosWorkshopNews.xml').exists(), mod)
+            self.assertFalse((Path(ROOT) / 'mods' / mod / 'Defs' / 'PhobosSetupFeatures.xml').exists(), mod)
+
+    def test_a_failure_is_reported_and_the_install_stands(self):
+        lines = []
+        def broken(mod, root):
+            raise ValueError('no catalogue')
+        self.assertEqual(deploy.write_welcome_files(Path('.'), 'PhobosWeather', log=lines.append, make=broken), 0)
+        self.assertIn('no catalogue', lines[0])
+
+
 class ToddsTests(unittest.TestCase):
     """deploy encodes the installed mods' textures with RimSort's todds and RimSort's own preset (owner, 13 Nov 2026)."""
 

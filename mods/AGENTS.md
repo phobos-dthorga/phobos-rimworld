@@ -69,6 +69,21 @@ for word; the root's rules apply here too.
 - Every change to a mod updates its `CHANGELOG.md` in the same commit, **in the form the shared
   `external/phobos-modkit/rules/changelogs.md` gives** (Unreleased, Draft and Released entries, its sections, no backticks or
   `>`; existing entries never moved, new ones short).
+- **A changelog is also the in-game news** (the owner, 14 Dec 2026: the News window "kept up-to-date with every" Workshop change; the
+  welcome kit, phobos-modkit 1.244.0, Framework 0.681.0). Each upload becomes one News page, worked out from the changelog, so:
+  - **the bold opening of a version's first Added item** (else its first Changed, else its first Fixed) **is that page's headline**:
+    make it a plain sentence a player understands;
+  - **what is only for other modders goes under a "For modders" heading** (or an item opening "For modders:"): it moves to the News
+    window's For modders tab, out of the players' way.
+- **Never hand-write update news, and never write or commit `Defs/PhobosWorkshopNews.xml` or `Defs/PhobosSetupFeatures.xml`** in a mod
+  of ours (git ignores them): `deploy.py` writes them into the installed copy and `workshop.py prepare` into the upload. A hand-written
+  `PhobosNewsDef` is only for a big feature, or something to do before carrying on with a colony. **See what a mod's news and card
+  will say with `python scripts/workshop.py welcome <Mod>`** (`show <Mod>` gives the short form).
+- **The bullets under a Workshop page's "What it does" are its setup card's features** (each bold lead is the bullet's label, a `[h3]`
+  above them its group): keep each lead short. **A setup card's `description` is one plain line**, since the features carry the detail;
+  raise a card's `version` only when existing players must see it again.
+- **The catalogue's `uploads` list is written by the uploader and `workshop.py uploads --backfill` only**, never by hand: it is how the
+  news knows which versions each upload carried.
 - Every mod has a README that opens with **Read this first (gotchas)**: requirements and load order,
   whether it is safe to add to and remove from a save, settings to decide before starting a colony, and
   whether it is tested in game. Follow `docs/development/player-language.md`.

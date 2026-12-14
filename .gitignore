@@ -57,3 +57,8 @@ workshop/*/releases/
 
 # The owner's own files, laid over installed mods by scripts/deploy.py and never committed (living economy WI3).
 /own/
+
+# The welcome kit's generated files (kit 1.244.0): written into installed copies by scripts/deploy.py and into an upload by
+# python scripts/workshop.py prepare, worked out from the changelog, the upload history and the Workshop page. Never committed.
+mods/*/Defs/PhobosWorkshopNews.xml
+mods/*/Defs/PhobosSetupFeatures.xml

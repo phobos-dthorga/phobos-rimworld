@@ -14,7 +14,8 @@
     ],
     "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/",
     "imageBaseAt": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/{ref}/",
-    "imageTag": "{mod}-v{version}"
+    "imageTag": "{mod}-v{version}",
+    "welcome": true
   },
   "mods": {
     "PhobosWeather": {
@@ -24,7 +25,27 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.3.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.2.1",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosChemistry": {
       "itemId": "3852217817",
@@ -33,7 +54,45 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.6.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.1.1",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.2.1",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.4.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosFactoryAdditions": {
       "itemId": "3852217986",
@@ -42,7 +101,33 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.19.1",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.17.1",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.17.2",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.19.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.19.1",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosFarming": {
       "itemId": "3852218068",
@@ -51,14 +136,234 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.16.2",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.12.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.12.1",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.13.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.15.1",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.16.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.16.1",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.16.2",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosFramework": {
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.680.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.529.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.531.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.533.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.534.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.541.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.545.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.551.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.553.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.557.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.559.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.563.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.564.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.568.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.578.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.582.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.585.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.594.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.607.0",
+          "date": "2026-12-11",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.619.1",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.620.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.628.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.632.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.650.0",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.658.0",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.659.1",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.661.1",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.669.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.672.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.680.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -67,7 +372,27 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.50.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.48.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.48.1",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.50.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosPatches": {
       "itemId": "3852218277",
@@ -76,7 +401,27 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.62.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.61.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.61.2",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.62.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosRadioFramework": {
       "itemId": "3852218405",
@@ -85,7 +430,171 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.469.0",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.315.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.322.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.323.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.330.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.333.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.341.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.344.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.350.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.355.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.363.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.369.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.378.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.380.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.382.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.386.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.395.0",
+          "date": "2026-12-11",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.404.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.405.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.411.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.418.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.438.0",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.450.0",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.450.1",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.452.1",
+          "date": "2026-12-13",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.459.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.464.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.469.0",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
@@ -94,7 +603,81 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.157.1",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.142.0",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.143.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.146.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.147.0",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.148.0",
+          "date": "2026-12-09",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.151.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.152.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.153.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.155.0",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.156.0",
+          "date": "2026-12-12",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.156.2",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.157.1",
+          "date": "2026-12-14",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     },
     "PhobosWaterTap": {
       "itemId": "3852218758",
@@ -103,7 +686,27 @@
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.4.1",
-      "uploadedVisibility": "private"
+      "uploadedVisibility": "private",
+      "uploads": [
+        {
+          "version": "0.3.1",
+          "date": "2026-12-07",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.3.2",
+          "date": "2026-12-08",
+          "news": "archive",
+          "visibility": "private"
+        },
+        {
+          "version": "0.4.1",
+          "date": "2026-12-10",
+          "news": "archive",
+          "visibility": "private"
+        }
+      ]
     }
   },
   "externalRequiredItems": [],

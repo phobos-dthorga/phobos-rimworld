@@ -455,6 +455,27 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     protected virtual bool WorthRaiding => true;
     /// <summary>Why it cannot be taken down now, besides what any mast holds, or null.</summary>
     protected virtual string? HoldsBack => null;
+    // Radio 0.469.1 (the owner's report of 14 Dec 2026: a letter from "Relay mast" with eight of them standing): its name says where it
+    // stands, "relay mast 60 km north of Fenit", so a letter, a postmark or the map's words tell one from another. Worked out once a game day,
+    // as towns come and go; the cost is a walk over the settlements then, and a tick comparison on every other read.
+    [Unsaved] string? name;
+    [Unsaved] int nameUntil;
+
+    /// <summary>Its kind and where it stands.</summary>
+    public override string Label
+    {
+        get
+        {
+            if (!Spawned || Find.TickManager is not { } ticks) return base.Label;
+            if (name == null || ticks.TicksGame >= nameUntil)
+            {
+                name = "PhobosRadio_RelayNamed".Translate(base.Label.Named("KIND"), WorldDistance.Where(Tile).Named("WHERE")).Resolve();
+                nameUntil = ticks.TicksGame + GenDate.TicksPerDay;
+            }
+            return name;
+        }
+    }
+
     /// <summary>Its first line in the inspect pane.</summary>
     protected virtual string WhatItIs => "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
 
