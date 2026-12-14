@@ -255,6 +255,8 @@ public partial class WorldObject_PhobosShip : WorldObject_PhobosRoadTraveller
         }
         bool inPort = Step == 0 && !homeward;
         nextSeaLook = Find.TickManager.TicksGame + (inPort ? SeaVoyageRule.WaitingLookHours : SeaVoyageRule.AtSeaLookHours) * GenDate.TicksPerHour;
+        // Her port gone (razed, or loaded as null once destroyed): she waits for it no longer, or she held there for good, taking a place at sea.
+        if (from == null && weatherbound) (weatherbound, weatherboundSince) = (false, -1);
         if (homeward || Way.Count < 2 || from == null) return;
         // LR52: by herself she sees OwnLookHours; a forecast heard in port reads further. Her own look is read first only where a forecast could
         // change her mind, so a wait it caused is told apart from one her own eyes would have called.

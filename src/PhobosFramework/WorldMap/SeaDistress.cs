@@ -66,6 +66,16 @@ public static class SeaDistress
 
     internal static Caravan? CaravanById(int id) => id < 0 ? null : Find.WorldObjects.Caravans.FirstOrDefault(c => c.ID == id);
 
+    /// <summary>One of a convoy's people (a boat is a pawn too), to know it again once it has gone into a map; -1 where it has none.</summary>
+    internal static int PawnOf(Caravan caravan) => caravan.PawnsListForReading.Count > 0 ? caravan.PawnsListForReading[0].thingIDNumber : -1;
+
+    /// <summary>
+    /// The colony's home a convoy that is gone went into: where its person (<see cref="PawnOf"/>) now stands, or null. A convoy steps onto its home's tile
+    /// and enters the map in the same call, so no look ever finds it standing there; looked at only once, when it is gone.
+    /// </summary>
+    internal static Settlement? HomeEntered(int pawnId) => pawnId < 0 ? null : Find.Maps.FirstOrDefault(map => map.IsPlayerHome && map.Parent is Settlement
+        && map.mapPawns.AllPawnsSpawned.Any(pawn => pawn.thingIDNumber == pawnId))?.Parent as Settlement;
+
     /// <summary>A settlement a caravan on this tile has brought her into: the colony's own, or a port of a side not hostile to the colony and held by
     /// its owner. Null where none.</summary>
     internal static Settlement? PortAt(PlanetTile tile) => Find.WorldObjects.SettlementAt(tile) is { } town
@@ -93,7 +103,7 @@ public sealed class GameComponent_PhobosSeaRescues : GameComponent
 {
     sealed class Aboard : IExposable
     {
-        public int caravanId = -1, factionId = -1, people, lastTile = -1;
+        public int caravanId = -1, factionId = -1, people, lastTile = -1, pawnId = -1;
         public string shipName = "";
 
         public void ExposeData()
@@ -102,6 +112,7 @@ public sealed class GameComponent_PhobosSeaRescues : GameComponent
             Scribe_Values.Look(ref factionId, "PhobosSea_Faction", -1);
             Scribe_Values.Look(ref people, "PhobosSea_People");
             Scribe_Values.Look(ref lastTile, "PhobosSea_LastTile", -1);
+            Scribe_Values.Look(ref pawnId, "PhobosSea_Pawn", -1);
             Scribe_Values.Look(ref shipName, "PhobosSea_ShipName", "");
         }
     }
@@ -118,7 +129,7 @@ public sealed class GameComponent_PhobosSeaRescues : GameComponent
     internal void Add(Caravan caravan, Faction faction, int people, string shipName)
     {
         if (people <= 0) return;
-        aboard.Add(new Aboard { caravanId = caravan.ID, factionId = faction.loadID, people = people, shipName = shipName, lastTile = caravan.Tile.tileId });
+        aboard.Add(new Aboard { caravanId = caravan.ID, factionId = faction.loadID, people = people, shipName = shipName, lastTile = caravan.Tile.tileId, pawnId = SeaDistress.PawnOf(caravan) });
     }
 
     public override void GameComponentTick()
@@ -130,11 +141,14 @@ public sealed class GameComponent_PhobosSeaRescues : GameComponent
             Caravan? caravan = SeaDistress.CaravanById(crew.caravanId);
             PlanetTile tile = caravan?.Tile ?? TileOf(crew);
             Settlement? town = tile.Valid ? Find.WorldObjects.SettlementAt(tile) : null;
+            // A convoy gone into the colony's map left from the tile before it (it steps on and enters at once): it landed them where its people now are.
+            if (caravan == null && SeaDistress.HomeEntered(crew.pawnId) is { } entered) town = entered;
             bool home = town != null && town.Faction == Faction.OfPlayer;
             bool friendly = town is { Faction: { } f } && !f.IsPlayer && !f.HostileTo(Faction.OfPlayer);
             if (caravan != null && !home && !friendly)
             {
                 crew.lastTile = caravan.Tile.tileId;
+                crew.pawnId = SeaDistress.PawnOf(caravan);
                 continue;
             }
             aboard.RemoveAt(i);
@@ -168,7 +182,7 @@ public partial class WorldObject_PhobosShip
     public const string LogInTrouble = "in trouble", LogMayday = "mayday", LogCrewTakenOff = "crew taken off", LogStoodBy = "stood by", LogTaken = "in tow",
         LogLineParted = "line parted", LogRodeOut = "rode out";
 
-    int trouble, troubleSince = -1, firstHelp = -1, derelictSince = -1, crewOf, standingBy = -1, towedBy = -1;
+    int trouble, troubleSince = -1, firstHelp = -1, derelictSince = -1, crewOf, standingBy = -1, towedBy = -1, towPawn = -1;
     float hoursAfloat, worstRatio, troubleWaves, troubleLimit;
     bool crewAboard = true, offLane, passedNear, stoodByOnce;
 
@@ -307,10 +321,13 @@ public partial class WorldObject_PhobosShip
         if (SeaDistress.CaravanById(towedBy) is { } caravan)
         {
             if (caravan.Tile != Tile) Tile = caravan.Tile;
+            towPawn = SeaDistress.PawnOf(caravan);
             return;
         }
-        // The convoy is gone: into the colony's map where she lies at its tile, else lost; she drifts again where she was.
-        if (Find.WorldObjects.SettlementAt(Tile) is { Faction.IsPlayer: true, HasMap: true } home) BroughtIn(home, null, home.Map);
+        // The convoy is gone: into the colony's map where its people now are (she still lay a tile behind it, so her own tile never told), or where
+        // she lies at a home's tile; else lost, and she drifts again where she was.
+        if (SeaDistress.HomeEntered(towPawn) is { HasMap: true } entered) BroughtIn(entered, null, entered.Map);
+        else if (Find.WorldObjects.SettlementAt(Tile) is { Faction.IsPlayer: true, HasMap: true } home) BroughtIn(home, null, home.Map);
         else CastOff();
     }
 
@@ -493,6 +510,7 @@ public partial class WorldObject_PhobosShip
         Scribe_Values.Look(ref crewOf, "PhobosSea_Crew");
         Scribe_Values.Look(ref standingBy, "PhobosSea_StandingBy", -1);
         Scribe_Values.Look(ref towedBy, "PhobosSea_TowedBy", -1);
+        Scribe_Values.Look(ref towPawn, "PhobosSea_TowPawn", -1);
         Scribe_Values.Look(ref hoursAfloat, "PhobosSea_HoursAfloat");
         Scribe_Values.Look(ref worstRatio, "PhobosSea_WorstRatio");
         Scribe_Values.Look(ref troubleWaves, "PhobosSea_TroubleWaves");

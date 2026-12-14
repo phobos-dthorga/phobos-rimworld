@@ -12,6 +12,12 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
 
 - **A war between two factions that a World War's truce ends gives back their goodwill from before it**, as its own peace would. It
   stayed at the war's figure for good before, most often hostile at -100.
+- **Crew taken off a ship in trouble are landed when the convoy carrying them comes home**, with their side's thanks and its
+  message. A convoy enters the colony's map as it steps onto its tile, so they were never seen landed and went without a word.
+- **A ship in tow brought into the colony is brought in, with her salvage award.** She lay a tile behind her tug, so when the tug
+  entered the map she was cast off at sea to drift and founder.
+- **A coaster waiting in port for the weather sails on once her port is gone.** Loaded after it was destroyed, she held there for
+  good, taking one of the few places at sea.
 
 ### Save compatibility
 

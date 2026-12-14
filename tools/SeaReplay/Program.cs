@@ -231,7 +231,7 @@ public static class Program
         var way = new List<int>(Enumerable.Range(0, lane.Count));
         int step = 0;
         double along = 0, next = setOut, limit = f["limitMetres"], perHour = tilesPerDay / 24;
-        bool homeward = false, weatherbound = false, caught = false, waited = false, anySeen = seen.Contains(true), warnedBack = false;
+        bool homeward = false, weatherbound = false, caught = false, waited = false, anySeen = seen.Contains(true), warnedBack = false, warnedOnce = false;
         double turnedAt = 0;
         double end = setOut + f["mostDays"] * 24;
         for (double hour = setOut; ; hour += 1)
@@ -243,19 +243,23 @@ public static class Program
             }
             // LR66: at each of the radar's looks, a ship at sea within its reach is warned of rough sea on her lane ahead, and looks now.
             bool warning = false;
-            if (anySeen && hour < next && (hour - setOut) % SeaVoyageRule.RadarLookHours == 0)
+            // As the game: once a voyage, reading the sea a step of hours at a time over at most her hours left (the replay read hourly, past
+            // her trip's end, and warned her again every hour after she ran on, so its warnings ran high).
+            if (anySeen && !warnedOnce && hour < next && (hour - setOut) % SeaVoyageRule.RadarLookHours == 0)
             {
                 bool roughSeen = false;
+                int warnHours = SeaVoyageRule.HoursAhead((way.Count - 1 - step - along) / tilesPerDay * 24, (int)f["warningHours"]);
                 foreach (int index in SeaVoyageRule.Readings(way.Count, step))
                 {
                     int at = way[index];
                     if (!seen[at]) continue;
-                    SeaHour sea = SeaRule.Worst(pattern, place(reads[at], hour), hour, (int)f["warningHours"], 1);
+                    SeaHour sea = SeaRule.Worst(pattern, place(reads[at], hour), hour, warnHours, SeaVoyageRule.HoursStep);
                     if (sea.Waves > SeaVoyageRule.LimitAt(limit, false)) { roughSeen = true; break; }
                 }
                 if (SeaVoyageRule.RadarWarns(step == 0 && !homeward, homeward, roughSeen))
                 {
                     warning = true;
+                    warnedOnce = true;
                     next = hour;
                     tally.Warned = 1;
                 }
