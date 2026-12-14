@@ -19,6 +19,11 @@ No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug
   town the colony beats, so it showed that letter's words, with blanks where the town's names go.
 - **A World War at peace whose waiting towns are all gone ends**, so another can begin. A waiting town destroyed or taken in
   another war before the colony said what becomes of it kept the war on the list, and no World War could begin again.
+- **A beaten town given to one of the colony's clients stays theirs.** With none of the client's people on its map yet, the game
+  saw it beaten again a moment later and razed it, giving the colony's name a razing and the town's enemies their thanks twice.
+- **A client founded by a party that leaves nobody in its caravan no longer logs an error**: the empty caravan was put away twice.
+- **Goods asked of a client to be brought home, with no home to bring them to, are set aside at its town for collection**, as the
+  message then says. They were counted against the client's year and never came.
 
 ### Save compatibility
 

@@ -240,7 +240,8 @@ public static class ClientStates
         }
         if (governor != null && client.governor == null) SetGovernor(client, governor, caravan);
         store.SetPeople(town, staying.Count);
-        if (caravan.PawnsListForReading.Count == 0) caravan.Destroy();
+        // SetGovernor destroys a caravan it empties: destroyed twice, the game logs an error.
+        if (!caravan.Destroyed && caravan.PawnsListForReading.Count == 0) caravan.Destroy();
         string names = string.Join(", ", staying.Select(static p => p.LabelShort));
         TaggedString text = isNew
             ? "PhobosRadioClients_FoundedNewText".Translate(town.LabelCap.Named("TOWN"), faction.Name.Named("CLIENT"), names.Named("NAMES"),
@@ -419,6 +420,8 @@ public static class ClientStates
         people = System.Math.Min(people, PeopleLendable(client));
         if (goods < 1.0 && people < 1) return false;
         Map? home = HomeMap(PlanetTile.Invalid);
+        // With no home to bring it to, it is set aside for collection instead (it was counted and never came before); the message says which.
+        if (home == null) bring = false;
         if (NearestTown(client, home?.Tile ?? PlanetTile.Invalid) is not { } town) return false;
         if (client.askedYear != YearNow) (client.askedYear, client.askedSilver) = (YearNow, 0.0);
         client.askedSilver += goods;
@@ -579,6 +582,8 @@ public static class ClientStates
         if (razing || Store is not { } store || RimPactsActive || town.Faction is not { IsPlayer: false } old || town.Map is not { } map || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
         // A town the colony holds for its side in a World War of ours (WW5) is kept, not razed.
         if (Asked(town) || TownHolders.OccupierOf(town) is { IsPlayer: true }) return true;
+        // A town of one of the colony's own clients (one just given it, with none of its people on the map yet) is never razed by the game's check.
+        if (Of(old) != null && !old.HostileTo(Faction.OfPlayer)) return true;
         List<ClientState> takers = Takers(town);
         if (takers.Count == 0 && !WorldWarKeeper.MayHold(town))
         {
