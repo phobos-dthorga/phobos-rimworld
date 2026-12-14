@@ -298,6 +298,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [LR66 weather radar hand-off](lr66-weather-radar-handoff.md) (14 Dec 2026): step 5, a weather radar warning ships at sea; built (Radio 0.469.0).
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
+- [Our goods at the world's traders](trade-stock.md) (14 Dec 2026): who sells each good; tags, traders, merchants, 21 cards. Tool and rules built.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4 built; slice 6 (wars): steps 1-4 of 6.
 - [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-4 built, a new session starts at step 5.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.

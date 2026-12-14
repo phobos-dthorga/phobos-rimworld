@@ -1,4 +1,551 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "ts-tags",
+      "question": "Which trade tags should our goods carry?",
+      "context": "A good joins every trader that reads its tag. Proposed: eight, one per kind of goods a real trader deals in: radio goods, antennas, computing, medical, lab chemicals, farm goods, vehicle parts, camp gear (record, 'Our trade tags').",
+      "options": [
+        {
+          "id": "eight",
+          "label": "Eight tags by kind",
+          "detail": "Radio goods, antennas, computing, medical, lab chemicals, farm goods, vehicle parts, camp gear"
+        },
+        {
+          "id": "three",
+          "label": "Three broad tags",
+          "detail": "Radio and computing; medical and chemicals; vehicles, camp and farm"
+        },
+        {
+          "id": "per-mod",
+          "label": "One tag per mod",
+          "detail": "Simplest, but a radio shop would then sell printing ink and satellites alike"
+        }
+      ],
+      "lean": "eight",
+      "why": "Traders can be matched to what they would really sell, and a new good joins by its kind alone",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-tech-levels",
+      "question": "Write a tech level on every good of ours?",
+      "context": "218 of our 283 goods have none, and RimWorld fills in none, so they pass every trader's tech limit: a tribal caravan whose lists reach them may carry them. Proposed: each good takes its research project's tech level (Industrial for most).",
+      "options": [
+        {
+          "id": "all",
+          "label": "Every good",
+          "detail": "Each takes its research's tech level; a good with no research takes Industrial, or Neolithic for plain materials"
+        },
+        {
+          "id": "sold",
+          "label": "Only goods we sell",
+          "detail": "Fewer edits, but the accidental stocking through game categories stays"
+        },
+        {
+          "id": "none",
+          "label": "Leave them",
+          "detail": "Tribal traders may keep carrying vaccines and radios"
+        }
+      ],
+      "lean": "all",
+      "why": "It is the game's own way of keeping a satellite out of a tribal caravan, and it fixes the accidental stocking too",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-tribal-medicine",
+      "question": "Should tribal traders sell our vaccines and radiation drugs?",
+      "context": "Today 16 trader kinds can stock them, tribal shamans and war merchants included, because they sit in the game's Drugs category with no tech level.",
+      "options": [
+        {
+          "id": "industrial-up",
+          "label": "Industrial traders and up",
+          "detail": "With an Industrial tech level, tribal traders no longer carry them"
+        },
+        {
+          "id": "everywhere",
+          "label": "Keep them everywhere",
+          "detail": "Any trader that sells drugs keeps selling them"
+        },
+        {
+          "id": "ours-only",
+          "label": "Only our medical supplier",
+          "detail": "Taken out of the game's traders entirely"
+        }
+      ],
+      "lean": "industrial-up",
+      "why": "A vaccine is made in a lab; a shaman selling one breaks the world's sense",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-vanilla-traders",
+      "question": "Which of the game's traders should read which tag?",
+      "context": "Proposed in the record's table 'Which of the game's traders read which tag': outlander and orbital bulk traders for antennas, chemicals, farm goods, parts and camp gear; exotic traders for radios, computing and medical; imperial traders for radios, computing, medical and camp gear; tribal traders only the seed, as today.",
+      "options": [
+        {
+          "id": "table",
+          "label": "As the record's table",
+          "detail": "Eight tags across the outlander, orbital and imperial traders"
+        },
+        {
+          "id": "bulk-exotic",
+          "label": "Bulk and exotic only",
+          "detail": "Fewer patches: the bulk goods and exotic traders, caravan and orbital"
+        },
+        {
+          "id": "ours-only",
+          "label": "None: only our merchants",
+          "detail": "The game's traders carry nothing of ours beyond what they do now"
+        }
+      ],
+      "lean": "table",
+      "why": "Each trader carries what it would really deal in, and our goods turn up across the world",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-other-mods",
+      "question": "Should we patch other mods' traders to read our tags?",
+      "context": "Dead Man's Switch, Rimatomics, Ascension, Vanilla Factions Expanded and others have trader kinds. They can read our tags themselves; we could add a tie-in for them.",
+      "options": [
+        {
+          "id": "ask",
+          "label": "Only when you ask",
+          "detail": "Each one a tie-in folder of its own, on your word"
+        },
+        {
+          "id": "all-fitting",
+          "label": "All whose kind fits",
+          "detail": "A tie-in for each mod's trader that deals in such goods"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "Leave it to their authors"
+        }
+      ],
+      "lean": "ask",
+      "why": "Another author's traders are theirs, and each tie-in is a folder to keep up",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-merchants",
+      "question": "Which merchants of our own should we make?",
+      "context": "Proposed: a radio dealer (outlander caravan and town trader), a medical supplier (orbital ship and imperial caravan) and a parts trader (outlander caravan and orbital ship), each with deeper stock of our tags (record, 'Merchants of our own').",
+      "options": [
+        {
+          "id": "three",
+          "label": "Three",
+          "detail": "Radio dealer, medical supplier, parts trader"
+        },
+        {
+          "id": "two",
+          "label": "Two",
+          "detail": "Radio dealer and medical supplier; parts through the game's traders"
+        },
+        {
+          "id": "one",
+          "label": "One general D'thorga trader",
+          "detail": "A single kind carrying all our tags"
+        }
+      ],
+      "lean": "three",
+      "why": "Each has a clear kind of customer, and courting the faction that sends one becomes worth it",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-heavy-machines",
+      "question": "Should traders sell our heavy machines: radioisotope generators, jammers, heavy amplifiers?",
+      "context": "These pack up, so they count as goods. A radioisotope generator gives power for years; a jammer is military.",
+      "options": [
+        {
+          "id": "rare-exotic",
+          "label": "Rarely, by exotic and combat traders",
+          "detail": "Generators at exotic traders, jammers and amplifiers at combat suppliers, one at a time"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody: built only",
+          "detail": "They stay things a colony earns by research"
+        },
+        {
+          "id": "ours",
+          "label": "Only our merchants",
+          "detail": "The radio dealer and parts trader carry them, rarely"
+        }
+      ],
+      "lean": "rare-exotic",
+      "why": "Buying one is a big decision with a big price, as a real one would be",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-weapons",
+      "question": "Should traders sell our missiles and the remote .50 gun?",
+      "context": "Both are untradeable today. The game's combat suppliers sell mortar shells for its mortars.",
+      "options": [
+        {
+          "id": "missiles",
+          "label": "Missiles at combat suppliers; the gun made only",
+          "detail": "As mortar shells are sold"
+        },
+        {
+          "id": "both",
+          "label": "Both at combat suppliers",
+          "detail": "The gun too"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "Made only, as today"
+        }
+      ],
+      "lean": "missiles",
+      "why": "Ammunition for a launcher you built is what a combat supplier sells; the gun is part of a turret",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-satellites",
+      "question": "Should traders sell our satellites?",
+      "context": "Satellites are tradeable today, but no trader reaches them. Each is loaded into a launch silo.",
+      "options": [
+        {
+          "id": "orbital-rare",
+          "label": "Rarely, by orbital exotic traders and our parts trader's ship",
+          "detail": "At Spacer tech"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody: built only",
+          "detail": "Made as today"
+        },
+        {
+          "id": "ours",
+          "label": "Only our parts trader's ship",
+          "detail": "One kind of seller"
+        }
+      ],
+      "lean": "orbital-rare",
+      "why": "A ship in orbit is the one trader who could carry one, and it saves a long build for a rich colony",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-qsl-card",
+      "question": "Should traders sell the QSL card?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). A card from another station, confirming a contact the colony made. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-radio-award",
+      "question": "Should traders sell the radio award and framed radio award certificate?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). The station's own awards. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-newspaper",
+      "question": "Should traders sell the newspaper, newspaper file and stencil?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). The colony's own gazette. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-research-papers",
+      "question": "Should traders sell the research paper, manila folder and case of research papers?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). Joint research with another town. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-tapes",
+      "question": "Should traders sell the tape and tape wallet?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). A person's recorded voice and pictures. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-personal-effects",
+      "question": "Should traders sell the personal effects?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). What somebody carried, kept when their body was lost. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-code-book",
+      "question": "Should traders sell the code book?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). A one-time pad shared with one station. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-almanac",
+      "question": "Should traders sell the almanac?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). A year of the region's fortunes, written down from the radio. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-home-data",
+      "question": "Should traders sell the printed copy, worked drawings and recorded lesson?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). Data sent between the colony's homes. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-mailbag",
+      "question": "Should traders sell the mailbag?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). Goods sent by mail to one town. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-sstv-print",
+      "question": "Should traders sell the framed SSTV picture?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). A picture that came over the radio, framed. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    },
+    {
+      "id": "ts-telescope-tapes",
+      "question": "Should traders sell the case of telescope tapes?",
+      "context": "A story item (your card of 14 Dec 2026: each its own decision). Data from a far telescope. Untradeable today.",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "Nobody",
+          "detail": "It comes only from what happens in the colony"
+        },
+        {
+          "id": "curiosity",
+          "label": "Rarely, as a curiosity",
+          "detail": "Exotic traders carry one now and then, from somewhere else"
+        },
+        {
+          "id": "sell-only",
+          "label": "Traders buy it, never sell it",
+          "detail": "The colony can sell its own"
+        }
+      ],
+      "lean": "nobody",
+      "why": "A bought one would be a copy of nothing: it stands for something the colony really did",
+      "from": "docs/development/trade-stock.md",
+      "asked": "2026-12-14"
+    }
+  ]
 }

@@ -143,4 +143,4 @@ for word; the root's rules apply here too.
   every trader kind that sells that category, tribal settlements included, with no patch of ours. The list shows it; a good that
   should not be sold there needs `tradeability`, an exclusion or a category of its own, decided by the owner.
 - **Our own merchants** are TraderKindDefs of ours stocking our tags; how they arrive is in the design record
-  (`docs/development/trade-stock.md`, once written).
+  (`docs/development/trade-stock.md`, with the tags, traders and merchants proposed for the owner's cards).

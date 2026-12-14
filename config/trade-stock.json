@@ -382,7 +382,7 @@
       "undecided": true
     },
     "PhobosRadio_Beacon": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_BookCopy": {
       "undecided": true
@@ -400,10 +400,10 @@
       "undecided": true
     },
     "PhobosRadio_DataRelayPostUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_DataRelayUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_DataSwitch": {
       "undecided": true
@@ -478,10 +478,10 @@
       "undecided": true
     },
     "PhobosRadio_DualBandUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_Expedition": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_GazetteCopy": {
       "undecided": true
@@ -490,7 +490,7 @@
       "undecided": true
     },
     "PhobosRadio_GroundStationUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HandBeam": {
       "undecided": true
@@ -505,7 +505,7 @@
       "undecided": true
     },
     "PhobosRadio_HfCompactUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HfInvertedL": {
       "undecided": true
@@ -514,10 +514,10 @@
       "undecided": true
     },
     "PhobosRadio_HfMobileUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HfRackUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_HfStation": {
       "undecided": true
@@ -559,16 +559,16 @@
       "undecided": true
     },
     "PhobosRadio_Microwave10Unit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_Microwave24Unit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_Microwave4ScatterUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_Microwave6Unit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_MicrowaveDish": {
       "undecided": true
@@ -649,10 +649,10 @@
       "undecided": true
     },
     "PhobosRadio_PilotRadio": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_PilotRadioMilitary": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_PrintingInk": {
       "undecided": true
@@ -667,7 +667,7 @@
       "undecided": true
     },
     "PhobosRadio_RadarSiteHf": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_RadioTerminal": {
       "undecided": true
@@ -676,16 +676,16 @@
       "undecided": true
     },
     "PhobosRadio_RelayPostUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_RelayUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_RemoteTurretGun": {
       "undecided": true
     },
     "PhobosRadio_RocketTelemetryRadio": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SSTVKit": {
       "undecided": true
@@ -709,13 +709,13 @@
       "undecided": true
     },
     "PhobosRadio_SatelliteMailRadio": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteMailRadioBigDish": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteMailRadioGeo": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteManpack": {
       "undecided": true
@@ -727,55 +727,55 @@
       "undecided": true
     },
     "PhobosRadio_SatelliteReconDownlinkX": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteReconRadio": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteTelescope": {
       "undecided": true
     },
     "PhobosRadio_SatelliteTransponder": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteTransponderBigDish": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteTransponderGeo": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SatelliteTransponderLinear": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_ServerRack": {
       "undecided": true
     },
     "PhobosRadio_SettlementRadio": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SettlementRadioEmpire": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SettlementRadioEmpireMain": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SettlementRadioMain": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SettlementRadioSpacer": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SettlementRadioSpacerMain": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_ShipAisSet": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_ShipNavtexReceiver": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_ShipSet": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_SkyAntenna": {
       "undecided": true
@@ -811,7 +811,7 @@
       "undecided": true
     },
     "PhobosRadio_ValleyBounceUnit": {
-      "undecided": true
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
     "PhobosRadio_WetPaper": {
       "undecided": true

@@ -1,0 +1,201 @@
+# Our goods at the world's traders (14 Dec 2026)
+
+**Status (14 Dec 2026):** the tool, the table and the gate step are built (phobos-modkit 1.245.0 to 1.248.0, `config/trade-stock.json`,
+the gate's "trade stock"), and so are the rules (kit `rules/trade.md`, `mods/AGENTS.md` "Traders and stock"). This record and its
+decision cards are slice 3. No good of ours has a trade tag yet, no stock patch is new, and no merchant of ours is built: those are
+slices 4 and 5, after the owner's cards.
+
+## Read this first
+
+- **What it is**: the owner's ask of 14 Dec 2026, "make many of our unique items found throughout our mods available at
+  traders/merchants throughout the world", treated as "a regular part of doing things", not a one-off sweep.
+- **The live catalogue is the tool, not this page**: `python -m phobos_modkit trade-stock list --root ../../..` (from
+  `external/phobos-modkit/python`) lists every good with its tech level, groups, tags, its row and which trader kinds can stock it
+  now. The figures below are as read on 14 Dec 2026.
+- **Only 4 of our 283 goods are stocked on purpose today**: PhobosFarming's seed grain, urea, quicklime and soil test kit, at the
+  outlander and orbital bulk goods traders.
+- **33 more are stocked by accident**, through the game's own categories. Our vaccines and radiation drugs sit in the game's
+  Drugs category, so **16 trader kinds can carry them, tribal shamans and war merchants included**. Our camp furniture and QSL
+  wall are in Furniture, so the outlander and orbital bulk traders can carry them.
+- **218 of our 283 goods have no tech level written, and the game fills in none** (read in RimWorld 1.7's code): such a good passes
+  every trader's tech limit, so a tribal caravan whose stock lists reach it may carry it. Slice 4 writes one on every good (card
+  `ts-tech-levels`).
+- **A trade tag reaches more than traders.** Coasters' cargo (SeaCargo), town trucks, a trader's call by radio and goods ordered
+  from a town all choose goods through `GoodsWanted`, which asks a trader kind's own stock lists. So a good given a tag that a
+  trader kind reads is also carried by our own coasters and trucks of that kind, with no further code.
+- **No setting is proposed** (agent default): buying a good puts nothing of the player's at risk (`rules/designs.md`, "A riskier
+  behaviour has its own setting"). If the owner wants one, for how much of our goods traders carry, it is a card.
+
+## The owner's choices (14 Dec 2026, by card)
+
+| Question | Answer |
+| --- | --- |
+| Which goods | **Items and movable machines**: everything that can sit in a stockpile, and buildings that pack up (a `minifiedDef`). Story items (QSL cards, papers, newspaper copies) each get their own decision |
+| How traders reach them | **Our own trade tags, and merchants of our own as well** |
+| Where the rule lives | **A shared kit rule, and the RimWorld detail here**: kit `rules/trade.md`; `mods/AGENTS.md`, "Traders and stock" |
+| Slices | "Yes, start slice 1 now"; "Yes, go on to slice 2"; "Yes, go on to slice 3" |
+
+## The four questions
+
+The shared rules ask them of every new behaviour (`external/phobos-modkit/rules/designs.md`).
+
+- **What it lets the player do**: buy what our mods make, instead of making all of it. A colony with no radio research can still
+  buy a hand-held radio, and one far from any lab can buy its vaccines. Selling also gains buyers: a trader that stocks a good
+  also buys it.
+- **What it stops them doing**: nothing. Tech levels and trader kinds keep goods where they belong (no satellite from a tribal
+  caravan), and a story item stays a thing the colony earned.
+- **How it changes the way they do things**: a trader's visit is worth waiting for when it may carry the part a vehicle lacks.
+  Merchants of our own give a reason to court a faction whose caravans carry them.
+- **What outside the thing notices**: the factions that trade, and through `GoodsWanted` our own coasters, town trucks and
+  traders called by radio. Once the living economy's EC9 is built, how much a trader carries follows its town's output.
+
+## Our trade tags
+
+**Agent default, card `ts-tags`.** One tag for each kind of goods a real trader would deal in, named `DThorga_<Kind>`. A good may
+carry more than one tag.
+
+| Tag | Holds | About how many (rough) |
+| --- | --- | --- |
+| `DThorga_RadioGoods` | Radios people carry or put up: hand-helds, manpacks, laptops, slow-scan kits, tape recorders, the hand beam | 12 |
+| `DThorga_Antennas` | Antennas and masts that pack up: dipoles, verticals, beams, dishes, the packed wire antenna | 35 |
+| `DThorga_Computing` | Computer parts, desktops, switches, server racks | 20 |
+| `DThorga_Medical` | Clinical supplies, medical equipment, vaccines, radiation drugs, the burn dressing | 25 |
+| `DThorga_LabChemicals` | Glass sand, potash, soda ash, quicklime, urea, paraffin wax, lampblack, printing ink, asphalt, rocket fuels | 15 |
+| `DThorga_FarmGoods` | Seed grain, wood chips, the soil test kit | 3 |
+| `DThorga_VehicleParts` | Vehicle parts and fittings, both mods' | 52 |
+| `DThorga_CampGear` | Camp furniture, heater, lantern, kitchen box, parachutes and the rigger's table, the water bottle tap | 20 |
+
+Spacecraft (satellites), missiles, the heavy machines (generators, jammers, base stations) and paper goods have their own cards below.
+
+## Which of the game's traders read which tag
+
+**Agent default, card `ts-vanilla-traders`.** One `StockGenerator_Tag` line per tag in each trader kind named, with counts authored
+[A]. Tech levels keep the tribal kinds out by themselves, once every good has one.
+
+| Tag | Outlander caravans | Outlander towns | Orbital ships | Imperial | Tribal |
+| --- | --- | --- | --- | --- | --- |
+| RadioGoods | Bulk goods, Exotic | Standard | Exotic | Trader, Standard | None |
+| Antennas | Bulk goods | Standard | Bulk goods | None | None |
+| Computing | Exotic | Standard | Exotic | Trader | None |
+| Medical | Exotic (supplies only) | Standard | Exotic | Trader | None (card `ts-tribal-medicine`) |
+| LabChemicals | Bulk goods | Standard | Bulk goods | None | None |
+| FarmGoods | Bulk goods | Standard | Bulk goods | None | Bulk goods (seed only, as today) |
+| VehicleParts | Bulk goods, Combat supplier | Standard | Bulk goods | None | None |
+| CampGear | Bulk goods | Standard | Bulk goods | Trader | None |
+
+**Other mods' traders** (Dead Man's Switch, Rimatomics, Ascension and the rest) can add our tags themselves. We patch them only
+where the owner asks, under a tie-in folder: card `ts-other-mods`.
+
+## Goods sold where they would be
+
+**Agent default** (removed from the shared rule on 14 Dec 2026 as the agent's idea, kept here for the owner to revise): a good is
+sold by the kinds of trader that would really deal in it. A radio shop sells radios, a medical supplier sells medicine, and a
+tribal shaman sells neither. Prices stay the game's, worked out from each good's cost; a good whose price looks wrong beside the
+game's goods of like worth is fixed in its own Def in slice 4, never in the trader.
+
+## Merchants of our own
+
+**Agent default, card `ts-merchants`.** New TraderKindDefs, slice 5, each stocking our tags more deeply than the game's traders:
+
+| Merchant | Arrives as | Carries |
+| --- | --- | --- |
+| **Radio dealer** | An outlander caravan, and a settlement trader at outlander towns | RadioGoods, Antennas, Computing in depth; some CampGear |
+| **Medical supplier** | An orbital ship, and an imperial caravan | Medical in depth; LabChemicals |
+| **Parts trader** | An outlander caravan, and an orbital ship | VehicleParts in depth; LabChemicals; CampGear |
+
+**How they arrive, from the game's code** (RimWorld 1.7): an orbital trader is drawn from every orbital TraderKindDef by its
+commonality, so a ship of ours needs no other patch. A caravan is drawn from its faction's `caravanTraderKinds`, and a town's trader
+from its `baseTraderKinds`, so each faction that should send ours gets a patch adding them. Our road parties and far radio calls
+already draw from `caravanTraderKinds`, so they would meet our merchants too.
+
+## Tie to the living economy
+
+**Agent default.** Until EC9 is built (`docs/development/living-economy.md`: traders' silver and stock follow their town's output),
+stock is the game's own: drawn afresh at each visit within the counts the stock lists give. **EC9 is built on these stock lists**,
+never beside them, so it changes how much a trader carries, never which goods.
+
+## Goods nobody sells
+
+### Never on a map (agent choice: a fact, no card)
+
+**38 goods are things the code reads and no player ever holds**: the radios inside relay masts and posts, vehicles' radio bays,
+microwave dishes, satellites, ships, aircraft, radar sites, beacons, DX expeditions and other factions' settlements. Each says "It
+never stands on a map". Their rows say `nobody`, with that reason, from this slice.
+
+### Story and colony items (owner, by card: one decision each)
+
+These come from what happened in the colony. **Lean for each: nobody**, because a bought one would be a copy of nothing: a QSL card
+confirms a contact the colony really made. Each card offers selling it too.
+
+| Card | Goods | What it is |
+| --- | --- | --- |
+| `ts-qsl-card` | QSL card | A card from another station, confirming a contact |
+| `ts-radio-award` | Radio award, framed radio award certificate | The station's awards |
+| `ts-newspaper` | Newspaper, newspaper file, stencil | The colony's own gazette |
+| `ts-research-papers` | Research paper, manila folder, case of research papers | Joint research with another town |
+| `ts-tapes` | Tape, tape wallet | A person's recorded voice and pictures |
+| `ts-personal-effects` | Personal effects | What somebody carried, kept when their body was lost |
+| `ts-code-book` | Code book | A one-time pad shared with one station |
+| `ts-almanac` | Almanac | A year of the region's fortunes, from the radio |
+| `ts-home-data` | Printed copy, worked drawings, recorded lesson | Data sent between the colony's homes |
+| `ts-mailbag` | Mailbag | Goods sent by mail to one town |
+| `ts-sstv-print` | Framed SSTV picture | A picture that came over the radio |
+| `ts-telescope-tapes` | Case of telescope tapes | Data from a far telescope |
+
+### Weapons and spacecraft (cards)
+
+- **Missiles and the remote .50 gun** (`ts-weapons`): made for our launchers and turret, and untradeable today. Lean: combat
+  suppliers sell the missiles as the game's combat suppliers sell mortar shells, at Industrial tech. The gun stays made only.
+- **Satellites** (`ts-satellites`): tradeable today, but no trader reaches them. Lean: orbital exotic traders and our parts
+  trader's ship sell them, rarely, at Spacer tech.
+
+## The catalogue on 14 Dec 2026
+
+From `trade-stock list`, grouped by mod and the game's own category. "Stocked now" counts goods some trader can carry today, on
+purpose or not.
+
+| Mod | Goods | Untradeable | Stocked now | Proposed tag |
+| --- | --- | --- | --- | --- |
+| Radio: antennas, stations, jammers, computers, workshops (machines) | 52 | 0 | 0 | Antennas, Computing, RadioGoods; jammers and amplifiers card `ts-heavy-machines` |
+| Radio: computer parts | 16 | 0 | 0 | Computing |
+| Radio: radios people carry (hand-helds, manpacks, laptop) | 5 | 0 | 5 | RadioGoods |
+| Radio: made goods (paper, ink, satellites, missiles, kits, the gun) | 23 | 4 | 2 | LabChemicals, RadioGoods; satellites and weapons by card |
+| Radio: furniture (news rack, QSL wall, tape recorder and shelf) | 4 | 0 | 4 | RadioGoods |
+| Radio: never on a map | 38 | 38 | 0 | None (nobody) |
+| Radio: story items | 17 | 17 | 0 | By card, one each |
+| Framework: vehicle parts and fittings | 43 | 0 | 0 | VehicleParts |
+| Framework: parachutes and ankle braces | 8 | 0 | 0 | CampGear |
+| Framework: camp gear | 8 | 0 | 5 | CampGear |
+| Framework: materials (glass, chemicals, pulp, film) | 12 | 0 | 6 | LabChemicals, FarmGoods |
+| Framework: power, workshops, cargo net, drop zone marker | 10 | 0 | 0 | VehicleParts, CampGear; radioisotope generators card `ts-heavy-machines` |
+| Framework: story items | 3 | 3 | 0 | By card, one each |
+| Medical: supplies and drugs | 14 | 0 | 7 | Medical |
+| Medical: equipment (machines) | 11 | 0 | 2 | Medical |
+| Vehicles: parts and rations | 11 | 0 | 2 | VehicleParts |
+| Chemistry: fuels and asphalt | 3 | 0 | 0 | LabChemicals |
+| Farming, Weather, Water Tap | 5 | 0 | 4 | FarmGoods, CampGear; the barometer and weather screen RadioGoods |
+| **All** | **283** | **62** | **37** | |
+
+## The decision cards
+
+All are in `config/decisions.json`, for the Decisions page. Answers are acted on in slice 4 (tags, tech levels, stock patches,
+`tradeability` where a card says) and slice 5 (merchants). Each answer is removed from the file in the commit that acts on it.
+
+| Card | Question |
+| --- | --- |
+| `ts-tags` | The eight trade tags above, or fewer |
+| `ts-tech-levels` | A tech level written on every good |
+| `ts-tribal-medicine` | Our vaccines and radiation drugs at tribal traders |
+| `ts-vanilla-traders` | Which of the game's traders read which tag |
+| `ts-other-mods` | Other mods' traders |
+| `ts-merchants` | Merchants of our own: three, two or one |
+| `ts-heavy-machines` | Generators, jammers and heavy amplifiers |
+| `ts-weapons` | Missiles and the remote gun |
+| `ts-satellites` | Satellites |
+| `ts-qsl-card` to `ts-telescope-tapes` | The twelve story-item cards above |
+
+## A next game
+
+The kit's `trade-stock` needs only an adapter per game (kit `docs/trade-stock.md`, "A next game"). Project Zomboid's would read its
+loot and trader distributions; Kenshi's, its traders' inventories. The rule (`rules/trade.md`) and the table's shape are already
+game-free.
