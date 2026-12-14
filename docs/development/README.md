@@ -301,8 +301,10 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
 - [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
 - [Our goods at the world's traders](trade-stock.md) (14 Dec 2026): who sells each good; tags, traders, merchants, 21 cards. Tool and rules built.
+- [Trade merchants hand-off](trade-merchants-handoff.md) (15 Dec 2026): slice 5 of trade stock, our three merchants and the satellites; not started.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 (to step 5) built; 7 reviewed.
-- [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-4 built, a new session starts at step 5.
+- [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-5 built, WA11 moved to diplomacy.
+- [Diplomacy hand-off](diplomacy-handoff.md) (15 Dec 2026): slice 7's step 1 (WA11, trust, five treaties, the page), to design in full. Not started.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

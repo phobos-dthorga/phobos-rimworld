@@ -1170,7 +1170,7 @@ Treaties themselves need no setting: none is signed without the player's yes.
 
 **Design first** of step 1, as slice 6's was: the trust ledger's entries and how fast they fade, each treaty's effects in full
 (non-aggression closes the pair to WA1's wars both ways; trade and passage read by traders, caravans and the sea; defence and alliance as
-cards 7 and 8), and the page. Each step waits for the owner's word.
+cards 7 and 8), and the page. Each step waits for the owner's word. **Its hand-off** (15 Dec 2026): [diplomacy-handoff.md](diplomacy-handoff.md).
 
 ## An order of slices [A]
 

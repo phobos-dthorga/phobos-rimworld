@@ -5,7 +5,8 @@
 and step 4, WA6, by the session "Wars of ours step 4": Radio Framework 0.463.0, Framework 0.671.0, which also fixed step 3's occupied
 towns; and step 5, WA7 to WA9 and WA13's third setting, by the session "Wars of ours handoff": Radio Framework 0.468.0, Framework
 0.676.0; the record's [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
-starts at step 6** (WA11, clients in wars; there is no hand-off of its own yet): [Starting step 5](#starting-step-5-14-dec-2026) and
+starts at step 6** (WA11, clients in wars), **which now goes with diplomacy's step 1** (the owner's card 14, 14 Dec 2026): read
+[the diplomacy hand-off](diplomacy-handoff.md) instead. [Starting step 5](#starting-step-5-14-dec-2026) and
 [Starting step 4](#starting-step-4-14-dec-2026) still hold practical notes. Step 6 is not built, and the measures with perf.py after steps 3 and 5 wait for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
 - slice 3, a World War of ours (WW1 to WW12), whole by Radio Framework 0.428.0 with D'thorga Framework 0.641.0;
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
