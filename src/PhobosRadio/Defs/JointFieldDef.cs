@@ -20,13 +20,17 @@ public class JointFieldTest
     public List<string> designations = new();
     /// <summary>The beginnings of words in its name: "pump" finds "pumps". They are looked for in its label and in its name in code, so they work in any language.</summary>
     [NoTranslate] public List<string> words = new();
+    /// <summary>Words found only whole (Radio 0.475.1): "engine" finds "jet engine", never "missile engineering".</summary>
+    [NoTranslate] public List<string> wholeWords = new();
     public float weight = 1f;
 
-    /// <summary>Whether any of its words is among these, which are in small letters with a space before each.</summary>
+    /// <summary>Whether any of its words is among these, which are in small letters with a space before and after each.</summary>
     public bool Says(string text)
     {
         foreach (string word in words)
             if (text.Contains(" " + word, System.StringComparison.Ordinal)) return true;
+        foreach (string word in wholeWords)
+            if (text.Contains(" " + word + " ", System.StringComparison.Ordinal)) return true;
         return false;
     }
 

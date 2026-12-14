@@ -6,7 +6,7 @@ mods/PhobosRadioFramework/Common/Defs/Radio/JointFields.xml. Writes nothing. Two
 - score: the way Radio sorts since 0.473.0 (JointFields.cs; docs/development/radio-data-links.md, DL89): every kind of evidence
   casts one vote of its own weight, shared between the fields it points to, and the field with most votes wins. The kinds: what it
   unlocks; the architect tabs and thing categories of what it unlocks, learned from the pinned projects' things; its name; its
-  description; its neighbours in the tree. Too little evidence, and it is general. Its weights are JointFieldVoteFigures' defaults
+  description; its neighbours in the tree; the other projects on its research tab. Too little evidence, and it is general. Its weights are JointFieldVoteFigures' defaults
   (src/PhobosFramework/Rules/EvidenceVoteRule.cs); tests/test_joint_fields.py holds the two together.
 - cascade: the way Radio sorted before 0.473.0, kept for comparison: a pin by name; else what it unlocks, or its own name and its
   tab's; else its neighbours in the tree; else its tab's, where four in ten of the tab share one.
@@ -36,7 +36,7 @@ FIELDS_FILE = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Radi
 PATCHED_DEFS = ('PhobosPatchedDefs', 'PatchedDefs.xml')
 TAB_LENDS_FROM = 0.4   # the old cascade's JointFields.TabLendsFrom
 # JointFieldVoteFigures' defaults [A]: each is the whole of one kind of evidence's vote; least is what the winner needs, learnFrom what a tab needs to lean.
-WEIGHTS = {'unlocks': 2.0, 'learned': 1.5, 'name': 2.5, 'description': 1.5, 'neighbours': 0.75, 'least': 0.75, 'learnFrom': 3}
+WEIGHTS = {'unlocks': 2.0, 'learned': 1.5, 'name': 2.5, 'description': 1.5, 'neighbours': 0.75, 'tab': 0.5, 'least': 0.75, 'learnFrom': 3}
 THING_TAGS = ('ThingDef', 'Vehicles.VehicleDef', 'Vehicles.VehicleBuildDef')
 
 
@@ -119,10 +119,12 @@ class Test:
         self.categories = set(items(li, 'categories'))
         self.designations = set(items(li, 'designations'))
         self.words = items(li, 'words')
+        self.whole_words = items(li, 'wholeWords')
         self.weight = float(text(li, 'weight') or 1)
 
     def says(self, words):
-        return any(' ' + word in words for word in self.words)
+        """A word from its start ("pump" finds "pumps"); a whole word only as itself ("engine" never finds "engineering")."""
+        return any(' ' + word in words for word in self.words) or any(' ' + word + ' ' in words for word in self.whole_words)
 
 
 class Field:
@@ -211,6 +213,9 @@ class World:
         for project, found in self.unlocks.items():
             seen = set()
             self.unlocks[project] = [(tag, thing) for tag, thing in found if id(thing) not in seen and not seen.add(id(thing))]
+        self.by_tab = defaultdict(list)
+        for name, project in self.projects.items():
+            self.by_tab[text(project, 'tab')].append(name)
         self.followers = defaultdict(list)
         for name, project in self.projects.items():
             for needed in self.needs(name):
@@ -337,12 +342,15 @@ class World:
                     learned[field] += share
         near = Counter(self.settled(each, hide) for each in self.needs(name) + self.followers.get(name, []))
         near.pop(None, None)
+        tab = Counter(self.settled(each, hide) for each in self.by_tab.get(text(project, 'tab'), []) if each != name)
+        tab.pop(None, None)
         evidence = {
             'unlocks': self.unlock_scores(name),
             'learned': learned,
             'name': self.word_scores(words_of(name, text(project, 'label'))),
             'description': self.word_scores(words_of(text(project, 'description'))),
             'neighbours': near,
+            'tab': tab,
         }
         return {kind: {field: share * weights[kind] for field, share in self.shares(scores).items()} for kind, scores in evidence.items()}
 

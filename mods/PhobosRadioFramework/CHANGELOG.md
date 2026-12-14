@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.475.1] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.1.
+
+### Fixed
+
+- **Missile research from other mods counts as strategic weapons, not arms or machines** (the owner, 14 Dec 2026): Dead Man's
+  Switch's missile engineering, MIRVs and anti-ship missiles, and all 21 of IRBM's projects. "Engine" no longer finds "engineering",
+  a missile counts more for strategic weapons than for arms, and a project's research tab has a small vote again. Air defence stays
+  arms. Fewer projects are left with no field: 9, against 14.
+
+### For modders
+
+- A field's test may list wholeWords, found only as whole words, beside words, found from the start of a word. The radio's rules
+  Def gains jointFieldVotes' tab weight.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.475.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

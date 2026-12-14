@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.688.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### For modders
+
+- JointFieldVoteFigures gains tab, the vote of the other projects on a research project's tab (0.5), for D'thorga Signals and
+  Society 0.475.1's missile fix.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.688.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

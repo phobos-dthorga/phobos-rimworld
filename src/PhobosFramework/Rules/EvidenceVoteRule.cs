@@ -21,6 +21,9 @@ public class JointFieldVoteFigures
     public float description = 1.5f;
     /// <summary>The research it needs, and what needs it.</summary>
     public float neighbours = 0.75f;
+    /// <summary>The other projects on its research tab (Framework 0.688.1): small, so a tab that mixes every field says little, and a mod's own tab, all of one
+    /// field, settles what its other evidence leaves level. It put all 21 of IRBM's projects under strategic weapons, and left the grade at 193 of 226.</summary>
+    public float tab = 0.5f;
     /// <summary>The least the winning field needs, or the project is general.</summary>
     public float least = 0.75f;
     /// <summary>The least things of a known field an architect tab or a thing category needs before it leans to one.</summary>

@@ -87,6 +87,7 @@ public static class JointFields
         EvidenceVoteRule.Add(totals, WordScores(WordsOf(project)), figures.name);
         EvidenceVoteRule.Add(totals, WordScores(WordsOf(project.description)), figures.description);
         EvidenceVoteRule.Add(totals, Neighbours(project), figures.neighbours);
+        EvidenceVoteRule.Add(totals, TabMates(project), figures.tab);
         return EvidenceVoteRule.Winner(totals, figures.least, field => field.order);
     }
 
@@ -123,6 +124,27 @@ public static class JointFields
         var counts = new Dictionary<JointFieldDef, double>();
         foreach (ResearchProjectDef near in Needs(project).Concat(followers.TryGetValue(project, out List<ResearchProjectDef>? next) ? next : Enumerable.Empty<ResearchProjectDef>()))
             if (Settled(near) is { } field) counts[field] = counts.GetValueOrDefault(field) + 1;
+        return counts;
+    }
+
+    static Dictionary<ResearchTabDef, Dictionary<JointFieldDef, double>>? tabs;
+
+    /// <summary>How many of the other projects on its research tab are in each field, by a pin or by what they say themselves (Radio 0.475.1).</summary>
+    static Dictionary<JointFieldDef, double> TabMates(ResearchProjectDef project)
+    {
+        if (project.tab == null) return new Dictionary<JointFieldDef, double>();
+        if (tabs == null)
+        {
+            tabs = new Dictionary<ResearchTabDef, Dictionary<JointFieldDef, double>>();
+            foreach (ResearchProjectDef each in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
+                if (each.tab != null && Settled(each) is { } field)
+                {
+                    if (!tabs.TryGetValue(each.tab, out Dictionary<JointFieldDef, double>? of)) tabs[each.tab] = of = new Dictionary<JointFieldDef, double>();
+                    of[field] = of.GetValueOrDefault(field) + 1;
+                }
+        }
+        var counts = tabs.TryGetValue(project.tab, out Dictionary<JointFieldDef, double>? all) ? new Dictionary<JointFieldDef, double>(all) : new Dictionary<JointFieldDef, double>();
+        if (Settled(project) is { } own && counts.ContainsKey(own)) counts[own] -= 1;   // the others, never itself
         return counts;
     }
 

@@ -1578,6 +1578,14 @@ lucky fit; one of the best was taken.
 - **Risk**: none. No setting is added; a town may be good at different fields after the update.
 - **What a next game would need**: `EvidenceVoteRule` is game-free; another game's sorting would bring its own kinds of evidence and weights.
 
+**Missiles to strategic weapons (Radio 0.475.1, Framework 0.688.1; the owner, 14 Dec 2026: "Fix the missile research going to arms instead of
+strategic").** Three causes, read with `joint-fields.py`: machines' "engine" found "missile engineering" (Dead Man's Switch's three missile projects);
+"missile" alone was an arms word only; and two of IRBM's projects read as space or engines by their descriptions, with nothing to say they sat on IRBM's
+own tab. So: a test may list **whole words** (`wholeWords`), found only as themselves, and machines' "engine" and "engines" are whole words; strategic
+weapons takes "missile" at 1.2, above arms' 0.8, and "re-entry" and "MIRV" with its warheads; and **the research tab votes again, at 0.5**, which put all
+21 of IRBM's projects under strategic weapons and left the grade at 193 of 226 (it was dropped at 0 above because the sweep found it added nothing
+overall). Projects with nothing to go on fell from 14 to 9. Air defence stays arms, as our own surface-to-air missiles are pinned.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
