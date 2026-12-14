@@ -1,7 +1,7 @@
 # air-drops
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFramework/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `907a878580f1bf199bcdffb516156dd7a9aff7c9dbd0d0369cd830f1459e355b`. Sources:
 
 - `mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/PersonnelParachute.png`: SHA-256 `c95416e8d5d08c774b8304a6ff07f5b72956b2f738f16a22fa03b15d1ebff1a2`
 - `mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/CargoParachute.png`: SHA-256 `f9ae154413fb9851a3b3df90f17f6801e4f12bf2ece117bb827a56f521600ba9`

@@ -1,7 +1,7 @@
 # working-fleet
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `f0cb900906ad2cf95ecf44503faa791beefe8b0573edcc2dd1cee75fd3fdfa3e`. Sources:
 
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_south.png`: SHA-256 `2b6d0a97511c09b9758fbe1fc9d0a6250715460b9e9809678ca14c2c0817e349`
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_southm.png`: SHA-256 `fd2fdf6bb9bfd6015a1412e6b55c98c1bc5bded8464f6572efd1f30302e3789d`

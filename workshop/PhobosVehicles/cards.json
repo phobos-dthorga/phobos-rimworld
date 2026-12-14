@@ -339,6 +339,28 @@
       ]
     },
     {
+      "name": "harbour",
+      "layout": "grid",
+      "headline": "The harbour",
+      "tiles": [
+        {
+          "label": "Mooring post",
+          "line": "Hold a boat on her berth",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostTimber.png"
+        },
+        {
+          "label": "Steel bollards",
+          "line": "Power, water and fuel to the boat",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostSteel.png"
+        },
+        {
+          "label": "Harbour board",
+          "line": "Read the sea and warn of gales",
+          "icon": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk_north.png"
+        }
+      ]
+    },
+    {
       "name": "vehicles-facts",
       "layout": "facts",
       "headline": "The fleet at a glance",

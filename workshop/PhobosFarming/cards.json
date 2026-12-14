@@ -10,11 +10,13 @@
       "tiles": [
         {
           "label": "Paddocks",
-          "line": "Mark a growing zone for machines"
+          "line": "Mark a growing zone for machines",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Paddock.png"
         },
         {
           "label": "Tractors",
-          "line": "Hitch tools for field work"
+          "line": "Hitch tools for field work",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/TractorT130/TractorT130_south.png"
         },
         {
           "label": "Plough",
@@ -33,7 +35,8 @@
         },
         {
           "label": "Combine",
-          "line": "Harvest in rows with a front"
+          "line": "Harvest in rows with a front",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Combine/Combine_south.png"
         }
       ]
     },
@@ -59,16 +62,54 @@
         },
         {
           "label": "Test soil",
-          "line": "Check acidity and plant food"
+          "line": "Check acidity and plant food",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilTest.png"
         },
         {
           "label": "Lime and feed",
-          "line": "Improve a cared-for field"
+          "line": "Improve a cared-for field",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilLime.png"
         },
         {
           "label": "Machine upgrades",
           "line": "Fit fronts and wider implements",
           "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FrontCorn.png"
+        }
+      ]
+    },
+    {
+      "name": "wood-and-pulp",
+      "layout": "grid",
+      "headline": "Wood chips and pulp",
+      "tiles": [
+        {
+          "label": "Wood chipper",
+          "line": "Logs in, wood chips out",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png"
+        },
+        {
+          "label": "Wood chips",
+          "line": "Burn wherever logs do",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/WoodChips/WoodChips_a.png"
+        },
+        {
+          "label": "Mulch",
+          "line": "Growers spread chips on fields"
+        },
+        {
+          "label": "Pulp vat",
+          "line": "Chips and water make pulp",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/PulpVat.png"
+        },
+        {
+          "label": "Chipper upgrades",
+          "line": "An engine and feed rollers",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/Engine.png"
+        },
+        {
+          "label": "Vat motor",
+          "line": "Turns the vat faster with power",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/PulpVat/Motor.png"
         }
       ]
     },

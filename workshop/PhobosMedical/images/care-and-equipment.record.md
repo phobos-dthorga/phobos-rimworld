@@ -1,7 +1,7 @@
 # care-and-equipment
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosMedical/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosMedical/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `ca2e49636a64295120c586c7dffe5bfb2b455d89c0d31f4f10986ce8bfdc645c`. Sources:
 
 - `mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/BurnUnitBed_south.png`: SHA-256 `c3ae4fee5079c082f81bb94bde1d0db3e8bf74f71555616879784fe8bcb6e8f0`
 - `mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/BedsideOxygenStand.png`: SHA-256 `87043d8786fb086eb625941497d398502ddb12c342fdacfea03b9c005b9458dd`

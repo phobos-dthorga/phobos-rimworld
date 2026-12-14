@@ -1,7 +1,7 @@
 # working-works
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `8be7df9f84df056ede4612b7cd4e36da9312ed8654c3f5e6444f213180c12c7f`. Sources:
 
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/UI/GasPipe.png`: SHA-256 `3a20a8744d3d8d273e65753c009359a4e8853d9f094af67cb422752faa93586b`
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasValve.png`: SHA-256 `2314264f7f6fe0b70598226b59d4d23d3e749e0b25020ab17079656fb5576611`

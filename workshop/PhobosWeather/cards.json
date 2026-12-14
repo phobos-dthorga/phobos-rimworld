@@ -25,15 +25,18 @@
         },
         {
           "label": "Forecast card",
-          "line": "See rain and snow chances"
+          "line": "See rain and snow chances",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/Rain.png"
         },
         {
           "label": "Frost warning",
-          "line": "Protect crops before a cold night"
+          "line": "Protect crops before a cold night",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/Frost.png"
         },
         {
           "label": "Station page",
-          "line": "Explore the forecast by hour"
+          "line": "Explore the forecast by hour",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/Page.png"
         }
       ]
     },

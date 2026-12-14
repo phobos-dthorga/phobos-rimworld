@@ -1,7 +1,7 @@
 # trailers-and-aircraft
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosVehicles/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `a20330a184bb5c310c24dc85df6c727dc274dd89fee69b15376c8bc2b5f285c2`. Sources:
 
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_south.png`: SHA-256 `6d40c376b5d870549bb5eacc1322e177f23fbd5c5b4bfe8e9c88901596fc5602`
 - `mods/PhobosVehicles/Textures/Phobos/Vehicles/PintleBowser/PintleBowser_south.png`: SHA-256 `ba8c9c7f2ab97bbdb7734f8ee767373cd2eed86ba0dd55ac965c5fe5b827ba1e`

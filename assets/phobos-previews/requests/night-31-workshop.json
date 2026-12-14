@@ -1,0 +1,677 @@
+[
+ {
+  "name": "n31-coast-station",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small white radio hut with a tall thin aerial mast beside it, on a grey rocky shore above blue waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a small white radio hut with a tall thin aerial mast beside it, on a grey rocky shore above blue waves",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Coast station\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/coast-station.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-ships-on-a-chart",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pale blue sea chart with a dotted coastline and three small dark triangular ship marks, each with a short white wake. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a pale blue sea chart with a dotted coastline and three small dark triangular ship marks, each with a short white wake",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Ships on a chart\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/ships-on-a-chart.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-held-towns",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small cluster of three cream houses with red roofs, a short flagpole with a red and cream flag above them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a small cluster of three cream houses with red roofs, a short flagpole with a red and cream flag above them",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Held towns\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/held-towns.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-credit-unions",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small sturdy green steel cash box with its lid open and a neat stack of silver coins inside. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a small sturdy green steel cash box with its lid open and a neat stack of silver coins inside",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Credit unions\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/credit-unions.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-care-letters",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A folded cream letter with a small red cross on its front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a folded cream letter with a small red cross on its front",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Care letters\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/care-letters.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-radio-friends",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two small dark hand-held radios side by side, a curved line of signal arcing between their aerials. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "two small dark hand-held radios side by side, a curved line of signal arcing between their aerials",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Radio friends\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/radio-friends.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-save-bridge",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A cream paper folder with a red cross on its cover and two curved green arrows around it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a cream paper folder with a red cross on its cover and two curved green arrows around it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosMedical/cards.json, the tile \"Save bridge\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosMedical/pictures/save-bridge.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-mulch",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A layer of pale wood chips spread over dark brown soil between small green seedlings. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a layer of pale wood chips spread over dark brown soil between small green seedlings",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFarming/cards.json, the tile \"Mulch\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFarming/pictures/mulch.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-water-quality",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A clear glass bottle with a cream label and a blue water drop beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a clear glass bottle with a cream label and a blue water drop beside it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosWaterTap/cards.json, the tile \"Water quality\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosWaterTap/pictures/water-quality.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-colony-limit",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A row of three clear bottles beside a tall upright gauge with marks up its side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a row of three clear bottles beside a tall upright gauge with marks up its side",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosWaterTap/cards.json, the tile \"Colony limit\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosWaterTap/pictures/colony-limit.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-for-caravans",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A tied brown canvas pack beside a clear water bottle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a tied brown canvas pack beside a clear water bottle",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosWaterTap/cards.json, the tile \"For caravans\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosWaterTap/pictures/for-caravans.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-factory-belts",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A clear water bottle standing on a short dark conveyor belt. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a clear water bottle standing on a short dark conveyor belt",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosWaterTap/cards.json, the tile \"Factory belts\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosWaterTap/pictures/factory-belts.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-tap-controls",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two small round grey buttons side by side, one with a plus sign and one with a minus sign. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "two small round grey buttons side by side, one with a plus sign and one with a minus sign",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosWaterTap/cards.json, the tile \"Tap controls\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosWaterTap/pictures/tap-controls.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-harrier",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A plain grey jet aircraft seen from above, short swept wings. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a plain grey jet aircraft seen from above, short swept wings",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Harrier VTOL\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/harrier.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-close-air-support",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two different plain grey jet aircraft seen from above, side by side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "two different plain grey jet aircraft seen from above, side by side",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Close Air Support\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/close-air-support.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-interrim",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A dark missile pointing down over a wide spreading orange ring. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a dark missile pointing down over a wide spreading orange ring",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"InterRim\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/interrim.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-vehicle-framework",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A dark rubber wheel beside a small orange flame. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a dark rubber wheel beside a small orange flame",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Vehicle Framework\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/vehicle-framework.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-dead-mans-switch",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey four-rotor drone hovering over a wooden supply box. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a small grey four-rotor drone hovering over a wooden supply box",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Dead Man’s Switch\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/dead-mans-switch.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-biotech",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A grey mechanical robot hand beside a yellow lightning bolt. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a grey mechanical robot hand beside a yellow lightning bolt",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Biotech\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/biotech.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-visit-settlements",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A wooden doorway beside a red map marker pin. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a wooden doorway beside a red map marker pin",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Visit Settlements\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/visit-settlements.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-nice-research-tab",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, An open book with a small green tick mark above it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "an open book with a small green tick mark above it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosPatches/cards.json, the tile \"Nice Research Tab\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosPatches/pictures/nice-research-tab.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-storage-belts",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Brown cardboard boxes on a short dark conveyor belt. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "brown cardboard boxes on a short dark conveyor belt",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Storage belts\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/storage-belts.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-output-guard",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A brown box waiting before a closed grey gate. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a brown box waiting before a closed grey gate",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Output guard\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/output-guard.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-fabrication-bay",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A steel workbench with a grey robotic arm bent over it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a steel workbench with a grey robotic arm bent over it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Fabrication bay\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/fabrication-bay.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-deep-hopper",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Four brown boxes stacked in a steel frame. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "four brown boxes stacked in a steel frame",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Deep hopper\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/deep-hopper.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-piped-water",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A blue water drop above a grey pipe. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a blue water drop above a grey pipe",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Piped water\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/piped-water.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n31-extra-bills",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A stack of cream paper with a small grey gear on top. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a stack of cream paper with a small grey gear on top",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3101,
+   3102,
+   3103,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "workshop/PhobosFactoryAdditions/cards.json, the tile \"Extra bills\"",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosFactoryAdditions/pictures/extra-bills.png and named as the tile's icon, then the page redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); wording from docs/development/workshop-dense-pages.md, plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

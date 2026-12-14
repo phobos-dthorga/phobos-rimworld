@@ -78,6 +78,43 @@
       ]
     },
     {
+      "name": "rocket-fuel",
+      "layout": "grid",
+      "headline": "Rocket fuel and refining",
+      "tiles": [
+        {
+          "label": "Kerosene still",
+          "line": "Chemfuel to rocket kerosene",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/KeroseneStill.png"
+        },
+        {
+          "label": "Cryogenic air plant",
+          "line": "Air to liquid oxygen",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CryogenicAirPlant.png"
+        },
+        {
+          "label": "Crude column",
+          "line": "Refine crude, with Rimefeller",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CrudeColumn.png"
+        },
+        {
+          "label": "Rocket kerosene",
+          "line": "Fuel for the launch silo",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/RocketKerosene/RocketKerosene_a.png"
+        },
+        {
+          "label": "Liquid oxygen",
+          "line": "Boils away: make it near launch",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/LiquidOxygen/LiquidOxygen_a.png"
+        },
+        {
+          "label": "Asphalt",
+          "line": "From the bottom of the column",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Asphalt/Asphalt_a.png"
+        }
+      ]
+    },
+    {
       "name": "chemistry-facts",
       "layout": "facts",
       "headline": "The works at a glance",

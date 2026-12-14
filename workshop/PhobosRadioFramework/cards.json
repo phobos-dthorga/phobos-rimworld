@@ -30,11 +30,13 @@
         },
         {
           "label": "Radio watch",
-          "line": "Listen for calls and warnings"
+          "line": "Listen for calls and warnings",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadarNoiseListen.png"
         },
         {
           "label": "Coverage",
-          "line": "See where the signal reaches"
+          "line": "See where the signal reaches",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png"
         }
       ]
     },
@@ -97,15 +99,18 @@
         },
         {
           "label": "Horizon radar",
-          "line": "Look beyond the horizon"
+          "line": "Look beyond the horizon",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadarJobBands.png"
         },
         {
           "label": "Jamming",
-          "line": "Disrupt radios and radar"
+          "line": "Disrupt radios and radar",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BarrageJammer.png"
         },
         {
           "label": "Passive radar",
-          "line": "See aircraft using broadcasts"
+          "line": "See aircraft using broadcasts",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadarJobAir.png"
         }
       ]
     },
@@ -141,6 +146,150 @@
         {
           "label": "Radio friends",
           "line": "Chat and build friendships"
+        }
+      ]
+    },
+    {
+      "name": "ships-at-sea",
+      "layout": "grid",
+      "headline": "Ships at sea",
+      "tiles": [
+        {
+          "label": "Coasters",
+          "line": "Small traders sail between ports",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/Coaster.png"
+        },
+        {
+          "label": "Coast station",
+          "line": "Talk to ships on marine MF"
+        },
+        {
+          "label": "Gale warnings",
+          "line": "Warn ships of the weather ahead",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/Storm.png"
+        },
+        {
+          "label": "Mayday",
+          "line": "Hear ships in distress",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Sea/TakeOffCrew.png"
+        },
+        {
+          "label": "Meet a coaster",
+          "line": "Trade with her at sea",
+          "icon": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Sea/TakeInTow.png"
+        },
+        {
+          "label": "Ships on a chart",
+          "line": "See ships named on the radar"
+        }
+      ]
+    },
+    {
+      "name": "wars-and-states",
+      "layout": "grid",
+      "headline": "Wars and client states",
+      "tiles": [
+        {
+          "label": "Wars",
+          "line": "Neighbours fall out and fight",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldWarSides.png"
+        },
+        {
+          "label": "Peace terms",
+          "line": "Peace from what the war did",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+        },
+        {
+          "label": "Client states",
+          "line": "Found or take towns of your own",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ClientMove.png"
+        },
+        {
+          "label": "On the radio",
+          "line": "Ask for aid, peace or a trader",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png"
+        },
+        {
+          "label": "War news",
+          "line": "Hear how the fronts move",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/News.png"
+        },
+        {
+          "label": "Held towns",
+          "line": "Keep a town your colony beats"
+        }
+      ]
+    },
+    {
+      "name": "computers-and-orbit",
+      "layout": "grid",
+      "headline": "Computers and orbit",
+      "tiles": [
+        {
+          "label": "Desktops",
+          "line": "Read files and run jobs",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/Desktop.png"
+        },
+        {
+          "label": "Server racks",
+          "line": "Store the home’s files",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/ServerRack.png"
+        },
+        {
+          "label": "Data network",
+          "line": "Link computers by cable",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/DataSwitch.png"
+        },
+        {
+          "label": "Recon satellites",
+          "line": "Pictures from orbit, day and night",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteRecon.png"
+        },
+        {
+          "label": "Dazzler",
+          "line": "Blind a hostile satellite’s pass",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDazzler.png"
+        },
+        {
+          "label": "Anti-satellite missile",
+          "line": "End a hostile watch from orbit",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissile.png"
+        }
+      ]
+    },
+    {
+      "name": "paper-and-money",
+      "layout": "grid",
+      "headline": "Paper and money",
+      "tiles": [
+        {
+          "label": "Colony gazette",
+          "line": "Print the colony’s own paper",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Copy.png"
+        },
+        {
+          "label": "Duplicator",
+          "line": "Print copies from stencils",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/Duplicator.png"
+        },
+        {
+          "label": "Rotary press",
+          "line": "Print up to 200 a batch",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/RotaryPress.png"
+        },
+        {
+          "label": "Town orders",
+          "line": "Order goods from towns by mail",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/TownWrites.png"
+        },
+        {
+          "label": "Field laptop",
+          "line": "Read mail wherever you camp",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Laptop.png"
+        },
+        {
+          "label": "Credit unions",
+          "line": "Save and borrow at towns"
         }
       ]
     },

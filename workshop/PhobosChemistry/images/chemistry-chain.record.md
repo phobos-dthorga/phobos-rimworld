@@ -1,7 +1,7 @@
 # chemistry-chain
 
-**Made from the sources below.** Laid out by script (`scripts/art/workshop_cards.py`, 2026-12-08) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its words
-were laid on by script in Windows' Arial, never generated. Sources:
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
+words were laid on by script, never generated. Its card in the list: SHA-256 `5d7f1bb2df7391bc393bb5340cae869c2f195f9c606475d3ae552d82375dbf8c`. Sources:
 
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png`: SHA-256 `3634af4963e4a17f5d9afb9de33525a13a5f0ae65e4aded35d62808cb788259b`
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png`: SHA-256 `89894d1749b63d9f614840b3d290e9523c9eccf2f74052bbffe3d307a919f36e`
