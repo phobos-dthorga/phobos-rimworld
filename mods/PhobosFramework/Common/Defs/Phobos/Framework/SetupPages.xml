@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Framework</defName>
     <label>D'thorga Framework</label>
-    <description>The shared library every D'thorga mod builds on. On its own it changes little you will notice: it knows what each colonist is breathing, lets fires fill roofed rooms with smoke, and puts idle machines, and lights in empty rooms, on standby to save power.</description>
+    <description>The base every D'thorga mod builds on: the air your colonists breathe, smoke in roofed rooms, and machines that rest when idle.</description>
     <order>0</order>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/getting-started.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>

@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.683.2] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **D'thorga Framework's setup card says in one plain line what it is.** It said that on its own it "changes little you will notice",
+  which its own list of what it does now contradicts. The card is not shown again to players who have seen it.
+
+### Save compatibility
+
+- Safe both ways. Only a description changed.
+
 ## [0.683.1] - 2026-12-14 - Draft
 
 No setting is new or changed.
