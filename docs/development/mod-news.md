@@ -5,8 +5,7 @@ setting, the main menu's News button, the example mod and the modders' guide. Fr
 promised to modders, on the owner's cards of 11 Dec 2026, and the screens run takes its picture (N5, 0.611.1). **From 0.681.0 (14 Dec
 2026) our mods' update news is generated, never hand-written**: the welcome kit (phobos-modkit 1.244.0) makes one page per Workshop upload
 from each changelog, the past uploads archived and what came since opening by itself, with a For modders tab (`modderSections`);
-`deploy.py` writes it into installed copies and `workshop.py prepare` into uploads. Its design record is still to come
-(`welcome-kit.md`).
+`deploy.py` writes it into installed copies and `workshop.py prepare` into uploads. Its design record is [welcome-kit.md](welcome-kit.md).
 
 ## Read this first
 

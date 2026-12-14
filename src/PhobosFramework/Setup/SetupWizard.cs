@@ -178,6 +178,11 @@ public sealed class SetupSession
 {
     /// <summary>Opened from the settings window: every card, tie-in and question, not only what is new.</summary>
     public readonly bool Everything;
+    /// <summary>
+    /// Shown in a new colony's steps (Framework 0.682.0, the welcome kit): nothing that needs a restart is set, by the player, the play style
+    /// or a first showing, since the game cannot restart part way through starting a colony. Such answers stay in view, greyed.
+    /// </summary>
+    public readonly bool NoRestart;
     /// <summary>The first showing on this install: nothing was seen before.</summary>
     public readonly bool FirstTime;
     public readonly List<PhobosSetupPageDef> Cards;
@@ -199,9 +204,10 @@ public sealed class SetupSession
     /// <summary>The start every package ID of ours has (PhobosDthorga.Radio and the like).</summary>
     const string OurPackagePrefix = "PhobosDthorga.";
 
-    public SetupSession(bool everything)
+    public SetupSession(bool everything, bool noRestart = false)
     {
         Everything = everything;
+        NoRestart = noRestart;
         FirstTime = FrameworkMod.Settings.setupSeen.Count == 0;
         Style = SetupRule.Styles.Contains(FrameworkMod.Settings.setupStyle) ? FrameworkMod.Settings.setupStyle : SetupRule.Standard;
         ModCount = LoadedModManager.RunningModsListForReading.Count;
@@ -273,6 +279,7 @@ public sealed class SetupSession
     /// <summary>The player picks an answer: its settings are set, and the pathway is worked out again.</summary>
     public void Choose(PhobosSetupQuestionDef question, SetupChoice choice)
     {
+        if (!Allowed(choice)) return;
         byHand.Add(question.defName);
         Apply(question, choice);
         SetupWizard.Note("preset", () => question.defName + ": " + choice.Key);
@@ -282,6 +289,7 @@ public sealed class SetupSession
     /// <summary>The player sets one of an answer's settings by itself: the question shows the answer that now matches, or their own mix.</summary>
     public void SetOne(PhobosSetupQuestionDef question, SetupSetting setting, string key)
     {
+        if (NoRestart && setting.Restart) return;
         setting.Set(key);
         byHand.Add(question.defName);
         applied.Add(question.defName);
@@ -304,8 +312,12 @@ public sealed class SetupSession
     {
         List<SetupChoice> offered = choices[question.defName];
         string? key = SetupRule.StyleAnswer(offered.Select(c => (c.Key, c.Styles, c.Recommended)).ToList(), Style);
-        return offered.FirstOrDefault(c => c.Key == key);
+        SetupChoice? found = offered.FirstOrDefault(c => c.Key == key);
+        return found != null && Allowed(found) ? found : null;
     }
+
+    /// <summary>Whether this answer may be set now: always, except one needing a restart in a new colony's steps.</summary>
+    public bool Allowed(SetupChoice choice) => !NoRestart || !choice.NeedsRestart;
 
     /// <summary>Whether every setting the question's answers set is still at its default.</summary>
     bool AtDefaults(PhobosSetupQuestionDef question) =>

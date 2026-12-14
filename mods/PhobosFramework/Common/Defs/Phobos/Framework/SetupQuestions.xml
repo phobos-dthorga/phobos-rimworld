@@ -137,4 +137,13 @@
     <order>61</order>
     <setting>framework.showNews</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FrameworkOfferColonySetup</defName>
+    <label>Should starting a new colony offer these questions again?</label>
+    <description>A page among a new colony's steps, after the storyteller, with the play style and these questions, so you can set them for the colony ahead. Next passes it by and changes nothing. They are the same settings for every colony.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>62</order>
+    <setting>framework.offerColonySetup</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

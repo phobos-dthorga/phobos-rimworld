@@ -41,7 +41,7 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
 | `KitSteps` | A list of steps down the side of a window: those done, the one you are on lit, those to come; a click returns the step chosen (Framework 0.571.0) |
-| `KitChoice`, `KitMark` | Answers to a question: `Card`, a card with a title, a line of text, marks such as "recommended" and the game's own radio button, edged in gold when chosen (`HeightOf` sizes it); `Strip`, short answers side by side (`StripHeight`) (Framework 0.571.0) |
+| `KitChoice`, `KitMark` | Answers to a question: `Card`, a card with a title, a line of text, marks such as "recommended" and the game's own radio button, edged in gold when chosen (`HeightOf` sizes it); `Strip`, short answers side by side (`StripHeight`) (Framework 0.571.0); `Card`'s `refused` greys a card that cannot be picked, its reason in the tooltip (0.682.0) |
 | `KitRestart` | The one prompt for settings that need a restart: at the main menu it offers to restart now, in a game it says to save first (Framework 0.571.0) |
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
 | `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |

@@ -126,6 +126,10 @@ public class FrameworkSettings : ModSettings
     /// <summary>A mod's major news opens by itself on the main menu, once (News/ModNews; Framework 0.610.0, the owner's request of 11 Dec 2026, "to give major
     /// news updates to our players"). On by default, agent default: it puts nothing at risk, and news read later waits in the archive.</summary>
     public bool showNews = true;
+    /// <summary>A page of D'thorga's settings among a new colony's steps, after the storyteller (Setup/Page_PhobosColonySetup; Framework 0.682.0,
+    /// the owner's card of 14 Dec 2026: "a wizard ... that, given a new game and its start, should guide the player through setting up their
+    /// individual settings"). On by default, agent default: it changes nothing unless the player picks an answer, and Next passes it by.</summary>
+    public bool offerColonySetup = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -261,6 +265,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref crewlessIgnoreDefences, "PhobosFramework_CrewlessIgnoreDefences", false);
         Scribe_Values.Look(ref markWhatIsNew, "PhobosFramework_MarkWhatIsNew", true);
         Scribe_Values.Look(ref showNews, "PhobosFramework_ShowNews", true);
+        Scribe_Values.Look(ref offerColonySetup, "PhobosFramework_OfferColonySetup", true);
         Scribe_Collections.Look(ref newsSeen, "PhobosFramework_NewsSeen", LookMode.Value, LookMode.Value);
         newsSeen ??= new Dictionary<string, int>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
@@ -295,7 +300,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.681.1";
+    public const string ModVersion = "0.682.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -370,6 +375,9 @@ public class FrameworkMod : SettingsBookMod
             () => Settings.markWhatIsNew, x => Settings.markWhatIsNew = x, Defaults.markWhatIsNew);
         Setup.SetupSettings.Tick("framework.showNews", this, () => "PhobosFramework_SettingShowNews".Translate(), () => "PhobosFramework_SettingShowNewsDesc".Translate(),
             () => Settings.showNews, x => Settings.showNews = x, Defaults.showNews);
+        Setup.SetupSettings.Tick("framework.offerColonySetup", this, () => "PhobosFramework_SettingOfferColonySetup".Translate(),
+            () => "PhobosFramework_SettingOfferColonySetupDesc".Translate(), () => Settings.offerColonySetup, x => Settings.offerColonySetup = x,
+            Defaults.offerColonySetup);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -519,6 +527,8 @@ public class FrameworkMod : SettingsBookMod
         if (list.Button("PhobosFramework_SetupButton".Translate(), "PhobosFramework_SetupButtonDesc".Translate())) Setup.SetupWizard.OpenAll();
         if (list.Button("PhobosFramework_NewsButton".Translate(), "PhobosFramework_NewsButtonDesc".Translate())) News.ModNews.OpenArchive();
         list.Check("PhobosFramework_SettingShowNews".Translate(), ref s.showNews, Defaults.showNews, "PhobosFramework_SettingShowNewsDesc".Translate());
+        list.Check("PhobosFramework_SettingOfferColonySetup".Translate(), ref s.offerColonySetup, Defaults.offerColonySetup,
+            "PhobosFramework_SettingOfferColonySetupDesc".Translate());
         list.Section("PhobosFramework_SectionGases".Translate());
         list.Radio("PhobosFramework_SettingGasSourceMode".Translate(), ref s.gasSourceMode, Defaults.gasSourceMode,
             (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), mode => ("PhobosFramework_GasSourceMode" + mode).Translate(),

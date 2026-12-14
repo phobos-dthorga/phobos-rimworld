@@ -63,4 +63,15 @@
   <PhobosFramework_SetupFinish>Finish</PhobosFramework_SetupFinish>
   <PhobosFramework_SetupSkip>Skip setup</PhobosFramework_SetupSkip>
   <PhobosFramework_SetupSkipDesc>Close without changing anything: every setting goes back to what it was when this opened. It opens again by itself only when something is new.</PhobosFramework_SetupSkipDesc>
+  <!-- Framework 0.682.0, the welcome kit: the page among a new colony's steps (Setup/Page_PhobosColonySetup). -->
+  <PhobosFramework_SettingOfferColonySetup>Offer the D'thorga setup when starting a colony</PhobosFramework_SettingOfferColonySetup>
+  <PhobosFramework_SettingOfferColonySetupDesc>A page among a new colony's steps, after the storyteller, with the play style and the setup's questions. Next passes it by and changes nothing. The settings it sets are the same for every colony.</PhobosFramework_SettingOfferColonySetupDesc>
+  <PhobosFramework_ColonySetupTitle>Your D'thorga settings</PhobosFramework_ColonySetupTitle>
+  <PhobosFramework_ColonySetupStepIntro>Before you start</PhobosFramework_ColonySetupStepIntro>
+  <PhobosFramework_ColonySetupIntroTitle>Set up the colony ahead</PhobosFramework_ColonySetupIntroTitle>
+  <PhobosFramework_ColonySetupIntro>These are the setup's questions, for the mods you have now. Pick a play style, look through the topics on the left, and change what you like. Next on the last step keeps your choices and goes on to the world; Keep my settings goes on and changes nothing.</PhobosFramework_ColonySetupIntro>
+  <PhobosFramework_ColonySetupIntroQuiet>The settings are the same for every colony, not this one alone. Answers that need a restart are greyed here: set them from the main menu, Options > Mod settings > D'thorga Framework, "Setup and introduction".</PhobosFramework_ColonySetupIntroQuiet>
+  <PhobosFramework_ColonySetupNeedsRestart>Needs a restart, so it is set from the main menu: Options > Mod settings > D'thorga Framework, "Setup and introduction".</PhobosFramework_ColonySetupNeedsRestart>
+  <PhobosFramework_ColonySetupFinishText>Next keeps these and goes on to the world. To turn this page off, untick "Offer the D'thorga setup when starting a colony" in D'thorga Framework's settings.</PhobosFramework_ColonySetupFinishText>
+  <PhobosFramework_ColonySetupKeep>Keep my settings</PhobosFramework_ColonySetupKeep>
 </LanguageData>

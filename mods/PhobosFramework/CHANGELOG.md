@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.682.0] - 2026-12-14 - Draft
+
+One setting is new: **Offer the D'thorga setup when starting a colony** (General page, Setup section, on).
+
+### Added
+
+- **Starting a new colony offers the D'thorga settings** (the owner's card of 14 Dec 2026: "a wizard ... that, given a new game and its
+  start, should guide the player through setting up their individual settings"). A page after the storyteller has the play style and
+  every topic of the setup's questions, the same questions as the main menu's setup. Next goes through its steps and on to the world;
+  Keep my settings goes on and changes nothing. The settings are the same for every colony, and answers that need a restart are greyed
+  there with the reason, since the game cannot restart part way through starting a colony. Where it sits, and the greying, are agent
+  choices on decision cards for the owner.
+
+### For modders
+
+- The setup's steps and questions are drawn by one SetupView, which the wizard's window and the new colony's Page_PhobosColonySetup
+  share; SetupSession gains noRestart. KitChoice.Card gains refused, which greys a card with its reason in the tooltip. One Harmony
+  postfix, on Scenario.GetFirstConfigPage, puts the page after Page_SelectStoryteller; where another mod rebuilt the steps without it,
+  nothing is added.
+
+### Save compatibility
+
+- Safe both ways. Nothing is saved in a colony; the setting is in D'thorga Framework's settings.
+
 ## [0.681.1] - 2026-12-14 - Draft
 
 No setting is new or changed.

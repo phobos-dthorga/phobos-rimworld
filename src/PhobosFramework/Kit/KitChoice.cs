@@ -42,12 +42,15 @@ public static class KitChoice
 
     /// <summary>
     /// One answer as a card in <paramref name="rect"/> (as tall as <see cref="HeightOf"/>): the radio button, the title with its marks at the
-    /// right, and the text under it. True when the player picks it; a chosen card does nothing when pressed again.
+    /// right, and the text under it. True when the player picks it; a chosen card does nothing when pressed again. With
+    /// <paramref name="refused"/> (Framework 0.682.0) it is greyed and cannot be picked, and the reason is in its tooltip, as a refused
+    /// button's is.
     /// </summary>
-    public static bool Card(Rect rect, string title, string? text, bool chosen, IReadOnlyList<KitMark>? marks = null, string? tip = null)
+    public static bool Card(Rect rect, string title, string? text, bool chosen, IReadOnlyList<KitMark>? marks = null, string? tip = null,
+        string? refused = null)
     {
         Widgets.DrawBoxSolid(rect, chosen ? ChosenFill : CardFill);
-        Widgets.DrawHighlightIfMouseover(rect);
+        if (refused == null) Widgets.DrawHighlightIfMouseover(rect);
         GUI.color = chosen ? ChosenEdge : CardEdge;
         Widgets.DrawBox(rect);
         GUI.color = Color.white;
@@ -69,9 +72,13 @@ public static class KitChoice
             Widgets.Label(new Rect(x, rect.y + Pad, right - x, TitleHeight), ("<b>" + title + "</b>").Truncate(right - x));
         if (!text.NullOrEmpty())
             KitText.Quiet(new Rect(x, rect.y + Pad + TitleHeight, TextWidth(rect.width), rect.height - Pad * 2f - TitleHeight), text!);
-        if (tip != null) TooltipHandler.TipRegion(rect, tip);
-        return !chosen && Widgets.ButtonInvisible(rect);
+        if (refused != null) Widgets.DrawBoxSolid(rect, RefusedVeil);
+        if (tip != null || refused != null) TooltipHandler.TipRegion(rect, refused == null ? tip! : tip == null ? refused : tip + "\n\n" + refused);
+        return refused == null && !chosen && Widgets.ButtonInvisible(rect);
     }
+
+    /// <summary>What covers a refused card: it reads as greyed, as the game greys a button it will not press.</summary>
+    static readonly Color RefusedVeil = new(0.08f, 0.08f, 0.08f, 0.55f);
 
     static float ToggleWidth(string label)
     {
