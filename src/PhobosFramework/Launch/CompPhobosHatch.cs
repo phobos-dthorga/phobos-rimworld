@@ -78,7 +78,8 @@ public class CompPhobosHatch : ThingComp, IPhobosUpgradePicture
             openFrom = now - (int)(Openness * Props.openTicks);
             Props.moveSound?.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
         }
-        shutFrom = openFrom + Props.openTicks + Props.staysOpenTicks;
+        // A later launch keeps it open its full while from now, never shutting sooner than an earlier launch asked (it shut on the first's time before).
+        shutFrom = System.Math.Max(shutFrom, System.Math.Max(openFrom + Props.openTicks, now) + Props.staysOpenTicks);
     }
 
     public override void PostDraw()

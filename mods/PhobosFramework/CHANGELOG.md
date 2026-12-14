@@ -20,6 +20,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   good, taking one of the few places at sea.
 - **D'thorga Framework without Signals and Society or Medical starts with no errors from the traders' stock.** Its stock lines
   named their jammers, amplifier, missiles and medical machines, so each missing name logged a red error at start-up (0.688.0).
+- **A launcher's hatch stays open its full while after a second launch**: it shut on the first launch's time, so a later launch
+  could find it shutting, and its picture waited for the hatch to open again.
 
 ### Save compatibility
 
