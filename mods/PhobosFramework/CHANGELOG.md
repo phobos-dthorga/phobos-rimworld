@@ -4,6 +4,45 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.694.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Signals and Society 0.480.0 uses it.
+
+### For modders
+
+- **For modders: treaties and trust live in the war store**, for any mod to read: PhobosTreatyKindDef (what a kind binds:
+  noWar, trade, passage, defence, alliance), the treaties in force (GameComponent_PhobosWars.InForceWith, Binds), and a trust
+  ledger both ways (TrustLedger, Book). TreatyRule holds the game-free figures: weights, fading (half every two years, breaks
+  every four), and what signing needs. The names are not yet promised.
+- **For modders: MailPromises.Ended, FactionThanks.Given and GameComponent_PhobosWars.WrongNoted are events**, raised when a
+  promise ends, help is given and a wrong is noted.
+- **For modders: WarTensionRule weighs a client state's part in its colony's wars** (ClientJoins, ClientWarCost), and tension
+  has a sixth part, a pact with a faction's enemy.
+
+## [0.693.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Each aircraft has a new switch, off as it comes. With D'thorga Signals and Society 0.479.0.
+
+### Added
+
+- **Your aircraft's crew can bluff when an enemy calls it on guard.** Turn on Bluff when enemies call, beside the transponder's
+  button, and whoever answers claims another faction's aircraft, one the enemy is not at war with. Their Social skill must reach
+  the enemy's bar: 6 against an industrial air defence, 10 against a spacer one, 14 against an ultra-tech one, 3 more with guns
+  aboard and 4 more coming in close. Believed, the town holds its fire. Seen through, it fires as at any enemy, and the faction
+  you claimed loses 10 goodwill with you. Nobody is believed once the enemy heard your radar, your transponder answers everyone,
+  or you are jamming. The button borrows the systems switch's picture until its own is drawn
+  ([how](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md#rd36-a-bluff-when-an-enemy-calls-on-guard-15-dec-2026)).
+
+### For modders
+
+- **For modders: IffRule.Believes and IffRule.BluffBar weigh a bluff** (BluffLook, BluffAgainst), GuardAnswer carries the
+  answerer's Social level, and IGuardChallengeSource gains FliesNear, the faction a bluff is likeliest to claim.
+
+### Save compatibility
+
+- Safe to add mid-game. Each aircraft saves its switch, and each air defence contact saves the faction claimed and whether it
+  saw through the bluff; older saves load with the switch off.
+
 ## [0.692.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Nothing changes on screen: the setup wizard still opens first and the news after it.

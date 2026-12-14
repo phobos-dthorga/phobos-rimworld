@@ -494,6 +494,10 @@ public static class WarStage
     public const string Besieged = "besieged";
     /// <summary>A war of ours between two factions ended by terms (WA6, Radio 0.463.0): who is the side that won, what the other.</summary>
     public const string Settled = "settled";
+    /// <summary>A treaty of the colony's signed or kept (DS13, Radio 0.480.0): who is the colony, what its partner.</summary>
+    public const string Treaty = "treaty";
+    /// <summary>A treaty of the colony's broken or lapsed (DS13): who is the colony, what its partner.</summary>
+    public const string TreatyBroken = "treatyBroken";
 }
 
 public static class GazetteDefOf

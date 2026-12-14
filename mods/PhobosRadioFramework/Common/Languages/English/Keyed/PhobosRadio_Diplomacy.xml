@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Diplomacy (slice 7 step 1, Radio 0.480.0): treaties, trust and the Diplomacy page. -->
+  <PhobosRadioDiplomacy_NeverTreats>{FACTION} makes no treaties.</PhobosRadioDiplomacy_NeverTreats>
+  <PhobosRadioDiplomacy_IsClient>{FACTION} is your client state, bound to you already.</PhobosRadioDiplomacy_IsClient>
+  <PhobosRadioDiplomacy_AtWar>You are at war with {FACTION}: make peace first, from Your colony's wars.</PhobosRadioDiplomacy_AtWar>
+  <PhobosRadioDiplomacy_Opposed>{FACTION} stands against you in the world war.</PhobosRadioDiplomacy_Opposed>
+  <PhobosRadioDiplomacy_NoTerm>This kind of treaty is not made for that term.</PhobosRadioDiplomacy_NoTerm>
+  <PhobosRadioDiplomacy_InForce>Your {KIND} with {FACTION} holds until {ENDS}. It can be renewed in its last quadrum.</PhobosRadioDiplomacy_InForce>
+  <PhobosRadioDiplomacy_WordOnTheWay>A word of yours to {FACTION} is on its way already.</PhobosRadioDiplomacy_WordOnTheWay>
+  <PhobosRadioDiplomacy_NoDeskReach>None of your radio desks reaches {FACTION}.</PhobosRadioDiplomacy_NoDeskReach>
+  <PhobosRadioDiplomacy_NoEnvoy>None of your caravans is at a town of {FACTION}'s with a colonist able to talk.</PhobosRadioDiplomacy_NoEnvoy>
+  <PhobosRadioDiplomacy_CourierGoes>A courier carries your proposal of a {KIND} to {FACTION}'s town {TOWN}: about {DAYS} days.</PhobosRadioDiplomacy_CourierGoes>
+  <PhobosRadioDiplomacy_CouldNot>{FACTION} could not take up your {KIND}: {REASON}</PhobosRadioDiplomacy_CouldNot>
+  <PhobosRadioDiplomacy_RefusedLabel>{FACTION} will not sign a {KIND} yet</PhobosRadioDiplomacy_RefusedLabel>
+  <PhobosRadioDiplomacy_ShortGoodwill>Their goodwill is {GOODWILL} short of the {LINE} it needs.</PhobosRadioDiplomacy_ShortGoodwill>
+  <PhobosRadioDiplomacy_ShortTrust>Their trust in you is {TRUST} short of the {NEEDED} it needs. Keeping your word to them raises it.</PhobosRadioDiplomacy_ShortTrust>
+  <PhobosRadioDiplomacy_ShortBoth>Their goodwill is {GOODWILL} short, and their trust in you {TRUST} short.</PhobosRadioDiplomacy_ShortBoth>
+  <PhobosRadioDiplomacy_SignedLabel>{FACTION} signs a {KIND}</PhobosRadioDiplomacy_SignedLabel>
+  <PhobosRadioDiplomacy_SignedText>You and {FACTION} have signed a {KIND}, to hold until {ENDS}. {DOES}</PhobosRadioDiplomacy_SignedText>
+  <PhobosRadioDiplomacy_HostilityEnds>Their hostility ends: their goodwill comes up to nought.</PhobosRadioDiplomacy_HostilityEnds>
+  <PhobosRadioDiplomacy_UntilEnded>it is ended</PhobosRadioDiplomacy_UntilEnded>
+  <PhobosRadioDiplomacy_BrokenLabel>You break your {KIND} with {FACTION}</PhobosRadioDiplomacy_BrokenLabel>
+  <PhobosRadioDiplomacy_TheyBrokeLabel>{FACTION} breaks its {KIND} with you</PhobosRadioDiplomacy_TheyBrokeLabel>
+  <PhobosRadioDiplomacy_LapsedLabel>Your {KIND} with {FACTION} lapses</PhobosRadioDiplomacy_LapsedLabel>
+  <PhobosRadioDiplomacy_LapsedText>{FACTION} has turned hostile to you, so your {KIND} with them no longer holds. Nobody broke it.</PhobosRadioDiplomacy_LapsedText>
+  <PhobosRadioDiplomacy_KeptLabel>Your {KIND} with {FACTION} ran its term</PhobosRadioDiplomacy_KeptLabel>
+  <PhobosRadioDiplomacy_KeptText>Your {KIND} with {FACTION} ran its full term, kept by both: their trust in you rises.</PhobosRadioDiplomacy_KeptText>
+  <PhobosRadioDiplomacy_EndingLabel>Your {KIND} with {FACTION} ends soon</PhobosRadioDiplomacy_EndingLabel>
+  <PhobosRadioDiplomacy_EndingText>Your {KIND} with {FACTION} ends on {ENDS}. Propose it again from the Diplomacy page to renew it with no gap.</PhobosRadioDiplomacy_EndingText>
+  <PhobosRadioDiplomacy_DeclareBound>A treaty with {FACTION} binds you to no war. End it first on the Diplomacy page: that is a break of your word.</PhobosRadioDiplomacy_DeclareBound>
+  <PhobosRadioDiplomacy_GoingToDesk>{PAWN} goes to the radio desk to put a {KIND} to {FACTION}.</PhobosRadioDiplomacy_GoingToDesk>
+  <PhobosRadioDiplomacy_DeskInterrupted>{PAWN} did not reach the radio desk; nothing was said to {FACTION}.</PhobosRadioDiplomacy_DeskInterrupted>
+  <PhobosRadioDiplomacy_PageLabel>Diplomacy</PhobosRadioDiplomacy_PageLabel>
+  <PhobosRadioDiplomacy_PageTip>Your treaties with the world's factions, what each side's trust rests on, and treaties to propose by radio, envoy or courier.</PhobosRadioDiplomacy_PageTip>
+  <PhobosRadioDiplomacy_NoFactions>You have met no faction you could make a treaty with.</PhobosRadioDiplomacy_NoFactions>
+  <PhobosRadioDiplomacy_RowFigures>goodwill {GOODWILL}, trust {THEIRS}, treaties {TREATIES}</PhobosRadioDiplomacy_RowFigures>
+  <PhobosRadioDiplomacy_Figures>Goodwill {GOODWILL}. Their trust in you {THEIRS}; yours in them {OURS} (each from -{MOST} to {MOST}).</PhobosRadioDiplomacy_Figures>
+  <PhobosRadioDiplomacy_InForceHeading>Treaties in force</PhobosRadioDiplomacy_InForceHeading>
+  <PhobosRadioDiplomacy_NoneInForce>None.</PhobosRadioDiplomacy_NoneInForce>
+  <PhobosRadioDiplomacy_InForceRow>{KIND}, until {ENDS}</PhobosRadioDiplomacy_InForceRow>
+  <PhobosRadioDiplomacy_EndEarly>End it early</PhobosRadioDiplomacy_EndEarly>
+  <PhobosRadioDiplomacy_EndEarlyTip>Ending a treaty before its term is a break of your word: their trust in you falls by {COST}, and every faction you have met hears of it.</PhobosRadioDiplomacy_EndEarlyTip>
+  <PhobosRadioDiplomacy_EndEarlyConfirm>End your {KIND} with {FACTION} now? It is a break of your word: their trust in you falls by {COST}, and every faction you have met hears of it.</PhobosRadioDiplomacy_EndEarlyConfirm>
+  <PhobosRadioDiplomacy_ProposeHeading>Propose a treaty</PhobosRadioDiplomacy_ProposeHeading>
+  <PhobosRadioDiplomacy_Lines>Needs goodwill {GOODWILL} and trust {TRUST}. {DOES}</PhobosRadioDiplomacy_Lines>
+  <PhobosRadioDiplomacy_AnyGoodwill>any</PhobosRadioDiplomacy_AnyGoodwill>
+  <PhobosRadioDiplomacy_TheirsHeading>Why {FACTION} trusts you as it does ({TRUST})</PhobosRadioDiplomacy_TheirsHeading>
+  <PhobosRadioDiplomacy_OursHeading>Why you trust {FACTION} as you do ({TRUST})</PhobosRadioDiplomacy_OursHeading>
+  <PhobosRadioDiplomacy_Stranger>Nothing yet: strangers, at nought.</PhobosRadioDiplomacy_Stranger>
+  <PhobosRadioDiplomacy_EntryRow>{WEIGHT} now: {DEED}, {WHEN} ({BOOKED} then)</PhobosRadioDiplomacy_EntryRow>
+  <PhobosRadioDiplomacy_OffersHeading>Offers</PhobosRadioDiplomacy_OffersHeading>
+  <PhobosRadioDiplomacy_NoOffers>No faction has offered you a treaty.</PhobosRadioDiplomacy_NoOffers>
+  <PhobosRadioDiplomacy_DeedTreatyKept>a treaty kept to its end</PhobosRadioDiplomacy_DeedTreatyKept>
+  <PhobosRadioDiplomacy_DeedTreatyBroken>a treaty broken</PhobosRadioDiplomacy_DeedTreatyBroken>
+  <PhobosRadioDiplomacy_DeedPromiseKept>a promise kept</PhobosRadioDiplomacy_DeedPromiseKept>
+  <PhobosRadioDiplomacy_DeedPromiseBroken>a promise broken</PhobosRadioDiplomacy_DeedPromiseBroken>
+  <PhobosRadioDiplomacy_DeedCallAnswered>a call for help answered</PhobosRadioDiplomacy_DeedCallAnswered>
+  <PhobosRadioDiplomacy_DeedCallIgnored>a call for help left unanswered</PhobosRadioDiplomacy_DeedCallIgnored>
+  <PhobosRadioDiplomacy_DeedHelp>help given</PhobosRadioDiplomacy_DeedHelp>
+  <PhobosRadioDiplomacy_DeedWarDeclared>a war declared</PhobosRadioDiplomacy_DeedWarDeclared>
+  <PhobosRadioDiplomacy_DeedRaid>a raid on your home</PhobosRadioDiplomacy_DeedRaid>
+  <PhobosRadioDiplomacy_DeedAttack>an attack on your people</PhobosRadioDiplomacy_DeedAttack>
+  <PhobosRadioDiplomacy_DeedHeardBreak>heard you broke a treaty with another</PhobosRadioDiplomacy_DeedHeardBreak>
+  <PhobosRadioDiplomacy_TermYears>{YEARS} year(s)</PhobosRadioDiplomacy_TermYears>
+  <PhobosRadioDiplomacy_TermUntilEnded>until ended</PhobosRadioDiplomacy_TermUntilEnded>
+  <PhobosRadioDiplomacy_WayDesk>by radio desk</PhobosRadioDiplomacy_WayDesk>
+  <PhobosRadioDiplomacy_WayEnvoy>by envoy</PhobosRadioDiplomacy_WayEnvoy>
+  <PhobosRadioDiplomacy_WayCourier>by courier's letter</PhobosRadioDiplomacy_WayCourier>
+  <PhobosRadioDiplomacy_Option>{TERM}, {WAY}</PhobosRadioDiplomacy_Option>
+  <PhobosRadioDiplomacy_PreviewSigns>they would sign: trust needed {NEEDED}</PhobosRadioDiplomacy_PreviewSigns>
+  <PhobosRadioDiplomacy_PreviewShort>short now: goodwill {GOODWILL}, trust {TRUST}</PhobosRadioDiplomacy_PreviewShort>
+</LanguageData>

@@ -28,12 +28,14 @@ public enum WarStanding
     Colony,
     /// <summary>A pair with the colony past the line, the other a quarter stronger: it warns, then declares at the next quadrum (WA7, card 3).</summary>
     Threat,
-    /// <summary>A pair with a client of the colony, which declares war only on the colony's order (WA11, to come).</summary>
+    /// <summary>A pair whose would-be starter is a client of the colony, which declares war only on the colony's order (WA11, Radio 0.480.0).</summary>
     Client,
     /// <summary>Their goodwill is held where it is (by a quest), so a war could not turn them hostile.</summary>
     Held,
     /// <summary>The setting "Wars may begin among the world's factions" is off.</summary>
     Off,
+    /// <summary>A pair with the colony bound by a treaty that closes it to war (DS8, Radio 0.480.0): neither declares while it holds.</summary>
+    Treaty,
 }
 
 /// <summary>
@@ -187,8 +189,10 @@ public static class WarTensions
             pair.differentFaiths = faithA != null && faithB != null && faithA != faithB;
             pair.conquest = Conquers(faithA) || Conquers(faithB);
             pair.goodwill = GoodwillBefore(worldWar, a, b) ?? a.GoodwillWith(b);
+            // DS13 (Radio 0.480.0): a pair with the colony gains the pact part where the colony has a defence treaty or an alliance with the other's enemy.
+            bool pact = (a.IsPlayer || b.IsPlayer) && Treaties.PactWithEnemyOf(a.IsPlayer ? b : a);
             pair.parts = WarTensionRule.Parts(pair.facingA + pair.facingB, pair.hardA, pair.hardB, pair.lostByA + pair.lostByB, pair.differentFaiths, pair.conquest,
-                pair.goodwill, F);
+                pair.goodwill, F, pact);
             pairs.Add(pair);
         }
         pairs.Sort(static (x, y) => y.Tension.CompareTo(x.Tension));
@@ -255,15 +259,20 @@ public static class WarTensions
         if (pair.allied) return WarStanding.Allied;
         if (pair.Colony)
         {
+            // DS8 (Radio 0.480.0): a treaty in force that binds no war closes the pair to declarations both ways.
+            if (Treaties.NoWar(pair.a, pair.b)) return WarStanding.Treaty;
             // WA7 (Radio 0.468.0): the colony's neighbour past the line, with hope against it, warns and then declares, behind the setting (card 3).
             if (!WarTensionRule.PastLine(pair.Tension, Warlike, F) || !RadioMod.Settings.factionsMayDeclareOnColony || pair.held) return WarStanding.Colony;
             return pair.Starter(F) == (pair.a.IsPlayer ? 2 : 1) ? WarStanding.Threat : WarStanding.Colony;
         }
-        if (ClientStates.Of(pair.a) != null || ClientStates.Of(pair.b) != null) return WarStanding.Client;
         if (!WarTensionRule.PastLine(pair.Tension, Warlike, F)) return WarStanding.Below;
         if (!RadioMod.Settings.warsMayBegin) return WarStanding.Off;
         if (pair.held) return WarStanding.Held;
-        if (pair.Starter(F) != 0) return WarStanding.WouldBegin;
+        // WA11 (Radio 0.480.0, DS4): a war may now begin against a client, as against any faction; but a client never begins one by itself, only on the
+        // colony's order (DS5), so a pair whose starter would be the client waits as "a client".
+        int starter = pair.Starter(F);
+        if (starter != 0 && ClientWars.WaitsOnOrder(starter == 1 ? pair.a : pair.b)) return WarStanding.Client;
+        if (starter != 0) return WarStanding.WouldBegin;
         bool strongerLosing = pair.strengthA >= pair.strengthB ? pair.losingA : pair.losingB;
         return strongerLosing ? WarStanding.Losing : WarStanding.NoHope;
     }
@@ -337,6 +346,8 @@ public static class WarTensions
             pair.atWar = true;
             begun++;
             TellBegun(starter, other, cause, pair);
+            // WA11 (DS4): a war on a client calls on the colony.
+            if (ClientStates.Of(other) is { } client) ClientWars.CalledFor(client, starter);
             if (Seen.Wants("radio.war-declared", null, WarTensionRule.CauseWord(cause)))
                 Seen.Note("radio.war-declared", null, starter.Name + " on " + other.Name + ", " + cause + (hostile ? "" : " (goodwill unmoved)"), WarTensionRule.CauseWord(cause),
                     new[]
@@ -383,6 +394,7 @@ public static class WarTensions
         TensionCause.Hunger => "PhobosRadioWar_CauseHunger".Translate(),
         TensionCause.Faith => "PhobosRadioWar_CauseFaith".Translate(),
         TensionCause.Goodwill => "PhobosRadioWar_CauseGoodwill".Translate(),
+        TensionCause.Pact => "PhobosRadioWar_CausePact".Translate(),
         _ => "PhobosRadioWar_CauseBorder".Translate(),
     }).Resolve();
 

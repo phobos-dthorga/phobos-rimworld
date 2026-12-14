@@ -83,6 +83,7 @@ public class Dialog_PhobosWarTensions : KitDialog
             WarStanding.Client => ("PhobosRadioWar_StandingClient".Translate(), "PhobosRadioWar_StandingClientTip".Translate()),
             WarStanding.Held => ("PhobosRadioWar_StandingHeld".Translate(), "PhobosRadioWar_StandingHeldTip".Translate()),
             WarStanding.Off => ("PhobosRadioWar_StandingOff".Translate(), "PhobosRadioWar_StandingOffTip".Translate()),
+            WarStanding.Treaty => ("PhobosRadioWar_StandingTreaty".Translate(), "PhobosRadioWar_StandingTreatyTip".Translate()),
             _ => ("PhobosRadioWar_StandingBelow".Translate(), "PhobosRadioWar_StandingBelowTip".Translate(atLine).Resolve()),
         };
     }

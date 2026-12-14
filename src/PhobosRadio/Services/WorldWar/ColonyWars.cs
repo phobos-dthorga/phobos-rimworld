@@ -161,6 +161,8 @@ public static class ColonyWars
         // war of ours, or one a list of wars names (ours once kept, or another mod's), refuses; with no list, AtWar is only hostility.
         if (WarWith(foe) != null || FactionWars.Listed && FactionWars.AtWar(player, foe)) return "PhobosRadioColonyWar_AtWar".Translate(name).Resolve();
         if (store.InTruce(player, foe, Find.TickManager.TicksGame)) return "PhobosRadioColonyWar_Truce".Translate(name).Resolve();
+        // DS8 (Radio 0.480.0): a treaty binding no war must be ended first, on the Diplomacy page, as the break it is.
+        if (Treaties.NoWar(player, foe)) return "PhobosRadioDiplomacy_DeclareBound".Translate(name).Resolve();
         if (WorldWarKeeper.Fought is { } world && world.SideOf(player) != 0 && world.SideOf(player) == world.SideOf(foe)) return "PhobosRadioColonyWar_Allied".Translate(name).Resolve();
         if (Causes(foe).Count == 0) return "PhobosRadioColonyWar_NoCause".Translate(name, F.causeDays.Named("DAYS")).Resolve();
         if (Words(foe).Any()) return "PhobosRadioColonyWar_WordOnTheWay".Translate(name).Resolve();
@@ -182,6 +184,12 @@ public static class ColonyWars
         war.starter = byColony ? player : foe;
         bool hostile = WarRelations.DeclareWithColony(war, F.warGoodwill);
         TellBegun(war, byColony);
+        // DS7 (Radio 0.480.0): a war declared weighs on the other side's trust; a treaty with the foe is broken by whoever declared.
+        Trust.Book(foe, byColony ? TrustSide.Theirs : TrustSide.Ours, TrustDeed.WarDeclared, "");
+        Treaties.WarBegun(foe, byColony);
+        // WA11 (Radio 0.480.0): a client's own war with the foe folds into the colony's, then every client is weighed for this war.
+        ClientWars.Fold(store, war);
+        ClientWars.Weigh(war);
         string how = byColony ? "colony" : "foe";
         if (Seen.Wants("radio.colony-war-declared", null, how))
             Seen.Note("radio.colony-war-declared", null, (byColony ? "on " : "by ") + foe.Name + ", " + cause + (hostile ? "" : " (goodwill unmoved)"), how,
@@ -273,7 +281,7 @@ public static class ColonyWars
         if (!war.WithColony || war.Foe is not { } foe) return;
         if (taker != foe) Deed(war, ScoreDeed.TownBySide, town.LabelCap + " taken");
         else if (before.IsPlayer) Deed(war, ScoreDeed.HeldLost, town.LabelCap + " lost");
-        else if (town.Faction != null && ClientStates.Of(town.Faction) != null) Deed(war, ScoreDeed.ClientLost, town.LabelCap + " lost");
+        else if (town.Faction != null && war.joined.Contains(town.Faction)) Deed(war, ScoreDeed.ClientLost, town.LabelCap + " lost");
     }
 
     /// <summary>A raid beaten off one of the colony's homes counts in its war with the raiders' faction (WA8), if there is one.</summary>

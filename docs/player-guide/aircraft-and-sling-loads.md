@@ -259,8 +259,16 @@ on the air band and 243.0 MHz on military UHF. The call needs the town's radio t
 - **Somebody must answer.** A colonist aboard who can talk does it. **With nobody aboard**, whoever keeps radio watch at home answers
   through the aircraft's radio, or a station's **subpersona operator** does it by itself; if nobody can, the best colonist is sent to a radio desk.
 - **A friend that hears an answer holds its fire.** (Friends fire at all only with **Air defences sometimes fire at friends by mistake** on.)
-- **Your crew never answers an enemy.** It keeps radio silence. An enemy knows you only by a transponder answering everyone, or by
+- **Your crew keeps radio silence to an enemy**, as it comes. An enemy knows you only by a transponder answering everyone, or by
   your own radar if it heard it.
+- **Or it bluffs.** Turn on **Bluff when enemies call** (beside the transponder's button, on the map and in flight), and whoever
+  answers claims to be flying for another faction, one the enemy is not at war with, preferably one with aircraft near by.
+  - **They are believed if their Social skill reaches the bar**: 6 against an industrial enemy, 10 against a spacer one, 14 against
+    an ultra-tech one; **3 more** with guns or missiles aboard, **4 more** coming in close. Believed, the town holds its fire.
+  - **Nobody is believed** once the enemy heard your radar, your transponder answers everyone, or you are jamming.
+  - **Seen through, it fires as at any enemy**, even where silence might have let you pass, and **the faction you claimed loses 10
+    goodwill with you** (once for each town that catches you).
+  - A subpersona answers friends but never bluffs.
 - **A town that cannot tell whose you are judges by what you do.** **Jamming** or **coming in close** looks hostile to anyone, and
   **guns** to an enemy: it fires, and its message says why. Otherwise it lets you pass and says so. A quiet, unarmed aircraft can slip
   past an enemy this way, if it keeps its radar off and stays out of close reach.

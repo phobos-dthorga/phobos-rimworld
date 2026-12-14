@@ -1,0 +1,150 @@
+# Territories of ours (15 Dec 2026)
+
+**Status (15 Dec 2026):** designed, TE1 to TE17, with the owner's seven answers by card (T1 to T7, [below](#the-cards)); nothing is
+built. Building waits for the owner's go. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
+it afterwards.
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
+
+## Where it came from
+
+The owner, while answering diplomacy step 1's cards (15 Dec 2026) [O]: "We really do need to introduce land/territory as a feature and it's
+something I was going to bring-up. Within RimPacts, you had the territory of each faction as a shaded, semi-transparent, area on the World
+Atlas you could visibly see and monitor, and I would like to introduce this to our own mod(s) too. Additionally, it would grow/contract as
+towns/colonies were captured/lost, as well." On card S5 they chose **"Own slice, passage waits"** [O]: territory gets this record of its
+own, and the passage treaty is built on it.
+
+## Gotchas first
+
+- **The owner's world is large** [C, `query-save.py terrain` and `world` on PG24]: **590,492 surface tiles, 372,113 of them land**, and **466
+  towns of 14 factions**, so about 800 land tiles for each town. Anything done for every tile is costly, and a picture of every land tile
+  is over two million mesh points. **The cost section below decides most of this design.**
+- **Territory is worked out, never saved** (TE10) [A]. It follows the towns that exist and who holds them, so a save holds nothing new,
+  adding it mid-game is safe and removing it loses nothing.
+- **It never moves a town, and never decides who owns one** [A]. Wars, our client states and the game decide that; territory only
+  follows.
+- **It adds no threats** [A, the storyteller rule in `src/AGENTS.md`]. Entering someone's land never brings a raid or an ambush on its own;
+  what passage may do there is passage's design, under the same rule.
+- **With RimPacts installed, ours stands down** [A], as our world war does: RimPacts draws its own territory, and two shadings of one
+  world would disagree.
+- **The picture is on from the start** [O, card T4], past the radio's rule that a costly picture starts off: the owner's call. It is
+  drawn only while the world map is open, and its button hides it (TE8).
+- **Fronts and tension read land** [O, card T5]: a balance change to every war of ours, so its figures (TE17) are the agent's to tune
+  in play.
+
+## What RimPacts does, in our words
+
+Read in the decompiled copy kept in `.local/` (RimPacts 1.7, 13 Dec 2026), and described here in our own words [C]:
+
+- **Every town is a seed** of its faction's land. From all of them at once, the claim spreads outward over the world's tiles, the
+  **cheapest ground first**, as a shortest-path search does: each tile goes to the faction whose town reaches it at the least movement cost,
+  using the game's own movement difficulty, and impassable ground stops it.
+- **Its first 8 steps cost the same over any ground**, so a town in the mountains still holds the land around it.
+- **A faction with more towns spreads more cheaply**: its cost is divided by its number of towns raised to a tuned power, held steady
+  until the count changes by a set factor.
+- **Pirates spread only 5 steps.** Everything else spreads until it meets a neighbour, so **the whole reachable world is someone's**.
+- **Gaps are filled**: thin slivers of 3 tiles or fewer left between claims, and holes, are painted to a neighbour, and pieces cut off from
+  their town are joined back.
+- It keeps the **runner-up** for each tile (who would own it next), which its war paths use.
+- **It is worked out away from the game's main thread**, in time slices, and drawn as two meshes for each faction: a shaded fill and a
+  border line. A mesh is rebuilt only for the factions whose land changed.
+
+## The rows
+
+| Row | What | Label |
+| --- | --- | --- |
+| TE1 | **Who holds land.** Every settlement of a faction the game shows, that has towns and can treat with anyone (the factions of `Treaties.MayTreatWith`, plus pirates and other sworn enemies, who hold land but never treat), is a seed. **Your colony's homes and outposts hold land too** [O, card T7] (Vanilla Outposts Expanded's and ours, a village's reach), and so does every client state, in its own faction's colour. Sites, camps and caravans hold none. | [A]; homes and outposts [O] |
+| TE2 | **The spread.** One search from every seed at once, cheapest ground first, over the surface's land tiles: each tile goes to the town that reaches it at the least cost, by the game's own movement difficulty without the season (so land does not shift each winter). Its **first 3 steps cost the same** over any ground (RimPacts uses 8; ours is smaller because reach is bounded, TE3). Impassable ground is never claimed. **Coastal water is** [O, card T6]: the sea within 2 tiles of a coastal town's land goes to that land's holder, for passage at sea later; open sea beyond is nobody's. | [A]; coastal water [O] |
+| TE3 | **How far a town reaches** [O, cards T1 and T2]. A town claims land only within its **reach**, a cost budget in steps of flat ground, scored from **its size and its people** together (the owner: "a mix of its size AND people [...] a sort of score given the two"). **The score [A]**: a base by size (a village 4 steps, a town 6, a city 8, from `TownKinds`; a client state's town by its tier as a town of that size; a home or outpost of yours 4), then one step more or less for each doubling or halving of its people against that size's usual head count (the living economy's figure), at most 2 either way. So a crowded town reaches further and a dwindling one shrinks, and the figure stays one number a player can read. Beyond every reach, land is **nobody's**: wild land between nations. A reach of 6 steps covers about 127 tiles, so on the owner's world the land held is about 40,000 to 60,000 tiles, one land tile in seven or so (fewer where reaches overlap), to be counted on a copy of the save before building. | [O]; the score [A] |
+| TE4 | **Where two claims meet**, the cheaper wins. A tie goes to the older town (its world object's ID), so the answer never wavers and nothing is rolled. | [A] |
+| TE5 | **Gaps.** A pocket of nobody's land of 2 tiles or fewer wholly inside one faction's land is theirs; a sliver between two factions is left as it is (a border, not a gap). Pieces cut off from their own town stay their town's. | [A] |
+| TE6 | **Captures grow and shrink it** [O]. Land follows its town's **holder**: a town taken for good, held until the peace (card T3), given to a client, founded or razed changes the land around it at the next working-out. Nothing else moves land. | [O]; how held towns look [A] |
+| TE7 | **The picture** [O]. A draw layer on the surface, as the radio cover picture is (`WorldDrawLayer_PhobosRadioCover`): each faction's land shaded in its own colour (`Faction.Color`), semi-transparent, with a brighter line along every border between two holders, and nobody's land left clear. **A town held until the peace** [O, card T3]: its land in the holder's colour, paler, **faintly cross-hatched**, with the owner's border line kept, so who has it now and whose it was are both seen. The hatching is a second, textured material of ours over those tiles only, a few dozen towns at most. | [O]; the look [A] |
+| TE8 | **Switching the picture** [O, card T4]. **On from the start.** A button on the world map's bottom-right row, as the game's own overlays have, with an icon of ours, hides and shows it; the choice is kept in the mod's settings, so hiding it once stays hidden. Its opacity is a setting, **Territory shading** (0.3). The button's tip says how much land is shown and when it was last worked out. | [O]; the button [A] |
+| TE9 | **What a tile says.** A world tile's inspect text gains one line: "Land of {FACTION}, from {TOWN}" or "Nobody's land". Where the hook is the game's tile inspect string, to be checked with `query-code.py` before building. | [A] |
+| TE10 | **When it is worked out.** Never on a timer. Marked stale when a town is founded, destroyed or changes holder (the game's world object add and remove, our war store's held towns, a client founded or taken), and at load; worked out **at most once a game hour** after that, so a war's quadrum turn that moves forty towns costs one working-out, not forty. Not saved. | [A] |
+| TE11 | **Off the main thread.** The world's neighbours and movement costs are baked into plain arrays once a game (and again only if the world changes, which it does not in play); the seeds and their reaches are copied on the main thread; the search runs on a worker thread over the arrays alone, touching no game object; the result swaps in on the main thread and the picture is marked to redraw. | [A] |
+| TE12 | **The service, for every mod** [A, "generic functions go to the Framework core"]. The game-free rule (the search over a graph of nodes and costs, the reach, the tie, the gap fill) in the Framework's `Rules/`, with tests; the world's side in the Framework's `WorldMap/`: `Territory.HolderAt(tile)`, `TownAt(tile)`, `Area(faction)`, `Border(a, b)` (shared edge in tiles) and `Version`. Read by anyone, decided by no one but TE6. | [A] |
+| TE13 | **The gazette and the radio** [A]. A faction's land that grows or shrinks by a tenth in one working-out is world news, once: "The land of {FACTION} grows" / "shrinks", with the town that did it. Small changes are not told. | [A] |
+| TE14 | **What reads it in this slice** [O, card T5]: the picture, the inspect line, the news and the service, and **fronts and tension too** (TE17). Passage keeps waiting for its own step. | [O] |
+| TE15 | **RimPacts.** With RimPacts active, nothing is worked out and the button is not shown; its own overlay is the player's. Moving off RimPacts carries nothing (territory is worked out, TE10), and ours starts at the next load. | [A] |
+| TE16 | **For other games** [the shared rule "build for every game from the start"]. The rule is a graph's: nodes, neighbours, a cost per node and seeds with a budget. A next game supplies its own graph (a region map, a sector grid) and seeds; only the draw layer and the hooks of TE10 are RimWorld's. | [A] |
+| TE17 | **Fronts and tension on land** [O, card T5; the figures A]. **Fronts:** two towns of a war's two sides face each other when their land touches, **or across 6 steps or fewer of nobody's land**, so wars still find each other across wild land (with bounded reach, land touches only where towns stand within about 8 to 16 steps, far fewer than today's 40 tiles). A town's strength still reaches its side's fronts by distance, as now. **Tension's Border part** counts the length of the two factions' shared border (touching edges, and edges across the same 6 steps of wild land) in place of facing towns, full at 60 edges, still worth up to 0.3. Every figure is in `WarFigures`, for tuning in play; `sea-replay.py`-style replays of a save's past wars are the way to see what the change does before it ships. | [O]; the figures [A] |
+
+## Cost [A]
+
+Estimated, **to be measured with `perf.py` on the owner's colony, after asking them**, before and after, and written here.
+
+- **Baking (once a game):** the surface's 590,492 tiles' neighbours (up to 6 each) and movement costs into arrays: about 17 MB of memory
+  held while the game runs, and one pass of the world grid at load, spread over the first frames. A world with less coverage costs
+  proportionally less.
+- **Working-out:** one bounded search, touching only tiles inside some town's reach (TE3): on the owner's world about 40,000 to 60,000
+  tiles, each pushed onto a heap a few times. **Tens of milliseconds on a worker thread**, none of it on the game's main thread; the main
+  thread's share is copying 466 seeds and swapping one array. At most once a game hour, and in practice a few times a quadrum.
+- **Every tick: nothing.** Every frame with the picture off: nothing (the layer is not visible, so the game neither rebuilds nor draws it).
+- **The picture on:** the mesh is rebuilt only when the land changes, about six points for each claimed tile, so 240,000 to 360,000
+  points on the owner's world: within what the game's own layers draw, but **the biggest cost in this design**. It is on from the start
+  [O, card T4], so the recording before and after matters most here; the game draws it only while the world map is open. With the whole world filled (card T1's second option) it would be over two million.
+- **The inspect line:** one array read.
+- **Fronts and tension (TE17):** a quadrum's turn reads borders from the last working-out: one pass over the border edges, counted per
+  pair as the land is worked out, so no extra search.
+- **Coastal water (TE2):** the sea tiles within 2 of held coasts join the search, a few thousand more on the owner's world.
+
+## Settings, with their risk [A]
+
+- **Show territory on the world map** (on, card T4): the same switch as the world map's button. Presentation only; no risk.
+- **Territory shading** (0.3, from 0.1 to 0.6): how see-through the picture is. Presentation only; no risk.
+- **Factions hold land** (on): switched off, nothing is worked out or drawn, and the service answers "nobody's" everywhere. No risk to a
+  save, since nothing is saved. To be reported to the owner with the build, as every setting is.
+
+## The cards
+
+Seven questions, each with the agent's lean first, put by card on 15 Dec 2026 and answered the same day.
+
+- **T1, how far land reaches** (TE3).
+  - *Bounded by each town's size* (the lean): wild land between nations; about one land tile in seven held; the picture affordable;
+    passage then means something only where land is held.
+  - **The owner: "Bounded by town size"** [O].
+  - *The whole world, as RimPacts*: every reachable tile is someone's; borders everywhere; six to nine times the picture's cost.
+  - *Bounded, and the whole world as a setting*: the lean by default, RimPacts' look for those who want it.
+- **T2, what sets a town's reach** (TE3).
+  - *Its size* (the lean): village, town, city, from `TownKinds`; a client by its tier.
+  - *Its people*: from the living economy's head count, so a town growing claims more over time.
+  - *The same for every town*: simplest; land differs only by ground.
+  - **The owner: "Perhaps a mix of its size AND people, even? A sort of score given the two? Or would that be unnecessarily
+    complicated?"** [O]. Not too complicated [A]: both figures already exist, so it costs nothing to run; the work is in tuning. TE3 gives
+    the score.
+- **T3, a town held until the peace** (TE6).
+  - *The holder's colour, paler, with the owner's border line kept* (the lean): you see who has it now and whose it was.
+  - *The holder's, plainly*: as a town taken for good.
+  - *The owner's still*: land changes only at the peace.
+  - **The owner: "Holder's colour, paler, and maybe even faintly cross-thatched or similar."** [O]. TE7.
+- **T4, the picture** (TE8).
+  - *A button on the world map, starting off* (the lean; the radio's performance rule).
+  - *On from the start*: always shown on the world map.
+  - *A coarser picture as well*: border lines only, without the fill, much cheaper, offered beside the full one.
+  - **The owner: "On from the start"** [O]. TE8.
+- **T5, what reads territory in this slice** (TE14).
+  - *The picture, the inspect line, the news and the service only* (the lean): nothing in wars or tension changes yet.
+  - *Fronts too*: two towns face each other when their land touches, in place of the 40 tiles of today.
+  - *Fronts and tension's border part too*: tension's border counts shared border length instead of facing towns.
+  - **The owner: "Fronts and tension too"** [O]. TE17.
+- **T6, the sea** (TE2).
+  - *Land only* (the lean): coasters and the sea replay keep their present rules.
+  - *Coastal water too*: 2 tiles of sea off a coastal town's land, for passage at sea later.
+  - **The owner: "Coastal water too"** [O]. TE2.
+- **T7, your colony's land** (TE1).
+  - *Your homes hold land, a village's reach* (the lean): your colony is shown as a nation among nations.
+  - *Your homes and outposts*: outposts (Vanilla Outposts Expanded's and ours) hold a village's reach too.
+  - *No land of your own*: only factions' towns.
+  - **The owner: "Homes and outposts"** [O]. TE1.
+
+## What comes next
+
+1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
+   the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war.
+2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
+3. **Passage** (slice 7, DS9's last treaty), on this land: what passing through land with and without the treaty does, under the
+   storyteller rule, designed with its own cards.
+4. **A replay of past wars on land** before (b) ships: what the owner's save's wars would have done with fronts by land, as
+   `economy-replay.py` does for the economy, so TE17's figures start sensible.

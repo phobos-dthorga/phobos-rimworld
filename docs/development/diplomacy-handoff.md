@@ -9,7 +9,9 @@ step stands on.
 
 **Status (15 Dec 2026):** step 1 is designed in full (DS1 to DS14, the owner's ten answers S1 to S10, in the record's
 [Slice 7, step 1: designed](client-states-wars-diplomacy.md#slice-7-step-1-designed-15-dec-2026)); passage waits for territories of ours, a
-slice of its own; none of step 1 is built yet, and building waits for the owner's go. **Check first** for another session already at it:
+slice of its own. **Step 1 is built** (Signals and Society 0.480.0, Framework 0.694.0; the record's
+[as built](client-states-wars-diplomacy.md#step-1-as-built-signals-and-society-04800-framework-06940)); the trade treaty's stock and verdict
+wait for step 2. **Check first** for another session already at it:
 `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's slice 7 section.
 
 ## What step 1 is (the owner's card 14, "WA11 with treaties first")

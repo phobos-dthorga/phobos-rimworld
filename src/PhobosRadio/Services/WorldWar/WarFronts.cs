@@ -48,8 +48,11 @@ public static class WarFronts
     static WarFigures F => WarTensions.F;
     static WorldWarFigures Reach => WorldWarKeeper.F;
 
-    /// <summary>Who stands with a war's side (WA4): the faction itself, and, where it is the colony, its client states (WW10).</summary>
-    static bool OnSide(Faction holder, Faction leader) => holder == leader || leader.IsPlayer && ClientStates.Of(holder) != null;
+    /// <summary>
+    /// Who stands with a war's side (WA4): the faction itself, and, where it is the colony, the client states fighting in that war (WA11, Radio 0.480.0;
+    /// before it, every client stood with the colony in every war).
+    /// </summary>
+    static bool OnSide(Faction holder, Faction leader, PhobosWar war) => holder == leader || leader.IsPlayer && war.joined.Contains(holder);
 
     /// <summary>The wars fought on our list between two factions neither of which is beaten.</summary>
     static List<PhobosWar> Fought(GameComponent_PhobosWars store) =>
@@ -70,7 +73,7 @@ public static class WarFronts
         var shares = new WarShares();
         List<(Settlement Town, Faction Holder)> towns = Towns();
         foreach (PhobosWar war in Fought(store))
-            CountFacing(towns, holder => OnSide(holder, war.a!) ? 1 : OnSide(holder, war.b!) ? 2 : 0, war, shares);
+            CountFacing(towns, holder => OnSide(holder, war.a!, war) ? 1 : OnSide(holder, war.b!, war) ? 2 : 0, war, shares);
         if (store.WorldWar is { Fought: true } world) CountFacing(towns, world.SideOf, world, shares);
         return shares;
     }
@@ -114,7 +117,7 @@ public static class WarFronts
             var fronts = new List<FrontTown>();
             foreach ((Settlement town, Faction holder) in towns)
             {
-                int side = OnSide(holder, a) ? 1 : OnSide(holder, b) ? 2 : 0;
+                int side = OnSide(holder, a, war) ? 1 : OnSide(holder, b, war) ? 2 : 0;
                 if (side == 0) continue;
                 bool underSiege = WarTensionRule.Besieged(engine.sieges.TryGetValue(town.ID, out int run) ? run : 0, F);
                 double strength = WorldWarRule.TownStrength(TownKinds.Of(town)?.People ?? 0, (int)holder.def.techLevel, ClientStates.VerdictOf(town), Reach)
@@ -136,7 +139,7 @@ public static class WarFronts
                 Faction leader = fronts[fall.Town].Side == 1 ? b : a, before = sided[fall.Town].Holder;
                 // Taken back by its owner's own side, it is its owner's again; taken by the other, the taker holds it until the peace (WA5), in this
                 // war's own occupations, which its peace settles (WA6).
-                store.Occupy(town, OnSide(town.Faction, leader) ? null : taker, war: war);
+                store.Occupy(town, OnSide(town.Faction, leader, war) ? null : taker, war: war);
                 war.lastMoved = Find.TickManager.TicksGame;
                 // WA8 (Radio 0.468.0): in a war with the colony, a town that changes hands is a deed on its score.
                 if (war.WithColony) ColonyWars.Fell(war, town, before, taker);

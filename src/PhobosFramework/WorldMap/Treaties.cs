@@ -1,0 +1,234 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.WorldMap;
+
+/// <summary>
+/// What a treaty binds (DS8, Framework 0.694.0): every reader asks whether a treaty binds one of these, never a kind's name, so a later step plugs in by
+/// reading a bind (step 2's calls read <see cref="Defence"/>, passage reads territory, tribute adds a bind of its own).
+/// </summary>
+public static class TreatyBinds
+{
+    /// <summary>Closes the pair to wars of ours both ways for the treaty's term: none begins from tension, and neither may declare one.</summary>
+    public const string NoWar = "noWar";
+    public const string Trade = "trade";
+    public const string Passage = "passage";
+    public const string Defence = "defence";
+    public const string Alliance = "alliance";
+}
+
+/// <summary>
+/// A kind of treaty (DS8, DS10): what it binds and the lines a proposal must pass. The kinds are data (Signals and Society's <c>Defs/Treaties.xml</c>), so a pack
+/// of Defs can add one or change a line. Its label and description are the game's usual Def text, for translators.
+/// </summary>
+public class PhobosTreatyKindDef : Def
+{
+    /// <summary>What it binds, from <see cref="TreatyBinds"/>.</summary>
+    public List<string> binds = new();
+    /// <summary>The goodwill a faction must have with the colony to sign; -101 or less for none (non-aggression, signed with a hostile faction too).</summary>
+    public int goodwillLine;
+    /// <summary>Their trust in the colony needed, before the term and the voice.</summary>
+    public float trustLine;
+    /// <summary>The terms offered, in years; 0 is "until ended".</summary>
+    public List<int> terms = new() { 1, 2, 5 };
+    /// <summary>Whether a proposal may be made at all yet; false shows it greyed with <see cref="waitsFor"/> (passage waits for territory, card S5).</summary>
+    public bool proposable = true;
+    /// <summary>Why it cannot be proposed yet, shown on its greyed button.</summary>
+    public string waitsFor = "";
+    /// <summary>Its icon on the Diplomacy page; the game's own path or ours.</summary>
+    public string iconPath = "";
+    /// <summary>Its order on the page.</summary>
+    public int order;
+
+    public bool Binds(string bind) => binds.Contains(bind);
+}
+
+/// <summary>Which side of the ledger an entry is on (DS6): the faction's trust in the colony, or the colony's in the faction.</summary>
+public enum TrustSide
+{
+    /// <summary>The faction's trust in the colony: what the colony kept and broke.</summary>
+    Theirs,
+    /// <summary>The colony's trust in the faction: what they kept and broke.</summary>
+    Ours,
+}
+
+/// <summary>What an entry of the trust ledger was for (DS7). Saved by name.</summary>
+public enum TrustDeed
+{
+    TreatyKept,
+    TreatyBroken,
+    PromiseKept,
+    PromiseBroken,
+    CallAnswered,
+    CallIgnored,
+    Help,
+    WarDeclared,
+    Raid,
+    Attack,
+    /// <summary>Another faction heard the colony broke a treaty with someone else.</summary>
+    HeardBreak,
+}
+
+/// <summary>One entry of the trust ledger (DS6): a faction, a side, a deed, its weight when booked and its day. Faded by age when read.</summary>
+public sealed class PhobosTrustEntry : IExposable
+{
+    public Faction? faction;
+    public TrustSide side;
+    public TrustDeed deed;
+    public float weight;
+    public int tick = -1;
+    /// <summary>A few words for the ledger's row (a town, a treaty's kind), as the code wrote it; never translated text.</summary>
+    public string about = "";
+
+    public PhobosTrustEntry() { }
+
+    public PhobosTrustEntry(Faction faction, TrustSide side, TrustDeed deed, float weight, int tick, string about)
+    {
+        this.faction = faction;
+        this.side = side;
+        this.deed = deed;
+        this.weight = weight;
+        this.tick = tick;
+        this.about = about;
+    }
+
+    /// <summary>Whether it fades at the break's slower rate.</summary>
+    public bool IsBreak => deed is TrustDeed.TreatyBroken or TrustDeed.HeardBreak;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref side, "side");
+        Scribe_Values.Look(ref deed, "deed");
+        Scribe_Values.Look(ref weight, "weight");
+        Scribe_Values.Look(ref tick, "tick", -1);
+        Scribe_Values.Look(ref about, "about", "");
+    }
+}
+
+/// <summary>How a treaty ended (DS12). Saved by name.</summary>
+public enum TreatyEnd
+{
+    /// <summary>Still in force.</summary>
+    None,
+    /// <summary>It ran its term: kept.</summary>
+    Kept,
+    /// <summary>Renewed before its end: a new treaty follows it with no gap.</summary>
+    Renewed,
+    /// <summary>The colony ended it early, or went to war with the partner: a break.</summary>
+    BrokenByColony,
+    /// <summary>The partner went to war with the colony: a break of theirs.</summary>
+    BrokenByThem,
+    /// <summary>The game made the partner hostile, or the partner is gone: it lapsed, with no break.</summary>
+    Lapsed,
+}
+
+/// <summary>
+/// A treaty of the colony's with a faction (DS8, DS12, Framework 0.694.0): its kind, when signed, when its term ends (-1 for "until ended") and how it
+/// ended. <see cref="by"/> is null for the colony, so treaties between other factions (slice 7's card 2) can use the same list later.
+/// </summary>
+public sealed class PhobosTreaty : IExposable
+{
+    public PhobosTreatyKindDef? kind;
+    public Faction? with;
+    /// <summary>The other party; null is the colony.</summary>
+    public Faction? by;
+    public int signed = -1;
+    /// <summary>When its term ends, in ticks; -1 for "until ended".</summary>
+    public int ends = -1;
+    public int years;
+    public int ended = -1;
+    public TreatyEnd end;
+    /// <summary>Whether the colony has been told its term is ending soon.</summary>
+    public bool noticed;
+
+    public bool InForce => end == TreatyEnd.None;
+
+    public bool WithColony => by == null;
+
+    public void ExposeData()
+    {
+        Scribe_Defs.Look(ref kind, "kind");
+        Scribe_References.Look(ref with, "with");
+        Scribe_References.Look(ref by, "by");
+        Scribe_Values.Look(ref signed, "signed", -1);
+        Scribe_Values.Look(ref ends, "ends", -1);
+        Scribe_Values.Look(ref years, "years");
+        Scribe_Values.Look(ref ended, "ended", -1);
+        Scribe_Values.Look(ref end, "end");
+        Scribe_Values.Look(ref noticed, "noticed");
+    }
+}
+
+/// <summary>The trust ledger and the colony's treaties, on the war list beside the wars and wrongs (DS14).</summary>
+public sealed partial class GameComponent_PhobosWars
+{
+    List<PhobosTrustEntry> trust = new();
+    List<PhobosTreaty> pacts = new();
+
+    /// <summary>The trust ledger, the oldest first (DS6).</summary>
+    public IReadOnlyList<PhobosTrustEntry> TrustLedger => trust;
+
+    /// <summary>The colony's treaties, in force and lately ended, the oldest first (DS8).</summary>
+    public IReadOnlyList<PhobosTreaty> Pacts => pacts;
+
+    /// <summary>Books an entry of the trust ledger now.</summary>
+    public PhobosTrustEntry Book(Faction faction, TrustSide side, TrustDeed deed, float weight, int now, string about = "")
+    {
+        var entry = new PhobosTrustEntry(faction, side, deed, weight, now, about);
+        trust.Add(entry);
+        if (Seen.Wants("framework.trust-booked", null, deed.ToString()))
+            Seen.Note("framework.trust-booked", null, faction.Name + " " + side + ": " + deed, deed.ToString(),
+                new[] { new KeyValuePair<string, double>("weight", weight) });
+        return entry;
+    }
+
+    /// <summary>Lets go of entries whose faction is gone, or that <paramref name="forgotten"/> says have faded away.</summary>
+    public int Forget(System.Func<PhobosTrustEntry, bool> forgotten) => trust.RemoveAll(entry => entry.faction == null || forgotten(entry));
+
+    /// <summary>The treaties in force with a faction.</summary>
+    public IEnumerable<PhobosTreaty> InForceWith(Faction faction) => pacts.Where(pact => pact.InForce && pact.WithColony && pact.with == faction);
+
+    /// <summary>Whether a treaty in force between the colony and a faction binds this (<see cref="TreatyBinds"/>).</summary>
+    public bool Binds(Faction faction, string bind)
+    {
+        for (int i = 0; i < pacts.Count; i++)
+            if (pacts[i].InForce && pacts[i].WithColony && pacts[i].with == faction && pacts[i].kind?.Binds(bind) == true) return true;
+        return false;
+    }
+
+    /// <summary>Whether a treaty in force binds the pair of two factions, either of which may be the colony.</summary>
+    public bool Binds(Faction x, Faction y, string bind) => x.IsPlayer ? Binds(y, bind) : y.IsPlayer && Binds(x, bind);
+
+    /// <summary>A treaty signed now between the colony and a faction.</summary>
+    public PhobosTreaty Sign(PhobosTreatyKindDef kind, Faction with, int years, int now, int ticksPerYear)
+    {
+        var pact = new PhobosTreaty { kind = kind, with = with, signed = now, years = years, ends = years > 0 ? now + years * ticksPerYear : -1 };
+        pacts.Add(pact);
+        return pact;
+    }
+
+    /// <summary>A treaty ends now, as given; ended treaties beyond the newest twenty are let go.</summary>
+    public void EndPact(PhobosTreaty pact, TreatyEnd how, int now)
+    {
+        if (!pact.InForce) return;
+        pact.end = how;
+        pact.ended = now;
+        int ended = pacts.Count(static each => !each.InForce);
+        if (ended > 20) pacts.RemoveAll(each => !each.InForce && each != pact && ended-- > 20);
+    }
+
+    void ExposeDiplomacy()
+    {
+        Scribe_Collections.Look(ref trust, "PhobosWars_Trust", LookMode.Deep);
+        Scribe_Collections.Look(ref pacts, "PhobosWars_Pacts", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        trust ??= new List<PhobosTrustEntry>();
+        trust.RemoveAll(static each => each?.faction == null);
+        pacts ??= new List<PhobosTreaty>();
+        pacts.RemoveAll(static each => each?.with == null || each.kind == null);
+    }
+}

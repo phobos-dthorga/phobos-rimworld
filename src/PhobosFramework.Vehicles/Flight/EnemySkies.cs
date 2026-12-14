@@ -23,10 +23,20 @@ public sealed class SkyContact : IExposable
     /// <summary>When it may fire again; 0 until it has fired.</summary>
     public int again;
 
+    public const int NotPicked = -1, NoClaim = -2;
+
+    /// <summary>The faction a bluff claims to this site (RD36), by its load ID: <see cref="NotPicked"/> until a bluff is first made, <see cref="NoClaim"/> where none fits.</summary>
+    public int claim = NotPicked;
+
+    /// <summary>Whether this site has seen through a bluff already, so the faction claimed hears of it once a contact.</summary>
+    public bool caught;
+
     public void ExposeData()
     {
         Scribe_Values.Look(ref site, "site");
         Scribe_Values.Look(ref again, "again");
+        Scribe_Values.Look(ref claim, "claim", NotPicked);
+        Scribe_Values.Look(ref caught, "caught");
     }
 }
 
@@ -102,7 +112,9 @@ public static class EnemySkies
                 }
                 // RD35 (Framework 0.691.0): the site calls on guard as soon as it sees the aircraft, so a crew hears it before any shot, and somebody at home
                 // can be called to the desk for a crewless one before the site decides.
-                Called(flight, vehicle, site, enemy, GuardChallenge.Make(flight, vehicle, site, enemy));
+                GuardAnswer first = GuardChallenge.Make(flight, vehicle, site, enemy);
+                // RD36: with the switch on, a crew that would keep silent to an enemy answers as another faction's aircraft, where one fits.
+                Called(flight, vehicle, site, enemy, first, enemy && GuardBluff.Tries(vehicle, first) ? GuardBluff.ClaimFor(met, site, here) : null);
             }
             bool closing = tiles <= reach * Inside;
             bool nearest = share < 0.999 || closing;
@@ -112,16 +124,32 @@ public static class EnemySkies
             GuardAnswer answer = GuardChallenge.Make(flight, vehicle, site, enemy);
             var look = new IffLook(stretch.Traveller.AnswersEveryone, enemy && skies.HeardLately(site.Faction, vehicle), answer.Reply, Jamming(vehicle), Armed(vehicle), closing);
             IffVerdict verdict = IffRule.Judge(enemy, look);
-            if (!IffRule.Fires(enemy, look))
+            string? why;
+            // RD36: a bluff is believed or seen through by the Social bar; seen through, the site fires as at an enemy it has named, even where silence might have passed.
+            if (enemy && GuardBluff.Tries(vehicle, answer) && GuardBluff.ClaimFor(met, site, here) is { } claim)
             {
-                Held(vehicle, site, verdict, look);
-                continue;
+                BluffLook bluff = GuardBluff.Look(site, answer, look);
+                if (IffRule.Believes(bluff))
+                {
+                    GuardBluff.Believed(flight, vehicle, site, claim, answer, bluff);
+                    continue;
+                }
+                why = GuardBluff.CaughtOut(flight, vehicle, site, met, claim, answer, bluff, look);
+            }
+            else
+            {
+                if (!IffRule.Fires(enemy, look))
+                {
+                    Held(vehicle, site, verdict, look);
+                    continue;
+                }
+                why = verdict == IffVerdict.UnknownThreat ? Why(look) : null;
             }
             float story = StoryMercy.Share();
             double chance = SkyRule.Chance(site.Def.hitChance, tiles, reach, warned) * story;
             // Where the storyteller lets nothing happen, nobody fires.
             if (chance <= 0.0) continue;
-            Fire(flight, vehicle, site, (float)Math.Min(1.0, chance * stretch.Traveller.ChanceFactor), enemy, verdict == IffVerdict.UnknownThreat ? Why(look) : null);
+            Fire(flight, vehicle, site, (float)Math.Min(1.0, chance * stretch.Traveller.ChanceFactor), enemy, why);
             if (flight.Destroyed || !flight.Flying) return;
         }
     }
@@ -135,12 +163,15 @@ public static class EnemySkies
     static bool Armed(VehiclePawn vehicle) => vehicle.CompVehicleTurrets?.Turrets is { Count: > 0 };
 
     /// <summary>Says what came of the first call on guard, where the crew or the player could know of it, and asks for somebody at home for a crewless aircraft.</summary>
-    static void Called(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, bool enemy, GuardAnswer answer)
+    static void Called(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, bool enemy, GuardAnswer answer, Faction? claim = null)
     {
         if (Seen.Wants("aircraft.guard-call", vehicle, answer.Reply.ToString()))
             Seen.Note("aircraft.guard-call", vehicle, site.Says + ", " + answer.MHz.ToString("0.0") + " MHz" + (answer.Who != null ? ", " + answer.Who : ""), answer.Reply.ToString());
+        bool bluffing = enemy && GuardBluff.Tries(vehicle, answer);
         string? key = answer.Reply switch
         {
+            GuardReply.KeptSilent when bluffing && claim != null => "PhobosIff_Bluffed",
+            GuardReply.KeptSilent when bluffing => "PhobosIff_BluffNoClaim",
             GuardReply.Answered => "PhobosIff_Answered",
             GuardReply.KeptSilent => "PhobosIff_KeptSilent",
             GuardReply.Unanswered => "PhobosIff_Unanswered",
@@ -149,7 +180,7 @@ public static class EnemySkies
         };
         if (key != null && vehicle.Faction == Faction.OfPlayer)
             Messages.Message(key.Translate(site.Faction.Name.Named("FACTION"), site.Place.Named("PLACE"), vehicle.LabelShort.Named("VEHICLE"), answer.MHz.ToString("0.0").Named("MHZ"),
-                (answer.Who ?? "").Named("WHO")).Resolve(), new GlobalTargetInfo(flight), answer.Reply == GuardReply.Answered ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.CautionInput, historical: false);
+                (answer.Who ?? "").Named("WHO"), (claim?.Name ?? "").Named("CLAIM")).Resolve(), new GlobalTargetInfo(flight), answer.Reply == GuardReply.Answered ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.CautionInput, historical: false);
         if (!enemy && answer.Reply == GuardReply.Unanswered && !RemoteControl.CrewDrives(vehicle)) GuardChallenge.NobodyHome(flight, vehicle, site);
     }
 

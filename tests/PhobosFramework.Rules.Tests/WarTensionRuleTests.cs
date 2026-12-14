@@ -355,3 +355,36 @@ public class WarTensionRuleTests
         Assert.Equal(40 * F.lostSilverPerPoint, WarTensionRule.ColonyPays(-40, F));
     }
 }
+
+public class ClientWarRuleTests
+{
+    static readonly WarFigures F = new();
+
+    [Fact]
+    public void AClientJoinsOnlyAboveHalfAndWithinReach()
+    {
+        Assert.Equal(ClientWarAnswer.Joins, WarTensionRule.ClientJoins(51f, facesFoe: true, allTownsHeld: false, defending: false, F));
+        Assert.Equal(ClientWarAnswer.Loyalty, WarTensionRule.ClientJoins(50f, facesFoe: true, allTownsHeld: false, defending: false, F));
+        Assert.Equal(ClientWarAnswer.NoReach, WarTensionRule.ClientJoins(80f, facesFoe: false, allTownsHeld: false, defending: false, F));
+        Assert.Equal(ClientWarAnswer.Loyalty, WarTensionRule.ClientJoins(30f, facesFoe: false, allTownsHeld: false, defending: false, F));
+    }
+
+    [Fact]
+    public void AClientWithEveryTownHeldOrDefendingItsOwnStandsWithTheColony()
+    {
+        Assert.Equal(ClientWarAnswer.Occupied, WarTensionRule.ClientJoins(10f, facesFoe: false, allTownsHeld: true, defending: false, F));
+        Assert.Equal(ClientWarAnswer.Defending, WarTensionRule.ClientJoins(10f, facesFoe: false, allTownsHeld: false, defending: true, F));
+        Assert.True(WarTensionRule.OnColonySide(ClientWarAnswer.Occupied));
+        Assert.True(WarTensionRule.OnColonySide(ClientWarAnswer.Defending));
+        Assert.True(WarTensionRule.OnColonySide(ClientWarAnswer.Joins));
+        Assert.False(WarTensionRule.OnColonySide(ClientWarAnswer.Loyalty));
+        Assert.False(WarTensionRule.OnColonySide(ClientWarAnswer.NoReach));
+    }
+
+    [Fact]
+    public void AQuadrumOfWarCostsATenthOfTheYearsOutput()
+    {
+        Assert.Equal(400.0, WarTensionRule.ClientWarCost(4000.0, F), 3);
+        Assert.Equal(0.0, WarTensionRule.ClientWarCost(-5.0, F));
+    }
+}

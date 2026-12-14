@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Diplomacy (slice 7 step 1, Radio 0.480.0; docs/development/client-states-wars-diplomacy.md, DS8 to DS12). The five kinds of treaty: what each binds
+       and the lines a proposal must pass (goodwill, then the partner's trust in the colony, before the term and the voice). Every line is the agent's [A],
+       the owner's choice of them as starting values (card S10 of 15 Dec 2026). A goodwill line of -101 is none: non-aggression is signed with a hostile
+       faction too, and brings its goodwill up to nought. -->
+
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_NonAggression</defName>
+    <label>non-aggression treaty</label>
+    <description>Neither of you goes to war with the other while it holds. Signed with a hostile faction, it ends their hostility.</description>
+    <binds><li>noWar</li></binds>
+    <goodwillLine>-101</goodwillLine>
+    <trustLine>0</trustLine>
+    <iconPath>UI/Commands/Halt</iconPath>
+    <order>10</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_Trade</defName>
+    <label>trade treaty</label>
+    <description>Their traders sell to you and buy from you at prices 5% better.</description>
+    <binds><li>trade</li></binds>
+    <goodwillLine>15</goodwillLine>
+    <trustLine>10</trustLine>
+    <iconPath>UI/Commands/FulfillTradeRequest</iconPath>
+    <order>20</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <!-- Passage waits for territories of ours (the owner's card S5, 15 Dec 2026): shown greyed until then. -->
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_Passage</defName>
+    <label>passage treaty</label>
+    <description>Free passage for each other's caravans and ships through each other's land.</description>
+    <binds><li>passage</li></binds>
+    <goodwillLine>25</goodwillLine>
+    <trustLine>20</trustLine>
+    <proposable>false</proposable>
+    <waitsFor>Factions hold no land of their own yet, so there is nothing to pass through.</waitsFor>
+    <iconPath>UI/Commands/FormCaravan</iconPath>
+    <order>30</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_Defence</defName>
+    <label>defence treaty</label>
+    <description>Neither of you goes to war with the other while it holds, and their enemies take note of it.</description>
+    <binds><li>noWar</li><li>defence</li></binds>
+    <goodwillLine>50</goodwillLine>
+    <trustLine>40</trustLine>
+    <iconPath>UI/Commands/CallAid</iconPath>
+    <order>40</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_Alliance</defName>
+    <label>alliance</label>
+    <description>No war between you, prices 5% better with their traders, and their enemies take note of it.</description>
+    <binds><li>noWar</li><li>trade</li><li>defence</li><li>alliance</li></binds>
+    <goodwillLine>75</goodwillLine>
+    <trustLine>60</trustLine>
+    <terms><li>1</li><li>2</li><li>5</li><li>0</li></terms>
+    <iconPath>UI/Commands/OfferGifts</iconPath>
+    <order>50</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <!-- A treaty signed, refused, ending, kept or broken (DS13): news of the colony's own, routine by default. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_DiplomacyNews</defName>
+    <label>diplomacy</label>
+    <description>A treaty of yours has been signed, refused, kept, ended or broken.</description>
+    <groupLabel>wars</groupLabel>
+    <grade>Routine</grade>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+</Defs>

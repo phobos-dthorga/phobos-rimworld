@@ -623,7 +623,7 @@ Every HarmonyPatch attribute was read.
 | `Storyteller.TryFire` | prefix | `Services/RadioNews.cs` |
 | `Tradeable.GetMaximumToTransfer` | postfix | `Services/Gazette/GazetteTowns.cs` |
 | `Tradeable.GetMinimumToTransfer` | postfix | `Services/Gazette/GazetteTowns.cs` |
-| `Tradeable.GetPriceFor` | postfix | `Services/TraderCalls.cs` |
+| `Tradeable.GetPriceFor` | postfix | `Services/Diplomacy/Treaties.cs`, `Services/TraderCalls.cs` |
 | `Tradeable.ResolveTrade` | prefix, postfix | `Services/TraderCalls.cs` |
 | `TradeDeal.AddAllTradeables` | postfix | `Services/TownGoods.cs` |
 | `TradeDeal.TryExecute` | prefix, postfix | `Services/TownSavings.cs` |

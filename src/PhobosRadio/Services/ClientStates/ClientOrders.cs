@@ -61,6 +61,7 @@ public static class ClientOrders
         ClientOrder.Work => ClientWorks.Refusal(client, TownOf(order.town), order.work),
         ClientOrder.Recall => ClientStates.RecallRefusal(client),
         ClientOrder.Pickup => ClientCalls.PickupRefusal(client, order.call),
+        ClientOrder.War => ClientWars.OrderRefusal(client, order.to),
         _ => null,
     };
 
@@ -71,6 +72,7 @@ public static class ClientOrders
         ClientOrder.HandOn => "PhobosRadioClients_OrderHandOn".Translate((TownOf(order.town)?.LabelCap ?? "?").Named("TOWN"), (order.to?.Name ?? "?").Named("TO")).Resolve(),
         ClientOrder.Work => "PhobosRadioClients_OrderWork".Translate((order.work?.label ?? "?").Named("WORK"), (TownOf(order.town)?.LabelCap ?? "?").Named("TOWN")).Resolve(),
         ClientOrder.Recall => "PhobosRadioClients_OrderRecall".Translate().Resolve(),
+        ClientOrder.War => "PhobosRadioClients_OrderWar".Translate((order.to?.Name ?? "?").Named("FOE")).Resolve(),
         _ => "PhobosRadioClients_OrderPickup".Translate().Resolve(),
     };
 
@@ -123,6 +125,7 @@ public static class ClientOrders
             ClientOrder.Work => TownOf(order.town) is { } at && order.work != null && ClientWorks.Start(client, at, order.work),
             ClientOrder.Recall => ClientStates.Recall(client),
             ClientOrder.Pickup => ClientCalls.SendPickup(client, order.call),
+            ClientOrder.War => order.to != null && ClientWars.Declare(client, order.to),
             _ => false,
         };
         string how = order.byRadio ? "radio" : "rider";

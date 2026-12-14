@@ -105,8 +105,18 @@ public static class ClientStates
     /// <summary>What was asked of it this year in goods, in silver.</summary>
     public static double AskedGoods(ClientState client) => client.askedYear == YearNow ? client.askedSilver : 0.0;
 
-    /// <summary>The whole burden of the year: goods asked, and the work of those lent, for as long as they are away.</summary>
-    public static double Burden(ClientState client) => AskedGoods(client) + client.lent.Count * PersonYear;
+    /// <summary>What fighting in the colony's wars cost it this year, in silver (WA11, Radio 0.480.0).</summary>
+    public static double WarCost(ClientState client) => client.warYear == YearNow ? client.warSilver : 0.0;
+
+    /// <summary>A quadrum of fighting in the colony's war, counted towards this year's burden (WA11, card S9).</summary>
+    internal static void AddWarCost(ClientState client, double silver)
+    {
+        if (client.warYear != YearNow) (client.warYear, client.warSilver) = (YearNow, 0.0);
+        client.warSilver += System.Math.Max(0.0, silver);
+    }
+
+    /// <summary>The whole burden of the year: goods asked, the work of those lent, for as long as they are away, and its wars beside the colony (WA11).</summary>
+    public static double Burden(ClientState client) => AskedGoods(client) + client.lent.Count * PersonYear + WarCost(client);
 
     /// <summary>Goods it will still give this year, in silver: less what was asked, and what its own works cost it (CS9).</summary>
     public static double GoodsLeft(ClientState client) => ClientStateRule.GoodsLeft(client.loyalty, OutputYear(client), AskedGoods(client) + ClientWorks.Spent(client), F);

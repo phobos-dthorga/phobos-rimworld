@@ -75,6 +75,7 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_CauseLosses>towns lost to each other</PhobosRadioWar_CauseLosses>
   <PhobosRadioWar_CauseHunger>hunger on one side of the border and plenty on the other</PhobosRadioWar_CauseHunger>
   <PhobosRadioWar_CauseFaith>their faiths</PhobosRadioWar_CauseFaith>
+  <PhobosRadioWar_CausePact>your pact with their enemy</PhobosRadioWar_CausePact>
   <PhobosRadioWar_CauseGoodwill>old ill will</PhobosRadioWar_CauseGoodwill>
   <PhobosRadioWar_DeclaredLabel>{FIRST} goes to war with {SECOND}</PhobosRadioWar_DeclaredLabel>
   <PhobosRadioWar_DeclaredText>{FIRST} has declared war on {SECOND}, over {CAUSE}. The tension between them had reached {TENSION}, with {FACING} of their towns facing each other, and {FIRST} is the stronger along their border.</PhobosRadioWar_DeclaredText>
@@ -116,8 +117,10 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_StandingAlliedTip>They stand on the same side of the world war, and fight no war between them while it lasts.</PhobosRadioWar_StandingAlliedTip>
   <PhobosRadioWar_StandingColony>yours</PhobosRadioWar_StandingColony>
   <PhobosRadioWar_StandingColonyTip>A quarrel with your colony, and they will not declare war on it: they are not a quarter stronger along your border, their tension is under the line, or the setting is off. Your colony may declare war on a faction that has given it a cause, from Your colony's wars on this page.</PhobosRadioWar_StandingColonyTip>
+  <PhobosRadioWar_StandingTreaty>treaty</PhobosRadioWar_StandingTreaty>
+  <PhobosRadioWar_StandingTreatyTip>A treaty of yours binds you both to no war while it holds.</PhobosRadioWar_StandingTreatyTip>
   <PhobosRadioWar_StandingClient>client</PhobosRadioWar_StandingClient>
-  <PhobosRadioWar_StandingClientTip>One of them is your client state, which goes to war only on your word.</PhobosRadioWar_StandingClientTip>
+  <PhobosRadioWar_StandingClientTip>Your client state would be the one to begin this war, but it goes to war only on your order, from its page.</PhobosRadioWar_StandingClientTip>
   <PhobosRadioWar_StandingHeld>held</PhobosRadioWar_StandingHeld>
   <PhobosRadioWar_StandingHeldTip>Their goodwill is held where it is by a quest, so no war begins between them while it lasts.</PhobosRadioWar_StandingHeldTip>
   <PhobosRadioWar_StandingOff>off</PhobosRadioWar_StandingOff>
@@ -143,4 +146,23 @@ Stronger along their border: {STRONGER}.</PhobosRadioWar_TensionsRowTip>
   <PhobosRadioWar_FaithConquest>different, and one of them a faith of conquest</PhobosRadioWar_FaithConquest>
   <PhobosRadioWar_FaithDifferent>different</PhobosRadioWar_FaithDifferent>
   <PhobosRadioWar_FaithSame>the same, or unknown</PhobosRadioWar_FaithSame>
+  <!-- Client states in the colony's wars (WA11, Radio 0.480.0). -->
+  <PhobosRadioClientWar_JoinsLabel>{CLIENT} fights beside you against {FOE}</PhobosRadioClientWar_JoinsLabel>
+  <PhobosRadioClientWar_OutLabel>{CLIENT} stays out of your war with {FOE}</PhobosRadioClientWar_OutLabel>
+  <PhobosRadioClientWar_LeavesLabel>{CLIENT} leaves your war with {FOE}</PhobosRadioClientWar_LeavesLabel>
+  <PhobosRadioClientWar_ReasonJoins>Its governor reports loyalty {LOYALTY}, and a town within {TILES} tiles of the foe's. Each quadrum it fights costs it {SHARE} of its year's output, which weighs on its loyalty.</PhobosRadioClientWar_ReasonJoins>
+  <PhobosRadioClientWar_ReasonLoyalty>Its governor reports loyalty {LOYALTY}. It fights beside you only above {LINE}.</PhobosRadioClientWar_ReasonLoyalty>
+  <PhobosRadioClientWar_ReasonNoReach>None of its towns is within {TILES} tiles of a town {FOE} holds.</PhobosRadioClientWar_ReasonNoReach>
+  <PhobosRadioClientWar_ReasonOccupied>Every town of its own is held by another until the peace, so it stands with you with nothing to fight from.</PhobosRadioClientWar_ReasonOccupied>
+  <PhobosRadioClientWar_ReasonDefending>It was already at war with them, and fights on beside you for its own towns.</PhobosRadioClientWar_ReasonDefending>
+  <PhobosRadioClientWar_CalledLabel>{FOE} declares war on {CLIENT}</PhobosRadioClientWar_CalledLabel>
+  <PhobosRadioClientWar_CalledText>{FOE} has declared war on your client state {CLIENT}, whose governor calls on you for help. You may declare war on {FOE} from Your colony's wars, where their war on your client is a cause; {CLIENT}'s war then becomes yours, and it fights in it for its own towns.</PhobosRadioClientWar_CalledText>
+  <PhobosRadioClientWar_FoldedLine>{CLIENT}'s war with {FOE} is now part of yours.</PhobosRadioClientWar_FoldedLine>
+  <PhobosRadioClientWar_OrderedLabel>{CLIENT} declares war on {FOE}</PhobosRadioClientWar_OrderedLabel>
+  <PhobosRadioClientWar_OrderedText>On your order, your client state {CLIENT} has declared war on {FOE}. The war is {CLIENT}'s own; you may join it from Your colony's wars, where their war with your client is a cause.</PhobosRadioClientWar_OrderedText>
+  <PhobosRadioClientWar_OrderOwnSide>{CLIENT} will not go to war with {FOE}: they stand on your side.</PhobosRadioClientWar_OrderOwnSide>
+  <PhobosRadioClientWar_OrderLoyalty>{CLIENT}'s loyalty is {LOYALTY}. It goes to war on your order only above {LINE}.</PhobosRadioClientWar_OrderLoyalty>
+  <PhobosRadioClientWar_OrderAtWar>{CLIENT} is already at war with {FOE}.</PhobosRadioClientWar_OrderAtWar>
+  <PhobosRadioClientWar_OrderTruce>{CLIENT} keeps a truce with {FOE} still.</PhobosRadioClientWar_OrderTruce>
+  <PhobosRadioClientWar_OrderHeld>{CLIENT} cannot fall out with {FOE} while something else holds their goodwill.</PhobosRadioClientWar_OrderHeld>
 </LanguageData>

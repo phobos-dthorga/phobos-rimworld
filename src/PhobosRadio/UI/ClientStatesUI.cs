@@ -494,6 +494,12 @@ static class ClientsPage
                 "PhobosRadioClients_RecallTip".Translate().Resolve()))
             Order(client, new ClientOrder { kind = ClientOrder.Recall });
         y += 32f;
+        // WA11 (Radio 0.480.0, DS5): a client declares war only on the colony's order; each faction in the menu says why it cannot be, where it cannot.
+        if (Button(new Rect(w - 150f, y + 1f, 150f, 26f), "PhobosRadioClients_DeclareWar".Translate().Resolve(), ClientIcons.Tensions,
+                client.loyalty <= WarTensions.F.clientJoinLoyalty ? ClientWars.OrderRefusal(client, client.faction) : null, "PhobosRadioClients_DeclareWarTip".Translate(
+                    WarTensions.F.clientJoinLoyalty.ToString("0").Named("LINE")).Resolve()))
+            Find.WindowStack.Add(new FloatMenu(WarOptions(client)));
+        y += 32f;
 
         // Its tier, and what the next one needs (CS8).
         int next = client.tier + 1;
@@ -600,6 +606,21 @@ static class ClientsPage
                 ? new FloatMenuOption(label + " (" + no + ")", null)
                 : new FloatMenuOption(label, () => Order(client, new ClientOrder { kind = ClientOrder.Work, town = town.ID, work = kind })));
         }
+        return options;
+    }
+
+    /// <summary>Each faction the client could be ordered to declare war on (DS5), greyed with its reason where it cannot be.</summary>
+    static List<FloatMenuOption> WarOptions(ClientState client)
+    {
+        var options = new List<FloatMenuOption>();
+        foreach (Faction foe in ClientWars.Targets(client))
+        {
+            string label = "PhobosRadioClients_DeclareWarOn".Translate(foe.Name.Named("FOE")).Resolve();
+            options.Add(ClientWars.OrderRefusal(client, foe) is { } no
+                ? new FloatMenuOption(label + " (" + no + ")", null)
+                : new FloatMenuOption(label, () => Order(client, new ClientOrder { kind = ClientOrder.War, to = foe })));
+        }
+        if (options.Count == 0) options.Add(new FloatMenuOption("PhobosRadioClients_DeclareWarNone".Translate().Resolve(), null));
         return options;
     }
 

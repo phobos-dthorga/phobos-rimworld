@@ -214,4 +214,9 @@ Bring it there yourselves (a caravan's Bring help or a gift, drop pods, or a veh
   <PhobosRadioClients_HandOver>Hand it over</PhobosRadioClients_HandOver>
   <PhobosRadioClients_NotThisTime>Not this time</PhobosRadioClients_NotThisTime>
   <PhobosRadioClients_HandOverShort>Your storage holds {HAVE} of the {NEED} needed.</PhobosRadioClients_HandOverShort>
+  <PhobosRadioClients_OrderWar>declare war on {FOE}</PhobosRadioClients_OrderWar>
+  <PhobosRadioClients_DeclareWar>Declare war</PhobosRadioClients_DeclareWar>
+  <PhobosRadioClients_DeclareWarTip>Order this client state to declare war on a faction. It goes to war only on your order, and only with its loyalty above {LINE}. The war is its own; you may join it.</PhobosRadioClients_DeclareWarTip>
+  <PhobosRadioClients_DeclareWarOn>Declare war on {FOE}</PhobosRadioClients_DeclareWarOn>
+  <PhobosRadioClients_DeclareWarNone>No faction it could go to war with</PhobosRadioClients_DeclareWarNone>
 </LanguageData>

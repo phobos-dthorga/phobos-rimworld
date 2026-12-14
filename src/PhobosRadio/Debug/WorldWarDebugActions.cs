@@ -304,4 +304,19 @@ public static class WorldWarDebugActions
         if (Refused()) return;
         PickFoe(f => ColonyWars.WarWith(f) != null, foe => Say(ColonyWars.AnswerNow(foe) ? foe.Name + " answered: see the notice." : "The colony is not at war with " + foe.Name + "."));
     }
+    [DebugAction(Category, "Wars: weigh the colony's clients for its wars now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void WeighClientsNow()
+    {
+        if (Refused()) return;
+        if (GameComponent_PhobosWars.Current is not { } store) return;
+        var lines = new System.Collections.Generic.List<string>();
+        foreach (PhobosWar war in store.Wars.Where(static w => w.Fought && w.WithColony))
+        {
+            ClientWars.Weigh(war);
+            foreach (ClientState client in ClientStates.All)
+                lines.Add((war.Foe?.Name ?? "?") + ": " + client.Name + " " + ClientWars.AnswerOf(client, war) + ", loyalty " + client.loyalty.ToString("0")
+                    + (war.joined.Contains(client.faction!) ? " (fighting)" : ""));
+        }
+        Say(lines.Count == 0 ? "The colony fights no war of ours, or has no client states." : string.Join("\n", lines));
+    }
 }

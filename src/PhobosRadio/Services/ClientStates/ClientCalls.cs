@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -124,6 +125,8 @@ public static class ClientCalls
         call.done = true;
         Remember(client, weight);
         string town = TownOf(call.town)?.LabelCap ?? "?";
+        // DS7 (Radio 0.480.0): booked to the client that holds the town now (the owner's card bh-handon-calls).
+        Trust.Book(client.faction, TrustSide.Theirs, TrustDeed.CallAnswered, town);
         Messages.Message("PhobosRadioClients_CallAnswered".Translate(town.Named("TOWN"), client.Name.Named("CLIENT")), MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("radio.client-call-answered", null, how))
             Seen.Note("radio.client-call-answered", null, town, how, new[] { new KeyValuePair<string, double>("weight", weight), new KeyValuePair<string, double>("loyalty", client.loyalty) });
@@ -235,6 +238,7 @@ public static class ClientCalls
                     call.done = true;
                     Remember(client, -1f);
                     string town = TownOf(call.town)?.LabelCap ?? "?";
+                    Trust.Book(client.faction, TrustSide.Theirs, TrustDeed.CallIgnored, town);
                     Messages.Message("PhobosRadioClients_CallIgnored".Translate(town.Named("TOWN"), client.Name.Named("CLIENT")), MessageTypeDefOf.NegativeEvent);
                     if (Seen.Wants("radio.client-call-answered", null, "ignored")) Seen.Note("radio.client-call-answered", null, town, "ignored");
                 }

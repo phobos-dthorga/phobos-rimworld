@@ -8,7 +8,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). **RD35, a call on guard before a site fires, is built** (Framework 0.691.0, Signals and Society 0.478.0, [as built](#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
+[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). **RD35, a call on guard before a site fires, is built** (Framework 0.691.0, Signals and Society 0.478.0, [as built](#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)). **RD36, a bluff when an enemy calls on guard, is built** (Framework 0.693.0, Signals and Society 0.479.0, [as built](#rd36-a-bluff-when-an-enemy-calls-on-guard-15-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
 RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
 radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
@@ -748,7 +748,65 @@ The owner's message during the build, "Don't forget our persona upgrades which c
 turret counts as armed, smoke dischargers too, as a site sees a mount and not what is in it; "coming in close" is the share of reach where
 a site already fired at once (0.6); for an enemy, guns are a threat and its heard radar names you; the crew always keeps silent to an
 enemy. **Not built**: a bluff to an enemy's call (card 2 left it for later); a friendly flight's flight plan, which would let our batteries
-name friends with nobody on watch; an aircraft subpersona fitting (the station's covers crewless aircraft, so none was needed).
+name friends with nobody on watch; an aircraft subpersona fitting (the station's covers crewless aircraft, so none was needed). The bluff is built as RD36, below.
+
+## RD36: a bluff when an enemy calls on guard (15 Dec 2026)
+
+**Why.** RD35 had enemies call on guard too (the owner's card 2, "Everyone, even enemies", which "opens a later chance to bluff"), and the
+crew always kept silent. The owner's next ask was "Build the bluff for enemy guard calls next". In real life a crew that is challenged
+can claim another identity on the radio. Here, a switch lets a crew answer an enemy's call as another faction's aircraft, and the
+enemy's air defence weighs the claim.
+
+**As built** (Framework 0.693.0, Signals and Society 0.479.0):
+
+- **The switch.** **Bluff when enemies call** sits beside the transponder's button, on the map and in flight on the world map. It is
+  off as it comes, saved as `PhobosVehicleSystems_BluffEnemies`, and it borrows the systems switch's picture until its own icon is
+  drawn, in a later art batch. It shows only with D'thorga Signals and Society installed, as nothing calls on guard without it: the
+  strong reason the radio's rules ask for hiding a button.
+- **Who can bluff.** Only an answer that would have kept silent to an enemy can be a bluff: somebody in touch on a guard band, aboard,
+  or keeping radio watch at home for a crewless aircraft. A subpersona answers friends but never lies (agent's default).
+- **Whom it claims** (the owner's card 2). One faction is picked once for each contact and saved with it (`claim`). The faction must
+  be another faction than the site's, not the player's, not hidden, defeated or temporary, industrial or above, and not hostile to
+  the site's faction. It ranks first a faction with a flight of the living sky aloft within 10 tiles (authored), then the one whose
+  nearest town is closest, then the oldest. With none, the crew keeps silent and the message says why. A claimed faction that later
+  turns hostile to the site, or is defeated, is dropped and another is picked.
+- **Believed or not** (the owner's card 1; `IffRule.Believes`, no dice). The Social level of whoever answers must reach a bar: 6
+  against an industrial or lower faction's air defence, 10 against a spacer one, 14 against an ultra-tech or archotech one. Guns or
+  missiles add 3, and coming in close adds 4 (the same 0.6 of reach as RD35). Every figure is authored, for the owner to revise. A
+  wholly disabled Social skill never convinces. Nothing convinces once the aircraft has given itself away: the site's faction heard
+  its radar lately, its transponder answers everyone, or it is jamming. The button's tooltip gives every bar, from the rule's own
+  figures.
+- **Believed**: the site holds its fire, with a message naming the claimed faction.
+- **Seen through** (the owner's card 3): the site fires as at an enemy it has named, even where silence might have let a quiet,
+  unarmed aircraft pass (`UnknownHarmless` in RD35). This is the bluff's risk. The claimed faction loses 10 goodwill with the player
+  (authored), once a contact (`caught`), through the game's own `TryAffectGoodwillWith`, with its hostility letter if that turns it
+  hostile. The message says why the bluff failed (the Social level against the bar, or what gave the aircraft away) and the amount.
+
+**The four questions.** *What it adds*: a choice of what to say on the radio, weighed by a colonist's skill, with a cost to a third
+faction. *What it changes*: an enemy's call no longer means silence for an aircraft with the switch on. *What it takes away*:
+nothing, with the switch off. *Who it affects*: the player's aircraft only; other factions' aircraft never bluff (they hold no
+crew state for it).
+
+**Risk.** Graded **moderate** (agent's grade). A failed bluff can draw fire that silence would have avoided, and it costs goodwill
+with a faction that did nothing. Both are said in the tooltip and in the messages. Nothing changes with the switch off.
+
+**Cost (the radio's performance rule).** Nothing with the switch off. With it on, a pass over the factions and the world's towns
+once a contact to pick the claim, then saved; the living-sky check walks the sky's flight list once for each faction in that pass.
+The decision itself reads figures RD35 already worked out. No recording: none is needed for a sum this rare.
+
+**The owner's cards (15 Dec 2026)**, each as put, the chosen option first:
+
+| # | Question | Chosen | The other options, as put |
+| --- | --- | --- | --- |
+| 1 | What decides whether an enemy believes the bluff? | **Social level vs a bar** (recommended): the answerer's Social must be at or above a readable bar, higher for a more advanced enemy, raised by guns or coming in close; always fails if they heard your radar, the transponder answers everyone, or you're jamming; no dice | Social and a dice roll, the reason written beside it · Always believed unless given away |
+| 2 | Which faction does the crew claim? | **Best plausible faction** (recommended): picked automatically, a faction not hostile to the enemy, industrial or above, preferring one whose flights are in the sky nearby; if none fits, no bluff and the crew keeps silent | The player picks one per flight · Any faction, believed or not |
+| 3 | What happens when the bluff is seen through? | **Fires, and word spreads** (recommended): the site fires as at an identified enemy, and the claimed faction loses goodwill with the player (amount shown in the message) | Fires, nothing more · Fires, and the enemy hates you more |
+| 4 | How does the player choose to bluff? | **Toggle, borrowed icon** (recommended): a switch beside the transponder, on the map and in flight, "Bluff when enemies call" (off = keep radio silence); borrows an existing picture, a proper icon in a later art batch | Always bluff, no switch · A setting for all aircraft |
+
+**Agent's defaults, for the owner to revise**: the bars and their additions above; 10 goodwill, once a contact; 10 tiles for a flight
+"nearby"; a subpersona never bluffs; a faction picked once a contact and kept while it stays plausible; an industrial bar for a
+faction below industrial. **Not built**: the bluff's own icon (the next art batch); a bluff by another faction's aircraft; a
+claimed faction's own air defence knowing the aircraft is none of theirs.
 
 ## Questions for the owner
 

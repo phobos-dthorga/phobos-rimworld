@@ -1446,6 +1446,8 @@ public class RadioRulesDef : Def
     public Phobos.Framework.Rules.WorldWarFigures worldWar = new();
     /// <summary>Wars of ours between two factions' figures (Radio 0.456.0; client-states-wars-diplomacy.md, slice 6, WA1 to WA13), every one the agent's [A] for the owner to tune.</summary>
     public Phobos.Framework.Rules.WarFigures wars = new();
+    /// <summary>Diplomacy's figures (Radio 0.480.0; client-states-wars-diplomacy.md, slice 7 step 1, DS6 to DS12), every one the agent's [A] for the owner to tune.</summary>
+    public Phobos.Framework.Rules.TreatyFigures treaties = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

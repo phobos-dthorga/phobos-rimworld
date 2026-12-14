@@ -21,6 +21,8 @@ asked.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 - **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Signals and Society leaves a faction whose type no
   longer exists, and the save may not load.
 - **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
+- **Treaties need trust as well as goodwill** ([below](#treaties-and-trust)), on the Ledger's **Diplomacy** page. **Ending one early, or
+  declaring war on its partner, is a break of your word** that every faction you have met hears of.
 - **A world war can grow out of a war between neighbours** ([below](#a-world-war)), without RimPacts. **Joining a side makes half the world
   your enemy.** You get seven days' warning and may stay out; no answer is staying out. The setting is **World wars may begin**, on.
 
@@ -213,7 +215,8 @@ has **hope**:
 
 The stronger declares, over the largest part of their tension. Their goodwill falls to -100, so they turn hostile. You hear of it in a
 **war news** notice, the radio log and the gazette ("War on the border"). Pirates never start one. No war begins this way with your
-colony or your client states: those come later.
+colony; a faction may now go to war with one of your client states this way, but a client never begins one by itself (see
+[Your client states in your wars](#your-client-states-in-your-wars)).
 
 **The line is a setting**, **How warlike the world is**, in Signals and Society's settings (Calling other people, under Other factions):
 
@@ -272,6 +275,83 @@ Hover over a column heading for what it counts, and over a row for the facts: to
 each way, their faiths and goodwill, and which side is stronger along the border. The **War** column says whether they are at war, or go
 to war at the next quadrum's turn (**soon**), and if not, why not; hover over it for the reason.
 
+## Treaties and trust
+
+**Gotchas first:**
+
+- **A treaty needs both goodwill and trust.** Goodwill is the game's own figure. Trust is new: it is what a faction remembers of your
+  word, from -100 to 100, and a faction you have never dealt with starts at nought.
+- **Ending a treaty early is a break of your word.** Their trust in you falls by 30, and every other faction you have met hears of it and
+  trusts you less too. A break is remembered twice as long as anything else.
+- **Declaring war on a faction you have a treaty with ends the treaty as your break**, at the same cost. You cannot declare war on a
+  faction while a non-aggression pact, defence pact or alliance with it holds: end it first.
+- **Passage is not in yet.** It waits for territories, which come in a version of their own.
+- **RimPacts' own treaties stay RimPacts'.** With RimPacts installed, its treaties button is still on the page, and treaties of ours bind
+  only what our own mods run.
+
+**Where.** The Ledger's **Diplomacy** page lists every faction you could treat with: its goodwill, its trust in you and how many treaties you
+have with it. Pick one for its figures, the treaties in force, a button to propose each kind, and **why they trust you as they do**, entry by
+entry, both ways. Pirates and other sworn enemies never treat. Your own client states are listed but never proposed to: they already
+answer to you.
+
+**The treaties.**
+
+| Treaty | Goodwill it needs | Trust it needs | What it binds |
+| --- | --- | --- | --- |
+| **Non-aggression** | none: even a hostile faction | 0 | No war between you. Signed with a hostile faction, their goodwill is lifted to 0 |
+| **Trade** | 15 | 10 | Their traders buy from you and sell to you at a better price, a twentieth either way |
+| **Passage** | 25 | 20 | Not in yet: it waits for territories |
+| **Defence** | 50 | 40 | No war between you; a faction at war with them, or hostile to them, feels more tension with you |
+| **Alliance** | 75 | 60 | Everything a defence pact binds, and trade at the better price |
+
+**Terms.** One year, two or five; an alliance may also be **until ended**. A longer term needs more trust: two years 5 more, five years 10
+more, until ended 15 more.
+
+**How you ask.** Each way has its own choice, and each says beforehand whether they would sign, and if not, what is short:
+
+- **At a radio desk** whose radio reaches them. The best talker free goes to the desk; their **Social** skill moves the trust needed by half
+  a point for each level from 10, at most 5 either way.
+- **By an envoy**: a caravan of yours on the tile of one of their towns. Its best talker speaks, as at a desk.
+- **By a courier's letter**, to their nearest town from your home. It takes as long as a rider's journey, and a letter needs 5 more trust
+  than talk.
+
+If they refuse, a notice says which line is short and by how much. A treaty signed is in the radio log and the gazette, and the speaker
+learns from it.
+
+**How trust grows and falls.** Nothing is rolled. Each thing done is an entry, and every entry counts half as much every two years (a break
+every four), until it no longer counts at all.
+
+| What happened | Their trust in you |
+| --- | --- |
+| A treaty kept to its end | +10 |
+| A treaty you broke | -30; every other faction you have met, -6 |
+| A promise kept, or broken | +3, or -6 |
+| Their call for help answered, or ignored | +4, or -6 |
+| A gift or help | +2, once a day at most |
+| You declared war on them | -15 |
+
+Your trust in them is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
+
+**A treaty ending.** A notice comes 15 days before the end, when it may be **renewed** with the same choices. A treaty that reaches its end
+is kept and counts in your favour. One whose partner turns hostile to you, or is gone from the world, **lapses**: nobody broke it, and nobody
+pays for it.
+
+### Your client states in your wars
+
+When your colony is at war, each client state is weighed **at the start of the war and every quadrum after**:
+
+- **It fights beside you** when its loyalty is **above 50** and one of its towns is within **40 tiles** of a town your enemy holds. Its
+  towns are then a front, and a town it loses counts against your side.
+- **It stays out** when its loyalty is 50 or less, or none of its towns is near the enemy. Its governor tells you which, and why.
+- **A client fighting costs it a tenth of its year's output each quadrum**, which it takes from what it can give you.
+
+**When an enemy declares war on your client**, the client's governor calls on you. Declare war on that enemy from **Your colony's wars**,
+where their war on your client is a cause: the client's war then becomes part of yours.
+
+**Ordering a client to war.** On the Client states page, **Declare war** under Recall gives a client the order. It goes to war only when its
+loyalty is above 50, the target is not on your side, and nothing else holds their goodwill; a greyed choice says which. A client never
+begins a war by itself.
+
 ## Moving off RimPacts
 
 **Gotchas first:**
@@ -294,7 +374,8 @@ What the look lists:
 - **Its works**: barracks and the immigration bureau become ours in one town for each level, the largest towns first. The fortress, the
   arsenal and the labour office have no form of ours: the silver they cost comes back to you.
 - **Wars, truces and alliances**, as they stand.
-- **Your treaties**: kept as a record, with when each ends. They do nothing in ours until treaties of ours come; goodwill and allies stay
+- **Your treaties**: kept as a record, with when each ends. They do nothing in ours: sign them again as treaties of ours
+  ([Treaties and trust](#treaties-and-trust)); goodwill and allies stay
   as they are.
 - **The World War**: its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it.
 - **What has no form of ours**: RimPacts' two mercenary factions (ended cleanly) and its conditions on people (taken off).
@@ -308,4 +389,4 @@ whom, when it began and when it would have ended. They bind nobody now.
 
 ## What is coming
 
-Towns that ask to join, breaking away and independence, and the move off RimPacts are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Territories (and passage on them), peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

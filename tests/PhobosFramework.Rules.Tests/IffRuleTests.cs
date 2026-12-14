@@ -45,6 +45,34 @@ public class IffRuleTests
         Assert.False(IffRule.Identifies(true, Quiet(GuardReply.Answered)));
     }
 
+    [Theory]
+    [InlineData(BluffAgainst.Industrial, false, false, 6)]
+    [InlineData(BluffAgainst.Spacer, false, false, 10)]
+    [InlineData(BluffAgainst.Ultra, false, false, 14)]
+    [InlineData(BluffAgainst.Industrial, true, false, 9)]
+    [InlineData(BluffAgainst.Industrial, true, true, 13)]
+    [InlineData(BluffAgainst.Ultra, true, true, 21)]
+    public void ABluffsBarRisesWithTheEnemysLevelAndWhatContradictsTheStory(BluffAgainst against, bool armed, bool closing, int bar)
+    {
+        Assert.Equal(bar, IffRule.BluffBar(against, armed, closing));
+    }
+
+    [Fact]
+    public void ABluffIsBelievedAtTheBarAndNotBelow()
+    {
+        Assert.True(IffRule.Believes(new BluffLook(6, BluffAgainst.Industrial, false, false, false)));
+        Assert.False(IffRule.Believes(new BluffLook(5, BluffAgainst.Industrial, false, false, false)));
+    }
+
+    [Fact]
+    public void NothingIsBelievedOnceTheAircraftIsGivenAwayOrByOneWhoCannotTalkItThrough()
+    {
+        Assert.False(IffRule.Believes(new BluffLook(20, BluffAgainst.Industrial, false, false, true)));
+        Assert.False(IffRule.Believes(new BluffLook(-1, BluffAgainst.Industrial, false, false, false)));
+        // Past the best liar's reach: an armed aircraft coming in close to an ultra-tech air defence.
+        Assert.False(IffRule.Believes(new BluffLook(20, BluffAgainst.Ultra, true, true, false)));
+    }
+
     [Fact]
     public void AnArmedAircraftLooksHostileToAnEnemyButAQuietUnarmedOneSlipsPast()
     {

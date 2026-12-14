@@ -36,6 +36,9 @@ public sealed class ClientState : IExposable
     /// <summary>The game year its works are paid in, and what they cost it, in silver (CS9): its own goods, so not part of the burden.</summary>
     public int spentYear = -1;
     public double spentSilver;
+    /// <summary>The game year its wars are counted against, and what fighting beside the colony cost it in it, in silver (WA11, Radio 0.480.0): part of the burden.</summary>
+    public int warYear = -1;
+    public double warSilver;
     /// <summary>Its towns' calls for help (CS11), open and lately ended.</summary>
     public List<ClientCall> calls = new();
     /// <summary>When each call ended, and its weight: above 0 answered (1 brought, less fetched), below 0 ignored (CS6, CS11).</summary>
@@ -71,6 +74,8 @@ public sealed class ClientState : IExposable
         Scribe_Collections.Look(ref asks!, "PhobosClient_Asks", LookMode.Deep);
         Scribe_Values.Look(ref spentYear, "PhobosClient_SpentYear", -1);
         Scribe_Values.Look(ref spentSilver, "PhobosClient_SpentSilver");
+        Scribe_Values.Look(ref warYear, "PhobosClient_WarYear", -1);
+        Scribe_Values.Look(ref warSilver, "PhobosClient_WarSilver");
         Scribe_Collections.Look(ref calls!, "PhobosClient_Calls", LookMode.Deep);
         Scribe_Collections.Look(ref protectionTicks!, "PhobosClient_ProtectionTicks", LookMode.Value);
         Scribe_Collections.Look(ref protectionWeights!, "PhobosClient_ProtectionWeights", LookMode.Value);
@@ -155,7 +160,8 @@ public sealed class ClientCall : IExposable
 /// </summary>
 public sealed class ClientOrder : IExposable
 {
-    public const int Ask = 0, HandOn = 1, Work = 2, Recall = 3, Pickup = 4;
+    /// <summary>The kinds of order; <see cref="War"/> (Radio 0.480.0, WA11's DS5) is a war declared on <see cref="to"/>.</summary>
+    public const int Ask = 0, HandOn = 1, Work = 2, Recall = 3, Pickup = 4, War = 5;
 
     public int kind;
     public Faction? client;

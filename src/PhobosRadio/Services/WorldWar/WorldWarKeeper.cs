@@ -513,6 +513,8 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
         else if (now != quadrum)
         {
             quadrum = now;
+            // WA11 (Radio 0.480.0): who of the colony's clients fights in each of its wars this quadrum, before the shares and fronts read it.
+            ClientWars.Turn();
             // WA4: every war's share of each faction's strength, measured once on the towns as they stand, for the World War and the wars on the list.
             WarShares? shares = GameComponent_PhobosWars.Current is { } store ? WarFronts.Shares(store) : null;
             WorldWarKeeper.Turn(shares);

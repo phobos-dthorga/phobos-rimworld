@@ -1,6 +1,6 @@
 # Client states, wars and diplomacy (12 Dec 2026)
 
-**Status (14 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
+**Status (15 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
 CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
 reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
 [as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
@@ -26,7 +26,9 @@ Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA1
 **Slice 7, diplomacy, is reviewed by card** (DP1 to DP14, the owner's fourteen answers of 14 Dec 2026;
 [below](#slice-7-diplomacy-a-design-review-14-dec-2026)): the five treaties, then tribute; trust from a ledger of promises; a Diplomacy page
 a radio desk opens. **Its step 1 is designed** (DS1 to DS14, the owner's ten answers of 15 Dec 2026;
-[below](#slice-7-step-1-designed-15-dec-2026)), with passage waiting for territories of ours; building waits for the owner's go.
+[below](#slice-7-step-1-designed-15-dec-2026)), and **built** (Signals and Society 0.480.0, Framework 0.694.0;
+[as built](#step-1-as-built-signals-and-society-04800-framework-06940)): WA11, the trust ledger, four treaties with signing and terms, and the
+Diplomacy page. Not built: passage (waiting for territories of ours, their own record), the trade treaty's stock and verdict (step 2).
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -1300,9 +1302,35 @@ answer follows in bold.
 
 ### Step 1: what comes next
 
-**Build, on the owner's go**, a part at a time as slice 6 was: (1) WA11 (DS1 to DS5); (2) the trust ledger (DS6, DS7); (3) treaties,
-signing, terms and their notices (DS8 to DS13); (4) the Diplomacy page (DS14). **Territories of ours** (S5) get their own design record,
+**Built** (15 Dec 2026, on the owner's go, all four parts in one change): (1) WA11 (DS1 to DS5); (2) the trust ledger (DS6, DS7); (3) treaties,
+signing, terms and their notices (DS8 to DS13); (4) the Diplomacy page (DS14). **Territories of ours** (S5) have their own design record, [territories.md](territories.md),
 then passage is built on them.
+
+### Step 1 as built (Signals and Society 0.480.0, Framework 0.694.0)
+
+Built on the owner's "Go ahead and build step 1" (15 Dec 2026), all four parts in one change, since they share the war store. Only what
+differs from the rows above is kept here; what the version delivered is in the two changelogs.
+
+- **Where it lives [A].** The figures and their rules are game-free in the Framework (`TreatyRule`, `TreatyFigures`; WA11's in
+  `WarTensionRule`), with tests. The saved ledger and treaties are in the Framework's war store (`PhobosTreaty`, `PhobosTrustEntry`,
+  `PhobosTreatyKindDef`), so another mod can read what binds whom (`Binds`). The kinds are Defs (`Treaties.xml`); the signing, the ledger's
+  bookings, WA11 and the page are Signals and Society's (`Services/Diplomacy`, `ClientWars`, `DiplomacyUI`).
+- **DS7, the pact's tension [A], differs.** The row says a pact adds tension when the partner's tension with a third faction is past half. As
+  built it counts **a faction at war with the colony's defence partner, or hostile to it** (`PactWithEnemyOf`): the war store answers that at
+  once, where a partner's tension would need every pair measured first. The part is worth up to 0.15 (`pactWeight`) and is named "pact" in
+  the window.
+- **DS4 is applied in the tension window's standing [A].** "A client never begins a war by itself" is a standing of its own ("a client"),
+  so a pair whose would-be starter is a client waits for the colony's order (DS5) instead of beginning.
+- **Card S2's stock and verdict are not built.** Only the trade treaty's prices are: a twentieth better both ways at the partner's traders
+  (a Harmony postfix on `Tradeable.GetPriceFor`, the colony's sale never above its buy). More stock of what the colony buys, and the trade
+  net's verdict, have no clean place to hook: merchants are the Framework's trader kinds in XML. **The plan [A]**: a stock generator on
+  our merchants that reads the market memory's counts for the partner, and the verdict read from the same counts; it comes with step 2.
+- **The hour's look, not the quadrum's [A].** Treaty ends, notices and lapses are looked at once a game hour (a handful of treaties), so a
+  notice lands on its day rather than at the next quadrum's turn; couriers arrive the same way. Faded trust is let go once a day.
+- **The page's list is cached [A]**, made again when the ledger or the treaties in force change, a new game is loaded, or every four game
+  hours (for goodwill and fading). The detail of the one faction picked is drawn live.
+- **Settings:** none new, as the record said.
+- **Measured:** not yet. Step 1's cost is to be recorded with `perf.py` on the owner's colony, after asking them.
 
 ## An order of slices [A]
 

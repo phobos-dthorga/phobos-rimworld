@@ -5,6 +5,47 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.480.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.694.0.
+
+### Added
+
+- **Treaties of ours, signed on the Ledger's new Diplomacy page.** Non-aggression, trade, defence and alliance, for one, two or five
+  years (an alliance also until ended). Each needs goodwill and trust: propose at a radio desk that reaches them, by an envoy in a
+  caravan at their town, or by a courier's letter, and the choice says beforehand whether they would sign, and if not, what is short.
+  A colonist's Social skill helps. A treaty binding no war closes war between you both ways; a trade treaty gives a twentieth better
+  prices at their traders. Passage waits for territories.
+- **Trust, a faction's memory of your word.** Promises kept and broken, calls answered and ignored, help, wars and raids are entries
+  both ways, each counting half as much every two years (a break every four). The page shows why each side trusts the other.
+- **Ending a treaty early, or declaring war on its partner, is a break of your word**: their trust falls by 30, and every faction you
+  have met hears of it. A treaty kept to its end counts in your favour; one whose partner turns hostile lapses, and nobody pays.
+- **Your client states now choose whether to fight in your wars.** Weighed at a war's start and each quadrum: one fights beside you
+  with loyalty above 50 and a town within 40 tiles of the enemy; otherwise it stays out, and its governor says why. Fighting costs
+  it a tenth of its year's output each quadrum.
+- **A war declared on your client calls on you**, and declaring war on its enemy makes the client's war part of yours. **A client can
+  be ordered to declare war** from the Client states page (its new Declare war button), when loyal enough.
+
+### For modders
+
+- **For modders: Treaties.NoWar, Treaties.PactWithEnemyOf and Trust.Of answer for other mods**; a Harmony postfix on
+  Tradeable.GetPriceFor gives the trade treaty's prices.
+
+## [0.479.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.693.0.
+
+### Added
+
+- **A colonist answering an enemy's call on guard can bluff.** With the aircraft's new switch on, whoever answers, aboard or on
+  radio watch at home, claims another faction's aircraft, and their Social skill decides whether the enemy believes it. A faction
+  with its own flights in the sky near by is the likeliest to be claimed. A subpersona never bluffs.
+
+### For modders
+
+- **For modders: GuardAnswer carries the answerer's Social level**, and GuardCalls answers the Framework's new FliesNear from the
+  living sky.
+
 ## [0.478.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.691.0.

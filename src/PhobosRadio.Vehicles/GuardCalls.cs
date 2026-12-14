@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skies;
+using Phobos.Framework.WorldMap;
+using RimWorld.Planet;
 using Phobos.Radio.Services;
 using Phobos.Radio.Work;
 using Phobos.VehicleSystems;
@@ -46,16 +48,32 @@ public sealed class GuardCalls : IGuardChallengeSource
             return new GuardAnswer(jammed ? GuardReply.Drowned : GuardReply.OutOfReach, MHz: mhz);
         }
         // Somebody aboard able to talk answers a friend, and keeps silent to an enemy.
-        if (AwayCalls.Caller(AwayCalls.From(flight)) is { } aboardCaller) return new GuardAnswer(enemy ? GuardReply.KeptSilent : GuardReply.Answered, aboardCaller.LabelShort, mhz);
+        if (AwayCalls.Caller(AwayCalls.From(flight)) is { } aboardCaller)
+            return new GuardAnswer(enemy ? GuardReply.KeptSilent : GuardReply.Answered, aboardCaller.LabelShort, mhz, Social(aboardCaller));
         if (FlightRadio.Crewless(vehicle) && HomeOf(flight) is { } home)
         {
             RadioWatchState watch = RadioWatch.Of(home);
-            if (watch.FirstListener is { } listener) return new GuardAnswer(enemy ? GuardReply.KeptSilent : GuardReply.Answered, listener.LabelShort, mhz);
+            if (watch.FirstListener is { } listener) return new GuardAnswer(enemy ? GuardReply.KeptSilent : GuardReply.Answered, listener.LabelShort, mhz, Social(listener));
             if (watch.Operator is { } desk)
                 return new GuardAnswer(enemy ? GuardReply.KeptSilent : GuardReply.Answered, "PhobosIff_Subpersona".Translate(desk.LabelShort.Named("STATION")).Resolve(), mhz);
         }
         return new GuardAnswer(GuardReply.Unanswered, MHz: mhz);
     }
+
+    /// <summary>The Social level of whoever answers, for a bluff (RD36); -1 where it is wholly disabled.</summary>
+    static int Social(Pawn pawn) => pawn.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: false } skill ? skill.Level : -1;
+
+    /// <summary>The living sky's flights of the faction aloft within <see cref="NearTiles"/> of the tile, by each flight's own path (RD36).</summary>
+    public bool FliesNear(Faction faction, PlanetTile tile)
+    {
+        if (GameComponent_PhobosSky.Current is not { } sky) return false;
+        foreach (SkyFlight flight in sky.Flights)
+            if (flight.faction == faction && flight.Aloft && WorldPlaces.SameLayer(flight.from, tile) && flight.Way.TilesFrom(tile, out _) <= NearTiles) return true;
+        return false;
+    }
+
+    /// <summary>How near a faction's flight must be to make it the likeliest claim (authored, for the owner to revise).</summary>
+    const double NearTiles = 10.0;
 
     /// <summary>The home a crewless flight's orders come from, while its link carries them.</summary>
     static Map? HomeOf(AerialVehicleInFlight flight) =>
