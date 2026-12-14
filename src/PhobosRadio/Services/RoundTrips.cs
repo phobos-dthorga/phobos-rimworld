@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
 using Phobos.Radio.Physics;
 using Verse;
@@ -8,7 +9,7 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// A link's round trip, for the link sheets (Radio 0.461.0; docs/development/signal-delay.md, LT1 and LT2): the hops' lengths as each hop's link
-/// already measured them, through <see cref="LinkDelay"/>. It decides nothing yet; from LT3 the hands-on aim will read it.
+/// already measured them, through <see cref="LinkDelay"/>; and since LT3 (Radio 0.474.0) what it does to aiming by hand (<see cref="HandsOn"/>).
 /// <para>Which relays rebuild the signal [A, the record's "Relays" section]: a satellite repeats as it hears (a bent pipe), and so do a vehicle's
 /// or an aircraft's repeater kit and a relay that passes speech alone; a relay mast, relay post or home station that sends data on does so through
 /// its modem, which takes a whole frame in before it sends it, so it adds a frame's time. The same split the road camera's search makes.</para>
@@ -44,4 +45,20 @@ public static class RoundTrips
 
     /// <summary>Whether Plain names it: only once people would notice it.</summary>
     public static bool Felt(ChainDelay delay, RadioRulesDef rules) => delay.RoundTripSeconds > rules.delayFeltSeconds;
+
+    /// <summary>
+    /// What a round trip does to aiming by hand through a picture (Radio 0.474.0, LT3), by the curve in <see cref="HandsOnDelayRule"/> and this Def's
+    /// figures: the aim's pace, and accuracy against a still and a moving target, each with the coarse picture's <paramref name="pictureAim"/> under its
+    /// floor (<c>pictureWorstAim</c>). Every link on one map and between neighbouring tiles comes out exactly as the picture alone (LT5).
+    /// </summary>
+    public static HandsOnFeel HandsOn(double roundTripSeconds, float pictureAim, RadioRulesDef rules)
+    {
+        double felt = rules.delayFeltSeconds, handOver = rules.delayHandOverSeconds;
+        double moving = HandsOnDelayRule.MovingAim(roundTripSeconds, felt, handOver, rules.delayWorstAim);
+        return new HandsOnFeel(roundTripSeconds, (float)HandsOnDelayRule.AimPace(roundTripSeconds, felt, handOver, rules.delaySlowestAim), pictureAim,
+            (float)HandsOnDelayRule.Together(pictureAim, moving, rules.pictureWorstAim));
+    }
 }
+
+/// <summary>A hands-on link's round trip and what it does (Radio 0.474.0, LT3): the aim's pace (1 as now), and accuracy against a still and a moving target.</summary>
+public readonly record struct HandsOnFeel(double RoundTripSeconds, float AimPace, float StillAim, float MovingAim);

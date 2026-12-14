@@ -1,7 +1,9 @@
 # Signal delay (14 Dec 2026)
 
 **Status (14 Dec 2026):** LT1 (the delay sum) and LT2 (showing it) built in Radio Framework 0.461.0, changing no outcome; LT7's mock-up made and
-checked (14 Dec 2026, [below](#lt7-the-worst-cases-in-the-mock-up-14-dec-2026)), the owner keeping the curve as designed; LT3 to LT6 designed, not built. It designs in full the delay row of
+checked (14 Dec 2026, [below](#lt7-the-worst-cases-in-the-mock-up-14-dec-2026)), the owner keeping the curve as designed; LT3 and LT5 built
+as a hook in Framework 0.687.0 and Radio 0.474.0 (the owner's card, 14 Dec 2026: no link that aims by hand is long enough to feel yet, so
+every outcome in play is as before; [below](#what-the-build-found-lt3-to-lt5-14-dec-2026)); LT4 waits for UA17's console; LT6 designed, not built. It designs in full the delay row of
 [autonomous aircraft](autonomous-aircraft.md) (UA24), which the owner chose on 8 Dec 2026, and takes the owner's guidance of
 14 Dec 2026 that it must not hurt play too much. **The owner answered both open questions the same day**: mostly slower, a little less
 accurate; and no setting. LT1 and LT2 have a [hand-off](signal-delay-handoff.md) (14 Dec 2026).
@@ -159,6 +161,31 @@ that could carry hands-on control is judged the way it carries the picture.
 - **The map's sheet shows the round trip as a tile in Operator and Engineer**, always "under 1 ms" on one map; Plain never shows it there.
 - One speed of light: `LinkDelay` reads `EmeRule.SpeedOfLight`.
 
+## What the build found (LT3 to LT5, 14 Dec 2026)
+
+- **Nothing in play aims by hand over a long link yet** [found]. Every hands-on aim through a picture today (a truck's remote gun, a
+  drone's) goes through one map's radio net (`VehicleRadios.LinkOf`), where a signal takes under a millisecond. The far case the curve
+  was designed for is UA17, hands-on from a station, which is not built. **The owner chose by card to build the hook now** (14 Dec 2026,
+  over building UA17 first or holding LT3 to LT5): the curve, its figures and the path, with every result in play as before.
+- **The curve is one game-free rule**, `HandsOnDelayRule` in the Framework core, with its four figures in `RadioRulesDef`
+  (`delayFeltSeconds`, `delayHandOverSeconds`, `delaySlowestAim`, `delayWorstAim`), and the cap as `HandsOnDelayRule.Together`. Its tests
+  hold LT7's cases (1.15 times and 97% at a geostationary relay overhead; 1.5 times and 90% at 1.10 s), and **LT5's: one map and two tiles
+  apart give exactly no effect**.
+- **The path**: a remote-control source gives the round trip and what it does on the link (`RemoteLink.RoundTripSeconds`,
+  `DelayAimPace`, `PictureAimMoving`, from `RoundTrips.HandsOn`); the vehicle's comp keeps them with its picture, and `TurretPace` slows
+  the aim (the warm-up before a shot) and, against a moving target, the accuracy. The radio source gives the straight line from the station
+  on the vehicle's map. **UA17 has only to give its chain's round trip from `RoundTrips.Of` there.**
+- **Moving or still is read at the pace's look, once a real second** [A]: a walking pawn or a moving vehicle is moving.
+- **Shown**: a slowed weapon's reason, "aimed over a slow link, 0.55 s there and back", in the inspect line and the Systems tab, which now
+  share one list of reasons (`TurretPace.Reasons`). In Plain too, as the other reasons are; it is in-world, no decibels.
+- **Base turrets are left alone** [A]: a remote turret hangs on its station's feedline, so it is always on that station's map and its delay
+  is always none. Its accuracy is read on every shot, so the curve is not added there for a figure that is always 1.
+- **No seen-in-play note or test row yet** [A]: nothing in play can be long enough to show it, so a row could never be passed. Both come
+  with UA17, which will be the first thing to make the delay felt.
+- **Its cost**: one division and a multiplication more per remote vehicle at its rare tick, and two fields read at the pace's
+  once-a-second look. No recording was taken: nothing new runs per tick, per frame or per shot, and on every map today the new figures are
+  exactly 1. The recording "Its cost" asks for goes with UA17, when a far link first makes them differ.
+
 ## Its cost (the radio's performance rule)
 
 - **What it touches**: each link evaluation that serves a picture, once per hop of its chain (three at most).
@@ -181,7 +208,8 @@ that could carry hands-on control is judged the way it carries the picture.
 | LT7 | **The worst cases, in a mock-up running the real rules**, before LT3 ships: a geostationary relay with a coarse picture under jamming, at the curve's end; checked against the guidance that play is not hurt too much | The mock-up pages' practice of running the real rules |
 
 **The steps [A]**: LT1 and LT2 first (the sum and showing it, which change no outcome); then LT7's mock-up; then LT3 to LT5 together;
-LT6 at any time. Each on the owner's word, as the radio's slices are.
+LT6 at any time. Each on the owner's word, as the radio's slices are. **Done**: LT1, LT2, LT7, and LT3 and LT5 as a hook (14 Dec 2026).
+**Left**: LT4 with UA17's console; LT3's far route, test row and recording with UA17; LT6.
 
 ## LT7: the worst cases in the mock-up (14 Dec 2026)
 

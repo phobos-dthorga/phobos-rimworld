@@ -58,8 +58,24 @@ public static class RemoteGuns
     /// What a remote gun keeps of its accuracy while an operator aims it through the vehicle's picture (Framework 0.422.0): less than 1 only where a weak
     /// signal leaves that picture coarse. A gun that fires on its own does not look through the picture.
     /// </summary>
-    public static float PictureAim(VehiclePawn vehicle, VehicleTurret turret) =>
-        !FireAlone && vehicle.GetComp<CompPhobosRemoteControl>() is { PictureAim: < 1f } comp && IsRemoteGun(turret) ? comp.PictureAim : 1f;
+    public static float PictureAim(VehiclePawn vehicle, VehicleTurret turret) => PictureAim(vehicle, turret, false);
+
+    /// <summary>
+    /// The same against a moving target or a still one (Framework 0.687.0; signal delay LT3): against a moving one, the delay of a long link takes a little
+    /// more, under the coarse picture's floor. A still target loses nothing to delay.
+    /// </summary>
+    public static float PictureAim(VehiclePawn vehicle, VehicleTurret turret, bool movingTarget)
+    {
+        if (FireAlone || vehicle.GetComp<CompPhobosRemoteControl>() is not { HasPicture: true } comp || !IsRemoteGun(turret)) return 1f;
+        return movingTarget ? comp.PictureAimMoving : comp.PictureAim;
+    }
+
+    /// <summary>
+    /// The pace of aiming a remote gun by hand through the vehicle's picture (Framework 0.687.0, LT3): 1 as now, less over a link long enough for its delay to
+    /// be felt. A gun that fires on its own does not wait on the picture.
+    /// </summary>
+    public static float DelayAimPace(VehiclePawn vehicle, VehicleTurret turret) =>
+        !FireAlone && vehicle.GetComp<CompPhobosRemoteControl>() is { DelayAimPace: < 1f } comp && IsRemoteGun(turret) ? comp.DelayAimPace : 1f;
 
     /// <summary>The station's kit only (Framework 0.281.0): a route has no picture to watch through, so a gun on it fires as its author built it [A].</summary>
     static bool KitFitted(VehiclePawn vehicle, CompPhobosRemoteControl? comp) => comp != null && RemoteControl.StationSource(vehicle) != null;

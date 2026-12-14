@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.474.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.687.0.
+
+### Added
+
+- **Aiming by hand over a very long link is slower** (signal delay LT3 and LT5, the owner's go-ahead of 14 Dec 2026): a gun aimed
+  through a machine's picture takes longer to aim once the signal takes over 0.2 s there and back, up to twice as long at 2 s, and hits a
+  moving target up to a fifth less often; a still target loses nothing. A coarse picture's loss and the delay's together never fall below
+  the coarse picture's worst. No link in play is that long yet: on one map, or between neighbouring tiles, a signal takes under a
+  millisecond, so every remote gun aims as before. It is ready for flying by hand from a far station, which comes later.
+
+### For modders
+
+- The curve's figures are in the radio's rules Def: delayFeltSeconds, delayHandOverSeconds, delaySlowestAim and delayWorstAim. A remote
+  control source gives a link's round trip and what it does through RemoteLink (RoundTripSeconds, DelayAimPace, PictureAimMoving), from
+  RoundTrips.HandsOn.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.473.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.686.0.

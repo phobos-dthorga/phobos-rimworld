@@ -106,7 +106,7 @@ public partial class ITab_VehicleSystems
         // its colour, and how fast it works against the right edge while it is slowed. Under it, its mount as a chip below the name and
         // why it is slow and how it turns below the word, where the whole of it was one line joined by dots.
         TurretPace.Pace pace = TurretPace.For(turret);
-        bool slowed = pace.damaged || pace.gunnerHurt || pace.handCranked;
+        bool slowed = pace.Slowed;
         Rect row = WordRow(ref y, width, name, status, colour, slowed ? Mathf.Min(pace.traverse, Mathf.Min(pace.aim, pace.reload)).ToStringPercent() : "",
             WordAfterShortName, out bool cut);
         WordTip(row, name, status, cut, slowed ? "PhobosVehicleSystems_SysWeaponPaceTip".Translate().Resolve() : null);
@@ -115,9 +115,7 @@ public partial class ITab_VehicleSystems
         if (slowed)
         {
             weaponWhy.Clear();
-            if (pace.handCranked) weaponWhy.Add("PhobosVehicleSystems_WeaponHandCranked".Translate().Resolve());
-            if (pace.damaged && mount != null) weaponWhy.Add("PhobosVehicleSystems_WeaponMountDamaged".Translate((mount.props.label ?? mount.props.key).Named("PART")).Resolve());
-            if (pace.gunnerHurt) weaponWhy.Add("PhobosVehicleSystems_WeaponGunnerHurt".Translate().Resolve());
+            TurretPace.Reasons(turret, pace, weaponWhy);
             weaponDetail.Add("PhobosVehicleSystems_SysWeaponSlowed".Translate(string.Join(", ", weaponWhy).Named("WHY")).Resolve().Colorize(PhobosWidgets.Caution));
         }
         WeaponDrive driveKind = TurretPower.DriveOf(comp, turret);

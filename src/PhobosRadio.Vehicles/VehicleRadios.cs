@@ -385,7 +385,17 @@ public sealed class RadioRemoteControl : IRemoteControlSource, IRemoteCoverSourc
             };
         }
         // And its picture, where the same station serves it (Radio 0.15.0, step 6).
-        return new RemoteLink(true, station.Position, net.HasPicture(vehicle)) { PictureAim = net.PictureAim(vehicle) };
+        // And its delay (Radio 0.474.0, signal delay LT3): the straight line to the station on this map, so under a millisecond and no effect (LT5); a
+        // station far away (UA17) gives its chain's round trip from RoundTrips.Of here instead.
+        bool picture = net.HasPicture(vehicle);
+        float pictureAim = net.PictureAim(vehicle);
+        if (!picture) return new RemoteLink(true, station.Position) { PictureAim = pictureAim };
+        double metres = (vehicle.Position - station.Position).LengthHorizontal * RadioMod.Settings.metresPerCell;
+        var feel = RoundTrips.HandsOn(Phobos.Radio.Physics.LinkDelay.Direct(metres).RoundTripSeconds, pictureAim, RadioRulesDef.Current);
+        return new RemoteLink(true, station.Position, true)
+        {
+            PictureAim = feel.StillAim, PictureAimMoving = feel.MovingAim, DelayAimPace = feel.AimPace, RoundTripSeconds = feel.RoundTripSeconds,
+        };
     }
 
     public void WantChanged(VehiclePawn vehicle)

@@ -1250,6 +1250,12 @@ public class RadioRulesDef : Def
     /// 0.1 to 0.2 s, the record's sources) [authored].</summary>
     public float controlFrameBytes = 64f;
     public float delayFeltSeconds = 0.2f;
+    /// <summary>The rest of the hands-on curve (Radio 0.474.0, LT3; <see cref="Phobos.Framework.Rules.HandsOnDelayRule"/>), all authored from the record's
+    /// sources: the round trip past which work by hand is handed to a flight computer (useful work ends about 1.5 to 2 s, one telesurgery study,
+    /// unverified); how many times as long aiming and landing take there; and what accuracy against a moving target falls to there.</summary>
+    public float delayHandOverSeconds = 2f;
+    public float delaySlowestAim = 2f;
+    public float delayWorstAim = 0.8f;
 
     // Radar slice 3 (Radio 0.79.0; RD4 and RD5; the owner's cards of 29 Nov 2026).
 

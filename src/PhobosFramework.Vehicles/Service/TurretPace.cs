@@ -30,6 +30,12 @@ public static class TurretPace
         /// poor visibility, or aimed from a station through a coarse picture (0.422.0).</summary>
         public float accuracy = 1f;
         public bool damaged, gunnerHurt, handCranked;
+        /// <summary>Aimed by hand through a link long enough for its delay to slow the aim (Framework 0.687.0; signal delay LT3), and that link's round
+        /// trip in seconds.</summary>
+        public bool delayed;
+        public double roundTripSeconds;
+        /// <summary>Whether anything slows it, with a reason to say (<see cref="Reasons"/>).</summary>
+        public bool Slowed => damaged || gunnerHurt || handCranked || delayed;
         /// <summary>An autonomous weapon (no seat works it) with no power and nobody aboard to crank it: out of action until it has power
         /// (Framework 0.120.0; owner, 17 Nov 2026). Read by the TurretPowerStop hooks.</summary>
         public bool stoppedNoPower;
@@ -74,7 +80,8 @@ public static class TurretPace
     static void Work(VehicleTurret turret, Pace pace)
     {
         pace.traverse = pace.aim = pace.reload = pace.accuracy = 1f;
-        pace.damaged = pace.gunnerHurt = pace.handCranked = pace.stoppedNoPower = false;
+        pace.damaged = pace.gunnerHurt = pace.handCranked = pace.stoppedNoPower = pace.delayed = false;
+        pace.roundTripSeconds = 0;
         VehiclePawn vehicle = turret.vehicle;
         CompPhobosVehicleSystems? comp = vehicle.GetComp<CompPhobosVehicleSystems>();
         if (comp == null || !comp.Usable) return;
@@ -121,14 +128,21 @@ public static class TurretPace
             if (pace.accuracy < 1f && Seen.Wants("vehicles.cranked-turret-aims-worse", vehicle)) Seen.Note("vehicles.cranked-turret-aims-worse", vehicle, turret.key + (moving ? " moving" : "") + (poor ? " dark" : ""));
         }
 
-        // Framework 0.422.0: a remote gun aimed through a coarse picture aims worse (row 1172).
-        float through = RemoteGuns.PictureAim(vehicle, turret);
+        // Framework 0.422.0: a remote gun aimed through a coarse picture aims worse (row 1172). Since 0.687.0 (signal delay LT3), against a moving target
+        // a long link's delay takes a little more, under the picture's floor; whether the target moves is read here, at the pace's once-a-second look [A].
+        float stillAim = RemoteGuns.PictureAim(vehicle, turret, false);
+        float through = RemoteGuns.PictureAim(vehicle, turret, TargetMoving(turret));
         if (through < 1f)
         {
             pace.accuracy *= through;
-            if (Seen.Wants("vehicles.coarse-picture-aim", vehicle))
-                Seen.Note("vehicles.coarse-picture-aim", vehicle, turret.key, null, new[] { new KeyValuePair<string, double>("accuracy", through) });
+            if (stillAim < 1f && Seen.Wants("vehicles.coarse-picture-aim", vehicle))
+                Seen.Note("vehicles.coarse-picture-aim", vehicle, turret.key, null, new[] { new KeyValuePair<string, double>("accuracy", stillAim) });
         }
+        float delayPace = RemoteGuns.DelayAimPace(vehicle, turret);
+        pace.delayed = delayPace < 1f;
+        // No link that aims by hand is long enough to be felt until hands-on from a far station is built (UA17), so its seen-in-play note and test row come
+        // with that (docs/development/signal-delay.md, "What the build found (LT3 to LT5)").
+        pace.roundTripSeconds = pace.delayed ? vehicle.GetComp<CompPhobosRemoteControl>()?.RoundTripSeconds ?? 0 : 0;
 
         // Avionics A10 and A11 (aircraft service-life upgrades, 21 Nov 2026): in the air, an aircraft's sight decides how well its weapons aim,
         // and the dark and the weather blunt it unless a night sight or a radar works. A10 only where the aircraft carries a sight (one shot
@@ -166,9 +180,29 @@ public static class TurretPace
         if (pace.gunnerHurt) Seen.Note("vehicles.weapon-slowed-by-gunner", vehicle, turret.key);
         if (cranked) Seen.Note("vehicles.turret-hand-cranked", vehicle, turret.key);
         pace.traverse = (float)(damage * hands * powerTraverse);
-        pace.aim = (float)(damage * sight * powerAim);
+        pace.aim = (float)(damage * sight * powerAim) * delayPace;
         pace.reload = (float)(damage * hands);
     }
+
+    /// <summary>
+    /// Why a weapon works slower than full, each as a short phrase, into <paramref name="why"/> (Framework 0.687.0: one list for the inspect line and
+    /// the Systems tab, which each built their own).
+    /// </summary>
+    public static void Reasons(VehicleTurret turret, Pace pace, List<string> why)
+    {
+        if (pace.handCranked) why.Add("PhobosVehicleSystems_WeaponHandCranked".Translate().Resolve());
+        if (pace.damaged && Mount(turret) is { } mount) why.Add("PhobosVehicleSystems_WeaponMountDamaged".Translate((mount.props.label ?? mount.props.key).Named("PART")).Resolve());
+        if (pace.gunnerHurt) why.Add("PhobosVehicleSystems_WeaponGunnerHurt".Translate().Resolve());
+        if (pace.delayed) why.Add("PhobosVehicleSystems_WeaponDelayed".Translate(pace.roundTripSeconds.ToString("0.00").Named("SECONDS")).Resolve());
+    }
+
+    /// <summary>Whether the weapon's target is on the move now: a walking pawn or a moving vehicle (Framework 0.687.0, signal delay LT3).</summary>
+    static bool TargetMoving(VehicleTurret turret) => turret.targetInfo.Thing switch
+    {
+        VehiclePawn target => target.vehiclePather is { Moving: true },
+        Pawn target => target.pather is { Moving: true },
+        _ => false,
+    };
 
     /// <summary>The part this weapon stops with: its own requirement's, else the one it is mounted on.</summary>
     public static VehicleComponent? Mount(VehicleTurret turret)
@@ -218,11 +252,9 @@ public static class TurretPace
                 slowed.Add("PhobosVehicleSystems_WeaponSlowedOne".Translate(stopped.Named("WEAPON"), "PhobosVehicleSystems_WeaponNoPowerStopped".Translate().Resolve().Named("WHY")).Resolve());
                 continue;
             }
-            if (!pace.damaged && !pace.gunnerHurt && !pace.handCranked) continue;
+            if (!pace.Slowed) continue;
             var why = new List<string>();
-            if (pace.handCranked) why.Add("PhobosVehicleSystems_WeaponHandCranked".Translate().Resolve());
-            if (pace.damaged && Mount(turret) is { } mount) why.Add("PhobosVehicleSystems_WeaponMountDamaged".Translate((mount.props.label ?? mount.props.key).Named("PART")).Resolve());
-            if (pace.gunnerHurt) why.Add("PhobosVehicleSystems_WeaponGunnerHurt".Translate().Resolve());
+            Reasons(turret, pace, why);
             string name = turret.gizmoLabel.NullOrEmpty() ? turret.def.LabelCap.Resolve() : turret.gizmoLabel;
             slowed.Add("PhobosVehicleSystems_WeaponSlowedOne".Translate(name.Named("WEAPON"), string.Join(", ", why).Named("WHY")).Resolve());
         }

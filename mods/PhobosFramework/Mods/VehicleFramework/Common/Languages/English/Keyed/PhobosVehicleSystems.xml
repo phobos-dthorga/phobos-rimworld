@@ -212,6 +212,7 @@
   <PhobosVehicleSystems_WeaponMountDamaged>{PART} damaged</PhobosVehicleSystems_WeaponMountDamaged>
   <PhobosVehicleSystems_WeaponGunnerHurt>gunner hurt</PhobosVehicleSystems_WeaponGunnerHurt>
   <PhobosVehicleSystems_WeaponHandCranked>turned by hand, no power</PhobosVehicleSystems_WeaponHandCranked>
+  <PhobosVehicleSystems_WeaponDelayed>aimed over a slow link, {SECONDS} s there and back</PhobosVehicleSystems_WeaponDelayed>
   <PhobosVehicleSystems_WeaponNoPowerStopped>out of action: no power, and nobody aboard to turn it by hand</PhobosVehicleSystems_WeaponNoPowerStopped>
   <!-- The Systems tab's crew, weapons, running gear and loads cards (Framework 0.117.0). -->
   <PhobosVehicleSystems_SysCrew>Crew</PhobosVehicleSystems_SysCrew>

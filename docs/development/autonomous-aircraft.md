@@ -211,7 +211,7 @@ about 1,333 s at 1.2 kbit/s, 167 s at 9.6 kbit/s and 25 s at 64 kbit/s. That set
 
 | Row | What | Built on |
 | --- | --- | --- |
-| UA17 | **Hands-on from a station**: a console operator flies `CompPhobosFlight`'s orders (go to, hold, circle, land) with the picture link, in the bands above | `RemoteControl`, `RemoteLink`, `PictureRule`, the radio menus' calls window |
+| UA17 | **Hands-on from a station**: a console operator flies `CompPhobosFlight`'s orders (go to, hold, circle, land) with the picture link, in the bands above. **Its delay is ready** (signal delay LT3, Framework 0.687.0, Radio 0.474.0): give the far chain's round trip from `RoundTrips.Of` to `RoundTrips.HandsOn` and put it on the `RemoteLink`; then add LT4's greyed "Fly by hand", LT3's test row and its recording | `RemoteControl`, `RemoteLink`, `PictureRule`, the radio menus' calls window |
 | UA18 | **Weapons on the trucks' rule** [O]: guns fire only with an operator and a live picture link; "fire on their own" is its own setting, off. **Flares and chaff dispense automatically when crewless** [O]; a crewed aircraft keeps its own switch | `RemoteGunRule.MayFire`, `CompPhobosDispensers.AutoDispenses`, `LureRule` |
 | UA29 | **The mechanitor tier**: a mech-link fitting on light aircraft [A: light only, as the trucks' bandwidth by size] | `MechLink.cs`, `MechLinkRule` |
 | UA36 | **The operator** [O]: Shooting for hands-on aim, Intellectual to fly and land; the "Remote operation" work type; tiredness on long missions [A] | The trucks' operator job |

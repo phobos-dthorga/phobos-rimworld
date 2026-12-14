@@ -27,6 +27,22 @@ public readonly record struct RemoteLink(bool Linked, IntVec3 Station, bool Pict
     /// <summary>What a gun's accuracy is multiplied by when it is aimed through this picture (Framework 0.422.0): 1 for a clear one, less for one a weak signal
     /// leaves coarse.</summary>
     public float PictureAim { get; init; } = 1f;
+
+    /// <summary>
+    /// How long a signal takes to the station and back, in seconds (Framework 0.687.0; signal delay LT3), 0 where the source cannot say. Shown with the
+    /// weapons it slows; the source decides what it does, through the next two figures.
+    /// </summary>
+    public double RoundTripSeconds { get; init; }
+
+    /// <summary>The pace of aiming by hand through this link (Framework 0.687.0, LT3): 1 as now, 0.5 when the delay makes it take twice as long.</summary>
+    public float DelayAimPace { get; init; } = 1f;
+
+    /// <summary>
+    /// What a gun's accuracy against a moving target is multiplied by through this picture, the delay's loss and the coarse picture's together under
+    /// their floor (Framework 0.687.0, LT3); null where the source gives none, which means <see cref="PictureAim"/>. A still target keeps
+    /// <see cref="PictureAim"/>.
+    /// </summary>
+    public float? PictureAimMoving { get; init; }
 }
 
 /// <summary>
@@ -185,6 +201,9 @@ public sealed class CompPhobosRemoteControl : VehicleComp
     bool picture;
     /// <summary>What that picture leaves of a gun's accuracy (Framework 0.422.0). Derived with it; never saved.</summary>
     float pictureAim = 1f;
+    /// <summary>The delay's figures with that picture (Framework 0.687.0, LT3). Derived with it; never saved.</summary>
+    float pictureAimMoving = 1f, delayAimPace = 1f;
+    double roundTrip;
     /// <summary>What decided its remote guns at the last look (RemoteGuns.Inputs), so a change re-checks them (Framework 0.280.0). Never saved.</summary>
     int? gunInputs;
 
@@ -196,6 +215,15 @@ public sealed class CompPhobosRemoteControl : VehicleComp
 
     /// <summary>What a gun aimed through its picture keeps of its accuracy (Framework 0.422.0): 1 with a clear picture, or with none.</summary>
     public float PictureAim => HasPicture ? pictureAim : 1f;
+
+    /// <summary>What a gun aimed through its picture keeps of its accuracy against a moving target (Framework 0.687.0, LT3): the delay's loss too.</summary>
+    public float PictureAimMoving => HasPicture ? pictureAimMoving : 1f;
+
+    /// <summary>The pace of aiming by hand through its picture (Framework 0.687.0, LT3): 1 as now, less over a long link.</summary>
+    public float DelayAimPace => HasPicture ? delayAimPace : 1f;
+
+    /// <summary>The picture's round trip to its station, in seconds (Framework 0.687.0, LT3); 0 with no picture.</summary>
+    public double RoundTripSeconds => HasPicture ? roundTrip : 0;
 
     /// <summary>
     /// Whether it asks its station for a picture as well as orders (Framework 0.280.0; the record's kinds table: the picture is held while
@@ -286,6 +314,9 @@ public sealed class CompPhobosRemoteControl : VehicleComp
         var hadPicture = picture;
         picture = link.Linked && link.Picture;
         pictureAim = picture ? link.PictureAim : 1f;
+        pictureAimMoving = picture ? link.PictureAimMoving ?? link.PictureAim : 1f;
+        delayAimPace = picture ? link.DelayAimPace : 1f;
+        roundTrip = picture ? link.RoundTripSeconds : 0;
         if (picture != hadPicture && Seen.Wants("vehicles.remote-picture", vehicle, picture ? "won" : "lost"))
         {
             Seen.Note("vehicles.remote-picture", vehicle, vehicle.LabelShort, picture ? "won" : "lost");

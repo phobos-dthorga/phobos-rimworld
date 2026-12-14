@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.687.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A remote gun aimed over a very long link aims slower** (signal delay LT3, with D'thorga Signals and Society 0.474.0): its aim waits on
+  the signal's round trip, and against a moving target it hits a little less often; the weapon's inspect line and the Systems tab say
+  why, with the time there and back. On one map nothing changes: every remote gun aims as before.
+
+### Changed
+
+- **A slowed weapon's reasons are one list**, shared by its inspect line and the Systems tab.
+
+### For modders
+
+- HandsOnDelayRule, the curve of aiming by hand over a delayed link, game-free in the rules. RemoteLink gains RoundTripSeconds,
+  DelayAimPace and PictureAimMoving, which a remote control source fills, and TurretPace reads them.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.686.0] - 2026-12-14 - Draft
 
 No setting is new or changed.
@@ -83,7 +106,7 @@ No setting is new or changed.
 
 - **An aircraft whose engines all stop now comes down where it is, not back where it took off** (the owner's report of 14 Dec 2026: the
   C-17 and other vehicles "start moving back to their original location"). Part way along a leg, the place an aircraft was last at is
-  the one it left, so with every engine out it flew the whole way back there to land, and kept going after the engines restarted. It now
+  the one it left, so with every engine out it flew the whole way back there to land. It now
   lands on the tile beneath it.
 - **Fuel and engine air in flight follow the ground beneath the aircraft.** They took the temperature and height of the place it took
   off from for the whole leg, which is how the C-17's fuel froze on a flight from a cold relay mast. Choosing a new destination in flight
