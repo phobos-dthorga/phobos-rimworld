@@ -90,7 +90,7 @@ brings. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga
 
 **Starting a new colony offers the same questions again**, on a page after the storyteller: the play style and every topic, so you
 can set them for the colony ahead. **Next** goes through its steps and on to the world; **Keep my settings** goes on and changes
-nothing. The settings are the same for every colony. Answers that need a restart are greyed there: set them from the main menu.
+nothing. **Your answers take effect only once the colony starts**: go back to the main menu, or load a save, and they are put back. The settings are the same for every colony. Answers that need a restart are greyed there: set them from the main menu.
 **Offer the D'thorga setup when starting a colony** turns the page off.
 
 **A new colony gets one letter, First steps**, a couple of hours after landing: a line for each D'thorga mod you have, saying what is

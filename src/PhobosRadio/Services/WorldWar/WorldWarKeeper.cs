@@ -72,8 +72,18 @@ public static partial class WorldWarKeeper
         if (player != null && colonySide is 1 or 2 && player != leaderA && player != leaderB) (colonySide == 1 ? a : b).Add(player);
         List<Faction>? colonys = player == null ? null : a.Contains(player) || leaderA == player ? a : b.Contains(player) || leaderB == player ? b : null;
         if (colonys != null)
+        {
             foreach (ClientState client in ClientStates.All)
                 if (client.faction is { defeated: false } faction && !colonys.Contains(faction)) colonys.Add(faction);
+            // Radio 0.475.3 (the owner's card bh-foe-in-own-bloc, "Never"): a faction the colony is at war with in a war of ours goes to the
+            // other bloc, never the colony's, so the World War does not make allies of foes still fighting.
+            List<Faction> others = colonys == a ? b : a;
+            foreach (Faction foe in colonys.Where(static f => !f.IsPlayer && ColonyWars.WarWith(f) != null).ToList())
+            {
+                colonys.Remove(foe);
+                if (!others.Contains(foe)) others.Add(foe);
+            }
+        }
         return (PhobosBloc.Form(nameA, leaderA, a), PhobosBloc.Form(nameB, leaderB, b));
     }
 
@@ -273,6 +283,9 @@ public static partial class WorldWarKeeper
         }
         // The World War's own pairs first, then each truce gives back what a war fought before it kept, the older figure, so it is the one that stays.
         int restored = WarRelations.Restore(war);
+        // Radio 0.475.3 (the owner's card bh-colony-war-truce, "A close peace"): a war of the colony's with a foe in the other bloc ends through
+        // the colony's own peace on close terms (towns back, goodwill back, a letter), not quietly with the truce below.
+        ColonyWars.EndInWorldPeace(war);
         int truceTicks = F.truceDays * GenDate.TicksPerDay;
         foreach (Faction a in war.first.members.Where(static f => !f.defeated))
         foreach (Faction b in war.second.members.Where(static f => !f.defeated))

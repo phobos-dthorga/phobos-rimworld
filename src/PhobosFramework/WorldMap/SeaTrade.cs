@@ -38,7 +38,7 @@ public static class SeaTrade
     public static Action<WorldObject_PhobosShip, double>? HeldInPort { get; set; }
 
     /// <summary>LR66: a ship a coast station's weather radar turned back is home, after this many hours on her way back (the owner's card A of 14 Dec
-    /// 2026, "Cost by hours lost"). Her port loses by those hours (the economy's <c>seaHeldDayShare</c>), never more than a trip turned back; such a
+    /// 2026, "Cost by hours lost"). Her port loses by those hours (the economy's <c>seaHeldDayShare</c>), never more than half her cargo; such a
     /// turn back raises no <see cref="TurnedBack"/>.</summary>
     public static Action<WorldObject_PhobosShip, double>? WarnedHome { get; set; }
 

@@ -104,8 +104,8 @@ Plumbing and fuel lines work the same way, where your mods give them. When she s
   her in port, the port thanks you, thinks better of you, and once a year **writes to ask for the forecast for a fee a year**.
 - **A port that takes it pays each year**, and keeps taking it only while the forecast spares its ships something. The Ledger's economy
   page lists what each one pays and what it was spared.
-- A ship held in port loses her town a little trade for each day she waits (about 2 silver in every 100 of her cargo a day), far less than a
-  trip turned back or a cargo caught out.
+- A ship held in port loses her town a little trade for each day she waits (about 2 silver in every 100 of her cargo a day, never more than half
+  her cargo), usually far less than a trip turned back or a cargo caught out. A long wait with a rich cargo can cost more.
 - **A weather radar on the coast station warns ships already at sea** (its Upgrades button, after radar research): a white radome on a short
   tower beside the station. Once an hour it looks at every coaster at sea within about 12 tiles of home. When rough weather lies on her way
   within its reach in the next 12 hours, the station warns her: **before halfway she turns back for her port, past it she runs on**. The

@@ -157,7 +157,9 @@ public static class ColonyWars
         NamedArgument name = foe.Name.Named("FACTION");
         if (ClientStates.Of(foe) != null) return "PhobosRadioColonyWar_IsClient".Translate(name).Resolve();
         if (!MayBeFoe(foe)) return "PhobosRadioColonyWar_NeverPeace".Translate(name).Resolve();
-        if (WarWith(foe) != null || FactionWars.AtWar(player, foe)) return "PhobosRadioColonyWar_AtWar".Translate(name).Resolve();
+        // Radio 0.475.3 (the owner's card bh-declare-hostile, "Yes, a war of ours replaces plain hostility"): being hostile is not a war. Only a
+        // war of ours, or one a list of wars names (ours once kept, or another mod's), refuses; with no list, AtWar is only hostility.
+        if (WarWith(foe) != null || FactionWars.Listed && FactionWars.AtWar(player, foe)) return "PhobosRadioColonyWar_AtWar".Translate(name).Resolve();
         if (store.InTruce(player, foe, Find.TickManager.TicksGame)) return "PhobosRadioColonyWar_Truce".Translate(name).Resolve();
         if (WorldWarKeeper.Fought is { } world && world.SideOf(player) != 0 && world.SideOf(player) == world.SideOf(foe)) return "PhobosRadioColonyWar_Allied".Translate(name).Resolve();
         if (Causes(foe).Count == 0) return "PhobosRadioColonyWar_NoCause".Translate(name, F.causeDays.Named("DAYS")).Resolve();
@@ -328,6 +330,18 @@ public static class ColonyWars
             return;
         }
         MakePeace(war, WarTensionRule.Terms(war.score, F), worn ? "worn" : "score", byHand);
+    }
+
+    /// <summary>A World War's peace is made with the colony and a foe of its in opposite blocs (Radio 0.475.3, card bh-colony-war-truce): their own war ends
+    /// in a close peace, as if neither were far ahead.</summary>
+    internal static void EndInWorldPeace(PhobosWorldWar world)
+    {
+        if (Faction.OfPlayerSilentFail is not { } player) return;
+        int colonySide = world.SideOf(player);
+        if (colonySide == 0) return;
+        foreach (PhobosWar war in Fought())
+            if (war.Foe is { } foe && world.SideOf(foe) is var foeSide && foeSide != 0 && foeSide != colonySide)
+                MakePeace(war, ColonyTerms.Close, "world war peace");
     }
 
     /// <summary>

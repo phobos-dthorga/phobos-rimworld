@@ -903,7 +903,8 @@ caught out from 259 to 37 (11.0% to 1.6%) and the hours in heavy sea from 2,564 
 more voyages in port**, though (724 to 1,112), and for longer (28,632 hours to 79,008). As first built, each wait cost its port a whole
 stormbound trip (75 silver), and by those figures a forecast left the ports about 14,400 silver worse off. **The owner's answer (card of 14 Dec
 2026, "A wait costs by the hours held") makes a wait cost by its hours** (Framework 0.673.0, Radio 0.465.0): `seaHeldDayShare` 0.02 of her cargo
-a day [A: roughly a small coaster's day of hire against her cargo's worth], by the hour, never more than a trip turned back, and a wait no longer
+a day [A: roughly a small coaster's day of hire against her cargo's worth], by the hour, never more than half her cargo (the owner's card bh-held-loss-cap, 14 Dec 2026: a rich cargo costs more to hold than a trip
+turned back, so the promise is worded by her cargo), and a wait no longer
 counts as a stormbound trip. **With it, the agent's sum** (the replay's fallback cargo of 150 silver; waits by their hours, turn-backs at 75, a voyage
 caught out at a quarter): without a forecast the sea costs these ports about 19,970 silver over the 19.7 years (waits 3,580, turn-backs 6,680,
 caught out 9,710); with a 48-hour forecast about 11,560 (waits 9,880, turn-backs 300, caught out 1,390). **The forecast saves them about 8,400
@@ -942,8 +943,8 @@ Built from the [hand-off](lr66-weather-radar-handoff.md) on 14 Dec 2026, with Fr
   back home before halfway, on past it. Her logbook says she was warned; the radio log says what the radar saw and what she did. Once a
   voyage, so a ship running on is not warned every hour.
 - **What it costs her port** (card A, "Cost by hours lost"): turned back by a warning, she is told home by her hours back
-  (`SeaTrade.WarnedHome`, `EconomyRule.WarnedBackLoss`): `seaHeldDayShare` 0.02 of her cargo a day, by the hour, never more than a trip
-  turned back, as a wait in port costs. **Such a turn back is not counted as a stormbound trip**; one her own daily look calls still is.
+  (`SeaTrade.WarnedHome`, `EconomyRule.WarnedBackLoss`): `seaHeldDayShare` 0.02 of her cargo a day, by the hour, never more than half
+  her cargo, as a wait in port costs. **Such a turn back is not counted as a stormbound trip**; one her own daily look calls still is.
 
 **The four questions.** **Lets** the colony keep ships already at sea out of the weather. **Stops** nothing. **Changes** what a coast
 station is worth to ports beyond its forecast's subscribers. **Noticed by** the ships' ports (their sea losses on the Ledger), the radio log

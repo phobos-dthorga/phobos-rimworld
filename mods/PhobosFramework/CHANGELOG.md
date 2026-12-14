@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.688.4] - 2026-12-15 - Draft
+
+No setting is new or changed. The owner's answers to the bug hunt's questions of 14 Dec 2026.
+
+### Fixed
+
+- **A new colony's D'thorga settings take effect only once the colony starts.** Going back to the main menu, or loading a save, puts them
+  back, and a setting changed in Mod Settings meanwhile is kept.
+- **A computer shut down by its heat no longer wears its parts.** Its restart works as before.
+- **A letter's message is an ordinary file once its choice is made**, so a full home store may let it go; it stays kept while the choice waits.
+- **A wait in port is capped at half her cargo**, as built, and the rule now says so: a rich cargo can cost more to hold than a trip turned back.
+- **A coaster caught out and then lost costs her port only what is left aboard**: the three quarters still in her hold, not her whole cargo
+  again.
+
 ## [0.688.3] - 2026-12-15 - Draft
 
 No setting is new or changed.

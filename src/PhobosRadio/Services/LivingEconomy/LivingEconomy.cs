@@ -426,7 +426,7 @@ public static partial class LivingEconomy
     }
 
     /// <summary>A ship of a port that a weather radar warning turned back is home (LR66; the owner's card A, "Cost by hours lost"): her hours back
-    /// cost her port as a wait would, never more than a trip turned back.</summary>
+    /// cost her port as a wait would, never more than half her cargo.</summary>
     internal static void SeaWarnedHome(WorldObject_PhobosShip ship, double hours)
     {
         if (ship.HomePort is not { } from || Measured(from) is not { } port) return;
@@ -460,7 +460,8 @@ public static partial class LivingEconomy
     internal static void Robbed(WorldObject_PhobosRoadTraveller party)
     {
         if (Measured(party.from) is not { } from) return;
-        double lost = party is WorldObject_PhobosShip { LossValue: { } hold } ? hold : F.arrivalSilver;
+        // Framework 0.688.4 (card bh-caught-then-founder): a ship the sea caught out this voyage already cost her port a share of her hold.
+        double lost = party is WorldObject_PhobosShip { LossValue: { } hold } ship ? EconomyRule.LeftAboard(hold, ship.CaughtOut, F) : F.arrivalSilver;
         from.now.robbed += lost;
         Gazette.Town(party.from!, GazetteKind.Robbed, silver: -lost);
         if (Seen.Wants("radio.economy-measured", null, "robbed"))

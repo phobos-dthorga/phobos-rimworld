@@ -227,7 +227,9 @@ public static class PhobosMail
                 Open(message);
                 break;
             case MailTelling.Letter:
-                Find.LetterStack.ReceiveLetter(letter?.Invoke() ?? Letter_PhobosMail.For(message));
+                Letter shown = letter?.Invoke() ?? Letter_PhobosMail.For(message);
+                if (letter != null) message.choiceLetter = shown;
+                Find.LetterStack.ReceiveLetter(shown);
                 break;
             case MailTelling.Message:
                 MailNotices.Line(message);
@@ -562,7 +564,7 @@ public sealed class MailFiles : Computing.IDataFileSource
     /// cannot wait to be read, never is.</summary>
     public bool Lose(Computing.IDataFile file)
     {
-        if (file is not PhobosMessage message || message.keepOnArrival) return false;
+        if (file is not PhobosMessage message || message.KeptFromArrival) return false;
         PhobosMail.Discard(message);
         return true;
     }

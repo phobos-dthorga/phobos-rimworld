@@ -97,9 +97,19 @@ public class SeaTradeRuleTests
     }
 
     [Fact]
+    public void AShipCaughtOutThenLostCostsOnlyWhatIsLeftAboard()
+    {
+        // The owner's card bh-caught-then-founder, 14 Dec 2026: caught out, then foundering, takes the three quarters still aboard, not 125%.
+        Assert.Equal(150, EconomyRule.LeftAboard(150, false, F), 5);
+        Assert.Equal(150 * (1 - F.seaCaughtOutShare), EconomyRule.LeftAboard(150, true, F), 5);
+        Assert.Equal(150, EconomyRule.LeftAboard(150, true, F) + F.seaCaughtOutShare * 150, 5);
+        Assert.Equal(0, EconomyRule.LeftAboard(-10, true, F));
+    }
+
+    [Fact]
     public void ATurnBackOnAWarningCostsByTheHoursBack()
     {
-        // LR66, the owner's card A of 14 Dec 2026, "Cost by hours lost": as a wait, never more than a trip turned back.
+        // LR66, the owner's card A of 14 Dec 2026, "Cost by hours lost": as a wait, never more than half her cargo (card bh-held-loss-cap).
         Assert.Equal(F.seaHeldDayShare * 150 / 2, EconomyRule.WarnedBackLoss(12, 150, F), 5);
         Assert.Equal(F.seaTurnedBackShare * 150, EconomyRule.WarnedBackLoss(24 * 1000, 150, F), 5);
         Assert.True(EconomyRule.WarnedBackLoss(24, 150, F) < F.seaCaughtOutShare * 150);

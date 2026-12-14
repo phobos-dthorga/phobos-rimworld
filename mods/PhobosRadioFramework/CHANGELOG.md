@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.475.3] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.688.4. The owner's answers to the bug hunt's questions of 14 Dec 2026.
+
+### Fixed
+
+- **The colony can declare a war of ours on a faction already hostile to it**, such as raiders, with fronts, a score and a peace. Plain
+  hostility no longer counts as being at war.
+- **A war of the colony's with a faction in the other bloc ends with the World War's peace, on close terms**: towns back, goodwill back
+  and a letter. It ended quietly before, with no goodwill given back.
+- **A faction at war with the colony is never drawn into the colony's bloc** in a World War; it goes to the other side.
+- **A client state whose towns are all occupied stays a client until the peace.** It was ended the next day, losing its loyalty, history,
+  works and lent people.
+- **A client town handed to another client takes its open calls and the goods set aside there with it.** They were left with the old
+  client, where nothing could answer or collect them, and the calls ran out at a cost to its loyalty.
+
 ## [0.475.2] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug hunt over the past days' work.

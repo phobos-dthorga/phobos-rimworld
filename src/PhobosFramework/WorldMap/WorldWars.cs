@@ -545,7 +545,7 @@ public sealed class GameComponent_PhobosWars : GameComponent
     {
         keeping = true;
         // A war already fought between them ends with its goodwill from before given back, as its own peace would (it stayed at the war's figure before).
-        // The colony's own war is left to its own peace's terms.
+        // The colony's own war is left to its own peace's terms: since Radio 0.475.3 a World War's peace makes it a close one first (card bh-colony-war-truce).
         if (wars.FirstOrDefault(each => each.Fought && each.Between(a, b)) is { } fought)
         {
             if (!fought.WithColony) WarRelations.Restore(fought, null);

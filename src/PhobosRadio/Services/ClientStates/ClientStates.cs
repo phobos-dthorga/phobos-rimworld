@@ -51,6 +51,10 @@ public sealed class ClientState : IExposable
     public IEnumerable<Settlement> Towns => faction == null ? Enumerable.Empty<Settlement>()
         : Find.WorldObjects.Settlements.Where(town => town.Faction == faction && !town.Destroyed && !TownHolders.Occupied(town));
 
+    /// <summary>Whether any settlement of its faction still stands, held by another faction in a war or not (Radio 0.475.3, the owner's card
+    /// bh-occupied-client: "Keep it until the peace").</summary>
+    public bool StandsAnywhere => faction != null && Find.WorldObjects.Settlements.Any(town => town.Faction == faction && !town.Destroyed);
+
     public void ExposeData()
     {
         Scribe_References.Look(ref faction, "PhobosClient_Faction");

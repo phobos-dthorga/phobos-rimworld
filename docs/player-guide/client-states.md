@@ -130,7 +130,8 @@ to ask for, but it is not a burden on its loyalty), and its own people build it,
 | Roads office | 500 silver | 150 person-days | Its caravans, riders and carriers take three quarters of the time |
 | Barracks | 400 silver | 90 person-days | At full loyalty, one in twenty more of its people can be lent |
 
-Each town has each work once. A town handed on keeps its works.
+Each town has each work once. A town handed on keeps its works, and **takes its open calls for help and the goods set aside there** to its
+new client: they count against the new client's year.
 
 ## Calls for help
 
@@ -168,7 +169,11 @@ hands. A town of the other side your people beat may be **held for your side** (
 **The end.** A side that has lost half of what it held, or had two years of hard times, asks for peace; holding nine in ten of the
 other's towns is total victory; two worn-out sides whose fronts have not moved for a year stop where they stand. After a victory the
 winners keep the towns they hold; after a ceasefire each side keeps what it holds. The two sides then keep a truce for two years, and
-goodwill goes back to what it was before the war.
+goodwill goes back to what it was before the war. **A war of your colony's own with a faction on the other side ends with it**, in a close
+peace: every town goes back, goodwill returns, and a letter says so. **A faction your colony is at war with is never drawn to your side.**
+
+**A client state whose towns are all occupied is still your client** until the peace hands them back; it ends only when none of its
+settlements is left.
 
 **Towns your colony holds at the peace** are never your homes: a letter opens a window where each goes to your nearest client state, to
 the nearest ally of your side, or back to its owner, one at a time or all at once. A town where your people still are waits until they

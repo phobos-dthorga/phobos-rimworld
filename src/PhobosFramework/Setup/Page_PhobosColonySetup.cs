@@ -17,7 +17,7 @@ namespace Phobos.Framework.Setup;
 public sealed class Page_PhobosColonySetup : Page
 {
     readonly SetupView view;
-    bool done;
+    bool done, kept;
 
     public Page_PhobosColonySetup(SetupSession session) => view = new SetupView(session, forColony: true);
 
@@ -46,8 +46,9 @@ public sealed class Page_PhobosColonySetup : Page
             view.Next();
             return;
         }
-        done = true;
-        view.Session.Finish();
+        // Framework 0.688.4 (owner's card bh-setup-live, "Only once the colony starts"): kept, but written only when the colony starts
+        // (ColonySetup.Started); leaving the steps first puts them back.
+        kept = true;
         Seen.Note("framework.colony-setup", variant: "finished");
         base.DoNext();
     }
@@ -73,14 +74,27 @@ public sealed class Page_PhobosColonySetup : Page
     }
 
     /// <summary>
-    /// A page left behind (the player went back to choose another scenario, which builds the steps again, or left the colony's steps):
-    /// its settings go back to what they were, unwritten, and nothing counts as seen.
+    /// A page left behind (the player went back to choose another scenario, which builds the steps again, or left the colony's steps and
+    /// loaded a save): its settings go back to what they were, unwritten, and nothing counts as seen.
     /// </summary>
     internal void Abandon()
     {
         if (done) return;
         done = true;
         view.Session.Discard();
+    }
+
+    /// <summary>The colony starts: choices kept with Next are written and remembered; a page never finished is left behind.</summary>
+    internal void Start()
+    {
+        if (done) return;
+        if (!kept)
+        {
+            Abandon();
+            return;
+        }
+        done = true;
+        view.Session.Finish();
     }
 }
 
@@ -92,6 +106,20 @@ public sealed class Page_PhobosColonySetup : Page
 public static class ColonySetup
 {
     static Page_PhobosColonySetup? last;
+
+    /// <summary>A new colony has started (<see cref="GameComponent_PhobosColonySetup"/>): the page's kept choices are written.</summary>
+    internal static void Started()
+    {
+        last?.Start();
+        last = null;
+    }
+
+    /// <summary>A save is loading instead: the page's choices go back, unwritten.</summary>
+    internal static void Loading()
+    {
+        last?.Abandon();
+        last = null;
+    }
 
     /// <summary>Puts the page into the chain of steps starting at <paramref name="first"/>, right after the storyteller's.</summary>
     public static void Insert(Page? first)

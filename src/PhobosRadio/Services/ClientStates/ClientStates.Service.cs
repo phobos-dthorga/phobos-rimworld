@@ -681,12 +681,35 @@ public static class ClientStates
     /// <summary>A client town is handed to another of the colony's clients, its people with it.</summary>
     public static bool HandOn(Settlement town, ClientState to)
     {
-        if (Store is not { } store || HandOnRefusal(town, to) != null || to.faction == null) return false;
+        if (Store is not { } store || HandOnRefusal(town, to) != null || to.faction == null || Of(town.Faction) is not { } from) return false;
+        MoveTownsAsks(town, from, to);
         town.SetFaction(to.faction);
         CachedMat(town) = null!;
         store.Changed();
         Messages.Message("PhobosRadioClients_HandedOn".Translate(town.LabelCap.Named("TOWN"), to.Name.Named("CLIENT")), town, MessageTypeDefOf.NeutralEvent);
         return true;
+    }
+
+    /// <summary>
+    /// Radio 0.475.3 (the owner's card bh-handon-calls, "They go with the town"): a town handed on takes its open calls and the goods set aside
+    /// there for collection to its new client, and those goods count against the new client's year, not the old one's. Goods already on their way
+    /// by the old client's own caravan stay with it.
+    /// </summary>
+    static void MoveTownsAsks(Settlement town, ClientState from, ClientState to)
+    {
+        foreach (ClientCall call in from.calls.Where(c => !c.done && c.town == town.ID).ToList())
+        {
+            from.calls.Remove(call);
+            to.calls.Add(call);
+        }
+        foreach (ClientAsk ask in from.asks.Where(a => !a.bring && a.town == town.ID).ToList())
+        {
+            from.asks.Remove(ask);
+            to.asks.Add(ask);
+            if (from.askedYear == YearNow) from.askedSilver = System.Math.Max(0.0, from.askedSilver - ask.goods);
+            if (to.askedYear != YearNow) (to.askedYear, to.askedSilver) = (YearNow, 0.0);
+            to.askedSilver += ask.goods;
+        }
     }
 
     // ---- The store's rounds ----
@@ -743,7 +766,9 @@ public static class ClientStates
             List<Settlement> towns = client.Towns.ToList();
             if (towns.Count == 0)
             {
-                End(store, client);
+                // Radio 0.475.3 (card bh-occupied-client): a client occupied everywhere waits for the peace that hands its towns back; it ends
+                // only once none of its settlements is left at all.
+                if (!client.StandsAnywhere) End(store, client);
                 continue;
             }
             foreach (Settlement town in towns)

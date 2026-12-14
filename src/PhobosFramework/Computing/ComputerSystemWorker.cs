@@ -73,10 +73,13 @@ public class ComputerSystemWorker : MachineSystemWorker, IMachinePartKit
         double room = context.Host.Ambient;
         (double partC, double slowsFromC)? heat = MachineHeatWorker.Of(context);
         bool mind = false;
+        // Framework 0.688.4 (owner's card bh-heat-wear, "No wear while shut down"): a machine a stage has stopped (too hot, MH4) runs no
+        // hours, so its parts do not wear. Only the wear stands still: its draw, and so its restart, are worked out as before.
+        bool wears = !building.Comp.Stopped;
         foreach (MachinePart part in building.Comp.Parts)
         {
             if (part.def?.GetModExtension<PhobosComputerPartExtension>() is { role: PartRole.Mind } && part.working > 0f) mind = true;
-            if (part.def?.GetModExtension<PhobosComputerPartExtension>() is not { lifeHours: > 0f } figures) continue;
+            if (!wears || part.def?.GetModExtension<PhobosComputerPartExtension>() is not { lifeHours: > 0f } figures) continue;
             bool hot = ComputerWearRule.RunsHot(figures.role, room, heat?.partC ?? room, heat?.slowsFromC ?? double.PositiveInfinity);
             float worn = (float)ComputerWearRule.WornShare(hours, figures.lifeHours, hot);
             part.wear = UnityEngine.Mathf.Clamp01(part.wear + MachineWear.Scale(context, PartWear, worn));

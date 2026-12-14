@@ -199,6 +199,9 @@ public sealed class SetupSession
     readonly Dictionary<string, string?> chosen = new();
     readonly HashSet<string> byHand = new();
     readonly HashSet<string> applied = new();
+    /// <summary>What this session last set each setting to (Framework 0.688.4): putting back returns only a setting that still holds it, so a change
+    /// made in the settings window while the page waited is kept.</summary>
+    readonly Dictionary<string, string> setHere = new();
     List<PhobosSetupQuestionDef> onPathway = new();
 
     /// <summary>The start every package ID of ours has (PhobosDthorga.Radio and the like).</summary>
@@ -290,7 +293,7 @@ public sealed class SetupSession
     public void SetOne(PhobosSetupQuestionDef question, SetupSetting setting, string key)
     {
         if (NoRestart && setting.Restart) return;
-        setting.Set(key);
+        Put(setting, key);
         byHand.Add(question.defName);
         applied.Add(question.defName);
         chosen[question.defName] = ChosenOf(question);
@@ -326,7 +329,7 @@ public sealed class SetupSession
     void Apply(PhobosSetupQuestionDef question, SetupChoice choice)
     {
         chosen[question.defName] = choice.Key;
-        foreach ((SetupSetting setting, string value) in choice.Sets) setting.Set(value);
+        foreach ((SetupSetting setting, string value) in choice.Sets) Put(setting, value);
         applied.Add(question.defName);
     }
 
@@ -371,7 +374,7 @@ public sealed class SetupSession
             .SelectMany(q => choices[q.defName].Where(c => c.Key == chosen[q.defName]).SelectMany(c => c.Sets.Select(s => s.Setting.Id))));
         foreach (SetupChoice choice in choices[question.defName])
         foreach ((SetupSetting setting, _) in choice.Sets)
-            if (!stillSet.Contains(setting.Id) && before.TryGetValue(setting.Id, out string? was)) setting.Set(was);
+            if (!stillSet.Contains(setting.Id) && before.TryGetValue(setting.Id, out string? was)) Put(setting, was);
         applied.Remove(question.defName);
         byHand.Remove(question.defName);
         chosen[question.defName] = opening[question.defName];
@@ -408,15 +411,28 @@ public sealed class SetupSession
     /// <summary>Skips: every setting goes back to what it was when the wizard opened, and what was shown counts as seen.</summary>
     public void Skip()
     {
-        foreach (KeyValuePair<string, string> was in before) SetupSettings.Get(was.Key)?.Set(was.Value);
+        PutBack();
         SetupWizard.MarkSeen(Shown());
         SetupWizard.Note("skipped", () => Asked.Count() + " question(s)");
     }
 
     /// <summary>Puts every setting back as it was when the wizard opened, and nothing else: nothing is written, remembered or marked
     /// seen, so the wizard opens as before next time. The picture run's way out (<see cref="SetupPictures"/>).</summary>
-    public void Discard()
+    public void Discard() => PutBack();
+
+    void Put(SetupSetting setting, string value)
     {
-        foreach (KeyValuePair<string, string> was in before) SetupSettings.Get(was.Key)?.Set(was.Value);
+        setting.Set(value);
+        setHere[setting.Id] = setting.Current;
+    }
+
+    /// <summary>Each setting this session set goes back to what it was when it opened, unless it has been set elsewhere since.</summary>
+    void PutBack()
+    {
+        foreach (KeyValuePair<string, string> was in before)
+            if (setHere.TryGetValue(was.Key, out string? mine) && SetupSettings.Get(was.Key) is { } setting
+                && string.Equals(setting.Current, mine, StringComparison.OrdinalIgnoreCase))
+                setting.Set(was.Value);
+        setHere.Clear();
     }
 }

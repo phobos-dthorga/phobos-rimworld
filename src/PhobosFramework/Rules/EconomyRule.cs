@@ -152,8 +152,8 @@ public sealed class EconomyFigures
     /// "Caught out costs cargo": a quarter [A], goods spoiled by the sea or thrown over to lighten her). Counted once a voyage.</summary>
     public float seaCaughtOutShare = 0.25f;
     /// <summary>What a day a coaster waits in port for the weather costs her port, as a share of what she carries (the owner's card of 14 Dec 2026,
-    /// "A wait costs by the hours held") [A: roughly a small coaster's day of hire against her cargo's worth]. Never more than a trip turned back
-    /// (<see cref="seaTurnedBackShare"/>). Taken by the hour.</summary>
+    /// "A wait costs by the hours held") [A: roughly a small coaster's day of hire against her cargo's worth]. Never more than
+    /// <see cref="seaTurnedBackShare"/> of her cargo, half of it (the owner's card bh-held-loss-cap of 14 Dec 2026, "Half her cargo, as built": a rich cargo costs more to hold than a trip turned back). Taken by the hour.</summary>
     public float seaHeldDayShare = 0.02f;
     /// <summary>The share of food landed by ship that counts in a port's next output as recovery, up to what its harvest fell short (LR49) [A: as the
     /// colony's supplies, <see cref="supplyRecovery"/>].</summary>
@@ -213,14 +213,20 @@ public static class EconomyRule
     public static double StormLoss(int stormbound, EconomyFigures f) => Math.Max(0, stormbound) * Math.Max(0f, f.seaTurnedBackShare) * Math.Max(0f, f.arrivalSilver);
 
     /// <summary>What a coaster's wait in port for the weather cost her port (the owner's card of 14 Dec 2026, "A wait costs by the hours held"):
-    /// <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day held, by the hour, and never more than a trip turned back.</summary>
+    /// <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day held, by the hour, and never more than
+    /// <see cref="EconomyFigures.seaTurnedBackShare"/> of it (the owner's card bh-held-loss-cap of 14 Dec 2026, "Half her cargo, as built": a rich cargo costs more to hold than a trip turned back).</summary>
     public static double HeldLoss(double hours, double cargo, EconomyFigures f) =>
         Math.Min(Math.Max(0f, f.seaTurnedBackShare), Math.Max(0f, f.seaHeldDayShare) * Math.Max(0, hours) / 24) * Math.Max(0, cargo);
 
     /// <summary>What a coaster turned back by the colony's radar warning cost her port (LR66; the owner's card A of 14 Dec 2026, "Cost by hours
-    /// lost"): <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day of her way back, by the hour, and never more than a trip
-    /// turned back, as a wait in port costs. Her cargo comes home whole; she lost the days.</summary>
+    /// lost"): <see cref="EconomyFigures.seaHeldDayShare"/> of what she carries for each day of her way back, by the hour, and never more than half
+    /// her cargo, as a wait in port costs. Her cargo comes home whole; she lost the days.</summary>
     public static double WarnedBackLoss(double hoursBack, double cargo, EconomyFigures f) => HeldLoss(hoursBack, cargo, f);
+
+    /// <summary>What a ship's port loses when she is lost or robbed (Framework 0.688.4, the owner's card bh-caught-then-founder, "Only what is
+    /// left"): her hold, less the <see cref="EconomyFigures.seaCaughtOutShare"/> her port already lost when the sea caught her out this voyage.</summary>
+    public static double LeftAboard(double hold, bool caughtOut, EconomyFigures f) =>
+        Math.Max(0, hold) * (caughtOut ? 1 - Math.Min(1f, Math.Max(0f, f.seaCaughtOutShare)) : 1);
 
     public static float Damage(int hits, bool newOwner, bool nuclear, int peopleLost, int warDays, int neighboursFallen, EconomyFigures f) =>
         Math.Clamp(Math.Max(0, hits) * f.damagePerHit + (newOwner ? f.damageNewOwner : 0f) + (nuclear ? f.damageNuclear : 0f)

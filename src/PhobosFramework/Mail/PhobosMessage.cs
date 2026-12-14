@@ -114,6 +114,17 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     /// it drops or loses files, so a load that forgot it let such a letter go.</summary>
     internal bool keepOnArrival;
     /// <summary>
+    /// The letter with choices it was shown with (Framework 0.688.4, the owner's card bh-keep-after-choice: "Yes, once its letter is gone"). It is
+    /// kept only while that letter waits on screen; once its choice is made the letter goes, and it is an ordinary file. Saved by reference while the
+    /// letter is there, and let go at a save once it is not.
+    /// </summary>
+    internal Letter? choiceLetter;
+    /// <summary>
+    /// Still kept from its arrival: while its letter with choices waits, or, with none shown (a message that must be heard, or one from a save before
+    /// 0.688.4), until it is read.
+    /// </summary>
+    internal bool KeptFromArrival => keepOnArrival && (choiceLetter != null ? GameNow.Letters?.LettersListForReading.Contains(choiceLetter) == true : !read);
+    /// <summary>
     /// What it brought is a file of its own (Framework 0.643.0: a copy waiting to be printed, the Radio's), so its size is shown but counted there, never
     /// twice. Saved.
     /// </summary>
@@ -126,7 +137,7 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     public double FileBits => sizeKeptApart ? 0 : kilobytes * 8000.0;
     public Computing.DataFileKind FileKind => Computing.DataFileKind.Mail;
     public long FileSince => arrivedAt;
-    public bool FileKeep => pinned || keepOnArrival;
+    public bool FileKeep => pinned || KeptFromArrival;
     /// <summary>The first from somebody the colony does not know.</summary>
     public bool stranger;
     /// <summary>How it made itself known.</summary>
@@ -191,7 +202,13 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         Scribe_Values.Look(ref isSealed, "PhobosSealed");
         Scribe_Values.Look(ref read, "PhobosRead");
         Scribe_Values.Look(ref pinned, "PhobosPinned");
+        if (Scribe.mode == LoadSaveMode.Saving && choiceLetter != null && !KeptFromArrival)
+        {
+            keepOnArrival = false;
+            choiceLetter = null;
+        }
         Scribe_Values.Look(ref keepOnArrival, "PhobosKeepOnArrival");
+        Scribe_References.Look(ref choiceLetter, "PhobosChoiceLetter");
         Scribe_Values.Look(ref sizeKeptApart, "PhobosSizeKeptApart");
         Scribe_Values.Look(ref stranger, "PhobosStranger");
         Scribe_Values.Look(ref told, "PhobosTold", MailTelling.Lamp);
