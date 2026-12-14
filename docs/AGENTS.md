@@ -30,6 +30,10 @@ for word; the root's rules apply here too.
 - **The tie-in register (`docs/development/tie-in-register.md`) is held to the mods by the gate** (owner's question card, 24 Nov
   2026): a change that adds, removes or renames a mod's `IfModActive` folder (or its tie-in assembly folder) edits the register's row
   and its counts in the same commit; `tests/test_tie_in_register.py` fails while a mod's `LoadFolders.xml` and its section disagree.
+- **Every bug hunt adds its new faults to [`docs/modding/mistakes.md`](modding/mistakes.md)** (owner, 15 Dec 2026: "add new faults
+  to the mistakes page each bug hunt"): each fault another modder could make too, as what you see, why and the fix, in the
+  hunt's own commit or its record's. A new kind gets a section and a row in the table at its top; a new case of a known kind
+  joins that section. Facts about the game's behaviour are checked against its code first, and said in our own words.
 - Diagrams are Mermaid and never Figma (the shared rules); do not suggest or mention Figma's connector either.
 - Beyond the shared rule on writing plainly: gotchas at the top, and restate a key detail where it matters again instead of
   "see above".
