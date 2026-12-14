@@ -1,7 +1,7 @@
 # Territories of ours (15 Dec 2026)
 
 **Status (15 Dec 2026):** designed, TE1 to TE17, with the owner's seven answers by card (T1 to T7, [below](#the-cards)); nothing is
-built. Building waits for the owner's go. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
+built. Building waits for the owner's go; [the hand-off](territories-handoff.md) prepares it. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
 it afterwards.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.

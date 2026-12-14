@@ -305,8 +305,9 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 (to step 5) and 7's step 1 built.
 - [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-5 built, WA11 moved to diplomacy.
 - [Diplomacy hand-off](diplomacy-handoff.md) (15 Dec 2026): slice 7's step 1 (WA11, trust, five treaties, the page). Built (Radio 0.480.0).
-- [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at client towns, NC1 to NC10. Design.
+- [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, grown from towns, TE1 to TE17, the owner's seven answers. Design.
+- [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Not started.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.
