@@ -1,8 +1,8 @@
 # Air defence zones, bluffs at your own batteries, and codebooks (15 Dec 2026)
 
-**Status (15 Dec 2026):** designed, with the owner's sixteen answers by card (Z1 to Z5, E1 to E4, C1 to C4, [below](#the-cards)). Zones
-(AZ1 to AZ9) and enemies' bluffs at your batteries (EB1 to EB8) are to be built now, on the owner's word; codebooks (CB1 to CB8) and the
-bluff switch's own icon (IC1) are designed only. Numbers stations have [a record of their own](numbers-stations.md).
+**Status (15 Dec 2026):** zones (AZ1 to AZ9) are built (Framework 0.696.0, Signals and Society 0.483.0; [as built](#as-built-air-defence-zones)).
+Enemies' bluffs at your batteries (EB1 to EB8) are to be built next, on the owner's word; codebooks (CB1 to CB8) and the two borrowed
+icons (IC1, IC2) are designed only. The owner's sixteen answers by card are [below](#the-cards). Numbers stations have [a record of their own](numbers-stations.md).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -72,9 +72,26 @@ neutral's goodwill becomes a price for a wider claim, and a defiant neutral's si
 **Risk.** Graded **moderate** [A]: a missile at a neutral's flight can cost goodwill and, at worst, turn a faction hostile; the player sees
 each shot in a message and declares the zone themselves. So the firing setting starts on.
 
-**Cost (the radio's performance rule)** [A]: once, when a flight sets out, the sum of when it enters a zone, kept on the flight as its
-hearing time already is; then one check at that tick. The world map's picture only while it is shown and the zones' view is on. A
-quadrum's resentment: one pass over a small saved count of crossings.
+**Cost (the radio's performance rule)** [A], as built: nothing with no zone declared. With one, a set lookup for each flight a home's
+radar plots, and for its first plot inside the zone one judgement (a territory lookup, a distance to each home and client town, the guard
+watch's kept look). Each hour, a pass over the dispatches on their way and a glance at the quadrum; at a quadrum's turn, one pass over the
+factions. The globe's rings and blips, and the window's scope, only while shown. Not yet measured with a recording.
+
+### As built: air defence zones
+
+What differs from the rows above, each the agent's choice [A] for the owner to revise:
+
+- **Flight plans are filed by the dispatches really on their way** (AZ4): each hour, a dispatch you asked for that flies to a home with a
+  zone files a plan until an hour after it is due. The friendly-fire chance (FD22) is also weighed for flights that may never fly (an
+  offer's odds, a living-sky flight being planned), so there the zone only says it takes plans, and the chance is left out.
+- **The warplane rule is RD35's own** (AZ5): `AirZoneRule.Fires` hands the flight to `IffRule.Fires`, so an armed flight looks hostile only
+  when it is an enemy's, and anything unknown coming at a home (its way within 2 tiles of one, authored) does. A neutral's silent patrol
+  passing by is logged, not fired on. Called and heard is an answer on guard; called and unheard is no answer.
+- **The check is made when a home's radar first plots a flight inside the zone** (`RadarTracks`' look), not summed when the flight sets out:
+  one set lookup a plotted flight, and nothing for a home with no zone. A missile's hit ends the flight where it is, as the living sky's
+  own way of bringing one down.
+- **A dev action turns the season**: Air defence zone: the season turns now (test).
+- **The window's button borrows the radar scope's drawn icon** (IC2 below).
 
 ## Part 2: enemies bluff your batteries (to build now)
 
@@ -116,6 +133,8 @@ starts on.
 | Row | What | Labels |
 | --- | --- | --- |
 | IC1 | **Bluff when enemies call** borrows the systems switch's picture (RD36). Its own icon, a headset beside a mask, say, goes in the next art batch, picked by the owner as picture picks are, one card each. | [A] |
+
+| IC2 | **Air defence zone** borrows the radar scope's drawn icon (Signals and Society 0.483.0). Its own, a ring round a home with a blip, goes in the same art batch. | [A] |
 
 ## The cards
 

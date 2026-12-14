@@ -142,7 +142,12 @@ public sealed class RadarTracks : MapComponent
             track.last = Math.Max(track.last, at);
             track.nearestKm = Mathf.Min(track.nearestKm, (float)(contact.RangeMetres / 1000.0));
             track.line.Add(at, RadarPlaces.Point(RadarPlaces.Of(contact, map)), (float)contact.HeightMetres, GapTicks, LongestTicks);
-            if (contact.Key is SkyFlight flight) GameComponent_PhobosSky.Current?.Plotted(flight);
+            if (contact.Key is SkyFlight flight)
+            {
+                GameComponent_PhobosSky.Current?.Plotted(flight);
+                // Radio 0.483.0 (AZ3): a flight inside a declared zone calls, or says nothing, the first time it is plotted.
+                AirZones.Saw(map, flight, contact);
+            }
             Version++;
         }
         Forget(now);

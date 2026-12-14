@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.696.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Signals and Society 0.483.0 builds air defence zones on it.
+
+### For modders
+
+- **For modders: AirZoneRule judges a flight crossing an air defence zone**, game-free: Inside, Entry (what the flight did: called,
+  unheard, silent, or named by its transponder or radar), Judge and Fires through IffRule's own rule, Resents and Defiant, with its
+  figures as constants. The names are not yet promised.
+
 ## [0.695.0] - 2026-12-15 - Draft
 
 Three new settings, under Territory: Factions hold land (on), Show territory on the world map (on) and Territory shading (30%).

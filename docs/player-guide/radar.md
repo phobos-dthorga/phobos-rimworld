@@ -13,6 +13,7 @@
 - **A battery fires only at what the radar has identified as hostile.** Give somebody **Radar watch**.
 - **Put jammers off while your own trucks or aircraft are out.** They drown your radios too.
 - **Radars make noise on the radio**, which a noise blanker cuts.
+- **A declared air defence zone may fire at a neutral's aircraft that says nothing** and comes at your home, which costs goodwill. Keep somebody on **radio watch** while it is declared, or turn off **Air defence zones fire at silent flights**.
 
 ## Your first radar
 
@@ -202,7 +203,7 @@ keep paths and stockpiles out of the ring. The setting **Launch backblasts hurt 
 
 - **Only the short-range system fires over the colony itself.** The others thin out a raid while the radar holds it. Cut down far enough, it turns back.
 - **A pod that is hit still lands**, with everyone inside downed.
-- **Pods that fall with no warning are not fired on**, unless you turn on **Air defence fires at unidentified contacts**. Friends and neutrals are never fired at on purpose.
+- **Pods that fall with no warning are not fired on**, unless you turn on **Air defence fires at unidentified contacts**. Friends and neutrals are never fired at on purpose, outside an [air defence zone](#air-defence-zones).
 - **Hold fire** stops its launchers. Use it when a friend flies in, if [mistakes](help-from-other-factions.md#your-own-missiles) are on.
 - **Gun turrets within a fire-control radar's ring aim better** at aircraft and falling pods.
 - **Raiders' aircraft fire chaff and flares at your launches**, with D'thorga Framework's vehicles. A short-range missile may be drawn
@@ -216,6 +217,31 @@ keep paths and stockpiles out of the ring. The setting **Launch backblasts hurt 
 | **Optical tracker** (fire-control radar) | Follows a target when jammed, to 3.4, 12.5 or 17.5 km. **Rain, snow and fog blind it** |
 
 The figures are approximate, after the Rapier, the Hawk and the S-75.
+
+## Air defence zones
+
+**Claim the sky round your home.** Select a radio station with an **aviation transceiver** and press **Air defence zone**, then
+**Declare a zone** in its window. A station with no guard frequency shows the button greyed, and says why.
+
+- **Where it reaches:** land your colony and its client states hold, and a band **4 tiles** round your homes and client towns, wherever
+  your radars see. On the world map it is a blue ring round the home.
+- **Aircraft call in.** Every aircraft of a faction that is no enemy of yours calls your station on the guard frequency as it comes in,
+  saying who it is and where it goes. **Somebody must keep radio watch** (or a subpersona) for the call to be heard; with nobody, it
+  goes unheard, and the aircraft counts as unknown.
+- **Friends file a flight plan.** Help you asked for files one as it sets out, so your batteries know it with nobody on watch and never
+  take it for an enemy. The window lists the plans filed.
+- **An aircraft that says nothing is judged as an enemy's air defence judges yours.** Unknown and coming at one of your homes, or an
+  enemy's warplane, and a battery in reach fires one missile at it. Unknown and harmless, it is only logged. A shot at a faction that is
+  no enemy of yours costs **15 goodwill** with it, hit or miss. **Air defence zones fire at silent flights** (Signals and Society, Air
+  defence) turns the firing off.
+- **Some resent it.** Each season, factions whose aircraft crossed it lose **2 goodwill** with you, never your allies or client states.
+  The faction that likes you least then flies through without calling, to defy it; the window names it.
+- **The window** shows a scope of the zone with its band, every aircraft of the last day by bearing and distance, coloured by what it
+  did (green called or known, pale unheard, amber silent, red an enemy or fired on), with the day's figures, the plans and a log. Hover
+  a blip or a row for who it was.
+
+The real thing: North America's first air defence identification zones date from 1950, and the US rule today asks for a filed flight
+plan and a working two-way radio to fly into one.
 
 ## Seeing over the horizon
 

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Air defence zones (Radio 0.483.0; docs/development/air-zones-and-identification.md, AZ1 to AZ9). -->
+
+  <!-- The station's button and the window. -->
+  <PhobosAirZone_Button>Air defence zone</PhobosAirZone_Button>
+  <PhobosAirZone_ButtonDesc>Claim the sky round this home. Aircraft crossing it are asked to call this station on the guard frequency and say who they are and where they go; friends flying here file a flight plan, so your missile batteries know them. Aircraft that say nothing and come at you may be fired on.</PhobosAirZone_ButtonDesc>
+  <PhobosAirZone_NoGuard>This station has no radio on a guard frequency. An aviation transceiver gives it one.</PhobosAirZone_NoGuard>
+  <PhobosAirZone_WindowTitle>Air defence zone: {HOME}</PhobosAirZone_WindowTitle>
+  <PhobosAirZone_Declare>Declare a zone</PhobosAirZone_Declare>
+  <PhobosAirZone_Declared>Zone declared</PhobosAirZone_Declared>
+  <PhobosAirZone_DeclareTip>The zone covers land your colony and its client states hold, and the sky a short way round your homes and client towns, wherever your radars see. Press again to lift it.</PhobosAirZone_DeclareTip>
+  <PhobosAirZone_WatchKept>Somebody keeps radio watch: calls are taken.</PhobosAirZone_WatchKept>
+  <PhobosAirZone_WatchNone>Nobody keeps radio watch: calls go unheard, and a flight nobody heard counts as unknown.</PhobosAirZone_WatchNone>
+  <PhobosAirZone_DefiesNow>{FACTION} flies through without calling this season, to defy it.</PhobosAirZone_DefiesNow>
+  <PhobosAirZone_North>N</PhobosAirZone_North>
+  <PhobosAirZone_ScopeKey>Blue ring: the zone, {BAND} tiles out. Edge: {REACH} tiles.</PhobosAirZone_ScopeKey>
+  <PhobosAirZone_TileFlights>Flights today</PhobosAirZone_TileFlights>
+  <PhobosAirZone_TileFlightsTip>Aircraft that came into the zone in the last day.</PhobosAirZone_TileFlightsTip>
+  <PhobosAirZone_TileCalls>Calls taken</PhobosAirZone_TileCalls>
+  <PhobosAirZone_TileCallsTip>Aircraft that called on guard and were heard.</PhobosAirZone_TileCallsTip>
+  <PhobosAirZone_TileSilent>Unknown</PhobosAirZone_TileSilent>
+  <PhobosAirZone_TileSilentTip>Aircraft that said nothing, or whose call nobody heard.</PhobosAirZone_TileSilentTip>
+  <PhobosAirZone_TileShot>Fired on</PhobosAirZone_TileShot>
+  <PhobosAirZone_TileShotTip>Aircraft your batteries fired at.</PhobosAirZone_TileShotTip>
+  <PhobosAirZone_Plans>Flight plans filed</PhobosAirZone_Plans>
+  <PhobosAirZone_NoPlans>None. Friends you ask for help file one when they set out.</PhobosAirZone_NoPlans>
+  <PhobosAirZone_PlanRow>{FACTION}: expected, for {LEFT} more</PhobosAirZone_PlanRow>
+  <PhobosAirZone_LogTitle>Who came in</PhobosAirZone_LogTitle>
+  <PhobosAirZone_LogEmpty>No aircraft has come into the zone yet. Your radars watch for them.</PhobosAirZone_LogEmpty>
+  <PhobosAirZone_LogUndeclared>No zone is declared here.</PhobosAirZone_LogUndeclared>
+  <PhobosAirZone_LogWho>{CRAFT}, {FACTION}</PhobosAirZone_LogWho>
+  <PhobosAirZone_Card>{CRAFT} of {FACTION}\n{DID}\n{AGO} ago</PhobosAirZone_Card>
+
+  <!-- What a flight did. -->
+  <PhobosAirZone_EntryCalled>Called on guard.</PhobosAirZone_EntryCalled>
+  <PhobosAirZone_EntryUnheard>Called, but nobody heard.</PhobosAirZone_EntryUnheard>
+  <PhobosAirZone_EntrySilent>Said nothing.</PhobosAirZone_EntrySilent>
+  <PhobosAirZone_EntryNamed>Known by its transponder or your radar.</PhobosAirZone_EntryNamed>
+  <PhobosAirZone_EntryHit>Fired on, and shot down.</PhobosAirZone_EntryHit>
+  <PhobosAirZone_EntryMissed>Fired on, and missed.</PhobosAirZone_EntryMissed>
+
+  <!-- Messages and the radio log. -->
+  <PhobosAirZone_DeclaredMessage>{HOME} has declared an air defence zone. Aircraft crossing it are asked to call on guard.</PhobosAirZone_DeclaredMessage>
+  <PhobosAirZone_LiftedMessage>{HOME} has lifted its air defence zone.</PhobosAirZone_LiftedMessage>
+  <PhobosAirZone_CallHeard>{HOME} took a call on guard: {FLIGHT}.</PhobosAirZone_CallHeard>
+  <PhobosAirZone_ShotDown>The batteries of {HOME} fired at an aircraft that would not say who it was, and shot it down: {FLIGHT}.</PhobosAirZone_ShotDown>
+  <PhobosAirZone_Missed>The batteries of {HOME} fired at an aircraft that would not say who it was, and missed: {FLIGHT}.</PhobosAirZone_Missed>
+  <PhobosAirZone_ShotAtNeutral>{FACTION} is no enemy of yours, and holds it against you (goodwill -{GOODWILL}).</PhobosAirZone_ShotAtNeutral>
+  <PhobosAirZone_Resented>Your air defence zone is resented by those whose aircraft had to cross it this season: {FACTIONS} (goodwill -{GOODWILL} each).</PhobosAirZone_Resented>
+  <PhobosAirZone_Defies>{FACTION} means to fly through it without calling, to show it does not accept your claim.</PhobosAirZone_Defies>
+
+  <!-- The setting. -->
+  <PhobosRadio_SettingAirZonesFire>Air defence zones fire at silent flights</PhobosRadio_SettingAirZonesFire>
+  <PhobosRadio_SettingAirZonesFireDesc>With a zone declared, your batteries fire at aircraft that cross it without saying who they are, when they come at one of your homes, or are an enemy's warplanes. Firing at a faction that is no enemy of yours costs goodwill with it, hit or miss. Off, the zone still asks aircraft to call and keeps its log, but nothing is fired at.</PhobosRadio_SettingAirZonesFireDesc>
+</LanguageData>

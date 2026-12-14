@@ -327,6 +327,10 @@ public static class RadioDebugActions
     private static void SkyFlies() => Find.WindowStack.Add(new FloatMenu(DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(static def => def.commonality > 0f)
         .Select(static def => new FloatMenuOption(def.LabelCap, () => Sky((sky, now) => sky.Single(now, def)?.Label(places: true) ?? NobodyFlies))).ToList()));
 
+    /// <summary>Radio 0.483.0 (AZ7): the air defence zones' season turns now, for testing resentment and defiance.</summary>
+    [DebugAction(Category, "Air defence zone: the season turns now (test)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void AirZoneSeason() => Log.Message("[PhobosRadio] " + (WorldComponent_PhobosAirZones.Current?.TurnNow() ?? "No world."));
+
     /// <summary>A regular flight begins, and is known at once.</summary>
     [DebugAction(Category, "Sky: a regular flight begins, and is known", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void SkyRouteBegins() => Sky(static (sky, now) =>

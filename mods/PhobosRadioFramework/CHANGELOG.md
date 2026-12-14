@@ -5,6 +5,38 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.483.0] - 2026-12-15 - Draft
+
+One new setting, under Air defence: Air defence zones fire at silent flights (on). Needs D'thorga Framework 0.696.0.
+
+### Added
+
+- **Declare an air defence zone round your home.** A radio station with an aviation transceiver offers Air defence zone: declared,
+  the zone covers land your colony and its client states hold and a band four tiles round your homes and client towns, wherever your
+  radars see. Aircraft of factions that are no enemy of yours call your station on the guard frequency as they come in, and the call
+  goes in the radio log when somebody keeps radio watch; with nobody on watch it goes unheard.
+- **Friends file a flight plan.** A dispatch you asked for files one with your station as it sets out, so your batteries know it
+  with nobody on watch, and no longer risk firing at it by mistake.
+- **An aircraft that says nothing is judged as an enemy's air defence judges yours**, by the same rule: unknown and coming at one of
+  your homes, or an enemy's warplane, and your batteries fire one missile at it; unknown and harmless, it is only logged. A shot at a
+  faction that is no enemy of yours costs 15 goodwill with it, hit or miss, and the message says so.
+- **Some resent the zone, and one defies it.** Each season, factions whose aircraft crossed it lose 2 goodwill with you, never your
+  allies or client states; the faction that likes you least then flies through without calling, to show it does not accept the claim.
+- **The zone's window and the world map.** A scope of the zone with a sweep and its band as a ring, every flight of the last day as a
+  blip by bearing and distance, coloured by what it did; today's figures, the flight plans filed and a log beside it. On the world map
+  each zone is a ring round its home, and the flights in it blips with a card on hover. How it works: the player guide's radar and air
+  defence chapter, Air defence zones.
+
+### Changed
+
+- **The setting Air defence fires at unidentified contacts now says** that a declared zone may fire at a neutral's silent aircraft.
+
+### For modders
+
+- **For modders: WorldComponent_PhobosAirZones holds each world's zones**, with Declared, PlanDue (a faction's flight plan standing
+  with a home) and its log; MapComponent_PhobosAirDefence has FireAtFlight. A dev action turns the zone's season: Air defence zone:
+  the season turns now (test). The names are not yet promised.
+
 ## [0.482.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.695.0.

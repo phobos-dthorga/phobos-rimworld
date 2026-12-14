@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.482.0, built 15 December 2026 for House D'thorga.
+Version 0.483.0, built 15 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -309,7 +309,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar, up to 4 hours for the best, and up to a day for one that sees over the horizon), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Other factions hear our carried radars | While one of your aircraft's radars transmits, an enemy radar site within its reach that hears it readies its faction's missiles for that aircraft for 6 hours, and a message says so. Standby keeps it quiet. Acts only with D'thorga Framework's Enemy air defences fire at your aircraft on | On |
 | Air defence engages inbound raids on the world map | While a radar holds a drop or air raid back, missile batteries fire at it as it comes into reach; each hit means fewer raiders, and a raid cut down far enough turns back. It spends missiles | On |
-| Air defence fires at unidentified contacts | Off, a battery waits until the radar makes out that a contact is hostile (faster with someone on radar watch), and pods that fall with no warning are not fired on. On, it fires at anything hostile at once. Never at friends or neutrals | Off |
+| Air defence fires at unidentified contacts | Off, a battery waits until the radar makes out that a contact is hostile (faster with someone on radar watch), and pods that fall with no warning are not fired on. On, it fires at anything hostile at once. Never at friends or neutrals, except over a declared air defence zone | Off |
+| Air defence zones fire at silent flights | On, with an air defence zone declared, your batteries fire at aircraft that cross it without saying who they are, when they come at your home or are an enemy's warplanes; a shot at a faction that is no enemy of yours costs goodwill. Off, the zone still asks aircraft to call and keeps its log | On |
 | Chaff and flares can draw your missiles off | Aircraft with chaff and flares (with D'thorga Framework's vehicles) fire them when your batteries launch at them, and a short-range missile may go for the flares, a medium- or long-range one for the chaff, with a message. Off, your missiles ignore countermeasures | On |
 | Orbital objects are found only by radar | Asteroids, stations and wrecks in orbit are hidden on the world map until found: by a long-range radar with space surveillance, a quest, your orbital scanner, or landing there. **It changes a colony already under way**: everything not yet found disappears from the map | Off |
 | Orbital objects show only while a radar covers them | An object in orbit is drawn only while a radar with space surveillance sees it; out of sight it is still known and can be flown to | Off |

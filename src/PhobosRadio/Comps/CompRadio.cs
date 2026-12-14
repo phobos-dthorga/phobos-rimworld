@@ -373,6 +373,8 @@ public class CompRadio : ThingComp
             yield return telescopes;
             // Radio 0.248.0 (JAM8): where its nets sit in their bands, so a spot jammer can miss them.
             yield return BandPlaces.Button(this);
+            // Radio 0.483.0 (AZ1, AZ8): the home's air defence zone, greyed with the reason where this station works no guard band.
+            yield return Phobos.Radio.UI.Window_PhobosAirZone.Button(this);
             // Radio 0.192.0 (RU23): a passive radar's scope.
             if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
             // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.

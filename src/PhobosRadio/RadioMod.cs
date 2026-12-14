@@ -87,6 +87,12 @@ public class RadioSettings : ModSettings
     public bool airDefenceFiresAtUnidentified;
 
     /// <summary>
+    /// Whether a declared air defence zone's batteries fire at flights that cross it without calling in and look hostile (Radio 0.483.0; docs/development/air-zones-and-identification.md,
+    /// AZ5 and AZ6). A moderate risk, told by a message each shot, and the zone is declared by the player: on by default.
+    /// </summary>
+    public bool airZonesFire = true;
+
+    /// <summary>
     /// Whether aircraft's chaff and flares can draw the colony's own missiles off (Radio 0.237.0, slice 13 of the 6 Dec 2026 round; ACM14 in
     /// docs/development/aircraft-countermeasures.md), by the same rule as missiles fired at the player's aircraft, and raiders' aircraft
     /// dispense at a launch. A moderate risk, gradual and told by a message: on by default (the record's lean). Needs D'thorga Framework's
@@ -488,6 +494,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
         Scribe_Values.Look(ref radarHoldsRaids, "radarHoldsRaids", true);
         Scribe_Values.Look(ref airDefenceFiresAtUnidentified, "airDefenceFiresAtUnidentified");
+        Scribe_Values.Look(ref airZonesFire, "airZonesFire", true);
         Scribe_Values.Look(ref samCountermeasures, "samCountermeasures", true);
         Scribe_Values.Look(ref airDefenceEngagesInbound, "airDefenceEngagesInbound", true);
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
@@ -686,6 +693,7 @@ public class RadioMod : SettingsBookMod
             x => Settings.airDefenceEngagesInbound = x, defaults.airDefenceEngagesInbound);
         Tick("radio.airDefenceFiresAtUnidentified", "PhobosRadio_SettingAirDefenceFiresAtUnidentified", () => Settings.airDefenceFiresAtUnidentified,
             x => Settings.airDefenceFiresAtUnidentified = x, defaults.airDefenceFiresAtUnidentified);
+        Tick("radio.airZonesFire", "PhobosRadio_SettingAirZonesFire", () => Settings.airZonesFire, x => Settings.airZonesFire = x, defaults.airZonesFire);
         Tick("radio.strangersWrite", "PhobosRadio_SettingStrangersWrite", () => Settings.strangersWrite, x => Settings.strangersWrite = x, defaults.strangersWrite);
         Tick("radio.enemiesReadMail", "PhobosRadio_SettingEnemiesReadMail", () => Settings.enemiesReadMail, x => Settings.enemiesReadMail = x, defaults.enemiesReadMail);
         Tick("radio.falseLetters", "PhobosRadio_SettingFalseLetters", () => Settings.falseLetters, x => Settings.falseLetters = x, defaults.falseLetters);
@@ -1064,6 +1072,8 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingAirDefenceEngagesInboundDesc".Translate());
         list.Check("PhobosRadio_SettingAirDefenceFiresAtUnidentified".Translate(), ref s.airDefenceFiresAtUnidentified,
             Defaults.airDefenceFiresAtUnidentified, "PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc".Translate());
+        // Radio 0.483.0 (AZ6): a declared zone's batteries fire at silent flights that look hostile, on until turned off.
+        list.Check("PhobosRadio_SettingAirZonesFire".Translate(), ref s.airZonesFire, Defaults.airZonesFire, "PhobosRadio_SettingAirZonesFireDesc".Translate());
         // Radio 0.237.0 (ACM14): chaff and flares draw our missiles off, on until turned off.
         list.Check("PhobosRadio_SettingSamCountermeasures".Translate(), ref s.samCountermeasures, Defaults.samCountermeasures,
             "PhobosRadio_SettingSamCountermeasuresDesc".Translate());

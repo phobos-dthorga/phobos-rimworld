@@ -89,6 +89,8 @@ public sealed class SkyDanger_OwnBatteries : SkyDanger
                 if (Seen.Wants("radio.own-guard-call")) Seen.Note("radio.own-guard-call", null, map.Parent.LabelCap + " named a friend on guard");
                 continue;
             }
+            // Radio 0.483.0 (AZ4): a home with an air defence zone takes flight plans, so its batteries know a friend coming with nobody on watch.
+            if (AirZones.TakesPlans(map, way.Traveller.Of)) continue;
             var picture = MapComponent_PhobosRadar.For(map);
             double chance = def.chance * (picture.HighestWorkingMetres > 0.0 ? Answered : 1.0) * (picture.WatchSkill() != null ? Watched : 1.0) * way.Traveller.ChanceFactor;
             yield return new SkyThreat(def, "PhobosSkyDanger_Own".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(), Faction.OfPlayer, chance, share, Mistake: true)

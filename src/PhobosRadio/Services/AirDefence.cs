@@ -421,6 +421,33 @@ public class MapComponent_PhobosAirDefence : MapComponent
     }
 
     /// <summary>
+    /// Fires one missile at a flight crossing the colony's air defence zone (Radio 0.483.0, AZ6): from the first working radar with a free channel whose launcher has the flight inside its
+    /// envelope, off the map along its bearing. Returns the hit chance, for the zone to roll as the missile's own; null when no battery could fire.
+    /// </summary>
+    internal double? FireAtFlight(double groundMetres, double heightMetres, float bearing, int now)
+    {
+        var rules = RadioRulesDef.Current;
+        double slant = Math.Sqrt(groundMetres * groundMetres + heightMetres * heightMetres);
+        double watch = MapComponent_PhobosRadar.For(map).WatchSkill() != null ? rules.samWatchBonus : 0.0;
+        foreach (CompFireControlRadar control in controls)
+        {
+            if (!Ours(control) || !control.Working || control.HoldFire || control.FreeChannels(now) == 0) continue;
+            foreach (CompSamLauncher launcher in launchers)
+            {
+                if (!launcher.Ready(now) || !Linked(control, launcher)) continue;
+                CompProperties_SamLauncher p = launcher.Props;
+                if (!AirDefenceRule.InEnvelope(slant, heightMetres, p.minRangeMetres, p.maxRangeMetres, p.minHeightMetres, p.maxHeightMetres)) continue;
+                if (PhobosSamMissile.LaunchAway(launcher, bearing) == null) return null;
+                control.TryTakeChannel(now, now + p.cycleTicks);
+                control.AimAt(bearing, now + p.cycleTicks);
+                launcher.Launched(now, bearing);
+                return AirDefenceRule.HitChance(p.singleShotKill, rules.samAircraftTargetFactor, 1.0, watch);
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
     /// Fires at a held raid on its way in: every fire-control radar with a free channel sends one missile from a ready launcher of its
     /// system whose envelope the raid is inside now, and that channel is busy for the launcher's cycle (fire, watch it arrive, fire again).
     /// </summary>
