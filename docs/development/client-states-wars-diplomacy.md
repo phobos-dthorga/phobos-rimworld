@@ -22,7 +22,10 @@ also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
 0.667.0), step 3, fought by fronts (WA4, WA5; Radio Framework 0.459.0, Framework 0.668.0), and step 4, ending from exhaustion (WA6; Radio Framework
 0.463.0, Framework 0.671.0), and step 5, the colony's own wars (WA7 to WA9, WA13's third setting, WA4's last line; Radio Framework 0.468.0,
-Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA11), step 6.
+Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA11), step 6, which now goes with diplomacy's first step.
+**Slice 7, diplomacy, is reviewed by card** (DP1 to DP14, the owner's fourteen answers of 14 Dec 2026;
+[below](#slice-7-diplomacy-a-design-review-14-dec-2026)): the five treaties, then tribute; trust from a ledger of promises; a Diplomacy page
+a radio desk opens. Its step 1 is to be designed in full next.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -176,6 +179,7 @@ To be designed in full after the client states. The shape [A]:
 | DY3 | **Offers from need**: a faction offers trade when it is short of what the colony makes, defence when a neighbour presses it, never at random |
 | DY4 | **Embargo**: RimPacts' pressure from measured ties is already honest; ours reads the economy's real trade with that faction |
 | DY5 | **Corridors and truces through the colony** (LR26, LR27): one side asks to pass over; a truce is made at the colony's radio desk |
+| DY1 to DY5 | **Reviewed by card, 14 Dec 2026**: [slice 7](#slice-7-diplomacy-a-design-review-14-dec-2026), rows DP1 to DP14 |
 | DY6 | **Left for later**: courts, hegemons, coalitions, notoriety, spies, civil wars. The owner named none of them; each waits for their word |
 
 ## Where randomness stays
@@ -976,6 +980,198 @@ Def (`wars`), every one [A].
   the colony that tension already measured; when the window opens, one pass over the factions with their causes. **To be measured with
   `perf.py`** on the owner's colony, after asking them (the hand-off's measure after step 5).
 
+## Slice 7: diplomacy, a design review (14 Dec 2026)
+
+**The owner asked for this** (14 Dec 2026): "Write the diplomacy design review as question cards", after the agent's suggestion that
+diplomacy comes next: of what the owner said they would miss without RimPacts ("warring with other factions, diplomacy, and most
+importantly, having client states"), diplomacy is the last not built, and slice 6 already waits on it (WA12: allies in ordinary wars
+only by treaty). The rows below (DP1 to DP14) widen DY1 to DY5; **every one is [A] until the owner's cards answer it**, and each card is
+written below as it was put, every option kept, the agent's lean first.
+
+### Gotchas first
+
+- **The game has no treaties.** It has goodwill (-100 to 100), its hostile and ally lines (-75 and 75 by default, the game's own
+  `FactionRelationKind`), and a call for military aid that costs goodwill with an ally. Anything a treaty does is ours to keep and to
+  show; a treaty the game cannot see must never break the game's own reading of who is hostile.
+- **Goodwill stays the game's**: a treaty moves it only through `TryAffectGoodwillWith`, as step 5 does (vanilla precedence), so the
+  game's letters, quests and thresholds follow.
+- **Trust is new, and must be honest**: read from a ledger of what was really promised and done (as step 5's wrongs), never a figure
+  that drifts by itself.
+- **Two kinds of treaty are a war waiting**: defence and alliance pull the colony into others' wars (and others into its own), so they
+  meet slice 6's fronts, its score and WA11's clients in one place. The colony's war list already has a foe and sides; a treaty adds
+  who is bound to come.
+- **The storyteller rule holds**: an ally's help is fighters on the map like the game's military aid, never a raid added or sized.
+- **Performance first** (the radio's rules): nothing per tick; treaties are a short saved list, read when a quadrum turns, when a war
+  begins or ends, when a raid begins, or when a window opens.
+
+### Ours already [C]
+
+| Piece | What it gives diplomacy |
+| --- | --- |
+| `RadioDiplomacy.RequestReach`, `RadioDeskCall` (with a networked desk, Radio 0.467.0) | Talks at the radio desk, hostile factions included (parley) |
+| `ColonyWars` (step 5, Radio 0.468.0) | A desk word or a courier to a faction, weighed when it arrives; the colony's wars, their score and peace |
+| `RadioParley` (Radio 0.138.0) | Asking a hostile faction for peace: the game's goodwill up to nought |
+| `MailPromises`, `RadioPromises` (MA13), supply contracts (CC1 to CC5) | Promises by mail with a worker that says when one is kept: goods to a town, goods to a home, a visit |
+| `RadioFavours` (Radio 0.159.0) | Favours a faction owes the colony past the goodwill limit, remembered |
+| `MarketMemory`, the trade net (RN26), the living economy | What the colony really traded with whom; what each town is short of and has plenty of; each town's verdict |
+| `WarTensions` (WA1) | A measured tension for every pair of neighbours, the colony's pairs included |
+| `PhobosTreatyRecord` (MV4) | RimPacts' old treaties of the colony kept as a record, with a window (`Dialog_PhobosTreatyRecord`) |
+| The radio log, the gazette, war news notices | Where a treaty signed, kept or broken is told |
+
+### Draft rows [A]
+
+| Row | What | Asked by card |
+| --- | --- | --- |
+| DP1 | **The kinds of treaty** | 1 |
+| DP2 | **Treaties between other factions** | 2 |
+| DP3 | **What decides a yes**: goodwill and trust lines per kind (agent's figures, below) | 3 |
+| DP4 | **Trust from a ledger of promises**: kept and broken, fading with the years | 4 |
+| DP5 | **How long a treaty runs** | 5 |
+| DP6 | **Talks where no radio reaches**: an envoy | 6 |
+| DP7 | **A defence treaty when the colony is raided** | 7 |
+| DP8 | **An ally's call the colony does not answer** | 8 |
+| DP9 | **Others breaking a treaty with the colony**, and its setting | 9 |
+| DP10 | **Offers from need** (DY3) | 10 |
+| DP11 | **Embargo** (DY4) | 11 |
+| DP12 | **Corridors and truces made at the colony's desk** (DY5, LR26, LR27) | 12 |
+| DP13 | **Where treaties are shown, and what opens them** | 13 |
+| DP14 | **The slices, and WA11** | 14 |
+
+**The agent's starting lines** for DP3 [A], goodwill and trust (trust on a scale of -100 to 100, nought for a stranger): non-aggression
+0 and 0; trade 15 and 10; passage 25 and 20; defence 50 and 40; alliance 75 (the game's ally line) and 60. A faction at war with the
+colony signs only a peace (step 5). Every figure is a starting value, to be tried on the owner's world as slice 6's were.
+
+**Who notices** (the rules' fourth question): the other side, through goodwill and trust; its enemies, whose tension with the colony
+rises with a defence treaty or an alliance (WA1 gains a line for it); every faction that hears a broken treaty on the radio (DP4); the
+gazette and the radio log; WA12's sides in an ordinary war.
+
+### The cards, as put
+
+Asked in the session on 14 Dec 2026, in four rounds. Each card's options are written as they were put, the agent's lean first; the
+owner's answer follows in bold. **All fourteen are answered**: ten as the agent leaned, four with the owner's own words, which the rows
+below follow.
+
+1. **The kinds of treaty** (DP1). RimPacts has seven with the colony: non-aggression, trade, passage, defence, alliance, tribute (both
+   ways) and trade protection.
+   - *The five, then tribute* (the lean): non-aggression, trade, passage, defence and alliance first; tribute both ways later, once wars
+     and client states show what a weaker neighbour owes; trade protection folds into passage.
+   - *All seven, as RimPacts*: everything RimPacts offers, more to build and balance at once.
+   - *Three to start*: non-aggression, trade and defence; passage and alliance later.
+   - **The owner: "The five, then tribute"** [O].
+2. **Other factions' treaties** (DP2). Without them, ordinary wars stay two factions and their clients (WA12).
+   - *Defence pacts, a later slice* (the lean): two factions pressed by the same neighbour sign a defence pact, so ordinary wars gain
+     honest allies, shown under Tensions between neighbours.
+   - *Every kind, from the start*: factions trade, pass and ally with each other as the colony does.
+   - *Colony only, ever*: ordinary wars stay two factions plus clients; World Wars keep their blocs.
+   - **The owner: "Defence pacts, a later slice, and then over time, hopefully all of them?"** [O]: defence pacts first, the other kinds
+     between factions after, each in its own later slice.
+3. **What decides a yes** (DP3).
+   - *Goodwill and trust lines* (the lean): with no dice, as RimPacts; past both lines for that kind they sign, and below, the answer
+     says which line is short and by how much.
+   - *Goodwill alone*: no new figure; a faction bought with gifts trusts as much as one helped for years.
+   - *Lines plus a sweetener*: silver or goods at the table can make up a shortfall in trust.
+   - **The owner: "Goodwill and trust lines"** [O]. The figures above stay the agent's [A].
+4. **Trust** (DP4).
+   - *A ledger of promises* (the lean): a saved list of what was kept and broken (treaties honoured or broken, mail promises and supply
+     contracts kept or missed, calls for help answered, favours repaid), each entry fading over years; trust is read from it, and
+     others hear of a break by radio and the gazette.
+   - *Only treaties*: trust moves only by treaties kept and broken.
+   - *Read afresh, nothing saved*: worked out each time from what the game keeps; breaks soon forgotten.
+   - **The owner: "A ledger of promises"** [O].
+5. **How long a treaty runs** (DP5).
+   - *Chosen at signing* (the lean): buttons for 1, 2 or 5 years (an alliance also "until ended"); a longer term needs a little more
+     trust; renewed by asking, with a notice a quadrum before it ends.
+   - *Until ended, with notice*: open-ended; a quadrum's notice ends it with no break.
+   - *A fixed year*: every treaty one year, renewed by asking.
+   - **The owner: "Chosen at signing"** [O].
+6. **Talks with no radio link** (DP6).
+   - *A colonist as envoy* (the lean): a real colonist travels as a caravan to their nearest town and talks there; their Social skill
+     shifts the trust needed a little, as a negotiator does at a comms console; away for the journey.
+   - *A courier's letter*: as step 5's declarations, a rider carries the proposal and brings back the answer.
+   - *Radio only*: no link, no treaty; treaties become a reason to grow the radio.
+   - **The owner: "Either a colonist as envoy or a courier's letter, but the latter is less impactful"** [O]. So both: the envoy's
+     Social skill counts, a letter's does not, and a letter needs a little more trust than talk does [A: 5 more, the agent's figure].
+     The radio desk counts as talk, with its operator's Social skill.
+7. **Defence when the colony is raided** (DP7). The game's own military aid needs an ally (goodwill 75), costs 25 goodwill and can be
+   called once a day [C: `FactionDialogMaker.RequestMilitaryAidOption`].
+   - *Call by radio, no goodwill cost* (the lean): fighters come as the game's military aid do, without the cost and below the ally line;
+     still once a day. A raid stays the storyteller's; only the help is ours.
+   - *They come on their own*: a partner whose stations hear the raid sends fighters unasked.
+   - *Goods, not fighters*: silver, medicine or ammunition after a raid instead of people.
+   - **The owner: "Call by radio, no goodwill cost, and perhaps it could be anyone of your colonists that automatically make that call
+     (provided suitable equipment (and time) is available)"** [O]. So the call is a duty: when a raid begins, a colonist who is free,
+     can reach a radio that reaches the partner (a desk, or a set they carry) and is not drafted, makes the call on their own; with no
+     such colonist free, no call goes until one is. The player can still call by hand. Who is "free" follows the game's own work (the
+     radio duty's rules) [A].
+8. **An ally's call the colony does not answer** (DP8).
+   - *Trust falls; twice breaks it* (the lean): declining, or not answering in time, costs trust, told with why; a second refusal in the
+     treaty's term breaks it, which others hear; helping (fighters, a caravan of goods, joining the war) adds trust.
+   - *Broken at once*: one unanswered call ends the treaty as a break.
+   - *Only goodwill*: a refusal costs some goodwill; the treaty stands.
+   - **The owner: "Trust falls; twice breaks it"** [O].
+9. **Others breaking a treaty with the colony** (DP9).
+   - *Yes, from a cause, with a setting* (the lean): only from measured facts (trust fallen low, a war the treaty would drag them into
+     against a stronger foe, the colony's own break with their friend); told by radio first where a station hears; it costs them trust
+     with everyone. **"Factions may break treaties with the colony"**, on, moderate risk (an ally that does not come).
+   - *Never*: only the colony breaks treaties; a treaty is a guarantee.
+   - *Yes, without a setting*: the same, always on.
+   - **The owner: "Yes, from a cause, with a setting"** [O]. A faction's trust in the colony is the colony's ledger; the colony's trust
+     in them is a second ledger the same way (their breaks, their help given), shown on the page [A].
+10. **Offers from need** (DP10, DY3).
+    - *At the quadrum, from need* (the lean): once a quadrum at most per faction, by radio where heard, else a letter: trade when its
+      towns are short of what the colony really sells them (the trade net, the market's memory), defence when a neighbour presses it
+      (tension), non-aggression after a peace; never at random.
+    - *Only on the radio net*: no offers; the net and the news say who needs what, and the player proposes.
+    - *Offers, and tribute asked*: as the first, and a much stronger neighbour may demand tribute once tribute is built.
+    - **The owner: "At the quadrum, from need"** [O].
+11. **Embargo** (DP11, DY4).
+    - *Yes, felt by real trade* (the lean): the colony refuses the target's traders and asks its treaty partners and clients to join;
+      the target's towns lose the share of their trade that really came from those who joined, read from the living economy, and its
+      verdict worsens accordingly; it costs goodwill with the target.
+    - *Only the colony's own trade*: an embargo is just the colony refusing to trade.
+    - *Later*: after treaties are in play.
+    - **The owner: "Yes, felt by real trade"** [O].
+12. **Corridors and truces** (DP12, DY5, LR26, LR27).
+    - *Both* (the lean): a corridor asked by one side of another faction's war (yes raises the asker's trust and the other side's tension
+      with the colony, told to both; no the reverse); a truce brokered at the colony's desk when both sides are worn and both hear its
+      station, raising trust with both.
+    - *The truce only*: no corridors asked.
+    - *Later*: both wait with the living region's speculative rows.
+    - **The owner: "Both"** [O].
+13. **Where treaties live, and what opens them** (DP13).
+    - *A Diplomacy page, a radio desk opens it* (the lean): its own page on the Ledger beside Client states (treaties, trust, offers,
+      embargoes, and RimPacts' old record); shown from the start; proposing needs a radio desk or an envoy, greyed with the reason
+      otherwise; no research.
+    - *On the Client states page*: beside Your colony's wars and Tensions, opened by statecraft research as now.
+    - *Its own research*: a new "Diplomatic service" project.
+    - **The owner: "A diplomacy page, a radio desk opens it, and I think the Statecraft research item was removed?"** [O]. **Statecraft is
+      still in the game** [C, 14 Dec 2026]: `PhobosRadio_Statecraft` in Signals and Society's `Defs/ClientStates.xml` (1,200 points,
+      medieval), kept by every mod on the owner's list (`query-defs.py who`), and since Radio 0.472.0 one of the projects of joint
+      research's "letters and statecraft" field. The Diplomacy page does not need it; client states still do.
+14. **The order of work** (DP14).
+    - *WA11 with treaties first* (the lean): step 1, WA11, the trust ledger, the five treaties, signing, terms and the page; step 2,
+      defence calls both ways (the automatic call), refusals and their breaks; step 3, offers and embargo; step 4, corridors and truces;
+      step 5, defence pacts between other factions. Each step its own hand-off.
+    - *WA11 alone first*: finish slice 6 with WA11, then diplomacy's steps.
+    - *Treaties first, WA11 later*: WA11 waits for defence calls, since both are about who comes to a war.
+    - **The owner: "WA11 with treaties first"** [O]. Then, from card 2: the other kinds of treaty between factions, over time, and
+      tribute (card 1).
+
+### Slice 7's settings, with their risk [A]
+
+| Setting | Risk and why | Default |
+| --- | --- | --- |
+| Factions may break treaties with the colony (DP9) [O, card 9] | **Moderate**: an ally that does not come, a trade treaty lost; always from a cause, and told first where heard | On |
+| Factions offer treaties (DP10) | **Low**: an offer is a letter the player may refuse | On |
+
+Treaties themselves need no setting: none is signed without the player's yes.
+
+### Slice 7: the next step
+
+**Design first** of step 1, as slice 6's was: the trust ledger's entries and how fast they fade, each treaty's effects in full
+(non-aggression closes the pair to WA1's wars both ways; trade and passage read by traders, caravans and the sea; defence and alliance as
+cards 7 and 8), and the page. Each step waits for the owner's word.
+
 ## An order of slices [A]
 
 1. **Client states of ours**, with RimPacts absent: CS1, CS2, CS4 to CS6, CS8, CS10, CS13, CS14 (a client, held and growing).
@@ -987,7 +1183,8 @@ Def (`wars`), every one [A].
 5. **Restless and free**: CS3, CS7 (towns asking to join, breaking away, independence).
 6. **Wars**: WR2 to WR7, designed in full first. **Designed 13 Dec 2026** (WA1 to WA13,
    [above](#slice-6-wars-of-ours-designed-13-dec-2026)).
-7. **Diplomacy**: DY1 to DY5, designed in full first.
+7. **Diplomacy**: DY1 to DY5, designed in full first. **Reviewed by card 14 Dec 2026** (DP1 to DP14,
+   [above](#slice-7-diplomacy-a-design-review-14-dec-2026)), in five steps, WA11 with the first.
 8. **Then RimPacts can go**, on the owner's word.
 
 Each slice waits for the owner's word.
