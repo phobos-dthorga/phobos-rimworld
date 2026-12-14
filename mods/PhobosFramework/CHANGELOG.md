@@ -24,6 +24,8 @@ No setting is new or changed. Fixes from a bug hunt over the past days' work.
   could find it shutting, and its picture waited for the hatch to open again.
 - **A load switched on in a parked vehicle is felt at once**: a vehicle at rest went on resting for up to 750 ticks, so its battery
   and the grid hook-up's 60 A did not see the new load until then.
+- **A part brought to a computer or machine for fitting comes back when the machine is taken down**, as its fitted parts do. It was
+  lost if the fitting was not finished.
 
 ### Save compatibility
 

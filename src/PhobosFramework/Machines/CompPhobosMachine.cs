@@ -175,6 +175,13 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
             if (part.def != null) PutDown(part.def, part.wear, parent.Position, previousMap);
         }
         parts.Clear();
+        // An item already brought to be fitted was used up as it was handed over: the order is all that is left of it, so it comes back too (it was lost).
+        if (partWork == null) return;
+        foreach (MachinePartOrder order in partWork.orders)
+        {
+            if (order is { fit: { } fit, brought: true }) PutDown(fit, order.broughtWear, parent.Position, previousMap);
+        }
+        partWork.orders.Clear();
     }
 
     bool HasServices
