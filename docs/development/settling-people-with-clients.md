@@ -1,8 +1,9 @@
 # A home with a client state: settling refugees and your own people (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only, nothing built. Ten rows, NC1 to NC10, with six cards for the owner
-([below](#the-cards-as-put)): three answered as leaned, one asked back, two not put yet
-([the answers](#the-owners-answers-15-dec-2026)). Building waits for the owner's word.
+**Status (15 Dec 2026):** design only, nothing built. Twelve rows, NC1 to NC12, and **the owner's six answers are in**
+([below](#the-owners-answers-15-dec-2026)): five as the agent leaned, and on hard times the owner asked for the 1930s as the model,
+then chose two ways through, means or moved on **and** a relief camp the colony pays for, with the colony's name at stake
+(NC3, NC11, NC12). One reading of the agent's waits for the owner in `config/decisions.json`. Building waits for the owner's word.
 
 **Where it came from:** the owner, 15 Dec 2026, with a colony suddenly full: **"I have SO MANY MORE pawns than before ... How do you
 suggest and where I should be sending them off towards? Even if it's something new we should be implementing?"** [O] Of three ideas
@@ -69,7 +70,7 @@ and what else **notices** it.
 | --- | --- | --- | --- |
 | NC1 | **The offer.** While refugees lodge with the colony, a client town's card has **Offer a home**: it names the group, how many would go today (NC2), and how long their walk would be (NC4). The offer can be changed or taken back until they leave. Greyed with its reason when no refugees lodge here, when the town cannot take them (NC3), or when the client has no town left standing | **Lets** a stay end with the guests somewhere, not nowhere. **Stops** nothing the game allowed. **Changes** a refugee quest from a short loan of hands into a choice about the sphere. **Noticed by** the client's page, the town's card | Drawn only when the page is open |
 | NC2 | **Each decides, by their own mood.** When the stay ends, every refugee whose mood is at half or better goes to the town; the rest walk their own way, as the game has them. Half is the game's own line for a lodger offering to join [C], so one rule serves both. Children go where their parent in the group goes, and by their own mood where they have none. No roll | **Lets** good hosting be worth something. **Stops** a miserable stay being rewarded: guests fed on fungus without a table do not take your advice on where to live. **Changes** why a player bothers with tables, beds and food for guests. **Noticed by** each refugee, by name, in the leaving letter | One look an hour at each lodger's mood while an offer stands; nothing otherwise |
-| NC3 | **What the town can take.** In ordinary times or a boom, a town takes them all. **A town in hard times takes them only with food sent with them**: five days' food each (CS11's own figure), set aside from the colony's stock when the offer is made and carried by the refugees as they leave. Without it the offer is refused, with the reason | **Lets** a rich colony place people even at a struggling town. **Stops** new mouths being dumped on a hungry town for nothing. **Changes** which town the player picks. **Noticed by** the town (its people), the colony's stock, loyalty's burden part where food was owed and not sent | When the offer is made |
+| NC3 | **What the town can take: means, or moved on** [O, the hard-times card, after the 1930s]. In ordinary times or a boom, a town takes them all. **A town in hard times takes them with means**: five days' food each (CS11's own figure), set aside from the colony's stock when the offer is made and carried by the refugees as they leave. **Without it the town feeds them once and moves them on** to the client's nearest town not in hard times, a longer walk; the offer shows where they would really end up before the player chooses. If every town of the client is in hard times and none has a relief camp (NC11), they go their own way, and the promise is broken (NC12) | **Lets** a rich colony place people even at a struggling town, and never leaves an offer a dead end while one town prospers. **Stops** new mouths being dumped on a hungry town for nothing. **Changes** which town the player picks, and what a caravan of food is worth. **Noticed by** the town (its people), the colony's stock, the road | When the offer is made |
 | NC4 | **The walk.** They leave the map as the game has them, then are on the road: one hour a world tile, the pace of a client's caravan. Where traffic on the ground is on, they are a party on the world map, on foot, that the player can watch arrive. **They are counted at the town when they arrive, not when they leave.** If the town falls or changes hands on the way, they turn to the client's nearest other town; with none left, they go their own way | **Lets** the player see the promise kept. **Stops** instant people at a far town. **Changes** nothing in play besides the wait. **Noticed by** the world map, the road, a war in their way | One world object for the walk |
 | NC5 | **What it changes at the client.** The town's people rise by those who arrived, which counts toward its tier (a realm needs 30 people, a state 120). Loyalty moves only by what was really carried: food sent to a town in hard times counts as that town's call answered, to the food's worth. Nothing else is given: people are not a gift of silver | **Lets** a young client be lifted by people, as CS2 intends. **Stops** loyalty from nothing. **Changes** what a refugee quest is worth beside a young client. **Noticed by** the client's tier, its page, its lendable people (a tenth of its people at full loyalty) | Once, on arrival |
 | NC6 | **Remembered.** The town's past keeps it ("took in 20 refugees from Amber Anchorage, led by The Weak"), the gazette prints it, and the client's page shows it in the town's history. **The group's leader stays a real person** at that town: a later visit, a letter or people lent may bring them back by name. The others become part of the town's number, as its people are today | **Lets** the story be found again. **Stops** thirty named people vanishing without a line. **Changes** nothing in play. **Noticed by** the gazette, the town's card, mail from the town | One kept person a group; one line in the town's past |
@@ -77,20 +78,23 @@ and what else **notices** it.
 | NC8 | **Settle your own people at a client town.** A caravan standing at a client town has **Settle here**: pick who stays. They leave the colony for good and join the town's people, after a confirmation that says so. For free colonists and for slaves freed as they settle. It is not banishing: nobody takes it as one, and family elsewhere in the colony keep their ties. A town in hard times needs their five days' food from the caravan (NC3) | **Lets** the colony place people it cannot feed, house or use: the old, the hurt, the unskilled, the extra. **Stops** banishing or worse being the only way down in numbers. **Changes** how the player handles a crowded colony, and gives every wanderer taken in a second use. **Noticed by** the town, the client's tier, the gazette, the settler's family | When pressed |
 | NC9 | **Refugees who joined can found a town** [C]. This needs no new code: a refugee who accepted into the colony is a free colonist, and CS2's founding takes them. The player guide says so, beside this | **Noticed by** the guide | None |
 | NC10 | **Other guests, later** (a direction, not designed). Beggars, guests from the Hospitality mod, people rescued from a crashed pod, prisoners set free. Each leaves by a different piece of the game's code and would need its own look | | |
+| NC11 | **A relief camp the colony pays for** [O, the hard-times card: "the option for a relief camp you paid for as well, particularly when there's few other options"]. A work at a client town, of the kind CS9 already builds: the town's people build it in **45 person-days** [A], and **the colony pays its 250 silver** [A] in silver or goods carried there or handed to the client's caravan, unlike the other works, which the client pays from what it could give (the cheapest of those is the immigration office, 300 silver and 60 person-days [C]). The colony then keeps its store of food filled, by caravan, by a supply run or handed to the client's own caravan. **While its store holds five days' food for each newcomer, the town takes them in any times**, means or none, and each draws their five days from it. It serves the colony's own settlers too (NC8). Named after the Federal Transient Program's camps of 1933 to 1935. Its picture and its mark on the town's card follow the works' own rule: nothing shown that is not there | **Lets** the colony keep a way open through hard times, most of all when every town is hungry. **Stops** nothing; an empty camp helps nobody, and says so. **Changes** where the colony sends spare food, and gives a client's worst-off town a use. **Noticed by** the town's card, the client's page, the supply network, the gazette | One work a town; its store is one number |
+| NC12 | **An offer is a promise, and the colony's name is at stake** [O, the same card: "(and your reputation is at stake?)"; the rule below is the agent's reading [A], for the owner to revise]. **Kept** when those who chose to go arrive at a town of the client: the colony's name rises a little (CS6) and the trust ledger books a promise kept with that client (DS6, at DS7's own weight for a promise, +3 [C]). **Broken** when they chose to go and no town took them, because every town was in hard times, no camp was stocked and no food was sent: the colony's name falls, the client's loyalty with it, and the ledger books a promise broken (-6 [C]). **Never broken** by the refugees' own choice (mood below half), by a mutiny, or by a town falling to an enemy on the way. The offer says which it will be before it is made, so the player never breaks one by surprise | **Lets** hospitality count in the world's eyes. **Stops** offers thrown about for nothing. **Changes** an offer from a button into a word given. **Noticed by** every client (loyalty's "colony's name" part), the client's trust in the colony, the gazette | Read once, at the end |
 
 ```mermaid
 flowchart TD
     A[Refugees lodge with the colony] --> B{Offer a home at a client town?}
     B -- no --> Z[They leave as the game has them]
-    B -- yes --> C{Town in hard times?}
-    C -- yes, no food sent --> R[Offer refused, with its reason]
-    C -- no, or food sent --> D[The stay ends]
+    B -- yes --> D[The stay ends]
     D --> E{Each one's mood at half or better?}
     E -- no --> Z
     E -- yes --> F[On the road, one hour a tile]
-    F --> G{Town still the client's?}
-    G -- yes --> H[Counted at the town; remembered]
-    G -- no --> I[Nearest other town of the client, else their own way]
+    F --> C{Town in hard times?}
+    C -- no --> H[Counted at the town; remembered; promise kept]
+    C -- yes, with food or a stocked relief camp --> H
+    C -- yes, with neither --> M{Another town of the client not in hard times?}
+    M -- yes --> N[Moved on: a longer walk to that town] --> H
+    M -- no --> X[They go their own way; promise broken]
 ```
 
 ## Where randomness stays
@@ -107,10 +111,13 @@ flowchart TD
 | Behaviour | What the player can lose | Grade [A] |
 | --- | --- | --- |
 | Refugees settle at a town (NC1 to NC7) | Nothing of theirs: guests who were leaving anyway, and food only if the player chose to send it | None |
+| A relief camp (NC11) | The silver and food the player chose to put into it | None |
+| A promise broken (NC12) | Some of the colony's name and a client's loyalty: a slow loss, told before the offer is made, and never without the player's own choice | Low |
 | Settle your own people (NC8) | A colonist, for good. But only by the player's own order, with a confirmation that says so, as founding a town already does | The player's choice, not a risk put on them |
 
-The shared rule asks for a setting where a behaviour puts the player's things or people at risk. Neither does, so neither gets one;
-the owner may grade NC8 otherwise.
+The shared rule asks for a setting where a behaviour puts the player's things or people at risk. None of these puts anything at
+risk the player did not choose, and the one loss (NC12) is low and warned of, so none gets a setting of its own; the owner may grade
+NC8 or NC12 otherwise.
 
 ## Cost [A]
 
@@ -141,12 +148,39 @@ Six cards, put to the owner on 15 Dec 2026. Each lean is the agent's [A].
 | --- | --- |
 | nc-who-goes | **Each by their own mood** [O], as leaned |
 | nc-walk | **A party on the road** [O], as leaned |
-| nc-hard-times | Asked back, not answered yet: **"What happened during the depression of the 1930s in cases like this? I feel we should draw parallels from that."** [O] To be researched and put again |
+| nc-hard-times | First asked back: **"What happened during the depression of the 1930s in cases like this? I feel we should draw parallels from that."** [O] Researched ([below](#what-the-1930s-did-with-newcomers-in-hard-times)) and put again. Then: **"Means, or moved on, and the option for a relief camp you paid for as well, particularly when there's few other options (and your reputation is at stake?)."** [O] So NC3 is means or moved on, NC11 is the relief camp, and NC12 puts the colony's name at stake |
 | nc-faces | **The leader only** [O], as leaned |
-| nc-own-people | Not put yet |
-| nc-reminder | Not put yet |
+| nc-own-people | **In the same slice, colonists and freed slaves** [O], as leaned |
+| nc-reminder | **A letter the day before** [O], as leaned |
+
+**Left for the owner in `config/decisions.json`:** `nc-reputation`, whether NC12 reads "(and your reputation is at stake?)" as the
+owner meant it.
+
+## What the 1930s did with newcomers in hard times
+
+The owner's question on the hard-times card: **"What happened during the depression of the 1930s in cases like this? I feel we
+should draw parallels from that."** [O] Researched on 15 Dec 2026. The findings are the sources'; the parallels are ours [A].
+
+| What happened | Source | Our parallel [A] |
+| --- | --- | --- |
+| **Towns looked after their own first.** "Communities hard-pressed to take care of their own residents had no enthusiasm for newcomers" | Maurine H. Beasley, "Transients", *Encyclopedia of the Great Depression* ([hosted by Encyclopedia.com](https://www.encyclopedia.com/economics/encyclopedias-almanacs-transcripts-and-maps/transients)) | A town in hard times does not take newcomers for nothing |
+| **The test was means, not origin.** In 1936 Los Angeles police at California's borders stopped people with "no visible means of support". Those held for vagrancy chose between the border and "a month of hard labor in a rock quarry". It ended quietly, "simply because it wasn't all that effective" | Matthew Wills, [JSTOR Daily](https://daily.jstor.org/how-the-lapd-guarded-californias-borders-in-the-1930s) (2021), after H. Mark Wild, "If You Ain't Got that Do-Re-Mi", *Southern California Quarterly* 83 no. 3 (2001) | Newcomers who carry their own food are let in: the five days' food each is their visible means |
+| **A higher power paid, for a while.** The Federal Transient Program (1933 to 1935) ran "camps, centers, and rooming houses" in forty states with federal money the states matched, gave many a dollar a week and free medical care, and at its peak aided about 300,000 people. It was closed in 1935, and newcomers were the towns' problem again | Beasley, as above | The colony is that higher power for its clients: the food it sends is the relief the town cannot pay |
+| **Those who got in worked for little and camped at the edge.** Migrants to California picked grapes and cotton for "seventy-five cents to $1.25 a day"; growers pressed sheriffs to break up roadside camps; the Farm Security Administration built 13 camps | "Mass Exodus from the Plains", *American Experience*, produced by WGBH ([PBS](https://www.pbs.org/americanexperience/features/surviving-the-dust-bowl-mass-exodus-plains/)) | People a hungry town is made to take are resented: loyalty's burden rises |
+| **Relief on condition of moving on** (Australia). Travelling men drew rations at country police stations on a card showing they had travelled at least 50 miles that week. **Unverified:** read only in a search summary of pages of the National Archives of Australia and the Queensland Police Museum, which would not open; to be checked before any text leans on it | [National Archives of Australia, "Rations and work"](https://www.naa.gov.au/students-and-teachers/learning-resources/learning-resource-themes/society-and-culture/great-depression/rations-and-work-travelling-unemployed-canberra) (not opened) | A town that cannot keep them feeds them once and moves them on: they walk to the client's next town that can |
+
+**What it suggests for NC3 [A]:** the 1930s answer was rarely a flat yes or no. It was **means, or move on**: a newcomer with means
+stayed, one without was sent down the road, and things eased only while someone higher up paid. So the card is put again with that
+as its lean: with food they stay; without it the town moves them on to the client's nearest town not in hard times, a longer walk
+that the offer shows before the player chooses; if every town is in hard times, they go their own way.
+
+**The hard-times card, as put again:**
+
+| Card | Question | Options | Lean, and why |
+| --- | --- | --- | --- |
+| nc-hard-times | A town in hard times is offered refugees. What then, drawing on the 1930s? | **Means, or moved on**: with five days' food each they stay; without it the town moves them on to the client's nearest town not in hard times · **Means only**: with food they stay, without it the offer is refused (the border blockade) · **A relief camp the colony pays for**: a work at the town, kept supplied by the colony, lets it take newcomers in any times (the Federal Transient Program) · **It takes them anyway**, and loyalty's burden rises | Means, or moved on: it is what the period did, the player always sees where their guests will really end up, and no offer is ever a dead end while one town prospers. The relief camp is the richest and the largest to build; it could follow as a work of its own |
 
 ## What comes next
 
-On the owner's remaining answers: the rows are settled, test rows and versions are claimed, and the build is one slice in Signals and Society
-with its rule in the Framework. The player guide's client states chapter gains a section, and NC9's line.
+The rows are settled but for NC12's reading. On the owner's word to build: test rows and versions are claimed, and the build is one
+slice in Signals and Society with its rule in the Framework, the relief camp (NC11) as its last step since it is the most to build. The player guide's client states chapter gains a section, and NC9's line.
