@@ -121,3 +121,22 @@ for word; the root's rules apply here too.
   rule is in [`scripts/AGENTS.md`](../scripts/AGENTS.md)).
 - No loops that create value from nothing; building to sell must not beat the vanilla economy. Keep new
   items and research gates proportional to what they unlock.
+
+## Traders and stock
+
+**Every good says who sells it, or why nobody does, when it is made**: the shared rule, `external/phobos-modkit/rules/trade.md`
+(owner, 14 Dec 2026). How it is done here:
+
+- **A new item, or a building with a `minifiedDef`, gets its row in `config/trade-stock.json` in the same commit**: `sellers`
+  (TraderKindDef names), `nobody` with why, or, only for goods made before 14 Dec 2026, `undecided`. The gate's "trade stock" step
+  fails until it has one. `python -m phobos_modkit trade-stock list --root ../../..` (from `external/phobos-modkit/python`) shows
+  every good, who the row says sells it, and which trader kinds can stock it now.
+- **Reach traders by tag, not by name** (owner, 14 Dec 2026, by card: "Our own trade tags", with "our own new merchants as well"): a
+  good carries a trade tag of ours, and a trader kind gets one `StockGenerator_Tag` line for it, so a new good joins by its tag alone
+  and other mods' traders can read it. A single-def line (`StockGenerator_SingleDef`) is for one good with its own count, as the
+  seed's is. Stock patches live in `mods/<Mod>/Common/Patches/Traders_*.xml`; counts and prices are authored [A] and say so.
+- **Watch what the game's own categories already reach**: a good in a vanilla category (medicine, furniture, books) is stocked by
+  every trader kind that sells that category, tribal settlements included, with no patch of ours. The list shows it; a good that
+  should not be sold there needs `tradeability`, an exclusion or a category of its own, decided by the owner.
+- **Our own merchants** are TraderKindDefs of ours stocking our tags; how they arrive is in the design record
+  (`docs/development/trade-stock.md`, once written).
