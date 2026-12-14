@@ -60,7 +60,7 @@ public static class StudyAtWork
     const int ListTicks = 250;
     /// <summary>
     /// How long a reader waits after a sitting that ran its full length before sitting down to study again, so that a long lesson is read a sitting a day and the
-    /// work it stands among still gets done [A].
+    /// work it stands among still gets done (the owner's card of 14 Dec 2026, "First, one sitting a day").
     /// </summary>
     public const int RestTicks = GenDate.TicksPerDay;
 
@@ -283,7 +283,7 @@ public class JobDriver_PhobosStudyBook : JobDriver
 /// The work givers for reading books as work in every work type that uses a skill (Framework 0.685.0; the owner's card of 14 Dec 2026, "Recorded lessons too"): made
 /// while the game makes its implied Defs, so every work type, the game's, a DLC's or another mod's, gets one, sorted with the type's own work before references are
 /// resolved. Made only when some Def's books say which work they are read as (<see cref="PhobosStudiedAtWorkExtension.byBook"/>), and never where a giver of
-/// <see cref="WorkGiver_PhobosStudyBooks"/> is already written in XML (Research's, at the bench). Each is read on a seat, at the top of its type [A]: a long lesson
+/// <see cref="WorkGiver_PhobosStudyBooks"/> is already written in XML (Research's, at the bench). Each is read on a seat, at the top of its type (the owner's card, "First, one sitting a day"): a long lesson
 /// is read a sitting a day (<see cref="StudyAtWork.RestTicks"/>), so the rest of the work is done between.
 /// </summary>
 public static class StudyGivers

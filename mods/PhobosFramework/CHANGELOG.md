@@ -13,13 +13,16 @@ Every work type that uses a skill gains a task, "read up on" that work, at the t
 - **Colonists read lessons for their work as part of that work** (the owner's card of 14 Dec 2026, "Recorded lessons too"): a cook
   reads a cooking lesson as the first task of Cooking, on a chair, for one sitting of up to about an hour and a half a day, then
   gets on with the rest. Every work type with a skill gets this, the game's, the DLCs' and other mods'. Where it comes in each list
-  is the agent's choice, on the Decisions page for the owner to revise.
+  is the owner's card of 14 Dec 2026, "First, one sitting a day".
 
 ### For modders
 
 - A book Def whose books each decide which work they are read as sets byBook on PhobosStudiedAtWorkExtension, and the book class
   answers through IPhobosStudyWork. The work givers for every work type with skills are made at start-up, only when such a Def
   exists; one written in XML for a work type is kept instead. PhobosStudyPlaceExtension's sitOn reads on a chair rather than at a bench.
+- The welcome kit's names are promised from this version (the owner's card of 14 Dec 2026, "Promise them now"): PhobosSetupPageDef,
+  PhobosSetupFeaturesDef, PhobosSetupQuestionDef, PhobosTieInDef, PhobosFirstStepsDef, PhobosNewsDef's modderSections, and
+  SetupSettings.Tick and Choice. Their names and fields are kept; a field may be added. The stability page lists them.
 
 ### Save compatibility
 
@@ -118,8 +121,8 @@ One setting is new: **Offer the D'thorga setup when starting a colony** (General
   start, should guide the player through setting up their individual settings"). A page after the storyteller has the play style and
   every topic of the setup's questions, the same questions as the main menu's setup. Next goes through its steps and on to the world;
   Keep my settings goes on and changes nothing. The settings are the same for every colony, and answers that need a restart are greyed
-  there with the reason, since the game cannot restart part way through starting a colony. Where it sits, and the greying, are agent
-  choices on decision cards for the owner.
+  there with the reason, since the game cannot restart part way through starting a colony. Where it sits, and the greying, are the
+  owner's cards of 14 Dec 2026.
 
 ### For modders
 

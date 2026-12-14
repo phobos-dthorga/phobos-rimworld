@@ -929,7 +929,7 @@ Def (`wars`), every one [A].
   reach further.
 - **Goodwill** [A]: the foe's goodwill with the colony falls to a war's (-100) through the game's own `TryAffectGoodwillWith`, so its letters,
   quests and thresholds follow as for any other fall (vanilla precedence), and the figure from before is kept on the war (`PhobosWar.before`).
-  At peace it goes back the same way to that figure, **even where that was already hostile** [A]: a card asks the owner. During a long war the
+  At peace it goes back the same way to that figure, **even where that was already hostile** [O: the owner's card of 14 Dec 2026, "Back to its goodwill before the war"]. During a long war the
   game's own pull of goodwill towards its natural level still works on it [C]; a foe whose goodwill so climbs out of hostility is still at war
   by our list until the peace.
 - **Another faction declares on the colony** (card 3) from WA1's tension with the colony: past the line the player chose, the other side the

@@ -36,8 +36,8 @@ window itself has [its own guide](news.md). [Back to the modders' guides](README
 - **Safe to add to and take out of a save at any time.** News and answers are kept in D'thorga Framework's settings, and the letter waits
   in D'thorga Framework's own save data, never yours.
 - **No donation or shop links** anywhere: Ludeon's EULA forbids calls to action of any kind in a mod.
-- **The class names below are not yet on the [stability page](stability.md).** Until they are, read the For modders lines of each
-  D'thorga Framework update before you rely on a field.
+- **The class names below are promised from Framework 0.685.0** ([stability](stability.md)): their names, fields and the two
+  calls' parameters are kept; a field may be added.
 
 ## The pieces
 

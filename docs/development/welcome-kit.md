@@ -3,8 +3,8 @@
 **Status (14 Dec 2026):** the generator (phobos-modkit 1.244.0), the News window's For modders tab and the setup cards' What it does
 lists (Framework 0.681.0), the upload history back-filled from the receipts, and the new-colony settings page (Framework 0.682.0) are
 built, and so is the first-steps letter (Framework 0.683.0, with first steps for nine of our ten mods). The modders' guide
-(`docs/modding/welcome-kit.md`) and example mod (`examples/DthorgaWelcomeExample`) are written; the kit's names are not yet promised on
-the stability page (a decision card).
+(`docs/modding/welcome-kit.md`) and example mod (`examples/DthorgaWelcomeExample`) are written; the kit's names are promised on the
+stability page from Framework 0.685.0 (the owner's card of 14 Dec 2026, "Promise them now").
 
 ## Read this first
 
@@ -74,7 +74,7 @@ modder's) gets one page per version, the newest opening by itself.
 
 ### The new-colony page
 
-- **Where**: right after the game's storyteller page, before the world (agent's choice, on a decision card). Found by walking the chain
+- **Where**: right after the game's storyteller page, before the world (the owner's card of 14 Dec 2026, "After the storyteller, before the world"). Found by walking the chain
   the game builds; where another mod has rebuilt the steps without the game's storyteller page, nothing is added. No other active mod
   patches `Scenario.GetFirstConfigPage` (`query-patches.py who`, 14 Dec 2026).
 - **What**: the same steps and questions as the setup wizard, every question at once, as when the wizard is opened from the settings,
@@ -84,7 +84,7 @@ modder's) gets one page per version, the newest opening by itself.
 - **Buttons**: the game's own Back and Next (agent's choice: it reads as one of the game's steps), which go through the page's steps
   first; **Keep my settings** in the middle puts back anything changed and goes on.
 - **Restart**: an answer that needs a restart is greyed, with its reason in its tooltip (the UI kit's `KitChoice.Card` gained `refused`
-  for it), and the play style and a first showing skip it too (agent's choice, on a decision card).
+  for it), and the play style and a first showing skip it too (the owner's card of 14 Dec 2026, "Greyed, with the reason").
 - **Left behind**: choosing a scenario again builds the steps again, and the page from before puts its settings back unwritten. A player
   who changes answers here and then leaves the colony's steps for the main menu keeps those changes for the rest of that game session,
   unwritten, as the game's own settings windows would (an approximation, recorded rather than worked around).
@@ -125,7 +125,8 @@ modder's) gets one page per version, the newest opening by itself.
 The generator's core is game-free: a next game needs its own renderer beside `games/rimworld/welcome.py` (Project Zomboid's PhobosLib
 would take a Lua table), and its catalogue's `"welcome": true`. The in-game parts are each game's own.
 
-## Open choices
+## Choices settled
 
-On `config/decisions.json`: the kit's name, where the new-colony page sits, how answers needing a restart show there, and when the
-kit's names are promised to other modders.
+All four, by the owner's cards of 14 Dec 2026, each the agent's lean: the name **the D'thorga welcome kit**; the new-colony page
+**after the storyteller, before the world**; answers needing a restart **greyed, with the reason**; and the kit's names **promised
+now**, on the stability page from Framework 0.685.0.
