@@ -43,7 +43,8 @@ public class CompSatelliteDazzler : ThingComp
     {
         base.CompTickRare();
         if (power == null) return;
-        blinding = Watchers.Overhead.FirstOrDefault(each => each.Home == parent.Map).Satellite;
+        // Under a roof it cannot blind anything, so it draws only its idle power (it drew its full power during every pass before).
+        blinding = parent.Position.Roofed(parent.Map) ? null : Watchers.Overhead.FirstOrDefault(each => each.Home == parent.Map).Satellite;
         power.PowerOutput = -(blinding != null ? Props.activeWatts : idleWatts);
     }
 

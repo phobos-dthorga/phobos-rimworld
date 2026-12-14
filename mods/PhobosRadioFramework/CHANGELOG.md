@@ -28,6 +28,8 @@ No setting is new or changed. Needs D'thorga Framework 0.688.2. Fixes from a bug
   from D'thorga Framework so that the Framework alone starts with no errors.
 - **A radio desk whose computer locks up from RF in the radio room no longer leaves a blank line in its details**, which the game
   logged as an error each time it was shown.
+- **A satellite dazzler under a roof draws only its idle power**: it cannot blind anything there, but drew its full 6 kW through
+  every hostile pass.
 
 ### Save compatibility
 
