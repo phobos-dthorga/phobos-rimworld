@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.691.1] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Big news opens by itself on the main menu again.** It was looked for before the game had made the main menu, so it never opened;
+  only the News button showed it. The setup wizard had the same fault and now opens on the main menu when it has something new to ask.
+
 ## [0.691.0] - 2026-12-15 - Draft
 
 No setting is new; the description of Air defences sometimes fire at friends by mistake is new (default still off).

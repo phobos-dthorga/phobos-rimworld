@@ -112,9 +112,5 @@ public static class ModNews
         Application.OpenURL(link.url);
     }
 
-    /// <summary>Whether the game was started for one of the tools' runs, which want the main menu to themselves.</summary>
-    static bool StartedForARun() =>
-        GenCommandLine.TryGetCommandLineArg(Runs.GameRuns.Argument, out _)
-        || GenCommandLine.TryGetCommandLineArg(Kit.KitPictures.Argument, out _)
-        || GenCommandLine.TryGetCommandLineArg(Setup.SetupPictures.Argument, out _);
+    static bool StartedForARun() => Runs.GameRuns.StartedForARun();
 }

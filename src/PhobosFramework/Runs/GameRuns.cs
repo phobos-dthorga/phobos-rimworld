@@ -41,6 +41,15 @@ public static class GameRuns
 
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Runs");
 
+    /// <summary>
+    /// Whether the game was started for one of the tools' runs (this harness, the kit's pictures or the setup wizard's), which want the
+    /// main menu to themselves and must not count the player's news or wizard pages as seen.
+    /// </summary>
+    public static bool StartedForARun() =>
+        GenCommandLine.TryGetCommandLineArg(Argument, out _)
+        || GenCommandLine.TryGetCommandLineArg(KitPictures.Argument, out _)
+        || GenCommandLine.TryGetCommandLineArg(Setup.SetupPictures.Argument, out _);
+
     static GameRuns()
     {
         if (!GenCommandLine.TryGetCommandLineArg(Argument, out string value) || value.NullOrEmpty()) return;

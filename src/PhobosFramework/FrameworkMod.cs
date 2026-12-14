@@ -304,7 +304,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.691.0";
+    public const string ModVersion = "0.691.1";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -341,8 +341,21 @@ public class FrameworkMod : SettingsBookMod
         // Framework 0.610.0: the mods' news, worked out before the wizard looks (a new install counts it all as read), and shown once the
         // wizard is out of the way: now, or as it closes.
         LongEventHandler.ExecuteWhenFinished(News.ModNews.AtStartup);
-        LongEventHandler.ExecuteWhenFinished(Setup.SetupWizard.OpenIfDue);
-        LongEventHandler.ExecuteWhenFinished(News.ModNews.ShowWaiting);
+        // Framework 0.691.1: these run when loading the Defs ends, before the game builds the main menu's window list, so the wizard and
+        // the news waited for the menu to settle there, or neither ever opened by itself.
+        LongEventHandler.ExecuteWhenFinished(() => Find.Root.StartCoroutine(OpenAtMainMenu()));
+    }
+
+    /// <summary>
+    /// Once the main menu is up and settled: the setup wizard if it is due, then the news, now or as the wizard closes. A game started for
+    /// one of the tools' runs opens neither. A game started straight into a save drops this with the main menu's scene.
+    /// </summary>
+    static System.Collections.IEnumerator OpenAtMainMenu()
+    {
+        yield return Kit.KitPictures.SettleAtMainMenu();
+        if (Runs.GameRuns.StartedForARun()) yield break;
+        Setup.SetupWizard.OpenIfDue();
+        News.ModNews.ShowWaiting();
     }
 
     /// <summary>The Framework's settings the setup wizard offers (Framework 0.362.0), with the labels its settings window shows.</summary>
