@@ -143,7 +143,7 @@
     <description>Workbenches, metals, stone and chemistry: what other things are made from.</description>
     <iconThing>ComponentIndustrial</iconThing>
     <order>70</order>
-    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li><li>PhobosResearch_CrudeDistillation</li><li>PhobosResearch_LimeBurning</li><li>PhobosResearch_NitrogenFixing</li><li>PhobosResearch_WorksRefinement</li><li>PhobosResearch_RocketPropellants</li><li>PhobosResearch_AirPurification</li><li>PhobosRadio_Duplicating</li></projects>
+    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li><li>PhobosResearch_CrudeDistillation</li><li>PhobosResearch_LimeBurning</li><li>PhobosResearch_NitrogenFixing</li><li>PhobosResearch_WorksRefinement</li><li>PhobosResearch_RocketPropellants</li><li>PhobosResearch_AirPurification</li></projects>
     <commonality>1.1</commonality>
     <hills>1.8</hills>
     <figure>Scatter</figure>
@@ -203,7 +203,7 @@
     <description>Radio, radar, sensors, and machines that reckon.</description>
     <iconThing>ComponentSpacer</iconThing>
     <order>100</order>
-    <projects><li>TubeTelevision</li><li>FlatscreenTelevision</li><li>MicroelectronicsBasics</li><li>GroundPenetratingScanner</li><li>LongRangeMineralScanner</li><li>MultiAnalyzer</li><li>ShipComputerCore</li><li>PhobosRadio_LocalRadio</li><li>PhobosRadio_HfRadio</li><li>PhobosRadio_HfData</li><li>PhobosRadio_SoftwareRadio</li><li>PhobosRadio_FrequencyHopping</li><li>PhobosRadio_LinearAmplifiers</li><li>PhobosRadio_HighPowerAmplifiers</li><li>PhobosRadio_Microwave</li><li>PhobosRadio_LaserLinks</li><li>PhobosRadio_AdaptiveArrays</li><li>PhobosRadio_Superconducting</li><li>PhobosRadio_Radar</li><li>PhobosRadio_LongRangeRadar</li><li>PhobosRadio_OverTheHorizonRadar</li><li>PhobosRadio_SpaceSurveillance</li><li>PhobosRadio_PhasedArray</li><li>PhobosRadio_Computers</li><li>PhobosRadio_Servers</li><li>PhobosRadio_DiskArrays</li><li>PhobosRadio_NeuralPictureAnalysis</li><li>PhobosRadio_PictureFusion</li><li>PhobosRadio_PersonaCoreAnalyst</li><li>PhobosRadio_TrackPrediction</li><li>PhobosRadio_SubpersonaOperators</li><li>PhobosRadio_PersonaRestraints</li><li>PhobosRadio_GreatTelescopes</li><li>PhobosRadio_ValleyTelescope</li><li>PhobosRadio_ReconHeat</li><li>PhobosRadio_ReconRadar</li><li>PhobosRadio_ReconSignals</li><li>PhobosRadio_Typewriting</li><li>PhobosRadio_RotaryPrinting</li><li>PhobosRadio_Statecraft</li><li>PhobosRadio_RemoteVehicles</li><li>PhobosResearch_OspreyInfraredJammer</li><li>PhobosResearch_OspreyTerrainRadar</li><li>PhobosResearch_Hydrophones</li><li>PhobosResearch_ActiveSonar</li><li>PhobosResearch_SensorRefit</li><li>PhobosResearch_MarineScience</li><li>PhobosResearch_AdvancedMarineScience</li></projects>
+    <projects><li>TubeTelevision</li><li>FlatscreenTelevision</li><li>MicroelectronicsBasics</li><li>GroundPenetratingScanner</li><li>LongRangeMineralScanner</li><li>MultiAnalyzer</li><li>ShipComputerCore</li><li>PhobosRadio_LocalRadio</li><li>PhobosRadio_HfRadio</li><li>PhobosRadio_HfData</li><li>PhobosRadio_SoftwareRadio</li><li>PhobosRadio_FrequencyHopping</li><li>PhobosRadio_LinearAmplifiers</li><li>PhobosRadio_HighPowerAmplifiers</li><li>PhobosRadio_Microwave</li><li>PhobosRadio_LaserLinks</li><li>PhobosRadio_AdaptiveArrays</li><li>PhobosRadio_Superconducting</li><li>PhobosRadio_Radar</li><li>PhobosRadio_LongRangeRadar</li><li>PhobosRadio_OverTheHorizonRadar</li><li>PhobosRadio_SpaceSurveillance</li><li>PhobosRadio_PhasedArray</li><li>PhobosRadio_Computers</li><li>PhobosRadio_Servers</li><li>PhobosRadio_DiskArrays</li><li>PhobosRadio_NeuralPictureAnalysis</li><li>PhobosRadio_PictureFusion</li><li>PhobosRadio_PersonaCoreAnalyst</li><li>PhobosRadio_TrackPrediction</li><li>PhobosRadio_SubpersonaOperators</li><li>PhobosRadio_PersonaRestraints</li><li>PhobosRadio_GreatTelescopes</li><li>PhobosRadio_ValleyTelescope</li><li>PhobosRadio_ReconHeat</li><li>PhobosRadio_ReconRadar</li><li>PhobosRadio_ReconSignals</li><li>PhobosRadio_RemoteVehicles</li><li>PhobosResearch_OspreyInfraredJammer</li><li>PhobosResearch_OspreyTerrainRadar</li><li>PhobosResearch_Hydrophones</li><li>PhobosResearch_ActiveSonar</li><li>PhobosResearch_SensorRefit</li><li>PhobosResearch_MarineScience</li><li>PhobosResearch_AdvancedMarineScience</li></projects>
     <leastTech>Industrial</leastTech>
     <hills>1.2</hills>
     <figure>Scatter</figure>
@@ -273,6 +273,28 @@
     </tests>
     <measures><li>how many stopped to look</li><li>how long they listened</li><li>beauty of the room</li><li>pieces sold</li></measures>
     <against><li>hours of work</li><li>hands at work</li><li>size of the piece</li><li>light in the room</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <!--
+    Letters and statecraft (Radio 0.472.0, the owner's card of 14 Dec 2026, "A new field: letters and statecraft"): printing, newspapers, books and the
+    running of a state. Agent-authored, for the owner's review. Its words take care too: "printing", never "print", which would find the nutrient paste
+    printer; never "archive", which would find The Dead Man's Switch's archive caskets; never "law", which would find lawns.
+  -->
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldLetters</defName>
+    <label>letters and statecraft</label>
+    <description>Writing, printing and the news, books and the keeping of records, and the running of a state: laws, tithes and envoys.</description>
+    <iconThing>TextBook</iconThing>
+    <order>87</order>
+    <commonality>0.9</commonality>
+    <figure>Bars</figure>
+    <projects><li>PhobosRadio_Typewriting</li><li>PhobosRadio_Duplicating</li><li>PhobosRadio_RotaryPrinting</li><li>PhobosRadio_Statecraft</li></projects>
+    <tests>
+      <li><words><li>printing</li><li>newspaper</li><li>typewrit</li><li>stencil</li><li>duplicat</li><li>bookcase</li><li>bookshel</li><li>library</li><li>lectern</li><li>writing desk</li><li>scribe</li><li>calligraph</li><li>parchment</li><li>statecraft</li><li>diploma</li><li>embassy</li><li>envoy</li><li>govern</li><li>politic</li><li>parliament</li><li>senate</li><li>legislat</li><li>bureaucra</li><li>administrat</li><li>census</li><li>tithe</li><li>taxation</li><li>courthouse</li><li>ballot</li><li>constitution</li></words><weight>1.5</weight></li>
+    </tests>
+    <measures><li>copies sold</li><li>share who can read</li><li>letters answered</li><li>tithes gathered</li></measures>
+    <against><li>price of a copy</li><li>size of the print run</li><li>distance from the seat of rule</li><li>clerks at work</li></against>
   </Phobos.Radio.JointFieldDef>
 
   <Phobos.Radio.JointFieldDef>

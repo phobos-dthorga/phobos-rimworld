@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.472.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **Towns may be good at letters and statecraft, a new field of joint research** (the owner's card of 14 Dec 2026): printing and the
+  news, books and records, and the running of a state. Typewriting, duplicating, rotary printing and statecraft are in it, and other
+  mods' printing presses, bookcases, libraries and government research find it by themselves. Its figures and words are the
+  agent's, for the owner's review.
+
+### Save compatibility
+
+- Safe both ways. What a town is good at is not saved, so after the update some towns are good at different fields.
+
 ## [0.471.1] - 2026-12-14 - Draft
 
 No setting is new or changed.

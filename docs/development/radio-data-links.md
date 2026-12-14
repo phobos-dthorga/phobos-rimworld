@@ -24,7 +24,7 @@ owner's hard-core mode, then slice 6. **Joint research with friendly towns** (ro
 **and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
 **and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road;
 **and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord;
-**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); **and every project in a field, with research beyond every town shared by the best**, in 0.382.0 ([as built](#every-project-in-a-field-and-research-beyond-every-town-as-built-radio-framework-03820-10-dec-2026)). Rows
+**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); **and every project in a field, with research beyond every town shared by the best**, in 0.382.0 ([as built](#every-project-in-a-field-and-research-beyond-every-town-as-built-radio-framework-03820-10-dec-2026)); **our own projects pinned, and a fifteenth field, letters and statecraft**, in 0.471.1 and 0.472.0 (14 Dec 2026, [DL87 and DL88](#our-own-projects-pinned-and-a-fifteenth-field-14-dec-2026)). Rows
 DL75, DL76 and DL78 to DL80 wait for the owner to pick from.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
@@ -1529,6 +1529,22 @@ strategic weapons**, Vacuum energy and Atomic annihilation among them.
 **A direction, not built (DL86, the owner's of 10 Dec 2026)**: "introduce subterfuge and the like to steal from those that are Archotech, such as the Mech-related factions". Research no
 town can share might instead be **taken**: a hacked mechanoid relay or a captured core read at a bench, a spy among a hostile faction's researchers, signals from an archotech structure
 recorded and worked through. It needs its own design (what is risked, who notices, what a failure costs, its own setting by risk grade) and waits for the owner's word.
+
+### Our own projects pinned, and a fifteenth field (14 Dec 2026)
+
+The owner's report of 14 Dec 2026: crude distillation was shown as food and drink. Nothing it unlocks says a field the tests can read, so its name was read, and
+food's "distill" found it. Much of what our projects unlock (vehicle fittings, upgrade trees, building upgrades) is not a thing, floor or recipe, so the same could
+befall most of ours.
+
+| Row | As built | Owner's choice |
+| --- | --- | --- |
+| DL87 | **Every project of ours is pinned** to a field by name, as the game's are (Radio 0.471.1): 105 of them. `scripts/check-research.py` fails the gate on one left unpinned. Food looks for "distiller", making for "distillation", "kiln" and "petro" | The report; which field each is in is the agent's [A] |
+| DL88 | **A fifteenth field, letters and statecraft** (Radio 0.472.0): printing, newspapers, books and records, and running a state. Typewriting, duplicating, rotary printing and statecraft are pinned to it; its words find other mods' presses, bookcases, libraries and government research | By card, 14 Dec 2026: "A new field: letters and statecraft", and "there's quite a few mods which make use of that now too" |
+
+- **The agent's choices, for the owner to revise** [A]: the field's commonality (0.9), no land weights and no least tech level (a tribe keeps laws too), the textbook as its
+  icon, no samples, its words, measures and against; duplicating moved there from making with the other three, as the step between typewriting and the press.
+- **Cost**: none new. One more field in the same passes, each answer kept, none saved.
+- **Risk**: none. No setting is added; nothing about a field is saved, so a town good at three fields may be good at a different three after the update.
 
 ## The cards as put
 
