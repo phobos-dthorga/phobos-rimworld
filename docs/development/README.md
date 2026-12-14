@@ -137,7 +137,7 @@ research or design with nothing built; **living** means kept current by every ch
 ### Submarines and long range
 
 - [The submersibles framework](submarine-framework.md) (9 Nov 2026): diving, the reserve, and what still reaches a hull. Built.
-- [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a large missile boat with rooms that close, her own mod; hub, SB1 to SB73. Design only.
+- [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a large missile boat with rooms that close, her own mod; hub, SB1 to SB74. Design only.
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
 - [Air-defence tie-ins](air-defence-tie-ins.md) (13 Nov 2026): IRBM's and The Dead Man's Switch's radars against our aircraft. Partly built.
