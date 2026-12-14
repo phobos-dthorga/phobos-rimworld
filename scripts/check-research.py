@@ -147,9 +147,11 @@ def game_shareable(game):
 JOINT_FIELDS = Path('PhobosRadioFramework') / 'Common' / 'Defs' / 'Radio' / 'JointFields.xml'
 
 
-def joint_field_errors(mods_dir, shareable):
+def joint_field_errors(mods_dir, shareable, ours):
     """Every project of the game and its expansions is pinned to one field of joint research, once (Radio 0.382.0, the owner's choice of 10 Dec 2026:
-    vanilla is always a given), and every pin there names one of them, so a misspelt pin is caught."""
+    vanilla is always a given), and so is every project of ours (Radio 0.471.1: much of what ours unlock is not a thing the field tests can read, and crude
+    distillation was read as food by its name). Every pin names one of them, so a misspelt pin is caught. shareable is None without an installed game: then
+    only our own projects are held."""
     path = mods_dir / JOINT_FIELDS
     root = parse(path) if path.is_file() else None
     if root is None:
@@ -162,10 +164,12 @@ def joint_field_errors(mods_dir, shareable):
             if project in pinned:
                 errors.append(f'joint research: {project} is pinned to both {pinned[project]} and {name}')
             pinned.setdefault(project, name)
-            if project not in shareable:
-                errors.append(f'joint research: {name} pins {project}, which is not research the game or its expansions define')
-    for project in sorted(shareable - pinned.keys()):
+            if project not in ours and shareable is not None and project not in shareable:
+                errors.append(f'joint research: {name} pins {project}, which is not research ours, the game or its expansions define')
+    for project in sorted((shareable or set()) - pinned.keys()):
         errors.append(f'joint research: the game\'s {project} is pinned to no field in {JOINT_FIELDS.as_posix()}')
+    for project in sorted(ours - pinned.keys()):
+        errors.append(f'joint research: our {project} is pinned to no field in {JOINT_FIELDS.as_posix()}')
     return errors
 
 
@@ -353,9 +357,8 @@ def main(argv=None):
     if known is None:
         print('No installed game found: hard requirements were not compared with the game\'s research, nor joint research\'s fields with it.')
     errors = check(Path(args.mods), known)
-    shareable = game_shareable(game)
-    if shareable is not None:
-        errors.extend(joint_field_errors(Path(args.mods), shareable))
+    projects, _, _ = read_mods(Path(args.mods))
+    errors.extend(joint_field_errors(Path(args.mods), game_shareable(game), {project.name for project in projects}))
     for error in errors:
         print(error)
     print(f'{len(errors)} problem(s) in the research tree.')

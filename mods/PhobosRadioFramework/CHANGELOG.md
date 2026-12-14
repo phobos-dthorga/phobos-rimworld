@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.471.1] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Joint research puts our own projects in the fields a person would look for** (the owner's report of 14 Dec 2026: crude
+  distillation was shown as food and drink). Every one of our 105 projects now has its field by name, as the game's do, since much
+  of what ours unlock (vehicle fittings, upgrade trees, building upgrades) says nothing the field tests can read. Which field each
+  is in is the agent's choice, for the owner's review.
+- **Other mods' distilling research is no longer taken for food**: food and drink looks for a distiller, a still for spirits, and
+  making and materials for distillation, kilns and petroleum.
+- For modders: the research check refuses a project of ours that has no field.
+
+### Save compatibility
+
+- Safe both ways. Nothing about a project's field is saved.
+
 ## [0.471.0] - 2026-12-14 - Draft
 
 A setting is new: Researchers read copied schematics at work, in Data links, off. Needs D'thorga Framework 0.685.0.

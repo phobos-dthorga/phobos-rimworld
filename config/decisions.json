@@ -1,4 +1,19 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "joint-field-letters",
+      "question": "Which joint research field should typewriting, rotary printing and statecraft be in?",
+      "context": "Radio 0.471.1 pins every project of ours to a field. These three fit no field well: they are now under signals and computing, as the nearest (passing word on). Marine science and advanced marine science sit there too, for their instruments.",
+      "options": [
+        {"id": "signals", "label": "Keep them in signals and computing", "detail": "No new field; towns good at radio are good at the press too"},
+        {"id": "new-field", "label": "A new field: letters and statecraft", "detail": "Printing, newspapers, records and running a state; a fifteenth field towns may be good at"},
+        {"id": "arts", "label": "Arts and music for printing, signals for statecraft", "detail": "The press as a craft"}
+      ],
+      "lean": "new-field",
+      "why": "Statecraft and the press are a real field of their own, and other mods' printing and government research would find it by its words too",
+      "from": "mods/PhobosRadioFramework/Common/Defs/Radio/JointFields.xml",
+      "asked": "2026-12-14"
+    }
+  ]
 }

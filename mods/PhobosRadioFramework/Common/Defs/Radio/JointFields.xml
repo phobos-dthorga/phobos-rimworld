@@ -12,6 +12,9 @@
 
     projects (since 0.382.0) pins research by name, whatever it unlocks: every project of the game and its expansions is pinned, so they are always where
     a person would look for them (scripts/check-research.py holds this). A modder may pin their own the same way, in a patch.
+    Every project of ours is pinned too (Radio 0.471.1), since much of what ours unlock (vehicle fittings, upgrade trees, building upgrades) is not a thing,
+    floor or recipe the tests can read; check-research.py refuses one of ours left unpinned. Which field each of ours is in is the agent's choice, for the
+    owner's review. "distiller" (a still for spirits), never "distill", in food and drink: "distill" also found crude distillation.
 
     commonality and the land's weights say how often a town has the field: cold (below freezing on average), hot (above 25 degrees), coast, hills (large or
     more) and fertile (a growing season of most of the year). leastTech is the tech level a town's faction needs.
@@ -26,7 +29,7 @@
     <description>Crops, soil, and the keeping of animals.</description>
     <iconThing>RawPotatoes</iconThing>
     <order>10</order>
-    <projects><li>Cocoa</li><li>Devilstrand</li><li>TreeSowing</li><li>Hydroponics</li><li>Fishing</li></projects>
+    <projects><li>Cocoa</li><li>Devilstrand</li><li>TreeSowing</li><li>Hydroponics</li><li>Fishing</li><li>PhobosResearch_MechanisedHarvesting</li><li>PhobosResearch_WideFronts</li><li>PhobosResearch_GrainStorage</li><li>PhobosResearch_TillageAndSowing</li></projects>
     <commonality>1.2</commonality>
     <fertile>2</fertile>
     <cold>0.6</cold>
@@ -46,14 +49,14 @@
     <description>Cooking, brewing, and keeping food from spoiling.</description>
     <iconThing>MealFine</iconThing>
     <order>20</order>
-    <projects><li>Brewing</li><li>Pemmican</li><li>PackagedSurvivalMeal</li><li>NutrientPaste</li></projects>
+    <projects><li>Brewing</li><li>Pemmican</li><li>PackagedSurvivalMeal</li><li>NutrientPaste</li><li>PhobosResearch_FieldKitchen</li><li>PhobosResearch_FieldCatering</li></projects>
     <hot>1.4</hot>
     <coast>1.4</coast>
     <figure>Bars</figure>
     <samples><li>PlantFoodRaw</li><li>AnimalProductRaw</li><li>MeatRaw</li></samples>
     <tests>
       <li><kinds><li>Food</li></kinds><weight>1.2</weight></li>
-      <li><words><li>stove</li><li>oven</li><li>cook</li><li>kitchen</li><li>brew</li><li>ferment</li><li>wort</li><li>beer</li><li>wine</li><li>distill</li><li>butcher</li><li>nutrient</li><li>meal</li><li>bakery</li><li>canning</li><li>freezer</li><li>fridge</li><li>refrigerat</li><li>larder</li><li>grill</li><li>frying</li><li>meat drying</li><li>liquor</li><li>smoker</li></words><weight>2</weight></li>
+      <li><words><li>stove</li><li>oven</li><li>cook</li><li>kitchen</li><li>brew</li><li>ferment</li><li>wort</li><li>beer</li><li>wine</li><li>distiller</li><li>butcher</li><li>nutrient</li><li>meal</li><li>bakery</li><li>canning</li><li>freezer</li><li>fridge</li><li>refrigerat</li><li>larder</li><li>grill</li><li>frying</li><li>meat drying</li><li>liquor</li><li>smoker</li></words><weight>2</weight></li>
     </tests>
     <measures><li>days it keeps</li><li>strength of the brew</li><li>how many liked it</li><li>weight lost</li></measures>
     <against><li>salt added</li><li>warmth of the store</li><li>days left to stand</li><li>size of the batch</li></against>
@@ -65,7 +68,7 @@
     <description>Medicines and drugs, surgery, and parts for the body.</description>
     <iconThing>MedicineIndustrial</iconThing>
     <order>30</order>
-    <projects><li>Bionics</li><li>Cryptosleep</li><li>DrugProduction</li><li>GoJuiceProduction</li><li>HospitalBed</li><li>MedicineProduction</li><li>PenoxycylineProduction</li><li>Prosthetics</li><li>PsychiteRefining</li><li>PsychoidBrewing</li><li>VitalsMonitor</li><li>WakeUpProduction</li><li>Deathrest</li><li>FertilityProcedures</li><li>ToxFiltration</li><li>ArtificialMetabolism</li><li>CircadianInfluence</li><li>FleshShaping</li><li>HealingFactors</li><li>MolecularAnalysis</li><li>SkinHardening</li><li>SpecializedLimbs</li><li>VenomSynthesis</li><li>Bioregeneration</li><li>Biosculpting</li></projects>
+    <projects><li>Bionics</li><li>Cryptosleep</li><li>DrugProduction</li><li>GoJuiceProduction</li><li>HospitalBed</li><li>MedicineProduction</li><li>PenoxycylineProduction</li><li>Prosthetics</li><li>PsychiteRefining</li><li>PsychoidBrewing</li><li>VitalsMonitor</li><li>WakeUpProduction</li><li>Deathrest</li><li>FertilityProcedures</li><li>ToxFiltration</li><li>ArtificialMetabolism</li><li>CircadianInfluence</li><li>FleshShaping</li><li>HealingFactors</li><li>MolecularAnalysis</li><li>SkinHardening</li><li>SpecializedLimbs</li><li>VenomSynthesis</li><li>Bioregeneration</li><li>Biosculpting</li><li>PhobosResearch_PipedOxygen</li><li>PhobosResearch_BasicClinicalKit</li><li>PhobosResearch_Respiratory</li><li>PhobosResearch_Bronchodilators</li><li>PhobosResearch_Anaesthesia</li><li>PhobosResearch_BurnCare</li><li>PhobosResearch_RadiationMedicine</li><li>PhobosResearch_Vaccines</li><li>PhobosResearch_MarrowStimulants</li></projects>
     <commonality>1.1</commonality>
     <figure>Curve</figure>
     <samples><li>Medicine</li><li>Drugs</li></samples>
@@ -84,7 +87,7 @@
     <description>Weapons, ammunition, turrets, and what keeps people out.</description>
     <iconThing>Gun_Revolver</iconThing>
     <order>40</order>
-    <projects><li>BlowbackOperation</li><li>ChargedShot</li><li>FoamTurret</li><li>GasOperation</li><li>Greatbow</li><li>GunTurrets</li><li>Gunsmithing</li><li>HeavyTurrets</li><li>IEDs</li><li>LongBlades</li><li>Mortars</li><li>MultibarrelWeapons</li><li>PrecisionRifling</li><li>RecurveBow</li><li>RocketswarmLauncher</li><li>SniperTurret</li><li>SmokepopBelt</li><li>ToxGas</li><li>BeamWeapons</li><li>HunterDrones</li><li>CompactWeaponry</li><li>Gunlink</li><li>TurretPack</li></projects>
+    <projects><li>BlowbackOperation</li><li>ChargedShot</li><li>FoamTurret</li><li>GasOperation</li><li>Greatbow</li><li>GunTurrets</li><li>Gunsmithing</li><li>HeavyTurrets</li><li>IEDs</li><li>LongBlades</li><li>Mortars</li><li>MultibarrelWeapons</li><li>PrecisionRifling</li><li>RecurveBow</li><li>RocketswarmLauncher</li><li>SniperTurret</li><li>SmokepopBelt</li><li>ToxGas</li><li>BeamWeapons</li><li>HunterDrones</li><li>CompactWeaponry</li><li>Gunlink</li><li>TurretPack</li><li>PhobosResearch_TruckGuns</li><li>PhobosResearch_RemoteWeaponStation</li><li>PhobosResearch_OspreyRampGun</li><li>PhobosResearch_OspreyBellyGun</li><li>PhobosRadio_RemoteTurrets</li><li>PhobosRadio_AirDefence</li><li>PhobosRadio_MediumAirDefence</li><li>PhobosRadio_LongAirDefence</li></projects>
     <hills>1.3</hills>
     <figure>Scatter</figure>
     <tests>
@@ -140,7 +143,7 @@
     <description>Workbenches, metals, stone and chemistry: what other things are made from.</description>
     <iconThing>ComponentIndustrial</iconThing>
     <order>70</order>
-    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li></projects>
+    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li><li>PhobosResearch_CrudeDistillation</li><li>PhobosResearch_LimeBurning</li><li>PhobosResearch_NitrogenFixing</li><li>PhobosResearch_WorksRefinement</li><li>PhobosResearch_RocketPropellants</li><li>PhobosResearch_AirPurification</li><li>PhobosRadio_Duplicating</li></projects>
     <commonality>1.1</commonality>
     <hills>1.8</hills>
     <figure>Scatter</figure>
@@ -149,7 +152,7 @@
     <tests>
       <li><kinds><li>Bench</li></kinds><weight>1</weight></li>
       <li><categories><li>ResourcesRaw</li><li>Manufactured</li></categories><designations><li>Production</li></designations><weight>0.8</weight></li>
-      <li><words><li>smelt</li><li>machining</li><li>fabricat</li><li>forge</li><li>smith</li><li>refin</li><li>drill</li><li>mining</li><li>quarry</li><li>furnace</li><li>foundry</li><li>chemical</li><li>assembl</li><li>conveyor</li><li>factory</li><li>stonecut</li></words><weight>1.2</weight></li>
+      <li><words><li>smelt</li><li>machining</li><li>fabricat</li><li>forge</li><li>smith</li><li>refin</li><li>drill</li><li>mining</li><li>quarry</li><li>furnace</li><li>foundry</li><li>chemical</li><li>assembl</li><li>conveyor</li><li>factory</li><li>stonecut</li><li>distillation</li><li>kiln</li><li>petro</li></words><weight>1.2</weight></li>
     </tests>
     <measures><li>strength</li><li>parts an hour</li><li>share wasted</li><li>purity</li></measures>
     <against><li>heat of the furnace</li><li>carbon added</li><li>speed of the lathe</li><li>size of the grain</li></against>
@@ -161,7 +164,7 @@
     <description>Houses, floors, furniture, water and everything people live with.</description>
     <iconThing>Table2x2c</iconThing>
     <order>80</order>
-    <projects><li>Autodoors</li><li>CarpetMaking</li><li>ColoredLights</li><li>ComplexFurniture</li><li>MoisturePump</li><li>SterileMaterials</li><li>HeavyBridges</li><li>SecurityDoor</li><li>Firefoam</li></projects>
+    <projects><li>Autodoors</li><li>CarpetMaking</li><li>ColoredLights</li><li>ComplexFurniture</li><li>MoisturePump</li><li>SterileMaterials</li><li>HeavyBridges</li><li>SecurityDoor</li><li>Firefoam</li><li>PhobosResearch_FieldAblutions</li></projects>
     <figure>Bars</figure>
     <samples><li>StoneBlocks</li><li>ResourcesRaw</li></samples>
     <tests>
@@ -179,7 +182,7 @@
     <description>Vehicles, aircraft, ships, and machines that walk by themselves.</description>
     <iconThing>Chemfuel</iconThing>
     <order>90</order>
-    <projects><li>TransportPod</li><li>BasicMechtech</li><li>StandardMechtech</li><li>HighMechtech</li><li>UltraMechtech</li></projects>
+    <projects><li>TransportPod</li><li>BasicMechtech</li><li>StandardMechtech</li><li>HighMechtech</li><li>UltraMechtech</li><li>PhobosResearch_MechVehicleLink</li><li>PhobosResearch_VehicleParts</li><li>PhobosResearch_VehicleElectrics</li><li>PhobosResearch_VehicleTuning</li><li>PhobosResearch_HeavyDutyParts</li><li>PhobosResearch_VehicleDepot</li><li>PhobosResearch_BoosterPacks</li><li>PhobosResearch_VehicleAutonomy</li><li>PhobosResearch_Turbines</li><li>PhobosResearch_ArticulatedTractors</li><li>PhobosResearch_Tipper</li><li>PhobosResearch_Tanker</li><li>PhobosResearch_GeneratorSet</li><li>PhobosResearch_DrillRig</li><li>PhobosResearch_SurveyTruck</li><li>PhobosResearch_TruckArmour</li><li>PhobosResearch_HeavyTruckArmour</li><li>PhobosResearch_Trailers</li><li>PhobosResearch_Osprey</li><li>PhobosResearch_C27J</li><li>PhobosResearch_OspreySecondHook</li><li>PhobosResearch_OspreyArmourKit</li><li>PhobosResearch_OspreyInletBarrier</li><li>PhobosResearch_SubmersibleHull</li><li>PhobosResearch_SeabedRunningGear</li><li>PhobosResearch_LaboratoryRefit</li></projects>
     <leastTech>Industrial</leastTech>
     <coast>1.3</coast>
     <figure>Curve</figure>
@@ -200,7 +203,7 @@
     <description>Radio, radar, sensors, and machines that reckon.</description>
     <iconThing>ComponentSpacer</iconThing>
     <order>100</order>
-    <projects><li>TubeTelevision</li><li>FlatscreenTelevision</li><li>MicroelectronicsBasics</li><li>GroundPenetratingScanner</li><li>LongRangeMineralScanner</li><li>MultiAnalyzer</li><li>ShipComputerCore</li></projects>
+    <projects><li>TubeTelevision</li><li>FlatscreenTelevision</li><li>MicroelectronicsBasics</li><li>GroundPenetratingScanner</li><li>LongRangeMineralScanner</li><li>MultiAnalyzer</li><li>ShipComputerCore</li><li>PhobosRadio_LocalRadio</li><li>PhobosRadio_HfRadio</li><li>PhobosRadio_HfData</li><li>PhobosRadio_SoftwareRadio</li><li>PhobosRadio_FrequencyHopping</li><li>PhobosRadio_LinearAmplifiers</li><li>PhobosRadio_HighPowerAmplifiers</li><li>PhobosRadio_Microwave</li><li>PhobosRadio_LaserLinks</li><li>PhobosRadio_AdaptiveArrays</li><li>PhobosRadio_Superconducting</li><li>PhobosRadio_Radar</li><li>PhobosRadio_LongRangeRadar</li><li>PhobosRadio_OverTheHorizonRadar</li><li>PhobosRadio_SpaceSurveillance</li><li>PhobosRadio_PhasedArray</li><li>PhobosRadio_Computers</li><li>PhobosRadio_Servers</li><li>PhobosRadio_DiskArrays</li><li>PhobosRadio_NeuralPictureAnalysis</li><li>PhobosRadio_PictureFusion</li><li>PhobosRadio_PersonaCoreAnalyst</li><li>PhobosRadio_TrackPrediction</li><li>PhobosRadio_SubpersonaOperators</li><li>PhobosRadio_PersonaRestraints</li><li>PhobosRadio_GreatTelescopes</li><li>PhobosRadio_ValleyTelescope</li><li>PhobosRadio_ReconHeat</li><li>PhobosRadio_ReconRadar</li><li>PhobosRadio_ReconSignals</li><li>PhobosRadio_Typewriting</li><li>PhobosRadio_RotaryPrinting</li><li>PhobosRadio_Statecraft</li><li>PhobosRadio_RemoteVehicles</li><li>PhobosResearch_OspreyInfraredJammer</li><li>PhobosResearch_OspreyTerrainRadar</li><li>PhobosResearch_Hydrophones</li><li>PhobosResearch_ActiveSonar</li><li>PhobosResearch_SensorRefit</li><li>PhobosResearch_MarineScience</li><li>PhobosResearch_AdvancedMarineScience</li></projects>
     <leastTech>Industrial</leastTech>
     <hills>1.2</hills>
     <figure>Scatter</figure>
@@ -245,6 +248,7 @@
     <order>45</order>
     <commonality>0.5</commonality>
     <leastTech>Industrial</leastTech>
+    <projects><li>PhobosRadio_SatelliteMissile</li><li>PhobosRadio_SatelliteDazzler</li></projects>
     <hills>1.4</hills>
     <figure>Scatter</figure>
     <samples><li>ResourcesRaw</li></samples>
@@ -283,7 +287,7 @@
     <figure>Curve</figure>
     <samples><li>ResourcesRaw</li></samples>
     <helperSkill>Construction</helperSkill>
-    <projects><li>ShipBasics</li><li>ShipCryptosleep</li><li>ShipEngine</li><li>ShipReactor</li><li>ShipSensorCluster</li><li>BasicGravtech</li><li>StandardGravtech</li><li>AdvancedGravtech</li><li>OrbitalTech</li><li>Shuttles</li></projects>
+    <projects><li>ShipBasics</li><li>ShipCryptosleep</li><li>ShipEngine</li><li>ShipReactor</li><li>ShipSensorCluster</li><li>BasicGravtech</li><li>StandardGravtech</li><li>AdvancedGravtech</li><li>OrbitalTech</li><li>Shuttles</li><li>PhobosRadio_Satellites</li><li>PhobosRadio_GeoSatellites</li><li>PhobosRadio_BigDishSatellites</li><li>PhobosRadio_OrbitTelescope</li><li>PhobosRadio_ReconSatellites</li></projects>
     <tests>
       <li><words><li>orbit</li><li>satellite</li><li>starflight</li><li>starship</li><li>spaceship</li><li>space station</li><li>gravship</li><li>grav engine</li><li>gravcore</li><li>gravfield</li><li>gravtech</li><li>shuttle</li><li>asteroid</li><li>lunar</li><li>hypersonic</li></words><weight>1.5</weight></li>
     </tests>
