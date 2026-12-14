@@ -143,7 +143,7 @@ public sealed class RoadPartyTrader : ITrader, IThingHolder, IExposable
     public RoadPartyTrader(WorldObject_PhobosRoadTraveller party) => this.party = party;
 
     internal void Choose(Faction faction) =>
-        kind = faction.def.caravanTraderKinds.NullOrEmpty() ? null : faction.def.caravanTraderKinds!.RandomElementByWeightWithFallback(static k => k?.CalculatedCommonality ?? 0f);
+        kind = Trade.CaravanKinds.Pick(faction);
 
     public TraderKindDef TraderKind => kind!;
 

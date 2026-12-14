@@ -4,6 +4,7 @@ using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Phobos.Framework.Trade;
 
 namespace Phobos.Radio.Services;
 
@@ -46,7 +47,7 @@ public static class RadioFarCalls
                 && WorldPlaces.TilesApart(map.Tile, link.Settlement.Tile) > rules.factionSearchTiles).ToList();
             if (!far.TryRandomElement(out FactionDoctorLink link)) continue;
             last = Find.TickManager.TicksGame;
-            TraderKindDef? trader = link.Faction.def.caravanTraderKinds.Where(kind => kind.requestable && kind.TitleRequiredToTrade == null).RandomElementWithFallback();
+            TraderKindDef? trader = CaravanKinds.Pick(link.Faction, static kind => kind.requestable && kind.TitleRequiredToTrade == null);
             float pick = Rand.Range(0f, NewsWeight + (trader == null ? 0f : TraderWeight) + (RadioNeighbours.On ? HelpWeight : 0f));
             // Help asks its own colonist, and its own listener: with none who could answer, they have news instead.
             if (pick >= NewsWeight + (trader == null ? 0f : TraderWeight) && RadioNeighbours.Ask(map, link, forced: false) is { } heard)

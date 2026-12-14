@@ -15,6 +15,7 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
 | Items lost when a building is taken down | The building held them as data, not as things | Give them back in `PostDestroy` |
 | Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
+| Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
 
 ## Red errors when another mod is missing
 
@@ -139,6 +140,26 @@ defeated factions will never see the war in which the enemy was beaten.
 end, include the final state on purpose.
 
 **Ours:** a war against a faction that was beaten down to its last town never ended in peace.
+
+## Labels written over each other
+
+**What you see.** Words in a window run into each other and can't be read, often only with long names, or in another language. Or a
+heading shows only its second line, its first lost above the bar it sits in.
+
+**Why.** Two cases, both from trusting a label to fit:
+
+- **Three labels drawn into one rect**, one anchored left, one centred and one right. Each `Widgets.Label` call draws on its own and
+  knows nothing of the others, so when the three together are wider than the rect, they are drawn over one another.
+- **A label wider than a one-line rect.** The game's labels wrap long text onto a second line, and the rect has room for one, so
+  the text spills out of it.
+
+**The fix.** Measure before drawing (`Text.CalcSize`, with the font set). When the pieces don't fit side by side, give one a line of
+its own, or cut it short (`Truncate`) and show its full text as a tooltip (`TooltipHandler.TipRegion`). Write it once, in a helper,
+and test it with a long name.
+
+**Ours:** the side view of a radio path wrote two long relay names and the distance over one another, and a section heading too
+long for its bar lost its first line. D'thorga Framework's `KitText.Spread` now sets out such a line (the middle label moves to a
+second line when there is no room), and its `KitRows.SectionBar` cuts a long heading to fit.
 
 ## Catching these before players do
 

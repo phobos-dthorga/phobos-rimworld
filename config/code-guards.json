@@ -636,6 +636,16 @@
         "assets/**/*.py"
       ],
       "except": []
+    },
+    {
+      "id": "caravan-kind-pick",
+      "rule": "Which kind of caravan a faction sends is drawn by commonality, as the game's arrivals draw it, never evenly or by hand (the owner's card of 15 Dec 2026, \"Weigh by commonality\").",
+      "use": "CaravanKinds.Pick (src/PhobosFramework/Trade/CaravanKinds.cs)",
+      "pattern": "caravanTraderKinds\\b[^;]*\\.(?:Try)?RandomElement",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

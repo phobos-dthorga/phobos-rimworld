@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.689.1] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **A section heading too long for its bar is cut to fit, with the whole of it in a tooltip.** It used to wrap onto a second line
+  the bar has no room for, and lose its first line: the radio path window's two direction headings did.
+
+### For modders
+
+- **For modders: KitText.Spread sets out three labels at the left, middle and right of a line**, never drawn over each other: the
+  middle one takes a second line when they do not fit, and a label cut short shows its whole text as a tooltip. KitText.SpreadHeight
+  says how tall it will be, and the game-free SpreadRule does the sums.
+
 ## [0.689.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Three merchants of our own, who carry far more of our goods than the game's traders do.
@@ -31,6 +46,8 @@ No setting is new or changed. Three merchants of our own, who carry far more of 
   PhobosTrader_PartsTraderShip, each reading our trade tags, so a good joins them by its tag.
 - **For modders: a town can keep a second shop with a PhobosTownShopDef**: a trader kind, the factions whose towns keep one, and one town
   in how many. The shop is the game's own town trader with that kind, saved with the town.
+- **For modders: CaravanKinds.Pick draws the kind of caravan a faction sends** by commonality, as the game's arrivals do; every place
+  of ours that picks one goes through it, and a code guard keeps it so.
 
 ## [0.688.4] - 2026-12-15 - Draft
 

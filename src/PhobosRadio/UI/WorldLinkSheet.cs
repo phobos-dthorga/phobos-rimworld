@@ -27,6 +27,8 @@ public static class WorldPathProfile
     private const float RightMargin = 14f;
     private const float TopMargin = 12f;
     private const float BottomMargin = 24f;
+    /// <summary>The one line of labels the bottom margin was sized for; a second line takes its height from the plot.</summary>
+    private const float LabelLine = 18f;
     private const float MinScaleMetres = 40f;
 
     private static readonly Color Background = new(0.05f, 0.06f, 0.08f);
@@ -39,7 +41,13 @@ public static class WorldPathProfile
     public static void Draw(Rect rect, WorldLinkPath path, DisplayMode depth)
     {
         Widgets.DrawBoxSolid(rect, Background);
-        var plot = new Rect(rect.x + LeftMargin, rect.y + TopMargin, rect.width - LeftMargin - RightMargin, rect.height - TopMargin - BottomMargin);
+        // Radio 0.476.1: the two ends and the distance under the picture take a second line when they would run into each other.
+        string fromLabel = WorldLinkText.EndLabel(path.A.Label, path.HeightAMetres), apart = WorldLinkText.Apart(path);
+        string toLabel = WorldLinkText.EndLabel(path.B.Label, path.HeightBMetres);
+        float plotWidth = rect.width - LeftMargin - RightMargin;
+        float labelHeight = KitText.SpreadHeight(plotWidth, fromLabel, apart, toLabel);
+        float bottom = BottomMargin - LabelLine + labelHeight;
+        var plot = new Rect(rect.x + LeftMargin, rect.y + TopMargin, plotWidth, rect.height - TopMargin - bottom);
         int between = path.Ground.Count;
         // Where each tile on the way stands, and how high its ground is drawn: the planet's bulge there, then its hills.
         float highest = Mathf.Max((float)path.HeightAMetres, (float)path.HeightBMetres);
@@ -112,14 +120,7 @@ public static class WorldPathProfile
             GUI.color = Color.white;
         }
 
-        GUI.color = Muted;
-        var labels = new Rect(plot.x, rect.yMax - 20f, plot.width, 18f);
-        Text.Anchor = TextAnchor.LowerLeft;
-        Widgets.Label(labels, WorldLinkText.EndLabel(path.A.Label, path.HeightAMetres));
-        Text.Anchor = TextAnchor.LowerCenter;
-        Widgets.Label(labels, WorldLinkText.Apart(path));
-        Text.Anchor = TextAnchor.LowerRight;
-        Widgets.Label(labels, WorldLinkText.EndLabel(path.B.Label, path.HeightBMetres));
+        KitText.Spread(new Rect(plot.x, rect.yMax - labelHeight - 2f, plot.width, labelHeight), fromLabel, apart, toLabel, Muted);
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;

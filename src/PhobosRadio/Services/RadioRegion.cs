@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.QuestGen;
 using RimWorld.Planet;
 using Verse;
+using Phobos.Framework.Trade;
 
 namespace Phobos.Radio.Services;
 
@@ -50,7 +51,7 @@ public static class RadioRegion
                 return null;
             }
             FactionDoctorLink trader = traders.RandomElement();
-            TraderKindDef kind = trader.Faction.def.caravanTraderKinds.Where(k => k.requestable).RandomElement();
+            TraderKindDef kind = CaravanKinds.Pick(trader.Faction, static k => k.requestable)!; // the list above keeps only factions with one
             var divert = (ChoiceLetter_PhobosDivertTrader)LetterMaker.MakeLetter(RadioRegionDefOf.PhobosRadio_DivertTrader);
             divert.Set(trader.Faction, trader.Settlement, kind, map, listener, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
             Find.LetterStack.ReceiveLetter(divert);

@@ -59,7 +59,7 @@ public static class TraderCalls
             parms.faction = before;
             return false;
         }
-        parms.traderKind ??= faction.def.caravanTraderKinds.TryRandomElementByWeight(kind => kind.CalculatedCommonality, out TraderKindDef picked) ? picked : null;
+        parms.traderKind ??= CaravanKinds.Pick(faction);
         if (parms.traderKind == null)
         {
             parms.faction = before;

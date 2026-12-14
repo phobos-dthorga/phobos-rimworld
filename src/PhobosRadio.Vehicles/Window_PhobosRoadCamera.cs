@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -194,11 +195,34 @@ public sealed class Window_PhobosRoadCamera : KitPanel
         Vector2 place = Find.WorldGrid.LongLatOf(convoy.Tile);
         bool shown = picture is { Shown: true };
         if (shown && (Find.TickManager.Paused || Time.realtimeSinceStartup % 1.4f < 0.9f)) Widgets.DrawBoxSolid(new Rect(text.x, text.y + 6f, 8f, 8f), Live);
-        Say(new Rect(text.x + 14f, text.y, text.width * 0.6f, 22f), TextAnchor.UpperLeft, convoy.LabelCap + ", " + vehicle.LabelShortCap);
-        Say(new Rect(text.x, text.y, text.width, 22f), TextAnchor.UpperRight, GenDate.DateFullStringWithHourAt(Find.TickManager.TicksAbs, place));
-        Say(new Rect(text.x, text.yMax - 22f, text.width, 22f), TextAnchor.LowerLeft, place.y.ToStringLatitude() + " " + place.x.ToStringLongitude());
-        if (shown) Say(new Rect(text.x, text.yMax - 22f, text.width, 22f), TextAnchor.LowerRight, "PhobosRadioRoad_Share".Translate(((float)picture!.Share).ToStringPercent().Named("SHARE")).Resolve());
-        else Say(text, TextAnchor.MiddleCenter, "PhobosRadioRoad_NoPicture".Translate());
+        // Radio 0.476.1: each line's two ends share it, never written over each other; one cut short shows all of itself as a tooltip.
+        Line(new Rect(text.x + 14f, text.y, text.width - 14f, 22f), TextAnchor.UpperLeft, TextAnchor.UpperRight,
+            convoy.LabelCap + ", " + vehicle.LabelShortCap, GenDate.DateFullStringWithHourAt(Find.TickManager.TicksAbs, place));
+        Line(new Rect(text.x, text.yMax - 22f, text.width, 22f), TextAnchor.LowerLeft, TextAnchor.LowerRight, place.y.ToStringLatitude() + " " + place.x.ToStringLongitude(),
+            shown ? "PhobosRadioRoad_Share".Translate(((float)picture!.Share).ToStringPercent().Named("SHARE")).Resolve() : null);
+        if (!shown) Say(text, TextAnchor.MiddleCenter, "PhobosRadioRoad_NoPicture".Translate());
+    }
+
+    static void Line(Rect rect, TextAnchor leftAnchor, TextAnchor rightAnchor, string left, string? right)
+    {
+        float Wide(string? words)
+        {
+            if (string.IsNullOrEmpty(words)) return 0f;
+            using (new TextBlock(GameFont.Small)) return Text.CalcSize(words).x + 1f;
+        }
+        SpreadRule.Layout layout = SpreadRule.For(rect.width, Wide(left), 0f, Wide(right));
+        Part(rect, layout.Left, leftAnchor, left);
+        Part(rect, layout.Right, rightAnchor, right);
+    }
+
+    static void Part(Rect rect, SpreadRule.Place place, TextAnchor anchor, string? words)
+    {
+        if (string.IsNullOrEmpty(words) || place.Width <= 0f) return;
+        var at = new Rect(rect.x + place.X, rect.y, place.Width, rect.height);
+        string shown;
+        using (new TextBlock(GameFont.Small)) shown = place.Cut ? words!.Truncate(place.Width) : words!;
+        Say(at, anchor, shown);
+        if (place.Cut) TooltipHandler.TipRegion(at, words);
     }
 
     static void Say(Rect rect, TextAnchor anchor, string words)

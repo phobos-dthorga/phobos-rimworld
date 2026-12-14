@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -17,7 +18,7 @@ namespace Phobos.Radio.UI;
 public static class SkySideProfile
 {
     public const float Height = 190f;
-    const float SideMargin = 44f, TopMargin = 24f, BottomMargin = 40f, LabelStrip = 24f, IconSize = 26f;
+    const float SideMargin = 44f, TopMargin = 24f, BottomMargin = 40f, LabelStrip = 24f, StripPadding = 8f, IconSize = 26f;
     /// <summary>A planet smaller than this on screen, in pixels of radius, is drawn a pixel at a time, so its edge is round.</summary>
     const double SmallPlanet = 150.0;
 
@@ -28,11 +29,14 @@ public static class SkySideProfile
     public static void Draw(Rect rect, WorldLinkPath path, SkySideView sky)
     {
         Widgets.DrawBoxSolid(rect, Background);
-        var picture = new Rect(0f, 0f, rect.width, rect.height - LabelStrip);
+        // Radio 0.476.1: the strip takes a second line when the two ends and the middle would run into each other.
+        (string from, string middle, string to) = LabelTexts(path, sky);
+        float strip = Mathf.Max(LabelStrip, KitText.SpreadHeight(rect.width - 2f * StripPadding, from, middle, to) + 6f);
+        var picture = new Rect(0f, 0f, rect.width, rect.height - strip);
         Widgets.BeginGroup(new Rect(rect.x, rect.y, picture.width, picture.height));
         try { Picture(picture, path, sky); }
         finally { Widgets.EndGroup(); }
-        Labels(new Rect(rect.x, rect.yMax - LabelStrip, rect.width, LabelStrip), path, sky);
+        Labels(new Rect(rect.x, rect.yMax - strip, rect.width, strip), from, middle, to);
         GUI.color = Color.white;
 
         string variant = sky.BothUp ? "satellites" : "ground";
@@ -116,15 +120,21 @@ public static class SkySideProfile
         Widgets.DrawBoxSolid(new Rect(at.x - 4f, at.y - 4f, 8f, 8f), Color.white);
     }
 
-    static void Labels(Rect strip, WorldLinkPath path, SkySideView sky)
+    static (string From, string Middle, string To) LabelTexts(WorldLinkPath path, SkySideView sky)
     {
-        Widgets.DrawBoxSolid(strip, Strip);
-        var inner = strip.ContractedBy(8f, 0f);
         string middle = sky.BothUp ? WorldLinkText.Apart(path)
             : "PhobosRadioWorld_SkyMiddle".Translate(WorldLinkText.Km(path.ShownMetres).Named("KM"), WorldLinkText.Degrees(sky).ToString("0").Named("DEGREES")).Resolve();
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Muted)) Widgets.Label(inner, EndLabel(path, first: true, sky.AUp));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, Muted)) Widgets.Label(inner, middle);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight, Muted)) Widgets.Label(inner, EndLabel(path, first: false, sky.BUp));
+        return (EndLabel(path, first: true, sky.AUp), middle, EndLabel(path, first: false, sky.BUp));
+    }
+
+    static void Labels(Rect strip, string from, string middle, string to)
+    {
+        Widgets.DrawBoxSolid(strip, Strip);
+        var inner = strip.ContractedBy(StripPadding, 0f);
+        // Centred down the strip, as one line or two.
+        float tall = KitText.SpreadHeight(inner.width, from, middle, to);
+        inner = new Rect(inner.x, inner.y + (inner.height - tall) / 2f, inner.width, tall);
+        KitText.Spread(inner, from, middle, to, Muted);
     }
 
     static string EndLabel(WorldLinkPath path, bool first, bool up)

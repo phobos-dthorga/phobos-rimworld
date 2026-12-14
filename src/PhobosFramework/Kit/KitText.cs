@@ -1,3 +1,4 @@
+using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
 
@@ -36,6 +37,49 @@ public static class KitText
             Widgets.Label(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, height), text);
             return height + 8f;
         }
+    }
+
+    /// <summary>
+    /// How tall a <see cref="Spread"/> line of these three labels is across <paramref name="width"/>: one line when they fit side by side,
+    /// two when the middle one goes under the ends (Framework 0.689.1). Call it before laying out what sits above, so the room is kept.
+    /// </summary>
+    public static float SpreadHeight(float width, string? left, string? middle, string? right, GameFont font = GameFont.Tiny)
+    {
+        using (new TextBlock(font))
+            return SpreadLayout(width, left, middle, right).Lines * Text.LineHeight;
+    }
+
+    /// <summary>
+    /// Three labels across the top of <paramref name="rect"/>, one at its left, one in its middle and one at its right, which never run
+    /// into each other (Framework 0.689.1; Phobos.Framework.Rules.SpreadRule sets them out): one line when they fit, else the middle one on
+    /// a second line under the ends. A label cut short for room shows its full text as a tooltip. Returns the height used.
+    /// </summary>
+    public static float Spread(Rect rect, string? left, string? middle, string? right, Color colour, GameFont font = GameFont.Tiny)
+    {
+        using (new TextBlock(font, TextAnchor.UpperLeft, colour))
+        {
+            float line = Text.LineHeight;
+            SpreadRule.Layout layout = SpreadLayout(rect.width, left, middle, right);
+            SpreadOne(rect, line, layout.Left, left, TextAnchor.UpperLeft);
+            SpreadOne(rect, line, layout.Middle, middle, TextAnchor.UpperCenter);
+            SpreadOne(rect, line, layout.Right, right, TextAnchor.UpperRight);
+            return layout.Lines * line;
+        }
+    }
+
+    static SpreadRule.Layout SpreadLayout(float width, string? left, string? middle, string? right) =>
+        SpreadRule.For(width, SpreadWidth(left), SpreadWidth(middle), SpreadWidth(right));
+
+    // A pixel more than the text measures, as the game's labels wrap a word that fills its rect exactly.
+    static float SpreadWidth(string? text) => string.IsNullOrEmpty(text) ? 0f : Text.CalcSize(text).x + 1f;
+
+    static void SpreadOne(Rect rect, float line, SpreadRule.Place place, string? text, TextAnchor anchor)
+    {
+        if (string.IsNullOrEmpty(text) || place.Width <= 0f) return;
+        var at = new Rect(rect.x + place.X, rect.y + place.Line * line, place.Width, line);
+        Text.Anchor = anchor;
+        Widgets.Label(at, place.Cut ? text!.Truncate(place.Width) : text);
+        if (place.Cut) TooltipHandler.TipRegion(at, text);
     }
 
     /// <summary>A secondary line in the quiet grey and the small font, wrapped to the width given. Returns its height.</summary>

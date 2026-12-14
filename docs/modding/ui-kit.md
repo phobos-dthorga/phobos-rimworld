@@ -32,11 +32,11 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitTab`, `KitWorldTab` | An inspector tab on the map and on the world map: a height kept above the inspect pane (`Width`, `WantedHeight`), your `DrawTab` behind the guard |
 | `KitMainTab` | A page on the bottom bar (`WantedSize`, `DrawBody`) |
 | `KitScroll` | A scroll view sized by what was drawn last frame: `Begin`, draw, `End(height)`; `InView` skips rows out of sight |
-| `KitRows` | One row look (`Row`, shaded every other row, lit when selected), `SectionBar`, `Pill`, `Tag`, `Edge`, meters, `Toggle`, `Switch`, `Tile` |
+| `KitRows` | One row look (`Row`, shaded every other row, lit when selected), `SectionBar` (a heading too long for it is cut to fit, its whole text a tooltip, from 0.689.1), `Pill`, `Tag`, `Edge`, meters, `Toggle`, `Switch`, `Tile` |
 | `KitButtons` | `ActInRow` and `Act`: a button greyed with its reason when refused; `Reason` draws the words |
 | `KitViews` | A strip of views whose choice is remembered per window or per thing until the game closes |
 | `KitTiles` | A grid of figure tiles |
-| `KitText` | `Title`, `Quiet` (the softer grey) and `Empty` ("nothing here") lines |
+| `KitText` | `Title`, `Quiet` (the softer grey) and `Empty` ("nothing here") lines; `Spread`, three labels at the left, middle and right of a line that never run into each other (the middle one takes a second line when they do not fit; `SpreadHeight` says how tall, to keep the room first), a label cut short showing its whole text as a tooltip (Framework 0.689.1) |
 | `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad` |
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |

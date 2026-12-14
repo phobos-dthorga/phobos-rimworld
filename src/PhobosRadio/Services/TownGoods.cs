@@ -266,7 +266,7 @@ public static class TownGoods
     {
         Faction faction = town.Faction;
         TraderKindDef kind = order.way == WayTruck && town.TraderKind != null ? town.TraderKind
-            : faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
+            : CaravanKinds.Pick(faction)!;
         GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
             { free = true, goodsOrder = order.id, truckFrom = order.way == WayTruck ? town : null });
     }

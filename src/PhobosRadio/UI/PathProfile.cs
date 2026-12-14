@@ -1,3 +1,4 @@
+using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
 using UnityEngine;
 using Verse;
@@ -18,6 +19,8 @@ public static class PathProfile
     private const float RightMargin = 14f;
     private const float TopMargin = 12f;
     private const float BottomMargin = 26f;
+    /// <summary>The one line of labels the bottom margin was sized for; a second line takes its height from the plot.</summary>
+    private const float LabelLine = 18f;
     private const float MinScaleMetres = 6f;
 
     private static readonly Color Background = new(0.05f, 0.06f, 0.08f);
@@ -32,8 +35,14 @@ public static class PathProfile
     public static void Draw(Rect rect, LinkPath path, LinkEvaluation link, DisplayMode depth)
     {
         Widgets.DrawBoxSolid(rect, Background);
-        var plot = new Rect(rect.x + LeftMargin, rect.y + TopMargin, rect.width - LeftMargin - RightMargin,
-            rect.height - TopMargin - BottomMargin);
+        // Radio 0.476.1: the labels under the picture take a second line, from the plot, when they would run into each other.
+        string antenna = "PhobosRadio_ProfileAntenna".Translate(path.HeightTo.ToString("0.#").Named("HEIGHT"));
+        string apart = "PhobosRadio_ProfileDistance".Translate(path.DistanceMetres.ToString("0").Named("DISTANCE"));
+        string handheld = "PhobosRadio_ProfileHandheld".Translate(path.HeightFrom.ToString("0.#").Named("HEIGHT"));
+        float plotWidth = rect.width - LeftMargin - RightMargin;
+        float labelHeight = KitText.SpreadHeight(plotWidth, antenna, apart, handheld);
+        var plot = new Rect(rect.x + LeftMargin, rect.y + TopMargin, plotWidth,
+            rect.height - TopMargin - (BottomMargin - LabelLine + labelHeight));
         var topMetres = Mathf.Max(MinScaleMetres, Mathf.Max(path.HeightFrom, path.HeightTo) + 2f);
         float Y(float metres) => plot.yMax - metres / topMetres * plot.height;
         // The station's antenna on the left: a fraction along the path from the hand-held is drawn from the right.
@@ -88,14 +97,7 @@ public static class PathProfile
 
         if (depth == DisplayMode.Engineer) DrawRunLabels(path, plot, X);
 
-        Text.Anchor = TextAnchor.LowerLeft;
-        GUI.color = Muted;
-        var labels = new Rect(plot.x, rect.yMax - 20f, plot.width, 18f);
-        Widgets.Label(labels, "PhobosRadio_ProfileAntenna".Translate(path.HeightTo.ToString("0.#").Named("HEIGHT")));
-        Text.Anchor = TextAnchor.LowerCenter;
-        Widgets.Label(labels, "PhobosRadio_ProfileDistance".Translate(path.DistanceMetres.ToString("0").Named("DISTANCE")));
-        Text.Anchor = TextAnchor.LowerRight;
-        Widgets.Label(labels, "PhobosRadio_ProfileHandheld".Translate(path.HeightFrom.ToString("0.#").Named("HEIGHT")));
+        KitText.Spread(new Rect(plot.x, rect.yMax - labelHeight - 2f, plot.width, labelHeight), antenna, apart, handheld, Muted);
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;

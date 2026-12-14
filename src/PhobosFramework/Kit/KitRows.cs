@@ -50,9 +50,52 @@ public static class KitRows
         }
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
         {
-            Widgets.Label(new Rect(x, y, width - x - badge - rightReserve - 10f, SectionHeight), "<b>" + label + "</b>");
+            // Framework 0.689.1: a label too long for the bar is cut to fit, its whole text a tooltip; it used to wrap onto a second line
+            // the bar has no room for, and lose its first.
+            var at = new Rect(x, y, width - x - badge - rightReserve - 10f, SectionHeight);
+            string shown = Bold(label, at.width, out bool cut);
+            Widgets.Label(at, shown);
+            if (cut) TooltipHandler.TipRegion(at, label);
         }
         return rect.yMax + 4f;
+    }
+
+    /// <summary><paramref name="label"/> in bold, cut short with an ellipsis where it is wider than <paramref name="room"/> in the font set
+    /// now. Measured bold, as bold text is wider than the game's own cutting allows for.</summary>
+    static string Bold(string label, float room, out bool cut)
+    {
+        // Measured once per label, width and font, not every frame; a cache, never saved, emptied when it grows past BoldCacheMost.
+        var key = (label, Mathf.Round(room), Text.Font);
+        if (BoldCache.TryGetValue(key, out (string Shown, bool Cut) known))
+        {
+            cut = known.Cut;
+            return known.Shown;
+        }
+        if (BoldCache.Count >= BoldCacheMost) BoldCache.Clear();
+        string shown = BoldUncached(label, room, out cut);
+        BoldCache[key] = (shown, cut);
+        return shown;
+    }
+
+    const int BoldCacheMost = 1000;
+    static readonly System.Collections.Generic.Dictionary<(string, float, GameFont), (string Shown, bool Cut)> BoldCache = new();
+
+    static string BoldUncached(string label, float room, out bool cut)
+    {
+        string whole = "<b>" + label + "</b>";
+        cut = room > 0f && Text.CalcSize(whole).x > room;
+        if (!cut) return whole;
+        // A label with markup of its own is left to the game's own cutting, without the bold, so this never splits one of its tags.
+        if (label.IndexOf('<') >= 0) return label.Truncate(room);
+        // The longest start that fits with its ellipsis, found by halving.
+        int fits = 0, over = label.Length;
+        while (over - fits > 1)
+        {
+            int mid = (fits + over) / 2;
+            if (Text.CalcSize("<b>" + label.Substring(0, mid).TrimEnd() + "...</b>").x <= room) fits = mid;
+            else over = mid;
+        }
+        return "<b>" + label.Substring(0, fits).TrimEnd() + "...</b>";
     }
 
     static readonly Color AlternateFill = new(1f, 1f, 1f, 0.035f);

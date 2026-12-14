@@ -69,7 +69,7 @@ public class WorldLetterOrder : WorldLetterAsks
     public override bool Begin(WorldAffair affair)
     {
         if (!RadioMod.Settings.townOrders || affair.town?.Faction is not { } faction || faction.HostileTo(Faction.OfPlayer)) return false;
-        TraderKindDef? kind = faction.def.caravanTraderKinds.RandomElementWithFallback();
+        TraderKindDef? kind = CaravanKinds.Pick(faction);
         if (GoodsWanted.Pick(kind, faction.def.techLevel, 1, Rules.townOrderMadeShare).FirstOrDefault() is not { } thing) return false;
         affair.thing = thing;
         affair.count = GoodsWanted.CountFor(thing, Rand.Range(Rules.townOrderWorthLeast, Rules.townOrderWorthMost));
@@ -119,7 +119,7 @@ public class WorldLetterOrder : WorldLetterAsks
         affair.until = affair.day;
         affair.dueAt = affair.day;
         if (answer == "collect" && affair.HomeMap is { } map && town.Faction is { } faction
-            && faction.def.caravanTraderKinds.RandomElementWithFallback() is { } kind)
+            && CaravanKinds.Pick(faction) is { } kind)
         {
             int arrive = Find.TickManager.TicksGame + (int)Math.Max(GenDate.TicksPerHour, affair.day - Now);
             GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, 0, null, affair.townName) { free = true, orderAffair = affair.id });

@@ -3,6 +3,7 @@ using Phobos.Framework.WorldMap;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Phobos.Framework.Trade;
 
 namespace Phobos.Radio.Services;
 
@@ -350,9 +351,8 @@ public static class RadioStandingOrders
         {
             Faction faction = link.Faction;
             if (RadioDiplomacy.TraderRefusal(map, faction) != null) continue;
-            List<TraderKindDef> kinds = faction.def.caravanTraderKinds.Where(kind => kind.requestable).ToList();
-            if (kinds.Count == 0) continue;
-            string reply = RadioDiplomacy.RequestTrader(caller, map, faction, kinds.RandomElement(), link, asFavour: false);
+            if (CaravanKinds.Pick(faction, static kind => kind.requestable) is not { } kind) continue;
+            string reply = RadioDiplomacy.RequestTrader(caller, map, faction, kind, link, asFavour: false);
             string text = "PhobosRadioOrders_TraderAsked".Translate(caller.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"),
                 silver.Named("SILVER"), reply.Named("REPLY")).Resolve();
             Messages.Message(text, new LookTargets(caller), MessageTypeDefOf.NeutralEvent, historical: false);

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.476.1] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.689.1.
+
+### Fixed
+
+- **Place names under a radio path's side view no longer run into each other.** With long names, such as two relay masts, the
+  distance between them moves to a line of its own under them. The same goes for the side view to a satellite and the one in a
+  map's link window.
+- **A road camera's convoy name no longer runs under the date** at the top of its picture: a long one is cut short, with the whole
+  of it in a tooltip.
+
 ## [0.476.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.689.0.
@@ -13,6 +25,11 @@ No setting is new or changed. Needs D'thorga Framework 0.689.0.
 
 - **Satellites can be bought from the parts trader's trade ship**, and from no other trader: about one visit in four it carries one
   satellite, or the missile that brings one down.
+
+### Changed
+
+- **A trader asked for by radio is each kind as often as the game sends it.** Far calls, the region's trader offers, the standing
+  order for a trader and a town's goods picked a faction's caravan kinds evenly, so a rare kind came up as often as a common one.
 
 ## [0.475.3] - 2026-12-15 - Draft
 
