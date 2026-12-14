@@ -102,4 +102,20 @@ Turn it on for a flight through neutral skies, and off again over enemy ground.<
   <PhobosThreatRoute_GoRound>Go round ({CHANCE}%)</PhobosThreatRoute_GoRound>
   <PhobosThreatRoute_Round>With nobody aboard, {VEHICLE} takes a way round to {PLACE}: the known air defences on the straight way give a {BEFORE}% chance of being hit, the way round {AFTER}%.</PhobosThreatRoute_Round>
   <PhobosThreatRoute_TurnedInFlight>An enemy radar is tracking {VEHICLE}. With nobody aboard, it turns round the air defences it knows of: a {BEFORE}% chance of being hit straight on, {AFTER}% the way round.</PhobosThreatRoute_TurnedInFlight>
+
+  <!-- A call on guard before an air defence fires (RD35, Framework 0.691.0). Agent-authored, for the owner's review. -->
+  <PhobosIff_Answered>{FACTION} at {PLACE} called the {VEHICLE} on guard ({MHZ} MHz). {WHO} answered, and they know whose it is.</PhobosIff_Answered>
+  <PhobosIff_KeptSilent>{FACTION} at {PLACE} called the {VEHICLE} on guard ({MHZ} MHz). {WHO} kept radio silence: an answer would only tell an enemy whose it is.</PhobosIff_KeptSilent>
+  <PhobosIff_Unanswered>{FACTION} at {PLACE} called the {VEHICLE} on guard ({MHZ} MHz), and nobody answered. If it looks hostile to them, they may fire.</PhobosIff_Unanswered>
+  <PhobosIff_Drowned>{FACTION} at {PLACE} tried to call the {VEHICLE} on guard ({MHZ} MHz), but jamming drowned the call. If it looks hostile to them, they may fire.</PhobosIff_Drowned>
+  <PhobosIff_LetPass>{FACTION} at {PLACE} could not tell whose the {VEHICLE} is, but it did not look hostile, so they let it pass.</PhobosIff_LetPass>
+  <PhobosIff_WhyFired>They could not tell whose it was ({UNNAMED}), and {CUE}.</PhobosIff_WhyFired>
+  <PhobosIff_WhyUnanswered>nobody answered their call on guard</PhobosIff_WhyUnanswered>
+  <PhobosIff_WhyKeptSilent>the crew kept radio silence</PhobosIff_WhyKeptSilent>
+  <PhobosIff_WhyDrowned>jamming drowned their call on guard</PhobosIff_WhyDrowned>
+  <PhobosIff_WhyOutOfReach>their call on guard did not reach it</PhobosIff_WhyOutOfReach>
+  <PhobosIff_WhyNoCall>they keep no radio on guard</PhobosIff_WhyNoCall>
+  <PhobosIff_CueJamming>it was jamming</PhobosIff_CueJamming>
+  <PhobosIff_CueClosing>it came in close</PhobosIff_CueClosing>
+  <PhobosIff_CueArmed>it is armed</PhobosIff_CueArmed>
 </LanguageData>

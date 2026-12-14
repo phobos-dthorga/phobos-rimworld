@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.478.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.691.0.
+
+### Added
+
+- **Towns call aircraft on guard, and somebody must answer.** The call goes from the town's radio to the aircraft's on 121.5 or
+  243.0 MHz, by the same link sum as every contact, so distance, hills and jamming count. A colonist aboard answers; with nobody
+  aboard, whoever keeps radio watch at home, or a station's subpersona operator, answers through the aircraft's radio, and if
+  nobody can, the best colonist is sent to a radio desk.
+- **Your own missile batteries call friends on guard as they fly in**, when a station with the aviation transceiver has somebody,
+  or its subpersona, on radio watch, and then never fire at them.
+
+### For modders
+
+- **For modders: a band's guardMHz names its guard frequency**, and LinkBudgetService.EvaluateGuard sums a call on those bands only.
+
 ## [0.477.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.690.0.

@@ -8,7 +8,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
+[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). **RD14's batteries on a town's own map are built** (Radio 0.453.0, [as built](#rd14-on-the-map-as-built-radio-04530-framework-06620-13-dec-2026)). **RD35, a call on guard before a site fires, is built** (Framework 0.691.0, Signals and Society 0.478.0, [as built](#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
 RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
 radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
@@ -683,6 +683,72 @@ line in phobos-modkit's rules.
 
 **Not built, and owed:** raiders bringing shoulder-launched missiles (RD14's third part); enemy batteries at a watch station's map
 (it has a radar, no launchers); a town putting up its radar again on the map itself after the rebuild time.
+
+## RD35: a call on guard before a site fires (15 Dec 2026)
+
+**Why.** The owner's report of 15 Dec 2026: Ryūmon Protectorate's missiles at Orange Bringa fired at the owner's Osprey, though Ryūmon is
+the owner's own client state (Ally, goodwill 100). The log showed it was the friendly-fire setting's flat 5% roll
+(`aircraft.enemy-sky [missed]`, 1%). The owner asked instead for **identification as in real life**: "contact over agreed, open frequencies,
+is made in an attempt and if that fails, only then are combat maneuvers attempted"; and "someone with (a) radio (access), handheld or
+otherwise, will need to do the challenge", with **our persona upgrades** able to do it otherwise. It also replaces a roll of the dice,
+which the shared rule "Honest data, not dice" asks for when the code is next touched.
+
+**As built** (Framework 0.691.0, Signals and Society 0.478.0, test rows 2524 to 2528):
+
+- **The order real air defence works in**: the transponder first (a transponder answering everyone names the aircraft to anybody, as
+  before), then **a call on guard**, then what the aircraft is doing. A site calls when it first sees the aircraft, and again as it decides
+  whether to fire.
+- **Guard is data**: `BandDef.guardMHz`, 121.5 MHz on the air band (ICAO Annex 10 Volume V) and 243.0 MHz on military UHF (secondary:
+  Wikipedia, "Guard frequency"). The call goes from the town's own radio kit to the aircraft's sets on those bands only, by **the one link
+  sum** each way (`LinkBudgetService.EvaluateGuard`), so distance, high ground and jamming decide it as they decide every contact.
+- **Somebody must answer.** A colonist aboard able to talk, on the aircraft's aviation set or a hand-held that works a guard band. With
+  **nobody aboard**, whoever keeps radio watch at home, or **the station's subpersona operator** (RU22), answers through the aircraft's
+  radio while its link home carries orders, as a remote pilot's voice is relayed through the aircraft in real life. When nobody at home
+  can, **the best colonist is called to a radio desk** (`RadioDeskCall`, the radio's rule), so the site's second call finds them there.
+  The answer from home rides the way home, relays and all ([Relays](radio-advice-and-relays.md#relays)); the call itself goes straight.
+- **An enemy's call is never answered**: the crew keeps radio silence. An enemy names the aircraft only by a transponder answering
+  everyone, or by its own radar, which the enemy heard lately and knows.
+- **What it cannot name, it judges by what it sees** (`IffRule`, game-free, with tests): **jamming** (a radar-deceiving pod, or the radio
+  jamming pod sending) and **coming in close** (inside the share of its reach where it fires at once) look hostile to anyone; **guns**
+  only to an enemy. Hostile: it fires, and its message says why. Not hostile: it holds its fire and says it let the aircraft pass.
+- **Your own batteries** name a friend flying in when a station with the aviation transceiver has somebody, or a subpersona, on radio
+  watch. Without one they keep the old chance: the game holds no state for another faction's flight (its radios, its crew), so nothing
+  there can be judged from data. That is the strong reason for keeping the dice, and it is the one place they stay.
+- **No dice for the player's aircraft**: the 5% `mistakeShare` no longer decides anything for them. It still weighs other factions'
+  helpers in the dispatches' forecast, for the same reason as above.
+
+**The four questions.** *What it lets the player do*: keep friends from firing by flying with a crew, a working aviation radio, someone
+on watch at home or a subpersona; slip an unarmed, quiet aircraft past an enemy. *What it stops*: jamming near friends, or flying crewless
+with nobody at home, now draws friendly fire. *How it changes play*: radio discipline matters: answer friends, keep silent to enemies,
+and leave your radar off when sneaking. *Who notices*: the site's faction (its call, its shot or its letting you pass), your home's radio
+desk (a colonist called to it), and the messages.
+
+**Risk and setting.** It keeps the setting **Air defences sometimes fire at friends by mistake** (off by default; its description now says
+how the call works). Against today, the risk from friends **falls** for an aircraft that answers, and **rises** for one that jams near them
+or flies crewless with nobody at home: graded **moderate** (agent's grade), a loss the player can see coming in the messages. Against
+enemies it **falls** a little: a quiet, unarmed aircraft out of a site's close reach may pass. The setting's default is unchanged.
+
+**Cost (the radio's performance rule).** Nothing until a site sees one of the player's aircraft (the look already runs once a second for
+each). Then one link sum per aircraft radio that works a guard band, twice a contact; nothing is kept or saved. Our batteries' check is the
+radio watch's kept look and one walk over the map's stations, only when a friend's way is weighed. No recording yet: none is needed for a
+sum this rare, and one will be made if the owner sees a hitch.
+
+**The owner's cards (15 Dec 2026)**, each as put, the chosen option first:
+
+| # | Question | Chosen | The other options, as put |
+| --- | --- | --- | --- |
+| 1 | When a friendly site can't identify the aircraft, what decides whether it fires? | **Unknown + threatening** (recommended): fires only when it can't identify you and its own sums say you look hostile (jamming it, flying low straight at it, a fighting loadout heading its way); no dice | Unknown always fires: any aircraft it can't identify is engaged · Unknown, small dice: keep a small chance roll, the reason written beside it |
+| 2 | Who makes the guard challenge before firing? | **Everyone, even enemies**: enemies challenge too, which opens a later chance to bluff | Friends and neutrals (recommended): enemies don't ask · Friends only: neutrals keep today's rule |
+| 3 | Should your own batteries challenge friends flying in, by the same rule? | **Yes, same rule** (recommended) | No, theirs only |
+| 4 | Build now, or record first? | **Design and build now** (recommended) | Design record only |
+
+The owner's message during the build, "Don't forget our persona upgrades which can perhaps automate this", is the subpersona operator above.
+
+**Agent's defaults, for the owner to revise**: a radar station standing on its own (not a town) keeps no voice set and makes no call; any
+turret counts as armed, smoke dischargers too, as a site sees a mount and not what is in it; "coming in close" is the share of reach where
+a site already fired at once (0.6); for an enemy, guns are a threat and its heard radar names you; the crew always keeps silent to an
+enemy. **Not built**: a bluff to an enemy's call (card 2 left it for later); a friendly flight's flight plan, which would let our batteries
+name friends with nobody on watch; an aircraft subpersona fitting (the station's covers crewless aircraft, so none was needed).
 
 ## Questions for the owner
 

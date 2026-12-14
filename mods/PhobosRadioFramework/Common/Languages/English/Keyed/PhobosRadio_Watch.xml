@@ -49,4 +49,10 @@
   <!-- Radio and radar watch that run themselves (Radio 0.126.0, RE7 and RR1). Agent-authored, for the owner's review. -->
   <PhobosRadio_SettingWatchForEveryone>Everyone keeps radio and radar watch</PhobosRadio_SettingWatchForEveryone>
   <PhobosRadio_SettingWatchForEveryoneDesc>Ticks Radio watch and Radar watch once, at the lowest priority, for every colonist able to do them, including those already in your colony, so whoever has nothing better to do keeps the desk and the scope. Untick it for anyone in the Work tab and it stays unticked. At night a night owl with the work takes the watch over others. Off, nothing is ticked for you.</PhobosRadio_SettingWatchForEveryoneDesc>
+
+  <!-- Answering a call on guard for a crewless aircraft (RD35, Radio 0.478.0). Agent-authored, for the owner's review. -->
+  <PhobosIff_Subpersona>the subpersona at the {STATION}</PhobosIff_Subpersona>
+  <PhobosIff_GoingToDesk>{PAWN} is going to the radio desk: {FACTION} is calling the {VEHICLE} on guard, and with nobody aboard, someone at home must answer for it.</PhobosIff_GoingToDesk>
+  <PhobosIff_DeskInterrupted>{PAWN} never reached the radio desk, so nobody at home can answer for the {VEHICLE} on guard.</PhobosIff_DeskInterrupted>
+  <PhobosIff_NobodyToAnswer>{FACTION} is calling the {VEHICLE} on guard, and with nobody aboard, nobody at home can answer for it: {WHY}</PhobosIff_NobodyToAnswer>
 </LanguageData>

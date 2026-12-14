@@ -117,6 +117,8 @@ them on the way to you, and a mechanic on the way home as well.
 With **D'thorga Signals and Society**'s missile batteries and **Air defences sometimes fire at friends by mistake** on, **a battery of yours may take a friend for
 an enemy** as they fly in: about 6 times in 100. **A working search radar makes it a quarter of that, and somebody at its console half again.** Put the
 batteries on **Hold fire** until they have come, and it can't happen. If it does, it costs 15 goodwill.
+**A station with the aviation transceiver and somebody, or its subpersona, on radio watch** calls them on guard as they come, and they
+answer: then your batteries never fire at them.
 
 ### Where they came down
 
@@ -209,7 +211,7 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **Land shapes town sizes** | In a world started with it on, towns on good land are more often big, and on poor land small. Off, sizes are drawn as before | On |
 | **Also in worlds already under way** (under it) | The same in a world you were already playing: towns you know may grow or shrink. Off again, their sizes are back | Off |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | Off |
-| **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | Off |
+| **Air defences sometimes fire at friends by mistake** | Air defences that cannot tell whose an aircraft is may fire at a friend: one that answers their call on guard is safe ([how](aircraft-and-sling-loads.md#air-defence-chaff-and-flares)). Your own missile batteries too, unless somebody keeps radio watch. Shown with one of the others on | Off |
 | **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | Off |
 | **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | Off |
 <!-- end generated -->

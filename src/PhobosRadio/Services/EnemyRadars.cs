@@ -81,6 +81,14 @@ public sealed class SkyDanger_OwnBatteries : SkyDanger
         foreach (Map map in Find.Maps)
         {
             if (!WorldPlaces.PlayersPlace(map) || way.TilesFrom(map.Tile, out double share) > def.reachTiles || map.GetComponent<MapComponent_PhobosAirDefence>() is not { } defence || defence.ReadyFor(way.Traveller.Metres) == null) continue;
+            // Radio 0.478.0 (RD35): a station that works a guard band, with somebody or its subpersona on radio watch, calls the friend on guard and names it, so the
+            // batteries hold. Without one, the old chance stands: the game holds no state for another faction's flight (its radios, its crew), so nothing there can
+            // be judged from data, which is the strong reason for keeping it.
+            if (GuardWatch.Keeps(map))
+            {
+                if (Seen.Wants("radio.own-guard-call")) Seen.Note("radio.own-guard-call", null, map.Parent.LabelCap + " named a friend on guard");
+                continue;
+            }
             var picture = MapComponent_PhobosRadar.For(map);
             double chance = def.chance * (picture.HighestWorkingMetres > 0.0 ? Answered : 1.0) * (picture.WatchSkill() != null ? Watched : 1.0) * way.Traveller.ChanceFactor;
             yield return new SkyThreat(def, "PhobosSkyDanger_Own".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(), Faction.OfPlayer, chance, share, Mistake: true)

@@ -274,6 +274,10 @@ way home goes through these relays, at most three, as a convoy's does. It needs 
 reports and overheard mail travel through the holders and relays as mail does now, and a signal report by mail names the colony's relay
 that carried the link best, where one did ([MA34 as built](radio-mail-answers.md#step-3-as-built-radar-and-weather-by-mail)). It needs nothing new of them.
 
+**Leaned on by a call on guard for a crewless aircraft** ([RD35](radar-and-air-defence.md#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026), built in Radio 0.478.0):
+whoever answers at home does so through the aircraft's way home, relays and all, while that way carries orders. The call itself, between the town and the
+aircraft, goes straight, as guard calls do. It needs nothing new of them.
+
 **Not carried by relays yet: a weakened town heard on the radio** ([Location Matters, LM5](location-matters-lessons.md#the-rows), built in Radio
 0.253.0): the colony hears the town's own radio only from its stations directly, as overheard raiders are. A relay that carried it is a later step.
 

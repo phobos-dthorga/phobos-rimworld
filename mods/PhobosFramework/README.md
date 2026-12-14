@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.690.0, built 15 December 2026 for House D'thorga.
+Version 0.691.0, built 15 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -138,7 +138,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Enemy air defences fire at your aircraft (with Vehicle Framework) | The missiles at enemy factions' larger towns fire at your aircraft within their reach on the world map. You are asked before it goes where you know of some; one with nobody aboard goes by the two settings below. A hit can bring it down with everybody aboard | **Off** |
 | General | Crewless aircraft ignore air defences (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies its round whatever air defences you know of lie on the way, and says when it flies into them | **Off** |
 | General | Most risk a crewless aircraft takes (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies on when the chance of a hit on its next leg is no more than this, and says so; with more it stays, says which sites, and flies on once the way is clear. 1%, 5%, 10%, 25% or 50% | **5%** |
-| General | Air defences sometimes fire at friends by mistake (with one of the two on) | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and so have your own missile batteries when friends fly in. Hold fire rules yours out | **Off** |
+| General | Air defences sometimes fire at friends by mistake (with one of the two on) | Air defences that cannot tell whose an aircraft is may fire at it, though it is a friend's. First they call it on guard: an answer from aboard (or, with nobody aboard, from home or a subpersona) names it, and so does a transponder answering everyone. One they cannot name fires only when it jams or comes in close. Your own batteries do the same to friends flying in, unless somebody is on radio watch at a station with the aviation transceiver. Hold fire rules yours out | **Off** |
 | General | Launch smoke | How much smoke a missile or rocket leaves as it launches: Low, Normal or High. More makes thicker columns that stay longer. When a map holds a lot of launch smoke, new launches lay less, so a salvo never slows the game | Normal |
 | General | Launch backblasts hurt people | A missile that lights in its launcher burns and stuns anyone close, less the further away, and sets plants close by alight; buildings are not harmed, and the reach is drawn round a selected launcher. A launcher with a silo throws its missile out cold and has none. Off: launches harm no one | On |
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Signals and Society | On |

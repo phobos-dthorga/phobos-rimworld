@@ -100,20 +100,84 @@ public static class EnemySkies
                     // UA6: with nobody aboard, it turns round the fire it now knows of, where it can.
                     ThreatRoutes.Tracked(flight, vehicle);
                 }
+                // RD35 (Framework 0.691.0): the site calls on guard as soon as it sees the aircraft, so a crew hears it before any shot, and somebody at home
+                // can be called to the desk for a crewless one before the site decides.
+                Called(flight, vehicle, site, enemy, GuardChallenge.Make(flight, vehicle, site, enemy));
             }
-            bool nearest = share < 0.999 || tiles <= reach * Inside;
+            bool closing = tiles <= reach * Inside;
+            bool nearest = share < 0.999 || closing;
             if (!nearest || now < met.again) continue;
             met.again = now + ReloadTicks;
+            // RD35: as it decides, it asks again, and fires only at an enemy it can name or at what it cannot name that looks hostile; no roll of the dice.
+            GuardAnswer answer = GuardChallenge.Make(flight, vehicle, site, enemy);
+            var look = new IffLook(stretch.Traveller.AnswersEveryone, enemy && skies.HeardLately(site.Faction, vehicle), answer.Reply, Jamming(vehicle), Armed(vehicle), closing);
+            IffVerdict verdict = IffRule.Judge(enemy, look);
+            if (!IffRule.Fires(enemy, look))
+            {
+                Held(vehicle, site, verdict, look);
+                continue;
+            }
             float story = StoryMercy.Share();
             double chance = SkyRule.Chance(site.Def.hitChance, tiles, reach, warned) * story;
-            // A friend fires by mistake, or does not fire at all; an enemy fires, and hits or misses. Where the storyteller lets nothing happen, nobody does.
-            if (chance <= 0.0 || !enemy && !Rand.Chance(site.Def.mistakeShare)) continue;
-            Fire(flight, vehicle, site, (float)Math.Min(1.0, chance * stretch.Traveller.ChanceFactor), enemy);
+            // Where the storyteller lets nothing happen, nobody fires.
+            if (chance <= 0.0) continue;
+            Fire(flight, vehicle, site, (float)Math.Min(1.0, chance * stretch.Traveller.ChanceFactor), enemy, verdict == IffVerdict.UnknownThreat ? Why(look) : null);
             if (flight.Destroyed || !flight.Flying) return;
         }
     }
 
-    static void Fire(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, float chance, bool enemy)
+    // ---- Identification before firing (RD35, Framework 0.691.0) ----
+
+    /// <summary>Whether the aircraft is jamming: its radar-deceiving pod, or its radio jammer (the radio's to say).</summary>
+    static bool Jamming(VehiclePawn vehicle) => EcmPod.Works(vehicle) || GuardChallenge.RadioJamming(vehicle);
+
+    /// <summary>Whether it carries a turret (agent's default: any turret counts, smoke dischargers too, as a site sees a mount and not what is in it).</summary>
+    static bool Armed(VehiclePawn vehicle) => vehicle.CompVehicleTurrets?.Turrets is { Count: > 0 };
+
+    /// <summary>Says what came of the first call on guard, where the crew or the player could know of it, and asks for somebody at home for a crewless aircraft.</summary>
+    static void Called(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, bool enemy, GuardAnswer answer)
+    {
+        if (Seen.Wants("aircraft.guard-call", vehicle, answer.Reply.ToString()))
+            Seen.Note("aircraft.guard-call", vehicle, site.Says + ", " + answer.MHz.ToString("0.0") + " MHz" + (answer.Who != null ? ", " + answer.Who : ""), answer.Reply.ToString());
+        string? key = answer.Reply switch
+        {
+            GuardReply.Answered => "PhobosIff_Answered",
+            GuardReply.KeptSilent => "PhobosIff_KeptSilent",
+            GuardReply.Unanswered => "PhobosIff_Unanswered",
+            GuardReply.Drowned => "PhobosIff_Drowned",
+            _ => null,
+        };
+        if (key != null && vehicle.Faction == Faction.OfPlayer)
+            Messages.Message(key.Translate(site.Faction.Name.Named("FACTION"), site.Place.Named("PLACE"), vehicle.LabelShort.Named("VEHICLE"), answer.MHz.ToString("0.0").Named("MHZ"),
+                (answer.Who ?? "").Named("WHO")).Resolve(), new GlobalTargetInfo(flight), answer.Reply == GuardReply.Answered ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.CautionInput, historical: false);
+        if (!enemy && answer.Reply == GuardReply.Unanswered && !RemoteControl.CrewDrives(vehicle)) GuardChallenge.NobodyHome(flight, vehicle, site);
+    }
+
+    /// <summary>A site that held its fire, noted once a contact; a message only where it could not name the aircraft and let it pass, so the player knows how near it came.</summary>
+    static void Held(VehiclePawn vehicle, SkySite site, IffVerdict verdict, IffLook look)
+    {
+        string variant = verdict == IffVerdict.Identified ? "identified" : "unknown";
+        if (Seen.Wants("aircraft.iff-held", vehicle, variant)) Seen.Note("aircraft.iff-held", vehicle, site.Says + ", " + look.Reply, variant);
+        if (verdict == IffVerdict.UnknownHarmless && vehicle.Faction == Faction.OfPlayer)
+            Messages.Message("PhobosIff_LetPass".Translate(site.Faction.Name.Named("FACTION"), site.Place.Named("PLACE"), vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Why a site that could not name the aircraft took it for hostile, as a whole sentence for the message.</summary>
+    static string Why(IffLook look)
+    {
+        string unnamed = look.Reply switch
+        {
+            GuardReply.Unanswered => "PhobosIff_WhyUnanswered",
+            GuardReply.KeptSilent => "PhobosIff_WhyKeptSilent",
+            GuardReply.Drowned => "PhobosIff_WhyDrowned",
+            GuardReply.OutOfReach => "PhobosIff_WhyOutOfReach",
+            _ => "PhobosIff_WhyNoCall",
+        };
+        string cue = look.Jamming ? "PhobosIff_CueJamming" : look.Closing ? "PhobosIff_CueClosing" : "PhobosIff_CueArmed";
+        return "PhobosIff_WhyFired".Translate(unnamed.Translate().Named("UNNAMED"), cue.Translate().Named("CUE")).Resolve();
+    }
+
+    static void Fire(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, float chance, bool enemy, string? why = null)
     {
         AirCombat.Heard(flight, AirCombat.Warning.Launched, site.Place);
         WorldComponent_PhobosSkies.Current?.Learn(site, "fired");
@@ -129,8 +193,9 @@ public static class EnemySkies
         bool hit = Rand.Chance(chance);
         string says = site.Says + ": " + SkyRule.Percent(chance) + "%";
         Seen.Note("aircraft.enemy-sky", vehicle, says, hit ? "hit" : "missed");
+        // RD35: a site that could not name it says why it took it for hostile; a friend's shot was still a mistake.
         Messages.Message((hit ? "PhobosEnemySky_Hit" : "PhobosEnemySky_Missed").Translate(vehicle.LabelShort.Named("VEHICLE"), site.Says.Named("SITE")).Resolve()
-            + (enemy ? "" : " " + "PhobosDispatch_LostByMistake".Translate().Resolve()), new GlobalTargetInfo(flight), hit ? MessageTypeDefOf.ThreatBig : MessageTypeDefOf.NegativeEvent);
+            + (why != null ? " " + why : "") + (enemy ? "" : " " + "PhobosDispatch_LostByMistake".Translate().Resolve()), new GlobalTargetInfo(flight), hit ? MessageTypeDefOf.ThreatBig : MessageTypeDefOf.NegativeEvent);
         if (!hit) return;
         StoryMercy.Note();
         AirCombat.Intercepted(flight, site.Faction);

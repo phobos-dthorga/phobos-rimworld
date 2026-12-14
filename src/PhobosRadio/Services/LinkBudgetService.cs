@@ -196,7 +196,7 @@ public static class LinkBudgetService
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
         bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0,
-        bool hfOnly = false, SkyHop? sky = null)
+        bool hfOnly = false, SkyHop? sky = null, bool guardOnly = false)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -223,6 +223,8 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf) continue;
+            // Radio 0.478.0 (RD35): a call on guard goes only on a band with a guard frequency.
+            if (guardOnly && band.guardMHz <= 0f) continue;
             // Radio 0.410.0 (RS7): a band for satellites alone carries nothing but a hop to or from one (no call along the ground, to a home in orbit or off the moon).
             if (band.skyOnly && !(space && sky is { } toOrbit && (toOrbit.SatelliteA || toOrbit.SatelliteB))) continue;
             // Radio 0.89.0: with what each end needs more or less in this mode.
@@ -419,6 +421,20 @@ public static class LinkBudgetService
         if (namesHills || metres <= Propagation.RadioHorizonMetres(heightA, heightB))
             blocking = WorldTerrain.Between(tileA, tileB, heightA, heightB, metres, rules);
         return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, blocking.Figure, tileA, tileB);
+    }
+
+    /// <summary>
+    /// A call on guard between two ends on one layer (Radio 0.478.0; docs/development/radar-and-air-defence.md, RD35): the same sum as every contact between tiles, held to the
+    /// bands with a guard frequency (<see cref="BandDef.guardMHz"/>), in the second end's mode (the aircraft's set's). Null across layers or with no such band in common.
+    /// </summary>
+    public static LinkEvaluation? EvaluateGuard(RelayNode a, RelayNode b, RadioRulesDef rules)
+    {
+        if (!WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
+        double metres = Find.WorldGrid.ApproxDistanceInTiles(a.Tile, b.Tile) * rules.metresPerWorldTile;
+        double heightA = a.End.AntennaHeightMetres + a.SiteMetres, heightB = b.End.AntennaHeightMetres + b.SiteMetres;
+        WorldTerrain.Blocking blocking = metres <= Propagation.RadioHorizonMetres(heightA, heightB)
+            ? WorldTerrain.Between(a.Tile, b.Tile, heightA, heightB, metres, rules) : WorldTerrain.Blocking.None;
+        return EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, b.End.Mode, blocking.Figure, a.Tile, b.Tile, guardOnly: true);
     }
 
     /// <summary>

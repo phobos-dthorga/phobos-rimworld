@@ -253,6 +253,18 @@ aircraft within about 40, 90 or 150 km ([where they are](help-from-other-faction
   takes** (5% to start), and stays otherwise, saying which sites; **Crewless aircraft ignore air defences** (off to start) sends it regardless.
 - **Fly low and use the hills.** **Destroy the radar station** that warns them, and their missiles reach less far and hit half as often.
 
+**Before a town fires, it calls you on guard** (with D'thorga Signals and Society): the open frequency every aircraft radio keeps, 121.5 MHz
+on the air band and 243.0 MHz on military UHF. The call needs the town's radio to reach your aircraft's, so distance, hills and jamming count.
+
+- **Somebody must answer.** A colonist aboard who can talk does it. **With nobody aboard**, whoever keeps radio watch at home answers
+  through the aircraft's radio, or a station's **subpersona operator** does it by itself; if nobody can, the best colonist is sent to a radio desk.
+- **A friend that hears an answer holds its fire.** (Friends fire at all only with **Air defences sometimes fire at friends by mistake** on.)
+- **Your crew never answers an enemy.** It keeps radio silence. An enemy knows you only by a transponder answering everyone, or by
+  your own radar if it heard it.
+- **A town that cannot tell whose you are judges by what you do.** **Jamming** or **coming in close** looks hostile to anyone, and
+  **guns** to an enemy: it fires, and its message says why. Otherwise it lets you pass and says so. A quiet, unarmed aircraft can slip
+  past an enemy this way, if it keeps its radar off and stays out of close reach.
+
 **Chaff and flares:**
 
 - **Make countermeasure cartridges** at the vehicle parts bench: ten for 10 steel and 20 chemfuel, after turbines.

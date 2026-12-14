@@ -20,6 +20,11 @@ public class BandDef : Def
     /// built-in antenna works only its own Def's bands.
     /// </summary>
     public string? upgradeFigure;
+    /// <summary>
+    /// The band's guard frequency in MHz, or 0 for none (Radio 0.478.0; docs/development/radar-and-air-defence.md, RD35): the open frequency everyone on the band keeps
+    /// a watch on, where an air defence calls an aircraft it cannot name before it fires. 121.5 on the air band, 243.0 on military UHF.
+    /// </summary>
+    public float guardMHz;
     /// <summary>A name short enough for a table's row, such as "20 m" (Radio 0.147.0, the HF bands tab); its label where it has none.</summary>
     [MustTranslate] public string? shortLabel;
     /// <summary>How a signal travels between tiles on this band (Radio 0.62.0): line of sight (VHF and up, the default), or HF's ground

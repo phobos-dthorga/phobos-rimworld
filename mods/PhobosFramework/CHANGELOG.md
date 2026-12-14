@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.691.0] - 2026-12-15 - Draft
+
+No setting is new; the description of Air defences sometimes fire at friends by mistake is new (default still off).
+
+### Changed
+
+- **Air defences call your aircraft on guard before they fire.** A town that cannot tell whose your aircraft is calls it on the
+  open guard frequency first, and holds its fire if somebody answers. One it still cannot name fires only if the aircraft jams,
+  comes in close, or, to an enemy, carries guns; the message says why. This replaces the flat chance that friends fired by mistake
+  ([how it works](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md#rd35-a-call-on-guard-before-a-site-fires-15-dec-2026)).
+- **Your crew keeps radio silence when an enemy calls**, so a quiet, unarmed aircraft with its radar off can pass an enemy town
+  out of its close reach.
+
+### For modders
+
+- **For modders: GuardChallenge is the seam for a call on guard**, filled by Signals and Society, and IffRule the game-free rule that
+  judges a site's answer, with tests. Without a source registered, only a transponder answering everyone names an aircraft.
+
 ## [0.690.0] - 2026-12-15 - Draft
 
 No setting is new or changed.

@@ -47,6 +47,8 @@ public static class VehicleRadios
         RemoteControl.Register(new RadioRemoteControl());
         // Radio 0.49.0 (docs/development/vehicle-standard.md, VS1): the Comms system's readings on every powered vehicle.
         VehicleComms.Register(new RadioComms());
+        // Radio 0.478.0 (RD35): an air defence's call on guard to the player's aircraft, before it fires.
+        GuardChallenge.Register(new GuardCalls());
         // Radio 0.21.0 (EM33): a convoy's reach home on the world map, asked by D'thorga Framework.
         ConvoyRadio.Register(new ConvoyReachSource());
         // Radio 0.136.0: a caravan's own vehicle set answers trade duties before a hand-held does.

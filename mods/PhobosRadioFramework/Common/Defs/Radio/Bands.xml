@@ -26,7 +26,10 @@
        batch 1). Aircraft talk on them; a station needs the aviation transceiver upgrade, and an antenna that works them (the mast's
        aviation antennas), before it can hear an aircraft. Edges: the civil air band 117.975 to 137 MHz, ICAO Annex 10 Volume V (as its
        frequency handbook, Doc 9718, quotes it); military UHF 225 to 399.975 MHz, the range of the AN/ARC-164 airborne set (Wikipedia and
-       BAE Systems' data sheet). The obstruction factors are authored: VHF's for the air band, between VHF's and 70 cm's for military UHF. -->
+       BAE Systems' data sheet). The obstruction factors are authored: VHF's for the air band, between VHF's and 70 cm's for military UHF.
+       Radio 0.478.0 (RD35): each band's guard frequency, where an air defence calls an aircraft it cannot name before it fires: 121.5 MHz,
+       the international aeronautical emergency frequency (ICAO Annex 10 Volume V, chapter 4, as for the band's edges), and 243.0 MHz, military UHF's guard, twice
+       121.5 (secondary: Wikipedia, "Guard frequency"). -->
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_Airband</defName>
     <label>air band (VHF)</label>
@@ -35,6 +38,7 @@
     <highMHz>137</highMHz>
     <obstructionFactor>1.0</obstructionFactor>
     <upgradeFigure>aviationBands</upgradeFigure>
+    <guardMHz>121.5</guardMHz>
   </Phobos.Radio.BandDef>
 
   <Phobos.Radio.BandDef>
@@ -45,6 +49,7 @@
     <highMHz>399.975</highMHz>
     <obstructionFactor>0.85</obstructionFactor>
     <upgradeFigure>aviationBands</upgradeFigure>
+    <guardMHz>243.0</guardMHz>
   </Phobos.Radio.BandDef>
 
   <!-- The marine band (Radio 0.57.0; the owner's answer of 28 Nov 2026 on the Decisions page, "Add the marine band"; docs/development/vehicle-standard.md).
