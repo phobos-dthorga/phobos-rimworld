@@ -25,7 +25,8 @@ Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA1
 Framework 0.676.0; [as built](#slice-6-as-built)). Not yet: clients in wars (WA11), step 6, which now goes with diplomacy's first step.
 **Slice 7, diplomacy, is reviewed by card** (DP1 to DP14, the owner's fourteen answers of 14 Dec 2026;
 [below](#slice-7-diplomacy-a-design-review-14-dec-2026)): the five treaties, then tribute; trust from a ledger of promises; a Diplomacy page
-a radio desk opens. Its step 1 is to be designed in full next.
+a radio desk opens. **Its step 1 is designed** (DS1 to DS14, the owner's ten answers of 15 Dec 2026;
+[below](#slice-7-step-1-designed-15-dec-2026)), with passage waiting for territories of ours; building waits for the owner's go.
 
 **Where it came from:** the owner, 12 Dec 2026, asking how to replace RimPacts, then naming what they would miss without it: **"I would
 missing warring with other factions, diplomacy, and most importantly, having client states."** [O] Then: **"Yes, write the design record,
@@ -1171,6 +1172,137 @@ Treaties themselves need no setting: none is signed without the player's yes.
 **Design first** of step 1, as slice 6's was: the trust ledger's entries and how fast they fade, each treaty's effects in full
 (non-aggression closes the pair to WA1's wars both ways; trade and passage read by traders, caravans and the sea; defence and alliance as
 cards 7 and 8), and the page. Each step waits for the owner's word. **Its hand-off** (15 Dec 2026): [diplomacy-handoff.md](diplomacy-handoff.md).
+**Designed** (15 Dec 2026): [below](#slice-7-step-1-designed-15-dec-2026).
+
+## Slice 7, step 1: designed (15 Dec 2026)
+
+From [the hand-off](diplomacy-handoff.md), the owner's card 14 ("WA11 with treaties first"). Rows DS1 to DS14 fill in WA11 (slice 6's last
+row) and DP1, DP3 to DP6 and DP13 for step 1. **The owner answered its ten cards on 15 Dec 2026** (S1 to S10, [below](#step-1-the-cards-as-put)):
+nine as the agent leaned, and passage with the owner's own words, so **passage waits for territories of ours**, a slice of its own (S1, S5).
+A row marked [O] follows the owner's card; its figures stay [A], to be tried on the owner's world once built. **Nothing here is built; building
+waits for the owner's go.**
+
+### Step 1: gotchas first
+
+- **The game has no treaties, and in RimWorld a faction has no land** [C]. A treaty is ours to keep and show. It moves goodwill only through
+  `TryAffectGoodwillWith` (vanilla precedence), and never changes the game's own reading of who is hostile (its lines at -75 and 75).
+- **Passage waits for territory** [O, cards S1 and S5]. Without land, passage had little to bite on [C, our code]: the colony's caravans are
+  harmed only by the storyteller's ambushes, by factions already hostile, and our road parties and coasters "threaten nobody" (LR16). The
+  owner's answer: territories of ours, shaded on the world map and growing and shrinking as towns are taken and lost, as RimPacts drew them,
+  in a slice of their own; passage is built on them. Step 1 builds the other four kinds; passage is shown on the page, greyed, until then.
+- **Today every client state fights on the colony's side automatically** [C]: `WarFronts.OnSide` (`WarFronts.cs`, line 52) and
+  `ColonyWars.Fell` count every client. WA11 changes that, so a client that does not join stops being a front of the colony's wars.
+- **A new client starts at loyalty 50** [C, `ClientState.loyalty`], so "above half" means a brand-new client stays out of a war until its
+  loyalty rises. This is the design as worded, kept on purpose.
+- **A stranger starts at trust 0** (DS6), so even a trade treaty (trust 10) needs a few kept promises first; non-aggression needs none.
+  Put to the owner on card S10, who kept it.
+- **The storyteller rule holds**: a treaty never adds, sizes or prevents a raid. A faction that is not hostile does not raid in the game anyway.
+- **Performance first**: nothing per tick. Treaties are a short saved list; trust is a sum over a few dozen entries per faction, worked out
+  when a quadrum turns, a war begins or ends, a proposal is weighed or the page opens.
+
+### Step 1: the rows
+
+| Row | What | Lets / stops / changes | Noticed by | When |
+| --- | --- | --- | --- | --- |
+| DS1 | **WA11, who joins** [O, card S8]. A client joins a war of the colony's when its loyalty is above 50 **and** one of its towns is within a front's reach of a town the foe holds (`frontTiles`, 40, the same test as a front). Weighed when the war begins and again at each quadrum's turn; it may join later, and one that falls to 50 or below leaves, its towns the foe holds staying held until the peace. A client whose towns are all occupied (`bh-occupied-client`) stays on the colony's side, with no towns to fight from. Saved on the war: `PhobosWar.joined`, the clients fighting in it. `OnSide` and `Fell` read it in place of "any client". **World Wars keep WW10** [A]: in a World War of ours every client stands in the colony's bloc, as now | **Lets** a loyal neighbour fight beside the colony, and a far or unhappy one keep out. **Stops** clients far from the fighting being pulled into it. **Changes** what a loyal client near a foe is worth | The client (its burden, DS2), the foe (its fronts), the governor's report (DS3) | When the war begins; at each quadrum's turn |
+| DS2 | **WA11, the cost of joining** [O, card S9]. Each quadrum a client fights, a tenth of its year's output (`OutputYear`) counts towards its burden as goods asked do, so loyalty's burden part falls through the rule already built (CS6): a year at war weighs like 40% of its output asked. Its towns lost to the foe are lost on top | **Changes** a long war into something a sphere feels | Its loyalty | At each quadrum's turn |
+| DS3 | **WA11, the governor's report** [A]. A client that stays out, or leaves, says why in a notice of the kind war news: "loyalty 42, 9 short of 51", or "no town within 40 tiles of the foe's". A client that joins says so too | **Lets** the player see why, and what would change it | The player | When it is weighed and its answer changes |
+| DS4 | **WA11, a war against a client** [A]. Tension's beginnings (`WarTensions.Begin`) may now begin a war between another faction and a client, as between any two factions (today such a pair is shown as "a client" and begins none). Its call for help (CS11) reaches the colony; the colony may join through WA7's cause "at war with its client". **Joining folds the client's war into the colony's**: one war on the list, the colony's, with the client in `joined` and the client's war's occupations moved into it | **Lets** a foe pick on the weakest member of the sphere. **Changes** what the colony must answer | The client, the colony (the call), the gazette | At a quadrum's turn |
+| DS5 | **WA11, a client's war on the colony's order** [A]. A new order on the client's page (CS10's asks): **declare war on a faction**, refused at loyalty 50 or below with the shortfall said. The client then fights its own war, which the colony may join as in DS4 | **Lets** the colony fight through a client without being a side | The foe, the client | When ordered |
+| DS6 | **The trust ledger** [O, slice 7's card 4; its fading O, card S4]. A saved list of what each side kept and broke, each entry with its faction, its side (their trust in the colony, or the colony's in them), its kind, its weight and its day. Trust is the sum of the entries, each faded by its age, held between -100 and 100; a faction with no entries is a stranger, at nought. **Each entry halves every two years; a broken treaty halves every four**, so betrayal is remembered longer. Shown both ways (slice 7's card 9 note). The weights are in DS7 | **Lets** a long record of keeping one's word count, and a broken one cost. **Stops** trust bought by gifts alone | Every faction, through its own entries; others hear of a break (DS7) | When an entry is booked |
+| DS7 | **What is booked** [O, card S3; the weights A]. **Their trust in the colony:** a treaty kept to its end +10; broken by the colony (ended early, or a war declared on the partner) -30; a mail promise or supply contract made to them kept +3, broken -6 (`MailPromises.End`, a new Framework event there; the town that holds the promise says whose); a client's call answered +4, ignored -6, booked to the client that holds the town then (`bh-handon-calls`); help the colony gives them through `FactionThanks` (a contract met, a doctor sent, a distress call answered) +2, once a day at most; a war the colony declares on them -15. **The colony's trust in them:** each wrong in the war list's ledger of wrongs (a raid -10, an attack on its people -8), booked when the wrong is noted so it outlives the wrongs' one-year ledger; a war they declare on the colony -15; a mail promise their town made kept +3, broken -6. **Others hear** of a treaty the colony breaks: every other faction the colony has met books a fifth of the weight (-6) | As DS6 | As DS6 | As DS6 |
+| DS8 | **The treaties, and the one seam** [A]. Each kind names what it binds, as data on a `TreatyFigures` Def beside `WarFigures`: **no war** (closes the pair to WA1's beginnings and WA7's declarations, both ways, for its term), **trade**, **passage**, **defence**, **alliance**. A kind is a list of binds: non-aggression {no war}; trade {trade}; passage {passage}; defence {no war, defence}; alliance {no war, trade, defence, alliance}, and passage once territory is built (card S7). **Every reader asks one question**, `Treaties.Binds(faction, bind)`, never the kind's name, so step 2's calls read `defence`, passage reads territory, tribute adds a bind of its own, and treaties between other factions (slice 7's card 2) use the same list with two factions in place of the colony | **Lets** each later step plug in by reading a bind | As each bind's row | When a reader asks |
+| DS9 | **What each bind does in step 1**. **No war** [A]: as DS8. **Trade** [O, card S2; the 5% A]: their traders, at the colony's homes and in their towns, sell to the colony and buy from it at 5% better prices; their merchants of ours (trade stock slice 5) carry more of what the colony has really bought from them (`MarketMemory`); the trade net counts the treaty in each town's verdict of the colony. **Passage** [O, cards S1 and S5]: waits for territories of ours; shown greyed until then. **Defence and alliance** [O, card S7]: signed and shown now, both bind no war, an alliance also binds trade (and passage once built), and the partner's enemies notice (DS12); their calls for help, both ways, and WA12's allies come in step 2 | As each says | Traders, the economy, the trade net, enemies | As each says |
+| DS10 | **Signing** [O, slice 7's cards 3 and 6; the figures O, card S10, as the agent's starting values]. A proposal is weighed with no dice: past a goodwill line and a trust line for its kind, they sign; below, the answer says which line is short and by how much. Lines (goodwill, then their trust in the colony): non-aggression none and 0; trade 15 and 10; passage 25 and 20 (kept for when it is built); defence 50 and 40; alliance 75 (the game's ally line) and 60. **Talk** at the radio desk (`RadioDeskCall`, a new `DeskErrand`) or by an envoy: the speaker's Social skill moves the trust needed by half a point a level from 10, so -5 at 20 and +5 at 0. **A courier's letter** (`ColonyWars`' courier) has no skill and needs 5 more. Never with a faction at war with the colony (that is a peace, step 5), one standing opposed to the colony in a World War of ours, a client of the colony's, or a permanent enemy | **Lets** a deal be planned towards: the answer says what to fix. **Stops** a treaty from nothing. **Changes** who goes to talk | The faction, the radio log | When the word arrives |
+| DS11 | **Non-aggression with a hostile faction** [O, card S6]. Signed past their trust line (0), it brings their goodwill up to nought through the game's own way (`TryAffectGoodwillWith`, as a parley's peace does), ending the game's hostility, and binds no war for its term. Goodwill can fall again afterwards by the game's own rules; a fall back into hostility ends the treaty, as a break by the colony only where the colony declared war | **Lets** hostility end without a war (`bh-declare-hostile`). **Changes** a parley into a lasting peace | The faction, the game's own letters and quests | When signed |
+| DS12 | **Terms and renewal** [O, slice 7's card 5; the figures O, card S10]. Buttons for 1, 2 or 5 years, and for an alliance "until ended". A longer term needs more trust: 2 years +5, 5 years +10, until ended +15. A notice a quadrum before a term ends; renewed by proposing again, weighed as a new one, with no gap if signed before the end. A treaty that runs its course is kept (DS7). **Ending one early is a break by the colony** (DS7), behind a confirming dialog that says the trust it costs | **Lets** a short trial before a long bond | The partner, others (a break) | Signing; the quadrum's turn |
+| DS13 | **Who notices** [A]. A defence treaty or an alliance raises the colony's tension with the partner's enemies (factions at war with it, or with tension past half): a new part of `WarTensionRule`, **pact**, beside border, hunger, losses, faith and goodwill (the colony's pairs only; slice 6's card 3 already lets such a pair declare on the colony, behind its setting). A treaty signed, renewed, ended or broken is a line in the radio log's world news and the gazette ("Treaty signed", a new `WarStage`), and a notice of a new kind, **diplomacy** (routine). An alliance must never pull the colony's foe onto its side (`bh-foe-in-own-bloc`): a faction at war with the colony signs none | **Changes** who the colony's friends make its enemies | The partner's enemies, the gazette, the log | When signed or ended |
+| DS14 | **The Diplomacy page, and where it lives** [O, slice 7's card 13; its look and the split A]. Its own page on the Ledger, beside Client states, shown from the start, no research. Left: every faction met, with goodwill, their trust in the colony, the colony's in them, and its treaties. Right, for the one chosen: its treaties and terms; the ledger entries that make each trust, newest first, each with its fading weight; and a **Propose** button for each kind with its term buttons. A greyed button says why (no desk reaching them and no envoy, a line short, at war, a client, passage not yet possible). Below: offers to come (none until step 3, and the section says so) and **RimPacts' old treaties** (`Dialog_PhobosTreatyRecord`, MV4) where there are any. Every button has an icon. A Propose button picks how: **radio desk** when a desk reaches them (`RadioDiplomacy.RequestReach`), **envoy** (a caravan arriving at their town gets "Talk treaties" from a caravan arrival action, as our relay posts do), or **courier**. **The saved facts** (treaties, the trust ledger) live in the Framework, on `GameComponent_PhobosWars` beside the wars and wrongs, so `AtWar`, `InTruce` and tension's beginnings read "no war" there; the rule is game-free, `TreatyRule` in the Framework's `Rules/`, with tests. Talks, the envoy, the page and the notices are in Signals and Society, beside `ColonyWars` | **Lets** the player see all of it in one place. **Stops** a second store of the same facts | The player | When opened |
+
+### Step 1: cost [A]
+
+Nothing per tick. At each quadrum's turn: one pass over the treaties (a few at most) for ends and notices, and WA11's weighing for each war
+of the colony's (one pass over its clients' towns against the foe's, as a front's facing). Trust: a walk of one faction's ledger entries
+(dozens at most, pruned once an entry's faded weight is below 0.5) when a proposal is weighed, a quadrum turns, or the page draws its list
+(cached for the page's life). The ledger is booked from events already raised (a promise ended, a call answered, a wrong noted). **To be
+measured with `perf.py`** on the owner's colony, after asking them, once built.
+
+### Step 1: settings, with their risk [A]
+
+None new in step 1. Treaties need the player's yes. WA11 changes how clients behave in a war, but puts nothing of the player's at more risk
+than now (a client that stays out risks only itself). DP9's setting comes with others breaking treaties (step 4).
+
+### Step 1: the cards, as put
+
+Asked in the session on 15 Dec 2026, in three rounds. Each card's options are written as they were put, the agent's lean first; the owner's
+answer follows in bold.
+
+- **S1, the passage treaty** (DS9). RimWorld factions have no land, and only the storyteller's ambushes harm caravans, so passage cannot
+  honestly mean "unharmed on their roads".
+  - *Roads and ports open* (the lean): their road parties and coasters may run to the colony's client towns and coastal homes as real trade,
+    and the colony's caravans at their towns hear by radio of hostile parties their stations heard on the roads.
+  - *Fold into trade*: four treaties; the trade treaty takes the open roads and ports.
+  - *War passage*: in a war, the colony's side's fronts may reach the foe through the partner's towns.
+  - **The owner: "We really do need to introduce land/territory as a feature and it's something I was going to bring-up. Within RimPacts,
+    you had the territory of each faction as a shaded, semi-transparent, area on the World Atlas you could visibly see and monitor, and I
+    would like to introduce this to our own mod(s) too. Additionally, it would grow/contract as towns/colonies were captured/lost, as well."**
+    [O]. So card S5 followed.
+- **S2, the trade treaty** (DS9).
+  - *Prices, stock, verdict* (the lean): 5% better prices both ways; their merchants carry more of what the colony has really bought from
+    them; the trade net counts it in each town's verdict.
+  - *Prices only*.
+  - *Stock and visits*: no price change; more of what the colony buys, and their trader caravans chosen a little more often among the game's
+    visits, none added.
+  - **The owner: "Prices, stock, verdict"** [O].
+- **S3, the ledger's weights** (DS7), as listed there.
+  - *Those weights* (the lean).
+  - *Heavier breaks*: a broken treaty -50, and others hear at a third.
+  - *Treaties and promises only*: no entries from client calls, help or wrongs.
+  - **The owner: "Those weights"** [O].
+- **S4, how fast an entry fades** (DS6).
+  - *Halve every two years, breaks every four* (the lean).
+  - *Even over three years*, as old losses fade in tension.
+  - *Halve each year*.
+  - **The owner: "Halve 2 yrs, breaks 4"** [O].
+- **S5, territory and step 1**. RimPacts spreads every town's claim outward over the world's tiles, cheapest ground first, filling gaps
+  between neighbours, and draws the result as a shaded overlay [C, its `RptRegionBuild`, read in our words]; no other mod on the owner's
+  list does it [C, `owner-mod-list.md`].
+  - *Its own slice, passage waits* (the lean): territory gets its own design record; step 1 builds the other four treaties; passage is
+    built on territory.
+  - *Territory first*: designed and built before any of step 1.
+  - *Inside step 1*: one much larger step.
+  - **The owner: "Own slice, passage waits"** [O].
+- **S6, non-aggression with a faction already hostile** (DS11).
+  - *Signing lifts goodwill to nought* (the lean), as a parley does, and binds no war for its term.
+  - *Not hostile only*: a hostile faction must be calmed by parley first.
+  - *Binds, goodwill untouched*: closes wars of ours, leaves the game's hostility and its raids.
+  - **The owner: "Signing lifts to nought"** [O].
+- **S7, defence and alliance in step 1** (DS9).
+  - *Sign now, bind no war* (the lean): an alliance also binds trade (and passage once built); enemies notice; calls come in step 2.
+  - *Greyed until step 2*.
+  - *Sign now, no binds yet*.
+  - **The owner: "Sign now, bind no war"** [O].
+- **S8, when a client joins the colony's war** (DS1).
+  - *At the start and each quadrum* (the lean): may join later, or leave below loyalty 51.
+  - *At the start only*: in stays in, out stays out.
+  - *Any distance*: loyalty alone decides.
+  - **The owner: "Start and each quadrum"** [O].
+- **S9, what joining costs a client** (DS2).
+  - *A tenth of its year's output a quadrum* (the lean).
+  - *A twentieth a quadrum*.
+  - *Only its losses*.
+  - **The owner: "A tenth a quadrum"** [O].
+- **S10, the signing figures** (DS10, DS12), the agent's starting values as listed there.
+  - *Those figures* (the lean), to be tried on the owner's world once built.
+  - *Strangers can trade*: trade's trust line 0.
+  - *Stronger talk*: Social moves the trust needed a whole point a level (±10).
+  - **The owner: "Those figures"** [O].
+
+### Step 1: what comes next
+
+**Build, on the owner's go**, a part at a time as slice 6 was: (1) WA11 (DS1 to DS5); (2) the trust ledger (DS6, DS7); (3) treaties,
+signing, terms and their notices (DS8 to DS13); (4) the Diplomacy page (DS14). **Territories of ours** (S5) get their own design record,
+then passage is built on them.
 
 ## An order of slices [A]
 

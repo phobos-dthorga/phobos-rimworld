@@ -7,7 +7,9 @@ step 5 and put the diplomacy review to the owner as fourteen cards on 14 Dec 202
 DP14, every card as put, the owner's answers), then [Slice 6 as built](client-states-wars-diplomacy.md#slice-6-as-built), step 5, which this
 step stands on.
 
-**Status (15 Dec 2026):** nothing of step 1 is designed in full or built. **Check first** for another session already at it:
+**Status (15 Dec 2026):** step 1 is designed in full (DS1 to DS14, the owner's ten answers S1 to S10, in the record's
+[Slice 7, step 1: designed](client-states-wars-diplomacy.md#slice-7-step-1-designed-15-dec-2026)); passage waits for territories of ours, a
+slice of its own; none of step 1 is built yet, and building waits for the owner's go. **Check first** for another session already at it:
 `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's slice 7 section.
 
 ## What step 1 is (the owner's card 14, "WA11 with treaties first")
