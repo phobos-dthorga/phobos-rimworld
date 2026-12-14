@@ -1,18 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "main-menu-queue-promise",
-      "question": "Promise the main menu queue's names to other modders now?",
-      "context": "Framework 0.692.0 adds PhobosMainMenuWindowDef (order, workerClass) and MainMenuWindowWorker.MakeIfDue, so any mod can open a window by itself on the main menu at start-up, in turn after the setup wizard and the news. The modders' guide marks them not yet promised.",
-      "options": [
-        {"id": "now", "label": "Promise them now", "detail": "A row on the stability page: the names, the two fields and MakeIfDue kept; a field may be added"},
-        {"id": "later", "label": "After a few uses", "detail": "Keep them unpromised until another mod or a third window of ours has used them"}
-      ],
-      "lean": "later",
-      "why": "Only our own two windows use it so far; a third user would show whether order and one MakeIfDue call are enough before the names freeze",
-      "from": "docs/framework-modding.md",
-      "asked": "2026-12-15"
-    }
-  ]
+  "decisions": []
 }

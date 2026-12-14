@@ -1180,7 +1180,8 @@ public sealed class WelcomeBackMenuWindow : Phobos.Framework.MainMenu.MainMenuWi
 - **Lower `order` opens first**; the same order goes by defName. Leave room between yours and ours.
 - **Your worker is asked once a start, when its turn comes.** A game started straight into a save asks none, and one started by
   our tools' runs asks none either. A worker that throws is logged and passed over, so the windows after it still open.
-- **These names are new in 0.692.0 and not yet promised** on the [stability page](modding/stability.md); they may still change.
+- **These names are promised** on the [stability page](modding/stability.md) (the owner's word of 15 Dec 2026): the Def, its two
+  fields and `MakeIfDue` are kept, and a field may be added.
 
 ## The colony's mail (Framework 0.439.0)
 
