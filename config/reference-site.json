@@ -13,6 +13,7 @@
     "docs/modding/identity-cards.md",
     "docs/modding/satellite-kit.md",
     "docs/modding/news.md",
+    "docs/modding/welcome-kit.md",
     "docs/framework-modding.md",
     "docs/vehicle-systems-modding.md",
     "docs/vehicle-features-modding.md",
@@ -32,6 +33,11 @@
       "script": "scripts/check-vehicle-schemas.py",
       "python": "3.9",
       "why": "the XML checker for other modders, bundled to one file with phobos-modkit's bundle command and published at the site's root (owner's card, 28 Nov 2026)"
+    },
+    {
+      "script": "external/phobos-modkit/bundles/dthorga-welcome.py",
+      "python": "3.10",
+      "why": "the welcome kit's news and features generator for other modders (phobos-modkit 1.244.0; docs/modding/welcome-kit.md), bundled at every site build so it always matches the pinned kit"
     }
   ],
   "projects": [

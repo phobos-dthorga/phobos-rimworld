@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The setting, as the mod's settings window and the setup wizard both show it. -->
+  <DthorgaWelcomeExample_SettingGreeting>Greet a new colony when it lands</DthorgaWelcomeExample_SettingGreeting>
+  <DthorgaWelcomeExample_SettingGreetingDesc>A short message as the colonists first set foot on their new home.</DthorgaWelcomeExample_SettingGreetingDesc>
+  <!-- The greeting itself: words in play, so it names no mod and no setting. -->
+  <DthorgaWelcomeExample_Greeting>The colonists breathe the air of their new home.</DthorgaWelcomeExample_Greeting>
+</LanguageData>

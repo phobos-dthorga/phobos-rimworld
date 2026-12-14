@@ -2,8 +2,9 @@
 
 **Status (14 Dec 2026):** the generator (phobos-modkit 1.244.0), the News window's For modders tab and the setup cards' What it does
 lists (Framework 0.681.0), the upload history back-filled from the receipts, and the new-colony settings page (Framework 0.682.0) are
-built, and so is the first-steps letter (Framework 0.683.0, with first steps for nine of our ten mods). The modders' guide and example
-mod (slice 6) are not built yet.
+built, and so is the first-steps letter (Framework 0.683.0, with first steps for nine of our ten mods). The modders' guide
+(`docs/modding/welcome-kit.md`) and example mod (`examples/DthorgaWelcomeExample`) are written; the kit's names are not yet promised on
+the stability page (a decision card).
 
 ## Read this first
 
@@ -104,6 +105,18 @@ modder's) gets one page per version, the newest opening by itself.
 - **Setting**: **Send a first-steps letter in a new colony** (D'thorga Framework, General page, Setup section; on). The wizard asks it in
   its Basics topic.
 
+### For other modders
+
+- **The guide**, [The D'thorga welcome kit](../modding/welcome-kit.md), opens with its gotchas and follows the example mod word for word.
+- **The example**, `examples/DthorgaWelcomeExample`: a changelog with a For modders section, its news made from it, a card with
+  hand-written features, one question on a setting its code registers, two first steps on vanilla Defs, and a greeting the setting
+  turns on and off. The gate builds its code and checks its Defs; `tests/test_welcome_example.py` holds the guide to its files and
+  its news to its changelog.
+- **The generator for modders**, `dthorga-welcome.py`, is published at the reference site's root like the schema checker, bundled
+  from the pinned kit at every site build (`config/reference-site.json`'s `downloads`). **Changed from the plan** (agent's choice):
+  the plan committed a bundled copy held by `bundle --check`, but the bundle names the kit's version, so every pin move would have
+  needed it bundled again by hand. The example's test bundles it afresh and runs it alone, as a modder would.
+
 ## What a next game would need
 
 The generator's core is game-free: a next game needs its own renderer beside `games/rimworld/welcome.py` (Project Zomboid's PhobosLib
@@ -111,4 +124,5 @@ would take a Lua table), and its catalogue's `"welcome": true`. The in-game part
 
 ## Open choices
 
-On `config/decisions.json`: the kit's name, where the new-colony page sits, and how answers needing a restart show there.
+On `config/decisions.json`: the kit's name, where the new-colony page sits, how answers needing a restart show there, and when the
+kit's names are promised to other modders.

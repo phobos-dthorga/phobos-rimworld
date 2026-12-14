@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Your mod's card in the setup wizard's "What we found" step. Its picture is your mod's own About/Preview.png. Raise version only when
+       players who have seen the card must see it again; a change in its features never shows it again. -->
+  <Phobos.Framework.Setup.PhobosSetupPageDef>
+    <defName>DthorgaWelcomeExample_Card</defName>
+    <label>D'thorga welcome example</label>
+    <description>An example mod that greets a new colony and says what to do first.</description>
+    <order>900</order>
+    <version>1</version>
+  </Phobos.Framework.Setup.PhobosSetupPageDef>
+
+  <!-- What the mod does, listed on the card: each label is the line, its text the tip. Written by hand here; the welcome kit's generator
+       can make it from your Workshop page's What it does list instead (dthorga-welcome.py features). -->
+  <Phobos.Framework.Setup.PhobosSetupFeaturesDef>
+    <defName>DthorgaWelcomeExample_Features</defName>
+    <card>DthorgaWelcomeExample_Card</card>
+    <features>
+      <li>
+        <group>In a new colony</group>
+        <label>A greeting</label>
+        <text>A short message as the colonists first set foot on their new home.</text>
+      </li>
+      <li>
+        <group>In a new colony</group>
+        <label>Two first steps</label>
+        <text>A campfire before the first night, and electricity early, in the first-steps letter.</text>
+      </li>
+    </features>
+  </Phobos.Framework.Setup.PhobosSetupFeaturesDef>
+</Defs>

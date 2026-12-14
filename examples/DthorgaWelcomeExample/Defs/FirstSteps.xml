@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Your steps in a new colony's first-steps letter, gathered with every other mod's. Words in play stay in the world: never name a mod or
+       a setting. Each {KEY} is filled with the label of the Def its name gives, so a rename never leaves the letter out of date, and a step
+       whose Def is missing is left out. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>DthorgaWelcomeExample_FirstSteps</defName>
+    <order>900</order>
+    <steps>
+      <li>
+        <text>Build a {FIRE} before the first night: warmth, light and a place to cook, from a little wood.</text>
+        <names>
+          <li><key>FIRE</key><thing>Campfire</thing></li>
+        </names>
+      </li>
+      <li>
+        <text>Research {POWER} early: lights, coolers and most machines wait on it.</text>
+        <names>
+          <li><key>POWER</key><research>Electricity</research></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

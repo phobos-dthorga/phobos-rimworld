@@ -136,10 +136,11 @@ mods have it done at every install and upload). It reads a Keep a Changelog file
 - **The headline is the bold opening of the version's first Added item**, else its first Changed, else its first Fixed: start each
   item with a short bold sentence a player understands.
 - **A "For modders" section**, or an item opening "For modders:", goes to `modderSections`, for the For modders tab.
-- Only the newest version opens by itself; the older ones wait in the archive. `--check` says whether the file is current, so a
-  build script can refuse a stale one.
+- Every version's news opens by itself once, but a player new to your mod sees only the newest; the rest wait in the archive.
+  `--check` says whether the file is current, so a build script can refuse a stale one.
 
-How to run it, and every option: [the welcome kit's guide](https://github.com/phobos-dthorga/phobos-modkit/blob/main/docs/welcome-kit.md).
+How to run it, step by step, with the rest of the kit: [the D'thorga welcome kit](welcome-kit.md). Every option: [the kit's
+guide](https://github.com/phobos-dthorga/phobos-modkit/blob/main/docs/welcome-kit.md).
 
 ## Checking your news without the game
 

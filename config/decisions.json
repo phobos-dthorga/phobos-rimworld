@@ -36,6 +36,15 @@
      "lean": "greyed",
      "why": "The shared rule keeps what is possible in view with its reason; a missing question would read as a fault",
      "from": "docs/development/welcome-kit.md",
+     "asked": "2026-12-14"},
+    {"id": "welcome-kit-stable",
+     "question": "When should the welcome kit's names be promised to other modders on the stability page?",
+     "context": "The kit's XML names (PhobosSetupPageDef, PhobosSetupFeaturesDef, PhobosSetupQuestionDef, PhobosTieInDef, PhobosFirstStepsDef, PhobosNewsDef's modderSections) and SetupSettings.Tick and Choice now have a guide and an example mod. The guide says they are not promised yet.",
+     "options": [{"id": "now", "label": "Promise them now", "detail": "A row on docs/modding/stability.md, as the news window got at Framework 0.611.0: the names and fields kept, fields may be added"},
+                 {"id": "first-release", "label": "At the first public release", "detail": "Free to rename until then, with a save conversion and a For modders line, as the stability page allows"}],
+     "lean": "now",
+     "why": "Nine of our own mods already write these Defs, so a rename would cost us as much as anyone; promising them lets other modders build on the guide without watching every update",
+     "from": "docs/development/welcome-kit.md",
      "asked": "2026-12-14"}
   ]
 }

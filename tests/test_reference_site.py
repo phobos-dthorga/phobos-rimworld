@@ -644,6 +644,7 @@ class Downloads(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             names = site.write_downloads(ROOT, settings, tmp, log=lambda _line: None)
             self.assertIn('check-vehicle-schemas.py', names)
+            self.assertIn('dthorga-welcome.py', names)              # the welcome kit's generator, from the pinned kit
             text = (Path(tmp) / 'check-vehicle-schemas.py').read_text(encoding='utf-8')
             self.assertIn('phobos_modkit', text)                    # the kit's modules are inlined
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A question in the setup wizard, and on the page a new colony offers after the storyteller. The short form: it names one registered
+       setting (Source/WelcomeExampleMod.cs registers it), and that setting's own options are the answers. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>DthorgaWelcomeExample_QuestionGreeting</defName>
+    <label>Should your colonists be greeted when a new colony lands?</label>
+    <description>A short message as they first set foot on their new home.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>900</order>
+    <setting>welcomeExample.greeting</setting>
+    <gentle>true</gentle>
+    <harsh>false</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

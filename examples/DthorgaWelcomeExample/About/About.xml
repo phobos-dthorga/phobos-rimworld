@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A template for how your own mod meets its players through D'thorga Framework's welcome kit (also spelt dthorga): news from your
+  changelog, a card and a question in the setup wizard, and a few first steps in a new colony's letter. Copy the whole
+  DthorgaWelcomeExample folder, or only the files you want into a mod you already have. See README.md beside this folder.
+-->
+<ModMetaData>
+  <!-- Change this first: YourName.YourModName, letters and dots only. Never change it once you have published. -->
+  <packageId>YourName.DthorgaWelcomeExample</packageId>
+  <name>D'thorga welcome example (rename me)</name>
+  <author>Your name</author>
+  <modVersion>1.1.0</modVersion>
+  <description>An example mod that meets its players through the welcome kit of D'thorga Framework (also spelt dthorga), to copy and rename.
+
+- Its news is made from its changelog by a script: version 1.1.0's opens by itself on the main menu, once.
+- It has a card and a question in the setup wizard, asked again when a new colony starts.
+- A new colony's first-steps letter carries two steps of its own.
+- It greets a new colony when it lands, unless you turn that off.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>PhobosDthorga.Framework</packageId>
+      <displayName>D'thorga Framework</displayName>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>PhobosDthorga.Framework</li>
+  </loadAfter>
+</ModMetaData>

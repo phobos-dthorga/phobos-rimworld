@@ -17,6 +17,7 @@
     {"id": "rimworld-medical-equipment", "kind": "mod", "names": ["D'thorga Medical Equipment"], "folder": "PhobosMedicalEquipment", "changelog": "mods/PhobosMedicalEquipment/CHANGELOG.md", "packageIds": ["PhobosDthorga.MedicalEquipment"], "mergedInto": "rimworld-medical"},
     {"id": "rimworld-medical-save-bridge", "kind": "mod", "names": ["D'thorga Medical Save Bridge"], "folder": "PhobosMedicalSaveBridge", "changelog": "mods/PhobosMedicalSaveBridge/CHANGELOG.md", "packageIds": ["PhobosDthorga.MedicalSaveBridge"], "mergedInto": "rimworld-medical"},
     {"id": "rimworld-triage", "kind": "mod", "names": ["D'thorga Triage"], "folder": "PhobosTriage", "changelog": "mods/PhobosTriage/CHANGELOG.md", "packageIds": ["PhobosDthorga.Triage"], "mergedInto": "rimworld-medical"},
-    {"id": "rimworld-missile-patches", "kind": "mod", "names": ["D'thorga Missile Patches"], "folder": "PhobosMissilePatches", "changelog": "mods/PhobosMissilePatches/CHANGELOG.md", "packageIds": ["PhobosDthorga.MissilePatches"], "mergedInto": "rimworld-patches"}
+    {"id": "rimworld-missile-patches", "kind": "mod", "names": ["D'thorga Missile Patches"], "folder": "PhobosMissilePatches", "changelog": "mods/PhobosMissilePatches/CHANGELOG.md", "packageIds": ["PhobosDthorga.MissilePatches"], "mergedInto": "rimworld-patches"},
+    {"id": "rimworld-welcome-example", "kind": "mod", "names": ["D'thorga welcome example"], "folder": "DthorgaWelcomeExample", "changelog": "examples/DthorgaWelcomeExample/CHANGELOG.md", "packageIds": ["YourName.DthorgaWelcomeExample"]}
   ]
 }
