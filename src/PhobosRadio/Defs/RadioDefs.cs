@@ -627,6 +627,8 @@ public class RadioRulesDef : Def
     // Joint research with towns (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research: the figures"). Every figure authored, for the owner to revise.
     /// <summary>What each side does, how big a round is, how long it takes and what is asked back.</summary>
     public Phobos.Framework.Rules.JointWorkFigures jointWork = new();
+    /// <summary>How a project with no pin finds its field: each kind of evidence's vote (Radio 0.473.0, DL89).</summary>
+    public Phobos.Framework.Rules.JointFieldVoteFigures jointFieldVotes = new();
     /// <summary>The least goodwill at which a faction's towns take a project up with the colony, and what finishing one together gives.</summary>
     public int jointResearchGoodwillLeast = 10;
     public int jointResearchGoodwill = 6;

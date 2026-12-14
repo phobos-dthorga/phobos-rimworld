@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.686.0] - 2026-12-14 - Draft
+
+No setting is new or changed.
+
+### For modders
+
+- An evidence vote in the rules (EvidenceVoteRule): kinds of evidence each cast one vote of their own weight, shared between the
+  answers they point to, and the answer with most votes wins if it has enough. With it, JointFieldVoteFigures, the weights D'thorga
+  Signals and Society finds a research project's field by, which a rules Def can hold.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.685.0] - 2026-12-14 - Draft
 
 Every work type that uses a skill gains a task, "read up on" that work, at the top of its list. No setting is new or changed.

@@ -21,6 +21,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | The game closed by itself; asking Windows for full dumps | `crash-dump.py` (`setup`) | `crash-dump.md` |
 | Which mod defines or patches a Def, and the Def as patched | `query-defs.py` | `rimworld-defs.md` |
 | Which machines would make radio noise, and which of the four layers catches each | `machine-noise.py` | `docs/development/radio-machine-noise.md` (this repository) |
+| Which joint research field each project in the owner's game falls in, by the vote and the old cascade, graded against the pinned projects (`explain NAME` for one project's votes; `--set NAME=NUMBER` to try a weight). **Run it before changing a field's words or a weight**, from the patched Defs | `joint-fields.py` | `docs/development/radio-data-links.md`, DL89 (this repository) |
 | The game's or another mod's code; what changed between builds | `query-code.py` (`compare`) | `rimworld-code.md`, `code.md` |
 | Where another author's public source lives; cloning it | `source-repos.py` | `rimworld-sources.md` |
 | What an update of the game or a tied mod changed | `assembly-archive.py compare` | `rimworld-archive.md` |

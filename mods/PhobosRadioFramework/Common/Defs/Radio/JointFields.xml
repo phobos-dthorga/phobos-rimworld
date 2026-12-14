@@ -3,12 +3,13 @@
   <!--
     The fields of research a town may be good at (Radio 0.161.0; docs/development/radio-data-links.md, DL63 and DL64). Agent-authored, for the owner's review.
 
-    A project's field is read from what it unlocks, so research from a mod nobody has looked at finds its own: each thing it unlocks goes by every test below,
-    and the field with the most of them has it. A test passes when any one of its lists matches: what kind of thing it is by the game's own flags, a thing
-    category it is in (or one above it), the architect tab it is built from, or a word in its name (from the start of a word, so "pump" finds "pumps").
-    Where nothing it unlocks says anything, the words are looked for in the project's own name and its tab's. A project that still says nothing takes the
-    field most of its neighbours in the tree are in (what it needs and what needs it), and then its tab's, where at least four in ten of the tab's projects
-    share one (Radio 0.382.0). A project that still has none is general, and no town is especially good at it.
+    A project with no pin finds its field by a vote (Radio 0.473.0, DL89), so research from a mod nobody has looked at finds its own. Each kind of evidence
+    casts one vote, shared between the fields it points to: what it unlocks, each thing going by every test below; the architect tabs and thing categories
+    of what it unlocks, by what the pinned projects' things there are; the words of its name; the words of its description; and its neighbours in the tree
+    (what it needs and what needs it). The weights are jointFieldVotes in the radio's rules Def. A test passes when any one of its lists matches: what kind
+    of thing it is by the game's own flags, a thing category it is in (or one above it), the architect tab it is built from, or a word (from the start of a
+    word, so "pump" finds "pumps"). A project with too little to go on is general, and no town is especially good at it. scripts/joint-fields.py sorts a
+    whole mod list offline and shows each vote, so a new word can be tried before it is written here.
 
     projects (since 0.382.0) pins research by name, whatever it unlocks: every project of the game and its expansions is pinned, so they are always where
     a person would look for them (scripts/check-research.py holds this). A modder may pin their own the same way, in a patch.
@@ -93,7 +94,7 @@
     <tests>
       <li><kinds><li>Weapon</li><li>Turret</li></kinds><weight>1</weight></li>
       <li><categories><li>MortarShells</li><li>Ammo</li></categories><designations><li>Security</li></designations><weight>1</weight></li>
-      <li><words><li>turret</li><li>mortar</li><li>ammo</li><li>shell</li><li>missile</li><li>trap</li><li>barricade</li><li>gun</li><li>rifle</li><li>explosive</li><li>warhead</li><li>bunker</li></words><weight>0.8</weight></li>
+      <li><words><li>turret</li><li>mortar</li><li>ammo</li><li>shell</li><li>missile</li><li>trap</li><li>barricade</li><li>gun</li><li>rifle</li><li>explosive</li><li>warhead</li><li>bunker</li><li>launcher</li><li>rocket</li></words><weight>0.8</weight></li>
     </tests>
     <measures><li>hits in a hundred</li><li>depth in steel</li><li>spread at the target</li><li>rounds to failure</li></measures>
     <against><li>range</li><li>charge of powder</li><li>warmth of the barrel</li><li>strength of the wind</li></against>
@@ -191,7 +192,7 @@
     <tests>
       <li><kinds><li>Vehicle</li></kinds><weight>2</weight></li>
       <li><designations><li>Vehicles</li><li>Ship</li><li>Odyssey</li></designations><weight>1</weight></li>
-      <li><words><li>vehicle</li><li>truck</li><li>engine</li><li>aircraft</li><li>helicopter</li><li>boat</li><li>shuttle</li><li>rocket</li><li>launch</li><li>transport pod</li><li>grav</li><li>mech</li><li>android</li><li>robot</li><li>drone</li><li>gestat</li><li>thruster</li><li>hangar</li><li>garage</li><li>propulsion</li><li>motor</li><li>trailer</li><li>tractor</li><li>turboprop</li><li>automotive</li><li>towing</li><li>hull</li><li>rail</li><li>railroad</li></words><weight>1.3</weight></li>
+      <li><words><li>vehicle</li><li>truck</li><li>engine</li><li>aircraft</li><li>helicopter</li><li>boat</li><li>shuttle</li><li>transport pod</li><li>grav</li><li>mech</li><li>android</li><li>robot</li><li>drone</li><li>gestat</li><li>thruster</li><li>hangar</li><li>garage</li><li>propulsion</li><li>motor</li><li>trailer</li><li>tractor</li><li>turboprop</li><li>automotive</li><li>towing</li><li>hull</li><li>rail</li><li>railroad</li></words><weight>1.3</weight></li>
     </tests>
     <measures><li>pull at the hook</li><li>fuel for a day's road</li><li>hours between failures</li><li>shake at the mounts</li></measures>
     <against><li>turns a minute</li><li>load</li><li>slope of the road</li><li>hours since oil</li></against>

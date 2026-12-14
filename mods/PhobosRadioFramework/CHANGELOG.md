@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.473.0] - 2026-12-14 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.686.0.
+
+### Changed
+
+- **Research from other mods finds a better field for joint research** (the owner's idea of 14 Dec 2026, and the go-ahead the same
+  day): every kind of clue now votes, and the field with most votes wins: what the project unlocks, which build menu tabs and item
+  categories those things sit in, its name, its description, and the research before and after it. Before, the first clue found
+  decided alone. Tried on the projects whose field is known, it puts 193 of 226 in the right one, against 172 before. Brewing,
+  cooking and gravship research from other mods, among others, now sit where a player would look for them.
+- **Missile launchers count as arms, not engines and machines**: "launcher" and "rocket" moved there.
+- **A few projects with almost nothing to go on are now general** rather than guessed: 14 of the 444 with no pin, against 8.
+
+### For modders
+
+- How a project with no pin is sorted is in the radio's rules Def, jointFieldVotes, each weight changeable in XML. The repository's
+  scripts/joint-fields.py sorts a whole mod list offline and grades the weights against the pinned projects.
+
+### Save compatibility
+
+- Safe both ways. Nothing about a field is saved, so after the update a town may be good at different fields.
+
 ## [0.472.0] - 2026-12-14 - Draft
 
 No setting is new or changed.

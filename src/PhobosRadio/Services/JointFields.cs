@@ -9,12 +9,15 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// Which field a research project is in, and which fields a town is good at (Radio 0.161.0; docs/development/radio-data-links.md, DL63 and DL64). A project's is read
-/// from what it unlocks (<see cref="JointFieldDef.tests"/>), so research from a mod nobody has looked at finds its own. A town's are chosen by its number, the
-/// world's seed, its land and its faction's tech level, so they are the same whenever they are asked for. Neither is saved.
-/// <para>Cost: one pass over the Defs that research unlocks, the first time any project's field is asked for, and one over the research projects for who needs
-/// whom (Radio 0.382.0); each tab's field the first time one of its projects needs it, one pass over the projects; then each project's and each town's are worked
-/// out once and kept. Nothing of it is saved, and nothing runs again in play.</para>
+/// Which field a research project is in, and which fields a town is good at (Radio 0.161.0; docs/development/radio-data-links.md, DL63 and DL64). A project
+/// pinned by name is in that field. Any other is found by a vote (Radio 0.473.0, DL89), so research from a mod nobody has looked at finds its own: what it
+/// unlocks by the fields' tests (<see cref="JointFieldDef.tests"/>), the architect tabs and thing categories of what it unlocks by what the pinned projects'
+/// things there are, its name, its description and its neighbours in the tree each cast one vote (<see cref="JointFieldVoteFigures"/>), and the field with
+/// most wins. A town's are chosen by its number, the world's seed, its land and its faction's tech level, so they are the same whenever they are asked for.
+/// Neither is saved.
+/// <para>Cost: one pass over the Defs that research unlocks, the first time any project's field is asked for; one over the research projects for who needs
+/// whom; one over the pinned projects' unlocks for what each architect tab and thing category leans to; then each project's and each town's are worked out
+/// once and kept. Nothing of it is saved, and nothing runs again in play.</para>
 /// </summary>
 public static class JointFields
 {
@@ -37,35 +40,30 @@ public static class JointFields
     // ---- A project's ----
 
     /// <summary>
-    /// The field a project is in; null for one that is general. In this order (Radio 0.382.0): a field that pins it by name; what it unlocks, or its own name and
-    /// its tab's; the field most of its neighbours in the tree are in (what it needs, and what needs it); and last its tab's, where most of the tab is in one field.
-    /// So a project that unlocks nothing of its own, as many do, still finds a field from the research around it, with any mod list.
+    /// The field a project is in; null for one that is general. A field that pins it by name (Radio 0.382.0); otherwise the field the evidence votes for
+    /// (Radio 0.473.0, DL89). The vote replaced a cascade in which the first kind of evidence to say anything decided alone, so a name that matched a
+    /// food word outweighed everything else known of a project.
     /// </summary>
     public static JointFieldDef? Of(ResearchProjectDef? project)
     {
         if (project == null) return null;
         if (!projects.TryGetValue(project, out JointFieldDef? field))
         {
-            (field, JointFieldFrom from) = Pinned(project) is { } pin ? (pin, JointFieldFrom.Pinned) : Own(project) is { } own ? (own, JointFieldFrom.Own)
-                : FromNeighbours(project) is { } near ? (near, JointFieldFrom.Neighbours) : FromTab(project) is { } tab ? (tab, JointFieldFrom.Tab) : (null, JointFieldFrom.None);
+            (field, JointFieldFrom from) = Pinned(project) is { } pin ? (pin, JointFieldFrom.Pinned) : (Voted(project), JointFieldFrom.Voted);
             projects[project] = field;
-            sources[project] = from;
+            sources[project] = field == null ? JointFieldFrom.None : from;
         }
         return field;
     }
 
     /// <summary>How a project came by its field, for the dev action's list.</summary>
-    enum JointFieldFrom { None, Pinned, Own, Neighbours, Tab }
-
-    /// <summary>The least part of a tab's projects with a field of their own that must share one, for the tab to lend it to the rest (an agent default): a tab
-    /// that mixes everything, as the game's main one does, lends none.</summary>
-    const float TabLendsFrom = 0.4f;
+    enum JointFieldFrom { None, Pinned, Voted }
 
     static readonly Dictionary<ResearchProjectDef, JointFieldFrom> sources = new();
     static readonly Dictionary<ResearchProjectDef, JointFieldDef?> owns = new();
-    static readonly Dictionary<ResearchTabDef, JointFieldDef?> tabs = new();
     static Dictionary<string, JointFieldDef>? pins;
     static Dictionary<ResearchProjectDef, List<ResearchProjectDef>>? followers;
+    static Dictionary<string, Dictionary<JointFieldDef, double>>? leans;
 
     static JointFieldDef? Pinned(ResearchProjectDef project)
     {
@@ -79,7 +77,20 @@ public static class JointFields
         return pins.TryGetValue(project.defName, out JointFieldDef? pinned) ? pinned : null;
     }
 
-    /// <summary>A project's field by a pin or by what it says itself, never asking its neighbours, so neighbours never lean on each other in a ring.</summary>
+    /// <summary>Each kind of evidence's vote, by the rules Def's weights; the field with most, if it has enough.</summary>
+    static JointFieldDef? Voted(ResearchProjectDef project)
+    {
+        JointFieldVoteFigures figures = RadioRulesDef.Current.jointFieldVotes;
+        var totals = new Dictionary<JointFieldDef, double>();
+        EvidenceVoteRule.Add(totals, UnlockScores(project), figures.unlocks);
+        EvidenceVoteRule.Add(totals, Learned(project, figures.learnFrom), figures.learned);
+        EvidenceVoteRule.Add(totals, WordScores(WordsOf(project)), figures.name);
+        EvidenceVoteRule.Add(totals, WordScores(WordsOf(project.description)), figures.description);
+        EvidenceVoteRule.Add(totals, Neighbours(project), figures.neighbours);
+        return EvidenceVoteRule.Winner(totals, figures.least, field => field.order);
+    }
+
+    /// <summary>A neighbour's field by a pin or by what it says itself, never by a vote, so neighbours never lean on each other in a ring.</summary>
     static JointFieldDef? Settled(ResearchProjectDef project) => Pinned(project) ?? Own(project);
 
     static JointFieldDef? Own(ResearchProjectDef project)
@@ -88,7 +99,16 @@ public static class JointFields
         return field;
     }
 
-    static JointFieldDef? FromNeighbours(ResearchProjectDef project)
+    /// <summary>What it unlocks says, or else its own name and its tab's: the field a neighbour is taken to be in.</summary>
+    static JointFieldDef? WorkOut(ResearchProjectDef project)
+    {
+        Dictionary<JointFieldDef, double> scores = UnlockScores(project);
+        if (scores.Count == 0) scores = WordScores(WordsOf(project) + WordsOf(project.tab));
+        return scores.Count == 0 ? null : scores.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key.order).First().Key;
+    }
+
+    /// <summary>How many of what it needs, and of what needs it, are in each field.</summary>
+    static Dictionary<JointFieldDef, double> Neighbours(ResearchProjectDef project)
     {
         if (followers == null)
         {
@@ -100,48 +120,76 @@ public static class JointFields
                     after.Add(each);
                 }
         }
-        IEnumerable<ResearchProjectDef> near = Needs(project).Concat(followers.TryGetValue(project, out List<ResearchProjectDef>? next) ? next : Enumerable.Empty<ResearchProjectDef>());
-        return Most(near.Select(Settled));
+        var counts = new Dictionary<JointFieldDef, double>();
+        foreach (ResearchProjectDef near in Needs(project).Concat(followers.TryGetValue(project, out List<ResearchProjectDef>? next) ? next : Enumerable.Empty<ResearchProjectDef>()))
+            if (Settled(near) is { } field) counts[field] = counts.GetValueOrDefault(field) + 1;
+        return counts;
     }
 
     static IEnumerable<ResearchProjectDef> Needs(ResearchProjectDef project) =>
         (project.prerequisites ?? Enumerable.Empty<ResearchProjectDef>()).Concat(project.hiddenPrerequisites ?? Enumerable.Empty<ResearchProjectDef>()).Where(each => each != null);
 
-    static JointFieldDef? FromTab(ResearchProjectDef project)
-    {
-        if (project.tab is not { } tab) return null;
-        if (tabs.TryGetValue(tab, out JointFieldDef? lent)) return lent;
-        List<JointFieldDef> fields = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(each => each.tab == tab).Select(Settled).OfType<JointFieldDef>().ToList();
-        lent = Most(fields);
-        if (lent != null && fields.Count(field => field == lent) < TabLendsFrom * fields.Count) lent = null;
-        return tabs[tab] = lent;
-    }
-
-    /// <summary>The field most of these are in, the first in order on a tie; null with none.</summary>
-    static JointFieldDef? Most(IEnumerable<JointFieldDef?> fields) =>
-        fields.OfType<JointFieldDef>().GroupBy(field => field).OrderByDescending(group => group.Count()).ThenBy(group => group.Key.order).FirstOrDefault()?.Key;
-
-    static JointFieldDef? WorkOut(ResearchProjectDef project)
+    /// <summary>The fields' tests over everything it unlocks, each thing counting with the weight of the best test it passes.</summary>
+    static Dictionary<JointFieldDef, double> UnlockScores(ResearchProjectDef project)
     {
         unlocks ??= Unlocks();
-        var scores = new Dictionary<JointFieldDef, float>();
-        void Add(JointFieldDef field, float score)
-        {
-            if (score > 0f) scores[field] = scores.GetValueOrDefault(field) + score;
-        }
+        var scores = new Dictionary<JointFieldDef, double>();
         if (unlocks.TryGetValue(project, out HashSet<Def>? defs))
             foreach (Def def in defs)
             {
                 string words = WordsOf(def);
-                foreach (JointFieldDef field in JointFieldDef.InOrder) Add(field, Best(field, def, words));
+                foreach (JointFieldDef field in JointFieldDef.InOrder)
+                    if (Best(field, def, words) is var best and > 0f) scores[field] = scores.GetValueOrDefault(field) + best;
             }
-        // Nothing it unlocks says anything: its own name may, or its tab's.
-        if (scores.Count == 0)
+        return scores;
+    }
+
+    /// <summary>The fields' word tests over some words, each passing test counting with its weight.</summary>
+    static Dictionary<JointFieldDef, double> WordScores(string words)
+    {
+        var scores = new Dictionary<JointFieldDef, double>();
+        foreach (JointFieldDef field in JointFieldDef.InOrder)
+            if (field.tests.Where(test => test.Says(words)).Sum(test => test.weight) is var score and > 0f) scores[field] = score;
+        return scores;
+    }
+
+    /// <summary>
+    /// What the architect tabs and thing categories of what it unlocks lean to: each one's share of the fields of the pinned projects' things in it, once it
+    /// holds at least <paramref name="learnFrom"/> of them. So an unknown mod's furniture tab, full of pinned projects' furniture, says building.
+    /// </summary>
+    static Dictionary<JointFieldDef, double> Learned(ResearchProjectDef project, int learnFrom)
+    {
+        unlocks ??= Unlocks();
+        if (leans == null)
         {
-            string words = WordsOf(project) + WordsOf(project.tab);
-            foreach (JointFieldDef field in JointFieldDef.InOrder) Add(field, field.tests.Where(test => test.Says(words)).Sum(test => test.weight));
+            var counts = new Dictionary<string, Dictionary<JointFieldDef, double>>();
+            foreach (ResearchProjectDef each in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
+                if (Pinned(each) is { } field)
+                    foreach (string key in KeysOf(each))
+                    {
+                        if (!counts.TryGetValue(key, out Dictionary<JointFieldDef, double>? of)) counts[key] = of = new Dictionary<JointFieldDef, double>();
+                        of[field] = of.GetValueOrDefault(field) + 1;
+                    }
+            leans = counts.Where(pair => pair.Value.Values.Sum() >= learnFrom).ToDictionary(pair => pair.Key, pair => EvidenceVoteRule.Shares(pair.Value));
         }
-        return scores.Count == 0 ? null : scores.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key.order).First().Key;
+        var scores = new Dictionary<JointFieldDef, double>();
+        foreach (string key in KeysOf(project))
+            if (leans.TryGetValue(key, out Dictionary<JointFieldDef, double>? lean))
+                foreach (KeyValuePair<JointFieldDef, double> share in lean) scores[share.Key] = scores.GetValueOrDefault(share.Key) + share.Value;
+        return scores;
+    }
+
+    /// <summary>The architect tab and the thing categories, with those above them, of each thing a project unlocks.</summary>
+    static IEnumerable<string> KeysOf(ResearchProjectDef project)
+    {
+        if (unlocks == null || !unlocks.TryGetValue(project, out HashSet<Def>? defs)) yield break;
+        foreach (Def def in defs)
+        {
+            if (def is BuildableDef { designationCategory: { } tab }) yield return "tab:" + tab.defName;
+            if (def is ThingDef { thingCategories: { } of })
+                foreach (ThingCategoryDef category in of.SelectMany(each => each.Parents.Prepend(each)).Distinct())
+                    yield return "category:" + category.defName;
+        }
     }
 
     static float Best(JointFieldDef field, Def def, string words)
@@ -192,14 +240,16 @@ public static class JointFields
     }
 
     /// <summary>A Def's label and its name in code, in small letters, with a space before every word: "SolarGenerator" is " solar generator".</summary>
-    static string WordsOf(Def? def)
+    static string WordsOf(Def? def) => def == null ? " " : WordsOf(def.defName, def.label);
+
+    /// <summary>Any text in the same form, such as a project's description (Radio 0.473.0).</summary>
+    static string WordsOf(params string?[] texts)
     {
-        if (def == null) return " ";
         var text = new StringBuilder(" ");
-        void Add(string from)
+        foreach (string? from in texts)
         {
             char before = ' ';
-            foreach (char each in from)
+            foreach (char each in from ?? "")
             {
                 bool newWord = char.IsUpper(each) && char.IsLower(before);
                 if ((!char.IsLetter(each) || newWord) && text[text.Length - 1] != ' ') text.Append(' ');
@@ -208,8 +258,6 @@ public static class JointFields
             }
             text.Append(' ');
         }
-        Add(def.defName);
-        Add(def.label ?? "");
         return text.ToString();
     }
 
@@ -268,9 +316,9 @@ public static class JointFields
         foreach (IGrouping<JointFieldDef?, ResearchProjectDef> group in all.GroupBy(Of).OrderBy(group => group.Key?.order ?? int.MaxValue))
             text.Append(group.Key?.LabelCap.ToString() ?? "General").Append(" (").Append(group.Count()).Append("): ")
                 .AppendLine(group.Select(project => project.label + Mark(sources.GetValueOrDefault(project))).OrderBy(label => label).ToCommaList()).AppendLine();
-        text.AppendLine("* pinned by name; ^ from its neighbours in the tree; # from its tab");
+        text.AppendLine("* pinned by name; the rest by vote (scripts/joint-fields.py explain NAME shows each vote)");
         return text.ToString();
     }
 
-    static string Mark(JointFieldFrom from) => from switch { JointFieldFrom.Pinned => "*", JointFieldFrom.Neighbours => "^", JointFieldFrom.Tab => "#", _ => "" };
+    static string Mark(JointFieldFrom from) => from == JointFieldFrom.Pinned ? "*" : "";
 }

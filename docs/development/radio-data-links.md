@@ -24,7 +24,7 @@ owner's hard-core mode, then slice 6. **Joint research with friendly towns** (ro
 **and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
 **and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road;
 **and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord;
-**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); **and every project in a field, with research beyond every town shared by the best**, in 0.382.0 ([as built](#every-project-in-a-field-and-research-beyond-every-town-as-built-radio-framework-03820-10-dec-2026)); **our own projects pinned, and a fifteenth field, letters and statecraft**, in 0.471.1 and 0.472.0 (14 Dec 2026, [DL87 and DL88](#our-own-projects-pinned-and-a-fifteenth-field-14-dec-2026)). Rows
+**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); **and every project in a field, with research beyond every town shared by the best**, in 0.382.0 ([as built](#every-project-in-a-field-and-research-beyond-every-town-as-built-radio-framework-03820-10-dec-2026)); **our own projects pinned, and a fifteenth field, letters and statecraft**, in 0.471.1 and 0.472.0 (14 Dec 2026, [DL87 and DL88](#our-own-projects-pinned-and-a-fifteenth-field-14-dec-2026)); **and a vote for every other project's field**, in 0.473.0 ([DL89](#a-vote-in-place-of-the-cascade-dl89-14-dec-2026)). Rows
 DL75, DL76 and DL78 to DL80 wait for the owner to pick from.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
@@ -1545,6 +1545,38 @@ befall most of ours.
   icon, no samples, its words, measures and against; duplicating moved there from making with the other three, as the step between typewriting and the press.
 - **Cost**: none new. One more field in the same passes, each answer kept, none saved.
 - **Risk**: none. No setting is added; nothing about a field is saved, so a town good at three fields may be good at a different three after the update.
+
+### A vote in place of the cascade (DL89, 14 Dec 2026)
+
+The owner's idea of 14 Dec 2026, after DL87: "a scoring system", from the build menu's categories, the research before it and words in it, "not
+meant to be some kind of overly complex system". Go-ahead the same day: "go ahead with the scoring version".
+
+**How it was chosen.** `python scripts/joint-fields.py` (new) sorts every shareable project of the owner's game offline, from the patched Defs of
+13 Dec 2026 (670 projects, 405 mods), both ways, and grades each against the 226 pinned projects with its own pin hidden. The game's flags (is it food,
+a weapon, a work table) are read from XML, an approximation. A sweep of 648 sets of weights found a broad plateau near 190 of 226, so no one set is a
+lucky fit; one of the best was taken.
+
+| | The cascade (to 0.472.0) | The vote (0.473.0) |
+| --- | --- | --- |
+| The game's 124 pinned projects, pins hidden | 94 right | 109 right |
+| Our 102 pinned projects, pins hidden | 78 right | 84 right |
+| Other mods' 444 with no pin: general | 8 | 14 |
+
+| Row | As built | Owner's choice |
+| --- | --- | --- |
+| DL89 | **A pin still decides; every other project's field is a vote** (`EvidenceVoteRule`, Framework 0.686.0; `JointFields.Voted`). Each kind of evidence casts one vote of its weight, shared between the fields it points to by how strongly: what it unlocks by the fields' tests (2), the architect tabs and thing categories of what it unlocks, by the fields of the pinned projects' things there, once three are (1.5), its name (2.5), its description, read for the first time (1.5), its neighbours in the tree (0.75). The research tab, whose vote added nothing in the sweep, is dropped. The winner needs 0.75, or the project is general. "launcher" and "rocket" move from engines and machines to arms | "go ahead with the scoring version" |
+
+- **The four questions** (`designs.md`): it **lets** other mods' research be shared with the towns a player would expect; it **stops** nothing; it
+  **changes** which town is worth asking for such a project; **outside it**, the towns' interests and the research net, which follow the same fields.
+- **The agent's choices, for the owner to revise** [A]: every weight above (`jointFieldVotes` in the radio's rules Def, changeable in XML); three things
+  before a tab or category leans; dropping the tab's vote.
+- **Read by hand, of the 66 unpinned projects where the two first differed**: about 40 better (Vanilla Brewing's espresso and mixology, and Vanilla
+  Cooking's soups, out of medicine and power into food; Vanilla Gravship's six into space; oil drilling out of signals into making), about 7 worse,
+  mostly missiles (launchers then went to machines: hence the moved words), about 19 either way.
+- **Cost, as built.** Once per game, with the passes it had: one more over the pinned projects' unlocks for each tab's and category's lean. Every
+  answer is kept, none is saved, nothing runs again in play. **Not measured yet.**
+- **Risk**: none. No setting is added; a town may be good at different fields after the update.
+- **What a next game would need**: `EvidenceVoteRule` is game-free; another game's sorting would bring its own kinds of evidence and weights.
 
 ## The cards as put
 
