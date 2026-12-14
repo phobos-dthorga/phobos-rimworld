@@ -133,6 +133,42 @@ public sealed class RadioEndpoint
     /// Points an antenna at the sky from this end (Radio 0.169.0, SG6 to SG8: a manpack's at rest, a hand-pointed beam, a vehicle's dome). Links along the ground
     /// read nothing of it. Returns this end, so whoever builds it can say so at once; nothing given changes nothing.
     /// </summary>
+    /// <summary>
+    /// What this end brings to a link on the map, as one number (Radio 0.481.0; docs/development/performance-savings.md, N1): its cell and the
+    /// figures of its gear that a link budget reads. The radio net keeps a link while both ends' fingerprints stay the same; a figure left out
+    /// here is still caught within the net's most kept rounds, as every kept link is worked out again by then.
+    /// </summary>
+    public int Fingerprint()
+    {
+        var hash = new System.HashCode();
+        hash.Add(Thing);
+        hash.Add(Cell);
+        hash.Add(TransmitPowerWatts);
+        hash.Add(AntennaGainDbi);
+        hash.Add(AntennaHeightMetres);
+        hash.Add(ReceiveThroughAmplifiersDb);
+        hash.Add(NoiseFigureDb);
+        hash.Add(NoiseCuts);
+        hash.Add(ChokeNoiseDb);
+        hash.Add(Filtered);
+        hash.Add(Mode);
+        hash.Add(Kind);
+        hash.Add(Bands.Count);
+        foreach (BandDef band in Bands) hash.Add(band);
+        hash.Add(Feedline.Count);
+        hash.Add(Horizontal);
+        hash.Add(OverheadDb);
+        hash.Add(AntennaPreampDb);
+        hash.Add(AntennaNoiseExtraDb);
+        hash.Add(ArrayDbi);
+        hash.Add(TunedDb);
+        hash.Add(Place);
+        hash.Add(Steered);
+        hash.Add(Beam?.Bearing ?? float.NaN);
+        hash.Add(LinkBeam);
+        return hash.ToHashCode();
+    }
+
     public RadioEndpoint PointAtSky(SkyGear? gear)
     {
         if (gear is not { } antenna) return this;

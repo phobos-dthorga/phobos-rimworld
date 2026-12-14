@@ -823,6 +823,17 @@ public class RadioRulesDef : Def
     /// <summary>How often links are recomputed. A pawn walks about four cells in 60 ticks.</summary>
     public int recomputeIntervalTicks = 60;
 
+    /// <summary>
+    /// The longest the net spends a tick working out kept links again whose ends have moved or changed, in milliseconds (Radio 0.481.0, N2;
+    /// authored: about what the whole net cost a tick on the owner's colony of 15 Dec 2026, so a busy colony is never worse off). A link to a radio
+    /// the net has never worked out is always done at once, outside this.
+    /// </summary>
+    public float netBudgetMsPerTick = 0.5f;
+
+    /// <summary>How many rounds a kept link may stand before it is worked out again whatever happens (Radio 0.481.0, N1; authored): what catches a door
+    /// swinging open, HF opening by day, or anything else the link's fingerprint does not hold.</summary>
+    public int netMostKeptRounds = 10;
+
     // Advice by radio (Radio 0.23.0; docs/development/radio-advice-and-relays.md). The shares are the owner's card of 26 Nov 2026 ("Half");
     // the rest are agent defaults, authored, for the owner to revise.
     /// <summary>The share of the skill gap a call closes on a workable or clean link: half (the owner's card).</summary>

@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.481.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.694.0.
+
+### Changed
+
+- **The radio net no longer stalls the game once a second in a big colony.** It used to work out every radio's link to every station
+  antenna again in one tick, about 50 ms on a colony of nearly 500 pawns. Now a link stays as it is while neither end has moved and
+  nothing on the map has changed. What does need working out again is spread over the next second, half a millisecond a tick.
+- **A link can now lag a little behind**: up to about two seconds after a colonist walks or a wall goes up, and up to about ten
+  seconds after a door swings or HF opens for the day, as every kept link is worked out afresh at least every ten rounds. A
+  radio or a station new to the net is worked out at once, as before.
+
+### For modders
+
+- **For modders: RadioRulesDef has two new figures**, netBudgetMsPerTick (0.5) and netMostKeptRounds (10), and RadioEndpoint a
+  Fingerprint of what a map link reads from it. The net's time shows under the timing section "radio net".
+
 ## [0.480.1] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.694.0.
