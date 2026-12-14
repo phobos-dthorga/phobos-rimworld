@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.471.0] - 2026-12-14 - Draft
+
+A setting is new: Researchers read copied schematics at work, in Data links, off. Needs D'thorga Framework 0.685.0.
+
+### Added
+
+- **Recorded lessons are read at work, by whoever does a work that uses their skill** (the owner's card of 14 Dec 2026, "Recorded
+  lessons too"): a cooking lesson under Cooking, a crafting one under Crafting, Smithing and Tailoring, an Intellectual one at a
+  research bench. A sitting a day, with a bar showing how far through their hours the reader is. A lesson in a skill no work uses
+  is still read for fun only.
+- **Researchers read copied schematics at work**, a setting, off (the owner's cards of 14 Dec 2026: "for those who really want it,
+  but disabled by default", and limited): only while one of the projects a copy helps is the research in hand. Off, copies are
+  read for fun only, as the game's own schematics are.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.470.1] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.684.0.

@@ -113,5 +113,8 @@ Intellectual and is in a better mood.
 2. The colonist named on it is pleased: **+3** for five days.
 3. It stands on a bookshelf and is read like a book. **Open** shows its summary.
 4. **The first time it is read through**, it gives **2% of a project's cost** to research in hand in the same field.
+5. **Researchers read it as part of their Research work** while it would help the research in hand: one takes the paper, or its
+   folder, to a research bench, reads it for about an hour with a bar over the bench, and puts it back on a shelf. The task is
+   **Read papers for research**, just above the game's own research. Colonists still read papers for fun too.
 
 **To put papers in a folder**: select one, press **Papers**, tick two or more, then **New folder**. A folder holds 24 and takes one place on a shelf. **If it burns, its papers burn with it.**

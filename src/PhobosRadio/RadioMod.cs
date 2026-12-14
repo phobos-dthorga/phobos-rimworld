@@ -187,6 +187,11 @@ public class RadioSettings : ModSettings
     public bool jointResearch = true;
     /// <summary>Whether a town kept waiting for long closes the file on joint research (Radio 0.171.0, DL73): small, and asked about first, so on.</summary>
     public bool jointGoingQuiet = true;
+    /// <summary>
+    /// Whether researchers read printed copies of schematics as research work, while one of a copy's projects is in hand (Radio 0.471.0; the owner's cards of 14 Dec
+    /// 2026: "for those who really want it, but disabled by default", and limited to the research in hand). Off: the game reads its own schematics for recreation only.
+    /// </summary>
+    public bool studyCopiedSchematics;
     /// <summary>DX expeditions a year (Radio 0.118.0; the owner's card of 1 Dec 2026: rates as settings, the agent's defaults); 0 for none.</summary>
     public int expeditionsPerYear = 1;
     /// <summary>Contest weekends a year (Radio 0.119.0; the owner's card of 1 Dec 2026), 0 for none.</summary>
@@ -509,6 +514,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref showMicrowaveBeams, "showMicrowaveBeams", true);
         Scribe_Values.Look(ref jointResearch, "jointResearch", true);
         Scribe_Values.Look(ref jointGoingQuiet, "jointGoingQuiet", true);
+        Scribe_Values.Look(ref studyCopiedSchematics, "studyCopiedSchematics");
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
@@ -691,6 +697,8 @@ public class RadioMod : SettingsBookMod
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
         Tick("radio.jointGoingQuiet", "PhobosRadio_SettingJointGoingQuiet", () => Settings.jointGoingQuiet, x => Settings.jointGoingQuiet = x, defaults.jointGoingQuiet);
+        Tick("radio.studyCopiedSchematics", "PhobosRadio_SettingStudyCopiedSchematics", () => Settings.studyCopiedSchematics, x => Settings.studyCopiedSchematics = x,
+            defaults.studyCopiedSchematics);
         Tick("radio.listenersAmbushTraders", "PhobosRadio_SettingListenersAmbushTraders", () => Settings.listenersAmbushTraders,
             x => Settings.listenersAmbushTraders = x, defaults.listenersAmbushTraders);
         Tick("radio.jammingReachesRadios", "PhobosRadio_SettingJammingReachesRadios", () => Settings.jammingReachesRadios,
@@ -1095,6 +1103,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.151.0: rain on microwave links.
         list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
             "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
+        // Radio 0.471.0: copied schematics read as research work, while one of their projects is in hand; off.
+        list.Check("PhobosRadio_SettingStudyCopiedSchematics".Translate(), ref s.studyCopiedSchematics, Defaults.studyCopiedSchematics,
+            "PhobosRadio_SettingStudyCopiedSchematicsDesc".Translate());
         // Radio 0.193.0: the huge radio telescopes.
         list.Section("PhobosRadio_SectionTelescopes".Translate());
         list.Radio("PhobosRadio_SettingTelescopeResearch".Translate(), ref s.telescopeResearch, Defaults.telescopeResearch,

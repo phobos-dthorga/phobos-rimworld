@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.470.1, built 14 December 2026 for House D'thorga.
+Version 0.471.0, built 14 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -284,6 +284,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
 | Rain weakens microwave links | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
+| Researchers read copied schematics at work | A schematic printed from another of your homes is read at a research bench as research work, but only while one of the projects it helps is the research in hand. It can then add more research than a researcher's own bench work. Off, copies are read for recreation only, as the game's own schematics are | Off |
 | Strangers write to you | Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a parent whose child is ill. Most of it is nonsense, some is true, and it reads the same. Off, only towns, family and people you have met write | On |
 | How much towns' radios differ | Alike: every town of a faction has the same. Mixed: small towns lack a good deal, cities little. Very mixed: more lack something. A faction's main town has everything, and what you use is never taken away | Mixed |
 | All towns' radios known from the start | Every town's Radio tab shows all it has. Off, it fills in as you hear and are told | Off |

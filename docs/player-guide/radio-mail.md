@@ -408,6 +408,15 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 **A lesson**: right-click a station with a colonist who has a skill at **8 or more**, then **At the desk** and **Record a lesson...** Four hours at the desk. Colonists read it in their leisure, up to one level below the teacher and ten hours each. The teacher can record
 that skill again after gaining a level.
 
+**Lessons are read at work too**: whoever does a work that uses the lesson's skill (Cooking for a cooking lesson; Crafting, Smithing
+and Tailoring for a crafting one) takes it to a chair and reads, as the first task of that work, **one sitting of up to about an hour
+and a half a day**, then gets on with the rest. The task is **Read up on** that work, in each work's list. An Intellectual lesson
+is read at a research bench. A lesson in a skill no work uses is read for fun only.
+
+**Copied schematics are read for fun only**, as the game's own are, unless you turn on **Researchers read copied schematics at
+work** in the settings (Data links). Then a researcher reads one at a bench, but only while a project it helps is the research in
+hand.
+
 **Drawings**: right-click with **Crafting or Construction 8 or more**, and pick **Draw up a masterwork...** Each masterwork or legendary piece can be drawn once, ever, works of art aside. **They do nothing where they were drawn.** At another home, whoever
 next makes such a piece has its quality **rolled twice and the better kept**.
 

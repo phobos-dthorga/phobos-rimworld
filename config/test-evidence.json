@@ -736,6 +736,8 @@
     "2510": [{"key": "radio.economy-measured", "variant": "warned home", "expect": {"silver": "> 0", "hours": "> 0"}}],
     "2513": [{"key": "framework.first-steps-letter", "expect": {"steps": "> 0"}}],
     "2514": {"parts": {"a paper": [{"key": "framework.study-at-work", "variant": "PhobosRadio_JointPaper"}], "a folder": [{"key": "framework.study-at-work", "variant": "PhobosRadio_PaperFolder"}]}},
+    "2515": [{"key": "framework.study-at-work", "variant": "PhobosRadio_RecordedLesson"}],
+    "2516": [{"key": "framework.study-at-work", "variant": "PhobosRadio_BookCopy"}],
     "2512": {"parts": {"the page opens after the storyteller": [{"key": "framework.colony-setup", "variant": "opened"}], "Next keeps the answers": [{"key": "framework.colony-setup", "variant": "finished"}], "Keep my settings changes nothing": [{"key": "framework.colony-setup", "variant": "kept"}]}},
     "2511": {"parts": {"a page made from a changelog": [{"key": "framework.news-from-changelog", "detail": "PhobosWorkshopNews_*"}], "the For modders tab": ["framework.news-for-modders"], "a card's What it does list": [{"key": "framework.setup-features", "expect": {"features": "> 0"}}]}},
     "2483": {"parts": {"crude in": [{"key": "framework.plant-linked", "variant": "Rimefeller:crude in"}], "chemfuel out": [{"key": "framework.plant-linked", "variant": "Rimefeller:chemfuel out"}], "carried out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_CrudeColumn"}]}},

@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.685.0] - 2026-12-14 - Draft
+
+Every work type that uses a skill gains a task, "read up on" that work, at the top of its list. No setting is new or changed.
+
+### Added
+
+- **Colonists read lessons for their work as part of that work** (the owner's card of 14 Dec 2026, "Recorded lessons too"): a cook
+  reads a cooking lesson as the first task of Cooking, on a chair, for one sitting of up to about an hour and a half a day, then
+  gets on with the rest. Every work type with a skill gets this, the game's, the DLCs' and other mods'. Where it comes in each list
+  is the agent's choice, on the Decisions page for the owner to revise.
+
+### For modders
+
+- A book Def whose books each decide which work they are read as sets byBook on PhobosStudiedAtWorkExtension, and the book class
+  answers through IPhobosStudyWork. The work givers for every work type with skills are made at start-up, only when such a Def
+  exists; one written in XML for a work type is kept instead. PhobosStudyPlaceExtension's sitOn reads on a chair rather than at a bench.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.684.0] - 2026-12-14 - Draft
 
 A work task is new: "read papers for research", in Research, just above the game's own research. No setting is new or changed.

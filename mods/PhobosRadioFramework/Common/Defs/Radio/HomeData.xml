@@ -45,6 +45,12 @@
         </doers>
       </li>
     </comps>
+    <!-- A copy of a schematic is read as research too, with the setting for it on, while one of its projects is in hand (Radio 0.471.0); the copy says so itself. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosStudiedAtWorkExtension">
+        <byBook>true</byBook>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- A recorded lesson: no quality of its own, its teacher's level says how good it is. -->
@@ -89,6 +95,12 @@
         </doers>
       </li>
     </comps>
+    <!-- Read as work too (Radio 0.471.0), by whoever does a work its skill is used in: the lesson says which. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosStudiedAtWorkExtension">
+        <byBook>true</byBook>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- Drawings of a masterwork: not a book, as there is nothing in them for a reader. -->

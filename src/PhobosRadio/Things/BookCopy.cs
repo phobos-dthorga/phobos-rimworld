@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 using Phobos.Framework.Items;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -15,9 +16,21 @@ namespace Phobos.Radio;
 /// words and lessons, one quality lower, worth no more than the paper, and never copied again. It looks and reads as its original's kind of book does:
 /// it takes that kind's figures for its own, so another mod's book copies as well as the game's.
 /// </summary>
-public class BookCopy : Book
+public class BookCopy : Book, IPhobosStudyWork
 {
+    /// <summary>The research projects a schematic's part gives to, and how much: the game keeps them to itself.</summary>
+    static readonly AccessTools.FieldRef<ReadingOutcomeDoerGainResearch, Dictionary<ResearchProjectDef, float>> ResearchValues =
+        AccessTools.FieldRefAccess<ReadingOutcomeDoerGainResearch, Dictionary<ResearchProjectDef, float>>("values");
+
     ThingDef? original;
+
+    /// <summary>
+    /// Read as research work too (Radio 0.471.0; the owner's cards of 14 Dec 2026: a setting, off, "for those who really want it", and limited): a copy that gives
+    /// research, while the setting is on and one of the projects it gives to is the research in hand. Read for recreation, it is the game's own book as before.
+    /// </summary>
+    public bool StudiedAs(WorkTypeDef work) =>
+        work == WorkTypeDefOf.Research && RadioMod.Settings.studyCopiedSchematics && Find.ResearchManager.GetProject() is { } inHand
+        && BookComp.Doers.OfType<ReadingOutcomeDoerGainResearch>().Any(doer => ResearchValues(doer)?.ContainsKey(inHand) == true);
 
     /// <summary>What its original was: a novel, a textbook, a schematic, another mod's kind.</summary>
     public ThingDef? Original => original;

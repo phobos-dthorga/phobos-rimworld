@@ -9,7 +9,7 @@ namespace Phobos.Radio;
 /// A lesson a skilled colonist recorded at a radio station (Radio 0.153.0; docs/development/radio-data-links.md): the tape and the notes that go with it, kept
 /// and read as a book. It teaches one skill, up to a level below what its teacher had, and has only so much in it for each person.
 /// </summary>
-public class RecordedLesson : Book
+public class RecordedLesson : Book, IPhobosStudyWork, IPhobosStudyProgress
 {
     SkillDef? skill;
     string teacher = "?", teacherId = "";
@@ -40,6 +40,16 @@ public class RecordedLesson : Book
             "PhobosRadioHomes_LessonWords".Translate(skill.label.Named("SKILL"), teacher.Named("TEACHER"), level.Named("LEVEL")).Resolve());
         return lesson;
     }
+
+    /// <summary>
+    /// Read as work by whoever does a work its skill is used in (Radio 0.471.0; the owner's card of 14 Dec 2026, "Recorded lessons too"): a cooking lesson under
+    /// Cooking, a crafting one under Crafting, Smithing and Tailoring. A skill no work uses is read for recreation only.
+    /// </summary>
+    public bool StudiedAs(WorkTypeDef work) => skill != null && work.relevantSkills?.Contains(skill) == true;
+
+    /// <summary>How far through the hours there are for this reader, for the bar over the seat.</summary>
+    public float StudyProgress(Pawn reader) => BookComp.TryGetDoer(out RecordedLessonDoer doer)
+        ? UnityEngine.Mathf.Clamp01(DeskWork.Studied(reader, Key) / System.Math.Max(1f, doer.Props.studyHours * GenDate.TicksPerHour)) : 0f;
 
     /// <summary>A lesson's words are its teacher's, never the game's book namer's.</summary>
     public override void GenerateBook(Pawn? author = null, long? fixedDate = null) { }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Books read as work (Framework 0.685.0; Items/StudyAtWork.cs): the work given to each work type that uses a skill. {WORK} is the work's own word, such as "cooking". -->
+  <PhobosStudy_GiverLabel>read up on {WORK}</PhobosStudy_GiverLabel>
+  <PhobosStudy_GiverVerb>read</PhobosStudy_GiverVerb>
+  <PhobosStudy_GiverGerund>reading</PhobosStudy_GiverGerund>
+</LanguageData>
