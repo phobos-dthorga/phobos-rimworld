@@ -1,5 +1,5 @@
 {
-  "taken": "2026-12-05T22:33:06Z",
-  "framework": "0.477.0.0",
-  "pieces": ["palette", "text", "rows", "buttons", "views", "tiles", "meters", "icons"]
+  "taken": "2026-12-15T03:58:47Z",
+  "framework": "0.707.1",
+  "pieces": ["palette", "text", "rows", "buttons", "views", "tiles", "meters", "icons", "timestrip", "spectrum", "waterfall", "steps", "choices"]
 }
