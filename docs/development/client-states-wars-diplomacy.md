@@ -3,7 +3,7 @@
 **Status (15 Dec 2026):** slice 1 is built (Radio Framework 0.408.0): client states of ours, CS1, CS2, CS4 to CS6, CS8, CS10, CS13 and
 CS14, behind the owner's setting **Client states** (on), [as built](#slice-1-as-built-radio-framework-04080) below. **Slice 2, the sphere's
 reach, is built** (Radio Framework 0.411.0 with Framework 0.628.0): works, calls for help and orders that travel (CS9, CS11, CS12),
-[as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7), the move off RimPacts (MV1 to MV7),
+[as built](#slice-2-as-built-radio-framework-04110) below. Not built: towns asking to join and breaking away (CS3, CS7),
 wars (WR1 to WR8) and diplomacy (DY1 to DY6). **The owner's seven answers are in** (12 Dec 2026, [below](#the-owners-answers-12-dec-2026)):
 six as the agent leaned, and the move off RimPacts offers the player a choice to keep or end a World War, so ours needs a World War
 of its own (WR8) before that move. **Slice 1's four answers are in too** ([below](#slice-1-the-owners-answers-12-dec-2026)).
@@ -12,11 +12,13 @@ of its own (WR8) before that move. **Slice 1's four answers are in too** ([below
 town), WW1, WW3 and WW8 (our war list, blocs and relations; Radio Framework 0.422.0, Framework 0.635.0), and WW5 to WW7 (fronts,
 weariness, peace terms and the player's towns; Radio Framework 0.425.0, Framework 0.638.0) and WW4, WW9, WW11 and WW12 (a war grows
 into a World War, the player joins a side or stays out, the news, the setting; Radio Framework 0.428.0, Framework 0.641.0) are built,
-so slice 3 is built whole. **Slice 4, the move off RimPacts, is being built on the owner's word of 13 Dec 2026**
+so slice 3 is built whole. **Slice 4, the move off RimPacts, is built** (on the owner's word of 13 Dec 2026)
 ([below](#slice-4-the-move-off-rimpacts-13-dec-2026)): its look first (MV1; Radio Framework 0.444.0, Framework 0.654.0) and the client's move to ours
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
 the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
-also a save check (phobos-modkit 1.237.0). Not yet: the look as a Companion page from the save.
+also a save check (phobos-modkit 1.237.0). **The owner's save has made the move** [C, PG1 of 15 Dec 2026]: RimPacts is off, the
+Ryūmon Protectorate is a client of ours with its towns, and the World War went on as ours ([as built](#slice-4-as-built)). Not built, and
+waiting on the owner: the look as a Companion page from the save (part of MV1).
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
@@ -634,7 +636,12 @@ Asked by card in the session [O]. The options as put, the chosen one first:
     `faction-types-without-rimpacts` counts RimPacts as switched off, so it can be run **before** RimPacts is turned off. On PG22, before
     the move, the first finds all 42 factions' types and the second names the three RimPacts factions (the Ryūmon Protectorate, Ryūga
     and Hired mercenaries) [C]. After the move and a save, the second should find nothing.
-  - **Still to come**: the look as a Companion page from the save.
+  - **Still to come**: the look as a Companion page from the save. Waiting on the owner's word, since their own save has already moved.
+- **On the owner's save** [C, read from PG1 of 15 Dec 2026, 20:22, with `query-save.py`; audited the same night]: RimPacts is off and
+  nothing of its own is left in the save; `PhobosWars_CarriedFromRimPacts` is true; both `faction-types` checks find nothing; the treaty
+  record holds the Protectorate's treaties (recorded at tick 71,036,480). The Ryūmon Protectorate is a client of ours (tier 2, its governor
+  kept, loyalty 76.4) and still holds its towns, Toxo and Crockett among them, and its calls for help are being answered. The World War
+  was kept and goes on as ours (the Rim Accord and the Red Horizon Bloc). No move code has changed since Radio Framework 0.451.0's icons.
 - **The World War's own news moved to the notice layer** (Radio Framework 0.444.0; row 2431), as [the notice layer's](notices.md) pace asks
   of a system being worked on: its start, a prelude that cooled, and a peace with no town waiting are one kind, **world war news**
   (Priority, so a letter until the player chooses otherwise on the Senders page). The prelude's and the towns' letters, which ask for an
