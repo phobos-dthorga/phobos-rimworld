@@ -215,7 +215,7 @@
 
   <!--
     The hall's inside (Framework 0.723.0; docs/development/walk-in-machines.md, WR16): the places a builder stands at for a large repair. They are the hall's
-    own, never built, moved or damaged. Borrowed pictures, the game's own by path (nothing of the game's is shipped), until the hall's own art is picked:
+    own, never built, moved or damaged. Borrowed pictures, the game's own by path (nothing of the game's is shipped), until the inside has art of its own (the hall's picks of 16 Dec 2026 cover only its outside and parts):
     the chemfuel generator for the engine's flank, the wood-fired generator for the alternator's end, the power switch for the panel.
   -->
   <ThingDef ParentName="PhobosWalkInWorkPointBase">

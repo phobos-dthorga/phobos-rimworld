@@ -123,7 +123,7 @@ Built 16 Dec 2026 on the owner's go. Every figure is [A] unless marked.
 | Testing | A dev action, "Machines: set a reading of the selected machine...", sets any reading to 0, 50, 75, 90 or 100%, to break the bearings without waiting | `Debug/MachineDebugActions.cs` |
 
 **The pictures inside are the game's own, borrowed** [A]: the engine's flank is the chemfuel generator, the alternator's end the
-wood-fired generator, the switch panel the power switch, and the way out the game's door. They stand until the hall's own pictures land.
+wood-fired generator, the switch panel the power switch, and the way out the game's door. The hall's own pictures, picked 16 Dec 2026 (Framework 0.723.2), show only its outside and its parts, so these stay until the inside has art of its own.
 
 **Saves**: the machine saves nothing new for the inside. While someone is inside, the game saves the inside's map as it saves any
 pocket map; its way out names the machine (`PhobosWalkIn_Machine`), and after a load it tells the machine of its inside again. With
