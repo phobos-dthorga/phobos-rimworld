@@ -17,6 +17,12 @@ the stores that already keep it move onto, one at a time.
   AnyOf, About and KnownBy, written by Note and Forget. A way of learning is a PhobosWayOfLearningDef in XML, so a spy or a scout is one
   Def; KnowledgeRule is its game-free rule. The names are not yet promised.
 
+### Save compatibility
+
+- **What enemy sites heard of your radars is now kept with the rest of what factions know**: a save from before carries its hearings
+  over once, the first time one is asked about. Going back to an older version afterwards forgets them, which loses at most six hours
+  of an enemy's warning.
+
 ## [0.699.0] - 2026-12-15 - Draft
 
 No setting is new or changed.

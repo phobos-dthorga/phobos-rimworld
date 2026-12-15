@@ -131,6 +131,14 @@ class KnowledgeSaveKeys(unittest.TestCase):
             self.assertIn(li.findtext('PhobosKnowerKind'), KINDS['KnowerKind'])
             self.assertIn(li.findtext('PhobosSubjectKind'), KINDS['SubjectKind'])
 
+    def test_the_moved_stores_keep_their_fronts_and_hand_over(self):
+        """Step 4 on (Framework 0.700.0): each store moved answers by its old names from the kit, and hands what an older save held to it once."""
+        skies = class_body(self.skies, 'WorldComponent_PhobosSkies')
+        self.assertRegex(skies, r'public bool NoteHeard\(Faction faction, Thing thing, int ticks\)')
+        self.assertRegex(skies, r'public bool HeardLately\(Faction faction, Thing thing\)')
+        self.assertRegex(skies, r'HandOverHeard\(kit\);[^}]*KnowledgeDefOf\.PhobosFramework_WayRadarHeard')
+        self.assertRegex(skies, r'heard\.Clear\(\);')
+
     def test_the_check_sees_a_renamed_key(self):
         renamed = (COMPS / 'CompRadar.cs').read_text(encoding='utf-8').replace('"PhobosRadarHunter"', '"PhobosRadarHuntHunter"')
         self.assertNotEqual(HUNT_KEYS['CompRadar.cs'], hunt_names(renamed))

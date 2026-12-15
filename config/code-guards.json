@@ -646,6 +646,41 @@
         "src/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "knowledge-kit",
+      "rule": "What a faction, a town or the colony knows of something, with its date and how it was learned, is kept by the knowledge kit, so every mod asks one store (FA102 in docs/development/faction-attacks.md; slice 1, with the owner's go of 15 Dec 2026).",
+      "use": "GameComponent_PhobosKnowledge.Note, Known and Forget, with a PhobosWayOfLearningDef (src/PhobosFramework/Knowledge/GameComponent_PhobosKnowledge.cs)",
+      "pattern": "class\\s+\\w*(?:Sighting|Heard|Hunt|Known|Spotted)\\w*\\s*:[^{\\n]*\\bIExposable",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Knowledge/GameComponent_PhobosKnowledge.cs",
+          "why": "the kit itself: the fact as a save holds it"
+        },
+        {
+          "path": "src/PhobosFramework/Skies/WorldComponent_PhobosSkies.cs",
+          "why": "SkyHeard, radars heard before the kit: kept by name so an older save loads, and handed to the kit once"
+        },
+        {
+          "path": "src/PhobosRadio/Space/WatcherSightings.cs",
+          "why": "WatcherSighting, satellite pictures: moves onto the kit in slice 1's next step, then kept by name so an older save loads"
+        },
+        {
+          "path": "src/PhobosRadio/Recon/ReconTracks.cs",
+          "why": "ReconSighting, the colony's own recon tracks (store 13 of part L): what the player discovered moves only with a card of its own (FA120)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/LastHeard.cs",
+          "why": "HeardPlace and HeardTrack, where home last heard its own people away: a recording of the colony's own, which stays a recording (FA100)"
+        },
+        {
+          "path": "src/PhobosRadio/Comps/CompYagi.cs",
+          "why": "a yagi's own bearings as it turns: sensing, which stays where it is; the kit takes only results (FA100)"
+        }
+      ]
     }
   ]
 }
