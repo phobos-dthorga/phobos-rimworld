@@ -204,11 +204,17 @@
   <PhobosFramework_MachineServiceWaits>A builder is wanted to {WORK}, once {MATERIALS} are brought.</PhobosFramework_MachineServiceWaits>
   <!-- A large repair done inside a walk-in machine (Framework 0.723.0). -->
   <PhobosFramework_MachineServiceInside>A team of builders is wanted inside to {WORK}.</PhobosFramework_MachineServiceInside>
+  <PhobosFramework_MachineServiceWaitsOff>A team of builders is ready to go inside to {WORK}, once it is switched off.</PhobosFramework_MachineServiceWaitsOff>
   <!-- Walk-in machines: going in and out of a machine's inside (Framework 0.723.0). -->
   <PhobosInside_NoRoom>There is nowhere for {PAWN} to stand on the other side.</PhobosInside_NoRoom>
   <PhobosWalkIn_Enter>Go inside the {MACHINE}</PhobosWalkIn_Enter>
   <PhobosWalkIn_CannotEnter>Cannot go inside the {MACHINE}: {REASON}</PhobosWalkIn_CannotEnter>
   <PhobosWalkIn_Leave>Leave, out beside the {MACHINE}</PhobosWalkIn_Leave>
+  <!-- Who switches a walk-in machine off for its large repairs (Framework 0.724.0; card wi-inside-while-running). -->
+  <PhobosWalkIn_LockOutToggle>Builders switch it off for repairs</PhobosWalkIn_LockOutToggle>
+  <PhobosWalkIn_LockOutToggleDesc>On: when a large repair is ready, the first builder inside switches the {MACHINE} off at its panel, and the last one out switches it back on, so its power goes off without you pressing anything.\n\nOff: the repair waits until you switch the {MACHINE} off yourself, so you choose when to lose its power.</PhobosWalkIn_LockOutToggleDesc>
+  <PhobosWalkIn_LockedOut>A builder switched the {MACHINE} off at its panel for its repair.</PhobosWalkIn_LockedOut>
+  <PhobosWalkIn_SwitchedBackOn>The repair team is out, and switched the {MACHINE} back on.</PhobosWalkIn_SwitchedBackOn>
   <PhobosWalkIn_CannotLeave>Cannot leave: {REASON}</PhobosWalkIn_CannotLeave>
   <PhobosWalkIn_NotHere>the {MACHINE} is not here.</PhobosWalkIn_NotHere>
   <PhobosWalkIn_NotOurs>the {MACHINE} is not ours.</PhobosWalkIn_NotOurs>

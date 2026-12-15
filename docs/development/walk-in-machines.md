@@ -1,6 +1,6 @@
 # Walk-in machines, and a generator hall of ours (15 Dec 2026)
 
-**Status (16 Dec 2026):** step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
+**Status (16 Dec 2026):** the inside repair's lock-out is the player's choice (Framework 0.724.0, [Limits](#limits-and-unknowns)); step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
 step 2 built (Framework 0.722.0: the fuel rules in the core and the generator hall in two sizes, [as built](#step-2-as-built-framework-07220));
 step 3 built (Framework 0.723.0, on the owner's go of 16 Dec 2026, "Build now", with the cost stated before and measured after:
 [as built](#step-3-as-built-framework-07230)); what an open inside costs is still to be measured. **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
@@ -170,9 +170,11 @@ Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
 
 - What an open inside costs on the owner's list: unmeasured, stated [above](#what-an-open-inside-costs-stated-before-measuring); it waits
   for the card `cb0-next`.
-- **A repair inside a running hall goes ahead** [A]: nobody has to switch it off first, so the team is deafened while working. Whether
-  an inside repair should wait for the machine to be switched off is the owner's to choose: the card `wi-inside-while-running`
-  in `config/decisions.json` (16 Dec 2026), leaning to wait for the player to switch it off.
+- **Who switches a hall off for an inside repair is the player's choice** [O, the owner's answer to card `wi-inside-while-running`, 16 Dec
+  2026: "The player can choose between the last two options"], built in Framework 0.724.0: each hall's button **Builders switch it off for
+  repairs**, off by default [A, the agent's lean]. Off, the repair waits for the player's switch; on, the first one in switches it off
+  at the panel and the last one out back on, never a switch the player turned off themself (`WalkInRule.MayWork`, `ShouldLockOut`,
+  `ShouldSwitchBackOn`; the choice and the lock-out are saved on the machine).
 - The bearing's wear figures and the job's work are authored [A], not drawn from a real engine's service intervals.
 - How the hall's power compares with other mods' generators on the owner's list: to be read with `scripts/query-defs.py` when its
   size card is answered.

@@ -12,7 +12,8 @@ D'thorga Framework. [Back to the guide](README.md).
 - **It heats the room it stands in.** In a small closed room the air gets hot, then its coolant runs hot and it gives less, then it stops.
   Give it a big room, a cooler or a vent.
 - **Change its oil when its line says so.** Old oil wears the engine three times as fast and the main bearings eight times as fast.
-- **Its big repairs are done inside it, by a team**, and **inside a running hall the noise is deafening**. Sleepers near a running hall
+- **Its big repairs are done inside it, by a team, and wait until you switch it off** unless you tick **Builders switch it off for
+  repairs** on the hall. And **inside a running hall the noise is deafening**. Sleepers near a running hall
   sleep badly too: keep bedrooms away from it.
 - **The main bearings knock before they fail.** Failed, the hall stops until a team fits new ones, so keep the steel and components
   for it in store.
@@ -104,18 +105,30 @@ The jobs are offered by themselves once a reading passes its mark; builders take
 **An overhaul and new main bearings are done inside the hall, by a team.**
 
 1. **A hauler brings the materials to the hall's hatch.**
-2. **Up to four builders go inside** and work together at the engine's flank, the alternator's end and the switch panel, sharing the
+2. **Switch the hall off**, or let the builders do it (below). Until then its line says a team is ready once it is switched off.
+3. **Up to four builders go inside** and work together at the engine's flank, the alternator's end and the switch panel, sharing the
    job. One builder replacing the bearings takes about three hours; four take under one.
-3. **When it is done they walk out by themselves** and the inside closes. Anything left in there is set down beside the hall.
+4. **When it is done they walk out by themselves** and the inside closes. Anything left in there is set down beside the hall.
 
 The job keeps its progress when people come and go, and through a save and load.
 
 - **Right-click the hall** and choose **Go inside the generator hall** to send someone in.
 - **Right-click the hatch inside** and choose **Leave, out beside the generator hall** to bring them out.
 - **Inside a running hall the noise is deafening**: colonists there get the deafening-machine memory, less if they hear poorly.
-  You need not switch the hall off first, but a team inside a switched-off hall is spared the noise.
+  A switched-off hall is quiet inside.
 
 ![Inside the hall: the engine's flank, the alternator's end and the switch panel](images/generator-hall-inside.png)
+
+### Who switches it off
+
+**Each hall has a button, Builders switch it off for repairs.** Choose for each hall:
+
+| The button | What happens |
+| --- | --- |
+| **Off** (as built) | The repair waits until you switch the hall off. You choose when to lose its power; it stays off after the team leaves, until you switch it on |
+| **On** | The first builder inside switches it off at its switch panel, and the last one out switches it back on. A message says each. Its power goes off without you pressing anything, so keep batteries charged |
+
+### How many work inside
 
 | | **Generator hall** | **Large generator hall** |
 | --- | --- | --- |

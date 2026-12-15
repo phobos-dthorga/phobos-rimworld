@@ -24,4 +24,18 @@ public static class WalkInRule
     /// (<see cref="LoudnessRule"/>). A simplification: inside a real engine room the walls echo and it is louder still.
     /// </summary>
     public static double HeardInside(double atMetre, double hearing) => LoudnessRule.Heard(LoudnessRule.Level(atMetre, 1, 0), hearing);
+
+    /// <summary>
+    /// Whether a team may work on a large repair inside now (Framework 0.724.0; the owner's answer to card wi-inside-while-running, 16 Dec 2026:
+    /// "The player can choose"): with the machine switched off, always; switched on, only where its builders may lock it out themselves
+    /// (<paramref name="buildersLockOut"/>), the first one in switching it off at its panel. Else the work waits for the player's switch.
+    /// </summary>
+    public static bool MayWork(bool switchedOn, bool buildersLockOut) => !switchedOn || buildersLockOut;
+
+    /// <summary>Whether the builders going in should switch the machine off now: they may, it is on, and a repair is ready for them.</summary>
+    public static bool ShouldLockOut(bool switchedOn, bool buildersLockOut, bool repairReady) => switchedOn && buildersLockOut && repairReady;
+
+    /// <summary>Whether the last one out switches it back on: only what the builders switched off themselves, never the player's own switch.</summary>
+    public static bool ShouldSwitchBackOn(bool lockedOutByBuilders, bool switchedOn) => lockedOutByBuilders && !switchedOn;
+
 }

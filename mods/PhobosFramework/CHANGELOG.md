@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.724.0] - 2026-12-16 - Draft
+
+No setting is new or changed; each hall has a new switch of its own. The owner's answer of 16 Dec 2026 to the card wi-inside-while-running
+(docs/development/walk-in-machines.md): "The player can choose between the last two options", waiting for the player's switch or letting
+the builders lock it out themselves. Waiting is the default, the agent's lean, for the owner's review.
+
+### Added
+
+- **You choose who switches a generator hall off for its big repairs.** Each hall has a new button, **Builders switch it off for
+  repairs**. Left off, an overhaul or new main bearings wait until you switch the hall off, and its line says so. Turned on, the first
+  builder inside switches it off at its panel, and the last one out switches it back on; a message says each.
+
+### Changed
+
+- **A repair inside a hall no longer goes ahead while it is switched on**, unless you let the builders switch it off themselves.
+
+### For modders
+
+- For modders: CompPhobosWalkIn gains BuildersLockOut (saved as PhobosWalkIn_BuildersLockOut), MayWork and the lock-out it does
+  itself (PhobosWalkIn_LockedOut); MachineService.InsideReady now asks MayWork. New game-free WalkInRule.MayWork, ShouldLockOut and
+  ShouldSwitchBackOn.
+
+### Save compatibility
+
+- Safe mid-game: every hall starts with the button off, so a repair already waiting inside a running hall now waits for its switch.
+
 ## [0.723.3] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's pick of 16 Dec 2026 on the Picks page: try 1 of one paid sheet

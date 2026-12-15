@@ -756,6 +756,8 @@
     "2593": {"parts": {"the inside opens": ["walk-in.opened"], "a team goes in": ["walk-in.entered"], "many hands": ["walk-in.many-hands"],
       "the bearings are replaced": [{"key": "walk-in.repaired", "variant": "hallBearingWear"}], "they walk out": ["walk-in.left-idle"], "it closes": ["walk-in.closed"]}},
     "2594": {"parts": {"deafening inside": [{"key": "walk-in.deafening", "expect": {"decibels": ">= 85"}}], "out by the hatch": ["walk-in.left"]}},
+    "2595": ["walk-in.waits-for-switch"],
+    "2596": {"parts": {"a builder switches it off": ["walk-in.locked-out"], "the last one out switches it back on": ["walk-in.switched-back-on"]}},
     "2583": {"parts": {"from hunger": [{"key": "radio.raid-for-stores", "variant": "food or fuel"}], "for a prize": [{"key": "radio.raid-for-stores", "variant": "riches"}]}},
     "2580": {"parts": {"the plan stands down": ["world.attack-plan-spoiled"], "a wrong is kept": [{"key": "framework.colony-wrong-noted", "variant": "TownAttacked"}]}},
     "2575": {"parts": {"the colony learns of it": [{"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayGatherPictured"}]}},

@@ -78,6 +78,53 @@ public class CompPhobosWalkIn : ThingComp
     /// <summary>Everyone inside now.</summary>
     public int PeopleInside => Inside?.mapPawns.AllPawnsSpawned.Count ?? 0;
 
+    /// <summary>
+    /// The player's choice for this machine (Framework 0.724.0; card wi-inside-while-running): false, a large repair waits until the player
+    /// switches it off; true, the builders switch it off themselves as they go in, and back on as the last one leaves. Saved.
+    /// </summary>
+    public bool BuildersLockOut;
+
+    /// <summary>The builders switched it off for a repair, and the last one out switches it back on. Saved, as a team may be inside at a save.</summary>
+    internal bool LockedOut;
+
+    /// <summary>Its switch (a cache, not saved).</summary>
+    CompFlickable? flick;
+
+    /// <summary>Whether its switch is on; a machine with no switch counts as always on.</summary>
+    public bool SwitchedOn => (flick ??= parent.GetComp<CompFlickable>()) is not { } f || f.SwitchIsOn;
+
+    /// <summary>Whether a team may work on its large repair now, by the player's choice (<see cref="WalkInRule.MayWork"/>).</summary>
+    public bool MayWork => WalkInRule.MayWork(SwitchedOn, BuildersLockOut && flick != null);
+
+    /// <summary>Sets its switch, as a builder at its panel does: at once, with nobody sent to flick it.</summary>
+    internal void SetSwitch(bool on)
+    {
+        if ((flick ??= parent.GetComp<CompFlickable>()) is { } f && f.SwitchIsOn != on) f.SwitchIsOn = on;
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref BuildersLockOut, "PhobosWalkIn_BuildersLockOut");
+        Scribe_Values.Look(ref LockedOut, "PhobosWalkIn_LockedOut");
+    }
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != Faction.OfPlayer || parent.GetComp<CompFlickable>() == null) yield break;
+        NamedArgument name = parent.LabelShort.Named("MACHINE");
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosWalkIn_LockOutToggle".Translate(),
+            defaultDesc = "PhobosWalkIn_LockOutToggleDesc".Translate(name),
+            // The game's own power switch icon: this is a choice about the machine's switch.
+            icon = TexCommand.DesirePower,
+            isActive = () => BuildersLockOut,
+            toggleAction = () => WalkIns.SetLockOutChoice(this, !BuildersLockOut),
+        };
+    }
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -285,6 +332,38 @@ public static class WalkIns
         }
     }
 
+    /// <summary>The player's choice of who switches a machine off for its large repairs (card wi-inside-while-running).</summary>
+    public static void SetLockOutChoice(CompPhobosWalkIn comp, bool buildersLockOut)
+    {
+        comp.BuildersLockOut = buildersLockOut;
+    }
+
+    /// <summary>
+    /// Someone has come inside: where the player lets the builders do it, and a repair is ready, the first one in switches the machine off at
+    /// its panel, and says so (WalkInRule.ShouldLockOut).
+    /// </summary>
+    public static void LockOutIfWanted(CompPhobosWalkIn comp)
+    {
+        if (!WalkInRule.ShouldLockOut(comp.SwitchedOn, comp.BuildersLockOut, comp.Service is { Inside: true } service && service.Missing().Count == 0)) return;
+        comp.SetSwitch(false);
+        comp.LockedOut = true;
+        ThingWithComps machine = comp.parent;
+        Messages.Message("PhobosWalkIn_LockedOut".Translate(machine.LabelShort.Named("MACHINE")), machine, MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("walk-in.locked-out", machine)) Seen.Note("walk-in.locked-out", machine);
+    }
+
+    /// <summary>The last one is out: what the builders switched off they switch back on; what the player switched off stays off.</summary>
+    static void SwitchBackOnIfLockedOut(CompPhobosWalkIn comp)
+    {
+        bool back = WalkInRule.ShouldSwitchBackOn(comp.LockedOut, comp.SwitchedOn);
+        comp.LockedOut = false;
+        if (!back) return;
+        comp.SetSwitch(true);
+        ThingWithComps machine = comp.parent;
+        Messages.Message("PhobosWalkIn_SwitchedBackOn".Translate(machine.LabelShort.Named("MACHINE")), machine, MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("walk-in.switched-back-on", machine)) Seen.Note("walk-in.switched-back-on", machine);
+    }
+
     /// <summary>The last one is out: what was left inside is set down beside the machine, and the inside removed.</summary>
     static void Close(CompPhobosWalkIn comp, Map map)
     {
@@ -292,6 +371,7 @@ public static class WalkIns
         InsidePassage.SetDownLeftovers(map, machine.Map, machine.Position);
         InsidePassage.CloseMap(map);
         comp.Attach(null);
+        SwitchBackOnIfLockedOut(comp);
         if (Seen.Wants("walk-in.closed", machine)) Seen.Note("walk-in.closed", machine);
     }
 

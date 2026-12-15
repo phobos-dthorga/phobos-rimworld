@@ -43,4 +43,30 @@ public class WalkInRuleTests
 
     [Fact]
     public void HalfTheHearingHearsItSixDecibelsQuieter() => Assert.Equal(100 - 6.02, WalkInRule.HeardInside(100, 0.5), 1);
+
+    // Who switches it off for a large repair (Framework 0.724.0; card wi-inside-while-running): the player chooses.
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, true)]
+    [InlineData(false, true, true)]
+    public void ARepairWaitsForTheSwitchUnlessTheBuildersMayLockItOut(bool switchedOn, bool buildersLockOut, bool may) =>
+        Assert.Equal(may, WalkInRule.MayWork(switchedOn, buildersLockOut));
+
+    [Fact]
+    public void BuildersLockOutOnlyARunningMachineWithARepairReady()
+    {
+        Assert.True(WalkInRule.ShouldLockOut(true, true, true));
+        Assert.False(WalkInRule.ShouldLockOut(false, true, true));
+        Assert.False(WalkInRule.ShouldLockOut(true, false, true));
+        Assert.False(WalkInRule.ShouldLockOut(true, true, false));
+    }
+
+    [Fact]
+    public void OnlyWhatTheBuildersSwitchedOffIsSwitchedBackOn()
+    {
+        Assert.True(WalkInRule.ShouldSwitchBackOn(true, false));
+        Assert.False(WalkInRule.ShouldSwitchBackOn(false, false));
+        Assert.False(WalkInRule.ShouldSwitchBackOn(true, true));
+    }
 }

@@ -49,6 +49,7 @@ public class JobDriver_PhobosEnterWalkIn : JobDriver
                     return;
                 }
                 if (!InsidePassage.Move(pawn, inside, wayOut.Position, machine)) return;
+                WalkIns.LockOutIfWanted(comp);
                 Seen.Note("walk-in.entered", machine);
             },
             defaultCompleteMode = ToilCompleteMode.Instant,

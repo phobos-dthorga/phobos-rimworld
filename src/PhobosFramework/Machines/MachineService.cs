@@ -47,7 +47,10 @@ public sealed class MachineService : IBuildingWork, IExposable
     public bool Inside => Current is { } current && current.spec.inside && comp.WalkIn != null;
 
     /// <summary>A large repair inside is wanted and everything for it is brought: a team may go in and do it.</summary>
-    public bool InsideReady => Inside && Missing().Count == 0;
+    public bool InsideReady => Inside && Missing().Count == 0 && comp.WalkIn!.MayWork;
+
+    /// <summary>Everything is brought for a large repair inside, but it waits for the player to switch the machine off (card wi-inside-while-running).</summary>
+    bool WaitsForSwitchOff => Inside && comp.WalkIn is { MayWork: false };
 
     /// <summary>What the large repair at hand is called ("replace the main bearings"), or null.</summary>
     public string? WorkLabel => Current?.spec.label;
@@ -63,6 +66,7 @@ public sealed class MachineService : IBuildingWork, IExposable
         if (Current is { } current)
         {
             if (!Wants(current.spec, current.state, current.quantity)) StopWork(comp.parent.Map);
+            else if (WaitsForSwitchOff && Missing().Count == 0 && Seen.Wants("walk-in.waits-for-switch", comp.parent)) Seen.Note("walk-in.waits-for-switch", comp.parent, current.spec.label);
             return;
         }
         foreach (MachineSystemState state in comp.States)
@@ -96,6 +100,7 @@ public sealed class MachineService : IBuildingWork, IExposable
     {
         if (Current is not { } current) return null;
         List<(ThingDef what, int count)> missing = Missing();
+        if (missing.Count == 0 && WaitsForSwitchOff) return "PhobosFramework_MachineServiceWaitsOff".Translate(current.spec.label.Named("WORK")).Resolve();
         if (missing.Count == 0 && Inside) return "PhobosFramework_MachineServiceInside".Translate(current.spec.label.Named("WORK")).Resolve();
         if (missing.Count == 0) return "PhobosFramework_MachineServiceWanted".Translate(current.spec.label.Named("WORK")).Resolve();
         var parts = new List<string>();
