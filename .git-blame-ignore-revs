@@ -1,0 +1,8 @@
+# Commits that only reword, which git blame and the kit's changes (1.260.0) look past, so each changelog entry keeps the
+# commit that wrote its change. One full hash a line. Rules: external/phobos-modkit/rules/every-session.md (openings).
+
+# 15 Dec 2026: changelog items reworded for players (the owner's cards; docs/development/mod-news.md, N7)
+6ede74b07b2a64ea19146647bf714d8a06ee4f42
+d86c2f60d8e27a01f69d44dae0937efbe0bc1887
+# 15 Dec 2026: bold openings reworded too (the owner: "Yes, reword the bold openings too")
+a6690d0145d998651b435b6d260f675566c8eebb
