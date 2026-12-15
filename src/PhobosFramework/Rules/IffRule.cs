@@ -76,6 +76,22 @@ public static class IffRule
     /// </summary>
     public static bool LooksHostile(bool enemy, IffLook look) => look.Jamming || look.Closing || enemy && look.Armed;
 
+    /// <summary>
+    /// Whether a site that is no enemy knows the aircraft before it calls (Framework 0.704.0): its transponder answers everyone, or the site's side has it
+    /// on its own flight lists, since it took off from one of that side's towns, or the side is the aircraft's ally or client state. Such a site never
+    /// calls it, and never takes it for hostile. An enemy is never spared by this.
+    /// </summary>
+    public static bool KnownFriend(bool enemy, bool answersEveryone, bool listed) => !enemy && (answersEveryone || listed);
+
+    /// <summary>
+    /// Whether the aircraft is coming in close (Framework 0.704.0): inside the share of the site's reach where it fires at once, <b>and getting nearer</b>.
+    /// An aircraft climbing away from a town it just left, or one holding where it is, is not coming in, however close it still is.
+    /// </summary>
+    public static bool ComesClose(double tilesBefore, double tilesNow, double closeTiles) => tilesNow <= closeTiles && tilesNow < tilesBefore - CloserBy;
+
+    /// <summary>How much nearer, in tiles, an aircraft must have come since the last look to count as coming in, so a hold in one place does not (authored).</summary>
+    public const double CloserBy = 0.01;
+
     public static IffVerdict Judge(bool enemy, IffLook look) =>
         Identifies(enemy, look) ? IffVerdict.Identified : LooksHostile(enemy, look) ? IffVerdict.UnknownThreat : IffVerdict.UnknownHarmless;
 

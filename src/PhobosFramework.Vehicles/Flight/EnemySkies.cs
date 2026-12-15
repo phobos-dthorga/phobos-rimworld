@@ -69,8 +69,11 @@ public static class EnemySkies
             Transponder.AnswersEveryone(vehicle));
     }
 
-    /// <summary>Looks at what the aircraft has flown over since the last look.</summary>
-    public static void Look(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile from, List<SkyContact> contacts)
+    /// <summary>
+    /// Looks at what the aircraft has flown over since the last look. <paramref name="clearedBy"/> is the side whose town it took off from, which
+    /// knows the flight (Framework 0.704.0), or null.
+    /// </summary>
+    public static void Look(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile from, List<SkyContact> contacts, Faction? clearedBy = null)
     {
         if (WorldComponent_PhobosSkies.Current is not { } skies || FlightPlace.TileUnder(flight) is not { Valid: true } here || !WorldPlaces.SameLayer(from, here)) return;
         int now = Find.TickManager.TicksGame;
@@ -82,9 +85,14 @@ public static class EnemySkies
             if (!enemy && !FrameworkMod.Settings.friendlyFire) continue;
             double tiles = stretch.TilesFrom(site.Tile, out double share);
             // Slice 34 of the 6 Dec 2026 round (FDP14): a transponder answering everyone tells a site that is no enemy whose it is.
-            if (!enemy && stretch.Traveller.AnswersEveryone)
+            // Framework 0.704.0: so do its own flight lists, for a side whose town the aircraft left, or an ally or client state of the colony's.
+            bool inReach = tiles <= site.Def.missileTiles;
+            bool listed = !enemy && inReach && !stretch.Traveller.AnswersEveryone && (site.Faction == clearedBy || FlightLists.KeepsColonys(site.Faction));
+            if (IffRule.KnownFriend(enemy, stretch.Traveller.AnswersEveryone, listed))
             {
-                if (tiles <= site.Def.missileTiles && Seen.Wants("aircraft.transponder-spared", vehicle)) Seen.Note("aircraft.transponder-spared", vehicle, site.Says);
+                if (inReach && stretch.Traveller.AnswersEveryone && Seen.Wants("aircraft.transponder-spared", vehicle)) Seen.Note("aircraft.transponder-spared", vehicle, site.Says);
+                if (listed && Seen.Wants("aircraft.flight-listed", vehicle, site.Faction == clearedBy ? "departed" : "kept"))
+                    Seen.Note("aircraft.flight-listed", vehicle, site.Says, site.Faction == clearedBy ? "departed" : "kept");
                 continue;
             }
             SkyContact? met = contacts.Find(c => c.site == site.Key);
@@ -122,7 +130,12 @@ public static class EnemySkies
             met.again = now + ReloadTicks;
             // RD35: as it decides, it asks again, and fires only at an enemy it can name or at what it cannot name that looks hostile; no roll of the dice.
             GuardAnswer answer = GuardChallenge.Make(flight, vehicle, site, enemy);
-            var look = new IffLook(stretch.Traveller.AnswersEveryone, enemy && skies.HeardLately(site.Faction, vehicle), answer.Reply, Jamming(vehicle), Armed(vehicle), closing);
+            // Framework 0.704.0: to the call, "coming in close" means getting nearer too; an aircraft climbing away from the town it left, or holding, is not
+            // (closing above still says when a site fires at once).
+            bool comesClose = IffRule.ComesClose(WorldPlaces.TilesApart(from, site.Tile), WorldPlaces.TilesApart(here, site.Tile), reach * Inside);
+            // An enemy whose town the aircraft has just left saw it there, and knows it as well as by its radar.
+            bool knownToEnemy = enemy && (skies.HeardLately(site.Faction, vehicle) || site.Faction == clearedBy);
+            var look = new IffLook(stretch.Traveller.AnswersEveryone, knownToEnemy, answer.Reply, Jamming(vehicle), Armed(vehicle), comesClose);
             IffVerdict verdict = IffRule.Judge(enemy, look);
             string? why;
             // RD36: a bluff is believed or seen through by the Social bar; seen through, the site fires as at an enemy it has named, even where silence might have passed.

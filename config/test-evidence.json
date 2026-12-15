@@ -729,6 +729,8 @@
     "2551": {"parts": {"seen through": [{"key": "radio.enemy-claim-caught", "variant": "grudge", "expect": {"goodwill": "= 10"}}, {"key": "radio.enemy-claim-caught", "variant": "fixed"}]}},
     "2552": [{"key": "radio.enemy-claim", "variant": "SeenThrough", "expect": {"aids": ">= 1"}}],
     "2553": [{"key": "radio.enemy-claim", "variant": "Unconfirmed"}],
+    "2556": [{"key": "aircraft.flight-listed", "variant": "departed"}],
+    "2557": [{"key": "aircraft.flight-listed", "variant": "kept"}],
     "2554": {"parts": {"believed": [{"key": "radio.air-zone-scout-claim", "variant": "Believed"}], "seen through": [{"key": "radio.air-zone-scout-claim", "variant": "SeenThrough"}]}},
     "2538": {"parts": {"refused": [{"key": "radio.treaty-refused", "expect": {"needed": ">= 0"}}], "signed by talk": [{"key": "radio.treaty-signed", "variant": "talk"}, {"key": "radio.desk-call", "variant": "treaty"}], "signed by letter": [{"key": "radio.treaty-signed", "variant": "letter"}]}},
     "2539": {"parts": {"ending": ["radio.treaty-ending"], "kept": [{"key": "radio.treaty-ended", "variant": "kept"}, {"key": "framework.trust-booked", "variant": "TreatyKept", "expect": {"weight": "= 10"}}]}},

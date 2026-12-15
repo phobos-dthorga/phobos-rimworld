@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.487.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.704.0. A client town fired on the owner's Osprey as it left that town (RD35
+of docs/development/radar-and-air-defence.md); the owner's yes of 15 Dec 2026.
+
+### Fixed
+
+- **Your client states never fire at your aircraft by mistake**: they keep your flights on their lists, even when their goodwill with
+  you has fallen below an ally's.
+
 ## [0.485.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing in play changes. Needs D'thorga Framework 0.700.0. Slice 1 of factions that plan their attacks

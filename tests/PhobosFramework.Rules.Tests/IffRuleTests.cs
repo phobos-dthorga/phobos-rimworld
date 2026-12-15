@@ -80,4 +80,26 @@ public class IffRuleTests
         Assert.False(IffRule.Fires(true, Quiet(GuardReply.KeptSilent)));
         Assert.True(IffRule.Fires(true, Quiet(GuardReply.KeptSilent) with { Closing = true }));
     }
+
+    [Fact]
+    public void AnAircraftClimbingAwayFromTheTownItLeftIsNotComingInClose()
+    {
+        // Just off the runway, and further at each look: close, but not coming in.
+        Assert.False(IffRule.ComesClose(0.0, 0.2, 1.2));
+        // Holding where it is.
+        Assert.False(IffRule.ComesClose(0.5, 0.5, 1.2));
+        // Coming in from outside, now inside the close share.
+        Assert.True(IffRule.ComesClose(2.0, 1.0, 1.2));
+        // Coming nearer, but not yet close.
+        Assert.False(IffRule.ComesClose(3.0, 2.0, 1.2));
+    }
+
+    [Fact]
+    public void AFriendThatKeepsTheFlightOnItsListsKnowsItButAnEnemyNeverDoes()
+    {
+        Assert.True(IffRule.KnownFriend(false, false, true));
+        Assert.True(IffRule.KnownFriend(false, true, false));
+        Assert.False(IffRule.KnownFriend(false, false, false));
+        Assert.False(IffRule.KnownFriend(true, true, true));
+    }
 }

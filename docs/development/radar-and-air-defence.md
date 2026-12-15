@@ -750,6 +750,24 @@ a site already fired at once (0.6); for an enemy, guns are a threat and its hear
 enemy. **Not built**: a bluff to an enemy's call (card 2 left it for later); a friendly flight's flight plan, which would let our batteries
 name friends with nobody on watch; an aircraft subpersona fitting (the station's covers crewless aircraft, so none was needed). The bluff is built as RD36, below.
 
+**Fixes of 15 Dec 2026** (Framework 0.704.0, Signals and Society 0.487.0). Seen in play: Crockett, the owner's client town, fired at their
+Osprey just after it took off from there, with the friendly-fire setting on. Nobody answered the call, and an aircraft just off the runway
+is inside the share of reach that counted as "coming in close", whichever way it flew. **The owner's yes to all three fixes**, 15 Dec 2026:
+
+- **Coming in close means getting nearer** (`IffRule.ComesClose`): inside the close share, and nearer than at the last look by more than
+  0.01 tile [A]. It decides only what a site makes of an aircraft it cannot name. When a site fires at once, the old share still decides.
+- **The town an aircraft took off from knows it** for the rest of that flight, until it lands again. **Agent's default: every site of that
+  town's side knows it, not only that town**, as a country's air defence knows a departure from one of its airfields. A friendly side lets
+  it go without a call, and an enemy side names it hostile, as by its heard radar. Without the enemy half, fix A would have let an unarmed
+  aircraft leave an enemy town it had just raided without being fired on.
+- **Allies and client states keep the colony's flights on their lists** (`FlightLists`, in the Framework core): an ally by the game's own
+  relation, and a client state through the Radio mod's registration, even with its goodwill below an ally's. Their sites never call or
+  fire at the colony's aircraft by mistake, and the route warning leaves them out. **This stands in for the colony filing flight plans of
+  its own** [agent's simplification]: that is still only a design (the owner, 15 Dec 2026). A neutral side still calls, and still judges.
+
+**Cost.** A relation read and one walk over the client list, only for a site in reach that is no enemy, once a second for each aircraft,
+with the setting on. One more saved reference on each flight.
+
 ## RD36: a bluff when an enemy calls on guard (15 Dec 2026)
 
 **Why.** RD35 had enemies call on guard too (the owner's card 2, "Everyone, even enemies", which "opens a later chance to bluff"), and the

@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.704.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Three fixes to how friendly air defences identify your aircraft (RD35 of
+docs/development/radar-and-air-defence.md), after a client town fired on the owner's Osprey just as it left that town, with the
+owner's yes of 15 Dec 2026 to all three.
+
+### Fixed
+
+- **Friendly towns no longer shoot at your aircraft as it takes off from them**: with "Air defences sometimes fire at friends by
+  mistake" on, a town you took off from knows your aircraft for the whole flight, as a real airfield clears a departure. An enemy town
+  you take off from knows it too, and treats it as the enemy it is.
+- **Flying away from a friendly town no longer counts as coming in close**: a town that cannot name your aircraft only takes it for a
+  threat when it is getting nearer, not when it is climbing away or holding where it is.
+
+### Changed
+
+- **Your allies, and any side a mod names (your client states with Signals and Society), know your aircraft without calling it**: their
+  air defences never fire at them by mistake, and the route warning no longer counts them as a danger.
+
+### For modders
+
+- **For modders: FlightLists says which sides keep the colony's flights on their lists**: an ally always does, and FlightLists.Register
+  adds a side of a mod's own. IffRule gains KnownFriend and ComesClose. The names are not yet promised.
+
 ## [0.701.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The first half of slice 2 of factions that plan their attacks (FA10 to FA20 and FA82 to FA83 of

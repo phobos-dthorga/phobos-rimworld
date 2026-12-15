@@ -259,6 +259,9 @@ on the air band and 243.0 MHz on military UHF. The call needs the town's radio t
 - **Somebody must answer.** A colonist aboard who can talk does it. **With nobody aboard**, whoever keeps radio watch at home answers
   through the aircraft's radio, or a station's **subpersona operator** does it by itself; if nobody can, the best colonist is sent to a radio desk.
 - **A friend that hears an answer holds its fire.** (Friends fire at all only with **Air defences sometimes fire at friends by mistake** on.)
+- **Some friends know you without calling.** Your **allies** and your **client states** keep your flights on their lists, so they
+  never call you or fire at you by mistake. **The town you took off from** knows your aircraft for the rest of the flight, and so does
+  every town of its faction, until you land again. If that faction is your enemy, it knows you as an enemy.
 - **Your crew keeps radio silence to an enemy**, as it comes. An enemy knows you only by a transponder answering everyone, or by
   your own radar if it heard it.
 - **Or it bluffs.** Turn on **Bluff when enemies call** (beside the transponder's button, on the map and in flight), and whoever
@@ -269,7 +272,8 @@ on the air band and 243.0 MHz on military UHF. The call needs the town's radio t
   - **Seen through, it fires as at any enemy**, even where silence might have let you pass, and **the faction you claimed loses 10
     goodwill with you** (once for each town that catches you).
   - A subpersona answers friends but never bluffs.
-- **A town that cannot tell whose you are judges by what you do.** **Jamming** or **coming in close** looks hostile to anyone, and
+- **A town that cannot tell whose you are judges by what you do.** **Jamming** or **coming in close** (getting nearer, well inside
+  its reach; flying away or holding where you are doesn't count) looks hostile to anyone, and
   **guns** to an enemy: it fires, and its message says why. Otherwise it lets you pass and says so. A quiet, unarmed aircraft can slip
   past an enemy this way, if it keeps its radar off and stays out of close reach.
 

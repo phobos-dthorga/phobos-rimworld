@@ -130,7 +130,9 @@ public sealed class SkyDanger_Sites : SkyDanger
             if (site.Def.missileTiles <= 0f || site.Faction == traveller.Of) continue;
             bool enemy = site.Faction.HostileTo(traveller.Of);
             // Slice 34 of the 6 Dec 2026 round (FDP14): a transponder answering everyone tells a site that is no enemy whose it is.
-            if (!enemy && (traveller.AnswersEveryone || !FrameworkMod.Settings.friendlyFire)) continue;
+            if (!enemy && !FrameworkMod.Settings.friendlyFire) continue;
+            // Framework 0.704.0: an ally or a client state keeps the colony's flights on its lists, so it is no danger to them by mistake.
+            if (Rules.IffRule.KnownFriend(enemy, traveller.AnswersEveryone, !enemy && traveller.Of.IsPlayer && FlightLists.KeepsColonys(site.Faction))) continue;
             double tiles = way.TilesFrom(site.Tile, out double share);
             if (tiles > site.Def.missileTiles) continue;
             bool warned = skies.Warned(site.Faction, way, share);

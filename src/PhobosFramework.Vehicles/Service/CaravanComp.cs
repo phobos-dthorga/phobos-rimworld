@@ -245,6 +245,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     List<SkyContact>? skyContacts;
     PlanetTile skyFrom = PlanetTile.Invalid;
 
+    /// <summary>The side whose town the flight took off from, which knows it (Framework 0.704.0), or null: set at the first look after take-off.</summary>
+    Faction? skyClearedBy;
+
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
 
@@ -256,9 +259,13 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
             return;
         }
         PlanetTile here = FlightPlace.TileUnder(flight);
-        if (!skyFrom.Valid) skyFrom = here;
+        if (!skyFrom.Valid)
+        {
+            skyFrom = here;
+            skyClearedBy = Find.WorldObjects.SettlementAt(here)?.Faction is { IsPlayer: false } town ? town : null;
+        }
         if (EnemySkies.On)
-            using (PhobosTiming.Measure("aircraft enemy skies")) EnemySkies.Look(flight, vehicle, skyFrom, skyContacts ??= new List<SkyContact>());
+            using (PhobosTiming.Measure("aircraft enemy skies")) EnemySkies.Look(flight, vehicle, skyFrom, skyContacts ??= new List<SkyContact>(), skyClearedBy);
         using (PhobosTiming.Measure("aircraft warning receiver")) WarningReceiver.Look(flight, vehicle, heardSites ??= new List<int>(), heardAboard ??= new List<int>());
         skyFrom = here;
     }
@@ -270,6 +277,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         Scribe_Collections.Look(ref heardSites, "PhobosFlight_HeardSites", LookMode.Value);
         Scribe_Collections.Look(ref heardAboard, "PhobosFlight_HeardAboard", LookMode.Value);
         Scribe_Values.Look(ref skyFrom, "PhobosFlight_SkyFrom", PlanetTile.Invalid);
+        Scribe_References.Look(ref skyClearedBy, "PhobosFlight_SkyClearedBy");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
     }
 

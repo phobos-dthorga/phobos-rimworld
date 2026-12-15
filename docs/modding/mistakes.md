@@ -19,6 +19,7 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
 | A vehicle sent off the map waits for ever, or vanishes where it stands | It was sent to a cell on the very edge, which a vehicle's body can't reach | Keep the cell a vehicle's padding inside the edge, and try other ways out |
 | Shapes from the far side of the world show through the sea | Triangles drawn to face both ways | Wind each triangle one way, as the game's own tiles are |
+| A friendly town shoots at an aircraft just after it takes off from that town | "Close" was a distance, with no direction | Count as coming in only what gets nearer, and let a place know what just left it |
 
 ## Red errors when another mod is missing
 
@@ -212,6 +213,20 @@ tile's outward direction, and flip it to match the fill.
 
 **Ours:** D'thorga Framework's territory borders (0.695.0) were laid both ways round, and showed through the sea from the other side of
 the world. Since 0.698.1 each strip is wound to match the tile's fill.
+
+## A threat test with no direction
+
+**What you see.** A friendly town fires at an aircraft a moment after it takes off from that very town.
+
+**Why.** A rule that says something "comes in close" by checking a distance alone has no sense of direction. Anything that starts
+close, such as an aircraft leaving the runway, passes the test however fast it flies away. And a place that watched the aircraft land
+and take off was asked to identify it as if it had never seen it.
+
+**The fix.** Compare the distance with the one at the last look, and count only what is getting nearer. Remember where a journey
+started, and let that place, and anyone who should already know (allies, a client), skip the question.
+
+**Ours:** D'thorga Framework's air defences judged "coming in close" by distance alone, and a client town fired at the owner's Osprey
+as it left. Since 0.704.0 coming in close means getting nearer, and the town an aircraft left, its allies and client states all know it.
 
 ## Catching these before players do
 

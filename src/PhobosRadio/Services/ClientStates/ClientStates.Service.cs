@@ -34,7 +34,12 @@ public static class ClientStates
 
     static readonly AccessTools.FieldRef<Settlement, Material> CachedMat = AccessTools.FieldRefAccess<Settlement, Material>("cachedMat");
 
-    static ClientStates() => TownKinds.PeopleCounted = static town => Store?.PeopleOf(town);
+    static ClientStates()
+    {
+        TownKinds.PeopleCounted = static town => Store?.PeopleOf(town);
+        // Radio 0.487.0: a client state keeps the colony's flights on its lists, so its air defences never take the colony's aircraft for strangers.
+        Phobos.Framework.Skies.FlightLists.Register(static faction => Of(faction) != null);
+    }
 
     /// <summary>The world map draws a town in its owner's colour, kept once worked out: forgotten after its owner changes, so it is drawn again.</summary>
     internal static void Recolour(Settlement town) => CachedMat(town) = null!;
