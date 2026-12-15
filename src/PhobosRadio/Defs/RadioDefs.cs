@@ -590,6 +590,11 @@ public class RadioRulesDef : Def
     public List<ThingDefCountClass> combinerCosts = new();
     /// <summary>What a combiner costs every transmitter through it, in dB: Sinclair's TJ2 and TJA2 VHF combiner sheets give 2.9 to 3.5 dB, rounded to 3.</summary>
     public float combinerLossDb = 3f;
+    // A weather station at a relay mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). Authored, for the owner to revise.
+    /// <summary>What an automatic weather station at a mast takes, fitted by a caravan [authored].</summary>
+    public List<ThingDefCountClass> mastWeatherStationCosts = new();
+    /// <summary>The power it draws from the mast's generators, in watts [authored; small automatic stations draw a few watts, unverified].</summary>
+    public float mastWeatherStationWatts = 5f;
     /// <summary>How many of a mast's fittings add one component to a service, where masts wear [authored].</summary>
     public int serviceFittingsPerComponent = 2;
 

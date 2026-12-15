@@ -283,6 +283,8 @@ aircraft, goes straight, as guard calls do. It needs nothing new of them.
 
 **Leaned on by a shared mast** ([sharing a relay mast](relay-mast-sharing.md), built in Radio 0.250.0): a second relay radio doubles a mast's channels on its node, through a combiner that costs both radios 3 dB of transmit power.
 
+**Leaned on by a generator at a mast** ([a generator where it is carried](rtg-carried.md#as-built-the-mast-step-7-rc9-rc10), built in Signals and Society 0.488.0): a radioisotope generator left at a mast drives its relay radios' amplifiers to make up the combiner's 3 dB, and runs a weather station whose readings reach home through the relays here (`RelayNodes.BestChain`). It changes only the combiner loss a mast's node carries.
+
 **Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
 picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs
 nothing new of them.

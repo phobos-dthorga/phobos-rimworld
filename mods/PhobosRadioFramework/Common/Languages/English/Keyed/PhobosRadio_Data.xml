@@ -36,6 +36,17 @@
   <PhobosRadio_SecondRadioFittedAlready>It has two relay radios already.</PhobosRadio_SecondRadioFittedAlready>
   <PhobosRadio_SecondRadioFitted>{PLACE} has a second relay radio: it passes calls on {CHANNELS} channels now.</PhobosRadio_SecondRadioFitted>
   <PhobosRadio_SecondRadioLine>Two relay radios share its antenna through a combiner: {CHANNELS} channels, each sending at half its power.</PhobosRadio_SecondRadioLine>
+  <!-- A generator left at a mast (Radio 0.488.0; docs/development/rtg-carried.md, RC9). -->
+  <PhobosRadio_MastSetGeneratorDesc>Leave a packed radioisotope generator this caravan carries at {MAST}. With two relay radios, its power drives their amplifiers harder, making up what they lose in the combiner, so calls through the mast reach as far as with one radio. They need about {NEED} W for all of it; less makes up part. With one radio it has nothing to make up yet. It can be taken back.</PhobosRadio_MastSetGeneratorDesc>
+  <PhobosRadio_MastGeneratorOneRadio>Generators: {WATTS} W, for the amplifiers a second relay radio would need.</PhobosRadio_MastGeneratorOneRadio>
+  <PhobosRadio_MastGeneratorAmplified>Generators: {WATTS} W of the {NEED} W its amplifiers need. They make up {SHARE} of what the combiner takes.</PhobosRadio_MastGeneratorAmplified>
+  <!-- A weather station at a mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). -->
+  <PhobosRadio_MastWeatherFit>Fit a weather station</PhobosRadio_MastWeatherFit>
+  <PhobosRadio_MastWeatherFitDesc>Fit an automatic weather station to {MAST}. Run by a radioisotope generator left here ({WATTS} W), it sends its readings by radio to a home that reaches the mast. Upwind of a home, it sharpens that home's forecast as a neighbour's readings do: the more nearly the weather blows from the mast to the home, the more it helps.\n\nIt takes from what the caravan carries: {COST}. It stays here.</PhobosRadio_MastWeatherFitDesc>
+  <PhobosRadio_MastWeatherFittedAlready>It has a weather station already.</PhobosRadio_MastWeatherFittedAlready>
+  <PhobosRadio_MastWeatherFitted>{MAST} has a weather station.</PhobosRadio_MastWeatherFitted>
+  <PhobosRadio_MastWeatherLine>A weather station sends its readings ({WATTS} W from the generators).</PhobosRadio_MastWeatherLine>
+  <PhobosRadio_MastWeatherNoPower>A weather station stands idle: it needs a generator here giving {WATTS} W.</PhobosRadio_MastWeatherNoPower>
   <PhobosRadio_DataRelayShort>The caravan needs to carry {COST}.</PhobosRadio_DataRelayShort>
   <PhobosRadio_DataRelayFitted>{PLACE} now sends data on.</PhobosRadio_DataRelayFitted>
   <PhobosRadio_DataRelayLine>Sends on speech and data.</PhobosRadio_DataRelayLine>

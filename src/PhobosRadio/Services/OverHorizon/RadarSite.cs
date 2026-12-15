@@ -26,7 +26,6 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     SiteBuild? build;
     /// <summary>The way a receiver looks, in degrees clockwise from north.</summary>
     float facing;
-    ThingOwner<Thing>? generators;
     /// <summary>For a sender: whether it may send on any frequency, and until when it keeps to clear channels all the same, as somebody has sent dots back at it.</summary>
     bool anyFrequency;
     int movedOffUntil;
@@ -50,9 +49,25 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     public SiteBuild Build => build ??= new SiteBuild(Site.stages, "PhobosRadarSite_");
     public int Done => Build.Done;
     public bool Finished => Build.Finished;
-    ThingOwner<Thing> Generators => generators ??= new ThingOwner<Thing>(this, oneStackOnly: false);
-    public IReadOnlyList<Thing> PackedGenerators => Generators.InnerListForReading;
-    public int GeneratorRoom => Site.mostGenerators - Generators.Count;
+    // Radio 0.488.0: its generators are kept as every mast's are (WorldObject_PhobosRelayMast), under the name they were saved by before.
+    public override int MostGenerators => Site.mostGenerators;
+    protected override string GeneratorsSaveName => "PhobosRadarSite_Generators";
+    public override bool TakesGenerator(Thing thing) => base.TakesGenerator(thing)
+        || thing is MinifiedThing { InnerThing: { } inner } && Site.otherGenerators.Contains(inner.def.defName);
+    public override float GeneratorWatts => Watts;
+    public override string GeneratorButtonDesc => "PhobosRadarSite_SetGeneratorDesc".Translate(Label.Named("SITE"), Site.leastWatts.ToString("0").Named("LEAST"), Site.fullWatts.ToString("0").Named("FULL")).Resolve();
+
+    public override void NoteGeneratorsSet()
+    {
+        if (Seen.Wants("radio.radar-site", null, "power")) Seen.Note("radio.radar-site", null, LabelCap + ", " + Watts.ToString("0") + " W", "power");
+    }
+    /// <summary>Its generators run the radar, never the relay radios' amplifiers.</summary>
+    public override float AmplifierWatts => 0f;
+    protected override void GeneratorsChanged()
+    {
+        base.GeneratorsChanged();
+        PowerChanged();
+    }
 
     public override string Label => Role == RadarSiteRole.Receiver
         ? "PhobosRadarSite_Label".Translate(def.label.Named("KIND"), RadarWarning.CompassOf(facing).Named("SIDE")).Resolve() : base.Label;
@@ -180,24 +195,12 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         powerTick = now;
         powers = new List<SitePower>();
         foreach (IGrouping<ThingDef, Thing> kind in Generators.GroupBy(static packed => PackedThings.CountsAs(packed)!))
-            powers.Add(new SitePower(kind.Count() + " × " + kind.Key.label, kind.Sum(RadarSites.WattsOf)));
+            powers.Add(new SitePower(kind.Count() + " × " + kind.Key.label, kind.Sum(MastGenerators.WattsOf)));
         SitePowers.Collect(this, powers);
         watts = powers.Sum(static power => power.Watts);
         if (LineWatts > 0f && Seen.Wants("radio.radar-site", null, "line")) Seen.Note("radio.radar-site", null, LabelCap + ", " + LineWatts.ToString("0") + " W by the line", "line");
     }
 
-    public void AddGenerator(Thing packed)
-    {
-        Generators.TryAdd(packed, canMergeWithExistingStacks: false);
-        PowerChanged();
-    }
-
-    public Thing? TakeGenerator(Thing packed)
-    {
-        if (!Generators.Remove(packed)) return null;
-        PowerChanged();
-        return packed;
-    }
 
     // ---- Its noise (Radio 0.202.0; OH10) ----
 
@@ -293,9 +296,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
 
     protected override TaggedString RaidedText(Faction raiders)
     {
-        TaggedString text = "PhobosRadarSite_Raided".Translate(Label.Named("SITE"), raiders.Name.Named("FACTION"));
-        if (Generators.Count > 0) text += "\n\n" + "PhobosRadarSite_RaidedGenerators".Translate(Generators.Count.Named("COUNT"));
-        return text;
+        return "PhobosRadarSite_Raided".Translate(Label.Named("SITE"), raiders.Name.Named("FACTION"));
     }
 
     /// <summary>Its foundations stay; everything that can be carried off or knocked down is gone.</summary>
@@ -312,7 +313,6 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
 
     public override int ServiceNeeds => Site.serviceComponents;
 
-    protected override string? HoldsBack => Generators.Count > 0 ? "PhobosRadarSite_HoldsGenerators".Translate(Generators.Count.Named("COUNT")).Resolve() : null;
 
     // ---- What the player presses ----
 
@@ -363,7 +363,6 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     public override void GetChildHolders(List<IThingHolder> outChildren)
     {
         base.GetChildHolders(outChildren);
-        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, Generators);
     }
 
     public override void ExposeData()
@@ -371,7 +370,6 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         base.ExposeData();
         Build.ExposeData();
         Scribe_Values.Look(ref facing, "PhobosRadarSite_Facing");
-        Scribe_Deep.Look(ref generators, "PhobosRadarSite_Generators", this);
         Scribe_Values.Look(ref anyFrequency, "PhobosRadarSite_AnyFrequency");
         Scribe_Values.Look(ref movedOffUntil, "PhobosRadarSite_MovedOffUntil");
         Scribe_Values.Look(ref job, "PhobosRadarSite_Job");

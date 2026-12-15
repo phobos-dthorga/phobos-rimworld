@@ -79,44 +79,6 @@ public static class RadarSites
 
     // ---- Generators ----
 
-    /// <summary>The comp that makes a packed building a generator a site can run on, or its watts by its Def for another mod's.</summary>
-    public static float WattsOf(Thing packed)
-    {
-        Thing? inner = packed is MinifiedThing { InnerThing: { } inside } ? inside : packed;
-        if (inner.TryGetComp<CompPhobosRadioisotope>() is { } ours) return ours.WattsNow;
-        return Mathf.Max(0f, -(inner.def.GetCompProperties<CompProperties_Power>()?.PowerConsumption ?? 0f));
-    }
-
-    static bool Takes(WorldObject_PhobosRadarSite site, Thing thing) => thing is MinifiedThing { InnerThing: ThingWithComps inner }
-        && (inner.GetComp<CompPhobosRadioisotope>() is { WattsNow: > 0f } || site.Site.otherGenerators.Contains(inner.def.defName));
-
-    static List<Thing> CarriedGenerators(Caravan caravan, WorldObject_PhobosRadarSite site) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => Takes(site, thing)).ToList();
-
-    static string GeneratorLabel(Thing packed) => PackedThings.CountsAs(packed)!.LabelCap + " (" + WattsOf(packed).ToString("0") + " W)";
-
-    static void SetUp(Caravan caravan, WorldObject_PhobosRadarSite site, IEnumerable<Thing> packs)
-    {
-        int count = 0;
-        foreach (Thing packed in packs)
-        {
-            if (site.GeneratorRoom <= 0) break;
-            Thing one = packed.SplitOff(1);
-            one.holdingOwner?.Remove(one);
-            site.AddGenerator(one);
-            count++;
-        }
-        if (count == 0) return;
-        Messages.Message("PhobosRadarSite_GeneratorsSet".Translate(count.Named("COUNT"), site.Label.Named("SITE"), site.Watts.ToString("0").Named("WATTS")), site, MessageTypeDefOf.TaskCompletion, historical: false);
-        if (Seen.Wants("radio.radar-site", null, "power")) Seen.Note("radio.radar-site", null, site.LabelCap + ", " + site.Watts.ToString("0") + " W", "power");
-    }
-
-    static void TakeBack(Caravan caravan, WorldObject_PhobosRadarSite site, Thing packed)
-    {
-        if (site.TakeGenerator(packed) is not { } taken) return;
-        CaravanInventoryUtility.GiveThing(caravan, taken);
-        Messages.Message("PhobosRadarSite_GeneratorTaken".Translate(GeneratorLabel(taken).Named("GENERATOR"), site.Label.Named("SITE")), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
-    }
-
     /// <summary>For trying it: as many of our largest generators as it is at its best with.</summary>
     internal static void DevPower(WorldObject_PhobosRadarSite site)
     {
@@ -186,31 +148,5 @@ public static class RadarSites
     public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, WorldObject_PhobosRadarSite site)
     {
         if (site.Build.HandOverButton(caravan, site, RadarSiteTextures.HandOver) is { } give) yield return give;
-        List<Thing> packs = CarriedGenerators(caravan, site);
-        var set = new Command_Action
-        {
-            defaultLabel = "PhobosRadarSite_SetGenerator".Translate(),
-            defaultDesc = "PhobosRadarSite_SetGeneratorDesc".Translate(site.Label.Named("SITE"), site.Site.leastWatts.ToString("0").Named("LEAST"), site.Site.fullWatts.ToString("0").Named("FULL")),
-            icon = RadarSiteTextures.Generator,
-            action = () =>
-            {
-                var options = packs.GroupBy(GeneratorLabel).Select(kind => new FloatMenuOption(kind.Key, () => SetUp(caravan, site, kind.Take(1)))).ToList();
-                if (packs.Count > 1) options.Insert(0, new FloatMenuOption("PhobosRadarSite_AllGenerators".Translate(packs.Count.Named("COUNT")), () => SetUp(caravan, site, packs)));
-                if (options.Count == 1) options[0].action();
-                else Find.WindowStack.Add(new FloatMenu(options));
-            },
-        };
-        if (site.GeneratorRoom <= 0) set.Disable("PhobosRadarSite_NoRoom".Translate(site.Site.mostGenerators.Named("COUNT")));
-        else if (packs.Count == 0) set.Disable("PhobosRadarSite_NoneCarried".Translate());
-        yield return set;
-        if (site.PackedGenerators.Count == 0) yield break;
-        yield return new Command_Action
-        {
-            defaultLabel = "PhobosRadarSite_TakeGenerator".Translate(),
-            defaultDesc = "PhobosRadarSite_TakeGeneratorDesc".Translate(site.Label.Named("SITE")),
-            icon = RadarSiteTextures.TakeGenerator,
-            action = () => Find.WindowStack.Add(new FloatMenu(site.PackedGenerators.GroupBy(GeneratorLabel)
-                .Select(kind => new FloatMenuOption(kind.Key, () => TakeBack(caravan, site, kind.First()))).ToList())),
-        };
     }
 }

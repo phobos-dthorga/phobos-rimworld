@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.488.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Part two of a radioisotope generator that works where it is carried (step 7, RC9 and RC10 of
+docs/development/rtg-carried.md, the owner's cards of 15 Dec 2026): at a relay mast. The mast needs no power, as before; a generator
+left there runs its extras.
+
+### Added
+
+- **A caravan can leave a packed radioisotope generator at a relay mast, and take it back**, as at a radar site.
+- **With two relay radios, a generator at the mast runs their amplifiers**, making up what they lose in the combiner, so calls through
+  the mast reach as far as with one radio. They need about 100 W for all of it; less makes up part.
+- **A weather station for a relay mast**: fitted by a caravan and run by a generator there, it sends its readings to a home that reaches
+  the mast by radio. Upwind of the home, it sharpens the home's forecast as a neighbour's readings do.
+
+### Changed
+
+- **Raiders who knock a mast down carry off its generators**, and the letter says so.
+
+### Save compatibility
+
+- **Generators already set up at a radar site stay where they are.**
+
 ## [0.487.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.704.0. A client town fired on the owner's Osprey as it left that town (RD35

@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)); the mast and the caravan come next. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards; the caravan comes next. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -133,6 +133,33 @@ Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs f
   generator's picture until one of its own is made.
 - **Cost** [not measured]: one cached sum per vehicle a tick, and a cargo read only when cargo changes. Measured once the owner records, by `scripts/perf.py`.
 - **Seen in play**: `vehicles.carried-charging` (cradle, loose), `vehicles.carried-dose`, `vehicles.carried-cracked` (blast, wreck).
+
+## As built: the mast (step 7, RC9, RC10)
+
+Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it differs from the rows above.
+
+- **Leaving a generator** (step 7) [C: `MastGenerators`]: a caravan of the colony's leaves packed generators at a relay mast and takes them back, by the buttons the radar
+  sites had. **The radar sites' generators moved onto every mast** (one store, one set of buttons; a radar site keeps its own room, its other mods' generators and the
+  name its generators were saved under, so a save keeps them). A mast holds two [A]; it takes ours only, while they still give power. Raiders who knock a mast down carry
+  them off, and the letter says so; a mast cannot be taken down while it holds one.
+- **The amplifier** (RC9) [C: `MastAmplifierRule`, with its tests]: with two relay radios, the combiner's loss (3 dB, from Sinclair's TJ2 and TJA2 VHF combiner sheets, 2.9
+  to 3.5 dB, as the rules Def already said) is made up by driving each radio's amplifier harder. To give the antenna its full 25 W through 3 dB each radio must put out about
+  twice that, 25 W more; at an amplifier's efficiency of 50% [authored; unverified] that is about 50 W of power each, **about 100 W for both**: a 150 W generator covers it. Short
+  of it, each radio makes up that share of the power lost. With one radio there is no combiner, so nothing to make up, and the mast says so. The amplifier needs no kit [A]:
+  the relay radios have one; the generator only lets it run harder.
+- **The low-loss cavity combiner** (offered beside the amplifier in the hand-off) is **not built**: card `rc-cavity-combiner` asks.
+- **The weather station** (RC10) [C: `WeatherByRadio.MastFor`]: a caravan fits it (15 steel, 2 components [authored]); it draws 5 W from the mast's generators [authored;
+  unverified], before the amplifiers. Once a game day each home looks for the best placed mast upwind of it, within the reach a neighbour's readings have (25 tiles), with a
+  station that runs and a way by radio from home; its readings help the forecast by the same rule as a neighbour town's (`ForecastRule.Neighbour`, scaled by how nearly
+  the wind blows from mast to home). **Honest data**: a tile with no map holds no weather of its own in the game, only its climate; the forecast's own rule already says how
+  much an upwind reading is worth, and the station gives exactly that, never a roll of its own.
+- **RC11, the listening post, is not built yet**: it is a feature of its own (what it hears, from whom, into the knowledge kit, and how the warning reaches home), so it
+  waits for card `rc-listening-post`.
+- **RC12, the beacon, does nothing yet, as RC13**: the game has no model of a convoy or an aircraft losing time to its way, which a beacon could shorten. Card
+  `rc-beacon` asks whether to build one.
+- **Cost** [not measured]: nothing each tick. A mast's generators are summed when a call works out its route (at most two); a home's weather looks at the colony's masts once
+  a game day, and asks the way to the best one upwind.
+- **Seen in play**: `radio.mast-generator` (amplified, one radio), `radio.mast-weather`.
 
 ## The agent's remaining choices, for the owner to revise
 

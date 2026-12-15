@@ -44,7 +44,7 @@ public static class WeatherByRadio
     sealed class Kept
     {
         public int Day;
-        public ForecastHelp? Chart, Readings;
+        public ForecastHelp? Chart, Readings, Mast;
     }
 
     static readonly Dictionary<int, Kept> kept = new();
@@ -53,6 +53,8 @@ public static class WeatherByRadio
     internal static ForecastHelp? Chart(Map map) => Of(map).Chart;
 
     internal static ForecastHelp? Readings(Map map) => Of(map).Readings;
+
+    internal static ForecastHelp? MastReadings(Map map) => Of(map).Mast;
 
     static Kept Of(Map map)
     {
@@ -70,6 +72,7 @@ public static class WeatherByRadio
         if (ends.Count == 0) return held;
         held.Chart = ChartFor(map, HfReach.HfEnds(ends));
         held.Readings = ReadingsFor(map);
+        held.Mast = MastFor(map, ends);
         return held;
     }
 
@@ -118,6 +121,32 @@ public static class WeatherByRadio
     }
 
     /// <summary>
+    /// A weather station at one of the colony's relay masts (Radio 0.488.0; docs/development/rtg-carried.md, RC10): the best placed upwind, run by its generators and reached
+    /// from home by radio, sends its readings as a neighbour does, by the same rule (<see cref="ForecastRule.Neighbour"/>, scaled by how far across the wind it lies). It
+    /// reports the weather that comes, never dice: the forecast's own rule says how much an upwind reading helps.
+    /// </summary>
+    static ForecastHelp? MastFor(Map map, List<RelayNode> ends)
+    {
+        double windFrom = PrevailingWindRule.PrevailingFrom(Find.WorldGrid.LongLatOf(map.Tile).y);
+        var masts = new List<(WorldObject_PhobosRelayMast Mast, double Share)>();
+        foreach (WorldObject worldObject in Find.WorldObjects.AllWorldObjects)
+        {
+            if (worldObject is not WorldObject_PhobosRelayMast { Destroyed: false, WeatherStationRuns: true } mast || !WorldPlaces.SameLayer(map.Tile, mast.Tile)) continue;
+            if (Find.WorldGrid.ApproxDistanceInTiles(map.Tile, mast.Tile) > NeighbourTiles) continue;
+            double share = PrevailingWindRule.Upwind(Find.WorldGrid.GetHeadingFromTo(map.Tile, mast.Tile), windFrom);
+            if (share > 0) masts.Add((mast, share));
+        }
+        foreach ((WorldObject_PhobosRelayMast mast, double share) in masts.OrderByDescending(static each => each.Share))
+        {
+            if (mast.Node() is not { } node || RelayNodes.BestChain(ends, new[] { node }, RelayNodes.All(), leaseHolder: (mast, "PhobosRadioMastWeather")) == null) continue;
+            if (Seen.Wants("radio.mast-weather", null)) Seen.Note("radio.mast-weather", null, map.Parent.LabelCap + " from " + mast.LabelCap, null,
+                new[] { new KeyValuePair<string, double>("share", share) });
+            return new ForecastHelp("PhobosRadioWeather_Mast".Translate(mast.LabelCap.Named("MAST")).Resolve(), ForecastRule.Scaled(ForecastRule.Neighbour, share));
+        }
+        return null;
+    }
+
+    /// <summary>
     /// A home's evening look (MA33; WF2 to WF6 from Radio 0.381.0): every town that takes the colony's forecasts is told of its night, and a frost that
     /// would harm the usual crop here goes on, free, to the towns downwind the colony knows, if the station sees and reaches theirs. What a warning
     /// saved is measured by the living economy at the quadrum's turn (<see cref="ForecastTrade.Saved"/>), never rolled.
@@ -147,6 +176,7 @@ static class WeatherByRadioStartup
     {
         MapComponent_PhobosForecast.AddHelpSource(WeatherByRadio.Chart);
         MapComponent_PhobosForecast.AddHelpSource(WeatherByRadio.Readings);
+        MapComponent_PhobosForecast.AddHelpSource(WeatherByRadio.MastReadings);
         FrostWarning.Foreseen += WeatherByRadio.FrostForeseen;
     }
 }

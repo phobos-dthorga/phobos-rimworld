@@ -398,12 +398,76 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public void FitSecondRadio() => secondRadio = true;
     /// <summary>How many relay radios it has.</summary>
     public int RadioCount => secondRadio ? 2 : 1;
+
+    // Radio 0.488.0 (docs/development/rtg-carried.md, step 7 and RC9): packed generators left at it. A radar site runs on them; at a mast they run
+    // the relay radios' amplifiers (MastAmplifierRule), so two radios through the combiner reach as far as one. The buttons are MastGenerators'.
+    ThingOwner<Thing>? generators;
+    protected ThingOwner<Thing> Generators => generators ??= new ThingOwner<Thing>(this, oneStackOnly: false);
+    public IReadOnlyList<Thing> PackedGenerators => Generators.InnerListForReading;
+    /// <summary>How many generators it has room for: two at a mast [authored], a radar site's own number there.</summary>
+    public virtual int MostGenerators => 2;
+    public int GeneratorRoom => MostGenerators - Generators.Count;
+    /// <summary>Where its generators are saved: a radar site keeps the name it had before masts took them.</summary>
+    protected virtual string GeneratorsSaveName => "PhobosRadio_RelayGenerators";
+
+    /// <summary>Whether a packed thing a caravan carries is a generator it takes: one of our radioisotope generators that still gives power.</summary>
+    public virtual bool TakesGenerator(Thing thing) => thing is MinifiedThing { InnerThing: ThingWithComps inner }
+        && inner.GetComp<Phobos.Framework.Power.CompPhobosRadioisotope>() is { WattsNow: > 0f };
+
+    public void AddGenerator(Thing packed)
+    {
+        Generators.TryAdd(packed, canMergeWithExistingStacks: false);
+        GeneratorsChanged();
+    }
+
+    public Thing? TakeGenerator(Thing packed)
+    {
+        if (!Generators.Remove(packed)) return null;
+        GeneratorsChanged();
+        return packed;
+    }
+
+    /// <summary>Its generators came or went: the data ways through it are worked out again (calls read the mast afresh each time).</summary>
+    protected virtual void GeneratorsChanged() => DataWays.Forget();
+
+    /// <summary>What its generators give now, in watts; a radar site says what it has in all.</summary>
+    public virtual float GeneratorWatts => Generators.Sum(MastGenerators.WattsOf);
+
+    /// <summary>What runs the relay radios' amplifiers, in watts: its generators. A radar site's run the radar instead.</summary>
+    public virtual float AmplifierWatts => Generators.Count == 0 ? 0f : Mathf.Max(0f, GeneratorWatts - ExtrasWatts);
+
+    /// <summary>What the combiner costs each transmitter now, in dB: nothing with one radio, less with power for the amplifiers.</summary>
+    public float CombinerLossDb => !secondRadio ? 0f
+        : (float)MastAmplifierRule.LossLeftDb(Radio?.Props.transmitPowerWatts ?? 0f, RadioRulesDef.Current.combinerLossDb, RadioCount, AmplifierWatts);
+
+    /// <summary>What the button to leave a generator here says it does.</summary>
+    public virtual string GeneratorButtonDesc => "PhobosRadio_MastSetGeneratorDesc".Translate(LabelCap.Named("MAST"), AmplifierWattsNeeded.ToString("0").Named("NEED")).Resolve();
+
+    /// <summary>A seen-in-play note once generators are left here.</summary>
+    public virtual void NoteGeneratorsSet()
+    {
+        string kind = secondRadio ? "amplified" : "one radio";
+        if (Seen.Wants("radio.mast-generator", null, kind))
+            Seen.Note("radio.mast-generator", null, LabelCap + ", " + GeneratorWatts.ToString("0") + " W, " + CombinerLossDb.ToString("0.0") + " dB left", kind);
+    }
+
+    /// <summary>The power the amplifiers need to make up the whole loss with two radios, in watts.</summary>
+    public float AmplifierWattsNeeded => (float)MastAmplifierRule.WattsNeeded(Radio?.Props.transmitPowerWatts ?? 0f, RadioRulesDef.Current.combinerLossDb, 2);
     /// <summary>The channels it relays on: the rules' for each radio.</summary>
     public int Channels => RadioRulesDef.Current.repeaterChannels * RadioCount;
 
+    // Radio 0.488.0 (docs/development/rtg-carried.md, RC10): an automatic weather station, run by the mast's generators (MastGenerators).
+    bool weatherStation;
+    public bool WeatherStation => weatherStation;
+    public void FitWeatherStation() => weatherStation = true;
+    /// <summary>What its fitted extras draw from its generators, in watts.</summary>
+    public float ExtrasWatts => weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f;
+    /// <summary>Whether its generators run its weather station now.</summary>
+    public bool WeatherStationRuns => weatherStation && Works && Generators.Count > 0 && GeneratorWatts >= RadioRulesDef.Current.mastWeatherStationWatts;
+
     /// <summary>How many things are fitted to it, each a little more to see to at a service (Radio 0.250.0).</summary>
     protected int Fittings => (CarriesData ? 1 : 0) + (mailbox ? 1 : 0) + (groundRadio ? 1 : 0) + (sky is { Count: > 0 } ? 1 : 0) + (secondRadio ? 1 : 0)
-        + (dishes?.Count ?? 0);
+        + (dishes?.Count ?? 0) + (weatherStation ? 1 : 0);
 
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
@@ -516,6 +580,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         TaggedString text = RaidedText(raiders);
         if (DishesHeld.Count > 0) text += "\n\n" + "PhobosRadioMw_RaidedDishes".Translate(DishesHeld.Count.Named("COUNT"));
         if (PackedSky is { } antenna) text += "\n\n" + "PhobosRadioGround_Raided".Translate(antenna.LabelNoCount.Named("ANTENNA"));
+        if (Generators.Count > 0) text += "\n\n" + "PhobosRadarSite_RaidedGenerators".Translate(Generators.Count.Named("COUNT"));
         Find.LetterStack.ReceiveLetter(RaidedLabel, text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
         if (Seen.Wants("radio.relay-mast-lost", null, "raided")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided");
         Wrecked();
@@ -524,8 +589,12 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     protected virtual string RaidedLabel => "PhobosRadio_RelayRaidedLabel".Translate();
     protected virtual TaggedString RaidedText(Faction raiders) => "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"), raiders.Name.Named("FACTION"));
 
-    /// <summary>What is left of it when raiders go: of a mast, nothing.</summary>
-    protected virtual void Wrecked() => Destroy();
+    /// <summary>What is left of it when raiders go: of a mast, nothing; they carry off its generators.</summary>
+    protected virtual void Wrecked()
+    {
+        Generators.ClearAndDestroyContents();
+        Destroy();
+    }
 
     /// <summary>The dishes and the sky antenna on it are gone, and their links with them.</summary>
     protected void LoseWhatItHolds()
@@ -577,6 +646,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in SecondRelayRadios.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in MastGenerators.ForMast(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in MastGenerators.WeatherButton(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in RadioPulse.ForCaravan(caravan, this)) yield return gizmo;
@@ -599,7 +670,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
 
     /// <summary>The mast as a relay, while it stands and works, or null: what the relay search and the world map's pictures both read.</summary>
     public RelayNode? Node() => !Destroyed && Works && Radio is { } radio
-        ? new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio, secondRadio ? RadioRulesDef.Current.combinerLossDb : 0f), Tile, LabelCap, this,
+        ? new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio, CombinerLossDb), Tile, LabelCap, this,
             Repeater: true, SiteMetres: RelayNode.SiteOf(Tile), Channels: secondRadio ? Channels : 0)
         : null;
 
@@ -634,6 +705,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (DishesHeld.Count > 0) takeDown.Disable("PhobosRadioMw_MastHoldsDishes".Translate(DishesHeld.Count.Named("COUNT")));
         else if (PackedSky is { } antenna) takeDown.Disable("PhobosRadioGround_MastHolds".Translate(antenna.LabelNoCount.Named("ANTENNA")));
         else if (MailSteps.HeldAt(this) is > 0 and var mail) takeDown.Disable("PhobosRadioSteps_MastHoldsMail".Translate(mail.Named("COUNT")));
+        else if (Generators.Count > 0) takeDown.Disable("PhobosRadarSite_HoldsGenerators".Translate(Generators.Count.Named("COUNT")));
         else if (HoldsBack is { } why) takeDown.Disable(why);
         yield return takeDown;
     }
@@ -644,6 +716,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         string line = WhatItIs;
         line += "\n" + DataRelays.Line(this);
         if (SecondRelayRadios.Line(this) is { } second) line += "\n" + second;
+        if (MastGenerators.Line(this) is { } amplifier) line += "\n" + amplifier;
+        if (MastGenerators.WeatherLine(this) is { } weather) line += "\n" + weather;
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RadioPulse.RelayLine(this) is { } pulse) line += "\n" + pulse;
@@ -661,6 +735,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, DishesHeld);
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, SkyHeld);
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, Generators);
     }
 
     public override void ExposeData()
@@ -673,6 +748,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
         Scribe_Values.Look(ref mailbox, "PhobosRadio_Mailbox");
         Scribe_Values.Look(ref secondRadio, "PhobosRadio_RelaySecondRadio");
+        Scribe_Deep.Look(ref generators, GeneratorsSaveName, this);
+        Scribe_Values.Look(ref weatherStation, "PhobosRadio_RelayWeatherStation");
     }
 }
 

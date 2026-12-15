@@ -475,6 +475,12 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </combinerCosts>
     <combinerLossDb>3</combinerLossDb>
+    <!-- A weather station at a relay mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). Agent defaults, authored: a small kit, 5 W from the mast's generators. -->
+    <mastWeatherStationCosts>
+      <Steel>15</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </mastWeatherStationCosts>
+    <mastWeatherStationWatts>5</mastWeatherStationWatts>
     <serviceFittingsPerComponent>2</serviceFittingsPerComponent>
     <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
          year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->

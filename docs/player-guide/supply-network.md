@@ -52,6 +52,11 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   2 components). [How it works](radio-mail.md#between-your-own-homes).
 - **A busy mast can take a second relay radio**: with a convoy there, press **Fit a second relay radio**. It passes calls on twice the
   channels, but both radios share the antenna through a combiner, so calls through it reach a little less far.
+- **A radioisotope generator left at a mast makes that up**: with a convoy there carrying a packed one, press **Set up a generator**. Its power drives
+  the two radios' amplifiers harder, so calls reach as far as with one radio; they need about 100 W, so a small 150 W generator is enough.
+  **Take a generator** brings it back. Raiders who knock a mast down carry its generators off.
+- **A mast with a generator can run a weather station**: press **Fit a weather station** (15 steel, 2 components). Upwind of a home that reaches
+  the mast by radio, its readings sharpen that home's forecast, as a friendly town's readings do.
 - **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Relay masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay
