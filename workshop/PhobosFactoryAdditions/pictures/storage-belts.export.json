@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosFactoryAdditions/pictures/storage-belts.png",
+  "source": "assets/phobos-previews/generated/n31-storage-belts/n31-storage-belts-3101.png",
+  "source_sha256": "3ca83a999154de1f33c1aee947f3859482deb6da76b45bad48cdcf4aaed858fd",
+  "target_sha256": "8c0e990758ace9266616def6eb66c20faa7c549a98652e3b6f492dfb75343d36",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "3ca83a999154de1f33c1aee947f3859482deb6da76b45bad48cdcf4aaed858fd",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:09",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

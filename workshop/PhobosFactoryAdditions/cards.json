@@ -10,27 +10,33 @@
       "tiles": [
         {
           "label": "Storage belts",
-          "line": "Take goods from storage"
+          "line": "Take goods from storage",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/storage-belts.png"
         },
         {
           "label": "Output guard",
-          "line": "Wait when the output is full"
+          "line": "Wait when the output is full",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/output-guard.png"
         },
         {
           "label": "Fabrication bay",
-          "line": "Automate advanced recipes"
+          "line": "Automate advanced recipes",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/fabrication-bay.png"
         },
         {
           "label": "Deep hopper",
-          "line": "Hold four stacks on one cell"
+          "line": "Hold four stacks on one cell",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/deep-hopper.png"
         },
         {
           "label": "Piped water",
-          "line": "Supply the conveyor oven"
+          "line": "Supply the conveyor oven",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/piped-water.png"
         },
         {
           "label": "Extra bills",
-          "line": "Make recipes from other mods"
+          "line": "Make recipes from other mods",
+          "icon": "workshop/PhobosFactoryAdditions/pictures/extra-bills.png"
         }
       ]
     },

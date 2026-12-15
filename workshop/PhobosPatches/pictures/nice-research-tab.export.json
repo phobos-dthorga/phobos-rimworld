@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosPatches/pictures/nice-research-tab.png",
+  "source": "assets/phobos-previews/generated/n31-nice-research-tab/n31-nice-research-tab-3102.png",
+  "source_sha256": "5fe896305e78ffae66271aae4a2c4d7baade1c086ebdcc44e078d67d2f73bc4d",
+  "target_sha256": "3afcb655bc234a155cb29932d74c0f6e85aae4baa3e2adae5702f114651c610d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5fe896305e78ffae66271aae4a2c4d7baade1c086ebdcc44e078d67d2f73bc4d",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:05",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

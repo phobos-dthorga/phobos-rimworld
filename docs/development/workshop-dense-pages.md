@@ -60,6 +60,14 @@ was first on 30 Nov and keeps its three cards.
    names it as the tile's icon. Writing a request never starts a run. A better prompt wording or style reference goes into that file.
 4. After picks: draw into `workshop/<Mod>/images`, add the `[img]` lines and their text twins to `page.bbcode`.
 
+**Night 31's picks (owner, 15 Dec 2026, on the Picks page): 19 of its 27 tiles picked**, shipped by `ship_picks.py` into the five
+mods' `pictures/` folders, named in their tiles by `workshop-cards fill`, and the pages drawn again. Masters went to `art-masters`, the
+other tries to `art-references`. **Eight tiles had no try good enough**, and wait for a new attempt. For Ships on a chart, the
+owner's note is "this can be done better with the use of actual, charting tools in the mix", so its next wording takes in
+dividers, a parallel rule and a compass rose. For Radio friends, Save bridge, Water quality, InterRim, Vehicle Framework, Dead
+Man's Switch and Biotech, the note is "we might need a paid version", as four local tries each were not right: they go to the
+paid route under its rules once the owner wants them made.
+
 ## Next: a Companion Pictures tab (owner's yes, 14 Dec 2026)
 
 **The owner chose the full tab** on 14 Dec 2026 ("REALLY need updating… why not make this a functional part of Companion?"), with

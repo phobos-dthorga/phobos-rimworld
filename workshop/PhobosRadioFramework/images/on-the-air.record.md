@@ -1,6 +1,6 @@
 # on-the-air
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `e1d13f7ea23b5a77e5667780b44326e03fb3da6c484b6b1f715db1f2ce14c630`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Handheld.png`: SHA-256 `e1fea8cc2c0b19b6b051b41db196155dcd15795d1fe0ee969025cb32062f994d`

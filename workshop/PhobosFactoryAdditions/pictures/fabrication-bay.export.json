@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosFactoryAdditions/pictures/fabrication-bay.png",
+  "source": "assets/phobos-previews/generated/n31-fabrication-bay/n31-fabrication-bay-3101.png",
+  "source_sha256": "bb3470d54ea6349a523d804ced2da917e5ae51bd0e1518897402e8481c95a080",
+  "target_sha256": "a6ac2ece479e4d8deebd04e49ceb90fc48776a836a79e165fc8b4cf31845d18d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "bb3470d54ea6349a523d804ced2da917e5ae51bd0e1518897402e8481c95a080",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:17",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

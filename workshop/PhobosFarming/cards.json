@@ -94,7 +94,8 @@
         },
         {
           "label": "Mulch",
-          "line": "Growers spread chips on fields"
+          "line": "Growers spread chips on fields",
+          "icon": "workshop/PhobosFarming/pictures/mulch.png"
         },
         {
           "label": "Pulp vat",

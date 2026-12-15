@@ -1,6 +1,6 @@
 # computers-and-orbit
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `54a646ac99def26d86380b4214d11b8ecd41f86fe1d4700a11527155f828519b`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/Desktop.png`: SHA-256 `2122c9360eb8765dd733c7871ca6ab808fd208a1423db65a8d40fa8e4e5e04b1`

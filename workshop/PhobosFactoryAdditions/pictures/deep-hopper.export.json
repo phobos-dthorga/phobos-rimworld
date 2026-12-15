@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosFactoryAdditions/pictures/deep-hopper.png",
+  "source": "assets/phobos-previews/generated/n31-deep-hopper/n31-deep-hopper-3101.png",
+  "source_sha256": "a88cb0a67ecf8e946b44a2da7b3f4d8845be445dc2c6eac9236e44511cee5d1f",
+  "target_sha256": "4aa2a95e774f14f4a485cddd6d5319e3e3168b9bb39172d4990ab7bfbba24da7",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "a88cb0a67ecf8e946b44a2da7b3f4d8845be445dc2c6eac9236e44511cee5d1f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:21",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

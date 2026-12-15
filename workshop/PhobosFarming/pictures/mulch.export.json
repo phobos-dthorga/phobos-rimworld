@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosFarming/pictures/mulch.png",
+  "source": "assets/phobos-previews/generated/n31-mulch/n31-mulch-3101.png",
+  "source_sha256": "69a4a060106590068783178d200f9b8c38a8885e2ba61ace59a1d595b6b2ee2d",
+  "target_sha256": "bf9952369c850f82e626c0bf5dda8fed05a733f2a45d4510272903daa06b1cf8",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "69a4a060106590068783178d200f9b8c38a8885e2ba61ace59a1d595b6b2ee2d",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:37",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

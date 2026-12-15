@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosPatches/pictures/visit-settlements.png",
+  "source": "assets/phobos-previews/generated/n31-visit-settlements/n31-visit-settlements-11.png",
+  "source_sha256": "5c23bf03d491227390de01a1bd52769c4e36b834dded433a75352960d34debf6",
+  "target_sha256": "c1323b0424b51a7f3ae4840d8c27c4628021d14a94a180cde03df4b2a679f635",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5c23bf03d491227390de01a1bd52769c4e36b834dded433a75352960d34debf6",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:01",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,6 +1,6 @@
 # grain-and-soil
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `ec141e52334f518f665df8da980eb91a53ddafdfaf4a2275360f0c3aa6dc0334`. Sources:
 
 - `mods/PhobosFarming/Common/Textures/Phobos/Farming/FieldBin/FieldBin.png`: SHA-256 `2344da8946b1cc9ca8b867926af265ebfc810d5efdf94644f228206dc094c0fe`

@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosPatches/pictures/close-air-support.png",
+  "source": "assets/phobos-previews/generated/n31-close-air-support/n31-close-air-support-3102.png",
+  "source_sha256": "ddecf8cf55d3195aa889b78f2a404fe314ed7d74e59a1234ccda7f75f7af69ad",
+  "target_sha256": "5ea38f7e434d10b003994ca61d1b7df8be2d7db54349a2039e3f3c4de24fe29d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ddecf8cf55d3195aa889b78f2a404fe314ed7d74e59a1234ccda7f75f7af69ad",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:57",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

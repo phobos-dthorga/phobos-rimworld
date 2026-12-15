@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosWaterTap/pictures/tap-controls.png",
+  "source": "assets/phobos-previews/generated/n31-tap-controls/n31-tap-controls-3101.png",
+  "source_sha256": "37c6112965819905e3ff6da3347902eb3cd58fdc07ae3742b5a25693b01a7693",
+  "target_sha256": "d61c10bb63b5b7aed84a2bfb132a131df888279c49d22274e4d1113e245d3c25",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "37c6112965819905e3ff6da3347902eb3cd58fdc07ae3742b5a25693b01a7693",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

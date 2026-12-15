@@ -19,19 +19,23 @@
         },
         {
           "label": "Colony limit",
-          "line": "Choose the map-wide bottle limit"
+          "line": "Choose the map-wide bottle limit",
+          "icon": "workshop/PhobosWaterTap/pictures/colony-limit.png"
         },
         {
           "label": "For caravans",
-          "line": "Pack bottles before a journey"
+          "line": "Pack bottles before a journey",
+          "icon": "workshop/PhobosWaterTap/pictures/for-caravans.png"
         },
         {
           "label": "Factory belts",
-          "line": "Feed bottles onto conveyors"
+          "line": "Feed bottles onto conveyors",
+          "icon": "workshop/PhobosWaterTap/pictures/factory-belts.png"
         },
         {
           "label": "Tap controls",
-          "line": "Choose how many bottles to keep"
+          "line": "Choose how many bottles to keep",
+          "icon": "workshop/PhobosWaterTap/pictures/tap-controls.png"
         }
       ]
     }

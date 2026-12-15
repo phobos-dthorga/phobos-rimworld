@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosWaterTap/pictures/for-caravans.png",
+  "source": "assets/phobos-previews/generated/n31-for-caravans/n31-for-caravans-3101.png",
+  "source_sha256": "ab15d55878cec898366204d993ed2fe5658452ecae1628f3c7a7ecbe0640140f",
+  "target_sha256": "06e5c7678702b9da6f94470fc19fea0af9dbd178a36b955284e04536474d1607",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ab15d55878cec898366204d993ed2fe5658452ecae1628f3c7a7ecbe0640140f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:43",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

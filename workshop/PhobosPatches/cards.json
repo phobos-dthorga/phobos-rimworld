@@ -10,11 +10,13 @@
       "tiles": [
         {
           "label": "Harrier VTOL",
-          "line": "Parts and flight controls"
+          "line": "Parts and flight controls",
+          "icon": "workshop/PhobosPatches/pictures/harrier.png"
         },
         {
           "label": "Close Air Support",
-          "line": "Parts for the A-10 and Su-25"
+          "line": "Parts for the A-10 and Su-25",
+          "icon": "workshop/PhobosPatches/pictures/close-air-support.png"
         },
         {
           "label": "Combat Extended",
@@ -39,11 +41,13 @@
         },
         {
           "label": "Visit Settlements",
-          "line": "Keep a visited map open"
+          "line": "Keep a visited map open",
+          "icon": "workshop/PhobosPatches/pictures/visit-settlements.png"
         },
         {
           "label": "Nice Research Tab",
-          "line": "Guard against blank entries"
+          "line": "Guard against blank entries",
+          "icon": "workshop/PhobosPatches/pictures/nice-research-tab.png"
         }
       ]
     },

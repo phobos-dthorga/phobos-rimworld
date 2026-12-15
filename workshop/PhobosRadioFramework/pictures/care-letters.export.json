@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosRadioFramework/pictures/care-letters.png",
+  "source": "assets/phobos-previews/generated/n31-care-letters/n31-care-letters-3101.png",
+  "source_sha256": "fb8c7170f7ec54c16d0ec0eda1fad0aec92882aae7e8a35ed5832e158174eb1f",
+  "target_sha256": "5c511bb36a6e0b57807dccc48bf09c3734f974d25782c145f835fde1262313cf",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "fb8c7170f7ec54c16d0ec0eda1fad0aec92882aae7e8a35ed5832e158174eb1f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:34",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

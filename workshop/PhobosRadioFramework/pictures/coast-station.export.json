@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosRadioFramework/pictures/coast-station.png",
+  "source": "assets/phobos-previews/generated/n31-coast-station/n31-coast-station-3101.png",
+  "source_sha256": "4a9fee1eb23759bfd4e73d37288058b672595a5d1e26b5e91543e91594e87391",
+  "target_sha256": "cba58d1256e6b215f56ac73d37be58aa6f7b514ff7124b2d6cc680a381f45416",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4a9fee1eb23759bfd4e73d37288058b672595a5d1e26b5e91543e91594e87391",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:27",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

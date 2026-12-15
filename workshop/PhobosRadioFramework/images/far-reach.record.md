@@ -1,6 +1,6 @@
 # far-reach
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `208d764de60f4dc93195e0e408570e5ebf42a137fec207c53456e63bf0856eb3`. Sources:
 
 - `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfStation.png`: SHA-256 `4c126a4ecf7b13011fcee089360578c4308d890866a9721448420bbf1fe9621a`

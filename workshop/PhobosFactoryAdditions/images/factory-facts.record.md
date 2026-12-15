@@ -1,6 +1,6 @@
 # factory-facts
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFactoryAdditions/cards.json`: layout `facts`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosFactoryAdditions/cards.json`: layout `facts`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `ce5ce870254104b420bcf1535ca8ed477f670f6215034e83de3708914f852d8f`. Sources:
 
 - none: drawn from the words in the card list

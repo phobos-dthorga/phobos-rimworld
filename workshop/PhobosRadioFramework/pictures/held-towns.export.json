@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosRadioFramework/pictures/held-towns.png",
+  "source": "assets/phobos-previews/generated/n31-held-towns/n31-held-towns-11.png",
+  "source_sha256": "4b70a9db012ab5980a49ae400067aa5e333abdb49d9a19640b0d8149725930b4",
+  "target_sha256": "7f29fba41c6b8e206663dac7f6b07b67473ed1b27b8d03463b195dd12e5552f3",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4b70a9db012ab5980a49ae400067aa5e333abdb49d9a19640b0d8149725930b4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:29",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosWaterTap/pictures/colony-limit.png",
+  "source": "assets/phobos-previews/generated/n31-colony-limit/n31-colony-limit-3102.png",
+  "source_sha256": "709bf108aa040576e7e605207397c6ef5ed79893029e9a72c45779f5c68ec24e",
+  "target_sha256": "7eb97d40f6637a3d4e4042e1f949268cb11ecb0f7ca8087f99aaa5b4a741a8ae",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "709bf108aa040576e7e605207397c6ef5ed79893029e9a72c45779f5c68ec24e",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:40",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

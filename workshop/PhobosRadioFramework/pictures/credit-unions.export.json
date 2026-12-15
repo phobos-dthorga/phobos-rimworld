@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosRadioFramework/pictures/credit-unions.png",
+  "source": "assets/phobos-previews/generated/n31-credit-unions/n31-credit-unions-3101.png",
+  "source_sha256": "5872f2055c3e46e7f01f89ddd8a71e61099436b1ca9928b97dee8401294185b3",
+  "target_sha256": "a081ebf484c3167a86b94487f0e079de26ee4db84d09cf3a28807713a66109c2",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5872f2055c3e46e7f01f89ddd8a71e61099436b1ca9928b97dee8401294185b3",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:11:32",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

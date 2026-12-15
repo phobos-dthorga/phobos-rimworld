@@ -1,6 +1,6 @@
 # fields-and-machines
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosFarming/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `40a956c9b70ecf103943fd25543f18baaeb9871a84b3e510c174abc70e47db72`. Sources:
 
 - `mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Paddock.png`: SHA-256 `f2e796a7e95acc9902131ba582f618f20bbf8216f142b464e9f74f0fb2c90414`

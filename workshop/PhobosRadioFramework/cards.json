@@ -136,7 +136,8 @@
         },
         {
           "label": "Care letters",
-          "line": "Ask a distant doctor for help"
+          "line": "Ask a distant doctor for help",
+          "icon": "workshop/PhobosRadioFramework/pictures/care-letters.png"
         },
         {
           "label": "Recorded tapes",
@@ -161,7 +162,8 @@
         },
         {
           "label": "Coast station",
-          "line": "Talk to ships on marine MF"
+          "line": "Talk to ships on marine MF",
+          "icon": "workshop/PhobosRadioFramework/pictures/coast-station.png"
         },
         {
           "label": "Gale warnings",
@@ -216,7 +218,8 @@
         },
         {
           "label": "Held towns",
-          "line": "Keep a town your colony beats"
+          "line": "Keep a town your colony beats",
+          "icon": "workshop/PhobosRadioFramework/pictures/held-towns.png"
         }
       ]
     },
@@ -289,7 +292,8 @@
         },
         {
           "label": "Credit unions",
-          "line": "Save and borrow at towns"
+          "line": "Save and borrow at towns",
+          "icon": "workshop/PhobosRadioFramework/pictures/credit-unions.png"
         }
       ]
     },

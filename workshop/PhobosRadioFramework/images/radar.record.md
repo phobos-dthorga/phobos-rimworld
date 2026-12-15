@@ -1,6 +1,6 @@
 # radar
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-15) for a Workshop page, from `workshop/PhobosRadioFramework/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `f40615ea8b470d179c3192249d8b6ecc60802806b934380aa1a5101b8b0fe966`. Sources:
 
 - `mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png`: SHA-256 `c2135d406a174aa6fedb7699979847a0c9729db19d986f14259a70f34866e3b0`

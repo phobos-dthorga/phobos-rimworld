@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosFactoryAdditions/pictures/piped-water.png",
+  "source": "assets/phobos-previews/generated/n31-piped-water/n31-piped-water-3101.png",
+  "source_sha256": "968e2242b990ad204300345c05056cf4cf0316fd8d1b4e98d2b24ade9aff18be",
+  "target_sha256": "8bde4394bab387f97f82aaf5d6303c225e389e8f64ed7eeb531400a24390d7e8",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "968e2242b990ad204300345c05056cf4cf0316fd8d1b4e98d2b24ade9aff18be",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T12:12:25",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
