@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.714.1] - 2026-12-15 - Draft
+
+No setting is new or changed. The owner's choice of 15 Dec 2026, made with D'thorga Signals and Society's 0.491.0 (its record:
+docs/development/radio-framework-design.md, "Repeater, not relay").
+
+### Changed
+
+- **Crewless supply runs and aircraft rounds now speak of repeaters, not relays**, as Signals and Society does: their settings,
+  setup questions and the message a lost aircraft sends say "repeater" and "repeater mast".
+
+### Save compatibility
+
+- Safe: only the words change.
+
 ## [0.714.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The rest of slice 3 of factions that plan their attacks (FA29, FA32, FA33, FA36, FA84 of

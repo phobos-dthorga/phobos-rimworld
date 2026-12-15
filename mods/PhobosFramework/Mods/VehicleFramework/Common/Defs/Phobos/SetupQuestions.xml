@@ -160,7 +160,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_CrewlessFlightLink</defName>
     <label>Should aircraft with nobody aboard need a radio link home?</label>
-    <description>On, it takes its orders by radio and keeps to its round only while its radios reach home, straight or through a relay. Lost, it circles a while, then flies home. Off, it flies its round whatever its radios reach.</description>
+    <description>On, it takes its orders by radio and keeps to its round only while its radios reach home, straight or through a repeater. Lost, it circles a while, then flies home. Off, it flies its round whatever its radios reach.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>40</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
@@ -183,7 +183,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_SupplyRunRadio</defName>
     <label>How much radio reach should a supply truck with nobody aboard need?</label>
-    <description>A crewless supply truck is driven by radio. All the way: every mile must stay in reach of home, so relays decide how far your supply runs stretch. To set off and at stops: it drives itself between stops.</description>
+    <description>A crewless supply truck is driven by radio. All the way: every mile must stay in reach of home, so repeaters decide how far your supply runs stretch. To set off and at stops: it drives itself between stops.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>50</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>

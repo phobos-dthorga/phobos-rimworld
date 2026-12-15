@@ -69,7 +69,7 @@
   <PhobosVehicleSettings_SupplyRunRadio>Crewless supply runs need radio reach</PhobosVehicleSettings_SupplyRunRadio>
   <PhobosVehicleSettings_SupplyRunRadioDesc>With the radio framework, a supply truck with nobody aboard is driven by radio. Choose how strict that is.</PhobosVehicleSettings_SupplyRunRadioDesc>
   <PhobosVehicleSettings_SupplyRunRadioAllTheWay>All the way</PhobosVehicleSettings_SupplyRunRadioAllTheWay>
-  <PhobosVehicleSettings_SupplyRunRadioAllTheWayDesc>Every mile of the run must stay in radio reach of home, through relays: relays decide how far your supply net stretches.</PhobosVehicleSettings_SupplyRunRadioAllTheWayDesc>
+  <PhobosVehicleSettings_SupplyRunRadioAllTheWayDesc>Every mile of the run must stay in radio reach of home, through repeaters: repeaters decide how far your supply net stretches.</PhobosVehicleSettings_SupplyRunRadioAllTheWayDesc>
   <PhobosVehicleSettings_SupplyRunRadioStartAndStops>To set off, and at stops</PhobosVehicleSettings_SupplyRunRadioStartAndStops>
   <PhobosVehicleSettings_SupplyRunRadioStartAndStopsDesc>It needs reach only to set off from each stop; between stops it drives itself.</PhobosVehicleSettings_SupplyRunRadioStartAndStopsDesc>
   <PhobosVehicleSettings_SupplyRunLostLink>A crewless supply truck out of reach</PhobosVehicleSettings_SupplyRunLostLink>
@@ -83,7 +83,7 @@
 
   <!-- UA4 (Framework 0.545.0). -->
   <PhobosVehicleSettings_CrewlessFlightLink>Crewless aircraft need a radio link</PhobosVehicleSettings_CrewlessFlightLink>
-  <PhobosVehicleSettings_CrewlessFlightLinkDesc>An aircraft flying its round with nobody aboard takes its orders by radio, so it keeps flying its leg only while its radios reach home, straight or through a relay. When the link is lost it flies on for a moment, circles where it is for the time below, then gives up the round and flies home; if the link comes back while it circles, it flies on. Off, it flies its round whatever its radios reach.</PhobosVehicleSettings_CrewlessFlightLinkDesc>
+  <PhobosVehicleSettings_CrewlessFlightLinkDesc>An aircraft flying its round with nobody aboard takes its orders by radio, so it keeps flying its leg only while its radios reach home, straight or through a repeater. When the link is lost it flies on for a moment, circles where it is for the time below, then gives up the round and flies home; if the link comes back while it circles, it flies on. Off, it flies its round whatever its radios reach.</PhobosVehicleSettings_CrewlessFlightLinkDesc>
   <PhobosVehicleSettings_CrewlessLoiter>How long it circles without a link</PhobosVehicleSettings_CrewlessLoiter>
   <PhobosVehicleSettings_CrewlessLoiterDesc>How long a crewless aircraft that lost its radio link circles where it is, waiting for it, before it flies home. Its fuel can cut this short.</PhobosVehicleSettings_CrewlessLoiterDesc>
   <PhobosVehicleSettings_CrewlessLoiterOption>{HOURS} h</PhobosVehicleSettings_CrewlessLoiterOption>
