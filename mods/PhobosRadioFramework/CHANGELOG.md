@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.490.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The owner's card on a cavity combiner, 15 Dec 2026 ("Offer a cavity combiner too"; docs/development/rtg-carried.md):
+a second answer to what a relay mast loses with two radios, beside the generator of 0.488.0.
+
+### Added
+
+- **A cavity combiner for a relay mast with two relay radios**: fitted by a caravan (30 steel, 4 components) in place of the plain combiner, it
+  needs no power. Each radio then loses 1.5 dB in sharing the antenna, not 3, so calls through the mast reach further. A generator left there
+  makes up the rest with about 41 W, not 100. The 1.5 dB is a ballpark from repeater builders' figures for cavity combiners on well spaced channels.
+
 ## [0.489.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.709.0. The second half of slice 2 of factions that plan their attacks (FA82 of

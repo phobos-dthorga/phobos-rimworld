@@ -35,6 +35,11 @@
   <PhobosRadio_SecondRadioModem>; and a data modem for the new radio, as the mast sends data on, {MODEM}</PhobosRadio_SecondRadioModem>
   <PhobosRadio_SecondRadioFittedAlready>It has two relay radios already.</PhobosRadio_SecondRadioFittedAlready>
   <PhobosRadio_SecondRadioFitted>{PLACE} has a second relay radio: it passes calls on {CHANNELS} channels now.</PhobosRadio_SecondRadioFitted>
+  <PhobosRadio_CavityCombinerFit>Fit a cavity combiner</PhobosRadio_CavityCombinerFit>
+  <PhobosRadio_CavityCombinerFitDesc>Fit a tuned cavity combiner to {PLACE}, in place of its plain one. Its two relay radios then lose {CAVITY} dB each in sharing the antenna, not {PLAIN} dB, with no power needed, so calls through the mast reach further; a generator left here has less to make up.\n\nIt takes from what the caravan carries: {COST}. It stays here, and the plain combiner is left in the cabinet.</PhobosRadio_CavityCombinerFitDesc>
+  <PhobosRadio_CavityCombinerFittedAlready>It has a cavity combiner already.</PhobosRadio_CavityCombinerFittedAlready>
+  <PhobosRadio_CavityCombinerFitted>{PLACE} has a cavity combiner: each relay radio loses {LOSS} dB in it now.</PhobosRadio_CavityCombinerFitted>
+  <PhobosRadio_CavityCombinerLine>Two relay radios share its antenna through a cavity combiner: {CHANNELS} channels, each losing {LOSS} dB in it.</PhobosRadio_CavityCombinerLine>
   <PhobosRadio_SecondRadioLine>Two relay radios share its antenna through a combiner: {CHANNELS} channels, each sending at half its power.</PhobosRadio_SecondRadioLine>
   <!-- A generator left at a mast (Radio 0.488.0; docs/development/rtg-carried.md, RC9). -->
   <PhobosRadio_MastSetGeneratorDesc>Leave a packed radioisotope generator this caravan carries at {MAST}. With two relay radios, its power drives their amplifiers harder, making up what they lose in the combiner, so calls through the mast reach as far as with one radio. They need about {NEED} W for all of it; less makes up part. With one radio it has nothing to make up yet. It can be taken back.</PhobosRadio_MastSetGeneratorDesc>

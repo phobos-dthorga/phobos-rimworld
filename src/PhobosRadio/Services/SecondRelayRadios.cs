@@ -79,9 +79,51 @@ public static class SecondRelayRadios
         };
         if (Refusal(caravan, mast) is { } why) fit.Disable(why);
         yield return fit;
+        if (!mast.SecondRadio) yield break;
+        var cavity = new Command_Action
+        {
+            defaultLabel = "PhobosRadio_CavityCombinerFit".Translate(),
+            defaultDesc = "PhobosRadio_CavityCombinerFitDesc".Translate(mast.LabelCap.Named("PLACE"), Rules.combinerLossDb.ToString("0.#").Named("PLAIN"),
+                Rules.cavityCombinerLossDb.ToString("0.#").Named("CAVITY"), Text(Rules.cavityCombinerCosts).Named("COST")),
+            icon = Phobos.Framework.Kit.KitIcons.Get("Phobos/Radio/World/RelayMast"),
+            action = () => FitCavity(caravan, mast),
+        };
+        if (CavityRefusal(caravan, mast) is { } cavityWhy) cavity.Disable(cavityWhy);
+        yield return cavity;
+    }
+
+    // ---- A tuned cavity combiner (Radio 0.490.0; docs/development/rtg-carried.md, the owner's card rc-cavity-combiner of 15 Dec 2026) ----
+    // In place of the plain combiner, at a mast with two relay radios: it loses less with no power, so a generator there has less to make up. The plain
+    // combiner it replaces is left in the cabinet, not given back [authored]. It sits in the cabinet as the plain one did, so nothing shows.
+
+    /// <summary>Why a caravan cannot fit a cavity combiner here now, or null.</summary>
+    public static string? CavityRefusal(Caravan caravan, WorldObject_PhobosRelayMast mast)
+    {
+        if (mast.CavityCombiner) return "PhobosRadio_CavityCombinerFittedAlready".Translate().Resolve();
+        return Rules.cavityCombinerCosts.Any(line => Stacks.Count(Carried(caravan, line.thingDef)) < line.count)
+            ? "PhobosRadio_DataRelayShort".Translate(Text(Rules.cavityCombinerCosts).Named("COST")).Resolve() : null;
+    }
+
+    static void FitCavity(Caravan caravan, WorldObject_PhobosRelayMast mast)
+    {
+        if (CavityRefusal(caravan, mast) is { } why)
+        {
+            Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        foreach (ThingDefCountClass line in Rules.cavityCombinerCosts) Stacks.Spend(Carried(caravan, line.thingDef), line.count);
+        mast.FitCavityCombiner();
+        DataWays.Forget();
+        Messages.Message("PhobosRadio_CavityCombinerFitted".Translate(mast.LabelCap.Named("PLACE"), mast.CombinerLossDb.ToString("0.#").Named("LOSS")), mast,
+            MessageTypeDefOf.TaskCompletion, historical: false);
+        string kind = mast.PackedGenerators.Count > 0 ? "with generator" : "alone";
+        if (Seen.Wants("radio.cavity-combiner", null, kind))
+            Seen.Note("radio.cavity-combiner", null, mast.LabelCap + ", " + mast.CombinerLossDb.ToString("0.0") + " dB left", kind);
     }
 
     /// <summary>The mast's own line once it has one.</summary>
     public static string? Line(WorldObject_PhobosRelayMast mast) =>
-        mast.SecondRadio ? "PhobosRadio_SecondRadioLine".Translate(mast.Channels.Named("CHANNELS")).Resolve() : null;
+        !mast.SecondRadio ? null
+        : mast.CavityCombiner ? "PhobosRadio_CavityCombinerLine".Translate(mast.Channels.Named("CHANNELS"), mast.CombinerRatedLossDb.ToString("0.#").Named("LOSS")).Resolve()
+        : "PhobosRadio_SecondRadioLine".Translate(mast.Channels.Named("CHANNELS")).Resolve();
 }

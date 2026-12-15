@@ -31,6 +31,11 @@ Steps 2 to 5 below are not built. One card waits: `fa-threats-list` (where the t
 | 4 | FA119, FA18's aim | **One aiming step**, then the plan's aim: a prize aims at the stores they saw, hunger at food and fuel they know of | Step 1; the knowledge kit |
 | 5 | FA29, FA36 | **Spoiling a plan**: means lost at the sending town (a raid on it, its vehicles destroyed, fuel bought up) shrink, slip or stand the plan down. Needs slice 4's motor pool for "means"; until then, a town attacked or razed by the colony stands its plans down (FA5 already does for razed) | Slice 4 |
 
+**One more sensor waits for step 2** (the owner's card `rc-listening-post`, 15 Dec 2026, "Wait for slice 3 of faction attacks"): a **listening post at a relay mast**
+(RC11 of [rtg-carried.md](rtg-carried.md)), run by a radioisotope generator left there. Once a stage can be heard, a mast with a post and a working generator, within
+reach of the sending town, hears its stages as `TownRadios` does, and notes the fact for the colony. Build it with step 2 or just after; it is a small reader of the stages,
+not a warning system of its own.
+
 ## What done looks like
 
 - Each step its own version, changelog entry (for players first, codes only in the opening paragraph), test rows claimed first, seen notes

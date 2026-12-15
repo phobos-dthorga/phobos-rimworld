@@ -399,6 +399,14 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     /// <summary>How many relay radios it has.</summary>
     public int RadioCount => secondRadio ? 2 : 1;
 
+    // Radio 0.490.0 (docs/development/rtg-carried.md, the owner's card rc-cavity-combiner of 15 Dec 2026, "Offer a cavity combiner too"): a tuned cavity
+    // combiner in place of the plain one, losing less with no power (SecondRelayRadios).
+    bool cavityCombiner;
+    public bool CavityCombiner => cavityCombiner;
+    public void FitCavityCombiner() => cavityCombiner = true;
+    /// <summary>What its combiner costs each transmitter before any amplifier makes it up, in dB: the cavity's or the plain one's.</summary>
+    public float CombinerRatedLossDb => cavityCombiner ? RadioRulesDef.Current.cavityCombinerLossDb : RadioRulesDef.Current.combinerLossDb;
+
     // Radio 0.488.0 (docs/development/rtg-carried.md, step 7 and RC9): packed generators left at it. A radar site runs on them; at a mast they run
     // the relay radios' amplifiers (MastAmplifierRule), so two radios through the combiner reach as far as one. The buttons are MastGenerators'.
     ThingOwner<Thing>? generators;
@@ -438,7 +446,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
 
     /// <summary>What the combiner costs each transmitter now, in dB: nothing with one radio, less with power for the amplifiers.</summary>
     public float CombinerLossDb => !secondRadio ? 0f
-        : (float)MastAmplifierRule.LossLeftDb(Radio?.Props.transmitPowerWatts ?? 0f, RadioRulesDef.Current.combinerLossDb, RadioCount, AmplifierWatts);
+        : (float)MastAmplifierRule.LossLeftDb(Radio?.Props.transmitPowerWatts ?? 0f, CombinerRatedLossDb, RadioCount, AmplifierWatts);
 
     /// <summary>What the button to leave a generator here says it does.</summary>
     public virtual string GeneratorButtonDesc => "PhobosRadio_MastSetGeneratorDesc".Translate(LabelCap.Named("MAST"), AmplifierWattsNeeded.ToString("0").Named("NEED")).Resolve();
@@ -452,7 +460,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     }
 
     /// <summary>The power the amplifiers need to make up the whole loss with two radios, in watts.</summary>
-    public float AmplifierWattsNeeded => (float)MastAmplifierRule.WattsNeeded(Radio?.Props.transmitPowerWatts ?? 0f, RadioRulesDef.Current.combinerLossDb, 2);
+    public float AmplifierWattsNeeded => (float)MastAmplifierRule.WattsNeeded(Radio?.Props.transmitPowerWatts ?? 0f, CombinerRatedLossDb, 2);
     /// <summary>The channels it relays on: the rules' for each radio.</summary>
     public int Channels => RadioRulesDef.Current.repeaterChannels * RadioCount;
 
@@ -748,6 +756,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
         Scribe_Values.Look(ref mailbox, "PhobosRadio_Mailbox");
         Scribe_Values.Look(ref secondRadio, "PhobosRadio_RelaySecondRadio");
+        Scribe_Values.Look(ref cavityCombiner, "PhobosRadio_RelayCavityCombiner");
         Scribe_Deep.Look(ref generators, GeneratorsSaveName, this);
         Scribe_Values.Look(ref weatherStation, "PhobosRadio_RelayWeatherStation");
     }

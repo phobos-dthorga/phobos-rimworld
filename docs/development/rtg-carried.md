@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards. The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11 waits for slice 3 of [factions that plan their attacks](faction-attacks.md), and RC12 for a way-finding design of its own, as the owner chose. The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -106,6 +106,15 @@ All five on 15 Dec 2026, by card on the Decisions page. Every option offered is 
 | `rc-scavengers` | People who come for an unguarded RTG: with this, or later? | Later, after the rest · With this, off at first · Not at all | **Later, after the rest** |
 | `rc-first-slice` | What is built first? | The vehicle (RC1 to RC8) · The mast extra first · The caravan first · All of it in one piece of work | **All of it in one piece of work**: everything but RC16, in the order vehicle, mast, caravan |
 
+Four more, asked as the work was built and answered on 15 Dec 2026, by card. Here **the agent's lean is named**, as it was not always first.
+
+| Card | Question | Options, as put | Lean | Answer [O] |
+| --- | --- | --- | --- | --- |
+| `rc-cradle-picture` | Where does the cradle sit, and does it need a picture on each vehicle? | Under the body, no picture · On the vehicle, drawn on each · Inside the cargo bed, no picture | Under the body | **Under the body, no picture**: as built |
+| `rc-cavity-combiner` | Should a mast also be offered a low-loss cavity combiner, which needs no power? | Not now · Offer a cavity combiner too · A cavity combiner behind research | Not now | **Offer a cavity combiner too**: built in Signals and Society 0.490.0 |
+| `rc-listening-post` | How should a listening post (RC11) work? | An early raid warning · Wait for slice 3 of faction attacks · Not at all | Wait | **Wait for slice 3 of faction attacks**: built then, as a reader of a raid's stages |
+| `rc-beacon` | A beacon (RC12) has nothing to act on: build what it would shorten, or drop it? | Drop it · A night landing aid only · Build way-finding first | A night landing aid | **Build way-finding first**: a design of its own, then the beacon |
+
 ## As built: the vehicle (RC1 to RC8)
 
 Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs from the rows above.
@@ -129,7 +138,7 @@ Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs f
   generator where Vehicle Framework dropped it, which is round the wreck. **Why dice** [A]: the game holds nothing of a capsule's own flaws to decide it by; the owner chose the grades on 4 Dec 2026.
   Limit [A]: a blast is told by the hits our systems watch (a part bound to a system), so a blast that strikes only an unwatched part counts as a plain wreck.
 - **The cradle fitting** [A]: 60 steel and 2 components, 45 kg, 3,000 work, Fabrication, Crafting 5; a new part, the radioisotope cradle mount, on road vehicles (vehicle standard VS21; the
-  diesel shunter and the generator set are excused). **It is under the body, so nothing is drawn** [A]: card `rc-cradle-picture` asks whether to draw it instead. Its icon borrows the 150 W
+  diesel shunter and the generator set are excused). **It is under the body, so nothing is drawn** [O: card `rc-cradle-picture`, "Under the body, no picture"]. Its icon borrows the 150 W
   generator's picture until one of its own is made.
 - **Cost** [not measured]: one cached sum per vehicle a tick, and a cargo read only when cargo changes. Measured once the owner records, by `scripts/perf.py`.
 - **Seen in play**: `vehicles.carried-charging` (cradle, loose), `vehicles.carried-dose`, `vehicles.carried-cracked` (blast, wreck).
@@ -147,19 +156,26 @@ Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it
   twice that, 25 W more; at an amplifier's efficiency of 50% [authored; unverified] that is about 50 W of power each, **about 100 W for both**: a 150 W generator covers it. Short
   of it, each radio makes up that share of the power lost. With one radio there is no combiner, so nothing to make up, and the mast says so. The amplifier needs no kit [A]:
   the relay radios have one; the generator only lets it run harder.
-- **The low-loss cavity combiner** (offered beside the amplifier in the hand-off) is **not built**: card `rc-cavity-combiner` asks.
+- **The cavity combiner** [O: card `rc-cavity-combiner`, "Offer a cavity combiner too"; Signals and Society 0.490.0, C: `SecondRelayRadios`]: at a mast with two relay
+  radios, a caravan fits a tuned cavity combiner in place of the plain one (30 steel, 4 components [authored: dearer, as cavities are large machined cans]). Each radio then
+  loses **1.5 dB** in it, not 3, with no power. **The figure is a ballpark** from repeater builders: a cavity and isolator combiner loses about 1 to 1.5 dB on well spaced
+  channels (KH6CQ's Ham Tip 19 build: 1.5 dB at most a leg; repeater-builder reports of about 1.6 dB with filters and isolators), and up to 3.5 dB on close channels (a
+  maker's two-channel VHF sheet, 3.5 dB at 250 kHz spacing). **The two work together**: a generator there makes up what the cavity still loses, about 41 W for both radios
+  rather than 100. The plain combiner stays in the cabinet, not given back [A]; nothing shows from outside.
 - **The weather station** (RC10) [C: `WeatherByRadio.MastFor`]: a caravan fits it (15 steel, 2 components [authored]); it draws 5 W from the mast's generators [authored;
   unverified], before the amplifiers. Once a game day each home looks for the best placed mast upwind of it, within the reach a neighbour's readings have (25 tiles), with a
   station that runs and a way by radio from home; its readings help the forecast by the same rule as a neighbour town's (`ForecastRule.Neighbour`, scaled by how nearly
   the wind blows from mast to home). **Honest data**: a tile with no map holds no weather of its own in the game, only its climate; the forecast's own rule already says how
   much an upwind reading is worth, and the station gives exactly that, never a roll of its own.
-- **RC11, the listening post, is not built yet**: it is a feature of its own (what it hears, from whom, into the knowledge kit, and how the warning reaches home), so it
-  waits for card `rc-listening-post`.
-- **RC12, the beacon, does nothing yet, as RC13**: the game has no model of a convoy or an aircraft losing time to its way, which a beacon could shorten. Card
-  `rc-beacon` asks whether to build one.
+- **RC11, the listening post, waits for slice 3 of [factions that plan their attacks](faction-attacks.md)** [O: card `rc-listening-post`]: once raids have stages (scouting,
+  gathering, setting off), a post in reach hears each and gives the player a chance to spoil it. It is then a small reader of those stages, not a warning system of its own.
+  [The slice's hand-off](faction-attacks-slice-3-handoff.md) says so.
+- **RC12, the beacon, waits for way-finding** [O: card `rc-beacon`, "Build way-finding first"]: the game has no model of a convoy or an aircraft losing time to its way,
+  which a beacon could shorten, so way-finding is designed first, in a record of its own (convoys in bad weather or at night travel slower without a known way), and the
+  beacon then takes that loss away within its reach.
 - **Cost** [not measured]: nothing each tick. A mast's generators are summed when a call works out its route (at most two); a home's weather looks at the colony's masts once
   a game day, and asks the way to the best one upwind.
-- **Seen in play**: `radio.mast-generator` (amplified, one radio), `radio.mast-weather`.
+- **Seen in play**: `radio.mast-generator` (amplified, one radio), `radio.mast-weather`, `radio.cavity-combiner` (with generator, alone).
 
 ## As built: the caravan (RC14, RC15)
 
@@ -187,4 +203,4 @@ Framework 0.708.0, 15 Dec 2026.
 
 ## Questions for the owner
 
-None is open: all five were answered on 15 Dec 2026.
+None is open: all nine were answered on 15 Dec 2026.

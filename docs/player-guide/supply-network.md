@@ -55,6 +55,8 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 - **A radioisotope generator left at a mast makes that up**: with a convoy there carrying a packed one, press **Set up a generator**. Its power drives
   the two radios' amplifiers harder, so calls reach as far as with one radio; they need about 100 W, so a small 150 W generator is enough.
   **Take a generator** brings it back. Raiders who knock a mast down carry its generators off.
+- **Or fit a cavity combiner, which needs no power**: with two relay radios, press **Fit a cavity combiner** (30 steel, 4 components). Each radio
+  loses half as much in sharing the antenna, so calls reach further with no generator at all; with one there as well, it needs only about 41 W.
 - **A mast with a generator can run a weather station**: press **Fit a weather station** (15 steel, 2 components). Upwind of a home that reaches
   the mast by radio, its readings sharpen that home's forecast, as a friendly town's readings do.
 - **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn

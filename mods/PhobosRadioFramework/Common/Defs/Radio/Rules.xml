@@ -475,6 +475,13 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </combinerCosts>
     <combinerLossDb>3</combinerLossDb>
+    <!-- A tuned cavity combiner, in place of the plain one (Radio 0.490.0; docs/development/rtg-carried.md, the owner's card of 15 Dec 2026). Cost an agent default, authored:
+         dearer, as cavities are large machined cans. Loss 1.5 dB, a ballpark from KH6CQ's Ham Tip 19 and repeater builders' reports (1 to 1.5 dB on well spaced channels). -->
+    <cavityCombinerCosts>
+      <Steel>30</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </cavityCombinerCosts>
+    <cavityCombinerLossDb>1.5</cavityCombinerLossDb>
     <!-- A weather station at a relay mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). Agent defaults, authored: a small kit, 5 W from the mast's generators. -->
     <mastWeatherStationCosts>
       <Steel>15</Steel>

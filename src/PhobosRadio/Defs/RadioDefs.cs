@@ -590,6 +590,13 @@ public class RadioRulesDef : Def
     public List<ThingDefCountClass> combinerCosts = new();
     /// <summary>What a combiner costs every transmitter through it, in dB: Sinclair's TJ2 and TJA2 VHF combiner sheets give 2.9 to 3.5 dB, rounded to 3.</summary>
     public float combinerLossDb = 3f;
+    /// <summary>What a tuned cavity combiner takes, fitted by a caravan in place of the plain one (Radio 0.490.0; docs/development/rtg-carried.md) [authored].</summary>
+    public List<ThingDefCountClass> cavityCombinerCosts = new();
+    /// <summary>
+    /// What a cavity combiner costs every transmitter through it, in dB, with no power: about 1 to 1.5 dB for a cavity and isolator combiner on well
+    /// spaced channels (KH6CQ's Ham Tip 19 build, 1.5 dB at most a leg; repeater builders' reports), up to 3.5 dB on close channels. 1.5 [a ballpark].
+    /// </summary>
+    public float cavityCombinerLossDb = 1.5f;
     // A weather station at a relay mast (Radio 0.488.0; docs/development/rtg-carried.md, RC10). Authored, for the owner to revise.
     /// <summary>What an automatic weather station at a mast takes, fitted by a caravan [authored].</summary>
     public List<ThingDefCountClass> mastWeatherStationCosts = new();
