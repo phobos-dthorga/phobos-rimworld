@@ -6,8 +6,10 @@ built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and t
 ("continue with the start of the implementation"); see [as built](#as-built). **No host uses the service yet, so nothing a player sees
 has changed.** **Step 3 (the Osprey's cabin as the first host) waits for the owner's recording of the cabin** (row CB0 of
 [outstanding work](outstanding-work.md)), not among the recordings at 12:25 or again in the afternoon of 15 Dec. Steps 4 and 5 come
-after step 3, and so does step 6: a save cannot hold a ledger until a host closes a room, and the kit's save checks select only
-things, not a game component (a kit change, below).
+after step 3. **Step 6 is built** (15 Dec 2026, phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds none
+until a host closes a room. **Step 4's rule is built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026));
+its settling at opening comes with step 3. What step 3 must do about the map beneath an open room and who counts as aboard is
+[read and written down](#read-before-step-3-15-dec-2026); card `rooms-step3-without-cb0` asks whether it may go ahead before CB0.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today
 (with `scripts/query-code.py`, the game's 1.7 build, the `full` corpus), **[I]** the agent's inference.
@@ -99,19 +101,72 @@ settling up (step 4) is what makes food spoil by the hours closed, so a closed r
 | 1 | The rules, game-free: the ledger's version and its checks, what is lifted, what makes closing wait, the plan key, the census by effect, the round trip's comparison | `src/PhobosFramework/Rules/RoomLedgerRule.cs`, `RoomCensusRule.cs`, `RoomRoundTripRule.cs`; tests beside them in `tests/PhobosFramework.Rules.Tests` | Built, Framework 0.706.0 |
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
 | 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/` | **Waits for the owner's recording (CB0)** |
-| 4 | Settling up: food spoils by the hours closed | | After step 3 |
+| 4 | Settling up: food spoils by the hours closed | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)) | **The rule built, Framework 0.711.0**; the settling at opening after step 3 |
 | 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` | After step 3; starting the game is asked first |
-| 6 | The ledger read by `query-save.py checks` | `config/checks.json`, after a kit change | **With step 3**: see below |
+| 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
 
-**What step 6 needs** [C: phobos-modkit's `games/rimworld/save_checks.py`, `select_things`]: a check's `select` takes a thing's def,
-class, place or map, and a ledger is no thing: it is saved in `GameComponent_PhobosRooms`. So the kit first needs a select for a game
-component's saved list (for example `{"component": "Phobos.Framework.Rooms.GameComponent_PhobosRooms", "list": "PhobosRooms_Ledgers"}`),
-built in phobos-modkit under its own rules, the pin moved here, then two rules in `config/checks.json`: the held list's count equals
-`PhobosRoom_HeldCount`, and a ledger with `PhobosRoom_Closed` names no `PhobosRoom_OpenMap`. It goes with step 3, when the first save
-can hold a ledger to check it against.
+**How step 6 was built** (15 Dec 2026): a check's `select` took only things, and a ledger is saved in `GameComponent_PhobosRooms`.
+phobos-modkit 1.264.0 gave `select` a `component` and a `list` (one row for each item of the list, read from inside it, held things
+keeping their def, id and stack), and the pin moved here. The two rules: **a closed room holds as many things as `PhobosRoom_HeldCount`
+says** it wrote when it closed (RL7), and **a closed room names no `PhobosRoom_OpenMap`** (RL9). Run on the owner's newest save (PG1)
+the same day, both found nothing, as they must: no host closes a room yet, so no save holds a ledger. **Their first real reading comes
+with step 3.**
 
 **The seen-in-play notes and the test row come with step 3** [A]: no player can close a room before a host offers the order, so a note
 in the service now would stand for a row nobody can run.
 
-**Before step 3, read**: `PocketMapUtility.GeneratePocketMap` and every use of `sourceMap` (for SB74's "open under way" with no map
-beneath), and how [life aboard](systems/camping-and-life-aboard.md) reads who is aboard.
+## Read before step 3 (15 Dec 2026)
+
+Read with `scripts/query-code.py` in the game's 1.7 build (the `full` corpus) and our `src/`, for SB74's "open under way" and for
+who counts as aboard. **Nothing here is seen in play**: [C] is what the code says, [I] what follows from it.
+
+### A pocket map with no map beneath it
+
+- **Making one needs no map beneath** [C: `PocketMapUtility.GeneratePocketMap`]: it only stores the source on the pocket map's world
+  object (`PocketMapParent.sourceMap`) and never reads it while the map is made. So SB74's "open under way" can make a room's map in
+  flight; the question is what the game does later with the source.
+- **The 22 uses of `sourceMap`, by what they mean for us** [C]:
+
+| Use | What it does | For rooms that close |
+| --- | --- | --- |
+| `StorytellerUtility.DefaultThreatPointsNow` | Puts the source in place of a pocket map, **with no check for none** | **A null source throws here.** The storyteller's own events never aim at a pocket map (its world object has no incident tags: `WorldObject.IncidentTargetTags` is empty and the game's `PocketMap` Def names none), so only a direct call reaches it: another mod's, or one of ours handed a cabin's map |
+| `Site.ShouldRemoveMapNow`, `SpaceMapParent.ShouldRemoveMapNow` | A site's map is not removed while anyone on a pocket map whose source it is blocks removal | **Today, an Osprey leaving a site with someone in its open cabin keeps the site's whole map loaded and ticking** until the cabin empties or the Osprey lands elsewhere [I] |
+| `Game.DeinitAndRemoveMap` | Destroys a pocket map with its source only where `destroyOnParentMapAbandoned` | Ours is false (`Cabins.xml`), so a cabin outlives the map it left, **its source pointing at a removed map** until the vehicle lands (`CompPhobosVehicleCabin.PostSpawnSetup`). A save made then holds a reference to a map that is gone, which reads back as none [I], and then the first row applies |
+| `WealthWatcher.ForceRecount` | A pocket map's wealth counts to its source's | The cabin's goods count to whichever map it last stood on; with no source, to none [I] |
+| `Map.ChildPocketMaps`, `ShipJob_Arrive`, `ShipJob_Wait`, `QuestGen_TransportShip` | Lists, or shuttles' jobs, each checking for none | Nothing |
+| The labyrinth, the undercave, the insect lair | Anomaly's and the game's own pocket maps | Nothing |
+| Ours: `DispatchTarget.cs:92`, `VehicleCabins.cs:389` | Fall back when there is none | Nothing |
+
+- **So step 3 gives a room's map a source always** [A, card `rooms-source-under-way`]: the vehicle's map when it stands on one,
+  else the player's home map; and it **points the source at home when the vehicle leaves a map**, not only when it lands, so no
+  site is kept loaded by a cabin and no save holds a reference to a removed map. The second half is a change to today's cabin too.
+
+### Who counts as aboard
+
+- **Life aboard reads two lists** [C]: Vehicle Framework's seated riders (`vehicle.AllPawnsAboard`: the stereo, reading, treats,
+  the chat aboard, weight, the oxygen line), and **the cabin's people, `VehicleCabins.Occupants`**, the people standing on the cabin's
+  map. That one list is read in five places: drinking (`LifeAboard.Look`), eating (`VehicleCabins.Feed`), the shared limit of seats
+  and cabin (`CabinSharedSeats`), the oxygen line in flight (`CruiseHeight`), and weight (`Powertrain`).
+- **A closed room has no map, so that list is empty**: held people would weigh nothing, free their share of the seats and need no
+  oxygen [I]. **Step 3 makes `Occupants` read the ledger's held people while the room is closed** [A], in that one place, so all
+  five follow. Eating and drinking then find nobody to feed, which is right: held people do not tick, so their hunger and thirst
+  wait (settled above). The point settled earlier stands: a vehicle host counts them as aboard, through `Occupants`, with no change
+  to Vehicle Framework's riders.
+
+## Step 4's rule: food spoils by the hours closed (15 Dec 2026)
+
+`RoomSpoilRule` (`src/PhobosFramework/Rules/RoomSpoilRule.cs`, tests beside the others), game-free, for settling up at opening:
+
+- **The rate is the game's own** [C: `GenTemperature.RotRateAtTemperature`]: nothing below 0 °C, full speed from 10 °C, a straight
+  line between. The game counts rot in ticks at full speed (`CompRottable`), so the rule answers in those: `RotTicks(spell)` is
+  added to each rotting thing in the room at opening.
+- **While the room's coolers had power, it stayed at the temperature it closed at** [A]. **The powered hours come first**, as power
+  fails late rather than early [A, card `rooms-spoil-figures`]. Until her sums (SB3) say how long a plant ran, a host gives what it
+  knows: a vehicle's battery and fuel at opening, or nothing [A].
+- **Without power, the room drifts to the temperature outside as a first-order lag** (Newton's law of cooling: the gap shrinks by
+  the same share each hour), **eight hours to close two thirds of the gap** [A, authored; card `rooms-spoil-figures`]. A real room's
+  drift depends on its walls, its contents and the weather's swings, none of which a closed room keeps: a stated simplification.
+- **Examples from its tests**: a freezer at −10 °C with power throughout keeps everything; a warm room spoils at full speed, power or
+  not; a freezer that lost power after a day of three, in 25 °C weather, spends between 30 and 47 of its 48 unpowered hours rotting
+  (it takes hours to pass 0 °C and then 10 °C); a frozen room in frozen weather keeps everything without power.
+- **Built in D'thorga Framework 0.711.0; nothing calls it yet.** The host's settling at opening comes after step 3.

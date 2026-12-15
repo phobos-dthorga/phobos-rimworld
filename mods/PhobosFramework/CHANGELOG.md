@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.711.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing you see changes. Groundwork for rooms that close (step 4's rule:
+docs/development/rooms-that-close.md) and for walk-in machines and our reactor (WR3 and WR4 of
+docs/development/walk-in-machines-reactor.md, a design waiting for the owner's go).
+
+### For modders
+
+- **For modders: RoomSpoilRule says how far food in a closed room has spoiled** by the hours it was closed and whether its
+  coolers had power: the game's own rot rate by temperature, the room held at its closing temperature while powered and drifting to
+  the outside temperature without power (an authored eight-hour lag). Nothing calls it yet; the first host's opening will.
+- **For modders: DecayHeatRule gives the heat a reactor's core still makes after shutdown**, by the Way–Wigner approximation, and
+  **XenonRule when a shut-down core may start again**, from the iodine-135 and xenon-135 decay chain. Game-free, with tests; no
+  reactor uses them yet. The names are not yet promised.
+
 ## [0.710.0] - 2026-12-15 - Draft
 
 One setting is new: Enemies plan their raids, on. The first step of slice 3 of factions that plan their attacks (FA1, FA2, FA3's

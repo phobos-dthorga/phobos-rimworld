@@ -501,6 +501,28 @@
       "without": ["wowgag.rimpacts"],
       "row": "2449",
       "why": "Run before switching RimPacts off: until the move off RimPacts (MV7) it names RimPacts' own factions, which is expected; after the move and a save it should find nothing. Worth a look, not a fault, as a colony may keep RimPacts."
+    },
+    {
+      "id": "room-held-count",
+      "title": "A closed room holds as many things as it wrote when it closed",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Rooms.GameComponent_PhobosRooms", "list": "PhobosRooms_Ledgers"},
+      "read": {"closed": "PhobosRoom_Closed", "key": "PhobosRoom_Key", "host": "PhobosRoom_Host",
+               "held": "PhobosRoom_Held/innerList/li[*]/id", "written": "PhobosRoom_HeldCount"},
+      "when": "closed == True",
+      "fault": "count(held) != written",
+      "says": "room {key} of {host}: {count(held)} held, {written} written when it closed",
+      "why": "Rooms that close, RL7 and RL9 (docs/development/rooms-that-close.md): nothing is ever in neither place. Closing writes the count after it has checked every id lifted is held, so a save with fewer held has lost a thing or a person since."
+    },
+    {
+      "id": "room-closed-no-map",
+      "title": "A closed room names no open map",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Rooms.GameComponent_PhobosRooms", "list": "PhobosRooms_Ledgers"},
+      "read": {"closed": "PhobosRoom_Closed", "key": "PhobosRoom_Key", "host": "PhobosRoom_Host", "map": "PhobosRoom_OpenMap"},
+      "fault": "closed == True and map != None",
+      "says": "room {key} of {host} is closed and still names {map}",
+      "why": "Rooms that close, RL9: closing removes the room's map only after everything is held, and forgets it. A closed room naming a map means the map was kept, or the room was opened again without being marked open: either way two places may hold its things."
     }
   ]
 }

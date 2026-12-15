@@ -2,7 +2,10 @@
 
 **Status (15 Dec 2026):** the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and no host uses them yet, so
-nothing a player sees has changed; the Osprey's cabin as the first host waits for the owner's recording (CB0). The boat herself (SB9 to SB73) is
+nothing a player sees has changed; the Osprey's cabin as the first host waits for the owner's recording (CB0), with card
+`rooms-step3-without-cb0` asking whether it may go ahead without it. Step 6 (the ledger in a save's checks) and step 4's spoilage rule
+are built too (kit 1.264.0, Framework 0.711.0). **The second slice has its record**: [walk-in machines, and our reactor as a land power
+station](walk-in-machines-reactor.md) (WR1 to WR14), its decay heat and xenon rules built, the rest waiting for card `wr-go`. The boat herself (SB9 to SB73) is
 not begun: no Def, picture, setting or mod folder exists for her. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
 Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
@@ -372,6 +375,8 @@ dependencies, and a weight of art and code that players of the other mods should
 
 **Every part is first a thing on land or on a smaller boat [A]**, so each slice gives players something by itself, inland players get
 most of it, and the boat is the last assembly. **First, by the owner's answer: rooms that close, on the workboat** [O], after the measurement. Each slice still waits for the owner's go.
+**Second, walk-in machines and our reactor** ([its record](walk-in-machines-reactor.md), 15 Dec 2026) [A]: chosen over the bridges
+between rooms, which need a host with two rooms, and none exists until the large workboat is built.
 
 ```mermaid
 flowchart TD

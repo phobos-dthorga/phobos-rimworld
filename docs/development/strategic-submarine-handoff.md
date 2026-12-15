@@ -7,8 +7,10 @@ This session has already grown quite large. In the meantime, I'll measure the pe
 **Status (15 Dec 2026):** steps 1 and 2 built (D'thorga Framework 0.706.0): the game-free rules with their tests, and the ledger
 service in the core, with the part's own record, [rooms that close](rooms-that-close.md) (RL1 to RL11), which settles the points
 below. **No host uses it yet, so nothing a player sees has changed.** **Step 3 waits for the owner's recording of the Osprey's cabin
-(CB0)**, not among the recordings in the afternoon of 15 Dec; steps 4, 5 and 6 come after it (step 6 needs a kit change first:
-[what step 6 needs](rooms-that-close.md#as-built)). The design is whole ([strategic-submarine.md](strategic-submarine.md), rows SB1 to
+(CB0)**, not among the recordings in the afternoon of 15 Dec (card `rooms-step3-without-cb0` asks whether it may go ahead without
+it). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
+who counts as aboard is done ([read before step 3](rooms-that-close.md#read-before-step-3-15-dec-2026)). Step 5 and step 4's settling
+come after step 3. The design is whole ([strategic-submarine.md](strategic-submarine.md), rows SB1 to
 SB74, every card answered). **The owner gave the go for the first slice** with the words above, and chose it by card: "Rooms that
 close, on the workboat". The owner answered card `sb-first-host` the same day: **the Osprey's cabin first**
 ([below](#the-first-host-the-ospreys-cabin)).
