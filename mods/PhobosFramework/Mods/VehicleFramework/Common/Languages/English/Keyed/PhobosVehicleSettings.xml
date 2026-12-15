@@ -24,6 +24,7 @@
   <PhobosVehicleSettings_SectionLights>Lights</PhobosVehicleSettings_SectionLights>
   <PhobosVehicleSettings_SectionEffects>Effects</PhobosVehicleSettings_SectionEffects>
   <PhobosVehicleSettings_SectionFlight>Flight</PhobosVehicleSettings_SectionFlight>
+  <PhobosVehicleSettings_SectionSubmarines>Submarines</PhobosVehicleSettings_SectionSubmarines>
   <PhobosVehicleSettings_SectionOthers>Other factions</PhobosVehicleSettings_SectionOthers>
   <PhobosVehicleSettings_SectionService>Servicing</PhobosVehicleSettings_SectionService>
   <PhobosVehicleSettings_SectionFittings>Fittings and tuning</PhobosVehicleSettings_SectionFittings>

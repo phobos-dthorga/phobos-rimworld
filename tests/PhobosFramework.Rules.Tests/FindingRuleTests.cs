@@ -140,4 +140,36 @@ public class FindingRuleTests
     [InlineData(FoundBy.Sight, false)]
     [InlineData(FoundBy.Heard, false)]
     public void TheCrewKnowsOnlyWhatACrewCouldKnow(FoundBy way, bool knows) => Assert.Equal(knows, FindingRule.CrewKnows(way));
+
+    [Fact]
+    public void ColdIsSummedBackToTheLastThaw() => Assert.Equal(30, FindingRule.FreezingDegreeDays(new double[] { -10, -15, -5, 2, -40 }, F), 6);
+
+    [Fact]
+    public void IceThatNeverThawsStopsGrowing()
+    {
+        var always = new double[1000];
+        System.Array.Fill(always, -20.0);
+        Assert.Equal(F.iceLongestDays * 20, FindingRule.FreezingDegreeDays(always, F), 6);
+    }
+
+    [Fact]
+    public void AThawedSeaHasNoIce() => Assert.Equal(0, FindingRule.IceThickness(FindingRule.FreezingDegreeDays(new double[] { 3, -20 }, F), F.iceMetresPerRootDegreeDay));
+
+    [Fact]
+    public void A_LongPolarWinterGrowsIceAHullMayNotBreak()
+    {
+        double winter = FindingRule.IceThickness(FindingRule.FreezingDegreeDays(System.Linq.Enumerable.Repeat(-30.0, 240), F), F.iceMetresPerRootDegreeDay);
+        Assert.InRange(winter, 2.5, 3.0);
+        Assert.False(FindingRule.BreaksThrough(winter, 2.0));
+        Assert.True(FindingRule.BreaksThrough(winter, 3.0));
+    }
+
+    [Fact]
+    public void ALoudMomentStandsOutOverAQuietBoat()
+    {
+        double quiet = FindingRule.SourceLevel(130, 0.1, false, false, double.NegativeInfinity, F);
+        double loud = FindingRule.SourceLevel(130, 0.1, false, false, FindingRule.LoudMomentDb(LoudMoment.BreakingIce, F), F);
+        Assert.True(loud >= F.breakingIceDb && loud > quiet + 30);
+        Assert.True(FindingRule.LoudMomentDb(LoudMoment.Launch, F) > FindingRule.LoudMomentDb(LoudMoment.Ping, F));
+    }
 }

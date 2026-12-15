@@ -83,6 +83,10 @@
   <PhobosSubmersible_SpeedSlider>{SHARE} of best speed: a typical listening array would hear it within about {KM} km</PhobosSubmersible_SpeedSlider>
   <PhobosSubmersible_ToldSpeed>{VEHICLE} will run at {SHARE} of its best speed.</PhobosSubmersible_ToldSpeed>
   <PhobosSubmersible_CaravanSpeedExplanation>{VEHICLE} held to {CAP} of its speed by its speed order</PhobosSubmersible_CaravanSpeedExplanation>
+  <PhobosSubmersible_RefuseUnderIce>{VEHICLE} cannot come up here: the ice overhead is about {ICE} m thick, and its hull can break {BREAKS} m. Thinner ice may lie on a warmer tile nearby.</PhobosSubmersible_RefuseUnderIce>
+  <PhobosSubmersible_TrappedUnderIce>Trapped under the ice. {WHY}</PhobosSubmersible_TrappedUnderIce>
+  <PhobosSubmersible_ToldBrokeIce>{VEHICLE} has broken up through the ice, loudly.</PhobosSubmersible_ToldBrokeIce>
+  <PhobosSubmersible_IceOverhead>Ice overhead: about {ICE} m; the hull can break {BREAKS} m.</PhobosSubmersible_IceOverhead>
   <PhobosSubmersible_OwnNoise>A typical listening array would hear it within about {KM} km now.</PhobosSubmersible_OwnNoise>
   <PhobosSeaFinding_Heard>{LISTENER}'s listening array hears a vessel to the {DIRECTION}.</PhobosSeaFinding_Heard>
 </LanguageData>

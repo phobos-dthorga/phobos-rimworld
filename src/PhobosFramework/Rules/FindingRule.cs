@@ -47,8 +47,30 @@ public sealed class FindingFigures
     public double bearingErrorPerSkill = 0.5;
     /// <summary>The narrowest a bearing's error goes, in degrees (authored).</summary>
     public double bearingErrorLeast = 2;
+    /// <summary>Stefan's law's coefficient: metres of ice for each square root of a degree-day below freezing (authored, near the 3 cm often given for
+    /// sea ice; no source opened). 0.034 grows 1 m in about 865 degree-days, 3 m in a long polar winter.</summary>
+    public double iceMetresPerRootDegreeDay = 0.034;
+    /// <summary>The longest run of cold days ice is summed over, so ice that never thaws stops growing (authored: a year).</summary>
+    public int iceLongestDays = 360;
+    /// <summary>A launch's noise for one look, in dB, the loudest moment (authored; SF16).</summary>
+    public double launchDb = 180;
+    /// <summary>A ping's, heard much further than it finds (authored).</summary>
+    public double pingDb = 170;
+    /// <summary>A hull breaking up through ice (authored).</summary>
+    public double breakingIceDb = 160;
+    /// <summary>Blowing the ballast tanks to come up at once (authored).</summary>
+    public double blowingBallastDb = 155;
 
     public static readonly FindingFigures Default = new();
+}
+
+/// <summary>A moment loud enough to stand out for one look (SF16). Never saved.</summary>
+public enum LoudMoment
+{
+    Launch,
+    Ping,
+    BreakingIce,
+    BlowingBallast,
 }
 
 /// <summary>How a vessel came to be found. Never saved.</summary>
@@ -213,6 +235,29 @@ public static class FindingRule
     /// <summary>Ice's thickness in metres from the cold summed over the days, in degree-days below freezing, by Stefan's law: it grows with the square
     /// root of the cold (a standard law; the coefficient is authored, and no source was opened).</summary>
     public static double IceThickness(double freezingDegreeDays, double metresPerRootDegreeDay) => metresPerRootDegreeDay * Math.Sqrt(Math.Max(0, freezingDegreeDays));
+
+    /// <summary>The cold summed over the days, in degree-days below freezing, for ice that formed since the last day above freezing: each day's mean
+    /// below 0 counts its degrees, back from today to the last thaw or the longest run the figures allow. Newest first.</summary>
+    public static double FreezingDegreeDays(IEnumerable<double> dailyMeansNewestFirst, FindingFigures f)
+    {
+        double sum = 0;
+        int days = 0;
+        foreach (double mean in dailyMeansNewestFirst)
+        {
+            if (mean >= 0 || days++ >= f.iceLongestDays) break;
+            sum -= mean;
+        }
+        return sum;
+    }
+
+    /// <summary>How loud a loud moment is, in dB (SF16).</summary>
+    public static double LoudMomentDb(LoudMoment moment, FindingFigures f) => moment switch
+    {
+        LoudMoment.Launch => f.launchDb,
+        LoudMoment.Ping => f.pingDb,
+        LoudMoment.BreakingIce => f.breakingIceDb,
+        _ => f.blowingBallastDb,
+    };
 
     /// <summary>Whether a hull can come up through ice this thick.</summary>
     public static bool BreaksThrough(double iceMetres, double breaksUpToMetres) => iceMetres <= breaksUpToMetres;

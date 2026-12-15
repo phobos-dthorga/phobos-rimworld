@@ -7,9 +7,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 ## [0.731.0] - 2026-12-16 - Draft
 
 Part F of the strategic submarine, on the owner's answers to its cards (16 Dec 2026; docs/development/submarine-finding-and-depth.md).
-No setting is new.
+One setting is new: "Boats can be trapped under ice" (Vehicle systems, the Dangers page, Submarines), on.
 
 ### Added
+
+- **Submarines can be trapped under sea ice** (the owner's answer to sf-ice-and-moments, for any submersible): under sea ice on the
+  world map a boat cannot come up, raise a mast or launch where the ice is thicker than its hull can break, and the order says how thick
+  it is and what the hull can break. Ice grows through the winter from each day's temperature, so a colder tile, or one later in its
+  winter, has thicker ice, and a thaw clears it. A boat forced up under ice it cannot break stays down, breathing stale air once its
+  reserve is gone, and its crew is told once; its caravan line shows the ice overhead. Breaking up through ice is loud. The setting
+  "Boats can be trapped under ice" (on) turns it off. Our boats break no ice yet; the strategic hull will have its own figure.
+- **Loud moments can be heard much further away** (SF16): a boat blowing its tanks to come up at once, breaking up through ice, or
+  pinging is heard by every listener at sea for the next hour as if far louder, so a boat is best gone from where it made the noise.
 
 - **A submarine with a depth ladder has a Speed button** (the owner's answers to sf-speeds and sf-speed-hold): the game's own slider
   sets how fast it runs, from creep (10% of its best speed) to its best, and shows as it moves how far a typical listening array would
@@ -29,6 +38,9 @@ No setting is new.
   know. FollowedAsKnown is what the player may be shown; Tracked is still what watchers know.
 - A submersible's speed order: CompPhobosSubmersible.SpeedShare (saved as PhobosDiveSpeedShare), the props field slowestSpeedShare (0.1)
   and DiveRule.SpeedShare. The drivetrain's speed caps on the map and the world map now read it, with or without the vehicle systems comp.
+- Under ice and loud moments: the props field iceBreakingMetres (0: breaks none), SeaFinding.IceThicknessAt, FindingRule.FreezingDegreeDays
+  and LoudMomentDb with their figures, CompPhobosSubmersible.MakeLoud(LoudMoment) for any host (a launch waits for the strategic hull's
+  tubes), TrappedUnderIce and SurfaceOrderRefusal.
 
 ## [0.730.0] - 2026-12-16 - Draft
 

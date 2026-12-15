@@ -75,27 +75,6 @@
       "why": "Both are small, and the coasters are the screen every boat hides behind: until they are vessels, a sea lane hides nothing."
     },
     {
-      "id": "sf-ice-and-moments",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "Under the ice and loud moments: build being trapped under ice, thin ice, ice thickness and loud moments next, for any submersible?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF15 and SF16. Built: the sea's noise under ice is the ice cracking, louder in the cold. Not built: nothing in the air finds a boat under sea ice; she cannot raise a mast or launch until she comes up through thin ice; ice thickness by Stefan's law; and loud moments (a launch, a ping, ice breaking, blowing ballast) adding to her noise for a look. Its setting \"Boats can be trapped under ice\" would start on (Moderate).",
-      "options": [
-        {
-          "id": "next",
-          "label": "Next, for any submersible",
-          "detail": "Built on the world map for every submersible, with the setting."
-        },
-        {
-          "id": "with-tubes",
-          "label": "With her tubes and plant",
-          "detail": "Built with Part H, since a launch and her ballast are hers."
-        }
-      ],
-      "lean": "next",
-      "why": "The ice is the world's, not hers, and the rule for it is built and tested."
-    },
-    {
       "id": "sf-measure",
       "asked": "2026-12-16",
       "from": "docs/development/submarine-finding-and-depth.md",

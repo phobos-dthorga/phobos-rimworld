@@ -151,6 +151,8 @@
   <PhobosCabin_CouldNotOpen>The {VEHICLE}'s cabin could not be opened.</PhobosCabin_CouldNotOpen>
   <PhobosCabin_Evacuated>The {VEHICLE} is lost. Everyone in its cabin is out, with what was left there.</PhobosCabin_Evacuated>
   <PhobosCabin_LostVehicle>vehicle</PhobosCabin_LostVehicle>
+  <PhobosVehicleSystems_SettingTrappedUnderIce>Boats can be trapped under ice</PhobosVehicleSystems_SettingTrappedUnderIce>
+  <PhobosVehicleSystems_SettingTrappedUnderIceDesc>On by default. A submarine under sea ice on the world map cannot come up, raise a mast or launch where the ice is thicker than its hull can break. Ice is thicker on colder tiles and later in winter. A trapped boat stays down when its air and charge run out, and its crew breathes stale air until it reaches thinner ice. Its caravan line shows the ice overhead. Off: ice never traps a boat.</PhobosVehicleSystems_SettingTrappedUnderIceDesc>
   <PhobosVehicleSystems_SettingRoughLandings>Rough landings</PhobosVehicleSystems_SettingRoughLandings>
   <PhobosVehicleSystems_SettingRoughLandingsDesc>On by default. An aircraft that lands where its crew cannot see to land, in poor visibility with its instruments out, or with its flight controls shot about, may come down hard and damage its landing gear. A working autopilot halves the risk. Landing in the dark with no landing lights and nothing lighting the ground carries the same risk, autopilot or not. Never harms the crew.</PhobosVehicleSystems_SettingRoughLandingsDesc>
   <PhobosVehicleSystems_SettingAvionicsAim>Sights and weather affect an aircraft's aim</PhobosVehicleSystems_SettingAvionicsAim>

@@ -127,6 +127,10 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>An aircraft's sight, night sight and radar decide how well it aims (avionics A10, A11; aircraft service-life upgrades, 21 Nov
     /// 2026). Low risk (agent's grade), so on. Live.</summary>
     public bool avionicsAim = true;
+    /// <summary>A submersible under sea ice on the world map cannot come up, raise a mast or launch where the ice is thicker than its hull can break
+    /// (Framework 0.731.0; SF15, SF21; the owner's answer to sf-ice-and-moments). Moderate risk (the record's grade): air and charge while no thin ice
+    /// is in reach, warned by the boat's ice line and its reserve. On. Off: ice never traps a boat. Live.</summary>
+    public bool trappedUnderIce = true;
     /// <summary>A vehicle with a walk-in cabin (the Osprey) can be walked into, on the ground or in flight (Framework, vehicle cabins; owner, 22 Nov
     /// 2026: on, "a setting people can turn off"). Low risk (agent's grade): it moves the player's people, never harms them. Live.</summary>
     public bool vehicleCabins = true;
@@ -448,6 +452,7 @@ public class VehicleSystemsSettings : ModSettings
         "airDefenceSeesAircraft" => airDefenceSeesAircraft,
         "roughLandings" => roughLandings,
         "avionicsAim" => avionicsAim,
+        "trappedUnderIce" => trappedUnderIce,
         "vehicleCabins" => vehicleCabins,
         "driveThroughNight" => driveThroughNight,
         "hotboxing" => hotboxing,
@@ -552,6 +557,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref roughLandings, "PhobosVehicleSystems_RoughLandings", true);
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
         Scribe_Values.Look(ref vehicleCabins, "PhobosVehicleSystems_VehicleCabins", true);
+        Scribe_Values.Look(ref trappedUnderIce, "PhobosVehicleSystems_TrappedUnderIce", true);
         Scribe_Values.Look(ref driveThroughNight, "PhobosVehicleSystems_DriveThroughNight", false);
         Scribe_Values.Look(ref hotboxing, "PhobosVehicleSystems_Hotboxing", true);
         Scribe_Values.Look(ref parkedVehicleUse, "PhobosVehicleSystems_ParkedVehicleUse", true);
@@ -1074,6 +1080,8 @@ public class VehicleSystemsMod : SettingsBookMod
             list.Check("PhobosVehicleSystems_SettingShockSpall".Translate(), ref s.shockSpall, d.shockSpall, "PhobosVehicleSystems_SettingShockSpallDesc".Translate());
             list.Outdent();
         }
+        list.Section("PhobosVehicleSettings_SectionSubmarines".Translate());
+        list.Check("PhobosVehicleSystems_SettingTrappedUnderIce".Translate(), ref s.trappedUnderIce, d.trappedUnderIce, "PhobosVehicleSystems_SettingTrappedUnderIceDesc".Translate());
         list.Section("PhobosVehicleSettings_SectionOthers".Translate());
         list.Check("PhobosVehicleSystems_SettingRaidersFly".Translate(), ref s.raidersArriveByAir, d.raidersArriveByAir, "PhobosVehicleSystems_SettingRaidersFlyDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingEnemyFitSets".Translate(), ref s.enemyFitSets, d.enemyFitSets, "PhobosVehicleSystems_SettingEnemyFitSetsDesc".Translate());

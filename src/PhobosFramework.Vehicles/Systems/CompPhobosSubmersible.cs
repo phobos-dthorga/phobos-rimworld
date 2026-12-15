@@ -97,6 +97,9 @@ public class CompProperties_PhobosSubmersible : VehicleCompProperties
     /// <summary>The slowest share of its best speed its speed order may ask for (Framework 0.731.0; SF5's slider), a hull with a depth ladder only. Authored:
     /// the sums' creep speed.</summary>
     public float slowestSpeedShare = 0.1f;
+    /// <summary>The thickest ice it can break coming up, in metres (Framework 0.731.0; SF15). 0: none, so under sea ice it comes up only where the ice
+    /// has thawed. Authored per hull: the often-quoted 2.5 m for the Typhoon's sail is unverified.</summary>
+    public float iceBreakingMetres;
 
     public CompProperties_PhobosSubmersible() => compClass = typeof(CompPhobosSubmersible);
 
@@ -128,6 +131,11 @@ public class CompPhobosSubmersible : VehicleComp
     bool lostTold;
     bool settled;
     float speedShare = 1f;
+    /// <summary>A loud moment for the next look of the sums (SF16): until this tick, at this level. Not saved: it lasts at most an hour.</summary>
+    int loudUntilTick;
+    double loudDb = double.NegativeInfinity;
+    /// <summary>Whether the crew has been told it is held under the ice. Not saved: told again at most once after a load.</summary>
+    bool trappedTold;
     // How near the watchers on its map are to spotting it, 0 to 1 (SF9). Not saved: it fades within a minute, and a load starts it at nothing.
     double exposure;
     // Where it is on its depth ladder, or the rung it is moving from, and the rung it is moving to (Framework 0.729.0). Read from the old phase
@@ -241,7 +249,7 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>Whether it has gear to settle on at all. An upgrade fits it; a design may be built with it.</summary>
     public bool HasBottomingGear => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveBottoming) > 0f;
     /// <summary>Whether it has been ordered to stay and nobody aboard can change that. A later piece of equipment could raise it; nothing aboard can.</summary>
-    public bool Lost => DiveRule.Lost(Down ? DivePhase.Submerged : DivePhase.Surfaced, Vehicle.HasEnoughOperators, stayDown);
+    public bool Lost => DiveRule.Lost(Down ? DivePhase.Submerged : DivePhase.Surfaced, Vehicle.HasEnoughOperators, HeldDown);
     public float Capacity => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveEndurance);
     public float Reserve => reserve < 0f ? Capacity : reserve;
     float Control => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveControl);
@@ -301,6 +309,7 @@ public class CompPhobosSubmersible : VehicleComp
     {
         if (index == targetRung) return "PhobosSubmersible_RefuseAtRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG")).Resolve();
         if (SurfaceRefusal() is { } stuck) return stuck;
+        if (IceRefusal(index) is { } iced) return iced;
         if (index <= 0) return null;
         if (!Vehicle.HasEnoughOperators) return "PhobosSubmersible_RefuseCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
@@ -389,7 +398,7 @@ public class CompPhobosSubmersible : VehicleComp
     {
         if (Ladder == null || !Down || (!Vehicle.Spawned && Caravan == null)) return;
         int deepest = DeepestRungHere();
-        if (deepest <= 0 || targetRung <= deepest) return;
+        if (deepest <= 0 || targetRung <= deepest || IceRefusal(deepest) != null) return;
         string because = ReachRefusal(targetRung) ?? "";
         MoveTo(deepest);
         Tell("PhobosSubmersible_UpToRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(deepest).Named("RUNG"), because.Named("WHY")).Resolve(), MessageTypeDefOf.NegativeEvent);
@@ -537,7 +546,7 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>Starts it up on an order, or says why not. The one way an order to surface reaches the vehicle.</summary>
     public bool TrySurface()
     {
-        string? refused = SurfaceRefusal();
+        string? refused = SurfaceOrderRefusal();
         if (refused != null)
         {
             Tell(refused, MessageTypeDefOf.RejectInput);
@@ -563,9 +572,11 @@ public class CompPhobosSubmersible : VehicleComp
     }
 
     /// <summary>Brings it up. It is in sight from the moment the tanks start to blow.</summary>
-    public void Surface(string? forcedBecause = null)
+    public void Surface(string? forcedBecause = null, bool blown = false)
     {
         if (!Down) return;
+        // Forced up, it blows its tanks: a loud moment (SF16).
+        if (blown) MakeLoud(LoudMoment.BlowingBallast);
         MoveTo(0);
         if (forcedBecause != null) Tell(forcedBecause, MessageTypeDefOf.NegativeEvent);
         else Tell("PhobosSubmersible_ToldSurfacing".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
@@ -588,11 +599,21 @@ public class CompPhobosSubmersible : VehicleComp
         float before = Reserve;
         DivePhase burning = ReservePhase;
         reserve = DiveRule.ReserveAfter(before, Capacity, hours, burning, Moving, Props.moveBurnFactor, Props.rechargeFactor, settled ? Props.settledBurnFactor : 1f);
-        if (DiveRule.BreathingStaleAir(burning, before, stayDown)) BreatheStaleAir(hours);
-        else if (before > 0f && DiveRule.BreathingStaleAir(burning, reserve, stayDown)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
+        bool held = HeldDown;
+        if (DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
+        else if (before > 0f && DiveRule.BreathingStaleAir(burning, reserve, held)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
         if (MovingRungs && now - phaseStartTick >= TicksToMove) Arrive();
-        if (Down && MustComeUp() is { } because) Surface(because);
-        else HoldToReach();
+        if (Down && MustComeUp() is { } because)
+        {
+            // The ice holds it under whatever forces it up (SF15): it stays, breathing stale air once the reserve is gone, and the crew is told once.
+            if (IceRefusal(0) is { } trapped) TellTrapped(trapped);
+            else Surface(because, blown: true);
+        }
+        else
+        {
+            trappedTold = false;
+            HoldToReach();
+        }
         AnnounceIfLost();
     }
 
@@ -600,11 +621,17 @@ public class CompPhobosSubmersible : VehicleComp
     void Arrive()
     {
         bool wasHidden = Hidden;
+        bool throughIce = Caravan is { } caravan && SeaFinding.IceThicknessAt(caravan.Tile) > 0 && ComesUpThroughIce(targetRung) && !ComesUpThroughIce(rung);
         rung = targetRung;
         phase = PhaseNow;
         phaseStartTick = Find.TickManager.TicksGame;
         if (!Hidden) LoseWatchers();
         SyncHidden();
+        if (throughIce)
+        {
+            MakeLoud(LoudMoment.BreakingIce);
+            Tell("PhobosSubmersible_ToldBrokeIce".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.NeutralEvent);
+        }
         if (rung == 0) return;
         if (Ladder != null) Tell("PhobosSubmersible_ToldAtRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(rung).Named("RUNG"), DepthOf(rung).ToString("0").Named("DEPTH")).Resolve(), MessageTypeDefOf.SilentInput);
         if (wasHidden) return;
@@ -612,6 +639,13 @@ public class CompPhobosSubmersible : VehicleComp
         // The water closes over the hull: any fire burning on it goes out (owner, 10 Nov 2026).
         if (AttachedFires.PutOut(Vehicle) > 0) Tell("PhobosSubmersible_FireOut".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.PositiveEvent);
         if (Hidden) CheckSeenGoingDown();
+    }
+
+    void TellTrapped(string why)
+    {
+        if (trappedTold) return;
+        trappedTold = true;
+        Tell("PhobosSubmersible_TrappedUnderIce".Translate(why.Named("WHY")).Resolve(), MessageTypeDefOf.ThreatBig);
     }
 
     /// <summary>A dev tool's way to leave only this many hours in reserve.</summary>
@@ -747,10 +781,45 @@ public class CompPhobosSubmersible : VehicleComp
     public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));
 
     /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom.</summary>
-    public double SourceLevelNow => SourceLevelAt(UnderWay ? SpeedShare : 0f);
+    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet: false, settled, LoudNow, SeaFinding.Figures);
 
-    /// <summary>How loud it would be under way at this share of its best speed, in dB: for the sums, and for the speed slider as it moves.</summary>
+    /// <summary>How loud it would be under way at this share of its best speed, in dB, with no loud moment: what the speed slider shows.</summary>
     double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet: false, settled, double.NegativeInfinity, SeaFinding.Figures);
+
+    /// <summary>The loud moment it still makes, in dB, or none.</summary>
+    double LoudNow => Find.TickManager.TicksGame < loudUntilTick ? loudDb : double.NegativeInfinity;
+
+    /// <summary>Something loud happens aboard (SF16): the next look of the sums hears it, the loudest of those within the hour. Any faction's boat.</summary>
+    public void MakeLoud(LoudMoment moment)
+    {
+        double db = FindingRule.LoudMomentDb(moment, SeaFinding.Figures);
+        int now = Find.TickManager.TicksGame;
+        loudDb = now < loudUntilTick ? System.Math.Max(loudDb, db) : db;
+        loudUntilTick = now + GenDate.TicksPerHour;
+    }
+
+    /// <summary>The ice over it now, in metres: on sea ice on the world map, with the setting on, while it is under; else none (SF15).</summary>
+    public double IceOverhead => VehicleSystemsMod.Settings.trappedUnderIce && Caravan is { } caravan && Down ? SeaFinding.IceThicknessAt(caravan.Tile) : 0;
+
+    /// <summary>Whether going to this rung means coming up through the ice: the surface, or a rung that raises masts or launches (SF15).</summary>
+    bool ComesUpThroughIce(int index) => index <= 0 || (Ladder != null && RungAt(index) is { } r && (r.Masts || r.Launch));
+
+    /// <summary>Why it cannot go to this rung for the ice over it, or null (SF15): the ice is thicker than its hull can break.</summary>
+    string? IceRefusal(int index)
+    {
+        double ice = IceOverhead;
+        if (ice <= 0 || !ComesUpThroughIce(index) || FindingRule.BreaksThrough(ice, Props.iceBreakingMetres)) return null;
+        return "PhobosSubmersible_RefuseUnderIce".Translate(Vehicle.LabelShort.Named("VEHICLE"), ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
+    }
+
+    /// <summary>Whether the ice holds it under: it could not come up here if it had to.</summary>
+    public bool TrappedUnderIce => IceRefusal(0) != null;
+
+    /// <summary>Held under: by its orders, or by the ice.</summary>
+    bool HeldDown => stayDown || TrappedUnderIce;
+
+    /// <summary>Why it will not come up on an order now, or null: its orders cannot be changed, or the ice holds it.</summary>
+    public string? SurfaceOrderRefusal() => SurfaceRefusal() ?? IceRefusal(0);
 
     /// <summary>Whether it takes a speed order (SF5's slider): a hull with a depth ladder. The Seabed Crawler and the test hull keep their one speed.</summary>
     public bool HasSpeedOrder => Ladder != null;
@@ -789,7 +858,10 @@ public class CompPhobosSubmersible : VehicleComp
             ownNoiseTick = now;
         }
         double km = ownNoiseKm;
-        return line + "\n" + "PhobosSubmersible_OwnNoise".Translate(km.ToString(km < 10 ? "0.0" : "0").Named("KM")).Resolve();
+        line += "\n" + "PhobosSubmersible_OwnNoise".Translate(km.ToString(km < 10 ? "0.0" : "0").Named("KM")).Resolve();
+        double ice = IceOverhead;
+        if (ice > 0) line += "\n" + "PhobosSubmersible_IceOverhead".Translate(ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
+        return line;
     }
 
     public override string CompInspectStringExtra() => StateLine();
@@ -801,7 +873,7 @@ public class CompPhobosSubmersible : VehicleComp
         bool down = Down;
         if (Ladder != null && Rungs.Count > 2) yield return Submersibles.RungGizmo(this);
         if (HasSpeedOrder) yield return Submersibles.SpeedGizmo(new[] { this });
-        else yield return Submersibles.ToggleGizmo(down, down ? SurfaceRefusal() : DiveRefusal(), Props, () =>
+        else yield return Submersibles.ToggleGizmo(down, down ? SurfaceOrderRefusal() : DiveRefusal(), Props, () =>
         {
             if (Down) TrySurface();
             else TryDive();

@@ -103,6 +103,8 @@ public class CompPhobosSonar : VehicleComp
         float range = Range;
         lastPingTick = Now;
         givenAwayUntilTick = Now + (int)(Props.givenAwaySeconds * TicksPerSecond);
+        // A ping is a loud moment for the sums too (SF16).
+        Submersibles.CompOf(Vehicle)?.MakeLoud(LoudMoment.Ping);
         shownUntilTick = Now + (int)(Props.showSeconds * TicksPerSecond);
         shownRange = range;
         Props.pingSound?.PlayOneShot(new TargetInfo(Vehicle.Position, Vehicle.Map));

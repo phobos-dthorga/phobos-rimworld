@@ -246,6 +246,7 @@ offers to restart). RimWorld saves only what you change.
 | Steam and electric | Boiler explosions | A boiler without a fusible plug explodes when run dry | Off |
 | Steam and electric | Battery fires | An overheated traction battery catches fire | Off |
 | Steam and electric | The Lightning runs on batteries | D'thorga Vehicles' Lightning becomes electric | Off |
+| Dangers and raids | Boats can be trapped under ice | A submarine under sea ice on the world map cannot come up, raise a mast or launch where the ice is thicker than its hull can break; a trapped boat breathes stale air until it reaches thinner ice | On |
 | Dangers and raids | Flammable tank loads explode | A destroyed tank of something flammable explodes, more violently the fuller; off, it only spills | On |
 | Dangers and raids | Ammunition aboard can cook off in a fire | With Combat Extended's ammunition: a burning vehicle's ammunition can explode, and a tank's turret can be blown off | On |
 | Dangers and raids | Other factions' vehicles burn as yours do | A fire on a raider's or a trader's vehicle wears its parts as on yours. Off: only their ammunition cooks off | On |

@@ -69,6 +69,28 @@ public static class SeaFinding
     /// <summary>Whether the tile is in its cold season: colder now than its year's mean.</summary>
     static bool ColdSeason(PlanetTile tile) => TempAt(tile) < Find.WorldGrid[tile].temperature;
 
+    /// <summary>The ice's thickness at a tile today, in metres (SF15): none off sea ice; on it, Stefan's law from each day's mean temperature by the
+    /// season, back to the last thaw. Honest data: a colder tile, or later in its winter, has thicker ice. Kept for the day per tile.</summary>
+    public static double IceThicknessAt(PlanetTile tile)
+    {
+        if (!IceAt(tile)) return 0;
+        int day = GenDate.DaysPassed;
+        if (iceCache.TryGetValue(tile.tileId, out var kept) && kept.day == day) return kept.metres;
+        double metres = FindingRule.IceThickness(FindingRule.FreezingDegreeDays(DailyMeans(tile), Figures), Figures.iceMetresPerRootDegreeDay);
+        iceCache[tile.tileId] = (day, metres);
+        return metres;
+    }
+
+    /// <summary>Each day's mean temperature at a tile by the season, today first and going back.</summary>
+    static IEnumerable<double> DailyMeans(PlanetTile tile)
+    {
+        int now = Find.TickManager.TicksAbs;
+        for (int back = 0; back <= Figures.iceLongestDays; back++) yield return GenTemperature.GetTemperatureFromSeasonAtTile(now - back * GenDate.TicksPerDay, tile);
+    }
+
+    /// <summary>Ice by tile for today. A cache, not saved: worked out again on first use.</summary>
+    static readonly Dictionary<int, (int day, double metres)> iceCache = new();
+
     /// <summary>The layer at a tile now, in metres, or NaN where its floor is too shallow for one (SF4).</summary>
     public static double LayerAt(PlanetTile tile) => FindingRule.LayerDepth(WavesAt(tile), ColdSeason(tile), SeaFloor.AtTile(tile), Figures);
 

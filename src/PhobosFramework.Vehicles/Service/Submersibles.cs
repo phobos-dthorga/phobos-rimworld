@@ -264,7 +264,7 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
         List<CompPhobosSubmersible> boats = Submersibles.DivingBoats(caravan);
         if (boats.Count == 0) yield break;
         bool down = boats.Any(b => DiveRule.GoingOrGone(b.Phase));
-        yield return Submersibles.ToggleGizmo(down, boats.Select(b => down ? b.SurfaceRefusal() : b.DiveRefusal()).FirstOrDefault(r => r != null), boats[0].Props, () => Submersibles.ToggleCaravan(caravan));
+        yield return Submersibles.ToggleGizmo(down, boats.Select(b => down ? b.SurfaceOrderRefusal() : b.DiveRefusal()).FirstOrDefault(r => r != null), boats[0].Props, () => Submersibles.ToggleCaravan(caravan));
         bool stayDown = boats.All(b => b.StayDown);
         yield return Submersibles.StayDownGizmo(stayDown, boats.Select(b => b.SurfaceRefusal()).FirstOrDefault(r => r != null), () => Submersibles.SetCaravanStayDown(caravan, !stayDown));
         List<CompPhobosSubmersible> ordered = boats.Where(b => b.HasSpeedOrder).ToList();
