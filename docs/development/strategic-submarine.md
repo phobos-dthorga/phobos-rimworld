@@ -231,7 +231,8 @@ kind is about four times as long as ours is drawn [S].
 **Its own record: [depth, being found and being hit](submarine-finding-and-depth.md)** (15 Dec 2026, design only, SF1 to SF24, seven
 `sf-` cards): the depth ladder in data and the reserve from real batteries, finding any vessel by the sonar equation as a world service
 of the Framework, the one picture of contacts, and damage by compartment. It found that **the game's sea is never deeper than 500
-metres** [C], which bears on generation 2's deep-diving hull (card `sf-sea-depth`).
+metres** [C], which bears on generation 2's deep-diving hull. **The owner answered its seven cards on 16 Dec 2026**: the game's
+depths as they are, the ladder first, flooding on (and in the setup wizard), and speed by a slider.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
@@ -243,10 +244,11 @@ metres** [C], which bears on generation 2's deep-diving hull (card `sf-sea-depth
 
 ## Part G: signals and knowing where she is (SB43 to SB46, and SB73)
 
-**Its own record: [signals and knowing where she is](submarine-signals.md)** (15 Dec 2026, design only, VL1 to VL20, eight `sg-`
-cards): the VLF band as part of the radio's link-budget kit, with a first station that sends Morse and a great station after North West
-Cape, one-way broadcasts, the slowest mail and ties to numbers stations; the ELF line, whose bell reaches **hundreds of metres down, not
-any depth** [O], about 300 m over the best rock [A]; and her masts, a repeater in the air and her fix. One rule gives both bands their
+**Its own record: [signals and knowing where she is](submarine-signals.md)** (15 Dec 2026, design only, VL1 to VL20; its eight
+cards answered by the owner on 16 Dec 2026): the VLF band as part of the radio's link-budget kit, with a first station that sends Morse and a great station after North West
+Cape (30,000 W [O]), one-way broadcasts and mail, and ties to numbers stations; the ELF line, whose bell reaches **hundreds of metres
+down, not any depth** [O], about 300 m over the best rock [O, by card], and which carries code groups and slow letters, the slowest mail
+there is [O, by card]; and her masts, a repeater in the air and her fix. One rule gives both bands their
 depths: under water the sky's noise sinks with the signal, until it falls to the receiver's own.
 
 All of it through D'thorga Signals and Society, on its own performance rules. Every figure will be labelled source, approximation or
@@ -490,7 +492,7 @@ Stated first; **nothing here is measured.**
 in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map. **CB0 was recorded on 16 Dec 2026**: the cabin open
 with one person in it, the game at 27 and 31 ticks a second with two maps, and nothing of the cabin's among the busiest work; but a
 recording cannot tell the cabin's share from the colony's, so **its cost is still not known** ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026);
-the next step is card `cb0-next`).
+next, by the owner's card `cb0-next` of 16 Dec 2026: a recording with the cabin closed, then the game meter timing each map).
 
 ## Settings with their risk
 
