@@ -17,8 +17,8 @@ so slice 3 is built whole. **Slice 4, the move off RimPacts, is built** (on the 
 (MV2, MV3; Radio Framework 0.447.0, from a dev action) and the wars' carry (MV4, MV5; Radio Framework 0.449.0, Framework 0.658.0) are built, and so is
 the move's one button with the mercenaries, the marks on people and the check afterwards (MV6, MV7; Radio Framework 0.450.0), with the check
 also a save check (phobos-modkit 1.237.0). **The owner's save has made the move** [C, PG1 of 15 Dec 2026]: RimPacts is off, the
-Ryūmon Protectorate is a client of ours with its towns, and the World War went on as ours ([as built](#slice-4-as-built)). Not built, and
-waiting on the owner: the look as a Companion page from the save (part of MV1).
+Ryūmon Protectorate is a client of ours with its towns, and the World War went on as ours ([as built](#slice-4-as-built)). So slice 4
+is finished: the look as a Companion page from the save (part of MV1) was dropped by the owner on 15 Dec 2026 [O].
 **Slice 6, wars of ours, is designed** (WA1 to WA13, 13 Dec 2026; [below](#slice-6-wars-of-ours-designed-13-dec-2026)) **and being built** from
 [the hand-off](wars-of-ours-handoff.md): step 1, tension and old losses (WA1, WA2, WA10's first line), is built (Radio Framework 0.456.0,
 Framework 0.664.0), step 2, a war begins (WA3, two of WA13's three settings, WA10's next lines; Radio Framework 0.458.0, Framework
@@ -152,7 +152,7 @@ save, **while RimPacts is still on**, then the player saves and switches RimPact
 
 | Row | What | The four questions | Cost |
 | --- | --- | --- | --- |
-| MV1 | **A look first** [A]. Before anything moves, a report of what would: each client, its towns, governor, tier, works; each war, truce and treaty; what is lost (below). The same report as a Companion page, from the save | **Lets** the player see the move before making it. **Stops** a surprise. **Noticed by** the player | Once |
+| MV1 | **A look first** [A]. Before anything moves, a report of what would: each client, its towns, governor, tier, works; each war, truce and treaty; what is lost (below). The same report as a Companion page, from the save (dropped by the owner, 15 Dec 2026: their save had already moved) | **Lets** the player see the move before making it. **Stops** a surprise. **Noticed by** the player | Once |
 | MV2 | **Client states change type** [A]. Each RimPacts client faction has its type changed in place to ours for its tier (as RimPacts itself swaps types on a live faction), so its towns, people and number stay. The Protectorate keeps its name, colour and six towns | **Stops** the faction and its towns vanishing when RimPacts goes. **Noticed by** the world map (same towns), `TownOwners` (no change of owner) | Once |
 | MV3 | **What carries across** [A]. Tier, governor (the colonist sent, or the stand-in as a local leader), settlers waiting (as people ready to found, CS2), works mapped by kind (**the owner's cards of 13 Dec 2026**, [slice 4](#slice-4-the-owners-answers-13-dec-2026): barracks to barracks, immigration bureau to immigration office, transport ministry to roads office, one town a level, the largest first; the fortress, arsenal, labour office and general staff have no form of ours and their silver comes back to the colony), loyalty starting high, for a client RimPacts held at 100 | **Lets** the owner keep what they built. **Noticed by** the client's page | Once |
 | MV4 | **Wars, truces, alliances and treaties** [A]: who is at war with whom, truces and their end, alliances, and the player's treaties with their expiry, read as plain facts and rebuilt in ours (EC19, widened). RimPacts' scores, plans and quarterly timers are not carried: ours measures afresh | **Stops** a migration making a world at war look peaceful (EC19). **Noticed by** `FactionWars`, the region's wars | Once |
@@ -571,7 +571,7 @@ Asked by card in the session [O]. The options as put, the chosen one first:
    client state of ours made for it with its governor, settlers, works and loyalty, the refund paid.
 3. **Wars, truces, the treaties' record and the World War** (MV4, MV5), the player choosing to keep the World War or end it.
 4. **The mercenaries, the marks on people, the move's one button and the check afterwards** (MV6, MV7), with the save prompt; and the
-   look as a Companion page from the save.
+   look as a Companion page from the save (dropped, below).
 
 ### Slice 4 as built
 
@@ -636,7 +636,8 @@ Asked by card in the session [O]. The options as put, the chosen one first:
     `faction-types-without-rimpacts` counts RimPacts as switched off, so it can be run **before** RimPacts is turned off. On PG22, before
     the move, the first finds all 42 factions' types and the second names the three RimPacts factions (the Ryūmon Protectorate, Ryūga
     and Hired mercenaries) [C]. After the move and a save, the second should find nothing.
-  - **Still to come**: the look as a Companion page from the save. Waiting on the owner's word, since their own save has already moved.
+  - **Dropped: the look as a Companion page from the save** [O, the owner's "Yes, please" of 15 Dec 2026 to the agent's lean]. Their own
+    save had already moved, and players do not have Companion; the in-game look (step 1) does the same work for them.
 - **On the owner's save** [C, read from PG1 of 15 Dec 2026, 20:22, with `query-save.py`; audited the same night]: RimPacts is off and
   nothing of its own is left in the save; `PhobosWars_CarriedFromRimPacts` is true; both `faction-types` checks find nothing; the treaty
   record holds the Protectorate's treaties (recorded at tick 71,036,480). The Ryūmon Protectorate is a client of ours (tier 2, its governor
