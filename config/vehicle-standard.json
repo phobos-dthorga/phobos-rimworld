@@ -195,6 +195,18 @@
       ]
     },
     {
+      "line": "VS21",
+      "label": "a radioisotope cradle mount on road vehicles",
+      "status": "built",
+      "kinds": [
+        "land"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "RadioisotopeCradle"
+      ]
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",
@@ -411,6 +423,16 @@
       "vehicle": "TOTR_Diesel_Shunter_Locomotive",
       "line": "VS14",
       "why": "A locomotive runs on rails: no winch to recover it, no road route kit, no solar panel (the owner's card of 28 Nov 2026, 'Railway-sensible set')."
+    },
+    {
+      "vehicle": "TOTR_Diesel_Shunter_Locomotive",
+      "line": "VS21",
+      "why": "A locomotive runs on rails and is not one of our loadouts' land vehicles: no cradle place is given it, as no solar panel is (agent's choice of 15 Dec 2026, for the owner to revise)."
+    },
+    {
+      "vehicle": "Phobos_GeneratorSet",
+      "line": "VS21",
+      "why": "The generator set writes its own parts in D'thorga Vehicles and is a power source itself; its cradle place waits for that mod's next change (agent's choice of 15 Dec 2026, for the owner to revise)."
     },
     {
       "vehicle": "VVE_Lightning",

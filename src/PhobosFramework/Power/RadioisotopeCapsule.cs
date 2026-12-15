@@ -51,18 +51,25 @@ public sealed class RadioisotopeCapsule
     public bool CracksAtTheEnd(DestroyMode mode) => mode == DestroyMode.KillFinalize && Cracks;
 
     /// <summary>Lays the dust round it, thickest in the middle, and tells the player. <paramref name="kind"/> is the case the seen-in-play note names.</summary>
-    public void Open(Map map, ThingDef dust, int dustCells, TaggedString letterText, string kind)
+    public void Open(Map map, ThingDef dust, int dustCells, TaggedString letterText, string kind) =>
+        Open(map, parent.Position, parent.Faction, dust, dustCells, letterText, kind);
+
+    /// <summary>
+    /// Lays the dust round <paramref name="centre"/> rather than its building (Framework 0.707.0): a packed generator carried in a vehicle cracks in
+    /// the wreck, and its dust lies round the wreck. The letter goes to the player when <paramref name="owner"/> is theirs or the map is their home.
+    /// </summary>
+    public void Open(Map map, IntVec3 centre, Faction? owner, ThingDef dust, int dustCells, TaggedString letterText, string kind)
     {
         int laid = 0;
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(parent.Position, FurthestDust, true))
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(centre, FurthestDust, true))
         {
             if (laid >= dustCells) break;
-            if (!cell.InBounds(map) || cell.Impassable(map) || !GenSight.LineOfSight(parent.Position, cell, map, skipFirstCell: true)) continue;
-            int layers = Math.Max(1, MaxLayers - Mathf.FloorToInt(cell.DistanceTo(parent.Position)));
+            if (!cell.InBounds(map) || cell.Impassable(map) || !GenSight.LineOfSight(centre, cell, map, skipFirstCell: true)) continue;
+            int layers = Math.Max(1, MaxLayers - Mathf.FloorToInt(cell.DistanceTo(centre)));
             if (FilthMaker.TryMakeFilth(cell, map, dust, layers, FilthSourceFlags.None, shouldPropagate: false)) laid++;
         }
-        if (parent.Faction == Faction.OfPlayerSilentFail || map.IsPlayerHome)
-            Find.LetterStack.ReceiveLetter("PhobosFramework_CapsuleCracked".Translate(), letterText, LetterDefOf.NegativeEvent, new TargetInfo(parent.Position, map));
+        if (owner == Faction.OfPlayerSilentFail || map.IsPlayerHome)
+            Find.LetterStack.ReceiveLetter("PhobosFramework_CapsuleCracked".Translate(), letterText, LetterDefOf.NegativeEvent, new TargetInfo(centre, map));
         if (Seen.Wants("framework.radioisotope.cracked", parent, kind))
             Seen.Note("framework.radioisotope.cracked", parent, null, kind, new List<KeyValuePair<string, double>> { new("cells", laid) });
     }

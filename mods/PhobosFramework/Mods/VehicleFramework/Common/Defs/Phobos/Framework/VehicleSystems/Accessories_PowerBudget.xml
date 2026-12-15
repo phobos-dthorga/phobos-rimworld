@@ -214,7 +214,8 @@
         <shedOrder>2</shedOrder>
         <iconPath>Phobos/VehicleSystems/CampFridge</iconPath>
         <ampsInputs>
-          <li Class="Phobos.VehicleSystems.Input_Ambient">
+          <li Class="Phobos.VehicleSystems.Input_CargoAir">
+            <!-- Framework 0.707.0 (RC6): the cargo's own air, warmer with a radioisotope generator loose in it. -->
             <curve>
               <points>
                 <li>(0, 0.2)</li>
@@ -291,6 +292,28 @@
     <work>1500</work>
     <minSkill>3</minSkill>
     <researchPrerequisite>SolarPanels</researchPrerequisite>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC2; the owner's card of 15 Dec 2026, "Both, the cradle better"): a cradle for one small
+         radioisotope generator. It holds none of its own: the strongest 1-by-1 generator packed in the cargo is strapped into it (an agent's choice,
+         so the generator keeps its age and its capsule and stays cargo, with its weight). Its heat then reaches the engine (Systems_Cooling.xml),
+         the batteries (Input_BatteryTemperature) and the cab (Systems_Cabin.xml), and its shielding stops the dose a loose one gives the crew.
+         Under the body between the chassis rails, as a spare wheel carrier is, so nothing of it shows from above, the way the game draws a
+         vehicle (an agent's choice, waiting on the owner's card rc-cradle-picture). Steel shield and fins: 45 kg, costs and work authored. The
+         icon is the small generator's own until a cradle icon of its own is drawn. -->
+    <defName>PhobosFitting_RadioisotopeCradle</defName>
+    <iconPath>Phobos/Framework/Radioisotope/Watts150</iconPath>
+    <label>radioisotope generator cradle</label>
+    <description>A shielded, finned steel cradle under the body, with a duct to the cab, for one small radioisotope generator carried in the cargo. The strongest one that fits is strapped in: its trickle of power charges the batteries day and night, and its heat keeps the parked engine and the batteries warm and warms the cab. The shielding keeps its rays off the crew. In hot country the cab grows hot with it. A generator loose in the cargo still charges the batteries without a cradle, but only warms the cargo.</description>
+    <roles><li>RadioisotopeCradle</li></roles>
+    <materials><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+    <givesBack><Steel>30</Steel></givesBack>
+    <kilograms>45</kilograms>
+    <radioisotopeCradles>1</radioisotopeCradles>
+    <work>3000</work>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>Fabrication</researchPrerequisite>
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
 
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>

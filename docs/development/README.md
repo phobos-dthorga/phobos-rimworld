@@ -257,8 +257,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Talking to orbit: gear](radio-orbit-gear.md) (3 Dec 2026): sky antennas, sets, satellites. All five slices built (0.163.0 to 0.183.0), untested.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. All six slices built (to 0.194.0), untested.
 - [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell (Radio 0.186.0) and four generators of our own (Framework 0.441.0), built.
-- [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC16. Design; cards answered.
-- [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): for the session that builds RC1 to RC15; where things are, gotchas; not started.
+- [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC16. Vehicle part built.
+- [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): for the session that builds RC1 to RC15; where things are, gotchas; vehicle part built.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. Research.

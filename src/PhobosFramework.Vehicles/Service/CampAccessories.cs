@@ -59,7 +59,7 @@ public static class CampFridge
     /// <summary>The game asks every held thing's holder for a fixed temperature, so this runs for every pawn's inventory: Vehicle Framework's kept
     /// comps find the vehicle's systems without a search (Framework 0.617.1, the owner's recording of 10 Dec 2026).</summary>
     static CampFridge() => HeldTemperature.Register<Pawn_InventoryTracker>((tracker, thing) =>
-        thing != null && tracker.pawn is VehiclePawn vehicle ? vehicle.GetCachedComp<CompPhobosVehicleSystems>()?.ChilledTemperature(thing) : null);
+        thing != null && tracker.pawn is VehiclePawn vehicle ? vehicle.GetCachedComp<CompPhobosVehicleSystems>()?.CargoTemperature(thing) : null);
 
     /// <summary>Fills the set with the cargo food the fridge keeps cold now (CampRule.FridgeTakes).</summary>
     public static void Choose(VehiclePawn vehicle, float kilograms, HashSet<Thing> into)

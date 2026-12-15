@@ -582,7 +582,7 @@ public sealed class VehicleFittings
         // An electrical fitting (a load such as the fuel heater, or a solar panel) moves something wherever the vehicle has the electrical
         // system it draws on or charges, and a bigger tank wherever the vehicle carries fuel. Before, neither counted, so the fuel heater
         // (Framework 0.334.0) and the vehicle solar panel (0.344.0) were never offered (the owner, 28 Nov 2026: neither in the window).
-        if ((def.loads.Count > 0 || def.solarWatts > 0f) && comp.Props.systems.Any(system => ElectricalSystems.Contains(system.def.defName))) return true;
+        if ((def.loads.Count > 0 || def.solarWatts > 0f || def.radioisotopeCradles > 0) && comp.Props.systems.Any(system => ElectricalSystems.Contains(system.def.defName))) return true;
         if (def.fuelCapacityFactor != 1f && comp.Vehicle.CompFueledTravel != null) return true;
         // Aircraft service-life upgrades: an engine upgrade needs a turbine, more dispensers need dispensers, and a kit must raise a figure
         // the vehicle lacks (an aircraft built with a night sight is offered no night-sight kit, nor a second one).
@@ -861,6 +861,17 @@ public sealed class VehicleFittings
             float watts = 0f;
             foreach (PhobosVehicleFittingDef def in FittedDefs()) watts += def.solarWatts;
             return watts;
+        }
+    }
+
+    /// <summary>The cradles for packed radioisotope generators on standing parts (Framework 0.707.0, RC2).</summary>
+    public int RadioisotopeCradles
+    {
+        get
+        {
+            int cradles = 0;
+            foreach (PhobosVehicleFittingDef def in FittedDefs()) cradles += def.radioisotopeCradles;
+            return cradles;
         }
     }
 

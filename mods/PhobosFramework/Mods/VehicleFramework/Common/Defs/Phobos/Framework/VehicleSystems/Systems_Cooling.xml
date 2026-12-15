@@ -493,6 +493,33 @@
         </when>
       </li>
       <li>
+        <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC4): a radioisotope generator in the cradle keeps the parked engine warm, as the block
+             heater does, through the same thermostat; the oil follows the coolant, so a cold start is eased. Its heat to a share of the block
+             heater's pull (authored): a 150 W one, 10.5 units, gives most of it, a 300 W one all of it; a real one sheds 2 to 3 kW of heat. -->
+        <name>carriedCradle</name>
+        <quantity>coolantTemperature</quantity>
+        <kind>Toward</kind>
+        <target Class="Phobos.VehicleSystems.Input_Parameter"><parameter>engineHeaterTarget</parameter></target>
+        <factorParameter>engineHeaterRate</factorParameter>
+        <openBelowParameter>engineHeaterTarget</openBelowParameter>
+        <band>5</band>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_CarriedHeat">
+            <place>Cradle</place>
+            <curve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(10.5, 0.8)</li>
+                <li>(21, 1)</li>
+              </points>
+            </curve>
+          </li>
+        </inputs>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning">
+          <invert>true</invert>
+        </when>
+      </li>
+      <li>
         <!-- Crosslink 4: fire on the body heats the coolant (see the comment at the top). -->
         <name>fire</name>
         <quantity>coolantTemperature</quantity>

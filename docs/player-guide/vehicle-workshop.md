@@ -209,6 +209,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **House battery**, **lithium house battery** | house battery tray | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Vehicle solar panel** | solar panel mount | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Power outlet** | outlet panel | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
+| **Radioisotope generator cradle** | radioisotope cradle mount (road vehicles) | [Radioisotope generators](getting-started.md#radioisotope-generators) |
 | **12-volt fridge** | fridge bay | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Crew water tank** | water tank bay | [Food and water](camping.md#food-and-water-on-the-road) |
 | **Cab reading light** | cab light mount | [Camping](camping.md) |

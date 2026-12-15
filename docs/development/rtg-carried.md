@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only, nothing built. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)); the mast and the caravan come next. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -105,6 +105,34 @@ All five on 15 Dec 2026, by card on the Decisions page. Every option offered is 
 | `rc-mast-extra` | Which extra at a mast comes first? | An amplifier · A weather station · A listening post · A beacon | **An amplifier** |
 | `rc-scavengers` | People who come for an unguarded RTG: with this, or later? | Later, after the rest · With this, off at first · Not at all | **Later, after the rest** |
 | `rc-first-slice` | What is built first? | The vehicle (RC1 to RC8) · The mast extra first · The caravan first · All of it in one piece of work | **All of it in one piece of work**: everything but RC16, in the order vehicle, mast, caravan |
+
+## As built: the vehicle (RC1 to RC8)
+
+Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs from the rows above.
+
+- **The figures in one place** [C: `CarriedRadioisotopeRule`, with its tests]: which generators fill the cradles, how warm the cargo air and the batteries are, and the dose. The vehicle's
+  side is `CarriedGenerators` (one per vehicle, never saved), which reads the cargo again only when cargo comes or goes.
+- **Which one goes in the cradle** [A]: the strongest 1-by-1 generator aboard that still gives anything, by its heat. More than one cradle takes the next strongest. Every other one is loose.
+  A 2-by-2 one is loose, as the answer allows. There is no job to strap one in: carrying it is enough.
+- **Charging** (RC3) [A]: the generator's own aged watts, at 85% to the battery. It charges the house battery (with its own taper as it fills: 0.8 for lead-acid, 0.95 for lithium,
+  and a lithium battery needs above freezing), or the starting battery when there is no house battery and the engine is off.
+- **Engine and battery warmth** (RC4) [A]: in the cradle, its heat holds the parked engine's coolant towards the engine heater's own target, at the engine heater's rate scaled by how hot
+  the generator is (a 300 W one at full rate). **The batteries are kept up to 20 degrees**: 1.5 degrees above the air for each unit of heat, never above 20, and never cooled. So a lithium
+  house battery charges below freezing, and lead-acid gets no frost, while the generator is warm enough.
+- **The cab** (RC5) [A]: in the cradle, its heat goes into the cab at a new cab figure, `carriedCabHeat` 2.3. In hot country the cab grows hotter with it, as the row says: nothing turns it off
+  but taking it out.
+- **The cargo** (RC6) [A]: loose, each unit of heat warms the cargo air 1 degree, and the 12-volt fridge and the cargo's own temperature both read that warmed air.
+- **The dose** (RC7) [A; unverified]: loose ones only, 0.0002 grays an hour for each 150 W, to everyone flesh aboard, through `RadiationDoses`; none with a cradle, none without D'thorga
+  Medical. A figure made up to be small, not read from a source.
+- **The wreck** (RC8) [C]: a vehicle killed (its kill, not a deconstruction) gives each generator it carried one chance to crack, by `RadioisotopeRule.CrackChance` and the capsule setting.
+  It counts as a blast when the blow that killed it was one, this tick or the one before. **Realistic: one time in ten for a blast, none otherwise; Harsh: every wreck**. The dust lies round the
+  generator where Vehicle Framework dropped it, which is round the wreck. **Why dice** [A]: the game holds nothing of a capsule's own flaws to decide it by; the owner chose the grades on 4 Dec 2026.
+  Limit [A]: a blast is told by the hits our systems watch (a part bound to a system), so a blast that strikes only an unwatched part counts as a plain wreck.
+- **The cradle fitting** [A]: 60 steel and 2 components, 45 kg, 3,000 work, Fabrication, Crafting 5; a new part, the radioisotope cradle mount, on road vehicles (vehicle standard VS21; the
+  diesel shunter and the generator set are excused). **It is under the body, so nothing is drawn** [A]: card `rc-cradle-picture` asks whether to draw it instead. Its icon borrows the 150 W
+  generator's picture until one of its own is made.
+- **Cost** [not measured]: one cached sum per vehicle a tick, and a cargo read only when cargo changes. Measured once the owner records, by `scripts/perf.py`.
+- **Seen in play**: `vehicles.carried-charging` (cradle, loose), `vehicles.carried-dose`, `vehicles.carried-cracked` (blast, wreck).
 
 ## The agent's remaining choices, for the owner to revise
 

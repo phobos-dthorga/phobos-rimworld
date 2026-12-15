@@ -488,13 +488,79 @@ public class Input_Dust : VehicleSystemInput
 public class Input_BatteryTemperature : VehicleSystemInput
 {
     public float warmTo = 5f;
+    /// <summary>Whether the battery warmer on shore power reaches this battery (the starting battery's system names it); false for a house
+    /// battery, whose system has no warmer to name.</summary>
+    public bool shoreWarmer = true;
 
     protected override float Raw(SystemContext context)
     {
-        float air = context.Comp.Ambient;
-        if (context.Parameter("batteryWarmerAbsent") >= 0.5f || context.Comp.EngineRunning || !context.Comp.ShorePowered()) return air;
+        // Framework 0.707.0 (RC4): a radioisotope generator in the vehicle's cradle warms its batteries, up to the cradle's flap.
+        float air = (float)CarriedRadioisotopeRule.BatteryCelsius(context.Comp.Ambient, context.Comp.CarriedGenerators.Supply.CradleHeat);
+        if (!shoreWarmer || context.Parameter("batteryWarmerAbsent") >= 0.5f || context.Comp.EngineRunning || !context.Comp.ShorePowered()) return air;
         return System.Math.Max(air, warmTo);
     }
+}
+
+/// <summary>Which of a vehicle's carried radioisotope generators an input reads: those in its cradles, those loose in its cargo, or both.</summary>
+public enum CarriedPlace
+{
+    Cradle,
+    Loose,
+    All,
+}
+
+/// <summary>
+/// What the radioisotope generators the vehicle carries give its batteries now, in amps at its voltage (Framework 0.707.0; docs/development/
+/// rtg-carried.md, RC3): their watts with their age, cradled and loose, through the charge controller, over the vehicle's volts. Day and night
+/// alike, which is the difference from the solar panel. Nothing carried: 0, at the cost of one empty list.
+/// </summary>
+public class Input_CarriedAmps : VehicleSystemInput
+{
+    /// <summary>What the charge controller passes on (authored, the solar panel's own figure).</summary>
+    public float efficiency = 0.85f;
+
+    protected override float Raw(SystemContext context)
+    {
+        CompPhobosVehicleSystems comp = context.Comp;
+        CarriedSupply supply = comp.CarriedGenerators.Supply;
+        if (supply.Watts <= 0) return 0f;
+        float volts = comp.ElectricalVolts();
+        if (volts <= 0f) return 0f;
+        float amps = (float)PowerUnits.Amps(supply.Watts * efficiency, volts);
+        // Seen in play (Framework 0.707.0): a carried generator charging, from the cradle or loose.
+        string place = supply.Cradled > 0 ? "cradle" : "loose";
+        if (Seen.Wants("vehicles.carried-charging", comp.Vehicle, place))
+            Seen.Note("vehicles.carried-charging", comp.Vehicle, amps.ToString("0.0") + " A from " + supply.Watts.ToString("0") + " W", place,
+                new[] { new System.Collections.Generic.KeyValuePair<string, double>("amps", amps), new System.Collections.Generic.KeyValuePair<string, double>("watts", supply.Watts) });
+        return amps;
+    }
+}
+
+/// <summary>
+/// The heat the vehicle's carried radioisotope generators give now, in the game's units a second (a heater gives 21; Framework 0.707.0, RC4
+/// to RC6), from <c>place</c>: the cradle's warms the engine, the batteries and the cab, the loose ones' the cargo. A flow turns it into
+/// degrees by its own authored factor.
+/// </summary>
+public class Input_CarriedHeat : VehicleSystemInput
+{
+    public CarriedPlace place = CarriedPlace.Cradle;
+
+    protected override float Raw(SystemContext context)
+    {
+        CarriedSupply supply = context.Comp.CarriedGenerators.Supply;
+        return (float)(place switch
+        {
+            CarriedPlace.Cradle => supply.CradleHeat,
+            CarriedPlace.Loose => supply.LooseHeat,
+            _ => supply.Heat,
+        });
+    }
+}
+
+/// <summary>The air in the vehicle's cargo space: the weather's, warmed by any radioisotope generator lying loose in it (Framework 0.707.0, RC6).</summary>
+public class Input_CargoAir : VehicleSystemInput
+{
+    protected override float Raw(SystemContext context) => context.Comp.CargoAir;
 }
 
 /// <summary>The path cost of the ground under the vehicle: 0 on a road or floor, 2 on soil, 14 in mud or soft sand, more with snow

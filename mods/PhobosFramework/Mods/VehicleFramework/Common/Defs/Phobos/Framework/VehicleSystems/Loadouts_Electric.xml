@@ -355,6 +355,22 @@
         </add>
       </li>
       <li>
+        <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC2): the radioisotope cradle's place under the body, as on the other land
+             vehicles. Appended last, lastOrder 5, so a saved vehicle keeps its parts where they were. -->
+        <role>RadioisotopeCradle</role>
+        <add>
+          <key>PhobosRadioisotopeCradle</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>radioisotope cradle mount</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.06</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>5</lastOrder>
+        </add>
+      </li>
+      <li>
         <role>OutletPanel</role>
         <add>
           <key>PhobosOutletPanel</key>

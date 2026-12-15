@@ -170,6 +170,10 @@ D'thorga Framework adds four generators with nothing that moves and nothing to f
 - **To clean the dust up**: put the place in the home area, send one person **in a gas mask**, and keep everyone else out with an allowed area. It takes a while, rain does not wash it off
   and it does not fade. Lingering in it without a mask is a small dose an hour, which adds up (needs [D'thorga Medical's radiation](medical-radiation.md); without it the dust is only dirt).
 - **The fuel comes back whole** when you take one down, or when one is destroyed and its capsule holds. They can be packed up and moved, and are heavy.
+- **Packed up and carried in a vehicle, a small one keeps working.** Its trickle of power charges the vehicle's batteries day and night. Fit a
+  **radioisotope generator cradle** (Vehicle workshop, Living aboard) and the strongest small one aboard is strapped in under the body: its heat also keeps
+  the parked engine and the batteries warm, and warms the cab, which grows hot in hot country. Loose in the cargo without a cradle, it warms only the cargo
+  and gives the people aboard a very small dose over time (with D'thorga Medical's radiation). A vehicle wrecked by an explosion can crack it, by the same setting as below.
 - **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One built anew from old fuel starts afresh.
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).
 - **With Dubs Rimatomics** they take its plutonium instead: 15, 30, 60 and 120. They are much lighter then.

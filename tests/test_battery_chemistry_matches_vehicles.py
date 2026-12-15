@@ -77,7 +77,7 @@ class LeadAcidMatchesTests(unittest.TestCase):
 
     def test_frost(self):
         frost = next(q for q in self.vehicle.findall('quantities/li') if q.findtext('name') == 'houseFrost')
-        ambient = next(li for li in frost.findall('derivedFrom/li') if 'Input_Ambient' in li.get('Class', ''))
+        ambient = next(li for li in frost.findall('derivedFrom/li') if li.get('Class', '').endswith(('Input_Ambient', 'Input_BatteryTemperature')))
         self.assertEqual(points(ambient), points(self.station.find('frostByCelsius')))
         self.assertEqual(quantity_curve(frost, 'houseCharge'), points(self.station.find('frostByCharge')))
         self.assertEqual(float(frost.findtext('stages/li/from')), float(self.station.findtext('frostThreshold')))
@@ -105,7 +105,7 @@ class LithiumMatchesTests(unittest.TestCase):
     def test_charge_taper_and_cold(self):
         shore = flow(self.vehicle, 'houseShoreCharging')
         self.assertEqual(quantity_curve(shore, 'houseCharge')[-2], (float(self.station.findtext('taperFrom')), 1.0))
-        ambient = next(li for li in shore.iter('li') if 'Input_Ambient' in li.get('Class', ''))
+        ambient = next(li for li in shore.iter('li') if li.get('Class', '').endswith(('Input_Ambient', 'Input_BatteryTemperature')))
         self.assertEqual(points(ambient), [(float(self.station.findtext('chargeStopCelsius')), 0.0),
                                            (float(self.station.findtext('chargeFullCelsius')), 1.0)])
 

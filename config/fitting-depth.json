@@ -293,6 +293,11 @@
       "code": "src/PhobosFramework.Vehicles/Service/CarriedRadars.cs",
       "twin": "the colony radars"
     },
+    "PhobosFitting_RadioisotopeCradle": {
+      "depth": "full",
+      "note": "the generator's own aged watts and heat into the charge, coolant, battery and cab quantities and the cargo's air; the dose a loose one gives; a wreck may crack one, by the capsule setting, its dust where it lands",
+      "code": "src/PhobosFramework.Vehicles/Service/CarriedGenerators.cs"
+    },
     "PhobosFitting_RadioJammerPod": {
       "depth": "full",
       "note": "noise in the radio's link budget",

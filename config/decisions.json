@@ -52,6 +52,32 @@
       "why": "It gives a mistake real consequences without dice, works both ways, and uses the game's own goodwill and the offer letters we already have. The amounts would be authored, and labelled as such",
       "from": "docs/development/radar-and-air-defence.md",
       "asked": "2026-12-15"
+    },
+    {
+      "id": "rc-cradle-picture",
+      "question": "Where does a vehicle's radioisotope generator cradle sit, and so does it need a picture on each vehicle?",
+      "context": "The shared rule says an upgrade that shows from outside is drawn on the vehicle, and one that cannot be drawn yet waits for its picture. No fitting of ours is drawn on a vehicle today, the roof solar panel included: there is no code for it. The cradle is built (Framework, docs/development/rtg-carried.md, RC2) as a mount under the body.",
+      "options": [
+        {
+          "id": "under-body",
+          "label": "Under the body, no picture",
+          "detail": "Between the chassis rails, as a spare wheel carrier is: the game draws vehicles from above, so nothing shows. Ships now as built."
+        },
+        {
+          "id": "drawn",
+          "label": "On the vehicle, drawn on each",
+          "detail": "On the bed or the roof, visible: needs new code to draw fittings on vehicles and a paid picture for each vehicle that takes one. The cradle waits until then."
+        },
+        {
+          "id": "inside",
+          "label": "Inside the cargo bed, no picture",
+          "detail": "A boxed mount inside a closed body. Only vehicles with a closed body would take one."
+        }
+      ],
+      "lean": "under-body",
+      "why": "It is honest to how the game draws a vehicle, needs no new drawing code or paid art, and lets the cradle work on every road vehicle now. A cradle of finned steel slung under a truck is a plausible real place for a heavy, hot, shielded box, away from the crew.",
+      "from": "docs/development/rtg-carried.md",
+      "asked": "2026-12-15"
     }
   ]
 }

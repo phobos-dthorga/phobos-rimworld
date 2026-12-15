@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.707.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Part one of a radioisotope generator that works where it is carried (RC1 to RC8 of
+docs/development/rtg-carried.md, the owner's cards of 15 Dec 2026): in a vehicle. A mast and a caravan come next.
+
+### Added
+
+- **A small radioisotope generator packed into a vehicle now charges its batteries, day and night**: the house battery, or the
+  starting battery when there is none and the engine is off. It gives what the generator gives now, so an old one gives a little less.
+- **A radioisotope generator cradle for road vehicles** (Vehicle workshop, Living aboard): the strongest small generator aboard is
+  strapped in under the body. Its heat also keeps the parked engine and the batteries warm, so a lithium battery charges in the cold, and
+  it warms the cab, which grows hot in hot country.
+- **Loose in the cargo, a generator warms only the cargo**: the 12-volt fridge works harder for it. With D'thorga Medical's radiation, the
+  people aboard take a very small dose over time; a cradle stops it.
+- **A vehicle wrecked by an explosion can crack the generators it carried**, by the setting for broken generators (one time in ten by
+  default). The dust lies round the wreck.
+
 ## [0.706.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing a player sees changes yet. Steps 1 and 2 of rooms that close, the first slice of the

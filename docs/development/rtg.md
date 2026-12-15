@@ -96,7 +96,7 @@ picture. Every figure is authored [A].
 | After | Fabrication | Fabrication | Advanced fabrication | Advanced fabrication |
 
 - **Power and heat fall by half in 87.7 years**, plutonium-238's half-life, about 0.8% a year [C: `RadioisotopeRule.Left`]. The age is worked out from the tick it was built, so nothing is counted.
-- **Packed up it goes on ageing and warms nothing** [simplification].
+- **Packed up it goes on ageing and warms nothing** [simplification], except when it is carried in a vehicle: since Framework 0.707.0 it charges the vehicle's batteries and warms it ([carried](rtg-carried.md)).
 - **No switch, no breakdowns, no short circuit in rain and no EMP** [A]: nothing in one moves, and nobody can turn decay off.
 - **No radio noise** [A]: no inverter and no spark. It carries the Radio Framework's own mark for that, read only where that mod is ([machine noise](radio-machine-noise.md)).
 - **It warms its room up to 150 degrees** [A], so an airtight closet does become an oven.

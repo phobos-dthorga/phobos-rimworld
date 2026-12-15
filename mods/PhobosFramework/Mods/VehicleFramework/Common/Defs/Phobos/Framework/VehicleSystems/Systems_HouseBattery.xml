@@ -82,7 +82,9 @@
           <li Class="Phobos.VehicleSystems.Input_Setting">
             <setting>houseBatteryFreezes</setting>
           </li>
-          <li Class="Phobos.VehicleSystems.Input_Ambient">
+          <li Class="Phobos.VehicleSystems.Input_BatteryTemperature">
+            <!-- Framework 0.707.0 (RC4): the battery's own temperature, the air's warmed by a radioisotope generator in the cradle. -->
+            <shoreWarmer>false</shoreWarmer>
             <curve>
               <points>
                 <li>(-40, 1)</li>
@@ -361,6 +363,30 @@
                 <li>(0.8, 1.25)</li>
                 <li>(0.9, 1.11)</li>
                 <li>(1, 1)</li>
+              </points>
+            </curve>
+          </li>
+        </inputs>
+      </li>
+      <li>
+        <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC3): a radioisotope generator carried in the cargo, in the cradle or loose, charges it
+             night and day while the engine is off, as the solar panel does in daylight. -->
+        <name>houseCarried</name>
+        <quantity>houseCharge</quantity>
+        <kind>Into</kind>
+        <divideByParameter>houseAmpHours</divideByParameter>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning">
+          <invert>true</invert>
+        </when>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_CarriedAmps" />
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>houseCharge</quantity>
+            <curve>
+              <points>
+                <li>(0, 1)</li>
+                <li>(0.8, 1)</li>
+                <li>(1, 0)</li>
               </points>
             </curve>
           </li>

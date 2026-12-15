@@ -35,7 +35,8 @@ public class CompProperties_PhobosRadioisotope : CompProperties_Power
 /// A generator with nothing that moves and nothing to fill (Framework 0.441.0; docs/development/rtg.md; the owner's cards of 4 Dec 2026): it is built
 /// with its fuel inside, gives power and heat that fall with the years, and gives its fuel back whole when it is taken down or destroyed, unless
 /// its capsule cracked (<see cref="RadioisotopeRule"/>). The fuel is whatever its Def lists under forcedCostLeavings. Its age is worked out from the
-/// tick it was built; packed up it goes on ageing and warms nothing (a simplification).
+/// tick it was built; packed up it goes on ageing, and since Framework 0.707.0 a packed one carried in a vehicle gives that vehicle its power and
+/// heat (<see cref="CarriedRadioisotopeRule"/>); packed anywhere else it warms nothing (a simplification).
 /// </summary>
 public class CompPhobosRadioisotope : CompPowerPlant
 {
@@ -55,6 +56,16 @@ public class CompPhobosRadioisotope : CompPowerPlant
 
     /// <summary>What it makes now, in watts, packed or standing (Framework 0.447.0): a packed one can give a far site its power.</summary>
     public float WattsNow => Mathf.Max(0f, -Props.PowerConsumption) * Left;
+
+    /// <summary>The heat it gives now, in the game's units a second, packed or standing (Framework 0.707.0: a carried one warms what it is in).</summary>
+    public float HeatNow => Props.heatPerSecond * Left;
+
+    /// <summary>Whether it is small enough for a vehicle's cradle (Framework 0.707.0): the 1-by-1 sizes only.</summary>
+    public bool FitsCradle => parent.def.size.x <= 1 && parent.def.size.z <= 1;
+
+    /// <summary>The generator inside a carried thing: a packed one's, or the thing's own; null for anything else.</summary>
+    public static CompPhobosRadioisotope? In(Thing thing) =>
+        (thing is MinifiedThing { InnerThing: { } inside } ? inside : thing).TryGetComp<CompPhobosRadioisotope>();
 
     protected override float DesiredPowerOutput => base.DesiredPowerOutput * Left;
 
@@ -131,6 +142,21 @@ public class CompPhobosRadioisotope : CompPowerPlant
         cracked = true;
         if (parent.Spawned) UpdateDesiredPowerOutput();
         Capsule.Open(map, Props.dust, Props.dustCells, "PhobosFramework_CapsuleCrackedText".Translate(parent.LabelNoCount.CapitalizeFirst().Named("THING")), "generator");
+    }
+
+    /// <summary>
+    /// Carried in a vehicle that was wrecked (Framework 0.707.0; docs/development/rtg-carried.md, RC8): its one chance to crack, by the same rule and
+    /// setting as a standing one's end (<see cref="RadioisotopeRule.CrackChance"/>, Realistic by default: a blast, one time in ten). A chance, not the
+    /// game's data, because the game holds nothing of a capsule's own flaws; the owner chose the grades on 4 Dec 2026. Cracked, its dust lies round
+    /// the wreck at <paramref name="at"/>. Whether it cracked.
+    /// </summary>
+    public bool CrackInWreck(Map map, IntVec3 at, Faction? owner, bool blast, float celsius)
+    {
+        if (cracked || !Rand.Chance((float)RadioisotopeRule.CrackChance(FrameworkMod.Settings.capsuleGrade, blast, celsius))) return false;
+        cracked = true;
+        Capsule.Open(map, at, owner, Props.dust, Props.dustCells,
+            "PhobosFramework_CapsuleCrackedText".Translate(parent.LabelNoCount.CapitalizeFirst().Named("THING")), "carried");
+        return true;
     }
 
     /// <summary>Takes its fuel out of what is left of it, and no more than it held: what is left may have joined a pile that lay there already.</summary>

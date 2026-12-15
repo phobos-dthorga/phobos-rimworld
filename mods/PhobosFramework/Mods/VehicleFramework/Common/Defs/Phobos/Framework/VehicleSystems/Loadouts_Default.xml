@@ -551,6 +551,23 @@
         </add>
       </li>
       <li>
+        <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC2): a place under the body, between the chassis rails, for a radioisotope
+             generator's cradle. Internal, since the body stands over it; health and hit weight authored, a spare wheel carrier's. Appended
+             last, lastOrder 5, so a saved vehicle keeps its parts where they were. -->
+        <role>RadioisotopeCradle</role>
+        <add>
+          <key>PhobosRadioisotopeCradle</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>radioisotope cradle mount</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.06</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>5</lastOrder>
+        </add>
+      </li>
+      <li>
         <role>OutletPanel</role>
         <add>
           <key>PhobosOutletPanel</key>

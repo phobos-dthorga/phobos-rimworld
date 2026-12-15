@@ -39,6 +39,10 @@
            insulation's pull toward the outside, the cab settles about 40 degrees above the air within the hour, stifling, so the
            crew suffer and want out, as they would. -->
       <fireHeat>80</fireHeat>
+      <!-- Framework 0.707.0 (docs/development/rtg-carried.md, RC5): a radioisotope generator in the cradle warms the cab through its duct, in
+           degrees an hour for each unit of its heat (authored): against the insulation's pull, a 150 W one (10.5 units) keeps the cab about
+           12 degrees above the air outside, a 300 W one about 24, so it is stifling in a hot biome. -->
+      <carriedCabHeat>2.3</carriedCabHeat>
     </parameters>
     <quantities>
       <li>
@@ -246,6 +250,18 @@
         <target Class="Phobos.VehicleSystems.Input_Parameter"><parameter>heaterTarget</parameter></target>
         <factorParameter>nightHeaterRate</factorParameter>
         <when Class="Phobos.VehicleSystems.When_LoadActive"><load>nightHeater</load></when>
+      </li>
+      <li>
+        <!-- Framework 0.707.0 (RC5): the cradle's warmth, all day, engine running or not (carriedCabHeat above). -->
+        <name>carriedCradle</name>
+        <quantity>cabTemperature</quantity>
+        <kind>Into</kind>
+        <factorParameter>carriedCabHeat</factorParameter>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_CarriedHeat">
+            <place>Cradle</place>
+          </li>
+        </inputs>
       </li>
       <li>
         <name>fire</name>

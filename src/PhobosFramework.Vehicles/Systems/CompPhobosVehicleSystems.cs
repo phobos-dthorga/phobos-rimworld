@@ -167,6 +167,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     VehicleConditions? conditions;
     /// <summary>The kind of damage the reactor last saw on each part, until the health it cost is counted; derived, never saved.</summary>
     readonly Dictionary<string, DamageDef> recentDamage = new();
+    /// <summary>Whether the last blow to a bound part was a blast, and its tick: a wreck cracks a carried generator by it (RC8). Not saved.</summary>
+    bool lastBlowExplosive;
+    int lastBlowTick = -1000;
 
     VehicleRepairs? repairs;
 
@@ -177,6 +180,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>This vehicle's fittings and tunes (docs/development/vehicle-tuning-and-upgrades.md).</summary>
     public VehicleFittings Fittings => fittings ??= new VehicleFittings(this);
+
+    /// <summary>A cache, never saved: worked out again from the cargo.</summary>
+    CarriedGenerators? carriedGenerators;
+
+    /// <summary>The radioisotope generators it carries in its cargo, and what they give now (Framework 0.707.0; docs/development/rtg-carried.md).</summary>
+    public CarriedGenerators CarriedGenerators => carriedGenerators ??= new CarriedGenerators(this);
 
     /// <summary>
     /// Every electrical load on this vehicle: its loadout's, then those the fittings on standing parts bring (Framework 0.129.0, vehicle
@@ -939,6 +948,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     {
         base.PostDestroy(mode, previousMap);
         if (Vehicle != null) CabClimate.Forget(Vehicle);
+        // Wrecked (Framework 0.707.0, RC8): a carried radioisotope generator may crack, a blast if the last blow was one this tick or the one before.
+        if (mode == DestroyMode.KillFinalize && carriedGenerators != null && Vehicle != null)
+            carriedGenerators.Wrecked(previousMap, Vehicle.Position, lastBlowExplosive && Phobos.Framework.GameNow.Ticks() - lastBlowTick <= 1);
     }
 
     public override void EventRegistration()
@@ -981,6 +993,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // The ammunition locker (Framework 0.319.0): what it holds decides the cargo figure, so cargo coming or going works it out again.
         Vehicle.AddEvent(VehicleEventDefOf.CargoAdded, () => AmmoLocker.CargoChanged(Vehicle));
         Vehicle.AddEvent(VehicleEventDefOf.CargoRemoved, () => AmmoLocker.CargoChanged(Vehicle));
+        // Carried radioisotope generators (Framework 0.707.0, RC1): the cargo is read again only when it changes, and a resting vehicle is looked at.
+        Vehicle.AddEvent(VehicleEventDefOf.CargoAdded, CarriedCargoChanged);
+        Vehicle.AddEvent(VehicleEventDefOf.CargoRemoved, CarriedCargoChanged);
         // An aircraft taking off hears the refusals the player set to warn only (Framework 0.110.0).
         if (Vehicle.CompVehicleLauncher != null) Vehicle.AddEvent(VehicleEventDefOf.AerialVehicleLaunch, WarnAtLaunch);
         // Framework 0.254.0: grit thrown up as it leaves the ground through Vehicle Framework's own launch.
@@ -996,6 +1011,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             // An aircraft lifting off through Vehicle Framework's own launch pays for a lift beyond its engines (the player's setting).
             if (Powertrain.ChecksLiftAtLaunch) Vehicle.AddEvent(VehicleEventDefOf.AerialVehicleLaunch, () => HoverLimits.OnLaunch(Vehicle));
         }
+    }
+
+    void CarriedCargoChanged()
+    {
+        carriedGenerators?.MarkStale();
+        BreakRest();
     }
 
     void OnScanShort()
@@ -1255,6 +1276,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             Powertrain?.ApplyFuel(hours);
             ApplyConverterDraw(hours);
             if (EngineRunning) ChargeCarriedPacks(hours);
+            // Framework 0.707.0 (RC7): a loose radioisotope generator's small dose to the people aboard.
+            CarriedGenerators.DoseAboard(hours);
             foreach (SystemState state in states)
             {
                 if (Enabled(state)) state.Def.Worker.Advance(ReadingContext(state), hours);
@@ -2064,7 +2087,27 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>The temperature the fridge keeps this cargo thing at, or null when it keeps it at nothing.</summary>
     public float? ChilledTemperature(Thing thing) =>
-        chilled.Count > 0 && chilled.Contains(thing) ? (float)CampRule.FridgeTemperature(Rules.fridgeDegrees, Ambient) : null;
+        chilled.Count > 0 && chilled.Contains(thing) ? (float)CampRule.FridgeTemperature(Rules.fridgeDegrees, CargoAir) : null;
+
+    /// <summary>
+    /// The air in the cargo space (Framework 0.707.0, RC6): the weather's, warmed by any radioisotope generator lying loose in it. The
+    /// fridge works against it.
+    /// </summary>
+    public float CargoAir => (float)CarriedRadioisotopeRule.CargoCelsius(Ambient, CarriedGenerators.Supply.LooseHeat);
+
+    /// <summary>
+    /// The temperature this cargo thing is kept at, or null to leave it to the weather (Framework 0.707.0): the fridge's for the food it keeps,
+    /// else the cargo's warmed air while a loose radioisotope generator lies in it (RC6). People and animals carried as cargo are left to the
+    /// game. Cost: asked for every held thing the game looks at; with nothing loose it is one comparison past a kept list.
+    /// </summary>
+    public float? CargoTemperature(Thing thing)
+    {
+        if (ChilledTemperature(thing) is { } chilledTo) return chilledTo;
+        if (thing is Pawn || !Usable) return null;
+        double loose = CarriedGenerators.Supply.LooseHeat;
+        if (loose <= 0) return null;
+        return (float)CarriedRadioisotopeRule.CargoCelsius(Ambient, loose);
+    }
 
     /// <summary>Chooses the food the fridge keeps cold while it runs, and says once when it loses power with food aboard.</summary>
     void UpdateFridge()
@@ -2549,7 +2592,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         using PhobosTiming.Scope timing = PhobosTiming.Measure("vehicle hit");
         if (!Usable || part?.props?.key == null) return;
         string key = part.props.key;
-        if (damage != null) recentDamage[key] = damage;
+        if (damage != null)
+        {
+            recentDamage[key] = damage;
+            lastBlowExplosive = damage.isExplosive;
+            lastBlowTick = Phobos.Framework.GameNow.Ticks();
+        }
         float health = part.Health;
         if (!lastPartHealth.TryGetValue(key, out float last))
         {
