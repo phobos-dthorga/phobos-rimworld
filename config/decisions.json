@@ -1,19 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "sb-first-host",
-      "question": "Rooms that close: where should they be proved first, since the large workboat is not built yet?",
-      "context": "You chose \"Rooms that close, on the workboat\" as the strategic submarine's first slice. The large workboat is slice 3 of working boats and is not built: she waits for two measurements of her own, and her rooms are slice 4. The only rooms we have today are the Osprey's walk-in cabin (the one you are measuring) and the deck tents. The rules and the ledger service need no host and are being started either way; this card is about the first thing in the game that uses them.",
-      "options": [
-        {"id": "osprey", "label": "The Osprey's cabin first", "detail": "The cabin gains a memory: what is left in it stays there, and it can be closed by order. Proved in a real game at once, on a room of a few cells; it changes a feature already built"},
-        {"id": "workboat", "label": "The workboat's hull first", "detail": "Your card's own words, kept exactly: build her hull (working boats' slice 3, after its two measurements), then her rooms. The longest wait"},
-        {"id": "dev-room", "label": "A test room in dev mode only", "detail": "The whole service and the hundred-times close-and-open check, with nothing changed for players until the workboat exists"}
-      ],
-      "lean": "osprey",
-      "why": "It is the room that exists and the one being measured, working boats' own row builds her rooms on our walk-in cabins, and players get something from the slice by itself",
-      "from": "docs/development/strategic-submarine-handoff.md",
-      "asked": "2026-12-15"
-    }
-  ]
+  "decisions": []
 }

@@ -2,7 +2,7 @@
 
 **Status (15 Dec 2026):** design only, rows SB1 to SB74: no code, Def, picture, setting or mod folder exists for any of it. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
-Decisions page ([the cards](#the-cards)); one card waits (`sb-first-host`: the large workboat is not built, so where rooms that close are proved first). **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
+Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
 `scripts/query-code.py`, the game's 1.7 build), **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference.

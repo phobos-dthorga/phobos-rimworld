@@ -6,7 +6,8 @@ This session has already grown quite large. In the meantime, I'll measure the pe
 
 **Status (15 Dec 2026):** not started. The design is whole ([strategic-submarine.md](strategic-submarine.md), rows SB1 to SB74, every
 card answered). **The owner gave the go for the first slice** with the words above, and chose it by card: "Rooms that close, on the
-workboat". **No code, Def, setting or picture of it exists.** One card waits on the Decisions page (`sb-first-host`, below).
+workboat". **No code, Def, setting or picture of it exists.** The owner answered card `sb-first-host` the same day: **the Osprey's
+cabin first** ([below](#the-first-host-the-ospreys-cabin)).
 **Check first** for another session already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`),
 `git log --oneline -20`, and the hub record's status line.
 
@@ -14,8 +15,8 @@ workboat". **No code, Def, setting or picture of it exists.** One card waits on 
 
 - **The large workboat does not exist.** She is slice 3 of [working boats](working-boats.md#an-order-of-slices-agents-default), with two measurements
   of her own first, and her rooms are slice 4. So "rooms that close, on the workboat" cannot start on her. **The only rooms we have
-  are the Osprey's walk-in cabin and the deck tents.** Where the rooms are proved first is the owner's to say: card `sb-first-host`.
-  **Steps 1 and 2 below need no host, so start there and do not wait for the card.**
+  are the Osprey's walk-in cabin and the deck tents.** **The rooms are proved first on the Osprey's cabin** (the owner, card
+  `sb-first-host`, 15 Dec 2026). Steps 1 and 2 below need no host, so start there.
 - **The owner is measuring the Osprey's cabin now** (row CB0 of [outstanding work](outstanding-work.md)). Read what they recorded before
   step 3: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
   **Never record their game yourself without asking, and asking them to save first.**
@@ -53,21 +54,21 @@ workboat". **No code, Def, setting or picture of it exists.** One card waits on 
 
 | From | The owner's words | What it means here |
 | --- | --- | --- |
-| Card, first slice | "Rooms that close, on the workboat" | This slice. The host is card `sb-first-host`, since she is not built |
+| Card, first slice | "Rooms that close, on the workboat" | This slice. She is not built, so the first host is the Osprey's cabin (card `sb-first-host`) |
+| Card `sb-first-host` | "The Osprey's cabin first" | Step 3's host. The workboat's rooms take the same service once she is built |
 | Card, when open (SB74) | "Always, under way too" | Against the agent's lean. Closing is the player's order, never forced by sailing. An open room may run for weeks |
 | Card, how many rooms (SB17) | "Main deck and a plant room, with the option to add further ones in the future as need be." | **A host holds a list of rooms from its first save**, never one room and never a fixed two |
 | Card, fitting out | "Fixed hull, free decks" | Fixed pieces come from the plan; the free floor takes any building, the game's or another mod's |
 | The first request | "the pocket room will be minimized/closed and certain assumptions about the vehicle itself and the pawns inside will be made instead" | The census (SB2): the assumptions are counted from what the player built, by effect, never by a thing's name |
 | Working boats, 3 Dec 2026 | Rooms "collapsed at any time"; they open only when the player opens them | Nobody opens a room by wanting a bed. What makes closing wait is listed in WB35 |
 
-## One card waits: `sb-first-host`
+## The first host: the Osprey's cabin
 
-It is in `config/decisions.json`; the session-start brief shows the owner's answer once given. **Act on it and remove it in the same
-commit.**
+**The owner's answer to card `sb-first-host`, 15 Dec 2026: "The Osprey's cabin first"**, the agent's lean. Every option offered:
 
 | Option | Gives | Costs |
 | --- | --- | --- |
-| **The Osprey's cabin first** (the agent's lean [A]) | The room that exists and that the owner is measuring gains a memory: what is left in it stays there, and it can be closed by order. The ledger and the round trip are proved in a real game at once | It changes a built feature; a cabin of a few cells proves little about a room of 1,500 |
+| **The Osprey's cabin first** (the agent's lean [A]; **chosen** [O]) | The room that exists and that the owner is measuring gains a memory: what is left in it stays there, and it can be closed by order. The ledger and the round trip are proved in a real game at once | It changes a built feature; a cabin of a few cells proves little about a room of 1,500 |
 | **The workboat's hull first, then her rooms** | The card's own words, kept exactly | Rooms wait for working boats' slice 3 and its two measurements |
 | **A test room in dev mode only** | The service whole and the hundred-times check, with nothing changed for players until the workboat exists | Players gain nothing from the slice by itself |
 
@@ -80,7 +81,7 @@ part gets a record when it is taken up. Give its rows the four questions and set
 | --- | --- | --- |
 | 1 | **The rules, game-free**: what a ledger entry is, the census counted by effect (berths, meals a day, stores, benches, watts, noise, weight), and the comparison the round trip uses. In `src/PhobosFramework/Rules/`, tests in `tests/PhobosFramework.Rules.Tests` | Nothing. No host, no measurement, no card |
 | 2 | **The ledger service**, in the Framework's core: lift everything off a pocket map and hold it (things, people, and SB5's list), write and check, remove the map; later set it all down again. A version number and conversions from its first save. **A host is any thing with a list of rooms**, a vehicle or a building | Step 1. Built against a host interface, so the card does not block it |
-| 3 | **The first host**, by the card, with an order to open and an order to close, each a visible button with its own icon, and every refusal saying why | The card's answer, and the owner's recording read |
+| 3 | **The first host, the Osprey's walk-in cabin** (the owner's card), with an order to open and an order to close, each a visible button with its own icon, and every refusal saying why | The owner's recording of the cabin read |
 | 4 | **Settling up**, the least that keeps closing honest: food spoils by the hours closed, so a closed room is never a free freezer (SB4). The stated list of what is frozen, shown to the player | Step 3 |
 | 5 | **The round trip** (SB6): a full room closed and opened a hundred times on a copy of the owner's save and compared thing by thing, run by `scripts/game-runs.py`. **No release of rooms that close without it.** A change to the shared tool goes to phobos-modkit first | Step 3. Starting the game is asked for first |
 | 6 | **The ledger read by `python scripts/query-save.py`**, and a check that nothing is in neither place (`query-save.py checks`) | Step 2 |
