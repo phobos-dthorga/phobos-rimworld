@@ -30,7 +30,7 @@ public static class DriveHeatRules
     public static double OilTargetWithoutCoolant(bool running, double ambient, double load, double idleCelsius, double fullCelsius)
     {
         if (!running) return ambient;
-        return Math.Max(ambient, idleCelsius + (fullCelsius - idleCelsius) * Clamp01(load));
+        return Math.Max(ambient, Phobos.Framework.Rules.PartLoadRule.Between(idleCelsius, fullCelsius, load));
     }
 
     static double Clamp01(double value) => value < 0 ? 0 : value > 1 ? 1 : value;

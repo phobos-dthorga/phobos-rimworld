@@ -35,4 +35,16 @@ public static class PowerLedgerRule
         double share = sums.Draw / sums.Supply;
         return share < 0 ? 0 : share > 1 ? 1 : share;
     }
+
+    /// <summary>
+    /// What a net's users want from one source after every other source on it (Framework 0.722.1): their draw less the supply the others
+    /// give, that is, all the supply but <paramref name="ownOutput"/>, the source's own share of it. Never below nothing. A vehicle's
+    /// generator set reads it, governed to give only what is wanted.
+    /// </summary>
+    public static double NeedFromOthers(PowerNetSums sums, double ownOutput)
+    {
+        double others = sums.Supply - (ownOutput > 0 ? ownOutput : 0);
+        double need = sums.Draw - (others > 0 ? others : 0);
+        return need > 0 ? need : 0;
+    }
 }

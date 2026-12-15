@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Debug;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sounds;
@@ -446,25 +447,18 @@ public class CompPhobosGeneratorSet : CompPhobosSetUp, IVehicleEngineDemand, IVe
         GenTemperature.PushHeat(cableEnd.Position, cableEnd.Map, (float)perSecond * GenTicks.TickRareInterval / GenTicks.TicksPerRealSecond);
     }
 
+    /// <summary>What the net wants from this set, and whether its batteries have room, from the power-net ledger (Framework 0.722.1,
+    /// machine systems MS7): the same one sum a look the generator hall and shedding read, in place of a pass of its own. The set's own
+    /// output, as the ledger summed it, comes off the net's supply (<see cref="PowerLedgerRule.NeedFromOthers"/>): the set changes it only
+    /// here, once a look, so the sum holds what the stub gives now.</summary>
     static void ReadNet(PowerNet? net, CompPhobosGeneratorStub own, out float need, out bool batteriesHaveRoom)
     {
         need = 0f;
         batteriesHaveRoom = false;
-        if (net == null) return;
-        float draw = 0f, others = 0f;
-        foreach (CompPowerTrader comp in net.powerComps)
-        {
-            if (comp == own || !comp.PowerOn) continue;
-            if (comp.PowerOutput < 0f) draw -= comp.PowerOutput;
-            else others += comp.PowerOutput;
-        }
-        need = System.Math.Max(0f, draw - others);
-        foreach (CompPowerBattery battery in net.batteryComps)
-        {
-            if (battery.AmountCanAccept <= 0f) continue;
-            batteriesHaveRoom = true;
-            break;
-        }
+        if (PowerNetLedger.Read(net) is not { } sums) return;
+        double ownOutput = own.PowerOn ? System.Math.Max(0f, own.PowerOutput) : 0;
+        need = (float)PowerLedgerRule.NeedFromOthers(sums, ownOutput);
+        batteriesHaveRoom = sums.BatteriesHaveRoom;
     }
 
     void Tell(string text, MessageTypeDef type) => VehicleNotices.Tell(Vehicle, text, type);

@@ -298,8 +298,18 @@ power machine, the generator hall. Every figure is [A].
 | MS6, output | **A building gives power**: `outputWatts` on the machine with the power comp `CompPowerPlantPhobosMachine`, whose output is the rated watts by `Effect_PowerOutput`'s factors, nothing while stopped or switched off. `Input_Generating` (its output share) and `Input_NetLoad` (the ledger's share in use) let its systems wear and heat by work. Its fuel is burned at its looks by `FuelEnergyRule.BurnShare`: the idle share (`idleBurnShare`, 0.3) plus the rest by load | `Machines/CompPhobosMachine.Generator.cs`, `BuildingSchema.cs` |
 | MS14, in part | **The generator hall** in two sizes, the first power machine | `Common/Defs/Phobos/Framework/GeneratorHall.xml` |
 
-**Still to come in slice 3** [A]: the radioisotope generators, standby batteries and the generator sets on the ledger; a cost line for
-the ledger from a recording on the owner's save (MS15).
+**One part-load line, and the generator sets on the ledger (Framework 0.722.1)** [owner's ask, 16 Dec 2026: "Can we also apply that to our
+vehicle sim code, thereby genericizing the former?"]. The vehicles already burned by load before the hall did: the generator set from idle to
+full (`GeneratorRule`), and the drivetrain on a Willans line for pistons and an idle floor for turbines. What was not shared was the line itself,
+written seven times (the hall's burn, the generator set's twice, a turbine's fuel, the drivetrain's turbine branch, the oil heat of an engine
+with no coolant, the heat shimmer behind an engine). It is now one game-free rule in the core, `PartLoadRule` (`Share`: an idle share and the
+rest by load, up to a top rating; `Between`: a figure written by its two ends), and the code guard `part-load-line` refuses a new copy. Every
+figure and every result is as before (the rules' tests unchanged). **The generator set reads the power-net ledger** in place of its own pass over
+its net: what its net wants of it is the draw less every other source's supply (`PowerLedgerRule.NeedFromOthers`), and whether its batteries
+have room is the ledger's (a bank counts as full from 99.9%, where the set's own pass waited for exactly full).
+
+**Still to come in slice 3** [A]: the radioisotope generators and standby batteries on the ledger; a cost line for the ledger from a
+recording on the owner's save (MS15).
 
 ## Answered on the Decisions page
 

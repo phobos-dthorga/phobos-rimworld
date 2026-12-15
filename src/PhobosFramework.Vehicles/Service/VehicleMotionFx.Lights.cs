@@ -219,7 +219,7 @@ public sealed partial class VehicleMotionFx : IFxDrawn
         IReadOnlyList<double>? arms = aircraft && outputs.Count > 1 ? train.EngineArms() : null;
         double widest = 0;
         if (arms != null) foreach (double arm in arms) widest = System.Math.Max(widest, System.Math.Abs(arm));
-        double perEngine = r.shimmerPerHour * (r.shimmerIdleShare + (1 - r.shimmerIdleShare) * Mathf.Clamp01(comp.EngineLoad)) * density;
+        double perEngine = r.shimmerPerHour * PartLoadRule.Share(r.shimmerIdleShare, comp.EngineLoad) * density;
         int engines = Mathf.Max(1, outputs.Count);
         bool made = false;
         for (int i = 0; i < engines; i++)

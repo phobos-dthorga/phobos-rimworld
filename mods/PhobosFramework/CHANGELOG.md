@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.723.1] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's ask of 16 Dec 2026, to give the vehicles the generator hall's lighter burn at a light load and so
+make it generic (docs/development/machine-systems.md, slice 3). The vehicles already burned by load, so every burn and figure stays as it was;
+what is new is that every machine of ours now reads one rule for it.
+
+### Changed
+
+- **A vehicle's generator set reads its power net the way a generator hall does**: what the camp wants of it, and whether its batteries can
+  take more, now come from the same once-a-look sum the halls and the shedding of machines read, rather than a count of its own. A bank at
+  99.9% charge now counts as full for it, as for a hall, so a set no longer runs flat out to top up the last sliver.
+
+### For modders
+
+- For modders: new game-free PartLoadRule in the core: Share (an idle share and the rest by load, up to a top rating) and Between (a figure
+  written by its idle and full ends). FuelEnergyRule.BurnShare, GeneratorRule, TurbineModel.FuelFraction, DrivetrainModel.FuelPowerKw's
+  turbine branch, DriveHeatRules.OilTargetWithoutCoolant and the engines' heat shimmer read it, and the code guard part-load-line refuses a
+  new copy of the line. New PowerLedgerRule.NeedFromOthers: what a net wants of one source after every other source on it.
+
+### Save compatibility
+
+- Safe mid-game: nothing new is saved.
+
 ## [0.723.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Step 3 of walk-in machines (docs/development/walk-in-machines.md, WR1, WR9, WR10 and WR16), on the owner's

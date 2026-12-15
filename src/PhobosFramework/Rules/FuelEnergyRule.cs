@@ -25,17 +25,11 @@ public static class FuelEnergyRule
     }
 
     /// <summary>The share of its full-load rate a burner burns at this load (0 to 1): its idle share with nothing used, all of it at full
-    /// load, straight between. Nothing when it gives no power at all.</summary>
-    public static double BurnShare(double load, double idleShare, bool giving)
-    {
-        if (!giving) return 0;
-        idleShare = Clamp01(idleShare);
-        return idleShare + (1 - idleShare) * Clamp01(load);
-    }
+    /// load, straight between (<see cref="PartLoadRule.Share"/>, the one part-load line every burner of ours reads). Nothing when it gives
+    /// no power at all.</summary>
+    public static double BurnShare(double load, double idleShare, bool giving) => giving ? PartLoadRule.Share(idleShare, load) : 0;
 
     /// <summary>Units burned over <paramref name="days"/> at a full-load rate of <paramref name="perDayAtFull"/> and this burn share.</summary>
     public static double Burned(double perDayAtFull, double days, double burnShare) =>
         perDayAtFull <= 0 || days <= 0 || burnShare <= 0 ? 0 : perDayAtFull * days * burnShare;
-
-    static double Clamp01(double value) => double.IsNaN(value) ? 0 : value < 0 ? 0 : value > 1 ? 1 : value;
 }

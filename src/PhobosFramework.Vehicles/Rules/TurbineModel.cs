@@ -241,9 +241,10 @@ public static class TurbineModel
     public static double ThrustForLiftToWeight(double liftToWeight, double maxGrossKg) => liftToWeight * maxGrossKg * DrivetrainModel.Gravity / 1000;
 
     /// <summary>The share of maximum-continuous fuel burned at a demand: the idle share plus the rest in proportion (a Willans shape).
-    /// Above maximum continuous it goes on rising, as far as <paramref name="maxDemand"/> (the top rating's share).</summary>
+    /// Above maximum continuous it goes on rising, as far as <paramref name="maxDemand"/> (the top rating's share). The core's one part-load
+    /// line (<see cref="Phobos.Framework.Rules.PartLoadRule.Share"/>), which the generator hall and the generator set burn by too.</summary>
     public static double FuelFraction(double idleShare, double demand, double maxDemand = 1) =>
-        idleShare + (1 - idleShare) * Math.Min(Math.Max(1, maxDemand), Math.Max(0, demand));
+        Phobos.Framework.Rules.PartLoadRule.Share(idleShare, demand, maxDemand);
 
     /// <summary>What a worn hot section adds to the fuel burned for the same work (Framework 0.132.0): nothing new, and
     /// <paramref name="penalty"/> of the lost condition after that (condition 0.9 with a penalty of 0.3 burns 3 % more).</summary>

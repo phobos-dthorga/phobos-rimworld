@@ -217,7 +217,7 @@ public static class DrivetrainModel
         if (spec.IdleFuelShare > 0)
         {
             double fullFuel = spec.RatedPowerKw / Math.Max(0.05, spec.IndicatedEfficiency);
-            return fullFuel * (spec.IdleFuelShare + (1 - spec.IdleFuelShare) * Math.Min(1, Math.Max(0, engineKw / spec.RatedPowerKw)));
+            return fullFuel * Phobos.Framework.Rules.PartLoadRule.Share(spec.IdleFuelShare, engineKw / spec.RatedPowerKw);
         }
         return (Math.Max(0, engineKw) + FrictionKw(spec, rpm)) / Math.Max(0.05, spec.IndicatedEfficiency);
     }

@@ -696,6 +696,21 @@
           "why": "a yagi's own bearings as it turns: sensing, which stays where it is; the kit takes only results (FA100)"
         }
       ]
+    },
+    {
+      "id": "part-load-line",
+      "rule": "What a machine burns, makes or heats at part load (an idle floor and the rest by load) is one line, for every burner of ours: buildings, vehicles' engines, turbines and generator sets.",
+      "use": "PartLoadRule.Share or PartLoadRule.Between (src/PhobosFramework/Rules/PartLoadRule.cs)",
+      "pattern": "\\+\\s*\\(\\s*1\\s*-\\s*[\\w.]*[Ii]dle\\w*\\s*\\)\\s*\\*|\\+\\s*\\(\\s*[\\w.]*[Ff]ull\\w*\\s*-\\s*[\\w.]*[Ii]dle\\w*\\s*\\)\\s*\\*",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Rules/PartLoadRule.cs",
+          "why": "the shared line itself"
+        }
+      ]
     }
   ]
 }

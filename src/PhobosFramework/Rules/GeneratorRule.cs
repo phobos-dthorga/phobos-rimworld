@@ -6,7 +6,8 @@ namespace Phobos.Framework.Rules;
 public readonly record struct GeneratorStep(float OutputWatts, float Load, float FuelUsed, float Buffer);
 
 /// <summary>
-/// What a generator run by a governor does (docs/development/vehicle-generator-set.md). The output is what it can offer; fuel follows the load, from idle to full,
+/// What a generator run by a governor does (docs/development/vehicle-generator-set.md). The output is what it can offer; fuel follows the load, from idle to full
+/// (<see cref="PartLoadRule.Between"/>, the line the generator hall burns by too),
 /// which is kinder than the game's own generators, whose burn is flat (a labelled simplification). A battery buffer takes the surplus and carries the net when the engine cannot.
 /// </summary>
 public static class GeneratorRule
@@ -25,7 +26,7 @@ public static class GeneratorRule
         }
         float load = batteriesHaveRoom ? 1f : Math.Min(1f, need / offeredWatts);
         float surplus = Math.Max(0f, offeredWatts - need);
-        float fuel = (idleFuelPerDay + (fullFuelPerDay - idleFuelPerDay) * load) * days;
+        float fuel = (float)PartLoadRule.Between(idleFuelPerDay, fullFuelPerDay, load) * days;
         return new GeneratorStep(offeredWatts, load, fuel, Math.Min(bufferCapacity, held + surplus * days));
     }
 
@@ -43,7 +44,7 @@ public static class GeneratorRule
         GeneratorStep camp = Step(campOffered, needWatts, batteriesHaveRoom, buffer, bufferCapacity, days, idleFuelPerDay, fullFuelPerDay);
         float campUsed = campOffered > 0f ? camp.Load * campOffered : 0f;
         float load = Math.Min(1f, (lead + campUsed) / offeredWatts);
-        float fuel = (idleFuelPerDay + (fullFuelPerDay - idleFuelPerDay) * load) * days;
+        float fuel = (float)PartLoadRule.Between(idleFuelPerDay, fullFuelPerDay, load) * days;
         return new LeadStep(camp with { Load = load, FuelUsed = fuel }, lead);
     }
 }

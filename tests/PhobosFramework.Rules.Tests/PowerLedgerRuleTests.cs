@@ -6,6 +6,17 @@ namespace Phobos.Framework.Rules.Tests;
 public class PowerLedgerRuleTests
 {
     [Fact]
+    public void ASourceIsAskedForWhatTheOthersLeave()
+    {
+        // 2,000 W drawn; this set gives 1,200 of the net's 1,700, so the other source gives 500 and this one is asked for 1,500.
+        Assert.Equal(1500, PowerLedgerRule.NeedFromOthers(new PowerNetSums(1700, 2000, 0, 0, 0), 1200), 6);
+        // The others give more than is drawn: nothing is asked of it.
+        Assert.Equal(0, PowerLedgerRule.NeedFromOthers(new PowerNetSums(3000, 2000, 0, 0, 0), 500));
+        // Alone on the net and switched off: all of the draw.
+        Assert.Equal(800, PowerLedgerRule.NeedFromOthers(new PowerNetSums(0, 800, 0, 0, 0), 0), 6);
+    }
+
+    [Fact]
     public void ANetWithoutBatteriesUsesWhatItDraws() =>
         Assert.Equal(0.4, PowerLedgerRule.LoadShare(new PowerNetSums(5000, 2000, 0, 0, 0)), 6);
 
