@@ -1,0 +1,33 @@
+[
+ {
+  "name": "n32-ships-on-a-chart",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "width": 1024,
+  "height": 1024,
+  "lora": "phobos-private-house-v2.safetensors",
+  "prompt": "phobosdthorga, A cream paper sea chart with a pale blue sea, a dotted coastline and two small dark ship triangles, a pair of steel navigation dividers standing open on it with two sharp points, a clear parallel ruler laid across it and a small compass rose in one corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a cream paper sea chart with a pale blue sea, a dotted coastline and two small dark ship triangles, a pair of steel navigation dividers standing open on it with two sharp points, a clear parallel ruler laid across it and a small compass rose in one corner",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "seeds": [
+   3201,
+   3202,
+   3203,
+   11
+  ],
+  "art_plan": {
+   "for": "workshop/PhobosRadioFramework/cards.json, the tile \"Ships on a chart\"",
+   "tile": {
+    "list": "workshop/PhobosRadioFramework/cards.json",
+    "card": "ships-at-sea",
+    "label": "Ships on a chart"
+   },
+   "ships_as": "workshop/PhobosRadioFramework/pictures/ships-on-a-chart.png",
+   "how_it_ships": "the owner picks one on the Picks page; exported at 128 px to workshop/PhobosRadioFramework/pictures/ships-on-a-chart.png, then `workshop-cards fill` names it as the tile's icon and the page is redrawn",
+   "why": "the tile has no shipped texture that reads at tile size (the owner's card of 14 Dec 2026: shipped textures first, the rest to a night run); worded by its plain shapes (assets/AGENTS.md). An icon, made locally. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]
