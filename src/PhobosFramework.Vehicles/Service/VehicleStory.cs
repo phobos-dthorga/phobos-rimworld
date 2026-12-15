@@ -265,6 +265,7 @@ public static class VehicleStoryDefOf
     public static PhobosLogEntryDef PhobosLog_GlassSplinters = null!;
     public static PhobosLogEntryDef PhobosLog_Camped = null!;
     public static PhobosLogEntryDef PhobosLog_NightDrive = null!;
+    public static PhobosLogEntryDef PhobosLog_LostWay = null!;
     public static PhobosLogEntryDef PhobosLog_HandOver = null!;
     public static PhobosLogEntryDef PhobosLog_RoadMeals = null!;
     public static PhobosLogEntryDef PhobosLog_WaterDry = null!;

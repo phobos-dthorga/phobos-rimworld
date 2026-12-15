@@ -1,8 +1,9 @@
 # Way-finding: convoys and aircraft that know where they are (15 Dec 2026)
 
-**Status (15 Dec 2026):** designed, WF1 to WF12; nothing built yet. Asked for by the owner's card `rc-beacon` ("Build way-finding first",
-[rtg-carried.md](rtg-carried.md), RC12): a beacon at a relay mast needs something honest to shorten, so this record designs that first.
-Six cards wait for the owner ([below](#questions-for-the-owner)).
+**Status (15 Dec 2026):** slice 1 built (WF1 to WF6, WF12), in Framework 0.715.0 and Signals and Society 0.493.0 ([as built](#as-built-slice-1)):
+the loss, roads and rivers, known ground, and the pulsar clock folded in. Slice 2 (the beacon, WF8 to WF10) and slice 3 (aircraft, WF7, WF11)
+wait, in that order. Asked for by the owner's card `rc-beacon` ("Build way-finding first", [rtg-carried.md](rtg-carried.md), RC12). The
+owner answered all six cards the same day ([their answers](#the-owners-answers)).
 
 Labels: [O] the owner's choice, [A] an agent default for the owner to revise, [S] from a source named beside it, [C] read in our code.
 
@@ -46,8 +47,9 @@ Labels: [O] the owner's choice, [A] an agent default for the owner to revise, [S
 - **What it stops them doing**: driving a convoy at full pace across trackless ground in the dark with nothing to steer by.
 - **How it changes the way they do things**: routes by road or along a river at night, by ground the colony knows, or within a
   beacon's reach; masts placed to mark a route, not only to pass calls.
-- **What outside notices**: the convoy's logbook (a night's lost hours, once a night); the arrival estimate, which counts the loss
-  honestly; the pace explanation, which says what held it back. Other factions' caravans: card `wf-who`.
+- **What outside notices**: the convoy's logbook (once a night); the arrival estimate, which counts the loss honestly; the caravan's pane,
+  which says what holds it back. **Other factions' caravans lose their way too** [O: card `wf-who`, "Everyone's"], so they arrive a little
+  later at night; their own known ground is not kept, so only roads, rivers and daylight help them [A].
 
 ## The rows
 
@@ -100,7 +102,7 @@ Asked first, as the radio rules want performance first.
 - **Known ground**: one bit per world tile, about 37 KB for a world of 300,000 tiles, set once a tile is entered.
 - Measured once built, by `scripts/perf.py`, with the owner's go for a recording.
 
-## Slices, if the owner says go
+## Slices, in the order the owner chose
 
 1. **The rule, convoys and known ground** (WF1 to WF6, WF12): the loss and what takes it away, with the pulsar clock folded in.
 2. **The beacon** (WF8 to WF10): the mast fitting, for convoys.
@@ -109,15 +111,42 @@ Asked first, as the radio rules want performance first.
 What a next game would need: the rule is game-free (`WayRule` in the Framework's rules); a game supplies its own dark, ground and
 sources.
 
-## Questions for the owner
+## As built: slice 1
 
-Written into `config/decisions.json`; the first option in each is the agent's lean.
+Framework 0.715.0 and Signals and Society 0.493.0, 15 Dec 2026. What the built code does, and where it differs from the rows above.
 
-| Card | Question | Options |
+- **The rule** [C: `WayRule`, with its tests]: the loss of a step is `maxLoss × (1 − sun glow) × ground` when nothing makes the traveller
+  sure; the step then takes `1 / (1 − loss)` as long. **15% at most** [A], the whole on open ground (desert, extreme desert, tundra, ice sheet,
+  sea ice [A]) and half elsewhere [O: card `wf-ground`]. Figures in the rules Def `PhobosFramework_WayFinding`, so another mod may patch them.
+- **Where it is put** [C: `WayFinding`, `WayFindingCaravanStep`, `WayFindingConvoyStep`]: on the cost of each step, in vanilla's
+  `Caravan_PathFollower.CostToMove(Caravan, …)` and in Vehicle Framework's two step costs (by vehicles and by vehicle kinds, which every
+  other overload ends in). So the game's arrival estimates, Vehicle Framework's planner and our night-drive estimate all count it, tile by
+  tile, at the hour each step would start. **Limit**: vanilla's route planner with no caravan yet uses a cost of its own and shows no loss.
+  A step Vehicle Framework works out by vehicle kinds (planning, forming) has no convoy yet, so it counts the player's known ground [A].
+- **What makes a step sure**: daylight (sun glow 1); a road or river linking the two tiles; for the player's caravans, **ground crossed within
+  a game year** [O: card `wf-known-way`, "fading after a year unvisited"] (`KnownGround`: two bytes a surface tile, about 600 KB for a large
+  world, saved; set every 250 ticks where a caravan of the colony's stands and where its homes are); and any **sure source** a mod adds
+  (`WayFinding.AddSureSource`, asked once a game hour per caravan).
+- **The pulsar clock is folded in** [O: card `wf-clock`]: its flat 6% faster pace is gone; a caravan it guides (a colonist in it reaching
+  home by radio, with a telescope's clock running) is sure of its way instead (`PulsarClockWay`). So it helps only where a caravan would be
+  lost, and no longer speeds a caravan along a road by day.
+- **What notices** (the fourth question): the caravan's pane, "Finding its way in the dark: 15% slower", while the step it is on loses pace;
+  a convoy's logbook, "Felt our way in the dark", once a night when its pane is looked at [A]; the arrival time.
+- **A setting, Travellers can lose their way in the dark**, on [O: card `wf-go`], in D'thorga Framework's settings, Territory section [A].
+  Off, nobody loses their way and known ground is not marked.
+- **Cost** [not measured]: each step, one sun-glow sum and a look along two tiles' roads and rivers; in full day nothing more. Every 250
+  ticks, one write per player caravan and home. Measured once the owner records, by `scripts/perf.py`.
+- **Seen in play**: `world.lost-way`; `radio.pulsar-clock` (caravan) when the clock makes a caravan sure.
+
+## The owner's answers
+
+All six on 15 Dec 2026, by card. **The first option in each list was the agent's lean.**
+
+| Card | Question | Options | Answer [O] |
 | --- | --- | --- |
-| `wf-go` | Build way-finding, in what order, and with the setting on? | Three slices in order, setting on · All at once, setting on · Slices, setting off · Not yet |
-| `wf-known-way` | Does ground the colony has crossed stay known? | Yes, for good · Yes, fading after a year unvisited · No: roads, rivers and aids only |
-| `wf-ground` | Does the land itself matter? | Open ground in full, the rest at half · All ground alike · Open ground only |
-| `wf-clock` | The pulsar clock's 6% bonus becomes "sure of its way": it then helps only where a convoy would be lost. Is that right? | Yes, fold it in · Keep the bonus as well |
-| `wf-who` | Do other factions' caravans lose their way too? | Ours only · Everyone's, so traders and raiders arrive later at night |
-| `wf-beacon-reach` | How far does a beacon reach? | By our radio physics, to a radio aboard · A fixed number of tiles |
+| `wf-go` | Build way-finding, in what order, and with the setting on? | Three slices in order, setting on · All at once, setting on · Slices, setting off · Not yet | **Three slices in order, setting on** |
+| `wf-known-way` | Does ground the colony has crossed stay known? | Yes, for good · Yes, fading after a year unvisited · No: roads, rivers and aids only | **Yes, fading after a year unvisited** |
+| `wf-ground` | Does the land itself matter? | Open ground in full, the rest at half · All ground alike · Open ground only | **Open ground in full, the rest at half** |
+| `wf-clock` | The pulsar clock's 6% bonus becomes "sure of its way": it then helps only where a convoy would be lost. Is that right? | Yes, fold it in · Keep the bonus as well | **Yes, fold it in** |
+| `wf-who` | Do other factions' caravans lose their way too? | Ours only · Everyone's, so traders and raiders arrive later at night | **Everyone's** |
+| `wf-beacon-reach` | How far does a beacon reach? | By our radio physics, to a radio aboard · A fixed number of tiles | **By our radio physics, to a radio aboard**: for slice 2 |

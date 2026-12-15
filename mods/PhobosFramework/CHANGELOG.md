@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.715.0] - 2026-12-15 - Draft
+
+One setting is new: Travellers can lose their way in the dark, on. Slice 1 of way-finding (WF1 to WF6 and WF12 of
+docs/development/way-finding.md; the owner's cards of 15 Dec 2026: wf-go, wf-known-way, wf-ground, wf-who). With D'thorga Signals and Society
+0.493.0, the pulsar clock becomes one of the things that keep a caravan on its way.
+
+### Added
+
+- **Caravans can lose their way in the dark.** A caravan crossing the world map after sunset, off a road or river, with nothing to steer
+  by, goes up to 15% slower: in full on open ground (desert, tundra, ice), half elsewhere. Everyone's caravans do, so others arrive a
+  little later at night too. Its pane says "Finding its way in the dark" while it lasts, and its arrival time counts it.
+- **Ground your caravans crossed in the last year is known**, so nothing is lost there; ground not crossed for a year is forgotten.
+- **A convoy's logbook notes a night it felt its way in the dark.**
+- **A new setting, Travellers can lose their way in the dark**, on by default, in D'thorga Framework's settings under Territory.
+
+### For modders
+
+- WayFinding.AddSureSource lets a mod name what makes a caravan sure of its way (a radio fix, a beacon); the figures are the rules Def
+  PhobosFramework_WayFinding.
+
+### Save compatibility
+
+- Safe to add mid-game: known ground starts empty and fills as your caravans travel. It is saved with the world (two bytes a tile).
+
 ## [0.714.1] - 2026-12-15 - Draft
 
 No setting is new or changed. The owner's choice of 15 Dec 2026, made with D'thorga Signals and Society's 0.491.0 (its record:

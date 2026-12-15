@@ -1,6 +1,6 @@
 # The in-game guide: our player guide, opened from the thing in front of you (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing is built. Eight question cards wait on the Decisions page (`ig-*`); the build waits for
+**Status (15 Dec 2026):** design only; nothing is built. The owner answered all eight cards the same day (below); the build waits for
 the owner's go.
 
 ## Read this first
@@ -71,7 +71,7 @@ flowchart LR
 | IG11 | **Coverage report** | Lists every player-facing Def of ours (buildings, items, vehicles, research, work types) whose page and section no covers line names. A report first; a gate failure once coverage is whole (card `ig-coverage-gate`). | phobos-modkit `guide coverage` |
 | IG12 | **Stale-page report** | Lists pages whose covered Defs or folders changed in commits after the page's own last change, with the commits. Shown on a Companion page as a to-do list. Strictness is card `ig-stale-check`. | phobos-modkit `guide stale`; a Companion page |
 | IG13 | **Link check** | Every link between pages, and every section a covers line names, must exist. `check-doc-links.py` already checks anchors; the covers line joins it. | the gate |
-| IG14 | **Learning Helper lessons** (if chosen) | A `ConceptDef` per complex machine, offered the first time one appears in the colony, linking to its page. Veterans often switch the Learning Helper off, so it is only an extra door. | card `ig-learning-helper` |
+| IG14 | **Learning Helper lessons** (the owner's yes) | A `ConceptDef` per complex machine, offered the first time one appears in the colony, linking to its page. Veterans often switch the Learning Helper off, so it is only an extra door. | card `ig-learning-helper` |
 
 ## What players already have, and what this adds
 
@@ -92,22 +92,31 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 1. **The guide itself**: IG1 to IG6, IG9, with covers lines on the pages that have the most complex machines first (radio, radar,
    vehicles, medical).
 2. **The checks**: IG11 to IG13 in phobos-modkit, and the Companion page for stale pages.
-3. **More doors**: IG7, IG8, and IG14 if the owner chooses it.
+3. **More doors**: IG7, IG8, IG14 (the owner's yes) and IG15, the Guide gizmo.
 4. **Different from vanilla**: IG10, page by page as each is next touched.
 
 **What a next game needs** (the shared rule): the covers line, the generator's parsing and both checks are game-free. A next game
 needs its own renderer (as `games/rimworld/guide.py`), its own window, and its own idea of a "player-facing" thing for the coverage
 report.
 
-## Open questions (cards on the Decisions page)
+## The owner's answers (15 Dec 2026, by card)
 
-| Card | Question | Agent's lean |
+| Card | Question | Answer |
 | --- | --- | --- |
-| `ig-ways-in` | Which ways in come first? | Key press, info-card button and the searchable window; no gizmo |
-| `ig-gizmo` | A Guide gizmo on our most complex machines as well? | No, while the key and button serve |
-| `ig-in-world` | May the guide window name our mods? | Yes: it is outside the world, like the News window |
-| `ig-how-much` | How much of the guide goes in? | Every page but those about our own work |
-| `ig-name` | What is the window called? | D'thorga Guide |
-| `ig-learning-helper` | Lessons in the game's Learning Helper too? | Yes, in slice 3, for the dozen most complex machines |
-| `ig-coverage-gate` | Does missing coverage fail the gate? | Yes, once coverage is whole; a report until then |
-| `ig-stale-check` | How strict is the stale-page check? | A report and a Companion to-do list, never a gate failure |
+| `ig-ways-in` | Which ways in come first? | **Key press, info-card button and a searchable window** |
+| `ig-gizmo` | A Guide gizmo on our most complex machines as well? | **Yes, on the dozen most complex**: "We might need to investigate some method of either hiding gizmos under other gizmos, merging gizmos of similar functionality together with minimal loss of features, or some mix thereof. I have been considering this for sometime anyway." |
+| `ig-in-world` | May the guide window name our mods? | **Yes: it is outside the world.** Text on things and in lessons stays in-world |
+| `ig-how-much` | How much of the guide goes in? | **Every page but those about our own work** |
+| `ig-name` | What is the window called? | **D'thorga Guide** |
+| `ig-learning-helper` | Lessons in the game's Learning Helper too? | **Yes, later (slice 3), for the dozen most complex machines** |
+| `ig-coverage-gate` | Does missing coverage fail the gate? | **Yes, once coverage is whole**; a report until then |
+| `ig-stale-check` | How strict is the stale-page check? | **A report and a Companion to-do list**, never a gate failure |
+
+**What the answers change** (agent's reading):
+
+- **IG15, a Guide gizmo** on the dozen most complex machines (radar console, radio desk, relay mast, vehicles and the like) joins
+  slice 3. It waits on the owner's wider study of grouping or merging gizmos ([gizmo-crowding.md](gizmo-crowding.md)), and is built
+  to fit what that study settles rather than as one more button on its own: the study proposes a small "?" in the corner of the
+  machine's main button, taking no tile (GB7, card `gz-guide`).
+- The other seven answers match the design as written: IG5 to IG7 come first; IG14 is in slice 3; IG11 becomes a gate failure once
+  every player-facing Def has its page; IG12 stays a report.

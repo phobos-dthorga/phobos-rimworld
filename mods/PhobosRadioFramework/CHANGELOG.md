@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.493.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.715.0. The owner's card wf-clock of 15 Dec 2026 ("Yes, fold it in";
+docs/development/way-finding.md, WF6).
+
+### Changed
+
+- **The pulsar clock keeps a caravan on its way, instead of making it 6% faster.** A caravan in touch with home by radio, with a
+  telescope's clock running, never loses its way in the dark. It no longer speeds a caravan along a road by day, where nobody was lost.
+
 ## [0.492.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.714.0. The rest of slice 3 of factions that plan their attacks (FA32, FA33,

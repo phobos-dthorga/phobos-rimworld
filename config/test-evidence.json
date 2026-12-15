@@ -743,6 +743,7 @@
     "2567": ["radio.mast-weather"],
     "2568": ["vehicles.camp-warmed"],
     "2574": {"parts": {"closed by order": [{"key": "vehicles.cabin-room-closed", "variant": "order"}], "opened": [{"key": "vehicles.cabin-room-opened", "variant": "same-plan"}], "the empty cabin closes": [{"key": "vehicles.cabin-room-closed", "variant": "empty"}]}},
+    "2581": ["world.lost-way"],
     "2580": {"parts": {"the plan stands down": ["world.attack-plan-spoiled"], "a wrong is kept": [{"key": "framework.colony-wrong-noted", "variant": "TownAttacked"}]}},
     "2575": {"parts": {"the colony learns of it": [{"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayGatherPictured"}]}},
     "2576": {"parts": {"their net heard": ["radio.plan-net-heard", {"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayTownNetHeard"}], "a raid's net names the home": [{"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayRaidNetOverheard"}]}},

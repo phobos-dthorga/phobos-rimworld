@@ -69,6 +69,15 @@ whip antenna on the cab.
 **A worked example of the whole network**: [setting up a supply network](supply-network.md). **Vehicles follow a leader, run loops and
 fly rounds by themselves** turns it all off.
 
+## Finding the way in the dark
+
+**A caravan off a road after sunset can lose its way**, everyone's as well as yours: up to 15% slower on open ground (desert, tundra, ice),
+half that elsewhere. Its pane says so while it lasts, and its arrival time counts it.
+
+- **Nothing is lost by day, along a road or river, or on ground your caravans crossed in the last year.**
+- **A caravan in touch with home by radio, with a telescope's pulsar clock running, never loses its way.**
+- **Turn it off** with **Travellers can lose their way in the dark** in D'thorga Framework's settings.
+
 ## Supply runs
 
 **A truck that takes the route kit can run supplies on its own.** **Plan a supply run** (on the map or the world map) and pick its

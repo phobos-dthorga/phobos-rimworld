@@ -106,345 +106,6 @@
       "asked": "2026-12-15"
     },
     {
-      "id": "wf-go",
-      "question": "Way-finding (convoys and aircraft that lose time in the dark with nothing to steer by): may it be built, in what order, and with its setting on?",
-      "context": "docs/development/way-finding.md, asked for by your card rc-beacon (\"Build way-finding first\"). A convoy off a road, in the dark, on ground the colony has not crossed, with no beacon, clock or navigation set, goes up to 15% slower; the arrival time shows it before setting off. Graded low risk (hours, never things or people), so by the shared rule its own setting starts on: \"Travellers can lose their way in the dark\".",
-      "options": [
-        {
-          "id": "slices-on",
-          "label": "Three slices in order, setting on",
-          "detail": "1: the rule, convoys and known ground, with the pulsar clock folded in. 2: the beacon at a mast. 3: aircraft read the rule and home on a beacon."
-        },
-        {
-          "id": "all-on",
-          "label": "All at once, setting on",
-          "detail": "The same, as one piece of work."
-        },
-        {
-          "id": "slices-off",
-          "label": "Slices, setting off",
-          "detail": "As the first, but the player switches it on."
-        },
-        {
-          "id": "not-yet",
-          "label": "Not yet",
-          "detail": "The record stays a design."
-        }
-      ],
-      "lean": "slices-on",
-      "why": "Each slice works by itself and can be tried in play before the next; the risk is low and the loss is shown before a trip starts, so on by default follows the shared rule.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wf-known-way",
-      "question": "Does ground the colony has crossed stay known, so a convoy never loses its way there again?",
-      "context": "Row WF5 of docs/development/way-finding.md: one bit per world tile, set when a caravan or vehicle of yours enters it, saved (about 37 KB for a large world).",
-      "options": [
-        {
-          "id": "for-good",
-          "label": "Yes, for good",
-          "detail": "Once crossed, always known."
-        },
-        {
-          "id": "fading",
-          "label": "Yes, fading after a year unvisited",
-          "detail": "Ground not crossed for a year is forgotten: needs a date per tile, not a bit (about 1.2 MB for a large world)."
-        },
-        {
-          "id": "no",
-          "label": "No: roads, rivers and aids only",
-          "detail": "Nothing is remembered."
-        }
-      ],
-      "lean": "for-good",
-      "why": "Cheapest and plainest; a crew that has driven a route knows it, and the world's landmarks do not move.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wf-ground",
-      "question": "Does the land itself help a convoy keep its way in the dark?",
-      "context": "Row WF3 of docs/development/way-finding.md. Hills and trees give landmarks at night; open desert, tundra and ice give none.",
-      "options": [
-        {
-          "id": "open-full",
-          "label": "Open ground in full, the rest at half",
-          "detail": "Desert, extreme desert, tundra, ice sheet and sea ice take the whole loss; other ground half of it."
-        },
-        {
-          "id": "alike",
-          "label": "All ground alike",
-          "detail": "The whole loss anywhere off a road or river."
-        },
-        {
-          "id": "open-only",
-          "label": "Open ground only",
-          "detail": "Only open ground loses time; everywhere else is free."
-        }
-      ],
-      "lean": "open-full",
-      "why": "It matches the real difficulty (the Long Range Desert Group's need for a sun compass in open desert) and keeps the loss small where the land shows the way.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wf-clock",
-      "question": "The pulsar clock now makes a caravan in radio touch with home 6% faster. Should that become \"sure of its way\" under way-finding?",
-      "context": "Row WF6 of docs/development/way-finding.md. The bonus was written as \"they go straighter\": way-finding is that same idea seen from the other side. Folded in, the clock takes away the dark's loss on trackless ground, and no longer speeds a convoy on a road in daylight, where nobody was lost.",
-      "options": [
-        {
-          "id": "fold",
-          "label": "Yes, fold it in",
-          "detail": "The clock is one of the things that make a traveller sure; the 6% bonus goes."
-        },
-        {
-          "id": "both",
-          "label": "Keep the bonus as well",
-          "detail": "The 6% stays everywhere, and the clock also makes a traveller sure."
-        }
-      ],
-      "lean": "fold",
-      "why": "Two models of one idea would count it twice; folded in, it is honest about when a convoy was lost.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wf-who",
-      "question": "Do other factions' caravans lose their way in the dark too?",
-      "context": "Row WF12 of docs/development/way-finding.md. Traders, visitors and raiders crossing the world map use the same step cost.",
-      "options": [
-        {
-          "id": "ours",
-          "label": "Ours only",
-          "detail": "Only the player's caravans, vehicles and aircraft."
-        },
-        {
-          "id": "everyone",
-          "label": "Everyone's",
-          "detail": "Others' caravans lose the same time at night, so they arrive a little later."
-        }
-      ],
-      "lean": "ours",
-      "why": "Others' caravans mostly travel unseen, and their timing feeds the storyteller; changing it touches more than it shows. It can follow.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wf-beacon-reach",
-      "question": "How far does a radio beacon at a relay mast reach?",
-      "context": "Row WF10 of docs/development/way-finding.md (RC12 of rtg-carried.md).",
-      "options": [
-        {
-          "id": "physics",
-          "label": "By our radio physics, to a radio aboard",
-          "detail": "The beacon's power, the mast's height and the ground decide it, as for calls; a traveller with no radio aboard gets nothing. Cached each hour per traveller."
-        },
-        {
-          "id": "tiles",
-          "label": "A fixed number of tiles",
-          "detail": "Simpler: every traveller within, say, 15 tiles, radio or not."
-        }
-      ],
-      "lean": "physics",
-      "why": "It is how a real beacon works, it uses physics we already run and cache, and it makes the radio aboard matter.",
-      "from": "docs/development/way-finding.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-ways-in",
-      "question": "Which ways into the in-game guide come first?",
-      "context": "Rows IG6 to IG8 of docs/development/in-game-guide.md. Every way in opens the page at the thing's gotchas.",
-      "options": [
-        {
-          "id": "key-button-window",
-          "label": "Key press, info-card button and a searchable window",
-          "detail": "Select a thing and press a rebindable key; a small Guide button on the info card of our things; one window to browse and search every page."
-        },
-        {
-          "id": "key-window",
-          "label": "Key press and the window only",
-          "detail": "Leaves the info card alone: no Harmony patch at all."
-        },
-        {
-          "id": "gizmo-window",
-          "label": "A gizmo and the window",
-          "detail": "A Guide button on every selected thing of ours, beside its other buttons. Most visible, most crowded."
-        }
-      ],
-      "lean": "key-button-window",
-      "why": "The key suits keyboard play and costs no screen space; the info card is where veterans already look; neither adds to a crowded gizmo bar.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-gizmo",
-      "question": "Should our most complex machines also carry a Guide gizmo?",
-      "context": "Row IG6 of docs/development/in-game-guide.md. With about 360 mods the gizmo bar is often full already.",
-      "options": [
-        {
-          "id": "no",
-          "label": "No",
-          "detail": "The key press and the info-card button serve."
-        },
-        {
-          "id": "complex-only",
-          "label": "Yes, on the dozen most complex",
-          "detail": "Radar console, radio desk, relay mast, vehicles and the like, with a setting to hide it."
-        },
-        {
-          "id": "all",
-          "label": "Yes, on everything of ours",
-          "detail": "Every building, item and vehicle, with a setting to hide it."
-        }
-      ],
-      "lean": "no",
-      "why": "The key and the info-card button reach the same page without taking a slot; a gizmo can be added later for any machine players miss it on.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-in-world",
-      "question": "May the in-game guide name our mods and speak about settings?",
-      "context": "The in-world rule (5 Nov 2026) keeps text in play free of mod names and implementation talk. docs/development/in-game-guide.md, Read this first.",
-      "options": [
-        {
-          "id": "outside",
-          "label": "Yes: it is outside the world",
-          "detail": "Like the News window. Pages may say 'Part of D'thorga Signals and Society' and name settings by their labels. Text on things and in lessons stays in-world."
-        },
-        {
-          "id": "in-world",
-          "label": "No: in-world words only",
-          "detail": "The generator strips mod names and setting talk from every page; settings are described as what they do."
-        }
-      ],
-      "lean": "outside",
-      "why": "The guide is a window outside play, like the News and settings windows, which already name mods; tooltips and lessons on things stay in-world.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-how-much",
-      "question": "How much of the player guide goes into the game?",
-      "context": "docs/player-guide has 55 pages, about 9,800 lines. Section 'Pages that stay on the web' of docs/development/in-game-guide.md.",
-      "options": [
-        {
-          "id": "all-but-ours",
-          "label": "Every page but those about our own work",
-          "detail": "Leaves out tested-in-game.md and anything about GitHub, uploads or building from source."
-        },
-        {
-          "id": "gotchas-tables",
-          "label": "Only each page's gotchas and tables",
-          "detail": "Short and quick to read; the rest stays on the web, with a button to it."
-        }
-      ],
-      "lean": "all-but-ours",
-      "why": "Text costs nothing while the window is closed and less than a megabyte when open (an estimate); a trimmed copy would leave players a page short exactly when they need it.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-name",
-      "question": "What is the guide window called?",
-      "context": "The brand rule names things players see 'D'thorga <Plain Word>'. docs/development/in-game-guide.md, row IG5.",
-      "options": [
-        {
-          "id": "dthorga-guide",
-          "label": "D'thorga Guide",
-          "detail": "Matches D'thorga Framework and D'thorga Companion."
-        },
-        {
-          "id": "guide",
-          "label": "Guide",
-          "detail": "Plain; it sits in the Framework's windows, so its owner is clear from there."
-        }
-      ],
-      "lean": "dthorga-guide",
-      "why": "It follows the brand rule, and a player who sees it can search for it.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-learning-helper",
-      "question": "Should our complex machines also get lessons in the game's own Learning Helper?",
-      "context": "Row IG14 of docs/development/in-game-guide.md. Many veteran players switch the Learning Helper off.",
-      "options": [
-        {
-          "id": "slice-3",
-          "label": "Yes, later (slice 3), for the dozen most complex",
-          "detail": "Offered the first time one appears in the colony, linking to its page."
-        },
-        {
-          "id": "no",
-          "label": "No",
-          "detail": "The key, the button and the window are enough."
-        },
-        {
-          "id": "all",
-          "label": "Yes, for every machine of ours",
-          "detail": "Thorough, but many lessons for players who keep it on."
-        }
-      ],
-      "lean": "slice-3",
-      "why": "It is RimWorld's own way to say 'you just met something new', and costs one small Def per machine; the guide stays the main door either way.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-coverage-gate",
-      "question": "Should a player-facing Def with no guide page fail the gate?",
-      "context": "Row IG11 of docs/development/in-game-guide.md: the coverage report.",
-      "options": [
-        {
-          "id": "once-whole",
-          "label": "Yes, once coverage is whole",
-          "detail": "A report until every Def has its page; then a new Def with none fails the gate."
-        },
-        {
-          "id": "report",
-          "label": "Never: a report only",
-          "detail": "Shown in the gate's output and on a Companion page."
-        },
-        {
-          "id": "now",
-          "label": "Yes, from the start",
-          "detail": "Every existing Def needs its page before the gate passes again."
-        }
-      ],
-      "lean": "once-whole",
-      "why": "A report first lets the pages catch up; after that, a gate failure is what keeps a new machine from arriving with no page.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "ig-stale-check",
-      "question": "How strict should the stale-page check be?",
-      "context": "Row IG12 of docs/development/in-game-guide.md: pages whose Defs or code changed after the page did.",
-      "options": [
-        {
-          "id": "report",
-          "label": "A report and a Companion to-do list",
-          "detail": "Never blocks a commit."
-        },
-        {
-          "id": "gate-after",
-          "label": "A gate failure after a number of commits",
-          "detail": "A page left behind for, say, 10 commits touching its Defs fails the gate."
-        },
-        {
-          "id": "none",
-          "label": "No stale check",
-          "detail": "Rely on the rule that a change updates its chapter in the same commit."
-        }
-      ],
-      "lean": "report",
-      "why": "Many code changes alter nothing a player reads, so a failing gate would mostly be noise; a to-do list in Companion keeps it in view without blocking work.",
-      "from": "docs/development/in-game-guide.md",
-      "asked": "2026-12-15"
-    },
-    {
       "id": "fa-plan-aim",
       "question": "When a planned raid comes for a prize or from hunger, where should its raiders go first?",
       "context": "Slice 3, step 4 of docs/development/faction-attacks.md (FA18, FA119). The raid's aims now go through one step, in a stated order (Signals and Society 0.494.0): a jammer they fixed first, then what their satellite pictured. A plan's own aim would be third. Today their raiders who got away carry home only how rich the home was, not where its stores are, so an aim also needs them to remember where they saw the stores, from the next raid on. Your storyteller still picks the raid, its size and its time.",
@@ -473,6 +134,214 @@
       "lean": "stores-then-assault",
       "why": "It is the aim the jammer hunt already uses, so it reuses the same raiders' orders and changes only where they go first, which stays inside the storyteller rule; hiding or moving the stores then really helps.",
       "from": "docs/development/faction-attacks-slice-3-handoff.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-approach",
+      "question": "How should our mods cut the buttons they put on a selected thing's bar?",
+      "context": "docs/development/gizmo-crowding.md, GB1 and GB5. Our code makes 315 buttons; a flying aircraft can show 25 to 30 of ours at once, a radio station 15. Two of your mods (LFS UI Rethemed Main Bar and Notifications) already patch the bar itself, so every option works inside our own buttons.",
+      "options": [
+        {
+          "id": "folders",
+          "label": "Folders, one per family",
+          "detail": "One tile per family (Switches, Errands, Radio room, Workshop...); a click opens a menu keeping every button's icon, tick and greyed reason, with a count in the corner. The main action, Stops and emergencies stay on the bar."
+        },
+        {
+          "id": "right-click",
+          "label": "Right-click extras on main buttons",
+          "detail": "Left click does the usual thing; right click lists the rest, as vanilla's hide-zone toggles do. Fewest tiles, but players must know to right-click."
+        },
+        {
+          "id": "strip",
+          "label": "Our own pop-out strip",
+          "detail": "One 'D'thorga' tile opens a row of full-size buttons above the bar. Looks like today's buttons, but it is a small window of our own drawing, with more to build and keep working beside the LFS restyle."
+        },
+        {
+          "id": "squeeze-only",
+          "label": "Only vanilla's squeeze",
+          "detail": "Mark our minor buttons shrinkable: past two rows vanilla draws them as small icons without labels. Free, but nothing is folded."
+        }
+      ],
+      "lean": "folders",
+      "why": "A folder keeps everything in view, greyed with its reason, costs one click, needs no patch on the bar, and is the pattern players already know from our own camp sides and jam mode.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-per-item",
+      "question": "Should buttons we make one per held item become one button with a list?",
+      "context": "docs/development/gizmo-crowding.md, GB2. Today a bookcase shows a Tapes button per wallet and a Papers button per folder; a convoy in town shows one per shop, cargo, affair, code book and mailbag; a convoy one Repair per vehicle. These have no upper limit.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, one button each",
+          "detail": "Tapes, Papers, Business in town, Repair: each opens its list or window at that place."
+        },
+        {
+          "id": "over-three",
+          "label": "Only past three",
+          "detail": "Up to three stay as separate buttons; a fourth folds them all."
+        },
+        {
+          "id": "no",
+          "label": "No, keep them separate",
+          "detail": "One click per item, as now."
+        }
+      ],
+      "lean": "yes",
+      "why": "These are the only buttons with no upper limit, and a list loses nothing: each item is still one click inside, with its reason when it cannot be used.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-on-the-bar",
+      "question": "Which of our buttons stay on the bar, outside any folder?",
+      "context": "docs/development/gizmo-crowding.md, GB3.",
+      "options": [
+        {
+          "id": "five-rules",
+          "label": "Main action, Stops, emergencies, hotkeys and pins",
+          "detail": "Take off, Fly to, Land, Set up; the Stop of anything running; Put out fire, Salvo, Dive, Pop smoke, Medevac; anything with a hotkey; whatever the player pins."
+        },
+        {
+          "id": "pins-only",
+          "label": "Only what the player pins",
+          "detail": "Everything starts folded; the player builds their own bar."
+        },
+        {
+          "id": "most-used",
+          "label": "Main action and Stops only",
+          "detail": "Emergencies go in folders too: the smallest bar."
+        }
+      ],
+      "lean": "five-rules",
+      "why": "A Stop or Land lost in a folder in a crisis is worse than a crowded bar; the rest can wait one click.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-player-choice",
+      "question": "How much say does the player get over the folding?",
+      "context": "docs/development/gizmo-crowding.md, GB4. Kept in the mod's settings, never in the save.",
+      "options": [
+        {
+          "id": "pins-and-switch",
+          "label": "Pins plus one on/off setting",
+          "detail": "Right-click a folded button to keep it on the bar (per kind of button); one setting, 'Fold our buttons into groups', on by default."
+        },
+        {
+          "id": "switch-only",
+          "label": "The on/off setting only",
+          "detail": "No pins: folded or not."
+        },
+        {
+          "id": "editor",
+          "label": "A full editor window",
+          "detail": "A settings page listing every button and family, to fold, pin or move each. Most control, most to build."
+        }
+      ],
+      "lean": "pins-and-switch",
+      "why": "Pinning where the button is (right-click in the folder) is quicker than a settings page, and the switch lets anyone have today's layout back.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-shrink",
+      "question": "Should our minor buttons also use vanilla's squeeze to small icons when the bar overflows?",
+      "context": "docs/development/gizmo-crowding.md, GB6. Vanilla draws 'shrinkable' buttons as 36-pixel icons without labels once the bar passes two rows; only abilities use it today.",
+      "options": [
+        {
+          "id": "setting-off",
+          "label": "As a setting, off by default",
+          "detail": "Players who want a tighter bar switch it on."
+        },
+        {
+          "id": "on",
+          "label": "Always on",
+          "detail": "Minor buttons squeeze whenever the bar overflows."
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Folders do the work; labels always show."
+        }
+      ],
+      "lean": "setting-off",
+      "why": "Icons without labels are hard to read, so it should be a choice rather than the default; it costs nothing to offer.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-guide",
+      "question": "Where does the Guide button go on our most complex machines?",
+      "context": "docs/development/gizmo-crowding.md, GB7; in-game guide IG15 (your yes for the dozen most complex machines).",
+      "options": [
+        {
+          "id": "corner",
+          "label": "A small '?' in the corner of the main button",
+          "detail": "Takes no tile: drawn by our own button, as VE Framework draws its auto-use toggle."
+        },
+        {
+          "id": "in-folder",
+          "label": "First entry in the machine's first folder",
+          "detail": "No new tile, but one click deeper."
+        },
+        {
+          "id": "own-tile",
+          "label": "Its own tile",
+          "detail": "Most visible; one more button on the bar."
+        }
+      ],
+      "lean": "corner",
+      "why": "It is always one click, takes no room, and the key press and info-card button stay as the other ways in.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-storage",
+      "question": "On every storage building, should our three permission toggles become one 'Who may take' button?",
+      "context": "docs/development/gizmo-crowding.md, GB3. Belts may take (Factory), vehicles may load and unload (Vehicles) sit on every shelf in the game, vanilla's and other mods', beside their buttons.",
+      "options": [
+        {
+          "id": "one-button",
+          "label": "One button with three ticks",
+          "detail": "Its corner count shows how many are on."
+        },
+        {
+          "id": "keep",
+          "label": "Keep three toggles",
+          "detail": "One click each, as now."
+        }
+      ],
+      "lean": "one-button",
+      "why": "They sit on other mods' things on every map, where our crowd costs others most; ticks in a menu keep each state visible.",
+      "from": "docs/development/gizmo-crowding.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "gz-first-slice",
+      "question": "Which things get folding first?",
+      "context": "docs/development/gizmo-crowding.md, Slices.",
+      "options": [
+        {
+          "id": "vehicles",
+          "label": "Vehicles",
+          "detail": "Aircraft and trucks: the most crowded (22 to 30 of ours). With the folder, pins and per-item lists."
+        },
+        {
+          "id": "world-map",
+          "label": "Convoys on the world map",
+          "detail": "Towns and relay masts: no upper limit today."
+        },
+        {
+          "id": "radio",
+          "label": "Radio stations",
+          "detail": "15 or 16 buttons, mostly windows."
+        }
+      ],
+      "lean": "vehicles",
+      "why": "Vehicles are where a lost Land or Stop matters most, and they carry the folder machinery everything after reuses.",
+      "from": "docs/development/gizmo-crowding.md",
       "asked": "2026-12-15"
     }
   ]

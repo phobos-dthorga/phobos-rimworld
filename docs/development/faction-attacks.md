@@ -18,8 +18,8 @@ becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting
 built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3"; [as built](#slice-3-steps-2-to-5-as-built-15-dec-2026)):
 D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning of a plan (FA32, FA33), the threats it knows of and each
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
-the gathering town spoiling its plan (FA29, FA36, until slice 4). One card waits: `fa-plan-aim` (where a plan's raiders go first). Everything
-else waits for the owner's go.
+the gathering town spoiling its plan (FA29, FA36, until slice 4). Card `fa-plan-aim` is answered (owner's choice, 15 Dec 2026: "Go for the
+stores, then assault"); building it is the next step of slice 3. Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -752,9 +752,12 @@ attacks overnight slices" under the owner's go for the next several slices.
   keep the world's wars, and the list with it.
 - **One aiming step** (step 4; FA119) [A]: `RaidAims` in Signals and Society asks the jammer hunt, then the satellite's picture, in that order,
   from one letter postfix and one postfix on the raid's execution, in place of four patches ordered by Harmony priority. Nothing changes in play.
-  The code guard `raid-aims` refuses a new patch of the raid's execution by name elsewhere. **FA18's aim waits for card `fa-plan-aim`**: today
-  raiders carry home how rich a home was, not where its stores are, and whether they go for the stores or take and leave changes the raid
-  enough to be the owner's.
+  The code guard `raid-aims` refuses a new patch of the raid's execution by name elsewhere. **FA18's aim: owner's choice, card `fa-plan-aim`, 15 Dec
+  2026: "Go for the stores, then assault"** (not built yet). A planned raid's raiders make first for the stores their people saw (food and
+  fuel when it comes from hunger; the richest stores for a prize), as raiders go for a fixed jammer today, then go on with their assault.
+  It is the third aim in `RaidAims`, after the jammer hunt and the satellite's picture. It needs survivors to remember where they saw the
+  stores, not only how rich the home was, from the next raid on; a save from before holds no such places, so the first raid after it aims
+  at nothing new. The storyteller still picks the raid, its size and its time.
 - **Spoiling a plan, until slice 4** (step 5; FA29, FA36) [A, the hand-off's interim]: when the colony's people come to a hostile town (its map
   is made, `WorldObjectComp_PhobosRaidAccounts.PostMapGenerate`, no Harmony), every plan afoot from it stands down, told if known, and the attack
   is a wrong in the ledger of the colony's wrongs (`TownAttacked`, appended), so it may be the cause of their next plan (FA12). Means lost

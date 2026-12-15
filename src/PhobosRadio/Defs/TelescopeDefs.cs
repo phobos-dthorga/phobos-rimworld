@@ -157,11 +157,10 @@ public class TelescopeRulesDef : Def
     public FloatRange oddVisitDays = new(4f, 12f);
     public float oddFriendlyChance = 0.5f;
 
-    /// <summary>What the pulsar clock does: the share of the radar's doubt about numbers that is left, the nights of logging a pirate station it saves, and how much sooner a caravan in touch by
-    /// radio moves on.</summary>
+    /// <summary>What the pulsar clock does: the share of the radar's doubt about numbers that is left, the nights of logging a pirate station it saves. A caravan in touch by
+    /// radio is sure of its way (way-finding, Radio 0.493.0), which needs no figure here.</summary>
     public float clockBlurShare = 0.5f;
     public int clockNightsSaved = 1;
-    public float clockCaravanShare = 0.06f;
 
     /// <summary>The mean time between two requests by a friendly faction for time on a telescope, in days, what it gives them, and how many hours of listening it takes.</summary>
     public float guestDays = 24f;

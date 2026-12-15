@@ -111,6 +111,10 @@ public class FrameworkSettings : ModSettings
     public bool factionsHoldLand = true;
     /// <summary>Territory shaded on the world map (TE8): on from the start, the owner's card T4. The same switch as the world map's button.</summary>
     public bool showTerritory = true;
+    /// <summary>Caravans lose pace in the dark with nothing to steer by (WorldMap/WayFinding; docs/development/way-finding.md, Framework 0.715.0). On by
+    /// default: graded low by the record, as only hours are lost and the arrival time shows them; the owner's card wf-go. Off, nobody loses their way and
+    /// known ground is not marked; what is marked stays saved.</summary>
+    public bool travellersLoseWay = true;
     /// <summary>How opaque the territory picture's shading is (TE8), from a tenth to six tenths: a choice of presets.</summary>
     public float territoryShading = 0.3f;
     /// <summary>What other factions send when asked can be shot down on the way (Skies/; the owner, 4 and 5 Dec 2026; docs/development/faction-dispatches.md, FD20). Off by default: graded
@@ -274,6 +278,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref landShapesRunningWorlds, "PhobosFramework_LandShapesRunningWorlds", false);
         Scribe_Values.Look(ref factionsHoldLand, "PhobosFramework_FactionsHoldLand", true);
         Scribe_Values.Look(ref showTerritory, "PhobosFramework_ShowTerritory", true);
+        Scribe_Values.Look(ref travellersLoseWay, "PhobosFramework_TravellersLoseWay", true);
         Scribe_Values.Look(ref territoryShading, "PhobosFramework_TerritoryShading", 0.3f);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
@@ -319,7 +324,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.714.1";
+    public const string ModVersion = "0.715.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -495,6 +500,9 @@ public class FrameworkMod : SettingsBookMod
         if (!Settings.factionsHoldLand) report.Off(territory, "setting");
         else if (WorldMap.Territory.StandsDown) report.Off(territory, "RimPacts keeps its own");
         else report.On(territory + (Settings.showTerritory ? "" : " (the picture hidden)"));
+        const string way = "caravans can lose their way in the dark";
+        if (Settings.travellersLoseWay) report.On(way);
+        else report.Off(way, "setting");
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
         if (Settings.helpersShotDown) report.On(shotDown);
         else report.Off(shotDown, "setting");
@@ -653,6 +661,8 @@ public class FrameworkMod : SettingsBookMod
                     shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
             list.Outdent();
         }
+        list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,
+            "PhobosFramework_SettingTravellersLoseWayDesc".Translate(WorldMap.PhobosWayFindingRulesDef.Current.maxLoss.ToStringPercent().Named("SHARE")));
 
         list.Section("PhobosFramework_SectionSkies".Translate());
         list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());

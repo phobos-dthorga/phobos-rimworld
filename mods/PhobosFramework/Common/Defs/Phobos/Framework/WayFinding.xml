@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Way-finding (Framework 0.715.0; docs/development/way-finding.md, WF1 to WF5, the owner's cards of 15 Dec 2026). One Def; the first loaded wins,
+       so another mod may patch these. A caravan stepping across a tile in the dark, off a road or river, on ground the colony has not crossed in
+       knownDays, with nothing to steer by, loses up to maxLoss of its pace: in full on open ground, landmarkShare of it elsewhere. maxLoss is
+       authored (the aircraft's 15% for a wandering track); no source read gives one for convoys. The open ground is an agent default. -->
+  <Phobos.Framework.WorldMap.PhobosWayFindingRulesDef>
+    <defName>PhobosFramework_WayFinding</defName>
+    <label>way-finding</label>
+    <maxLoss>0.15</maxLoss>
+    <landmarkShare>0.5</landmarkShare>
+    <knownDays>60</knownDays>
+    <openGround>
+      <li>Desert</li>
+      <li>ExtremeDesert</li>
+      <li>Tundra</li>
+      <li>IceSheet</li>
+      <li>SeaIce</li>
+    </openGround>
+  </Phobos.Framework.WorldMap.PhobosWayFindingRulesDef>
+</Defs>

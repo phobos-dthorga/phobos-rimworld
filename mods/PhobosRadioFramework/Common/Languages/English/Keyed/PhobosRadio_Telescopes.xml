@@ -89,7 +89,6 @@
   <PhobosRadioTelescope_GuestGone>no telescope is free for them, or they are no friends of ours any more</PhobosRadioTelescope_GuestGone>
   <PhobosRadioTelescope_Printed>{NAME} has printed a picture: {FIND}.</PhobosRadioTelescope_Printed>
   <PhobosRadioTelescope_PrintInspect>{FIND}. Found by {PAWN}.</PhobosRadioTelescope_PrintInspect>
-  <PhobosRadioTelescope_ClockPace>The pulsar clock, by radio</PhobosRadioTelescope_ClockPace>
   <PhobosRadioTelescope_QuietNone>none</PhobosRadioTelescope_QuietNone>
   <PhobosRadioTelescope_QuietAlways>all day</PhobosRadioTelescope_QuietAlways>
   <PhobosRadioTelescope_QuietFromTo>{FROM} h to {TO} h</PhobosRadioTelescope_QuietFromTo>

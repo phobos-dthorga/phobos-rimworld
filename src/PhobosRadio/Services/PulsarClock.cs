@@ -1,5 +1,3 @@
-using System.Text;
-using HarmonyLib;
 using Phobos.Framework.Persistence;
 using RimWorld;
 using RimWorld.Planet;
@@ -10,7 +8,7 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// What the pulsar clock is good for (Radio 0.193.0; docs/development/radio-huge-telescopes.md, HT5 and HT6): four beats of the sky that nobody can jam. Radar and the search for hidden stations
-/// measure finer by it, and caravans in touch by radio always know where they are, so they go straighter.
+/// measure finer by it, and caravans in touch by radio always know where they are, so they never lose their way in the dark (way-finding).
 /// </summary>
 public static class PulsarClock
 {
@@ -36,22 +34,19 @@ public static class PulsarClock
 }
 
 /// <summary>
-/// A caravan that the clock guides moves on a little sooner. A postfix, since the game works the pace of a caravan out in this one place and keeps no list of factors.
-/// Cost: with no telescope, one count read each time the game works a pace out.
+/// A caravan the clock guides is sure of its way (Radio 0.493.0; docs/development/way-finding.md, WF6; the owner's card wf-clock of 15 Dec 2026,
+/// "Yes, fold it in"). It was a flat 6% faster pace from Radio 0.193.0; under way-finding it takes away only what a caravan loses in the dark with
+/// nothing to steer by, so it no longer speeds a caravan on a road in daylight, where nobody was lost.
 /// </summary>
-[HarmonyPatch(typeof(CaravanTicksPerMoveUtility), nameof(CaravanTicksPerMoveUtility.GetTicksPerMove), typeof(Caravan), typeof(StringBuilder))]
-internal static class Patch_CaravanTicksPerMoveUtility_PulsarClock
+[StaticConstructorOnStartup]
+internal static class PulsarClockWay
 {
-    static void Postfix(Caravan caravan, StringBuilder explanation, ref int __result)
+    static PulsarClockWay() => Phobos.Framework.WorldMap.WayFinding.AddSureSource(Sure);
+
+    static bool Sure(Caravan caravan)
     {
-        if (Telescopes.All.Count == 0 || caravan == null || __result <= 1 || !PulsarClock.Guides(caravan)) return;
-        float share = TelescopeRulesDef.Current.clockCaravanShare;
-        __result = Mathf.Max(1, Mathf.RoundToInt(__result / (1f + share)));
-        if (explanation != null)
-        {
-            explanation.AppendLine();
-            explanation.Append("  " + "PhobosRadioTelescope_ClockPace".Translate() + ": +" + share.ToStringPercent());
-        }
-        if (Seen.Wants("radio.pulsar-clock", null, "caravan")) Seen.Note("radio.pulsar-clock", null, caravan.LabelCap + ", " + __result + " ticks a tile", "caravan");
+        if (Telescopes.All.Count == 0 || !PulsarClock.Guides(caravan)) return false;
+        if (Seen.Wants("radio.pulsar-clock", null, "caravan")) Seen.Note("radio.pulsar-clock", null, caravan.LabelCap, "caravan");
+        return true;
     }
 }

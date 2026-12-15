@@ -62,7 +62,7 @@ Ship chunks, pods and other mods' falling things are seen too, with the time and
 ### Two more things it does
 
 - **Quiet hours**, in the window, switches off every powered workbench on the map in the hours you choose. Whoever is at one finishes first.
-- **The pulsar clock**: listen to four pulsars for a few tapes each. While a telescope then works, radars tell better how many raiders come, a pirate station is found a night sooner, and a caravan in touch travels 6% faster.
+- **The pulsar clock**: listen to four pulsars for a few tapes each. While a telescope then works, radars tell better how many raiders come, a pirate station is found a night sooner, and a caravan in touch never loses its way in the dark.
 
 ### The valley, step by step
 

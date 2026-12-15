@@ -768,8 +768,15 @@ is inside the share of reach that counted as "coming in close", whichever way it
 **Cost.** A relation read and one walk over the client list, only for a site in reach that is no enemy, once a second for each aircraft,
 with the setting on. One more saved reference on each flight.
 
-**Open question** (the owner asked for it, 15 Dec 2026, after the shot at the Osprey missed): what should follow a mistaken shot, either
-way: nothing, an apology, or a letter that asks the player. It is the decision `ff-diplomatic-incident` in `config/decisions.json`.
+**What follows a mistaken shot** (the owner asked for it, 15 Dec 2026, after the shot at the Osprey missed; **owner's choice, card
+`ff-diplomatic-incident`, 15 Dec 2026: "A letter that asks you"**). Both ways, as the friendly-fire setting already works:
+- **Their shot at the colony's aircraft**: a letter lets the player accept the apology (their goodwill rises a little), ask for
+  compensation (silver scaled to the damage done, none for a miss; goodwill falls a little) or protest (goodwill falls more; a client
+  state's loyalty falls too).
+- **The colony's shot at a friend's aircraft**: a letter lets the player apologise, pay, or say nothing, and that side's goodwill moves
+  the same way.
+- No dice: the outcome is the player's pick. The goodwill steps and the silver scale are authored values [A], labelled as such when built.
+- **Not built yet**: the next radar slice that takes up friendly fire builds it on the game's own goodwill and our offer letters.
 
 ## RD36: a bluff when an enemy calls on guard (15 Dec 2026)
 

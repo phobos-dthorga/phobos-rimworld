@@ -188,6 +188,13 @@
     <text>Drove on through the night {PLACE}. At the wheel: {WHO}.</text>
   </Phobos.Framework.Persistence.PhobosLogEntryDef>
 
+  <!-- Framework 0.715.0 (docs/development/way-finding.md): a convoy losing pace in the dark with nothing to steer by, once a night. -->
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_LostWay</defName>
+    <label>finding the way</label>
+    <text>Felt our way in the dark {PLACE}, with no road and nothing to steer by.</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
   <Phobos.Framework.Persistence.PhobosLogEntryDef>
     <defName>PhobosLog_HandOver</defName>
     <label>change of driver</label>
