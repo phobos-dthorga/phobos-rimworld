@@ -301,6 +301,13 @@ and nothing starts without the owner's word**; other submarine building stays se
 | SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open: the owner is measuring CB0 themself (15 Dec 2026); the two larger measurements come after it |
 | SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Open, not a card |
 
+## Carried radioisotope generators (15 Dec 2026)
+
+| # | Item | Mod | Owner's decision | Status |
+| --- | --- | --- | --- | --- |
+| RC-A | **Build RC1 to RC15** of [a generator that works where it is carried](rtg-carried.md): a vehicle cradle and loose cargo, the mast's amplifier and other extras, warm caravans | Framework, Radio | Owner, 15 Dec 2026, by card: "All of it in one piece of work"; "create a handoff for another session to start work with" | Open, not started: [the hand-off](rtg-carried-handoff.md) |
+| RC-B | **RC16, people who come for an unguarded generator** | Framework | Owner, 15 Dec 2026, by card: "Later, after the rest" | Waits for RC-A |
+
 ## Garage and fleet tools (from 8 Nov 2026)
 
 The design is [the vehicle garage and fleet tools](archive/vehicle-stations.md#the-vehicle-garage-and-fleet-tools-design-8-nov-2026).

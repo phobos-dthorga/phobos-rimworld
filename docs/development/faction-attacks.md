@@ -3,7 +3,9 @@
 **Status (15 Dec 2026):** design only, rows FA1 to FA124: no code, Def, setting, version or changelog entry exists for any of it. The owner's
 three card answers of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this
 record raised ([the cards](#the-cards)); no card waits. **Slice 1, the knowledge kit, has the owner's go** (15 Dec 2026: "Create a handoff
-for another session to start slice 1"; [the hand-off](faction-attacks-handoff.md)) and is not started. Every later slice waits for the owner's go.
+for another session to start slice 1"; [the hand-off](faction-attacks-handoff.md)). **So has the first half of slice 2**, the part that
+does not need slice 1's store (15 Dec 2026, by card: "The independent part now"; [its hand-off](faction-attacks-slice-2-handoff.md),
+[the cards](#slice-2-in-two-halves-the-owners-cards-15-dec-2026)). Neither is built. Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -79,7 +81,7 @@ Asked by card before the plan was written; every option offered is listed.
 | What a planned attack needs | What we hold today | Where |
 | --- | --- | --- |
 | **Who, and from where** | Every raid has a home town, picked by a seeded pick weighted by people and nearness; "Who may raid" lists them | `WorldMap/RaidHomes.cs`, `RaidReach.cs` (LM1, LM6) |
-| **A reason** | Tension with the colony, wrongs kept a year, war score by deeds, trust, treaties, whose land a tile is | `WarTensions`, `ColonyWars`, `ColonyHarms`, `Trust`, `Territory` |
+| **A reason** | Tension with the colony, wrongs done to the colony kept a year (the colony's own wrongs are kept nowhere: FA12), war score by deeds, trust, treaties, whose land a tile is | `WarTensions`, `ColonyWars`, `ColonyHarms`, `Trust`, `Territory` |
 | **Means** | A town's people, losses, savings, hardship, radios and vehicles | `TownKinds`, `TownLosses`, `TownSavings`, `LivingEconomy`, `TownRadios`, `TownVehicles` |
 | **Vehicles in raids** | VehicleRaid Framework's lists, ours and 19 tied mods'; our own air assault | `Incidents/RaidVehicles.cs`, `Flight/RaiderFlight.cs` (VR1 to VR15) |
 | **Their radio net** | A raid's net is its town's kit; jamming holds it up | `Services/RaidNets.cs` (NR1 to NR3, NR5) |
@@ -217,7 +219,7 @@ Marchiarum*; the two differ on which pursuit carried the six-day limit). **A wro
 | --- | --- | --- | --- | --- | --- |
 | FA10 | **A cause is always named** | The plan's reason | In every letter, log line and paper, in the world's own words: "for Crockett", "for the convoy at the ford". "No cause we know of" when the colony has not learned it | **Lets** the player answer the cause and not only the raid. **Changes** a raid letter by one line | In |
 | FA11 | **A town taken** | `TownOwners`, `TownHolders`, the wars' occupiers | The town back; failing that, whatever now stands nearest it | **Lets** giving a town back end a plan. **Stops** conquest being free: 91 towns in the owner's world [M]. **Noticed by** the town's old owners | In |
-| FA12 | **A wrong** | `ColonyHarms` (kept a year): a party robbed, a flight shot down, a coaster taken | The thing that did it: the vehicle, the battery, the road it happened on | **Lets** a wrong be paid for (FA19). **Stops** robbing the same road for ever | In |
+| FA12 | **A wrong** | **A ledger that does not exist yet** [C, corrected 15 Dec 2026: this row first named `ColonyHarms`, which keeps wrongs done *to* the colony]. A party robbed or a coaster taken passes through `RoadParties.Attacked` and is kept nowhere. The owner chose "A ledger of their own" ([the cards](#slice-2-in-two-halves-the-owners-cards-15-dec-2026)): who was wronged, what kind, when and where, kept a year | The thing that did it: the vehicle, the battery, the road it happened on | **Lets** a wrong be paid for (FA19). **Stops** robbing the same road for ever | In |
 | FA13 | **A war of ours** | `GameComponent_PhobosWars`: a war on the colony (WA7), its score | The war's aims ([part K](#part-k-in-a-war-of-ours-fa89-to-fa95)) | **Changes** a declared war from a label into operations | In |
 | FA14 | **Land** | `Territory.HolderAt`: a mast, depot or outpost of yours standing on their land | That thing, gone or paid for | **Lets** rent or a treaty settle it. **Stops** planting masts anywhere for free | In |
 | FA15 | **The air** | An air defence zone of yours over their routes (AZ1 to AZ9), their aircraft shot down | The battery or radar that closed the sky | **Lets** a corridor (DP12) end it. **Noticed by** every faction that flies there | In |
@@ -634,6 +636,20 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **5. Move is the hold** | FA30, FA31, FA39, the registry of holds | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
+
+### Slice 2 in two halves: the owner's cards (15 Dec 2026)
+
+The owner asked "Can slice 2 be worked on in unison?" with slice 1. **Mostly** [C]: nine of its eleven reason rows read stores slice 1
+never touches. Three things need slice 1's store: a prize they have seen (FA16), aiming at food "where they know it is kept" (FA18),
+and the account's "what the colony saw and when" (FA82). So slice 2 is built in two halves, and
+[the hand-off](faction-attacks-slice-2-handoff.md) says row by row which half each is in.
+
+| Card | Options offered | Agent's lean | The owner's answer |
+| --- | --- | --- | --- |
+| **How should slice 2 go?** | The independent part now · All of slice 2, after slice 1 · Hand-off now, start later · Not yet | The independent part now: most of it reads nothing slice 1 moves | **The independent part now** [O] |
+| **Where are the colony's own wrongs kept?** (nothing keeps them today) | A ledger of their own · That, and trust falls too · Leave wrongs out for now | A ledger of their own: it changes nothing in play by itself | **A ledger of their own** [O] |
+
+**The second half waits for slice 1**, and has no go yet beyond the owner's first answer; a session asks before starting it.
 
 ## The dice it would replace
 

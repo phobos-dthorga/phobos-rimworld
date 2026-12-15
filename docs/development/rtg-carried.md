@@ -1,7 +1,7 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
 **Status (15 Dec 2026):** design only, nothing built. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
-are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest.
+are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
 instance) for various effects/boosts/etc without having to necessarily rely on an extraneous power line. What are your thoughts regarding this and do you have any ideas, suggestions, etc. of

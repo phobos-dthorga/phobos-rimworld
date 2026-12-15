@@ -257,6 +257,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. All six slices built (to 0.194.0), untested.
 - [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell (Radio 0.186.0) and four generators of our own (Framework 0.441.0), built.
 - [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC16. Design; cards answered.
+- [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): for the session that builds RC1 to RC15; where things are, gotchas; not started.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. Research.
@@ -316,6 +317,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason, stages you can spoil, two kits; FA1 to FA124. Design only.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; not started.
+- [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; not started.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.
