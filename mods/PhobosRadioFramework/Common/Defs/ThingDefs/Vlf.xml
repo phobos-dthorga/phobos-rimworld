@@ -145,9 +145,19 @@
           <li>PhobosRadio_VlfMorse</li>
           <li>PhobosRadio_VlfFsk</li>
         </modes>
+        <!-- Radio 0.498.0, the owner's card vl-morse-key: a colonist at the key when one is free, tape otherwise. -->
+        <keyed>true</keyed>
       </li>
     </comps>
   </ThingDef>
+
+  <!-- A colonist keying a VLF item by hand at the first station (Radio 0.498.0, the owner's card vl-morse-key). -->
+  <JobDef>
+    <defName>PhobosRadio_VlfKey</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosVlfKey</driverClass>
+    <reportString>keying Morse at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 
   <!-- VL8: the great station (Radio 0.497.0), after North West Cape (NWC, 19.8 kHz, Exmouth [S]) and Cutler (NAA [S]): a ring of masts round a
        taller one, a web of wire between, copper buried beneath, MSK from a computer. Power on our scale, not the real megawatt: 30,000 W of the

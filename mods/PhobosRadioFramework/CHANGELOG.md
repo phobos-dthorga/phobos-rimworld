@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.498.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Your answers to the VLF cards of 16 Dec 2026 (docs/development/submarine-signals.md): a colonist at the
+first station's Morse key, and whistlers on the long-wave receiver. The whistlers' sound is offered for your pick from real recordings
+by Stephen P. McGreevy (public domain); until it is shipped, they are a line in the radio log. The log lines' words are agent-authored,
+for your review.
+
+### Added
+
+- **A colonist keys Morse at the first VLF station.** When a message is due to go by Morse, the best free colonist at hand walks to the
+  station's key and sends it by hand, faster the more skilled they are; with nobody free, it goes by tape as before.
+- **Whistlers on the long-wave receiver.** On a night with a thunderstorm on any of your maps, your VLF receivers hear lightning's
+  whistlers, once a storm, noted in the radio log.
+
 ## [0.497.0] - 2026-12-16 - Draft
 
 No setting is new or changed: sending filler is a button on each VLF station, on at first (the owner's card). The great VLF station,

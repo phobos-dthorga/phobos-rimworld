@@ -25,6 +25,11 @@ public sealed class VlfItem : IExposable
     public long nextAt, postedAt;
     /// <summary>The places that have heard it, by world object id: each hears it once, though it is sent again.</summary>
     public List<int> heardBy = new();
+    /// <summary>
+    /// The sending a colonist was called to key it for, by <see cref="sendsLeft"/> (Radio 0.498.0, the owner's card vl-morse-key); -1 for none. A sending
+    /// whose call came to nothing goes by tape the next hour.
+    /// </summary>
+    public int keyCalledFor = -1;
 
     public bool Broadcast => toId == 0;
 
@@ -43,6 +48,7 @@ public sealed class VlfItem : IExposable
         Scribe_Values.Look(ref nextAt, "PhobosVlf_NextAt");
         Scribe_Values.Look(ref postedAt, "PhobosVlf_PostedAt");
         Scribe_Collections.Look(ref heardBy, "PhobosVlf_HeardBy", LookMode.Value);
+        Scribe_Values.Look(ref keyCalledFor, "PhobosVlf_KeyCalledFor", -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) heardBy ??= new List<int>();
     }
 }
@@ -111,7 +117,9 @@ public sealed class VlfTimetable : GameComponent
 
     public override void GameComponentTick()
     {
-        if (items.Count == 0 || Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        VlfWhistlers.Hourly();
+        if (items.Count == 0) return;
         Send(Find.TickManager.TicksAbs);
     }
 
@@ -132,20 +140,50 @@ public sealed class VlfTimetable : GameComponent
             listeners ??= VlfListeners.All();
             if (Choose(item, stations, listeners) is not var (station, mode, seconds)) continue;
             airLeft[station] -= seconds;
-            item.sendsLeft--;
-            item.nextAt = now + (long)F.hoursBetweenSends * GenDate.TicksPerHour;
-            RadioLog.Add(RadioLogKind.World, "PhobosVlf_LogSent".Translate(station.parent.LabelCap.Named("STATION"), item.subject.Named("SUBJECT"),
-                (item.Broadcast ? "PhobosVlf_ToEveryone".Translate().Resolve() : item.toLabel).Named("TO"), mode.LabelCap.Named("MODE"),
-                (F.sendsEach - item.sendsLeft).Named("NUMBER"), F.sendsEach.Named("COUNT")).Resolve());
-            if (Seen.Wants("radio.vlf-sent", station.parent, mode.defName))
-                Seen.Note("radio.vlf-sent", station.parent, item.Broadcast ? "broadcast" : "letter", mode.defName,
-                    new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
-            foreach (VlfListener listener in listeners)
-                if (For(item, listener) && listener.Listening && listener.Map != station.parent.Map && !item.heardBy.Contains(listener.Id)
-                    && LinkBudgetService.Vlf(station, listener.Tile, mode) is { Heard: true } heard)
-                    Heard(item, listener, heard);
-            if (item.sendsLeft <= 0) items.Remove(item);
+            // Radio 0.498.0 (the owner's card vl-morse-key): Morse at a station with a key waits up to an hour for a colonist to key it; tape otherwise.
+            if (VlfKey.Wants(station, mode, item) && VlfKey.Call(station, item))
+            {
+                item.keyCalledFor = item.sendsLeft;
+                item.nextAt = now + GenDate.TicksPerHour;
+                continue;
+            }
+            Deliver(item, station, mode, seconds, listeners, null, now);
         }
+    }
+
+    /// <summary>A colonist has keyed an item by hand at a station: it goes out now, at their speed. False when it is gone or the station is off the air.</summary>
+    public static bool Keyed(int itemId, CompVlfStation station, Pawn pawn, double wordsPerMinute)
+    {
+        if (Current is not { } timetable || timetable.items.FirstOrDefault(item => item.id == itemId) is not { } item || !station.OnAir) return false;
+        if (station.Props.modes.FirstOrDefault(VlfKey.IsMorse) is not { } mode) return false;
+        double seconds = Physics.VlfRule.AirSeconds(item.Bytes, Physics.VlfRule.MorseBitsPerSecond(wordsPerMinute));
+        timetable.Deliver(item, station, mode, seconds, VlfListeners.All(), pawn, Find.TickManager.TicksAbs);
+        if (Seen.Wants("radio.vlf-keyed", station.parent))
+            Seen.Note("radio.vlf-keyed", station.parent, pawn.LabelShort, null, new[] { new KeyValuePair<string, double>("wpm", wordsPerMinute) });
+        return true;
+    }
+
+    /// <summary>One sending of an item from a station by a mode, taped or keyed by <paramref name="keyer"/>: logged, heard by every listener it reaches, and taken off once sent its times.</summary>
+    void Deliver(VlfItem item, CompVlfStation station, ModeDef mode, double seconds, List<VlfListener> listeners, Pawn? keyer, long now)
+    {
+        item.sendsLeft--;
+        item.keyCalledFor = -1;
+        item.nextAt = now + (long)F.hoursBetweenSends * GenDate.TicksPerHour;
+        string to = item.Broadcast ? "PhobosVlf_ToEveryone".Translate().Resolve() : item.toLabel;
+        int number = F.sendsEach - item.sendsLeft;
+        RadioLog.Add(RadioLogKind.World, keyer == null
+            ? "PhobosVlf_LogSent".Translate(station.parent.LabelCap.Named("STATION"), item.subject.Named("SUBJECT"), to.Named("TO"), mode.LabelCap.Named("MODE"),
+                number.Named("NUMBER"), F.sendsEach.Named("COUNT")).Resolve()
+            : "PhobosVlf_LogKeyed".Translate(keyer.LabelShort.Named("PAWN"), station.parent.LabelCap.Named("STATION"), item.subject.Named("SUBJECT"), to.Named("TO"),
+                number.Named("NUMBER"), F.sendsEach.Named("COUNT")).Resolve());
+        if (Seen.Wants("radio.vlf-sent", station.parent, mode.defName))
+            Seen.Note("radio.vlf-sent", station.parent, item.Broadcast ? "broadcast" : "letter", mode.defName,
+                new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
+        foreach (VlfListener listener in listeners)
+            if (For(item, listener) && listener.Listening && listener.Map != station.parent.Map && !item.heardBy.Contains(listener.Id)
+                && LinkBudgetService.Vlf(station, listener.Tile, mode) is { Heard: true } heard)
+                Heard(item, listener, heard);
+        if (item.sendsLeft <= 0) items.Remove(item);
     }
 
     static bool For(VlfItem item, VlfListener listener) => item.Broadcast || item.toId == listener.Id;

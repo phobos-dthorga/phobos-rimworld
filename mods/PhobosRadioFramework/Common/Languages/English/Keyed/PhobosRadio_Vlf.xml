@@ -60,4 +60,9 @@
 
 While off, it stands by between messages at {SHARE} of its power, and sends at full power only while something waits on the timetable.</PhobosVlf_FillDesc>
   <PhobosVlf_LogFlare>{STATION}: a solar flare has thickened the sky's lowest layer. The long-wave signal stepped in strength and carries on, while the shortwave sky is lost on the sunlit side.</PhobosVlf_LogFlare>
+  <!-- Radio 0.498.0: the Morse key and whistlers (the owner's cards vl-morse-key and vl-whistlers). -->
+  <PhobosVlf_KeyCalled>{PAWN} is going to the {STATION}'s Morse key to send "{SUBJECT}" by hand.</PhobosVlf_KeyCalled>
+  <PhobosVlf_KeyNothing>{PAWN} finished keying, but the message had already gone or the station was off the air.</PhobosVlf_KeyNothing>
+  <PhobosVlf_LogKeyed>{PAWN} keyed "{SUBJECT}" by hand at {STATION} to {TO}, {NUMBER} of {COUNT}. No answer can come.</PhobosVlf_LogKeyed>
+  <PhobosVlf_LogWhistlers>Whistlers on the long-wave receiver at {PLACE}: lightning's crackle, drawn out into falling notes, from a storm somewhere on the world.</PhobosVlf_LogWhistlers>
 </LanguageData>

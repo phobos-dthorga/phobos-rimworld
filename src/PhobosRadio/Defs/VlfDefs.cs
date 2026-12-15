@@ -60,6 +60,8 @@ public class CompProperties_VlfStation : CompProperties
     /// station without heaters, whose ice is not modelled [A: the record sets icing for the great station only].
     /// </summary>
     public float deIceWatts;
+    /// <summary>Whether it has a Morse key, so a colonist is called to send Morse by hand, tape otherwise (Radio 0.498.0, the owner's card vl-morse-key).</summary>
+    public bool keyed;
     /// <summary>The share of its draw it takes standing by, with fill traffic off and nothing waiting (Radio 0.497.0, VL11) [A].</summary>
     public float standbyShare = 0.1f;
 

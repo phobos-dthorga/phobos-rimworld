@@ -771,6 +771,8 @@
     "2613": {"parts": {"an array is heated": [{"key": "radio.vlf-ice", "variant": "heating", "expect": {"iceMm": ">= 6", "inUse": "= 1"}}], "it is cleared": [{"key": "radio.vlf-ice", "variant": "cleared"}]}},
     "2614": ["radio.vlf-standby"],
     "2615": ["radio.vlf-flare"],
+    "2617": [{"key": "radio.vlf-keyed", "expect": {"wpm": ">= 15"}}],
+    "2618": [{"key": "radio.vlf-whistlers", "variant": "home"}],
     "2616": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMsk", "detail": "broadcast", "expect": {"seconds": "> 0"}}],
     "2583": {"parts": {"from hunger": [{"key": "radio.raid-for-stores", "variant": "food or fuel"}], "for a prize": [{"key": "radio.raid-for-stores", "variant": "riches"}]}},
     "2580": {"parts": {"the plan stands down": ["world.attack-plan-spoiled"], "a wrong is kept": [{"key": "framework.colony-wrong-noted", "variant": "TownAttacked"}]}},

@@ -1,0 +1,129 @@
+{
+ "set": "whistlers",
+ "about": "Real recordings of lightning's whistlers on a VLF receiver, for the sound a VLF receiver of ours plays when it hears them (the owner's card vl-whistlers, 16 Dec 2026: \"Both a sound at the receiver and a line in the radio log\"; docs/development/submarine-signals.md, VL12). Not a machine but a natural sound, so no generated sound could be truer; the owner's rule for real recordings (assets/AGENTS.md) is followed as for a machine: public domain, credited. Every source is a track of Stephen P. McGreevy's album Auroral Chorus II: The Music of the Magnetosphere on the Internet Archive, marked Public Domain on its page (16 Dec 2026), taped in Alberta in June 1996 and June 1998. Credit: Stephen P. McGreevy. Cuts are the agent's first reading, for the owner to judge on the listening page; nothing here is picked.",
+ "licence": "Public domain, per the Internet Archive page (Creative Commons public domain mark); credit Stephen P. McGreevy",
+ "sources": {
+  "track02": {
+   "page": "https://archive.org/details/auroral_chorus_2_cd",
+   "title": "Alberta nose whistler, June 1996 (mono)",
+   "credit": "Stephen P. McGreevy",
+   "file_url": "https://archive.org/download/auroral_chorus_2_cd/02Track02-AlbertaNoseWhistlerjune96-mono.ogg",
+   "sha256": "3cb8e534678846ba5f7cf203a7ddef7d45f3145cc8f0cd9544be6ae40b7e2bd1",
+   "seen": "not yet heard"
+  },
+  "track03": {
+   "page": "https://archive.org/details/auroral_chorus_2_cd",
+   "title": "Alberta nose whistlers, June 1996 (mono)",
+   "credit": "Stephen P. McGreevy",
+   "file_url": "https://archive.org/download/auroral_chorus_2_cd/03Track03-AlbertaNoseWhistlersJune96-mono.ogg",
+   "sha256": "4e91ff3feec7fc84aaac1fe55cc1141bc5a645bc42578fdb31d86a19fd2e2197",
+   "seen": "not yet heard"
+  },
+  "track04": {
+   "page": "https://archive.org/details/auroral_chorus_2_cd",
+   "title": "Another nose whistler, Alberta, June 1996",
+   "credit": "Stephen P. McGreevy",
+   "file_url": "https://archive.org/download/auroral_chorus_2_cd/04Track04-anothernose-whistler-example-Albertajune96.ogg",
+   "sha256": "5db11140e88134b8fa991586abac1ee4f3df6bbee389d8a70617ad7279d23c48",
+   "seen": "not yet heard"
+  },
+  "track05": {
+   "page": "https://archive.org/details/auroral_chorus_2_cd",
+   "title": "Nose whistler, third examples, June 1996",
+   "credit": "Stephen P. McGreevy",
+   "file_url": "https://archive.org/download/auroral_chorus_2_cd/05Track05-nosewhistlerexample-thirdexamples-june96.ogg",
+   "sha256": "71da0a96f22ca56f7b9736b5a40e608b29888f003c3342dad5fee278242f5a58",
+   "seen": "not yet heard"
+  },
+  "track11": {
+   "page": "https://archive.org/details/auroral_chorus_2_cd",
+   "title": "Whistlers, Alberta, June 1998 (stereo)",
+   "credit": "Stephen P. McGreevy",
+   "file_url": "https://archive.org/download/auroral_chorus_2_cd/11Track11-whistlers-STEREO-AlbertaJune98.ogg",
+   "sha256": "b97ba760f089b60b05454a15b5fcf6398176b6311511a5c6422663d5deaf1711",
+   "seen": "not yet heard"
+  }
+ },
+ "cuts": [
+  {
+   "role": "vlf-whistlers",
+   "source": "track02",
+   "start": 279,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track02",
+   "start": 111,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track03",
+   "start": 46,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track03",
+   "start": 8,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track04",
+   "start": 1,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track05",
+   "start": 209,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track05",
+   "start": 61,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track05",
+   "start": 167,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track11",
+   "start": 0,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  },
+  {
+   "role": "vlf-whistlers",
+   "source": "track11",
+   "start": 14,
+   "seconds": 10,
+   "loop": false,
+   "note": "one of the track's three strongest 10 s in the 1 to 10 kHz band (measured, not heard): may hold the taper's voice, or sferics rather than a whistler"
+  }
+ ]
+}

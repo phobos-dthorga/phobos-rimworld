@@ -3,9 +3,10 @@
 **Status (16 Dec 2026):** **every row is built or waits on a card.** **Slices 1 to 3 are built**: the VLF band, its sums, the depth rule,
 the receivers, the first station, the broadcast and one-way letters (VL1 to VL7, VL9, VL10; Signals and Society 0.496.0,
 [as built](#slice-1-and-2-as-built-radio-04960)), and the great station with its ice, filler and the flare (VL8, VL11 in part, VL12 in
-part; 0.497.0 with Framework 0.730.0, [as built](#slice-3-as-built-radio-04970)). **The rest waits on six open cards**
-([open cards](#open-cards-16-dec-2026)): the ELF line (VL14 to VL16) and the boat's rows (VL17 to VL20) with the boat, by the agent's lean;
-VL11's numbers-station ties, VL12's whistlers, VL13's deep mines and the first station's Morse key. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
+part; 0.497.0 with Framework 0.730.0, [as built](#slice-3-as-built-radio-04970)). **The owner answered the six vl- cards the same day**
+([the vl- cards](#the-vl--cards-16-dec-2026)): a colonist at the first station's Morse key and whistlers as a sound and a log line are
+built (0.498.0; the sound waits for the owner's pick); **the ELF line (VL14 to VL16) and the boat's rows (VL17 to VL20) are built with the
+boat**; VL11's ties come with each numbers-station row; VL13 is dropped. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
 slow letters, fill traffic as the player's choice, and a navigation chain.
@@ -384,18 +385,35 @@ owner chose; the cards are removed from `config/decisions.json`.
 | **Fill traffic** (VL11) | The player's choice, on at first; always; never | The player's choice | **"Your choice, on at first"** |
 | **A navigation chain** (VL19) | Yes, from three stations; no, fixes at the surface only; later, in generation 3 | Yes | **"Yes, from three stations"** |
 
-### Open cards (16 Dec 2026)
+### The vl- cards (16 Dec 2026)
 
-In `config/decisions.json`, for the owner's Decisions page; each records its options and the agent's lean.
+**All six answered by the owner** on the Decisions page (16 Dec 2026), and removed from `config/decisions.json`. Every option offered is
+kept here.
 
-| Card | Rows | The agent's lean [A] |
-| --- | --- | --- |
-| `vl-morse-key` | VL7 | A colonist at the key when one is free, tape otherwise |
-| `vl-elf-when` | VL14 to VL16 | With the boat's first receiver: only a boat hears ELF |
-| `vl-boat-rows` | VL17 to VL20 | With her, slice by slice |
-| `vl-numbers-ties` | VL11 | Tie each in as its numbers-station row is built |
-| `vl-whistlers` | VL12 | A sound at the receiver |
-| `vl-deep-mines` | VL13 | Drop it: a deep level is a short walk from its home |
+| Card | Options offered | The agent's lean [A] | The owner chose [O] |
+| --- | --- | --- | --- |
+| `vl-morse-key` (VL7) | Tape, as built; a colonist at the key when one is free, tape otherwise; always a colonist | A colonist when free | **"A colonist at the key when one is free, tape otherwise"**: built in 0.498.0 |
+| `vl-elf-when` (VL14 to VL16) | With the boat's first receiver; now, on the world; now, with a land use invented for it | With the boat | **"With the boat's first receiver"** |
+| `vl-boat-rows` (VL17 to VL20) | With her, slice by slice; their land halves now | With her | **"With her, slice by slice"** |
+| `vl-numbers-ties` (VL11) | Tie each in as its numbers-station row is built; a small VLF part now; keep only the filler button | Each with its row | **"Tie each in as its numbers-station row is built"**: a line for the numbers-station record's slices |
+| `vl-whistlers` (VL12) | A line in the radio log; a sound at the receiver; leave it out | A sound | **Other: "Both a sound at the receiver and a line in the radio log"**: built in 0.498.0 |
+| `vl-deep-mines` (VL13) | Build the tie now; later, with other underground work; drop it | Drop it | **"Drop it"**: VL13 is not built |
+
+**As built (Radio 0.498.0)** [A unless marked]:
+
+- **The key** (`VlfKey`, `JobDriver_PhobosVlfKey`): a station whose Def says `keyed` (the first station) calls, when a Morse item is due,
+  the free colonist with the best Intellectual (ties to the nearest) who can use their hands and reach it. They walk to the station and key
+  it at **15 words a minute plus half their skill** (15 to 25; the tape is 18) [A; S that hand telegraphers sent about 20 to 35], for as
+  long as that takes, learning a little Intellectual. One pair of hands: a station has one key. With nobody to call, or the call come to
+  nothing within the hour, the item goes by tape at the next hour. The radio's desk call (`RadioDeskCall`) is for radio desks; the key is
+  at the VLF station itself, so it has its own small call, in the same form.
+- **The whistlers** (`VlfWhistlers`): while any map the game keeps has lightning weather, each place that listens on VLF hears them once a
+  storm, at night where it is (20:00 to 05:00) [S that they are heard best at night; A for the hours]: a line in the radio log, and at a
+  home the sound at its receiver. **The sound is real recordings** by Stephen P. McGreevy (Auroral Chorus II on the Internet Archive,
+  marked public domain; credited), ten cuts on the owner's Picks page (`assets/phobos-sounds/recordings/whistlers.json`). Until one is
+  picked and shipped as `PhobosRadio_VlfWhistlers` through `export_sound.py`, the line alone plays. Cost: one look at each map's weather
+  a game hour; the listeners only during a storm.
+- **Tests**: rows 2617 and 2618 in the [test pass](in-game-test-pass.md).
 
 ## Who chose what
 

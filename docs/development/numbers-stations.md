@@ -46,6 +46,13 @@ Each named source is the source's own finding; how we use it is ours.
 | NS9 | **Risk:** low [A]: listening and broadcasting put nothing of the player's at risk on their own. | [A] |
 | NS10 | **Ties.** Codebooks (CB3) and pads are captured the same ways, so one capture can yield both; the radio's HF desk and tables carry it. | [A] |
 
+**VLF ties, row by row** (the owner's card `vl-numbers-ties`, 16 Dec 2026: "Tie each in as its numbers-station row is built";
+[submarine signals](submarine-signals.md#the-vl--cards-16-dec-2026), VL11). Each row below, when built, carries its VLF line in the same
+slice: **NS4** counts a VLF station of another faction's that stands by between messages, and finds nothing to count in one that sends
+filler (every VLF station of ours has the Send filler button, Radio 0.497.0); **NS5**'s pad reads that faction's VLF broadcast too, so one
+pad tells where its boats are sent; **NS6** and **NS7** may go by the colony's own VLF station, at any hour, beside HF. NS1's factions
+with boats run a VLF station as well as their HF one, with VL20 [A].
+
 **What it lets the player do:** listen to the world's secrets and, with a pad, read them; send orders beyond radio's reach. **What it
 stops them doing:** nothing. **How it changes the way they play:** a colonist with Intellectual at an HF desk becomes the colony's
 intelligence service; raids and wrecks are worth searching for paper.
