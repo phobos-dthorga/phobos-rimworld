@@ -1,0 +1,24 @@
+[
+ {
+  "name": "n33-rtg-cradle",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A squat shielded steel cradle with cooling fins all round it, holding one small cylindrical radioisotope generator, with heavy mounting brackets on top for slinging it under a truck. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no logos, no hands, no people.",
+  "subject": "a squat shielded steel cradle with cooling fins all round it, holding one small cylindrical radioisotope generator, with heavy mounting brackets on top for slinging it under a truck",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts150.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts300.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [3301, 3302, 3303, 11],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "for": "the vehicle fitting PhobosFitting_RadioisotopeCradle (Framework 0.707.0), which borrows the 150 W generator's texture",
+   "how_it_ships": "the owner picks one on the Picks page; exported to mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Cradle.png and named as the fitting's texture by the rtg-carried work",
+   "why": "asked for by the rtg-carried session on 15 Dec 2026: the fitting has no picture of its own. Candidates only: nothing is wired until the owner picks",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Cradle.png"
+  },
+  "title": "Fitting icon: radioisotope cradle (Framework)"
+ }
+]
