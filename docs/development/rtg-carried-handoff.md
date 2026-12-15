@@ -3,7 +3,7 @@
 **The owner asked for this** (15 Dec 2026): "create a handoff for another session to start work with". The session that wrote the
 design ([rtg-carried.md](rtg-carried.md)) wrote this for the session that builds it.
 
-**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](rtg-carried.md#as-built-the-vehicle-rc1-to-rc8)); the mast's generator, amplifier and weather station are built, in Signals and Society 0.488.0 ([as built](rtg-carried.md#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards, and the caravan is next. Before that it read: not started. The design is whole (rows RC1 to RC16, all five cards answered the same day). **The owner chose
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](rtg-carried.md#as-built-the-vehicle-rc1-to-rc8)); the mast's generator, amplifier and weather station are built, in Signals and Society 0.488.0 ([as built](rtg-carried.md#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards; the caravan is built, in Framework 0.708.0. **This hand-off is done**; RC16 waits, as the owner chose. Before that it read: not started. The design is whole (rows RC1 to RC16, all five cards answered the same day). **The owner chose
 by card to build RC1 to RC15 as one piece of work**, in the order vehicle, then mast, then caravan; **RC16 (people who come for one)
 waits until after the rest.** No code, Def, setting, picture or test of it exists. No card waits. **Check first** for another session
 already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's

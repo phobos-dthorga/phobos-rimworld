@@ -59,6 +59,19 @@ public static class CarriedRadioisotopeRule
     public const double GraysPerHourPerLooseWatt = 0.0002 / 150.0;
 
     /// <summary>
+    /// Degrees a caravan's night camp is warmed for each unit of heat its carried generators give (RC14, Framework 0.708.0; authored): half a degree,
+    /// so a 300 W one (a heater's 21) warms a camp by about ten degrees. Outdoors most of the heat is lost; people sleeping round it, under
+    /// a tarp, keep some of it.
+    /// </summary>
+    public const double CampDegreesPerHeat = 0.5;
+
+    /// <summary>The most carried generators warm a camp, in degrees, however many there are (authored): heat in the open goes up and away.</summary>
+    public const double CampMostWarmer = 15;
+
+    /// <summary>A camp is never warmed above this, °C (authored): the generators keep the night off, they do not make a summer camp hotter.</summary>
+    public const double CampWarmTo = 20;
+
+    /// <summary>
     /// Splits what is carried between the cradles and the cargo: the strongest generators that fit a cradle fill the <paramref name="cradles"/>,
     /// the rest lie loose. A generator that gives nothing (cracked, or spent) counts nowhere and takes no cradle.
     /// </summary>
@@ -108,6 +121,16 @@ public static class CarriedRadioisotopeRule
     {
         if (cradleHeat <= 0 || airCelsius >= BatteryFlapCelsius) return airCelsius;
         return Math.Min(BatteryFlapCelsius, airCelsius + cradleHeat * BatteryDegreesPerHeat);
+    }
+
+    /// <summary>
+    /// The temperature at a caravan's night camp with carried generators giving <paramref name="heat"/>: the air, warmed by
+    /// <see cref="CampDegreesPerHeat"/> a unit up to <see cref="CampMostWarmer"/>, never above <see cref="CampWarmTo"/>, and never cooled.
+    /// </summary>
+    public static double CampCelsius(double airCelsius, double heat)
+    {
+        if (heat <= 0 || airCelsius >= CampWarmTo) return airCelsius;
+        return Math.Min(CampWarmTo, airCelsius + Math.Min(CampMostWarmer, heat * CampDegreesPerHeat));
     }
 
     /// <summary>The dose in grays to one person aboard for <paramref name="hours"/> beside loose generators giving <paramref name="looseWatts"/>.</summary>

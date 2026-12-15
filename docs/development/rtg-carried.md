@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards; the caravan comes next. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 wait for cards. The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -160,6 +160,24 @@ Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it
 - **Cost** [not measured]: nothing each tick. A mast's generators are summed when a call works out its route (at most two); a home's weather looks at the colony's masts once
   a game day, and asks the way to the best one upwind.
 - **Seen in play**: `radio.mast-generator` (amplified, one radio), `radio.mast-weather`.
+
+## As built: the caravan (RC14, RC15)
+
+Framework 0.708.0, 15 Dec 2026.
+
+- **A warm camp** (RC14) [C: `CampGenerators`, `CarriedRadioisotopeRule.CampCelsius`, with its tests]: while a caravan of the colony's rests for the night, the people and
+  animals in it feel the tile's air warmed by the heat of every generator it carries, through the held temperature registry (as a vehicle's cab is felt), so the
+  game's own cold rules give fewer cold injuries. **Half a degree for each unit of heat** [A]: a 300 W one (a heater's heat) warms the camp about ten degrees; **at most
+  fifteen degrees** however many are carried, since heat in the open goes up and away; **never above 20 degrees**, so a summer camp is no hotter. On the move, nothing:
+  the game carries on as before. Those in a vehicle's closed cab feel the cab instead (part 1). The heat carried is summed once a game hour.
+  Limit [A]: the registry is applied by the vehicles' Harmony postfix, so it works where Vehicle Framework is loaded; a game without it would need the postfix in the
+  Framework.
+- **Radios charged on the road** (RC15) [C]: far devices (X49 of [mail and data from anywhere](remote-mail-and-data.md)) are not built, and our handheld radios hold no
+  charge of their own yet, so the supply side is all there is to build: **a carried generator in a vehicle keeps the packs aboard charged** (the jump-starting booster
+  pack today), as a running engine does. When X49 gives devices a carried battery, it reads the same supply (`CarriedGenerators.Supply`).
+  Simplification [A]: the packs' small draw is not taken from the generator's charging of the batteries.
+- **Cost** [not measured]: a camp's temperature ask is a weak-table lookup and the tile's temperature; the goods are walked once a game hour per resting caravan.
+- **Seen in play**: `vehicles.camp-warmed`.
 
 ## The agent's remaining choices, for the owner to revise
 

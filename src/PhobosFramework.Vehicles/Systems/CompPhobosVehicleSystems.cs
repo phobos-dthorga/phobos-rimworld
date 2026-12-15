@@ -1275,7 +1275,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             RefreshCaches();
             Powertrain?.ApplyFuel(hours);
             ApplyConverterDraw(hours);
-            if (EngineRunning) ChargeCarriedPacks(hours);
+            // Framework 0.708.0 (rtg-carried, RC15's supply side): a carried radioisotope generator keeps the packs aboard charged, as a running engine does.
+            if (EngineRunning || CarriedGenerators.Supply.Watts > 0) ChargeCarriedPacks(hours);
             // Framework 0.707.0 (RC7): a loose radioisotope generator's small dose to the people aboard.
             CarriedGenerators.DoseAboard(hours);
             foreach (SystemState state in states)

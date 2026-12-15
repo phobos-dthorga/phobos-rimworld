@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.708.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Part three of a radioisotope generator that works where it is carried (RC14 and RC15 of
+docs/development/rtg-carried.md, the owner's cards of 15 Dec 2026): in a caravan.
+
+### Added
+
+- **A caravan carrying a radioisotope generator camps warmer at night**: about ten degrees warmer for a 300 W one, fifteen at most and
+  never above 20 degrees, so fewer cold injuries on a long trip through snow. On the move, nothing changes.
+- **A generator in a parked vehicle keeps its booster packs charged**, as a running engine does.
+
 ## [0.707.1] - 2026-12-15 - Draft
 
 No setting is new or changed. A fix to the seen-in-play notes, after the test list flagged three "too weak to start" notes with no

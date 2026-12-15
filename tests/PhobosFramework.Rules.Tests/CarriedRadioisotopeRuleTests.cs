@@ -84,4 +84,13 @@ public class CarriedRadioisotopeRuleTests
         Assert.Equal(0, CarriedRadioisotopeRule.LooseDose(0, 10));
         Assert.Equal(0, CarriedRadioisotopeRule.LooseDose(150, 0));
     }
+
+    [Theory]
+    [InlineData(-20, 21, -9.5)]     // a 300 W one: about ten degrees warmer
+    [InlineData(-30, 84, -15)]      // a 1,200 W one: no more than fifteen
+    [InlineData(15, 21, 20)]        // never above twenty
+    [InlineData(25, 21, 25)]        // never cools
+    [InlineData(-20, 0, -20)]       // nothing carried
+    public void CarriedGeneratorsWarmANightCamp(double air, double heat, double camp) =>
+        Assert.Equal(camp, CarriedRadioisotopeRule.CampCelsius(air, heat), 6);
 }
