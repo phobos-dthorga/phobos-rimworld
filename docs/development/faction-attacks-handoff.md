@@ -3,10 +3,10 @@
 **The owner asked for this** (15 Dec 2026): "Create a handoff for another session to start slice 1". The session "faction attacks"
 wrote the design; this hand-off is for the session that starts building it.
 
-**Status (15 Dec 2026):** not started. The design is whole ([faction-attacks.md](faction-attacks.md), rows FA1 to FA124, every card
-answered). **The owner gave the go for slice 1** with the words above, and chose by card that it comes first: "Kit first". **No code,
-Def, setting or test of it exists.** No card waits. **Check first** for another session already at it:
-`python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's status line.
+**Status (15 Dec 2026):** done: slice 1 is built, steps 1 to 6, in D'thorga Framework 0.700.0 and Signals and Society 0.485.0, and nothing
+in play changed (no setting changed since the commit it started from). What was built, and where it differs from this hand-off, is in the
+record's [slice 1 as built](faction-attacks.md#slice-1-as-built-15-dec-2026). Step 7's before and after recording waits for the owner's
+word. The rest of this file is kept as it was written, for the record.
 
 ## What slice 1 is, in three lines
 

@@ -1,11 +1,13 @@
 # Factions that plan their attacks: a research record (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only, rows FA1 to FA124: no code, Def, setting, version or changelog entry exists for any of it. The owner's
-three card answers of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this
-record raised ([the cards](#the-cards)); no card waits. **Slice 1, the knowledge kit, has the owner's go** (15 Dec 2026: "Create a handoff
-for another session to start slice 1"; [the hand-off](faction-attacks-handoff.md)). **So has the first half of slice 2**, the part that
-does not need slice 1's store (15 Dec 2026, by card: "The independent part now"; [its hand-off](faction-attacks-slice-2-handoff.md),
-[the cards](#slice-2-in-two-halves-the-owners-cards-15-dec-2026)). Neither is built. Everything else waits for the owner's go.
+**Status (15 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
+[below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this record raised ([the cards](#the-cards)); no card
+waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
+[the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
+0.485.0, with radars heard, satellite pictures and found emitters' fixes moved onto it and nothing changed in play. Its before and after
+measurement waits for the owner's word on a recording. **The first half of slice 2 has the owner's go**, the part that does not need slice
+1's store (15 Dec 2026, by card: "The independent part now"; [its hand-off](faction-attacks-slice-2-handoff.md),
+[the cards](#slice-2-in-two-halves-the-owners-cards-15-dec-2026)), and is not built. Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -587,6 +589,41 @@ guard in the same change, a drifted copy is the owner's choice and never a silen
 **The agent's lean, said plainly** [A]: do not migrate everything in one sweep, and do not build generation 1 beside the old stores
 either. The first is a large change with no new play in it; the second is how the fifteen stores came to be.
 
+## Slice 1 as built (15 Dec 2026)
+
+**What was built**, in six commits that each changed nothing in play: D'thorga Framework 0.700.0 (the kit, and radars heard on it) and
+Signals and Society 0.485.0 (satellite pictures, and found emitters' fixes). What each version delivered is in its changelog; this keeps
+what differs from the design, and the choices made on the way.
+
+- **The kit**: `KnowledgeRule` (game-free, with tests) and `GameComponent_PhobosKnowledge` in the core, one saved list of facts as plain
+  numbers; ways of learning are `PhobosWayOfLearningDef`s (one in the Framework, two in Signals and Society). Its classes, keys and the
+  kinds it saves by name are pinned by `tests/test_knowledge_save_keys.py`, with the three old stores' keys, against a synthetic fixture.
+- **Nothing ticks.** A note walks the facts once; an ask by subject uses an index worked out again after a change.
+- **Old saves** [A]: each old store still reads its old keys, and hands what it read to the kit the first time the store is asked or
+  written, then empties itself. Lazy rather than at load, so it never depends on which loads first (a thing's comp, a world component, a
+  game component). Running it twice moves nothing more. A hearing's or a fix's date of learning was never kept, so it counts from the
+  hand-over.
+- **A picture names its map by the map's unique ID** [A, C]: read in the game's code, it is the number the game's own reference to a map
+  is made of (`"Map_" + uniqueID`), so it is exactly as lasting as the reference the old store saved. A map's parent world object (the
+  hand-off's lean) was set aside: a pocket map's parent is not an ordinary world object.
+- **A picture's things are found again by ID number** among each map's built things, in the order they were pictured, so what is gone
+  since drops out, as `Fresh` did. Cost: one look over those lists when a raid of a picturing faction is made.
+- **Each way's figures stay where they were** [A], against the hand-off's suggestion of putting them in the Defs: 6 hours for a radar heard
+  (`CarriedRadarHearing.HeardHours`), 5 days for a picture (`freshDays`), 5 days for a fix (`jammerFoundKnownDays`). A copy in a Def would be
+  a second home for one figure. Each Def says where its figure lives; `lastsHours` is there for a new way with no store of its own.
+- **The kit never drops a fix by itself** [A]: when a fix runs out, the hunt also starts its trail again, so the hunt forgets it, as before.
+  A destroyed emitter takes its fix with it (each comp's `PostDestroy`; uninstalling one does not). A fix on an emitter whose map was
+  abandoned stays, a few numbers.
+- **The code guard** `knowledge-kit` (`config/code-guards.json`): a new saved class named for a sighting, a hearing, a hunt or something
+  known, outside the kit, fails the gate. Today's six others are listed with why; the twelve stores of part L that have not moved do not
+  match it, so they need no exception.
+- **Going back to an older build** loses what was handed over: at most six hours of hearing, five days of pictures and fixes. Each
+  changelog's save section says so.
+- **Not in this slice**: FA26's one visible line ("known to them since spring"), offered to the owner as its own small change; the
+  half-lives, stages and signals of FA98 and FA101, until a store needs them.
+- **Measured**: not yet. A `perf.py` recording before and after needs the owner's word, and a save first; the figures go here.
+- **Test row 2555** asks the owner to load an older save and see that what enemies knew comes through.
+
 ## The tools that go with the kits
 
 A kit has a tool side, for every game, in phobos-modkit [A]. Honest data needs checking against a real world before any figure is trusted.
@@ -731,7 +768,8 @@ find them again.
 
 ## Saves and removal
 
-- **Nothing is saved today**, because nothing is built.
+- **Since slice 1 (Framework 0.700.0), one list of facts is saved**, in the Framework's `GameComponent_PhobosKnowledge`, of plain numbers
+  and Def names. No plan is saved yet.
 - **When built: one list of plans and one list of facts**, both in the Framework, both of plain numbers and Def names, so a thing, a
   town or a faction that is gone leaves nothing to resolve.
 - **Removing the mods** mid-game would lose the plans and what factions know, and nothing else: no map thing, no pawn and no world

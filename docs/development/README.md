@@ -315,8 +315,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, TE1 to TE17. Part (a) built (Framework 0.695.0); TE17 not yet.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
-- [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason, stages you can spoil, two kits; FA1 to FA124. Design only.
-- [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; not started.
+- [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason, stages you can spoil, two kits; FA1 to FA124. Slice 1 built.
+- [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
 - [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; not started.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
