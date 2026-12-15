@@ -114,6 +114,7 @@
   <PhobosAttackReason_WrongShip>the ship your people boarded</PhobosAttackReason_WrongShip>
   <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>
   <PhobosAttackReason_Land>{PLACE}, on their land</PhobosAttackReason_Land>
+  <PhobosAttackReason_Prize>what their raiders saw at {PLACE}</PhobosAttackReason_Prize>
   <PhobosAttackReason_Letter>They come for {CAUSE}.</PhobosAttackReason_Letter>
   <PhobosAttackReason_LetterNone>No cause we know of.</PhobosAttackReason_LetterNone>
   <!-- A town's last raid on the colony, on its pane (Framework 0.701.0; FA82). -->
@@ -123,6 +124,8 @@
   <PhobosRaidAccount_BeatenOff>beaten off</PhobosRaidAccount_BeatenOff>
   <PhobosRaidAccount_Left>they left with none lost</PhobosRaidAccount_Left>
   <PhobosRaidAccount_Unknown>how it ended is not known</PhobosRaidAccount_Unknown>
+  <PhobosRaidAccount_Knew>They knew of {WHAT}.</PhobosRaidAccount_Knew>
+  <PhobosRaidAccount_KnewOne>{WHAT} ({HOW})</PhobosRaidAccount_KnewOne>
   <PhobosRaidNet_VehiclesBehind>The vehicles of {FACTION} have lost touch under our jamming: they hold back for now.</PhobosRaidNet_VehiclesBehind>
   <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
   <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>

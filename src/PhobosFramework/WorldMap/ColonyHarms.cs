@@ -21,7 +21,7 @@ public static class ColonyHarms
     public static event Action<Faction, Map>? Repelled;
 
     /// <summary>Whether a group's work is to attack: the game's raids, sieges and the waits before an attack, which ambushes use too.</summary>
-    static bool Attacks(LordJob? job) => job is LordJob_AssaultColony or LordJob_StageThenAttack or LordJob_Siege;
+    internal static bool Attacks(LordJob? job) => job is LordJob_AssaultColony or LordJob_StageThenAttack or LordJob_Siege;
 
     /// <summary>Whether a faction's people coming to fight is a wrong a war could answer: another faction the colony could ever make peace with.</summary>
     static bool Wrongs(Faction? faction) => faction is { IsPlayer: false, defeated: false, def.permanentEnemy: false, HasGoodwill: true }
@@ -42,7 +42,12 @@ public static class ColonyHarms
     internal static void Ended(Lord? lord, Map? map)
     {
         // Framework 0.701.0 (FA82): however a raid's group ends, its short account notes how.
-        if (lord != null && map != null && Current.ProgramState == ProgramState.Playing) Operations.RaidAccounts.LordEnded(lord, map);
+        if (lord != null && map != null && Current.ProgramState == ProgramState.Playing)
+        {
+            Operations.RaidAccounts.LordEnded(lord, map);
+            // Framework 0.709.0 (FA16, FA22): raiders who got away carry home what they saw.
+            Operations.CarriedHome.LordEnded(lord, map);
+        }
         if (lord == null || map is not { IsPlayerHome: true } || lord.ownedPawns.Count > 0 || lord.numPawnsLostViolently <= 0 || !Attacks(lord.LordJob)
             || !Wrongs(lord.faction) || Current.ProgramState != ProgramState.Playing) return;
         if (Seen.Wants("framework.raid-repelled", null)) Seen.Note("framework.raid-repelled", null, lord.faction.Name + ", " + lord.numPawnsLostViolently + " lost");

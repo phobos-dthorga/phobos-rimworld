@@ -12,7 +12,8 @@ namespace Phobos.Framework.Operations;
 /// The one question callers ask of the reasons (Framework 0.701.0; FA10 to FA20 in docs/development/faction-attacks.md): the cause a faction holds
 /// against the colony now, for a raid from one of its towns, or none. Every <see cref="PhobosAttackReasonDef"/> is asked for its matters, and
 /// <see cref="AttackReasonRule"/> names one: the most strongly felt, then the nearest to the raid's town, then the oldest. <b>No dice.</b>
-/// <para>A faction that lives by raiding (the game's permanent enemies), or one with no goodwill to lose, holds no cause here (the owner's card 3:
+/// <para>Since Framework 0.709.0 a faction that lives by raiding holds one reason, a prize it has really seen (FA16), and its letter names it only
+/// then. Before, a faction that lives by raiding (the game's permanent enemies), or one with no goodwill to lose, held no cause here (the owner's card 3:
 /// a cause is a deed of yours "except factions that live by raiding"); its raids stay as they are. Every cause here is the colony's own deed or a
 /// public fact, so the colony always knows it, except hunger, which Signals and Society names only where the colony has heard of that town's
 /// economy. Hiding a cause the colony has not learned is the knowledge kit's, in the second half of the slice.</para>
@@ -30,15 +31,21 @@ public static class AttackReasons
     public static bool MayHoldCause(Faction? faction) => faction is { IsPlayer: false, defeated: false, HasGoodwill: true, def.permanentEnemy: false }
         && faction.def.humanlikeFaction;
 
+    /// <summary>Whether a faction lives by raiding (the game's permanent enemies, people): it holds only the reasons marked
+    /// <see cref="PhobosAttackReasonDef.byRaiders"/>, a prize it has seen (Framework 0.709.0, FA16).</summary>
+    public static bool LivesByRaiding(Faction? faction) => faction is { IsPlayer: false, defeated: false, def.permanentEnemy: true } && faction.def.humanlikeFaction;
+
     /// <summary>The cause this faction holds against the colony now, for a raid from <paramref name="from"/> (null: no town), or null for none.</summary>
     public static AttackCause? CauseOf(Faction? faction, Settlement? from)
     {
-        if (!MayHoldCause(faction) || Current.Game == null) return null;
+        bool raiders = LivesByRaiding(faction);
+        if (!raiders && !MayHoldCause(faction) || Current.Game == null) return null;
         int now = Find.TickManager.TicksGame;
         found.Clear();
         held.Clear();
         foreach (PhobosAttackReasonDef reason in DefDatabase<PhobosAttackReasonDef>.AllDefsListForReading)
         {
+            if (reason.byRaiders != raiders) continue;
             matters.Clear();
             try
             {

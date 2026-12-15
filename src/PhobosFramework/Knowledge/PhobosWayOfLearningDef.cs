@@ -25,6 +25,11 @@ public class PhobosWayOfLearningDef : Def
     /// <summary>The most facts of this way one knower holds; none or less: no cap. Those that ended go first, then the longest known.</summary>
     public int capPerKnower;
 
+    /// <summary>Whether the colony learns that a fact of this way was learned (Framework 0.709.0; FA26, FA82): its raiders got away, its jammer's
+    /// hunt was told on the jammer itself. A raid's account names what they knew by such ways only, so it never tells what the colony could not
+    /// have seen.</summary>
+    public bool colonyTold;
+
     /// <summary>The ticks a fact lasts when its noter gives no end.</summary>
     public int LastingTicks => KnowledgeRule.Lasting(lastsHours, GenDate.TicksPerHour);
 
@@ -37,6 +42,9 @@ public static class KnowledgeDefOf
 {
     /// <summary>A faction's site heard one of the player's radars send (<c>WorldComponent_PhobosSkies.NoteHeard</c>).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayRadarHeard = null!;
+
+    /// <summary>A raid's people got away from one of the colony's homes and told what they saw there (<c>CarriedHome</c>, Framework 0.709.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayCarriedHome = null!;
 
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

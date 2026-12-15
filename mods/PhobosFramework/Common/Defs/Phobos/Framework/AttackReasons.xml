@@ -35,4 +35,17 @@
     <strength>1</strength>
     <lastsDays>-1</lastsDays>
   </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- FA16 (Framework 0.709.0): a home of the colony's whose riches their raiders saw and got away to tell of. Only factions that live by raiding
+       hold it (the owner's card 3). 60 days, as long as the word lasts; the share grows with what they saw, from 5000 silver to the whole from
+       40000 (AttackReasonWorker_Prize, authored [A]). -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonPrize</defName>
+    <label>a prize seen</label>
+    <description>Their raiders got away from one of the colony's homes and told of its riches.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_Prize</workerClass>
+    <strength>2</strength>
+    <lastsDays>60</lastsDays>
+    <byRaiders>true</byRaiders>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
 </Defs>

@@ -41,6 +41,17 @@ public static class AttackReasonRule
         return reason.Strength * (1f - (1f - FadedTo) * aged);
     }
 
+    /// <summary>
+    /// How much of a prize's strength a home's riches give (Framework 0.709.0, FA16): none below <paramref name="least"/>, the whole of it from
+    /// <paramref name="full"/>, in a straight line between. A home worth little is no prize, however well they know it.
+    /// </summary>
+    public static float PrizeShare(float wealth, float least, float full)
+    {
+        if (wealth < least || wealth <= 0f) return 0f;
+        if (full <= least || wealth >= full) return 1f;
+        return wealth / full;
+    }
+
     /// <summary>The index of the reason that names the raid, or -1 when none holds. Never random: the same reasons at the same tick give the same answer.</summary>
     public static int Pick(IReadOnlyList<HeldReason> reasons, int now)
     {

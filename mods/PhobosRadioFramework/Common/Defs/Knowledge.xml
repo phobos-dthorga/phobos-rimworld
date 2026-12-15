@@ -15,11 +15,13 @@
 
   <!-- A hostile faction's direction finders fixed one of the colony's jammers, radars or stations by its signal: they know where it is until the
        fix ends (jammerFoundKnownDays of the radio rules, 5 days), or a raid spends it. The hunt forgets it itself, as it also starts its trail
-       again then, so the kit never drops it. -->
+       again then, so the kit never drops it. The colony
+       is told, on the emitter itself (Radio 0.489.0), so a raid's account may name it. -->
   <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
     <defName>PhobosRadio_WayFixedBySignal</defName>
     <label>fixed by its signal</label>
     <description>Their direction finders followed its signal until they knew where it stands.</description>
     <newer>Replace</newer>
+    <colonyTold>true</colonyTold>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

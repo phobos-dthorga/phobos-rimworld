@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.709.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The second half of slice 2 of factions that plan their attacks (FA16, FA22 and FA82 of
+docs/development/faction-attacks.md, the owner's go of 15 Dec 2026 for "the next several slices"): raiders remember what they saw. The
+prize's figures are authored, for the replay to set. Nothing here aims, sizes, times, adds or cancels a raid.
+
+### Added
+
+- **Raiders who get away tell their own what they saw**: when some of a raid's people leave your home alive, their faction knows for
+  sixty days how much you had in store and built. Pirates and other raiders who live by raiding may then come back for it, and their
+  letter says "They come for what their raiders saw at" your home. A poor home is no prize, and raiders nobody let go learn nothing.
+- **A town's pane says what they knew of you when they last raided**: your home that their raiders saw, or a jammer or station their
+  direction finders fixed, as far as your colony could tell.
+
+### Save compatibility
+
+- **Raids now keep what their faction knew of you**, in their short account. An older save's accounts have nothing there, and its
+  pirates know nothing of you until some of their raiders get away.
+
+### For modders
+
+- **For modders: a way of learning can say the colony is told of it** (colonyTold), and a reason can be held only by factions that live
+  by raiding (byRaiders). The Framework's new way is PhobosFramework_WayCarriedHome and its new reason PhobosFramework_ReasonPrize. The
+  names are not yet promised.
+
 ## [0.708.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Part three of a radioisotope generator that works where it is carried (RC14 and RC15 of

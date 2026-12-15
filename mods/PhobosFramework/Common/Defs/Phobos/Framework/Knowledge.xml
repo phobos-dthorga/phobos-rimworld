@@ -13,4 +13,17 @@
     <newer>Extend</newer>
     <forgetWhenEnded>true</forgetWhenEnded>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Framework 0.709.0 (FA22, FA16): a raid's people got away from one of the colony's homes, and told their own what they saw there: how
+       much lay in store and how much was built. A newer raid's word takes its place. 60 days [A, authored, for the replay to set]: a home's
+       riches change, and old word goes stale. The colony knows, as it saw them go. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayCarriedHome</defName>
+    <label>carried home by its raiders</label>
+    <description>Some of their raiders got away, and told their own what they saw: what lay in store, and what stood built.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>1440</lastsHours>
+    <colonyTold>true</colonyTold>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

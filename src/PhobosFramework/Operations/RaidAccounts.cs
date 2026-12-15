@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -49,6 +51,11 @@ public sealed class PhobosRaidAccount : IExposable
     public List<int> stageTicks = new();
     /// <summary>Generation 2's commander, by name. Empty for now.</summary>
     public string commander = "";
+    /// <summary>What the colony knows they knew of it when the raid came (Framework 0.709.0, FA82): each in words as of that day, the way's defName
+    /// and when they learned it, side by side, the newest first.</summary>
+    public List<string> knewWhat = new();
+    public List<string> knewWays = new();
+    public List<int> knewSince = new();
 
     public bool Over => ended >= 0;
 
@@ -68,11 +75,17 @@ public sealed class PhobosRaidAccount : IExposable
         Scribe_Collections.Look(ref stages, "stages", LookMode.Value);
         Scribe_Collections.Look(ref stageTicks, "stageTicks", LookMode.Value);
         Scribe_Values.Look(ref commander, "commander", "");
+        Scribe_Collections.Look(ref knewWhat, "PhobosKnewWhat", LookMode.Value);
+        Scribe_Collections.Look(ref knewWays, "PhobosKnewWays", LookMode.Value);
+        Scribe_Collections.Look(ref knewSince, "PhobosKnewSince", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             lords ??= new List<int>();
             stages ??= new List<string>();
             stageTicks ??= new List<int>();
+            knewWhat ??= new List<string>();
+            knewWays ??= new List<string>();
+            knewSince ??= new List<int>();
             townName ??= "";
             reason ??= "";
             cause ??= "";
@@ -138,8 +151,12 @@ public static class RaidAccounts
     /// <summary>The letter's line saying why the raid came, after the line naming its town; null when the letter stays as it was. Opens its account.</summary>
     public static string? LetterLine(IncidentParms? parms, Settlement home)
     {
-        if (parms?.faction is not { } faction || !AttackReasons.MayHoldCause(faction) || parms.target is not Map map) return null;
+        if (parms?.faction is not { } faction || parms.target is not Map map) return null;
+        bool raiders = AttackReasons.LivesByRaiding(faction);
+        if (!raiders && !AttackReasons.MayHoldCause(faction)) return null;
         AttackCause? cause = AttackReasons.CauseOf(faction, home);
+        // Framework 0.709.0 (FA16): a faction that lives by raiding says why only when it comes for a prize; otherwise its letter stays as it was.
+        if (raiders && cause == null) return null;
         string line = cause != null
             ? "PhobosAttackReason_Letter".Translate(cause.Words.Named("CAUSE")).Resolve()
             : "PhobosAttackReason_LetterNone".Translate().Resolve();
@@ -152,11 +169,71 @@ public static class RaidAccounts
     static void Open(Faction faction, Settlement home, AttackCause? cause, Map map)
     {
         if (GameComponent_PhobosOperations.Current is not { } store) return;
-        store.Add(new PhobosRaidAccount
+        var account = new PhobosRaidAccount
         {
             faction = faction, town = home.ID, townName = home.LabelCap, reason = cause?.Reason.defName ?? "", cause = cause?.Words ?? "",
             begun = Find.TickManager.TicksGame, map = map.uniqueID,
-        });
+        };
+        WhatTheyKnew(faction, account);
+        store.Add(account);
+        if (account.knewWays.Count > 0 && Seen.Wants("world.raid-account-knew", null, account.knewWays[0]))
+            Seen.Note("world.raid-account-knew", null, faction.Name + ": " + KnewWords(account), account.knewWays[0]);
+    }
+
+    /// <summary>The most an account names of what its faction knew of the colony [A]: the newest first.</summary>
+    public const int KnewAtMost = 4;
+
+    static readonly List<PhobosKnownFact> knew = new();
+
+    /// <summary>
+    /// What the colony knows this faction knew of it when the raid came (Framework 0.709.0; FA82's "what the colony saw and when", FA26): from the
+    /// knowledge kit, only facts learned by a way the colony is told of (<see cref="PhobosWayOfLearningDef.colonyTold"/>), the newest first, at
+    /// most <see cref="KnewAtMost"/>. Kept as the words of that day, as the letter's are.
+    /// </summary>
+    static void WhatTheyKnew(Faction faction, PhobosRaidAccount account)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        knew.Clear();
+        foreach (PhobosKnownFact fact in kit.KnownBy(Known.Of(faction)))
+            if (PhobosWayOfLearningDef.Named(fact.way) is { colonyTold: true }) knew.Add(fact);
+        knew.Sort(static (a, b) => b.learned.CompareTo(a.learned));
+        for (int i = 0; i < knew.Count && account.knewWays.Count < KnewAtMost; i++)
+        {
+            if (SubjectWords(knew[i]) is not { } words) continue;
+            account.knewWhat.Add(words);
+            account.knewWays.Add(knew[i].way);
+            account.knewSince.Add(knew[i].learned);
+        }
+        knew.Clear();
+    }
+
+    /// <summary>A fact's subject in words, while it is in the game: a home by its name, a thing of the colony's by its label; null otherwise.</summary>
+    static string? SubjectWords(KnownFact fact)
+    {
+        switch (fact.subjectKind)
+        {
+            case SubjectKind.Map:
+                return Known.MapOf(fact.subject)?.Parent?.LabelCap;
+            case SubjectKind.Thing:
+                foreach (Map map in Find.Maps)
+                    foreach (Building building in map.listerBuildings.allBuildingsColonist)
+                        if (building.thingIDNumber == fact.subject) return building.LabelCap;
+                return null;
+            default:
+                return null;
+        }
+    }
+
+    /// <summary>What the account says they knew, in words: "Crockett (carried home by its raiders), the jammer (fixed by its signal)"; empty for none.</summary>
+    public static string KnewWords(PhobosRaidAccount account)
+    {
+        var parts = new List<string>();
+        for (int i = 0; i < account.knewWhat.Count && i < account.knewWays.Count; i++)
+        {
+            string how = PhobosWayOfLearningDef.Named(account.knewWays[i])?.label ?? "";
+            parts.Add(how.Length > 0 ? "PhobosRaidAccount_KnewOne".Translate(account.knewWhat[i].Named("WHAT"), how.Named("HOW")).Resolve() : account.knewWhat[i]);
+        }
+        return string.Join(", ", parts);
     }
 
     /// <summary>A group sent to attack was made on a map: it joins the account its raid opened this tick, if any.</summary>
@@ -231,9 +308,11 @@ public static class RaidAccounts
     {
         if (LatestFrom(town) is not { } account) return "";
         string day = GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.begun), Find.WorldGrid.LongLatOf(town.Tile));
-        return account.cause.Length > 0
+        string line = account.cause.Length > 0
             ? "PhobosRaidAccount_Pane".Translate(day.Named("DATE"), account.cause.Named("CAUSE"), EndWords(account).Named("END")).Resolve()
             : "PhobosRaidAccount_PaneNoCause".Translate(day.Named("DATE"), EndWords(account).Named("END")).Resolve();
+        string knewWords = KnewWords(account);
+        return knewWords.Length > 0 ? line + " " + "PhobosRaidAccount_Knew".Translate(knewWords.Named("WHAT")).Resolve() : line;
     }
 }
 

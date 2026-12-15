@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.489.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.709.0. The second half of slice 2 of factions that plan their attacks (FA82 of
+docs/development/faction-attacks.md): a fix of their direction finders is one the colony is told of, so a raid's account may name it.
+
+### Changed
+
+- **A raid's account names your jammer or station that its faction had fixed**, as the town's pane on the world map tells it: "They knew
+  of" it, "fixed by its signal". Pictures from orbit are not named, as your colony never learns which were taken.
+
 ## [0.488.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Part two of a radioisotope generator that works where it is carried (step 7, RC9 and RC10 of

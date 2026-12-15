@@ -24,6 +24,10 @@ public class PhobosAttackReasonDef : Def
     /// <summary>How long one matter of it lasts, in days, fading to half by its end; less than 0: while its fact stands.</summary>
     public float lastsDays = -1f;
 
+    /// <summary>Whether only factions that live by raiding (the game's permanent enemies) hold it (Framework 0.709.0, FA16): a prize. Every other
+    /// reason is a deed of the colony's, held only by factions with goodwill (the owner's card 3).</summary>
+    public bool byRaiders;
+
     [Unsaved] AttackReasonWorker? worker;
 
     public AttackReasonWorker Worker

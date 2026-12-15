@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Synthetic: the shape a save gives the operations' store's raid accounts (Framework 0.701.0), made by hand, never from a real save. The
+<!-- Synthetic: the shape a save gives the operations' store's raid accounts (Framework 0.701.0; what they knew from 0.709.0), made by hand, never from a real save. The
      game leaves out a value at its default, so an account still under way has no ended, end, plan, stages or commander. -->
 <li Class="Phobos.Framework.Operations.GameComponent_PhobosOperations">
   <PhobosOperations_Accounts>
@@ -25,6 +25,25 @@
         <li>7</li>
         <li>8</li>
       </lords>
+    </li>
+    <li>
+      <faction>Faction_3</faction>
+      <town>70</town>
+      <townName>Gallows Cut</townName>
+      <reason>PhobosFramework_ReasonPrize</reason>
+      <cause>what their raiders saw at Audeamus</cause>
+      <begun>1700000</begun>
+      <map>0</map>
+      <lords />
+      <PhobosKnewWhat>
+        <li>Audeamus</li>
+      </PhobosKnewWhat>
+      <PhobosKnewWays>
+        <li>PhobosFramework_WayCarriedHome</li>
+      </PhobosKnewWays>
+      <PhobosKnewSince>
+        <li>1650000</li>
+      </PhobosKnewSince>
     </li>
   </PhobosOperations_Accounts>
 </li>

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -80,6 +82,34 @@ public class AttackReasonWorker_Land : AttackReasonWorker
         {
             if (place is not MapParent || place.Faction is not { IsPlayer: true } || Territory.HolderAt(place.Tile) != faction) continue;
             into.Add(new AttackMatter(place.creationGameTicks, place.Tile, "PhobosAttackReason_Land".Translate(place.LabelCap.Named("PLACE")).Resolve()));
+        }
+    }
+}
+
+/// <summary>
+/// A prize (Framework 0.709.0; FA16 in docs/development/faction-attacks.md): a home of the colony's whose riches this faction has really seen, from
+/// the knowledge kit's word carried home by raiders who got away (<see cref="CarriedHome"/>). Held only by factions that live by raiding (the game's
+/// permanent enemies: the owner's card 3), and only for a home worth a raid: the stores and buildings they saw, as they saw them then, from
+/// <see cref="PrizeLeast"/> silver, the whole strength from <see cref="PrizeFull"/>. A home nobody got away from is no prize, and a home emptied since
+/// is still the prize they remember. Named by the home.
+/// </summary>
+public class AttackReasonWorker_Prize : AttackReasonWorker
+{
+    /// <summary>The least a home's riches must be, in silver, to be a prize [A, authored: for the replay to set].</summary>
+    public const float PrizeLeast = 5000f;
+
+    /// <summary>The riches, in silver, at which a home is a whole prize [A, authored: a well-kept colony in its second year].</summary>
+    public const float PrizeFull = 40000f;
+
+    public override void Held(Faction faction, Settlement? from, List<AttackMatter> into)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        foreach (PhobosKnownFact fact in kit.KnownBy(Known.Of(faction), KnowledgeDefOf.PhobosFramework_WayCarriedHome))
+        {
+            if (fact.subjectKind != SubjectKind.Map || Known.MapOf(fact.subject) is not { IsPlayerHome: true } map || map.Parent == null) continue;
+            float share = AttackReasonRule.PrizeShare(CarriedHome.Riches(fact), PrizeLeast, PrizeFull);
+            if (share <= 0f) continue;
+            into.Add(new AttackMatter(fact.learned, map.Tile, "PhobosAttackReason_Prize".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(), share));
         }
     }
 }

@@ -29,7 +29,9 @@ COLONY_WRONG_KEYS = {'faction', 'kind', 'tick', 'tile'}
 COLONY_WRONG_KINDS = {'PartyAttacked', 'ShipBoarded', 'ShotDown'}
 ACCOUNTS_KEY = 'PhobosOperations_Accounts'
 ACCOUNT_KEYS = {'faction', 'town', 'townName', 'reason', 'cause', 'begun', 'ended', 'end', 'map', 'lords', 'plan', 'stages', 'stageTicks',
-                'commander'}
+                'commander',
+                # Framework 0.709.0 (FA82's "what the colony saw"). Never to change.
+                'PhobosKnewWhat', 'PhobosKnewWays', 'PhobosKnewSince'}
 RAID_ENDS = {'UnderWay', 'BeatenOff', 'Left', 'Unknown'}
 
 

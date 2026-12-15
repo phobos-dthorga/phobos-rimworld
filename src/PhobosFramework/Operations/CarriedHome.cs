@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using Verse;
+using Verse.AI.Group;
+
+namespace Phobos.Framework.Operations;
+
+/// <summary>
+/// Raiders who got away carry home what they saw (Framework 0.709.0; FA22's new way "carried home by a raid's survivors", for FA16's prize, in
+/// docs/development/faction-attacks.md). A group of another faction's people sent to attack one of the colony's homes ends with some of them never
+/// lost in the fighting: they left, and their faction now knows that home, with what lay in store there and what stood built, as the game counted it
+/// then. Kept by the knowledge kit, by <see cref="KnowledgeDefOf.PhobosFramework_WayCarriedHome"/>, sixty days; a later raid's word replaces it.
+/// <para>A simplification [A]: who got away is the people the group ever had less those it lost to wounds, death or capture, so one who joined the
+/// colony is counted as getting away; what they saw is the whole home's riches, not only what lay in their sight.</para>
+/// <para>It only learns: nothing here aims, sizes, times, adds or cancels a raid (src/AGENTS.md, the storyteller rule).</para>
+/// <para>Cost: once per group of people ended on a map, a few comparisons, and the home's riches as the game already keeps them. Nothing per
+/// tick.</para>
+/// </summary>
+public static class CarriedHome
+{
+    /// <summary>A group ended on a map: one sent to attack a home, with people who got away, carries word of that home to its faction.</summary>
+    internal static void LordEnded(Lord lord, Map map)
+    {
+        if (lord.faction is not { IsPlayer: false } faction || !faction.def.humanlikeFaction || !map.IsPlayerHome || !ColonyHarms.Attacks(lord.LordJob)) return;
+        if (Faction.OfPlayerSilentFail is not { } player || !faction.HostileTo(player)) return;
+        if (lord.numPawnsEverGained - lord.numPawnsLostViolently <= 0 || GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        int stored = (int)map.wealthWatcher.WealthItems, built = (int)map.wealthWatcher.WealthBuildings;
+        kit.Note(Known.Of(faction), Known.Of(map), KnowledgeDefOf.PhobosFramework_WayCarriedHome, Find.TickManager.TicksGame, detail: new[] { stored, built });
+        if (Seen.Wants("world.raid-carried-home", null))
+            Seen.Note("world.raid-carried-home", null, faction.Name + ": " + stored + " stored, " + built + " built", values: new[] { new KeyValuePair<string, double>("stored", stored), new KeyValuePair<string, double>("built", built) });
+    }
+
+    /// <summary>The riches word carried home tells of, in silver: what lay in store and what stood built. 0 for a fact with no figures.</summary>
+    public static float Riches(KnownFact fact)
+    {
+        float sum = 0f;
+        foreach (int each in fact.detail) sum += each;
+        return sum;
+    }
+}

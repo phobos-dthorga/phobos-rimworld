@@ -76,4 +76,14 @@ public class AttackReasonRuleTests
         int first = AttackReasonRule.Pick(reasons, 400);
         for (int i = 0; i < 20; i++) Assert.Equal(first, AttackReasonRule.Pick(reasons, 400));
     }
+
+    [Fact]
+    public void APoorHomeIsNoPrizeAndARichOneIsAWholeOne()
+    {
+        Assert.Equal(0f, AttackReasonRule.PrizeShare(4999f, 5000f, 40000f));
+        Assert.Equal(0.125f, AttackReasonRule.PrizeShare(5000f, 5000f, 40000f), 4);
+        Assert.Equal(0.5f, AttackReasonRule.PrizeShare(20000f, 5000f, 40000f), 4);
+        Assert.Equal(1f, AttackReasonRule.PrizeShare(90000f, 5000f, 40000f));
+        Assert.Equal(0f, AttackReasonRule.PrizeShare(0f, 0f, 40000f));
+    }
 }

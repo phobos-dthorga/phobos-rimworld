@@ -9,7 +9,10 @@ measurement waits for the owner's word on a recording. **The first half of slice
 now"; [its hand-off](faction-attacks-slice-2-handoff.md); [as built](#slice-2-first-half-as-built-15-dec-2026)): D'thorga Framework 0.701.0
 (FA10, FA11, FA12, FA14, FA15, FA19 by time and by the thing given back, FA20, FA82's first half, FA83 without its commander) and Signals and
 Society 0.486.0 (FA13 as the war named, FA17, FA18 as the cause only). A raid from an enemy with a town says why it came; one card waits
-(where the raids' accounts are shown). FA16, FA18's aim and FA82's "what the colony saw" wait for the second half, which has no go yet.
+(where the raids' accounts are shown). **The second half of slice 2 is built** (the owner's go of 15 Dec 2026: "I want you to create a new
+session where you work on the next several slices, as far as you can go, without my input until I wakeup next";
+[as built](#slice-2-second-half-as-built-15-dec-2026)): D'thorga Framework 0.709.0 and Signals and Society 0.489.0 (FA16, FA22's "carried home
+by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119).
 Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
@@ -667,6 +670,30 @@ this keeps what differs from the design, and the choices made on the way.
   people made or ended on a map, a look along the few accounts. Nothing ticks.
 - **Test rows** 2558 to 2561.
 
+## Slice 2, second half, as built (15 Dec 2026)
+
+**What was built**: D'thorga Framework 0.709.0 (a new way of learning, the prize, what the account says they knew) and Signals and Society
+0.489.0 (a fix by signal is one the colony is told of). Built by the session "faction attacks overnight slices" while the owner slept.
+
+- **Carried home by a raid's survivors** (FA22's new way) [A]: `CarriedHome`, hooked where `ColonyHarms.Ended` already sees a group end. A group
+  sent to attack a home, of a hostile humanlike faction, with people who got away (ever gained less those lost to wounds, death or capture: one
+  recruited by the colony counts as getting away, a simplification), notes `PhobosFramework_WayCarriedHome` on the home's map, with the home's
+  stored and built wealth as the game counts them then. Sixty days [A], a newer raid's word replacing it. Every raiding faction learns this way,
+  not only those with a cause.
+- **The prize** (FA16) [O, card 3; figures A]: `PhobosFramework_ReasonPrize`, held only by factions that live by raiding (a new Def field,
+  `byRaiders`; `AttackReasons.LivesByRaiding`); every other reason is held only by factions with goodwill, as before. Strength 2, sixty days; its
+  share is none below 5000 silver of riches seen, the whole from 40000, in a straight line (`AttackReasonRule.PrizeShare`, with a test). A
+  raider's letter gains its line only when it comes for a prize; otherwise it stays as it was, with no "No cause" line.
+- **What they knew** (FA82's "what the colony saw and when", FA26) [A]: the account saves, at the letter, up to four facts of the knowledge kit its
+  faction held of the colony, newest first, only by ways marked `colonyTold` (carried home; fixed by signal, as the hunt tells it on the
+  emitter). Radars heard and pictures from orbit are not told: the colony never learns them. Saved as `PhobosKnewWhat`, `PhobosKnewWays`,
+  `PhobosKnewSince`, pinned by `tests/test_attack_reason_save_keys.py`; shown at the end of the town's pane line.
+- **FA18's aim** ("food and fuel, wherever they know it is kept") is not built here: aiming is slice 3's one step (FA119), so it goes there.
+- **No setting** [A], as the first half.
+- **Cost**: once per group of people ended on a map, a few comparisons and the game's own wealth counts; once per raid letter, a walk along the
+  faction's facts. Nothing ticks.
+- **Test rows** 2569 and 2570.
+
 ## The tools that go with the kits
 
 A kit has a tool side, for every game, in phobos-modkit [A]. Honest data needs checking against a real world before any figure is trusted.
@@ -815,6 +842,8 @@ find them again.
   and Def names. No plan is saved yet.
 - **Since slice 2's first half (Framework 0.701.0), two short lists more**: the colony's own wrongs on the wars' store, and the raids' accounts on
   `GameComponent_PhobosOperations`, which keeps room for a plan's number, its stages and a commander. A save from before starts both empty.
+- **Since slice 2's second half (Framework 0.709.0)**, facts of a new way in the knowledge kit, and three lists in each account (what they knew).
+  An older save's accounts have them empty.
 - **When built: one list of plans and one list of facts**, both in the Framework, both of plain numbers and Def names, so a thing, a
   town or a faction that is gone leaves nothing to resolve.
 - **Removing the mods** mid-game would lose the plans and what factions know, and nothing else: no map thing, no pawn and no world
@@ -871,6 +900,8 @@ Asked by card on 15 Dec 2026, after this record was written, and **all seven are
 | Row numbers, the order of slices, the risk grades | The agent |
 | Fire between boats left open | The owner (SB61), unchanged |
 | Never adding raids in a war on the colony | The owner (13 Dec 2026), unchanged |
+| Slices 2b to 6 built overnight, one at a time, without the owner's input ("as far as you can go, without my input until I wakeup next") | The owner (15 Dec 2026) |
+| The prize's figures, the sixty days, which ways the colony is told of, FA18's aim moved to slice 3 | The agent, building slice 2's second half |
 
 ## Limits and unknowns
 

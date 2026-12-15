@@ -5,8 +5,8 @@ The session "NPC faction vehicle attack research" wrote the design; this hand-of
 
 **Status (15 Dec 2026):** done. The first half of slice 2 is built, in D'thorga Framework 0.701.0 and Signals and Society 0.486.0, by the
 session "Faction raid reasons and colony ledger"; what differs from this hand-off is in [the record's as-built section](faction-attacks.md#slice-2-first-half-as-built-15-dec-2026).
-No setting was added. One card waits: `fa-raid-accounts-window` (where the raids' accounts are shown). **The second half waits for the
-owner's go**; slice 3 waits for the owner's word.
+No setting was added. One card waits: `fa-raid-accounts-window` (where the raids' accounts are shown). The second half is built too
+(Framework 0.709.0, Signals and Society 0.489.0; [as built](faction-attacks.md#slice-2-second-half-as-built-15-dec-2026)).
 
 ## What this half is, in three lines
 
