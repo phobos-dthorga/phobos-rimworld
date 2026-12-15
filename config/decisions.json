@@ -6,13 +6,51 @@
       "question": "Where should the short accounts of raids be shown, beyond the town's pane?",
       "context": "Framework 0.701.0 keeps a short account of each raid from an enemy town: its town, the day, what it came for and how it ended, five kept for each faction. Today only the town's pane on the world map shows its last raid on you. Row FA82 of the record says 'the history tab', which names no window that exists.",
       "options": [
-        {"id": "pane-only", "label": "The town's pane is enough", "detail": "Nothing more is built; the accounts stay one line on each town"},
-        {"id": "wars-window", "label": "In the colony's wars window", "detail": "Each faction's row lists its last raids in its tooltip (Signals and Society); only factions the window shows"},
-        {"id": "own-window", "label": "A window of its own", "detail": "A list of every faction's kept raids, opened from the world map or the Ledger"}
+        {
+          "id": "pane-only",
+          "label": "The town's pane is enough",
+          "detail": "Nothing more is built; the accounts stay one line on each town"
+        },
+        {
+          "id": "wars-window",
+          "label": "In the colony's wars window",
+          "detail": "Each faction's row lists its last raids in its tooltip (Signals and Society); only factions the window shows"
+        },
+        {
+          "id": "own-window",
+          "label": "A window of its own",
+          "detail": "A list of every faction's kept raids, opened from the world map or the Ledger"
+        }
       ],
       "lean": "wars-window",
       "why": "It already lists the factions that matter most and costs one tooltip; a window of its own can follow when slice 3 adds plans spoiled",
       "from": "docs/development/faction-attacks.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "ff-diplomatic-incident",
+      "question": "When a friendly town fires at your aircraft by mistake, or your batteries fire at a friend's, what should follow?",
+      "context": "With 'Air defences sometimes fire at friends by mistake' on, a mistaken shot today is only a message, hit or miss. Framework 0.704.0 stopped allies, client states and the town you took off from doing it, but neutral towns still can, and your own batteries can still fire at a friend's aircraft. Real incidents ended in apologies and compensation: the US paid for Iran Air 655 (1988), Iran apologised and paid for Ukraine International 752 (2020), and the US paid the families after the Black Hawk shootdown over Iraq (1994). The owner asked for this question on 15 Dec 2026.",
+      "options": [
+        {
+          "id": "message-only",
+          "label": "Nothing more",
+          "detail": "A mistaken shot stays a message; nobody's goodwill moves"
+        },
+        {
+          "id": "apology",
+          "label": "An apology, by itself",
+          "detail": "The side that fired sends a letter of apology, with silver scaled to the damage done (none for a miss); goodwill does not move"
+        },
+        {
+          "id": "choice-letter",
+          "label": "A letter that asks you",
+          "detail": "Their shot: accept the apology (goodwill rises a little), ask for compensation (silver, goodwill falls a little) or protest (goodwill falls more; a client's loyalty falls). Your shot: apologise, pay, or say nothing, and their goodwill moves the same way. Both ways, as the friendly-fire setting already works"
+        }
+      ],
+      "lean": "choice-letter",
+      "why": "It gives a mistake real consequences without dice, works both ways, and uses the game's own goodwill and the offer letters we already have. The amounts would be authored, and labelled as such",
+      "from": "docs/development/radar-and-air-defence.md",
       "asked": "2026-12-15"
     }
   ]

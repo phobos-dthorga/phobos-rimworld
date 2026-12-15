@@ -768,6 +768,9 @@ is inside the share of reach that counted as "coming in close", whichever way it
 **Cost.** A relation read and one walk over the client list, only for a site in reach that is no enemy, once a second for each aircraft,
 with the setting on. One more saved reference on each flight.
 
+**Open question** (the owner asked for it, 15 Dec 2026, after the shot at the Osprey missed): what should follow a mistaken shot, either
+way: nothing, an apology, or a letter that asks the player. It is the decision `ff-diplomatic-incident` in `config/decisions.json`.
+
 ## RD36: a bluff when an enemy calls on guard (15 Dec 2026)
 
 **Why.** RD35 had enemies call on guard too (the owner's card 2, "Everyone, even enemies", which "opens a later chance to bluff"), and the
