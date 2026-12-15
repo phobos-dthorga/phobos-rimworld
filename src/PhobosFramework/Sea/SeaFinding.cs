@@ -17,6 +17,13 @@ public readonly record struct SeaVessel(PlanetTile Tile, double DepthMetres, dou
 /// rides a vessel names that vessel as <paramref name="Self"/>, so it never hears itself.</summary>
 public readonly record struct SeaListener(PlanetTile Tile, double DepthMetres, double ArrayGainDb, double ThresholdDb, double OwnNoiseDb, Faction? Faction, Subject Self, GlobalTargetInfo Target, string Label);
 
+/// <summary>A bearing a side holds on a vessel (SF13): from where it was heard, which way, how wide its error, when, and who heard it. Kept for the
+/// hours the way of learning lasts, never saved.</summary>
+public readonly record struct SeaBearing(Faction Faction, PlanetTile From, float Heading, double ErrorDegrees, int Tick, Subject Vessel, PlanetTile VesselTile, string By);
+
+/// <summary>A place made from two bearings that cross well (SF13): the vessel's tile when the newer was taken, how far off it may be, and who took them.</summary>
+public readonly record struct SeaFix(Faction Faction, Subject Vessel, PlanetTile Tile, double SpreadKm, double CrossDegrees, int Tick, string Label, string ByA, string ByB);
+
 /// <summary>What one listener heard of one vessel in one look: the terms of the sum, so a player can be shown why.</summary>
 public readonly record struct SeaHearing(SeaListener Listener, SeaVessel Vessel, double RangeMetres, double Excess, double Noise, bool BelowLayer, float Heading);
 
@@ -40,6 +47,13 @@ public static class SeaFinding
     /// <summary>How far ships' noise carries into the sea's background, in tiles (authored): beyond it a ship is no part of the noise.</summary>
     public const float ShippingTiles = 6;
 
+    /// <summary>A vessel on the surface that gives no figure of its own (a coaster, a boat that is not a submersible), at its best speed, in dB (authored).</summary>
+    public const double SurfaceVesselDb = 150;
+
+    /// <summary>How high a coaster's mast stands, and the eyes that look out for one at sea and from a coast, in metres (authored), for
+    /// <see cref="FindingRule.HorizonMetres"/>: a person on deck, a lookout on a coast.</summary>
+    public const double MastMetres = 15, DeckEyeMetres = 2, CoastEyeMetres = 10;
+
     /// <summary>A typical array, for a crew's estimate of who could hear them (SF14): its gain and threshold, in dB (authored).</summary>
     public const double TypicalGainDb = 15, TypicalThresholdDb = 10;
 
@@ -57,6 +71,23 @@ public static class SeaFinding
     public static void AddHearer(Action<SeaHearing, bool> hearer) => hearers.Add(hearer);
 
     public static FindingFigures Figures => FindingFigures.Default;
+
+    static readonly List<SeaBearing> bearings = new();
+    static readonly List<SeaFix> fixes = new();
+    static readonly List<SeaBearing> taken = new();
+
+    /// <summary>The bearings every side holds now, newest last (SF13), for a plot to draw. Read only.</summary>
+    public static IReadOnlyList<SeaBearing> Bearings => bearings;
+
+    /// <summary>The places sides have made from crossing bearings, held as long as the bearings (SF13). Read only.</summary>
+    public static IReadOnlyList<SeaFix> Fixes => fixes;
+
+    /// <summary>Whether eyes see a mast at sea between these tiles (sf-coasters: the same sums for every vessel, replacing "within a tile").</summary>
+    public static bool Sees(PlanetTile eyes, PlanetTile mast, double eyeMetres) => MetresApart(eyes, mast) <= FindingRule.HorizonMetres(eyeMetres, MastMetres);
+
+    /// <summary>Whether a side heard this vessel at sea within the hours a hearing lasts.</summary>
+    public static bool HeardBy(Faction faction, Subject vessel) =>
+        GameComponent_PhobosKnowledge.Current?.Knows(Known.Of(faction), vessel, FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea) ?? false;
 
     /// <summary>The waves at a tile now, in metres; none where no water lies beside it.</summary>
     public static double WavesAt(PlanetTile tile) => TileSea.Now(tile)?.Waves ?? 0;
@@ -160,9 +191,53 @@ public static class SeaFinding
                 var hearing = new SeaHearing(listener, vessel, range, excess, noise, FindingRule.AcrossLayer(listener.DepthMetres, vessel.DepthMetres, layer), heading);
                 bool news = listener.Faction != null && kit != null
                     && kit.Note(Known.Of(listener.Faction), vessel.Subject, FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea, now, detail: new[] { (int)Math.Round(heading), (int)Math.Round(excess) });
+                if (listener.Faction != null && listener.Tile != vessel.Tile)
+                    taken.Add(new SeaBearing(listener.Faction, listener.Tile, heading, FindingRule.BearingError(0, f), now, vessel.Subject, vessel.Tile, listener.Label));
                 foreach (Action<SeaHearing, bool> hearer in hearers) hearer(hearing, news);
             }
         }
+        KeepBearings(now, vessels);
+    }
+
+    /// <summary>
+    /// Keeps this look's bearings with the held ones, lets go of those older than a hearing lasts, and makes a place wherever a new bearing crosses
+    /// a held one on the same vessel from another tile at <see cref="FindingFigures.fixMinCrossDegrees"/> or more (SF13, direction finding's rule:
+    /// <see cref="BearingRule.Cross"/> on a flat sheet round the newer bearing's listener, at 30 km a tile). The bearings are true, so the crossing is the
+    /// vessel's tile when the newer was taken [A: a simplification]; how far off a fix may be is <see cref="BearingRule.Spread"/>'s. A fix is a fact
+    /// "fixed at sea" for that side, and the player's own fix is told once. A few sums for each new bearing against those held on its vessel.
+    /// </summary>
+    static void KeepBearings(int now, List<SeaVessel> vessels)
+    {
+        int lasts = FrameworkSeaDefOf.PhobosFramework_WayHeardAtSea.LastingTicks;
+        bearings.RemoveAll(b => now - b.Tick > lasts);
+        fixes.RemoveAll(x => now - x.Tick > lasts);
+        GameComponent_PhobosKnowledge? kit = GameComponent_PhobosKnowledge.Current;
+        FindingFigures f = Figures;
+        foreach (SeaBearing fresh in taken)
+        {
+            foreach (SeaBearing held in bearings)
+            {
+                if (held.Faction != fresh.Faction || held.Vessel != fresh.Vessel || held.From == fresh.From) continue;
+                double apart = MetresApart(fresh.From, held.From);
+                float toHeld = Find.WorldGrid.GetHeadingFromTo(fresh.From, held.From);
+                double hx = apart * Math.Sin(toHeld * Math.PI / 180), hz = apart * Math.Cos(toHeld * Math.PI / 180);
+                if (!BearingRule.Cross(0, 0, fresh.Heading, hx, hz, held.Heading, f.fixMinCrossDegrees, out double x, out double z)) continue;
+                double angle = BearingRule.CrossingAngle(fresh.Heading, held.Heading);
+                double rangeKm = Math.Max(Math.Sqrt(x * x + z * z), Math.Sqrt((x - hx) * (x - hx) + (z - hz) * (z - hz))) / 1000;
+                string label = vessels.FirstOrDefault(v => v.Subject == fresh.Vessel).Label ?? "";
+                var fix = new SeaFix(fresh.Faction, fresh.Vessel, fresh.VesselTile, BearingRule.Spread(rangeKm, fresh.ErrorDegrees, angle), angle, now, label, held.By, fresh.By);
+                fixes.RemoveAll(old => old.Faction == fix.Faction && old.Vessel == fix.Vessel);
+                fixes.Add(fix);
+                bool news = kit != null && kit.Note(Known.Of(fix.Faction), fix.Vessel, FrameworkSeaDefOf.PhobosFramework_WayFixedAtSea, now,
+                    detail: new[] { fix.Tile.tileId, (int)Math.Round(fix.SpreadKm) });
+                if (news && fix.Faction == Faction.OfPlayer)
+                    Messages.Message("PhobosSeaFinding_Fixed".Translate(fix.ByA.Named("FIRST"), fix.ByB.Named("SECOND"), Math.Max(1, Math.Round(fix.SpreadKm)).ToString("0").Named("KM")).Resolve(),
+                        new GlobalTargetInfo(fix.Tile), MessageTypeDefOf.ThreatSmall, historical: false);
+                break;
+            }
+        }
+        bearings.AddRange(taken);
+        taken.Clear();
     }
 }
 
@@ -171,8 +246,30 @@ public static class SeaFinding
 public static class FrameworkSeaDefOf
 {
     public static PhobosWayOfLearningDef PhobosFramework_WayHeardAtSea = null!;
+    public static PhobosWayOfLearningDef PhobosFramework_WayFixedAtSea = null!;
 
     static FrameworkSeaDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(FrameworkSeaDefOf));
+}
+
+/// <summary>
+/// The coasters as vessels of the finding service (Framework 0.731.0; SF11's shipping and SF17; the owner's answers to sf-coasters and sf-radio-rows):
+/// every ship of the living sea that is out at sea, any faction's, at <see cref="SeaFinding.SurfaceVesselDb"/> [A: at her best speed while she is
+/// out, a simplification], so her noise screens other vessels and listeners can hear her. Read at each look, never saved. A ship calling at a jetty
+/// is a boat on a map, and no part of it.
+/// </summary>
+[StaticConstructorOnStartup]
+public static class SeaFindingShips
+{
+    static SeaFindingShips() => SeaFinding.AddVessels(Vessels);
+
+    static IEnumerable<SeaVessel> Vessels()
+    {
+        foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
+        {
+            if (place is not WorldObject_PhobosShip ship || ship.Calling || !ship.Tile.Valid || !Find.WorldGrid[ship.Tile].WaterCovered) continue;
+            yield return new SeaVessel(ship.Tile, 0, SeaFinding.SurfaceVesselDb, ship.Faction, Known.Of(ship), ship, ship.ShipName);
+        }
+    }
 }
 
 /// <summary>Runs <see cref="SeaFinding.Look"/> once a game hour. Saves nothing.</summary>

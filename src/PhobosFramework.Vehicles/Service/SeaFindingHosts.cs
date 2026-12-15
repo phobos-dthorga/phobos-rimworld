@@ -14,15 +14,12 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// Vehicles at sea as the finding service's vessels and listeners (Framework 0.729.0; SF17 of docs/development/submarine-finding-and-depth.md).
 /// Every vehicle caravan on a sea tile is a vessel, any faction's: a submersible by its own depth and noise, any other boat as a vessel on the
-/// surface at <see cref="SurfaceBoatDb"/>. A vehicle with a listening array and someone awake to hear it is a listener. Read at each look,
+/// surface at <see cref="SeaFinding.SurfaceVesselDb"/>. A vehicle with a listening array and someone awake to hear it is a listener. Read at each look,
 /// never saved.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class SeaFindingHosts
 {
-    /// <summary>A boat on the surface that is not a submersible, at its best speed, in dB (authored): louder than a submersible's figure.</summary>
-    public const double SurfaceBoatDb = 150;
-
     static SeaFindingHosts()
     {
         SeaFinding.AddVessels(Vessels);
@@ -45,7 +42,7 @@ public static class SeaFindingHosts
             foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
             {
                 CompPhobosSubmersible? boat = Submersibles.CompOf(vehicle);
-                double level = boat?.SourceLevelNow ?? SurfaceBoatDb + SeaFinding.Figures.speedLawDb * System.Math.Log10(caravan.pather.MovingNow ? 1 : SeaFinding.Figures.creepShare);
+                double level = boat?.SourceLevelNow ?? SeaFinding.SurfaceVesselDb + SeaFinding.Figures.speedLawDb * System.Math.Log10(caravan.pather.MovingNow ? 1 : SeaFinding.Figures.creepShare);
                 yield return new SeaVessel(caravan.Tile, boat?.DepthNow ?? 0, level, vehicle.Faction, Known.Of(vehicle), caravan, vehicle.LabelShort);
             }
         }

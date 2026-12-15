@@ -11,4 +11,15 @@
     <forgetWhenEnded>true</forgetWhenEnded>
     <lastsHours>6</lastsHours>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Framework 0.731.0 (SF13): two bearings on the vessel, taken from two places, crossed well enough to say where she was. The fact holds her
+       tile and how far off the fix may be, in km, as its detail. Six hours [A], as a hearing's. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayFixedAtSea</defName>
+    <label>fixed at sea</label>
+    <description>Two bearings on the vessel, heard from two places, crossed and gave her place.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>6</lastsHours>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

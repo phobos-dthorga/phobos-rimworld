@@ -24,7 +24,7 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     public const string ReasonOwn = "own", ReasonFriend = "friend", ReasonWeekly = "weekly";
 
     /// <summary>How it was found out, as saved keys.</summary>
-    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail", FoundAis = "ais";
+    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail", FoundAis = "ais", FoundSonar = "sonar";
 
     const int LookTicks = GenDate.TicksPerHour, ListenEvery = 2;
 

@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.499.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Submarine Part F, on your answers to sf-coasters and sf-radio-rows (docs/development/submarine-finding-and-depth.md,
+SF13 and SF17), with D'thorga Framework 0.731.0.
+
+### Added
+
+- **Sonar bearings on the radar scope**: on the sky's scale, each bearing your listening arrays at sea hold is drawn as a faint wedge from
+  where it was heard, as wide as its error, and each place two bearings fix as a diamond as wide as it may be off. They last as long as the
+  hearing, six hours.
+- **A coaster heard by a listening array of yours is found**: the radio log says so, and her panel says a listening array heard her through
+  the water.
+
+### Changed
+
+- **A coaster is seen over the horizon, not within a tile**: from your coast or a caravan of yours, by the height of a lookout or a deck and
+  her mast, at 30 km a tile, the same sums every vessel is found by. A lookout sees her on the same tile, no longer on the next one, so more
+  coasters are found by radar, AIS, radio or a listening array than by eye.
+
+### For modders
+
+- BearingRule moved to D'thorga Framework's rules (Phobos.Framework.Rules), where sonar's bearings use it too; the radio calls it there.
+
 ## [0.498.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Your answers to the VLF cards of 16 Dec 2026 (docs/development/submarine-signals.md): a colonist at the

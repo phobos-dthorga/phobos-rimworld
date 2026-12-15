@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Sea;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -173,6 +174,8 @@ public class Dialog_RadarScope : KitPanel
         {
             // ACM6 (Radio 0.259.0): chaff over the colony, as the cluttered patch it makes on a radar.
             if (overColony && Event.current.type == EventType.Repaint) DrawChaff(MapComponent_PhobosRadar.For(map).ChaffOverMap(), centre, radius, maxKm);
+            // Radio 0.499.0 (SF13): the player's sonar bearings at sea and the places they fix, on the sky's scale.
+            if (!overColony && then == null && Event.current.type == EventType.Repaint) DrawSonar(centre, radius, maxKm);
             // Radio 0.443.0: our own missiles in flight over the colony, each with a thin line to its target.
             if (overColony && then == null && Event.current.type == EventType.Repaint) DrawMissiles(centre, radius, maxKm);
             if (trails is { Count: > 0 })
@@ -220,6 +223,51 @@ public class Dialog_RadarScope : KitPanel
                     new Color(RadarSymbols.Phosphor.r, RadarSymbols.Phosphor.g, RadarSymbols.Phosphor.b, alpha));
             }
         }
+    }
+
+    /// <summary>A sonar bearing's lines and a fix's diamond on the scope: their alpha, and the least half-width of a diamond in pixels [authored].</summary>
+    private const float BearingAlpha = 0.55f, FixLeast = 4f;
+
+    /// <summary>
+    /// The player's sonar bearings at sea and the places they fix (Radio 0.499.0; SF13 of docs/development/submarine-finding-and-depth.md, the owner's
+    /// answer to sf-radio-rows: one picture of contacts). Each bearing is a wedge from where it was heard, as wide as its error either way, out to the
+    /// scope's rim; each fix a diamond as wide as it may be off. The bearings are D'thorga Framework's finding service's (<see cref="SeaFinding.Bearings"/>),
+    /// a few for each listener at sea, so this is a few lines a frame while the scope is open, and nothing otherwise. Presentation only.
+    /// </summary>
+    private void DrawSonar(Vector2 centre, float radius, float maxKm)
+    {
+        IReadOnlyList<SeaBearing> bearings = SeaFinding.Bearings;
+        IReadOnlyList<SeaFix> fixes = SeaFinding.Fixes;
+        if ((bearings.Count == 0 && fixes.Count == 0) || maxKm <= 0f) return;
+        Color colour = RadarSymbols.ColourOf(RadarIdentity.Unknown), faint = new(colour.r, colour.g, colour.b, BearingAlpha);
+        for (int i = 0; i < bearings.Count; i++)
+        {
+            SeaBearing bearing = bearings[i];
+            if (bearing.Faction != Faction.OfPlayer) continue;
+            Vector2 from = OnSky(bearing.From, centre, radius, maxKm);
+            foreach (double side in new[] { -bearing.ErrorDegrees, bearing.ErrorDegrees })
+                Widgets.DrawLine(from, from + RadarPlanDisplay.Direction((float)(bearing.Heading + side)) * (radius * 2f), faint, 1f);
+        }
+        for (int i = 0; i < fixes.Count; i++)
+        {
+            SeaFix fix = fixes[i];
+            if (fix.Faction != Faction.OfPlayer) continue;
+            Vector2 at = OnSky(fix.Tile, centre, radius, maxKm);
+            float half = Mathf.Max(FixLeast, (float)(fix.SpreadKm / maxKm) * radius);
+            Widgets.DrawLine(at + new Vector2(0f, -half), at + new Vector2(half, 0f), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(half, 0f), at + new Vector2(0f, half), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(0f, half), at + new Vector2(-half, 0f), colour, 1.5f);
+            Widgets.DrawLine(at + new Vector2(-half, 0f), at + new Vector2(0f, -half), colour, 1.5f);
+        }
+    }
+
+    /// <summary>A world tile's place on the sky's scale: its bearing and distance from the colony, held to the rim.</summary>
+    private Vector2 OnSky(RimWorld.Planet.PlanetTile tile, Vector2 centre, float radius, float maxKm)
+    {
+        if (tile == map.Tile) return centre;
+        float heading = Find.WorldGrid.GetHeadingFromTo(map.Tile, tile);
+        float km = (float)WorldDistance.Km(map.Tile, tile);
+        return centre + RadarPlanDisplay.Direction(heading) * (Mathf.Min(1f, km / maxKm) * radius);
     }
 
     /// <summary>A missile's mark on the scope, pixels, and its guidance line's alpha [authored].</summary>

@@ -60,6 +60,8 @@ public sealed class FindingFigures
     public double breakingIceDb = 160;
     /// <summary>Blowing the ballast tanks to come up at once (authored).</summary>
     public double blowingBallastDb = 155;
+    /// <summary>The shallowest two bearings may cross at and still make a place, in degrees (direction finding's own figure, Radio 0.262.0; SF13).</summary>
+    public double fixMinCrossDegrees = 30;
 
     public static readonly FindingFigures Default = new();
 }
@@ -258,6 +260,10 @@ public static class FindingRule
         LoudMoment.BreakingIce => f.breakingIceDb,
         _ => f.blowingBallastDb,
     };
+
+    /// <summary>How far eyes at one height see something of another height over the sea, in metres: each height's horizon added, about 3.57 km for
+    /// the square root of each metre (the usual rule with the air's bending; no source opened).</summary>
+    public static double HorizonMetres(double eyeMetres, double targetMetres) => 3570 * (Math.Sqrt(Math.Max(0, eyeMetres)) + Math.Sqrt(Math.Max(0, targetMetres)));
 
     /// <summary>Whether a hull can come up through ice this thick.</summary>
     public static bool BreaksThrough(double iceMetres, double breaksUpToMetres) => iceMetres <= breaksUpToMetres;

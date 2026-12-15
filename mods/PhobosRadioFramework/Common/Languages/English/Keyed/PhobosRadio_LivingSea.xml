@@ -19,6 +19,9 @@
   <PhobosRadioSea_ReasonOwn>Carrying goods to {TO}, a port of her own side.</PhobosRadioSea_ReasonOwn>
   <PhobosRadioSea_ReasonFriend>Bound for {TO}, to trade with {FRIEND}, who are friends of her side.</PhobosRadioSea_ReasonFriend>
   <PhobosRadioSea_KnownSeen>She was seen from your coast or by a caravan of yours.</PhobosRadioSea_KnownSeen>
+  <!-- Heard at sea (Radio 0.499.0; submarine Part F, SF17): a listening array of yours heard her through the water. -->
+  <PhobosRadioSea_OnSonar>A listening array of yours heard the coaster {SHIP}, of {FACTION}, at sea, bound from {FROM} to {TO}.</PhobosRadioSea_OnSonar>
+  <PhobosRadioSea_KnownSonar>A listening array of yours heard her through the water.</PhobosRadioSea_KnownSonar>
   <PhobosRadioSea_KnownAll>Shown because every trader is shown.</PhobosRadioSea_KnownAll>
 
   <!-- Found by radar and radio (Radio 0.399.0, LR41). -->

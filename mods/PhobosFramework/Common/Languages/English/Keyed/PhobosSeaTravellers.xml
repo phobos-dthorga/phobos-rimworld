@@ -74,4 +74,6 @@ If they give up, {FACTION} will be hostile to you, and their friends may hear of
   <PhobosSea_CargoMade>made goods</PhobosSea_CargoMade>
   <PhobosSea_CargoMedicine>medicine</PhobosSea_CargoMedicine>
   <PhobosSea_CargoWeapons>weapons</PhobosSea_CargoWeapons>
+  <!-- Framework 0.731.0 (SF13): two bearings crossed and fixed a vessel's place. -->
+  <PhobosSeaFinding_Fixed>Bearings from {FIRST} and {SECOND} cross: a vessel they heard is fixed to within about {KM} km.</PhobosSeaFinding_Fixed>
 </LanguageData>

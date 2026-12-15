@@ -17,6 +17,11 @@ One setting is new: "Boats can be trapped under ice" (Vehicle systems, the Dange
   winter, has thicker ice, and a thaw clears it. A boat forced up under ice it cannot break stays down, breathing stale air once its
   reserve is gone, and its crew is told once; its caravan line shows the ice overhead. Breaking up through ice is loud. The setting
   "Boats can be trapped under ice" (on) turns it off. Our boats break no ice yet; the strategic hull will have its own figure.
+- **Bearings from two places fix a vessel** (the owner's answer to sf-radio-rows, SF13): a hearing at sea gives its side a bearing for six
+  hours, and two bearings on one vessel from different tiles that cross at 30 degrees or more fix her place, with how far off it may be.
+  Your own fix is told once. D'thorga Signals and Society draws the bearings and fixes on its radar scope.
+- **The coasters at sea are part of the finding sums** (sf-coasters, SF17): their noise hides other vessels, and listening arrays can hear
+  them.
 - **Loud moments can be heard much further away** (SF16): a boat blowing its tanks to come up at once, breaking up through ice, or
   pinging is heard by every listener at sea for the next hour as if far louder, so a boat is best gone from where it made the noise.
 
@@ -41,6 +46,9 @@ One setting is new: "Boats can be trapped under ice" (Vehicle systems, the Dange
 - Under ice and loud moments: the props field iceBreakingMetres (0: breaks none), SeaFinding.IceThicknessAt, FindingRule.FreezingDegreeDays
   and LoudMomentDb with their figures, CompPhobosSubmersible.MakeLoud(LoudMoment) for any host (a launch waits for the strategic hull's
   tubes), TrappedUnderIce and SurfaceOrderRefusal.
+- SeaFinding.Bearings and Fixes (in memory, never saved), SeaFinding.Sees (a horizon sight test) and HeardBy, FindingRule.HorizonMetres, the way of
+  learning PhobosFramework_WayFixedAtSea, and BearingRule, moved here from D'thorga Signals and Society. SeaFindingHosts.SurfaceBoatDb is now
+  SeaFinding.SurfaceVesselDb.
 
 ## [0.730.0] - 2026-12-16 - Draft
 

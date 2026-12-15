@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Sea;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -136,7 +138,9 @@ public static class SeaTraffic
     }
 
     /// <summary>
-    /// Whether the colony finds her (LR41): a home on the coast or a caravan of the player's sees her within a tile; a home's radar picture holds her
+    /// Whether the colony finds her (LR41): a home on the coast or a caravan of the player's sees her over the horizon (since Radio 0.499.0, the owner's
+    /// answer to sf-coasters: the finding service's sums, <see cref="SeaFinding.Sees"/>, from a lookout's or a deck's height to her mast, at 30 km a
+    /// tile, replacing "within a tile"); a listener of the player's at sea heard her (the finding service's fact, SF17); a home's radar picture holds her
     /// (each radar by its own sum, as for the traders on the ground; a marine radar carried at sea tells <see cref="SeenByRadar"/> itself); or a
     /// home's station hears her on the marine channel, by the ordinary link sum with her port's radios carried aboard [A: the port's own mix, as
     /// LR34's caravans carry their town's]. The first found, written down.
@@ -144,9 +148,9 @@ public static class SeaTraffic
     internal static void Look(WorldObject_PhobosShip ship)
     {
         PlanetTile tile = ship.Tile;
-        float seen = Rules.seaTrafficSeenTiles;
-        if (Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && WorldPlaces.TilesApart(c.Tile, tile) <= seen)
-            || Find.Maps.Any(map => map.IsPlayerHome && WorldPlaces.TilesApart(map.Tile, tile) <= seen)) Found(ship, GameComponent_PhobosGroundTraffic.FoundSeen, null);
+        if (Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && SeaFinding.Sees(c.Tile, tile, SeaFinding.DeckEyeMetres))
+            || Find.Maps.Any(map => map.IsPlayerHome && SeaFinding.Sees(map.Tile, tile, SeaFinding.CoastEyeMetres))) Found(ship, GameComponent_PhobosGroundTraffic.FoundSeen, null);
+        else if (SeaFinding.HeardBy(Faction.OfPlayer, Known.Of(ship))) Found(ship, GameComponent_PhobosGroundTraffic.FoundSonar, null);
         else if (GroundTraffic.OnRadar(ship)) Found(ship, GameComponent_PhobosGroundTraffic.FoundRadar, null);
         // LR53 (Radio 0.460.0): a home's AIS receiver hears her own set, with nobody listening; a ship that sails dark sends nothing.
         else if (ShipAis.HeardBy(ship) != null) Found(ship, GameComponent_PhobosGroundTraffic.FoundAis, null);
@@ -166,6 +170,7 @@ public static class SeaTraffic
         RadioLog.Add(RadioLogKind.World, (how == GameComponent_PhobosGroundTraffic.FoundRadio ? "PhobosRadioSea_Heard".Translate(listener!.LabelShort.Named("LISTENER"), name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundRadar ? "PhobosRadioSea_OnRadar".Translate(name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundAis ? "PhobosRadioSea_OnAis".Translate(name, faction, from, to)
+            : how == GameComponent_PhobosGroundTraffic.FoundSonar ? "PhobosRadioSea_OnSonar".Translate(name, faction, from, to)
             : "PhobosRadioSea_Seen".Translate(name, faction, from, to)).Resolve());
         // LR50 (Radio 0.440.0): what she carries, as her crew or her papers say it.
         if (ship.CargoNow is { Empty: false } hold)
@@ -217,6 +222,7 @@ public static class SeaTraffic
             GameComponent_PhobosGroundTraffic.FoundRadar => "PhobosRadioSea_KnownRadar".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundRadio => "PhobosRadioSea_KnownRadio".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundAis => "PhobosRadioSea_KnownAis".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundSonar => "PhobosRadioSea_KnownSonar".Translate().Resolve(),
             _ => "PhobosRadioSea_KnownAll".Translate().Resolve(),
         };
         // LR53: while a home's AIS receiver hears her, what she says of herself, and her course as the home's tracks follow it.

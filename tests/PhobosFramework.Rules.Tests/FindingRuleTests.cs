@@ -142,6 +142,14 @@ public class FindingRuleTests
     public void TheCrewKnowsOnlyWhatACrewCouldKnow(FoundBy way, bool knows) => Assert.Equal(knows, FindingRule.CrewKnows(way));
 
     [Fact]
+    public void AMastIsSeenFurtherThanAHull()
+    {
+        Assert.Equal(3570 * (Math.Sqrt(10) + Math.Sqrt(15)), FindingRule.HorizonMetres(10, 15), 6);
+        Assert.True(FindingRule.HorizonMetres(10, 15) > FindingRule.HorizonMetres(10, 0));
+        Assert.True(FindingRule.HorizonMetres(10, 15) < 30000);
+    }
+
+    [Fact]
     public void ColdIsSummedBackToTheLastThaw() => Assert.Equal(30, FindingRule.FreezingDegreeDays(new double[] { -10, -15, -5, 2, -40 }, F), 6);
 
     [Fact]

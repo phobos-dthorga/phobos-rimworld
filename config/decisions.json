@@ -54,27 +54,6 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "sf-radio-rows",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "The coasters as vessels of the finding service, and sonar's bearings drawn on the radar's plot with a fix from two bearings: build them next?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF11 (shipping noise from the coasters), SF13 (one picture of contacts) and your answer to sf-coasters. Both live in D'thorga Signals and Society (the coasters and the radar plot are there), which the Part G session is changing now. BearingRule would move to the Framework, and the Radio keep calling it there.",
-      "options": [
-        {
-          "id": "next",
-          "label": "Next, once Part G's work is in",
-          "detail": "Built in Signals and Society straight after the VLF work is committed."
-        },
-        {
-          "id": "with-window",
-          "label": "With her window (SB8)",
-          "detail": "Built when the strategic boat's own window exists, which shows her bearings without Signals and Society."
-        }
-      ],
-      "lean": "next",
-      "why": "Both are small, and the coasters are the screen every boat hides behind: until they are vessels, a sea lane hides nothing."
-    },
-    {
       "id": "sf-measure",
       "asked": "2026-12-16",
       "from": "docs/development/submarine-finding-and-depth.md",

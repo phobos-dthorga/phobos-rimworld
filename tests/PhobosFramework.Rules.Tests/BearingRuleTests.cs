@@ -1,7 +1,7 @@
-using Phobos.Radio.Physics;
+using Phobos.Framework.Rules;
 using Xunit;
 
-namespace Phobos.Radio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>Direction finding's sums (Radio 0.262.0): docs/development/electronic-warfare.md, EW12.</summary>
 public class BearingRuleTests

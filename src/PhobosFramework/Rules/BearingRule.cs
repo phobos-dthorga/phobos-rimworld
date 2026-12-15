@@ -1,9 +1,9 @@
 using System;
 
-namespace Phobos.Radio.Physics;
+namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// Direction finding's sums (Radio 0.262.0; EW12 in docs/development/electronic-warfare.md): a bearing from one place to another, and where
+/// Direction finding's sums (Radio 0.262.0; EW12 in docs/development/electronic-warfare.md; in the Framework since 0.731.0, so sonar's bearings use them too, SF13): a bearing from one place to another, and where
 /// two bearings taken from two places cross. Bearings are in degrees clockwise from north, north being +z on a map, as a compass reads.
 /// Game-free.
 /// <para><b>Simplifications, labelled:</b> a flat plane (a map, or a few world tiles, where the earth's curve changes a bearing by less than
