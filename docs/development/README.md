@@ -146,7 +146,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F, a depth ladder and finding any vessel by sums. Design only.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): the submarine's Part G: a VLF band, an ELF line, her fix; VL1 to VL20. Design only.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rested in place or slept as a ledger; PS1 to PS16. Design only.
-- [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): the submarine's second slice, on land; no reactor of ours. Design; has the go.
+- [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): steps 1 to 3 built (Framework 0.723.0).
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
 - [Air-defence tie-ins](air-defence-tie-ins.md) (13 Nov 2026): IRBM's and The Dead Man's Switch's radars against our aircraft. Partly built.
