@@ -149,3 +149,8 @@ when one is taken down or destroyed with its capsule whole, and no new item or p
 ## Questions for the owner
 
 None is open: all four were answered on 4 Dec 2026.
+
+## Carried generators
+
+**Carried generators** (a cradle in a vehicle, extras at a relay mast, warm caravans, people who come for one) are designed in
+[a generator that works where it is carried](rtg-carried.md) (15 Dec 2026); the owner answered its five cards the same day.

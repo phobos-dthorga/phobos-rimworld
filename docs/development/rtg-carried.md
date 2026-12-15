@@ -1,0 +1,117 @@
+# A radioisotope generator that works where it is carried (15 Dec 2026)
+
+**Status (15 Dec 2026):** design only, nothing built. Rows RC1 to RC16. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest.
+
+**The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
+instance) for various effects/boosts/etc without having to necessarily rely on an extraneous power line. What are your thoughts regarding this and do you have any ideas, suggestions, etc. of
+your own?" On reading the answer: "Write down all of this, please, and give me the cards".
+
+How to read it: **[O]** the owner's words or choice, **[A]** the agent's proposal or figure, for the owner to revise, **[C]** read in code, **[D]** from a Def, **[authored]** a figure we make
+up and label, **[unverified]** from memory, with no source read. **RTG** is a radioisotope thermoelectric generator: something radioactive keeps itself hot, and thermocouples turn a little of
+that heat into power. How ours are built is in [Radioisotope power](rtg.md).
+
+## Read this first
+
+- **The idea is good, and most of the engineering is there** [A]. Our four generators already pack up, and a packed one already powers the radar's far sites (`WattsNow`, Framework 0.447.0)
+  [C: `RadarSites.cs`]. This record makes "a packed generator that does something" a general thing.
+- **The gift is steady heat, not more watts** [A]. A real RTG turns about 5 to 7% of its heat into power ([rtg.md](rtg.md#what-the-real-ones-are), from Wikipedia's page): a "150 W" one sheds
+  2 to 3 kW of heat all the time. That is why the people at Lia in 2001 were burned: they warmed themselves by a bare source. **So the design is built round cold, darkness and places nobody
+  looks after.**
+- **A relay mast needs no power, by the owner's card** (5 Dec 2026, [Power for far places](remote-power.md)): it runs on its own kit, and its ground station on its own solar panel [C:
+  `GroundStations.cs`, a simplification]. **Anything an RTG adds at a mast is an extra, never a new need**, or every mast the owner already has would stop.
+- **No speed or fighting boosts** [A]. A 150 W trickle cannot push a truck; calling it one would break the realism the owner cares about.
+- **It goes through the one machine-systems model** ([machine systems](machine-systems.md)): one input that reads what a carried generator makes, feeding the readings the vehicle already has.
+  No second way for power to reach a machine.
+
+## What is there today
+
+| Piece | What it does now | Source |
+| --- | --- | --- |
+| Four generators: 150, 300, 600 and 1,200 W | Pack up; packed, they age but warm nothing and power nothing. In a vehicle's cargo one is a heavy box | [C: `CompPhobosRadioisotope.cs`] |
+| The radar's far sites | Take what packed generators carried there still make | [C: `RadarSites.cs`] |
+| Cracking | A capsule can crack below a third of its health and when destroyed; Mild, Realistic (default) or Harsh | [C: `RadioisotopeCapsule.cs`] |
+| A vehicle's power | House battery (lead-acid or lithium), a 200 W solar panel, shore power, a power outlet, the 12-volt fridge, camp lights, frost on batteries | [house-battery.md](house-battery.md) |
+| A relay mast | Needs no power. With a second radio, both share its antenna through a combiner, each sending at half its power | [D: `PhobosRadio_Data.xml`] |
+
+Weights, from [rtg.md](rtg.md#the-four-authored-but-for-rimatomics-figure-of-120-plutonium-for-1200-w): the 150 W is 120 kg with uranium, 50 kg with plutonium; the 300 W 220 kg or 80 kg.
+
+## The rows
+
+### Aboard a vehicle
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RC1 | **One input: a steady supply from what is carried.** It reads `WattsNow` from a generator in the cradle or loose in the cargo [O: both] and gives the vehicle's charge and heat readings a watts figure and a heat figure | One number in the look the vehicle already takes every 250 ticks [A; not measured]. Nothing new saved: a packed generator already keeps its build tick and whether it cracked |
+| RC2 | **An RTG cradle**, a vehicle fitting: a shielded, finned mount for one 1-by-1 generator (150 or 300 W) | By the shared rule an upgrade that shows from outside is drawn on the vehicle: **the cradle needs a picture on each vehicle that takes it**, or a mount inside a closed body that needs none. **Both work, the cradle better** [O]: loose in the cargo a generator gives power (RC3) only, and its heat goes into the cargo (RC6); the cradle adds the engine, battery and cab warmth (RC4, RC5) and the shielding (RC7) |
+| RC3 | **It charges the house battery**, or the starting battery without one, night and day | Where it differs from the solar panel: night, polar winter, cloud, and a long stay parked. Both together are allowed [A] |
+| RC4 | **In the cradle, it keeps the engine and batteries warm**: no frost on the batteries, no cold start; a lithium house battery can charge below freezing | The heat figure, not the watts |
+| RC5 | **In the cradle, it warms the cab and the berths**: crew asleep aboard in a cold biome get no hypothermia | **In a hot biome it overheats the cab** [A]: the honest downside, and a choice to make |
+| RC6 | **Loose, it warms the cargo**: water and medicine kept from freezing | Works against the 12-volt fridge; the fridge then draws more [A] |
+| RC7 | **A small dose to people right beside a loose unit, and none through the cradle** [O] | Real sealed plutonium-238 gives a small real dose near it, mostly gamma and neutrons, not alpha [unverified; no figure is cited]. Our uranium fuel is a game simplification. The dose goes through the Framework's one door (`RadiationDoses`) to D'thorga Medical; without Medical, none |
+| RC8 | **A wreck can crack it**: the existing crack rule, with the vehicle's hits in place of the building's. The dust lies in the cells round the wreck | Nothing new to set: the existing setting (Realistic by default) holds. **A vehicle wreck with an RTG becomes a place to clean up** |
+
+### At a relay mast or a far site: extras, never needs
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RC9 | **An amplifier at the mast**, the first extra [O]: with an RTG left there, each relay radio runs a stronger amplifier, making up what it loses in the combiner, so calls reach as far as with one radio | A combiner that halves the power is a loss of about 3 dB [unverified]. **The honest alternative needs no power**: a low-loss cavity combiner, as real repeater sites use [unverified]. Both could be offered [A] |
+| RC10 | **A weather station**: the mast's tile and its neighbours report real weather to home, sharpening forecasts there | Honest data: it reports what the game holds for those tiles, never dice. What a tile with no map holds is the question to answer first |
+| RC11 | **A listening post**: hears raid and caravan traffic of factions within reach, an early warning | Ties into [factions that plan their attacks](faction-attacks.md): what a post hears is knowledge the attacker gives away |
+| RC12 | **A beacon**: convoys and aircraft near it find their way better (less lost time, a landing aid at night) | Real Soviet lighthouse RTGs did this ([rtg.md](rtg.md#what-the-real-ones-are)) |
+| RC13 | **The ground station through the polar night** | Only if the ground station's own solar panel is ever made honest; today it is a simplification and never runs out, so this row does nothing yet [A] |
+
+### In a caravan
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RC14 | **A warm camp at night**: fewer cold injuries on a long trip through tundra or ice | Read from the caravan's carried generators, by RC1's one input |
+| RC15 | **Handhelds and radios charged on the road** | Ties into far devices (X49) in [mail and data from anywhere](remote-mail-and-data.md) |
+
+### Who comes for it
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RC16 | **People who come for an unguarded RTG**: a scavenger party heads for a mast or a far site with one; a raider may go for a parked vehicle's cradle. **A scavenger who opens a cracked one is hurt**, and a letter says so (Lia) | **Later, after the rest** [O]. Already an idea for later in [rtg.md](rtg.md#the-generators-as-built). **It follows the storyteller** as power-line cuts do (`StoryMercy`), and is honest data: only where a faction is near enough to know |
+
+## The four questions
+
+| | Aboard a vehicle | At a mast or site | In a caravan |
+| --- | --- | --- | --- |
+| **What does it let the player do?** | Stay parked for good in the cold or the dark, with warm crew and a charged battery | Add an amplifier, a weather station, a listening post or a beacon to a place nobody lives at | Cross cold land with less frostbite, with radios charged |
+| **What does it stop?** | 50 to 220 kg of cargo; uranium or plutonium that is not armour or a warhead; a cool cab in a hot biome | A generator left where nobody guards it | The same weight on the pack animals or vehicles |
+| **How does it change the way they play?** | A cradle is one more choice in the fittings window, against the solar panel and the fridge | Far sites become worth defending, and worth visiting | Cold routes become possible without a heater's fuel |
+| **What outside notices?** | A wreck leaves dust a crew must clean; Medical's dose, if Medical is there | Factions near enough hear of it, and some come for it (RC16); the forecast and warnings at home | Nobody, by choice [A]: a caravan's camp warmth is its own |
+
+## Risks and their settings
+
+By the shared rule, a riskier behaviour has a setting of its own; it starts on unless its risk is high. **Each grade is the agent's proposal until the owner confirms it.**
+
+| Behaviour | What the player can lose | Grade [A] | Setting |
+| --- | --- | --- | --- |
+| Hot cab in a hot biome (RC5) | Comfort, slowly, with the cab's warmth shown | Low | None: take the generator out |
+| Dose beside a loose unit (RC7) | Health, slowly, and seen in Medical's readings | Moderate | Medical's own radiation settings; no new one |
+| A wreck cracks it (RC8) | A generator and a clean-up | Moderate | The existing crack setting (Realistic by default) |
+| People who come for it (RC16) | A whole generator at once, and perhaps a fight | **High** | **Its own setting, off at first**, when it is built (after the rest) |
+
+## The owner's answers
+
+All five on 15 Dec 2026, by card on the Decisions page. Every option offered is recorded; **the first in each list was the agent's lean**.
+
+| Card | Question | Options, as put | Answer [O] |
+| --- | --- | --- | --- |
+| `rc-where-it-works` | A cradle fitting, or does it work from plain cargo? | A cradle fitting · Plain cargo is enough · Both, the cradle better | **Both, the cradle better**: loose, power only and its heat into the cargo; the cradle adds engine, battery and cab warmth and the shielding |
+| `rc-crew-dose` | Does a loose unit give the crew a dose? | Small, and the cradle stops it · None while sealed · Small, even in the cradle | **Small, and the cradle stops it** |
+| `rc-mast-extra` | Which extra at a mast comes first? | An amplifier · A weather station · A listening post · A beacon | **An amplifier** |
+| `rc-scavengers` | People who come for an unguarded RTG: with this, or later? | Later, after the rest · With this, off at first · Not at all | **Later, after the rest** |
+| `rc-first-slice` | What is built first? | The vehicle (RC1 to RC8) · The mast extra first · The caravan first · All of it in one piece of work | **All of it in one piece of work**: everything but RC16, in the order vehicle, mast, caravan |
+
+## The agent's remaining choices, for the owner to revise
+
+- **Only the 1-by-1 sizes go in a cradle** [A]: a 2-by-2 is 170 to 850 kg and the size of a shed; it stays a far site's generator. A 2-by-2 loose in a large cargo bed still gives power, as the answer to `rc-where-it-works` allows.
+- **The mast's other extras** (RC10 weather station, RC11 listening post, RC12 beacon) come after the amplifier within the same piece of work [A], since the owner chose all of it at once.
+- **Cost** [not measured]: one number in a look that already runs. Measured once built, by `scripts/perf.py`.
+
+## Questions for the owner
+
+None is open: all five were answered on 15 Dec 2026.
