@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.698.1] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **Borders of land on the far side of the world no longer show through the sea**: the lines along a faction's border were drawn to
+  face both ways, so the half facing you shone through the oceans from the other side of the globe. They now face outward only, as
+  the shading does.
+
 ## [0.698.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing in play changes yet. The rules for fronts and tension on land (TE17 of the territories record)

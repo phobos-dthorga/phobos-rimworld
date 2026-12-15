@@ -78,6 +78,8 @@ public class WorldDrawLayer_PhobosTerritory : WorldDrawLayer
     const float Lift = 0.022f, HatchLift = 0.024f, BorderLift = 0.026f;
     /// <summary>How many world units one repeat of the hatching covers: about two tiles on a world of the owner's size (authored).</summary>
     const float HatchRepeat = 1.1f;
+    /// <summary>A border strip's two triangles over its corners a, b, b inward, a inward: as they go, or the other way round.</summary>
+    static readonly int[] StripSame = { 0, 1, 2, 0, 2, 3 }, StripReversed = { 0, 2, 1, 0, 3, 2 };
 
     readonly List<Vector3> verts = new();
     readonly List<PlanetTile> beside = new();
@@ -175,6 +177,9 @@ public class WorldDrawLayer_PhobosTerritory : WorldDrawLayer
         if (!any) return;
         LayerSubMesh mesh = GetSubMesh(TerritoryLook.Fill);
         Vector3 centre = planetLayer.GetTileCenter(tile);
+        // Which way round the fill's first triangle goes (as Polygon lays it, and as the game lays its own tiles): the strips go the same way, so
+        // the far side of the globe turns them away and the game leaves them undrawn (0.698.1: wound both ways, they showed through the sea).
+        float facing = Mathf.Sign(Vector3.Dot(Vector3.Cross(verts[1] - verts[2], verts[0] - verts[2]), centre));
         for (int v = 0, count = verts.Count; v < count; v++)
         {
             Vector3 a = verts[v], b = verts[(v + 1) % count], middle = (a + b) * 0.5f;
@@ -196,8 +201,9 @@ public class WorldDrawLayer_PhobosTerritory : WorldDrawLayer
                 mesh.verts.Add(corner + corner.normalized * BorderLift);
                 mesh.colors.Add(colour);
             }
-            // Seen from above whichever way round the corners go.
-            foreach (int corner in new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 }) mesh.tris.Add(first + corner);
+            // One way round only, matching the fill: a strip wound both ways always shows one face, and the sea does not hide the far side.
+            bool same = Mathf.Sign(Vector3.Dot(Vector3.Cross(b - a, bIn - a), centre)) == facing;
+            foreach (int corner in same ? StripSame : StripReversed) mesh.tris.Add(first + corner);
         }
     }
 

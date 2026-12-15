@@ -18,6 +18,7 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
 | A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
 | A vehicle sent off the map waits for ever, or vanishes where it stands | It was sent to a cell on the very edge, which a vehicle's body can't reach | Keep the cell a vehicle's padding inside the edge, and try other ways out |
+| Shapes from the far side of the world show through the sea | Triangles drawn to face both ways | Wind each triangle one way, as the game's own tiles are |
 
 ## Red errors when another mod is missing
 
@@ -195,6 +196,22 @@ already stands within its length of that padded line leave from where it is.
 
 **Ours:** D'thorga Framework's supply runs took one spot and gave up, and a town's truck leaving our map drove to a raw edge cell and
 left only after an hour's wait. Since 0.694.1 both use `VehicleMapExit`, which works this way.
+
+## Shapes showing through the globe
+
+**What you see.** Something your world draw layer draws (a shading, a line, an outline) shows faintly through the oceans from the far side
+of the planet, where it should be hidden.
+
+**Why.** A triangle has a front and a back, set by the order its three corners are listed in. The game draws only fronts on the world, so
+a triangle on the far side, turned away from you, is left out. A triangle listed both ways round (to be "seen whichever way the corners
+go") always has one face turned towards you. Over land the ground hides it, but the sea is see-through enough that it shows.
+
+**The fix.** List each triangle once, the same way round as the game's own tiles (`WorldDrawLayer`s list a tile's corners as `v + 2,
+v + 1, 0`). Where the order of your corners is not known in advance, compare the direction of each triangle's cross product with the
+tile's outward direction, and flip it to match the fill.
+
+**Ours:** D'thorga Framework's territory borders (0.695.0) were laid both ways round, and showed through the sea from the other side of
+the world. Since 0.698.1 each strip is wound to match the tile's fill.
 
 ## Catching these before players do
 
