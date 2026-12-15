@@ -1,6 +1,8 @@
 # The strategic submarine: a hub record (15 Dec 2026)
 
-**Status (15 Dec 2026):** the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
+**Status (16 Dec 2026):** **the owner opened her for building, toward feature-complete** (16 Dec 2026: "I really wish to get my
+Typhoon-like submarine mod as feature-complete as soon as possible"): later slices no longer wait for a separate go, and each part's
+open questions still become cards in `config/decisions.json`. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
 the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
 recording (CB0) by the owner's word.
@@ -10,7 +12,7 @@ is dropped, and her plant room holds whatever plant the player builds. **The sec
 of ours](walk-in-machines.md)**, with the owner's go. The boat herself (SB9 to SB73) is
 not begun: no Def, picture, setting or mod folder exists for her. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
-Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
+Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Since 16 Dec 2026 every later slice is open too. Other submarine building (the Seabed Crawler) stays set aside (20 Nov 2026).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
 `scripts/query-code.py`, the game's 1.7 build), **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference.

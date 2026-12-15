@@ -52,8 +52,8 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
 - **Design every submarine mechanic for enemy submarines** (owner, 10 Nov 2026: coming "not later, but very soon"). Each mechanic works for any
   faction's boat, costs little per hull with several hostile ones on a map, and never shows the player what their own crew could not know.
   Submarines get no walkable gravship-style interior, because of its performance cost; our own interfaces and mechanics stand in for it.
-  **One exception, in design only** (owner, 15 Dec 2026): the strategic submarine's rooms, which close and then cost nothing
-  (`docs/development/strategic-submarine.md`); only its service is built, in the Framework core with no host yet (Framework 0.706.0, `docs/development/rooms-that-close.md`), and the rule stands for every other boat.
+  **One exception** (owner, 15 Dec 2026): the strategic submarine's rooms, which close and then cost nothing
+  (`docs/development/strategic-submarine.md`, `docs/development/rooms-that-close.md`); the rule stands for every other boat.
   `docs/development/submarine-framework.md` lists what already works for a hostile boat and what is missing.
 - **Vehicle parts are ours, and other mods' are substitutes** (owner, 9 Nov 2026, reversing "providers first"): our part items always
   exist in D'thorga Framework and set what a repair costs, whichever mods are installed; RimThunder's and Vanilla Vehicles Expanded's
@@ -62,10 +62,13 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
 
 ## Moved here from the root AGENTS.md (21 Nov 2026)
 
-- **Submarine work is on the back burner too, and out of view** (owner, 20 Nov 2026: "put our submarine development on the backbench
-  and even partially retire it out of view for now"): no new submarine features or reviews until the owner picks it up again. The
+- **The strategic submarine is open for building, toward feature-complete** (owner, 16 Dec 2026: "I really wish to get my Typhoon-like
+  submarine mod as feature-complete as soon as possible"): every slice of `docs/development/strategic-submarine.md` may be built in turn
+  without a separate go, and each part's open questions still become cards in `config/decisions.json` before the choices they settle.
+  This lifts, for her, the back burner below.
+- **Other submarine work stays on the back burner, and out of view** (owner, 20 Nov 2026: "put our submarine development on the backbench
+  and even partially retire it out of view for now"), until the owner says otherwise. The
   Seabed Crawler is off the build menu and its parts off the bench, and its research tab is out of view in a colony that never started
   it ("visible for colonies with pre-existing data"). Nothing is removed: a boat already built keeps working, and a fix to something
-  broken is still fine when the owner reports it. **The strategic submarine is open as a record only** (owner, 15 Dec 2026: "strictly a
-  research and record purview"): `docs/development/strategic-submarine.md`. **Its first slice, rooms that close, has the owner's go** (15 Dec 2026: "continue with
-  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`): its rules and ledger service are built (Framework 0.706.0), and the Osprey's cabin is its first host (Framework 0.713.0), built with the owner's go without the recording (CB0). **The second slice, walk-in machines with a generator hall of ours, has the go too** (owner, 15 Dec 2026; `docs/development/walk-in-machines.md`); **there is no reactor of ours** (the owner: nuclear power is well covered by other mods; RTGs stay ours). Every later slice still waits for the owner's word.
+  broken is still fine when the owner reports it. **The strategic submarine's record** is `docs/development/strategic-submarine.md`. **Its first slice, rooms that close, has the owner's go** (15 Dec 2026: "continue with
+  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`): its rules and ledger service are built (Framework 0.706.0), and the Osprey's cabin is its first host (Framework 0.713.0), built with the owner's go without the recording (CB0). **The second slice, walk-in machines with a generator hall of ours, has the go too** (owner, 15 Dec 2026; `docs/development/walk-in-machines.md`); **there is no reactor of ours** (the owner: nuclear power is well covered by other mods; RTGs stay ours). Since 16 Dec 2026 later slices need no separate word (above).

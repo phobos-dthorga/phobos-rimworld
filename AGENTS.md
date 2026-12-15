@@ -45,9 +45,10 @@ its folder is open yet**: running a script does not load them.
 - **Radio framework**: [`src/PhobosRadio/AGENTS.md`](src/PhobosRadio/AGENTS.md): performance first, its phases and its physics rules.
 - **The radio framework is open again** (owner, 23 Nov 2026: "Reopen the radio"), after its time on the back burner from 9 Nov 2026.
   **Performance is its first concern** (the owner, the same day): read its rules above before any radio work.
-- **Submarine work is on the back burner, and out of view** (owner, 20 Nov 2026): no new submarine features or reviews
-  until the owner picks it up again; nothing is removed, and a fix to something broken is still fine when the owner reports it.
-  The detail is in the vehicles' rules.
+- **The strategic submarine is open for building, toward feature-complete** (owner, 16 Dec 2026: "I really wish to get my
+  Typhoon-like submarine mod as feature-complete as soon as possible"), lifting the back burner of 20 Nov 2026 for her: later slices
+  no longer wait for a separate go, and each part's open questions still become cards in `config/decisions.json`. The Seabed Crawler
+  stays out of view until the owner says otherwise. The detail is in the vehicles' rules.
 
 ## Working with the owner
 
