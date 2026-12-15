@@ -694,6 +694,9 @@ public class VehicleSystemsMod : SettingsBookMod
         Phobos.Framework.Emitters.EmitterList.Register(JamFields.GroundJammers);
         // Framework 0.495.0 (FDP8, slice 28 of the 6 Dec 2026 round): a vehicle's weather mast is the map's barometer while it stands there.
         Phobos.Framework.Forecasts.MapComponent_PhobosForecast.AddBarometerSource(WeatherMasts.OnMap);
+        // Framework 0.727.0: the game meter names a cabin's map by its vehicle ("cabin of Osprey"), for the kit's per-map report.
+        Phobos.Framework.Debug.GameMeterMaps.AddHolder(static map =>
+            map.generatorDef == VehicleCabinDefOf.PhobosVehicleCabinMap ? VehicleCabins.WayOut(map)?.Vehicle : null);
         LongEventHandler.ExecuteWhenFinished(VehicleLoadOut.AddSwitches);
         LongEventHandler.ExecuteWhenFinished(Contracts.ApplyFrequency);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);

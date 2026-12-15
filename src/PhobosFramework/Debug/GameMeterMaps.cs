@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Threading;
 using HarmonyLib;
+using Phobos.Framework.Insides;
 using Phobos.Framework.Patching;
+using Phobos.Framework.Places;
 using Phobos.Framework.Rules;
 using Verse;
 
@@ -25,6 +28,12 @@ namespace Phobos.Framework.Debug;
 ///
 /// A tool shows a counter per second, so each figure reads as milliseconds of that work a second.
 ///
+/// <para>From Framework 0.727.0 each figure also says what the map is, tagged <c>kind</c> (<see cref="GameMeterRule.MapKind"/>: home, pocket,
+/// resting or other), so phobos-modkit's report can name each map's cost by what it is; a map whose kind changes (a place going to rest)
+/// starts a fresh series, with sums of its own. A pocket map is named by what it is and what holds it ("cabin of Osprey",
+/// <see cref="GameMeterRule.PocketPlace"/>), since its world object has no name: a part that makes pocket maps says what holds one through
+/// <see cref="AddHolder"/>.</para>
+///
 /// <para>Cost: <b>nothing while no tool listens</b>. The patches go in only while a tool reads the counter (looked at every 60 frames, with
 /// <see cref="SwitchedPatch"/>), and come out when it stops: the four methods are left exactly as the game wrote them otherwise. While a
 /// tool listens, every thing's tick pays a prefix and a postfix, and two timestamps on a timed tick; that cost falls inside the recording,
@@ -39,6 +48,7 @@ public static class GameMeterMaps
     {
         public Map map = null!;
         public string tag = "";
+        public string kind = "";
         public long things, pre, post, update;
     }
 
@@ -51,6 +61,13 @@ public static class GameMeterMaps
         prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(Start)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(PostEnd)));
     static readonly SwitchedPatch updates = new(harmony, () => AccessTools.Method("Verse.Map:MapUpdate"),
         prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(Start)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(UpdateEnd)));
+
+    /// <summary>What holds a pocket map, from each part that makes them (a machine for a walk-in, a vehicle for a cabin); asked only when a
+    /// map gets a slot, never on a tick.</summary>
+    static readonly List<Func<Map, Thing?>> holders = new() { static map => WalkIns.InsideOf(map)?.parent };
+
+    /// <summary>A part that makes pocket maps says what holds one (Framework 0.727.0), so the meter can name it.</summary>
+    public static void AddHolder(Func<Map, Thing?> holderOf) => holders.Add(holderOf);
 
     static ObservableCounter<double>? counter;
     /// <summary>The slots the runtime's thread reads: replaced whole, never changed in place.</summary>
@@ -81,16 +98,33 @@ public static class GameMeterMaps
         List<Map> maps = Find.Maps;
         Slot[] now = slots;
         bool same = now.Length == maps.Count;
-        for (int i = 0; same && i < maps.Count; i++) same = now[i].map == maps[i];
+        for (int i = 0; same && i < maps.Count; i++) same = now[i].map == maps[i] && now[i].kind == KindOf(maps[i]);
         if (same) return;
         var fresh = new Slot[maps.Count];
         for (int i = 0; i < maps.Count; i++)
         {
+            Map map = maps[i];
+            string kind = KindOf(map);
             Slot? kept = null;
-            foreach (Slot slot in now) if (slot.map == maps[i]) kept = slot;
-            fresh[i] = kept ?? new Slot { map = maps[i], tag = GameMeterRule.MapTag(maps[i].uniqueID, maps[i].Parent?.LabelCap) };
+            foreach (Slot slot in now) if (slot.map == map && slot.kind == kind) kept = slot;
+            fresh[i] = kept ?? new Slot { map = map, kind = kind, tag = GameMeterRule.MapTag(map.uniqueID, PlaceOf(map)) };
         }
         slots = fresh;
+    }
+
+    static string KindOf(Map map) => GameMeterRule.MapKind(PlaceRest.IsResting(map), map.IsPocketMap, map.IsPlayerHome);
+
+    /// <summary>The place a map's tag names: a pocket map by what it is and what holds it, any other by its place's name.</summary>
+    static string? PlaceOf(Map map)
+    {
+        if (!map.IsPocketMap) return map.Parent?.LabelCap;
+        Thing? holder = null;
+        foreach (Func<Map, Thing?> holderOf in holders)
+        {
+            holder = holderOf(map);
+            if (holder != null) break;
+        }
+        return GameMeterRule.PocketPlace(map.generatorDef?.label, holder?.LabelShort) ?? map.Parent?.LabelCap;
     }
 
     /// <summary>A new game, or a load: the old maps' sums go with them.</summary>
@@ -116,15 +150,16 @@ public static class GameMeterMaps
         foreach (Slot slot in now)
         {
             var map = new KeyValuePair<string, object?>("map", slot.tag);
-            yield return Measure(GameMeterRule.Scaled(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.things), frequency), GameMeterRule.ThingSampleEvery), map, "things");
-            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.pre), frequency), map, "pre-tick");
-            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.post), frequency), map, "post-tick");
-            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.update), frequency), map, "update");
+            var kind = new KeyValuePair<string, object?>("kind", slot.kind);
+            yield return Measure(GameMeterRule.Scaled(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.things), frequency), GameMeterRule.ThingSampleEvery), map, kind, "things");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.pre), frequency), map, kind, "pre-tick");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.post), frequency), map, kind, "post-tick");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.update), frequency), map, kind, "update");
         }
     }
 
-    static Measurement<double> Measure(double ms, KeyValuePair<string, object?> map, string work) =>
-        new(ms, map, new KeyValuePair<string, object?>("work", work));
+    static Measurement<double> Measure(double ms, KeyValuePair<string, object?> map, KeyValuePair<string, object?> kind, string work) =>
+        new(ms, map, new KeyValuePair<string, object?>("work", work), kind);
 
     // ---- The patches: timing only, never changing what the game does ----
 

@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.727.0] - 2026-12-16 - Draft
+
+No setting is new or changed. For the owner's next recordings (CB0 with the cabin closed, M2 with a second map open): phobos-modkit
+1.273.0's performance report now has a section for each map's own cost, and this says what each map is.
+
+### Added
+
+- **A performance recording now says what each map is**: the player's home, a pocket map (a vehicle's cabin, a machine's inside), a
+  place resting, or another map, and a cabin or a machine's inside is named by what holds it ("cabin of Osprey"). A place that goes to
+  rest while recording starts a fresh line of its own figures. Nothing changes in play: as before, the timing goes in only while a
+  recording listens.
+
+### For modders
+
+- For modders: the game meter's rimworld.map.ms gains the tag kind (home, pocket, resting, other: GameMeterRule.MapKind), and a pocket
+  map's place in the map tag is what it is and what holds it (GameMeterRule.PocketPlace). A part that makes pocket maps says what holds
+  one with GameMeterMaps.AddHolder (walk-in machines and vehicle cabins do).
+
+### Save compatibility
+
+- Nothing is saved.
+
 ## [0.726.0] - 2026-12-16 - Draft
 
 One setting is new: **Quiet places rest by themselves** (General, Performance; on by default). The first slice of

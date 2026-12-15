@@ -41,4 +41,21 @@ public class GameMeterRuleTests
     [InlineData(7, null, "map 7")]
     [InlineData(7, " ", "map 7")]
     public void AMapIsNamedByItsIdThenItsPlace(int id, string? place, string tag) => Assert.Equal(tag, GameMeterRule.MapTag(id, place));
+
+    [Theory]
+    [InlineData(true, true, true, GameMeterRule.KindResting)]       // resting is what its figures show, whatever else it is
+    [InlineData(false, true, true, GameMeterRule.KindPocket)]
+    [InlineData(false, false, true, GameMeterRule.KindHome)]
+    [InlineData(false, false, false, GameMeterRule.KindOther)]
+    public void AMapSaysWhatItIs(bool resting, bool pocket, bool home, string kind) =>
+        Assert.Equal(kind, GameMeterRule.MapKind(resting, pocket, home));
+
+    [Theory]
+    [InlineData("cabin", "Osprey", "cabin of Osprey")]
+    [InlineData(" cabin ", " Osprey ", "cabin of Osprey")]
+    [InlineData("cabin", null, "cabin")]
+    [InlineData(null, "Osprey", "Osprey")]
+    [InlineData(" ", null, null)]
+    public void APocketMapIsNamedByWhatHoldsIt(string? what, string? holder, string? place) =>
+        Assert.Equal(place, GameMeterRule.PocketPlace(what, holder));
 }

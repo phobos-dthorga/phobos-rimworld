@@ -42,6 +42,29 @@ public static class GameMeterRule
     public static string MapTag(int uniqueId, string? placeName) =>
         string.IsNullOrWhiteSpace(placeName) ? "map " + uniqueId : "map " + uniqueId + ": " + placeName!.Trim();
 
+    /// <summary>
+    /// What a map is, as the meter's <c>kind</c> tag says it (Framework 0.727.0), so a tool can name each map's cost by what it is: the words
+    /// are the kit's to show (phobos-modkit's <c>games/rimworld/perf-maps.json</c>). A resting place is <see cref="KindResting"/> whatever else
+    /// it is, since resting is what its figures then show; a pocket map is <see cref="KindPocket"/> before a home.
+    /// </summary>
+    public const string KindHome = "home", KindPocket = "pocket", KindResting = "resting", KindOther = "other";
+
+    /// <summary>The <c>kind</c> tag of a map.</summary>
+    public static string MapKind(bool resting, bool pocket, bool playerHome) =>
+        resting ? KindResting : pocket ? KindPocket : playerHome ? KindHome : KindOther;
+
+    /// <summary>
+    /// A pocket map's place name for the meter (Framework 0.727.0): what it is, then what holds it ("cabin of Osprey"), since its world object
+    /// has no name of its own. Null when it says nothing, so the place's own name is used.
+    /// </summary>
+    public static string? PocketPlace(string? what, string? holder)
+    {
+        bool hasWhat = !string.IsNullOrWhiteSpace(what), hasHolder = !string.IsNullOrWhiteSpace(holder);
+        if (hasWhat && hasHolder) return what!.Trim() + " of " + holder!.Trim();
+        if (hasWhat) return what!.Trim();
+        return hasHolder ? holder!.Trim() : null;
+    }
+
     /// <summary>Milliseconds from a stopwatch's ticks at its frequency.</summary>
     public static double Milliseconds(long stopwatchTicks, long frequency) =>
         frequency > 0 ? stopwatchTicks * 1000.0 / frequency : 0.0;
