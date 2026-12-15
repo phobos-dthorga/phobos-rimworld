@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
@@ -17,8 +18,9 @@ namespace Phobos.Framework.Places;
 /// skipped (<see cref="PlaceRestPatches"/>), so it costs almost nothing. Waking puts every thing back where the game keeps it. Whether a place may
 /// rest is <see cref="PlaceRestRule"/>'s; this is the game's side: the facts, the lists, and the record kept in
 /// <see cref="GameComponent_PhobosPlaces"/>.
-/// <para>What waits while a place rests, in this first slice: everything on it. Its people, animals, plants, machines and every mod's map
-/// components stand as they were; no hours are settled up on waking (PS7 to PS9 are the next slice).</para>
+/// <para>While a place rests everything on it stands as it was. <b>On waking the hours are settled up</b> (Framework 0.728.0, PS7 to PS9):
+/// <see cref="Settling.SettleUp.Place"/> makes up what the time did to its people, animals, plants and food, by the lines
+/// <see cref="SettleLinesNow"/> gives; machines and every mod's map components carry on from where they stood.</para>
 /// <para>Cost: nothing while no place rests (every patch is out). Resting and waking each walk the three tick lists once.</para>
 /// </summary>
 public static class PlaceRest
@@ -183,10 +185,17 @@ public static class PlaceRest
         });
     }
 
-    /// <summary>Wakes a resting map: every thing it held goes back on its tick list, the record is closed, and the player is told why.</summary>
+    /// <summary>What a place settles on waking now: every line, less the living ones when the player holds people still (the setting).</summary>
+    public static SettleLines SettleLinesNow => SettleUpRule.ForPlace(FrameworkMod.Settings.placesPeopleLiveBySums);
+
+    /// <summary>
+    /// Wakes a resting map: every thing it held goes back on its tick list, the hours it rested are settled up, the record is closed, and the
+    /// player is told why.
+    /// </summary>
     public static void Wake(Map map, WakeCause cause)
     {
         if (!resting.TryGetValue(map, out Held? held)) return;
+        int since = GameComponent_PhobosPlaces.Current?.Of(map)?.since ?? -1;
         // Forgotten first, so the things put back do not wake it again through the tick lists' watch.
         resting.Remove(map);
         TickManager manager = Find.TickManager;
@@ -199,6 +208,7 @@ public static class PlaceRest
         }
         GameComponent_PhobosPlaces.Current?.Woke(map);
         PlaceRestPatches.Apply();
+        Settle(map, since);
         if (Logger.DebugEnabled) Logger.Debug($"{PlaceName(map)} wakes ({cause}): {back} of {held.things.Count} things back on the tick lists");
         if (Seen.Wants("places.woke", null, cause.ToString()))
             Seen.Note("places.woke", null, PlaceName(map) + ": " + back + " things back", cause.ToString(), new[] { new KeyValuePair<string, double>("back", back) });
@@ -210,6 +220,44 @@ public static class PlaceRest
             _ => null,   // looking at it says it all; standing down is logged
         };
         if (text != null) Messages.Message(text, map.Parent, MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>
+    /// Settles up the hours a place rested (PS7 to PS9), once its things are back on their lists; a letter names anyone who went hungry. A
+    /// fault here is logged and leaves the place awake as it stood: settling up never keeps a place from waking.
+    /// </summary>
+    static void Settle(Map map, int since)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (since < 0 || now <= since) return;
+        Settling.SettleReport report;
+        try
+        {
+            report = Settling.SettleUp.Place(map, since, now, SettleLinesNow);
+        }
+        catch (Exception e)
+        {
+            Logger.Error($"{PlaceName(map)}: settling up its {SettleUpRule.Hours(since, now):0.#} hours failed and was left part done: {e}");
+            return;
+        }
+        if (report.Nothing) return;
+        if (Logger.DebugEnabled) Logger.Debug($"{PlaceName(map)} settled up: {Settling.SettleUp.Describe(report)}");
+        string place = PlaceName(map);
+        if (Seen.Wants("places.settled", null, report.people > 0 ? "lived" : "empty"))
+            Seen.Note("places.settled", null, place + ": " + Settling.SettleUp.Describe(report), report.people > 0 ? "lived" : "empty", new[]
+            {
+                new KeyValuePair<string, double>("hours", report.hours), new KeyValuePair<string, double>("eaten", report.eaten),
+                new KeyValuePair<string, double>("healed", report.healed), new KeyValuePair<string, double>("grown", report.plantsGrown),
+                new KeyValuePair<string, double>("filled", report.gatherables), new KeyValuePair<string, double>("spoiled", report.spoiled),
+            });
+        if (report.hungry.Count == 0) return;
+        if (Seen.Wants("places.went-hungry"))
+            Seen.Note("places.went-hungry", null, place + ": " + report.hungry.Count + " hungry",
+                values: new[] { new KeyValuePair<string, double>("hungry", report.hungry.Count) });
+        string names = string.Join(", ", report.hungry.Select(static pawn => pawn.LabelShort));
+        Find.LetterStack.ReceiveLetter("PhobosPlaces_HungryLabel".Translate(place.Named("PLACE")),
+            "PhobosPlaces_HungryText".Translate(place.Named("PLACE"), names.Named("NAMES"), report.hungry.Count.Named("COUNT")),
+            LetterDefOf.NegativeEvent, new LookTargets(report.hungry));
     }
 
     /// <summary>Wakes every resting map, telling nobody: the game is ending, or our code stands down.</summary>

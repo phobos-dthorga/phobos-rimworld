@@ -103,14 +103,7 @@ public static class CabinRooms
         var spell = new ClosedSpell(RoomSpoilRule.HoursClosed(ledger.closedAt, GameNow.Ticks()), 0.0, closedAt, outside, RoomSpoilRule.DefaultDriftHours);
         int rotTicks = RoomSpoilRule.RotTicks(spell);
         int kept = RoomLedgers.Open(ledger, cabin, bare);
-        int spoiled = 0;
-        if (rotTicks > 0)
-            foreach (Thing thing in cabin.listerThings.AllThings.ToList())
-            {
-                if (thing.TryGetComp<CompRottable>() is not { } rot || thing is Pawn) continue;
-                rot.RotProgress += rotTicks;
-                spoiled++;
-            }
+        int spoiled = Phobos.Framework.Settling.SettleUp.Spoil(cabin.listerThings.AllThings.ToList(), rotTicks);
         if (Seen.Wants("vehicles.cabin-room-opened", vehicle, bare ? "same-plan" : "new-plan"))
             Seen.Note("vehicles.cabin-room-opened", vehicle, $"{kept} still held, {spoiled} things aged {rotTicks} ticks", bare ? "same-plan" : "new-plan",
                 new[] { new KeyValuePair<string, double>("kept", kept), new KeyValuePair<string, double>("rotTicks", rotTicks) });

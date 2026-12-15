@@ -181,6 +181,10 @@ public class FrameworkSettings : ModSettings
     /// <summary>Whether a place with none of the player's people for a day rests by itself (Places/GameComponent_PhobosPlaces; Framework 0.726.0,
     /// PS3 in docs/development/places-that-sleep.md; the owner's card of 16 Dec 2026: "by order and by itself"). On by default.</summary>
     public bool placesRestByThemselves = true;
+    /// <summary>Whether people and animals in a resting place live on by sums when it wakes: eat from its storage, heal, age, fill with milk,
+    /// wool and eggs (Settling/SettleUp; Framework 0.728.0, PS7 and PS8 in docs/development/places-that-sleep.md; the owner's card ps-people of
+    /// 16 Dec 2026: "They live on by sums from the place's stores"). On by default; off, they stand still while it rests.</summary>
+    public bool placesPeopleLiveBySums = true;
     /// <summary>How much smoke a launch lays (Framework 0.634.0; docs/development/launch-kit.md, LK3; the owner's card of 12 Dec 2026: "Normal").</summary>
     public Rules.LaunchSmoke launchSmoke = Rules.LaunchSmoke.Normal;
     /// <summary>Whether a hot launch's backblast burns and stuns people nearby and lights plants (Framework 0.634.0, LK6). On by default: a moderate
@@ -275,6 +279,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
         Scribe_Values.Look(ref placesRestByThemselves, "PhobosFramework_PlacesRestByThemselves", true);
+        Scribe_Values.Look(ref placesPeopleLiveBySums, "PhobosFramework_PlacesPeopleLiveBySums", true);
         Scribe_Values.Look(ref launchSmoke, "PhobosFramework_LaunchSmoke", Rules.LaunchSmoke.Normal);
         Scribe_Values.Look(ref backblastHurts, "PhobosFramework_BackblastHurts", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
@@ -333,7 +338,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.727.0";
+    public const string ModVersion = "0.728.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -773,6 +778,8 @@ public class FrameworkMod : SettingsBookMod
         }
         list.Check("PhobosFramework_SettingPlacesRestByThemselves".Translate(), ref s.placesRestByThemselves, Defaults.placesRestByThemselves,
             "PhobosFramework_SettingPlacesRestByThemselvesDesc".Translate(RimWorld.GenDate.ToStringTicksToPeriod(Rules.PlaceRestRule.UnvisitedTicks).Named("PERIOD")));
+        list.Check("PhobosFramework_SettingPlacesPeopleLiveBySums".Translate(), ref s.placesPeopleLiveBySums, Defaults.placesPeopleLiveBySums,
+            "PhobosFramework_SettingPlacesPeopleLiveBySumsDesc".Translate());
 
         // Framework 0.634.0 (docs/development/launch-kit.md): the launch kit's two settings.
         list.Section("PhobosFramework_SectionLaunches".Translate());

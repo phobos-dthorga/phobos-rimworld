@@ -4,6 +4,42 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.728.0] - 2026-12-16 - Draft
+
+One setting is new: **People live on in resting places** (General, Performance; on by default). Slice 2 of
+docs/development/places-that-sleep.md (PS7 to PS9, and PS14's days of food), with the census and settling up that rooms that close
+and the strategic submarine share (RL4, SB2 to SB4), on the owner's word of 16 Dec 2026 to make the submarine feature-complete. Two
+questions wait on the Decisions page: settle-hunger-kills and settle-indoor-air.
+
+### Added
+
+- **A resting place's time is made up when it wakes.** Your people there have eaten from its storage, what spoils soonest first, and
+  go hungry if it runs out; their wounds have healed a little while they had food, and they are older. Your animals have grazed the
+  open pasture and eaten hay and kibble, and their milk, wool and eggs have filled. Plants under open sky have grown by each day's
+  warmth and daylight, and plants that met a frost too cold for them have lost their leaves. Food has spoiled, outdoors by the
+  weather's temperatures and indoors at each room's air.
+- Before you leave, the **Let this place rest** order says how many days of food the place's storage holds, and a resting place's
+  new **Resting** tab on the world map shows it with what will be made up on waking and what waits. A letter names anyone who went
+  hungry; malnutrition stops short of death.
+- Turn off **People live on in resting places** to have people and animals stand still while their place rests instead.
+
+### Changed
+
+- A closed room's food now spoils through the same shared settling up as a resting place's; nothing a player sees is different.
+
+### For modders
+
+- For modders: Phobos.Framework.Settling holds the one census and settling-up service for rooms that close and places that rest:
+  Census.Of, Census.OfPlace and Census.Look (one helper saving a census under a host's key prefix; the ledger keeps its keys of
+  0.706.0), SettleUp.Place and SettleUp.Spoil. Its sums are the game-free SettleUpRule (the hourly frame, eating from stores, hunger,
+  healing, gatherables, plant growth and frost, the settled and waiting list), every rate the game's own. RoomCensus gains food,
+  feed, animals and what they eat a day, read as none from older saves.
+
+### Save compatibility
+
+- Safe to add and to remove. A place that went to rest before this version wakes with no census kept, so its tab shows no days of
+  food until it rests again; its hours are still made up on waking.
+
 ## [0.727.0] - 2026-12-16 - Draft
 
 No setting is new or changed. For the owner's next recordings (CB0 with the cabin closed, M2 with a second map open): phobos-modkit

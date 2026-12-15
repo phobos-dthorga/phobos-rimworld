@@ -47,7 +47,7 @@ public static class PlaceButtons
         var command = new Command_Action
         {
             defaultLabel = "PhobosPlaces_Rest".Translate(),
-            defaultDesc = "PhobosPlaces_RestDesc".Translate(),
+            defaultDesc = RestDesc(map),
             icon = RestIcon,
             action = () =>
             {
@@ -68,8 +68,18 @@ public static class PlaceButtons
         action = () => PlaceRest.Wake(map, WakeCause.Order),
     };
 
+    /// <summary>The order's text, with the days of food its storage holds now (PS14), counted at most once a game hour.</summary>
+    static string RestDesc(Map map)
+    {
+        string text = "PhobosPlaces_RestDesc".Translate().Resolve();
+        Rules.RoomCensus census = Settling.Census.Recent(map);
+        if (FrameworkMod.Settings.placesPeopleLiveBySums && Settling.SettleWords.Food(census) is { } food) text += "\n\n" + food;
+        if (FrameworkMod.Settings.placesPeopleLiveBySums && Settling.SettleWords.Feed(census) is { } feed) text += "\n" + feed;
+        return text;
+    }
+
     /// <summary>"Resting since ...": the date and hour at the place's own longitude, as the game writes dates.</summary>
-    public static string RestingLine(Map map)
+    public static string SinceLine(Map map)
     {
         PhobosPlace? place = GameComponent_PhobosPlaces.Current?.Of(map);
         if (place == null) return "PhobosPlaces_RestingLine".Translate("?".Named("SINCE"));
@@ -79,6 +89,16 @@ public static class PlaceButtons
             ? "PhobosPlaces_RestingLineByItself".Translate(since.Named("SINCE"))
             : "PhobosPlaces_RestingLine".Translate(since.Named("SINCE"));
     }
+
+    /// <summary>The pane's line: since when, and the days of food its storage held when it went to rest.</summary>
+    public static string RestingLine(Map map)
+    {
+        string line = SinceLine(map);
+        if (FrameworkMod.Settings.placesPeopleLiveBySums && GameComponent_PhobosPlaces.Current?.Of(map) is { } place
+            && Settling.SettleWords.Food(place.census) is { } food)
+            line += " " + food;
+        return line;
+    }
 }
 
 /// <summary>Puts the orders on every kind of place that can hold a map. Once, at start-up.</summary>
@@ -87,9 +107,13 @@ public static class PlaceButtonsStartup
 {
     static PlaceButtonsStartup()
     {
+        InspectTabBase tab = InspectTabManager.GetSharedInstance(typeof(WITab_PhobosPlace));
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
-            if (def.worldObjectClass != null && typeof(MapParent).IsAssignableFrom(def.worldObjectClass)
-                && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosPlaceRest))
-                def.comps.Add(new WorldObjectCompProperties_PhobosPlaceRest());
+        {
+            if (def.worldObjectClass == null || !typeof(MapParent).IsAssignableFrom(def.worldObjectClass)) continue;
+            if (!def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosPlaceRest)) def.comps.Add(new WorldObjectCompProperties_PhobosPlaceRest());
+            // The place's tab (PS14): shown only while it rests.
+            if (!(def.inspectorTabsResolved ??= new List<InspectTabBase>()).Contains(tab)) def.inspectorTabsResolved.Add(tab);
+        }
     }
 }

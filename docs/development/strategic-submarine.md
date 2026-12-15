@@ -2,7 +2,10 @@
 
 **Status (16 Dec 2026):** **the owner opened her for building, toward feature-complete** (16 Dec 2026: "I really wish to get my
 Typhoon-like submarine mod as feature-complete as soon as possible"): later slices no longer wait for a separate go, and each part's
-open questions still become cards in `config/decisions.json`. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
+open questions still become cards in `config/decisions.json`. **SB2 to SB4 are built as one game-free service** (Framework 0.728.0,
+`src/PhobosFramework/Settling/` and `Rules/SettleUpRule.cs`, shared with [places that sleep](places-that-sleep.md#what-slice-2-built)): the
+census by effect (food, feed and animals added to RL4's), the hourly sums' frame, and settling up with its settled and waiting list.
+Her own plant sums (power, air, watches) and her hull wait for her mod. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
 the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
 recording (CB0) by the owner's word.

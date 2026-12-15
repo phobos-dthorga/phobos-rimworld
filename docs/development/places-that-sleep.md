@@ -2,7 +2,9 @@
 
 **Status (16 Dec 2026):** the per-map timer (M1) is built (Framework 0.725.0), and **the first slice, rest in place, is built**
 (Framework 0.726.0, on the owner's go of 16 Dec 2026: "M1 + M4, then build"; [what slice 1 built](#what-slice-1-built)). M4 is read
-(`config/place-rest.json`) and M3 is a debug action. Settling up (PS7 to PS9) and sleep (PS10) are not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+(`config/place-rest.json`) and M3 is a debug action. **The second slice, settling up, is built** (Framework 0.728.0: PS7 to PS9 and
+PS14's days of food and tab; [what slice 2 built](#what-slice-2-built)), through the census and settling-up service it shares with
+rooms that close and the strategic submarine (RL4, SB2 to SB4). Sleep (PS10) is not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
 never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
 [below](#what-is-still-to-measure)).
 
@@ -140,7 +142,7 @@ else notices.
 | PS11 | **The round trip** (RL8, at a place's size) [A] | A place's print before rest and after waking with no hours passed: RL8's print of every thing, and the map's own print: terrain and roof sums, zones and areas by name and cell count, how many things are on each tick list, and **each map component's saved text, compared byte for byte**. Rest must come back identical; sleep's differences are listed. **The hundred-times run on a copy of the owner's save** goes through `scripts/game-runs.py`, and no release goes without it | **Lets** the owner trust it on 400 mods. **Noticed by** the gate | None |
 | PS12 | **Other mods' per-map work** [A] | A table in data (`config/place-rest.json`, proposed): each mod's per-map work found outside the map's own tick (from `query-patches.py` on `TickManager.DoSingleTick`, `Map.MapPreTick`, `Map.MapPostTick` and `Map.MapUpdate`), with how it stands down on a resting map: by itself, by a small tie-in of ours, or "the place may not rest while this mod is active". Read each one before the build: VEF's active terrain first | **Lets** a rest be whole. **Stops** half-ticking maps. **Noticed by** those mods | Low, once read |
 | PS13 | **Maps another mod rests** [A] | A map Custom Base Framework rests (its dungeon levels) is left to it; any other mod's resting is listed the same way in PS12's table | **Stops** two mods each putting the same things back on the lists | None |
-| PS14 | **What the player sees** [A] | A resting place's map tab and its world-map mark say "resting since" and its days of food; a sleeping camp keeps its mark instead of the game's "abandoned camp". The order **Let this place rest** (greyed with PS3's reason) and **Wake** | **Lets** the player see what is resting. **Noticed by** the player | None |
+| PS14 | **What the player sees** [A] | A resting place's map tab and its world-map mark say "resting since" and its days of food (built 0.728.0 as the place's **Resting** tab on the world map, since the game has no map tab); a sleeping camp keeps its mark instead of the game's "abandoned camp". The order **Let this place rest** (greyed with PS3's reason) and **Wake** | **Lets** the player see what is resting. **Noticed by** the player | None |
 | PS15 | **In a save** [A] | Resting places are listed in the Framework's game component (`GameComponent_PhobosPlaces`), with when each rested; **after loading, each is rested again** (tick lists are not saved, so the game would put its things back) [C: `TickList` is filled at spawn; I: as Custom Base Framework's own text says it does]. `query-save.py checks` gains two rules: a resting place names a map that exists; a sleeping place names none | **Lets** a fault be found from a save. **Noticed by** the Companion's Reports page | None |
 | PS16 | **Removing the Framework** [A] | A resting map simply ticks again, with no settling up: its people and plants lose the time asleep, nothing else. A sleeping place's ledger is lost with the Framework, as rooms are (RL10's sweep wakes every place first) | **Lets** removal stay safe for rest. **Noticed by** the README | Low for rest; as rooms for sleep |
 
@@ -163,7 +165,7 @@ The shared rule asks every new behaviour to be built for every game from the sta
 | Rule | What it answers | Reuses |
 | --- | --- | --- |
 | `PlaceRestRule` | Whether a place may rest now and the first reason it may not (PS3), what wakes it (PS4), and the depth it may take (PS5) | `RoomLedgerRule.Wait` (RL5) |
-| `PlaceSettleRule` | What the hours away did: food drawn from stores by heads and days, plants' growth over a list of hourly temperatures, fill of gatherable goods, healing | `RoomCensusRule`, `RoomSpoilRule`, `ElapsedRule` |
+| `SettleUpRule` (built 0.728.0 as one rule for rooms and places; proposed as `PlaceSettleRule`) | What the hours away did: food drawn from stores by heads and days, plants' growth over a list of hourly temperatures, fill of gatherable goods, healing | `RoomCensusRule`, `RoomSpoilRule`, `ElapsedRule` |
 | `PlaceRoundTripRule` | Two prints of a place compared: things, grids by sum, named zones, list memberships, components' saved text | `RoomRoundTripRule` |
 
 **The RimWorld adapter** lives in `src/PhobosFramework/Places/` [A]: taking things off the tick lists and back, the two skipped map
@@ -213,10 +215,32 @@ Framework 0.726.0, 16 Dec 2026: PS1 to PS6, PS11 in part, PS13 to PS16. Test row
 **The census is not kept while a place rests** [A]: in slice 1 nothing is settled at waking, so counting the stores would cost time for
 nothing; slice 2 takes it at rest.
 
+## What slice 2 built
+
+Framework 0.728.0, 16 Dec 2026: PS7 to PS9, and PS14's days of food and its tab. Test rows 2602 to 2604. **One service for every
+host** [A]: the census and settling up live in `src/PhobosFramework/Settling/`, shared with rooms that close (the cabin's food now
+spoils through it) and, later, the strategic submarine.
+
+| Part | Where | Notes |
+| --- | --- | --- |
+| The sums (SB3, SB4) | `src/PhobosFramework/Rules/SettleUpRule.cs`, tests in `SettleUpRuleTests.cs` | The hourly frame (the spell's hours, each read at its middle; a store drawn down by the hour; a level filled to its cap), eating, hunger, healing, gatherables, plant growth and frost, outdoor spoiling, and the settled and waiting list. **Every rate is the game's own** [C, each named in the code]; where the game picks at random (which wound heals) the sums share evenly, so no dice |
+| The census (RL4, SB2) | `RoomCensusRule.cs` (food, feed, animals, what they eat a day); `Settling/Census.cs` | Counted by effect: people's food is what they eat outside desperation, the rest of the food is feed [A, from the game's preferability]; fresh, not a drug, not a body; only food **in storage** counts for a place [A]. `Census.Look` is the one place that names a census's saved keys; the ledger keeps its keys of 0.706.0 |
+| Settling up (PS7 to PS9) | `Settling/SettleUp.cs`, called by `PlaceRest.Wake` | In order: plants grow and meet frost; people eat (what rots soonest first, whole units); animals graze the open pasture (wild plants outside growing zones, under open sky, giving up the share eaten) and then eat feed; wounds heal for the hours fed; everyone ages by the game's own world-pawn ageing (`AgeTickMothballed`, birthdays included); milk, wool and eggs fill for the hours fed; food spoils |
+| The hours | `SettleUp.Hours` | The tile's season and day temperature and the sun's light for every hour [C: the game's own functions], **without the weather's swings** [A] |
+| Hunger | `SettleUpRule.Settle` | Fed while the stores last, then their food need falls to empty, then they starve at the game's malnutrition rate, **stopping just short of death** [A, card `settle-hunger-kills`]; a letter names who went hungry |
+| What the player sees (PS14) | `PlaceButtons.cs`, `Places/WITab_PhobosPlace.cs`, `Settling/SettleWords.cs`, `Keyed/PhobosSettle.xml` | The rest order and the pane's line give the days of food; the **Resting** tab gives since when, the days of food and feed, what is made up on waking and what waits. **The game has no tab on a map itself**, so "the map tab" of PS14 is this tab on the place's world-map pane [A] |
+| The setting | **People live on in resting places** (General, Performance), on | Off, people and animals stand still; plants and spoiling are made up either way |
+
+**Limits, stated** [A]: plants under a roof wait (their lamps' power waits with everything else); indoor rooms keep the air they had,
+since fuel and charge wait (card `settle-indoor-air`); carnivores eat only feed, not meat from the people's stores; injuries heal at
+the standing rate, never the faster rate of lying in bed; a sickness, a pregnancy and a mood do not move. Settling up happens once, on
+waking: its cost is one pass over the place's things and the spell's hours once for each kind of plant. A fault in it is logged and
+the place wakes anyway.
+
 ## Settings with their risk [A]
 
-Grades are the agent's proposals until the owner confirms them. **One setting exists** (Framework 0.726.0): the first row, **Quiet places
-rest by themselves**.
+Grades are the agent's proposals until the owner confirms them. **Two settings exist**: the first row, **Quiet places rest by
+themselves** (Framework 0.726.0), and the second, **People live on in resting places** (Framework 0.728.0).
 
 | Behaviour | What can be lost, and how it is seen coming | Grade | Starts |
 | --- | --- | --- | --- |

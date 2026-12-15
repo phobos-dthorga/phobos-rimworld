@@ -140,12 +140,12 @@ research or design with nothing built; **living** means kept current by every ch
 ### Submarines and long range
 
 - [The submersibles framework](submarine-framework.md) (9 Nov 2026): diving, the reserve, and what still reaches a hull. Built.
-- [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a large missile boat with rooms that close, her own mod; hub, SB1 to SB74. Design only.
+- [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a missile boat with rooms that close; hub, SB1-SB74. Open for building; SB2-SB4 built.
 - [Rooms that close](rooms-that-close.md) (15 Dec 2026): rooms held as a ledger off any map, RL1 to RL11. Steps 1, 2, 3 and 6 built: the Osprey's cabin closes.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F, a depth ladder and finding any vessel by sums. Design only.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): the submarine's Part G: a VLF band, an ELF line, her fix; VL1 to VL20. Design only.
-- [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slice 1, rest in place, built (Framework 0.726.0).
+- [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slices 1 and 2 built (rest, settling up).
 - [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): steps 1 to 3 built (Framework 0.723.0).
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.

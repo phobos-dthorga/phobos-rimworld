@@ -103,7 +103,7 @@ public static class RoomLedgers
         ledger.ClearLayers();
         WriteLayers(ledger, map);
         WriteMarks(ledger, map, lift);
-        ledger.KeepCensus(Census(lift));
+        ledger.KeepCensus(Settling.Census.Of(lift));
 
         // Lift in the gravship's order: beds and items first, buildings last, so what hangs on a wall goes before the wall.
         lift.SortByDescending(SetDownOrder);
@@ -263,28 +263,6 @@ public static class RoomLedgers
             SlotGroup { parent: Zone_Stockpile zone } when zone.Map == map => zone.RenamableLabel,
             _ => null,
         };
-    }
-
-    // ---- The census (RL4) ----
-
-    /// <summary>What these things add up to, by what each does.</summary>
-    public static RoomCensus Census(IEnumerable<Thing> things) => RoomCensusRule.Sum(things.Select(Part));
-
-    /// <summary>What one thing does, by effect: never by its name, so another mod's bed is a bed.</summary>
-    public static CensusPart Part(Thing thing)
-    {
-        float mass = thing.GetStatValue(StatDefOf.Mass) * Math.Max(1, thing.stackCount);
-        if (thing is Pawn pawn) return new CensusPart(MassKg: mass, Person: pawn.RaceProps.Humanlike);
-        float made = 0f, used = 0f;
-        if (thing.TryGetComp<CompPower>() is { } power && power.Props is CompProperties_Power props)
-            (made, used) = RoomCensusRule.Watts(props.PowerConsumption);
-        bool bench = thing is IBillGiver && thing.def.IsWorkTable;
-        bool cooking = bench && thing.def.AllRecipes.Any(static recipe => recipe.products.Any(static product => product.thingDef?.ingestible?.IsMeal ?? false));
-        return new CensusPart(
-            Berths: thing is Building_Bed bed && bed.def.building.bed_humanlike ? bed.SleepingSlotsCount : 0,
-            Bench: bench, Cooking: cooking,
-            StoreCells: thing is Building_Storage ? thing.def.size.Area : 0,
-            WattsMade: made, WattsUsed: used, MassKg: mass);
     }
 
     // ---- Opening (RL6, RL7) ----

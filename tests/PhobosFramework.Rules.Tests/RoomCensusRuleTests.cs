@@ -31,6 +31,27 @@ public class RoomCensusRuleTests
     }
 
     [Fact]
+    public void TheCensusCountsFoodAndWhoEatsIt()
+    {
+        RoomCensus census = RoomCensusRule.Sum(new[]
+        {
+            new CensusPart(Nutrition: 9f, MassKg: 4f),                    // ten meals
+            new CensusPart(Feed: 6f, MassKg: 15f),                        // hay
+            new CensusPart(Person: true, FoodPerDay: 1.6f, MassKg: 60f),
+            new CensusPart(Person: true, FoodPerDay: 1.4f, MassKg: 55f),
+            new CensusPart(Animal: true, FoodPerDay: 3f, MassKg: 300f),   // a cow
+        });
+        Assert.Equal(9f, census.Nutrition);
+        Assert.Equal(6f, census.Feed);
+        Assert.Equal(2, census.People);
+        Assert.Equal(1, census.Animals);
+        Assert.Equal(3.0, census.DaysOfFood!.Value, 4);
+        Assert.Equal(2.0, census.DaysOfFeed!.Value, 4);
+        Assert.Equal(0, census.NoFigure);
+        Assert.Null(RoomCensusRule.Sum(new[] { new CensusPart(Nutrition: 5f) }).DaysOfFood);
+    }
+
+    [Fact]
     public void AnEmptyRoomCountsNothing()
     {
         Assert.Equal(default(RoomCensus), RoomCensusRule.Sum(new CensusPart[0]));

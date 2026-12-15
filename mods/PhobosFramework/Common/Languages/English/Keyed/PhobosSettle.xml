@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Settling up (Framework 0.728.0; docs/development/places-that-sleep.md PS7 to PS9, strategic-submarine.md SB2 to SB4): what is
+       settled when a resting place wakes or a closed room opens, what waits, and the days of food its stores hold. -->
+  <PhobosSettle_LineSpoil>Food spoils by the hours away, at the weather's temperatures outdoors and each room's own air indoors</PhobosSettle_LineSpoil>
+  <PhobosSettle_LinePeopleEat>People eat from the food in storage, what spoils soonest first; when it runs out they go hungry</PhobosSettle_LinePeopleEat>
+  <PhobosSettle_LineAnimalsEat>Your animals graze the open pasture, then eat hay and kibble from storage</PhobosSettle_LineAnimalsEat>
+  <PhobosSettle_LineHealing>Wounds heal slowly, while their owners had food</PhobosSettle_LineHealing>
+  <PhobosSettle_LineAgeing>People and animals grow older</PhobosSettle_LineAgeing>
+  <PhobosSettle_LineGatherables>Milk, wool and eggs fill</PhobosSettle_LineGatherables>
+  <PhobosSettle_LinePlantsGrow>Plants under open sky grow, by each day's warmth and daylight</PhobosSettle_LinePlantsGrow>
+  <PhobosSettle_LineFrost>Plants that met a frost too cold for them lose their leaves</PhobosSettle_LineFrost>
+
+  <PhobosSettle_WaitWork>Work, bills and research</PhobosSettle_WaitWork>
+  <PhobosSettle_WaitBirths>Pregnancies, births and hatching</PhobosSettle_WaitBirths>
+  <PhobosSettle_WaitWildlife>Wild plants spreading, and wild animals coming</PhobosSettle_WaitWildlife>
+  <PhobosSettle_WaitWeather>The weather's fires, lightning and falling roofs</PhobosSettle_WaitWeather>
+  <PhobosSettle_WaitFuelAndCharge>Fuel and battery charge: machines keep what they had</PhobosSettle_WaitFuelAndCharge>
+  <PhobosSettle_WaitOtherMachines>Machines with workings of their own</PhobosSettle_WaitOtherMachines>
+  <PhobosSettle_WaitMindAndSickness>Moods and sicknesses</PhobosSettle_WaitMindAndSickness>
+  <PhobosSettle_WaitPlantsIndoors>Plants under a roof, which live by lamps</PhobosSettle_WaitPlantsIndoors>
+
+  <PhobosSettle_DaysOfFood>Food in storage for {DAYS} days for {PEOPLE} people.</PhobosSettle_DaysOfFood>
+  <PhobosSettle_NoFood>No food in storage for the {PEOPLE} people here: they will go hungry while it rests.</PhobosSettle_NoFood>
+  <PhobosSettle_DaysOfFeed>Hay and kibble for {DAYS} days for {ANIMALS} animals, besides what they graze.</PhobosSettle_DaysOfFeed>
+</LanguageData>

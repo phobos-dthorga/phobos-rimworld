@@ -3,7 +3,7 @@
   <!-- Places that rest (Framework 0.726.0; docs/development/places-that-sleep.md, slice 1): the two orders on the world map, why a place
        waits to rest, what resting and waking did, and the line on a resting place. -->
   <PhobosPlaces_Rest>Let this place rest</PhobosPlaces_Rest>
-  <PhobosPlaces_RestDesc>Pause this place until you need it again. Nothing there costs time while it rests, and nothing there changes: people, plants, fires and machines all stand still where they are. It wakes by itself when you look at it, when something happens there, or when someone or something arrives.</PhobosPlaces_RestDesc>
+  <PhobosPlaces_RestDesc>Pause this place until you need it again. Nothing there costs time while it rests: people, plants, fires and machines all stand still where they are. When it wakes, the time it rested is made up: its people and animals have eaten from its storage, healed a little and grown older, its plants have grown and its food has spoiled, as the place's Resting tab lists. It wakes by itself when you look at it, when something happens there, or when someone or something arrives.</PhobosPlaces_RestDesc>
   <PhobosPlaces_Wake>Wake</PhobosPlaces_Wake>
   <PhobosPlaces_WakeDesc>Wake this place: everything there carries on from where it stood still.</PhobosPlaces_WakeDesc>
   <PhobosPlaces_RestingLine>Resting since {SINCE}. Everything here stands still until it wakes.</PhobosPlaces_RestingLine>
@@ -29,4 +29,12 @@
   <PhobosPlaces_WokeByOrder>{PLACE} is awake again.</PhobosPlaces_WokeByOrder>
   <PhobosPlaces_WokeIncident>{PLACE} woke: something is happening there.</PhobosPlaces_WokeIncident>
   <PhobosPlaces_WokeArrival>{PLACE} woke: something has arrived there.</PhobosPlaces_WokeArrival>
+
+  <!-- Framework 0.728.0: the place's tab, and the letter when its people went hungry while it rested (PS7, PS14). -->
+  <PhobosPlaces_Tab>Resting</PhobosPlaces_Tab>
+  <PhobosPlaces_NobodyEats>None of your people or animals are here.</PhobosPlaces_NobodyEats>
+  <PhobosPlaces_TabSettled>Made up when it wakes:</PhobosPlaces_TabSettled>
+  <PhobosPlaces_TabWaits>Waits until it wakes:</PhobosPlaces_TabWaits>
+  <PhobosPlaces_HungryLabel>Hungry at {PLACE}</PhobosPlaces_HungryLabel>
+  <PhobosPlaces_HungryText>The food in storage at {PLACE} ran out while it rested, and {COUNT} went hungry: {NAMES}.\n\nThey are malnourished and need feeding. Before a place rests, its Resting tab and the rest order say how many days of food its storage holds.</PhobosPlaces_HungryText>
 </LanguageData>

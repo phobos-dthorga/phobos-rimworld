@@ -1,4 +1,57 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "settle-hunger-kills",
+      "question": "When a resting place runs out of food, may its people starve to death by the sums, or should hunger stop just short?",
+      "context": "docs/development/places-that-sleep.md, PS7 (Framework 0.728.0). People in a resting place eat from its storage by the hours away; when it runs out they go hungry at the game's own rate, and malnutrition grows as it would. Their work does not happen while the place rests, so no hunting, foraging or cooking that might have fed them is counted. As built, malnutrition stops just short of what kills, and a letter names everyone who went hungry. The rest order and the place's tab show the days of food before you leave.",
+      "options": [
+        {
+          "id": "stop-short",
+          "label": "Hunger stops just short of death (as built)",
+          "detail": "They come back badly malnourished, at the last stage before death, and recover once fed. Nobody dies of a sum that left out the food they might have found themselves."
+        },
+        {
+          "id": "may-kill",
+          "label": "The game's own hunger, to the end",
+          "detail": "Malnutrition runs on until it kills, as it would if they stood in an empty room. Real consequences: leave a place without food and its people may be dead when you return."
+        },
+        {
+          "id": "forage",
+          "label": "Count foraging too",
+          "detail": "People with nothing in storage live off the land by the place's wild plants and animals, at a rate drawn from their skills, before they go hungry. More code and more figures to choose."
+        }
+      ],
+      "lean": "stop-short",
+      "why": "The sums leave out every way they could have fed themselves, so a death would be the sums' fault more than the player's. The warning before leaving (the days of food) still makes stocking a place matter, and malnutrition at its worst stage is a serious and visible cost.",
+      "from": "docs/development/places-that-sleep.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "settle-indoor-air",
+      "question": "Indoors, food in a resting place spoils at the room's air as it was. Should a freezer whose power would have run out spoil more?",
+      "context": "docs/development/places-that-sleep.md, PS9 and 'settling up' (Framework 0.728.0). Outdoors, food spoils by the tile's own temperatures hour by hour. Indoors, each room keeps the air it had when the place went to rest, because generators, batteries and fuel wait with everything else: nothing burns or drains while it rests. So a freezer on a chemfuel generator keeps its food for as long as the place rests, though its fuel might have lasted only days.",
+      "options": [
+        {
+          "id": "air-held",
+          "label": "The room's air holds (as built)",
+          "detail": "Simple and the same as the machines: they keep their fuel and their charge, and the freezer keeps its cold. Generous to a fuel-burning freezer."
+        },
+        {
+          "id": "after-sb3",
+          "label": "Air holds now; fuel and charge settle once her sums can say how long a machine ran",
+          "detail": "The submarine's plant sums (SB3) will count fuel burnt and charge drawn by the hour. When they exist, a freezer's power runs out when its fuel does, and the room warms as the cabin's does (eight hours to close two thirds of the gap)."
+        },
+        {
+          "id": "drift-now",
+          "label": "Rooms drift to the outside air now",
+          "detail": "Every indoor room warms or cools to the weather as if its power failed at once. Harsh on a place with solar or geothermal power, which would really have kept running."
+        }
+      ],
+      "lean": "after-sb3",
+      "why": "Holding the air is honest only while fuel and charge hold too; once the plant's sums exist both should run out together, and a solar or geothermal place keeps its cold as it really would.",
+      "from": "docs/development/places-that-sleep.md",
+      "asked": "2026-12-16"
+    }
+  ]
 }

@@ -127,9 +127,8 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
     /// <summary>Gases: a packed cell and its packed densities, in pairs. Room temperatures: a packed cell and the temperature in hundredths.</summary>
     public List<int> gases = new(), temperatures = new();
 
-    // The census as kept at closing (RL4).
-    public int berths, benches, cookingBenches, storeCells, people, noFigure;
-    public float wattsMade, wattsUsed, noise, massKg;
+    /// <summary>The census as kept at closing (RL4, SB2), saved under the keys it has had since Framework 0.706.0 (<see cref="Settling.Census.Look"/>).</summary>
+    RoomCensus census;
 
     /// <summary>The host while it is in the game: worked out from the host registry, never saved.</summary>
     [Unsaved] internal IPhobosRoomHost? host;
@@ -148,21 +147,9 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
     /// <summary>Whether the room is open as a map now.</summary>
     public bool IsOpen => openMap is { Disposed: false };
 
-    public RoomCensus Census => new(berths, benches, cookingBenches, storeCells, wattsMade, wattsUsed, noise, massKg, people, noFigure);
+    public RoomCensus Census => census;
 
-    internal void KeepCensus(RoomCensus census)
-    {
-        berths = census.Berths;
-        benches = census.Benches;
-        cookingBenches = census.CookingBenches;
-        storeCells = census.StoreCells;
-        wattsMade = census.WattsMade;
-        wattsUsed = census.WattsUsed;
-        noise = census.Noise;
-        massKg = census.MassKg;
-        people = census.People;
-        noFigure = census.NoFigure;
-    }
+    internal void KeepCensus(RoomCensus kept) => census = kept;
 
     /// <summary>Forgets everything but who it belongs to, its version and its census: after setting it all down.</summary>
     internal void ClearLayers()
@@ -225,16 +212,7 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
         Scribe_Collections.Look(ref colour, "PhobosRoom_Colours", LookMode.Value);
         Scribe_Collections.Look(ref gases, "PhobosRoom_Gases", LookMode.Value);
         Scribe_Collections.Look(ref temperatures, "PhobosRoom_Temperatures", LookMode.Value);
-        Scribe_Values.Look(ref berths, "PhobosRoom_Berths");
-        Scribe_Values.Look(ref benches, "PhobosRoom_Benches");
-        Scribe_Values.Look(ref cookingBenches, "PhobosRoom_CookingBenches");
-        Scribe_Values.Look(ref storeCells, "PhobosRoom_StoreCells");
-        Scribe_Values.Look(ref people, "PhobosRoom_People");
-        Scribe_Values.Look(ref noFigure, "PhobosRoom_NoFigure");
-        Scribe_Values.Look(ref wattsMade, "PhobosRoom_WattsMade");
-        Scribe_Values.Look(ref wattsUsed, "PhobosRoom_WattsUsed");
-        Scribe_Values.Look(ref noise, "PhobosRoom_Noise");
-        Scribe_Values.Look(ref massKg, "PhobosRoom_Mass");
+        Settling.Census.Look(ref census, "PhobosRoom_");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         held ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
         places ??= new List<PhobosHeldPlace>();

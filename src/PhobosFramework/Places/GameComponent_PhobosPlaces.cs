@@ -15,6 +15,8 @@ public sealed class PhobosPlace : IExposable
     public RestHow how = RestHow.ByOrder;
     /// <summary>How many things it took off the tick lists when it went to rest: what a check of the save can compare against.</summary>
     public int held;
+    /// <summary>What it held when it went to rest, by effect (Framework 0.728.0; RL4's census, PS7): its days of food. Absent from older saves.</summary>
+    public RoomCensus census;
 
     public void ExposeData()
     {
@@ -23,6 +25,7 @@ public sealed class PhobosPlace : IExposable
         Scribe_Values.Look(ref since, "PhobosPlace_Since");
         Scribe_Values.Look(ref how, "PhobosPlace_How", RestHow.ByOrder);
         Scribe_Values.Look(ref held, "PhobosPlace_Held");
+        Settling.Census.Look(ref census, "PhobosPlace_Census");
     }
 }
 
@@ -88,7 +91,11 @@ public sealed class GameComponent_PhobosPlaces : GameComponent
     internal void Rested(Map map, RestHow how)
     {
         places.RemoveAll(place => place.mapId == map.uniqueID);
-        places.Add(new PhobosPlace { mapId = map.uniqueID, depth = PlaceDepth.Resting, since = Find.TickManager.TicksGame, how = how, held = PlaceRest.HeldCount(map) });
+        places.Add(new PhobosPlace
+        {
+            mapId = map.uniqueID, depth = PlaceDepth.Resting, since = Find.TickManager.TicksGame, how = how, held = PlaceRest.HeldCount(map),
+            census = Settling.Census.OfPlace(map),
+        });
     }
 
     /// <summary>A place woke: its record goes, and its day unvisited starts again, so it does not rest by itself the next hour.</summary>
