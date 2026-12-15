@@ -112,6 +112,9 @@ public static class WatcherSightings
 
     static (IncidentParms Parms, WatcherSighting Sighting)? pending;
 
+    /// <summary>Whether a satellite's picture has claimed this raid (Radio 0.494.0): a plan's own aim, after it in the one aiming step, leaves it be.</summary>
+    internal static bool Claimed(IncidentParms parms) => pending is { } was && was.Parms == parms;
+
     /// <summary>The raid letter's line when the raid's faction pictured the map lately; the picture is held for the raid's lords. Null otherwise, and
     /// when a jammer hunt (which goes first) has already claimed this raid.</summary>
     internal static string? LetterLine(IncidentParms parms)

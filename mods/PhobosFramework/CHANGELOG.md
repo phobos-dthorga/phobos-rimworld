@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.716.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The last step of slice 3 of factions that plan their attacks: FA18's aim (the owner's card
+fa-plan-aim of 15 Dec 2026, "Go for the stores, then assault"). With D'thorga Signals and Society 0.494.0, a planned raid makes for
+the stores its people saw.
+
+### Added
+
+- **Raiders who get home remember where you keep your stores.** Besides what your colony held, they now remember where its food
+  and fuel lie and where its richest stores stand, for the next raid their people plan.
+
+### For modders
+
+- StorePlaceRule (game-free) picks the stores worth remembering and the one a raid aims for; CarriedHome.Stores gives the places a
+  faction remembers on a map.
+
+### Save compatibility
+
+- Safe mid-game: what survivors told before this version names no stores, so those raids attack as before until new survivors get home.
+
 ## [0.715.0] - 2026-12-15 - Draft
 
 One setting is new: Travellers can lose their way in the dark, on. Slice 1 of way-finding (WF1 to WF6 and WF12 of

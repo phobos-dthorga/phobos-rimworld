@@ -6,8 +6,8 @@ first step, then stopped and wrote this hand-off for the session that takes slic
 
 **Status (15 Dec 2026):** step 1 is built (D'thorga Framework 0.710.0; [as built](faction-attacks.md#slice-3-first-step-as-built-15-dec-2026)).
 Steps 2 to 5 are built too, as far as the owner's cards allow (D'thorga Framework 0.714.0, Signals and Society 0.492.0;
-[as built](faction-attacks.md#slice-3-steps-2-to-5-as-built-15-dec-2026)). **Left**: FA18's aim (card `fa-plan-aim` answered 15 Dec 2026, owner's choice "Go for the stores, then assault": raiders make for the
-stores survivors saw, then assault; [the record](faction-attacks.md#slice-3-steps-2-to-5-as-built-15-dec-2026) has the detail); step 5's means
+[as built](faction-attacks.md#slice-3-steps-2-to-5-as-built-15-dec-2026)). FA18's aim is built (card `fa-plan-aim`, owner's choice "Go for the stores, then assault"; D'thorga Framework 0.716.0, Signals and
+Society 0.494.0; [as built](faction-attacks.md#fa18s-aim-as-built-15-dec-2026)). **Left**: step 5's means
 lost, waiting for slice 4; the listening post at a repeater mast (RC11); and the perf recording, waiting for the owner's word.
 
 ## Read this first (gotchas)

@@ -18,8 +18,9 @@ becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting
 built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3"; [as built](#slice-3-steps-2-to-5-as-built-15-dec-2026)):
 D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning of a plan (FA32, FA33), the threats it knows of and each
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
-the gathering town spoiling its plan (FA29, FA36, until slice 4). Card `fa-plan-aim` is answered (owner's choice, 15 Dec 2026: "Go for the
-stores, then assault"); building it is the next step of slice 3. Everything else waits for the owner's go.
+the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
+stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. Everything
+else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -753,7 +754,7 @@ attacks overnight slices" under the owner's go for the next several slices.
 - **One aiming step** (step 4; FA119) [A]: `RaidAims` in Signals and Society asks the jammer hunt, then the satellite's picture, in that order,
   from one letter postfix and one postfix on the raid's execution, in place of four patches ordered by Harmony priority. Nothing changes in play.
   The code guard `raid-aims` refuses a new patch of the raid's execution by name elsewhere. **FA18's aim: owner's choice, card `fa-plan-aim`, 15 Dec
-  2026: "Go for the stores, then assault"** (not built yet). A planned raid's raiders make first for the stores their people saw (food and
+  2026: "Go for the stores, then assault"** (built since: [FA18's aim, as built](#fa18s-aim-as-built-15-dec-2026)). A planned raid's raiders make first for the stores their people saw (food and
   fuel when it comes from hunger; the richest stores for a prize), as raiders go for a fixed jammer today, then go on with their assault.
   It is the third aim in `RaidAims`, after the jammer hunt and the satellite's picture. It needs survivors to remember where they saw the
   stores, not only how rich the home was, from the next raid on; a save from before holds no such places, so the first raid after it aims
@@ -769,6 +770,26 @@ attacks overnight slices" under the owner's go for the next several slices.
 - **Cost**: nothing per tick. Once a day, for each plan gathering by a faction with radios, one link budget per station of the colony's; once per
   picture read, a walk along the few plans; once per town's map made, the same; the window reads its rows when opened.
 - **Test rows** 2575 to 2580.
+
+
+## FA18's aim, as built (15 Dec 2026)
+
+**What was built**: D'thorga Framework 0.716.0 (survivors remember where the stores are) and Signals and Society 0.494.0 (the third aim),
+by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]: "Go for the stores, then assault".
+
+- **What survivors remember** [A]: when a raid's lord ends with survivors home, the fact "carried home by a raid's survivors" now holds, after
+  the two figures it always held (stored and built wealth), up to four places: the two stockpiles richest in food and fuel, and the two
+  richest stockpiles not already listed, the richest of all marked so. Food is what people can eat; fuel is wood and chemfuel. A place is a
+  stockpile's middle cell. The rule is game-free (`StorePlaceRule`, with its tests); `CarriedHome.Stores` reads it back.
+- **The aim** [A]: the third aim in `RaidAims`, after the jammer hunt and the satellite's picture, and only when neither claimed the raid. A raid
+  that is a plan's, from hunger (FA18), aims at the first remembered place with food or fuel; one for a prize (FA16), at the richest place, else
+  any rich one. The raid letter gains one line saying so. The assault lords that arrive are swapped for `LordJob_PhobosForStores`: travel to the
+  place, then the ordinary assault as a subgraph. Fired on, they fight at once; after two hours on the way [A], they assault anyway.
+- **What it does not change**: the storyteller still picks the raid, its size and its time; a raid with no plan, no remembered place or a place
+  off the map attacks as before. A save from before 0.716.0 holds no places, so the first raids after it aim at nothing new.
+- **Saved**: the lord job's faction, cell and what the place held (keys pinned in `tests/test_raid_aim_save_keys.py`). **No setting** is new:
+  it sits under **Enemies plan their raids**. **Cost**: one walk over the map's stockpiles when a raid's lord ends; one lookup when a raid
+  letter is written; nothing per tick.
 
 ## The tools that go with the kits
 

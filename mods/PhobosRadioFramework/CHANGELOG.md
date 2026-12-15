@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.494.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.716.0. The owner's card fa-plan-aim of 15 Dec 2026 ("Go for the stores,
+then assault"; FA18 of docs/development/faction-attacks.md).
+
+### Added
+
+- **A planned raid makes for the stores its people saw first, then attacks.** A raid from hunger heads for your food and fuel; one
+  for a prize, for your richest stores. The raid letter says so. Fired on, the raiders fight at once; after two hours on the way
+  they give up the stores and attack anyway.
+
+### Save compatibility
+
+- Safe mid-game: a raid under way when the save was made keeps its aim.
+
 ## [0.493.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.715.0. The owner's card wf-clock of 15 Dec 2026 ("Yes, fold it in";

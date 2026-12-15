@@ -15,4 +15,8 @@
   <PhobosRadioThreat_Honest>Only what you have learned is shown. A gathering may still come to nothing.</PhobosRadioThreat_Honest>
   <PhobosRadioThreat_Jump>Click to show their town on the world map.</PhobosRadioThreat_Jump>
   <PhobosRadioThreat_LastRaids>Their last raids on you:\n{RAIDS}</PhobosRadioThreat_LastRaids>
+
+  <!-- Radio 0.494.0: a planned raid's aim (FA18; card fa-plan-aim). -->
+  <PhobosRadioAim_StoresHunger>{FACTION} are hungry, and their people have seen where you keep food and fuel. They make for it first.</PhobosRadioAim_StoresHunger>
+  <PhobosRadioAim_StoresPrize>Their people have seen where you keep your riches. {FACTION} make for it first.</PhobosRadioAim_StoresPrize>
 </LanguageData>
