@@ -193,6 +193,13 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         MapComponent_PhobosRadar.For(map).Remove(this);
     }
 
+    /// <summary>Destroyed, not only taken down: a fix on it goes with it (Radio 0.485.0), as it did when the comp held it.</summary>
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        hunt.Gone(parent);
+    }
+
     public override void CompTickRare()
     {
         base.CompTickRare();
@@ -318,7 +325,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     }
 
     /// <summary>Adds who has a bearing or a fix on it, when anybody has (RD17).</summary>
-    private string Hunted(string text) => JammerHunters.InspectLine(hunt, jammer: false) is { } line ? text + "\n" + line : text;
+    private string Hunted(string text) => JammerHunters.InspectLine(hunt, parent, jammer: false) is { } line ? text + "\n" + line : text;
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {

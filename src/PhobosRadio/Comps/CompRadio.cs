@@ -324,6 +324,13 @@ public class CompRadio : ThingComp
         base.PostDeSpawn(map, mode);
     }
 
+    /// <summary>Destroyed, not only taken down: a fix on it goes with it (Radio 0.485.0), as it did when the comp held it.</summary>
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        hunt.Gone(parent);
+    }
+
     public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
     {
         var wearer = Wearer;
@@ -439,7 +446,7 @@ public class CompRadio : ThingComp
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),
                 (tunedUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
         // Radio 0.334.0 (RD17): who has a bearing or a fix on it.
-        if (JammerHunters.InspectLine(hunt, jammer: false) is { } hunted) sb.AppendLine(hunted);
+        if (JammerHunters.InspectLine(hunt, parent, jammer: false) is { } hunted) sb.AppendLine(hunted);
         var powerComp = parent.TryGetComp<CompPowerTrader>();
         // Radio 0.300.0 (PU1, PU3): tripped by a nuclear pulse, or unplugged: what it waits for, in place of power.
         if (Services.RadioPulse.InspectLine(parent) is { } offAir)

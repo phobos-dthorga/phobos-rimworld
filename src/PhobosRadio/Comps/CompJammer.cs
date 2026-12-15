@@ -184,6 +184,13 @@ public class CompJammer : ThingComp
         RadioNet.For(map).MarkDirty();
     }
 
+    /// <summary>Destroyed, not only taken down: a fix on it goes with it (Radio 0.485.0), as it did when the comp held it.</summary>
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        hunt.Gone(parent);
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();

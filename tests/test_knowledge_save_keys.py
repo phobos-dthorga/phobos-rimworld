@@ -145,6 +145,17 @@ class KnowledgeSaveKeys(unittest.TestCase):
         self.assertRegex(watchers, r'void HandOver\(GameComponent_PhobosKnowledge kit\)[\s\S]{0,400}RadioKnowledgeDefOf\.PhobosRadio_WayPictured')
         self.assertRegex(watchers, r'sightings\.Clear\(\);')
         self.assertRegex(class_body(self.sightings, 'WatcherSightings'), r'internal static WatcherSighting\? Fresh\(Faction faction, Map map\)')
+        # Step 6 (Radio 0.485.0): found emitters, the fix only. The trail, the hunter and "told" stay on the comp; the fix is handed over once,
+        # and goes when its emitter is destroyed.
+        hunt = class_body(self.hunt, 'EmitterHunt')
+        for field in ('internal float trail;', 'internal Faction? hunter;', 'internal bool told;'):
+            self.assertIn(field, hunt)
+        self.assertRegex(hunt, r'void HandOver\(GameComponent_PhobosKnowledge kit, Thing emitter\)[\s\S]{0,300}fixedUntil = 0;')
+        self.assertRegex(hunt, r'static PhobosWayOfLearningDef Way => RadioKnowledgeDefOf\.PhobosRadio_WayFixedBySignal;')
+        for file in HUNT_KEYS:
+            comp = (COMPS / file).read_text(encoding='utf-8')
+            self.assertRegex(comp, r'public override void PostDestroy\(DestroyMode mode, Map previousMap\)\s*\{\s*base\.PostDestroy\(mode, previousMap\);\s*hunt\.Gone\(parent\);',
+                             f'{file}: a destroyed emitter takes its fix with it')
 
     def test_the_check_sees_a_renamed_key(self):
         renamed = (COMPS / 'CompRadar.cs').read_text(encoding='utf-8').replace('"PhobosRadarHunter"', '"PhobosRadarHuntHunter"')

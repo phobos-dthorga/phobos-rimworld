@@ -85,8 +85,13 @@ public static class JammerHunters
         EmitterHunt hunt = one.Hunt;
         ThingWithComps thing = one.Thing;
         if (thing.Faction != Faction.OfPlayer || thing.Map is not { IsPlayerHome: true } map || !map.Tile.Valid) return;
-        if (hunt.fixedUntil > 0 && now >= hunt.fixedUntil) hunt.Forget();
-        if (hunt.fixedUntil > 0) return;
+        int fixedUntil = hunt.FixedUntil(thing);
+        if (fixedUntil > 0 && now >= fixedUntil)
+        {
+            hunt.Forget(thing);
+            fixedUntil = 0;
+        }
+        if (fixedUntil > 0) return;
         bool live = one.Live && !SpacePath.InSpace(map.Tile);
         Faction? listener = live ? Nearest(map, one.Hf, rules) : null;
         if (listener != null && listener != hunt.hunter)
@@ -111,7 +116,7 @@ public static class JammerHunters
                 Note(one, hunter, "bearing");
                 break;
             case JammerHunt.Fixed:
-                hunt.fixedUntil = now + (int)(rules.jammerFoundKnownDays * GenDate.TicksPerDay);
+                hunt.Fix(thing, now + (int)(rules.jammerFoundKnownDays * GenDate.TicksPerDay));
                 if (one.Kind == Kind.Jammer)
                     Find.LetterStack.ReceiveLetter("PhobosJammer_HuntFixedLabel".Translate(),
                         "PhobosJammer_HuntFixed".Translate(hunter.Name.Named("FACTION"), thing.LabelShort.Named("JAMMER"),
@@ -163,7 +168,7 @@ public static class JammerHunters
         if (parms.target is not Map map || parms.faction is not { } faction || !Gather(Jammers.All, RadioRulesDef.Current)) return null;
         foreach (Hunted one in hunted)
         {
-            if (one.Thing.Map != map || one.Hunt.hunter != faction || one.Hunt.fixedUntil <= 0) continue;
+            if (one.Thing.Map != map || one.Hunt.hunter != faction || one.Hunt.FixedUntil(one.Thing) <= 0) continue;
             string line = one.Kind == Kind.Jammer
                 ? "PhobosJammer_HuntRaid".Translate(faction.Name.Named("FACTION"), one.Thing.LabelShort.Named("JAMMER")).Resolve()
                 : "PhobosEmitter_HuntRaid".Translate(faction.Name.Named("FACTION"), one.Thing.LabelShort.Named("THING")).Resolve();
@@ -171,7 +176,7 @@ public static class JammerHunters
             // Radio 0.330.0 (the owner's card jammer-found-raid, 8 Dec 2026: "Their next raid goes for it"): the raid makes for it once its lords
             // are made, just after this letter.
             pending = (parms, one.Thing, one.Kind);
-            one.Hunt.Forget();
+            one.Hunt.Forget(one.Thing);
             return line;
         }
         return null;
@@ -211,10 +216,10 @@ public static class JammerHunters
     }
 
     /// <summary>The inspect pane's line for any hunted emitter: who has a bearing or a fix on it. Null when nobody has, or its setting is off.</summary>
-    internal static string? InspectLine(EmitterHunt hunt, bool jammer)
+    internal static string? InspectLine(EmitterHunt hunt, Thing emitter, bool jammer)
     {
         if (!(jammer ? RadioMod.Settings.jammersCanBeFound : RadioMod.Settings.emittersCanBeFound) || hunt.hunter is not { } hunter) return null;
-        if (hunt.fixedUntil > 0) return "PhobosJammer_HuntKnown".Translate(hunter.Name.Named("FACTION")).Resolve();
+        if (hunt.FixedUntil(emitter) > 0) return "PhobosJammer_HuntKnown".Translate(hunter.Name.Named("FACTION")).Resolve();
         return hunt.told ? "PhobosJammer_HuntBearingNow".Translate(hunter.Name.Named("FACTION")).Resolve() : null;
     }
 }

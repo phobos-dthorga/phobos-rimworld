@@ -16,6 +16,9 @@ the Framework's knowledge kit.
 - **What enemy satellites pictured of your homes is now kept with the rest of what factions know**: a save from before carries its
   pictures over once, and a raid aimed by one still goes for what stood then and still stands. Going back to an older version
   afterwards forgets them, so the next raid is aimed as if no picture had been taken, until the next pass.
+- **Where enemies found your jammers, radars and stations by their signals is kept there too**: a save from before carries each fix
+  over once, and the hunt's own trail stays on the machine as before. Going back to an older version afterwards forgets the fixes,
+  and an enemy who had one must find the machine again.
 
 ## [0.484.0] - 2026-12-15 - Draft
 
