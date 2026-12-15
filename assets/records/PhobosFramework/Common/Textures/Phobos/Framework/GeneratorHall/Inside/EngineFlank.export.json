@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Inside/EngineFlank.png",
+  "source": "assets/phobos-framework/generated/generator-hall-inside/generator-hall-inside-1.png",
+  "source_sha256": "44ab01b0007f60c83dd6c42a38d4acaaff3a34b9a5a11a3e97862ee2b8efdf6d",
+  "target_sha256": "5e31a9f6a44994b3736f4391bf6e17e63ef09bd4a376541cbe5d75f4bf5bbb44",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-16T03:41:49",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

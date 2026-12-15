@@ -122,8 +122,9 @@ Built 16 Dec 2026 on the owner's go. Every figure is [A] unless marked.
 | WR16, noise | **A person inside a running hall is deafened**, by our noise rules (`LoudnessRule`): the hall's own loudness, heard at one metre. Its noise was never set off in 0.722.0, so no sleeper near a hall was woken; it is now | `Sounds/CompPhobosLoud.cs`, `CompPhobosMachine.cs` |
 | Testing | A dev action, "Machines: set a reading of the selected machine...", sets any reading to 0, 50, 75, 90 or 100%, to break the bearings without waiting | `Debug/MachineDebugActions.cs` |
 
-**The pictures inside are the game's own, borrowed** [A]: the engine's flank is the chemfuel generator, the alternator's end the
-wood-fired generator, the switch panel the power switch, and the way out the game's door. The hall's own pictures, picked 16 Dec 2026 (Framework 0.723.2), show only its outside and its parts, so these stay until the inside has art of its own.
+**The pictures inside** [O: the owner's pick of 16 Dec 2026, try 1 of one paid sheet, Framework 0.723.3]: the engine's flank, the alternator's end and
+the switch panel are close-ups of the hall's own picture. Until then they borrowed the game's chemfuel generator, wood-fired generator and
+power switch. The way out keeps the shared door, as every walk-in machine shares one [A].
 
 **Saves**: the machine saves nothing new for the inside. While someone is inside, the game saves the inside's map as it saves any
 pocket map; its way out names the machine (`PhobosWalkIn_Machine`), and after a load it tells the machine of its inside again. With

@@ -215,15 +215,15 @@
 
   <!--
     The hall's inside (Framework 0.723.0; docs/development/walk-in-machines.md, WR16): the places a builder stands at for a large repair. They are the hall's
-    own, never built, moved or damaged. Borrowed pictures, the game's own by path (nothing of the game's is shipped), until the inside has art of its own (the hall's picks of 16 Dec 2026 cover only its outside and parts):
-    the chemfuel generator for the engine's flank, the wood-fired generator for the alternator's end, the power switch for the panel.
+    own, never built, moved or damaged. Their pictures are their own (the owner's pick of 16 Dec 2026, try 1 of one paid sheet, Framework 0.723.3):
+    the engine's flank, the alternator's end and the switch panel, close-ups of the hall's own picture.
   -->
   <ThingDef ParentName="PhobosWalkInWorkPointBase">
     <defName>PhobosFramework_HallEngineFlank</defName>
     <label>engine's flank</label>
     <description>The side of the hall's engine, its inspection covers open: from here the crankshaft, its bearings and the cylinder heads are reached.</description>
     <graphicData>
-      <texPath>Things/Building/Power/ChemfuelPoweredGenerator</texPath>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/EngineFlank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -234,7 +234,7 @@
     <label>alternator's end</label>
     <description>The end of the hall's alternator, where the engine's crankshaft couples to it: the place to free the shaft before the bearings are reached.</description>
     <graphicData>
-      <texPath>Things/Building/Power/WoodFiredGenerator</texPath>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/AlternatorEnd</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -245,7 +245,7 @@
     <label>switch panel</label>
     <description>The hall's switch panel and governor: where the engine is locked out before anyone works on it, and set going again after.</description>
     <graphicData>
-      <texPath>Things/Building/Power/PowerSwitch</texPath>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/SwitchPanel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

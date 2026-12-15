@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.723.3] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's pick of 16 Dec 2026 on the Picks page: try 1 of one paid sheet
+(assets/phobos-framework/requests/generator-hall-inside-paid.json), in place of the game's pictures the inside had borrowed.
+
+### Fixed
+
+- **Inside a generator hall, the engine's flank, the alternator's end and the switch panel have pictures of their own**: close-ups
+  of the hall's own engine, blue alternator and switch cabinet, seen from above.
+
+### Save compatibility
+
+- Safe mid-game: only the pictures change.
+
 ## [0.723.2] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's picks of 16 Dec 2026 on the Picks page: the hall's try 2, the large hall's try 2 and the parts
