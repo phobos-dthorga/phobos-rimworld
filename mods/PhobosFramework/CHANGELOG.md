@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.731.0] - 2026-12-16 - Draft
+
+Part F of the strategic submarine, on the owner's answers to its cards (16 Dec 2026; docs/development/submarine-finding-and-depth.md).
+No setting is new.
+
+### Changed
+
+- **On a map, your submarine's crew is told it has been found only when a crew could know** (the owner's answer to sf-map-told): when
+  someone watched it go down, when it is hit, or when a ping finds it (another's, which the crew hears, or its own, which gives it away).
+  Watchers who slowly make it out and listeners who only listen tell the crew nothing, so "has been spotted", the "being followed" line
+  and the full shadow on the water now come only with one of those. An enemy's boat you follow still shows as followed.
+
+### For modders
+
+- CompPhobosSubmersible.Spot takes a FoundBy, the way the hull was found, and FindingRule.CrewKnows says which ways its crew would
+  know. FollowedAsKnown is what the player may be shown; Tracked is still what watchers know.
+
 ## [0.730.0] - 2026-12-16 - Draft
 
 No setting is new. A rule for ice on outdoor wires, first for D'thorga Signals and Society's great VLF station (docs/development/

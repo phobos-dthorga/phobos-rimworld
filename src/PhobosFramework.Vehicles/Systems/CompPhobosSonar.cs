@@ -139,7 +139,7 @@ public class CompPhobosSonar : VehicleComp
             if (boat != null)
             {
                 boats++;
-                boat.Spot();
+                boat.Spot(FoundBy.Pinged);
             }
             if (nearest < 0f || distance < nearest)
             {
@@ -152,7 +152,7 @@ public class CompPhobosSonar : VehicleComp
     /// <summary>A boat that is under is followed while its ping gives it away. On the surface it is in plain sight anyway.</summary>
     void GiveAway()
     {
-        if (Now < givenAwayUntilTick) Submersibles.CompOf(Vehicle)?.Spot();
+        if (Now < givenAwayUntilTick) Submersibles.CompOf(Vehicle)?.Spot(FoundBy.OwnPing);
     }
 
     /// <summary>A crew other than the player's pings now and then while something hostile is within reach and the boat is under.</summary>

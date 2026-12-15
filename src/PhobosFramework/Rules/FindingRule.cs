@@ -51,6 +51,25 @@ public sealed class FindingFigures
     public static readonly FindingFigures Default = new();
 }
 
+/// <summary>How a vessel came to be found. Never saved.</summary>
+public enum FoundBy
+{
+    /// <summary>Eyes that watched until they were sure (SF9's exposure): nothing the crew could notice.</summary>
+    Sight,
+    /// <summary>Someone in plain view watched it go down, and the crew saw them watching.</summary>
+    SeenGoingDown,
+    /// <summary>A hit, which shows where it is.</summary>
+    Hit,
+    /// <summary>A listener that only listens: silent, so the crew never knows.</summary>
+    Heard,
+    /// <summary>Another's ping found it, and the crew heard the ping.</summary>
+    Pinged,
+    /// <summary>Its own ping gave it away.</summary>
+    OwnPing,
+    /// <summary>A tool or a test says so outright.</summary>
+    Told,
+}
+
 /// <summary>
 /// Finding a vessel by sums, game-free (Framework 0.729.0; SF4, SF8, SF10, SF11, SF15, SF16 and SF19's flow law of
 /// docs/development/submarine-finding-and-depth.md). The passive sonar equation in decibels:
@@ -65,6 +84,11 @@ public sealed class FindingFigures
 /// </remarks>
 public static class FindingRule
 {
+    /// <summary>Whether a vessel's own crew would know it had been found this way (SF14, the owner's answers to sf-crew-knows and sf-map-told):
+    /// a hull seen going down, a hit, a ping (another's, heard aboard, or its own, which gives it away) or a hand on the scales; never quiet eyes
+    /// that build up a sighting or a listener who only listens.</summary>
+    public static bool CrewKnows(FoundBy way) => way is FoundBy.SeenGoingDown or FoundBy.Hit or FoundBy.Pinged or FoundBy.OwnPing or FoundBy.Told;
+
     /// <summary>Levels in dB added as powers, not as numbers: two equal sources are 3 dB louder than one. None: silence (negative infinity).</summary>
     public static double AddPowers(IEnumerable<double> levels)
     {

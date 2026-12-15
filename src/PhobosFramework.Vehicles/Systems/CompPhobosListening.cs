@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
@@ -121,8 +122,8 @@ public class CompPhobosListening : VehicleComp
             if (boat != null)
             {
                 boats++;
-                // Heard is found: the boat's position is known, as when it is seen.
-                boat.Spot();
+                // Heard is found: the boat's position is known, as when it is seen; a listener makes no sound, so its crew never knows.
+                boat.Spot(FoundBy.Heard);
             }
             if (nearest < 0f || distance < nearest)
             {

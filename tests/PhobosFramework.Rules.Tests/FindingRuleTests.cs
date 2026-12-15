@@ -130,4 +130,14 @@ public class FindingRuleTests
 
     [Fact]
     public void SkillNarrowsABearing() => Assert.True(FindingRule.BearingError(20, F) < FindingRule.BearingError(0, F));
+
+    [Theory]
+    [InlineData(FoundBy.SeenGoingDown, true)]
+    [InlineData(FoundBy.Hit, true)]
+    [InlineData(FoundBy.Pinged, true)]
+    [InlineData(FoundBy.OwnPing, true)]
+    [InlineData(FoundBy.Told, true)]
+    [InlineData(FoundBy.Sight, false)]
+    [InlineData(FoundBy.Heard, false)]
+    public void TheCrewKnowsOnlyWhatACrewCouldKnow(FoundBy way, bool knows) => Assert.Equal(knows, FindingRule.CrewKnows(way));
 }

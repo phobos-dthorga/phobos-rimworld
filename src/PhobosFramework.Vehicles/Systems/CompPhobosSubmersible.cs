@@ -227,6 +227,9 @@ public class CompPhobosSubmersible : VehicleComp
     DivePhase PhaseNow => !MovingRungs ? (rung == 0 ? DivePhase.Surfaced : DivePhase.Submerged) : targetRung > rung ? DivePhase.Diving : DivePhase.Surfacing;
     /// <summary>Whether watchers know where this hull is: only then can it be seen or aimed at.</summary>
     public bool Tracked => Hidden && DiveRule.Tracked(Find.TickManager.TicksGame, trackedUntilTick);
+    /// <summary>Whether the player may be shown that it is followed: always for another side's hull, which the player's own people follow; for the
+    /// player's own, only once its crew has been told, by a way a crew could know (SF14).</summary>
+    public bool FollowedAsKnown => Tracked && (Vehicle.Faction != Faction.OfPlayer || spottedTold);
     /// <summary>Whether the crew has been told to stay under after the air and charge run out.</summary>
     public bool StayDown => stayDown;
     /// <summary>Whether it is resting on the bottom, using less and harder to find, but unable to move until it lifts off.</summary>
@@ -412,12 +415,13 @@ public class CompPhobosSubmersible : VehicleComp
         spottedTold = false;
     }
 
-    /// <summary>Watchers know where this hull is, for a while. The one way a hull becomes spotted, so sonar and the like can call it too.</summary>
-    public void Spot()
+    /// <summary>Watchers know where this hull is, for a while. The one way a hull becomes spotted, so sonar and the like can call it too. Its crew
+    /// is told only when the way it was found is one a crew could know (SF14): quiet eyes and a silent listener tell it nothing.</summary>
+    public void Spot(FoundBy way)
     {
         if (!Hidden) return;
         trackedUntilTick = Find.TickManager.TicksGame + (int)(Props.trackedSeconds * TicksPerSecond);
-        if (spottedTold) return;
+        if (spottedTold || !FindingRule.CrewKnows(way)) return;
         spottedTold = true;
         Tell("PhobosSubmersible_Spotted".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.NegativeEvent);
         if (Vehicle.Spawned) Props.spottedSound?.PlayOneShot(new TargetInfo(Vehicle.Position, Vehicle.Map));
@@ -438,7 +442,7 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>A hull seen going down is followed under: the way to get away is to dive out of sight.</summary>
     void CheckSeenGoingDown()
     {
-        if (Vehicle.Spawned && Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle).Any(CanWatch)) Spot();
+        if (Vehicle.Spawned && Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle).Any(CanWatch)) Spot(FoundBy.SeenGoingDown);
     }
 
     /// <summary>Whether eyes above can see the hull at all at its depth: any depth for a hull with no ladder, as before; for one with a ladder, only near the surface.</summary>
@@ -465,7 +469,7 @@ public class CompPhobosSubmersible : VehicleComp
         exposure = FindingRule.ExposureAfter(exposure, gain, Props.exposureFade);
         if (FindingRule.Seen(exposure))
         {
-            Spot();
+            Spot(FoundBy.Sight);
             return;
         }
         if (!spottedTold || Tracked) return;
@@ -615,7 +619,7 @@ public class CompPhobosSubmersible : VehicleComp
         float left = DiveRule.DamageBelow(dinfo.Amount, Reaches(dinfo.Def), Props.damageFactor);
         if (left <= 0f) return true;
         // A blast close enough to hurt shows where the hull is: oil, air and wreckage come up.
-        Spot();
+        Spot(FoundBy.Hit);
         dinfo.SetAmount(left);
         return false;
     }
@@ -709,7 +713,7 @@ public class CompPhobosSubmersible : VehicleComp
     string PhaseLabel => Ladder != null ? LadderPhaseLabel : phase switch
     {
         DivePhase.Diving => "PhobosSubmersible_PhaseDiving".Translate().Resolve(),
-        DivePhase.Submerged => (Tracked ? "PhobosSubmersible_PhaseUnderSpotted" : settled ? "PhobosSubmersible_PhaseSettled" : "PhobosSubmersible_PhaseUnder").Translate().Resolve(),
+        DivePhase.Submerged => (FollowedAsKnown ? "PhobosSubmersible_PhaseUnderSpotted" : settled ? "PhobosSubmersible_PhaseSettled" : "PhobosSubmersible_PhaseUnder").Translate().Resolve(),
         DivePhase.Surfacing => "PhobosSubmersible_PhaseSurfacing".Translate().Resolve(),
         _ => "PhobosSubmersible_PhaseSurfaced".Translate().Resolve(),
     };
@@ -722,7 +726,7 @@ public class CompPhobosSubmersible : VehicleComp
             if (MovingRungs) return "PhobosSubmersible_PhaseGoingTo".Translate(RungLabel(targetRung).Named("RUNG"), DepthOf(targetRung).ToString("0").Named("DEPTH")).Resolve();
             if (rung == 0) return "PhobosSubmersible_PhaseSurfaced".Translate().Resolve();
             string at = "PhobosSubmersible_PhaseAtRung".Translate(RungLabel(rung).Named("RUNG"), DepthOf(rung).ToString("0").Named("DEPTH")).Resolve();
-            if (Tracked) return "PhobosSubmersible_PhaseFollowed".Translate(at.Named("STATE")).Resolve();
+            if (FollowedAsKnown) return "PhobosSubmersible_PhaseFollowed".Translate(at.Named("STATE")).Resolve();
             return settled ? "PhobosSubmersible_PhaseSettled".Translate().Resolve() : at;
         }
     }

@@ -196,7 +196,8 @@ public static class SubmersibleDraw
 
     public static void Draw(VehiclePawn vehicle)
     {
-        bool spotted = Submersibles.CompOf(vehicle)?.Tracked ?? false;
+        // The player's own hull shows as found only once its crew knows it (SF14); another side's, whenever the player's people follow it.
+        bool spotted = Submersibles.CompOf(vehicle)?.FollowedAsKnown ?? false;
         if (!spotted && vehicle.Faction != Faction.OfPlayer) return;
         Vector3 at = ((Thing)vehicle).DrawPos;
         at.y = AltitudeLayer.Shadows.AltitudeFor();

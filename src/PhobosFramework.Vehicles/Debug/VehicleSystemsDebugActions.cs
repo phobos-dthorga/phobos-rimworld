@@ -57,7 +57,7 @@ public static class VehicleSystemsDebugActions
     [DebugAction(DebugCategory.Name, "Vehicle systems: spot a submersible", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void SpotSubmersible()
     {
-        foreach (VehiclePawn vehicle in Find.Selector.SelectedObjects.OfType<VehiclePawn>()) Submersibles.CompOf(vehicle)?.Spot();
+        foreach (VehiclePawn vehicle in Find.Selector.SelectedObjects.OfType<VehiclePawn>()) Submersibles.CompOf(vehicle)?.Spot(Phobos.Framework.Rules.FoundBy.Told);
     }
 
     /// <summary>Select vehicles with systems: pick one of the first vehicle's quantities and a value (its minimum, a quarter, half,

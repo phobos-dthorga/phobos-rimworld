@@ -80,32 +80,6 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "sf-batteries-host",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "A submarine's reserve from its real batteries, shedding before flat and rig for quiet: build them with her plant, or sooner on a stand-in hull?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF5 to SF7 and SF24. Framework 0.729.0 built the depth ladder and finding by sums. The reserve from real batteries, shedding before the battery is flat, and the order to rig for quiet need a hull with a battery system and a plant that charges it; no hull of ours has both. What charges her, and at which depth, is her plant's (SB24, fire needs air), and the Typhoon-like hull is being built now by another session.",
-      "options": [
-        {
-          "id": "with-plant",
-          "label": "With her plant (Part C)",
-          "detail": "Built when her generators and batteries exist, so a chemfuel plant charges only surfaced or snorkelling. Nothing for players until then."
-        },
-        {
-          "id": "test-hull-now",
-          "label": "Now, on the test hull",
-          "detail": "The test hull gets a battery system of the machine model, and these three are built on it first; her plant reuses them later."
-        },
-        {
-          "id": "crawler-now",
-          "label": "Now, on the Seabed Crawler",
-          "detail": "Built on the Crawler, which is out of view in colonies that never started it, so few players see it."
-        }
-      ],
-      "lean": "with-plant",
-      "why": "Her plant decides when and where she charges; built on a stand-in, the charging rule would be guessed and then redone."
-    },
-    {
       "id": "sf-speed-hold",
       "asked": "2026-12-16",
       "from": "docs/development/submarine-finding-and-depth.md",
@@ -172,48 +146,6 @@
       ],
       "lean": "next",
       "why": "The ice is the world's, not hers, and the rule for it is built and tested."
-    },
-    {
-      "id": "sf-map-told",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "On a map, a submarine's own side is told \"has been spotted\" when watchers spot it. Keep that message?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF14 and your answer to sf-crew-knows (only what a crew could know, plus their own noise). On the world map the crew is now told nothing when someone hears them. On a map, the old message still comes whenever watchers spot the hull, and its inspect line says \"being followed\".",
-      "options": [
-        {
-          "id": "crew-only",
-          "label": "Only what a crew could know",
-          "detail": "Told only when seen going down, hit, or after its own ping; the inspect line drops \"being followed\"."
-        },
-        {
-          "id": "keep",
-          "label": "Keep it",
-          "detail": "On a map her crew can see the watchers turn their guns on her, so the message is fair."
-        }
-      ],
-      "lean": "crew-only",
-      "why": "Your answer to sf-crew-knows says only what a crew could know; a quiet watcher gives no sign."
-    },
-    {
-      "id": "sf-being-hit-host",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "Being hit (compartments, flooding worse with depth, watertight doors) and its two settings: build them with her rooms, or sooner with the whole hull as one compartment?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF18 to SF21. Built: the flow law (water through a hole grows with the square root of depth). Not built: hull parts mapped to compartments, flooding onto her trim, watertight doors, and the settings \"Hulls can flood and be lost below their depth\" (on, by your answer to sf-flood-risk, and in the setup wizard) and \"Boats can be trapped under ice\".",
-      "options": [
-        {
-          "id": "with-rooms",
-          "label": "With her rooms",
-          "detail": "Built when her compartments exist, from rooms that close on the Typhoon-like hull."
-        },
-        {
-          "id": "one-compartment-now",
-          "label": "Now, the hull as one compartment",
-          "detail": "Every submersible floods as one space, deeper faster; doors come with her rooms."
-        }
-      ],
-      "lean": "with-rooms",
-      "why": "One compartment gives little but sinking; the doors and the choices they force are the point."
     },
     {
       "id": "sf-measure",
