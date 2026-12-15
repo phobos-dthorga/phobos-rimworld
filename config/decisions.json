@@ -1,4 +1,172 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "sf-sea-depth",
+      "question": "The game's sea is never deeper than 500 metres. How deep should our submarines take it to be?",
+      "context": "docs/development/submarine-finding-and-depth.md, rows SF2 and SF3. The game keeps each sea tile's depth (elevation from 0 down to -500 m) and shows it on the world map's Terrain tab. Your Typhoon-inspired boat's test depth is 400 m, so she fits; the deep-diving hull like Komsomolets (1,020 m) is deeper than any sea the game makes.",
+      "options": [
+        {
+          "id": "game-depths",
+          "label": "The game's depths, as the Terrain tab shows them",
+          "detail": "Players can check every figure themselves. The deep-diving hull's gift becomes reaching the floor of every sea and lying beneath every hunter's limit."
+        },
+        {
+          "id": "scaled",
+          "label": "Scaled to real oceans (x8, so 4,000 m at most)",
+          "detail": "Real ocean depths, keeping the game's shape (shallow near coasts, deep far out). The Terrain tab would disagree with what our boats use."
+        },
+        {
+          "id": "from-coast",
+          "label": "Depth from distance to the nearest coast",
+          "detail": "Ignores the game's figure; shelf near land, abyss beyond a few tiles."
+        }
+      ],
+      "lean": "game-depths",
+      "why": "It is data the player can already read, so nothing contradicts the screen; the deep-diving hull still has a clear advantage.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-first",
+      "question": "Which of Part F's two kits should be built first, when you give the go?",
+      "context": "docs/development/submarine-finding-and-depth.md, \"The order of building\". The depth ladder (with the reserve from real batteries) and finding a vessel by sums (with the one picture of contacts). Both are built first on what exists: the Seabed Crawler, the coasters, the colony's listeners.",
+      "options": [
+        {
+          "id": "ladder",
+          "label": "The depth ladder and batteries first",
+          "detail": "Small; changes nothing for existing boats; the finding sums need each rung's metres for the layer."
+        },
+        {
+          "id": "finding",
+          "label": "Finding by sums first",
+          "detail": "The coasters and the Crawler gain honest finding at once; the layer waits for the ladder."
+        },
+        {
+          "id": "both",
+          "label": "Both together",
+          "detail": "One larger piece of work."
+        }
+      ],
+      "lean": "ladder",
+      "why": "It is the smallest step, works by itself, and the finding service builds on it.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-finding-detail",
+      "question": "How much of the real sonar equation should finding a vessel use?",
+      "context": "docs/development/submarine-finding-and-depth.md, rows SF8 and SF11. Signal excess = source level - spreading loss - (sea noise - array gain) - threshold, in decibels. Nothing is rolled either way.",
+      "options": [
+        {
+          "id": "full",
+          "label": "Decibels in full: sea, shipping, rain, ice and the layer",
+          "detail": "A storm, a shipping lane, the ice or going below the layer each hide a boat, from data the game holds."
+        },
+        {
+          "id": "sea-only",
+          "label": "Decibels, with the sea's noise only",
+          "detail": "Wind and waves count; shipping, rain, ice and the layer do not."
+        },
+        {
+          "id": "meter",
+          "label": "A simple meter: noise times closeness",
+          "detail": "No decibels; easier to read, fewer choices for the player."
+        }
+      ],
+      "lean": "full",
+      "why": "Each term is a choice a player can make, and every one comes from data the game already holds, at little cost once an hour.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-crew-knows",
+      "question": "When the other side hears your boat, what should you be told?",
+      "context": "docs/development/submarine-finding-and-depth.md, row SF14, under your rule of 10 Nov 2026: never show the player what the crew could not know. Today a boat's own side gets \"has been spotted\" whenever she is spotted.",
+      "options": [
+        {
+          "id": "crew-only",
+          "label": "Only what a crew could know, plus their own noise",
+          "detail": "Pings, hunters heard, weapons in the water; her window estimates how far a typical array would hear her now. A silent listener gives no sign."
+        },
+        {
+          "id": "always",
+          "label": "Tell me whenever she is found",
+          "detail": "As now on a map: a message each time anyone finds her."
+        }
+      ],
+      "lean": "crew-only",
+      "why": "It follows your rule, and an estimate plus pings and silence is how being hunted feels.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-flood-risk",
+      "question": "\"Hulls can flood and be lost below their depth\": on or off at first?",
+      "context": "docs/development/submarine-finding-and-depth.md, rows SF19 to SF21. A holed hull floods faster the deeper she is; past her trim she sinks unless she blows ballast; past her (damaged) limit the hull fails. Graded high risk: the boat and those aboard. The shared rule starts a high risk off; you chose \"everything on\" for the sea on 4 Dec 2026.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off at first, as the rule says",
+          "detail": "The player switches it on."
+        },
+        {
+          "id": "on",
+          "label": "On, as the sea's other risks",
+          "detail": "As your choice for the sea on 4 Dec 2026."
+        }
+      ],
+      "lean": "off",
+      "why": "The shared rule starts a high risk off; you may well choose on, as for the sea.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-coasters",
+      "question": "Should the region's coasters be found by the same sums as boats?",
+      "context": "docs/development/submarine-finding-and-depth.md, row SF17. Today a coaster is drawn once a coast home or a caravan is within a tile of her. Under the sums, a coaster at rung 0 is heard and seen by the same rule, and her noise screens other vessels.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, one rule for every vessel",
+          "detail": "Their \"within a tile\" rule is replaced."
+        },
+        {
+          "id": "no",
+          "label": "No, they keep their rule",
+          "detail": "Only boats that dive use the sums; coasters still count as sea noise."
+        }
+      ],
+      "lean": "yes",
+      "why": "One rule for every vessel, as the hub asks, and the coasters are the first real test of the service before any boat exists.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sf-speeds",
+      "question": "Should a boat at sea have speed orders, so quiet and charge can be traded for time?",
+      "context": "docs/development/submarine-finding-and-depth.md, row SF5. Propulsion draw rises with the cube of speed, and noise with speed, so going slower buys much more silence and charge. Vehicle Framework caravans have one speed today; holding them slower is our own, untried work.",
+      "options": [
+        {
+          "id": "three",
+          "label": "Three speeds: creep, standard, flank",
+          "detail": "One button, as real boats order speeds."
+        },
+        {
+          "id": "slider",
+          "label": "A slider",
+          "detail": "Any speed up to her best."
+        },
+        {
+          "id": "none",
+          "label": "None: speed stays Vehicle Framework's",
+          "detail": "Quiet comes only from what is switched on."
+        }
+      ],
+      "lean": "three",
+      "why": "Three clear choices with their noise and draw shown read best, and suit your preference for buttons and round values.",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-15"
+    }
+  ]
 }

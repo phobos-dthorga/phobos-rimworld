@@ -228,6 +228,11 @@ kind is about four times as long as ours is drawn [S].
 
 ## Part F: depth, being found, being hit (SB38 to SB42)
 
+**Its own record: [depth, being found and being hit](submarine-finding-and-depth.md)** (15 Dec 2026, design only, SF1 to SF24, seven
+`sf-` cards): the depth ladder in data and the reserve from real batteries, finding any vessel by the sonar equation as a world service
+of the Framework, the one picture of contacts, and damage by compartment. It found that **the game's sea is never deeper than 500
+metres** [C], which bears on generation 2's deep-diving hull (card `sf-sea-depth`).
+
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
 | SB38 | **Depth, as a short ladder** [A] | Surfaced; periscope depth (masts up: she can send, fix her place, run a snorkel, and be seen by radar); launch depth; deep (quiet; the VLF station reaches her only by a wire or buoy trailed up toward the surface, and the ELF line's bell at every rung: SB43, SB73). Data, not code, so another boat may have other rungs. The submersibles record's yes-or-no dive becomes its first and last rungs, and its slice 5 | **Lets** each thing she does have a depth it is done at. **Stops** sending from deep, or hiding at periscope depth. **Changes** a patrol into a rhythm of going up and down. **Noticed by** SB40, SB43, SB49 | None |

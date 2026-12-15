@@ -1,0 +1,366 @@
+# Signals and knowing where she is: the VLF band, the ELF line and her fix (15 Dec 2026)
+
+**Status (15 Dec 2026):** design only; nothing in this record is built. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
+(SB43 to SB46, and SB73), written as rows VL1 to VL20. Eight cards wait for the owner on the Decisions page ([the cards](#the-cards)).
+No slice of it is built without the owner's word.
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our code or the
+game's today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference from physics or from a source. A figure marked
+**arithmetic** is worked from other figures on this page (by the agent, with a short script; each can be checked by hand from the
+formula beside it).
+
+## Where it came from
+
+- **The hub** (15 Dec 2026) named Part G: a VLF shore station that reaches a boat a little below the surface, one way, and an ELF line
+  that rings a bell deeper still.
+- **Two things, not one** [O]: asked whether the far lower band should be its own row, a place on the world map and not a building,
+  the owner said "Yes, split SB43 into VLF station and ELF line!"
+- **This record's brief** [O, 15 Dec 2026]: the ELF line "reaches hundreds of metres down, not any depth"; both are the radio's (D'thorga
+  Signals and Society), stand on land by themselves, and come first in the hub's order; the VLF band is designed **as part of the
+  radio's link-budget kit** ([radio links](systems/radio-links.md)), useful beyond the submarine: one-way broadcasts, the slowest mail
+  there is ([radio mail](radio-mail.md)), and ties to [numbers stations](numbers-stations.md). Research and record only: build nothing.
+
+## Read this first
+
+- **The VLF station and the ELF line are two separate things** [O]. The station is a building on a map; the line is a place on the
+  world map. Either works without the other, and neither needs a boat.
+- **The ELF bell reaches hundreds of metres down, not any depth** [O]. Sea water eats ELF at about 0.3 dB a metre (arithmetic, from its
+  skin depth); a line that is heard at 300 m would need a budget of 300 dB to be heard at 1,000 m. So the deep-diving hull of
+  generation 2 is deaf to it, as the hub already says.
+- **Both are one way.** No boat can send on VLF or ELF [S, marked citation needed in its article; I for the reason: a transmitting
+  antenna for these wavelengths is kilometres across, as the stations below show]. A boat answers only with a mast up, by the radio's
+  other bands (VL17).
+- **Speed is set by the antenna, not by the power.** A great VLF antenna is a tuned circuit only 50 to 100 Hz wide [S], so it carries a
+  few hundred bits a second at most, however many megawatts feed it. ELF carries a few letters an hour.
+- **Under water, signal and the sky's noise sink together.** Lightning's noise is far above a receiver's own [S], and sea water weakens
+  both alike, so depth costs nothing until the noise falls to the receiver's own level; only then does each metre cost its decibels [I:
+  textbook physics, a simplification]. That one rule (VL5) gives both bands their depths.
+- **One link-budget service** (the radio's rule): VLF is a band and modes of the same service, with its own path kind, as HF and MF
+  are. ELF is not a band of that service: it rings a bell, and is worked by one rule of its own (VL14 to VL16).
+- **Performance first** (the radio's rule): a station's reach is worked out once, when it changes, as a radius in tiles; a boat's depth
+  is compared when she changes depth. Nothing runs by the tick ([cost to run](#cost-to-run)).
+- **First in the hub's order** [O]: neither waits on any other slice of the hub. The VLF band comes before the ELF line [A, as the hub
+  has it].
+- **Nothing is measured.** No figure here has been recorded in the owner's game.
+
+## The physics, with each approximation named
+
+### Sea water
+
+**Skin depth** δ = 1 / √(π f μ₀ σ): the depth at which a wave's field falls to 1/e, so each skin depth costs 8.69 dB [textbook form].
+Sea water is taken as **σ = 4 S/m** [A: a common textbook figure; ITU-R P.527-6 gives the Earth's surface characteristics but was not
+opened, so the figure is not checked against it]. At 5 S/m every depth below shrinks by about a tenth (arithmetic).
+
+| Frequency | Where it is used | Skin depth | Loss a metre | Wavelength in air |
+| --- | --- | --- | --- | --- |
+| 76 Hz | Project ELF [S] | 28.9 m | 0.30 dB | 3,947 km |
+| 82 Hz | ZEVS [S] | 27.8 m | 0.31 dB | 3,659 km |
+| 17.2 kHz | Grimeton, SAQ [S] | 1.92 m | 4.53 dB | 17.4 km |
+| 19.8 kHz | North West Cape, NWC [S] | 1.79 m | 4.86 dB | 15.2 km |
+| 24.0 kHz | Cutler, NAA [S] | 1.62 m | 5.35 dB | 12.5 km |
+
+All arithmetic. Approximations: a plane wave entering the sea straight down (sea water's very high index bends any wave to near the
+vertical, so this is close [I]); uniform sea water; no account of temperature or salinity layers.
+
+### Why the depth is not just the loss
+
+Lightning fills VLF with noise far above any receiver's own ("sferics") [S: Wikipedia, Very low frequency]. Below the surface the sea
+weakens the signal and that noise by the same decibels, so **the ratio of the two does not change** while the noise is still above the
+receiver's own floor [I]. Past the depth where it falls to that floor, every metre costs its full loss.
+
+```text
+crossover depth  zc   = (sky noise above receiver noise, dB) / (loss a metre)
+reach            zmax = zc + (margin at the surface, dB) / (loss a metre)
+```
+
+That is VL5's rule, for both bands [I: our simplification of the textbook picture; real reception also depends on the antenna's own
+pick-up below water, which falls with depth alike for signal and noise and so cancels in the ratio]. Worked for a hull loop at 19.8 kHz,
+with sky noise 80 dB above the receiver's [A, authored to land on the sources' "a few tens of metres"]:
+
+| Margin at the surface | Crossover depth | Reach |
+| --- | --- | --- |
+| 40 dB (near a great station) | 16.5 m | 24.7 m |
+| 10 dB (far from it) | 16.5 m | 18.5 m |
+| 0 dB (the edge of its reach) | 16.5 m | 16.5 m |
+
+All arithmetic from the authored 80 dB. The sources give "a few tens of metres" (Communication with submarines, marked citation
+needed), "at least 10–40 metres ... depending on the frequency employed and the salinity" and "at least 40 meters" (Very low frequency,
+the two in disagreement) [S]. So the authored figure is set to the middle of what they say. **A boat far from home must come shallower to
+hear the same station**, which is true of real reception [I] and costs nothing to work out.
+
+### Along the Earth
+
+VLF travels in the duct between the ground and the ionosphere's D layer, 60 to 90 km up, losing **2 to 3 dB per 1,000 km** and reaching
+5,000 to 20,000 km [S: Wikipedia, Very low frequency, citing Hunsucker for the distances]. It bends round mountains [S], so the ground
+between does not matter. Ours [A]:
+
+- **Attenuation 2.5 dB per 1,000 km**, one figure for day and night, land and sea [A: the middle of the source's range; day and night
+  and ice caps are known to matter but no figure was read, so they are left out rather than invented].
+- **Spreading as in a duct**: power falls as 1 / sin(d / R) with the Earth's radius R, not as the square of distance [I: the textbook
+  waveguide form, which ITU-R P.684-8, "Prediction of field strength at frequencies below about 150 kHz", treats fully; its text was not
+  opened]. Near the far side of the planet the field gathers again, as real VLF does [I].
+- **The HF scale, 30 km a tile** (`hfMetresPerWorldTile`) [C: the radio's scale for HF, MF and every distance a player reads]. So 1,000 km
+  is about 33 tiles and costs 2.5 dB; 10,000 km is about 333 tiles and costs 25 dB (arithmetic).
+
+### The antenna sets the speed
+
+A VLF antenna is electrically tiny: a quarter wave at 19.8 kHz would be 3.8 km tall (arithmetic), so real ones are a mast or a ring of
+masts under a huge web of wire that acts as a capacitor (top loading), radiating 10 to 50 percent of what they are fed, with a
+radiation resistance often below one ohm, a Q over 200, **a bandwidth of only 50 to 100 Hz**, and up to 250 kV on the wires [S:
+Wikipedia, Very low frequency]. So:
+
+| Mode on VLF | Real figure [S] | Ours [A] |
+| --- | --- | --- |
+| Morse (CW) | 15 to 20 words a minute | 18 words a minute, hand-keyed or from tape |
+| FSK | 50 to 75 bit/s, the shift 30 to 50 Hz because the antenna is narrow | 50 bit/s |
+| MSK | up to 300 bit/s, about 450 words a minute | 200 bit/s at the great station; 300 is its top under Shannon |
+| Voice | "impossible" | none |
+
+**The rule [I]: a station sends no faster than its antenna's bandwidth in hertz allows**, about one bit a second per hertz for MSK [an
+approximation]. It is the physics-sets-the-kit rule of the radio: a bigger antenna is a faster station.
+
+### ELF: the Earth is the antenna
+
+At 76 Hz a half-wave aerial would be some 2,000 km long (arithmetic). Instead a line tens of kilometres long is earthed at both ends,
+and the current goes down through the rock, so **the rock beneath is part of the antenna** [S]. Rock that conducts badly forces the
+current deeper, through more of it, so the antenna is larger: the American line was laid over the Laurentian Shield for that reason [S:
+Wikipedia, Project Sanguine, citing Jones, New Scientist 1985]. It took **2.6 MW and radiated about 8 W** [S], a ratio of −55 dB
+(arithmetic), and sent a three-letter group in a reported 15 minutes [S, "reportedly"]. Its waves reach "to depths of hundreds of
+metres" [S: Wikipedia, Communication with submarines], the depth at which missile boats work.
+
+The US Navy's own summary, kept by the Federation of American Scientists, says that without ELF its boats "would be limited to
+operations at much slower speeds and at significantly shallower depths" [S]. **That is why a boat with the VLF station alone must come up
+to listen, and why the ELF line exists** (VL14).
+
+## The real stations
+
+| Station | Band and frequency | Power | Antenna | Of note [S] |
+| --- | --- | --- | --- | --- |
+| **North West Cape (NWC)**, Harold E. Holt, Western Australia | VLF, 19.8 kHz | 1 MW | 13 towers, the tallest 387 m; 386 km of buried copper | Australia's own; the hub's first source |
+| **Cutler (NAA)**, Maine | VLF, 24.0 kHz | 1.8 MW (the article's lead; its body says 2 MW: unsettled) | Two "trideco" umbrellas, each a 304 m central mast with rings of six at 266.7 m and 243.5 m, about 1.87 km across; a radial earth of buried cable | A continuously encrypted MSK broadcast; **de-icing heats the wires with 3 MW or more, more than the transmitter**, so one array sends while the other is de-iced; operational 4 January 1961 |
+| **Jim Creek (NLK)**, Washington | VLF, 24.8 kHz | 1.2 MW | Ten catenary cables 1,719 to 2,652 m long, slung in a zigzag across a valley between Wheeler and Blue mountains from twelve 200 ft (61 m) towers; buried cables over the valley floor | 1953; a 5,000-acre (2,000 ha) site; two sections of five, so one can be shut for work |
+| **Grimeton (SAQ)**, Sweden | VLF, 17.2 kHz | 200 kW Alexanderson alternator (about 80 kW today) | Six 127 m towers carrying a flat-top about 2 km long (the article gives 1.9 to 2.2 km) | Opened 1924; a UNESCO World Heritage site since 2004; still sends Morse on Alexanderson Day, heard all over Europe |
+| **Omega**, eight stations worldwide; station G near **Woodside, Victoria** | VLF, 10 to 14 kHz | not read | not read | A navigation chain, about 1971 to 1997, giving a fix to about 4 nautical miles (7.4 km) from three stations; figures in the article differ (5 to 10 km; ±2.2 km) |
+| **Alpha (RSDN-20)**, Russia | VLF, 11.9 to 14.9 kHz | not read | not read | A navigation chain of three; partly on air as of November 2017 |
+| **TACAMO**, United States Navy aircraft | VLF up to SHF | 200 kW by 1971; now classified | A trailed wire made near-vertical by "stalling" it in a tight orbit | A flying repeater for the order to fire, from the EC-130Q to the E-6 Mercury and the coming E-130J |
+| **Project ELF**, Clam Lake (Wisconsin) and Republic (Michigan) | ELF, 76 Hz | 2.6 MW in, about 8 W radiated | 135 km of line on poles: a cross of two 23 km lines, and an "F" of two 23 km and one 45 km; earthed by 1.6 to 4.8 km of buried copper, later 91 m boreholes; 300 A | Over the Laurentian Shield; on air from 1989 (one article says 1985) to 2004 |
+| **ZEVS**, Kola Peninsula | ELF, 82 Hz | 10 to 14 MW, **the article's own inference** from two substations' ratings | Electrodes about 60 km apart | **Weakly sourced**: the article says almost all of it comes from satellite pictures; no depth figure. Not to be cited for a figure |
+| **Project Sanguine** (never built) | ELF | 800 MW from 100 power plants in bunkers | 6,000 miles of buried cable over 22,500 square miles, two-fifths of Wisconsin | Stopped by opposition over ground currents and fields, and by doubt it would survive |
+
+## Part one: the VLF band in the link-budget kit (SB43)
+
+Each row: what it lets the player do, what it stops, how it changes play, and who notices (the shared rule on behaviours).
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| VL1 | **The VLF band** [A] | A `BandDef`, 3 to 30 kHz, with a new path kind `Vlf` beside `LineOfSight` and `Hf` [C: `BandPath`]. **One channel a station**, the width of its antenna (VL4): capacity, never physics, as the radio's rule on channels asks. No horizon, no terrain, no walls: a VLF wave goes through all of them | **Lets** a station be heard anywhere on the planet it reaches. **Stops** nothing. **Changes** the radio from bands that wait for the sky (HF) or need a line (VHF) to one that is always there, and slow. **Noticed by** the link sheet, which names the station and its reach | None |
+| VL2 | **The duct's sum** [A; S for the figures; I for the form] | In `LinkBudgetService`, as every link is: margin = radiated power (dBW) − spreading (VL1's duct form) − 2.5 dB per 1,000 km − the noise in the mode's width − the mode's need. **Worked once a station as a reach radius in tiles** for each of its modes, and kept until the station changes | **Lets** a link sheet show "heard to 410 tiles, by Morse". **Stops** a small station reaching the far side of the world. **Noticed by** the sheet; nothing in the background | None |
+| VL3 | **The sky's noise** [A] | One authored figure for VLF's atmospheric noise in 1 Hz, scaled by each mode's width [A: ITU-R P.372-18, "Radio noise", is the source to set it from, but was not opened; our noise tables are worked from VOACAP and reach down to 518 kHz only (C: `scripts/hf-tables.py`; MF's row in [radio links](systems/radio-links.md#bands))]. **No storm term**: the game holds no weather away from loaded maps, so by the honest-data rule a storm's noise is left out rather than rolled | **Lets** the sum be honest about what limits VLF: the sky, not the receiver. **Stops** nothing. **Noticed by** Engineer mode's sheet, which shows the floor | None |
+| VL4 | **Modes: Morse, FSK and MSK** [S for the real speeds; A for ours] | Three `ModeDef`s: `VlfMorse` (18 words a minute), `VlfFsk` (50 bit/s), `VlfMsk` (200 bit/s). A station's antenna has a bandwidth in its Def, and **sends no faster than it** (the rule above). Under `dataSpeed` (the one physics setting), Shannon is worked inside that bandwidth and the antenna caps it | **Lets** a bigger antenna be a faster station, by physics. **Stops** voice on VLF. **Changes** what is worth sending: a word costs air time. **Noticed by** the mail's waiting times | None |
+| VL5 | **Below the surface** [I for the rule; A for the figures] | One game-free rule for VLF and ELF alike (`DepthRule` in the radio's `Physics/`, with tests): the crossover depth and the reach of [the formula above](#why-the-depth-is-not-just-the-loss), from the margin at the surface, the band's loss a metre, and the sky's excess over the receiver's own noise. A boat at a depth hears a station if her receiving antenna is above its reach | **Lets** depth be a sum the player can read: "heard to 22 m here". **Stops** a boat hearing a far station from deep. **Changes** where a boat patrols: closer to home is deeper. **Noticed by** the depth ladder of [Part F](strategic-submarine.md#part-f-depth-being-found-being-hit-sb38-to-sb42) (its rungs carry metres, compared with this reach, never a yes or no for each rung) | None |
+| VL6 | **Receivers** [A; C for the precedent] | **A VLF receiver** in a case, cheap: it hears and never sends, as the MF receiver already does (`upgradeHearsOnly`) [C]. Fitted to a radio station, a radio desk, a vehicle or a boat. Its antenna is a loop (a ferrite loop is what real receivers use [S]), drawn nowhere because it sits inside. **On a boat**, a loop on her hull and, as a fitting, **a trailed wire** that floats near the surface while she is deeper (VL17, and the card [`sg-wire-depth`](#the-cards)) | **Lets** a caravan, an outpost or a boat hear home anywhere. **Stops** an answer: a receiver only. **Noticed by** the trade table (a new item has a row, the shared rule on trade) | None |
+| VL7 | **The first station: an alternator and a Morse key** [A; S for the parallel] | A station after Grimeton: an alternator turned by a motor, six tall towers in a line carrying a flat-top of wire, and **Morse** at 18 words a minute, keyed by a colonist at the key or sent from tape. About a fifth of the great station's power [A]. Industrial research | **Lets** a colony have VLF early, with the feel of radio's first decades. **Stops** fast traffic. **Changes** who matters at the station: an operator with a steady hand. **Noticed by** every receiver in reach, and the operator's skill | None |
+| VL8 | **The great station** [A; S for the parallels] | A station after North West Cape and Cutler: a ring of tall masts round a taller one, a web of wire between, buried copper beneath, MSK at 200 bit/s from a computer. **Its power is on our scale, not the real megawatt** (card [`sg-station-power`](#the-cards)). **Two arrays, and de-icing** [S: Cutler]: on a map with frost, from the map's own temperature and weather (honest data), ice detunes an array until heated; heating costs more power than sending, so a station with two arrays sends on one while the other is cleared, and a station with one goes quiet while it heats, and says so. Ice never breaks the wires [A: no source read for damage, so none is modelled] | **Lets** the whole planet hear the colony. **Stops** a small grid running it. **Changes** a cold colony's winter: the station's power bill. **Noticed by** the power net, raiders and recon satellites (it is large and seen), every faction's planners (a target, [VL20](#part-four-the-other-side-and-the-boat-sb44-to-sb46)) | None to the player's things |
+
+**Where they stand and what they look like [A].** Both are buildings of the radio, on land, any land: they need no coast. The great
+station is the largest thing the radio builds; its picture shows its masts, web and the copper's edge, and an upgrade that adds the
+second array is drawn as a second ring (the shared rule that the picture and the upgrade agree). By the art rules, paid pictures with the
+owner's pick; nothing is bought by this record.
+
+## Part two: VLF beyond the submarine
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| VL9 | **The broadcast** [A; S for the parallel] | A station keeps **a timetable of what it sends**, in the four grades radio mail already has (Flash first) [C: ML3 of [radio mail](radio-mail.md#a-the-mailbox)]. Each item goes out a set number of times (three [A]), because nobody can say they missed it. **Anyone with a receiver in reach hears it; only those with its key read it.** Its listeners: the colony's own vehicles, caravans, outposts, boats and client towns | **Lets** one order reach everyone at once, at any hour, where HF would wait for the band. **Stops** knowing it arrived: there is no answer. **Changes** how orders are written: short, standing, trusted. **Noticed by** every listener, the factions who log it (VL11) | None |
+| VL10 | **The slowest mail there is** [A; S for familygrams] | VLF becomes **a one-way way of [radio mail](radio-mail.md)**: a letter to someone who can only listen. It is held to a few lines (400 bytes [A]), as the real "familygrams" were held to a few lines (the hub's source), sent blind, repeated, and **waits for the reader's listening hour** (a boat's next time shallow, a caravan's halt). Its answer comes by any other way, later. At 200 bit/s a 400-byte letter is 16 s on the air; by Morse a 2 kB letter is about 17 minutes, so three sends are near an hour (arithmetic). The postmark says "VLF, one way, not acknowledged" | **Lets** a crew months away hear from home, and a far caravan be told the news. **Stops** a chat, and any certainty it was read. **Changes** the mail window: a letter can be sent where no answer can come. **Noticed by** moods on both sides (as [SB35](strategic-submarine.md#part-e-her-people-sb32-to-sb37) has it), the mail window | None |
+| VL11 | **Numbers stations, below HF** [A; ties to NS1 to NS10] | A VLF broadcast is a numbers station that never needs the band to open. **Ties:** a faction with boats runs one (NS1's rule: honest data, by its wars and clients); its traffic is logged as NS3's is; **a captured pad (NS5) reads its VLF broadcast too**, so one pad tells where its boats are sent; the colony's own station can send NS6's orders and NS7's false traffic at any hour. **Fill traffic** [S: Cutler's is "continuously encrypted"]: a station that keeps sending, with nothing to say, gives traffic analysis (NS4) nothing to count, at the price of always drawing its power; one that sends only when it has traffic is cheaper and is counted (card [`sg-vlf-fill`](#the-cards)) | **Lets** secrecy have a running cost the player chooses. **Stops** a faction's VLF going unread once its pad is taken. **Changes** the HF desk's work: a VLF log beside the HF log. **Noticed by** the factions who log, and theirs by ours | None |
+| VL12 | **Flares and the sky's own signals** [S for SIDs; I for the rest] | A solar flare thickens the D layer and changes VLF signals' strength on sunlit paths, which is how more than 2,500 school and amateur monitors track flares [S: Stanford SOLAR Center, SID monitors]. The radio already blacks out HF's sky wave on the sunlit side in the game's flare [C: `RadioFlare`]. **VLF carries on through it** [I: the D layer reflects VLF; it absorbs HF], its strength stepping, and a station's log keeps the step as a record of the flare. **Natural radio**: a VLF receiver also hears lightning's whistlers [S], a sound for a quiet watch [A, flavour only] | **Lets** the colony's orders get through the hour HF is lost. **Stops** nothing. **Noticed by** the radio log; research data for the sky's study, where the radio's astronomy keeps it | None |
+| VL13 | **Through the rock** [A; a tie] | The radio's first design named VLF for deep mines ([radio framework design](radio-framework-design.md), its band table: "Through rock and earth"). With Deep And Deeper's levels, a VLF receiver underground hears the station above. Optional, as that design had it | **Lets** a deep mine be told to come up. **Noticed by** miners | None |
+
+**Signal delay** ([its record](signal-delay.md)): light crosses any VLF path in a twentieth of a second at most (arithmetic, 20,000 km);
+a frame's time is what is felt, and at 50 bit/s a few hundred bytes take a minute (arithmetic). `LinkDelay` already adds a frame's time
+[C], so VLF needs nothing new from it. No hands-on control runs over VLF: it is one way.
+
+## Part three: the ELF line (SB73)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| VL14 | **The line** [O for the split and the place on the world map; S; A for ours] | **A place on the world map, not a building**: a line of poles across two tiles or more (a tile is 30 km [C]; the real lines were 23 to 45 km [S]), earthed at both ends. **The transmitter hut stands on one of the player's maps and draws its power there; the line runs from that tile to an earthing hut at the far end** [A; card [`sg-elf-power`](#the-cards)]. Its huge draw is on our scale, as the VLF station's is [A]. Industrial research after the great station. **It is heard across the whole planet** [S: Sanguine's aim was boats "anywhere in the world"]: ELF loses little along the Earth, and the limit is depth | **Lets** a deep boat stay deep without being deaf. **Stops** nothing: with no line, a boat comes up to listen by her own timetable. **Changes** where a colony that wants one must hold land ([territories](territories.md)). **Noticed by** the towns whose land it crosses (VL16), the power net, recon satellites (a line that long is seen), and anyone who cuts it | None to the player's things |
+| VL15 | **The rock decides its depth** [S for the reason; C for the game's rock; A for the figures] | A line over rock that conducts badly is a bigger antenna (above). Each tile the line crosses counts by its rock [C: each tile has two or three kinds, fixed by the tile, `World.NaturalRockTypesIn`]: **granite counts in full, marble and slate in part, sandstone and limestone least** [A: an authored stand-in; crystalline rock conducts worse than porous, wet sedimentary rock, I]. The share sets the line's **depth budget** in dB, which VL5's rule turns into metres at 0.30 dB a metre. **A line over all-granite rock rings the bell to about 300 m** [A: card [`sg-elf-depth`](#the-cards)]; poorer rock, less. The world map shows each candidate tile's rock before the player commits [A] | **Lets** siting be a puzzle with a real reason. **Stops** a line anywhere giving the same. **Changes** which land a colony wants. **Noticed by** the planning view; nothing else | None |
+| VL16 | **A bell, and a few code groups** [A; S for the speed] | What it sends is **code groups from a short book**, each about 15 game minutes to send [S for the real "reportedly" 15 minutes for three letters; A for using it]: **"come up and listen"** (the text then comes by VLF), "come up now" (Flash waiting), "stay deep", "go home". **Its steady ringing is also a heartbeat**: a boat that hears neither the bell nor the VLF broadcast for the time set in her standing order knows home is silent, which is when [SB50](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51)'s letter is opened [A: honest data, from what she really heard]. **Towns object** [S: Sanguine was stopped by the people who would have lived on it]: a town whose land the line crosses may object, by its trust in the colony (the trust ledger) and nothing rolled; an objection costs goodwill while the line stands, and a client may ask for it moved [A] | **Lets** a deterrent at sea know home still stands. **Stops** a letter: code groups only, unless the owner chooses slow letters (card [`sg-elf-letters`](#the-cards)). **Changes** what a long silence means. **Noticed by** every boat at sea, the crossed towns, the trust ledger | Low: goodwill, slowly, with warning |
+
+**What the bell reaches, against Part F's ladder** (Part F's figures [A], this record's reach [A], the losses arithmetic):
+
+| Rung (Part F) | Depth | ELF loss on the way down | Heard from a granite line (about 300 m) |
+| --- | --- | --- | --- |
+| Surfaced | 0 m | 0 dB | Yes |
+| Periscope depth | 18 m | 5.4 dB | Yes |
+| Launch depth | 50 m | 15.0 dB | Yes |
+| Deep, her working depth | 200 m | 60.2 dB | Yes |
+| Her hull's limit | 400 m | 120.4 dB | **No**: below the bell |
+| The deep-diving hull (generation 2) | 1,000 m; at most the sea floor, if the game's depths are kept | 300.9 dB (150.5 dB at 500 m) | **No**, as the hub says, either way |
+
+**The game's sea is never deeper than 500 m** [C, found by Part F: the world's elevation runs from −500 to 5,000, and sea is elevation
+0 or less]. Part F's card `sf-sea-depth` asks whether to keep the game's depths; if kept, the deep-diving hull's rung is at most the
+floor, about 500 m, and the bell's lean of 300 m still leaves her deaf there. The 450 m option would come close to it.
+
+**Its pictures [A]:** a mark on the world map along the line's tiles, and a hut at each end; the transmitter hut on its map is a
+building of ours with its picture. The poles are too small to draw on the world map.
+
+## Part four: the other side, and the boat (SB44 to SB46)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| VL17 | **Masts at periscope depth** (SB44) [A] | With a mast up (Part F's periscope rung, 18 m), her HF, VHF and satellite sets work through the link-budget service as any vehicle's do, from an antenna a few metres above the sea. **Every second on the air is exposure** to [SB40](strategic-submarine.md#part-f-depth-being-found-being-hit-sb38-to-sb42)'s sums, counted from the real time sent at the mode's speed, so a short message at a fast mode costs least [I: real boats keep transmissions short]. **Her trailed wire** (VL6) hears VLF from below her hull's own reach, down to the wire's depth (card [`sg-wire-depth`](#the-cards)), at reduced speed. The wire is a fitting, not a rung [A, agreed with Part F] | **Lets** her answer, and listen deeper than her hull alone could. **Stops** answering for nothing. **Changes** each message into a choice of how long to be heard. **Noticed by** direction finders and radar | None |
+| VL18 | **A repeater in the air** (SB45) [A; S for TACAMO] | **Players read "repeater"** (the radio's naming rule): the hub's "a relay in the air" becomes **a repeater in the air**. One of our large aircraft with a VLF fitting: a transmitter and a trailed wire, flying a tight circle so the wire hangs near-vertical [S: TACAMO "stalls" its wire]. It re-sends the station's broadcast from where it flies, at a smaller reach than the great station [A], and can stand in for a station that is lost or out of reach. Built on [the flying repeater](systems/radio-links.md#repeaters-and-the-flying-repeater) that exists [C], as a fitting with its own mode | **Lets** command survive the loss of the station. **Stops** the aircraft doing anything else while it circles. **Noticed by** air defences, radar | None beyond flying |
+| VL19 | **Where she thinks she is** (SB46) [A; S] | Her error grows with time since her last fix: **1 km a game day** [A: no drift figure was found, the hub's sources say so], so a month deep is about one tile (arithmetic). **A fix comes three ways**: a star sight on the surface; a mast and a navigation satellite (none exists yet: a new kind for [the satellite kit](satellite-kit.md), its own row there); or **a VLF navigation chain** [S: Omega, 7.4 km from three stations]: three or more VLF stations, the colony's or friends', heard with her wire, give a fix at depth to about a quarter of a tile (arithmetic), card [`sg-vlf-nav`](#the-cards). A missile lands off its mark by her error plus its own (the hub's rule, no roll) | **Lets** care be rewarded, and allies' stations be worth having. **Stops** firing well after a month deep with no fix. **Changes** what a client town is for: a navigation station. **Noticed by** the strike's place on the target map | None |
+| VL20 | **Other factions' stations** [A; S for the parallel] | A faction that has boats has a VLF station at one of its towns, from honest data (its tech level and its boats), and may have a line. **Each is a target**: real stations are named as targets [S: Jim Creek, in the Seattle Times, through Wikipedia]. The colony that strikes or takes a faction's station leaves its boats deaf until they come up, and **a station's sudden silence is news** that every logging desk notices (VL11) | **Lets** a war at sea be fought on land. **Stops** nothing. **Changes** what a raid on a town can win. **Noticed by** that faction, its boats, the trust ledger, the news | With the war's own |
+
+## The four questions, for the whole record
+
+| | |
+| --- | --- |
+| **What it lets the player do** | Reach anyone of theirs anywhere on the planet, at any hour, one way; command a boat on patrol; ring a deep boat up; get orders through a flare; fix a boat's place at depth with friends' help |
+| **What it stops them doing** | Talking back on VLF or ELF; hiding a great station; running one on a small grid; ringing a boat below the bell's depth |
+| **How it changes the way they play** | Orders become standing and short; long silences mean something; a winter's power bill for a cold colony's station; rock and land matter for the line; a boat's depth is chosen against what she must hear |
+| **Who else notices** | Every listener of the colony's; factions who log VLF and read it with a pad; crossed towns, who may object; raiders and recon satellites; the radio log; moods by the mail; direction finders when she answers |
+
+## The order of slices
+
+**Both come first in the hub's order** [O]: neither waits on rooms that close, the hull or any other part, and every slice gives players
+something without a boat [A]. Each slice still waits for the owner's go.
+
+```mermaid
+flowchart TD
+    V1["1. The VLF band in the kit: band, duct sum, noise, modes, depth rule, receivers (VL1 to VL6)"]
+    V2["2. The first station: alternator and Morse; the broadcast and the slowest mail (VL7, VL9, VL10)"]
+    V3["3. The great station, de-icing, numbers-station ties, flares (VL8, VL11, VL12)"]
+    E1["4. The ELF line: rock, bell, heartbeat, objections (VL14 to VL16)"]
+    B["With the boat: masts, the wire, a repeater in the air, her fix, other factions' stations (VL17 to VL20)"]
+    V1 --> V2 --> V3 --> E1 --> B
+    V3 --> B
+```
+
+## Cost to run
+
+Stated first, as the radio's rules ask; **nothing here is measured**, and each slice is recorded with `scripts/perf.py` when built,
+asking the owner first.
+
+| Work | How often [A] |
+| --- | --- |
+| A station's reach (VL2) | Once for each of its modes when it is built, changes power, de-ices or loses an array: a handful of sums. Kept as a radius in tiles |
+| Whether a listener hears a station | A distance against that radius, when an item is sent and when the listener's state changes (a boat's depth, a caravan's halt). No path walk: VLF has no terrain |
+| The depth rule (VL5) | One sum when a boat changes depth or a station's reach changes |
+| De-icing (VL8) | One look at the map's temperature and weather a game hour, for each great station |
+| The broadcast and its timetable | A small saved list; looked at when an item is posted and once a game hour, as radio mail's waiting list already is |
+| The ELF line's depth budget | Once when the line is laid; it never changes after |
+| The heartbeat (VL16) | One comparison a game hour for each boat at sea |
+| The fix (VL19) | One sum when a fix is taken, and her error is a figure that grows with time, read when shown or used |
+| Nobody has a VLF station | **Nothing at all** |
+
+## Settings with their risk
+
+Grades are the agent's proposals until the owner confirms them. **No setting is proposed**: nothing here puts the player's things or
+people at risk by itself. Towns objecting to a line (VL16) is low (goodwill, slowly, with warning) and follows from the trust ledger's
+own settings. Being found when she answers is SB40's, with its own row in the hub.
+
+## Saves and removal
+
+- **Safe to add** to a running colony: nothing exists until a station is built.
+- **Saved**: each station's timetable and its fill choice; the ELF line as a world object with its tiles; a boat's last fix and the time
+  of it. A station's reach is worked out again on load, never saved.
+- **Removal**: the stations are buildings and go as the radio's other buildings do. **The ELF line is a world object**, and a world object
+  whose Def has gone breaks a save's load [I: as other world objects of ours], so the radio's uninstall sweep must take lines down first,
+  and its README says so. Mail waiting on VLF falls back to "not sent", with a letter.
+
+## Cross-links
+
+- **Repeaters** (the radio's rule): VL18 leans on [the repeaters' record](radio-advice-and-relays.md#relays) for the flying repeater; it
+  needs one new thing of them, a VLF fitting with its own mode. That record's "Relays" section gains a line pointing back here.
+- **The hub**: [Part G](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73) links here; [Part F](strategic-submarine.md#part-f-depth-being-found-being-hit-sb38-to-sb42)'s depth
+  ladder gives the metres VL5 compares with.
+- **Radio links**: when VL1 is built, [radio links](systems/radio-links.md) gains VLF's rows in the same commit (its own rule).
+
+## The cards
+
+On the Decisions page, each with the agent's lean (`config/decisions.json`, ids starting `sg-`). When the owner answers, the choice is
+written here with every option offered, and the card removed.
+
+| Card | Question | Options | The agent's lean |
+| --- | --- | --- | --- |
+| `sg-vlf-tiers` | Which VLF stations are built? | Two: an alternator station with Morse, then the great station; the great station only; three, with one between | Two |
+| `sg-station-power` | How much of the game's power does the great station draw? | 12,000 W; 6,000 W, as our radar; 30,000 W | 12,000 W |
+| `sg-wire-depth` | How deep may she be with her trailed wire out? | 60 m at a third of her speed; 120 m; 200 m | 60 m |
+| `sg-elf-depth` | How deep does a granite line's bell reach? | About 300 m; about 200 m; about 450 m | About 300 m |
+| `sg-elf-power` | Where does the ELF line take its power? | From a home map's hut; its own fuel by caravan; silver upkeep | From a home map's hut |
+| `sg-elf-letters` | What may the ELF line carry? | Code groups from a book; code groups and slow letters; the one bell | Code groups from a book |
+| `sg-vlf-fill` | Does a VLF station send fill traffic? | The player's choice, on at first; always; never | The player's choice |
+| `sg-vlf-nav` | A VLF navigation chain for a fix at depth? | Yes, three stations; no, fixes at the surface only; later, in generation 3 | Yes |
+
+## Who chose what
+
+- **The owner (15 Dec 2026):** the VLF station and the ELF line as two things, the line a place on the world map; the ELF line reaches
+  hundreds of metres down, not any depth; both are the radio's, stand on land and come first in the hub's order; the VLF band as part of
+  the link-budget kit, with broadcasts, the slowest mail and numbers stations; research and record only.
+- **The agent's, for the owner to revise:** everything marked [A]: sea water at 4 S/m; the sky's noise 80 dB above the receiver; one
+  attenuation for day and night; the HF scale; the speeds of the three modes; the bandwidth rule; the two stations; the power on our
+  scale; de-icing from the map's weather; three sends; the 400-byte letter; fill traffic as a choice; the rock's weights; the bell at
+  300 m; the code book and the heartbeat; the wire at 60 m; drift of 1 km a day; the navigation chain; other factions' stations; the
+  order of slices; every card's lean.
+
+## Limits and unknowns
+
+- **Day and night, and ice caps**, change VLF's loss in reality; no figure was read, so ours has one figure for both.
+- **The sky's noise is one authored figure.** ITU-R P.372-18 has the real figures by place, season and hour, and was not opened. Our
+  VOACAP-based tables stop at 518 kHz.
+- **ITU-R P.684-8 and P.527-6 were not opened**: the duct form and sea water's conductivity are textbook forms, not checked against them.
+- **How deep a trailed wire lets a boat be, and at what speed**, was not found; the figure is authored.
+- **ZEVS is weakly sourced** (satellite pictures and an inferred power), and is named for the parallel only.
+- **No VLF figure for Omega's or North West Cape's antennas** beyond what the table gives.
+- **A fix's error, and a boat's drift**, have no source read (as the hub found).
+- **Whether VOACAP's noise goes below 518 kHz** is unknown; the build looks before choosing VL3's source.
+- **Nothing is measured** in the owner's game.
+
+## Sources
+
+Read on 15 Dec 2026. "Wikipedia" is a secondary source and is named as such; where an article marks a claim "citation needed", this
+record says so beside it. Nothing here implies any of these authors endorses our design; our figures are authored unless a row says
+otherwise.
+
+- **VLF in general**: [Wikipedia, Very low frequency](https://en.wikipedia.org/wiki/Very_low_frequency): 2 to 3 dB per 1,000 km;
+  5,000 to 20,000 km (citing Hunsucker); 10 to 40 m and "at least 40 m" into salt water (in disagreement); CW 15 to 20 words a minute,
+  FSK 50 to 75 bit/s, MSK up to 300 bit/s; antennas of 50 to 100 Hz bandwidth, Q over 200, up to 250 kV, radiating 10 to 50 percent;
+  ferrite loops for reception; sferics and whistlers. The article's later sections (time signals, lightning location, mines, amateur
+  use) were read only in summary and are not cited here.
+- **Submarines**: [Wikipedia, Communication with submarines](https://en.wikipedia.org/wiki/Communication_with_submarines): VLF "just over
+  one hundred feet (30 metres)" and "a few tens of metres" (the latter marked citation needed); about 300 bit/s (marked citation needed);
+  the buoy and the trailing wire (both marked citation needed); ELF "to depths of hundreds of metres"; ZEVS's electrodes about 60 km apart.
+- **Cutler**: [Wikipedia, VLF Transmitter Cutler](https://en.wikipedia.org/wiki/VLF_Transmitter_Cutler), citing Klawitter, Herold and
+  Oexner, *Langwellen- und Längstwellenfunk* (Siebel, 2000) for the masts, and Marten, *Spezial-Frequenzliste 2007–2008* for MSK. Its
+  lead's 1.8 MW is marked citation needed and its body says 2 MW.
+- **Jim Creek**: [Wikipedia, Jim Creek Naval Radio Station](https://en.wikipedia.org/wiki/Jim_Creek_Naval_Radio_Station), citing the
+  Center for Land Use Interpretation for 24.8 kHz and 1.2 MW, and the Seattle Times (Bernton, 26 Feb 2019) for the station named as a
+  target.
+- **North West Cape**: [Wikipedia, Naval Communication Station Harold E. Holt](https://en.wikipedia.org/wiki/Naval_Communication_Station_Harold_E._Holt),
+  as read for the hub; no Australian government page was opened.
+- **Grimeton**: [Wikipedia, Grimeton Radio Station](https://en.wikipedia.org/wiki/Grimeton_Radio_Station).
+- **Navigation**: [Wikipedia, Omega (navigation system)](https://en.wikipedia.org/wiki/Omega_(navigation_system)) (station G near
+  Woodside, Victoria; its accuracy figures differ within the article); [Wikipedia, Alpha (navigation)](https://en.wikipedia.org/wiki/Alpha_(navigation)).
+- **TACAMO**: [Wikipedia, TACAMO](https://en.wikipedia.org/wiki/TACAMO) (the article carries a "needs more citations" banner; no wire
+  length is given, and none is cited here).
+- **ELF**: [Wikipedia, Project Sanguine](https://en.wikipedia.org/wiki/Project_Sanguine) (where "Project ELF" redirects: 76 Hz, the
+  lines, 2.6 MW and about 8 W, 300 A, the boreholes, the Laurentian Shield citing Jones, *New Scientist*, 1985; the reported 15 minutes;
+  Sanguine's size and why it stopped); [Wikipedia, Extremely low frequency](https://en.wikipedia.org/wiki/Extremely_low_frequency) ("a
+  few characters per minute"; the Earth as part of the antenna; it dates the US system 1985 to 2004, against 1989 elsewhere);
+  [Wikipedia, ZEVS (transmitter)](https://en.wikipedia.org/wiki/ZEVS_(transmitter)) (its only references are Wikimapia: weak).
+- **The US Navy's own summary**: [Federation of American Scientists, "Extremely Low Frequency Communications Program"](https://nuke.fas.org/guide/usa/c3i/elf.htm)
+  (maintained by Steven Aftergood, originally by John Pike, updated 26 Feb 2004): "much slower speeds and at significantly shallower
+  depths" without ELF.
+- **Flares**: [Stanford SOLAR Center, SID Space Weather Monitors](https://solar-center.stanford.edu/SID/): VLF signal strength tracks
+  sudden ionospheric disturbances; more than 2,500 monitors; now supported by the Society of Amateur Radio Astronomers.
+- **ITU-R, named and not opened**: [P.684-8 (08/2022), "Prediction of field strength at frequencies below about 150 kHz"](https://www.itu.int/rec/R-REC-P.684/en);
+  [P.372-18 (09/2026), "Radio noise"](https://www.itu.int/rec/R-REC-P.372/en); [P.527-6 (09/2021), "Electrical characteristics of the
+  surface of the Earth"](https://www.itu.int/rec/R-REC-P.527/en). Their landing pages were read for titles and versions only.
+- **Textbook forms**: skin depth δ = 1 / √(π f μ₀ σ) and 8.69 dB per skin depth; the earth-ionosphere duct's 1 / sin(d / R) spreading.
+- **Code**: our own, read in this repository: `BandPath`, `upgradeHearsOnly`, `RadioFlare`, `LinkDelay`, `hfMetresPerWorldTile`; the game's
+  `World.NaturalRockTypesIn`, as the hub read it.
