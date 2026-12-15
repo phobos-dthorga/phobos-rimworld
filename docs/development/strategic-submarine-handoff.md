@@ -25,7 +25,7 @@ close, on the workboat". The owner answered card `sb-first-host` the same day: *
   `sb-first-host`, 15 Dec 2026). Steps 1 and 2 below need no host, so start there.
 - **The owner recorded the Osprey's cabin on 16 Dec 2026** (row CB0 of [outstanding work](outstanding-work.md)): open, one person in it,
   27 and 31 ticks a second, but the cabin's own share cannot be told from the colony's yet
-  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); the next step is card `cb0-next`). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
+  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); next, by the owner's card `cb0-next`: a recording with the cabin closed, then the game meter timing each map). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
   **Never record their game yourself without asking, and asking them to save first.**
 - **Only this slice has the go.** No mod folder for D'thorga Submarines, no hull, no reactor, no VLF, no missile. Rooms that close live
   in **D'thorga Framework's core** (`src/PhobosFramework`), for any host, and nothing in them names a submarine.

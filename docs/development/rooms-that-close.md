@@ -113,9 +113,10 @@ Vanilla Furniture Expanded's conveyors) and to D'thorga Signals and Society's ra
 
 **What it cannot show** [C, our tools]: **the cabin's own share.** A recording samples stacks from every map together, and the
 Framework's game meter counts maps without timing each (`GameMeter`: `rimworld.maps` is a count). So the hand-off's question,
-"small beside an ordinary map in the same recording", has no answer yet, and **CB0 stays open**. Its next step is the card
-`cb0-next` in `config/decisions.json`: a second recording with the cabin closed, made minutes after on the same save, which
-`perf.py compare` sets beside these; or the game meter timing each map's tick first, which the larger rooms of SB-B need anyway.
+"small beside an ordinary map in the same recording", has no answer yet, and **CB0 stays open**. **Next, by the owner's answer to card `cb0-next` (16 Dec 2026): "Both: the closed recording now, the meter after"**:
+**first a second recording with the cabin closed**, made minutes after on the same save, which `perf.py compare` sets beside these;
+**then the game meter times each map's tick**, which the larger rooms of SB-B and [places that sleep](places-that-sleep.md) need too.
+The closed recording is the owner's to make, saved first.
 
 ## Saves and removal
 

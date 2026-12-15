@@ -1,9 +1,9 @@
 # Depth, being found and being hit: Part F of the strategic submarine (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing is built, and every slice waits for the owner's go. It is Part F (SB38 to SB42) of
+**Status (16 Dec 2026):** design only; nothing is built, and every slice waits for the owner's go. It is Part F (SB38 to SB42) of
 [the strategic submarine](strategic-submarine.md) and two of its slices: **"Depth as a ladder; the reserve from real batteries"**
-and **"Finding a vessel by sums; one picture of contacts"**. Rows SF1 to SF24. The owner's questions are seven cards (`sf-` in
-`config/decisions.json`).
+and **"Finding a vessel by sums; one picture of contacts"**. Rows SF1 to SF24. **The owner answered all seven cards on 16 Dec 2026**
+([the cards](#the-cards)): five as the agent leaned, and two not: **flooding starts on**, and **speed is a slider**.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
 game's 1.7 build from the decompile in `.local/`, or our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
@@ -74,7 +74,7 @@ done there. Today's yes-or-no dive is a ladder of two rungs, so every boat built
 | SF2 | **The strategic boat's ladder** [A; S for the reasons] | **Surfaced, 0 m.** **Periscope depth, 18 m**: masts up, snorkel (SB24), satellite and HF (SB44). **Launch depth, 50 m**: tubes (SB49). **Deep, 200 m**: her working depth, quiet, below the layer on most tiles. Her **test depth is 400 m** [S: the Typhoon's], the hull's own limit. Generation 2's deep-diving hull adds **Very deep, at her limit** [O for the hull; S: Komsomolets reached 1,020 m] (`sf-sea-depth`). Every figure authored except the test depths; 18 and 50 are near what is commonly said of periscope and launch depth, and no source for either was opened | **Lets** the hub's rhythm exist: the patrol goes up and down. **Stops** a launch from deep and a message sent from deep. **Changes** a patrol into choices of rung. **Noticed by** Part G (its signals compare their reach in metres with the rung's), SB40's finders, SB49's launch | None |
 | SF3 | **The sea decides which rungs exist here** [A; C for the data] | A rung can be used only where the floor is deeper than the rung by a **keel clearance** [A: 20 m]. The floor is the tile's depth on the world map; on a colony map, deep-water cells take their tile's depth and chest-deep cells allow only surfaced and periscope depth [A]. A hull's limit is its test depth times the **health of its pressure hull part** [A], so a damaged hull's ladder is shorter. Where the floor is shallower than her limit she may **settle on the bottom**, as the Crawler already may [C] | **Lets** shallow seas be dangerous and deep seas a refuge, from the map the player can read. **Stops** a boat diving deeper than the sea, or deeper than her damaged hull should. **Changes** where she patrols. **Noticed by** the player on the Terrain tab, and by hunters, who know the same floor | None by itself; going past the limit is SF19 |
 | SF4 | **The layer** [A; S for the effect] | Sound bends at the bottom of the warm, mixed surface water, so a boat below that **layer** is much harder to hear from above it [S: FAS]. Each sea tile gets a **layer depth** from what the game holds: deeper with a rougher sea and in its cold season, from `SeaRule`'s wave height and the tile's temperature for the day [A: 30 m plus 10 m for each metre of wave height, plus 30 m in winter, capped at 150 m; all authored]. **No layer where the floor is shallower**. A listener on one side of the layer hears a boat on the other side with a fixed loss [A: 15 dB] | **Lets** "below the layer" be a real place to go, and a towed array or a deep hunter a real answer to it. **Stops** a surface ship hearing a deep boat as easily as a shallow one. **Changes** which rung is safest: it moves with the weather and season. **Noticed by** every listener, by its own depth | None |
-| SF5 | **The reserve is her real batteries** [A; the hub's SB23] | Where a hull has a battery system of the machine model, the reserve **is its stored charge**, and hours left are charge divided by her draw: her hotel load (what is switched on) plus propulsion, which **rises with the cube of speed** [I: the usual rule for a hull's resistance at these speeds; no source opened]. A hull with no battery system (the Crawler) keeps the `Phobos_DiveEndurance` stat as now. Charging comes from her plant: surfaced, or snorkelling at periscope depth for a plant that burns fuel (SB24); a plant that needs no air charges at any rung. Her window shows the real boats' **indiscretion ratio**: the share of hours spent at periscope depth charging [S] | **Lets** a bigger battery well buy a longer silence, and a slow speed buy a much longer one. **Stops** a boat with no batteries and a burning plant staying down. **Changes** speed into a choice: creep, standard, flank, each with its noise (SF7) and its draw. **Noticed by** the reserve bar, the shedding (SF6), and every listener when she snorkels | None |
+| SF5 | **The reserve is her real batteries** [A; the hub's SB23] | Where a hull has a battery system of the machine model, the reserve **is its stored charge**, and hours left are charge divided by her draw: her hotel load (what is switched on) plus propulsion, which **rises with the cube of speed** [I: the usual rule for a hull's resistance at these speeds; no source opened]. A hull with no battery system (the Crawler) keeps the `Phobos_DiveEndurance` stat as now. Charging comes from her plant: surfaced, or snorkelling at periscope depth for a plant that burns fuel (SB24); a plant that needs no air charges at any rung. Her window shows the real boats' **indiscretion ratio**: the share of hours spent at periscope depth charging [S] | **Lets** a bigger battery well buy a longer silence, and a slow speed buy a much longer one. **Stops** a boat with no batteries and a burning plant staying down. **Changes** speed into a choice: **a slider** up to her best speed [O, card `sf-speeds`], showing as it moves the noise (SF7) and the draw each speed brings [A]. **Noticed by** the reserve bar, the shedding (SF6), and every listener when she snorkels | None |
 | SF6 | **Shedding before flat, for a boat** [A; the shared rule] | Her loads carry ranks, read by `ChargeReserveRule` as on land: **1 comforts** (galley, laundry, sauna, pool heating), **2 work** (benches, the active sonar set), **3 speed above creep**. **Kept to the last**: what blows her ballast and starts her plant. **Never shed while in use**: the air plant and scrubbers with anyone aboard, pumps while she floods. Each shed load says why on its own line, with one message; it comes back once she charges. At the floor she rises to charge: to periscope depth to snorkel if her plant burns fuel, else to the surface. **The stay-down order still overrides** [O, 10 Nov 2026], with its price | **Lets** her never be flattened by surprise. **Stops** the crew losing the means to surface. **Noticed by** the crew's comforts and moods, her window | None: protective |
 | SF7 | **Rig for quiet** [A; the hub's SB16] | An order that sheds by **noise** instead of by charge: the same ranked loads, a second rank on each, its **quiet rank**, so the workshop, galley and laundry stop first and the plant is held low. It also holds her to creep speed. Comes off by the same order | **Lets** comfort be traded for not being found, in one press. **Stops** nothing. **Noticed by** the sums (SF8): her source level falls; and by the crew, who eat cold food | None |
 
@@ -126,7 +126,7 @@ source level of any real boat was opened, and none is to be quoted.
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
 | SF18 | **Hull parts map to compartments** [A] | Each compartment of her plan (a Def of rooms that close) names the hull parts outside it, by Vehicle Framework's component keys. A hit on a part outside lands, **closed**, on the things the ledger lists in that compartment [the ledger: [rooms that close](rooms-that-close.md)]; **open**, on the real things there at once (SB74). Only explosions reach a hull that is under, at half strength [C: as now] | **Lets** a fight at sea leave marks the crew lives with. **Stops** closing her wiping damage away. **Noticed by** the sick bay, the repair crews, her window's cutaway | With SB63 |
-| SF19 | **Flooding, deeper is worse** [A; I for the law] | A hit that breaks the pressure hull lets water in at a rate that grows with the **square root of her depth** [I: flow through a hole grows with the square root of the pressure; standard physics, no source opened]. Water is heavy: it goes onto her **trim budget** (SB15), and past it she cannot hold her rung and sinks unless she blows ballast (a loud moment, SF16). Below her damaged limit (SF3) the hull fails | **Lets** depth be a defence that turns into a danger once hit. **Stops** a holed boat staying deep. **Changes** the first order after a hit: up. **Noticed by** the trim figure, the crew | **High**: the boat and those aboard. Its own setting, **off** (SF21, `sf-flood-risk`) |
+| SF19 | **Flooding, deeper is worse** [A; I for the law] | A hit that breaks the pressure hull lets water in at a rate that grows with the **square root of her depth** [I: flow through a hole grows with the square root of the pressure; standard physics, no source opened]. Water is heavy: it goes onto her **trim budget** (SB15), and past it she cannot hold her rung and sinks unless she blows ballast (a loud moment, SF16). Below her damaged limit (SF3) the hull fails | **Lets** depth be a defence that turns into a danger once hit. **Stops** a holed boat staying deep. **Changes** the first order after a hit: up. **Noticed by** the trim figure, the crew | **High**: the boat and those aboard. Its own setting, **on** by the owner's answer (SF21, `sf-flood-risk`) |
 | SF20 | **Watertight doors** [A] | A compartment can be **shut off**. The order first calls everyone out and waits [A]; **"shut now"** shuts it with anyone still inside, with a warning, as an extreme decision [O, 10 Nov 2026: extreme decisions have their full price]. A shut compartment floods by itself and stops adding to her trim beyond its own volume | **Lets** a crew save their boat at a cost. **Stops** one hole sinking her. **Changes** who is sent where in a fight. **Noticed by** moods (a shipmate left behind), the log | Part of SF19's setting |
 
 **Komsomolets is the lesson for the chain** [S]: a fire in her after compartments in 1989; she surfaced and stayed afloat about five
@@ -141,7 +141,7 @@ the repository's rule, each new setting is reported to the owner when it is buil
 | # | Setting (as the settings window would say) | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- | --- |
 | SF21 | "Boats can be trapped under ice" | Air and charge while no thin ice is in reach; warned by the window's ice figure and the reserve | Moderate | On |
-| SF21 | "Hulls can flood and be lost below their depth" | The boat and those aboard, at once if past the limit; warned by the hull's health and the trim figure | High | **Off**, by the rule (`sf-flood-risk`) |
+| SF21 | "Hulls can flood and be lost below their depth" | The boat and those aboard, at once if past the limit; warned by the hull's health and the trim figure | High | **On** [O, card `sf-flood-risk`: "On by default, but the player can disable if they so choose, especially within the setup wizard"]. So it is asked in [the setup wizard](first-load-setup-wizard.md) too, where a mod brings submarines, as the computers kit's heat setting is |
 | | Finding by sums, the ladder, shedding | Nothing of themselves: they decide who knows, not what is lost | None | No switch |
 
 ## Other factions' boats, by the vehicle rule
@@ -206,8 +206,8 @@ flowchart TD
     I1 --> H1
 ```
 
-Which kit goes first is the card `sf-first`; the agent's lean is the ladder, because it is small, changes nothing for existing boats,
-and the finding sums need a rung's metres for the layer.
+**The ladder goes first** [O, card `sf-first`, the agent's lean]: it is small, changes nothing for existing boats, and the finding sums
+need a rung's metres for the layer. It still waits for the owner's go.
 
 ## Generations ahead
 
@@ -224,17 +224,18 @@ tile depths, sea ice and weather, and the knowledge kit's adapter.
 
 ## The cards
 
-All seven are in `config/decisions.json`, ids starting `sf-`, with the agent's lean.
+**All seven were answered by the owner on the Decisions page, 16 Dec 2026**, and removed from `config/decisions.json`. Every option
+offered is kept here.
 
-| Card | Options | The agent's lean |
-| --- | --- | --- |
-| **`sf-sea-depth`**: the game's sea is at most 500 m deep | Use the game's depths as the Terrain tab shows them; scale them to real oceans (×8, so 4,000 m at most); depth from distance to the coast instead | **The game's depths**: players can already read them, and any rescale would contradict the tab |
-| **`sf-first`**: which kit first | The ladder and the batteries; finding by sums; both together | **The ladder** |
-| **`sf-finding-detail`**: how much of the sonar equation | Decibels with sea, shipping, layer and ice; decibels with the sea only; a simple noise-times-closeness meter | **Decibels in full**: each term is a choice a player can make |
-| **`sf-crew-knows`**: what the player is told of being found | Only what a crew could know, plus an estimate of their own noise; tell the player whenever she is found | **Only what a crew could know** |
-| **`sf-flood-risk`**: flooding and the hull limit | Off by default, as the rule for high risks says; on, as the owner chose for the sea on 4 Dec 2026 | **Off**, by the rule |
-| **`sf-coasters`**: the coasters found by the same sums | Yes, replacing "within a tile"; no, they keep their rule | **Yes**: one rule for every vessel |
-| **`sf-speeds`**: speed as an order at sea | Three speeds (creep, standard, flank); a slider; none, speed stays Vehicle Framework's | **Three speeds** |
+| Card | Options | The agent's lean | The owner chose [O] |
+| --- | --- | --- | --- |
+| **`sf-sea-depth`**: the game's sea is at most 500 m deep | Use the game's depths as the Terrain tab shows them; scale them to real oceans (×8, so 4,000 m at most); depth from distance to the coast instead | **The game's depths**: players can already read them, and any rescale would contradict the tab | **"The game's depths, as the Terrain tab shows them"** |
+| **`sf-first`**: which kit first | The ladder and the batteries; finding by sums; both together | **The ladder** | **"The depth ladder and batteries first"** |
+| **`sf-finding-detail`**: how much of the sonar equation | Decibels with sea, shipping, layer and ice; decibels with the sea only; a simple noise-times-closeness meter | **Decibels in full**: each term is a choice a player can make | **"Decibels in full: sea, shipping, rain, ice and the layer"** |
+| **`sf-crew-knows`**: what the player is told of being found | Only what a crew could know, plus an estimate of their own noise; tell the player whenever she is found | **Only what a crew could know** | **"Only what a crew could know, plus their own noise"** |
+| **`sf-flood-risk`**: flooding and the hull limit | Off by default, as the rule for high risks says; on, as the owner chose for the sea on 4 Dec 2026 | **Off**, by the rule | **"On by default, but the player can disable if they so choose, especially within the setup wizard."** Against the lean |
+| **`sf-coasters`**: the coasters found by the same sums | Yes, replacing "within a tile"; no, they keep their rule | **Yes**: one rule for every vessel | **"Yes, one rule for every vessel"** |
+| **`sf-speeds`**: speed as an order at sea | Three speeds (creep, standard, flank); a slider; none, speed stays Vehicle Framework's | **Three speeds** | **"A slider"**: against the lean |
 
 ## Who chose what
 
@@ -242,7 +243,9 @@ All seven are in `config/decisions.json`, ids starting `sf-`, with the agent's l
   vessel; depth as a ladder in data; built on the existing submersibles code, the machine model's batteries and the radar's picture;
   every mechanic for enemy boats. **Earlier, kept here:** design every submarine mechanic for enemy submarines and never show what the
   crew could not know (10 Nov 2026); extreme decisions have their full price (10 Nov); honest data, not dice (9 Dec); stored charge never
-  flattened by surprise (9 Dec); a deep-diving hull like Komsomolets among the generations (15 Dec).
+  flattened by surprise (9 Dec); a deep-diving hull like Komsomolets among the generations (15 Dec). **By card, 16 Dec 2026:** the
+  game's depths; the ladder first; decibels in full; only what a crew could know; flooding on, and in the setup wizard; the coasters by
+  the same sums; speed by a slider.
 - **The agent's, for the owner to revise:** everything marked [A]: the rung figures (18, 50, 200 m; 20 m keel clearance); the dive rate;
   the layer's formula and its 15 dB; the cube law for propulsion; the shed and quiet ranks; every decibel figure; 30 km a tile for sonar;
   six hours of lasting; three looks before a ping; the seven cards' leans; the order of building.
@@ -257,8 +260,8 @@ All seven are in `config/decisions.json`, ids starting `sf-`, with the agent's l
   the surface's bounce.
 - **The world map has no currents, temperature with depth or salinity**: the layer is a stand-in from wind and season.
 - **How another faction's boat decides** (which rung, when to quiet, when to ping beyond SF10) is not designed (SB58).
-- **Vehicle Framework caravans have one speed**: three speeds at sea (`sf-speeds`) need our own hold on a caravan's speed, which is
-  untried.
+- **Vehicle Framework caravans have one speed**: the slider at sea (`sf-speeds`) needs our own hold on a caravan's speed, which no
+  code of ours has done yet.
 - **Ice thickness by Stefan's law** has not been tried against the game's temperatures.
 - **The game's weather far from loaded maps** is only the backbone's rain [C]; elsewhere rain is left out, by the rule's own exception.
 
