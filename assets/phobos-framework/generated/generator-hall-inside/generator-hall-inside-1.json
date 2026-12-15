@@ -1,0 +1,51 @@
+{
+  "file": "generator-hall-inside-1.png",
+  "sha256": "44ab01b0007f60c83dd6c42a38d4acaaff3a34b9a5a11a3e97862ee2b8efdf6d",
+  "date": "2026-12-16T03:23:10",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of THREE SQUARE CLOSE-UP PIECES of one generator hall, each a single floor tile seen from straight above. Image 1 is our approved generator hall from the same game: these are close-ups of its own engine, generator and switch cabinet, so match its camera, outline weight, shading, colours and materials exactly; do not draw the whole hall.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE SQUARE OBJECTS in 3 equal columns in one row. Each object is a square, centred in its own column, fills about 80 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a section of the ENGINE seen from above: dark grey cast iron, TWO square cylinder head covers side by side with four bolts each, a thick black exhaust pipe running up from one of them, and a thin rail of worn grey steel along one edge. MIDDLE: the END OF THE GENERATOR seen from above: a round drum end painted muted industrial blue, ringed with cooling slots, a steel shaft hub in its centre, and a heavy coupling flange of grey steel at one edge. RIGHT: a SWITCH CABINET seen from above: a square grey steel cabinet with a flat top, a raised lip round its edge, two closed door edges along one side and a short black cable duct leaving it.\n\nMaterials: dark cast iron, worn grey steel, muted industrial blue paint, one small faded safety-yellow band.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, fire, glow, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps, loose cables or tools. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/generator-hall-inside-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1193,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 489
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2565
+  },
+  "cost_usd": 0.0492,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 40.8,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+      "sha256": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+      "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: these three pieces are close-ups of its own engine, generator and switch cabinet; match its camera, outline weight, shading, colours and materials; do not draw the whole hall"
+    }
+  ]
+}
