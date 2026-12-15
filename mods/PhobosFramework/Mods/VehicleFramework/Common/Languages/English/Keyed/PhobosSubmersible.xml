@@ -61,4 +61,23 @@
   <PhobosSubmersible_UpCrew>{VEHICLE} came up because nobody aboard can work it.</PhobosSubmersible_UpCrew>
   <PhobosSubmersible_UpPart>{VEHICLE} had to surface: its {PART} is too badly damaged to stay under.</PhobosSubmersible_UpPart>
   <PhobosSubmersible_UpShallow>{VEHICLE} ran into shallow water and had to surface.</PhobosSubmersible_UpShallow>
+  <!-- The depth ladder (Framework 0.729.0; docs/development/submarine-finding-and-depth.md, SF1 to SF3). -->
+  <PhobosSubmersible_GizmoDepth>Depth: {RUNG}</PhobosSubmersible_GizmoDepth>
+  <PhobosSubmersible_GizmoDepthGoing>going to {RUNG}</PhobosSubmersible_GizmoDepthGoing>
+  <PhobosSubmersible_GizmoDepthDesc>Choose the depth to hold. Each depth allows different things: masts and sending only near the surface, launching only at launch depth, and the deepest is the quietest. How deep it can go here depends on the sea's floor, which the world map's Terrain tab shows as the tile's elevation, and on how sound its pressure hull is. It changes depth at its own rate, and can be seen from the moment it rises above the depths that hide it.</PhobosSubmersible_GizmoDepthDesc>
+  <PhobosSubmersible_RungOption>{RUNG}, {DEPTH} m</PhobosSubmersible_RungOption>
+  <PhobosSubmersible_RungOptionRefused>{OPTION}: {WHY}</PhobosSubmersible_RungOptionRefused>
+  <PhobosSubmersible_PhaseGoingTo>Going to {RUNG}, {DEPTH} m</PhobosSubmersible_PhaseGoingTo>
+  <PhobosSubmersible_PhaseAtRung>At {RUNG}, {DEPTH} m</PhobosSubmersible_PhaseAtRung>
+  <PhobosSubmersible_PhaseFollowed>{STATE}, and being followed</PhobosSubmersible_PhaseFollowed>
+  <PhobosSubmersible_ToldGoingTo>{VEHICLE} is going to {RUNG}, {DEPTH} m.</PhobosSubmersible_ToldGoingTo>
+  <PhobosSubmersible_ToldAtRung>{VEHICLE} is holding {RUNG}, {DEPTH} m.</PhobosSubmersible_ToldAtRung>
+  <PhobosSubmersible_RefuseAtRung>{VEHICLE} is already at {RUNG}, or going there.</PhobosSubmersible_RefuseAtRung>
+  <PhobosSubmersible_RefuseRungFloor>The sea here is about {FLOOR} m deep: too shallow for {VEHICLE} to hold {RUNG} with water to spare under its keel.</PhobosSubmersible_RefuseRungFloor>
+  <PhobosSubmersible_RefuseRungHull>{VEHICLE}'s pressure hull can take only about {LIMIT} m as it is now, too little for {RUNG}. Mend it first.</PhobosSubmersible_RefuseRungHull>
+  <PhobosSubmersible_RefuseSettleTooDeep>The floor here is about {FLOOR} m down, deeper than {VEHICLE} can go as it is now (about {LIMIT} m), so it cannot reach the bottom.</PhobosSubmersible_RefuseSettleTooDeep>
+  <PhobosSubmersible_UpToRung>{VEHICLE} rose to {RUNG}. {WHY}</PhobosSubmersible_UpToRung>
+  <!-- Finding by sums (Framework 0.729.0; SF8, SF14). -->
+  <PhobosSubmersible_OwnNoise>A typical listening array would hear it within about {KM} km now.</PhobosSubmersible_OwnNoise>
+  <PhobosSeaFinding_Heard>{LISTENER}'s listening array hears a vessel to the {DIRECTION}.</PhobosSeaFinding_Heard>
 </LanguageData>

@@ -4,6 +4,52 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.729.0] - 2026-12-16 - Draft
+
+Part F of the strategic submarine the owner opened for building on 16 Dec 2026 (docs/development/submarine-finding-and-depth.md): depth
+as a ladder in data (SF1 to SF3), and finding any vessel by sums as a world service (SF4, SF8 to SF12, SF14, SF17), with the dice gone
+from spotting and from a hunter's ping. No hull of ours names a ladder yet, so the Seabed Crawler and the test hull dive as before. No
+setting is new.
+
+### Added
+
+- **A submarine can hold one of several depths, each allowing different things.** A boat with a depth ladder gets a Depth button
+  listing its depths (on the surface, periscope depth, launch depth, deep, or whatever its ladder holds), each greyed with its reason
+  where it cannot be held. How deep it can go depends on the sea's floor, which the world map's Terrain tab already shows as the tile's
+  elevation, with water to spare under its keel, and on how sound its pressure hull is: a damaged hull cannot go as deep, and rises by
+  itself to a depth it can take, saying why.
+- A boat changes depth at its own rate, so going deep takes longer than going to periscope depth. A boat whose floor is deeper than its
+  hull can go cannot settle on the bottom there.
+- Boats at sea on the world map can now be heard. Once an hour, every listening array at sea listens for every boat of another side,
+  by the boat's noise, the water between, the sea's own noise (rougher seas, ice cracking and other ships hide a boat) and the
+  listener's hearing. Your crew is told when their array hears a vessel, and in which direction, but not how far: a listening array
+  gives no range.
+- A submarine's caravan line says how far a typical listening array would hear it now, so you can judge how quiet you are. Your crew
+  is never told when someone else hears them.
+
+### Changed
+
+- Spotting a submarine on a map no longer depends on luck. Each look, everyone who can see it adds to how exposed it is, most from
+  right above it and more while it moves; looks in which nobody sees it let that fade, and it is spotted when it is fully exposed.
+- Another side's hunting boat no longer pings at random: it pings after holding something hostile within reach for about half a
+  minute.
+
+### For modders
+
+- For modders: Phobos.Framework.Sea.PhobosDepthLadderDef lists rungs shallowest first (key, label, depthMetres, hidden, masts, launch),
+  with keelClearanceMetres, diveToRung and chestDeepRungs; Phobos_DepthLadder_Patrol is the first. CompProperties_PhobosSubmersible gains
+  depthLadder, testDepthMetres, diveRateMetresPerSecond, pressureHullPart, underDepthMetres (the two-rung default's depth, 10 m),
+  sourceLevelDb, exposurePerLook, exposureFade and seenToMetres; its spotChance, and CompProperties_PhobosSonar's crewPingChance, are no
+  longer read (crewPingLooks replaces it). CompProperties_PhobosListening gains arrayGainDb and thresholdDb. SeaFloor.AtTile reads a
+  tile's depth. SeaFinding takes hosts of vessels, listeners and hearers (AddVessels, AddListeners, AddHearer), and notes each hearing in
+  the knowledge kit by the new way PhobosFramework_WayHeardAtSea. The sums are the game-free DepthLadderRule and FindingRule.
+
+### Save compatibility
+
+- Safe to add and to remove. Two new saved keys on a submersible, PhobosDiveRung and PhobosDiveRungTarget; a save made before them
+  reads its rung from the old phase, which is still saved. A boat whose ladder has lost the rung it was on comes back to the surface,
+  with one line in the log. Hearings are facts of the knowledge kit, saved under its own keys.
+
 ## [0.728.0] - 2026-12-16 - Draft
 
 One setting is new: **People live on in resting places** (General, Performance; on by default). Slice 2 of

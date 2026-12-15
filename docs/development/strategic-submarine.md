@@ -240,7 +240,7 @@ kind is about four times as long as ours is drawn [S].
 
 ## Part F: depth, being found, being hit (SB38 to SB42)
 
-**Its own record: [depth, being found and being hit](submarine-finding-and-depth.md)** (15 Dec 2026, design only, SF1 to SF24, seven
+**Its own record: [depth, being found and being hit](submarine-finding-and-depth.md)** (15 Dec 2026; the ladder and finding by sums built in Framework 0.729.0, the rest on sf- cards; SF1 to SF24, seven
 `sf-` cards): the depth ladder in data and the reserve from real batteries, finding any vessel by the sonar equation as a world service
 of the Framework, the one picture of contacts, and damage by compartment. It found that **the game's sea is never deeper than 500
 metres** [C], which bears on generation 2's deep-diving hull. **The owner answered its seven cards on 16 Dec 2026**: the game's

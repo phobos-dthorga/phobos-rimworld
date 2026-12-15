@@ -26,6 +26,10 @@ public class CompProperties_PhobosListening : VehicleCompProperties
     public float stillBoatShare = 0.5f;
     /// <summary>How many quiet looks in a row, about four seconds each, before new movement is reported again. Keeps one contact stopping and starting from repeating the news.</summary>
     public int quietLooksToReport = 3;
+    /// <summary>The array's gain at sea on the world map, in dB, for the sums of finding (Framework 0.729.0; SF8; authored).</summary>
+    public float arrayGainDb = 15f;
+    /// <summary>Its detection threshold there, in dB, before the listener's hearing (authored).</summary>
+    public float thresholdDb = 14f;
 
     public CompProperties_PhobosListening() => compClass = typeof(CompPhobosListening);
 }
@@ -47,7 +51,7 @@ public class CompPhobosListening : VehicleComp
     float FittedRange => Vehicle.GetStatValue(ListeningDefOf.Phobos_ListeningRange);
 
     /// <summary>The best hearing of anyone aboard who is awake and up: the game's own hearing capacity, so deafness, ear injuries and bionic ears all count.</summary>
-    float BestHearing()
+    public float BestHearing()
     {
         float best = 0f;
         foreach (Pawn pawn in Vehicle.AllPawnsAboard)

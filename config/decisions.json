@@ -234,6 +234,168 @@
       "why": "It gives the operator a reason to matter without ever holding word from home back, and the desk call (RadioDeskCall) already exists to fetch them.",
       "from": "docs/development/submarine-signals.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "sf-batteries-host",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "A submarine's reserve from its real batteries, shedding before flat and rig for quiet: build them with her plant, or sooner on a stand-in hull?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF5 to SF7 and SF24. Framework 0.729.0 built the depth ladder and finding by sums. The reserve from real batteries, shedding before the battery is flat, and the order to rig for quiet need a hull with a battery system and a plant that charges it; no hull of ours has both. What charges her, and at which depth, is her plant's (SB24, fire needs air), and the Typhoon-like hull is being built now by another session.",
+      "options": [
+        {
+          "id": "with-plant",
+          "label": "With her plant (Part C)",
+          "detail": "Built when her generators and batteries exist, so a chemfuel plant charges only surfaced or snorkelling. Nothing for players until then."
+        },
+        {
+          "id": "test-hull-now",
+          "label": "Now, on the test hull",
+          "detail": "The test hull gets a battery system of the machine model, and these three are built on it first; her plant reuses them later."
+        },
+        {
+          "id": "crawler-now",
+          "label": "Now, on the Seabed Crawler",
+          "detail": "Built on the Crawler, which is out of view in colonies that never started it, so few players see it."
+        }
+      ],
+      "lean": "with-plant",
+      "why": "Her plant decides when and where she charges; built on a stand-in, the charging rule would be guessed and then redone."
+    },
+    {
+      "id": "sf-speed-hold",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "Speed at sea is a slider, as you chose. Vehicle Framework gives a caravan one speed: how should the slider reach the world map?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF5 and your answer to sf-speeds. On a map our vehicles already have a speed cap the slider can use. On the world map a caravan moves at Vehicle Framework's one speed, and nothing of ours holds it yet.",
+      "options": [
+        {
+          "id": "patch-caravan-speed",
+          "label": "A small patch on the caravan's speed",
+          "detail": "A Harmony postfix on Vehicle Framework's caravan speed, only for a caravan holding a boat with a slider; the slider means the same on a map and at sea."
+        },
+        {
+          "id": "maps-only",
+          "label": "The slider on maps only",
+          "detail": "On the world map she runs at her best speed, and the sums read her as at best speed while under way."
+        },
+        {
+          "id": "steps-at-sea",
+          "label": "Three steps at sea, the slider on maps",
+          "detail": "Creep, standard and flank on the world map, through the same patch; any speed on a map."
+        }
+      ],
+      "lean": "patch-caravan-speed",
+      "why": "A slow, quiet crossing is the reason for the slider, and it is on the world map that crossings happen."
+    },
+    {
+      "id": "sf-radio-rows",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "The coasters as vessels of the finding service, and sonar's bearings drawn on the radar's plot with a fix from two bearings: build them next?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF11 (shipping noise from the coasters), SF13 (one picture of contacts) and your answer to sf-coasters. Both live in D'thorga Signals and Society (the coasters and the radar plot are there), which the Part G session is changing now. BearingRule would move to the Framework, and the Radio keep calling it there.",
+      "options": [
+        {
+          "id": "next",
+          "label": "Next, once Part G's work is in",
+          "detail": "Built in Signals and Society straight after the VLF work is committed."
+        },
+        {
+          "id": "with-window",
+          "label": "With her window (SB8)",
+          "detail": "Built when the strategic boat's own window exists, which shows her bearings without Signals and Society."
+        }
+      ],
+      "lean": "next",
+      "why": "Both are small, and the coasters are the screen every boat hides behind: until they are vessels, a sea lane hides nothing."
+    },
+    {
+      "id": "sf-ice-and-moments",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "Under the ice and loud moments: build being trapped under ice, thin ice, ice thickness and loud moments next, for any submersible?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF15 and SF16. Built: the sea's noise under ice is the ice cracking, louder in the cold. Not built: nothing in the air finds a boat under sea ice; she cannot raise a mast or launch until she comes up through thin ice; ice thickness by Stefan's law; and loud moments (a launch, a ping, ice breaking, blowing ballast) adding to her noise for a look. Its setting \"Boats can be trapped under ice\" would start on (Moderate).",
+      "options": [
+        {
+          "id": "next",
+          "label": "Next, for any submersible",
+          "detail": "Built on the world map for every submersible, with the setting."
+        },
+        {
+          "id": "with-tubes",
+          "label": "With her tubes and plant",
+          "detail": "Built with Part H, since a launch and her ballast are hers."
+        }
+      ],
+      "lean": "next",
+      "why": "The ice is the world's, not hers, and the rule for it is built and tested."
+    },
+    {
+      "id": "sf-map-told",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "On a map, a submarine's own side is told \"has been spotted\" when watchers spot it. Keep that message?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF14 and your answer to sf-crew-knows (only what a crew could know, plus their own noise). On the world map the crew is now told nothing when someone hears them. On a map, the old message still comes whenever watchers spot the hull, and its inspect line says \"being followed\".",
+      "options": [
+        {
+          "id": "crew-only",
+          "label": "Only what a crew could know",
+          "detail": "Told only when seen going down, hit, or after its own ping; the inspect line drops \"being followed\"."
+        },
+        {
+          "id": "keep",
+          "label": "Keep it",
+          "detail": "On a map her crew can see the watchers turn their guns on her, so the message is fair."
+        }
+      ],
+      "lean": "crew-only",
+      "why": "Your answer to sf-crew-knows says only what a crew could know; a quiet watcher gives no sign."
+    },
+    {
+      "id": "sf-being-hit-host",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "Being hit (compartments, flooding worse with depth, watertight doors) and its two settings: build them with her rooms, or sooner with the whole hull as one compartment?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF18 to SF21. Built: the flow law (water through a hole grows with the square root of depth). Not built: hull parts mapped to compartments, flooding onto her trim, watertight doors, and the settings \"Hulls can flood and be lost below their depth\" (on, by your answer to sf-flood-risk, and in the setup wizard) and \"Boats can be trapped under ice\".",
+      "options": [
+        {
+          "id": "with-rooms",
+          "label": "With her rooms",
+          "detail": "Built when her compartments exist, from rooms that close on the Typhoon-like hull."
+        },
+        {
+          "id": "one-compartment-now",
+          "label": "Now, the hull as one compartment",
+          "detail": "Every submersible floods as one space, deeper faster; doors come with her rooms."
+        }
+      ],
+      "lean": "with-rooms",
+      "why": "One compartment gives little but sinking; the doors and the choices they force are the point."
+    },
+    {
+      "id": "sf-measure",
+      "asked": "2026-12-16",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "question": "Measure the finding service's hour on your world with a recording (asked first, after a save)?",
+      "context": "docs/development/submarine-finding-and-depth.md, SF23. The service sums each listener against each vessel within its reach once a game hour; the estimate is under a hundred sums an hour, unmeasured. Today its vessels are only vehicle caravans at sea; the coasters join with sf-radio-rows.",
+      "options": [
+        {
+          "id": "after-coasters",
+          "label": "Once the coasters are vessels",
+          "detail": "Recorded when the region's coasters are part of it, the case that matters."
+        },
+        {
+          "id": "now",
+          "label": "Now",
+          "detail": "Recorded now, with what is at sea today."
+        },
+        {
+          "id": "not-needed",
+          "label": "Not needed",
+          "detail": "Left unmeasured: the work is small and hourly."
+        }
+      ],
+      "lean": "after-coasters",
+      "why": "Until the coasters join, there are almost no vessels to sum, so a recording would show nothing."
     }
   ]
 }

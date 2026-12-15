@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Framework 0.729.0 (SF12 of docs/development/submarine-finding-and-depth.md): a listener at sea heard a vessel, by the sums of finding. The
+       fact holds the bearing in degrees and the signal excess in dB as its detail, and is replaced at each hearing. Six hours [A, authored]:
+       once she is not heard again, the side that heard her knows only where she was. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayHeardAtSea</defName>
+    <label>heard at sea</label>
+    <description>A listener of theirs at sea heard the vessel: her noise carried through the water, over the sea's own.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>6</lastsHours>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+</Defs>

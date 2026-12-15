@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
@@ -31,8 +32,11 @@ public class CompProperties_PhobosSonar : VehicleCompProperties
     public float givenAwaySeconds = 60f;
     /// <summary>How long what a ping found stays drawn on the map while the boat is selected.</summary>
     public float showSeconds = 10f;
-    /// <summary>The chance per look, about every four seconds, that a crew other than the player's pings while hunting.</summary>
+    /// <summary>No longer read (Framework 0.729.0: a hunter pings by a rule, never a roll; SF10); kept so an older Def that sets it still loads.</summary>
     public float crewPingChance = 0.15f;
+    /// <summary>How many looks in a row, about four seconds each, a crew other than the player's holds something hostile within reach
+    /// before it pings (Framework 0.729.0; SF10; authored: six, near the old chance's every 6.7 looks).</summary>
+    public int crewPingLooks = 6;
     /// <summary>Plays at the boat with every ping, whoever sends it: a ping is no secret. Null for silence.</summary>
     public SoundDef? pingSound;
     /// <summary>The ping button's picture.</summary>
@@ -159,8 +163,15 @@ public class CompPhobosSonar : VehicleComp
         if (!under || !Ready) return;
         float range = Range;
         if (range <= 0f) return;
-        if (SonarRule.CrewPingsNow(under, Ready, HostileWithin(range), Rand.Value, Props.crewPingChance)) Ping();
+        bool hostile = HostileWithin(range);
+        looksInDoubt = hostile ? looksInDoubt + 1 : 0;
+        if (!FindingRule.PingsNow(looksInDoubt, Props.crewPingLooks, hostile)) return;
+        looksInDoubt = 0;
+        Ping();
     }
+
+    // How many looks in a row a hunting crew has held something hostile within reach (SF10). Not saved: it counts again after a load.
+    int looksInDoubt;
 
     public override void CompTickRare()
     {

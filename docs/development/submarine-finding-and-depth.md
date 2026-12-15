@@ -1,15 +1,23 @@
 # Depth, being found and being hit: Part F of the strategic submarine (15 Dec 2026)
 
-**Status (16 Dec 2026):** design only; nothing is built, and every slice waits for the owner's go. It is Part F (SB38 to SB42) of
-[the strategic submarine](strategic-submarine.md) and two of its slices: **"Depth as a ladder; the reserve from real batteries"**
-and **"Finding a vessel by sums; one picture of contacts"**. Rows SF1 to SF24. **The owner answered all seven cards on 16 Dec 2026**
-([the cards](#the-cards)): five as the agent leaned, and two not: **flooding starts on**, and **speed is a slider**.
+**Status (16 Dec 2026):** **built in Framework 0.729.0:** the depth ladder in data (SF1 to SF3), and finding any vessel by sums as a world
+service (SF8, SF11, SF12, SF17), with the layer (SF4), the crew's own-noise estimate (SF14) and the dice gone from on-map spotting and a
+hunter's ping (SF9, SF10); SF22 is counted. **Not built, each with a card in `config/decisions.json`:** the reserve from real batteries,
+shedding and rig for quiet (SF5 to SF7, SF24, card `sf-batteries-host`), speed by a slider on the world map (`sf-speed-hold`), the
+coasters as vessels and the one picture of contacts (SF11's coasters, SF13, `sf-radio-rows`), under the ice and loud moments (SF15,
+SF16, `sf-ice-and-moments`), what a crew is told on a map (SF14's map side, `sf-map-told`), being hit and its settings (SF18 to SF21,
+`sf-being-hit-host`) and the measurement (SF23, `sf-measure`). [What is built](#what-is-built) says what each row became. The owner
+opened the strategic submarine for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod
+as feature-complete as soon as possible"). It is Part F (SB38 to SB42) of [the strategic submarine](strategic-submarine.md) and two of
+its slices: **"Depth as a ladder; the reserve from real batteries"** and **"Finding a vessel by sums; one picture of contacts"**. Rows
+SF1 to SF24. **The owner answered all seven design cards on 16 Dec 2026** ([the cards](#the-cards)): five as the agent leaned, and two
+not: **flooding starts on**, and **speed is a slider**.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
 game's 1.7 build from the decompile in `.local/`, or our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
 inference.
 
-**The owner's brief, 15 Dec 2026 [O]:** write Part F's record, research and record only, build nothing. "Kits built as we go": finding a
+**The owner's brief, 15 Dec 2026 [O]:** write Part F's record before any build; the go for the whole boat came on 16 Dec 2026. "Kits built as we go": finding a
 vessel as **a game-free world service for any vessel** (ours, other factions' boats, generation 2's deep-diving hull), and **depth as a
 ladder in data**, both on the existing submersibles code, the machine model's batteries and the radar's picture of contacts. Every
 mechanic works for enemy boats.
@@ -23,8 +31,9 @@ mechanic works for enemy boats.
   the game gives it, her gift becomes "she reaches the floor of every sea, and lies beneath every hunter's limit", not "she goes where
   no sea is". **That is the first card** (`sf-sea-depth`); the agent's lean keeps the game's depths, because players can read them on the
   Terrain tab.
-- **Most deep sea is between about 150 and 500 metres** [I: the game cubes its elevation noise before scaling it, so the values crowd
-  toward the bottom of the range; not measured on a world]. The Typhoon-inspired boat's 400-metre test depth [S] fits the deeper tiles
+- **Half the owner's sea is deeper than 233 metres** [C: counted on 16 Dec 2026 from the owner's save PG2, SF22; table in
+  [what is built](#what-is-built)]. The inference before it (most deep sea between 150 and 500 m) was near: a quarter is shallower than
+  121 m, a tenth deeper than 422 m. The Typhoon-inspired boat's 400-metre test depth [S] fits the deeper tiles
   only. `query-save.py` should count a real world's sea depths before any figure is fixed (SF22).
 - **No dice anywhere** (the shared rule, "honest data, not dice"). The submersibles code rolls today: on-map spotting is
   `Rand.Chance` each look [C: `CompPhobosSubmersible.Watch`], and a hunting boat's ping is a roll [C: `SonarRule.CrewPingsNow`]. Both
@@ -222,6 +231,45 @@ need a rung's metres for the layer. It still waits for the owner's go.
 game-free; a game needs a list of vessels and listeners and a sea's noise for a place and hour. What is RimWorld's own: reading
 tile depths, sea ice and weather, and the knowledge kit's adapter.
 
+## What is built
+
+| Slice | Version | Rows | What it is, and what differs from the design |
+| --- | --- | --- | --- |
+| 1. The ladder | Framework 0.729.0 | SF1, SF2, SF3 | `DepthLadderRule` (game-free, tested) and `PhobosDepthLadderDef` in the Framework's core; `SeaFloor.AtTile` reads a tile's depth from its elevation, and for a tile of land (a coast) the shallowest sea beside it, else 30 m for a lake [A]. `CompPhobosSubmersible` reads the ladder: a Depth button for a hull of more than two rungs, a dive rate in metres a second, a test depth times the pressure hull's health, and a hull that rises by itself when the floor or its damage no longer allow its rung. **Differs:** chest-deep water allows the first `chestDeepRungs` rungs (2: the surface and the first under), since the game holds no depth for it [A]; a move broken off part way starts again from its deeper rung going up and its shallower going down, so it never arrives early [A]. `Phobos_DepthLadder_Patrol` is SF2's ladder; no hull names it yet (the strategic hull will, with a test depth of 400 m) |
+| 2. Finding by sums | Framework 0.729.0 | SF4, SF8, SF11, SF12, SF17 | `FindingRule` (game-free, tested; its authored figures in `FindingFigures`) and the world service `SeaFinding`, run once a game hour by `GameComponent_PhobosSeaFinding`. Hosts add vessels, listeners and hearers; the first host (`SeaFindingHosts`, in the vehicles part) gives every vehicle caravan on a sea tile, of any faction, as a vessel (a submersible by its depth and `sourceLevelDb`, 130 dB [A]; any other boat at 150 dB [A]), and every vehicle with a listening array and someone awake as a listener (`arrayGainDb` 15, `thresholdDb` 14 [A], its own noise 40 dB below its source level [A]). The sea's noise is its waves (`TileSea`), the ice cracking on sea ice, and every vessel within 6 tiles [A]. A hearing is a fact "heard at sea" (`PhobosFramework_WayHeardAtSea`, six hours), its detail the bearing and the excess. **Differs:** distances on one tile are half a tile, 15 km [A]; the listener's skill is not read yet (0), since no skill is a sonar operator's; rain is left out on the world map, by the rule's own exception; the coasters are not vessels yet (`sf-radio-rows`) |
+| 2. The crew's own noise | Framework 0.729.0 | SF14 (world map) | A submarine's caravan line reads "a typical listening array would hear it within about N km now" (15 dB, 10 dB [A]); a crew that hears a vessel is told its direction only; a side that hears ours tells the player nothing |
+| 2. No dice | Framework 0.729.0 | SF9, SF10 | On a map, spotting is an exposure: each look, each watcher who can see the hull adds `exposurePerLook` (0.1 right above it [A]) times closeness, sight and movement, a look with none fades it by `exposureFade` (a quarter [A]), and 1 spots it. A hull with a ladder is seen only to `seenToMetres` (20 m [A]); one without, at any depth, as before. Another side's hunter pings after `crewPingLooks` (6 [A]) looks in a row with something hostile within reach. **Differs:** SF10's "a bearing it cannot turn into a place" is read as "something hostile within reach", since a hunter on a map has no bearings to hold yet; SF9's sums for sound on a map wait with the plot |
+
+**SF22, the owner's sea by depth** [C: PG2, 16 Dec 2026, counted through the kit's own reader of the save index, read-only]: 218,379
+sea tiles of 590,492.
+
+| Floor | Tiles | Share | What the patrol ladder may hold there (20 m under the keel) |
+| --- | --- | --- | --- |
+| Under 38 m | 16,296 | 7.5% | The surface only |
+| 38 to 70 m | 13,844 | 6.3% | Periscope depth |
+| 70 to 220 m | 72,281 | 33.1% | Launch depth |
+| 220 to 300 m | 40,033 | 18.3% | Deep (200 m) |
+| 300 to 420 m | 53,258 | 24.4% | Deep |
+| 420 to 500 m | 22,667 | 10.4% | Deep, and the floor is beyond a 400 m test depth: she cannot settle there |
+
+So the deep rung is open on about half the sea, and a hull's 400 m limit matters only on the deepest tenth. **No figure of the ladder
+changes for it** [A]: 200 m stays the working depth.
+
+## The cards for what waits
+
+Rows not built are each a card in `config/decisions.json` (16 Dec 2026), with every option kept here as offered.
+
+| Card | Rows | Question | Options | The agent's lean |
+| --- | --- | --- | --- | --- |
+| `sf-batteries-host` | SF5, SF6, SF7, SF24 | The reserve from real batteries, shedding before flat and rig for quiet need a hull with a battery system and a plant, and no hull of ours has both. When are they built? | With the strategic hull's plant (Part C); now, on the test hull given a battery system; now, on the Seabed Crawler | **With her plant**: what charges her, and at which depth, is her plant's (SB24), and her hull is being built now |
+| `sf-speed-hold` | SF5 | Speed is a slider (your answer). Vehicle Framework gives a caravan one speed. How does the slider reach the world map? | A small Harmony patch on Vehicle Framework's caravan speed, for a boat with a slider only; the slider on maps only, with the world map at her best speed; three steps on the world map and the slider on maps | **The patch**: the slider then means the same on both, and a slow crossing is the whole point of it |
+| `sf-radio-rows` | SF11 (coasters), SF13 | The coasters as vessels, and sonar's bearings on the radar's plot with fixes from two bearings, live in D'thorga Signals and Society, which the Part G session is changing now. When? | Next, in Signals and Society once Part G's work is in, moving BearingRule to the Framework; with her window (SB8) | **Next**: both are small, and the coasters are the screen every boat hides behind |
+| `sf-ice-and-moments` | SF15, SF16 | Under the ice: the ice's noise is built. Being trapped under it, coming up through thin ice, the ice's thickness, and loud moments (a launch, a ping, ice breaking, blowing ballast) are not. When? | Next, for any submersible, with the setting "Boats can be trapped under ice" (on); with her tubes and plant, since a launch and her ballast are hers | **Next, for any submersible**: the ice is the world's, and the rule is ready |
+| `sf-map-told` | SF14 (maps) | On a map, the boat's own side is still told "has been spotted" when watchers spot it. Keep it? | Keep it: on a map the crew can see the watchers turn on them; only what a crew could know: seen going down, a hit, a ping | **Only what a crew could know**, as your answer to `sf-crew-knows` says |
+| `sf-being-hit-host` | SF18 to SF21 | Being hit (compartments, flooding worse with depth, watertight doors) and its two settings need her compartments, from rooms that close. When? | With her rooms; now, with the whole hull as one compartment for any submersible | **With her rooms**: one compartment gives little, and the doors are the point |
+| `sf-measure` | SF23 | Measure the finding service's hour on your world with a recording (asked first, after a save)? | Once the coasters are vessels; now; not needed (under a hundred sums an hour) | **Once the coasters are vessels**: until then there are almost no vessels to sum |
+
+
 ## The cards
 
 **All seven were answered by the owner on the Decisions page, 16 Dec 2026**, and removed from `config/decisions.json`. Every option
@@ -239,7 +287,7 @@ offered is kept here.
 
 ## Who chose what
 
-- **The owner (15 Dec 2026):** this record, research and record only; the two kits, built as we go; finding as a world service for any
+- **The owner (15 Dec 2026):** this record first, building after; the two kits, built as we go; finding as a world service for any
   vessel; depth as a ladder in data; built on the existing submersibles code, the machine model's batteries and the radar's picture;
   every mechanic for enemy boats. **Earlier, kept here:** design every submarine mechanic for enemy submarines and never show what the
   crew could not know (10 Nov 2026); extreme decisions have their full price (10 Nov); honest data, not dice (9 Dec); stored charge never
@@ -253,8 +301,7 @@ offered is kept here.
 
 ## Limits and unknowns
 
-- **No real world's sea depths were counted**; the 150 to 500 m spread is inferred from the generator's code (SF22: count them with
-  `query-save.py` first).
+- **One world's sea depths were counted** (SF22, the owner's PG2); another seed will differ.
 - **Decibel figures are authored.** No published source level, array gain or threshold of a real boat was opened, and none is quoted.
 - **Spherical-then-cylindrical spreading is a rough approximation** [S: DOSITS says so]; it ignores refraction, the bottom's kind and
   the surface's bounce.
@@ -269,9 +316,9 @@ offered is kept here.
 
 | # | What |
 | --- | --- |
-| SF22 | Count a real world's sea tiles by depth, from one of the owner's saves (read-only copy), with `query-save.py`; the rungs' figures follow |
-| SF23 | Measure the finding service's hour on the owner's world, with the coasters, before the boat exists |
-| SF24 | The vehicle standard's line for a ladder and a battery reserve, in `config/vehicle-standard.json`, when the first hull takes a ladder |
+| SF22 | **Done** 16 Dec 2026: [the owner's sea by depth](#what-is-built). The kit's terrain report leaves water out; a sea section there would answer it for any save |
+| SF23 | Measure the finding service's hour on the owner's world, with the coasters, before the boat exists (card `sf-measure`) |
+| SF24 | The vehicle standard's line for a ladder and a battery reserve, in `config/vehicle-standard.json`, when the first hull takes a ladder (card `sf-batteries-host`) |
 
 ## Sources
 

@@ -82,7 +82,7 @@ public static class Submersibles
     {
         List<CompPhobosSubmersible> boats = DivingBoats(caravan);
         if (boats.Count == 0) return;
-        if (boats.Any(b => DiveRule.GoingOrGone(b.Phase)))
+        if (boats.Any(b => b.Down))
         {
             string? stuck = boats.Select(b => b.SurfaceRefusal()).FirstOrDefault(r => r != null);
             if (stuck != null) Messages.Message(stuck, caravan, MessageTypeDefOf.RejectInput, historical: false);
@@ -132,6 +132,33 @@ public static class Submersibles
         };
         if (refused != null) command.Disable(refused);
         return command;
+    }
+
+    /// <summary>The depth button of a hull with more than two rungs (Framework 0.729.0; SF1): it names where the hull is and opens a list of its rungs, each
+    /// greyed with its reason where it cannot be held. Presentation only: each rung's order is the comp's own.</summary>
+    public static Command_Action RungGizmo(CompPhobosSubmersible boat)
+    {
+        string where = boat.MovingRungs
+            ? "PhobosSubmersible_GizmoDepthGoing".Translate(boat.RungLabel(boat.TargetRung).Named("RUNG")).Resolve()
+            : boat.RungLabel(boat.Rung);
+        return new Command_Action
+        {
+            defaultLabel = "PhobosSubmersible_GizmoDepth".Translate(where.Named("RUNG")).Resolve(),
+            defaultDesc = "PhobosSubmersible_GizmoDepthDesc".Translate().Resolve(),
+            icon = SystemIcons.For(boat.Down ? SurfaceIcon : DiveIcon),
+            action = () =>
+            {
+                var options = new List<FloatMenuOption>();
+                for (int i = 0; i < boat.RungCount; i++)
+                {
+                    int index = i;
+                    string label = "PhobosSubmersible_RungOption".Translate(boat.RungLabel(index).Named("RUNG"), boat.DepthOf(index).ToString("0").Named("DEPTH")).Resolve();
+                    string? refused = boat.GoRefusal(index);
+                    options.Add(refused == null ? new FloatMenuOption(label, () => boat.TryGoTo(index)) : new FloatMenuOption("PhobosSubmersible_RungOptionRefused".Translate(label.Named("OPTION"), refused.Named("WHY")).Resolve(), null));
+                }
+                Find.WindowStack.Add(new FloatMenu(options));
+            },
+        };
     }
 
     /// <summary>The dive or surface button: one look for a boat and for a caravan. Presentation only: the action is what the caller says it is.</summary>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Depth ladders (Framework 0.729.0; docs/development/submarine-finding-and-depth.md, SF1 and SF2). A submersible names one in its
+       Phobos.VehicleSystems.CompProperties_PhobosSubmersible as <depthLadder>, with its own <testDepthMetres> and <diveRateMetresPerSecond>;
+       one that names none keeps two rungs, the surface and under, as before. Rungs go shallowest first, the surface at 0 m.
+
+       The patrol ladder is the record's SF2. Its figures are authored for play [A]: 18 m and 50 m are near what is commonly said of
+       periscope and launch depth, with no source opened for either; 200 m is a working depth below the layer on most of the game's sea
+       tiles, which are never deeper than 500 m. A hull's test depth, not the ladder, is its limit. -->
+  <Phobos.Framework.Sea.PhobosDepthLadderDef>
+    <defName>Phobos_DepthLadder_Patrol</defName>
+    <label>patrol boat's depths</label>
+    <description>Surfaced, periscope depth with masts up, launch depth for the tubes, and deep, where a boat is quiet and can neither send nor launch.</description>
+    <keelClearanceMetres>20</keelClearanceMetres>
+    <diveToRung>Deep</diveToRung>
+    <rungs>
+      <li>
+        <key>Surfaced</key>
+        <label>on the surface</label>
+        <depthMetres>0</depthMetres>
+        <hidden>false</hidden>
+        <masts>true</masts>
+      </li>
+      <li>
+        <key>Periscope</key>
+        <label>periscope depth</label>
+        <depthMetres>18</depthMetres>
+        <masts>true</masts>
+      </li>
+      <li>
+        <key>Launch</key>
+        <label>launch depth</label>
+        <depthMetres>50</depthMetres>
+        <launch>true</launch>
+      </li>
+      <li>
+        <key>Deep</key>
+        <label>deep</label>
+        <depthMetres>200</depthMetres>
+      </li>
+    </rungs>
+  </Phobos.Framework.Sea.PhobosDepthLadderDef>
+</Defs>

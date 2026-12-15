@@ -69,7 +69,7 @@ for submarines inside the existing framework. The ideas it serves are in [unique
 </comps>
 ```
 
-The other optional fields are `diveSeconds`, `surfaceSeconds`, `controlFloor`, `minimumReserveShare`, `moveBurnFactor`, `rechargeFactor`, `damageThatReaches`, `damageFactor`, `alsoDeepEnough`, `divesInChestDeepWater`, `spotRange`, `spotChance`, `movingSpotFactor`, `darkSpotFloor`, `noise`, `trackedSeconds` and `staleAirPerHour`. Call `Spot()` on the comp to have something, such as sonar, find a boat.
+The other optional fields are `diveSeconds`, `surfaceSeconds`, `controlFloor`, `minimumReserveShare`, `moveBurnFactor`, `rechargeFactor`, `damageThatReaches`, `damageFactor`, `alsoDeepEnough`, `divesInChestDeepWater`, `spotRange`, `exposurePerLook`, `exposureFade`, `seenToMetres`, `movingSpotFactor`, `darkSpotFloor`, `noise`, `trackedSeconds` and `staleAirPerHour`. Call `Spot()` on the comp to have something, such as sonar, find a boat.
 
 ## What was read, and why each patch exists
 

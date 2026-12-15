@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Sea;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -53,8 +55,15 @@ public class CompProperties_PhobosSubmersible : VehicleCompProperties
     public List<string>? turretsThatFireBelow;
     /// <summary>How far away, in cells, anyone can spot a hull that is under.</summary>
     public float spotRange = 25f;
-    /// <summary>The chance per look, about every four seconds, that one watcher right above the hull spots it.</summary>
+    /// <summary>No longer read (Framework 0.729.0: spotting is an exposure, never a chance; SF9); kept so an older Def that sets it still loads.</summary>
     public float spotChance = 0.02f;
+    /// <summary>What one look by one watcher right above the hull adds to its exposure, about every four seconds; at 1 it is spotted (Framework 0.729.0;
+    /// SF9; authored: ten such looks, about forty seconds, by one watcher on top of a still hull in daylight).</summary>
+    public float exposurePerLook = 0.1f;
+    /// <summary>The share of its exposure a hull loses at a look in which nobody sees it (authored).</summary>
+    public float exposureFade = 0.25f;
+    /// <summary>For a hull with a ladder: the deepest it can be seen from above, in metres (authored: 20, periscope depth). A hull with no ladder can be seen at any depth, as before.</summary>
+    public float seenToMetres = 20f;
     /// <summary>How many times easier it is to spot on the move.</summary>
     public float movingSpotFactor = 3f;
     /// <summary>What is left of a watcher's sight on the darkest night, as a share of daylight.</summary>
@@ -71,8 +80,29 @@ public class CompProperties_PhobosSubmersible : VehicleCompProperties
     public float settledBurnFactor = 0.5f;
     /// <summary>How much of its usual noise a boat makes while settled on the bottom.</summary>
     public float settledNoiseFactor = 0.25f;
+    /// <summary>The depths this hull can hold (Framework 0.729.0; docs/development/submarine-finding-and-depth.md, SF1). None: two rungs, the surface and
+    /// <see cref="underDepthMetres"/>, as every hull had before, with no floor read.</summary>
+    public PhobosDepthLadderDef? depthLadder;
+    /// <summary>How deep the hull of a design with no ladder is while under, in metres, for what compares depths (authored: 10 m).</summary>
+    public float underDepthMetres = 10f;
+    /// <summary>The deepest it may go with its pressure hull whole, in metres; a damaged hull's limit is this times the part's health. 0: no limit of its own.</summary>
+    public float testDepthMetres;
+    /// <summary>How fast it changes depth, in metres a second. 0: a whole dive to its deepest rung takes <see cref="diveSeconds"/>, and a whole rise <see cref="surfaceSeconds"/>.</summary>
+    public float diveRateMetresPerSecond;
+    /// <summary>The key of the part whose health sets the hull's limit. None: the weakest part that keeps it trimmed.</summary>
+    public string? pressureHullPart;
+    /// <summary>How loud it is at its best speed, in dB, for the sums of finding (Framework 0.729.0; SF8; authored, no real boat's figure). Slower is
+    /// quieter by the speed law, and lying on the bottom quieter still.</summary>
+    public float sourceLevelDb = 130f;
 
     public CompProperties_PhobosSubmersible() => compClass = typeof(CompPhobosSubmersible);
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        if (depthLadder == null && underDepthMetres <= 0f) yield return "underDepthMetres must be above 0";
+        if (depthLadder is { Count: >= 2 } && testDepthMetres > 0f && testDepthMetres < depthLadder.rungs[1].depthMetres) yield return "testDepthMetres is shallower than the ladder's first rung under";
+    }
 }
 
 /// <summary>
@@ -94,10 +124,107 @@ public class CompPhobosSubmersible : VehicleComp
     bool stayDown;
     bool lostTold;
     bool settled;
+    // How near the watchers on its map are to spotting it, 0 to 1 (SF9). Not saved: it fades within a minute, and a load starts it at nothing.
+    double exposure;
+    // Where it is on its depth ladder, or the rung it is moving from, and the rung it is moving to (Framework 0.729.0). Read from the old phase
+    // in a save made before them: a missing key loads as UnsetRung.
+    int rung;
+    int targetRung;
+    const int UnsetRung = -1;
+    // The ladder's rungs as the rule reads them: worked out again from the Def, never saved.
+    List<LadderRung>? rungRules;
 
     public CompProperties_PhobosSubmersible Props => (CompProperties_PhobosSubmersible)props;
     public DivePhase Phase => phase;
-    public bool Hidden => DiveRule.Hidden(phase);
+    /// <summary>Whether it is out of sight: at a hidden rung, or moving between two hidden rungs.</summary>
+    public bool Hidden => DepthLadderRule.Hidden(RungAt(rung), RungAt(targetRung), MovingRungs);
+    /// <summary>Whether it is on its way down or already under: any rung below the surface is its goal.</summary>
+    public bool Down => targetRung > 0;
+    /// <summary>The rung it is at, or moving from, shallowest 0.</summary>
+    public int Rung => rung;
+    /// <summary>The rung it is at, or moving to.</summary>
+    public int TargetRung => targetRung;
+    /// <summary>Whether it is moving between rungs now.</summary>
+    public bool MovingRungs => rung != targetRung;
+    /// <summary>Its ladder, or null for the two-rung default.</summary>
+    public PhobosDepthLadderDef? Ladder => Props.depthLadder is { Count: >= 2 } ladder ? ladder : null;
+    /// <summary>How many rungs it has.</summary>
+    public int RungCount => Rungs.Count;
+
+    IReadOnlyList<LadderRung> Rungs => rungRules ??= Ladder is { } ladder
+        ? ladder.Rules.ToList()
+        : new List<LadderRung> { new(0, hidden: false, masts: true), new(Props.underDepthMetres, hidden: true) };
+    int LastRung => Rungs.Count - 1;
+    LadderRung RungAt(int index) => Rungs[System.Math.Clamp(index, 0, LastRung)];
+    /// <summary>The depth of a rung, in metres.</summary>
+    public float DepthOf(int index) => (float)RungAt(index).DepthMetres;
+    /// <summary>What players read for a rung: its label from the ladder, or the old words for the two-rung default.</summary>
+    public string RungLabel(int index) => Ladder is { } ladder
+        ? ladder.rungs[System.Math.Clamp(index, 0, LastRung)].label
+        : (index <= 0 ? "PhobosSubmersible_PhaseSurfaced" : "PhobosSubmersible_PhaseUnder").Translate().Resolve();
+
+    /// <summary>The health that sets its limit: the named pressure hull part's, or the weakest of the parts that keep it trimmed.</summary>
+    float PressureHullHealth
+    {
+        get
+        {
+            if (Props.pressureHullPart != null && Vehicle.statHandler.components.FirstOrDefault(c => c.props.key == Props.pressureHullPart) is { } named) return named.HealthPercent;
+            return Vehicle.statHandler.components.Where(c => c.props.categories?.Contains(SubmersibleDefOf.Phobos_DiveControl) ?? false).Select(c => c.HealthPercent).DefaultIfEmpty(1f).Min();
+        }
+    }
+
+    /// <summary>How deep it may go now, in metres: its test depth times its pressure hull's health.</summary>
+    public double HullLimit => DepthLadderRule.HullLimit(Props.testDepthMetres, PressureHullHealth);
+
+    /// <summary>The floor here, in metres, and the deepest rung the water allows whatever its floor (chest-deep water holds only the upper rungs).
+    /// A design with no ladder reads no floor, as before.</summary>
+    (double floor, int cap) WaterHere()
+    {
+        if (Ladder is not { } ladder) return (DepthLadderRule.NoFloor, LastRung);
+        int shallowCap = System.Math.Clamp(ladder.chestDeepRungs - 1, 0, LastRung);
+        if (Vehicle.Spawned)
+        {
+            Map map = Vehicle.Map;
+            bool chestDeep = Vehicle.OccupiedRect().Cells.Any(cell => cell.InBounds(map) && cell.GetTerrain(map).passability != Traversability.Impassable);
+            return (SeaFloor.AtTile(map.Tile), chestDeep ? shallowCap : LastRung);
+        }
+        if (Caravan is not { } caravan) return (DepthLadderRule.NoFloor, LastRung);
+        return Find.WorldGrid[caravan.Tile].WaterCovered ? (SeaFloor.AtTile(caravan.Tile), LastRung) : (DepthLadderRule.NoFloor, shallowCap);
+    }
+
+    bool WaterHidesHere => Vehicle.Spawned ? DeepEnoughHere : Caravan is { } caravan && TileDeepEnough(caravan);
+
+    /// <summary>The deepest rung it may hold here now: none below the surface where the water hides no hull, else what the floor, the water and its hull allow.</summary>
+    public int DeepestRungHere()
+    {
+        if (!WaterHidesHere) return 0;
+        (double floor, int cap) = WaterHere();
+        return System.Math.Min(cap, DepthLadderRule.DeepestUsable(Rungs, floor, Ladder?.keelClearanceMetres ?? 0f, HullLimit));
+    }
+
+    /// <summary>Why this rung cannot be held here, or null.</summary>
+    string? ReachRefusal(int index)
+    {
+        if (index <= 0) return null;
+        if (!WaterHidesHere) return Shallow;
+        (double floor, int cap) = WaterHere();
+        if (index > cap) return Shallow;
+        return DepthLadderRule.Bar(DepthOf(index), floor, Ladder?.keelClearanceMetres ?? 0f, HullLimit) switch
+        {
+            RungBar.Floor => "PhobosSubmersible_RefuseRungFloor".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG"), floor.ToString("0").Named("FLOOR")).Resolve(),
+            RungBar.Hull => "PhobosSubmersible_RefuseRungHull".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG"), HullLimit.ToString("0").Named("LIMIT")).Resolve(),
+            _ => null,
+        };
+    }
+
+    /// <summary>Whether it is under the surface at all, for its reserve and its air.</summary>
+    bool Under => DepthLadderRule.Under(RungAt(rung), RungAt(targetRung), MovingRungs);
+
+    /// <summary>The phase its reserve burns by: under at any rung below the surface, recharging only steady on the surface.</summary>
+    DivePhase ReservePhase => Under ? DivePhase.Submerged : MovingRungs ? DivePhase.Diving : DivePhase.Surfaced;
+
+    /// <summary>The phase its rungs make: on the surface, going down, coming up, or holding a rung under.</summary>
+    DivePhase PhaseNow => !MovingRungs ? (rung == 0 ? DivePhase.Surfaced : DivePhase.Submerged) : targetRung > rung ? DivePhase.Diving : DivePhase.Surfacing;
     /// <summary>Whether watchers know where this hull is: only then can it be seen or aimed at.</summary>
     public bool Tracked => Hidden && DiveRule.Tracked(Find.TickManager.TicksGame, trackedUntilTick);
     /// <summary>Whether the crew has been told to stay under after the air and charge run out.</summary>
@@ -107,13 +234,21 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>Whether it has gear to settle on at all. An upgrade fits it; a design may be built with it.</summary>
     public bool HasBottomingGear => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveBottoming) > 0f;
     /// <summary>Whether it has been ordered to stay and nobody aboard can change that. A later piece of equipment could raise it; nothing aboard can.</summary>
-    public bool Lost => DiveRule.Lost(phase, Vehicle.HasEnoughOperators, stayDown);
+    public bool Lost => DiveRule.Lost(Down ? DivePhase.Submerged : DivePhase.Surfaced, Vehicle.HasEnoughOperators, stayDown);
     public float Capacity => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveEndurance);
     public float Reserve => reserve < 0f ? Capacity : reserve;
     float Control => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveControl);
     VehicleCaravan? Caravan => Vehicle.GetVehicleCaravan();
     bool Moving => VehicleMotion.Moving(Vehicle);
-    int TicksToSettle => (int)((phase == DivePhase.Diving ? Props.diveSeconds : Props.surfaceSeconds) * TicksPerSecond);
+    /// <summary>How long the move under way takes: its metres over the hull's dive rate, or for a hull with no rate, a whole dive in its diving or surfacing time.</summary>
+    int TicksToMove
+    {
+        get
+        {
+            double rate = Props.diveRateMetresPerSecond > 0f ? Props.diveRateMetresPerSecond : DepthLadderRule.RateFor(DepthOf(LastRung), targetRung > rung ? Props.diveSeconds : Props.surfaceSeconds);
+            return (int)(DepthLadderRule.MoveSeconds(DepthOf(rung), DepthOf(targetRung), rate) * TicksPerSecond);
+        }
+    }
 
     /// <summary>Whether damage of this kind carries through water to the hull.</summary>
     bool Reaches(DamageDef def) => Props.damageThatReaches.NullOrEmpty() ? def == DamageDefOf.Bomb : Props.damageThatReaches!.Contains(def);
@@ -151,8 +286,39 @@ public class CompPhobosSubmersible : VehicleComp
         if (!Vehicle.HasEnoughOperators) return "PhobosSubmersible_RefuseCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
         if (!DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
-        if (Vehicle.Spawned) return DeepEnoughHere ? null : Shallow;
-        return Caravan is { } caravan && TileDeepEnough(caravan) ? null : Shallow;
+        return DeepestRungHere() > 0 ? null : ReachRefusal(1) ?? Shallow;
+    }
+
+    /// <summary>Why it will not go to this rung now, or null: the surface is asked as surfacing is, a rung under as diving is, but from any rung.</summary>
+    public string? GoRefusal(int index)
+    {
+        if (index == targetRung) return "PhobosSubmersible_RefuseAtRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG")).Resolve();
+        if (SurfaceRefusal() is { } stuck) return stuck;
+        if (index <= 0) return null;
+        if (!Vehicle.HasEnoughOperators) return "PhobosSubmersible_RefuseCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
+        if (!Down && !DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        return ReachRefusal(index);
+    }
+
+    /// <summary>Takes it to a rung, or says why not. The one way an order for a depth reaches the vehicle.</summary>
+    public bool TryGoTo(int index)
+    {
+        index = System.Math.Clamp(index, 0, LastRung);
+        string? refused = GoRefusal(index);
+        if (refused != null)
+        {
+            Tell(refused, MessageTypeDefOf.RejectInput);
+            return false;
+        }
+        if (index == 0)
+        {
+            Surface();
+            return true;
+        }
+        MoveTo(index);
+        Tell("PhobosSubmersible_ToldGoingTo".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(index).Named("RUNG"), DepthOf(index).ToString("0").Named("DEPTH")).Resolve(), MessageTypeDefOf.SilentInput);
+        return true;
     }
 
     IEnumerable<VehicleComponent> BottomingParts => Vehicle.statHandler.components.Where(c => c.props.categories?.Contains(SubmersibleDefOf.Phobos_DiveBottoming) ?? false);
@@ -162,6 +328,9 @@ public class CompPhobosSubmersible : VehicleComp
     {
         if (phase != DivePhase.Submerged) return "PhobosSubmersible_RefuseSettleNotUnder".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Moving) return "PhobosSubmersible_RefuseSettleMoving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (Ladder != null && MovingRungs) return "PhobosSubmersible_RefuseSettleNotUnder".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (Ladder != null && WaterHere().floor is var floor && !DepthLadderRule.BottomInReach(floor, HullLimit))
+            return "PhobosSubmersible_RefuseSettleTooDeep".Translate(Vehicle.LabelShort.Named("VEHICLE"), floor.ToString("0").Named("FLOOR"), HullLimit.ToString("0").Named("LIMIT")).Resolve();
         VehicleComponent? worst = BottomingParts.OrderBy(c => c.HealthPercent).FirstOrDefault();
         return DiveRule.CanSettle(phase, Moving, worst?.HealthPercent ?? 1f, Props.settleFloor) ? null : "PhobosSubmersible_RefusePart".Translate((worst?.props.label ?? Vehicle.LabelShort).Named("PART")).Resolve();
     }
@@ -203,22 +372,36 @@ public class CompPhobosSubmersible : VehicleComp
         // Nobody left to work the boat: the tanks blow by themselves, unless its orders were to stay down. Then it is lost with all hands, which is the player's decision to make.
         if (DiveRule.CrewLossForcesUp(Vehicle.HasEnoughOperators, stayDown)) return "PhobosSubmersible_UpCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_UpPart".Translate(Vehicle.LabelShort.Named("VEHICLE"), WeakestPartLabel.Named("PART")).Resolve();
-        bool deep = Vehicle.Spawned ? DeepEnoughHere : Caravan is not { } caravan || TileDeepEnough(caravan);
-        return deep ? null : "PhobosSubmersible_UpShallow".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        // A boat on the world map with no caravan has nowhere to be judged, so it is left where it is, as before.
+        if (!Vehicle.Spawned && Caravan == null) return null;
+        return DeepestRungHere() > 0 ? null : "PhobosSubmersible_UpShallow".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
 
-    void SetPhase(DivePhase next)
+    /// <summary>A hull whose rung the sea or its own damage no longer allows rises to the deepest rung that is, and says why.</summary>
+    void HoldToReach()
     {
+        if (Ladder == null || !Down || (!Vehicle.Spawned && Caravan == null)) return;
+        int deepest = DeepestRungHere();
+        if (deepest <= 0 || targetRung <= deepest) return;
+        string because = ReachRefusal(targetRung) ?? "";
+        MoveTo(deepest);
+        Tell("PhobosSubmersible_UpToRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(deepest).Named("RUNG"), because.Named("WHY")).Resolve(), MessageTypeDefOf.NegativeEvent);
+    }
+
+    /// <summary>Starts a move to a rung. A move broken off part way starts again from the deeper of its two rungs going up, and the shallower going down, so it never
+    /// arrives sooner than it should.</summary>
+    void MoveTo(int to)
+    {
+        int from = !MovingRungs ? rung : to < targetRung ? System.Math.Max(rung, targetRung) : System.Math.Min(rung, targetRung);
         // Diving and surfacing are seen from outside anyway; what happens under the water is heard only aboard the player's own boats.
-        if (next == DivePhase.Diving && phase != DivePhase.Diving) VehicleWorkSounds.Play(Vehicle, "Dive");
-        if (next == DivePhase.Surfacing && phase != DivePhase.Surfacing) VehicleWorkSounds.Play(Vehicle, "Surface");
-        phase = next;
+        if (to > from && !(MovingRungs && targetRung > rung)) VehicleWorkSounds.Play(Vehicle, "Dive");
+        if (to < from && !(MovingRungs && targetRung < rung)) VehicleWorkSounds.Play(Vehicle, "Surface");
+        rung = from;
+        targetRung = to;
+        phase = PhaseNow;
         phaseStartTick = Find.TickManager.TicksGame;
-        if (next != DivePhase.Submerged)
-        {
-            LoseWatchers();
-            settled = false;
-        }
+        settled = false;
+        if (!Hidden) LoseWatchers();
         SyncHidden();
     }
 
@@ -258,16 +441,30 @@ public class CompPhobosSubmersible : VehicleComp
         if (Vehicle.Spawned && Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle).Any(CanWatch)) Spot();
     }
 
-    /// <summary>One look by everyone hostile on the map. More eyes give more chances. The line of sight, the costly part, is checked only for a watcher who would have spotted it.</summary>
+    /// <summary>Whether eyes above can see the hull at all at its depth: any depth for a hull with no ladder, as before; for one with a ladder, only near the surface.</summary>
+    bool ShallowEnoughToSee => Ladder == null || DepthNow <= Props.seenToMetres;
+
+    /// <summary>One look by everyone hostile on the map (SF9: honest data, not dice). Each watcher who can see the hull adds to its exposure, most from right above it, more
+    /// on the move; a look nobody sees it fades it. At 1 it is spotted. The line of sight, the costly part, is checked only for a watcher who would add, and no
+    /// more once the hull is found.</summary>
     void Watch()
     {
         bool moving = Moving;
         float visibility = WatcherVisibility;
         IntVec3 at = Vehicle.Position;
+        bool shallow = ShallowEnoughToSee;
+        double noise = DiveRule.Noise(Props.noise, settled, Props.settledNoiseFactor);
+        double gain = 0;
         foreach (IAttackTarget watcher in Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle))
         {
-            float chance = DiveRule.SpotChance(Props.spotChance, watcher.Thing.Position.DistanceTo(at), Props.spotRange, moving, Props.movingSpotFactor, visibility, DiveRule.Noise(Props.noise, settled, Props.settledNoiseFactor));
-            if (chance <= 0f || !Rand.Chance(chance) || !CanWatch(watcher)) continue;
+            double adds = FindingRule.SightGain(Props.exposurePerLook, watcher.Thing.Position.DistanceTo(at), Props.spotRange, visibility, moving, Props.movingSpotFactor, noise, shallow);
+            if (adds <= 0 || !CanWatch(watcher)) continue;
+            gain += adds;
+            if (exposure + gain >= 1) break;
+        }
+        exposure = FindingRule.ExposureAfter(exposure, gain, Props.exposureFade);
+        if (FindingRule.Seen(exposure))
+        {
             Spot();
             return;
         }
@@ -324,7 +521,7 @@ public class CompPhobosSubmersible : VehicleComp
             Tell(refused, MessageTypeDefOf.RejectInput);
             return false;
         }
-        SetPhase(DivePhase.Diving);
+        MoveTo(Ladder is { } ladder ? System.Math.Min(ladder.DiveToIndex, DeepestRungHere()) : LastRung);
         Tell("PhobosSubmersible_ToldDiving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
         return true;
     }
@@ -360,8 +557,8 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>Brings it up. It is in sight from the moment the tanks start to blow.</summary>
     public void Surface(string? forcedBecause = null)
     {
-        if (!DiveRule.GoingOrGone(phase)) return;
-        SetPhase(DivePhase.Surfacing);
+        if (!Down) return;
+        MoveTo(0);
         if (forcedBecause != null) Tell(forcedBecause, MessageTypeDefOf.NegativeEvent);
         else Tell("PhobosSubmersible_ToldSurfacing".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
     }
@@ -381,23 +578,32 @@ public class CompPhobosSubmersible : VehicleComp
         lastAdvanceTick = now;
         float hours = elapsed / (float)GenDate.TicksPerHour;
         float before = Reserve;
-        reserve = DiveRule.ReserveAfter(before, Capacity, hours, phase, Moving, Props.moveBurnFactor, Props.rechargeFactor, settled ? Props.settledBurnFactor : 1f);
-        if (DiveRule.BreathingStaleAir(phase, before, stayDown)) BreatheStaleAir(hours);
-        else if (before > 0f && DiveRule.BreathingStaleAir(phase, reserve, stayDown)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
-        DivePhase reached = DiveRule.Settled(phase, now - phaseStartTick, TicksToSettle);
-        if (reached != phase)
-        {
-            SetPhase(reached);
-            if (reached == DivePhase.Submerged)
-            {
-                Tell("PhobosSubmersible_ToldUnder".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
-                // The water closes over the hull: any fire burning on it goes out (owner, 10 Nov 2026).
-                if (AttachedFires.PutOut(Vehicle) > 0) Tell("PhobosSubmersible_FireOut".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.PositiveEvent);
-                CheckSeenGoingDown();
-            }
-        }
-        if (DiveRule.GoingOrGone(phase) && MustComeUp() is { } because) Surface(because);
+        DivePhase burning = ReservePhase;
+        reserve = DiveRule.ReserveAfter(before, Capacity, hours, burning, Moving, Props.moveBurnFactor, Props.rechargeFactor, settled ? Props.settledBurnFactor : 1f);
+        if (DiveRule.BreathingStaleAir(burning, before, stayDown)) BreatheStaleAir(hours);
+        else if (before > 0f && DiveRule.BreathingStaleAir(burning, reserve, stayDown)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
+        if (MovingRungs && now - phaseStartTick >= TicksToMove) Arrive();
+        if (Down && MustComeUp() is { } because) Surface(because);
+        else HoldToReach();
         AnnounceIfLost();
+    }
+
+    /// <summary>The move under way is done: the hull holds its new rung. One that has just gone out of sight is followed by anyone who saw it go.</summary>
+    void Arrive()
+    {
+        bool wasHidden = Hidden;
+        rung = targetRung;
+        phase = PhaseNow;
+        phaseStartTick = Find.TickManager.TicksGame;
+        if (!Hidden) LoseWatchers();
+        SyncHidden();
+        if (rung == 0) return;
+        if (Ladder != null) Tell("PhobosSubmersible_ToldAtRung".Translate(Vehicle.LabelShort.Named("VEHICLE"), RungLabel(rung).Named("RUNG"), DepthOf(rung).ToString("0").Named("DEPTH")).Resolve(), MessageTypeDefOf.SilentInput);
+        if (wasHidden) return;
+        if (Ladder == null) Tell("PhobosSubmersible_ToldUnder".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
+        // The water closes over the hull: any fire burning on it goes out (owner, 10 Nov 2026).
+        if (AttachedFires.PutOut(Vehicle) > 0) Tell("PhobosSubmersible_FireOut".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.PositiveEvent);
+        if (Hidden) CheckSeenGoingDown();
     }
 
     /// <summary>A dev tool's way to leave only this many hours in reserve.</summary>
@@ -421,7 +627,11 @@ public class CompPhobosSubmersible : VehicleComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         // A boat arriving from the world map may come out over shallows. It was never seen going down, so it simply arrives on the surface.
-        if (!respawningAfterLoad && DiveRule.GoingOrGone(phase) && !DeepEnoughHere) phase = DivePhase.Surfaced;
+        if (!respawningAfterLoad && Down && !DeepEnoughHere)
+        {
+            rung = targetRung = 0;
+            phase = DivePhase.Surfaced;
+        }
         SyncHidden();
     }
 
@@ -470,9 +680,33 @@ public class CompPhobosSubmersible : VehicleComp
         Scribe_Values.Look(ref stayDown, "PhobosDiveStayDown");
         Scribe_Values.Look(ref lostTold, "PhobosDiveLostTold");
         Scribe_Values.Look(ref settled, "PhobosDiveSettled");
+        Scribe_Values.Look(ref rung, "PhobosDiveRung", UnsetRung);
+        Scribe_Values.Look(ref targetRung, "PhobosDiveRungTarget", UnsetRung);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) ReadRungs();
     }
 
-    string PhaseLabel => phase switch
+    /// <summary>Rungs from a save made before them come from its phase: the surface is rung 0, under the ladder's last. A rung the ladder no longer has
+    /// (its Def gone or shortened) brings the hull to the surface, with one line in the log. Safe to run twice.</summary>
+    void ReadRungs()
+    {
+        if (rung == UnsetRung || targetRung == UnsetRung)
+        {
+            (rung, targetRung) = phase switch
+            {
+                DivePhase.Diving => (0, LastRung),
+                DivePhase.Submerged => (LastRung, LastRung),
+                DivePhase.Surfacing => (LastRung, 0),
+                _ => (0, 0),
+            };
+            return;
+        }
+        if (rung <= LastRung && targetRung <= LastRung) return;
+        Log.Warning($"[D'thorga Framework] {Vehicle.LabelShort}'s depth ladder no longer has rung {System.Math.Max(rung, targetRung)}; it is back on the surface.");
+        rung = targetRung = 0;
+        phase = DivePhase.Surfaced;
+    }
+
+    string PhaseLabel => Ladder != null ? LadderPhaseLabel : phase switch
     {
         DivePhase.Diving => "PhobosSubmersible_PhaseDiving".Translate().Resolve(),
         DivePhase.Submerged => (Tracked ? "PhobosSubmersible_PhaseUnderSpotted" : settled ? "PhobosSubmersible_PhaseSettled" : "PhobosSubmersible_PhaseUnder").Translate().Resolve(),
@@ -480,8 +714,47 @@ public class CompPhobosSubmersible : VehicleComp
         _ => "PhobosSubmersible_PhaseSurfaced".Translate().Resolve(),
     };
 
-    /// <summary>One line on the boat's state, for the map and for its caravan.</summary>
-    public string StateLine() => "PhobosSubmersible_Line".Translate(PhaseLabel.Named("STATE"), Reserve.ToString("0.0").Named("LEFT"), Capacity.ToString("0.0").Named("FULL")).Resolve();
+    /// <summary>Where a hull with a ladder is: the rung and its depth, or the rung it is going to.</summary>
+    string LadderPhaseLabel
+    {
+        get
+        {
+            if (MovingRungs) return "PhobosSubmersible_PhaseGoingTo".Translate(RungLabel(targetRung).Named("RUNG"), DepthOf(targetRung).ToString("0").Named("DEPTH")).Resolve();
+            if (rung == 0) return "PhobosSubmersible_PhaseSurfaced".Translate().Resolve();
+            string at = "PhobosSubmersible_PhaseAtRung".Translate(RungLabel(rung).Named("RUNG"), DepthOf(rung).ToString("0").Named("DEPTH")).Resolve();
+            if (Tracked) return "PhobosSubmersible_PhaseFollowed".Translate(at.Named("STATE")).Resolve();
+            return settled ? "PhobosSubmersible_PhaseSettled".Translate().Resolve() : at;
+        }
+    }
+
+    // The crew's estimate of their own noise, kept for a rare tick so an inspect pane drawn each frame does not redo the sums. A cache, not saved.
+    double ownNoiseKm;
+    int ownNoiseTick = -1;
+
+    /// <summary>Whether it is under way now: on a map by its own motion, in a caravan by the caravan's.</summary>
+    bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
+
+    /// <summary>How deep it is now for the sums of finding: its rung, or the shallower of the two it moves between.</summary>
+    public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));
+
+    /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom.</summary>
+    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? 1f : 0f, riggedQuiet: false, settled, double.NegativeInfinity, SeaFinding.Figures);
+
+    /// <summary>One line on the boat's state, for the map and for its caravan; at sea on the world map, with what the crew knows of their own noise
+    /// (SF14): how far a typical listening array would hear them now.</summary>
+    public string StateLine()
+    {
+        string line = "PhobosSubmersible_Line".Translate(PhaseLabel.Named("STATE"), Reserve.ToString("0.0").Named("LEFT"), Capacity.ToString("0.0").Named("FULL")).Resolve();
+        if (Vehicle.Spawned || Caravan is not { } caravan || !Find.WorldGrid[caravan.Tile].WaterCovered) return line;
+        int now = Find.TickManager.TicksGame;
+        if (ownNoiseTick < 0 || now - ownNoiseTick >= GenTicks.TickRareInterval)
+        {
+            ownNoiseKm = SeaFinding.TypicallyHeardWithin(caravan.Tile, SourceLevelNow) / 1000.0;
+            ownNoiseTick = now;
+        }
+        double km = ownNoiseKm;
+        return line + "\n" + "PhobosSubmersible_OwnNoise".Translate(km.ToString(km < 10 ? "0.0" : "0").Named("KM")).Resolve();
+    }
 
     public override string CompInspectStringExtra() => StateLine();
 
@@ -489,10 +762,11 @@ public class CompPhobosSubmersible : VehicleComp
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
-        bool down = DiveRule.GoingOrGone(phase);
-        yield return Submersibles.ToggleGizmo(down, down ? SurfaceRefusal() : DiveRefusal(), Props, () =>
+        bool down = Down;
+        if (Ladder != null && Rungs.Count > 2) yield return Submersibles.RungGizmo(this);
+        else yield return Submersibles.ToggleGizmo(down, down ? SurfaceRefusal() : DiveRefusal(), Props, () =>
         {
-            if (DiveRule.GoingOrGone(phase)) TrySurface();
+            if (Down) TrySurface();
             else TryDive();
         });
         yield return Submersibles.StayDownGizmo(stayDown, SurfaceRefusal(), () => SetStayDown(!stayDown));
