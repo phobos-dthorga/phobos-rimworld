@@ -43,6 +43,15 @@ public sealed class MachineService : IBuildingWork, IExposable
     /// <summary>Whether a builder is wanted now.</summary>
     public bool Wanted => Current != null;
 
+    /// <summary>Whether the work at hand is a large repair done inside the machine (WR9): its Def says so, and the machine has an inside.</summary>
+    public bool Inside => Current is { } current && current.spec.inside && comp.WalkIn != null;
+
+    /// <summary>A large repair inside is wanted and everything for it is brought: a team may go in and do it.</summary>
+    public bool InsideReady => Inside && Missing().Count == 0;
+
+    /// <summary>What the large repair at hand is called ("replace the main bearings"), or null.</summary>
+    public string? WorkLabel => Current?.spec.label;
+
     /// <summary>Whether a reading wants its service: past the level, the way the reading wears.</summary>
     static bool Wants(MachineServiceSpec spec, MachineSystemState state, int quantity) =>
         state.Spec.quantities[quantity].wears == QuantityWear.Fades ? state.values[quantity] < spec.above : state.values[quantity] > spec.above;
@@ -87,6 +96,7 @@ public sealed class MachineService : IBuildingWork, IExposable
     {
         if (Current is not { } current) return null;
         List<(ThingDef what, int count)> missing = Missing();
+        if (missing.Count == 0 && Inside) return "PhobosFramework_MachineServiceInside".Translate(current.spec.label.Named("WORK")).Resolve();
         if (missing.Count == 0) return "PhobosFramework_MachineServiceWanted".Translate(current.spec.label.Named("WORK")).Resolve();
         var parts = new List<string>();
         foreach ((ThingDef what, int count) in missing) parts.Add(count + " " + what.label);
@@ -101,7 +111,8 @@ public sealed class MachineService : IBuildingWork, IExposable
 
     public float Progress => Current is { } current ? BuildingUpgradeRule.Progress(workDone, current.spec.work) : 0f;
 
-    public bool ReadyForWork => Current != null && Missing().Count == 0;
+    /// <summary>Ready for the builders at the hatch: a large repair done inside (<see cref="Inside"/>) never is, as its work is the team's inside.</summary>
+    public bool ReadyForWork => Current != null && !Inside && Missing().Count == 0;
 
     public List<(ThingDef what, int count)> Missing()
     {
@@ -113,12 +124,22 @@ public sealed class MachineService : IBuildingWork, IExposable
 
     void IBuildingWork.Brought(ThingDef what, int count) => delivered[what] = (delivered.TryGetValue(what, out int had) ? had : 0) + count;
 
-    bool IBuildingWork.Work(Pawn pawn, float amount)
+    bool IBuildingWork.Work(Pawn pawn, float amount) => ReadyForWork && Add(amount, false);
+
+    /// <summary>
+    /// A colonist's work on a large repair, from inside the machine (WR9, WR10): everyone inside adds to the same figure, the service's own,
+    /// saved on the machine, so a team of four finishes in a quarter of the time. True when it is done.
+    /// </summary>
+    public bool WorkInside(Pawn pawn, float amount) => InsideReady && Add(amount, true);
+
+    bool Add(float amount, bool inside)
     {
-        if (!ReadyForWork || Current is not { } current) return false;
+        if (Current is not { } current) return false;
         workDone += amount;
         if (workDone < current.spec.work) return false;
         if (Seen.Wants("machines.serviced", comp.parent)) Seen.Note("machines.serviced", comp.parent, current.spec.quantity + " from " + ((float)current.state.values[current.quantity]).ToStringPercent());
+        if (inside && Seen.Wants("walk-in.repaired", comp.parent, current.spec.quantity))
+            Seen.Note("walk-in.repaired", comp.parent, current.spec.label, current.spec.quantity);
         delivered.Clear();
         system = "";
         index = -1;

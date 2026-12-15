@@ -417,3 +417,6 @@ switch.
 ## With other mods
 
 InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you by letter. Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
+
+<!-- guide covers: PhobosRadio_Radar* -->
+<!-- guide covers: PhobosRadio_FireControl*, PhobosRadio_Launcher*, PhobosRadio_Missile* at missile-batteries -->

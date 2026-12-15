@@ -55,6 +55,7 @@
         {"name": "trade stock", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "trade-stock", "check", "--root", "../../.."]},
         {"name": "code guards", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "code", "guards", "--root", "../../.."]},
         {"name": "words", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "words", "check", "--root", "../../.."]},
+        {"name": "in-game guide", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "guide", "check", "--root", "../../.."]},
         {"name": "products", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "products", "check", "--root", "../../.."]},
         {"name": "game runs", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "game-runs", "list", "--root", "../../..", "--gate"]},
         {"name": "GitHub checks", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "repos", "red", "--root", "../../..", "--gate"]},

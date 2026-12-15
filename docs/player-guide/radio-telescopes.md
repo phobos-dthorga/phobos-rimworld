@@ -123,3 +123,6 @@ Friendly factions may ask for 12 hours on your telescope, for 8 goodwill. Coloni
 | **Vanilla Ideology Expanded - Memes and Structures** | The rite to read the stars, even under cloud, within 30 cells of a working telescope |
 | **Real Ruins** | Now and then a tape leads to a ruin |
 | **Vanilla Skills Expanded** | An expertise in radio astronomy: 10% faster with tapes for each level |
+
+<!-- guide covers: PhobosRadio_GreatDish, PhobosRadio_GreatBowl, PhobosRadio_TapeCase at the-three-great-telescopes -->
+<!-- guide covers: PhobosRadio_SatelliteTelescope at a-telescope-in-orbit -->

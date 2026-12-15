@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Phobos.Framework.Rules;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Guide;
+
+/// <summary>
+/// The in-game guide's service (Framework 0.718.0; docs/development/in-game-guide.md): the pages loaded, which page a thing opens, what the
+/// player has read, and which pages cover something in the colony now. The window presents; what it changes goes through here. What is read
+/// is kept in the Framework's settings, never in a save, so it holds across every colony and the mod stays safe to remove.
+/// </summary>
+public static class ModGuide
+{
+    static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Guide");
+
+    static List<PhobosGuideDef>? pages;
+    static Dictionary<string, PhobosGuideDef>? byPage;
+    static List<GuideCover>? covers;
+    static Dictionary<string, List<ThingDef>>? thingsOfPage;
+    static readonly Dictionary<PhobosGuideDef, string> words = new();
+
+    static Dictionary<string, string> Read => FrameworkMod.Settings.guideRead;
+
+    /// <summary>Every page, in the guide's order (its index), mod by mod in load order where two mods' pages share a place.</summary>
+    public static List<PhobosGuideDef> Pages => pages ??= DefDatabase<PhobosGuideDef>.AllDefsListForReading
+        .OrderBy(p => p.order).ThenBy(p => p.modContentPack?.loadOrder ?? int.MaxValue).ThenBy(p => p.page).ToList();
+
+    /// <summary>The page named <paramref name="page"/> ("radar"), or null when no loaded mod ships it.</summary>
+    public static PhobosGuideDef? Page(string? page)
+    {
+        if (page.NullOrEmpty()) return null;
+        byPage ??= Pages.GroupBy(p => p.page).ToDictionary(g => g.Key, g => g.First());
+        return byPage.TryGetValue(page!, out PhobosGuideDef? found) ? found : null;
+    }
+
+    /// <summary>The mod a page comes with, by name.</summary>
+    public static string ModName(PhobosGuideDef page) => page.modContentPack?.Name ?? "";
+
+    static List<GuideCover> Covers => covers ??= Pages
+        .SelectMany(p => p.covers.SelectMany(c => c.names.Select(n => new GuideCover(p.page, p.order, n, c.section ?? "")))).ToList();
+
+    /// <summary>Where the guide opens for a Def, or null when no page covers it.</summary>
+    public static GuidePlace? PlaceFor(Def def) => GuideRule.PlaceFor(Covers, def.defName);
+
+    /// <summary>The Def a thing is read as: what a blueprint or frame will become, what a packed-up thing holds, else its own.</summary>
+    public static Def DefOf(Thing thing)
+    {
+        if (thing is MinifiedThing { InnerThing: { } inner }) return inner.def;
+        if (thing.def.entityDefToBuild is { } built) return built;
+        return thing.def;
+    }
+
+    /// <summary>Whether the player read this page before, and it has changed since.</summary>
+    public static bool ChangedSinceRead(PhobosGuideDef page) =>
+        GuideRule.ChangedSinceRead(Read.TryGetValue(page.page, out string? at) ? at : null, page.revision);
+
+    /// <summary>Remembers the page as read at its revision.</summary>
+    public static void MarkRead(PhobosGuideDef page)
+    {
+        if (Read.TryGetValue(page.page, out string? at) && at == page.revision) return;
+        Read[page.page] = page.revision;
+        LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
+    }
+
+    /// <summary>
+    /// The pages that cover something of the player's in the colony now: a building, item or vehicle on a home map. Worked out when asked
+    /// (the window asks once when it opens), never on a tick.
+    /// </summary>
+    public static HashSet<string> InColony()
+    {
+        var found = new HashSet<string>();
+        if (Current.Game == null) return found;
+        thingsOfPage ??= MatchThings();
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
+            foreach (KeyValuePair<string, List<ThingDef>> page in thingsOfPage)
+                if (!found.Contains(page.Key) && page.Value.Any(def => map.listerThings.ThingsOfDef(def).Any(Ours)))
+                    found.Add(page.Key);
+        return found;
+    }
+
+    static bool Ours(Thing thing) => thing.Faction == null || thing.Faction == Faction.OfPlayer;
+
+    static Dictionary<string, List<ThingDef>> MatchThings()
+    {
+        var result = new Dictionary<string, List<ThingDef>>();
+        List<GuideCover> all = Covers;
+        if (all.Count == 0) return result;
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+            if (GuideRule.PlaceFor(all, def.defName) is { } place)
+            {
+                if (!result.TryGetValue(place.Page, out List<ThingDef>? list)) result[place.Page] = list = new List<ThingDef>();
+                list.Add(def);
+            }
+        if (Logger.DebugEnabled) Logger.Debug("Guide covers " + result.Sum(p => p.Value.Count) + " things over " + result.Count + " pages.");
+        return result;
+    }
+
+    static readonly Regex Tags = new("<[^>]+>");
+
+    /// <summary>A page's words for a search, made once: its title, lead and every text, plain.</summary>
+    public static string WordsOf(PhobosGuideDef page)
+    {
+        if (words.TryGetValue(page, out string? found)) return found;
+        var all = new List<string> { page.label ?? "", page.description ?? "" };
+        foreach (PhobosGuideSection section in page.sections)
+        {
+            all.Add(section.heading);
+            foreach (PhobosGuideBlock block in section.blocks)
+            {
+                all.Add(block.text);
+                all.AddRange(block.items.Select(i => i.text));
+                all.AddRange(block.header);
+                all.AddRange(block.rows.SelectMany(r => r.cells));
+            }
+        }
+        return words[page] = Tags.Replace(string.Join(" ", all), "");
+    }
+
+    /// <summary>Opens the guide at a page and section, or at its list with no page.</summary>
+    public static void Open(string? page = null, string? section = null, string? notice = null) =>
+        Kit.KitWindow.Open(new Window_PhobosGuide(Page(page), section, notice));
+
+    /// <summary>
+    /// The guide key: opens the page of the thing selected, at its section. With nothing selected, the guide opens at its list; with something
+    /// no page covers, the list says so, naming it.
+    /// </summary>
+    public static void OpenForSelection()
+    {
+        Thing? thing = Find.Selector?.SingleSelectedThing ?? Find.Selector?.SelectedObjectsListForReading.OfType<Thing>().FirstOrDefault();
+        if (thing == null)
+        {
+            Open();
+            return;
+        }
+        Def def = DefOf(thing);
+        if (PlaceFor(def) is { } place && Page(place.Page) != null)
+        {
+            Open(place.Page, place.Section);
+            return;
+        }
+        Open(notice: "PhobosGuide_NotCovered".Translate(def.LabelCap.Named("THING")));
+    }
+}

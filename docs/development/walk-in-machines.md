@@ -1,8 +1,9 @@
 # Walk-in machines, and a generator hall of ours (15 Dec 2026)
 
-**Status (15 Dec 2026):** step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
+**Status (16 Dec 2026):** step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
 step 2 built (Framework 0.722.0: the fuel rules in the core and the generator hall in two sizes, [as built](#step-2-as-built-framework-07220));
-step 3 waits for the cabin's recording (CB0). **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
+step 3 built (Framework 0.723.0, on the owner's go of 16 Dec 2026, "Build now", with the cost stated before and measured after:
+[as built](#step-3-as-built-framework-07230)); what an open inside costs is still to be measured. **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
 gets the first inside, and that machine is **a new generator building of ours** (no large generator of ours exists: our power
 buildings are the radioisotope generators, and the Busbar generator set is a truck). **There is no reactor of ours** (the owner,
 15 Dec 2026: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though"): the
@@ -34,8 +35,9 @@ walk-in machine.
   D'thorga Framework's core, names and saved keys kept, as the machine model's slice 1 did (Framework 0.625.0) [A].
 - **The generator hall is a new machine before it is a walk-in one.** It needs Defs, its own pictures (the art rules: no stand-ins),
   a parts bill and research before anyone walks into it.
-- **No figure for what an open inside costs to run.** It is a pocket map like the Osprey's cabin, whose recording (CB0) has not been
-  made; it will be the first figure.
+- **No figure yet for what an open inside costs to run.** It is a pocket map like the Osprey's cabin. The cabin's recordings of
+  16 Dec 2026 (CB0, in [rooms that close](rooms-that-close.md)) could not tell an open cabin's own share apart, so no figure is
+  borrowed from them; the hall's inside is measured after the build ([below](#what-an-open-inside-costs-stated-before-measuring)).
 
 ## The four questions, for the whole
 
@@ -72,7 +74,7 @@ another faction's reactor). Their numbers are not reused.
 | --- | --- | --- |
 | 1 | Move the layout rule and the inside's Defs into the core (WR2), names and keys kept | Nothing a player sees; a hand-off reads the cabin's code first. **Built, Framework 0.721.0** (below) |
 | 2 | The fuel model's shared part moved into the core; the generator hall in its two sizes as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | The cards are answered; the art rules (a building in the game world: the paid route, two tries each). **Built, Framework 0.722.0** (below); its pictures wait for the owner's picks |
-| 3 | The walk-in machine comp (WR1), proved on the hall (WR16), with work at the hatch (WR9) and many hands (WR10) | The cabin's recording (CB0) for the cost of an open inside |
+| 3 | The walk-in machine comp (WR1), proved on the hall (WR16), with work at the hatch (WR9) and many hands (WR10) | The owner's go of 16 Dec 2026: build now, the cost stated before and measured after. **Built, Framework 0.723.0** (below); the measurement waits for a recording |
 
 ## Step 1 as built (Framework 0.721.0)
 
@@ -106,6 +108,42 @@ Built 15 Dec 2026 on the owner's go, with the first part of [machine systems' sl
 1024; about US$0.29 of a US$3 cap), offered on the Companion's Picks page. Until the picks land the halls borrow the large radioisotope
 generator's picture and the parts the radioisotope cradle's, the owner's answer of 15 Dec 2026 ("Borrow ours, say so").
 
+## Step 3 as built (Framework 0.723.0)
+
+Built 16 Dec 2026 on the owner's go. Every figure is [A] unless marked.
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| WR1 | **The walk-in comp** (`CompProperties_PhobosWalkIn`: `rows`, and `workPoints`, the fixture at each `W`). A new mark, `W`, a work point, joins the layout rule's `S`, `.` and `E`. Going in lays the inside as a pocket map, the machine's map its source; the last one out removes it, and anything dropped inside is set down beside the machine, as the cabin does. That code (`InsidePassage`) moved from the cabin into the core, so the cabin and the hall share it. The inside keeps the hall's room temperature, and is cleared if the hall is destroyed, deconstructed or burns | `Insides/WalkIn.cs`, `Insides/InsidePassage.cs`, `Defs/Phobos/Framework/WalkIns.xml` |
+| WR9 | **Work at the hatch, by sums, and inside for large repairs**: a machine service may say `inside`. An inside service is never offered at the hatch; its materials are still brought to the hatch, and its work is done at the work points inside. The oil change stays at the hatch; the overhaul and the new bearing job are inside | `Machines/MachineService.cs`, `BuildingMachineDefs.cs` |
+| WR10 | **Many hands**: one builder at each work point, never more than many hands gives a machine of its size (`WalkInRule.Hands`: four for both halls). Every builder adds to **the service's own work figure, saved on the machine**, so the job carries on through a load, and when people come and go. `ResumableWork` is not used: it would hold a second figure for the same work [A] | `Rules/WalkInRule.cs`, `Insides/WalkInJobs.cs` |
+| WR16 | **The hall's inside**: the small hall's 6 by 4 plan (4 work points: two at the engine's flank, the alternator's end, the switch panel) and the large hall's 9 by 6 (7). **A new fault, the main bearings** (`hallBearingWear`): they wear while it runs, faster under load and much faster when the oil is overdue; knocking from 80%, and failed from 97%, which stops it. Replacing them takes 15 steel, 2 industrial components and 12,000 work, about three hours for one builder and under one for four | `GeneratorHall.xml` |
+| WR16, noise | **A person inside a running hall is deafened**, by our noise rules (`LoudnessRule`): the hall's own loudness, heard at one metre. Its noise was never set off in 0.722.0, so no sleeper near a hall was woken; it is now | `Sounds/CompPhobosLoud.cs`, `CompPhobosMachine.cs` |
+| Testing | A dev action, "Machines: set a reading of the selected machine...", sets any reading to 0, 50, 75, 90 or 100%, to break the bearings without waiting | `Debug/MachineDebugActions.cs` |
+
+**The pictures inside are the game's own, borrowed** [A]: the engine's flank is the chemfuel generator, the alternator's end the
+wood-fired generator, the switch panel the power switch, and the way out the game's door. They stand until the hall's own pictures land.
+
+**Saves**: the machine saves nothing new for the inside. While someone is inside, the game saves the inside's map as it saves any
+pocket map; its way out names the machine (`PhobosWalkIn_Machine`), and after a load it tells the machine of its inside again. With
+nobody inside, there is no map to save. The bearing reading and the job's work are the machine model's, with its `Phobos` keys.
+
+### What an open inside costs, stated before measuring
+
+The owner's choice of 16 Dec 2026 was to state it first and measure it after, as for the Osprey's cabin (Framework 0.713.0). **No
+figure is given here, because none has been measured** [A]. What it is:
+
+- **One small pocket map while someone is inside**: 8 by 6 cells for the hall and 11 by 8 for the large hall (the plan, with a wall
+  round it), smaller than the Osprey's cabin. Every mod's map parts run on it, as on any map.
+- **Our own work on it is small** [I]: a look every 250 ticks (the temperature, the noise, and sending out anyone idle), and nothing while
+  it is shut.
+- **It is open only during a large repair** (WR9), so for most of a hall's life it costs nothing.
+- **The cabin's recordings of 16 Dec 2026** (CB0: 27 and 31 ticks a second, two maps) showed nothing of the cabin among the busiest
+  work, but could not tell its own share apart, because the game's meter counts maps without timing each one. The next step for both is
+  the card `cb0-next` (a recording with it shut, or timing each map).
+- **The measurement**: `python scripts/perf.py` on the owner's game, while a team repairs inside, with the owner's leave, once `cb0-next`
+  is answered.
+
 ## The cards
 
 Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
@@ -118,12 +156,17 @@ Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
 
 ## Saves and removal
 
-- **Nothing is saved by step 1.** A walk-in machine's inside saves nothing either (WR1); its state is on the machine.
+- **Nothing is saved by step 1.** A walk-in machine's inside saves nothing either (WR1); its state is on the machine. While someone is
+  inside, the game saves the inside's map as any pocket map, and its way out names the machine (step 3).
 - **The hall's state** (fuel, wear, hours run) is the machine model's, saved on the machine with `Phobos`-prefixed keys.
 - **Removing the mod with a hall built** leaves what any removed building leaves.
 
 ## Limits and unknowns
 
-- What an open inside costs on the owner's list: unmeasured (CB0 first).
+- What an open inside costs on the owner's list: unmeasured, stated [above](#what-an-open-inside-costs-stated-before-measuring); it waits
+  for the card `cb0-next`.
+- **A repair inside a running hall goes ahead** [A]: nobody has to switch it off first, so the team is deafened while working. Whether
+  an inside repair should wait for the machine to be switched off is the owner's to choose.
+- The bearing's wear figures and the job's work are authored [A], not drawn from a real engine's service intervals.
 - How the hall's power compares with other mods' generators on the owner's list: to be read with `scripts/query-defs.py` when its
   size card is answered.

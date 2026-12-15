@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The D'thorga Guide (Framework 0.718.0; docs/development/in-game-guide.md, IG6). Its pages are PhobosGuideDefs that phobos-modkit writes
+    into each mod's install from the player guide (Defs/PhobosGuide.xml, never committed). The key opens the page of the thing selected.
+    F1, which the game itself leaves free; rebound or cleared in the game's controls like any other.
+  -->
+  <KeyBindingDef>
+    <defName>PhobosGuide_Open</defName>
+    <label>open the D'thorga Guide at what is selected</label>
+    <category>Game</category>
+    <defaultKeyCodeA>F1</defaultKeyCodeA>
+  </KeyBindingDef>
+</Defs>

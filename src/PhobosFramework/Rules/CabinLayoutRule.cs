@@ -21,6 +21,9 @@ public enum CabinCell
     Tank,
     /// <summary>The way out.</summary>
     WayOut,
+    /// <summary>A walk-in machine's work point (Framework 0.723.0; docs/development/walk-in-machines.md, WR1): a place on the machine a person
+    /// stands at to work on it, such as an engine's flank. It blocks the cell; one person works at each.</summary>
+    WorkPoint,
 }
 
 /// <summary>A cabin layout read from its rows: its size and every cell, x across from the left, z from the bottom row up.</summary>
@@ -38,7 +41,8 @@ public sealed class CabinPlan
 /// <summary>
 /// Reads a walk-in cabin's layout (Framework, vehicle cabins, 22 Nov 2026). Rows are written nose first, so the first row is the top of the
 /// map: <c>S</c> a seat, <c>L</c> over <c>l</c> a litter (head over foot), <c>T</c> a fuel tank, <c>E</c> the way out (exactly one),
-/// <c>B</c> over <c>b</c> a bed (Framework 0.217.0), <c>.</c> floor. Game-free.
+/// <c>B</c> over <c>b</c> a bed (Framework 0.217.0), <c>W</c> a walk-in machine's work point (Framework 0.723.0), <c>.</c> floor.
+/// Game-free.
 /// </summary>
 public static class CabinLayoutRule
 {
@@ -79,6 +83,7 @@ public static class CabinLayoutRule
                     case 'B': cell = CabinCell.BedHead; break;
                     case 'b': cell = CabinCell.BedFoot; break;
                     case 'T': cell = CabinCell.Tank; break;
+                    case 'W': cell = CabinCell.WorkPoint; break;
                     case 'E':
                         cell = CabinCell.WayOut;
                         if (plan.WayOutX >= 0) plan.Problems.Add("has more than one way out");

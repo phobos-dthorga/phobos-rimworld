@@ -6,7 +6,7 @@
   "backups": ".local/deploy-backups",
   "settings": ".local/install-settings.json",
   "sharedSources": ["src", "external/phobos-log"],
-  "installOnly": ["TestRows.tsv", "PhobosWorkshopNews.xml", "PhobosSetupFeatures.xml", "*.dds"],
+  "installOnly": ["TestRows.tsv", "PhobosWorkshopNews.xml", "PhobosSetupFeatures.xml", "PhobosGuide.xml", "Textures/PhobosGuide/*", "*.dds"],
   "install": ["{python}", "scripts/deploy.py", "--build", "--apply", "{mod}"],
   "build": {
     "projects": "src/*/*.csproj",

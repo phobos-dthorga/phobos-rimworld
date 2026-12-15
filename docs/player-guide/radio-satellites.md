@@ -215,3 +215,7 @@ satellite may carry all three, and its picture shows the radar first, then the i
 
 - **VHF and UHF work**, and HF only on **20 m and up**.
 - It calls factions on the ground beneath it, and convoys there reach it. Far HF stations are heard only on the ground.
+
+<!-- guide covers: PhobosRadio_Satellite*, PhobosRadio_LaunchSilo, PhobosRadio_RocketTelemetryRadio -->
+<!-- guide covers: PhobosRadio_SatelliteRecon* at recon-pictures -->
+<!-- guide covers: PhobosRadio_HandBeam, PhobosRadio_TrackingBeam* at antennas-for-the-sky -->

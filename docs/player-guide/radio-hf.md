@@ -177,3 +177,7 @@ dev menu's **Nuclear sky blackout over this home** darkens the sky without strik
 - **It carries only a few words**: a convoy with an HF manpack or compact set stays in touch, and a far town takes a request or a check-in. No advice or chats.
 
 For letters, see [mail by HF](radio-mail.md#by-hf-across-the-planet).
+
+<!-- guide covers: PhobosRadio_HfStation, PhobosRadio_Manpack -->
+<!-- guide covers: PhobosRadio_Dipole*, PhobosRadio_HfYagi at which-antenna -->
+<!-- guide covers: PhobosRadio_CoastStation at the-coast-station-and-the-medium-waves -->

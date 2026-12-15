@@ -4,6 +4,45 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.723.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Step 3 of walk-in machines (docs/development/walk-in-machines.md, WR1, WR9, WR10 and WR16), on the owner's
+go of 16 Dec 2026 to build it before the Osprey cabin's recording (CB0), with what an open inside costs stated first and measured after.
+The bearings' figures, the insides' plans, the work and costs are agent-authored, for the owner's review. The inside's hatch and its three
+work points show the game's own door, generator and switch pictures until the hall's own art is picked.
+
+### Added
+
+- **A team can walk into a generator hall to do its big repairs.** When a hall needs an overhaul or new main bearings, a hauler brings the
+  materials to it, then up to four builders go inside and work together at the engine's flank, the alternator's end and the switch panel,
+  sharing the job. When it is done they walk out by themselves and the inside closes, with anything left there set down beside the hall.
+  Right-click a hall to send someone in, and the hatch inside to bring them out.
+- **A hall's main bearings wear, and fail far sooner on old oil**: about three months at full load on clean oil, under two weeks with its
+  oil left overdue. They knock first; failed, the hall stops until they are replaced.
+- **Inside a running hall the noise is deafening**, and colonists there get the deafening-machine memory, less with poor hearing.
+- Dev mode: **Machines: set a reading of the selected machine...** sets any reading of a building's machine, to try a fault at once.
+
+### Changed
+
+- **A hall's engine overhaul is now done inside it** by a team. Its oil change stays at the hatch, done by one builder.
+
+### Fixed
+
+- **A running generator hall is heard now**: since 0.722.0 nothing told its noise it was running, so it disturbed nobody's sleep. Sleepers
+  near a running hall now sleep badly, as near the wood chipper.
+
+### For modders
+
+- For modders: CompProperties_PhobosWalkIn gives a building machine an inside (rows as a cabin's, with the new W for a work point, and the
+  fixture at each work point); a machine service with inside true is done there. MachineService gains Inside, InsideReady and WorkInside.
+  The cabins' way through a door, the cell beside a thing and closing an inside's map moved into the core's InsidePassage. New game-free
+  WalkInRule; CompPhobosLoud gains HeardInside.
+
+### Save compatibility
+
+- Safe mid-game: an inside saves nothing of its own. While someone is inside, the game saves its map as any pocket map, and the machine
+  finds it again after a load. A hall's bearings start new.
+
 ## [0.722.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Step 2 of walk-in machines (docs/development/walk-in-machines.md, WR15 and WR17 to WR19) and the first part
@@ -54,6 +93,34 @@ first of the strategic submarine's second slice, on the owner's go of 15 Dec 202
 ### Save compatibility
 
 - Safe mid-game: nothing new is saved, and an open cabin reads back as before.
+
+## [0.718.0] - 2026-12-15 - Draft
+
+Slice 1 of the in-game guide (docs/development/in-game-guide.md, IG1 to IG6 and IG9), on the owner's eight card answers of 15 Dec 2026;
+the guide's pages come from the player guide by phobos-modkit 1.265.0, written into each install and never committed. One new button in
+the settings window and one new key; no setting is new or changed. Built on 15 Dec 2026 by a session that ended before committing it,
+and brought into main on 16 Dec 2026.
+
+### Added
+
+- **The D'thorga Guide: our player guide inside RimWorld.** Select one of our buildings, items or vehicles and press F1 to open its
+  page at the part that covers it; with nothing of ours selected, F1 opens the page list. Every page is there, with a search box,
+  headings, lists, tables and pictures, and links between pages. The key can be changed in the game's controls.
+- **Open the D'thorga Guide**, a new button in the Framework's settings, under Setup, opens it from the main menu too.
+- **The page list marks what matters now**: pages about something in your colony, and pages changed since you last read them.
+  What you have read is kept in the mod's settings, never in a save.
+- The first pages that open at what is selected: radio, HF, satellites, radio telescopes, radar, computers, the generator set, the
+  field kitchen, the ore trucks, the bulk tanker, trailers, the Osprey and Spartan, and the medical pages.
+
+### For modders
+
+- For modders: any mod's pages are PhobosGuideDefs; a page names what it covers in a comment at its foot, guide covers: NAMES at
+  ANCHOR, where an exact name beats a pattern and a longer pattern beats a shorter. New game-free GuideRule, and the window
+  Phobos.Framework.Guide.ModGuide.Open().
+
+### Save compatibility
+
+- Safe mid-game: the guide saves nothing in a save, and can be added or removed at any time.
 
 ## [0.717.0] - 2026-12-15 - Draft
 

@@ -76,14 +76,36 @@ public class CompPhobosLoud : ThingComp, IPhobosWorkUse
                 if (Seen.Wants("loud.sleep-broken", parent)) Seen.Note("loud.sleep-broken", parent, pawn.LabelShort + ", " + level.ToString("0") + " dB",
                     values: new[] { new System.Collections.Generic.KeyValuePair<string, double>("decibels", level) });
             }
-            else if (LoudnessRule.Deafening(level) && LoudDefOf.PhobosFramework_DeafeningMachine is { } deafening)
-            {
-                pawn.needs.mood.thoughts.memories.TryGainMemory(deafening);
-                if (Seen.Wants("loud.deafening", parent)) Seen.Note("loud.deafening", parent, pawn.LabelShort + ", " + level.ToString("0") + " dB",
-                    values: new[] { new System.Collections.Generic.KeyValuePair<string, double>("decibels", level) });
-            }
+            else if (Deafen(pawn, level) && Seen.Wants("loud.deafening", parent))
+                Seen.Note("loud.deafening", parent, pawn.LabelShort + ", " + level.ToString("0") + " dB", values: Decibels(level));
         }
     }
+
+    /// <summary>
+    /// Someone inside the running machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR16): its inside is a map of its own,
+    /// which the look above never reaches, so the machine's inside hears them at its own loudness at a metre (<see cref="WalkInRule.HeardInside"/>).
+    /// Deaf ears and those asleep hear nothing of it here; awake, it hurts, with the same memory as standing beside it.
+    /// </summary>
+    public void HeardInside(Pawn pawn)
+    {
+        if (pawn.needs?.mood == null || !pawn.Awake()) return;
+        float hearing = pawn.health.capacities.GetLevel(PawnCapacityDefOf.Hearing);
+        if (hearing <= Deaf) return;
+        double level = WalkInRule.HeardInside(Props.decibels, hearing);
+        if (Deafen(pawn, level) && Seen.Wants("walk-in.deafening", parent))
+            Seen.Note("walk-in.deafening", parent, pawn.LabelShort + ", " + level.ToString("0") + " dB", values: Decibels(level));
+    }
+
+    /// <summary>Gives someone awake the memory of a deafening machine, where it is loud enough; whether it was.</summary>
+    static bool Deafen(Pawn pawn, double level)
+    {
+        if (!LoudnessRule.Deafening(level) || LoudDefOf.PhobosFramework_DeafeningMachine is not { } deafening) return false;
+        pawn.needs!.mood!.thoughts.memories.TryGainMemory(deafening);
+        return true;
+    }
+
+    static System.Collections.Generic.KeyValuePair<string, double>[] Decibels(double level) =>
+        new[] { new System.Collections.Generic.KeyValuePair<string, double>("decibels", level) };
 }
 
 [DefOf]

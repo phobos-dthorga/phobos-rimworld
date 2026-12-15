@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "description": "The in-game D'thorga Guide (docs/development/in-game-guide.md): phobos-modkit's guide reads these player-guide pages and writes them into each mod's install as PhobosGuideDefs. Pages about our own work (the index, the test list, getting started) stay out, as the owner chose on 15 Dec 2026.",
+  "folder": "docs/player-guide",
+  "index": "README.md",
+  "exclude": ["README.md", "tested-in-game.md", "getting-started.md"],
+  "web": "https://github.com/phobos-dthorga/phobos-rimworld/blob/main/"
+}

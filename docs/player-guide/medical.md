@@ -149,3 +149,5 @@ The log's lines start with [D'thorga Medical: save bridge]; the line about hedif
 went well.
 
 The settings, and links for modders, are in [D'thorga Medical's README](../../mods/PhobosMedical/README.md).
+
+<!-- guide covers: PhobosMedical_* at equipment -->

@@ -148,7 +148,6 @@
   <PhobosCabin_WayOutReady>Leads out beside the {VEHICLE}.</PhobosCabin_WayOutReady>
   <PhobosCabin_ViewVehicle>Show the {VEHICLE}</PhobosCabin_ViewVehicle>
   <PhobosCabin_ViewVehicleDesc>Show the {VEHICLE} this cabin belongs to, outside.</PhobosCabin_ViewVehicleDesc>
-  <PhobosCabin_NoRoom>There is nowhere for {PAWN} to stand on the other side.</PhobosCabin_NoRoom>
   <PhobosCabin_CouldNotOpen>The {VEHICLE}'s cabin could not be opened.</PhobosCabin_CouldNotOpen>
   <PhobosCabin_Evacuated>The {VEHICLE} is lost. Everyone in its cabin is out, with what was left there.</PhobosCabin_Evacuated>
   <PhobosCabin_LostVehicle>vehicle</PhobosCabin_LostVehicle>

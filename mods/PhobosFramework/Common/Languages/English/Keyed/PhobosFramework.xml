@@ -202,6 +202,29 @@
   <PhobosFramework_MachineWorkSpeed>Machine's condition</PhobosFramework_MachineWorkSpeed>
   <PhobosFramework_MachineServiceWanted>A builder is wanted to {WORK}.</PhobosFramework_MachineServiceWanted>
   <PhobosFramework_MachineServiceWaits>A builder is wanted to {WORK}, once {MATERIALS} are brought.</PhobosFramework_MachineServiceWaits>
+  <!-- A large repair done inside a walk-in machine (Framework 0.723.0). -->
+  <PhobosFramework_MachineServiceInside>A team of builders is wanted inside to {WORK}.</PhobosFramework_MachineServiceInside>
+  <!-- Walk-in machines: going in and out of a machine's inside (Framework 0.723.0). -->
+  <PhobosInside_NoRoom>There is nowhere for {PAWN} to stand on the other side.</PhobosInside_NoRoom>
+  <PhobosWalkIn_Enter>Go inside the {MACHINE}</PhobosWalkIn_Enter>
+  <PhobosWalkIn_CannotEnter>Cannot go inside the {MACHINE}: {REASON}</PhobosWalkIn_CannotEnter>
+  <PhobosWalkIn_Leave>Leave, out beside the {MACHINE}</PhobosWalkIn_Leave>
+  <PhobosWalkIn_CannotLeave>Cannot leave: {REASON}</PhobosWalkIn_CannotLeave>
+  <PhobosWalkIn_NotHere>the {MACHINE} is not here.</PhobosWalkIn_NotHere>
+  <PhobosWalkIn_NotOurs>the {MACHINE} is not ours.</PhobosWalkIn_NotOurs>
+  <PhobosWalkIn_Burning>the {MACHINE} is on fire.</PhobosWalkIn_Burning>
+  <PhobosWalkIn_NoPlan>the {MACHINE} has no room inside to work in.</PhobosWalkIn_NoPlan>
+  <PhobosWalkIn_Full>the {MACHINE} has room inside for {HANDS} at work, and they are there.</PhobosWalkIn_Full>
+  <PhobosWalkIn_NoPath>there is no way to reach it.</PhobosWalkIn_NoPath>
+  <PhobosWalkIn_CouldNotOpen>The {MACHINE}'s hatch could not be opened.</PhobosWalkIn_CouldNotOpen>
+  <PhobosWalkIn_MachineGone>the machine it belonged to is gone.</PhobosWalkIn_MachineGone>
+  <PhobosWalkIn_LostMachine>machine</PhobosWalkIn_LostMachine>
+  <PhobosWalkIn_Evacuated>The {MACHINE} is gone. Everyone inside it is out, with what was left there.</PhobosWalkIn_Evacuated>
+  <PhobosWalkIn_WayOutReady>Leads out beside the {MACHINE}.</PhobosWalkIn_WayOutReady>
+  <PhobosWalkIn_ViewMachine>Show the {MACHINE}</PhobosWalkIn_ViewMachine>
+  <PhobosWalkIn_ViewMachineDesc>Show the {MACHINE} this hatch belongs to, outside.</PhobosWalkIn_ViewMachineDesc>
+  <PhobosFramework_HallBearingsFailed>The {MACHINE}'s main bearings have failed, and it has stopped. A team of builders must go inside to fit new ones.</PhobosFramework_HallBearingsFailed>
+  <PhobosWalkIn_PeopleInside>Inside: {COUNT} people, with room for {HANDS} at work</PhobosWalkIn_PeopleInside>
   <!-- A machine that gives power: the generator hall (Framework 0.722.0). -->
   <PhobosFramework_GeneratorGives>Giving {WATTS} W of {RATED} W; {USED} of it in use; burning {FUEL} fuel a day</PhobosFramework_GeneratorGives>
   <!-- A building's machine: its tab, parts, log, shedding and the alert's words (Framework 0.631.0). -->

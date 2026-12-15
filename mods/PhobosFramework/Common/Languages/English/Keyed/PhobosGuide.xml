@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The D'thorga Guide (Framework 0.718.0; docs/development/in-game-guide.md). The pages themselves are each mod's PhobosGuideDefs, translated with DefInjected. -->
+  <PhobosFramework_GuideButton>Open the D'thorga Guide</PhobosFramework_GuideButton>
+  <PhobosFramework_GuideButtonDesc>Opens the guide to every D'thorga mod you have, page by page. In a colony, select one of our buildings, items or vehicles and press F1 (or the key set in the game's controls) to open its page where it matters most.</PhobosFramework_GuideButtonDesc>
+  <PhobosGuide_Title>D'thorga Guide</PhobosGuide_Title>
+  <PhobosGuide_NoPages>None of the mods you have brings pages for the guide.</PhobosGuide_NoPages>
+  <PhobosGuide_ChooseAPage>Choose a page at the left, or search for what you want to know.</PhobosGuide_ChooseAPage>
+  <PhobosGuide_NothingFound>No page holds all those words.</PhobosGuide_NothingFound>
+  <PhobosGuide_NotCovered>No page covers {THING} yet. Search for it at the left, or choose the page of the mod it comes with.</PhobosGuide_NotCovered>
+  <PhobosGuide_MarkChanged>This page has changed since you last read it.</PhobosGuide_MarkChanged>
+  <PhobosGuide_MarkInColony>Something in your colony now is covered on this page.</PhobosGuide_MarkInColony>
+  <PhobosGuide_ComesWith>Comes with {MOD}</PhobosGuide_ComesWith>
+  <PhobosGuide_ChangedSince>This page has changed since you last read it.</PhobosGuide_ChangedSince>
+  <PhobosGuide_LinkLabel>→ {LABEL}</PhobosGuide_LinkLabel>
+  <PhobosGuide_LinkWeb>Opens {URL} in your web browser.</PhobosGuide_LinkWeb>
+  <PhobosGuide_LinkPage>Goes to {PAGE}.</PhobosGuide_LinkPage>
+  <PhobosGuide_LinkNotLoaded>That page comes with {MOD}, which is not loaded.</PhobosGuide_LinkNotLoaded>
+</LanguageData>

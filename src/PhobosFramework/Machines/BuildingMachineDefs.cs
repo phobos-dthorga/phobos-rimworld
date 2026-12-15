@@ -47,6 +47,12 @@ public class MachineServiceSpec
     public float work = 600f;
     public int constructionSkill;
     public List<ThingDefCountClass> costList = new();
+    /// <summary>
+    /// A large repair, done inside the machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR9): its materials are brought to
+    /// the hatch as any service's, and its work is done by a team inside, at the inside's work points. On a machine with no inside
+    /// (<see cref="Phobos.Framework.Insides.CompProperties_PhobosWalkIn"/>) it is done at the hatch like any other.
+    /// </summary>
+    public bool inside;
 }
 
 /// <summary>Whether any building carries machines, or a machine that runs hot (Framework 0.631.0): for the settings window, which shows a

@@ -62,3 +62,7 @@ workshop/*/releases/
 # python scripts/workshop.py prepare, worked out from the changelog, the upload history and the Workshop page. Never committed.
 mods/*/Defs/PhobosWorkshopNews.xml
 mods/*/Defs/PhobosSetupFeatures.xml
+
+# The in-game D'thorga Guide's pages and pictures (kit 1.265.0): made from docs/player-guide by the same two tools. Never committed.
+mods/*/Defs/PhobosGuide.xml
+mods/*/Textures/PhobosGuide/

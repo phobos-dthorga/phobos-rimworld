@@ -76,6 +76,13 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     CompPowerTrader? power;
     CompRefuelable? fuel;
     CompFlickable? flick;
+    /// <summary>How loud it is while it runs, or null (a cache of its own comp, not saved).</summary>
+    Phobos.Framework.Sounds.CompPhobosLoud? loud;
+    /// <summary>Its inside's comp, or null (a cache of its own comp, not saved).</summary>
+    Phobos.Framework.Insides.CompPhobosWalkIn? walkIn;
+
+    /// <summary>Its inside, for a walk-in machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR1), or null.</summary>
+    public Phobos.Framework.Insides.CompPhobosWalkIn? WalkIn => walkIn ??= parent.GetComp<Phobos.Framework.Insides.CompPhobosWalkIn>();
 
     public IReadOnlyList<MachineSystemState> States
     {
@@ -149,6 +156,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         power = parent.GetComp<CompPowerTrader>();
         fuel = parent.GetComp<CompRefuelable>();
         flick = parent.GetComp<CompFlickable>();
+        loud = parent.GetComp<Phobos.Framework.Sounds.CompPhobosLoud>();
         EnsureStates();
         MapRegistry<CompPhobosMachine>.Add(parent.Map, this);
         if (HasServices) MapRegistry<IBuildingWork>.Add(parent.Map, service ??= new MachineService(this));
@@ -219,6 +227,9 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             // A generator giving power never rests: its fuel is burned at its looks (Framework 0.722.0).
             bool still = workedTicks == 0 && powered == lastPowered && !Generating;
             lastPowered = powered;
+            // A generator giving power is heard while it runs (Framework 0.723.0): the hall's Def gave it a loudness from 0.722.0, which nothing
+            // told it was running, so nobody heard it.
+            if (Generating) loud?.Running();
             if (rest.MaySkip(parent, still, Ambient, fuel?.Fuel ?? 0f)) return;
             UpdateNow();
         }

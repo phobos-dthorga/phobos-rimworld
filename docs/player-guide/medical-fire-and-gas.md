@@ -109,3 +109,5 @@ the alert **Starved fire behind a door** takes you to it.
 3. A colonist going in takes AntiTox first, unless only the reserve is left. **60% toxic environment resistance** gets them across:
    AntiTox alone, or a gas mask. Gear put on at the line comes off on the way out. With none in reach, they keep away for an hour.
 4. **Drafted colonists cross as they are.** Inside, anyone whose toxins build up takes another AntiTox as the last wears off.
+
+<!-- guide covers: PhobosMedical_GasAlarm, PhobosMedical_SafetyShower, PhobosMedical_BurnUnitBed -->

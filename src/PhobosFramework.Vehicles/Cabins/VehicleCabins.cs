@@ -148,40 +148,12 @@ public static class VehicleCabins
     public static Building_PhobosCabinWayOut? WayOut(Map? cabin) =>
         cabin?.listerThings.ThingsOfDef(VehicleCabinDefOf.PhobosCabinWayOut).OfType<Building_PhobosCabinWayOut>().FirstOrDefault();
 
-    /// <summary>Where someone leaving stands: a free cell beside the vehicle.</summary>
-    public static IntVec3 BesideVehicle(VehiclePawn vehicle)
-    {
-        Map map = vehicle.Map;
-        foreach (IntVec3 cell in vehicle.OccupiedRect().ExpandedBy(1).EdgeCells)
-        {
-            if (cell.InBounds(map) && cell.Standable(map)) return cell;
-        }
-        return CellFinder.StandableCellNear(vehicle.Position, map, 8f);
-    }
+    /// <summary>Where someone leaving stands: a free cell beside the vehicle (the core's way since Framework 0.723.0).</summary>
+    public static IntVec3 BesideVehicle(VehiclePawn vehicle) => Phobos.Framework.Insides.InsidePassage.Beside(vehicle);
 
-    /// <summary>Puts a person through the door, as the game's own portals do: drafted stays drafted, ordered work is cleared, a lord is told
-    /// they left. Whatever they carry comes with them. False, with a message, where there is nowhere to stand.</summary>
-    public static bool Move(Pawn pawn, Map to, IntVec3 cell, Thing near)
-    {
-        if (!cell.IsValid || !cell.InBounds(to) || !cell.Standable(to)) cell = CellFinder.StandableCellNear(cell.IsValid ? cell : to.Center, to, 6f);
-        if (!cell.IsValid)
-        {
-            Messages.Message("PhobosCabin_NoRoom".Translate(pawn.LabelShort.Named("PAWN")), near, MessageTypeDefOf.RejectInput, historical: false);
-            return false;
-        }
-        bool drafted = pawn.IsPlayerControlled && pawn.Drafted;
-        bool fireAtWill = pawn.drafter?.FireAtWill ?? true;
-        pawn.DeSpawnOrDeselect();
-        GenSpawn.Spawn(pawn, cell, to, Rot4.Random);
-        if (drafted && pawn.drafter != null)
-        {
-            pawn.drafter.Drafted = true;
-            pawn.drafter.FireAtWill = fireAtWill;
-        }
-        pawn.mindState.priorityWork.ClearPrioritizedWorkAndJobQueue();
-        pawn.GetLord()?.Notify_PawnLost(pawn, PawnLostCondition.ExitedMap);
-        return true;
-    }
+    /// <summary>Puts a person through the door, as the game's own portals do: the core's way since Framework 0.723.0, shared with walk-in
+    /// machines (<see cref="Phobos.Framework.Insides.InsidePassage.Move"/>).</summary>
+    public static bool Move(Pawn pawn, Map to, IntVec3 cell, Thing near) => Phobos.Framework.Insides.InsidePassage.Move(pawn, to, cell, near);
 
     /// <summary>How a carried person is taken to a bed, as the game's own orders take them.</summary>
     public enum CarriedAs
@@ -380,15 +352,8 @@ public static class VehicleCabins
         if (Seen.Wants("vehicles.cabin-closed", vehicle)) Seen.Note("vehicles.cabin-closed", vehicle);
     }
 
-    /// <summary>Everything movable left in the cabin is set down near a cell on another map.</summary>
-    static void SetDownLeftovers(Map cabin, Map to, IntVec3 near)
-    {
-        foreach (Thing thing in cabin.listerThings.AllThings.Where(t => t.def.category == ThingCategory.Item).ToList())
-        {
-            thing.DeSpawn();
-            GenPlace.TryPlaceThing(thing, near, to, ThingPlaceMode.Near);
-        }
-    }
+    /// <summary>Everything movable left in the cabin is set down near a cell on another map (the core's way since Framework 0.723.0).</summary>
+    static void SetDownLeftovers(Map cabin, Map to, IntVec3 near) => Phobos.Framework.Insides.InsidePassage.SetDownLeftovers(cabin, to, near);
 
     /// <summary>
     /// The vehicle is gone: everyone in its cabin, and what they left there, is set down beside the wreck, or, if it was lost off any map (in
@@ -401,16 +366,8 @@ public static class VehicleCabins
         comp.SetCabin(null);
     }
 
-    /// <summary>
-    /// Closes a cabin's map (the game's own way), keeping the view the player had (fault-read 25 Nov 2026, C8): the game's call sets the world
-    /// view off, which pulled the player off the world map whenever a caravan's cabin closed.
-    /// </summary>
-    public static void CloseMap(Map cabin)
-    {
-        WorldRenderMode wanted = Find.World.renderer.wantedMode;
-        PocketMapUtility.DestroyPocketMap(cabin);
-        Find.World.renderer.wantedMode = wanted;
-    }
+    /// <summary>Closes a cabin's map, keeping the view the player had (fault-read 25 Nov 2026, C8; the core's way since Framework 0.723.0).</summary>
+    public static void CloseMap(Map cabin) => Phobos.Framework.Insides.InsidePassage.CloseMap(cabin);
 
     /// <summary>Sets everyone on a cabin's map, and what they left there, down on a map, then closes it. The vehicle's label names it.</summary>
     static void EvacuateMap(Map cabin, string vehicleLabel, Map? previousMap, IntVec3 at)

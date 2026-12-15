@@ -75,3 +75,5 @@ Drinking and washing from the caravan's tanks: [camping, food and water on the r
 - **The paste kitchen** (Vanilla Nutrient Paste Expanded) sets a **paste tap** in the tent: 150 meals, 400 with the **bigger paste
   tank**. Park a paste tanker or [paste bowser](trailers.md#pintle-bowsers) within 10 cells on **Unload** and it fills the tap.
   Colonists eat from it as from a dispenser, no power needed, and it packs up with the paste in it.
+
+<!-- guide covers: Phobos_FieldKitchen -->

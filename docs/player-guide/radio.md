@@ -269,3 +269,6 @@ and power cables: sets cut out, fuses blow. A letter lists what went off.
 4. Open the **Engineer** sheet: every term adds up.
 
 Every figure and setting is in [the mod's README](../../mods/PhobosRadioFramework/README.md). Modders: [Signals and Society for modders](../modding/radio-framework.md).
+
+<!-- guide covers: PhobosRadio_BaseStation, PhobosRadio_Handheld*, PhobosRadio_Whip*, PhobosRadio_Mast, PhobosRadio_Coax -->
+<!-- guide covers: PhobosRadio_LinearAmplifier, PhobosRadio_HeavyLinearAmplifier at making-it-reach-further -->

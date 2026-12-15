@@ -107,3 +107,7 @@ unhitched, set up or packed, and goes up with it on the hitch. Four ways to empt
 | **The dump valve** | Runs it onto the ground as Dubs' sewage: it fouls the ground, smells and can make people ill. Closes when empty, or on hitching. **Trailers can dump waste on the ground** (D'thorga Framework's settings) removes the button |
 
 **Upgrades:** the bowsers' **lagged tank**, **second hose** and **electric pump**, and a **third shower**.
+
+<!-- guide covers: Phobos_FlatbedTrailer at pintle-flatbed-trailer -->
+<!-- guide covers: Phobos_FuelBowser, Phobos_WaterBowser, Phobos_PasteBowser at pintle-bowsers -->
+<!-- guide covers: Phobos_ShowerTrailer at pintle-shower-trailer -->

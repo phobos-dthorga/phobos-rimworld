@@ -88,3 +88,5 @@ untreated water through its membrane, **about 470 litres an hour**, and it comes
 - **It draws 1,500 W from the truck's electrics**, about 62 A beside the electric pump. With the engine off it runs the battery down, then switches itself off in time to keep enough to start the engine.
 - **The membrane wears.** A mechanic fits a new **membrane cartridge** (made at the vehicle parts bench). The button says how much is
   left to treat and how much membrane is left.
+
+<!-- guide covers: Phobos_Tanker -->

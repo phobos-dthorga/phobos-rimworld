@@ -125,3 +125,6 @@ aircraft parts.
 | **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
 | **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre |
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
+
+<!-- guide covers: Phobos_Osprey at v-22-osprey -->
+<!-- guide covers: Phobos_C27J at c-27j-spartan -->

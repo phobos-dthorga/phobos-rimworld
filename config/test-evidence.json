@@ -753,6 +753,9 @@
       "worn": [{"key": "machines.stage.hallEngineWear", "variant": "worn"}],
       "running hot": [{"key": "machines.stage.hallCoolant", "variant": "running hot"}],
       "seen to": [{"key": "machines.serviced", "detail": "hall*"}]}},
+    "2593": {"parts": {"the inside opens": ["walk-in.opened"], "a team goes in": ["walk-in.entered"], "many hands": ["walk-in.many-hands"],
+      "the bearings are replaced": [{"key": "walk-in.repaired", "variant": "hallBearingWear"}], "they walk out": ["walk-in.left-idle"], "it closes": ["walk-in.closed"]}},
+    "2594": {"parts": {"deafening inside": [{"key": "walk-in.deafening", "expect": {"decibels": ">= 85"}}], "out by the hatch": ["walk-in.left"]}},
     "2583": {"parts": {"from hunger": [{"key": "radio.raid-for-stores", "variant": "food or fuel"}], "for a prize": [{"key": "radio.raid-for-stores", "variant": "riches"}]}},
     "2580": {"parts": {"the plan stands down": ["world.attack-plan-spoiled"], "a wrong is kept": [{"key": "framework.colony-wrong-noted", "variant": "TownAttacked"}]}},
     "2575": {"parts": {"the colony learns of it": [{"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayGatherPictured"}]}},
@@ -3892,6 +3895,9 @@
     }}
   },
   "order": [
+    {"name": "a machine's inside is open before a repair is done in it", "row": "2593",
+     "first": {"key": "walk-in.opened"},
+     "then": {"key": "walk-in.repaired"}},
     {"name": "a plan is made before it becomes the raid", "row": "2571",
      "first": {"key": "world.attack-plan-made"},
      "then": {"key": "world.attack-plan-struck"}},

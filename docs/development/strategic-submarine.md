@@ -448,7 +448,7 @@ The owner expected "downstream effects onto the rest of our Rimworld mods and ho
 | Where | The change |
 | --- | --- |
 | **Every interior of ours** | Designed closed first. The Osprey's cabin, the workboat's rooms, the proposed crew room and flying hospital (CB1, CB2) all become users of one service |
-| **Far camps and second maps** | The same ledger could put a mining camp or an outpost map to sleep and settle it on return: the largest performance gain in reach for a player with several maps. A record of its own |
+| **Far camps and second maps** | The same ledger could put a mining camp or an outpost map to sleep and settle it on return: the largest performance gain in reach for a player with several maps. Its own record is [places that sleep](places-that-sleep.md) (16 Dec 2026, design only): a place may **rest** with its map kept, as Custom Base Framework already rests its dungeon levels, or **sleep** into a ledger; the agent's lean is rest first |
 | **The living region** | A town is already a place that exists as sums with no map. A closed room is the same idea from the player's side; in time one service could describe both |
 | **The machine model** | Gains walk-in machines, shedding by noise, and a plant counted across rooms |
 | **The radio** | Gains a band, a one-way link, and a reason for the slowest mail there is |

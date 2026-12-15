@@ -411,8 +411,12 @@ class WelcomeFilesTests(unittest.TestCase):
     def test_every_mod_gets_its_news_and_its_card_features(self):
         for mod in deploy.all_mods():
             files = deploy.welcome_files(mod)
-            self.assertEqual(sorted(files), ['Defs/PhobosSetupFeatures.xml', 'Defs/PhobosWorkshopNews.xml'], mod)
+            # Framework 0.718.0: the in-game guide rides with them, its pages and their pictures, for a mod that ships pages.
+            guide = [f for f in files if f == 'Defs/PhobosGuide.xml' or f.startswith('Textures/PhobosGuide/')]
+            self.assertEqual(sorted(set(files) - set(guide)), ['Defs/PhobosSetupFeatures.xml', 'Defs/PhobosWorkshopNews.xml'], mod)
             self.assertIn(b'Phobos.Framework.News.PhobosNewsDef', files['Defs/PhobosWorkshopNews.xml'], mod)
+            if guide:
+                self.assertIn(b'Phobos.Framework.Guide.PhobosGuideDef', files['Defs/PhobosGuide.xml'], mod)
 
     def test_the_files_go_into_the_installed_copy_never_the_repository(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -427,14 +431,14 @@ class WelcomeFilesTests(unittest.TestCase):
     def test_the_install_comparison_leaves_the_files_out(self):
         # The Mods page showed both files as "removed" from every mod after an install (the owner's screen note of 14 Dec 2026):
         # every file only an install writes must be named in config/installs.json's installOnly, which matches by file name.
+        # A pattern with a "/" matches the path in the mod (kit 1.266.0), as the in-game guide's pictures need.
         import json
-        from fnmatch import fnmatch
+        from phobos_modkit.install_checks import install_only_matches
         install_only = json.loads((Path(ROOT) / 'config' / 'installs.json').read_text(encoding='utf-8'))['installOnly']
         for mod in deploy.all_mods():
             for path in deploy.welcome_files(mod):
-                name = Path(path).name
-                self.assertTrue(any(fnmatch(name.lower(), p.lower()) for p in install_only), f'{mod}: {path}')
-        self.assertTrue(any(fnmatch(deploy.TEST_ROWS_FILE.lower(), p.lower()) for p in install_only))
+                self.assertTrue(install_only_matches(path, install_only), f'{mod}: {path}')
+        self.assertTrue(install_only_matches(deploy.TEST_ROWS_FILE, install_only))
 
     def test_a_failure_is_reported_and_the_install_stands(self):
         lines = []

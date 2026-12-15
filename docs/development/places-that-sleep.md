@@ -1,0 +1,231 @@
+# Places that sleep (16 Dec 2026)
+
+**Status (16 Dec 2026):** design and research only; nothing is built, and nothing is to be built before the owner's go. The owner's
+six questions are cards `ps-*` in `config/decisions.json`. One measurement waits for the owner's yes (M2, [below](#what-is-still-to-measure)).
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today
+(with `scripts/query-code.py`, the game's 1.7 build, the `full` corpus; other mods as each row says), **[S]** a source says so
+([sources](#sources)), **[I]** the agent's inference. **Measured** marks a figure read from the owner's own recordings or saves.
+
+**Where it comes from.** The strategic submarine's hub names it in "What it changes elsewhere" and in generation 5 of its
+[generations ahead](strategic-submarine.md#generations-ahead): "The same ledger could put a mining camp or an outpost map to sleep and
+settle it on return: the largest performance gain in reach for a player with several maps. A record of its own." This is that record.
+It reuses [rooms that close](rooms-that-close.md) (RL1 to RL15, Framework 0.706.0 to 0.713.0) wherever it can.
+
+## Read this first
+
+- **Two ways to put a place to sleep, not one.** The hub's picture is the ledger: lift everything off and remove the map. The owner's
+  own list shows a second, cheaper way that already works there: **Custom Base Framework rests its dungeon levels in place** [C, from
+  its 1.7 assembly's names and texts, not decompiled]: the map stays loaded, its things are taken off the game's three tick lists, its
+  map ticks are skipped, and it wakes when looked at or when something comes in or leaves. This record calls the two **rest** (in
+  place) and **sleep** (into a ledger), and proposes **rest first** (card `ps-depth`).
+- **The storyteller aims only at loaded maps** [C: `Storyteller.AllIncidentTargets` lists every map, the player's caravans and the
+  world, nothing else]. A place whose map is removed gets no raids at all. So **a second home may rest but never sleep** [A, card
+  `ps-homes`]: a home that dodges its raids by sleeping would override the storyteller, which our rules forbid without a strong reason.
+- **Today a camp's map is removed the moment its last person leaves**, and everything left there is lost [C: `Camp.ShouldRemoveMapNow`,
+  `Camp.Notify_MyMapRemoved` leaves an "abandoned camp" for 30 days]. For camps the gain of sleeping is **keeping what was left**, not
+  speed: the game already spends nothing on them.
+- **The second map on the owner's list was a mission map, with people on it** [measured: Autosave-11, 15 Dec 2026]. A map where the
+  player's people are working cannot rest. The gain is for maps that stay loaded with nobody acting there: a second home, a site that
+  another mod keeps loaded, a gravship's old base, and rooms of ours.
+- **A map's cost cannot yet be told from the colony's.** Every kept recording samples all maps together, and the game meter counts
+  maps without timing each (the same finding as CB0, [rooms that close](rooms-that-close.md)). The figures below are totals and an
+  inference; **the per-map timer the card `cb0-next` proposes is needed here too**, and comes before any build.
+- **Every other mod's per-map work stops on a resting map, and some of it does not run through the map's own tick.** The game ticks each
+  map's 307 components inside `Map.MapPostTick` [C, measured count], so skipping that tick quietens them all; but Vanilla Expanded
+  Framework ticks its active terrain on every map from its own patch on the game's tick [C: `VEF.Maps.VanillaExpandedFramework_DoSingleTick_Patch.Postfix`],
+  which skipping the map's tick does not reach. Each such case is read before a build (PS12).
+
+## What was measured (16 Dec 2026)
+
+Nothing here attached to the running game. Recordings were read with `python scripts/perf.py`, saves with `python scripts/query-save.py`.
+
+### The kept recordings
+
+`perf.py list` holds 20 recordings. **19 have two maps open and one has three; none since 30 Nov has only one** [measured], so no pair
+answers "what does the second map cost" by itself. The newest, 15 Dec 2026 06:29 (save PG24, 402 mods, 489 pawns, two maps, 60 s at
+superfast), gives these totals for both maps together [measured: `perf.py report`, `perf.py callers`]:
+
+| Work, both maps together | ms in 60 s | Share of the main thread |
+| --- | --- | --- |
+| Ticking, all of it | 38,473 | 64.1% (18 ticks a second; 36.3 ms a tick) |
+| Every thing's own tick, on every map (`TickList.Tick`) | 31,072 | 51.8% |
+| of it, people and animals (`Pawn.Tick`) | 11,429 | 19.0% |
+| of it, health (`Pawn_HealthTracker.HealthTick`) | 6,436 | 10.7% |
+| Each map's pre-tick (`Map.MapPreTick`) | 1,060 | 1.8% |
+| Each map's post-tick (`Map.MapPostTick`), which holds its components' ticks | 3,061 | 5.1% |
+| of it, every mod's map components (`MapComponentUtility.MapComponentTick`) | 2,141 | 3.6% |
+| Each map's frame update (`Map.MapUpdate`), drawing the one in view included | 5,598 | 9.3% |
+| of it, every mod's map components' frame update | 1,327 | 2.2% |
+
+**What it suggests** [I]: the second map's own share is what its things tick plus its two map ticks and its frame update. Things
+tick in proportion to how many tick and what they are; its 28 pawns against some 300 on the colony's map make it perhaps a tenth of
+the pawn work. A rough reading across saves agrees in size and no better: two maps on PG14 ticked in 17 to 21 ms a tick (6 Dec), three
+maps on PG16 in 25.5 ms (8 Dec), but those are different saves on different days [measured; the comparison is the agent's inference].
+**On the owner's list a resting second map would likely save in the order of a tenth of ticking**, more for a large second home. That
+is an estimate, not a figure to design on.
+
+### What the game already does for a map nobody looks at
+
+**The game already thins work off-screen** [C: `Thing.DoTick`, `GenTicks.GetCameraUpdateRate`]: a thing on a map not in view runs its
+plain `Tick()` every tick, but its heavier `TickInterval` only every 15 ticks. Animals do so everywhere (`Pawn.UpdateRateTicks` is 15 for
+animals). **Performance - Slower Pawn Tick Rate**, on the owner's list, stretches those intervals further [C: its 18 patches on
+`UpdateRateTicks` and `MaxTickIntervalRate`]. Resting goes past that floor: no tick at all.
+
+### The owner's second map, from a save
+
+Autosave-11 (15 Dec 2026 14:09) still held it [measured: `query-save.py summary`, `components`, `sql`]:
+
+| | |
+| --- | --- |
+| The map | An Encounter map, 200 by 200, beside the colony's 325 by 325 |
+| Things on it | **13,946**: 8,002 plants, 2,361 filth and about 1,000 pieces of Gore Perfected's gore, 1,779 buildings (384 of them pipes of three mods), 118 corpses, 61 doors, 28 pawns |
+| Pawns | 20 wild animals, 6 hostile Ancients, 2 of the player's people and the Osprey |
+| Map components | **307**, 40 of them ours |
+
+So the owner's usual second map is a **mission**, with people on it: it would not rest while they are there (PS3). The record's gain is
+the next case: the map that stays loaded after, or a second place with nobody of the player's acting in it.
+
+## What the game and the owner's mods already do
+
+| Who | What it does | What we take from it |
+| --- | --- | --- |
+| **The game** [C] | Ticks every map, in view or not (`TickManager.DoSingleTick`: each map's `MapPreTick`, the three tick lists, each map's `MapPostTick`). Removes a site's or camp's map when nobody blocks it (`Site`, `Settlement`, `Camp.ShouldRemoveMapNow`); a home's map never | The two map ticks and the tick lists are the three places a rest must reach |
+| **Custom Base Framework** (evileyeguy) [C, from its assembly's names and texts] | **Ebenenruhe**, "level rest": a dungeon level rests once nobody has been there for a day; it wakes when viewed, or when something comes in or goes; resting takes its things off `tickListNormal`, `tickListRare` and `tickListLong` (it logs how many and in how many ms) and its prefixes skip `Map.MapPreTick`, `Map.MapPostTick` and an update; a resting level is rested again after loading. Also rests burners (`Brennerruhe`, a prefix on refuelable comps' tick) and power on a beaten site (`Stromruhe`) | **The way to rest**, proven in the owner's game. Two mods skipping the same map tick do not clash (either prefix skips it), but **a map it rests is left to it** (PS13) |
+| **Vanilla Outposts Expanded** (Vanilla Expanded) [C: its 1.7 `Outposts.Outpost`] | An outpost is a world object holding its people, with no map. Each interval it rests them at night, ages them, heals them, **conjures a simple meal from nothing when they are hungry**, tops up their drug needs, and makes goods on a timer. One patch turns raids aside to defensive outposts | A place as sums works and players like it. **Its food from nothing is the dice-free rule's opposite**: ours comes from the stores counted (PS7) |
+| **Our garage outpost** [C: `src/PhobosFramework.Vehicles.Outposts`] | Parks vehicles in a Vanilla Outposts Expanded outpost, with Vehicle Framework's own stash | Ours already keeps things off any map in one case |
+| **Mods that keep a site's map loaded** [C: `query-patches.py who "*.ShouldRemoveMapNow"`] | Dubs Rimatomics, The Dead Man's Switch - Legion (an observed map), Vanilla Expanded Framework, VFE Medieval 2, VFE Deserters (objective maps), Deep And Deeper | These are the loaded maps with nobody on them: the first candidates to rest |
+| **Mods that work on every map from outside the map's tick** [C: `query-patches.py who TickManager.DoSingleTick`] | Vanilla Expanded Framework (active terrain, iterating `Find.Maps`), Mid-saver Saver, Search and Rescue, Bullet Sounds, Dubs Performance Analyzer | **Each is read before a build** (PS12): a rest that misses one leaves its work running, or worse, half-running |
+| **Mods on `Map.MapPreTick` and `MapPostTick`** [C] | Custom Base Framework (skipping prefixes), VehicleRaid Framework, Quiet Wonders, Living Waters, Waves, Smooth Terrain, Prison Labor (a prefix that may skip) | Postfixes on a skipped tick do not run either [I: Harmony runs postfixes after a skipped original, so each is read] |
+
+## The two depths
+
+| | **Rest**: in place | **Sleep**: into a ledger |
+| --- | --- | --- |
+| The map | Stays loaded | Removed, as rooms that close remove theirs |
+| Ticking | None: its things off the three tick lists, its two map ticks skipped | None |
+| Frame cost | Its map update skipped but for what the game needs to draw it if shown [A] | None |
+| Memory and the save | **Unchanged**: grids, things and every mod's state stay | Freed; the save holds the ledger |
+| Other mods' state | Kept exactly; their ticks wait | Lost with the map unless the ledger keeps it (PS10) |
+| The storyteller | **Unchanged**: the map is still a target; an incident wakes it first | No target: only for places that would get none anyway (a camp) |
+| Waking | Things back on the lists, then settling up: seconds at most [I; Custom Base Framework logs its own time] | The map made, everything set down, then settling up: longer, unmeasured |
+| Round trip | Exact by construction; still checked (PS11) | Must be proved, as RL8 |
+| Fits | Second homes, sites other mods keep, gravship bases, rooms of ours | Camps, outposts of ours, small far places |
+
+**The agent's lean [A]: rest first, for every kind of place; the ledger after, for camps and small places**, reusing rooms that close.
+Rest gives the ticking saving, which is most of the gain, with the least risk, and keeps the storyteller honest for nothing. Sleep
+gives memory and save size, and keeps a camp's contents, which the game throws away today.
+
+## The rows
+
+Each row answers the four questions: what it lets the player do, what it stops them doing, how it changes the way they play, and who
+else notices.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| PS1 | **A place** [A] | Anything the player can leave: a map (a home, a camp, a site, a gravship's old base) or a room of ours. A game-free record: its key, its kind, its depth (awake, resting, asleep), when it went to rest, and its census at that moment (RL4's census, counted by effect) | **Lets** one service treat every map and room alike. **Stops** nothing. **Noticed by** saves, `query-save.py` (PS15) | None |
+| PS2 | **Rest in place** [A, after Custom Base Framework's way] | Every thing on the map taken off the three tick lists (and anything queued to join them), `Map.MapPreTick` and `Map.MapPostTick` skipped for it, and `Map.MapUpdate` reduced to what drawing it needs. Done once; undone once on waking | **Lets** a far place cost almost nothing of ticking. **Stops** nothing the player could see. **Changes** how many places a player can keep. **Noticed by** every mod's map components, which wait | Low: a mod that counts on its map ticking is found by PS11 and PS12 |
+| PS3 | **When a place may rest** [A, card `ps-when`] | Not the map in view; none of the player's people drafted, in a fight, a caravan forming or a lord's job there; none of RL5's reasons to wait (a fire, a fight, a mental break, an operation, a birth); no transport, pods or vehicle on their way to it. **With nobody of the player's there, after a day unvisited**, as Custom Base Framework does [A]; **with the player's people there, only by the player's order** [A] | **Lets** the player choose. **Stops** a place resting with something under way. **Noticed by** the order's button, greyed with its reason | None |
+| PS4 | **What wakes a place** [A] | The player looking at it; a caravan, pods, a shuttle, a vehicle or a gravship arriving; **any incident aimed at it**, which wakes it before it runs [I: a prefix on the incident's execution]; and, as a net under everything, **any thing put on its tick lists by anyone's code** (it wakes rather than tick alone) | **Lets** nothing reach a resting map unseen. **Stops** a raid landing on frozen defenders. **Noticed by** the storyteller, which chooses as before | Low |
+| PS5 | **Raids and the storyteller** [A; the rule of never overriding the storyteller] | A resting map stays in `Find.Maps`, so it stays a target, its wealth still counts and its threat points are what they were [C]. A sleeping place is not a target, so **only a place the game would remove anyway may sleep** (a camp whose last person left): that changes nothing the storyteller had | **Lets** a second home rest and still be raided. **Stops** sleep being a way out of raids. **Noticed by** the storyteller and every faction | None |
+| PS6 | **Caravans** [A] | A caravan arriving at a resting place wakes it first; one arriving at a sleeping place opens its ledger, then enters. Forming a caravan needs the place awake. Visitors and traders come by incident (PS4) | **Lets** the player go back to a place as before. **Noticed by** caravans, traders | None |
+| PS7 | **People in a resting place** [A, card `ps-people`] | **Lived by sums at waking**, from what the place really held: meals and food eaten from the stores counted at rest (RL4's census), so a place with no food leaves its people hungry, honestly; sleep, age and the slow healing of wounds from the hours passed; their work does not happen [A, first slice]. **Not VOE's meal from nothing** (the shared rule: honest data, not dice) | **Lets** a second home's people live on while the player is away. **Stops** a free freezer of people. **Changes** what a place needs stocked before leaving it. **Noticed by** the people's needs and moods at waking, a letter if one went hungry | Moderate: hunger, with a warning before resting (the place's days of food). Setting, on |
+| PS8 | **Animals** [A] | Wild animals wait where they are. The player's animals are lived by sums as people are: grazing from what their pen grows, hay and kibble from the stores; milk, wool and eggs fill by the hours [C: the game's gatherable fullness rises evenly with time]. Pregnancies and hatching wait (a stated limit) | **Lets** a pen keep on. **Noticed by** the animals, the stores | Low |
+| PS9 | **Plants and fire** [A] | **Plants grow by the hours at waking**, at the game's own growth rate for each, with the tile's own temperatures for those days [C: the game gives a tile's temperature for any day of the year] and day lengths: honest data. A crop that met a frost it could not bear is hurt as the game would [I]. Wild plants do not spread, and the weather's own fires and lightning do not happen while resting (stated limits: nobody's dice are rolled for them). **A fire stops a place resting** (RL5); a fire can only reach it by an incident, which wakes it | **Lets** fields be worth leaving. **Stops** a farm frozen in time. **Noticed by** the fields, the harvest | Low |
+| PS10 | **Sleep: the ledger for a whole place** [A, after RL1 to RL11] | Rooms that close, at a map's size: lifting as the gravship lifts, SB5's list of everything a map holds, the "nothing in neither place" check (RL7), and besides: **terrain, roofs and every grid as packed lists**, and **each other mod's map component kept as its own saved text**, loaded back into the new map's component of the same class [I: the game reads a component from saved text through its ordinary loader; references to things resolve by their IDs, which the set-down things keep]. A component whose class is gone is named in a letter, never guessed | **Lets** a camp keep what was left in it. **Stops** the game's removal throwing a camp's contents away. **Noticed by** the player on return, other mods' components | Moderate until PS11 has run on the owner's list; then low |
+| PS11 | **The round trip** (RL8, at a place's size) [A] | A place's print before rest and after waking with no hours passed: RL8's print of every thing, and the map's own print: terrain and roof sums, zones and areas by name and cell count, how many things are on each tick list, and **each map component's saved text, compared byte for byte**. Rest must come back identical; sleep's differences are listed. **The hundred-times run on a copy of the owner's save** goes through `scripts/game-runs.py`, and no release goes without it | **Lets** the owner trust it on 400 mods. **Noticed by** the gate | None |
+| PS12 | **Other mods' per-map work** [A] | A table in data (`config/place-rest.json`, proposed): each mod's per-map work found outside the map's own tick (from `query-patches.py` on `TickManager.DoSingleTick`, `Map.MapPreTick`, `Map.MapPostTick` and `Map.MapUpdate`), with how it stands down on a resting map: by itself, by a small tie-in of ours, or "the place may not rest while this mod is active". Read each one before the build: VEF's active terrain first | **Lets** a rest be whole. **Stops** half-ticking maps. **Noticed by** those mods | Low, once read |
+| PS13 | **Maps another mod rests** [A] | A map Custom Base Framework rests (its dungeon levels) is left to it; any other mod's resting is listed the same way in PS12's table | **Stops** two mods each putting the same things back on the lists | None |
+| PS14 | **What the player sees** [A] | A resting place's map tab and its world-map mark say "resting since" and its days of food; a sleeping camp keeps its mark instead of the game's "abandoned camp". The order **Let this place rest** (greyed with PS3's reason) and **Wake** | **Lets** the player see what is resting. **Noticed by** the player | None |
+| PS15 | **In a save** [A] | Resting places are listed in the Framework's game component (`GameComponent_PhobosPlaces`), with when each rested; **after loading, each is rested again** (tick lists are not saved, so the game would put its things back) [C: `TickList` is filled at spawn; I: as Custom Base Framework's own text says it does]. `query-save.py checks` gains two rules: a resting place names a map that exists; a sleeping place names none | **Lets** a fault be found from a save. **Noticed by** the Companion's Reports page | None |
+| PS16 | **Removing the Framework** [A] | A resting map simply ticks again, with no settling up: its people and plants lose the time asleep, nothing else. A sleeping place's ledger is lost with the Framework, as rooms are (RL10's sweep wakes every place first) | **Lets** removal stay safe for rest. **Noticed by** the README | Low for rest; as rooms for sleep |
+
+## Settling up: what is settled, what waits
+
+| Settled at waking [A] | Waits while resting (a stated limit) |
+| --- | --- |
+| Food eaten from the stores, by people and animals (PS7, PS8) | People's work, bills and research |
+| Sleep, age, slow healing | Pregnancies, births, hatching, growth stages of children |
+| Plants' growth, by the tile's real temperatures (PS9) | Wild plants spreading, wild animals arriving |
+| Food spoiling, by `RoomSpoilRule` with the map's own temperatures | Another mod's machine with its own inner state |
+| Milk, wool, eggs | Weather's fires, lightning, roofs collapsing |
+| Fuel and charge, once the machine model's sums (SB3) can say how long a plant ran | Anything the census has no figure for: the window lists these by name |
+
+## The kit, for every game
+
+The shared rule asks every new behaviour to be built for every game from the start. **The rules are game-free, in D'thorga Framework's
+`Rules/`, with tests** [A]:
+
+| Rule | What it answers | Reuses |
+| --- | --- | --- |
+| `PlaceRestRule` | Whether a place may rest now and the first reason it may not (PS3), what wakes it (PS4), and the depth it may take (PS5) | `RoomLedgerRule.Wait` (RL5) |
+| `PlaceSettleRule` | What the hours away did: food drawn from stores by heads and days, plants' growth over a list of hourly temperatures, fill of gatherable goods, healing | `RoomCensusRule`, `RoomSpoilRule`, `ElapsedRule` |
+| `PlaceRoundTripRule` | Two prints of a place compared: things, grids by sum, named zones, list memberships, components' saved text | `RoomRoundTripRule` |
+
+**The RimWorld adapter** lives in `src/PhobosFramework/Places/` [A]: taking things off the tick lists and back, the two skipped map
+ticks, the wake hooks, reading the census, the tile's temperatures and the stores, and (for sleep) rooms that close's lifting at a
+map's size. **In phobos-modkit**: the round trip's print as JSON and its comparison, so `game-runs.py` and any game's runner can use
+them, and the save checks of PS15 as `config/checks.json` rules.
+
+**What another game would need** [A]: a list of its places with their contents (each thing with its kind and what it does, for the
+census), the hours a place was away, the place's weather or temperature by hour where plants or spoiling matter, and two calls of its
+own: stop a place's work and start it again (rest), or lift and set down its contents (sleep). A game with no per-place ticking to stop
+needs only the settling rules. **Phobos Ostranauts** would be the first to try [I: its ships far from the player are the same
+question]; nothing of it is read yet.
+
+## Cost to run [A]
+
+| Work | How often |
+| --- | --- |
+| A resting place | **Nothing of its ticking**; a skip check on its two map ticks and its frame update |
+| Resting | Once: its things taken off three lists (13,946 on the owner's encounter map), a census pass |
+| Waking | Once: the things back on the lists, then one settling pass (8,002 plants' growth is one sum each) |
+| Sleeping and opening | Once each, as rooms that close; a home-sized map of 56,000 things is **unmeasured and may be slow**, which is one reason homes only rest |
+| Nobody uses it | **Nothing at all** |
+
+## What is still to measure
+
+| # | Measurement | Needs |
+| --- | --- | --- |
+| M1 | **Each map's own ticking time**, so a recording shows the second map's share | The game meter timing each map, as card `cb0-next` proposes for CB0: one change serves both records |
+| M2 | **A recording on the owner's save with a second map open and nobody there, and one minutes after it has gone**, compared with `perf.py compare` | **The owner's yes before anything attaches to the running game**, and a save first |
+| M3 | How long resting and waking take on the owner's encounter map and on a home-sized map | A debug action of the first slice, on a copy of the owner's save through `game-runs.py` |
+| M4 | Each mod of PS12's list, read | `query-code.py` and each mod's public source, before the build |
+
+## Settings with their risk [A]
+
+Grades are the agent's proposals until the owner confirms them. **No setting exists yet**; the owner is told of each when it is added.
+
+| Behaviour | What can be lost, and how it is seen coming | Grade | Starts |
+| --- | --- | --- | --- |
+| Unwatched places with nobody of the player's rest by themselves (PS3) | Nothing; time on the map waits | None | On |
+| People live by sums in a resting place (PS7) | Hunger, if its stores were short; the rest order says how many days of food it holds | Moderate | On |
+| A camp sleeps instead of being removed (PS10) | Nothing the game would have kept; a fault could lose what was left, found by PS11 | Low | On, once PS11 has run |
+
+## Saves and removal
+
+- **Safe to add**: nothing rests until a place qualifies or the player orders it.
+- **Rest is safe to remove**: maps tick again, with no settling up (PS16).
+- **Sleep is not safe to remove while a place sleeps**: the uninstall sweep wakes every place first, as rooms that close do.
+- **Names** [A]: namespace `Phobos.Framework.Places`; `GameComponent_PhobosPlaces`; saved keys prefixed `PhobosPlaces_` and `PhobosPlace_`.
+  Not promised to modders until the owner says so.
+
+## The cards
+
+Six questions for the owner, in `config/decisions.json`, each with the agent's lean: `ps-depth` (rest first, the ledger first, or both
+together), `ps-people` (people lived by sums, held still, or never in a resting place), `ps-when` (by order and by itself after a day
+empty, only by order, or by itself regardless), `ps-homes` (homes rest but never sleep, sleep with a stand-in target, or never rest),
+`ps-camps` (a camp sleeps when its last person leaves, or the game's removal stays), and `ps-measure` (the per-map timer and then the
+owner's recording first, or the recording first, or build without).
+
+## Sources
+
+- **Ludeon Studios**, RimWorld 1.7.5028: the game's code, read with `query-code.py` (the `full` corpus); summarised here in our words.
+- **evileyeguy**, Custom Base Framework (`evileyeguy.custombaseframework`, Steam Workshop 3813689040), its 1.7 assembly as installed on
+  16 Dec 2026: read only from its type names and its own log texts (German); not decompiled, not run. What it does is our reading of
+  those texts [C, with that limit].
+- **The Vanilla Expanded team**, Vanilla Outposts Expanded (Workshop 2688941031) and Vanilla Expanded Framework: the outposts' 1.7 code
+  from our decompiled copy, and the framework's public source.
+- **arkymn**, Performance - Slower Pawn Tick Rate: its patches' targets only, from `query-patches.py`.
+- The patch lists are `query-patches.py` over the owner's 402 active mods on 16 Dec 2026; the measurements are the owner's recordings and
+  saves of 15 Dec 2026.

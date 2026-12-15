@@ -49,7 +49,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Round two, 10 Dec (0.571.0).
 - [The news window](mod-news.md) (11 Dec 2026): a mod's big news on the main menu once, an archive, open to every modder in XML; NW1 to NW9. Built (0.610.0).
 - [The welcome kit](welcome-kit.md) (14 Dec 2026): News, setup cards, a new colony's page and first steps, kept current by script. Built, with a modders' guide.
-- [The in-game guide](in-game-guide.md) (15 Dec 2026): our player guide inside RimWorld, opened from a selected thing; IG1-IG15. Record only; cards answered.
+- [The in-game guide](in-game-guide.md) (15 Dec 2026): our player guide inside RimWorld, opened from a selected thing; IG1-IG15. Slice 1 built.
 - [Fewer buttons on the bar](gizmo-crowding.md) (15 Dec 2026): our gizmos folded into family folders, reasons in view; GB1-GB8. Record only; cards answered.
 - [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened, GZ1 to GZ31. Slices 1 to 4b built.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
@@ -145,6 +145,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F, a depth ladder and finding any vessel by sums. Design only.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): the submarine's Part G: a VLF band, an ELF line, her fix; VL1 to VL20. Design only.
+- [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rested in place or slept as a ledger; PS1 to PS16. Design only.
 - [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): the submarine's second slice, on land; no reactor of ours. Design; has the go.
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
@@ -263,7 +264,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. All six slices built (to 0.194.0), untested.
 - [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell (Radio 0.186.0) and four generators of our own (Framework 0.441.0), built.
 - [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC16. RC1-RC10, RC14, RC15 built.
-- [Way-finding](way-finding.md) (15 Dec 2026): convoys and aircraft lose time in the dark with nothing to steer by; the mast beacon; WF1-WF12. Slice 1 built.
+- [Way-finding](way-finding.md) (15 Dec 2026): convoys and aircraft lose time in the dark with nothing to steer by; a mast beacon; WF1-WF12. Slices 1, 2 built.
 - [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): for the session that builds RC1 to RC15; where things are, gotchas; done.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
@@ -292,7 +293,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. Research.
 - [Radio from a home in orbit](radio-from-orbit.md) (6 Dec 2026): mail from orbit, live ionosphere, circling home; OH1-OH10. Built but OH7 and OH8.
 - [Satellites and computers: the round](satellites-and-computers-2026-12-10.md) (10 Dec 2026): both rounds of cards, one build order. Research.
-- [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Design only.
+- [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
 - [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
@@ -322,10 +323,10 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, TE1 to TE17. Part (a) built (Framework 0.695.0); TE17 not yet.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
-- [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1, 2 and part of 3 built.
+- [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1 to 3 built.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
 - [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; done.
-- [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; step 1 built.
+- [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; built, as far as the cards allow.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

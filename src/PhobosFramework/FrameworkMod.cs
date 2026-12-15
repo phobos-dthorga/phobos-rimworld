@@ -199,6 +199,9 @@ public class FrameworkSettings : ModSettings
     public Dictionary<string, string> setupAnswers = new();
     /// <summary>The news read, by Def name, at the revision read (News/ModNews; Framework 0.610.0). Not a setting the window shows.</summary>
     public Dictionary<string, int> newsSeen = new();
+    /// <summary>The guide's pages read, by page, at the revision read (Guide/ModGuide; Framework 0.718.0), so a page changed since shows its mark.
+    /// Not a setting the window shows.</summary>
+    public Dictionary<string, string> guideRead = new();
     /// <summary>The play style chosen first in the setup wizard (gentle, standard or harsh; the owner's card of 10 Dec 2026).</summary>
     public string setupStyle = Rules.SetupRule.Standard;
     /// <summary>
@@ -292,6 +295,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref firstStepsLetter, "PhobosFramework_FirstStepsLetter", true);
         Scribe_Collections.Look(ref newsSeen, "PhobosFramework_NewsSeen", LookMode.Value, LookMode.Value);
         newsSeen ??= new Dictionary<string, int>();
+        Scribe_Collections.Look(ref guideRead, "PhobosFramework_GuideRead", LookMode.Value, LookMode.Value);
+        guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
@@ -324,7 +329,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.722.0";
+    public const string ModVersion = "0.723.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -566,6 +571,7 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionSetup".Translate());
         if (list.Button("PhobosFramework_SetupButton".Translate(), "PhobosFramework_SetupButtonDesc".Translate())) Setup.SetupWizard.OpenAll();
         if (list.Button("PhobosFramework_NewsButton".Translate(), "PhobosFramework_NewsButtonDesc".Translate())) News.ModNews.OpenArchive();
+        if (list.Button("PhobosFramework_GuideButton".Translate(), "PhobosFramework_GuideButtonDesc".Translate())) Guide.ModGuide.Open();
         list.Check("PhobosFramework_SettingShowNews".Translate(), ref s.showNews, Defaults.showNews, "PhobosFramework_SettingShowNewsDesc".Translate());
         list.Check("PhobosFramework_SettingOfferColonySetup".Translate(), ref s.offerColonySetup, Defaults.offerColonySetup,
             "PhobosFramework_SettingOfferColonySetupDesc".Translate());

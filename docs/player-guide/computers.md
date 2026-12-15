@@ -188,3 +188,6 @@ hot** switches that off. A disk takes the room's temperature, not the chips', an
 computers are until jobs come, a machine seldom gets near any of this.
 
 How it works: [the computers record](../development/computers-kit.md).
+
+<!-- guide covers: PhobosRadio_Desktop, PhobosRadio_ServerRack -->
+<!-- guide covers: PhobosRadio_Part* at the-parts -->

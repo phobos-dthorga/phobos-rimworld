@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Walk-in machines (Framework 0.723.0; docs/development/walk-in-machines.md, step 3: WR1, WR9, WR10). A building machine of ours may carry
+    Phobos.Framework.Insides.CompProperties_PhobosWalkIn: an inside laid out fresh each time someone goes in, and removed once the last one is out.
+    Its large repairs (a machine service with inside true) are done there by a team at its work points; routine work stays at the hatch. The
+    inside's map uses the cabins' layout step (Insides.xml), with a map and biome of its own so a walk-in inside is never taken for a vehicle's cabin.
+  -->
+  <BiomeDef>
+    <defName>PhobosWalkInBiome</defName>
+    <label>machine's inside</label>
+    <description>The inside of a large machine.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <baseWeatherCommonalities>
+      <Clear>1</Clear>
+    </baseWeatherCommonalities>
+    <diseaseMtbDays>0</diseaseMtbDays>
+  </BiomeDef>
+
+  <MapGeneratorDef>
+    <defName>PhobosWalkInMap</defName>
+    <label>machine's inside</label>
+    <isUnderground>true</isUnderground>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>PhobosWalkInBiome</biome>
+      <!-- Only the fallback: the inside takes the air of the room its machine stands in. -->
+      <temperature>21</temperature>
+      <!-- Removed by its machine once empty, or emptied by it when the machine goes; never with the map alone. -->
+      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+    </pocketMapProperties>
+    <genSteps>
+      <li>PhobosVehicleCabinLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- The way out: the machine's hatch, seen from inside. Drawn with the game's own simple door, by path (nothing of the game's is shipped). -->
+  <ThingDef ParentName="PhobosCabinFixtureBase">
+    <defName>PhobosWalkInWayOut</defName>
+    <label>hatch</label>
+    <description>The machine's hatch, leading out beside it.</description>
+    <thingClass>Phobos.Framework.Insides.Building_PhobosWalkInWayOut</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Door/DoorSimple_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(150,150,140)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(240,225,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- A work point's base: a part of the machine one person stands at to work, blocking its cell. Each machine names its own. -->
+  <ThingDef Name="PhobosWalkInWorkPointBase" ParentName="PhobosCabinFixtureBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(240,225,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosFramework_EnterWalkIn</defName>
+    <driverClass>Phobos.Framework.Insides.JobDriver_PhobosEnterWalkIn</driverClass>
+    <reportString>going inside TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosFramework_LeaveWalkIn</defName>
+    <driverClass>Phobos.Framework.Insides.JobDriver_PhobosLeaveWalkIn</driverClass>
+    <reportString>coming out.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosFramework_WalkInRepair</defName>
+    <driverClass>Phobos.Framework.Insides.JobDriver_PhobosWalkInRepair</driverClass>
+    <reportString>repairing at TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- Under Construction, beside the builders' own work at the hatch (BuildingUpgrades.xml): going in for a large repair, then the repair inside. -->
+  <WorkGiverDef>
+    <defName>PhobosFramework_GoIntoWalkIn</defName>
+    <label>go inside machines for large repairs</label>
+    <giverClass>Phobos.Framework.Insides.WorkGiver_PhobosGoIntoWalkIn</giverClass>
+    <workType>Construction</workType>
+    <verb>go inside</verb>
+    <gerund>going inside</gerund>
+    <priorityInType>44</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_WalkInRepair</defName>
+    <label>repair machines from inside</label>
+    <giverClass>Phobos.Framework.Insides.WorkGiver_PhobosWalkInRepair</giverClass>
+    <workType>Construction</workType>
+    <verb>repair</verb>
+    <gerund>repairing</gerund>
+    <priorityInType>46</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>
