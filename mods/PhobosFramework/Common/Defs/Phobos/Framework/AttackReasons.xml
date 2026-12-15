@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Reasons a faction may hold against the colony (Framework 0.701.0; FA10 to FA20 and FA106 in docs/development/faction-attacks.md). A raid
+       from one of its towns names the one most strongly felt in its letter. A modder adds a reason as one more of these, with a worker.
+       Strengths and shelf lives are authored [A], for the replay to set: no measurement exists yet. A reason fades to half its strength by the
+       end of its shelf life; less than 0 days lasts while its fact stands. They only name a cause: nothing aims, sizes, times, adds or cancels
+       a raid by them. -->
+
+  <!-- FA11: a town of theirs the colony took. 180 days is how long a town's loss is felt on the wars' ledger (WarFigures.lossFadeDays). -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonTownTaken</defName>
+    <label>a town taken</label>
+    <description>The colony took one of their towns in a war, or holds it now.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_TownTaken</workerClass>
+    <strength>3</strength>
+    <lastsDays>180</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- FA12 and FA15: a party of theirs attacked, a ship boarded, their people shot down on the way in. A year, as the ledger keeps them. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonWrong</defName>
+    <label>a wrong done</label>
+    <description>The colony's people fell on theirs: a party robbed on the road, a ship boarded, or their people shot from the sky.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_Wrong</workerClass>
+    <strength>2</strength>
+    <lastsDays>60</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- FA14: a home, an outpost or a camp of the colony's on their land, while it stands there. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonLand</defName>
+    <label>land</label>
+    <description>A home, an outpost or a camp of the colony's stands on their land.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_Land</workerClass>
+    <strength>1</strength>
+    <lastsDays>-1</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+</Defs>

@@ -145,6 +145,7 @@ public static class SeaMeetings
             else CaravanInventoryUtility.GiveThing(caravan, thing);
             taken++;
         }
+        GameComponent_PhobosWars.Current?.NoteColonyWrong(faction, PhobosColonyWrongKind.ShipBoarded, ship.Tile, Find.TickManager.TicksGame);
         RoadParties.Attacked?.Invoke(ship, caravan);
         ship.Boarded(caravan.LabelCap);
         Messages.Message("PhobosSea_BoardTaken".Translate(ship.ShipName.Named("SHIP"), caravan.LabelCap.Named("CARAVAN")).Resolve(), caravan, MessageTypeDefOf.NeutralEvent,

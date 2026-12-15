@@ -123,6 +123,7 @@ public static class RoadParties
             worldObjectDef: RoadPartyDefOf.PhobosRoad_Fight);
         site.Set(party);
         Find.WorldObjects.Add(site);
+        GameComponent_PhobosWars.Current?.NoteColonyWrong(faction, PhobosColonyWrongKind.PartyAttacked, party.Tile, Find.TickManager.TicksGame);
         Attacked?.Invoke(party, caravan);
         if (Seen.Wants("road.party-attack", null)) Seen.Note("road.party-attack", null, faction.Name + " from " + party.fromName);
         party.Destroy();

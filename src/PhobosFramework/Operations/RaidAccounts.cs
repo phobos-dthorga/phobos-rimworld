@@ -1,0 +1,262 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+using Verse.AI.Group;
+
+namespace Phobos.Framework.Operations;
+
+/// <summary>How a raid with an account ended (FA82). Saved by name: never rename one.</summary>
+public enum PhobosRaidEnd
+{
+    /// <summary>Still under way, or not yet known.</summary>
+    UnderWay,
+    /// <summary>Its people were beaten off: none left on the map, some lost in the fighting.</summary>
+    BeatenOff,
+    /// <summary>Its people left with none lost.</summary>
+    Left,
+    /// <summary>It ended some other way (the map was left), or the account lost sight of it.</summary>
+    Unknown,
+}
+
+/// <summary>
+/// A short account of one raid from a town (Framework 0.701.0; FA82 in docs/development/faction-attacks.md, its first half): who sent it, from which
+/// town, why (its reason's defName and the words its letter gave), when it came and how it ended. The words are kept as the letter said them, as the
+/// game keeps its letters. Room is kept from the first for what later slices fill, empty until then: the plan it was (slice 3), its stages with their
+/// dates, and its commander (generation 2). Saved.
+/// </summary>
+public sealed class PhobosRaidAccount : IExposable
+{
+    public Faction? faction;
+    /// <summary>The town's world-object ID, and its name when the raid came (the town may be gone since).</summary>
+    public int town = -1;
+    public string townName = "";
+    /// <summary>The reason's defName, empty for no cause known.</summary>
+    public string reason = "";
+    /// <summary>The cause as the letter said it, after "for"; empty for no cause known.</summary>
+    public string cause = "";
+    public int begun = -1, ended = -1;
+    public PhobosRaidEnd end = PhobosRaidEnd.UnderWay;
+    /// <summary>The unique ID of the map it came to, and the load IDs of its groups of people still on it.</summary>
+    public int map = -1;
+    public List<int> lords = new();
+    /// <summary>Slice 3's plan number; -1 for none.</summary>
+    public int plan = -1;
+    /// <summary>Slice 3's stages, by the stage Def's name, each with its tick. Empty for now.</summary>
+    public List<string> stages = new();
+    public List<int> stageTicks = new();
+    /// <summary>Generation 2's commander, by name. Empty for now.</summary>
+    public string commander = "";
+
+    public bool Over => ended >= 0;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref town, "town", -1);
+        Scribe_Values.Look(ref townName, "townName", "");
+        Scribe_Values.Look(ref reason, "reason", "");
+        Scribe_Values.Look(ref cause, "cause", "");
+        Scribe_Values.Look(ref begun, "begun", -1);
+        Scribe_Values.Look(ref ended, "ended", -1);
+        Scribe_Values.Look(ref end, "end", PhobosRaidEnd.UnderWay);
+        Scribe_Values.Look(ref map, "map", -1);
+        Scribe_Collections.Look(ref lords, "lords", LookMode.Value);
+        Scribe_Values.Look(ref plan, "plan", -1);
+        Scribe_Collections.Look(ref stages, "stages", LookMode.Value);
+        Scribe_Collections.Look(ref stageTicks, "stageTicks", LookMode.Value);
+        Scribe_Values.Look(ref commander, "commander", "");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            lords ??= new List<int>();
+            stages ??= new List<string>();
+            stageTicks ??= new List<int>();
+            townName ??= "";
+            reason ??= "";
+            cause ??= "";
+            commander ??= "";
+        }
+    }
+}
+
+/// <summary>
+/// The operations' store (Framework 0.701.0): today the raids' short accounts (FA82), a few kept for each faction, the oldest dropped. Slice 3's ledger
+/// of plans grows here, so nothing moves later. Saved; a save from before starts empty.
+/// </summary>
+public sealed class GameComponent_PhobosOperations : GameComponent
+{
+    /// <summary>How many accounts are kept for each faction [A]: the oldest beyond this is dropped.</summary>
+    public const int AccountsPerFaction = 5;
+
+    List<PhobosRaidAccount> accounts = new();
+
+    public GameComponent_PhobosOperations(Game game) { }
+
+    public static GameComponent_PhobosOperations? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosOperations>();
+
+    /// <summary>The accounts kept, the oldest first.</summary>
+    public IReadOnlyList<PhobosRaidAccount> Accounts => accounts;
+
+    internal void Add(PhobosRaidAccount account)
+    {
+        accounts.Add(account);
+        accounts.RemoveAll(static each => each.faction == null);
+        int over = accounts.Count(each => each.faction == account.faction) - AccountsPerFaction;
+        for (int i = 0; over > 0 && i < accounts.Count; i++)
+            if (accounts[i].faction == account.faction)
+            {
+                accounts.RemoveAt(i--);
+                over--;
+            }
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref accounts, "PhobosOperations_Accounts", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            accounts ??= new List<PhobosRaidAccount>();
+            accounts.RemoveAll(static each => each?.faction == null);
+        }
+    }
+}
+
+/// <summary>
+/// The raid letter's cause, and the short account it opens (Framework 0.701.0; FA10, FA20, FA82, FA83). A raid from an enemy with a town says why it
+/// came: "They come for Crockett.", or "No cause we know of." A raid of a faction that lives by raiding, or one with no town, keeps its letter as it
+/// was. The cause is read when the letter is written, from stores that are saved, so a raid one of our mods held back and let go after a save and load
+/// names the cause the world holds when it comes.
+/// <para>It only names a cause: nothing here aims, sizes, times, adds or cancels a raid (src/AGENTS.md, the storyteller rule).</para>
+/// <para>Cost: once per raid letter, the reasons' look (<see cref="AttackReasons"/>); once per group of people made or ended on a map, a look along
+/// the few accounts still under way. Nothing per tick.</para>
+/// </summary>
+public static class RaidAccounts
+{
+    /// <summary>The letter's line saying why the raid came, after the line naming its town; null when the letter stays as it was. Opens its account.</summary>
+    public static string? LetterLine(IncidentParms? parms, Settlement home)
+    {
+        if (parms?.faction is not { } faction || !AttackReasons.MayHoldCause(faction) || parms.target is not Map map) return null;
+        AttackCause? cause = AttackReasons.CauseOf(faction, home);
+        string line = cause != null
+            ? "PhobosAttackReason_Letter".Translate(cause.Words.Named("CAUSE")).Resolve()
+            : "PhobosAttackReason_LetterNone".Translate().Resolve();
+        Open(faction, home, cause, map);
+        string variant = cause?.Reason.defName ?? "none";
+        if (Seen.Wants("world.raid-cause-letter", null, variant)) Seen.Note("world.raid-cause-letter", null, faction.Name + ": " + line, variant);
+        return line;
+    }
+
+    static void Open(Faction faction, Settlement home, AttackCause? cause, Map map)
+    {
+        if (GameComponent_PhobosOperations.Current is not { } store) return;
+        store.Add(new PhobosRaidAccount
+        {
+            faction = faction, town = home.ID, townName = home.LabelCap, reason = cause?.Reason.defName ?? "", cause = cause?.Words ?? "",
+            begun = Find.TickManager.TicksGame, map = map.uniqueID,
+        });
+    }
+
+    /// <summary>A group sent to attack was made on a map: it joins the account its raid opened this tick, if any.</summary>
+    internal static void LordMade(Lord lord, Map map)
+    {
+        if (GameComponent_PhobosOperations.Current is not { } store) return;
+        int now = Find.TickManager.TicksGame;
+        for (int i = store.Accounts.Count - 1; i >= 0; i--)
+        {
+            PhobosRaidAccount account = store.Accounts[i];
+            if (account.begun != now) break;
+            if (account.faction != lord.faction || account.map != map.uniqueID || account.lords.Contains(lord.loadID)) continue;
+            account.lords.Add(lord.loadID);
+            return;
+        }
+    }
+
+    /// <summary>A group ended on a map: its account notes how, and once none of its groups is left, the raid is over.</summary>
+    internal static void LordEnded(Lord lord, Map map)
+    {
+        if (GameComponent_PhobosOperations.Current is not { } store) return;
+        foreach (PhobosRaidAccount account in store.Accounts)
+        {
+            if (account.Over || !account.lords.Remove(lord.loadID)) continue;
+            PhobosRaidEnd how = lord.ownedPawns.Count > 0 ? PhobosRaidEnd.Unknown : lord.numPawnsLostViolently > 0 ? PhobosRaidEnd.BeatenOff : PhobosRaidEnd.Left;
+            if (how == PhobosRaidEnd.BeatenOff || account.end == PhobosRaidEnd.UnderWay || account.end == PhobosRaidEnd.Unknown && how == PhobosRaidEnd.Left)
+                account.end = how;
+            if (account.lords.Count > 0) return;
+            account.ended = Find.TickManager.TicksGame;
+            if (Seen.Wants("world.raid-account-ended", null, account.end.ToString()))
+                Seen.Note("world.raid-account-ended", null, account.townName + ": " + account.end, account.end.ToString());
+            return;
+        }
+    }
+
+    /// <summary>The newest account of a raid from this town, or null.</summary>
+    public static PhobosRaidAccount? LatestFrom(Settlement town)
+    {
+        if (GameComponent_PhobosOperations.Current is not { } store) return null;
+        for (int i = store.Accounts.Count - 1; i >= 0; i--)
+            if (store.Accounts[i].town == town.ID) return store.Accounts[i];
+        return null;
+    }
+
+    /// <summary>How a raid ended, in words: still under way while one of its groups is on a map; not known once none is and it was never closed.</summary>
+    public static string EndWords(PhobosRaidAccount account)
+    {
+        PhobosRaidEnd end = account.Over ? account.end : StillThere(account) ? PhobosRaidEnd.UnderWay : PhobosRaidEnd.Unknown;
+        return (end switch
+        {
+            PhobosRaidEnd.UnderWay => "PhobosRaidAccount_UnderWay".Translate(),
+            PhobosRaidEnd.BeatenOff => "PhobosRaidAccount_BeatenOff".Translate(),
+            PhobosRaidEnd.Left => "PhobosRaidAccount_Left".Translate(),
+            _ => "PhobosRaidAccount_Unknown".Translate(),
+        }).Resolve();
+    }
+
+    static bool StillThere(PhobosRaidAccount account)
+    {
+        if (account.lords.Count == 0) return false;
+        foreach (Map map in Find.Maps)
+        {
+            if (map.uniqueID != account.map) continue;
+            foreach (Lord lord in map.lordManager.lords)
+                if (account.lords.Contains(lord.loadID)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>The town's line on its pane: its last raid on the colony, when, why and how it ended (FA82). Empty with none.</summary>
+    public static string PaneLine(Settlement town)
+    {
+        if (LatestFrom(town) is not { } account) return "";
+        string day = GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.begun), Find.WorldGrid.LongLatOf(town.Tile));
+        return account.cause.Length > 0
+            ? "PhobosRaidAccount_Pane".Translate(day.Named("DATE"), account.cause.Named("CAUSE"), EndWords(account).Named("END")).Resolve()
+            : "PhobosRaidAccount_PaneNoCause".Translate(day.Named("DATE"), EndWords(account).Named("END")).Resolve();
+    }
+}
+
+public class WorldObjectCompProperties_PhobosRaidAccounts : WorldObjectCompProperties
+{
+    public WorldObjectCompProperties_PhobosRaidAccounts() => compClass = typeof(WorldObjectComp_PhobosRaidAccounts);
+}
+
+/// <summary>A town's line on its pane naming its last raid on the colony (Framework 0.701.0, FA82). Saves nothing and does nothing each tick.</summary>
+public class WorldObjectComp_PhobosRaidAccounts : WorldObjectComp
+{
+    public override string CompInspectStringExtra() => parent is Settlement { Faction.IsPlayer: false } town ? RaidAccounts.PaneLine(town) : "";
+}
+
+/// <summary>Puts the accounts' line on every kind of town. Once, at start-up.</summary>
+[StaticConstructorOnStartup]
+public static class RaidAccountsStartup
+{
+    static RaidAccountsStartup()
+    {
+        foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
+            if (def.worldObjectClass != null && typeof(Settlement).IsAssignableFrom(def.worldObjectClass)
+                && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosRaidAccounts))
+                def.comps.Add(new WorldObjectCompProperties_PhobosRaidAccounts());
+    }
+}

@@ -1,4 +1,19 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "fa-raid-accounts-window",
+      "question": "Where should the short accounts of raids be shown, beyond the town's pane?",
+      "context": "Framework 0.701.0 keeps a short account of each raid from an enemy town: its town, the day, what it came for and how it ended, five kept for each faction. Today only the town's pane on the world map shows its last raid on you. Row FA82 of the record says 'the history tab', which names no window that exists.",
+      "options": [
+        {"id": "pane-only", "label": "The town's pane is enough", "detail": "Nothing more is built; the accounts stay one line on each town"},
+        {"id": "wars-window", "label": "In the colony's wars window", "detail": "Each faction's row lists its last raids in its tooltip (Signals and Society); only factions the window shows"},
+        {"id": "own-window", "label": "A window of its own", "detail": "A list of every faction's kept raids, opened from the world map or the Ledger"}
+      ],
+      "lean": "wars-window",
+      "why": "It already lists the factions that matter most and costs one tooltip; a window of its own can follow when slice 3 adds plans spoiled",
+      "from": "docs/development/faction-attacks.md",
+      "asked": "2026-12-15"
+    }
+  ]
 }

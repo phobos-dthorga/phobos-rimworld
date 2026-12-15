@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic: the shape a save gives the wars' store's ledger of the colony's own wrongs (Framework 0.701.0), made by hand, never from a real save. -->
+<li Class="Phobos.Framework.WorldMap.GameComponent_PhobosWars">
+  <PhobosWars_ColonyWrongs>
+    <li>
+      <faction>Faction_12</faction>
+      <kind>PartyAttacked</kind>
+      <tick>1200000</tick>
+      <tile>2481</tile>
+    </li>
+    <li>
+      <faction>Faction_14</faction>
+      <kind>ShipBoarded</kind>
+      <tick>1260000</tick>
+      <tile>5310</tile>
+    </li>
+    <li>
+      <faction>Faction_12</faction>
+      <kind>ShotDown</kind>
+      <tick>1300000</tick>
+      <tile>2203</tile>
+    </li>
+  </PhobosWars_ColonyWrongs>
+</li>

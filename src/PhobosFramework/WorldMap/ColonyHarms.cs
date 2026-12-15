@@ -32,6 +32,8 @@ public static class ColonyHarms
     {
         if (lord == null || map == null || !Attacks(lord.LordJob) || !Wrongs(lord.faction) || Current.ProgramState != ProgramState.Playing) return;
         bool home = map.IsPlayerHome;
+        // Framework 0.701.0 (FA82): a raid's group joins the short account its letter opened.
+        if (home) Operations.RaidAccounts.LordMade(lord, map);
         if (!home && map.mapPawns.FreeColonistsSpawnedCount == 0) return;
         GameComponent_PhobosWars.Current?.NoteWrong(lord.faction, home ? PhobosWrongKind.Raid : PhobosWrongKind.Caravan, Find.TickManager.TicksGame);
     }
@@ -39,6 +41,8 @@ public static class ColonyHarms
     /// <summary>A group ended on a map: one that came to attack a home, with none of its people left and some lost in the fighting, was beaten off.</summary>
     internal static void Ended(Lord? lord, Map? map)
     {
+        // Framework 0.701.0 (FA82): however a raid's group ends, its short account notes how.
+        if (lord != null && map != null && Current.ProgramState == ProgramState.Playing) Operations.RaidAccounts.LordEnded(lord, map);
         if (lord == null || map is not { IsPlayerHome: true } || lord.ownedPawns.Count > 0 || lord.numPawnsLostViolently <= 0 || !Attacks(lord.LordJob)
             || !Wrongs(lord.faction) || Current.ProgramState != ProgramState.Playing) return;
         if (Seen.Wants("framework.raid-repelled", null)) Seen.Note("framework.raid-repelled", null, lord.faction.Name + ", " + lord.numPawnsLostViolently + " lost");

@@ -176,6 +176,22 @@ home and cost it nothing.
   with about how many on a good line. A friendly town's news by mail also names a weakened town near it.
 - **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.
 
+## Why a raid came
+
+**A raid's letter also says why they came**, right after the town: "They came from Red Brook, about 12 tiles to the north. They come for
+Crockett." When they hold nothing against you that you know of, it says "No cause we know of." Raiders who live by raiding (pirates,
+savage tribes) and raids with no town keep their letter as it was.
+
+- **What they may hold against you**, strongest first: a town of theirs you took or hold; the war between you (with D'thorga Signals
+  and Society); something your people did to them in the last year (traders you fell on, a ship you boarded, their people your
+  missiles shot down on the way in); one of your client states that took a town of theirs or is at war with them; a home or outpost
+  of yours on their land; and hunger in the town they came from, only when you have heard how its economy is doing.
+- **A fresh grudge weighs more than an old one**: each fades to half by the end of its time. Where two weigh the same, the one nearer
+  their town is named, then the older.
+- **The town's pane on the world map tells their last raid on you**: the day, what it was for, and whether it was beaten off, left with
+  none lost, or is still under way.
+- **Nothing about the raid itself changes**: its cause is only told. Giving a town back, or the year running out on a wrong, ends that cause.
+
 ## Who may raid your colony
 
 **Select one of your colonies on the world map and open its Who may raid tab.**

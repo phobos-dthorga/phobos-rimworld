@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic: the shape a save gives the operations' store's raid accounts (Framework 0.701.0), made by hand, never from a real save. The
+     game leaves out a value at its default, so an account still under way has no ended, end, plan, stages or commander. -->
+<li Class="Phobos.Framework.Operations.GameComponent_PhobosOperations">
+  <PhobosOperations_Accounts>
+    <li>
+      <faction>Faction_12</faction>
+      <town>48</town>
+      <townName>Red Brook</townName>
+      <reason>PhobosFramework_ReasonTownTaken</reason>
+      <cause>Crockett</cause>
+      <begun>1500000</begun>
+      <ended>1503000</ended>
+      <end>BeatenOff</end>
+      <map>0</map>
+      <lords />
+    </li>
+    <li>
+      <faction>Faction_14</faction>
+      <town>61</town>
+      <townName>Sarrow</townName>
+      <begun>1600000</begun>
+      <map>0</map>
+      <lords>
+        <li>7</li>
+        <li>8</li>
+      </lords>
+    </li>
+  </PhobosOperations_Accounts>
+</li>

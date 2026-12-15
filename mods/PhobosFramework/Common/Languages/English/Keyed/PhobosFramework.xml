@@ -108,6 +108,21 @@
   <PhobosFramework_CompassNorthWest>north-west</PhobosFramework_CompassNorthWest>
   <PhobosRaidHome_Letter>They came from {TOWN}, about {DISTANCE} to the {DIRECTION}.</PhobosRaidHome_Letter>
   <PhobosRaidHome_LetterNear>They came from {TOWN}, close by.</PhobosRaidHome_LetterNear>
+  <!-- Why a raid came (Framework 0.701.0; FA10, FA11, FA12, FA14, FA15). Each is said after "for" in the raid's letter. -->
+  <PhobosAttackReason_TownGone>a town of theirs that is gone</PhobosAttackReason_TownGone>
+  <PhobosAttackReason_WrongParty>the traders your people fell on</PhobosAttackReason_WrongParty>
+  <PhobosAttackReason_WrongShip>the ship your people boarded</PhobosAttackReason_WrongShip>
+  <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>
+  <PhobosAttackReason_Land>{PLACE}, on their land</PhobosAttackReason_Land>
+  <PhobosAttackReason_Letter>They come for {CAUSE}.</PhobosAttackReason_Letter>
+  <PhobosAttackReason_LetterNone>No cause we know of.</PhobosAttackReason_LetterNone>
+  <!-- A town's last raid on the colony, on its pane (Framework 0.701.0; FA82). -->
+  <PhobosRaidAccount_Pane>Their last raid on you: {DATE}, for {CAUSE}; {END}.</PhobosRaidAccount_Pane>
+  <PhobosRaidAccount_PaneNoCause>Their last raid on you: {DATE}, for no cause we know of; {END}.</PhobosRaidAccount_PaneNoCause>
+  <PhobosRaidAccount_UnderWay>still under way</PhobosRaidAccount_UnderWay>
+  <PhobosRaidAccount_BeatenOff>beaten off</PhobosRaidAccount_BeatenOff>
+  <PhobosRaidAccount_Left>they left with none lost</PhobosRaidAccount_Left>
+  <PhobosRaidAccount_Unknown>how it ended is not known</PhobosRaidAccount_Unknown>
   <PhobosRaidNet_VehiclesBehind>The vehicles of {FACTION} have lost touch under our jamming: they hold back for now.</PhobosRaidNet_VehiclesBehind>
   <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
   <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>

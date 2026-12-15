@@ -34,11 +34,28 @@ No setting is new or changed. The first half of slice 2 of factions that plan th
 docs/development/faction-attacks.md, with the owner's go of 15 Dec 2026: "The independent part now"): a raid from an enemy with a
 town says why it came. Nothing here aims, sizes, times, adds or cancels a raid.
 
+### Added
+
+- **A raid from an enemy town now says why it came**: after the town it set out from, its letter names what they hold against you,
+  such as a town of theirs you took, traders your people fell on, or a home of yours on their land, or says "No cause we know of."
+  Raiders who live by raiding, and raids with no town, keep their letter as it was. Nothing about the raid itself changes.
+- **A town's pane on the world map tells its last raid on you**: the day, what it came for, and whether it was beaten off, left with
+  none lost, or is still under way.
+
+### Save compatibility
+
+- **A faction now remembers for a year what your caravans did to it**: a party you attacked on the road or a ship you boarded. It
+  changes nothing in play by itself, and costs no goodwill or trust beyond what the attack already did. A short account of the last
+  five raids from each faction's towns is kept too. An older save starts with neither.
+
 ### For modders
 
 - **For modders: AttackReasonRule says which of a faction's reasons names its raid**: the reason most strongly felt now, then the one
   nearest the raid's town, then the oldest, never by chance. A reason fades to half its strength by the end of its shelf life. The
   names are not yet promised.
+- **For modders: a reason for a raid is a PhobosAttackReasonDef with a worker**, so a mod adds one in XML: its strength and how long it
+  lasts, and a worker that says what a faction holds against the colony. AttackReasons.CauseOf asks every reason; the Framework's are a
+  town taken, a wrong done and land. GameComponent_PhobosOperations keeps the raids' accounts. The names are not yet promised.
 
 ## [0.700.0] - 2026-12-15 - Draft
 
