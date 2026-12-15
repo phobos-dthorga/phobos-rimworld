@@ -5,7 +5,9 @@ gets the first inside, and that machine is **a new generator building of ours** 
 buildings are the radioisotope generators, and the Busbar generator set is a truck). **There is no reactor of ours** (the owner,
 15 Dec 2026: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though"): the
 rows for a reactor are dropped, and the two rules written for it (`DecayHeatRule`, `XenonRule`, Framework 0.711.0) were taken out
-again in Framework 0.712.0. Three cards wait: `wi-generator-fuel`, `wi-generator-size`, `wi-generator-name`. It is the second slice
+again in Framework 0.712.0. **The three cards are answered** (15 Dec 2026): it burns any fuel our fuel model knows, by its energy, with
+a wood-gas tune kept for later; it comes in two sizes, a 5,000 W hall and a 12,000 W station; players see it called "Generator hall"
+(WR15, WR17). It is the second slice
 of [the strategic submarine](strategic-submarine.md#the-order-of-slices), after [rooms that close](rooms-that-close.md), and stands
 on land by itself. Before 15 Dec this record was "walk-in machines, and our reactor as a land power station"
 (`walk-in-machines-reactor.md`).
@@ -52,9 +54,9 @@ Each row answers the four questions: **Lets · Stops · Changes · Who notices**
 | WR2 | **One layout rule for cabins and machines** [A] | `CabinLayoutRule` and the inside's map and biome Defs move into the core, with their names and keys kept, so a building without Vehicle Framework can have an inside | **Lets** buildings and vehicles share one way of laying out an inside. **Noticed by** nobody: no change a player sees | None |
 | WR9 | **Work at the hatch, by sums** [O, by card] | Routine work (a filter, an oil change, a reading) is done at the machine's hatch as a job with a duration, by the machine model's own repair work, and needs no inside. The inside opens for large repairs | **Lets** the machine cost no map most of its life. **Noticed by** the work tab | None |
 | WR10 | **Many hands** [the shared rule] | Repairs inside and at the hatch take several people at once where there is room, through `ResumableWork` and `ManyHandsRule`; the inside's work points say how many | **Lets** a repair team share a long job. **Noticed by** the work tab | None |
-| WR15 | **The generator hall** [O for the building; A the rest] | A large building of ours: an engine and alternator in a hall, a machine of [the shared model](machine-systems.md) with its systems (fuel, cooling, lubrication, the alternator, the governor), each wearing and failing by the model's own rules. Its fuel and size are cards (`wi-generator-fuel`, `wi-generator-size`) | **Lets** a colony run on one large plant. **Stops** nothing. **Changes** where power comes from mid-game. **Noticed by** the power net, the radio's noise | Low |
-| WR16 | **Its inside** [A] | The hall's inside: the engine's flank, the alternator's end, the switch panel, as work points. **Large repairs only** (WR9): a failed main bearing, a cracked head, the alternator's windings. A person inside a running hall is loud: hearing, as our noise rules say | **Lets** the first walk-in inside be one worth walking into. **Noticed by** the repair team | Low |
-| WR17 | **How it is fed** [A] | By the game's own refuelling (`CompRefuelable`), so haulers carry its fuel; where a pipe mod is installed, a pipe joint may feed it instead, as in [rooms that close, RL14](rooms-that-close.md#the-rows) | **Lets** it run unattended between deliveries. **Noticed by** haulers, the pipe network | None |
+| WR15 | **The generator hall** [O for the building; A the rest] | A large building of ours: an engine and alternator in a hall, a machine of [the shared model](machine-systems.md) with its systems (fuel, cooling, lubrication, the alternator, the governor), each wearing and failing by the model's own rules. **Called "Generator hall"** [O, card `wi-generator-name`]. **Two sizes** [O, card `wi-generator-size`, "Two sizes"]: a hall of about 5,000 W (about 5 by 4 cells) and a station of about 12,000 W, the larger behind more research [A: the figures, the card's own; the research step is to be chosen] | **Lets** a colony run on one large plant. **Stops** nothing. **Changes** where power comes from mid-game. **Noticed by** the power net, the radio's noise | Low |
+| WR16 | **Its inside** [A] | The hall's inside (both sizes): the engine's flank, the alternator's end, the switch panel, as work points. **Large repairs only** (WR9): a failed main bearing, a cracked head, the alternator's windings. A person inside a running hall is loud: hearing, as our noise rules say | **Lets** the first walk-in inside be one worth walking into. **Noticed by** the repair team | Low |
+| WR17 | **How it is fed** [O for the fuels; A the rest] | **Any fuel our fuel model knows, by its energy** [O, card `wi-generator-fuel`]: chemfuel, and diesel, biodiesel and D'thorga Chemistry's other fuels where installed, each giving power in proportion to its energy, so a weaker fuel burns faster [A]. The fuel model today is the vehicles' (`FuelFilterRule`, `FuelRateRule` in `PhobosFramework.Vehicles`), so step 2 first moves what a building needs of it into the core, as generic code goes [I: read before moving]. **A wood-gas tune is kept for later** [O: "I do wish to retain the idea of a wood-gas tune later"]: an upgrade node feeding it from a gasifier. Haulers carry its fuel by the game's own refuelling (`CompRefuelable`); where a pipe mod is installed, a pipe joint may feed it instead, as in [rooms that close, RL14](rooms-that-close.md#the-rows) | **Lets** it run unattended between deliveries. **Noticed by** haulers, the pipe network | None |
 | WR18 | **How it sheds heat** [A] | Into its own room's air through its radiator, as the game's temperature does, so a hall in a closed room heats it; a cooler or vent takes it away | **Lets** the player see why a hall needs space. **Noticed by** the room's temperature | None |
 | WR19 | **What it is built from** [A, the parts bill rule] | A parts bill by role (`PhobosBillDef`): engine block, crankshaft, alternator, radiator, governor. Intermediate parts made at our benches rather than a raw cost; another mod's part fills a role where it suits | **Lets** a hall be a project, not a purchase. **Noticed by** the research tree and the benches | None |
 
@@ -67,18 +69,18 @@ another faction's reactor). Their numbers are not reused.
 | Step | What | Needs |
 | --- | --- | --- |
 | 1 | Move the layout rule and the inside's Defs into the core (WR2), names and keys kept | Nothing a player sees; a hand-off reads the cabin's code first |
-| 2 | The generator hall as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | Cards `wi-generator-fuel`, `wi-generator-size`, `wi-generator-name`; the art rules |
+| 2 | The fuel model's shared part moved into the core; the generator hall in its two sizes as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | The cards are answered; the art rules (a building in the game world: the paid route, two tries each) |
 | 3 | The walk-in machine comp (WR1), proved on the hall (WR16), with work at the hatch (WR9) and many hands (WR10) | The cabin's recording (CB0) for the cost of an open inside |
 
 ## The cards
 
-Each card is in `config/decisions.json`, with every option offered and the agent's lean.
+Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
 
-| Card | The question | Lean |
-| --- | --- | --- |
-| `wi-generator-fuel` | What does the hall burn? | Chemfuel, with a wood-gas tune later |
-| `wi-generator-size` | How large is it, and how much does it make? | One hall of about 5,000 W: above the game's geothermal plant (3,600 W) and five of its chemfuel generators (1,000 W each) [C: the Defs as patched] |
-| `wi-generator-name` | What do players see it called? | "Generator hall" |
+| Card | The question | Lean | The owner's answer |
+| --- | --- | --- | --- |
+| `wi-generator-fuel` | What does the hall burn? | Chemfuel, with a wood-gas tune later | **Any fuel our fuel model knows**, by its energy; "I do wish to retain the idea of a wood-gas tune later though" |
+| `wi-generator-size` | How large is it, and how much does it make? | One hall of about 5,000 W | **Two sizes**: a 5,000 W hall and a 12,000 W station, the larger needing more research |
+| `wi-generator-name` | What do players see it called? | "Generator hall" | **Generator hall** |
 
 ## Saves and removal
 

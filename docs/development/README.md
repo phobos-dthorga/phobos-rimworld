@@ -50,7 +50,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The news window](mod-news.md) (11 Dec 2026): a mod's big news on the main menu once, an archive, open to every modder in XML; NW1 to NW9. Built (0.610.0).
 - [The welcome kit](welcome-kit.md) (14 Dec 2026): News, setup cards, a new colony's page and first steps, kept current by script. Built, with a modders' guide.
 - [The in-game guide](in-game-guide.md) (15 Dec 2026): our player guide inside RimWorld, opened from a selected thing; IG1-IG15. Record only; cards answered.
-- [Fewer buttons on the bar](gizmo-crowding.md) (15 Dec 2026): folding our gizmos into family folders, reasons kept in view; GB1-GB8. Record only.
+- [Fewer buttons on the bar](gizmo-crowding.md) (15 Dec 2026): our gizmos folded into family folders, reasons in view; GB1-GB8. Record only; cards answered.
 - [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened, GZ1 to GZ31. Slices 1 to 4b built.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Readable colours](readable-colours.md) (7 Dec 2026): the contrast rule (WCAG 2.2) and five paper standards held to it; RC1 to RC5. RC1 to RC4 built.

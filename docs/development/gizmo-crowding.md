@@ -1,6 +1,6 @@
 # Fewer buttons on the bar: folding and merging our gizmos (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing is built. Eight question cards wait for the owner (`gz-*` in `config/decisions.json`);
+**Status (15 Dec 2026):** design only; nothing is built. The owner answered all eight cards the same day ([below](#the-owners-answers-15-dec-2026-by-card));
 the build waits for the owner's go.
 
 Asked for by the owner on 15 Dec 2026, answering card `ig-gizmo` of the in-game guide ([in-game-guide.md](in-game-guide.md), IG15):
@@ -54,7 +54,7 @@ features, or some mix thereof. I have been considering this for sometime anyway.
 | A button that opens a menu | Vanilla fuel target, our camp sides, radar jam mode, computer jobs | One tile, many choices | **Yes: our folder** |
 | A mode-cycle button | Our Yagi aiming, transformer modes, camp side | One tile steps through states | Yes, for pairs and small radio groups |
 | A small toggle drawn inside another button | Vanilla Expanded Framework's "integrated toggle" (a transpiler on `Command.GizmoOnGUIInt`, for weapon auto-use) | Two buttons share one tile | **Yes, without patching**: our own command class can draw its corner itself |
-| Squeeze to small icons when the bar overflows (`shrinkable`) | Vanilla abilities | Past two rows, they become 36-pixel icons without labels | For minor buttons, as a player's choice |
+| Squeeze to small icons when the bar overflows (`shrinkable`) | Vanilla abilities | Past two rows, they become 36-pixel icons without labels | **Yes**, always on, for our folders and pinned buttons (GB6) |
 | Nested menus | Float Sub-Menus (kathanon), in the owner's list; Searchable Menus adds a search box | Menus within menus; type to filter | Only as an optional extra: players without it must lose nothing |
 
 No mod in the owner's list, or among the 30 public sources we keep, folds another mod's buttons. A general "gizmo folder" for every mod
@@ -132,10 +132,12 @@ A tile of ours may carry one small second button in its corner, drawn by our own
 toggle shows players already read it). It has two uses: **the Guide** (GB7), and a toggle that belongs with its action
 (auto-salvo in the corner of Salvo).
 
-### GB6 · Vanilla's squeeze, as a choice
+### GB6 · Vanilla's squeeze, always on
 
-Mark our folded-away and minor buttons `shrinkable`, so when the bar passes two rows vanilla draws them as small icons. Free and patch-free, but
-icons without labels are hard to read; the card asks.
+Our folders and pinned buttons are marked `shrinkable` (the owner's answer: always on), so once the bar passes two rows vanilla draws
+them as 36-pixel icons without labels; their tooltips still say what they hold. Free and patch-free. **Buttons GB3 keeps on the bar
+for a crisis (the main action, a Stop, an emergency) are never marked**, so they keep their full tile and label when it matters most
+(agent's default). With folding switched off (GB4), every other button of ours is marked instead.
 
 ### GB7 · Where the Guide goes
 
@@ -184,18 +186,31 @@ computer jobs, tape playing, camp sides and the waste trailer's "empty at". **No
 | GB3 | The rules for what stays on the bar, and the family table | 1 (vehicles), 2 (world map, radio), 3 (the rest) |
 | GB4 | Pins and the one setting | 1 |
 | GB5 | The corner mark | 2 |
-| GB6 | `shrinkable` on minor buttons, if the owner wants it | 2 |
+| GB6 | `shrinkable` always on, for folders and pinned buttons | 1 |
 | GB7 | The Guide in the corner | with in-game guide slice 3 |
 | GB8 | Family data, and a kit report of crowded things | 3 |
 
 ## Slices
 
-1. **The folder, pins and per-item buttons** (GB1, GB2, GB4), first on vehicles, the most crowded (GB3's vehicle families).
-2. **World map and radio**: convoys at towns and masts, radio stations; the corner mark (GB5), and the squeeze if chosen (GB6).
+1. **The folder, pins, per-item buttons and the squeeze** (GB1, GB2, GB4, GB6), first on vehicles, the most crowded (GB3's vehicle families).
+2. **World map and radio**: convoys at towns and masts, radio stations; the corner mark (GB5).
 3. **Everything else**, the family data and the crowding report (GB8).
 
-## Agent defaults and open questions
+## The owner's answers (15 Dec 2026, by card)
 
-The cards in `config/decisions.json` (`gz-approach`, `gz-per-item`, `gz-on-the-bar`, `gz-player-choice`, `gz-shrink`, `gz-guide`,
-`gz-storage`, `gz-first-slice`) carry the agent's lean on each. Agent defaults not asked: the folder names in GB3, the count in the
-folder's corner, and keeping vanilla's own buttons (copy, paste, flick) untouched.
+| Card | Question | Answer |
+| --- | --- | --- |
+| `gz-approach` | How should our mods cut their buttons? | **Folders, one per family** (GB1) |
+| `gz-per-item` | One button with a list in place of one per item? | **Yes, one button each** (GB2) |
+| `gz-on-the-bar` | Which buttons stay on the bar? | **Main action, Stops, emergencies, hotkeys and pins** (GB3) |
+| `gz-player-choice` | How much say does the player get? | **Pins plus one on/off setting** (GB4) |
+| `gz-shrink` | Vanilla's squeeze to small icons? | **Always on** (GB6), not the agent's lean of a setting off by default |
+| `gz-guide` | Where does the Guide go? | **A small "?" in the corner of the main button** (GB7) |
+| `gz-storage` | One "Who may take" button on every storage building? | **One button with three ticks** (GB3) |
+| `gz-first-slice` | Which things first? | **Vehicles** (slice 1) |
+
+**What the answers change** (agent's reading): only GB6. It is always on and moves into slice 1, since it costs nothing to build;
+crisis buttons are left out of it so they keep their labels. The rest match the design as written.
+
+**Agent defaults not asked**: the folder names in GB3, the count in the folder's corner, leaving crisis buttons out of the squeeze
+(GB6), and keeping vanilla's own buttons (copy, paste, flick) untouched.

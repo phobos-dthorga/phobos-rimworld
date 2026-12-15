@@ -116,7 +116,7 @@ report.
 
 - **IG15, a Guide gizmo** on the dozen most complex machines (radar console, radio desk, relay mast, vehicles and the like) joins
   slice 3. It waits on the owner's wider study of grouping or merging gizmos ([gizmo-crowding.md](gizmo-crowding.md)), and is built
-  to fit what that study settles rather than as one more button on its own: the study proposes a small "?" in the corner of the
+  to fit what that study settles rather than as one more button on its own: the owner chose a small "?" in the corner of the
   machine's main button, taking no tile (GB7, card `gz-guide`).
 - The other seven answers match the design as written: IG5 to IG7 come first; IG14 is in slice 3; IG11 becomes a gate failure once
   every player-facing Def has its page; IG12 stays a report.
