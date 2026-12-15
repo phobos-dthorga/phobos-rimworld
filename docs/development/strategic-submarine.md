@@ -487,7 +487,10 @@ Stated first; **nothing here is measured.**
 | Nobody owns one, nobody is at sea | **Nothing at all** |
 
 **To be measured first, in this order, each asked for before anything attaches to the owner's game:** the Osprey's cabin with someone
-in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map.
+in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map. **CB0 was recorded on 16 Dec 2026**: the cabin open
+with one person in it, the game at 27 and 31 ticks a second with two maps, and nothing of the cabin's among the busiest work; but a
+recording cannot tell the cabin's share from the colony's, so **its cost is still not known** ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026);
+the next step is card `cb0-next`).
 
 ## Settings with their risk
 

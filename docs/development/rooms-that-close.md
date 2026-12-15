@@ -33,8 +33,9 @@ the hand-off left open and says what is built.
 - **Things are lifted off and held as the game's gravship does it**, never packed: `PreSwapMap`, then `DeSpawn(DestroyMode.WillReplace)`;
   set down with `GenSpawn.Spawn`, then `PostSwapMap` [C: `GravshipUtility.GenerateGravship`, `GravshipPlacementUtility.PlaceGravshipInMap`].
   The code is our own: the game's gravship calls return early without Odyssey [C: `ModsConfig.OdysseyActive` at their start].
-- **The cost of an open room is not measured.** The owner's recording of the Osprey's cabin (CB0) is the first figure; nothing here
-  states one.
+- **The cost of an open room is still not known.** The owner recorded the Osprey's cabin open with someone in it on 16 Dec 2026
+  (CB0), but the recordings cannot tell the cabin's share from the colony's ([the first recording](#the-first-recording-cb0-16-dec-2026)).
+  Nothing here states a figure for an open room yet.
 
 ## The rows
 
@@ -91,7 +92,30 @@ settling up (step 4) is what makes food spoil by the hours closed, so a closed r
 | Closing | Once: every thing on the room's map lifted, then a check of two lists of numbers |
 | Opening | Once: the map made, then everything set down in one go |
 | The census | Once at closing, one pass over what was lifted |
-| An open room | A whole pocket map, every installed mod's map parts with it: **unmeasured** (CB0) |
+| An open room | A whole pocket map, every installed mod's map parts with it: **not yet told apart** from the colony's own cost ([CB0's recordings](#the-first-recording-cb0-16-dec-2026)) |
+
+## The first recording, CB0 (16 Dec 2026)
+
+**What the owner recorded** [measured]: two 60-second recordings with `perf.py`, labelled "Made within the V-22 Osprey's cabin
+(requested by Claude)", on the owner's save PG1 with 403 mods, at superfast speed. The game's seen-in-play notes show the cabin
+**open, with one person in it, through both**: it opened at 02:24:23 (local time), Barrera ate there at 02:25:39, they left at
+02:32:03 and the room closed at 02:32:06 with 61 things held and nobody in it (`vehicles.cabin-opened`, `cabin-ate`, `cabin-left`,
+`cabin-room-closed`). The cabin is 3 by 13 cells.
+
+| Recording (local time) | Ticks a second | Ticking, a tick | Frames a second | Pawns | Maps |
+| --- | --- | --- | --- | --- | --- |
+| 02:24:31 | 27 | 29.95 ms | 15 | 273 | 2 |
+| 02:27:13 | 31 | 23.15 ms | 19 | 274 | 2 |
+
+**What it shows:** the game held two maps, the colony's and the cabin's. **Nothing of the cabin's is among the busiest work** in
+either recording: the largest shares belong to the colony's own buildings (InterRim's CIWS 5.8% of ticking, Combat Extended's turrets,
+Vanilla Furniture Expanded's conveyors) and to D'thorga Signals and Society's radio net (3.8%), which runs once on each map.
+
+**What it cannot show** [C, our tools]: **the cabin's own share.** A recording samples stacks from every map together, and the
+Framework's game meter counts maps without timing each (`GameMeter`: `rimworld.maps` is a count). So the hand-off's question,
+"small beside an ordinary map in the same recording", has no answer yet, and **CB0 stays open**. Its next step is the card
+`cb0-next` in `config/decisions.json`: a second recording with the cabin closed, made minutes after on the same save, which
+`perf.py compare` sets beside these; or the game meter timing each map's tick first, which the larger rooms of SB-B need anyway.
 
 ## Saves and removal
 

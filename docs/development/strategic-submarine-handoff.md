@@ -23,8 +23,9 @@ close, on the workboat". The owner answered card `sb-first-host` the same day: *
   of her own first, and her rooms are slice 4. So "rooms that close, on the workboat" cannot start on her. **The only rooms we have
   are the Osprey's walk-in cabin and the deck tents.** **The rooms are proved first on the Osprey's cabin** (the owner, card
   `sb-first-host`, 15 Dec 2026). Steps 1 and 2 below need no host, so start there.
-- **The owner is measuring the Osprey's cabin now** (row CB0 of [outstanding work](outstanding-work.md)). Read what they recorded before
-  step 3: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
+- **The owner recorded the Osprey's cabin on 16 Dec 2026** (row CB0 of [outstanding work](outstanding-work.md)): open, one person in it,
+  27 and 31 ticks a second, but the cabin's own share cannot be told from the colony's yet
+  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); the next step is card `cb0-next`). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
   **Never record their game yourself without asking, and asking them to save first.**
 - **Only this slice has the go.** No mod folder for D'thorga Submarines, no hull, no reactor, no VLF, no missile. Rooms that close live
   in **D'thorga Framework's core** (`src/PhobosFramework`), for any host, and nothing in them names a submarine.

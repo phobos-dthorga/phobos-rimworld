@@ -286,7 +286,7 @@ The owner asked whether walk-in cabins belong anywhere else, then asked for the 
 
 | # | Item | Mod | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
-| CB0 | **The gate:** the owner tests the Osprey's cabin (rows 314, 349, 350), then a `perf.py` recording with someone in it, asked for first | Framework | Write down for later (owner, 23 Nov 2026) | Open, the owner's test first |
+| CB0 | **The gate:** the owner tests the Osprey's cabin (rows 314, 349, 350), then a `perf.py` recording with someone in it, asked for first | Framework | Write down for later (owner, 23 Nov 2026) | Open: recorded 16 Dec 2026 (two runs, the cabin open with one person in it, 27 and 31 ticks a second), but the cabin's share cannot be told from the colony's ([rooms that close](rooms-that-close.md#the-first-recording-cb0-16-dec-2026)); the next step is card `cb0-next` |
 | CB1 | A crew room on the Goliath (Vanilla Vehicles Expanded), bunks then a workbench | Vehicles | Write down for later | Open, after CB0 |
 | CB2 | A flying hospital on the C-17, litters in its hold; first check its author's updates for an interior of their own | Vehicles | Write down for later | Open, after CB0 and the author's updates |
 
@@ -298,7 +298,7 @@ and nothing starts without the owner's word**; other submarine building stays se
 | # | Item | Mod | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
 | SB-A | **The owner's go for the first slice**: rooms that close, on the large workboat's quarters (WB35), the owner's choice of first slice. The nine cards were answered on 15 Dec 2026 and are in the record | Framework | Owner, 15 Dec 2026: "Rooms that close, on the workboat"; the go the same day: "continue with the start of the implementation" | In progress: steps 1 and 2 built (Framework 0.706.0; [rooms that close](rooms-that-close.md)); step 3, the Osprey's cabin as first host (the owner's card `sb-first-host`, 15 Dec 2026), waits for CB0; [the hand-off](strategic-submarine-handoff.md) |
-| SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open: the owner is measuring CB0 themself (15 Dec 2026); no recording of it was listed in the afternoon of 15 Dec. The two larger measurements come after it |
+| SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open: CB0 was recorded on 16 Dec 2026 and needs one more step (card `cb0-next`). The two larger measurements come after it, and need each map's own time, which no tool of ours gives yet |
 | SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Open, not a card |
 
 ## Carried radioisotope generators (15 Dec 2026)

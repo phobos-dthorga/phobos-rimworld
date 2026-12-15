@@ -375,6 +375,37 @@
       "why": "It gives allies' and client towns' stations a real use, and rewards building more than one",
       "from": "docs/development/submarine-signals.md",
       "asked": "2026-12-15"
+    },
+    {
+      "id": "cb0-next",
+      "question": "Your recording of the Osprey's cabin can't show the cabin's own cost. What next?",
+      "context": "docs/development/rooms-that-close.md, \"The first recording, CB0 (16 Dec 2026)\". Both recordings were made with the cabin open and Barrera in it (27 and 31 ticks a second, two maps), and nothing of the cabin's was among the busiest work. But a recording samples every map together, and our game meter counts maps without timing each, so the cabin's share can't be told from the colony's. Row CB0 stays open until it can.",
+      "options": [
+        {
+          "id": "closed-recording",
+          "label": "One more recording, cabin closed",
+          "detail": "A 60-second recording on the same save minutes after, with the cabin closed; perf.py compare sets it beside yours. Answers CB0 now, with no code."
+        },
+        {
+          "id": "per-map-meter",
+          "label": "Time each map in the game meter first",
+          "detail": "D'thorga Framework's game meter gains each map's ticking time, so one recording shows each room's cost by itself. Needed anyway for the 1,500-cell room and the hull (SB-B); then record again."
+        },
+        {
+          "id": "both",
+          "label": "Both: the closed recording now, the meter after",
+          "detail": "CB0 is settled by the comparison; the meter waits for the larger measurements."
+        },
+        {
+          "id": "enough",
+          "label": "Enough as it is",
+          "detail": "Close CB0 on what was seen: nothing of the cabin's among the busiest work."
+        }
+      ],
+      "lean": "both",
+      "why": "A closed recording answers the small cabin cheaply today; a larger room open for a whole patrol needs its own figure, which only a per-map timer gives.",
+      "from": "docs/development/rooms-that-close.md",
+      "asked": "2026-12-16"
     }
   ]
 }
