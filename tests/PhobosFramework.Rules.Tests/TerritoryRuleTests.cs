@@ -28,21 +28,22 @@ public class TerritoryRuleTests
     [Fact]
     public void ATownHoldsTheLandWithinItsReachAndNoMore()
     {
-        TerritoryMap map = TerritoryRule.Spread(Line(20), new[] { Seed(10, 1, 4f) }, F);
+        // A long line, so the wild land each side is far bigger than a pocket (a short end, touching only this town's land, would be filled).
+        TerritoryMap map = TerritoryRule.Spread(Line(80), new[] { Seed(40, 1, 4f) }, F);
         Assert.Equal(9, map.AreaOf(1));
-        Assert.Equal(1, map.HolderAt(6));
-        Assert.Equal(1, map.HolderAt(14));
-        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(5));
-        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(15));
+        Assert.Equal(1, map.HolderAt(36));
+        Assert.Equal(1, map.HolderAt(44));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(35));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(45));
     }
 
     [Fact]
     public void HardGroundBeyondTheFirstStepsShortensTheReach()
     {
         // Steps 1 to 3 cost one each over any ground; the fourth, into ground costing 2, would cost 5 against a reach of 4.
-        TerritoryMap map = TerritoryRule.Spread(Line(20, cost: 2f), new[] { Seed(10, 1, 4f) }, F);
-        Assert.Equal(1, map.HolderAt(13));
-        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(14));
+        TerritoryMap map = TerritoryRule.Spread(Line(80, cost: 2f), new[] { Seed(40, 1, 4f) }, F);
+        Assert.Equal(1, map.HolderAt(43));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(44));
     }
 
     [Fact]
@@ -112,6 +113,129 @@ public class TerritoryRuleTests
         // Node 8 lies between two towns whose reach just misses it.
         TerritoryMap map = TerritoryRule.Spread(Line(17), new[] { Seed(4, 1, 3f), Seed(12, 2, 3f) }, F);
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(8));
+    }
+
+    /// <summary>A grid of nodes, each beside the four around it; node (x, y) is y * width + x. Land unless named impassable.</summary>
+    static TerritoryGraph Grid(int width, int height, IEnumerable<int>? blocked = null)
+    {
+        var beside = new List<int[]>();
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                var next = new List<int>();
+                if (x > 0) next.Add(y * width + x - 1);
+                if (x < width - 1) next.Add(y * width + x + 1);
+                if (y > 0) next.Add((y - 1) * width + x);
+                if (y < height - 1) next.Add((y + 1) * width + x);
+                beside.Add(next.ToArray());
+            }
+        var ground = Enumerable.Repeat(TerritoryGround.Land, width * height).ToArray();
+        foreach (int b in blocked ?? Enumerable.Empty<int>()) ground[b] = TerritoryGround.Impassable;
+        return TerritoryGraph.From(beside, Enumerable.Repeat(1f, width * height).ToArray(), ground);
+    }
+
+    const int W = 41;
+    static int At(int x, int y) => y * W + x;
+
+    /// <summary>
+    /// Two bands of land, each a row of towns from x 13 to 27 reaching one step: one on row 1 (land on rows 0 to 2), one on the given row.
+    /// Between them a strip of nobody's land, open at both ends to wild land far bigger than a pocket.
+    /// </summary>
+    static TerritorySeed[] Bands(int secondRow, int secondHolder = 1, int? secondOwner = null)
+    {
+        var seeds = new List<TerritorySeed>();
+        for (int x = 13; x <= 27; x++) seeds.Add(Seed(At(x, 1), 1, 1f, age: x));
+        for (int x = 13; x <= 27; x++) seeds.Add(Seed(At(x, secondRow), secondHolder, 1f, age: 100 + x, owner: secondOwner));
+        return seeds.ToArray();
+    }
+
+    [Fact]
+    public void TheGapBetweenTwoPiecesOfOneHoldersLandIsTheirs()
+    {
+        // Rows 3 to 5 lie between the bands; the strip is 45 tiles, too big for a pocket, so only the closing fills it.
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), F);
+        Assert.Equal(1, map.HolderAt(At(20, 4)));
+        Assert.Equal(1, map.HolderAt(At(20, 3)));
+        Assert.Equal(1, map.HolderAt(At(20, 5)));
+    }
+
+    [Fact]
+    public void OpenWildLandBeyondTheGapStaysNobodys()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), F);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(0, 4)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(40, 4)));
+        // The ends of the gap, open to the wild, are shrunk back.
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(13, 4)));
+    }
+
+    [Fact]
+    public void AGapWiderThanTheClosingStaysNobodys()
+    {
+        // Rows 3 to 9 between the bands: the middle row is four steps from each, beyond the three the closing grows.
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 13), Bands(11), F);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 6)));
+    }
+
+    [Fact]
+    public void TheGapBetweenTwoHoldersStaysABorder()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7, secondHolder: 2), F);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 3)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 4)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 5)));
+    }
+
+    [Fact]
+    public void ATownHeldUntilThePeaceIsNotJoinedToItsHoldersOwnLand()
+    {
+        // The second band is held by 1 but owned by 2: the holder's own land and the held land stay apart.
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7, secondHolder: 1, secondOwner: 2), F);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 4)));
+    }
+
+    [Fact]
+    public void ImpassableGroundInAGapIsNeverFilledAndDoesNotStopTheRest()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9, blocked: new[] { At(20, 4) }), Bands(7), F);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 4)));
+        Assert.Equal(1, map.HolderAt(At(20, 3)));
+        Assert.Equal(1, map.HolderAt(At(21, 4)));
+    }
+
+    [Fact]
+    public void NoClosingLeavesTheGapOpen()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), new TerritoryFigures { closeSteps = 0 });
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 4)));
+    }
+
+    [Fact]
+    public void TheClosingGivesAFilledTileToTheTownNearestIt()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), F);
+        Assert.Equal(At(20, 1), map.SeedAt(At(20, 3))!.Value.Node);
+        Assert.Equal(At(20, 7), map.SeedAt(At(20, 5))!.Value.Node);
+    }
+
+    [Fact]
+    public void TheRestOfAStretchTooBigForAPocketIsNeverTakenForOne()
+    {
+        // Nodes 3 to 10 are nobody's, between two pieces of holder 1's land. The first look, from node 3, gives up at five nodes; a second, from node
+        // 10, must not take the three it has left for a pocket of its own (as it did before 0.699.0).
+        var figures = new TerritoryFigures { closeSteps = 0, gapMost = 4 };
+        TerritoryMap map = TerritoryRule.Spread(Line(14), new[] { Seed(1, 1, 1f), Seed(12, 1, 1f, age: 1) }, figures);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(9));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(10));
+    }
+
+    [Fact]
+    public void ASmallStretchTouchingOnlyOneHoldersLandIsTheirs()
+    {
+        // The six nodes past the town's land, at the end of a short line, touch nothing else: like the tip of a peninsula, they are its holder's.
+        TerritoryMap map = TerritoryRule.Spread(Line(20), new[] { Seed(10, 1, 4f) }, F);
+        Assert.Equal(1, map.HolderAt(0));
+        Assert.Equal(1, map.HolderAt(19));
     }
 
     [Fact]

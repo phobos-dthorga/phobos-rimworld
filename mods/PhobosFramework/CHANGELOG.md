@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.699.0] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Added
+
+- **A faction's land now fills the gaps between its own towns**: wild land lying between pieces of one faction's land, up to about 6
+  tiles across, becomes theirs, so a nation reads as one shape rather than a scatter. Wild land between two factions still stays
+  nobody's, as their border, and impassable ground and open sea are never filled.
+
+### Changed
+
+- **A stretch of wild land touching only one faction's land is theirs up to 30 tiles**, where it was 2, like the tip of a peninsula.
+
+### Fixed
+
+- **A large stretch of wild land is never mistaken for a small pocket**: when one look over it gave up as too big, a second look from
+  another side could take what was left for a pocket and fill it.
+
+### For modders
+
+- **For modders: TerritoryFigures gains closeSteps** (3; 0 turns the closing off), and gapMost is 30, both in
+  PhobosFramework_TerritoryRules. The war replay's tension report now says how much land is held, and how much of it was filled.
+
 ## [0.698.1] - 2026-12-15 - Draft
 
 No setting is new or changed.

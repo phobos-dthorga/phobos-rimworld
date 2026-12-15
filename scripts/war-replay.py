@@ -345,6 +345,11 @@ def tension_text(answer, top=30):
     meet_old, meet_new = sum(1 for p in pairs if p['facing'] > 0), sum(1 for p in pairs if p['edges'] > 0)
     lines += ['', f'Pairs meeting: {meet_old} by facing towns, {meet_new} by land. '
               f"Their border parts sum to {sum(p['old'] for p in pairs):.2f} now and {sum(p['new'] for p in pairs):.2f} by land."]
+    land = answer.get('land')
+    if land:
+        filled = land['held'] - land['unfilled']
+        lines += ['', f"Land held: {land['held']:,} of {land['tiles']:,} land tiles; {filled:,} of them filled between a faction's own pieces "
+                  f"(closeSteps {land['closeSteps']}, pockets up to {land['gapMost']} tiles), {land['unfilled']:,} without."]
     return '\n'.join(lines)
 
 

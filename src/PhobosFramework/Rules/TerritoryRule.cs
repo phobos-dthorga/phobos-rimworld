@@ -19,8 +19,13 @@ public sealed class TerritoryFigures
     public int peopleStepsMost = 2;
     /// <summary>How many tiles of sea off a coastal town's land are its holder's (TE2, the owner's card T6).</summary>
     public int seaTiles = 2;
-    /// <summary>A pocket of nobody's land this size or smaller, wholly inside one faction's land, is theirs (TE5).</summary>
-    public int gapMost = 2;
+    /// <summary>A pocket of nobody's land this size or smaller, wholly inside one faction's land, is theirs (TE5; 2 until 0.699.0).</summary>
+    public int gapMost = 30;
+    /// <summary>
+    /// How far a faction's land closes over the nobody's land between its own pieces (TE5, the owner's go of 15 Dec 2026): grown this many steps,
+    /// then shrunk back as many, so a gap up to about twice this wide between two pieces is filled, and open wild land is not. 0 turns it off.
+    /// </summary>
+    public int closeSteps = 3;
     /// <summary>A faction's land that grows or shrinks by this share in one working-out is world news (TE13).</summary>
     public float newsShare = 0.1f;
     /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
@@ -156,10 +161,11 @@ public sealed class TerritoryFacing
 /// <summary>
 /// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
 /// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
-/// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); small pockets of nobody's land inside one holder's are filled
-/// (TE5). Nothing is rolled, so the same world always gives the same land.
-/// <para>Cost: each node inside some seed's reach is pushed onto a heap a few times; nodes beyond every reach are never looked at, apart from the sea
-/// and the pockets next to held land. Every array is the caller's or made here; nothing else is touched, so it may run on a worker thread.</para>
+/// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); the gaps between one holder's own pieces of land, and pockets of
+/// nobody's land touching only one holder's, are filled (TE5). Nothing is rolled, so the same world always gives the same land.
+/// <para>Cost: each node inside some seed's reach is pushed onto a heap a few times; nodes beyond every reach are never looked at, apart from the sea,
+/// the closing's few steps from the edges of held land, and the pockets next to held land. Every array is the caller's or made here; nothing else
+/// is touched, so it may run on a worker thread.</para>
 /// </summary>
 public static class TerritoryRule
 {
@@ -237,6 +243,7 @@ public static class TerritoryRule
             }
         }
 
+        CloseGaps(graph, seedOf, seedArray, f);
         FillGaps(graph, seedOf, seedArray, f);
         ClaimSea(graph, seedOf, seedArray, f);
         return Measure(graph, seedOf, seedArray);
@@ -251,31 +258,149 @@ public static class TerritoryRule
     }
 
     /// <summary>
-    /// TE5: a pocket of nobody's land of <see cref="TerritoryFigures.gapMost"/> nodes or fewer, every held neighbour of which is one holder's, becomes
-    /// that holder's, given to the oldest of its seeds beside it. A sliver between two holders is a border, and stays nobody's. Only pockets beside held
-    /// land are looked at, each at most one node past the limit.
+    /// TE5, the closing (Framework 0.699.0, the owner's go of 15 Dec 2026): nobody's land between pieces of one holder's land becomes theirs. Each
+    /// holder's land is grown <see cref="TerritoryFigures.closeSteps"/> steps over nobody's land, then shrunk back as many from wherever the growth meets
+    /// land it does not hold; what is left is the gaps and bays between its own pieces. Land and owner go together, so a town held until the peace
+    /// never joins its holder's own land. Ground two holders' growth both reach is contested and stays nobody's, a border, and so does the ground
+    /// near it once shrunk; impassable ground and the sea are never filled, and neither stops a gap beside them being filled. A filled node goes to
+    /// the seed whose land first reached it, the older first where two reach it in the same step. Nothing is rolled.
+    /// </summary>
+    static void CloseGaps(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        int steps = f.closeSteps;
+        if (steps <= 0) return;
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out int groups);
+
+        // Grow: a wave from every held node beside nobody's land, over nobody's land only, the older seeds first so a tie in steps goes to them.
+        var grownBy = new int[count];
+        Array.Fill(grownBy, NotGrown);
+        var heir = new int[count];
+        var reached = new HashSet<long>();
+        var starts = new List<int>();
+        for (int node = 0; node < count; node++)
+            if (seedOf[node] >= 0 && BesideNobody(graph, seedOf, node)) starts.Add(node);
+        starts.Sort((a, b) =>
+        {
+            int byAge = seeds[seedOf[a]].Age.CompareTo(seeds[seedOf[b]].Age);
+            return byAge != 0 ? byAge : a.CompareTo(b);
+        });
+        var wave = new Queue<(int Node, int Group, int Seed, int Steps)>();
+        foreach (int node in starts) wave.Enqueue((node, groupOf[seedOf[node]], seedOf[node], 0));
+        while (wave.TryDequeue(out (int Node, int Group, int Seed, int Steps) at))
+        {
+            if (at.Steps >= steps) continue;
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (seedOf[next] >= 0 || graph.Ground[next] != TerritoryGround.Land || !reached.Add((long)next * groups + at.Group)) continue;
+                if (grownBy[next] == NotGrown)
+                {
+                    grownBy[next] = at.Group;
+                    heir[next] = at.Seed;
+                }
+                else if (grownBy[next] != at.Group) grownBy[next] = Contested;
+                wave.Enqueue((next, at.Group, at.Seed, at.Steps + 1));
+            }
+        }
+
+        // Shrink: from every grown node beside land its holder does not hold (wild land not grown by it, contested, or another's), as many steps
+        // back through that holder's growth.
+        var shrunk = new bool[count];
+        var back = new Queue<(int Node, int Steps)>();
+        for (int node = 0; node < count; node++)
+        {
+            if (grownBy[node] < 0 || !BesideOutside(graph, seedOf, groupOf, grownBy, node)) continue;
+            shrunk[node] = true;
+            back.Enqueue((node, 1));
+        }
+        while (back.TryDequeue(out (int Node, int Steps) at))
+        {
+            if (at.Steps >= steps) continue;
+            int group = grownBy[at.Node];
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (grownBy[next] != group || shrunk[next]) continue;
+                shrunk[next] = true;
+                back.Enqueue((next, at.Steps + 1));
+            }
+        }
+
+        for (int node = 0; node < count; node++)
+            if (grownBy[node] >= 0 && !shrunk[node]) seedOf[node] = heir[node];
+    }
+
+    const int NotGrown = -1, Contested = -2;
+
+    /// <summary>Each seed's land group, a holder and an owner together (so a town held until the peace is a group of its own), numbered from 0.</summary>
+    static int[] Groups(TerritorySeed[] seeds, out int groups)
+    {
+        var groupOf = new int[seeds.Length];
+        var numbered = new Dictionary<(int, int), int>();
+        for (int s = 0; s < seeds.Length; s++)
+        {
+            (int, int) key = (seeds[s].Holder, seeds[s].Owner);
+            if (!numbered.TryGetValue(key, out int group)) numbered[key] = group = numbered.Count;
+            groupOf[s] = group;
+        }
+        groups = Math.Max(1, numbered.Count);
+        return groupOf;
+    }
+
+    static bool BesideNobody(TerritoryGraph graph, int[] seedOf, int node)
+    {
+        for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+        {
+            int next = graph.Neighbours[i];
+            if (seedOf[next] < 0 && graph.Ground[next] == TerritoryGround.Land) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether a grown node stands beside land that is not its group's: wild land it did not grow over, contested ground, or another's land.</summary>
+    static bool BesideOutside(TerritoryGraph graph, int[] seedOf, int[] groupOf, int[] grownBy, int node)
+    {
+        int group = grownBy[node];
+        for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+        {
+            int next = graph.Neighbours[i];
+            if (graph.Ground[next] != TerritoryGround.Land) continue;
+            if (seedOf[next] >= 0 ? groupOf[seedOf[next]] != group : grownBy[next] != group) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// TE5: a pocket of nobody's land of <see cref="TerritoryFigures.gapMost"/> nodes or fewer, every held neighbour of which is one land group's (a
+    /// holder and an owner), becomes theirs, given to the oldest of its seeds beside it. A sliver between two holders is a border, and stays nobody's.
+    /// Only pockets beside held land are looked at, each at most one node past the limit. A look that meets ground an earlier look left unfinished
+    /// is too big as well (0.699.0): that ground is part of the same, larger stretch, so the rest of it must never pass for a small pocket.
     /// </summary>
     static void FillGaps(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
     {
         if (f.gapMost <= 0) return;
-        var looked = new HashSet<int>();
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out _);
+        var lookOf = new int[count];
+        int look = 0;
         var pocket = new List<int>();
         var stack = new Stack<int>();
-        int count = graph.Count;
         for (int node = 0; node < count; node++)
         {
             if (seedOf[node] < 0) continue;
             for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
             {
                 int start = graph.Neighbours[i];
-                if (seedOf[start] >= 0 || graph.Ground[start] != TerritoryGround.Land || !looked.Add(start)) continue;
+                if (seedOf[start] >= 0 || graph.Ground[start] != TerritoryGround.Land || lookOf[start] != 0) continue;
+                look++;
+                lookOf[start] = look;
                 pocket.Clear();
                 stack.Clear();
                 stack.Push(start);
-                bool tooBig = false;
-                int holder = int.MinValue, heir = -1;
-                bool mixed = false;
-                while (stack.Count > 0)
+                bool tooBig = false, mixed = false;
+                int group = -1, heir = -1;
+                while (stack.Count > 0 && !tooBig)
                 {
                     int at = stack.Pop();
                     pocket.Add(at);
@@ -290,11 +415,19 @@ public static class TerritoryRule
                         int s = seedOf[beside];
                         if (s >= 0)
                         {
-                            if (holder == int.MinValue) holder = seeds[s].Holder;
-                            else if (holder != seeds[s].Holder) mixed = true;
-                            if (seeds[s].Holder == holder && (heir < 0 || seeds[s].Age < seeds[heir].Age)) heir = s;
+                            if (group < 0) group = groupOf[s];
+                            else if (group != groupOf[s]) mixed = true;
+                            if (groupOf[s] == group && (heir < 0 || seeds[s].Age < seeds[heir].Age)) heir = s;
                         }
-                        else if (graph.Ground[beside] == TerritoryGround.Land && looked.Add(beside)) stack.Push(beside);
+                        else if (graph.Ground[beside] == TerritoryGround.Land)
+                        {
+                            if (lookOf[beside] == 0)
+                            {
+                                lookOf[beside] = look;
+                                stack.Push(beside);
+                            }
+                            else if (lookOf[beside] != look) tooBig = true;
+                        }
                     }
                 }
                 if (tooBig || mixed || heir < 0) continue;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Territory (Framework 0.695.0; docs/development/territories.md, TE2 to TE5 and TE13). Every figure is authored, for tuning in play. Reaches are in steps of
+  <!-- Territory (Framework 0.695.0; docs/development/territories.md, TE2 to TE5 and TE13; TE5's closing, 0.699.0). Every figure is authored, for tuning in play. Reaches are in steps of
        flat ground; the first steps cost the same over any ground; the rest cost the game's own movement difficulty of the biome and its hills, without the season. -->
   <Phobos.Framework.WorldMap.PhobosTerritoryRulesDef>
     <defName>PhobosFramework_TerritoryRules</defName>
@@ -14,7 +14,9 @@
       <homeReach>4</homeReach>
       <peopleStepsMost>2</peopleStepsMost>
       <seaTiles>2</seaTiles>
-      <gapMost>2</gapMost>
+      <gapMost>30</gapMost>
+      <!-- Nobody's land between pieces of one faction's land is theirs (0.699.0): grown this many steps, then shrunk back as many; 0 turns it off. -->
+      <closeSteps>3</closeSteps>
       <newsShare>0.1</newsShare>
       <leastStep>1</leastStep>
     </figures>

@@ -366,6 +366,18 @@ public static class Program
             int edges = facing.BorderOf(key.Item1, key.Item2);
             return (Key: key, Facing: count, Edges: edges, Old: wars.borderWeight * WarTensionRule.Border(count, wars), New: wars.borderWeight * WarTensionRule.BorderByLand(edges, wars));
         }).OrderByDescending(static p => Math.Max(p.Old, p.New)).ThenBy(static p => p.Key).ToList();
+        // The land itself (Framework 0.699.0): how much is held, and how much of that the closing and the pockets filled, so a change to closeSteps
+        // or gapMost can be weighed on a real world before it ships.
+        var unfilled = Copy(territory);
+        unfilled.closeSteps = 0;
+        unfilled.gapMost = 0;
+        TerritoryMap bare = world.Land(holders, unfilled, new int[towns.Count]);
+        int Land(TerritoryMap map) => Enumerable.Range(0, map.SeedOf.Length).Count(n => map.SeedOf[n] >= 0 && world.Graph.Ground[n] == TerritoryGround.Land);
+        answer["land"] = new JsonObject
+        {
+            ["tiles"] = world.Graph.Ground.Count(static g => g == TerritoryGround.Land), ["held"] = Land(land), ["unfilled"] = Land(bare),
+            ["closeSteps"] = territory.closeSteps, ["gapMost"] = territory.gapMost,
+        };
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
         answer["borderEdgesFull"] = wars.borderEdgesFull;
@@ -377,6 +389,14 @@ public static class Program
         answer["places"] = new JsonArray();
         answer["groups"] = new JsonArray();
         answer["whole"] = new JsonObject { ["values"] = new JsonArray(), ["trends"] = new JsonArray(), ["states"] = new JsonArray() };
+    }
+
+    /// <summary>A copy of the territory figures, every field, so one run can work out the land a second way.</summary>
+    static TerritoryFigures Copy(TerritoryFigures f)
+    {
+        var copy = new TerritoryFigures();
+        foreach (System.Reflection.FieldInfo field in typeof(TerritoryFigures).GetFields()) field.SetValue(copy, field.GetValue(f));
+        return copy;
     }
 
     // ---- Figures by name ----

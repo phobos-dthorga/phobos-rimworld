@@ -1,7 +1,8 @@
 # Territories of ours (15 Dec 2026)
 
 **Status (15 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
-button, the inspect line, the news and the service, [as built](#as-built-framework-06950). Part (b), fronts and tension on land (TE17), is not
+button, the inspect line, the news and the service, [as built](#as-built-framework-06950). The gaps between a faction's own land are
+filled since Framework 0.699.0 ([TE5](#the-rows), the owner's go of 15 Dec 2026; [the replay's figures](#filling-the-gaps-framework-06990)). Part (b), fronts and tension on land (TE17), is not
 built yet: [the war replay](#the-war-replay-15-dec-2026) that was to come first is built (Framework 0.698.0, with TE17's rules, which nothing
 in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
@@ -60,7 +61,7 @@ Read in the decompiled copy kept in `.local/` (RimPacts 1.7, 13 Dec 2026), and d
 | TE2 | **The spread.** One search from every seed at once, cheapest ground first, over the surface's land tiles: each tile goes to the town that reaches it at the least cost, by the game's own movement difficulty without the season (so land does not shift each winter). Its **first 3 steps cost the same** over any ground (RimPacts uses 8; ours is smaller because reach is bounded, TE3). Impassable ground is never claimed. **Coastal water is** [O, card T6]: the sea within 2 tiles of a coastal town's land goes to that land's holder, for passage at sea later; open sea beyond is nobody's. | [A]; coastal water [O] |
 | TE3 | **How far a town reaches** [O, cards T1 and T2]. A town claims land only within its **reach**, a cost budget in steps of flat ground, scored from **its size and its people** together (the owner: "a mix of its size AND people [...] a sort of score given the two"). **The score [A]**: a base by size (a village 4 steps, a town 6, a city 8, from `TownKinds`; a client state's town by its tier as a town of that size; a home or outpost of yours 4), then one step more or less for each doubling or halving of its people against that size's usual head count (the living economy's figure), at most 2 either way. So a crowded town reaches further and a dwindling one shrinks, and the figure stays one number a player can read. Beyond every reach, land is **nobody's**: wild land between nations. A reach of 6 steps covers about 127 tiles, so on the owner's world the land held is about 40,000 to 60,000 tiles, one land tile in seven or so (fewer where reaches overlap), to be counted on a copy of the save before building. | [O]; the score [A] |
 | TE4 | **Where two claims meet**, the cheaper wins. A tie goes to the older town (its world object's ID), so the answer never wavers and nothing is rolled. | [A] |
-| TE5 | **Gaps.** A pocket of nobody's land of 2 tiles or fewer wholly inside one faction's land is theirs; a sliver between two factions is left as it is (a border, not a gap). Pieces cut off from their own town stay their town's. | [A] |
+| TE5 | **Gaps** [O, 15 Dec 2026: "Go ahead with filling the gaps"; the figures A]. **Nobody's land between pieces of one faction's land is theirs**: each faction's land (a holder and an owner together) is grown **3 steps** over nobody's land and shrunk back 3 (a closing), so a gap up to about 6 tiles across is filled and open wild land is not. Ground two factions' growth both reach stays nobody's, a border, as does the ground near it once shrunk; impassable ground and the sea are never filled; a town held until the peace is never joined to its holder's own land. A filled tile goes to the town whose land reached it first, the older on a tie. Then **a pocket of nobody's land of 30 tiles or fewer** touching only one faction's land is theirs (2 until 0.699.0); a sliver between two factions is left as it is. Pieces cut off from their own town stay their town's. | [O]; the figures [A] |
 | TE6 | **Captures grow and shrink it** [O]. Land follows its town's **holder**: a town taken for good, held until the peace (card T3), given to a client, founded or razed changes the land around it at the next working-out. Nothing else moves land. | [O]; how held towns look [A] |
 | TE7 | **The picture** [O]. A draw layer on the surface, as the radio cover picture is (`WorldDrawLayer_PhobosRadioCover`): each faction's land shaded in its own colour (`Faction.Color`), semi-transparent, with a brighter line along every border between two holders, and nobody's land left clear. **A town held until the peace** [O, card T3]: its land in the holder's colour, paler, **faintly cross-hatched**, with the owner's border line kept, so who has it now and whose it was are both seen. The hatching is a second, textured material of ours over those tiles only, a few dozen towns at most. | [O]; the look [A] |
 | TE8 | **Switching the picture** [O, card T4]. **On from the start.** A button on the world map's bottom-right row, as the game's own overlays have, with an icon of ours, hides and shows it; the choice is kept in the mod's settings, so hiding it once stays hidden. Its opacity is a setting, **Territory shading** (0.3). The button's tip says how much land is shown and when it was last worked out. | [O]; the button [A] |
@@ -227,6 +228,37 @@ history, never that it works in play.**
 - **Cost of the facing at 20 steps**: each seed searches the nobody's land within 20 steps of its edge, a few thousand tiles each, so
   about one to two million steps a working-out on the owner's world, on the worker thread with the rest. To be measured in the recording
   this record already waits for.
+
+## Filling the gaps (Framework 0.699.0)
+
+The owner, 15 Dec 2026, on a screenshot of the colony's homes as separate blobs: should a faction's land "fill-out in-between the gaps",
+"given perhaps some exceptions?" The agent's lean, a closing that keeps clear of other factions, got the go ("Go ahead with filling the
+gaps"). Built in `TerritoryRule.CloseGaps`, before the pockets of TE5; the figures `closeSteps` (3) and `gapMost` (30) are on
+`PhobosTerritoryRulesDef` [A].
+
+**On the owner's world** (`war-replay.py tension --set closeSteps=N`, newest save, 357,725 land tiles) [C]:
+
+| closeSteps | Land held | Filled by the closing and the pockets | Border parts summed |
+| --- | --- | --- | --- |
+| 0 (pockets of 30 only) | 33,796 | 211 | 6.14 |
+| 2 | 35,434 | 1,849 | 6.12 |
+| **3 (chosen)** | **36,463** | **2,878** | **6.12** |
+| 4 | 37,580 | 3,995 | 6.12 |
+| 5 | 39,035 | 5,450 | 6.12 |
+| 6 | 40,768 | 7,183 | 6.12 |
+
+Without any filling (pockets of 2, as before) the land is 33,585 tiles. **The World War fought again is unchanged** by it (`totals`, fronts by
+land): 27.4 towns on a front a quadrum, 22 changing hands, against the same with `closeSteps=0, gapMost=2`, since the filling keeps clear of
+other factions' land. 3 steps adds about a twelfth to the land held, about 2,900 more tiles to draw (some 17,000 mesh points); the cost of the
+working-out is two short searches from the edges of held land, on the worker thread with the rest [A].
+
+**What it does not do** [A]: two towns whose land meets only corner to corner get little filling between them, since a closing needs room
+for its steps on both sides. A wider figure fills more but reaches further into a faction's open bays; 3 is the agent's choice, the owner's
+to revise in play.
+
+**Found on the way** [C]: a pocket look that gave up as too big left the ground it had seen marked, and a later look from another side saw
+only the rest and could take it for a pocket. At 2 tiles it hardly ever mattered; at 30 it would have. Fixed in the same version; the test
+`TheRestOfAStretchTooBigForAPocketIsNeverTakenForOne` holds it.
 
 ## What comes next
 
