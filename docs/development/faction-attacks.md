@@ -2,7 +2,8 @@
 
 **Status (15 Dec 2026):** design only, rows FA1 to FA124: no code, Def, setting, version or changelog entry exists for any of it. The owner's
 three card answers of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this
-record raised ([the cards](#the-cards)); no card waits. Building waits for the owner's go.
+record raised ([the cards](#the-cards)); no card waits. **Slice 1, the knowledge kit, has the owner's go** (15 Dec 2026: "Create a handoff
+for another session to start slice 1"; [the hand-off](faction-attacks-handoff.md)) and is not started. Every later slice waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),

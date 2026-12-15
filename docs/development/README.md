@@ -314,6 +314,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, TE1 to TE17. Part (a) built (Framework 0.695.0); TE17 not yet.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason, stages you can spoil, two kits; FA1 to FA124. Design only.
+- [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; not started.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.
