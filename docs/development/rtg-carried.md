@@ -171,7 +171,7 @@ Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it
   gathering, setting off), a post in reach hears each and gives the player a chance to spoil it. It is then a small reader of those stages, not a warning system of its own.
   [The slice's hand-off](faction-attacks-slice-3-handoff.md) says so.
 - **RC12, the beacon, waits for way-finding** [O: card `rc-beacon`, "Build way-finding first"]: the game has no model of a convoy or an aircraft losing time to its way,
-  which a beacon could shorten, so way-finding is designed first, in a record of its own (convoys in bad weather or at night travel slower without a known way), and the
+  which a beacon could shorten, so way-finding is designed first, in [a record of its own](way-finding.md) (convoys in bad weather or at night travel slower without a known way), and the
   beacon then takes that loss away within its reach.
 - **Cost** [not measured]: nothing each tick. A mast's generators are summed when a call works out its route (at most two); a home's weather looks at the colony's masts once
   a game day, and asks the way to the best one upwind.

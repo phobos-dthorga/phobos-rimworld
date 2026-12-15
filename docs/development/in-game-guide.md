@@ -1,0 +1,113 @@
+# The in-game guide: our player guide, opened from the thing in front of you (15 Dec 2026)
+
+**Status (15 Dec 2026):** design only; nothing is built. Eight question cards wait on the Decisions page (`ig-*`); the build waits for
+the owner's go.
+
+## Read this first
+
+- **What it is**: the player guide we already keep (`docs/player-guide/`, 55 pages, about 9,800 lines) shown **inside RimWorld**,
+  opened at the right page from the building, item or vehicle in front of the player. It is aimed at players who add our mods to
+  a running colony and already know RimWorld well (the owner's ask, 15 Dec 2026: "more for players who come across our mods in
+  the middle of a game, and are more of an 'advanced' type of a player").
+- **Never written twice** (the owner, the same day: "I especially want it to be kept up-to-date and relevant as we keep adding new
+  features"). The in-game guide is made from the Markdown pages at build time, the way the welcome kit makes its News from the
+  changelogs ([welcome-kit.md](welcome-kit.md)). A fix to a page reaches GitHub and the game together. **Nobody edits the in-game
+  copy**: it is never committed.
+- **Kept current by checks, not by memory**: a coverage report (every player-facing Def of ours points at a page), a stale-page report
+  (code or Defs a page covers changed after the page did), a link check, and the figures still filled from the Defs by
+  `doc-tables.py`.
+- **Opens at the gotchas.** Every way in lands on the page's "Read this first" section, or on the section that page names for the thing.
+- **Costs nothing in play**: no ticking, nothing in the save. What the player has read is kept in the mod's settings, so removing
+  the mod leaves saves untouched.
+- **The info card's tabs are fixed in the game's code** (read with `query-code.py show Dialog_InfoCard.DoWindowContents`: Stats,
+  Character, Health, Records and Permits are built in one method, with no list to add to). A sixth tab means patching a method that
+  many other mods patch too. A **Guide button** drawn after that method runs (a Harmony postfix) is far lighter, and is what this
+  record proposes.
+
+## The four questions
+
+- **What it lets the player do**: select a radar (or any of our things), press a key or a button, and read its gotchas, its figures and
+  how to get the most from it, without leaving the game or searching GitHub. Search the whole guide from one window. See which pages
+  are about things already in this colony, and which pages changed since they last read them.
+- **What it stops them doing**: nothing.
+- **How it changes the way they do things**: a player who meets one of our machines mid-game learns its rules where they meet it,
+  before a roof over a radar or a jammer drowning their own convoy teaches them the hard way. Veterans get a "Different from vanilla"
+  section that says where their RimWorld instincts will mislead them.
+- **What outside the thing notices**: nothing in a colony's story, by design: like the News window and the setup wizard, the guide sits
+  outside the world. If the owner chooses the Learning Helper lessons (card `ig-learning-helper`), the game's own Learning Helper
+  notices the first radar built and offers its lesson.
+
+## Risk
+
+**None** (agent's grade, for the owner to confirm): nothing the player owns or anyone in a colony is touched. So the guide needs no
+setting to switch it off; its key can be unbound in the game's controls like any other.
+
+## How it works
+
+```mermaid
+flowchart LR
+    MD["docs/player-guide/*.md<br/>(one source)"] --> GEN["kit generator<br/>(phobos-modkit, game-free)"]
+    DEFS["Our Defs"] --> TAB["doc-tables.py<br/>fills the figures"] --> MD
+    GEN --> XML["PhobosGuideDef XML<br/>(written by deploy.py, never committed)"]
+    XML --> WIN["Guide window<br/>(Framework, UI kit)"]
+    KEY["Key press on a selected thing"] --> WIN
+    BTN["Guide button on the info card"] --> WIN
+    NEWS["News, settings, setup wizard,<br/>first-steps letter"] --> WIN
+    MD --> CHK["Checks: coverage, stale pages, links"]
+```
+
+| Row | Part | What it does | Where |
+| --- | --- | --- | --- |
+| IG1 | **Covers line** | Each page names, in a comment near its top, the Defs it covers (names or patterns such as `PhobosRadar_*`), the heading each opens at, and the source folders it describes. It sits beside the words, so it is edited in the same commit (agent default). | `docs/player-guide/*.md` |
+| IG2 | **Generator** | Reads the pages and writes one `PhobosGuideDef` per page: its sections, paragraphs, lists, tables and pictures, with links between pages kept as links. Mermaid diagrams and HTML comments are left out; a link outside the guide becomes a button that opens the web page. | phobos-modkit `phobos_modkit.guide` (game-free), `games/rimworld/guide.py` (RimWorld's renderer) |
+| IG3 | **Shipped, never committed** | `deploy.py` and `workshop.py prepare` write `Defs/PhobosGuide.xml` into the installed copy and the upload, as they do the welcome kit's files; git ignores it. The pages' pictures go in as textures and are encoded with the rest. | `scripts/deploy.py` |
+| IG4 | **Translatable** | Guide Defs are translated with DefInjected, like any Def (agent default). A translator never touches Markdown. | the Def's fields |
+| IG5 | **Guide window** | A page list with a search box, and the page on the right: headings, bold, lists, tables, pictures. Opens at a named section. Drawn with the UI kit; built on open and cached, so it costs nothing while closed. | `PhobosFramework`, beside the News window |
+| IG6 | **A key press** | Select one of our things and press the guide key: its page opens at its section. With nothing of ours selected, the window opens at the page list. Rebindable in the game's controls. | a `KeyBindingDef` in the Framework |
+| IG7 | **Guide button on the info card** | A small button in the info card's top line, only for our Defs, opening the same section. A postfix, not a new tab (see "Read this first"). | a Harmony postfix on `Dialog_InfoCard.DoWindowContents` |
+| IG8 | **Other doors** | "Read the guide" from the News window, the settings window, each setup card and the first-steps letter. | the welcome kit's windows |
+| IG9 | **Marks** | In the page list: a mark on pages about things in this colony now, and on pages changed since this player last opened them (a revision per page, as the News has). What was read is kept in the mod's settings, never the save. | the window |
+| IG10 | **Different from vanilla** | A short section on each page, for veterans: where our thing breaks a RimWorld habit ("unlike vanilla, a roof over the radar stops it"). Written by hand, page by page, as pages are next touched (agent default). | `docs/player-guide/*.md` |
+| IG11 | **Coverage report** | Lists every player-facing Def of ours (buildings, items, vehicles, research, work types) whose page and section no covers line names. A report first; a gate failure once coverage is whole (card `ig-coverage-gate`). | phobos-modkit `guide coverage` |
+| IG12 | **Stale-page report** | Lists pages whose covered Defs or folders changed in commits after the page's own last change, with the commits. Shown on a Companion page as a to-do list. Strictness is card `ig-stale-check`. | phobos-modkit `guide stale`; a Companion page |
+| IG13 | **Link check** | Every link between pages, and every section a covers line names, must exist. `check-doc-links.py` already checks anchors; the covers line joins it. | the gate |
+| IG14 | **Learning Helper lessons** (if chosen) | A `ConceptDef` per complex machine, offered the first time one appears in the colony, linking to its page. Veterans often switch the Learning Helper off, so it is only an extra door. | card `ig-learning-helper` |
+
+## What players already have, and what this adds
+
+| Already built | What it does | What the guide adds |
+| --- | --- | --- |
+| The setup wizard and its cards | Settings and what each mod does, at the main menu | A "Read the guide" button per card |
+| The News window | What each update changed | A link from a change to the page it touched |
+| The first-steps letter | The first things worth doing in a new colony | Links into the pages it mentions; nothing for a running colony, which the guide covers |
+| The player guide on GitHub | Everything, outside the game | The same, inside it, opened from the thing |
+
+## Pages that stay on the web
+
+Some pages are about our work rather than the game, and are left out of the in-game guide by a line in the generator's list (agent
+default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph about GitHub, uploads or building from source.
+
+## Slices
+
+1. **The guide itself**: IG1 to IG6, IG9, with covers lines on the pages that have the most complex machines first (radio, radar,
+   vehicles, medical).
+2. **The checks**: IG11 to IG13 in phobos-modkit, and the Companion page for stale pages.
+3. **More doors**: IG7, IG8, and IG14 if the owner chooses it.
+4. **Different from vanilla**: IG10, page by page as each is next touched.
+
+**What a next game needs** (the shared rule): the covers line, the generator's parsing and both checks are game-free. A next game
+needs its own renderer (as `games/rimworld/guide.py`), its own window, and its own idea of a "player-facing" thing for the coverage
+report.
+
+## Open questions (cards on the Decisions page)
+
+| Card | Question | Agent's lean |
+| --- | --- | --- |
+| `ig-ways-in` | Which ways in come first? | Key press, info-card button and the searchable window; no gizmo |
+| `ig-gizmo` | A Guide gizmo on our most complex machines as well? | No, while the key and button serve |
+| `ig-in-world` | May the guide window name our mods? | Yes: it is outside the world, like the News window |
+| `ig-how-much` | How much of the guide goes in? | Every page but those about our own work |
+| `ig-name` | What is the window called? | D'thorga Guide |
+| `ig-learning-helper` | Lessons in the game's Learning Helper too? | Yes, in slice 3, for the dozen most complex machines |
+| `ig-coverage-gate` | Does missing coverage fail the gate? | Yes, once coverage is whole; a report until then |
+| `ig-stale-check` | How strict is the stale-page check? | A report and a Companion to-do list, never a gate failure |

@@ -49,6 +49,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Round two, 10 Dec (0.571.0).
 - [The news window](mod-news.md) (11 Dec 2026): a mod's big news on the main menu once, an archive, open to every modder in XML; NW1 to NW9. Built (0.610.0).
 - [The welcome kit](welcome-kit.md) (14 Dec 2026): News, setup cards, a new colony's page and first steps, kept current by script. Built, with a modders' guide.
+- [The in-game guide](in-game-guide.md) (15 Dec 2026): our player guide inside RimWorld, opened from a selected thing; IG1-IG14. Record only.
 - [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened, GZ1 to GZ31. Slices 1 to 4b built.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Readable colours](readable-colours.md) (7 Dec 2026): the contrast rule (WCAG 2.2) and five paper standards held to it; RC1 to RC5. RC1 to RC4 built.
@@ -259,6 +260,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. All six slices built (to 0.194.0), untested.
 - [Radioisotope power](rtg.md) (4 Dec 2026): the radio stations' 70 W cell (Radio 0.186.0) and four generators of our own (Framework 0.441.0), built.
 - [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC16. RC1-RC10, RC14, RC15 built.
+- [Way-finding](way-finding.md) (15 Dec 2026): convoys and aircraft lose time in the dark with nothing to steer by; the mast beacon; WF1-WF12. Record only.
 - [Carried RTG hand-off](rtg-carried-handoff.md) (15 Dec 2026): for the session that builds RC1 to RC15; where things are, gotchas; done.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
