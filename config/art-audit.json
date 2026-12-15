@@ -37,6 +37,10 @@
       "reason": "a beacon of the planet's chain is never drawn either: a far end standing nowhere, with a picture only because the game asks every thing for one (Radio 0.112.0)"
     },
     {"texture": "UI/Buttons/*", "reason": "the game's own buttons, used in place (allowed reuse)"},
+    {"texture": "Phobos/Framework/Radioisotope/Watts1200", "owner": "PhobosFramework_GeneratorHall*",
+     "reason": "borrowed by the two generator halls until the owner picks their own from the paid tries (the owner's answer of 15 Dec 2026, \"Borrow ours, say so\"; Framework 0.722.0)"},
+    {"texture": "Phobos/Framework/Radioisotope/Cradle", "owner": "PhobosFramework_Generator*",
+     "reason": "borrowed by the generator halls' engine block, crankshaft and alternator until the owner picks their own (the same answer, Framework 0.722.0)"},
     {"texture": "Phobos/VehicleSystems/FireMode/*", "reason": "a gun's fire-mode buttons, shared by every turret of ours (D'thorga Framework 0.152.0)"},
     {"texture": "Things/Item/Book/*",
      "reason": "the game's own books on the printed copy, the recorded lesson and the worked drawings, used in place (agent choice, 3 Dec 2026, Radio 0.153.0)"},

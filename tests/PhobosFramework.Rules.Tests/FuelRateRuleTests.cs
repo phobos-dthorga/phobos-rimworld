@@ -1,7 +1,7 @@
 using Phobos.Framework.Vehicles.Rules;
 using Xunit;
 
-namespace Phobos.Framework.Vehicles.Rules.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 public class FuelRateRuleTests
 {

@@ -53,6 +53,29 @@ public class Effect_StopMachine : MachineEffect
     public override bool Severe => true;
 }
 
+/// <summary>
+/// While the stage lasts, a generator gives this factor of its rated output (Framework 0.722.0, MS14): a worn engine, an engine running hot
+/// in a hot room. Read by <see cref="CompPhobosMachine.OwnOutput"/>. With figures only, it stands down.
+/// </summary>
+public class Effect_PowerOutput : MachineEffect
+{
+    public float factor = 1f;
+}
+
+/// <summary>What a generator gives now as a share of its rated output, 0 to 1 (Framework 0.722.0): its engine works, and wears, only while
+/// it gives power.</summary>
+public class Input_Generating : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext building ? building.Comp.OutputShare : 0f;
+}
+
+/// <summary>The share of its power net's supply that is used, 0 to 1, from the power-net ledger (Framework 0.722.0, MS7): a generator's
+/// engine works harder, and wears and heats more, on a heavily loaded net.</summary>
+public class Input_NetLoad : MachineInput
+{
+    protected override float Raw(MachineContext context) => context is BuildingContext building ? (float)building.Comp.NetLoad : 0f;
+}
+
 /// <summary>1 while the machine is stopped (by a stage, or switched off to save its net's batteries), else 0 (Framework 0.631.0).</summary>
 public class Input_Stopped : MachineInput
 {

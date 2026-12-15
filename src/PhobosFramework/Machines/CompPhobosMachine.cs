@@ -23,9 +23,10 @@ namespace Phobos.Framework.Machines;
 /// it may also: carry parts by role (<see cref="MachinePart"/>, the kit's <see cref="IMachinePartKit"/> saying which), set its own draw from
 /// a reading (MS6), stop while a stage says so, switch itself off before its net's batteries run flat (MS8, <see cref="MachineShedding"/>),
 /// send its stages' messages and letters (<see cref="IMachineNotices"/>), keep its readings' last two days for its tab's graphs (MS11), and be
-/// named by the "Machine needs seeing to" alert (MS10).
+/// named by the "Machine needs seeing to" alert (MS10). Since Framework 0.722.0 (slice 3) it may give power to its net and burn its fuel by
+/// the share of it used, read from the power-net ledger (MS7): <c>CompPhobosMachine.Generator.cs</c>.
 /// </remarks>
-public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices
+public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices
 {
     /// <summary>The longest step the integrator takes, in hours (as the vehicles' default, 1.5 minutes).</summary>
     const double StepHoursUsed = 0.025;
@@ -215,7 +216,8 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
         using (PhobosTiming.Measure("machine rare tick"))
         {
             bool powered = PowerOn;
-            bool still = workedTicks == 0 && powered == lastPowered;
+            // A generator giving power never rests: its fuel is burned at its looks (Framework 0.722.0).
+            bool still = workedTicks == 0 && powered == lastPowered && !Generating;
             lastPowered = powered;
             if (rest.MaySkip(parent, still, Ambient, fuel?.Fuel ?? 0f)) return;
             UpdateNow();
@@ -305,6 +307,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
             RecacheStageEffects();
             WatchBatteries();
             SetDraw();
+            RunGenerator(hours);
             KeepHistory();
             service?.Look();
             bool sideRests = workedShare <= 0f && (service == null || !service.Wanted) && (partWork == null || partWork.orders.Count == 0);
@@ -319,7 +322,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     /// <summary>What the stages in force do to the machine as a whole: its work speed, and whether one stops it.</summary>
     void RecacheStageEffects()
     {
-        float factor = 1f;
+        float factor = 1f, output = 1f;
         bool stop = false;
         for (int s = 0; s < states!.Count; s++)
         {
@@ -331,11 +334,13 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
                 {
                     if (!effect.Active(reading[s])) continue;
                     if (effect is Effect_WorkSpeed speed) factor *= speed.factor;
+                    else if (effect is Effect_PowerOutput given) output *= given.factor;
                     else if (effect is Effect_StopMachine) stop = true;
                 }
             }
         }
         stoppedByStage = stop;
+        outputFactor = Mathf.Max(0f, output);
         if (!FiguresOnly && !Props.speedQuantity.NullOrEmpty() && TryGetQuantity(Props.speedQuantity!, out float share)) factor *= Mathf.Clamp01(share);
         workSpeed = Stopped ? 0f : Mathf.Max(0f, factor);
     }
@@ -841,6 +846,7 @@ public class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, 
     {
         EnsureStates();
         var text = new StringBuilder();
+        GeneratorLine(text);
         foreach (MachineSystemState state in states!)
         {
             for (int q = 0; q < state.values.Length; q++)

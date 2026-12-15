@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.722.0, whose generator halls burn fuel by its energy. The figure is agent-authored:
+a kilogram of RP-1 gives about 43.2 MJ (its lower heating value), against a unit of chemfuel's 34.2.
+
+### Added
+
+- **Rocket kerosene runs a generator hall**: a flask fills about a quarter more of its tank than a unit of chemfuel.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.8.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

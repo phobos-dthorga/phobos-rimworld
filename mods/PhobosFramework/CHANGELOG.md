@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.722.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Step 2 of walk-in machines (docs/development/walk-in-machines.md, WR15 and WR17 to WR19) and the first part
+of slice 3 of machine systems (docs/development/machine-systems.md, MS7 and MS14), on the owner's go of 15 Dec 2026; the name, the two
+sizes and the fuel by its energy are the owner's cards wi-generator-name, wi-generator-size and wi-generator-fuel. Figures, parts,
+research and the burn by load are agent-authored, for the owner's review. Both halls and their three parts show borrowed pictures of
+ours (the large radioisotope generator, the radioisotope cradle) until the owner picks their own from the paid tries.
+
+### Added
+
+- **Generator halls: a big diesel engine and alternator that power a whole colony.** Research generator halls (after electricity and
+  machining) to build a 5,000 W hall, 6 by 4, and large generator halls (after microelectronics) for a 12,000 W hall, 9 by 6. Each is
+  built from engine blocks, crankshafts and alternators made at a machining table, with a radiator and a governor; Vanilla Vehicles
+  Expanded's engine blocks, alternators and radiators can stand in for them.
+- **A hall burns less fuel when little of its power is used**: at full load the hall burns 20 chemfuel a day and the large hall 42,
+  never less than three tenths of that while running. Its line says what it gives, how much is in use and what it burns.
+- **It burns any fuel by its energy**: chemfuel, and with D'thorga Chemistry rocket kerosene, a flask of which fills about a quarter
+  more of its tank than a unit of chemfuel.
+- **Its engine wears, wants its oil changed, and runs hot in a hot room**: about a week of running to want an oil change and a month to
+  wear (giving less power), an overhaul by a builder, and in a closed room it heats the air until its coolant runs hot and holds back.
+
+### For modders
+
+- For modders: FuelRateRule and FuelFilterRule moved from PhobosFramework.Vehicles into the core, their namespace, names and figures
+  unchanged. New game-free FuelEnergyRule and PowerLedgerRule.
+- For modders: the power-net ledger, PowerNetLedger.Read(net), sums a net's supply, draw and stored charge once a look and never causes
+  a net rebuild; shedding reads it. Its time shows in the timing section power-net ledger.
+- For modders: CompProperties_PhobosMachine gains outputWatts and idleBurnShare, with the power comp CompPowerPlantPhobosMachine; new
+  Effect_PowerOutput, Input_Generating and Input_NetLoad. PhobosFuelEnergyExtension (megajoules) on a fuel and
+  PhobosBurnsByEnergyExtension (referenceMegajoules) on a burner make any fuel with energy burn in it; chemfuel is 34.2 MJ a unit.
+
+### Save compatibility
+
+- Safe mid-game: the halls are new buildings, the ledger saves nothing, and fuels and shedding work as before elsewhere.
+
 ## [0.721.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and players see no change. Step 1 of walk-in machines (docs/development/walk-in-machines.md, WR2), the

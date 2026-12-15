@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); the power-net ledger (MS7), noise, and slices 3 to 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); noise, the rest of slice 3, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
 (the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
 
@@ -284,9 +284,22 @@ computers alone.** The wood chipper gains only its tab.
 | MS11 | **A tab for every machine**, on the UI kit: a card per system (each shown reading, its stage as a pill, a graph of its last two days, kept hourly and not saved), the one thing it waits for, its parts and its log. Given to every building with the machine comp at start-up, so no Def lists it. The painted cutaway stays with the plants that bought one | `ITab_PhobosMachine.cs` |
 | Parts | **Building parts by role** [A, the design]: a `MachinePart` is an item fitted (its Def, its role, its wear from 0 to 1); the host's role questions read them (health is one less its wear, efficiency its share given, wear to a role goes to its most worn part). Which items fit, how many of a role and why one is refused is a kit's own, `IMachinePartKit`, answered by a system's worker. Orders to fit or take out are builders' work (`MachinePartWork`): an item's wear rides in its hit points both ways, and a part worn through is thrown away. Saved under `PhobosMachine_Parts` and `PhobosMachine_PartWork`. A generic parts window (`Dialog_PhobosMachineParts`): totals, slots as tiles, the stores' parts with a refusal beside each button | `MachineParts.cs`, `Dialog_PhobosMachineParts.cs` |
 
-**Not built, and why** [A]: the power-net ledger (MS7): each machine sums its own net's batteries (a few at most) until slice 3's
-batteries and generators make one sum a net worth it. Noise into machine-noise's layers waits for its first building, the power-line
+**Not built, and why** [A]: the power-net ledger (MS7), built since in Framework 0.722.0 (slice 3). Noise into machine-noise's layers waits for its first building, the power-line
 adapter. The sound and fleck effects stay with the vehicles until a building needs them.
+
+## Slice 3, first part, as built (Framework 0.722.0)
+
+Built 15 Dec 2026 with [walk-in machines' step 2](walk-in-machines.md#step-2-as-built-framework-07220): the power-net ledger and the first
+power machine, the generator hall. Every figure is [A].
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| MS7 | **The power-net ledger**: each net's supply, draw, stored charge and batteries summed once and kept for a look (250 ticks), in a weak table by net, so a net the game rebuilds is simply summed afresh. It reads only the net's own lists of power comps and batteries and never touches a connection, **so it never causes a net rebuild**. Shedding (MS8) reads it in place of its own sum. Its time is the `PhobosTiming` section **power-net ledger**. The game-free part is `PowerLedgerRule` (a net's sums; the share of its supply in use: all of it while batteries have room to fill, else draw over supply) | `Machines/PowerNetLedger.cs`, `Rules/PowerLedgerRule.cs` |
+| MS6, output | **A building gives power**: `outputWatts` on the machine with the power comp `CompPowerPlantPhobosMachine`, whose output is the rated watts by `Effect_PowerOutput`'s factors, nothing while stopped or switched off. `Input_Generating` (its output share) and `Input_NetLoad` (the ledger's share in use) let its systems wear and heat by work. Its fuel is burned at its looks by `FuelEnergyRule.BurnShare`: the idle share (`idleBurnShare`, 0.3) plus the rest by load | `Machines/CompPhobosMachine.Generator.cs`, `BuildingSchema.cs` |
+| MS14, in part | **The generator hall** in two sizes, the first power machine | `Common/Defs/Phobos/Framework/GeneratorHall.xml` |
+
+**Still to come in slice 3** [A]: the radioisotope generators, standby batteries and the generator sets on the ledger; a cost line for
+the ledger from a recording on the owner's save (MS15).
 
 ## Answered on the Decisions page
 

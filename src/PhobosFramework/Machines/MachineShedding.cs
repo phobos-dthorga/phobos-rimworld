@@ -11,8 +11,8 @@ namespace Phobos.Framework.Machines;
 /// net with no batteries has nothing to flatten, and sheds nothing.
 /// </summary>
 /// <remarks>
-/// Each machine reads its own net once a look: a sum over the net's batteries, a few at most. The power-net ledger (MS7) will make that one
-/// sum a net for every machine on it; this reads nets and never changes what is joined to them, so it never makes the game rebuild one.
+/// Since Framework 0.722.0 every machine reads its net's batteries from the power-net ledger (MS7, <see cref="PowerNetLedger"/>): one sum a
+/// net a look, shared by all on it. The ledger reads nets and never changes what is joined to them, so it never makes the game rebuild one.
 /// </remarks>
 public static class MachineShedding
 {
@@ -25,16 +25,9 @@ public static class MachineShedding
     /// <summary>The batteries' charge on a net as a share of what they hold, and whether they are gaining; null with no batteries.</summary>
     public static (double share, bool charging)? Batteries(PowerNet? net)
     {
-        if (net == null || net.batteryComps.Count == 0) return null;
-        double stored = 0, most = 0;
-        for (int i = 0; i < net.batteryComps.Count; i++)
-        {
-            CompPowerBattery battery = net.batteryComps[i];
-            stored += battery.StoredEnergy;
-            most += battery.Props.storedEnergyMax;
-        }
-        if (most <= 0) return null;
-        return (stored / most, net.CurrentEnergyGainRate() > 0f);
+        if (PowerNetLedger.Read(net) is not { BatteryShare: { } share } sums) return null;
+        // Gaining as the game counts it: its sources give more than its users draw (PowerNet.CurrentEnergyGainRate, before its tick scaling).
+        return (share, sums.Supply > sums.Draw);
     }
 
     /// <summary>How many ranks are out now on that charge, from the last answer (<see cref="ChargeReserveRule.Depth"/>).</summary>

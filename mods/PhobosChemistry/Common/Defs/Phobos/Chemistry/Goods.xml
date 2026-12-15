@@ -44,6 +44,13 @@
         <wickTicks>70~150</wickTicks>
       </li>
     </comps>
+    <modExtensions>
+      <!-- Chemistry 0.9.0: its energy, so a generator hall (D'thorga Framework) burns it by what it holds. A kilogram of RP-1 gives about 43.2 MJ
+           (its lower heating value, general knowledge), against a unit of chemfuel's 34.2: a flask runs a hall about a quarter longer. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension">
+        <megajoules>43.2</megajoules>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ResourceBase">

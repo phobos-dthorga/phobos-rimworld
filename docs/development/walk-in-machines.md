@@ -1,7 +1,8 @@
 # Walk-in machines, and a generator hall of ours (15 Dec 2026)
 
 **Status (15 Dec 2026):** step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
-the rest is design. **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
+step 2 built (Framework 0.722.0: the fuel rules in the core and the generator hall in two sizes, [as built](#step-2-as-built-framework-07220));
+step 3 waits for the cabin's recording (CB0). **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
 gets the first inside, and that machine is **a new generator building of ours** (no large generator of ours exists: our power
 buildings are the radioisotope generators, and the Busbar generator set is a truck). **There is no reactor of ours** (the owner,
 15 Dec 2026: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though"): the
@@ -70,7 +71,7 @@ another faction's reactor). Their numbers are not reused.
 | Step | What | Needs |
 | --- | --- | --- |
 | 1 | Move the layout rule and the inside's Defs into the core (WR2), names and keys kept | Nothing a player sees; a hand-off reads the cabin's code first. **Built, Framework 0.721.0** (below) |
-| 2 | The fuel model's shared part moved into the core; the generator hall in its two sizes as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | The cards are answered; the art rules (a building in the game world: the paid route, two tries each) |
+| 2 | The fuel model's shared part moved into the core; the generator hall in its two sizes as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | The cards are answered; the art rules (a building in the game world: the paid route, two tries each). **Built, Framework 0.722.0** (below); its pictures wait for the owner's picks |
 | 3 | The walk-in machine comp (WR1), proved on the hall (WR16), with work at the hatch (WR9) and many hands (WR10) | The cabin's recording (CB0) for the cost of an open inside |
 
 ## Step 1 as built (Framework 0.721.0)
@@ -88,6 +89,22 @@ Nothing a player sees changes, and nothing is saved by it. Every Def name, class
 
 A closed cabin opening bare (rooms that close, RL6) still lays nothing: `InsideGeneration.Bare` is what `CabinGeneration.Bare` sets [C].
 A walk-in machine (step 3) will set the plan and its own fittings the same way, with no Vehicle Framework [A].
+
+## Step 2 as built (Framework 0.722.0)
+
+Built 15 Dec 2026 on the owner's go, with the first part of [machine systems' slice 3](machine-systems.md). Every figure is [A].
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| WR17, the move | `FuelRateRule` and `FuelFilterRule` moved into the core's `Rules/`, their namespace (`Phobos.Framework.Vehicles.Rules`), names and figures kept; their tests moved with them | `src/PhobosFramework/Rules/` |
+| WR15 | **Two halls**: `PhobosFramework_GeneratorHall` (5,000 W, 6 by 4) and `PhobosFramework_GeneratorHallLarge` (12,000 W, 9 by 6, players read "large generator hall"), sized to the pictures' 3:2 shape rather than the planned 5 by 4 and 7 by 5; they turn. Two systems: the engine (`hallEngineWear`, `hallOilUse`, with an oil change for 5 chemfuel and an overhaul) and the cooling (`hallCoolant`, settling about 60 degrees above the room's air at full load, held back from 100, stopped from 115). The alternator and governor are bill parts only, not systems of their own [A: until a fault of theirs earns one] | `Common/Defs/Phobos/Framework/GeneratorHall.xml` |
+| WR17 | **Any fuel by its energy**: `PhobosFuelEnergyExtension` on a fuel (chemfuel 34.2 MJ a unit by a core patch; rocket kerosene 43.2 MJ a kilogram, D'thorga Chemistry 0.9.0) and `PhobosBurnsByEnergyExtension` on the burner; every fuel with energy is allowed in its tank at start-up. No mod on the owner's list adds diesel or biodiesel (`query-defs`, 15 Dec 2026), so chemfuel and kerosene are all it knows today. **It burns by load** [A]: it offers its full output, as the game's generators do, so a net is never short between looks, and burns by the share of its net's supply in use, never under three tenths while running (a diesel's no-load fuel is about a quarter to a third of its full-load fuel) | `Items/FuelPerUnit.cs`, `Machines/CompPhobosMachine.Generator.cs` |
+| WR18 | Its heat into its room by the game's heat pusher (20 and 40 a second, while switched on and fuelled), so a hall in a closed room heats it and its coolant follows | the Defs |
+| WR19 | **Parts by role**: engine block, crankshaft and alternator (items of ours, made at a machining table or the vehicle parts bench), radiator and governor (materials); Vanilla Vehicles Expanded's engine block (2), alternator (4) and radiator (2) stand in. Research `PhobosResearch_GeneratorHall` and `PhobosResearch_GeneratorHallLarge` on the D'thorga tab, which now always loads | the Defs, `ResearchTab.xml` |
+
+**The pictures** [O: the paid route]: two tries each of the hall, the large hall and a sheet of the three parts (openai, high, 1536 by
+1024; about US$0.29 of a US$3 cap), offered on the Companion's Picks page. Until the picks land the halls borrow the large radioisotope
+generator's picture and the parts the radioisotope cradle's, the owner's answer of 15 Dec 2026 ("Borrow ours, say so").
 
 ## The cards
 

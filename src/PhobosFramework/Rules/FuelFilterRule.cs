@@ -6,6 +6,8 @@ namespace Phobos.Framework.Vehicles.Rules;
 /// A fuel filter that clogs (Framework 0.365.0; docs/development/vehicle-fuel-filter.md; the owner's answers of 28 Nov 2026: weaken only by
 /// default, a setting lets it starve the engine, and stale depot fuel is dirty fuel). Game-free. The filter's lines are the land fuel
 /// system's stages (Systems_Lubrication.xml), read here for the aircraft's engines, which work out their feed in code.
+/// <para>Moved into D'thorga Framework's core in Framework 0.722.0 (docs/development/walk-in-machines.md, step 2), its namespace, names and
+/// figures kept, so a building's fuel (the generator hall) reads the same rules as a vehicle's without Vehicle Framework.</para>
 /// </summary>
 public static class FuelFilterRule
 {

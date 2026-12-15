@@ -1,7 +1,7 @@
 using Phobos.Framework.Vehicles.Rules;
 using Xunit;
 
-namespace Phobos.Framework.Vehicles.Rules.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>A fuel filter that clogs (Framework 0.365.0).</summary>
 public class FuelFilterRuleTests

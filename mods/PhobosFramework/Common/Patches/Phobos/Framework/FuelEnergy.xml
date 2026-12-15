@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Chemfuel's energy (Framework 0.722.0; docs/development/walk-in-machines.md, WR17): the yardstick a building that burns by energy counts every other fuel
+       against. One unit is a litre (the vehicles' fuel model, tanker test 433) of a diesel-like fuel of about 42.8 MJ/kg at about 0.8 kg/L: 34.2 MJ, general
+       knowledge of diesel, authored [A]. Another mod's fuel joins by giving its ThingDef a PhobosFuelEnergyExtension of its own. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Chemfuel"]</xpath>
+    <value>
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension">
+        <megajoules>34.2</megajoules>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The generator hall in two sizes (Framework 0.722.0; docs/development/walk-in-machines.md, step 2, WR15 and WR17 to WR19; docs/development/machine-systems.md,
+    slice 3, MS7 and MS14). The name and the two sizes are the owner's (cards wi-generator-name and wi-generator-size); the fuel by its energy is the owner's
+    (card wi-generator-fuel). Every figure below is authored [A], for the owner to revise:
+    - output: 5,000 W and 12,000 W, the cards' own figures;
+    - fuel at full load: 20 and 42 chemfuel a day. The game's chemfuel generator burns 4.5 a day for 1,000 W, so a hall of the same thrift would burn 22.5 and
+      54; a big engine is thriftier than a small one, so these burn less. It burns by the share of its output its net uses, never less than three tenths of
+      the full rate while running (an engine at no load still burns about a quarter to a third of its full-load fuel: general knowledge of diesel sets);
+    - heat: 20 and 40 a second, against the game generator's 6 for 1,000 W: a big engine wastes less of its fuel as heat in the room, the rest leaving by the stack;
+    - sizes 6 by 4 and 9 by 6, set to the pictures' own shape (planned about 5 by 4 and 7 by 5); they turn, to fit a room;
+    - the parts, costs, work and research below.
+    Fuel: anything that burns by its energy (PhobosFuelEnergyExtension) is allowed in its tank at start-up, counted against chemfuel's 34.2 MJ a unit.
+  -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosFramework_GeneratorHallBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <!-- Normal, as the game's power plants are: the power comp keeps its output in step each tick. -->
+    <tickerType>Normal</tickerType>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <thingCategories>
+      <li>BuildingsPower</li>
+    </thingCategories>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <Flammability>1.0</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_GeneratorHallBase">
+    <defName>PhobosFramework_GeneratorHall</defName>
+    <techLevel>Industrial</techLevel>
+    <label>generator hall</label>
+    <description>A diesel engine coupled to a big alternator on one steel frame, with its radiator, fuel tank, exhaust stack and switch cabinet. It gives power enough for a whole colony while it has fuel, and burns less when little of its power is used. It burns chemfuel and other fuels by their energy: a weaker fuel goes faster.\n\nIt heats the room it stands in, so give it space or a way for the heat to leave. Its engine wears as it runs and needs its oil changed now and then, and an overhaul once it is worn.</description>
+    <graphicData>
+      <!-- Borrowed: the large radioisotope generator's picture, until the owner picks the hall's own from its two tries (assets/phobos-framework/requests/generator-hall-paid.json). -->
+      <texPath>Phobos/Framework/Radioisotope/Watts1200</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <damageData><rect>(0.2,0.2,5.6,3.6)</rect></damageData>
+    </graphicData>
+    <size>(6,4)</size>
+    <fillPercent>0.9</fillPercent>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>2500</Mass>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <costList><Steel>180</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_GeneratorHall</li></researchPrerequisites>
+    <uiOrder>2100</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Phobos.Framework.Machines.CompPowerPlantPhobosMachine</compClass>
+        <basePowerConsumption>-5000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>20</fuelConsumptionRate>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialFuelPercent>0</initialFuelPercent>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>20</heatPerSecond>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
+        <!-- A large diesel set unhoused is about 100 dB(A) at a metre (general knowledge of generator noise). -->
+        <decibels>100</decibels>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <outputWatts>5000</outputWatts>
+        <idleBurnShare>0.3</idleBurnShare>
+        <systems>
+          <li>PhobosFramework_HallEngine</li>
+          <li>PhobosFramework_HallCooling</li>
+        </systems>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosBurnsByEnergyExtension">
+        <referenceMegajoules>34.2</referenceMegajoules>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_GeneratorHallBase">
+    <defName>PhobosFramework_GeneratorHallLarge</defName>
+    <techLevel>Industrial</techLevel>
+    <label>large generator hall</label>
+    <description>Two diesel engines and their alternators side by side on one steel frame, with a walkway between them, two radiators and a switchboard that sets them to share the load. It gives power enough for a large colony and its industry while it has fuel, and burns less when little of its power is used. It burns chemfuel and other fuels by their energy: a weaker fuel goes faster.\n\nIt heats the room it stands in a great deal, so give it space or a way for the heat to leave. Its engines wear as they run and need their oil changed now and then, and an overhaul once they are worn.</description>
+    <graphicData>
+      <!-- Borrowed: the large radioisotope generator's picture, until the owner picks the large hall's own from its two tries (assets/phobos-framework/requests/generator-hall-paid.json). -->
+      <texPath>Phobos/Framework/Radioisotope/Watts1200</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+      <damageData><rect>(0.2,0.2,8.6,5.6)</rect></damageData>
+    </graphicData>
+    <size>(9,6)</size>
+    <fillPercent>0.9</fillPercent>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>24000</WorkToBuild>
+      <Mass>5500</Mass>
+      <Beauty>-30</Beauty>
+    </statBases>
+    <costList><Steel>350</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_GeneratorHallLarge</li></researchPrerequisites>
+    <uiOrder>2110</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Phobos.Framework.Machines.CompPowerPlantPhobosMachine</compClass>
+        <basePowerConsumption>-12000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>42</fuelConsumptionRate>
+        <fuelCapacity>120</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialFuelPercent>0</initialFuelPercent>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>40</heatPerSecond>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
+        <decibels>103</decibels>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <outputWatts>12000</outputWatts>
+        <idleBurnShare>0.3</idleBurnShare>
+        <systems>
+          <li>PhobosFramework_HallEngine</li>
+          <li>PhobosFramework_HallCooling</li>
+        </systems>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosBurnsByEnergyExtension">
+        <referenceMegajoules>34.2</referenceMegajoules>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!--
+    The engine (docs/development/machine-systems.md, MS14). Wear rises only while it gives power, faster under load and much faster with its oil overdue; worn,
+    it gives less; at the end it seizes and stops until overhauled. Oil use rises while it runs; a hauler-grade job changes it. Rates authored [A]: about a month
+    of running at full load to wear it, a week to want an oil change; the oil change costs 5 chemfuel, standing for lubricating oil.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFramework_HallEngine</defName>
+    <label>engine</label>
+    <quantities>
+      <li>
+        <name>hallEngineWear</name>
+        <wears>Rises</wears>
+        <label>engine wear</label>
+        <description>How worn the engine is. It wears while it gives power, faster under a heavy load and much faster when its oil is overdue. Worn, it gives less power; an overhaul makes it nearly new.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.85</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PowerOutput"><factor>0.9</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.85</from>
+            <to>0.97</to>
+            <label>badly worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PowerOutput"><factor>0.7</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.97</from>
+            <label>seized</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>hallOilUse</name>
+        <wears>Rises</wears>
+        <label>oil use</label>
+        <description>How much of its oil's life the engine has used. Change it before it runs out: old oil wears the engine far faster.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.7</from>
+            <to>0.9</to>
+            <label>due for a change</label>
+            <notable>true</notable>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>overdue</label>
+            <notable>true</notable>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>running</name>
+        <quantity>hallEngineWear</quantity>
+        <kind>Into</kind>
+        <factor>0.0008</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+          <!-- A light load wears it less, never below two fifths. -->
+          <li Class="Phobos.Framework.Machines.Input_NetLoad">
+            <curve><points><li>(0,0.4)</li><li>(1,1)</li></points></curve>
+          </li>
+          <!-- Overdue oil wears it up to three times as fast. -->
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hallOilUse</quantity>
+            <curve><points><li>(0,1)</li><li>(0.7,1)</li><li>(1,3)</li></points></curve>
+          </li>
+        </inputs>
+      </li>
+      <li>
+        <name>oil</name>
+        <quantity>hallOilUse</quantity>
+        <kind>Into</kind>
+        <factor>0.004</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+        </inputs>
+      </li>
+    </flows>
+    <services>
+      <li>
+        <quantity>hallOilUse</quantity>
+        <above>0.7</above>
+        <value>0</value>
+        <label>change the oil</label>
+        <work>400</work>
+        <constructionSkill>2</constructionSkill>
+        <costList><Chemfuel>5</Chemfuel></costList>
+      </li>
+      <li>
+        <quantity>hallEngineWear</quantity>
+        <above>0.6</above>
+        <value>0.05</value>
+        <label>overhaul the engine</label>
+        <work>3000</work>
+        <constructionSkill>6</constructionSkill>
+        <costList><Steel>40</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!--
+    The cooling (WR18). The coolant heats while the engine gives power, by its load, and its radiator brings it back toward the room's air: at full load it settles
+    about 60 degrees above the air, so a hall in a room it has made hot runs hot itself. Hot, it is held back to four fifths of its output; too hot, it stops until
+    it has cooled. Figures authored [A]: a diesel's coolant runs at about 80 to 95 degrees, and an engine is shut down well before it boils over.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFramework_HallCooling</defName>
+    <label>cooling</label>
+    <quantities>
+      <li>
+        <name>hallCoolant</name>
+        <label>coolant temperature</label>
+        <description>How hot the engine's coolant is. It warms with the load and the radiator brings it back toward the room's air, so a hall in a hot room runs hot.</description>
+        <unit>Celsius</unit>
+        <min>-100</min>
+        <max>200</max>
+        <startsAt>Ambient</startsAt>
+        <stages>
+          <li>
+            <from>100</from>
+            <to>115</to>
+            <label>running hot</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PowerOutput"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>115</from>
+            <label>overheated</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>engine heat</name>
+        <quantity>hallCoolant</quantity>
+        <kind>Into</kind>
+        <factor>60</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+          <li Class="Phobos.Framework.Machines.Input_NetLoad">
+            <curve><points><li>(0,0.3)</li><li>(1,1)</li></points></curve>
+          </li>
+        </inputs>
+      </li>
+      <li>
+        <name>radiator</name>
+        <quantity>hallCoolant</quantity>
+        <kind>Toward</kind>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+        <factor>1</factor>
+      </li>
+    </flows>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!-- What the halls are built from, by role (WR19; docs/development/parts-bills.md). The large hall has two of each set and one governor that shares their load. -->
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_GeneratorHall</defName>
+    <label>generator hall parts</label>
+    <target>PhobosFramework_GeneratorHall</target>
+    <parts>
+      <GenEngineBlock>1</GenEngineBlock>
+      <GenCrankshaft>1</GenCrankshaft>
+      <GenAlternator>1</GenAlternator>
+      <GenRadiator>1</GenRadiator>
+      <GenGovernor>1</GenGovernor>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_GeneratorHallLarge</defName>
+    <label>large generator hall parts</label>
+    <target>PhobosFramework_GeneratorHallLarge</target>
+    <parts>
+      <GenEngineBlock>2</GenEngineBlock>
+      <GenCrankshaft>2</GenCrankshaft>
+      <GenAlternator>2</GenAlternator>
+      <GenRadiator>2</GenRadiator>
+      <GenGovernor>1</GenGovernor>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+
+  <!-- The roles. Their own names, apart from the vehicles' Engine and Alternator, so a vehicle's supply never fills a hall's role. Vanilla Vehicles Expanded's
+       car parts stand in where that mod is active: a car's engine block, alternator and radiator are smaller than a hall's, so it takes more of them. -->
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_GenEngineBlock</defName>
+    <roles><li>GenEngineBlock</li></roles>
+    <item>PhobosFramework_GeneratorEngineBlock</item>
+    <substitutes>
+      <li MayRequire="oskarpotocki.vanillavehiclesexpanded"><thing>VVE_EngineBlock</thing><count>2</count></li>
+    </substitutes>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_GenCrankshaft</defName>
+    <roles><li>GenCrankshaft</li></roles>
+    <item>PhobosFramework_GeneratorCrankshaft</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_GenAlternator</defName>
+    <roles><li>GenAlternator</li></roles>
+    <item>PhobosFramework_GeneratorAlternator</item>
+    <substitutes>
+      <li MayRequire="oskarpotocki.vanillavehiclesexpanded"><thing>VVE_CarAlternator</thing><count>4</count></li>
+    </substitutes>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_GenRadiator</defName>
+    <roles><li>GenRadiator</li></roles>
+    <materials><Steel>40</Steel><ComponentIndustrial>1</ComponentIndustrial></materials>
+    <substitutes>
+      <li MayRequire="oskarpotocki.vanillavehiclesexpanded"><thing>VVE_CarRadiator</thing><count>2</count></li>
+    </substitutes>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_GenGovernor</defName>
+    <roles><li>GenGovernor</li></roles>
+    <materials><Steel>10</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <!-- The three parts of ours, made at a machining table, or at the vehicle parts bench where Vehicle Framework is active. Costs, work and values authored [A],
+       near the vehicles' engine assembly and Vanilla Vehicles Expanded's engine block. -->
+  <ThingDef ParentName="ResourceBase" Name="PhobosFramework_GeneratorPartBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <!-- Borrowed: the radioisotope cradle's picture, until the owner picks each part's own (assets/phobos-framework/requests/generator-hall-paid.json). -->
+      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>5</stackLimit>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <healthAffectsPrice>true</healthAffectsPrice>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
+    <defName>PhobosFramework_GeneratorEngineBlock</defName>
+    <label>generator engine block</label>
+    <description>The cast iron heart of a big stationary diesel: a block of cylinders with their heads and liners, bored and finished. A generator hall takes one for each engine.</description>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>260</MarketValue>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>3000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_GeneratorHall</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
+    <defName>PhobosFramework_GeneratorCrankshaft</defName>
+    <label>generator crankshaft</label>
+    <description>A long forged steel crankshaft, ground true, with its bearings: it turns the pistons' push into the spin that drives the alternator. A generator hall takes one for each engine.</description>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>140</MarketValue>
+      <Mass>35</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <costList><Steel>40</Steel></costList>
+    <recipeMaker>
+      <workAmount>2500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_GeneratorHall</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
+    <defName>PhobosFramework_GeneratorAlternator</defName>
+    <label>generator alternator</label>
+    <description>A heavy alternator the size of a barrel: copper windings round a spinning field, which an engine turns to make a colony's power. A generator hall takes one for each engine.</description>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <MarketValue>220</MarketValue>
+      <Mass>45</Mass>
+      <Flammability>0.2</Flammability>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <costList><Steel>30</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>2500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_GeneratorHall</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- Research: the hall after electricity and machining, the large hall after microelectronics as well, for the switchboard that shares the load. Costs and
+       places on the D'thorga tab authored [A]. -->
+  <ResearchProjectDef>
+    <defName>PhobosResearch_GeneratorHall</defName>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <label>generator halls</label>
+    <description>Build a large diesel engine and alternator on one frame, and the engine blocks, crankshafts and alternators it is made of: power for a whole colony from one place.</description>
+    <baseCost>1200</baseCost>
+    <researchViewX>8</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>Electricity</li>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_GeneratorHallLarge</defName>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <label>large generator halls</label>
+    <description>Set two engines side by side, with a switchboard that shares the load between them: power for a large colony and its industry.</description>
+    <baseCost>2500</baseCost>
+    <researchViewX>9</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_GeneratorHall</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

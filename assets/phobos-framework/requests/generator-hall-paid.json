@@ -1,0 +1,108 @@
+[
+ {
+  "name": "generator-hall-map",
+  "title": "Generator hall as it stands on the map (PhobosFramework_GeneratorHall), 5 by 4",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved machine on a concrete base, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the generator hall, a 6 by 4 building that is not turned: one engine and alternator on a plinth inside an open steel frame (docs/development/walk-in-machines.md, WR15)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+   "size": "a 6 by 4 building, about 770 px on its long side in game; requested at 1536",
+   "why": "stands in the game world, so the paid service (assets/AGENTS.md); the owner's cards of 15 Dec 2026 (wi-generator-size, wi-generator-name)",
+   "note": "the roof is left off so the machine shows, as the game's own generators do; the station's picture must show two of the same engine side by side",
+   "sized_to_art": "the tries came 3 by 2, so the hall was made 6 by 4 to fit them rather than stretch them (planned about 5 by 4, WR15)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a GENERATOR HALL: one large diesel engine driving an electric generator, standing in an open steel frame with no roof, seen from straight above. Image 1 is our approved machine from the same game: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the building filling about 92 percent of it, five wide by four high. A floor of pale concrete slabs with a thin dark steel frame of square posts at the four corners and along the long edges, joined by thin beams. On the floor, FIVE shapes: (1) CENTRE LEFT, the largest: a long ENGINE seen from above, lying left to right, a dark grey cast iron block with a row of SIX square cylinder head covers along its top and a thick black exhaust pipe running up from it. (2) CENTRE RIGHT, in line with the engine and joined to it: the GENERATOR, a fat round drum lying left to right, painted muted industrial blue, with cooling slots round its end. (3) LEFT EDGE: a tall RADIATOR, a flat rectangle of fine dark grey fins with a round fan guard in its middle, facing the engine. (4) TOP RIGHT CORNER: a square grey steel SWITCH CABINET with two closed doors. (5) BOTTOM LEFT CORNER: a small round EXHAUST STACK with a rain cap, beside a small rectangular fuel tank painted dull red.\n\nMaterials: worn grey steel, dark cast iron, muted industrial blue, pale concrete, one small faded safety-yellow band along the edge of the plinth under the engine.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo roof, smoke, fire, glow, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps, cables lying loose or tools. No grass, ground outside the slab, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "generator-station-map",
+  "title": "Power station as it stands on the map (PhobosFramework_PowerStation), 7 by 5",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+    "role": "our approved machine on a concrete base, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the larger generator hall, a 9 by 6 building that is not turned: two engine and generator sets side by side under one open frame (docs/development/walk-in-machines.md, WR15; its parts bill takes two of each part)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Station.png",
+   "size": "a 9 by 6 building, about 1150 px on its long side in game; requested at 1536",
+   "why": "stands in the game world, so the paid service (assets/AGENTS.md); the owner's card of 15 Dec 2026 (wi-generator-size, \"Two sizes\")",
+   "note": "once the hall's picture is picked, a third try may take it as a reference so the two read as one family",
+   "sized_to_art": "the tries came 3 by 2, so the station was made 9 by 6 to fit them rather than stretch them (planned about 7 by 5)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small POWER STATION: TWO identical diesel engines, each driving its own electric generator, side by side in one open steel frame with no roof, seen from straight above. Image 1 is our approved machine from the same game: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the building filling about 92 percent of it, seven wide by five high. A floor of pale concrete slabs with a dark steel frame of square posts round its edge, joined by thin beams, and one walkway of yellow-edged steel plate running left to right between the two machines. TWO MACHINE SETS, one in the upper half and one in the lower half, the same in every way, each lying left to right: a long dark grey cast iron ENGINE with a row of SIX square cylinder head covers, joined at its right end to a fat round GENERATOR drum painted muted industrial blue, and at its left end a tall flat RADIATOR of fine dark grey fins with a round fan guard. On the RIGHT EDGE, between the two sets: a long grey steel SWITCHBOARD of four closed cabinet doors in a row. TOP LEFT and BOTTOM LEFT CORNERS: a round EXHAUST STACK with a rain cap for each engine. Beside the lower stack a rectangular fuel tank painted dull red.\n\nMaterials: worn grey steel, dark cast iron, muted industrial blue, pale concrete, faded safety yellow along the walkway's edges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo roof, smoke, fire, glow, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps, loose cables or tools. No grass, ground outside the slab, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "generator-hall-parts",
+  "title": "The generator hall's three parts: engine block, crankshaft, alternator",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/EngineAssembly.png",
+    "role": "our approved vehicle engine part lying in a stockpile: match its camera, outline weight, shading and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_GeneratorEngineBlock, PhobosFramework_GeneratorCrankshaft and PhobosFramework_GeneratorAlternator, items made at a machining table and built into a generator hall (docs/development/walk-in-machines.md, WR19)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts",
+   "size": "items about 64 to 96 px in game; each is near 500 px here",
+   "why": "items lie in stockpiles, so in the game world and the paid service (assets/AGENTS.md; the owner's card of 22 Nov 2026 that kit items lying in stockpiles count)",
+   "note": "three on one sheet, to spend less; a script cuts them apart",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "EngineBlock",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/EngineBlock.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Crankshaft",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Crankshaft.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Alternator",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Alternator.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "cut": "ai",
+   "cut_why": "the generator drew this sheet on a dark background, not the white it was asked for; it is cut through the background AI's masks"
+  },
+  "prompt": "Create ORIGINAL item sprites of three heavy machine parts lying on the ground, seen from a high three-quarter view, as things lying in a stockpile are drawn in the game RimWorld. Image 1 is our approved engine part from the same game: match its camera, outline weight, shading and finish only; draw completely different things.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns in one row. Each object is centred in its own column, fills about 75 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a bare ENGINE BLOCK, a heavy dark grey cast iron box with SIX round cylinder bores open in a row along its top face, bolt holes round each bore, and ribbed sides. MIDDLE: a CRANKSHAFT, a long bright machined steel shaft lying diagonally from lower left to upper right, with six offset crank throws along it like a row of stepped teeth, a round flange at one end and a small gear at the other. RIGHT: an ALTERNATOR, a short fat drum lying on its side, painted muted industrial blue, with cooling slots round its end, a steel shaft sticking out of one end and a small square terminal box on top.\n\nMaterials: dark cast iron, bright machined steel, muted industrial blue paint.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo oil, rust streaks, fire, glow, smoke, people, text, letters, numbers, labels, logos, crates, pallets, tools or cables. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

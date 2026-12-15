@@ -202,6 +202,8 @@
   <PhobosFramework_MachineWorkSpeed>Machine's condition</PhobosFramework_MachineWorkSpeed>
   <PhobosFramework_MachineServiceWanted>A builder is wanted to {WORK}.</PhobosFramework_MachineServiceWanted>
   <PhobosFramework_MachineServiceWaits>A builder is wanted to {WORK}, once {MATERIALS} are brought.</PhobosFramework_MachineServiceWaits>
+  <!-- A machine that gives power: the generator hall (Framework 0.722.0). -->
+  <PhobosFramework_GeneratorGives>Giving {WATTS} W of {RATED} W; {USED} of it in use; burning {FUEL} fuel a day</PhobosFramework_GeneratorGives>
   <!-- A building's machine: its tab, parts, log, shedding and the alert's words (Framework 0.631.0). -->
   <PhobosFramework_MachineTab>Machine</PhobosFramework_MachineTab>
   <PhobosFramework_MachineNothingShown>Nothing to read here.</PhobosFramework_MachineNothingShown>

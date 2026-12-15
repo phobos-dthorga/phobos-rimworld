@@ -124,7 +124,7 @@
     <description>Making power, keeping it, and warming or cooling a place with it.</description>
     <iconThing>WoodFiredGenerator</iconThing>
     <order>60</order>
-    <projects><li>AirConditioning</li><li>Batteries</li><li>Electricity</li><li>GeothermalPower</li><li>PassiveCooler</li><li>SolarPanels</li><li>WatermillGenerator</li><li>ToxifierGenerator</li></projects>
+    <projects><li>AirConditioning</li><li>Batteries</li><li>Electricity</li><li>GeothermalPower</li><li>PassiveCooler</li><li>SolarPanels</li><li>WatermillGenerator</li><li>ToxifierGenerator</li><li>PhobosResearch_GeneratorHall</li><li>PhobosResearch_GeneratorHallLarge</li></projects>
     <leastTech>Industrial</leastTech>
     <cold>1.4</cold>
     <hot>1.2</hot>

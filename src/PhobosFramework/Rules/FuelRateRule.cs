@@ -26,6 +26,8 @@ public enum FuelUse
 /// How fast a vehicle burns its fuel for each use, from what it burned lately (Framework 0.130.0, step S2). Each use keeps one figure that
 /// grows by what is burned and fades with a time constant of a game hour, so the rate it gives is the last hour or so, smoothed, and
 /// nothing is stored per burn. Game-free.
+/// <para>Moved into D'thorga Framework's core in Framework 0.722.0 (docs/development/walk-in-machines.md, step 2), its namespace, names and
+/// figures kept, so a building's fuel (the generator hall) reads the same rules as a vehicle's without Vehicle Framework.</para>
 /// </summary>
 public static class FuelRateRule
 {

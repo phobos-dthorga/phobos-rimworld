@@ -83,6 +83,18 @@ public class CompProperties_PhobosMachine : CompProperties
     /// </summary>
     public int shedRank;
 
+    /// <summary>
+    /// The power it gives at its best, in watts (Framework 0.722.0, MS14: a generator). Its stages' <see cref="Effect_PowerOutput"/> take it
+    /// lower; its power comp is a <see cref="CompPowerPlantPhobosMachine"/>. Nought: it gives none.
+    /// </summary>
+    public float outputWatts;
+
+    /// <summary>
+    /// The share of its fuel tank's full-load rate (<c>fuelConsumptionRate</c>) a generator burns with nothing on its net used, rising
+    /// straight to all of it at full load (<see cref="Phobos.Framework.Rules.FuelEnergyRule.BurnShare"/>). Authored for each generator.
+    /// </summary>
+    public float idleBurnShare = 0.3f;
+
     public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -102,6 +114,19 @@ public class CompProperties_PhobosMachine : CompProperties
         {
             System.Type? power = parentDef.GetCompProperties<CompProperties_Power>()?.compClass;
             if (power == null || !typeof(CompPowerTrader).IsAssignableFrom(power)) yield return "a machine that sets its own draw needs a power comp that draws (CompPowerTrader)";
+        }
+        if (outputWatts > 0f)
+        {
+            CompProperties_Power? power = parentDef.GetCompProperties<CompProperties_Power>();
+            if (power == null || !typeof(CompPowerPlantPhobosMachine).IsAssignableFrom(power.compClass))
+                yield return "a machine that gives power needs CompPowerPlantPhobosMachine as its power comp";
+            else if (power.PowerConsumption > -outputWatts + 0.5f || power.PowerConsumption < -outputWatts - 0.5f)
+                yield return "a generator's basePowerConsumption should be its outputWatts as a negative number (" + -outputWatts + "), so the game shows the same";
+            // Its fuel is burned by its machine, by the load: the game's own steady burn would burn it twice.
+            if (parentDef.GetCompProperties<CompProperties_Refuelable>() is { consumeFuelOnlyWhenUsed: false })
+                yield return "a generator's fuel tank must have consumeFuelOnlyWhenUsed: its machine burns the fuel by the load";
+            if (!drawQuantity.NullOrEmpty()) yield return "a machine either gives power or sets its own draw, not both";
+            if (idleBurnShare < 0f || idleBurnShare > 1f) yield return "idleBurnShare runs from 0 to 1";
         }
     }
 }
