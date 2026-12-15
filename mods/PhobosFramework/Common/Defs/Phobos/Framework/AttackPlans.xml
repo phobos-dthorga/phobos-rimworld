@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- How long a faction's plan of attack takes, and how many there may be (Framework 0.710.0; FA7, FA8 in docs/development/faction-attacks.md).
+       One Def; the first loaded wins, so another mod may patch these. Every figure is authored [A], a gameplay choice for the replay to set: no
+       measurement exists yet. A plan looks, then gathers at its town (longer the farther its target), then waits ripe for the storyteller's
+       next raid by that faction on that home, and stands down if none comes. -->
+  <Phobos.Framework.Operations.PhobosAttackPlansRulesDef>
+    <defName>PhobosFramework_AttackPlans</defName>
+    <label>attack plans</label>
+    <lookDays>2</lookDays>
+    <gatherDays>3</gatherDays>
+    <gatherDaysPerHundredTiles>2</gatherDaysPerHundredTiles>
+    <ripeDays>20</ripeDays>
+    <worldCap>12</worldCap>
+    <endedPerFaction>5</endedPerFaction>
+  </Phobos.Framework.Operations.PhobosAttackPlansRulesDef>
+</Defs>

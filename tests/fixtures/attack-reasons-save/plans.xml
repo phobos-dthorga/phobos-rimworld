@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic: the shape a save gives the operations' store's plans of attack (Framework 0.710.0), made by hand, never from a real save. The
+     game leaves out a value at its default, so a plan still looking has no stage, campaign or commander. -->
+<li Class="Phobos.Framework.Operations.GameComponent_PhobosOperations">
+  <PhobosOperations_Plans>
+    <li>
+      <PhobosPlanId>1</PhobosPlanId>
+      <PhobosPlanFaction>Faction_12</PhobosPlanFaction>
+      <PhobosPlanTown>48</PhobosPlanTown>
+      <PhobosPlanTownName>Red Brook</PhobosPlanTownName>
+      <PhobosPlanTarget>0</PhobosPlanTarget>
+      <PhobosPlanReason>PhobosFramework_ReasonTownTaken</PhobosPlanReason>
+      <PhobosPlanCause>Crockett</PhobosPlanCause>
+      <PhobosPlanSince>1500000</PhobosPlanSince>
+      <PhobosPlanTiles>14.5</PhobosPlanTiles>
+      <PhobosPlanStages>
+        <li>Look</li>
+      </PhobosPlanStages>
+      <PhobosPlanStageTicks>
+        <li>1500000</li>
+      </PhobosPlanStageTicks>
+    </li>
+    <li>
+      <PhobosPlanId>2</PhobosPlanId>
+      <PhobosPlanFaction>Faction_3</PhobosPlanFaction>
+      <PhobosPlanTown>70</PhobosPlanTown>
+      <PhobosPlanTownName>Gallows Cut</PhobosPlanTownName>
+      <PhobosPlanTargetKind>Map</PhobosPlanTargetKind>
+      <PhobosPlanTarget>0</PhobosPlanTarget>
+      <PhobosPlanReason>PhobosFramework_ReasonPrize</PhobosPlanReason>
+      <PhobosPlanCause>what their raiders saw at Audeamus</PhobosPlanCause>
+      <PhobosPlanStage>Struck</PhobosPlanStage>
+      <PhobosPlanSince>1800000</PhobosPlanSince>
+      <PhobosPlanStages>
+        <li>Look</li>
+        <li>Gather</li>
+        <li>Ripe</li>
+        <li>Struck</li>
+      </PhobosPlanStages>
+      <PhobosPlanStageTicks>
+        <li>1500000</li>
+        <li>1620000</li>
+        <li>1800000</li>
+        <li>1800000</li>
+      </PhobosPlanStageTicks>
+    </li>
+  </PhobosOperations_Plans>
+  <PhobosOperations_NextPlan>3</PhobosOperations_NextPlan>
+</li>

@@ -44,9 +44,9 @@ public sealed class PhobosRaidAccount : IExposable
     /// <summary>The unique ID of the map it came to, and the load IDs of its groups of people still on it.</summary>
     public int map = -1;
     public List<int> lords = new();
-    /// <summary>Slice 3's plan number; -1 for none.</summary>
+    /// <summary>The plan it was (slice 3, Framework 0.710.0); -1 for none.</summary>
     public int plan = -1;
-    /// <summary>Slice 3's stages, by the stage Def's name, each with its tick. Empty for now.</summary>
+    /// <summary>The plan's stages, by name, each with its tick (Framework 0.710.0); empty for a raid that was no plan.</summary>
     public List<string> stages = new();
     public List<int> stageTicks = new();
     /// <summary>Generation 2's commander, by name. Empty for now.</summary>
@@ -104,8 +104,49 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     public const int AccountsPerFaction = 5;
 
     List<PhobosRaidAccount> accounts = new();
+    /// <summary>The plans of attack (Framework 0.710.0, FA2), afoot and lately ended, and the number the next plan takes.</summary>
+    List<PhobosAttackPlan> plans = new();
+    int nextPlan = 1;
 
     public GameComponent_PhobosOperations(Game game) { }
+
+    /// <summary>The plans kept, the oldest first.</summary>
+    public IReadOnlyList<PhobosAttackPlan> Plans => plans;
+
+    internal int AfootBy(Faction faction)
+    {
+        int count = 0;
+        foreach (PhobosAttackPlan plan in plans)
+            if (plan.Afoot && plan.faction == faction) count++;
+        return count;
+    }
+
+    internal void AddPlan(PhobosAttackPlan plan)
+    {
+        plan.id = nextPlan++;
+        plans.Add(plan);
+    }
+
+    /// <summary>Drops plans of factions gone, and ended plans beyond <paramref name="endedPerFaction"/> for each faction, the oldest first.</summary>
+    internal void Prune(int endedPerFaction)
+    {
+        plans.RemoveAll(static each => each.faction == null);
+        for (int i = plans.Count - 1; i >= 0; i--)
+        {
+            PhobosAttackPlan plan = plans[i];
+            if (plan.Afoot) continue;
+            int newer = 0;
+            for (int j = i + 1; j < plans.Count; j++)
+                if (!plans[j].Afoot && plans[j].faction == plan.faction) newer++;
+            if (newer >= endedPerFaction) plans.RemoveAt(i);
+        }
+    }
+
+    /// <summary>The plans' day pass (Framework 0.710.0): one tick a day, a date compared on every other.</summary>
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % GenDate.TicksPerDay == AttackPlans.PassOffset) AttackPlans.Pass(this);
+    }
 
     public static GameComponent_PhobosOperations? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosOperations>();
 
@@ -129,10 +170,14 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref accounts, "PhobosOperations_Accounts", LookMode.Deep);
+        Scribe_Collections.Look(ref plans, "PhobosOperations_Plans", LookMode.Deep);
+        Scribe_Values.Look(ref nextPlan, "PhobosOperations_NextPlan", 1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             accounts ??= new List<PhobosRaidAccount>();
             accounts.RemoveAll(static each => each?.faction == null);
+            plans ??= new List<PhobosAttackPlan>();
+            plans.RemoveAll(static each => each?.faction == null);
         }
     }
 }
@@ -160,13 +205,13 @@ public static class RaidAccounts
         string line = cause != null
             ? "PhobosAttackReason_Letter".Translate(cause.Words.Named("CAUSE")).Resolve()
             : "PhobosAttackReason_LetterNone".Translate().Resolve();
-        Open(faction, home, cause, map);
+        Open(faction, home, cause, map, AttackPlans.Of(parms));
         string variant = cause?.Reason.defName ?? "none";
         if (Seen.Wants("world.raid-cause-letter", null, variant)) Seen.Note("world.raid-cause-letter", null, faction.Name + ": " + line, variant);
         return line;
     }
 
-    static void Open(Faction faction, Settlement home, AttackCause? cause, Map map)
+    static void Open(Faction faction, Settlement home, AttackCause? cause, Map map, PhobosAttackPlan? plan)
     {
         if (GameComponent_PhobosOperations.Current is not { } store) return;
         var account = new PhobosRaidAccount
@@ -175,6 +220,13 @@ public static class RaidAccounts
             begun = Find.TickManager.TicksGame, map = map.uniqueID,
         };
         WhatTheyKnew(faction, account);
+        // Framework 0.710.0 (FA1, FA82): a raid that was a plan keeps its number and its stages with their ticks.
+        if (plan != null)
+        {
+            account.plan = plan.id;
+            account.stages.AddRange(plan.stages);
+            account.stageTicks.AddRange(plan.stageTicks);
+        }
         store.Add(account);
         if (account.knewWays.Count > 0 && Seen.Wants("world.raid-account-knew", null, account.knewWays[0]))
             Seen.Note("world.raid-account-knew", null, faction.Name + ": " + KnewWords(account), account.knewWays[0]);
@@ -311,6 +363,8 @@ public static class RaidAccounts
         string line = account.cause.Length > 0
             ? "PhobosRaidAccount_Pane".Translate(day.Named("DATE"), account.cause.Named("CAUSE"), EndWords(account).Named("END")).Resolve()
             : "PhobosRaidAccount_PaneNoCause".Translate(day.Named("DATE"), EndWords(account).Named("END")).Resolve();
+        if (account.stageTicks.Count > 0)
+            line += " " + "PhobosRaidAccount_Planned".Translate(GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.stageTicks[0]), Find.WorldGrid.LongLatOf(town.Tile)).Named("DATE")).Resolve();
         string knewWords = KnewWords(account);
         return knewWords.Length > 0 ? line + " " + "PhobosRaidAccount_Knew".Translate(knewWords.Named("WHAT")).Resolve() : line;
     }

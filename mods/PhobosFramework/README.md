@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.709.0, built 15 December 2026 for House D'thorga.
+Version 0.710.0, built 15 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -131,6 +131,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel or a vehicle with a destroyed engine, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
 | General | A mechanic may land and work beside it (under the one above) | For more goodwill they can send somebody who lands near it, does the work and leaves. They can be shot at, losing what they came in costs more goodwill, and with enemies near you are warned and choose. Off: they only bring the parts | On |
 | General | A beaten raid weakens the town it came from | Raiders downed, killed or taken prisoner are a loss for the town their raid came from: its pane on the world map says so, it has fewer defenders (half its usual at least) if you attack or visit it soon, and with Signals and Society its radio savings take a share. Back to full strength 30 days after its last loss. Off: none of it | On |
+| General | Enemies plan their raids | An enemy that holds something against one of your homes, and has a town, plans a raid on it from that town over some days; the storyteller's next raid by them on that home comes from that town, and the town's pane says since when they planned it. The storyteller still decides when raids come, who sends them and how large they are. Off: raids come from a town picked as before | On |
 | General | Land shapes town sizes | In a world started with it on, towns on good land (a long growing season, rain, rivers, a coast) are more often big and on poor land more often small, with somewhat more or fewer people; a town's pane says its land. Towns another mod plans keep their size | On |
 | General | Also in worlds already under way | The same in a world already being played: towns you know may grow or shrink. Off again, their sizes are back | Off |
 | General | Factions hold land | Each town holds the land round it, as far as its size and people reach, and so do your homes and outposts; land beyond every reach is nobody's. Land follows whoever holds its town. Nothing is saved, so it is safe to change at any time. With RimPacts, its own territory is used | On |

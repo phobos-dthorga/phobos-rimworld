@@ -34,6 +34,12 @@ public static class RaidHomes
         if (parms == null) return null;
         if (Known(parms) is { } known) return known;
         if (parms.quest != null || parms.faction is not { IsPlayer: false } faction || parms.target is not Map map) return null;
+        // Framework 0.710.0 (FA3): a ripe plan of this faction's against this home becomes the raid, and its town is the raid's home.
+        if (Operations.AttackPlans.CallOn(parms, faction, map) is { } planned)
+        {
+            homes.AddOrUpdate(parms, planned);
+            return planned;
+        }
         int seed = Gen.HashCombineInt(Gen.HashCombineInt(map.Tile.tileId, faction.loadID), Find.TickManager.TicksGame);
         if (Pick(map.Tile, faction, seed) is not { } home) return null;
         homes.AddOrUpdate(parms, home);

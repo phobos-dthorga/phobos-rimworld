@@ -1,0 +1,231 @@
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Phobos.Framework.Defs;
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Framework.Operations;
+
+/// <summary>
+/// The starting figures of plans (Framework 0.710.0; FA7, FA8 in docs/development/faction-attacks.md). One Def; the first loaded wins. Every
+/// figure is authored [A], for the replay (FA123) to set: no measurement exists yet.
+/// </summary>
+public class PhobosAttackPlansRulesDef : PhobosRulesDef
+{
+    /// <summary>Days a plan spends looking at its target.</summary>
+    public float lookDays = 2f;
+    /// <summary>Days a plan spends gathering at its town, and more for each hundred tiles to the target.</summary>
+    public float gatherDays = 3f;
+    public float gatherDaysPerHundredTiles = 2f;
+    /// <summary>Days a ripe plan waits for the storyteller before it stands down (FA8); less than 0: for ever.</summary>
+    public float ripeDays = 20f;
+    /// <summary>The most plans afoot in the whole world at once (FA7); none or less: no cap.</summary>
+    public int worldCap = 12;
+    /// <summary>Plans that ended kept for each faction, for their telling (FA82, FA84); the oldest beyond this is dropped.</summary>
+    public int endedPerFaction = 5;
+
+    public PlanTimes Times => new((int)(lookDays * GenDate.TicksPerDay), (int)(gatherDays * GenDate.TicksPerDay),
+        (int)(gatherDaysPerHundredTiles * GenDate.TicksPerDay), ripeDays < 0f ? -1 : (int)(ripeDays * GenDate.TicksPerDay));
+
+    public static PhobosAttackPlansRulesDef Current => Current<PhobosAttackPlansRulesDef>();
+}
+
+/// <summary>
+/// One plan of attack (Framework 0.710.0; FA1 in docs/development/faction-attacks.md): who plans it, from which town, against which place of
+/// the colony's (a home's map, named the knowledge kit's way, so a later target of another kind needs no new field: FA108), for which reason,
+/// its stage since when, and each stage it reached with its tick. Two slots are kept from the start, empty until later: a campaign and a
+/// commander (generation 2). Saved; every key is pinned by tests/test_attack_plan_save_keys.py.
+/// </summary>
+public sealed class PhobosAttackPlan : IExposable
+{
+    public int id = -1;
+    public Faction? faction;
+    /// <summary>The sending town's world-object ID, and its name when the plan was made.</summary>
+    public int town = -1;
+    public string townName = "";
+    public SubjectKind targetKind = SubjectKind.Map;
+    public int target = -1;
+    /// <summary>The reason's defName and its words, as when the plan was made.</summary>
+    public string reason = "";
+    public string cause = "";
+    public PlanStage stage = PlanStage.Look;
+    /// <summary>The tick the plan came to its stage.</summary>
+    public int since = -1;
+    /// <summary>Tiles from the town to the target when the plan was made.</summary>
+    public float tiles;
+    /// <summary>Every stage reached, by name, with its tick, the first first.</summary>
+    public List<string> stages = new();
+    public List<int> stageTicks = new();
+    /// <summary>Generation 2's campaign (-1 for none) and commander (empty for none).</summary>
+    public int campaign = -1;
+    public string commander = "";
+
+    public bool Afoot => AttackPlanRule.Afoot(stage);
+
+    internal void Reach(PlanStage next, int now)
+    {
+        stage = next;
+        since = now;
+        stages.Add(next.ToString());
+        stageTicks.Add(now);
+    }
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosPlanId", -1);
+        Scribe_References.Look(ref faction, "PhobosPlanFaction");
+        Scribe_Values.Look(ref town, "PhobosPlanTown", -1);
+        Scribe_Values.Look(ref townName, "PhobosPlanTownName", "");
+        Scribe_Values.Look(ref targetKind, "PhobosPlanTargetKind", SubjectKind.Map);
+        Scribe_Values.Look(ref target, "PhobosPlanTarget", -1);
+        Scribe_Values.Look(ref reason, "PhobosPlanReason", "");
+        Scribe_Values.Look(ref cause, "PhobosPlanCause", "");
+        Scribe_Values.Look(ref stage, "PhobosPlanStage", PlanStage.Look);
+        Scribe_Values.Look(ref since, "PhobosPlanSince", -1);
+        Scribe_Values.Look(ref tiles, "PhobosPlanTiles", 0f);
+        Scribe_Collections.Look(ref stages, "PhobosPlanStages", LookMode.Value);
+        Scribe_Collections.Look(ref stageTicks, "PhobosPlanStageTicks", LookMode.Value);
+        Scribe_Values.Look(ref campaign, "PhobosPlanCampaign", -1);
+        Scribe_Values.Look(ref commander, "PhobosPlanCommander", "");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            stages ??= new List<string>();
+            stageTicks ??= new List<int>();
+            townName ??= "";
+            reason ??= "";
+            cause ??= "";
+            commander ??= "";
+        }
+    }
+}
+
+/// <summary>
+/// Factions plan their attacks (Framework 0.710.0; slice 3 of docs/development/faction-attacks.md, first step: FA1, FA2, FA3's home, FA5, FA7,
+/// FA8). Once a day, a hostile faction that holds a cause against one of the colony's homes, and has a town on its layer of the world, makes a
+/// plan from that town: it looks, then gathers, then is ripe, each for its authored days. At each step its reason, its town and its target are
+/// asked again (FA5); one gone, the plan stands down. A ripe plan nobody calls on stands down after its days (FA8).
+/// <para><b>The storyteller keeps the clock</b>: a plan never makes a raid. When the storyteller sends a raid by that faction against that home,
+/// a ripe plan becomes it: its town is the raid's home, in place of the pick by the towns' people (<see cref="RaidHomes"/>). The raid's time,
+/// kind, size and arrival stay the storyteller's (src/AGENTS.md). With no ripe plan the raid is exactly as before.</para>
+/// <para>Nothing of a plan is shown yet: what the colony can learn of one is a later step (FA32, FA35).</para>
+/// <para>Cost: once a day, for each hostile faction without a plan, the raid-home pick and the reasons' look against each home; for each plan, a
+/// date compared. Once per raid's home asked, a walk along the few plans.</para>
+/// </summary>
+public static class AttackPlans
+{
+    /// <summary>The tick within each day the day's pass runs at, off the hour so it does not share a tick with the hourly passes.</summary>
+    public const int PassOffset = 1777;
+
+    static readonly ConditionalWeakTable<IncidentParms, PhobosAttackPlan> calledOn = new();
+
+    static bool On => FrameworkMod.Settings.factionsPlanAttacks;
+
+    /// <summary>Whether a faction may plan against the colony: people hostile to it, with a cause to hold (goodwill, or living by raiding).</summary>
+    public static bool MayPlan(Faction? faction) =>
+        faction is { IsPlayer: false, defeated: false } && faction.def.humanlikeFaction && Faction.OfPlayerSilentFail is { } player && faction.HostileTo(player)
+        && (AttackReasons.MayHoldCause(faction) || AttackReasons.LivesByRaiding(faction));
+
+    /// <summary>The day's pass: plans afoot move on, and factions with none may make one.</summary>
+    internal static void Pass(GameComponent_PhobosOperations store)
+    {
+        if (!On || Current.ProgramState != ProgramState.Playing) return;
+        int now = Find.TickManager.TicksGame;
+        PhobosAttackPlansRulesDef rules = PhobosAttackPlansRulesDef.Current;
+        PlanTimes times = rules.Times;
+        int afoot = 0;
+        foreach (PhobosAttackPlan plan in store.Plans)
+        {
+            if (!plan.Afoot) continue;
+            MoveOn(plan, times, now);
+            if (plan.Afoot) afoot++;
+        }
+        foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
+        {
+            if (!MayPlan(faction) || !AttackPlanRule.MayMake(store.AfootBy(faction), afoot, rules.worldCap)) continue;
+            if (Make(store, faction, now) is { }) afoot++;
+        }
+        store.Prune(rules.endedPerFaction);
+    }
+
+    static void MoveOn(PhobosAttackPlan plan, PlanTimes times, int now)
+    {
+        PlanStage next = AttackPlanRule.Next(plan.stage, plan.since, now, times, plan.tiles);
+        if (next == plan.stage) return;
+        if (next != PlanStage.StoodDown && !StillHolds(plan)) next = PlanStage.StoodDown;
+        plan.Reach(next, now);
+        if (Seen.Wants("world.attack-plan-stage", null, next.ToString()))
+            Seen.Note("world.attack-plan-stage", null, plan.faction?.Name + " from " + plan.townName + ": " + next, next.ToString());
+    }
+
+    /// <summary>FA5: whether a plan may go on: its faction still hostile, its town still theirs, its target still a home of the colony's, and a
+    /// cause still held against it.</summary>
+    static bool StillHolds(PhobosAttackPlan plan)
+    {
+        if (!MayPlan(plan.faction) || TownOf(plan.town) is not { } town || town.Faction != plan.faction) return false;
+        if (plan.targetKind != SubjectKind.Map || Known.MapOf(plan.target) is not { IsPlayerHome: true }) return false;
+        return AttackReasons.CauseOf(plan.faction, town) != null;
+    }
+
+    static PhobosAttackPlan? Make(GameComponent_PhobosOperations store, Faction faction, int now)
+    {
+        int day = now / GenDate.TicksPerDay;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome) continue;
+            int seed = Gen.HashCombineInt(Gen.HashCombineInt(map.Tile.tileId, faction.loadID), day);
+            if (RaidHomes.Pick(map.Tile, faction, seed) is not { } town || AttackReasons.CauseOf(faction, town) is not { } cause) continue;
+            var plan = new PhobosAttackPlan
+            {
+                faction = faction, town = town.ID, townName = town.LabelCap, targetKind = SubjectKind.Map, target = map.uniqueID,
+                reason = cause.Reason.defName, cause = cause.Words, tiles = WorldPlaces.TilesApart(map.Tile, town.Tile),
+            };
+            if (float.IsInfinity(plan.tiles) || float.IsNaN(plan.tiles)) plan.tiles = 0f;
+            plan.Reach(PlanStage.Look, now);
+            store.AddPlan(plan);
+            if (Seen.Wants("world.attack-plan-made", null, cause.Reason.defName))
+                Seen.Note("world.attack-plan-made", null, faction.Name + " from " + town.LabelCap + " against " + map.Parent?.LabelCap + ", for " + cause.Words, cause.Reason.defName);
+            return plan;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// A raid by this faction is being sent against this map (FA3): a ripe plan against it becomes the raid, and its town is the raid's home.
+    /// Asked again (FA5) first; one that no longer holds stands down instead. Null: no plan, and the raid is as before.
+    /// </summary>
+    internal static Settlement? CallOn(IncidentParms parms, Faction faction, Map map)
+    {
+        if (!On || GameComponent_PhobosOperations.Current is not { } store) return null;
+        if (calledOn.TryGetValue(parms, out PhobosAttackPlan? already)) return TownOf(already.town);
+        int now = Find.TickManager.TicksGame;
+        foreach (PhobosAttackPlan plan in store.Plans)
+        {
+            if (plan.stage != PlanStage.Ripe || plan.faction != faction || plan.targetKind != SubjectKind.Map || plan.target != map.uniqueID) continue;
+            if (!StillHolds(plan) || TownOf(plan.town) is not { } town)
+            {
+                plan.Reach(PlanStage.StoodDown, now);
+                continue;
+            }
+            plan.Reach(PlanStage.Struck, now);
+            calledOn.AddOrUpdate(parms, plan);
+            if (Seen.Wants("world.attack-plan-struck", null))
+                Seen.Note("world.attack-plan-struck", null, faction.Name + " from " + town.LabelCap + ", planned since day " + (plan.stageTicks[0] / GenDate.TicksPerDay));
+            return town;
+        }
+        return null;
+    }
+
+    /// <summary>The plan a raid became, or null.</summary>
+    public static PhobosAttackPlan? Of(IncidentParms? parms) => parms != null && calledOn.TryGetValue(parms, out PhobosAttackPlan? plan) ? plan : null;
+
+    static Settlement? TownOf(int townId)
+    {
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+            if (town.ID == townId && !town.Destroyed) return town;
+        return null;
+    }
+}

@@ -96,6 +96,10 @@ public class FrameworkSettings : ModSettings
     /// <summary>A raid beaten back weakens the town it came from for a while: its pane says so, it has fewer defenders, and its radio savings take a share
     /// (WorldMap/TownLosses; docs/development/location-matters-lessons.md, LM3). On by default, the owner's go of 6 Dec 2026. Changes at once.</summary>
     public bool beatenRaidsWeaken = true;
+    /// <summary>Hostile factions plan their attacks on the colony's homes, and a ripe plan becomes the storyteller's raid by them (Operations/AttackPlans;
+    /// docs/development/faction-attacks.md, slice 3, Framework 0.710.0). On by default: graded low by the record, as no raid is added, moved or
+    /// resized. Off, no plan is made or moved on, and raids are as before; plans already saved wait.</summary>
+    public bool factionsPlanAttacks = true;
     /// <summary>Good land grows bigger towns and poor land smaller, in worlds made with it on (WorldMap/LandQuality; location-matters-lessons.md, LM7). On
     /// by default: graded low, as in a new world nothing changes under the player. The owner's answer of 6 Dec 2026: new worlds only.</summary>
     public bool landShapesTowns = true;
@@ -265,6 +269,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
+        Scribe_Values.Look(ref factionsPlanAttacks, "PhobosFramework_FactionsPlanAttacks", true);
         Scribe_Values.Look(ref landShapesTowns, "PhobosFramework_LandShapesTowns", true);
         Scribe_Values.Look(ref landShapesRunningWorlds, "PhobosFramework_LandShapesRunningWorlds", false);
         Scribe_Values.Look(ref factionsHoldLand, "PhobosFramework_FactionsHoldLand", true);
@@ -314,7 +319,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.709.0";
+    public const string ModVersion = "0.710.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -478,6 +483,9 @@ public class FrameworkMod : SettingsBookMod
         const string weakened = "a raid beaten back weakens the town it came from";
         if (Settings.beatenRaidsWeaken) report.On(weakened);
         else report.Off(weakened, "setting");
+        const string plans = "hostile factions plan their attacks, and a ripe plan becomes their next raid";
+        if (Settings.factionsPlanAttacks) report.On(plans);
+        else report.Off(plans, "setting");
         const string land = "good land grows bigger towns in new worlds", landRunning = "and in worlds already under way";
         if (Settings.landShapesTowns) report.On(land);
         else report.Off(land, "setting");
@@ -621,6 +629,8 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
             "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
                 ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
+        list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
+            "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
         list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
         if (s.landShapesTowns)
         {

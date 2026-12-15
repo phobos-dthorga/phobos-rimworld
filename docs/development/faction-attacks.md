@@ -12,7 +12,9 @@ Society 0.486.0 (FA13 as the war named, FA17, FA18 as the cause only). A raid fr
 (where the raids' accounts are shown). **The second half of slice 2 is built** (the owner's go of 15 Dec 2026: "I want you to create a new
 session where you work on the next several slices, as far as you can go, without my input until I wakeup next";
 [as built](#slice-2-second-half-as-built-15-dec-2026)): D'thorga Framework 0.709.0 and Signals and Society 0.489.0 (FA16, FA22's "carried home
-by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119).
+by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119). **Slice 3's first step is built** (the same go; [its hand-off](faction-attacks-slice-3-handoff.md) has the rest;
+[as built](#slice-3-first-step-as-built-15-dec-2026)): D'thorga Framework 0.710.0, plans that look, gather and ripen, and a ripe plan
+becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting **Enemies plan their raids**, on. The rest of slice 3 waits.
 Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
@@ -694,6 +696,34 @@ this keeps what differs from the design, and the choices made on the way.
   faction's facts. Nothing ticks.
 - **Test rows** 2569 and 2570.
 
+## Slice 3, first step, as built (15 Dec 2026)
+
+**What was built**: D'thorga Framework 0.710.0, the plan and its ledger, and the plan becoming the raid's home. Built by the session "faction
+attacks overnight slices" under the owner's go for the next several slices.
+
+- **The plan** (FA1) [A]: `PhobosAttackPlan` on `GameComponent_PhobosOperations`, saved as `PhobosOperations_Plans` with `PhobosOperations_NextPlan`;
+  each key pinned by `tests/test_attack_plan_save_keys.py`. Its target is named the knowledge kit's way (a kind and a number), a map for now, so a
+  later target of another kind needs no new field (FA108). A campaign and a commander are kept empty from the start.
+- **Stages** [A]: look, gather, ripe, then struck or stood down, as an enum saved by name (`AttackPlanRule`, game-free with tests). **Not yet Defs**
+  (FA106 asks for stage Defs): a stage does nothing in the world yet (FA4), so a Def would hold only a duration. The durations are one rules Def,
+  `PhobosFramework_AttackPlans`: look 2 days, gather 3 days and 2 more per hundred tiles, ripe 20 days before it stands down (FA8), at most 12 plans
+  afoot in the world and one per faction (FA7). All authored, for the replay.
+- **Who plans** [A]: a humanlike faction hostile to the colony that may hold a cause (goodwill, or living by raiding, as slice 2). Once a day, for
+  each without a plan, its town is the raid-home pick for each home in turn (`RaidHomes.Pick`, seeded by the day), and a plan is made against the
+  first home it holds a cause against (`AttackReasons.CauseOf` from that town).
+- **FA5 at each step**: the faction still hostile, the town still standing and theirs, the target still a home, a cause still held; one gone, the
+  plan stands down. Asked again when the storyteller calls on it.
+- **The plan becomes the raid** (FA3, its home only): `RaidHomes.For` asks `AttackPlans.CallOn` first. A ripe plan of the raid's faction against
+  the raid's map becomes it: its town is the raid's home, and the raid's account keeps the plan's number and stages, so the town's pane says "They
+  had planned it since" its first day. **Means deciding the way in** (FA3's second half) waits for slice 4's motor pool; **aiming** (FA119, with
+  FA18's aim) waits for its own step.
+- **The day's pass** [A]: `GameComponent_PhobosOperations.GameComponentTick` compares the tick once each tick and runs the pass once a day. It is the
+  first thing in this record that ticks at all; a cheap comparison, to be measured with the slice's recording.
+- **Nothing is shown of a plan yet**: what the colony can learn of one (FA32), the list of threats (FA35), spoiling it (FA29) and the telling of a
+  plan that stood down (FA84) are later steps.
+- **Setting** [A, by the record's risk table]: **Enemies plan their raids** (working label "Factions plan their attacks"), on.
+- **Test rows** 2571 and 2572.
+
 ## The tools that go with the kits
 
 A kit has a tool side, for every game, in phobos-modkit [A]. Honest data needs checking against a real world before any figure is trusted.
@@ -844,6 +874,7 @@ find them again.
   `GameComponent_PhobosOperations`, which keeps room for a plan's number, its stages and a commander. A save from before starts both empty.
 - **Since slice 2's second half (Framework 0.709.0)**, facts of a new way in the knowledge kit, and three lists in each account (what they knew).
   An older save's accounts have them empty.
+- **Since slice 3's first step (Framework 0.710.0), the list of plans** and its next number, on the operations' store.
 - **When built: one list of plans and one list of facts**, both in the Framework, both of plain numbers and Def names, so a thing, a
   town or a faction that is gone leaves nothing to resolve.
 - **Removing the mods** mid-game would lose the plans and what factions know, and nothing else: no map thing, no pawn and no world

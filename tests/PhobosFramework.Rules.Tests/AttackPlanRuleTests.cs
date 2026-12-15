@@ -1,0 +1,54 @@
+using Phobos.Framework.Rules;
+using Xunit;
+
+namespace Phobos.Framework.Rules.Tests;
+
+public class AttackPlanRuleTests
+{
+    static readonly PlanTimes Times = new(LookTicks: 100, GatherTicks: 200, GatherTicksPerHundredTiles: 50, RipeTicks: 300);
+
+    [Fact]
+    public void APlanLooksThenGathersThenIsRipe()
+    {
+        Assert.Equal(PlanStage.Look, AttackPlanRule.Next(PlanStage.Look, 0, 99, Times, 0f));
+        Assert.Equal(PlanStage.Gather, AttackPlanRule.Next(PlanStage.Look, 0, 100, Times, 0f));
+        Assert.Equal(PlanStage.Gather, AttackPlanRule.Next(PlanStage.Gather, 100, 299, Times, 0f));
+        Assert.Equal(PlanStage.Ripe, AttackPlanRule.Next(PlanStage.Gather, 100, 300, Times, 0f));
+    }
+
+    [Fact]
+    public void GatheringForAFarTargetTakesLonger()
+    {
+        Assert.Equal(200, AttackPlanRule.GatherTicks(Times, 0f));
+        Assert.Equal(300, AttackPlanRule.GatherTicks(Times, 200f));
+        Assert.Equal(200, AttackPlanRule.GatherTicks(Times, float.PositiveInfinity));
+        Assert.Equal(PlanStage.Gather, AttackPlanRule.Next(PlanStage.Gather, 0, 299, Times, 200f));
+        Assert.Equal(PlanStage.Ripe, AttackPlanRule.Next(PlanStage.Gather, 0, 300, Times, 200f));
+    }
+
+    [Fact]
+    public void ARipePlanNobodyCallsOnStandsDown()
+    {
+        Assert.Equal(PlanStage.Ripe, AttackPlanRule.Next(PlanStage.Ripe, 0, 299, Times, 0f));
+        Assert.Equal(PlanStage.StoodDown, AttackPlanRule.Next(PlanStage.Ripe, 0, 300, Times, 0f));
+        Assert.Equal(PlanStage.Ripe, AttackPlanRule.Next(PlanStage.Ripe, 0, 100000, Times with { RipeTicks = -1 }, 0f));
+    }
+
+    [Fact]
+    public void AnEndedPlanNeverChanges()
+    {
+        Assert.Equal(PlanStage.Struck, AttackPlanRule.Next(PlanStage.Struck, 0, 100000, Times, 0f));
+        Assert.Equal(PlanStage.StoodDown, AttackPlanRule.Next(PlanStage.StoodDown, 0, 100000, Times, 0f));
+        Assert.False(AttackPlanRule.Afoot(PlanStage.Struck));
+        Assert.True(AttackPlanRule.Afoot(PlanStage.Ripe));
+    }
+
+    [Fact]
+    public void OnePlanAtATimeForAFactionAndACapForTheWorld()
+    {
+        Assert.True(AttackPlanRule.MayMake(0, 3, 12));
+        Assert.False(AttackPlanRule.MayMake(1, 3, 12));
+        Assert.False(AttackPlanRule.MayMake(0, 12, 12));
+        Assert.True(AttackPlanRule.MayMake(0, 50, 0));
+    }
+}

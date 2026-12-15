@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.710.0] - 2026-12-15 - Draft
+
+One setting is new: Enemies plan their raids, on. The first step of slice 3 of factions that plan their attacks (FA1, FA2, FA3's
+home, FA5, FA7 and FA8 of docs/development/faction-attacks.md, the owner's go of 15 Dec 2026 for the next several slices). Every
+figure is authored, for the replay to set. Your storyteller still decides when raids come, who sends them and how large they are.
+
+### Added
+
+- **Enemies now plan their raids**: an enemy that holds something against one of your homes, and has a town, plans a raid on it
+  from that town over some days. When your storyteller next sends a raid by them on that home, it comes from the town that planned
+  it, and that town's pane on the world map says since when they planned it. A plan whose cause, town or target is gone, or that
+  waits about three weeks with no raid, is dropped.
+- **A new setting, Enemies plan their raids**, on by default, in D'thorga Framework's settings. Off, raids come from a town picked
+  as before.
+
+### Save compatibility
+
+- **Plans are kept with the game**: an older save starts with none, and they begin a day after it loads. Turning the setting off
+  keeps any plan in the save, waiting.
+
+### For modders
+
+- **For modders: PhobosAttackPlan is one plan of attack**, kept on GameComponent_PhobosOperations, with AttackPlanRule's game-free
+  sums for its stages, and the figures in the rules Def PhobosFramework_AttackPlans, which another mod may patch. The names are not
+  yet promised.
+
 ## [0.709.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The second half of slice 2 of factions that plan their attacks (FA16, FA22 and FA82 of

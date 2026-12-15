@@ -68,7 +68,8 @@ class AttackReasonSaveKeys(unittest.TestCase):
     def test_the_store_saves_the_ledger_under_its_key(self):
         store = class_body(self.wars, 'GameComponent_PhobosWars')
         self.assertIn(LEDGER_KEY, LOOK.findall(store))
-        self.assertEqual({ACCOUNTS_KEY}, set(LOOK.findall(class_body(self.accounts, 'GameComponent_PhobosOperations'))))
+        # Framework 0.710.0 adds the plans beside the accounts (tests/test_attack_plan_save_keys.py pins them).
+        self.assertIn(ACCOUNTS_KEY, set(LOOK.findall(class_body(self.accounts, 'GameComponent_PhobosOperations'))))
 
     def test_a_wrong_saves_exactly_its_keys(self):
         self.assertEqual(COLONY_WRONG_KEYS, set(LOOK.findall(class_body(self.wars, 'PhobosColonyWrong'))))
