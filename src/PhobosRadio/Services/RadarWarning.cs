@@ -148,6 +148,9 @@ public static class RadarWarning
         raid.shotDown += down;
         // Radio 0.253.0 (LM4): those shot down are a loss for the town the raid set out from, as those who fall on the colony's ground are.
         Settlement? home = TownLosses.ShotDown(fi.parms, down);
+        // Radio 0.486.0 (FA15): their people shot down are a wrong the colony did them, kept a year on the Framework's ledger; it changes nothing in play.
+        if (raid.faction != null)
+            GameComponent_PhobosWars.Current?.NoteColonyWrong(raid.faction, PhobosColonyWrongKind.ShotDown, raid.map.Tile, Find.TickManager.TicksGame);
         if (left < least && queuedIncidents?.GetValue(Find.Storyteller.incidentQueue) is List<QueuedIncident> queue && queue.Remove(queued))
         {
             RaidHolds.Forget(fi);

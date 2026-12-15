@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Signals and Society's reasons a faction may hold against the colony (0.486.0; FA13, FA17 and FA18 in docs/development/faction-attacks.md),
+       beside D'thorga Framework's three (a town taken, a wrong done, land). A raid from one of the faction's towns names the one most strongly
+       felt in its letter. Strengths are authored [A], for the replay to set: no measurement exists yet. A war lasts while it is fought, hard
+       times while they last; a client's town while the client holds it, and once lost to another or razed, fading over 180 days, the wars' own
+       fade for a town lost (WarFigures.lossFadeDays). They only name a cause: nothing aims, sizes, times, adds or cancels a raid by them. Cost:
+       once per raid letter, a look along short lists. -->
+
+  <!-- FA13: a war of ours with the colony. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonColonyWar</defName>
+    <label>a war</label>
+    <description>They are at war with the colony.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_ColonyWar</workerClass>
+    <strength>2.5</strength>
+    <lastsDays>-1</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- FA17: one of the colony's client states took or holds a town of theirs, or is at war with them. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonClient</defName>
+    <label>your client</label>
+    <description>A client state of the colony's took or holds one of their towns, or is at war with them, and the colony answers for its client.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_Client</workerClass>
+    <strength>1.5</strength>
+    <lastsDays>180</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- FA18: the raid's own town is in hard times, and the colony has heard of its economy. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonHunger</defName>
+    <label>hunger</label>
+    <description>The town they set out from is in hard times, and they want food and fuel.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_Hunger</workerClass>
+    <strength>1</strength>
+    <lastsDays>-1</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+</Defs>

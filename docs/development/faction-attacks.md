@@ -5,9 +5,12 @@
 waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
 [the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
 0.485.0, with radars heard, satellite pictures and found emitters' fixes moved onto it and nothing changed in play. Its before and after
-measurement waits for the owner's word on a recording. **The first half of slice 2 has the owner's go**, the part that does not need slice
-1's store (15 Dec 2026, by card: "The independent part now"; [its hand-off](faction-attacks-slice-2-handoff.md),
-[the cards](#slice-2-in-two-halves-the-owners-cards-15-dec-2026)), and is not built. Everything else waits for the owner's go.
+measurement waits for the owner's word on a recording. **The first half of slice 2 is built** (15 Dec 2026, by card: "The independent part
+now"; [its hand-off](faction-attacks-slice-2-handoff.md); [as built](#slice-2-first-half-as-built-15-dec-2026)): D'thorga Framework 0.701.0
+(FA10, FA11, FA12, FA14, FA15, FA19 by time and by the thing given back, FA20, FA82's first half, FA83 without its commander) and Signals and
+Society 0.486.0 (FA13 as the war named, FA17, FA18 as the cause only). A raid from an enemy with a town says why it came; one card waits
+(where the raids' accounts are shown). FA16, FA18's aim and FA82's "what the colony saw" wait for the second half, which has no go yet.
+Everything else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -624,6 +627,46 @@ what differs from the design, and the choices made on the way.
 - **Measured**: not yet. A `perf.py` recording before and after needs the owner's word, and a save first; the figures go here.
 - **Test row 2555** asks the owner to load an older save and see that what enemies knew comes through.
 
+## Slice 2, first half, as built (15 Dec 2026)
+
+**What was built**: D'thorga Framework 0.701.0 (the rule, the colony's own wrongs, three reasons, the letter's line and the raids' accounts)
+and Signals and Society 0.486.0 (three reasons, and their people shot down as a wrong). What each version delivered is in its changelog;
+this keeps what differs from the design, and the choices made on the way.
+
+- **The rule** [A]: `AttackReasonRule`, game-free with its tests. The reason most strongly felt now names the raid; where two are felt alike,
+  the one whose matter lies nearest the raid's town; then the oldest; then the first given. **A reason fades in a straight line to half its
+  strength by the end of its shelf life**, so a fresh wrong outweighs an old one of the same kind. No dice.
+- **Reasons are Defs** (FA106): `PhobosAttackReasonDef` with a worker, in `src/PhobosFramework/Operations/`. The Framework has a town taken
+  (strength 3, 180 days, the wars' own fade for a town lost), a wrong (2, 60 days) and land (1, while it stands); Signals and Society a war (2.5,
+  while fought), your client (1.5, 180 days) and hunger (1, while it lasts). **Every strength is authored** [A], for the replay (FA123) to set.
+- **What ends a reason** (FA19) [A]: a town still held by the colony, or by its client, is a standing cause, whatever the shelf life; given back
+  to its owner, the cause ends; razed or held by another, it fades from the day it fell. A wrong runs out after its year. A payment or an
+  apology by radio is later, with its own row.
+- **The colony's own wrongs** (the owner's card, "A ledger of their own"): `PhobosColonyWrong` on `GameComponent_PhobosWars`, saved as
+  `PhobosWars_ColonyWrongs`, kept a year, forgotten by the ledger itself so it needs no pass of Signals and Society's. Written where a party
+  is attacked (`RoadParties.Attack`), a ship boarded (`SeaMeetings`) and, with Signals and Society, where its air defence shoots raiders down
+  on their way in (`RadarWarning.ShotAtInbound`). It books no trust and costs no goodwill.
+- **FA15, looked first** [C]: no dated store of their aircraft shot down by the colony exists. `TownLosses.ShotDown` counts those shot down
+  as a town's losses, merged with those lost on the ground. So, as the hand-off said, the air joins the new ledger as one more kind
+  (`ShotDown`). An air defence zone over their routes (AZ1 to AZ9) is not yet a reason: the zone's resentment is its own (AZ7).
+- **Who holds no cause** [O, card 3]: a faction that lives by raiding (the game's permanent enemies) or has no goodwill keeps its letter as it
+  was. A raid with no town keeps it too. Every other raid from a town says "They come for ..." or "No cause we know of."
+- **How the colony learns a cause** [A, the hand-off's lean]: it always knows its own deeds and public facts; hunger is named only where it has
+  heard of that town's economy (`LivingEconomy.Known`). Hiding a cause properly is the knowledge kit's, in the second half.
+- **A held raid** [C]: the cause is read when the letter is written, from saved stores, so a raid held back and let go after a save and load
+  names the cause the world holds when it comes. No warning names a cause yet, so nothing needs saving with the hold.
+- **The account** (FA82's first half): `PhobosRaidAccount` on a new `GameComponent_PhobosOperations`, saved as `PhobosOperations_Accounts`,
+  five kept for each faction. Opened by the letter, joined by the raid's groups as they are made, closed when the last group ends: beaten off
+  (none left, some lost), left (none lost), or not known. **The words are kept as the letter said them** [A], as the game keeps its letters.
+  Room from the first, empty for now: a plan's number, its stages with their ticks, a commander. All keys pinned by
+  `tests/test_attack_reason_save_keys.py`.
+- **Where it shows** [A]: one line on the town's pane on the world map, its last raid on the colony. More is the owner's: card
+  `fa-raid-accounts-window` in `config/decisions.json` (the agent's lean: the colony's wars window's tooltip).
+- **No setting** [A]: FA83 is graded "None", as the town's line beside it has none.
+- **Cost**: once per raid letter, a look along short lists (the wrongs, the losses, the colony's world objects, its clients); once per group of
+  people made or ended on a map, a look along the few accounts. Nothing ticks.
+- **Test rows** 2558 to 2561.
+
 ## The tools that go with the kits
 
 A kit has a tool side, for every game, in phobos-modkit [A]. Honest data needs checking against a real world before any figure is trusted.
@@ -770,6 +813,8 @@ find them again.
 
 - **Since slice 1 (Framework 0.700.0), one list of facts is saved**, in the Framework's `GameComponent_PhobosKnowledge`, of plain numbers
   and Def names. No plan is saved yet.
+- **Since slice 2's first half (Framework 0.701.0), two short lists more**: the colony's own wrongs on the wars' store, and the raids' accounts on
+  `GameComponent_PhobosOperations`, which keeps room for a plan's number, its stages and a commander. A save from before starts both empty.
 - **When built: one list of plans and one list of facts**, both in the Framework, both of plain numbers and Def names, so a thing, a
   town or a faction that is gone leaves nothing to resolve.
 - **Removing the mods** mid-game would lose the plans and what factions know, and nothing else: no map thing, no pawn and no world

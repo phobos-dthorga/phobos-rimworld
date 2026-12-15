@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Why a raid came (Signals and Society 0.486.0; FA13, FA17, FA18). Each is said after "for" in the raid's letter. -->
+  <PhobosRadioAttackReason_War>the war between you</PhobosRadioAttackReason_War>
+  <PhobosRadioAttackReason_ClientTown>{TOWN}, which {CLIENT} took from them</PhobosRadioAttackReason_ClientTown>
+  <PhobosRadioAttackReason_ClientWar>their war with {CLIENT}</PhobosRadioAttackReason_ClientWar>
+  <PhobosRadioAttackReason_Hunger>food, as {TOWN} goes hungry</PhobosRadioAttackReason_Hunger>
+</LanguageData>

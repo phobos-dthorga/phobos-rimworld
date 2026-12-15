@@ -15,6 +15,23 @@ of docs/development/radar-and-air-defence.md); the owner's yes of 15 Dec 2026.
 - **Your client states never fire at your aircraft by mistake**: they keep your flights on their lists, even when their goodwill with
   you has fallen below an ally's.
 
+## [0.486.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.701.0. The first half of slice 2 of factions that plan their attacks
+(docs/development/faction-attacks.md, with the owner's go of 15 Dec 2026): this mod's reasons for a raid. The letters' words are
+agent-authored, held for the owner's review.
+
+### Added
+
+- **A raid's letter can name the war between you, your client state, or hunger as its cause**: a faction at war with you comes "for
+  the war between you", one whose town your client took, or that is at war with your client, says so, and a town in hard times you
+  have heard of on the Ledger comes for food. Only the weightiest reason is named, and nothing about the raid itself changes.
+
+### Save compatibility
+
+- **Raiders your missiles shoot down on their way in are remembered by their faction for a year**, and its next raid may come for
+  them. An older save starts with none remembered.
+
 ## [0.485.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing in play changes. Needs D'thorga Framework 0.700.0. Slice 1 of factions that plan their attacks

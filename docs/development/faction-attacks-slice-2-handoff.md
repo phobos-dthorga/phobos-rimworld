@@ -3,10 +3,10 @@
 **The owner asked for this** (15 Dec 2026): "Can slice 2 be worked on in unison?", answered by card with "The independent part now".
 The session "NPC faction vehicle attack research" wrote the design; this hand-off is for the session that builds this half.
 
-**Status (15 Dec 2026):** not started. **The owner gave the go for the first half of slice 2 only**: the part that does not need slice
-1's store. No code, Def, setting or test of it exists. No card waits. **Check first** for another session already at it:
-`python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and
-[the record's](faction-attacks.md) status line.
+**Status (15 Dec 2026):** done. The first half of slice 2 is built, in D'thorga Framework 0.701.0 and Signals and Society 0.486.0, by the
+session "Faction raid reasons and colony ledger"; what differs from this hand-off is in [the record's as-built section](faction-attacks.md#slice-2-first-half-as-built-15-dec-2026).
+No setting was added. One card waits: `fa-raid-accounts-window` (where the raids' accounts are shown). **The second half waits for the
+owner's go**; slice 3 waits for the owner's word.
 
 ## What this half is, in three lines
 
