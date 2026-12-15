@@ -105,8 +105,9 @@ Built 15 Dec 2026 on the owner's go, with the first part of [machine systems' sl
 | WR19 | **Parts by role**: engine block, crankshaft and alternator (items of ours, made at a machining table or the vehicle parts bench), radiator and governor (materials); Vanilla Vehicles Expanded's engine block (2), alternator (4) and radiator (2) stand in. Research `PhobosResearch_GeneratorHall` and `PhobosResearch_GeneratorHallLarge` on the D'thorga tab, which now always loads | the Defs, `ResearchTab.xml` |
 
 **The pictures** [O: the paid route]: two tries each of the hall, the large hall and a sheet of the three parts (openai, high, 1536 by
-1024; about US$0.29 of a US$3 cap), offered on the Companion's Picks page. Until the picks land the halls borrow the large radioisotope
-generator's picture and the parts the radioisotope cradle's, the owner's answer of 15 Dec 2026 ("Borrow ours, say so").
+1024; about US$0.29 of a US$3 cap), offered on the Companion's Picks page. They borrowed the large radioisotope generator's picture and the radioisotope cradle's (the
+owner's answer of 15 Dec 2026, "Borrow ours, say so") until **the owner's picks of 16 Dec 2026**: the hall's try 2, the large hall's
+try 2 and the parts sheet's try 1, cut apart, shipped in Framework 0.723.2 (the hall at 768 by 512, the large hall at 1152 by 768).
 
 ## Step 3 as built (Framework 0.723.0)
 

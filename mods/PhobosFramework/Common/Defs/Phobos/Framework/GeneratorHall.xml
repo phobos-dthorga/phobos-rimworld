@@ -47,10 +47,10 @@
     <label>generator hall</label>
     <description>A diesel engine coupled to a big alternator on one steel frame, with its radiator, fuel tank, exhaust stack and switch cabinet. It gives power enough for a whole colony while it has fuel, and burns less when little of its power is used. It burns chemfuel and other fuels by their energy: a weaker fuel goes faster.\n\nIt heats the room it stands in, so give it space or a way for the heat to leave. Its engine wears as it runs and needs its oil changed now and then at its hatch. Its large repairs, an overhaul once it is worn and new main bearings once they fail, are done by a team of builders who go inside it. Inside a running hall the noise is deafening.</description>
     <graphicData>
-      <!-- Borrowed: the large radioisotope generator's picture, until the owner picks the hall's own from its two tries (assets/phobos-framework/requests/generator-hall-paid.json). -->
-      <texPath>Phobos/Framework/Radioisotope/Watts1200</texPath>
+      <!-- The owner's pick of 16 Dec 2026, try 2 (assets/phobos-framework/requests/generator-hall-paid.json). -->
+      <texPath>Phobos/Framework/GeneratorHall/Hall</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(4,4)</drawSize>
+      <drawSize>(6,4)</drawSize>
       <damageData><rect>(0.2,0.2,5.6,3.6)</rect></damageData>
     </graphicData>
     <size>(6,4)</size>
@@ -131,10 +131,10 @@
     <label>large generator hall</label>
     <description>Two diesel engines and their alternators side by side on one steel frame, with a walkway between them, two radiators and a switchboard that sets them to share the load. It gives power enough for a large colony and its industry while it has fuel, and burns less when little of its power is used. It burns chemfuel and other fuels by their energy: a weaker fuel goes faster.\n\nIt heats the room it stands in a great deal, so give it space or a way for the heat to leave. Its engines wear as they run and need their oil changed now and then at its hatch. Its large repairs, an overhaul once they are worn and new main bearings once they fail, are done by a team of builders who go inside it. Inside a running hall the noise is deafening.</description>
     <graphicData>
-      <!-- Borrowed: the large radioisotope generator's picture, until the owner picks the large hall's own from its two tries (assets/phobos-framework/requests/generator-hall-paid.json). -->
-      <texPath>Phobos/Framework/Radioisotope/Watts1200</texPath>
+      <!-- The owner's pick of 16 Dec 2026, try 2 (assets/phobos-framework/requests/generator-hall-paid.json). -->
+      <texPath>Phobos/Framework/GeneratorHall/Station</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(6,6)</drawSize>
+      <drawSize>(9,6)</drawSize>
       <damageData><rect>(0.2,0.2,8.6,5.6)</rect></damageData>
     </graphicData>
     <size>(9,6)</size>
@@ -576,8 +576,7 @@
       <li>DThorga_VehicleParts</li>
     </tradeTags>
     <graphicData>
-      <!-- Borrowed: the radioisotope cradle's picture, until the owner picks each part's own (assets/phobos-framework/requests/generator-hall-paid.json). -->
-      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <!-- Each part names its own picture: the owner's pick of 16 Dec 2026, try 1 of the parts sheet, cut apart (assets/phobos-framework/requests/generator-hall-paid.json). -->
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
@@ -592,6 +591,9 @@
 
   <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
     <defName>PhobosFramework_GeneratorEngineBlock</defName>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Parts/EngineBlock</texPath>
+    </graphicData>
     <label>generator engine block</label>
     <description>The cast iron heart of a big stationary diesel: a block of cylinders with their heads and liners, bored and finished. A generator hall takes one for each engine.</description>
     <statBases>
@@ -620,6 +622,9 @@
 
   <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
     <defName>PhobosFramework_GeneratorCrankshaft</defName>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Parts/Crankshaft</texPath>
+    </graphicData>
     <label>generator crankshaft</label>
     <description>A long forged steel crankshaft, ground true, with its bearings: it turns the pistons' push into the spin that drives the alternator. A generator hall takes one for each engine.</description>
     <statBases>
@@ -648,6 +653,9 @@
 
   <ThingDef ParentName="PhobosFramework_GeneratorPartBase">
     <defName>PhobosFramework_GeneratorAlternator</defName>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Parts/Alternator</texPath>
+    </graphicData>
     <label>generator alternator</label>
     <description>A heavy alternator the size of a barrel: copper windings round a spinning field, which an engine turns to make a colony's power. A generator hall takes one for each engine.</description>
     <statBases>

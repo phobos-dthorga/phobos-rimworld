@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/EngineBlock.png",
+  "source": "assets/phobos-framework/generated/generator-hall-parts/generator-hall-parts-1.png",
+  "source_sha256": "7cc9cba98b96c1c7c3e603a97b36af344ca316095501815d23a7ae1e9096ed35",
+  "target_sha256": "099cb805a490ed4d984c8bc3c02f608a35a5e014aa2e20a2353f23b1458ebae8",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-16T03:03:46",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

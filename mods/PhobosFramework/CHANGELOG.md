@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.723.2] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's picks of 16 Dec 2026 on the Picks page: the hall's try 2, the large hall's try 2 and the parts
+sheet's try 1 (assets/phobos-framework/requests/generator-hall-paid.json), in place of the pictures they had borrowed. The pictures inside
+the hall are unchanged.
+
+### Fixed
+
+- **The generator halls and their engine blocks, crankshafts and alternators now have pictures of their own**: the engine, alternator,
+  radiator and switch cabinet seen from above (in the large hall, two sets with a walkway between), and each part as it lies in a
+  stockpile.
+
+### Save compatibility
+
+- Safe mid-game: only the pictures change.
+
 ## [0.723.1] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's ask of 16 Dec 2026, to give the vehicles the generator hall's lighter burn at a light load and so

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Parts/Crankshaft.png",
+  "source": "assets/phobos-framework/generated/generator-hall-parts/generator-hall-parts-1.png",
+  "source_sha256": "7cc9cba98b96c1c7c3e603a97b36af344ca316095501815d23a7ae1e9096ed35",
+  "target_sha256": "48badfa6c117de637beac6d769d778e59396adc1373057fc2c0a68abae8d93f9",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-16T03:03:46",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}
