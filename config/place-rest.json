@@ -1,0 +1,303 @@
+{
+  "about": "Places that sleep, PS12 and PS13 (docs/development/places-that-sleep.md; M4, read 16 Dec 2026 from the builds installed then, each mod's code summarised in our own words). Each mod's per-map work that a resting map's skipped map ticks do not reach, and how it stands down there: nothing (it does nothing for a resting map), harmless (it still runs, breaking nothing), tie-in (our own skip, named in 'skips', which src/PhobosFramework/Places must patch: tests/test_place_rest_table.py holds the two together), blocks (a place may not rest while the mod is active; none so far), or left-to-it (the mod rests its own maps, which ours never touch). Read the list again when one of these mods updates or a new mod patches Map.MapPreTick, Map.MapPostTick, Map.MapUpdate or TickManager.DoSingleTick (python scripts/query-patches.py who ...).",
+  "checked": "2026-12-16",
+  "harmonyRule": "Read in the installed Harmony for 1.7 (decompile 0Harmony-f33be852040f397a HarmonyLib/MethodCreator.cs:270-300 EmitPrefixes, MethodCreatorTools.cs:879 AffectsOriginal): once a prefix has set runOriginal false, every later prefix that returns bool (or otherwise affects the original) is skipped too; void prefixes and all postfixes and finalizers still run. So our skipping prefix on MapPreTick/MapPostTick/MapUpdate, run first, also silences the later bool prefixes of Custom Base Framework and Prison Labor on that map, while void prefixes (the four Dubs GridRegen prefixes) and every postfix still run.",
+  "mods": [
+    {
+      "mod": "Vanilla Expanded Framework",
+      "packageId": "oskarpotocki.vanillafactionsexpanded.core",
+      "target": "Verse.TickManager.DoSingleTick",
+      "patch": "VEF.Maps.VanillaExpandedFramework_DoSingleTick_Patch.Prefix/Postfix",
+      "kind": "prefix+postfix",
+      "what": "The prefix starts a stopwatch around the whole game tick. The postfix goes over every map in Find.Maps, takes its SpecialTerrainList map component (cached by map index) and calls TerrainUpdate, which ticks up to a sixth of that map's active-terrain instances each game tick. The time budget does not bind: TerrainUpdate's own stopwatch is never started, so the loop always runs to the one-sixth cap.",
+      "onRestingMap": "Keeps ticking the resting map's active terrain and writes to the map: heat push and temperature control change room temperatures, the healer heals pawns standing on it, self-clean removes filth, the power comps run, the fire spreader can start fires and the mote spawner (hot-spring fog) spawns motes with GenSpawn.Spawn. A spawned fire or mote registers on a tick list, so our RegisterThing net would wake the map again and again. A map with no active terrain costs one empty-count check.",
+      "standsDown": "tie-in",
+      "tieIn": "A prefix on VEF.Maps.SpecialTerrainList.TerrainUpdate(long) (instance method, found by name) that returns false when __instance.map rests (our flag; optionally also when Custom Base Framework's Ebenenruhe on that map says Ruht, since VEF ticks its resting levels too). Leave the DoSingleTick patch itself alone. SpecialTerrainList.MapComponentUpdate runs inside Map.MapUpdate and is already skipped with it.",
+      "read": "source at Vanilla-Expanded/VanillaExpandedFramework afb6a8f4 (17 Nov 2026) Source/VEF/Maps/ActiveTerrain/Patches.cs:9-42, SpecialTerrainList.cs:63-110, Comps/*.cs; confirmed against decompile of installed VEF.dll (K:/phobos-modkit/cache/decompiled/VEF-04e0b04e8e8f35b8) VEF.Maps/VanillaExpandedFramework_DoSingleTick_Patch.cs:20-38, SpecialTerrainList.cs:63-77, TerrainComp_MoteSpawner.cs:71",
+      "skips": "VEF.Maps.SpecialTerrainList:TerrainUpdate"
+    },
+    {
+      "mod": "Mid-saver Saver",
+      "packageId": "Owlchemist.MidSaverSaver",
+      "target": "Verse.TickManager.DoSingleTick",
+      "patch": "MidsaverSaver.CheckWorldObjects.Postfix",
+      "kind": "postfix",
+      "what": "When its 'fix corrupt world objects' setting is on, it runs one check of the world's objects on the next tick and then turns the setting off.",
+      "onRestingMap": "Nothing map-specific; a one-off world check, then one bool test per tick.",
+      "standsDown": "nothing",
+      "read": "decompile of installed 1.7/Assemblies/midsaversaver.dll (K:/phobos-modkit/cache/decompiled/midsaversaver-b165c0801aab1a85) MidsaverSaver/CheckWorldObjects.cs:11-25"
+    },
+    {
+      "mod": "Search and Rescue",
+      "packageId": "ch4acko3.searchandrescue",
+      "target": "Verse.TickManager.DoSingleTick",
+      "patch": "SearchAndRescue.EngineBenchmarkRandomScope.Prefix/Finalizer",
+      "kind": "prefix+finalizer",
+      "what": "Only while its engine benchmark runs, it pushes a fixed random seed before the tick and pops it after.",
+      "onRestingMap": "Nothing: no map is touched.",
+      "standsDown": "nothing",
+      "read": "source at CH4ACKO3/SearchAndRescue f44e40b Source/SearchAndRescue/Diagnostics/EngineBenchmarkDiagnostics.cs:293-305; same in .local/decompiled/SearchAndRescue-2026-11-17 SearchAndRescue/EngineBenchmarkRandomScope.cs:10-17"
+    },
+    {
+      "mod": "Bullet Sounds",
+      "packageId": "senilia.bulletsounds",
+      "target": "Verse.TickManager.DoSingleTick",
+      "patch": "Senilia.BulletSounds.TickManager_DoSingleTick_ExplosionDelay.Postfix",
+      "kind": "postfix",
+      "what": "Plays explosion sounds it delayed for distance, from one global queue, and ticks its sound diagnostics.",
+      "onRestingMap": "Nothing: the queue only fills from explosions, which a resting map does not make; distance is judged against the map in view.",
+      "standsDown": "nothing",
+      "read": "decompile of installed 1.7/Assemblies/BulletSound.dll (K:/phobos-modkit/cache/decompiled/BulletSound-26e420bd2691e050) Senilia.BulletSounds/TickManager_DoSingleTick_ExplosionDelay.cs:23-41, ExplosionReverbDelay.cs:40-123"
+    },
+    {
+      "mod": "Dubs Performance Analyzer",
+      "packageId": "Dubwise.DubsPerformanceAnalyzer.steam",
+      "target": "Verse.TickManager.DoSingleTick",
+      "patch": "Analyzer.Profiling.H_DoSingleTickUpdate.Prefix/Postfix",
+      "kind": "prefix+postfix",
+      "what": "Marks the profiler's phase and, when the Tick category is open, begins and ends a profiling update.",
+      "onRestingMap": "Nothing map-specific.",
+      "standsDown": "nothing",
+      "read": "decompile of installed 1.7/Assemblies/PerformanceAnalyzer.dll (K:/phobos-modkit/cache/decompiled/PerformanceAnalyzer-07b09f25a48bd434) Analyzer.Profiling/H_DoSingleTickUpdate.cs:7-24"
+    },
+    {
+      "mod": "Dubs Performance Analyzer",
+      "packageId": "Dubwise.DubsPerformanceAnalyzer.steam",
+      "target": "Verse.TickList.Tick",
+      "patch": "Analyzer.Profiling.H_TickListTick.Transpiler",
+      "kind": "transpiler",
+      "what": "Applied only when its 'things' tick entry is opened (ProfilePatch); it rewrites each call to Thing.DoTick inside TickList.Tick into a wrapper that times the call when active and otherwise just calls DoTick.",
+      "onRestingMap": "Nothing: it never touches the lists' contents, so things we lift off are simply not reached; a later prefix of ours on Thing.DoTick is still called through its wrapper.",
+      "standsDown": "nothing",
+      "read": "decompile PerformanceAnalyzer-07b09f25a48bd434 Analyzer.Profiling/H_TickListTick.cs:22-95"
+    },
+    {
+      "mod": "Frame Profiler Plus",
+      "packageId": "keyz.frameprofilerplus",
+      "target": "Verse.Thing.DoTick",
+      "patch": "FrameProfilerPlus.Ticks.ThingProbe.Prefix/Finalizer",
+      "kind": "prefix+finalizer",
+      "what": "Installed at start-up (TickProbes.Install from the mod's constructor) and permanent; the void prefix returns a timestamp only while a capture runs on the main thread, and the finalizer records the span per ThingDef.",
+      "onRestingMap": "Nothing: things off the lists are never DoTick'ed. A prefix+postfix of ours on Thing.DoTick, put in only while a profiler listens, would not clash: its prefix is void and keeps its own __state, its finalizer always runs and balances its depth counter even if a bool prefix skipped the original. The only effect is on measurement: whichever of the two prefixes runs first decides whether our patch's own time is counted inside its thing span.",
+      "standsDown": "nothing",
+      "read": "decompile of installed 1.7/Assemblies/FrameProfilerPlus.dll (K:/phobos-modkit/cache/decompiled/FrameProfilerPlus-1215e0e817206f39) FrameProfilerPlus.Ticks/ThingProbe.cs:10-21, TickProbes.cs:26-60, TickAggregator.cs:127-152"
+    },
+    {
+      "mod": "Custom Base Framework",
+      "packageId": "EvilEyeGuy.CustomBaseFramework",
+      "target": "Verse.Map.MapPreTick",
+      "patch": "CustomBaseFramework.Patch_CBFEbenenruheVorTick.Prefix",
+      "kind": "prefix",
+      "what": "Bool prefix. On pocket maps only, it calls the map's Ebenenruhe component: on a CBF level it decides every 250 ticks whether the level should rest (nobody there for 60,000 ticks), and on a resting level it checks each tick whether to wake (in view, or the count of things changed).",
+      "onRestingMap": "On our resting maps (never CBF levels) it returns true at once for a non-pocket map; if our prefix runs first it is skipped (Harmony rule). On its own levels, CBF must keep this check, so we must never return false for a CBF level: our skip would stop CBF from waking it.",
+      "standsDown": "left-to-it",
+      "read": "decompile of installed Bin/1.7/Assemblies/CustomBaseFramework.dll, 15 Dec 2026 build (K:/phobos-modkit/cache/decompiled/CustomBaseFramework-16b85d0c48316b5a) CustomBaseFramework/Patch_CBFEbenenruheVorTick.cs:10-25, Ebenenruhe.cs:97-128"
+    },
+    {
+      "mod": "VehicleRaid Framework",
+      "packageId": "gabrieel1482.raidvehicleframework",
+      "target": "Verse.Map.MapPreTick",
+      "patch": "VehicleRaidFramework.Patch_DelayedDutyRefreshTick.Postfix",
+      "kind": "postfix",
+      "what": "Every 30 ticks per map it runs three global ticks (a queue of delayed lord duty refreshes; two empty methods), and every 240 ticks VehicleNPCJobNudger.Tick(map), which ends the idle or combat-wait job of every hostile vehicle in a vehicle raid's search-and-destroy toil on that map.",
+      "onRestingMap": "Still runs (postfix). The global queue is harmless (its entries are made when a raid lord arrives, which wakes the map, and expire 180 to 360 ticks later). The nudger writes to the resting map if a vehicle raid sits on it when it rests (a raid that arrived and stayed after the player left): it ends jobs of frozen vehicles every 240 ticks.",
+      "standsDown": "tie-in",
+      "tieIn": "A prefix on VehicleRaidFramework.VehicleNPCJobNudger.Tick(Map) (public static) returning false when that map rests. The rest of the postfix may run.",
+      "read": "decompile of installed 1.7/Assemblies/VehicleRaidFramework.dll (K:/phobos-modkit/cache/decompiled/VehicleRaidFramework-7baf61ff2c580778) VehicleRaidFramework/Patch_DelayedDutyRefreshTick.cs:10-22, VehicleNPCJobNudger.cs:15-35, DelayedDutyRefresh.cs (Tick); LordAirdropLanding.Tick and VRF_SiegeDropBehavior.Tick are empty",
+      "skips": "VehicleRaidFramework.VehicleNPCJobNudger:Tick"
+    },
+    {
+      "mod": "VehicleRaid Framework",
+      "packageId": "gabrieel1482.raidvehicleframework",
+      "target": "Verse.Map.MapPreTick",
+      "patch": "VehicleRaidFramework.Patch_LogPeriodicStateDump.Postfix",
+      "kind": "postfix",
+      "what": "Only when its debug log is on, every 500 ticks per map, it writes a text dump of any vehicle raid lords on that map.",
+      "onRestingMap": "Reads only, and only with its log on: a lords scan every 500 ticks.",
+      "standsDown": "harmless",
+      "read": "decompile VehicleRaidFramework-1.7-2026-11-28 (and current build) VehicleRaidFramework/Patch_LogPeriodicStateDump.cs:19-53"
+    },
+    {
+      "mod": "Quiet Wonders",
+      "packageId": "choco.quietwonders",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "QuietWonders.Patch_MapPostTick.Postfix",
+      "kind": "postfix",
+      "what": "Every 60 ticks per map, reads the map's weather, sun and temperature and updates its own per-map wetness and icicle values (25 snow samples); counts ticks for its ledger only for the map in view.",
+      "onRestingMap": "Still runs; writes only its own static dictionaries keyed by map ID, never the map. The weather it reads is frozen while the map rests, so its wetness drifts toward that frozen weather. Cost: one environment read plus 25 cell samples per resting map every 60 ticks.",
+      "standsDown": "harmless",
+      "tieIn": "Optional only: a prefix on QuietWonders.QWEffects.Tick(Map) returning false on a resting map would save that small cost.",
+      "read": "decompile of installed Assemblies/QuietWonders.dll (K:/phobos-modkit/cache/decompiled/QuietWonders-63925556dee7d931) QuietWonders/Patch_MapPostTick.cs:10-21, QWEffects.cs:246-272, 896-909, QWIcicles.cs:116-169, QWLedger.cs:139-145"
+    },
+    {
+      "mod": "Quiet Wonders",
+      "packageId": "choco.quietwonders",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "QuietWonders.Patch_MapUpdate.Postfix",
+      "kind": "postfix",
+      "what": "Each frame per map: a global roof-gap rain sync, then its view bands, effects, sounds and fifteen kinds of drawing, and a ledger save once a minute.",
+      "onRestingMap": "Every map-taking step returns at once unless the map is Find.CurrentMap (checked in QWBands.Update, QWEffects.Frame, QWSound.Flush and each Draw); a resting map is never the current map. The roof sync marks every map's roof mesh dirty only when its setting flips.",
+      "standsDown": "nothing",
+      "read": "decompile QuietWonders-63925556dee7d931 QuietWonders/Patch_MapUpdate.cs:10-139, QWBands.cs:165-170, QWSound.cs:134-141, QWEffects.cs:274-279, QWRoofGapRain.cs:37-52, and the first lines of each Draw"
+    },
+    {
+      "mod": "RimWorld: Living Waters",
+      "packageId": "patrickschwarzer.rivers",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "RimWorldRivers.Patch_Map_MapPostTick_Drift.Postfix",
+      "kind": "postfix",
+      "what": "Calls RiverDrift.Tick(map): every 150 and 400 ticks it walks every haulable thing on the map and moves floating items downstream or ashore by setting Thing.Position.",
+      "onRestingMap": "Still runs and writes to the resting map: items keep drifting down rivers and washing ashore while everything else stands still, at the cost of a walk over all haulables every 150 ticks. No error and no tick-list registration (it sets Position, it does not respawn).",
+      "standsDown": "tie-in",
+      "tieIn": "A prefix on RimWorldRivers.RiverDrift.Tick(Map) (public static) returning false when that map rests.",
+      "read": "decompile of installed 1.7/Assemblies/RimWorldRivers.dll (K:/phobos-modkit/cache/decompiled/RimWorldRivers-4afd9a91606d1060) RimWorldRivers/Patch_Map_MapPostTick_Drift.cs:12-27, RiverDrift.cs:34 (Tick), StepDownstream, Ashore, Move (thing.Position = to)",
+      "skips": "RimWorldRivers.RiverDrift:Tick"
+    },
+    {
+      "mod": "RimWorld: Waves",
+      "packageId": "patrickschwarzer.waves",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "RimWorldWaves.Patch_Map_MapPostTick.Postfix",
+      "kind": "postfix",
+      "what": "Calls Swimming.Tick(map): every 60 ticks swim limits (hypothermia, rest drain, drowning downed pawns in deep water after 2,500 ticks with Pawn.Kill), every 90 ticks it sends pawns in deep water ashore with a new Goto job, every 400 ticks it drifts floating items and downed pawns at sea.",
+      "onRestingMap": "Still runs and acts on frozen pawns: a downed pawn in deep water on a resting map keeps losing rest, gains hypothermia and drowns, with a death message; a pawn can be given a job it never carries out. The corpse that Kill spawns registers on a tick list, so our net would wake the map after the death. This is the worst case found.",
+      "standsDown": "tie-in",
+      "tieIn": "A prefix on RimWorldWaves.Swimming.Tick(Map) (public static) returning false when that map rests.",
+      "read": "decompile of installed 1.7/Assemblies/RimWorldWaves.dll (K:/phobos-modkit/cache/decompiled/RimWorldWaves-d1e505b542201c55) RimWorldWaves/Patch_Map_MapPostTick.cs, Swimming.cs:437-455 (Tick), :551 (Kill); Limits/SendAshore/Drift read in .local/decompiled/Waves-1.7-2026-11-27 RimWorldWaves/Swimming.cs:539-677 (same logic, decompiler style only differs)",
+      "skips": "RimWorldWaves.Swimming:Tick"
+    },
+    {
+      "mod": "Custom Base Framework",
+      "packageId": "EvilEyeGuy.CustomBaseFramework",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "CustomBaseFramework.Patch_CBFEbenenruheNachTick.Prefix",
+      "kind": "prefix",
+      "what": "Bool prefix: on a pocket map whose Ebenenruhe says Ruht, it skips the post-tick.",
+      "onRestingMap": "Returns true for any non-pocket map; skipped entirely if our prefix ran first. On its own levels it is the skip.",
+      "standsDown": "left-to-it",
+      "read": "decompile CustomBaseFramework-16b85d0c48316b5a CustomBaseFramework/Patch_CBFEbenenruheNachTick.cs:9-21"
+    },
+    {
+      "mod": "Smooth Terrain",
+      "packageId": "ChaoticEnrico.SmoothTerrain",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "ChaoticEnrico.SmoothTerrain.Map_MapPostTick_Patch.Postfix",
+      "kind": "postfix",
+      "what": "In the Legacy assembly (loaded because oels.nanamefloors is active): every 60 ticks per map, if terrain changed on that map at least 600 ticks ago, it repairs the smoothed corners around those cells.",
+      "onRestingMap": "Its queue for a map fills only when terrain changes there; a resting map's terrain does not change (once VEF's active terrain is tied in), so after any queue left at rest time empties, one hash check and a dictionary miss every 60 ticks.",
+      "standsDown": "harmless",
+      "read": "decompile of installed Legacy/Assemblies/SmoothTerrain.Legacy.dll (K:/phobos-modkit/cache/decompiled/SmoothTerrain.Legacy-753e9857dc751f6a) ChaoticEnrico.SmoothTerrain/Map_MapPostTick_Patch.cs:9-12, LandscapeChanges.cs:135-181; LoadFolders.xml loads Legacy only with oels.nanamefloors"
+    },
+    {
+      "mod": "Prison Labor",
+      "packageId": "avius.prisonlabor",
+      "target": "Verse.Map.MapPostTick",
+      "patch": "PrisonLabor.HarmonyPatches.Triggers.InsiprationTracker.Prefix",
+      "kind": "prefix",
+      "what": "Bool prefix that always returns true; it calls InspirationTracker.Calculate(map), which on its interval measures distances between free colonists and prisoners of the colony in the same room and stores inspiration values.",
+      "onRestingMap": "Skipped if our prefix runs first (it returns bool). If it ran anyway it returns at once: a resting map has no free colonists and Calculate needs both colonists and prisoners. Only effect: its shared interval counter counts fewer map calls.",
+      "standsDown": "nothing",
+      "read": "decompile .local/decompiled/PrisonLabor-1.7 PrisonLabor.HarmonyPatches/Triggers.cs:46-55, PrisonLabor.Core.Trackers/InspirationTracker.cs:41-121 (installed 1.7 build decompiled again to K:/phobos-modkit/cache/decompiled/PrisonLabor-01de4245f8390f2b)"
+    },
+    {
+      "mod": "Dubs Bad Hygiene",
+      "packageId": "Dubwise.DubsBadHygiene",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "DubsBadHygiene.Patches.HarmonyPatches_Plumbing.GridRegen_Prefix",
+      "kind": "prefix",
+      "what": "Void prefix: rebuilds the map's pipe nets that are marked dirty.",
+      "onRestingMap": "Still runs (void prefixes are not skipped). Nothing on a resting map marks a net dirty, so a loop over a few flags each frame; if something did change, it keeps the nets right for waking.",
+      "standsDown": "harmless",
+      "read": "decompile .local/decompiled/DBH-1.7 DubsBadHygiene.Patches/HarmonyPatches_Plumbing.cs:58-61, DubsBadHygiene/HygienePipeMapComp.cs:112-135"
+    },
+    {
+      "mod": "Dubs Rimatomics",
+      "packageId": "Dubwise.Rimatomics",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "Rimatomics.Harmony_GridRegen.Prefix",
+      "kind": "prefix",
+      "what": "Void prefix: rebuilds dirty pipe grids.",
+      "onRestingMap": "As Dubs Bad Hygiene: a few flag checks a frame.",
+      "standsDown": "harmless",
+      "read": "decompile .local/decompiled/Rimatomics-1.7 Rimatomics/Harmony_GridRegen.cs:9-12, UniversalPipeMapComp.cs:55-64"
+    },
+    {
+      "mod": "Rimefeller",
+      "packageId": "Dubwise.Rimefeller",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "Rimefeller.Harmony_GridRegen.Prefix",
+      "kind": "prefix",
+      "what": "Void prefix: rebuilds dirty pipe grids.",
+      "onRestingMap": "As Dubs Bad Hygiene.",
+      "standsDown": "harmless",
+      "read": "decompile .local/decompiled/Rimefeller Rimefeller/Harmony_GridRegen.cs:9-12, UniversalPipeMapComp.cs:55-64"
+    },
+    {
+      "mod": "Dubs Central Heating",
+      "packageId": "Dubwise.DubsCentralHeating",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "DubsCentralHeating.Patches.HarmonyPatches_Plumbing.GridRegen_Prefix",
+      "kind": "prefix",
+      "what": "Void prefix (patched by hand at start-up): rebuilds dirty pipe nets.",
+      "onRestingMap": "As Dubs Bad Hygiene.",
+      "standsDown": "harmless",
+      "read": "decompile of installed 1.7/Assemblies/DubsCentralHeating.dll (K:/phobos-modkit/cache/decompiled/DubsCentralHeating-af476b70f2c15662) DubsCentralHeating.Patches/HarmonyPatches_Plumbing.cs:55-66, DubsCentralHeating/HygienePipeMapComp.cs:155-176"
+    },
+    {
+      "mod": "Custom Base Framework",
+      "packageId": "EvilEyeGuy.CustomBaseFramework",
+      "target": "Verse.Map.MapUpdate",
+      "patch": "CustomBaseFramework.Patch_CBFEbenenruheUpdate.Prefix",
+      "kind": "prefix",
+      "what": "Bool prefix: on a resting CBF level it skips the frame update unless it should wake (in view, or the thing count changed), in which case it wakes the level.",
+      "onRestingMap": "Returns true for non-pocket maps; skipped if ours ran first.",
+      "standsDown": "left-to-it",
+      "read": "decompile CustomBaseFramework-16b85d0c48316b5a CustomBaseFramework/Patch_CBFEbenenruheUpdate.cs:9-24, Ebenenruhe.cs:130-156"
+    }
+  ],
+  "customBaseFramework": {
+    "how it rests": "A MapComponent, CustomBaseFramework.Ebenenruhe, is on every map but acts only on pocket maps built by a CBF map generator (IstEbene: map.IsPocketMap and Ortsregie.IstCBFGenerator(map.generatorDef), true when any genStep's class comes from CBF's assembly). From its MapPreTick prefix, every 250 ticks it checks whether anyone is there: the level in view, or any spawned pawn of the player's faction or prisoner of the colony on the level, on the pocket map it came from, or on a pocket map below it. If nobody has been there for Frist = 60,000 ticks it rests the level (Einschlafen): it counts how often each of the level's spawned things sits in the three tick lists' buckets and pending-register lists (minus the pending-deregister list), calls TickManager.DeRegisterAllTickabilityFor that many times for each, sets ruht, remembers listerThings.AllThings.Count, and logs how many things and how many ms. While resting, its MapPreTick, MapPostTick and MapUpdate bool prefixes return false. It wakes (Wecken) when the level is Find.CurrentMap or the thing count differs from the one remembered: it registers again every spawned, undestroyed thing whose def ticks (or that is an IThingHolder) and is no longer on a list. It has no incident hook; an incident on a level would land on it while frozen until the spawned raiders change the thing count, which wakes it within the frame. Brennerruhe is separate: while any CBF-generated map exists it puts a bool prefix on CompRefuelable.CompTick that stops fuel burning for non-player, non-turret refuelables on CBF maps. Stromruhe is also separate: prefixes and postfixes on CompPowerTrader keep a CBF site's non-player buildings powered at no draw (defences excepted), and unpowered once the settlement is destroyed. Neither rests a map.",
+    "what it stores": "Ebenenruhe saves two values with the map: cbfRestSeen (the last tick anyone was there) and cbfResting (bool). Its thing count and level flag are not saved.",
+    "reRestsAfterLoad": true,
+    "reRestsAfterLoadHow": "Ebenenruhe.FinalizeInit: if cbfResting was saved true, it clears the flag and calls Einschlafen again ('after loading'), since the tick lists are rebuilt on load.",
+    "how to tell its maps by name": "A level it may rest: map.IsPocketMap and the map has a component whose GetType().FullName is 'CustomBaseFramework.Ebenenruhe' whose public bool property 'IstEbene' is true (read by reflection; or test the generator yourself: map.generatorDef.genSteps has a genStep whose class's Namespace is 'CustomBaseFramework' / Assembly name 'CustomBaseFramework'). One it rests now: the same component's public bool property 'Ruht' (backed by the private field 'ruht'). Rule for us: never rest a map whose Ebenenruhe says IstEbene; never return false from our skips for such a map (our bool prefix running first would silence CBF's own wake check). Any CBF-generated map (surface sites too) is also where Brennerruhe and Stromruhe act, but they do not conflict with resting.",
+    "read": "decompile of installed Bin/1.7/Assemblies/CustomBaseFramework.dll, file dated 15 Dec 2026 (K:/phobos-modkit/cache/decompiled/CustomBaseFramework-16b85d0c48316b5a): CustomBaseFramework/Ebenenruhe.cs:11-349, Patch_CBFEbenenruhe*.cs, Ortsregie.cs:190-225, Brennerruhe.cs:25-105, Brennerwache.cs, Stromruhe.cs, StromruheSetzen.cs, StromruheStart.cs. The older .local/decompiled/CustomBaseFramework-1.7 (27 Oct 2026) predates Ebenenruhe and holds none of it."
+  },
+  "otherPatches": [
+    {
+      "target": "Verse.TickList.RegisterThing",
+      "mods": "none",
+      "matters": "Free for our wake-net postfix. Custom Base Framework's own resting and waking go through TickManager.RegisterAllTickabilityFor/DeRegisterAllTickabilityFor and so through this method for its levels: our postfix must ignore maps we do not rest, and must ignore our own re-registration while we wake a map."
+    },
+    {
+      "target": "Verse.TickList.DeregisterThing",
+      "mods": "none",
+      "matters": "Free."
+    },
+    {
+      "target": "Verse.TickList.RemoveWhere",
+      "mods": "none",
+      "matters": "Free."
+    },
+    {
+      "target": "Verse.TickManager.RegisterAllTickabilityFor / DeRegisterAllTickabilityFor",
+      "mods": "none",
+      "matters": "Free; CBF calls them."
+    },
+    {
+      "target": "RimWorld.IncidentWorker.TryExecute",
+      "mods": "Vanilla Expanded Framework (bool prefix: cancels big threats when the colony is under its storyteller's population floor), Fortified Features Framework (two bool prefixes: Patch_IncidentWork RETARGETS parms.target to the map of a signal tower for that incident; Patch_IncidentWorkerForDevice lets a shielding device on the target map absorb it), The Dead Man's Switch (prefix), UI Rethemed History and Notifications (prefix/postfix/finalizer), DMS Legion (postfix)",
+      "matters": "Yes. Our wake must read parms.target after Fortified's retarget, so it must run late: a bool prefix that always returns true, at Priority.Last. Being bool, Harmony skips it when an earlier prefix has cancelled the incident (VEF's threat floor, a shield), so a cancelled incident does not wake the map; a void prefix would also run but wake for nothing. Fortified can aim an incident at a map holding a signal tower, which may be a resting map: the Last prefix catches that."
+    },
+    {
+      "target": "Verse.Game.CurrentMap (setter)",
+      "mods": "Choose Where To Land (void prefix: cancels its own landing-spot targeting when the view moves to another map), TD Enhancement Pack - Continued (postfix: resets overlays)",
+      "matters": "No: neither changes the value nor skips. A postfix of ours on the setter (or a per-frame check of Find.CurrentMap, as CBF does) is safe."
+    },
+    {
+      "target": "RimWorld.Planet.CaravanEnterMapUtility.Enter",
+      "mods": "Giddy-Up 2 - Continued (transpiler), Simple sidearms (prefix/postfix), Use Bedrolls - Continued (prefix), VehicleRaid Framework (prefix: pending vehicle budget)",
+      "matters": "None may skip. The caravan's pawns are spawned inside Enter, so our RegisterThing net wakes the map anyway; a Priority.First prefix of ours that wakes the map first is cleaner, so the others' patches and the arriving pawns meet an awake map."
+    }
+  ]
+}

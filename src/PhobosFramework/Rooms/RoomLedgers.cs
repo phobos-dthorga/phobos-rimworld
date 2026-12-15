@@ -43,10 +43,13 @@ public static class RoomLedgers
         return (labour != null && pawn.health.hediffSet.HasHediff(labour)) || (pushing != null && pawn.health.hediffSet.HasHediff(pushing));
     }
 
-    /// <summary>Why the room open as this map may not close now, or null (RL5). Abandoning waits for nothing.</summary>
-    public static string? CloseRefusal(Map map, bool abandoning = false)
+    /// <summary>
+    /// RL5's counts on a map, but for things that may not be lifted (none here: a room adds them itself): fires, hostiles who can still fight,
+    /// mental breaks, operations and births. One count for rooms that close and places that rest (Framework 0.726.0), so both wait for the
+    /// same things.
+    /// </summary>
+    public static CloseFacts Facts(Map map)
     {
-        if (abandoning) return null;
         int hostiles = 0, breaks = 0, operations = 0, births = 0;
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
         {
@@ -55,8 +58,15 @@ public static class RoomLedgers
             if (pawn.CurJobDef == JobDefOf.DoBill && pawn.CurJob?.targetA.Thing is Pawn) operations++;
             if (GivingBirth(pawn)) births++;
         }
+        return new CloseFacts(map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count, hostiles, breaks, operations, births, Unliftable: 0);
+    }
+
+    /// <summary>Why the room open as this map may not close now, or null (RL5). Abandoning waits for nothing.</summary>
+    public static string? CloseRefusal(Map map, bool abandoning = false)
+    {
+        if (abandoning) return null;
         Thing? unliftable = map.listerThings.AllThings.FirstOrDefault(static thing => Choose(thing) == LiftChoice.Refuse);
-        var facts = new CloseFacts(map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count, hostiles, breaks, operations, births, unliftable == null ? 0 : 1);
+        CloseFacts facts = Facts(map) with { Unliftable = unliftable == null ? 0 : 1 };
         return RoomLedgerRule.Wait(facts) switch
         {
             CloseWait.Fire => "PhobosRooms_WaitFire".Translate().Resolve(),

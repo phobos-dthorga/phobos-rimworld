@@ -523,6 +523,28 @@
       "fault": "closed == True and map != None",
       "says": "room {key} of {host} is closed and still names {map}",
       "why": "Rooms that close, RL9: closing removes the room's map only after everything is held, and forgets it. A closed room naming a map means the map was kept, or the room was opened again without being marked open: either way two places may hold its things."
+    },
+    {
+      "id": "place-resting-has-map",
+      "title": "A resting place names a map the save holds",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Places.GameComponent_PhobosPlaces", "list": "PhobosPlaces_Places"},
+      "read": {"map": "PhobosPlace_Map", "depth": "PhobosPlace_Depth"},
+      "when": "depth == \"Resting\"",
+      "fault": "not contains(maps, map)",
+      "says": "a resting place names map {map}, which the save does not hold",
+      "why": "Places that sleep, PS15 (docs/development/places-that-sleep.md): a resting place keeps its map, and a load rests it again from this record. A record whose map is gone means the map was removed while it rested and the record was not forgotten; the load drops it with a warning, but the save should never have held it."
+    },
+    {
+      "id": "place-asleep-no-map",
+      "title": "A sleeping place's map is gone",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Places.GameComponent_PhobosPlaces", "list": "PhobosPlaces_Places"},
+      "read": {"map": "PhobosPlace_Map", "depth": "PhobosPlace_Depth"},
+      "when": "depth == \"Asleep\"",
+      "fault": "contains(maps, map)",
+      "says": "a sleeping place still has its map {map}",
+      "why": "Places that sleep, PS5 and PS15: a place that sleeps is kept as a ledger and its map removed, so a sleeping place whose map is still there could be both played and settled. Slice 1 never puts a place to sleep, so any sleeping record at all is worth a look."
     }
   ]
 }

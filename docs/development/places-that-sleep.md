@@ -1,7 +1,8 @@
 # Places that sleep (16 Dec 2026)
 
-**Status (16 Dec 2026):** the per-map timer (M1) is built (Framework 0.725.0); the first slice, rest in place, has the owner's go (16 Dec
-2026: "M1 + M4, then build") and is under way; nothing else is built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+**Status (16 Dec 2026):** the per-map timer (M1) is built (Framework 0.725.0), and **the first slice, rest in place, is built**
+(Framework 0.726.0, on the owner's go of 16 Dec 2026: "M1 + M4, then build"; [what slice 1 built](#what-slice-1-built)). M4 is read
+(`config/place-rest.json`) and M3 is a debug action. Settling up (PS7 to PS9) and sleep (PS10) are not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
 never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
 [below](#what-is-still-to-measure)).
 
@@ -192,12 +193,30 @@ question]; nothing of it is read yet.
 | --- | --- | --- |
 | M1 | **Each map's own ticking time**, so a recording shows the second map's share | **Built** (Framework 0.725.0): the game meter's `rimworld.map.ms`, each map's things, two map ticks and frame update, timed only while a recording listens. The kit's `perf.py report` does not show it yet; each recording's index holds it by map |
 | M2 | **A recording on the owner's save with a second map open and nobody there, and one minutes after it has gone**, compared with `perf.py compare` | **The owner's yes before anything attaches to the running game**, and a save first |
-| M3 | How long resting and waking take on the owner's encounter map and on a home-sized map | A debug action of the first slice, on a copy of the owner's save through `game-runs.py` |
-| M4 | Each mod of PS12's list, read | `query-code.py` and each mod's public source, before the build |
+| M3 | How long resting and waking take on the owner's encounter map and on a home-sized map | **The debug action is built** (Framework 0.726.0, row 2601); its figures wait for a run on a copy of the owner's save |
+| M4 | Each mod of PS12's list, read | **Done** (16 Dec 2026): `config/place-rest.json`, from the builds installed that day |
+
+## What slice 1 built
+
+Framework 0.726.0, 16 Dec 2026: PS1 to PS6, PS11 in part, PS13 to PS16. Test rows 2597 to 2601.
+
+| Part | Where | Notes |
+| --- | --- | --- |
+| The rule (PS1, PS3, PS5) | `src/PhobosFramework/Rules/PlaceRestRule.cs`, tests in `PlaceRestRuleTests.cs` | RL5's reasons come from `RoomLedgerRule.Wait`, never a copy [C] |
+| Rest and wake (PS2, PS4) | `src/PhobosFramework/Places/PlaceRest.cs`, `PlaceRestPatches.cs` | Things off and back on the three tick lists; the two map ticks and the frame update skipped; wakes on looking, an incident (prefix last, after Fortified's retarget), and any thing registered for the map. Patches go in only while a place rests [A] |
+| Other mods (PS12, PS13) | `config/place-rest.json`, `OtherModsRest.cs`, `tests/test_place_rest_table.py` | Four tie-ins by name (VEF terrain, Waves swimming, Living Waters drift, VehicleRaid nudger); Custom Base Framework's pocket levels left to it; none blocks [C, read 16 Dec 2026] |
+| What the player sees (PS14) | `PlaceButtons.cs`, `Keyed/PhobosPlaces.xml`, icons `UI/Places/PlaceRest` and `PlaceWake` | The two orders and the world-map pane's line. **The map tab's line and the days of food are not built** [A]: the days of food need the census (RL4), which slice 2 brings |
+| Saves (PS15, PS16) | `GameComponent_PhobosPlaces.cs`, `config/checks.json` (`place-resting-has-map`, `place-asleep-no-map`) | Rested again after a load; a Custom Base Framework map or a missing map is dropped |
+| The round trip (PS11, M3) | the dev action **Places: rest and wake this map, timed** | Counts the things that went off and came back and times both. **RL8's full print is not taken yet** [A]: nothing changes while a place rests in slice 1, so the count is the check that matters now |
+| The setting | **Quiet places rest by themselves** (General, Performance), on | PS3's "by itself" |
+
+**The census is not kept while a place rests** [A]: in slice 1 nothing is settled at waking, so counting the stores would cost time for
+nothing; slice 2 takes it at rest.
 
 ## Settings with their risk [A]
 
-Grades are the agent's proposals until the owner confirms them. **No setting exists yet**; the owner is told of each when it is added.
+Grades are the agent's proposals until the owner confirms them. **One setting exists** (Framework 0.726.0): the first row, **Quiet places
+rest by themselves**.
 
 | Behaviour | What can be lost, and how it is seen coming | Grade | Starts |
 | --- | --- | --- | --- |

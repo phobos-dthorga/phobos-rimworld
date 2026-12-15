@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.725.0, built 16 December 2026 for House D'thorga.
+Version 0.726.0, built 16 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -30,6 +30,9 @@ Version 0.725.0, built 16 December 2026 for House D'thorga.
   drivetrains work** (**Drivetrain shown, speeds unchanged** keeps every vehicle at its author's speed); the rule for an aircraft
   too heavy or too hot to lift off; and, for steam locomotives, **Boiler explosions** and **Realistic feed water**. The reasons
   are in [Getting started](../../docs/player-guide/getting-started.md#settings-to-decide-before-a-colony).
+- **A place you are not using can rest** (select it on the world map, **Let this place rest**): everything there stands still until
+  you look at it, press **Wake**, or something happens or arrives there. Quiet places rest by themselves after a day unless you turn
+  off **Quiet places rest by themselves** (General, Performance).
 - **Safe to add to a running colony.** It saves the carbon monoxide in rooms and the care choices you set; a save without it loads
   with no gas.
 - **Before removing it** (after the mods that need it): if vehicles used the systems, load the colony, press **Remove the added
@@ -171,6 +174,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
 | General | Duplicates notice who they are | With Anomaly: a copied person is glad of papers of their own, shaken to see their own papers on a hostile copy, and lost when another of them dies; with Signals and Society, their pen pals may get letters from both. Off: none of these, though the cards still show who is the copy. Shown only with Anomaly | On |
 | General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about, and then looks through all the thing has. This gives the same answer without the lock, and without the looking for each feature no mod builds on, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
+| General | Quiet places rest by themselves | A place none of your people have been to for a day, a home as well as any other, rests by itself: everything there stands still and costs nothing until you look at it, something happens there or someone arrives. Off: a place rests only when you press **Let this place rest** on the world map | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Signals and Society does | 1,000 |
 | General | Promises by mail can be broken | A reply may promise something by a day: goods, or a visit. On: a promise whose day passes unkept lets people down for a few days, and the place trusts you a stage less. Off: it simply ends, with nothing lost | On |

@@ -4,6 +4,39 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.726.0] - 2026-12-16 - Draft
+
+One setting is new: **Quiet places rest by themselves** (General, Performance; on by default). The first slice of
+docs/development/places-that-sleep.md, rest in place (PS1 to PS6, PS11, PS13 to PS16), on the owner's go of 16 Dec 2026 ("M1 + M4, then
+build") and their six answers: rest first, homes rest and never sleep, rest by order and by itself after a day with none of their people
+there. Which other mods' per-map work needed a tie-in was read from the mods installed that day (M4, config/place-rest.json).
+
+### Added
+
+- **A place you are not using can rest, and costs nothing while it does.** Select a place of yours on the world map and press **Let this
+  place rest**: everything there stands still, people, plants, fires and machines, until you press **Wake**, look at it, something happens
+  there or something arrives. The button is greyed with the reason while it may not rest: a fire, a fight, a mental break, an operation, a
+  birth, drafted people, a caravan forming or on its way, or people gathered for a ritual or a party.
+- A place none of your people have been to for a day rests by itself, a home as well as any other, unless you turn off **Quiet places
+  rest by themselves**. A resting place says since when on the world map's pane, and stays resting through a save and load.
+- In dev mode, **Places: rest and wake this map, timed** (D'thorga) says how long resting and waking the map in view take, and how many
+  things it holds.
+
+### For modders
+
+- For modders: a resting map's things are taken off the three tick lists and put back on waking, and its MapPreTick, MapPostTick and
+  MapUpdate are skipped, through patches that go in only while a place rests. Anything that registers on the tick lists for a resting
+  map wakes it (TickList.RegisterThing), as does any incident aimed at it (IncidentWorker.TryExecute, last). Phobos.Framework.Places.PlaceRest
+  (IsResting, TryRest, Wake) is the service; the game-free PlaceRestRule decides, sharing RoomLedgerRule.Wait's reasons. Tie-ins by name
+  skip the per-map work of four mods on a resting map: Vanilla Expanded Framework's special terrain, RimWorld: Waves' swimming, RimWorld:
+  Living Waters' river drift and VehicleRaid Framework's job nudger. Custom Base Framework's pocket levels rest in their own way and are
+  left to it. Two save checks hold the record to the save's maps.
+
+### Save compatibility
+
+- Safe to add. Resting places are saved in a game component, and rested again when the save loads. Safe to remove: wake each resting
+  place first if you like, but it is not needed: the game puts every thing back on its tick list when a save loads, so without
+  this mod a resting place simply carries on.
 ## [0.725.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Measurement M1 of docs/development/places-that-sleep.md, and the second half of the owner's answer to the

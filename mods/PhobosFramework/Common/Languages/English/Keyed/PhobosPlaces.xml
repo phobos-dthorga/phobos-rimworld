@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Places that rest (Framework 0.726.0; docs/development/places-that-sleep.md, slice 1): the two orders on the world map, why a place
+       waits to rest, what resting and waking did, and the line on a resting place. -->
+  <PhobosPlaces_Rest>Let this place rest</PhobosPlaces_Rest>
+  <PhobosPlaces_RestDesc>Pause this place until you need it again. Nothing there costs time while it rests, and nothing there changes: people, plants, fires and machines all stand still where they are. It wakes by itself when you look at it, when something happens there, or when someone or something arrives.</PhobosPlaces_RestDesc>
+  <PhobosPlaces_Wake>Wake</PhobosPlaces_Wake>
+  <PhobosPlaces_WakeDesc>Wake this place: everything there carries on from where it stood still.</PhobosPlaces_WakeDesc>
+  <PhobosPlaces_RestingLine>Resting since {SINCE}. Everything here stands still until it wakes.</PhobosPlaces_RestingLine>
+  <PhobosPlaces_RestingLineByItself>Resting by itself since {SINCE}, as none of your people had been here for a while. Everything here stands still until it wakes.</PhobosPlaces_RestingLineByItself>
+
+  <PhobosPlaces_WaitAlreadyResting>This place is already resting.</PhobosPlaces_WaitAlreadyResting>
+  <PhobosPlaces_WaitOtherModsMap>This place rests in its own way, when nobody is in it.</PhobosPlaces_WaitOtherModsMap>
+  <PhobosPlaces_WaitInView>You are looking at this place.</PhobosPlaces_WaitInView>
+  <PhobosPlaces_WaitFire>A fire is burning here.</PhobosPlaces_WaitFire>
+  <PhobosPlaces_WaitFight>Someone hostile here can still fight.</PhobosPlaces_WaitFight>
+  <PhobosPlaces_WaitMentalBreak>Someone here is having a mental break.</PhobosPlaces_WaitMentalBreak>
+  <PhobosPlaces_WaitOperation>An operation is under way here.</PhobosPlaces_WaitOperation>
+  <PhobosPlaces_WaitBirth>Someone here is giving birth.</PhobosPlaces_WaitBirth>
+  <PhobosPlaces_WaitDrafted>Some of your people here are drafted.</PhobosPlaces_WaitDrafted>
+  <PhobosPlaces_WaitCaravanForming>A caravan is forming here.</PhobosPlaces_WaitCaravanForming>
+  <PhobosPlaces_WaitSharedJob>People here are gathered for something together, such as a ritual or a party.</PhobosPlaces_WaitSharedJob>
+  <PhobosPlaces_WaitOnTheirWay>A caravan, transport pods or a shuttle are on their way here.</PhobosPlaces_WaitOnTheirWay>
+  <PhobosPlaces_WaitPeopleThere>Some of your people are here.</PhobosPlaces_WaitPeopleThere>
+  <PhobosPlaces_WaitRecentlyVisited>Your people were here, or you looked, too recently.</PhobosPlaces_WaitRecentlyVisited>
+
+  <PhobosPlaces_RestedByOrder>{PLACE} is resting. Everything there stands still until it wakes.</PhobosPlaces_RestedByOrder>
+  <PhobosPlaces_RestedByItself>{PLACE} is resting, as none of your people have been there for a while. Everything there stands still until it wakes.</PhobosPlaces_RestedByItself>
+  <PhobosPlaces_WokeByOrder>{PLACE} is awake again.</PhobosPlaces_WokeByOrder>
+  <PhobosPlaces_WokeIncident>{PLACE} woke: something is happening there.</PhobosPlaces_WokeIncident>
+  <PhobosPlaces_WokeArrival>{PLACE} woke: something has arrived there.</PhobosPlaces_WokeArrival>
+</LanguageData>
