@@ -1,0 +1,163 @@
+[
+ {
+  "name": "sub-balance",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A long dark grey submarine seen from the side lying level on a thin horizontal line, a small round yellow bubble in a short glass tube above its middle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a long dark grey submarine seen from the side lying level on a thin horizontal line, a small round yellow bubble in a short glass tube above its middle",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1101,
+   1102,
+   1103
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Balance.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's weight, trim and list budget (SH19, SH20, SH29); made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-power",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A fat upright battery cell with a dark grey case and a bright yellow zigzag bolt on its front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a fat upright battery cell with a dark grey case and a bright yellow zigzag bolt on its front",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1111,
+   1112,
+   1113
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Power.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's power budget (SH21); made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-cooling",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A coiled copper pipe in three loops with three round blue water drops falling beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a coiled copper pipe in three loops with three round blue water drops falling beside it",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1121,
+   1122,
+   1123
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Cooling.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's cooling budget (SH22); made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-air",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small upright pale green gas cylinder with three round pale blue bubbles rising from its valve. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small upright pale green gas cylinder with three round pale blue bubbles rising from its valve",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1131,
+   1132,
+   1133
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Air.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's air budget (SH23); made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-quiet",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A large curved grey ear shape beside three short sound waves that fade from dark to pale. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a large curved grey ear shape beside three short sound waves that fade from dark to pale",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1141,
+   1142,
+   1143
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Quiet.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's quiet budget (SH24); made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-dive",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A long dark grey submarine seen from the side pointing slightly downward, a thick blue arrow below it pointing straight down. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a long dark grey submarine seen from the side pointing slightly downward, a thick blue arrow below it pointing straight down",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1151,
+   1152,
+   1153
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Dive.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's dive order; made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ },
+ {
+  "name": "sub-surface",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A long dark grey submarine seen from the side pointing slightly upward, a thick blue arrow above it pointing straight up. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a long dark grey submarine seen from the side pointing slightly upward, a thick blue arrow above it pointing straight up",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1161,
+   1162,
+   1163
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/Surface.png",
+   "why": "strategic-submarine-hull.md, 'The five budgets' and 'Where the player sees them': her window's surface order; made ahead of the feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"). Not for the Picks page until a session builds her window"
+  }
+ }
+]
