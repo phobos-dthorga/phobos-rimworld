@@ -3035,7 +3035,7 @@
     "416": [{"key": "vehicles.descent-overrun", "variant": "engine"}],
     "417": {"parts": {
       "the brakes run hot": [{"key": "vehicles.stage.brakeTemperature", "detail": "*: hot"}],
-      "they fade": [{"key": "vehicles.stage.brakeTemperature", "detail": "*: fading"}]
+      "they fade": [{"key": "vehicles.stage.brakeTemperature", "detail": "*: fading*"}]
     }},
     "418": {"parts": {
       "an exhaust brake holds back": [{"key": "vehicles.descent-overrun", "variant": "exhaust"}],
@@ -3440,7 +3440,7 @@
     "74": {"parts": {
       "the low-air lamp": [{"key": "vehicles.stage.airPressure", "detail": "*: low air"},
                            {"key": "saved.vehicle-stage.airPressure", "variant": "1"}],
-      "the brakes lock": [{"key": "vehicles.stage.airPressure", "detail": "*: brakes held on"},
+      "the brakes lock": [{"key": "vehicles.stage.airPressure", "detail": "*: brakes held on*"},
                           {"key": "saved.vehicle-stage.airPressure", "variant": "0"}]
     }},
     "76": ["vehicles.stage.darkDriving"],
@@ -3797,7 +3797,7 @@
       "an overloaded or storm lift strains the hook": [{"key": "vehicles.sling-strain", "variant": "held"}],
       "a hook strained to nothing drops its load": [{"key": "vehicles.sling-strain", "variant": "gave-way"}],
       "a tow heavier than the ratio goes ahead": [{"key": "vehicles.tow-over-ratio"}],
-      "a worn-through clutch still moves": [{"key": "vehicles.stage.clutchWear", "detail": "*: worn through"}]
+      "a worn-through clutch still moves": [{"key": "vehicles.stage.clutchWear", "detail": "*: worn through*"}]
     }},
     "258": {"parts": {
       "a convoy held up by a vehicle is noted as stranded": [{"key": "vehicles.stranded"}],

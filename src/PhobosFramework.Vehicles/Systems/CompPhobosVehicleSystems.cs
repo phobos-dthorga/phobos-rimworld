@@ -2538,8 +2538,22 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             // entered (message cooldowns are not saved, so a load shows it). Without this the test list's order check read a
             // session's first refusal as one with no warning (the Abrams, 19 Nov 2026, row 69).
             if (entered.Severe && old is { notable: true, Severe: false } && Seen.Wants(key, Vehicle, old.label)) Seen.Note(key, Vehicle, old.label, old.label);
-            Seen.Note(key, Vehicle, entered.label, entered.label);
+            // Framework 0.705.0: a refusal reached past its warning in one step (a fire that wrecks the battery, a start that draws a weak
+            // one down at once) says so, so the order check does not read it as a missing warning (row 69, the Bang Bus and the Osprey).
+            string detail = entered.Severe && SkippedWarning(state.Def.quantities[q].stages, old, index)
+                ? entered.label + ", all at once"
+                : entered.label;
+            Seen.Note(key, Vehicle, detail, entered.label);
         }
+    }
+
+    /// <summary>Whether a warning stage lay between the stage left and the one entered (only asked with seen-in-play on, at a refusal).</summary>
+    static bool SkippedWarning(List<StageSpec> stages, StageSpec? old, int entered)
+    {
+        if (old == null) return false;
+        var warning = new bool[stages.Count];
+        for (int i = 0; i < stages.Count; i++) warning[i] = stages[i].notable && !stages[i].Severe;
+        return StageSkipRule.SkippedWarning(warning, stages.IndexOf(old), entered);
     }
 
     void OnVehicleEvent(VehicleEventDef eventDef)

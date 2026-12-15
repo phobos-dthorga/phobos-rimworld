@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.707.1] - 2026-12-15 - Draft
+
+No setting is new or changed. A fix to the seen-in-play notes, after the test list flagged three "too weak to start" notes with no
+warning before them (row 69): the Bang Bus caught fire and the Osprey's battery fell at once, each past its warning in one step.
+
+### Fixed
+
+- **A vehicle that goes past a warning in one step no longer looks as if it skipped the warning**: when a fire or a hard start drains
+  the battery all at once, the seen-in-play note for "too weak to start" now says "all at once". The order check for the starting
+  warning then leaves it out. Nothing changes in play.
+
+### For modders
+
+- **For modders: StageSkipRule.SkippedWarning says whether a reading went past a warning stage in one step**, given which of its
+  stages are warnings. The names are not yet promised.
+
 ## [0.707.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Part one of a radioisotope generator that works where it is carried (RC1 to RC8 of
