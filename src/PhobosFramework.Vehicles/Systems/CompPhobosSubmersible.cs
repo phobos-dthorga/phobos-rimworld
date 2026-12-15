@@ -94,6 +94,9 @@ public class CompProperties_PhobosSubmersible : VehicleCompProperties
     /// <summary>How loud it is at its best speed, in dB, for the sums of finding (Framework 0.729.0; SF8; authored, no real boat's figure). Slower is
     /// quieter by the speed law, and lying on the bottom quieter still.</summary>
     public float sourceLevelDb = 130f;
+    /// <summary>The slowest share of its best speed its speed order may ask for (Framework 0.731.0; SF5's slider), a hull with a depth ladder only. Authored:
+    /// the sums' creep speed.</summary>
+    public float slowestSpeedShare = 0.1f;
 
     public CompProperties_PhobosSubmersible() => compClass = typeof(CompPhobosSubmersible);
 
@@ -124,6 +127,7 @@ public class CompPhobosSubmersible : VehicleComp
     bool stayDown;
     bool lostTold;
     bool settled;
+    float speedShare = 1f;
     // How near the watchers on its map are to spotting it, 0 to 1 (SF9). Not saved: it fades within a minute, and a load starts it at nothing.
     double exposure;
     // Where it is on its depth ladder, or the rung it is moving from, and the rung it is moving to (Framework 0.729.0). Read from the old phase
@@ -684,6 +688,7 @@ public class CompPhobosSubmersible : VehicleComp
         Scribe_Values.Look(ref stayDown, "PhobosDiveStayDown");
         Scribe_Values.Look(ref lostTold, "PhobosDiveLostTold");
         Scribe_Values.Look(ref settled, "PhobosDiveSettled");
+        Scribe_Values.Look(ref speedShare, "PhobosDiveSpeedShare", 1f);
         Scribe_Values.Look(ref rung, "PhobosDiveRung", UnsetRung);
         Scribe_Values.Look(ref targetRung, "PhobosDiveRungTarget", UnsetRung);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) ReadRungs();
@@ -742,7 +747,34 @@ public class CompPhobosSubmersible : VehicleComp
     public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));
 
     /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom.</summary>
-    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? 1f : 0f, riggedQuiet: false, settled, double.NegativeInfinity, SeaFinding.Figures);
+    public double SourceLevelNow => SourceLevelAt(UnderWay ? SpeedShare : 0f);
+
+    /// <summary>How loud it would be under way at this share of its best speed, in dB: for the sums, and for the speed slider as it moves.</summary>
+    double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet: false, settled, double.NegativeInfinity, SeaFinding.Figures);
+
+    /// <summary>Whether it takes a speed order (SF5's slider): a hull with a depth ladder. The Seabed Crawler and the test hull keep their one speed.</summary>
+    public bool HasSpeedOrder => Ladder != null;
+
+    /// <summary>The share of its best speed it runs at, on the map and on the world map alike (the owner's answer to sf-speed-hold): its speed order's, or all of it.</summary>
+    public float SpeedShare => HasSpeedOrder ? DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare) : 1f;
+
+    /// <summary>The slowest share its speed order may ask for.</summary>
+    public float SlowestSpeedShare => DiveRule.SpeedShare(Props.slowestSpeedShare, Props.slowestSpeedShare);
+
+    /// <summary>How far a typical listening array would hear it at this share of its best speed, in km, where it is now: what the speed slider shows.</summary>
+    public double HeardWithinKmAt(float share)
+    {
+        PlanetTile tile = Caravan is { } caravan ? caravan.Tile : Vehicle.MapHeld?.Tile ?? PlanetTile.Invalid;
+        return tile.Valid ? SeaFinding.TypicallyHeardWithin(tile, SourceLevelAt(share)) / 1000.0 : 0;
+    }
+
+    /// <summary>Sets its speed order and says so. The one way any speed order reaches the boat.</summary>
+    public void SetSpeedShare(float share)
+    {
+        if (!HasSpeedOrder) return;
+        speedShare = DiveRule.SpeedShare(share, Props.slowestSpeedShare);
+        Tell("PhobosSubmersible_ToldSpeed".Translate(Vehicle.LabelShort.Named("VEHICLE"), speedShare.ToStringPercent().Named("SHARE")).Resolve(), MessageTypeDefOf.SilentInput);
+    }
 
     /// <summary>One line on the boat's state, for the map and for its caravan; at sea on the world map, with what the crew knows of their own noise
     /// (SF14): how far a typical listening array would hear them now.</summary>
@@ -768,6 +800,7 @@ public class CompPhobosSubmersible : VehicleComp
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
         bool down = Down;
         if (Ladder != null && Rungs.Count > 2) yield return Submersibles.RungGizmo(this);
+        if (HasSpeedOrder) yield return Submersibles.SpeedGizmo(new[] { this });
         else yield return Submersibles.ToggleGizmo(down, down ? SurfaceRefusal() : DiveRefusal(), Props, () =>
         {
             if (Down) TrySurface();

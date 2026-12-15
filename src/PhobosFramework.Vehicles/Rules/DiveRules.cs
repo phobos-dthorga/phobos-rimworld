@@ -84,6 +84,14 @@ public static class DiveRule
     /// <summary>Whether a hull can settle on the bottom now: fully under, still, and with gear sound enough to take it.</summary>
     public static bool CanSettle(DivePhase phase, bool moving, float gearHealth, float floor) => phase == DivePhase.Submerged && !moving && gearHealth >= floor;
 
+    /// <summary>The share of its best speed a boat runs at on its speed order (SF5's slider, the owner's answer to sf-speeds): what was asked,
+    /// held between its slowest share and its best. A share that is not a number is its best.</summary>
+    public static float SpeedShare(float asked, float slowest)
+    {
+        float floor = Math.Clamp(slowest, 0.01f, 1f);
+        return float.IsNaN(asked) ? 1f : Math.Clamp(asked, floor, 1f);
+    }
+
     /// <summary>Whether a watcher is still following a hull at this moment.</summary>
     public static bool Tracked(int now, int trackedUntil) => now < trackedUntil;
 

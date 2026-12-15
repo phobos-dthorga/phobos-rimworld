@@ -9,6 +9,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 Part F of the strategic submarine, on the owner's answers to its cards (16 Dec 2026; docs/development/submarine-finding-and-depth.md).
 No setting is new.
 
+### Added
+
+- **A submarine with a depth ladder has a Speed button** (the owner's answers to sf-speeds and sf-speed-hold): the game's own slider
+  sets how fast it runs, from creep (10% of its best speed) to its best, and shows as it moves how far a typical listening array would
+  hear it at each speed in the sea where it is. The order holds on a map and on the world map alike, so a slow, quiet crossing takes
+  longer, and a caravan's speed explanation names the boat held to its order. The Seabed Crawler and the test hull keep their one speed.
+
 ### Changed
 
 - **On a map, your submarine's crew is told it has been found only when a crew could know** (the owner's answer to sf-map-told): when
@@ -20,6 +27,8 @@ No setting is new.
 
 - CompPhobosSubmersible.Spot takes a FoundBy, the way the hull was found, and FindingRule.CrewKnows says which ways its crew would
   know. FollowedAsKnown is what the player may be shown; Tracked is still what watchers know.
+- A submersible's speed order: CompPhobosSubmersible.SpeedShare (saved as PhobosDiveSpeedShare), the props field slowestSpeedShare (0.1)
+  and DiveRule.SpeedShare. The drivetrain's speed caps on the map and the world map now read it, with or without the vehicle systems comp.
 
 ## [0.730.0] - 2026-12-16 - Draft
 

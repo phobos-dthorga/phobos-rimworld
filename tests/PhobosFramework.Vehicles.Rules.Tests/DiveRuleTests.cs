@@ -161,4 +161,12 @@ public class DiveRuleTests
     [InlineData(DivePhase.Surfacing, false, true, false)]
     [InlineData(DivePhase.Surfaced, false, true, false)]
     public void Lost(DivePhase phase, bool canBeWorked, bool stayDown, bool expected) => Assert.Equal(expected, DiveRule.Lost(phase, canBeWorked, stayDown));
+
+    [Theory]
+    [InlineData(0.5f, 0.1f, 0.5f)]
+    [InlineData(0.02f, 0.1f, 0.1f)]
+    [InlineData(1.5f, 0.1f, 1f)]
+    [InlineData(float.NaN, 0.1f, 1f)]
+    [InlineData(0f, 0f, 0.01f)]
+    public void ASpeedOrderIsHeldBetweenItsSlowestAndItsBest(float asked, float slowest, float expected) => Assert.Equal(expected, DiveRule.SpeedShare(asked, slowest), 5);
 }

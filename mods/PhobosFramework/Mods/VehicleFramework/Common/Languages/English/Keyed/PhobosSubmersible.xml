@@ -78,6 +78,11 @@
   <PhobosSubmersible_RefuseSettleTooDeep>The floor here is about {FLOOR} m down, deeper than {VEHICLE} can go as it is now (about {LIMIT} m), so it cannot reach the bottom.</PhobosSubmersible_RefuseSettleTooDeep>
   <PhobosSubmersible_UpToRung>{VEHICLE} rose to {RUNG}. {WHY}</PhobosSubmersible_UpToRung>
   <!-- Finding by sums (Framework 0.729.0; SF8, SF14). -->
+  <PhobosSubmersible_GizmoSpeed>Speed: {SHARE}</PhobosSubmersible_GizmoSpeed>
+  <PhobosSubmersible_GizmoSpeedDesc>Choose how fast to run, as a share of the best speed, on the map and on the world map alike. Slower is much quieter: the slider shows how far a typical listening array would hear it at each speed, in the sea where it is now.</PhobosSubmersible_GizmoSpeedDesc>
+  <PhobosSubmersible_SpeedSlider>{SHARE} of best speed: a typical listening array would hear it within about {KM} km</PhobosSubmersible_SpeedSlider>
+  <PhobosSubmersible_ToldSpeed>{VEHICLE} will run at {SHARE} of its best speed.</PhobosSubmersible_ToldSpeed>
+  <PhobosSubmersible_CaravanSpeedExplanation>{VEHICLE} held to {CAP} of its speed by its speed order</PhobosSubmersible_CaravanSpeedExplanation>
   <PhobosSubmersible_OwnNoise>A typical listening array would hear it within about {KM} km now.</PhobosSubmersible_OwnNoise>
   <PhobosSeaFinding_Heard>{LISTENER}'s listening array hears a vessel to the {DIRECTION}.</PhobosSeaFinding_Heard>
 </LanguageData>

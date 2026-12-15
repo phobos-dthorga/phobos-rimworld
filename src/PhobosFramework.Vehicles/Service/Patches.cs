@@ -171,9 +171,8 @@ public static class SpeedCapPatch
     public static void Postfix(ref float __result, VehiclePawn ___vehicle)
     {
         if (___vehicle == null) return;
-        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Of(___vehicle);
-        if (comp == null) return;
-        float cap = comp.SpeedCap;
+        // A boat's speed order (SF5's slider, Framework 0.731.0) holds it too, with or without the systems.
+        float cap = (CompPhobosVehicleSystems.Of(___vehicle)?.SpeedCap ?? 1f) * Submersibles.SpeedShareOf(___vehicle);
         if (cap < 1f) __result *= cap;
     }
 }
@@ -409,17 +408,21 @@ public static class CaravanSpeedCapPatch
     {
         if (pawns == null || pawns.Count == 0) return;
         double worst = 1;
-        CompPhobosVehicleSystems? slowest = null;
+        VehiclePawn? slowest = null;
+        bool byOrder = false;
         foreach (Pawn pawn in pawns)
         {
             if (pawn is not VehiclePawn vehicle) continue;
             CompPhobosVehicleSystems? comp = vehicle.GetComp<CompPhobosVehicleSystems>();
-            if (comp == null || !comp.Usable) continue;
-            float cap = comp.SpeedCap;
+            float systems = comp != null && comp.Usable ? comp.SpeedCap : 1f;
+            // A boat's speed order (SF5's slider, Framework 0.731.0; the owner's answer to sf-speed-hold) means the same at sea as on a map.
+            float order = Submersibles.SpeedShareOf(vehicle);
+            float cap = systems * order;
             if (cap < worst)
             {
                 worst = cap;
-                slowest = comp;
+                slowest = vehicle;
+                byOrder = order < systems;
             }
         }
         // LR46 (Framework 0.650.0, WB13): a convoy towing a ship keeps TowRule.SpeedShare of its pace.
@@ -432,7 +435,7 @@ public static class CaravanSpeedCapPatch
         if (slowest == null || worst >= 1) return;
         double combined = CaravanRules.CombineCaps(new[] { worst });
         __result = CaravanRules.TicksPerMove(__result, combined);
-        explanation?.AppendLine().Append("PhobosVehicleSystems_CaravanCapExplanation".Translate(slowest.Vehicle.LabelShort.Named("VEHICLE"),
+        explanation?.AppendLine().Append((byOrder ? "PhobosSubmersible_CaravanSpeedExplanation" : "PhobosVehicleSystems_CaravanCapExplanation").Translate(slowest.LabelShort.Named("VEHICLE"),
             ((float)combined).ToStringPercent().Named("CAP")).Resolve());
     }
 }

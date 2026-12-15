@@ -22,6 +22,8 @@ public static class Submersibles
     const string SurfaceIcon = "Phobos/VehicleSystems/Surface";
     const string StayDownIcon = "Phobos/VehicleSystems/StayDown";
     const string SettleIcon = "Phobos/VehicleSystems/Settle";
+    const string SpeedIcon = "Phobos/VehicleSystems/DiveSpeed";
+    const int PercentSteps = 100;
 
     static readonly HashSet<VehiclePawn> hidden = new();
     static Game? owner;
@@ -161,6 +163,32 @@ public static class Submersibles
         };
     }
 
+    /// <summary>The speed button of boats with a speed order (Framework 0.731.0; SF5's slider, the owner's answer to sf-speeds): it names their share of best
+    /// speed and opens the game's own slider, showing as it moves how far a typical listening array would hear the first of them. Presentation only:
+    /// each boat's order is its own comp's.</summary>
+    public static Command_Action SpeedGizmo(IReadOnlyList<CompPhobosSubmersible> boats)
+    {
+        CompPhobosSubmersible first = boats[0];
+        int now = Mathf.RoundToInt(first.SpeedShare * PercentSteps);
+        int slowest = Mathf.CeilToInt(first.SlowestSpeedShare * PercentSteps);
+        return new Command_Action
+        {
+            defaultLabel = "PhobosSubmersible_GizmoSpeed".Translate(first.SpeedShare.ToStringPercent().Named("SHARE")).Resolve(),
+            defaultDesc = "PhobosSubmersible_GizmoSpeedDesc".Translate().Resolve(),
+            icon = SystemIcons.For(SpeedIcon),
+            action = () => Find.WindowStack.Add(new Dialog_Slider(
+                percent => "PhobosSubmersible_SpeedSlider".Translate(((float)percent / PercentSteps).ToStringPercent().Named("SHARE"),
+                    first.HeardWithinKmAt((float)percent / PercentSteps).ToString("0.0").Named("KM")).Resolve(),
+                slowest, PercentSteps, percent =>
+                {
+                    foreach (CompPhobosSubmersible boat in boats) boat.SetSpeedShare((float)percent / PercentSteps);
+                }, now)),
+        };
+    }
+
+    /// <summary>The share of its best speed this vehicle may use, for the speed caps on the map and the world map: a boat's speed order, or all of it.</summary>
+    public static float SpeedShareOf(VehiclePawn vehicle) => CompOf(vehicle)?.SpeedShare ?? 1f;
+
     /// <summary>The dive or surface button: one look for a boat and for a caravan. Presentation only: the action is what the caller says it is.</summary>
     public static Command_Action ToggleGizmo(bool down, string? refused, CompProperties_PhobosSubmersible props, Action action)
     {
@@ -239,5 +267,7 @@ public class WorldObjectComp_PhobosSubmersibleCaravan : WorldObjectComp
         yield return Submersibles.ToggleGizmo(down, boats.Select(b => down ? b.SurfaceRefusal() : b.DiveRefusal()).FirstOrDefault(r => r != null), boats[0].Props, () => Submersibles.ToggleCaravan(caravan));
         bool stayDown = boats.All(b => b.StayDown);
         yield return Submersibles.StayDownGizmo(stayDown, boats.Select(b => b.SurfaceRefusal()).FirstOrDefault(r => r != null), () => Submersibles.SetCaravanStayDown(caravan, !stayDown));
+        List<CompPhobosSubmersible> ordered = boats.Where(b => b.HasSpeedOrder).ToList();
+        if (ordered.Count > 0) yield return Submersibles.SpeedGizmo(ordered);
     }
 }

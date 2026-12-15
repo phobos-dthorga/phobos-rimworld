@@ -54,32 +54,6 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "sf-speed-hold",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "Speed at sea is a slider, as you chose. Vehicle Framework gives a caravan one speed: how should the slider reach the world map?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF5 and your answer to sf-speeds. On a map our vehicles already have a speed cap the slider can use. On the world map a caravan moves at Vehicle Framework's one speed, and nothing of ours holds it yet.",
-      "options": [
-        {
-          "id": "patch-caravan-speed",
-          "label": "A small patch on the caravan's speed",
-          "detail": "A Harmony postfix on Vehicle Framework's caravan speed, only for a caravan holding a boat with a slider; the slider means the same on a map and at sea."
-        },
-        {
-          "id": "maps-only",
-          "label": "The slider on maps only",
-          "detail": "On the world map she runs at her best speed, and the sums read her as at best speed while under way."
-        },
-        {
-          "id": "steps-at-sea",
-          "label": "Three steps at sea, the slider on maps",
-          "detail": "Creep, standard and flank on the world map, through the same patch; any speed on a map."
-        }
-      ],
-      "lean": "patch-caravan-speed",
-      "why": "A slow, quiet crossing is the reason for the slider, and it is on the world map that crossings happen."
-    },
-    {
       "id": "sf-radio-rows",
       "asked": "2026-12-16",
       "from": "docs/development/submarine-finding-and-depth.md",
