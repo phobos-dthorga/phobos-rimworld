@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The very low frequencies (Radio 0.496.0; docs/development/submarine-signals.md, VL1 to VL7, VL9 and VL10). The band, its modes, the
+       first station (an alternator and a Morse key, after Grimeton, SAQ), and the receivers. One way: nothing here sends back. The sums are
+       LinkBudgetService.Vlf's; the figures they share are the rules Def's vlf block (Rules.xml). -->
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_VlfRadio</defName>
+    <label>VLF radio</label>
+    <description>Send on the very low frequencies, a few tens of kilohertz, from an alternator under a long wire on tall towers. The waves run between the ground and the sky's lowest layer, round hills and across the world, and a little way into the sea, but only slowly and only one way: a receiver hears, and cannot answer. Build a VLF station, a VLF receiver for a radio station, and a VLF receiver to carry.</description>
+    <baseCost>1800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_HfRadio</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>5.20</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- VL1: 3 to 30 kHz [S: the ITU band]. One channel a station, the width of its aerial: capacity, never physics. -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Vlf</defName>
+    <label>VLF (3 to 30 kHz)</label>
+    <shortLabel>VLF</shortLabel>
+    <description>The very low frequencies, 3 to 30 kHz. A wave there is kilometres long: it travels between the ground and the sky's lowest layer, round hills and through walls, across much of the world and a few tens of metres into the sea, losing a little every thousand kilometres. A sending aerial is huge and tuned so sharp that only slow Morse and slow data fit it, and nothing can answer on it.</description>
+    <lowMHz>0.003</lowMHz>
+    <highMHz>0.03</highMHz>
+    <centreMHz>0.0198</centreMHz>
+    <path>Vlf</path>
+    <channelWidthHz>200</channelWidthHz>
+  </Phobos.Radio.BandDef>
+
+  <!-- VL4: the modes. Real speeds from Wikipedia's Very low frequency [S]: Morse 15 to 20 words a minute, FSK 50 to 75 bit/s, MSK up to
+       300 bit/s; ours [A]: 18 words a minute, 50 bit/s, 200 bit/s. Widths [A]: Morse at 18 words a minute keys about 15 dots a second, so a
+       50 Hz filter; FSK's shift and baud in 75 Hz; MSK at 200 bit/s in 200 Hz. Needs [A]: Morse by ear 3 dB, as our HF Morse; FSK 10 dB;
+       MSK 8 dB. A mode wider than a station's aerial is refused. -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_VlfMorse</defName>
+    <label>VLF Morse</label>
+    <description>Morse on the very low frequencies, about 18 words a minute, sent from punched tape. It needs only a narrow aerial and gets through on a weak signal, but a few lines take a quarter of an hour.</description>
+    <bandwidthHz>50</bandwidthHz>
+    <requiredSnrDb>3</requiredSnrDb>
+    <dutyCycle>0.5</dutyCycle>
+    <keyed>true</keyed>
+    <byEar>true</byEar>
+    <wordsPerMinute>18</wordsPerMinute>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_VlfFsk</defName>
+    <label>VLF FSK</label>
+    <description>Teleprinter text on the very low frequencies: the carrier shifts between two tones a few tens of hertz apart, 50 bits a second.</description>
+    <bandwidthHz>75</bandwidthHz>
+    <requiredSnrDb>10</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>75</topBitsPerSecond>
+      <fixedBitsPerSecond>50</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>10</snrDb><bitsPerSecond>50</bitsPerSecond></li>
+        <li><snrDb>16</snrDb><bitsPerSecond>75</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_VlfMsk</defName>
+    <label>VLF MSK</label>
+    <description>Data on the very low frequencies by minimum-shift keying, from a computer: up to 200 bits a second on a great station's wide aerial, and 300 at best. Too wide for a small aerial.</description>
+    <bandwidthHz>200</bandwidthHz>
+    <requiredSnrDb>8</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>300</topBitsPerSecond>
+      <fixedBitsPerSecond>200</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>8</snrDb><bitsPerSecond>200</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>300</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <!-- VL7: the first station, after Grimeton (SAQ, 17.2 kHz [S]): an alternator turned by a motor, six tall towers in a line under a flat-top
+       of wire about 2 km long [S], Morse from tape. Its aerial is as wide as Morse and FSK need [A: 75 Hz; the source gives 50 to 100 Hz for
+       the great aerials]. Radiated 40 kW [A: Grimeton's alternator was 200 kW, S; a fifth radiated, within the source's 10 to 50 percent].
+       It draws 6,000 W of the game's power [A, the owner's card: a fifth of the great station's 30,000 W]: power on our scale, not the
+       real station's. Drawn steeply from above, as the coast station is, its hut on the 2 by 2 footprint, with the line of towers going off
+       behind it. **A stand-in** picture until the paid one is picked: the coast station's (assets/phobos-radio/requests/vlf-stations-paid.json). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_VlfStation</defName>
+    <label>VLF station</label>
+    <description>An alternator hall at the foot of a line of tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. It draws a great deal of power.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/CoastStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8,16)</drawSize>
+      <drawOffset>(0.36,0,5.87)</drawOffset>
+      <shadowData>
+        <volume>(1.8,0.6,1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>true</rotatable>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <WorkToBuild>22000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>600</Steel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2115</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosRadio_VlfRadio</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>6000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_VlfStation">
+        <band>PhobosRadio_Vlf</band>
+        <radiatedWatts>40000</radiatedWatts>
+        <frequencyKHz>17.2</frequencyKHz>
+        <antennaBandwidthHz>75</antennaBandwidthHz>
+        <modes>
+          <li>PhobosRadio_VlfMorse</li>
+          <li>PhobosRadio_VlfFsk</li>
+        </modes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- VL6: a VLF receiver to carry, in a caravan's goods. A small case with a ferrite loop inside [S: real VLF receivers use ferrite loops]:
+       it only listens, at a halt. **A stand-in** picture until the paid one is picked: the slow-scan camera kit's case (assets/phobos-radio/requests/vlf-stations-paid.json).
+       Mass, value and cost authored [A], below an HF manpack's. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_VlfReceiverCase</defName>
+    <label>VLF receiver</label>
+    <description>A steel case with a ferrite loop and a receiver inside, for the very low frequencies. A caravan of yours carrying one hears your VLF stations' broadcasts and letters wherever it halts in reach. It only listens: nothing can answer on these waves.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SSTVKit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>4</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workAmount>2400</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_VlfRadio</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.Radio.VlfReceiverExtension" />
+    </modExtensions>
+  </ThingDef>
+
+  <!-- VL9 and VL10: the people who hear a broadcast or a letter by VLF. Figures authored [A], below a letter between homes': a few lines, one way. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_WordByVlf</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>word from home on the long wave</label>
+        <description>The VLF set ticked out a broadcast from home. Only a few lines, and nobody could answer, but it was good to hear.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from home on the long wave</label>
+        <description>Home sent us a letter of our own by VLF, a few lines spelled out slowly. We can't reply until we get back in touch, but we know they're thinking of us.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -715,5 +715,19 @@
       <historyQuadrums>40</historyQuadrums>
       <neighbourTiles>12</neighbourTiles>
     </economy>
+
+    <!-- The VLF band (Radio 0.496.0; docs/development/submarine-signals.md). The sky's noise as ITU-R P.372's Fa, authored: its figure for VLF was
+         not read. The duct's height and loss [S: Wikipedia's Very low frequency, 60 to 90 km and 2 to 3 dB per 1,000 km, the middles taken]. Sea
+         water at 4 S/m and the sky's noise 80 dB over a receiver's own under water [A]. Three sends, eight hours apart, of at most 400 characters [A]. -->
+    <vlf>
+      <skyNoiseFaDb>150</skyNoiseFaDb>
+      <ductHeightKm>70</ductHeightKm>
+      <lossDbPer1000Km>2.5</lossDbPer1000Km>
+      <seaSiemensPerMetre>4</seaSiemensPerMetre>
+      <skyExcessDb>80</skyExcessDb>
+      <sendsEach>3</sendsEach>
+      <hoursBetweenSends>8</hoursBetweenSends>
+      <mostBytes>400</mostBytes>
+    </vlf>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

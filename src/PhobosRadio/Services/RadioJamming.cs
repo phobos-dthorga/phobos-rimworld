@@ -31,7 +31,7 @@ public static class RadioJamming
         var bands = new List<BandDef>();
         foreach (var band in DefDatabase<BandDef>.AllDefsListForReading)
         {
-            if (band.Microwave) continue;
+            if (!band.Talked) continue;
             foreach (var range in rangesMHz)
             {
                 // Radio 0.248.0 (JAM3): a range narrower than the band it lies in is a slice of it, never the whole band (SlicesIn).
@@ -68,7 +68,7 @@ public static class RadioJamming
     private static BandDef? SliceBandOf(in FloatRange range)
     {
         foreach (var band in DefDatabase<BandDef>.AllDefsListForReading)
-            if (!band.Microwave && Physics.SpotJamming.IsSliceOf(range.min, range.max, band.lowMHz, band.highMHz)) return band;
+            if (band.Talked && Physics.SpotJamming.IsSliceOf(range.min, range.max, band.lowMHz, band.highMHz)) return band;
         return null;
     }
 

@@ -1,10 +1,11 @@
 # Signals and knowing where she is: the VLF band, the ELF line and her fix (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing in this record is built. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
+**Status (16 Dec 2026):** **slices 1 and 2 are built** (Signals and Society 0.496.0, [as built](#slice-1-and-2-as-built-radio-04960)): the
+VLF band, its sums, the depth rule, the receivers, the first station, the broadcast and one-way letters (VL1 to VL7, VL9, VL10). The rest is
+being built in the order below, the submarine having been opened for building toward feature-complete (owner, 16 Dec 2026). It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
 slow letters, fill traffic as the player's choice, and a navigation chain.
-No slice of it is built without the owner's word.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our code or the
 game's today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference from physics or from a source. A figure marked
@@ -225,6 +226,48 @@ building of ours with its picture. The poles are too small to draw on the world 
 | VL18 | **A repeater in the air** (SB45) [A; S for TACAMO] | **Players read "repeater"** (the radio's naming rule): the hub's "a relay in the air" becomes **a repeater in the air**. One of our large aircraft with a VLF fitting: a transmitter and a trailed wire, flying a tight circle so the wire hangs near-vertical [S: TACAMO "stalls" its wire]. It re-sends the station's broadcast from where it flies, at a smaller reach than the great station [A], and can stand in for a station that is lost or out of reach. Built on [the flying repeater](systems/radio-links.md#repeaters-and-the-flying-repeater) that exists [C], as a fitting with its own mode | **Lets** command survive the loss of the station. **Stops** the aircraft doing anything else while it circles. **Noticed by** air defences, radar | None beyond flying |
 | VL19 | **Where she thinks she is** (SB46) [A; S] | Her error grows with time since her last fix: **1 km a game day** [A: no drift figure was found, the hub's sources say so], so a month deep is about one tile (arithmetic). **A fix comes three ways**: a star sight on the surface; a mast and a navigation satellite (none exists yet: a new kind for [the satellite kit](satellite-kit.md), its own row there); or **a VLF navigation chain** [S: Omega, 7.4 km from three stations]: three or more VLF stations, the colony's or friends', heard with her wire, give a fix at depth to about a quarter of a tile (arithmetic) [O, by card: "Yes, from three stations"]. A missile lands off its mark by her error plus its own (the hub's rule, no roll) | **Lets** care be rewarded, and allies' stations be worth having. **Stops** firing well after a month deep with no fix. **Changes** what a client town is for: a navigation station. **Noticed by** the strike's place on the target map | None |
 | VL20 | **Other factions' stations** [A; S for the parallel] | A faction that has boats has a VLF station at one of its towns, from honest data (its tech level and its boats), and may have a line. **Each is a target**: real stations are named as targets [S: Jim Creek, in the Seattle Times, through Wikipedia]. The colony that strikes or takes a faction's station leaves its boats deaf until they come up, and **a station's sudden silence is news** that every logging desk notices (VL11) | **Lets** a war at sea be fought on land. **Stops** nothing. **Changes** what a raid on a town can win. **Noticed by** that faction, its boats, the trust ledger, the news | With the war's own |
+
+## Slice 1 and 2 as built (Radio 0.496.0)
+
+Built 16 Dec 2026, after the owner opened the submarine for building toward feature-complete ("I really wish to get my Typhoon-like
+submarine mod as feature-complete as soon as possible"). What differs from the rows above, and what the build chose [A], for the owner to
+revise:
+
+- **VLF is in no radio's band list** [A]. About eighty places in the radio take "not HF" for line of sight, so a VLF band on a station would
+  have been treated as VHF. Instead a VLF station is its own comp (`CompVlfStation`) and a receiver is the `vlfReceiver` upgrade figure or a
+  carried thing (`VlfReceiverExtension`). The band Def (`PhobosRadio_Vlf`, path `Vlf`) is still there, and `BandDef.Talked` keeps it out of
+  the jammers' and the noise's lists of bands: no jammer has an aerial kilometres long. **The one link-budget service still decides**:
+  `LinkBudgetService.Vlf`, a partial of the service.
+- **VL2's sum, in field strengths** [I]: the power through a ring round the planet, 2πR·sin(d/R) long and the duct's 70 km high, its flux
+  turned into a field (E² = S·377 Ω); 2.5 dB per 1,000 km on top. **R is the player's own world** (its radius in tiles at 30 km a tile),
+  so a small world is all in reach. Beside the station, and at its far point, the ring is held no narrower than the duct is high.
+- **VL3's noise in ITU-R P.372's own form** [S for the formula; A for the figure]: En = Fa + 20 log f(MHz) + 10 log b − 95.5 dB(µV/m), with
+  **Fa = 150 dB** authored. P.372's VLF figure is a graph that was not read; a search found that its text says the noise near 10 kHz varies
+  little by season, hour or place, which supports one figure and no storm term. With the sky's noise the limit, a small loop and a large aerial
+  hear alike, so the receiving aerial never enters the sum.
+- **What it comes to** (arithmetic, an Earth-sized world of radius 6,850 km): the first station's Morse is heard to about 9,500 km, its FSK
+  less far; on a world of radius 3,400 km or less, everywhere.
+- **VL4, the aerial sets the speed** [A]: a mode wider than the station's aerial is refused at start-up (`CompProperties_VlfStation`); FSK and
+  MSK are modems, so the one data-speed setting works their speed as for any modem, held to the aerial's width. Morse is 18 words a minute,
+  timed at a byte a character (`VlfRule.MorseBitsPerSecond`, 12 bit/s).
+- **VL5's depth rule is built and tested** (`SignalDepthRule`, against the worked table above) and the sum gives each place its depth in
+  metres; nothing reads the depth until a boat does.
+- **VL6, receivers** [A]: the station upgrade on the base station, the terminal and the HF station, through a loop in its case, so no aerial
+  and no picture; and **a carried VLF receiver** (an item, made at a machining table, sold by the radio traders as the slow-scan kit is). A
+  vehicle's cargo in a caravan counts as the caravan's goods. A caravan hears **only while it has stopped** (the record's "a caravan's halt").
+- **VL7, the first station** [A]: 2 by 2, 6,000 W of the game's power, **40 kW radiated** (a fifth of Grimeton's 200 kW alternator, within
+  the source's 10 to 50 percent), 17.2 kHz, an aerial 75 Hz wide, so **Morse and FSK**. **Morse goes from tape**: keying by hand is a card
+  (`vl-morse-key`). Its picture is **a stand-in** (the coast station's), with a paid request left for the owner (`vlf-stations-paid.json`).
+- **VL9 and VL10, the timetable** [A]: `VlfTimetable`, a game component. Twelve items at most; each sent three times, eight hours apart,
+  Flash first; each station has an hour of air an hour, and an item takes its real time on the air at the mode chosen (a letter: the fastest
+  that reaches; a broadcast: the farthest-reaching). A broadcast reaches every listener of the colony's in reach; a letter only its place.
+  Each place hears an item once. Those who hear get **word from home on the long wave** (+2) or **a letter from home on the long wave** (+4),
+  agent-authored words. **The mailbox is not used** [A]: its Sent list has no state for "sent, not known to have arrived", so a VLF item
+  stands on the station's inspect text and the radio log ("No answer can come") instead of pretending in Sent; the Framework could gain such
+  a state later.
+- **Cost** (stated, not measured): nothing by the tick; once a game hour, only while something waits, one look at the stations and the
+  listeners and a few logarithms for each station, mode and listener. A station's reach is worked once a world.
+- **Tests**: rows 2610 to 2612 in the [test pass](in-game-test-pass.md); the physics in `tests/PhobosRadio.Physics.Tests/VlfRuleTests.cs`.
 
 ## The four questions, for the whole record
 

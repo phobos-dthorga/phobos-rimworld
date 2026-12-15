@@ -71,6 +71,12 @@ public class BandDef : Def
     /// <summary>Whether only dishes work this band (Radio 0.151.0): rain weakens it, and no jammer or machine noise is counted on it yet.</summary>
     public bool Microwave => microwaveRadio != null;
 
+    /// <summary>Whether it is a VLF band (Radio 0.496.0): kept out of every list of bands people talk on, as no jammer or hand-held can work it.</summary>
+    public bool Vlf => path == BandPath.Vlf;
+
+    /// <summary>A band people talk on, that a jammer could cover (Radio 0.496.0): neither a dish's narrow beam nor VLF.</summary>
+    public bool Talked => !Microwave && !Vlf;
+
     /// <summary>Its short name, or its label.</summary>
     public string ShortLabel => shortLabel is { Length: > 0 } name ? name : LabelCap.Resolve();
 
@@ -104,6 +110,7 @@ public class BandDef : Def
         if (scatter && microwaveRadio == null) yield return $"{defName}: scatter is for a band with a microwaveRadio";
         if (coaxMHz < 0) yield return $"{defName}: coaxMHz must be 0 (its own) or positive";
         if (skyOnly && (microwaveRadio != null || path == BandPath.Hf)) yield return $"{defName}: skyOnly is for a line-of-sight band with no microwaveRadio";
+        if (Vlf && (microwaveRadio != null || skyOnly || !upgradeFigure.NullOrEmpty())) yield return $"{defName}: a VLF band takes no microwaveRadio, skyOnly or upgradeFigure";
         if (microwaveRadio == null) yield break;
         if (microwaveRadio.GetCompProperties<CompProperties_Radio>() is not { } radio) yield return $"{defName}: microwaveRadio {microwaveRadio.defName} has no radio comp";
         else if (!radio.bands.Contains(this) || radio.mode?.modem == null)
@@ -118,6 +125,12 @@ public enum BandPath
     LineOfSight,
     /// <summary>HF: the ground wave over a smooth Earth (ITU-R P.368, by NTIA's LFMF), at HF's own scale; skywave waits for slice 2.</summary>
     Hf,
+    /// <summary>
+    /// VLF (Radio 0.496.0; docs/development/submarine-signals.md, VL1): in the duct between the ground and the ionosphere, through hills and walls
+    /// alike, one way. No radio's band list holds it: a VLF station sends by its own comp and is heard by a VLF receiver, the sum worked by
+    /// <see cref="Services.LinkBudgetService.Vlf"/>, so the line-of-sight and HF paths never see it. No jammer covers it.
+    /// </summary>
+    Vlf,
 }
 
 /// <summary>A mode: what a signal carries, how much bandwidth it needs and how weak it may be.</summary>
@@ -140,6 +153,8 @@ public class ModeDef : Def
     public RadioModem? modem;
     /// <summary>The modem every radio that talks in this mode has built in (Radio 0.142.0): the slow one every FM set carries.</summary>
     public ModeDef? basicModem;
+    /// <summary>A Morse mode's speed in words a minute (Radio 0.496.0, VL4), for how long a message takes on the key; 0 where it is not timed so.</summary>
+    public float wordsPerMinute;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -1481,6 +1496,8 @@ public class RadioRulesDef : Def
     public Phobos.Framework.Rules.WarFigures wars = new();
     /// <summary>Diplomacy's figures (Radio 0.480.0; client-states-wars-diplomacy.md, slice 7 step 1, DS6 to DS12), every one the agent's [A] for the owner to tune.</summary>
     public Phobos.Framework.Rules.TreatyFigures treaties = new();
+    /// <summary>The VLF band's figures (Radio 0.496.0; docs/development/submarine-signals.md), each labelled where it is set.</summary>
+    public VlfFigures vlf = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

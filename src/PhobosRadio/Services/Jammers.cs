@@ -34,7 +34,7 @@ public static class Jammers
     static List<BandDef>? bands;
 
     /// <summary>Every band a jammer can cover, low to high: those people talk on, never a dish's narrow beam.</summary>
-    public static IReadOnlyList<BandDef> AllBands => bands ??= DefDatabase<BandDef>.AllDefsListForReading.Where(static band => !band.Microwave)
+    public static IReadOnlyList<BandDef> AllBands => bands ??= DefDatabase<BandDef>.AllDefsListForReading.Where(static band => band.Talked)
         .OrderBy(static band => band.centreMHz).ToList();
 
     internal static void Add(CompJammer jammer)

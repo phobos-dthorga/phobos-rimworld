@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-submarines/requests/hull-paid.json"],
+  "waiting": ["assets/phobos-submarines/requests/hull-paid.json", "assets/phobos-radio/requests/vlf-stations-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",

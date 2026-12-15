@@ -85,7 +85,7 @@ public sealed class LinkEvaluation
 /// The single source of truth: every contact is decided here, in both directions, on the best band the
 /// two ends share. The UI only shows what this returns.
 /// </summary>
-public static class LinkBudgetService
+public static partial class LinkBudgetService
 {
     /// <summary>
     /// Seen in play: a station's gear sparing it the colony's noise on a link, and by how much (the blanker Radio 0.86.0; the rest Radio 0.164.0, rows

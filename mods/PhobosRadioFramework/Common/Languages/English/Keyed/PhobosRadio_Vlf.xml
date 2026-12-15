@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The VLF stations, their timetable and the send window (Radio 0.496.0; docs/development/submarine-signals.md). -->
+
+  <!-- The station's inspect text. -->
+  <PhobosVlf_Sends>Sends on {KHZ} kHz, {KW} kW from an aerial {HZ} Hz wide.</PhobosVlf_Sends>
+  <PhobosVlf_Reach>{MODE} ({SPEED}): heard to {KM} km.</PhobosVlf_Reach>
+  <PhobosVlf_ReachEverywhere>{MODE} ({SPEED}): heard everywhere on the planet.</PhobosVlf_ReachEverywhere>
+  <PhobosVlf_SpeedWords>{WPM} words a minute</PhobosVlf_SpeedWords>
+  <PhobosVlf_SpeedBits>{BPS} bits a second</PhobosVlf_SpeedBits>
+  <PhobosVlf_NothingWaiting>Nothing waits to be sent.</PhobosVlf_NothingWaiting>
+  <PhobosVlf_Waiting>{COUNT} waiting to be sent; the next in {TIME}.</PhobosVlf_Waiting>
+  <PhobosVlf_OffAir>Off the air: {WHY}</PhobosVlf_OffAir>
+  <PhobosVlf_OffBroken>it has broken down.</PhobosVlf_OffBroken>
+  <PhobosVlf_OffSwitched>it is switched off.</PhobosVlf_OffSwitched>
+  <PhobosVlf_OffPower>it has no power.</PhobosVlf_OffPower>
+
+  <!-- The button and the window. -->
+  <PhobosVlf_SendLabel>Send by VLF</PhobosVlf_SendLabel>
+  <PhobosVlf_SendDesc>Put a broadcast for all your people in reach, or a letter for one of your homes or caravans, on the station's timetable. Nothing can answer on these waves, and you will not learn who heard it.</PhobosVlf_SendDesc>
+  <PhobosVlf_DialogTitle>Send by VLF from {STATION}</PhobosVlf_DialogTitle>
+  <PhobosVlf_DialogIntro>A few lines, sent {COUNT} times, {HOURS} hours apart, from whichever of your VLF stations has the time on the air. Every VLF receiver of yours in reach hears a broadcast; a caravan listens only while it has stopped. Nobody can answer, and you will not learn who heard it.</PhobosVlf_DialogIntro>
+  <PhobosVlf_To>To</PhobosVlf_To>
+  <PhobosVlf_ToEveryone>everyone of ours in reach</PhobosVlf_ToEveryone>
+  <PhobosVlf_Grade>Grade</PhobosVlf_Grade>
+  <PhobosVlf_Subject>Subject</PhobosVlf_Subject>
+  <PhobosVlf_Size>{BYTES} of {MOST} characters.</PhobosVlf_Size>
+  <PhobosVlf_ReachThere>{MODE}: heard there, {KM} km away{SPARE}; {TIME} on the air.</PhobosVlf_ReachThere>
+  <PhobosVlf_NotThere>{MODE}: too weak there, {KM} km away{SPARE}, so it would go out blind; {TIME} on the air.</PhobosVlf_NotThere>
+  <PhobosVlf_Spare> ({DB} dB)</PhobosVlf_Spare>
+  <PhobosVlf_TimeOnAir>{MODE}: {TIME} on the air.</PhobosVlf_TimeOnAir>
+  <PhobosVlf_Ready>Ready to go on the timetable.</PhobosVlf_Ready>
+  <PhobosVlf_SendButton>Put it on the timetable</PhobosVlf_SendButton>
+  <PhobosVlf_Seconds>{COUNT} seconds</PhobosVlf_Seconds>
+  <PhobosVlf_Minutes>{COUNT} minutes</PhobosVlf_Minutes>
+  <PhobosVlf_Hours>{COUNT} hours</PhobosVlf_Hours>
+  <PhobosVlf_NeverOnAir>never: no mode carries it</PhobosVlf_NeverOnAir>
+
+  <!-- Refusals. -->
+  <PhobosVlf_NoGame>There is no game to send from.</PhobosVlf_NoGame>
+  <PhobosVlf_TimetableFull>The timetable is full: {COUNT} items wait already. Wait for some to go out.</PhobosVlf_TimetableFull>
+  <PhobosVlf_NeedSubject>Give it a subject.</PhobosVlf_NeedSubject>
+  <PhobosVlf_TooLong>Too long for VLF: at most {BYTES} characters, subject and words together.</PhobosVlf_TooLong>
+  <PhobosVlf_ToSelf>That is the station's own home: nobody there needs it sent.</PhobosVlf_ToSelf>
+
+  <!-- What happened. -->
+  <PhobosVlf_Posted>"{SUBJECT}" is on the VLF timetable, to go out {COUNT} times, {HOURS} hours apart.</PhobosVlf_Posted>
+  <PhobosVlf_LogSent>{STATION} sent "{SUBJECT}" to {TO} by {MODE}, {NUMBER} of {COUNT}. No answer can come.</PhobosVlf_LogSent>
+</LanguageData>

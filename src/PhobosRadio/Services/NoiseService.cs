@@ -119,7 +119,7 @@ public sealed class NoiseService
             {
                 allBandsSpanHz = 0;
                 // Radio 0.151.0: a jammer that names no bands jams those people talk on; a dish's narrow beam is not among them.
-                foreach (var band in DefDatabase<BandDef>.AllDefsListForReading) if (!band.Microwave) allBandsSpanHz += SpanHz(band);
+                foreach (var band in DefDatabase<BandDef>.AllDefsListForReading) if (band.Talked) allBandsSpanHz += SpanHz(band);
             }
             return allBandsSpanHz;
         }

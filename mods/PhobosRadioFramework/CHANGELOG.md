@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.496.0] - 2026-12-16 - Draft
+
+No setting is new or changed. The VLF band and the first VLF station, for the strategic submarine's signals but useful with no boat
+(docs/development/submarine-signals.md, VL1 to VL7, VL9 and VL10; the owner's cards of 16 Dec 2026). The station's and the carried
+receiver's pictures are stand-ins until their paid pictures are picked. The thought's words are agent-authored, for the owner's review.
+
+### Added
+
+- **A VLF station sends word from home to your people far away.** After VLF radio research, a VLF station (6,000 W) sends Morse and
+  teleprinter text on 17.2 kHz across much of the world, one way. Press Send by VLF for a broadcast to everyone of yours in reach, or a
+  letter to one home or caravan: a few lines, sent three times, eight hours apart. Nothing can answer, and you never learn who heard.
+- **VLF receivers.** A VLF receiver upgrade lets a radio station at another home hear, with no aerial to fit; a VLF receiver to carry
+  (made at a machining table, and sold by radio traders) lets a caravan hear while it has stopped. The people who hear are glad of the
+  word from home.
+- **The station says how far each mode is heard**, and the send window says whether a letter reaches its place and how long it takes on
+  the air; the slow Morse reaches farthest, the faster text less far.
+
 ### Changed
 
 - **Joint research counts the generator halls as power work**, with the game's own power projects.

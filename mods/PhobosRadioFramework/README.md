@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.495.0, built 15 December 2026 for House D'thorga.
+Version 0.496.0, built 16 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -142,6 +142,8 @@ figures in their chapters.
 | Yagi beam | Architect → D'thorga → Radio, 220 steel + 5 components, after HF radio | 1 × 1, an 18 m lattice tower; 20, 17, 15, 12 and 10 m; about 7 dBi where it points, 3 dB down at 33° off, 20 dB down behind; its rotator turns it to the latest or weakest far call, or sweeps |
 | Long wire | Architect → D'thorga → Radio, 30 steel + 3 components, after HF radio | 15 × 1, an automatic tuner on a post to a 10 m pole, every HF band at −3 dBi; its own tuner matches it, for 0.5 dB |
 | Heavy linear amplifier | Architect → D'thorga → Radio, 80 steel + 4 components + 1 advanced component | The same, up to 400 W; 40 W on standby, four times the draw and heat while sending |
+| VLF station | Architect → D'thorga → Radio, 600 steel + 12 components, after VLF radio | 2 × 2, 6,000 W. Morse and teleprinter text on 17.2 kHz, one way, across much of the world and a few tens of metres into the sea; Send by VLF puts a broadcast or a letter on its timetable, sent three times, eight hours apart. Nothing answers |
+| VLF receiver | Machining table, 15 steel + 2 components, after VLF radio | An item: in a caravan's goods, the caravan hears your VLF stations while it has stopped. As an upgrade (10 steel + 2 components) a radio station at another home hears them, with no aerial to fit |
 
 **What decides a link**, with its figures:
 

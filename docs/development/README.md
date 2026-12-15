@@ -145,7 +145,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Her hull and her rooms](strategic-submarine-hull.md) (16 Dec 2026): the submarine's Part B, SH1-SH28. Measuring hull built (Submarines 0.1.0).
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F, a depth ladder and finding any vessel by sums. Design only.
-- [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): the submarine's Part G: a VLF band, an ELF line, her fix; VL1 to VL20. Design only.
+- [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 and 2 built (Signals 0.496.0).
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slices 1 and 2 built (rest, settling up).
 - [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): steps 1 to 3 built (Framework 0.723.0).
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.

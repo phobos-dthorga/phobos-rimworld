@@ -144,6 +144,16 @@ Def sends on it (the coast station, 1 kW, its aerial counted 30 m high). **2182 
 worked out per path (`Physics/MfSkyWave.cs`), as VOACAP's is wrong below 2 MHz; 518 kHz takes only its noise from VOACAP, and stays out of
 the HF forecast. The ground-wave tables reach 2,000 km for both. Built.
 
+**VLF** (Radio 0.496.0, [submarine signals](../submarine-signals.md#slice-1-and-2-as-built-radio-04960), VL1 to VL10): 3 to 30 kHz, path
+`Vlf`, **one way and in no radio's band list**: a VLF station is its own comp (`CompVlfStation`), heard by a receiver (the `vlfReceiver`
+upgrade figure on a station; a carried `VlfReceiverExtension` thing in a caravan), so the line-of-sight and HF paths never see it, and
+`BandDef.Talked` keeps it out of every jammer's and noise list. **The sum is `LinkBudgetService.Vlf`** (`LinkBudgetService.Vlf.cs`,
+`Physics/VlfRule.cs`): power through a ring round the planet as wide as the duct is high (1/sin(d/R), on the world's own radius at 30 km a
+tile), 2.5 dB per 1,000 km, against the sky's noise by ITU-R P.372's formula with an authored Fa of 150 dB; field strengths, so the
+receiving aerial cancels. **Depth below the sea** is `Physics/SignalDepthRule.cs`: free to the crossover, then sea water's loss a metre.
+Modes VLF Morse (18 words a minute), FSK and MSK (modems, held to the station's aerial width, under the one data-speed setting). Each
+station's reach a mode is worked once a world and kept. Built.
+
 ### Radios
 
 | Radio | Bands | Mode | Power | NF | Antenna | Status |

@@ -208,6 +208,32 @@
       "why": "Her floor carries her look as her wall does, and the game's rugs already let the player soften a room.",
       "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "vl-morse-key",
+      "question": "Should the first VLF station's Morse be keyed by a colonist at the key, or sent from tape as built?",
+      "context": "docs/development/submarine-signals.md, VL7 and its as-built section (Signals and Society 0.496.0). Built: the timetable sends from punched tape, so nobody is needed at the station. VL7 had offered a colonist at the key, with an operator's steady hand mattering.",
+      "options": [
+        {
+          "id": "tape",
+          "label": "Tape, as built",
+          "detail": "Nobody is called to the station; the hour's sending simply happens. Cheapest, and nothing to wait on."
+        },
+        {
+          "id": "key-or-tape",
+          "label": "A colonist at the key when one is free, tape otherwise",
+          "detail": "The radio's desk call fetches the best operator (Intellectual first); a skilled hand sends faster (for example 18 to 25 words a minute by skill). Tape at 18 when nobody comes."
+        },
+        {
+          "id": "key-only",
+          "label": "Always a colonist at the key",
+          "detail": "Morse waits until someone sits; the feel of radio's first decades, at the cost of a colonist's time every hour something waits."
+        }
+      ],
+      "lean": "key-or-tape",
+      "why": "It gives the operator a reason to matter without ever holding word from home back, and the desk call (RadioDeskCall) already exists to fetch them.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
     }
   ]
 }

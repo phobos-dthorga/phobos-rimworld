@@ -1,0 +1,236 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// One item on the colony's VLF timetable (Radio 0.496.0; docs/development/submarine-signals.md, VL9 and VL10): a broadcast to everyone of the colony's in reach,
+/// or a letter to one place of its own. Saved.
+/// </summary>
+public sealed class VlfItem : IExposable
+{
+    public int id;
+    public MailGrade grade;
+    public string subject = "", words = "";
+    /// <summary>The world object it is for, or 0 for everyone of the colony's in reach (a broadcast).</summary>
+    public int toId;
+    public string toLabel = "";
+    public int sendsLeft;
+    /// <summary>When it is next sent, and when it was posted, in absolute ticks.</summary>
+    public long nextAt, postedAt;
+    /// <summary>The places that have heard it, by world object id: each hears it once, though it is sent again.</summary>
+    public List<int> heardBy = new();
+
+    public bool Broadcast => toId == 0;
+
+    /// <summary>Its size in bytes, as it goes on the air: subject and words.</summary>
+    public int Bytes => VlfTimetable.BytesOf(subject, words);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosVlf_Id");
+        Scribe_Values.Look(ref grade, "PhobosVlf_Grade");
+        Scribe_Values.Look(ref subject, "PhobosVlf_Subject", "");
+        Scribe_Values.Look(ref words, "PhobosVlf_Words", "");
+        Scribe_Values.Look(ref toId, "PhobosVlf_To");
+        Scribe_Values.Look(ref toLabel, "PhobosVlf_ToLabel", "");
+        Scribe_Values.Look(ref sendsLeft, "PhobosVlf_SendsLeft");
+        Scribe_Values.Look(ref nextAt, "PhobosVlf_NextAt");
+        Scribe_Values.Look(ref postedAt, "PhobosVlf_PostedAt");
+        Scribe_Collections.Look(ref heardBy, "PhobosVlf_HeardBy", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) heardBy ??= new List<int>();
+    }
+}
+
+/// <summary>
+/// The colony's VLF timetable (Radio 0.496.0, VL9 and VL10). Each item goes out <see cref="VlfFigures.sendsEach"/> times, <see cref="VlfFigures.hoursBetweenSends"/>
+/// hours apart, Flash first, because nobody can say they missed it. <b>Anyone of the colony's with a receiver in reach hears it</b> (a broadcast), or the one
+/// place it is for (a letter), and its people are glad of the word from home. <b>Nothing comes back</b>: no answer and no word that it arrived, so the
+/// colony does not learn who heard it. Each station sends what fits in its hour on the air, at its fastest mode that reaches.
+/// <para>Cost: nothing by the tick. Once a game hour, while something waits, one look at the stations and the listeners, and a sum for each station,
+/// mode and listener (a few logarithms). With nothing waiting, one list's count.</para>
+/// </summary>
+public sealed class VlfTimetable : GameComponent
+{
+    /// <summary>The most items waiting at once [A]: a timetable, not an archive.</summary>
+    public const int MostWaiting = 12;
+
+    const double SecondsAnHour = 3600.0;
+
+    List<VlfItem> items = new();
+    int nextId = 1;
+
+    public VlfTimetable(Game game) { }
+
+    public static VlfTimetable? Current => Verse.Current.Game?.GetComponent<VlfTimetable>();
+
+    public static IReadOnlyList<VlfItem> Items => Current?.items ?? (IReadOnlyList<VlfItem>)System.Array.Empty<VlfItem>();
+
+    public static bool Full => Items.Count >= MostWaiting;
+
+    static VlfFigures F => RadioRulesDef.Current.vlf;
+
+    /// <summary>A message's size on the air, in bytes (UTF-8).</summary>
+    public static int BytesOf(string subject, string words) => Encoding.UTF8.GetByteCount(subject) + Encoding.UTF8.GetByteCount(words);
+
+    // ---- Posting ----
+
+    /// <summary>Why this cannot go on the timetable now, in words; or null.</summary>
+    public static string? Refusal(CompVlfStation from, string subject, string words, VlfListener? to)
+    {
+        if (Current == null) return "PhobosVlf_NoGame".Translate();
+        if (Full) return "PhobosVlf_TimetableFull".Translate(MostWaiting.Named("COUNT"));
+        if (subject.Trim().Length == 0) return "PhobosVlf_NeedSubject".Translate();
+        if (BytesOf(subject, words) > F.mostBytes) return "PhobosVlf_TooLong".Translate(F.mostBytes.Named("BYTES"));
+        if (to != null && to.Map != null && to.Map == from.parent.Map) return "PhobosVlf_ToSelf".Translate();
+        return null;
+    }
+
+    /// <summary>Puts a broadcast (<paramref name="to"/> null) or a letter on the timetable, to go out at the next hour. Returns the refusal, or null once posted.</summary>
+    public static string? Post(CompVlfStation from, MailGrade grade, string subject, string words, VlfListener? to)
+    {
+        if (Refusal(from, subject, words, to) is { } why) return why;
+        VlfTimetable timetable = Current!;
+        var item = new VlfItem
+        {
+            id = timetable.nextId++, grade = grade, subject = subject.Trim(), words = words.Trim(), toId = to?.Id ?? 0, toLabel = to?.Label ?? "",
+            sendsLeft = System.Math.Max(1, F.sendsEach), postedAt = Find.TickManager.TicksAbs, nextAt = Find.TickManager.TicksAbs,
+        };
+        timetable.items.Add(item);
+        Messages.Message("PhobosVlf_Posted".Translate(item.subject.Named("SUBJECT"), item.sendsLeft.Named("COUNT"), F.hoursBetweenSends.Named("HOURS")),
+            from.parent, MessageTypeDefOf.TaskCompletion, historical: false);
+        return null;
+    }
+
+    // ---- Sending, once an hour ----
+
+    public override void GameComponentTick()
+    {
+        if (items.Count == 0 || Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        Send(Find.TickManager.TicksAbs);
+    }
+
+    /// <summary>What each station has left of its hour on the air, in seconds: a scratch list for one hour's sending, not saved.</summary>
+    readonly Dictionary<CompVlfStation, double> airLeft = new();
+
+    void Send(long now)
+    {
+        List<CompVlfStation> stations = VlfStations.OnAir.ToList();
+        if (stations.Count == 0) return;
+        airLeft.Clear();
+        // A game hour is 3,600 seconds of air for each station.
+        foreach (CompVlfStation station in stations) airLeft[station] = SecondsAnHour;
+        List<VlfListener>? listeners = null;
+        // Flash first; then the oldest.
+        foreach (VlfItem item in items.Where(item => item.nextAt <= now).OrderByDescending(static item => item.grade).ThenBy(static item => item.postedAt).ToList())
+        {
+            listeners ??= VlfListeners.All();
+            if (Choose(item, stations, listeners) is not var (station, mode, seconds)) continue;
+            airLeft[station] -= seconds;
+            item.sendsLeft--;
+            item.nextAt = now + (long)F.hoursBetweenSends * GenDate.TicksPerHour;
+            RadioLog.Add(RadioLogKind.World, "PhobosVlf_LogSent".Translate(station.parent.LabelCap.Named("STATION"), item.subject.Named("SUBJECT"),
+                (item.Broadcast ? "PhobosVlf_ToEveryone".Translate().Resolve() : item.toLabel).Named("TO"), mode.LabelCap.Named("MODE"),
+                (F.sendsEach - item.sendsLeft).Named("NUMBER"), F.sendsEach.Named("COUNT")).Resolve());
+            if (Seen.Wants("radio.vlf-sent", station.parent, mode.defName))
+                Seen.Note("radio.vlf-sent", station.parent, item.Broadcast ? "broadcast" : "letter", mode.defName,
+                    new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
+            foreach (VlfListener listener in listeners)
+                if (For(item, listener) && listener.Listening && listener.Map != station.parent.Map && !item.heardBy.Contains(listener.Id)
+                    && LinkBudgetService.Vlf(station.Props, station.parent.Map.Tile, listener.Tile, mode) is { Heard: true } heard)
+                    Heard(item, listener, heard);
+            if (item.sendsLeft <= 0) items.Remove(item);
+        }
+    }
+
+    static bool For(VlfItem item, VlfListener listener) => item.Broadcast || item.toId == listener.Id;
+
+    /// <summary>
+    /// The station and mode an item goes out by this hour, and its seconds on the air: for a letter, the fastest that reaches its place (or, where none does,
+    /// the one with the most to spare, sent blind); for a broadcast, the farthest-reaching, as it is for everyone. Null where no station has the air time left.
+    /// </summary>
+    (CompVlfStation, ModeDef, double)? Choose(VlfItem item, List<CompVlfStation> stations, List<VlfListener> listeners)
+    {
+        VlfListener? to = item.Broadcast ? null : listeners.FirstOrDefault(listener => listener.Id == item.toId);
+        (CompVlfStation, ModeDef, double)? best = null;
+        double bestScore = double.NegativeInfinity;
+        foreach (CompVlfStation station in stations)
+        {
+            foreach (ModeDef mode in station.Props.modes)
+            {
+                double margin = to != null && LinkBudgetService.Vlf(station.Props, station.parent.Map.Tile, to.Tile, mode) is { } heard ? heard.MarginDb
+                    : to == null ? LinkBudgetService.VlfReachKm(station.Props, mode) : double.NegativeInfinity;
+                double bps = LinkBudgetService.VlfBitsPerSecond(station.Props, mode, to != null ? System.Math.Max(0.0, margin) : 0.0);
+                double seconds = Physics.VlfRule.AirSeconds(item.Bytes, bps);
+                if (seconds > airLeft[station]) continue;
+                // A letter: reaching first, then speed; a broadcast: the reach.
+                double score = to != null ? (margin >= 0 ? 1e6 + bps : margin) : margin;
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = (station, mode, seconds);
+                }
+            }
+        }
+        return best;
+    }
+
+    /// <summary>A place of the colony's heard an item: its people are glad of the word from home. What was done stands under the radio log, never told back.</summary>
+    static void Heard(VlfItem item, VlfListener listener, VlfHeard heard)
+    {
+        item.heardBy.Add(listener.Id);
+        ThoughtDef thought = VlfDefOf.PhobosRadio_WordByVlf;
+        int stage = item.Broadcast ? 0 : 1;
+        foreach (Pawn pawn in listener.People.ToList())
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, stage));
+        if (Seen.Wants("radio.vlf-heard", null, listener.Caravan != null ? "caravan" : "home"))
+            Seen.Note("radio.vlf-heard", null, listener.Label, listener.Caravan != null ? "caravan" : "home",
+                new[] { new KeyValuePair<string, double>("marginDb", heard.MarginDb), new KeyValuePair<string, double>("km", heard.Km) });
+    }
+
+    // ---- Words for the station ----
+
+    /// <summary>A mode's speed as players read it: words a minute for Morse, bits a second for data.</summary>
+    public static string SpeedText(CompProperties_VlfStation station, ModeDef mode) => mode.modem == null
+        ? "PhobosVlf_SpeedWords".Translate(mode.wordsPerMinute.ToString("0").Named("WPM")).Resolve()
+        : "PhobosVlf_SpeedBits".Translate(LinkBudgetService.VlfBitsPerSecond(station, mode, 0.0).ToString("0").Named("BPS")).Resolve();
+
+    /// <summary>A time on the air in words: seconds, minutes or hours of the game's clock.</summary>
+    public static string AirTimeText(double seconds)
+    {
+        if (double.IsInfinity(seconds) || double.IsNaN(seconds)) return "PhobosVlf_NeverOnAir".Translate();
+        if (seconds < 60.0) return "PhobosVlf_Seconds".Translate(System.Math.Ceiling(seconds).ToString("0").Named("COUNT"));
+        if (seconds < SecondsAnHour) return "PhobosVlf_Minutes".Translate(System.Math.Ceiling(seconds / 60.0).ToString("0").Named("COUNT"));
+        return "PhobosVlf_Hours".Translate((seconds / SecondsAnHour).ToString("0.#").Named("COUNT"));
+    }
+
+    /// <summary>What waits on the timetable, for a station's inspect text.</summary>
+    public static string WaitingText(CompVlfStation station)
+    {
+        IReadOnlyList<VlfItem> list = Items;
+        if (list.Count == 0) return "PhobosVlf_NothingWaiting".Translate();
+        long next = list.Min(static item => item.nextAt) - Find.TickManager.TicksAbs;
+        return "PhobosVlf_Waiting".Translate(list.Count.Named("COUNT"), ((int)System.Math.Max(next, 0)).ToStringTicksToPeriod().Named("TIME"));
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref items, "PhobosVlf_Items", LookMode.Deep);
+        Scribe_Values.Look(ref nextId, "PhobosVlf_NextId", 1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) items = items?.Where(static item => item != null).ToList() ?? new List<VlfItem>();
+    }
+}
+
+[DefOf]
+public static class VlfDefOf
+{
+    public static ThoughtDef PhobosRadio_WordByVlf = null!;
+
+    static VlfDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(VlfDefOf));
+}

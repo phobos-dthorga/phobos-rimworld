@@ -1,0 +1,51 @@
+[
+  {
+    "name": "vlf-station",
+    "title": "VLF station, an alternator hall with its helix house and a top-hat mast (PhobosRadio_VlfStation)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 2048,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+        "role": "our approved coast station from the same mod, drawn steeply from above as the game draws tall things: match its viewpoint, outline weight, steel palette, lattice and wire drawing only; draw a different station, with a long brick hall and a flat top of wires instead of an umbrella"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_VlfStation: the first VLF station (Signals and Society 0.496.0; docs/development/submarine-signals.md, VL7), a building 2 by 2 cells (Graphic_Single, no rotation): an alternator hall like Grimeton's, a small helix house for the loading coil, and a guyed lattice mast carrying a flat top of wires",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStation.png",
+      "size": "the coast station's canvas and placing: drawSize (8, 16) over a 2 by 2 footprint, drawOffset (0.36, 0, 5.87), the hall and the mast's foot in the picture's bottom eighth; requested and shipped at 1024 by 2048 (128 pixels a cell), exported with --all-white for the white the lattice encloses",
+      "why": "in the game world, so the paid route (assets/AGENTS.md); one try (the owner, 5 Dec 2026); it replaces the stand-in, the coast station's picture, which the Def uses until then"
+    },
+    "prompt": "STEEP OVERHEAD VIEW, AS A TOP-DOWN GAME DRAWS TALL TREES: the camera looks almost straight down, and a tall structure is drawn standing up the canvas from its foot at the bottom to its top near the top edge, exactly as in Image 1.\n\nCreate an ORIGINAL game building sprite of a very-low-frequency radio station. At the bottom of the canvas: a long, low red-brick transmitter hall with a pale grey pitched roof, three tall arched windows along its front and a short brick chimney, and beside it a small square brick hut with a round copper-coloured vent on its roof (the coil house), joined to the hall by a thick black cable on short posts. Standing up from behind the hall: a tall, slender, square steel lattice mast, its top near the top edge of the canvas, with a short horizontal steel cross-arm at its very top. From both ends of the cross-arm, four long thin dark wires run level and outwards to the left and right edges of the canvas, ending at small white ceramic insulators, like a flat roof of wires. Thin guy wires leave the mast at a third and two thirds of its height and run down to small concrete anchor blocks near the bottom corners. A small red aircraft warning lamp on the mast's top.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, brick red and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees or ground. No shadow outside the object."
+  },
+  {
+    "name": "item-vlf-receiver",
+    "title": "VLF receiver in its case (PhobosRadio_VlfReceiverCase)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SSTVKit.png",
+        "role": "our approved radio item from the same mod (the slow-scan camera kit, whose picture this item uses until its own is made): match its outline weight, shading, palette and finish only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_VlfReceiverCase, a carried VLF receiver (Signals and Society 0.496.0; docs/development/submarine-signals.md, VL6)",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfReceiverCase.png",
+      "size": "drawn by the game on one cell; requested at 1024",
+      "why": "an item in the game world, so the paid service (assets/AGENTS.md); it replaces the stand-in, the slow-scan kit's picture"
+    },
+    "prompt": "GAME ITEM SPRITE. One single object seen from above at a slight angle, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a portable long-wave radio receiver. Image 1 is our approved item from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nDraw ONLY the object, alone on a plain pure white background, filling about 75 percent of the canvas. Square canvas.\n\nAn olive-drab steel field case with its lid open: inside, a front panel with one large round tuning dial, two small knobs, a small round meter with a needle, and a pair of headphones resting on the panel; clipped into the open lid, a flat square loop aerial wound with many turns of copper wire, and a coiled black cable.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted olive, black, steel and copper colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals or ground. No shadow outside the object."
+  }
+]

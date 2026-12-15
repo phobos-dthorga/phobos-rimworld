@@ -2417,6 +2417,19 @@
     "PhobosRadio_ValleyBounceUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
+    "PhobosRadio_VlfReceiverCase": {
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic",
+        "PhobosTrader_RadioDealerCaravan",
+        "PhobosTrader_RadioDealerShop"
+      ],
+      "note": "by its trade tag RadioGoods, as the slow-scan camera kit (agent choice, 16 Dec 2026, for the owner to revise: a receiver only, harmless to sell)"
+    },
     "PhobosRadio_WetPaper": {
       "nobody": "paper still drying, a step between pulp and newsprint: made only (agent choice, 14 Dec 2026, for the owner to revise)"
     },
