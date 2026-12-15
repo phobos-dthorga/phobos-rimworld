@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "wi-inside-while-running",
+      "question": "Must a repair inside a generator hall wait until the hall is switched off?",
+      "context": "docs/development/walk-in-machines.md, Limits and unknowns (WR9, WR16). Today a team goes in and repairs a running hall: nobody has to switch it off, and everyone inside gets the deafening-machine memory. The overhaul starts at 60% engine wear, while the hall still runs; failed main bearings and a seized engine have already stopped it. A real engine is locked out at its switch panel before anyone opens it.",
+      "options": [
+        {
+          "id": "goes-ahead",
+          "label": "Goes ahead while it runs (as now)",
+          "detail": "No power lost during a repair; the team pays with the noise. Nothing to change."
+        },
+        {
+          "id": "waits-for-off",
+          "label": "Waits until the player switches it off",
+          "detail": "The job is offered only while the hall is switched off, and its line says why it waits. Realistic, and the player chooses when to lose the power."
+        },
+        {
+          "id": "locks-out",
+          "label": "The team locks it out themselves",
+          "detail": "The first builder in switches it off at the switch panel, and the last one out switches it back on. Realistic and hands-free, but the colony loses the hall's power without the player pressing anything."
+        }
+      ],
+      "lean": "waits-for-off",
+      "why": "It matches real lock-out practice and the switch panel's own description, and it never cuts the colony's power by surprise, as the rule on stored charge asks; the player picks a quiet hour, and the batteries carry the colony meanwhile.",
+      "from": "docs/development/walk-in-machines.md",
+      "asked": "2026-12-16"
+    }
+  ]
 }

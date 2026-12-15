@@ -1192,6 +1192,107 @@
           "Cost": "cost"
         }
       }
+    },
+    {
+      "doc": "docs/player-guide/generator-hall.md",
+      "kind": "fact-cells",
+      "name": "generator-halls",
+      "options": {
+        "game": "rimworld",
+        "find": "Fact | **Generator hall** | **Large generator hall**",
+        "cells": {
+          "Research": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "research"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "research"
+            }
+          },
+          "Size": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "size"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "size"
+            }
+          },
+          "Power": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "power"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "power"
+            }
+          },
+          "Cost": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "cost"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "cost"
+            }
+          },
+          "Work to build": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "field:statBases/WorkToBuild|"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "field:statBases/WorkToBuild|"
+            }
+          },
+          "Construction skill": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "field:constructionSkillPrerequisite|"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "field:constructionSkillPrerequisite|"
+            }
+          },
+          "Fuel a day at full load": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "field:comps/li/fuelConsumptionRate|"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "field:comps/li/fuelConsumptionRate|"
+            }
+          },
+          "Fuel tank": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "field:comps/li/fuelCapacity|"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "field:comps/li/fuelCapacity|"
+            }
+          },
+          "Heat into its room": {
+            "Generator hall": {
+              "thing": "PhobosFramework_GeneratorHall",
+              "fact": "field:comps/li/heatPerSecond|"
+            },
+            "Large generator hall": {
+              "thing": "PhobosFramework_GeneratorHallLarge",
+              "fact": "field:comps/li/heatPerSecond|"
+            }
+          }
+        }
+      }
     }
   ]
 }

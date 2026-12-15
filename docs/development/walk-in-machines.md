@@ -126,6 +126,9 @@ Built 16 Dec 2026 on the owner's go. Every figure is [A] unless marked.
 the switch panel are close-ups of the hall's own picture. Until then they borrowed the game's chemfuel generator, wood-fired generator and
 power switch. The way out keeps the shared door, as every walk-in machine shares one [A].
 
+**The players' chapter** (16 Dec 2026, after steps 2 and 3): [the generator hall](../player-guide/generator-hall.md), its figures
+filled from the Defs (table `generator-halls`) and drawn from the shipped pictures.
+
 **Saves**: the machine saves nothing new for the inside. While someone is inside, the game saves the inside's map as it saves any
 pocket map; its way out names the machine (`PhobosWalkIn_Machine`), and after a load it tells the machine of its inside again. With
 nobody inside, there is no map to save. The bearing reading and the job's work are the machine model's, with its `Phobos` keys.
@@ -168,7 +171,8 @@ Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
 - What an open inside costs on the owner's list: unmeasured, stated [above](#what-an-open-inside-costs-stated-before-measuring); it waits
   for the card `cb0-next`.
 - **A repair inside a running hall goes ahead** [A]: nobody has to switch it off first, so the team is deafened while working. Whether
-  an inside repair should wait for the machine to be switched off is the owner's to choose.
+  an inside repair should wait for the machine to be switched off is the owner's to choose: the card `wi-inside-while-running`
+  in `config/decisions.json` (16 Dec 2026), leaning to wait for the player to switch it off.
 - The bearing's wear figures and the job's work are authored [A], not drawn from a real engine's service intervals.
 - How the hall's power compares with other mods' generators on the owner's list: to be read with `scripts/query-defs.py` when its
   size card is answered.

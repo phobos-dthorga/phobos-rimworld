@@ -9,9 +9,44 @@
     "radio": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/",
     "chem": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/",
     "weather": "mods/PhobosWeather/Common/Textures/Phobos/Weather/",
-    "sky": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/"
+    "sky": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/",
+    "hall": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/"
   },
   "figures": [
+    {
+      "name": "generator-halls",
+      "kind": "layers",
+      "pixelsPerCell": 48,
+      "columns": 2,
+      "items": [
+        {"label": "Generator hall (6 x 4)", "cells": [6, 4], "layers": ["hall:Hall.png"]},
+        {"label": "Large generator hall (9 x 6)", "cells": [9, 6], "layers": ["hall:Station.png"]}
+      ]
+    },
+    {
+      "name": "generator-hall-parts",
+      "kind": "icons",
+      "iconSize": 96,
+      "cardWidth": 150,
+      "columns": 3,
+      "items": [
+        {"label": "Engine block", "icon": "hall:Parts/EngineBlock.png"},
+        {"label": "Crankshaft", "icon": "hall:Parts/Crankshaft.png"},
+        {"label": "Alternator", "icon": "hall:Parts/Alternator.png"}
+      ]
+    },
+    {
+      "name": "generator-hall-inside",
+      "kind": "icons",
+      "iconSize": 96,
+      "cardWidth": 150,
+      "columns": 3,
+      "items": [
+        {"label": "Engine's flank", "icon": "hall:Inside/EngineFlank.png"},
+        {"label": "Alternator's end", "icon": "hall:Inside/AlternatorEnd.png"},
+        {"label": "Switch panel", "icon": "hall:Inside/SwitchPanel.png"}
+      ]
+    },
     {
       "name": "weather-instruments",
       "kind": "layers",

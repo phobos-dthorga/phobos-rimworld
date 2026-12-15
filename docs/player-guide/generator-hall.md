@@ -1,0 +1,130 @@
+# The generator hall
+
+**A big diesel engine and alternator in a hall of its own, giving power enough for a whole colony while it has fuel.** Part of
+D'thorga Framework. [Back to the guide](README.md).
+
+![The generator hall and the large generator hall, to the same scale](images/generator-halls.png)
+
+## Read this first (gotchas)
+
+- **It burns at its full rate while your batteries have room to fill.** Once they are full it burns by what your colony uses, never
+  under three tenths of its full rate while it runs. Switch it off when you do not need it.
+- **It heats the room it stands in.** In a small closed room the air gets hot, then its coolant runs hot and it gives less, then it stops.
+  Give it a big room, a cooler or a vent.
+- **Change its oil when its line says so.** Old oil wears the engine three times as fast and the main bearings eight times as fast.
+- **Its big repairs are done inside it, by a team**, and **inside a running hall the noise is deafening**. Sleepers near a running hall
+  sleep badly too: keep bedrooms away from it.
+- **The main bearings knock before they fail.** Failed, the hall stops until a team fits new ones, so keep the steel and components
+  for it in store.
+
+## The two sizes
+
+<!-- generated: table generator-halls -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Research, Size, Power, Cost, Work to build, Construction skill, Fuel a day at full load, Fuel tank, Heat into its room. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Fact | **Generator hall** | **Large generator hall** |
+| --- | --- | --- |
+| Research | Generator halls | Large generator halls |
+| Size | 6 x 4 | 9 x 6 |
+| Power | 5,000 W | 12,000 W |
+| Cost | 180 steel, 2 components | 350 steel, 4 components |
+| Work to build | 12,000 | 24,000 |
+| Construction skill | 6 | 8 |
+| Fuel a day at full load | 20 | 42 |
+| Fuel tank | 60 | 120 |
+| Heat into its room | 20 | 40 |
+<!-- end generated -->
+
+The large hall is two engines and their alternators side by side, with a walkway between and a switchboard that shares the load.
+Both turn to fit a room. Build them from the **D'thorga** tab of the Architect menu.
+
+## Building one
+
+1. **Research generator halls** (after electricity and machining) on the D'thorga research tab, and **large generator halls**
+   (after it and microelectronics) for the bigger one.
+2. **Make its parts at a machining table** (or the vehicle parts bench): an engine block, a crankshaft and an alternator for each
+   engine. The radiator and governor are steel and components, brought with the rest.
+3. **Place it on heavy ground** (a big floor or bare ground that takes heavy things) and wire it to your grid like any generator.
+4. **Fill its tank.** Haulers keep it topped up with chemfuel by themselves; untick **Refuel automatically** to stop them.
+
+![The hall's three parts as they lie in a stockpile](images/generator-hall-parts.png)
+
+| Part | A hall takes | A large hall takes | With Vanilla Vehicles Expanded, instead |
+| --- | --- | --- | --- |
+| **Generator engine block** | 1 | 2 | 2 of its engine blocks for each |
+| **Generator crankshaft** | 1 | 2 | (none) |
+| **Generator alternator** | 1 | 2 | 4 of its car alternators for each |
+| **Radiator** | 1 | 2 | 2 of its car radiators for each |
+| **Governor** | 1 | 1 | (none) |
+
+## Its fuel, by its energy
+
+**It burns any fuel by the energy in it**, so a weaker fuel goes faster and a stronger one lasts longer.
+
+| Fuel | Comes from | In its tank |
+| --- | --- | --- |
+| **Chemfuel** | The game | The yardstick: the fuel figures above are chemfuel |
+| **Rocket kerosene** | D'thorga Chemistry | A flask fills about a quarter more of the tank than a unit of chemfuel |
+
+**Its line says what it gives, how much of that is in use and what it burns**, for example "Giving 5,000 W of 5,000 W; 40% of it in
+use; burning 9 fuel a day".
+
+## How it reads your power
+
+**The hall reads your whole power line once a look**: what every generator on it gives, what everything draws and what the batteries
+hold. From that it works out its share of the work:
+
+- **Batteries with room to fill**: it is all in use, and it burns at its full rate until they are full.
+- **Batteries full, or none**: it burns by what is drawn, never under three tenths of its full rate.
+- **It always offers its full output**, as the game's generators do, so your power never dips between looks.
+
+### Shedding before flat
+
+**When the batteries on a line run low, our machines that can switch themselves off do so, in order, before the batteries go flat**
+(today, Signals and Society's computer wall). Each says so on its line, the log says so, one message tells you, and the "Machine needs
+seeing to" alert names it. **It comes back on by itself once the batteries charge again.** Tick **Keep on when batteries are low** on a
+machine to keep it running however low they fall. Life support is never switched off. A line with no batteries switches nothing off.
+
+So when a hall runs dry or stops, your batteries carry the colony, and the least needed of our machines go out first.
+
+## Looking after it
+
+Select the hall and open its **Machine** tab to read its engine and its cooling.
+
+| Reading | What happens | What to do |
+| --- | --- | --- |
+| **Oil use** | Due for a change at 70%, overdue at 90%. Overdue oil wears everything far faster | **Change the oil**, at the hatch: one builder, 5 chemfuel |
+| **Engine wear** | Worn from 60% (it gives 90%), badly worn from 85% (70%), seized at 97% (stops) | **Overhaul the engine**, inside: 40 steel, 3 industrial components |
+| **Main bearing wear** | Knocking from 80%, failed at 97% (stops). About three months at full load on clean oil, under two weeks on overdue oil | **Replace the main bearings**, inside: 15 steel, 2 industrial components |
+| **Coolant temperature** | Settles about 60 degrees above the room's air at full load; running hot from 100 degrees (it gives 80%), overheated from 115 (stops until it cools) | Cool the room |
+
+The jobs are offered by themselves once a reading passes its mark; builders take them as construction work.
+
+## Going inside for a repair
+
+**An overhaul and new main bearings are done inside the hall, by a team.**
+
+1. **A hauler brings the materials to the hall's hatch.**
+2. **Up to four builders go inside** and work together at the engine's flank, the alternator's end and the switch panel, sharing the
+   job. One builder replacing the bearings takes about three hours; four take under one.
+3. **When it is done they walk out by themselves** and the inside closes. Anything left in there is set down beside the hall.
+
+The job keeps its progress when people come and go, and through a save and load.
+
+- **Right-click the hall** and choose **Go inside the generator hall** to send someone in.
+- **Right-click the hatch inside** and choose **Leave, out beside the generator hall** to bring them out.
+- **Inside a running hall the noise is deafening**: colonists there get the deafening-machine memory, less if they hear poorly.
+  You need not switch the hall off first, but a team inside a switched-off hall is spared the noise.
+
+![Inside the hall: the engine's flank, the alternator's end and the switch panel](images/generator-hall-inside.png)
+
+| | **Generator hall** | **Large generator hall** |
+| --- | --- | --- |
+| Places to work inside | 4: two at the engine's flank, the alternator's end, the switch panel | 7: both engines' flanks and alternators, the switchboard in the walkway |
+| At work at once | 4 | 4 |
+
+## Saves and removal
+
+- **Safe to add mid-game.** Its fuel, wear and readings save on the hall.
+- **Removing D'thorga Framework with a hall built** leaves what any removed building leaves. Bring everyone out first.
+
+<!-- guide covers: PhobosFramework_GeneratorHall, PhobosFramework_GeneratorHallLarge, PhobosFramework_GeneratorEngineBlock, PhobosFramework_GeneratorCrankshaft, PhobosFramework_GeneratorAlternator -->

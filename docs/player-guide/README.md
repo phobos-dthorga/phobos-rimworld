@@ -145,6 +145,7 @@ the same way; each mod's README lists its own.
 | [Drops and rescue from the air](air-drops-and-rescue.md) | D'thorga Framework, with VF | Parachute drops, allies' supply drops, water drops, the air ambulance |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts, fuel or a mechanic for a gravship, vehicle or convoy that cannot go on |
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
+| [The generator hall](generator-hall.md) | D'thorga Framework | A big diesel plant for a whole colony: two sizes, fuel by its energy, looking after it, repairs done inside, shedding before flat |
 | [Setting up a supply network](supply-network.md) | D'thorga Framework and Signals and Society, with VF | A worked example: depots, supply runs, repeaters and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
 | [Buying from traders](trading.md) | D'thorga Framework, with any of our mods | What the world's traders sell of ours, who sells what, and what is never for sale |
