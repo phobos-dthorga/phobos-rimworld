@@ -1,0 +1,19 @@
+{
+  "target": "workshop/PhobosRadioFramework/pictures/ships-on-a-chart.png",
+  "source": "assets/phobos-previews/generated/n32-ships-on-a-chart/n32-ships-on-a-chart-3201.png",
+  "source_sha256": "0e0532d24f27e071cc71aae44f9a0077d2c7c6ca5dc1089fa932d00d016117e2",
+  "target_sha256": "bdbe4d4512cb33f56efbbce8d6ccb0499d769afcb68cb8f283d98c62017111aa",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "0e0532d24f27e071cc71aae44f9a0077d2c7c6ca5dc1089fa932d00d016117e2",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-15T18:24:13",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

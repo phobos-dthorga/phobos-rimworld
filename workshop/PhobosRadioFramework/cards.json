@@ -182,7 +182,8 @@
         },
         {
           "label": "Ships on a chart",
-          "line": "See ships named on the radar"
+          "line": "See ships named on the radar",
+          "icon": "workshop/PhobosRadioFramework/pictures/ships-on-a-chart.png"
         }
       ]
     },
