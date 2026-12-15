@@ -1,7 +1,9 @@
 # Places that sleep (16 Dec 2026)
 
-**Status (16 Dec 2026):** design and research only; nothing is built, and nothing is to be built before the owner's go. The owner's
-six questions are cards `ps-*` in `config/decisions.json`. One measurement waits for the owner's yes (M2, [below](#what-is-still-to-measure)).
+**Status (16 Dec 2026):** design and research only; nothing is built, and nothing is to be built before the owner's go. **The owner
+answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
+[below](#what-is-still-to-measure)).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today
 (with `scripts/query-code.py`, the game's 1.7 build, the `full` corpus; other mods as each row says), **[S]** a source says so
@@ -112,7 +114,8 @@ the next case: the map that stays loaded after, or a second place with nobody of
 | Round trip | Exact by construction; still checked (PS11) | Must be proved, as RL8 |
 | Fits | Second homes, sites other mods keep, gravship bases, rooms of ours | Camps, outposts of ours, small far places |
 
-**The agent's lean [A]: rest first, for every kind of place; the ledger after, for camps and small places**, reusing rooms that close.
+**Rest first, for every kind of place; the ledger after, for camps and small places** [O: card `ps-depth`, "Rest in place first, the
+ledger after", the agent's lean], reusing rooms that close.
 Rest gives the ticking saving, which is most of the gain, with the least risk, and keeps the storyteller honest for nothing. Sleep
 gives memory and save size, and keeps a camp's contents, which the game throws away today.
 
@@ -210,13 +213,23 @@ Grades are the agent's proposals until the owner confirms them. **No setting exi
 - **Names** [A]: namespace `Phobos.Framework.Places`; `GameComponent_PhobosPlaces`; saved keys prefixed `PhobosPlaces_` and `PhobosPlace_`.
   Not promised to modders until the owner says so.
 
-## The cards
+## The owner's answers (16 Dec 2026)
 
-Six questions for the owner, in `config/decisions.json`, each with the agent's lean: `ps-depth` (rest first, the ledger first, or both
-together), `ps-people` (people lived by sums, held still, or never in a resting place), `ps-when` (by order and by itself after a day
-empty, only by order, or by itself regardless), `ps-homes` (homes rest but never sleep, sleep with a stand-in target, or never rest),
-`ps-camps` (a camp sleeps when its last person leaves, or the game's removal stays), and `ps-measure` (the per-map timer and then the
-owner's recording first, or the recording first, or build without).
+All six cards were answered on the Decisions page the same day, each as the agent leaned. Every option offered is kept here. **These
+rows now stand as the owner's [O]**, where the rows above still read [A]: PS2 and the two depths (`ps-depth`), PS3 (`ps-when`), PS5
+(`ps-homes`), PS7 (`ps-people`), PS10 for camps (`ps-camps`), and M1 before M2 (`ps-measure`).
+
+| Card | Options offered | The agent's lean [A] | The owner chose [O] |
+| --- | --- | --- | --- |
+| `ps-depth`: which way first | Rest in place first, the ledger after; the ledger first; both together | Rest first | **"Rest in place first, the ledger after"** |
+| `ps-people`: people in a resting place | Live on by sums from the place's stores; held still, as a closed room's people; a place with the player's people never rests | By sums | **"They live on by sums from the place's stores"** |
+| `ps-when`: when a place rests | By order, and by itself after a day with none of the player's people there; only by order; by itself after some hours unwatched, people or not | Order, and by itself when empty | **"By your order; and by itself after a day with none of your people there"** |
+| `ps-homes`: may a home sleep | Homes rest, never sleep; homes may sleep with a stand-in target for the storyteller; homes never rest | Rest only | **"Homes rest, never sleep"** |
+| `ps-camps`: an emptied camp | Sleeps and keeps what was left; the game's removal stays | Sleeps | **"Yes: the camp sleeps and keeps what was left"**: a setting, on, once the round trip (PS11) has run on the owner's list |
+| `ps-measure`: what first | The per-map timer (shared with `cb0-next`), then a recording of the second map; a recording now; build without measuring | Timer, then recording | **"The per-map timer first (shared with cb0-next), then a recording of your second map"**. The owner answered `cb0-next` "Both: the closed recording now, the meter after", so the timer is one change for both records |
+
+**What comes next** [A]: the game meter's per-map timer (M1), built once for rooms that close and for this record; then the owner's
+recording (M2), asked first; then the first slice, rest in place, after the owner's go.
 
 ## Sources
 
