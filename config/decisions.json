@@ -54,255 +54,6 @@
       "asked": "2026-12-15"
     },
     {
-      "id": "rooms-step3-without-cb0",
-      "question": "Rooms that close, step 3 (the Osprey's cabin as the first host): may it be built before your recording of an open cabin (CB0)?",
-      "context": "The hand-off made step 3 wait for CB0, a perf.py recording with someone in the Osprey's open cabin. None of the 20 recordings on 15 Dec is of the cabin. Steps 1, 2 and 6 and step 4's rule are built; step 3 is the first a player sees: an order to close the cabin and one to open it, each a button with its own icon. Closing costs nothing while closed, so building it does not depend on what an open cabin costs; what the recording decides is whether a room may stay open for weeks (SB74).",
-      "options": [
-        {
-          "id": "wait",
-          "label": "Wait for the recording",
-          "detail": "As the hand-off says. Nothing a player sees changes until you record the cabin."
-        },
-        {
-          "id": "go",
-          "label": "Build it now",
-          "detail": "Closing and opening the cabin by order, the held people counted as aboard, the room's source always set. The recording is still taken later, before anything promises a whole patrol open."
-        },
-        {
-          "id": "go-dev",
-          "label": "Build it, behind dev mode",
-          "detail": "The orders show only in dev mode until the recording is read, so the round trip (step 5) can run on a copy of your save first."
-        }
-      ],
-      "lean": "go",
-      "why": "The closed side is what saves performance, so it needs no figure for the open side; waiting holds back the part that helps. The recording still decides SB74's open-for-weeks.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "rooms-source-under-way",
-      "question": "A room opened while its vehicle is off every map (SB74, 'open under way'): what does the game take as the map beneath it?",
-      "context": "Read 15 Dec 2026 in the game's code: a pocket map needs no map beneath it to be made, but the storyteller's threat points take its source with no check for none, and a site the Osprey left is never removed while someone is in its open cabin (its source still points there). Today's cabin keeps pointing at the map it left until it lands, so a save in flight holds a reference to a removed map.",
-      "options": [
-        {
-          "id": "home",
-          "label": "The player's home map",
-          "detail": "Always a source: the vehicle's map when it stands on one, else home. Pointed at home when the vehicle leaves a map, so no site is kept loaded. The cabin's goods count to home's wealth meanwhile."
-        },
-        {
-          "id": "none",
-          "label": "No map, with guards",
-          "detail": "Truer: nothing beneath. Needs a patch where the game reads the source with no check (threat points), and other mods' code may read it too."
-        },
-        {
-          "id": "as-today",
-          "label": "As today",
-          "detail": "Keep the map it left until it lands. A site stays loaded while anyone is in the cabin."
-        }
-      ],
-      "lean": "home",
-      "why": "No patch, no reference to a removed map, and no site kept ticking; the only cost is that the cabin's goods count to home's wealth in flight, which is where they belong anyway.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "rooms-spoil-figures",
-      "question": "Food in a closed room spoils by the hours closed: are the two authored assumptions right?",
-      "context": "RoomSpoilRule (Framework 0.711.0) uses the game's own rot rate by temperature. Two figures are ours: a cold room without power drifts to the outside temperature, closing two thirds of the gap in 8 hours; and the hours with power are counted first, before the power failed.",
-      "options": [
-        {
-          "id": "as-built",
-          "label": "As built",
-          "detail": "8 hours, power first."
-        },
-        {
-          "id": "slower",
-          "label": "A slower drift (24 hours)",
-          "detail": "A well-insulated hold: food lasts longer after a power cut."
-        },
-        {
-          "id": "power-last",
-          "label": "Power last",
-          "detail": "Count the unpowered hours first: the harsher case, as if the power was out from the start and came back."
-        },
-        {
-          "id": "setting",
-          "label": "A setting for the drift",
-          "detail": "A slider for the hours, 8 by default, on the Framework's settings."
-        }
-      ],
-      "lean": "as-built",
-      "why": "Eight hours is authored, not measured: a guess that a closed room warms over most of a day. Power first matches how a plant runs dry. A setting can come later if the figure matters in play.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-go",
-      "question": "Walk-in machines and our reactor as a land power station (the strategic submarine's second slice): may it be built, and in what order?",
-      "context": "Record written 15 Dec 2026, WR1 to WR14. Its two game-free rules are built (decay heat, the xenon wait); nothing a player sees exists. The hub's other next slice, the bridges between rooms, waits for a host with two rooms.",
-      "options": [
-        {
-          "id": "small-first",
-          "label": "Moving the layout code, then the first inside",
-          "detail": "Steps 2 and 3: the cabin's layout rule moves into the core, then one machine gets an inside. The reactor after, with its own go."
-        },
-        {
-          "id": "reactor-first",
-          "label": "The reactor first",
-          "detail": "Steps 4 and 5 before any inside: a reactor with its cooling, wait and dose, repaired at the hatch only."
-        },
-        {
-          "id": "all",
-          "label": "The whole slice",
-          "detail": "Steps 2 to 6 in order, one release at a time."
-        },
-        {
-          "id": "not-yet",
-          "label": "Not yet",
-          "detail": "Keep it as a record."
-        }
-      ],
-      "lean": "small-first",
-      "why": "The move is invisible and unblocks every inside; an inside before the reactor proves the walk-in part on something simpler.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-first-inside",
-      "question": "Which machine of ours gets the first walk-in inside (WR1)?",
-      "context": "A walk-in machine's inside is laid out fresh when someone goes in and removed when they leave; its state is the machine model's. The first should be worth walking into.",
-      "options": [
-        {
-          "id": "reactor-mockup",
-          "label": "The reactor, shut down",
-          "detail": "Its inside built first with the reactor not yet running: a mock-up to walk, then the reactor's sums fill it."
-        },
-        {
-          "id": "chem-plant",
-          "label": "A chemistry plant vessel",
-          "detail": "A large vessel of the building systems' plants: repairs inside it, no dose."
-        },
-        {
-          "id": "generator",
-          "label": "A large generator of ours",
-          "detail": "An ordinary machine with a turbine hall: the simplest proof."
-        }
-      ],
-      "lean": "reactor-mockup",
-      "why": "It is the inside the slice is for; proving the walk-in part on it avoids building one twice.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-rimatomics",
-      "question": "What is our reactor for beside Dubs Rimatomics, which you play with?",
-      "context": "Rimatomics is a whole reactor mod with its own heat, fuel and staff. Ours would be a machine of the shared model with decay heat and the xenon wait, and later the submarine's plant.",
-      "options": [
-        {
-          "id": "both",
-          "label": "Both offered; ours small and sealed",
-          "detail": "Ours is a compact sealed reactor (no refuelling, a submarine's kind); Rimatomics stays the large station with its fuel cycle."
-        },
-        {
-          "id": "hide",
-          "label": "Ours hidden while Rimatomics is on",
-          "detail": "Only the submarine uses ours; on land with Rimatomics, it is not offered."
-        },
-        {
-          "id": "tie-in",
-          "label": "A tie-in to Rimatomics instead",
-          "detail": "No reactor of ours on land: decay heat and the xenon wait put on Rimatomics' reactor through a tie-in, read first."
-        },
-        {
-          "id": "ours-only",
-          "label": "Ours, whatever else is installed",
-          "detail": "Offered always, as any other building."
-        }
-      ],
-      "lean": "both",
-      "why": "Different kinds of reactor, as in the real world: a small sealed core and a large fuelled station each have a place, and ours must exist for the submarine anyway.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-cooling-on-land",
-      "question": "How does a reactor on land shed its heat (WR6)?",
-      "context": "The core's heat, running or after a shutdown, must go somewhere. The shared machine model has heat; the game has room temperature and power; a pipe network may be installed.",
-      "options": [
-        {
-          "id": "tower-and-water",
-          "label": "A cooling tower, and water where a network is",
-          "detail": "A tower of ours to the air, needing power for its fans; with a water network, a pond or river intake carries more."
-        },
-        {
-          "id": "tower",
-          "label": "A cooling tower only",
-          "detail": "One way, the same on every list."
-        },
-        {
-          "id": "room-air",
-          "label": "Into the room's air",
-          "detail": "The game's own temperature: the reactor heats its room, and coolers or vents take it away."
-        }
-      ],
-      "lean": "tower-and-water",
-      "why": "A tower works without any other mod; water is the real station's way where the player has pipes.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-core-life",
-      "question": "Does our reactor's core ever need refuelling (WR5)?",
-      "context": "The hub's lean was a core that outlasts a colony, as real naval cores are said to last 30 to 40 years.",
-      "options": [
-        {
-          "id": "never",
-          "label": "Never",
-          "detail": "No refuelling job; the plant around it wears instead."
-        },
-        {
-          "id": "long",
-          "label": "Once in a long time",
-          "detail": "A core lasts some years of game time, then needs a new one made at our benches: an expensive project."
-        },
-        {
-          "id": "setting",
-          "label": "A setting",
-          "detail": "Never by default; a harsher setting gives it a life."
-        }
-      ],
-      "lean": "never",
-      "why": "It keeps the reactor a station, not a chore, and matches the real boats it will power.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "wr-accident-scale",
-      "question": "How far can an accident at our reactor go (WR8)?",
-      "context": "Cooling lost for long enough heats the core by stages. The hub graded losing the plant to an accident as high risk, off at first.",
-      "options": [
-        {
-          "id": "stages-release-off",
-          "label": "Stages up to a release, the release off at first",
-          "detail": "Hot and damaged are on, with warnings and a way out; a release of contamination around it needs the high-risk setting."
-        },
-        {
-          "id": "stages-only",
-          "label": "Damage only, never a release",
-          "detail": "The core can be ruined and dose rises inside; nothing leaves the building."
-        },
-        {
-          "id": "all-on",
-          "label": "All of it on",
-          "detail": "Releases on by default, for players who want the weight of it."
-        }
-      ],
-      "lean": "stages-release-off",
-      "why": "Each stage can be stopped, so it is play; the release changes a colony for ever, so it waits for the player's choice, as the shared risk rule asks.",
-      "from": "docs/development/walk-in-machines-reactor.md",
-      "asked": "2026-12-15"
-    },
-    {
       "id": "fa-threats-list",
       "question": "Where should the colony's list of threats it knows of go (FA35: each enemy plan the colony has learned of, its stage and how it was learned)?",
       "context": "Slice 3 of docs/development/faction-attacks.md: enemies now plan their raids (Framework 0.710.0), but nothing of a plan is shown until the colony learns of it (step 2). Step 3 lists what it has learned. The record says 'the world tab and the radio room'; no such list exists yet. The hand-off is docs/development/faction-attacks-slice-3-handoff.md.",
@@ -331,6 +82,84 @@
       "lean": "wars-window",
       "why": "It already gathers who holds what against the colony, so a plan's cause and the plan sit together; one place keeps it findable, and it needs no second mod.",
       "from": "docs/development/faction-attacks-slice-3-handoff.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "wi-generator-fuel",
+      "question": "The generator hall (the first walk-in machine, WR15): what does it burn?",
+      "context": "The owner chose a new generator building of ours for the first walk-in inside (15 Dec 2026); no large generator of ours exists. It is fed by the game's own refuelling, so haulers carry its fuel (WR17), or a pipe where a pipe mod is installed.",
+      "options": [
+        {
+          "id": "chemfuel",
+          "label": "Chemfuel, a wood-gas tune later",
+          "detail": "As the game's chemfuel generator, at a larger scale; an upgrade node later lets it run on wood gas from a gasifier."
+        },
+        {
+          "id": "chemfuel-or-wood",
+          "label": "Chemfuel or wood, by the player",
+          "detail": "Either fuel from the start, wood giving less power per unit, as a dual-fuel engine."
+        },
+        {
+          "id": "shared-fuel",
+          "label": "Any fuel our fuel model knows",
+          "detail": "Diesel, chemfuel, biodiesel and the rest of D'thorga Chemistry's fuels where installed, by their energy."
+        }
+      ],
+      "lean": "chemfuel",
+      "why": "One fuel every player has; the other fuels are an upgrade and a tie-in, each small once the hall exists.",
+      "from": "docs/development/walk-in-machines.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "wi-generator-size",
+      "question": "The generator hall: how large is it, and how much power does it make?",
+      "context": "Read in the Defs as patched on the owner's list: the game's geothermal plant makes 3,600 W and its chemfuel generator 1,000 W. The hall is a mid-game plant worth walking into.",
+      "options": [
+        {
+          "id": "one-5kw",
+          "label": "One hall, about 5,000 W",
+          "detail": "Above the geothermal plant: one large machine instead of five small ones. About 5 by 4 cells."
+        },
+        {
+          "id": "one-10kw",
+          "label": "One hall, about 10,000 W",
+          "detail": "A power station for a large colony. Larger, about 7 by 5 cells, and its fuel matters more."
+        },
+        {
+          "id": "two-sizes",
+          "label": "Two sizes",
+          "detail": "A 5,000 W hall and a 12,000 W station, the larger needing more research."
+        }
+      ],
+      "lean": "one-5kw",
+      "why": "One size proves the machine and its inside; a larger one is a Def and a picture once the first is liked.",
+      "from": "docs/development/walk-in-machines.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "wi-generator-name",
+      "question": "The generator hall: what do players see it called?",
+      "context": "The brand rule: names players see stay plain and say what a thing does. Building names need no D'thorga in them.",
+      "options": [
+        {
+          "id": "generator-hall",
+          "label": "Generator hall",
+          "detail": "Plain, and says there is room inside."
+        },
+        {
+          "id": "power-station",
+          "label": "Power station",
+          "detail": "Says what it is for; less about the walk-in."
+        },
+        {
+          "id": "engine-plant",
+          "label": "Engine plant",
+          "detail": "Says how it works."
+        }
+      ],
+      "lean": "generator-hall",
+      "why": "It says both what it does and that it has an inside.",
+      "from": "docs/development/walk-in-machines.md",
       "asked": "2026-12-15"
     }
   ]

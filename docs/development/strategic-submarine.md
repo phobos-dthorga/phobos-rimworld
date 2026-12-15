@@ -2,10 +2,11 @@
 
 **Status (15 Dec 2026):** the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and no host uses them yet, so
-nothing a player sees has changed; the Osprey's cabin as the first host waits for the owner's recording (CB0), with card
-`rooms-step3-without-cb0` asking whether it may go ahead without it. Step 6 (the ledger in a save's checks) and step 4's spoilage rule
-are built too (kit 1.264.0, Framework 0.711.0). **The second slice has its record**: [walk-in machines, and our reactor as a land power
-station](walk-in-machines-reactor.md) (WR1 to WR14), its decay heat and xenon rules built, the rest waiting for card `wr-go`. The boat herself (SB9 to SB73) is
+nothing a player sees has changed; the Osprey's cabin as the first host has the owner's go without waiting for the recording (CB0).
+Step 6 (the ledger in a save's checks) and step 4's spoilage rule are built too (kit 1.264.0, Framework 0.711.0). **There is no
+reactor of ours** (the owner, 15 Dec 2026: nuclear power is "already well accounted for" by other mods; "RTGs, not so much"): SB25
+is dropped, and her plant room holds whatever plant the player builds. **The second slice is [walk-in machines, and a generator hall
+of ours](walk-in-machines.md)**, with the owner's go. The boat herself (SB9 to SB73) is
 not begun: no Def, picture, setting or mod folder exists for her. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
 Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
@@ -104,7 +105,7 @@ need to look a few generations ahead".
 | Walk-in cabins on pocket maps, opened on demand and removed when empty | `src/PhobosFramework.Vehicles/Cabins/VehicleCabins.cs`; [the cabins' record](archive/vehicle-cabins.md) | Built for the Osprey. A cabin already stays open while its aircraft is off every map, in flight [C: `VehicleCabins.RareLook`] |
 | Rooms that close: a ship's rooms held as a list, the map only a view | [Working boats, WB35](working-boats.md#rooms-that-close-wb35) | Designed for the 9 by 25 workboat |
 | Life aboard without a map: bunks, meals, water, watches at the wheel | [Camping and life aboard](systems/camping-and-life-aboard.md) | Built |
-| One model for a vehicle's and a building's systems, with shedding | [Machine systems](machine-systems.md) | Slices 1 and 2 built. **No reactor of ours exists**; the RTG and the diesel set do |
+| One model for a vehicle's and a building's systems, with shedding | [Machine systems](machine-systems.md) | Slices 1 and 2 built. **No reactor of ours exists, and none will** [O, 15 Dec 2026]; the RTG and the diesel set do |
 | Leaving a map by our own code, straight up | [Striking another map](cross-map-strikes.md) | Research |
 | Silos, hatches, cold and hot launches, propellants | [The launch kit](launch-kit.md) | LK1 to LK10 built |
 | What a strike does: blast, dose, fallout with a plume, the pulse and the radio blackout | [Strike effects](nuclear-strike-effects.md), [radiation bursts](radiation-bursts.md), [ground fallout](ground-fallout.md), [the pulse](nuclear-pulse-and-radio.md) | Mostly built |
@@ -196,11 +197,11 @@ kind is about four times as long as ours is drawn [S].
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| SB21 | **She is electric drive** [A] | Whatever makes watts moves her: her motors take power from her switchboard, and her speed comes from the watts given to them. It is the one rule under which any mod's generator can drive her. Real boats have been built so [S: diesel-electric boats] | **Lets** a reactor, chemfuel generators or anything else be her plant. **Stops** a plant too small moving her fast. **Changes** nothing for a player who builds none: she lies at her berth on shore power | None |
+| SB21 | **She is electric drive** [A] | Whatever makes watts moves her: her motors take power from her switchboard, and her speed comes from the watts given to them. It is the one rule under which any mod's generator can drive her. Real boats have been built so [S: diesel-electric boats] | **Lets** another mod's reactor, chemfuel generators, our radioisotope generators or anything else be her plant. **Stops** a plant too small moving her fast. **Changes** nothing for a player who builds none: she lies at her berth on shore power | None |
 | SB22 | **The census is the cable** [A] | Power does not cross maps. At each look the plant room's net is counted (watts spare, fuel burnt an hour, charge held) and the fixed switchboard on the main deck gives out that figure. Closed, the same figure runs her | **Lets** two rooms share power, open or closed. **Stops** nothing. **Noticed by** every machine aboard | Low: a look is a rare tick, so a change shows a few seconds late |
 | SB23 | **Her reserve is her real batteries** [A] | The dive reserve of [the submersibles record](submarine-framework.md) becomes the charge in the batteries the player built, as that record's next slice 2 asked. Things shed themselves before she is flat, comforts first, what starts the plant last (the shared rule on stored charge) | **Lets** a bigger battery well buy a longer silence. **Stops** a boat with no batteries staying down without a plant that needs no air. **Noticed by** the reserve bar | None |
-| SB24 | **Fire needs air** [A] | A generator that burns fuel runs surfaced, or at periscope depth with the snorkel mast up. Deeper it is held off, and says so. Told by a mark in XML on the generator, first guessed from what it burns [I: to be tried on the owner's list with `query-defs.py`]. Run anyway by order, it eats the boat's air: stale air comes fast | **Lets** "a bunch of chemfuel generators" be an honest diesel boat [O]. **Stops** a diesel boat staying deep for weeks. **Changes** a patrol into dives between charges. **Noticed by** SB40: a snorkel is a mast, and masts are seen | Moderate, on: stale air has stages and warnings |
-| SB25 | **Our own reactor** [A] | A machine of the shared model and a walk-in machine (SB18): heat to the sea, heat that goes on after a shutdown and must be carried away, a wait before it will start again [S for both effects in reactors in general; our figures authored], and a core that outlasts a colony, so there is no refuelling job [A; real naval cores last 30 to 40 years, S]. It needs no air. **Routine work is done at the hatch, by sums; the room is for large repairs and accidents** [O, by card]. Nobody enters its room while it runs, as on real boats [S]; work inside is by time, distance and shielding, on [our dose model](systems/medical-radiation.md). On land the same machine is a power station | **Lets** her stay deep for months: "nuclear" is earned. **Stops** a careless shutdown at the wrong hour. **Noticed by** the cooling budget, the crew's dose, anyone downstream of an accident | Faults: moderate, on. Losing the plant or the boat to it: high, off at first |
+| SB24 | **Fire needs air** [O, by card 15 Dec 2026: "Yes, as real boats"; the rest A] | A generator that burns fuel runs surfaced, or at periscope depth with the snorkel mast up. Deeper it is held off, and says so. Told by a mark in XML on the generator, first guessed from what it burns [I: to be tried on the owner's list with `query-defs.py`]. Run anyway by order, it eats the boat's air: stale air comes fast | **Lets** "a bunch of chemfuel generators" be an honest diesel boat [O]. **Stops** a diesel boat staying deep for weeks. **Changes** a patrol into dives between charges. **Noticed by** SB40: a snorkel is a mast, and masts are seen | Moderate, on: stale air has stages and warnings |
+| SB25 | **Our own reactor: dropped** [O, 15 Dec 2026] | The owner: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though." No reactor of ours is made, for her or on land. A reactor in her plant room is another mod's (SB26). The rules written for ours (decay heat, the xenon wait) were taken out in Framework 0.712.0 | **Lets** the player's own nuclear mod be her plant. **Stops** a second, lesser reactor beside Rimatomics | None |
 | SB26 | **Another mod's plant, as it was left** [A] | Rimatomics' reactor, or any other, works in her plant room as it does on land while that room is open. Closed, we can count its output and fuel but not its inner state (heat, wear of its rods): it is frozen as it was left, and the window says so. A tie-in of ours for one such mod may settle more | **Lets** the player use what they own [O]. **Stops** nothing. **Noticed by** the window's list of what is frozen | Low: a stated limit, never a surprise |
 | SB27 | **What a plant can do to her** [A; the cases S in part] | Hydrogen from charging batteries [S]; chlorine when seawater reaches them [unverified: the chemistry is disputed, so it waits for a source before it is designed]; a fire in a sealed hull. Each is a chain with warnings and a way out, on [our gases](systems/gases-and-air.md), never one roll | **Lets** damage control be play. **Stops** ignoring the air monitor. **Noticed by** the sick bay | Each graded in [the settings](#settings-with-their-risk) |
 
@@ -345,7 +346,7 @@ The owner [O]: custom artwork, furniture and objects "in many places", less so i
 | **Living** | Triple bunks, the captain's cabin, folding mess tables, the galley range, a cold room, stores lockers, washrooms, a sick bay berth; and the comforts: a pool, a sauna, a sunlamp room, a shelf of books |
 | **Air and water** | The electrolyser, the scrubber, the burner, the candle furnace, lithium hydroxide lockers, the still, the air monitor |
 | **Damage control** | Lockers, pumps, breathing points, the escape chambers |
-| **The plant's room (few)** | Only what must be ours: the switchboard that is the cable between rooms, her motors and shaft, battery cells denser than the game's, the snorkel valve, our own reactor. The rest is the player's |
+| **The plant's room (few)** | Only what must be ours: the switchboard that is the cable between rooms, her motors and shaft, battery cells denser than the game's, the snorkel valve, the stores trunk and pipe joints that bring goods in ([rooms that close](rooms-that-close.md), RL12 to RL15). The rest is the player's, a reactor among it |
 | **Things carried** | Chlorate candles, lithium hydroxide canisters, breathing sets, escape suits, missiles, torpedoes, decoys |
 | **Screens and sounds** | Her window's cutaway; buttons and icons; sounds, each with a sight cue |
 
@@ -368,21 +369,22 @@ dependencies, and a weight of art and code that players of the other mods should
 | **Works with, never needs** | D'thorga Medical (dose), Chemistry (air and fuels), Water Tap, Weather, Patches; Rimatomics, InterRim Ballistic Missile, The Dead Man's Switch, Combat Extended, Hospitality; every DLC |
 | **What does not go into it** | **Anything another mod could use goes to D'thorga Framework's core**, by the rules in `src/AGENTS.md`: rooms that close, the ledger and census, walk-in machines, the bridges between rooms, finding a vessel. The submersible code stays where it is |
 | **The Seabed Crawler** | Stays in D'thorga Vehicles for now: saves hold it. Moving it is a later question |
-| **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **Our reactor's building** is in D'thorga Framework [O, by card], beside our radioisotope generators ([there since 0.441.0](rtg.md)), so an inland player needs no submarine mod for a power station |
+| **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **The generator hall** ([walk-in machines](walk-in-machines.md)) is in D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)). No reactor of ours [O, 15 Dec 2026] |
 | **To make it, when the time comes** | Read `rules/builds.md`, `licences.md` and `brand.md` in the shared rules first; a project, an About file, the products list, the release constants, a Workshop page with its cards, a chapter in the player guide. **None of it exists now** |
 
 ## The order of slices
 
 **Every part is first a thing on land or on a smaller boat [A]**, so each slice gives players something by itself, inland players get
 most of it, and the boat is the last assembly. **First, by the owner's answer: rooms that close, on the workboat** [O], after the measurement. Each slice still waits for the owner's go.
-**Second, walk-in machines and our reactor** ([its record](walk-in-machines-reactor.md), 15 Dec 2026) [A]: chosen over the bridges
-between rooms, which need a host with two rooms, and none exists until the large workboat is built.
+**Second, walk-in machines and a generator hall of ours** ([its record](walk-in-machines.md), 15 Dec 2026) [A, the owner's go the
+same day]: chosen over the bridges between rooms, which need a host with two rooms, and none exists until the large workboat is
+built. It was "walk-in machines and our reactor" until the owner dropped the reactor.
 
 ```mermaid
 flowchart TD
     M0["Measure an open room: the Osprey's cabin, row CB0 (asked for first)"]
     R1["Rooms that close: the ledger, census and round trip, on the workboat's quarters (WB35)"]
-    R2["Walk-in machines, and our reactor as a land power station"]
+    R2["Walk-in machines, and a generator hall of ours"]
     R3["The bridges between rooms: watch bill, trunk, bus"]
     V1["The VLF band and shore station"]
     T1["Our missile in a land silo; a missile defence of ours"]
@@ -482,8 +484,8 @@ at risk has its own switch, on unless the risk is high). **No setting exists yet
 | Behaviour | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- |
 | Stale air, hunger, months without daylight | Health and mood, slowly, with stages | Low to moderate | On |
-| Faults in our reactor; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On |
-| Our reactor or a tube can sink her | The boat and those aboard | High | Off, by the rule |
+| Faults in her plant; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On |
+| Her plant or a tube can sink her | The boat and those aboard | High | Off, by the rule |
 | Found and sunk by hunters (SB63) | The boat and those aboard; warned by the plot | High | Off by the rule; the owner chose "everything on" for the sea on 4 Dec 2026 and may here too |
 | Boarded at her berth (SB59) | The boat | High | Off, by the rule |
 | Held in another's water (SB55) | The boat for a while, trust | Moderate | On |
@@ -516,6 +518,9 @@ and what the owner chose.
 | **Deterrence** (SB53) | Only at sea and unfound (Britain's "continuous at-sea deterrence"); any boat owned counts; no effect on war tension | Only at sea and unfound | **"Only at sea and unfound"** |
 | **A strike on a place with no map open** (SB49) | Settled by sums on the town's own record; only where a map is open; a map is made for it | By sums, for our living region's towns | **"Settled by sums on the town's record"** |
 | **Which slice first** | Rooms that close, on the workboat; our reactor as a land power station; the VLF station; our missile in a silo | Rooms that close, after the measurement | **"Rooms that close, on the workboat"**. It still waits for the owner's go, and for the measurement |
+| **What our reactor is for, beside Rimatomics** (later cards, 15 Dec 2026) | Both offered; ours hidden with Rimatomics; a tie-in instead; ours always | Both | **"There are plenty of nuclear-related mods within the game as-is, I feel that we don't need to provide any of our own."** So SB25 is dropped, and the reactor rows of the second slice with it; the two cards above on our reactor's room and building no longer apply |
+| **Fire needs air** (SB24) | As real boats; a setting, off; no | As real boats | **"Yes, as real boats"** |
+| **How goods reach a closed room** (RL12 to RL15) | The hatch's loading; a stores trunk; pipes through the bulkhead; fed from the host's tanks | The hatch first | **All four** |
 
 **Not a card, by the owner's word:** another faction's boat firing on the player (SB61).
 
@@ -526,7 +531,8 @@ and what the owner chose.
   open; a room of its own for the plant, holding whatever the player builds; her own mod; her own things heavily; to look
   generations ahead; the VLF station and the ELF line as two things; a deep-diving hull among the later boats. **By card the same
   day:** the main deck and a plant room, with more rooms possible later; open at any time, under way too; routine reactor work at
-  the hatch; our reactor's building in D'thorga Framework; she needs Signals and Society and D'thorga Vehicles; the name D'thorga
+  the hatch and our reactor's building in D'thorga Framework (both later overtaken: no reactor of ours, by the owner's later answer
+  the same day); burning plants only surfaced or snorkelling; all four ways for goods into a room; she needs Signals and Society and D'thorga Vehicles; the name D'thorga
   Submarines; deterrence only at sea and unfound; a strike with no map open settled by sums; rooms that close as the first slice.
 - **The owner, earlier, kept here:** no walkable interiors for submarines (10 Nov), reopened as a thought (22 Nov); every submarine
   mechanic designed for other factions' boats (10 Nov); extreme decisions have their full price (10 Nov); our own rooms, not Vehicle
@@ -582,14 +588,7 @@ and [FAS, SSGN-726](https://man.fas.org/dod-101/sys/ship/ssgn-726.htm) (the rebu
 [Wikipedia, Borei-class submarine](https://en.wikipedia.org/wiki/Borei-class_submarine);
 [Wikipedia, Vanguard-class submarine](https://en.wikipedia.org/wiki/Vanguard-class_submarine).
 
-**The plant.** Heat after shutdown (about 6.5% of power at shutdown, 1.5% after an hour, 0.4% after a day):
-[Wikipedia, Decay heat](https://en.wikipedia.org/wiki/Decay_heat). The wait before a restart (xenon, peaking about 11 hours after
-shutdown): [Wikipedia, Iodine pit](https://en.wikipedia.org/wiki/Iodine_pit); how naval cores deal with it was **not found**, so our
-wait is authored after the effect in general. Core life of 30 to 40 years:
-[World Nuclear Association, Nuclear-powered ships](https://world-nuclear.org/information-library/non-power-nuclear-applications/transport/nuclear-powered-ships).
-No entry to the reactor compartment while it runs:
-[US Environmental Protection Agency, RadTown](https://www.epa.gov/radtown/nuclear-submarines-and-aircraft-carriers). A shielded tunnel
-past it: **unverified** (a memoir and a forum only). Diesel boats, the snorkel and their short reach submerged:
+**The plant.** No reactor of ours is made (SB25, dropped), so the sources read for one are not kept here. Diesel boats, the snorkel and their short reach submerged:
 [Wikipedia, Submarine snorkel](https://en.wikipedia.org/wiki/Submarine_snorkel),
 [Type XXI submarine](https://en.wikipedia.org/wiki/Type_XXI_submarine).
 

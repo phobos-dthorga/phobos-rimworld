@@ -4,12 +4,14 @@
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
 ("continue with the start of the implementation"); see [as built](#as-built). **No host uses the service yet, so nothing a player sees
-has changed.** **Step 3 (the Osprey's cabin as the first host) waits for the owner's recording of the cabin** (row CB0 of
-[outstanding work](outstanding-work.md)), not among the recordings at 12:25 or again in the afternoon of 15 Dec. Steps 4 and 5 come
-after step 3. **Step 6 is built** (15 Dec 2026, phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds none
-until a host closes a room. **Step 4's rule is built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026));
-its settling at opening comes with step 3. What step 3 must do about the map beneath an open room and who counts as aboard is
-[read and written down](#read-before-step-3-15-dec-2026); card `rooms-step3-without-cb0` asks whether it may go ahead before CB0.
+has changed.** **Step 3 (the Osprey's cabin as the first host) has the owner's go without the recording** (card
+`rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"); the recording (row CB0 of [outstanding work](outstanding-work.md)) still
+comes before anything promises a room open for weeks (SB74). Steps 4 and 5 come after step 3. **Step 6 is built** (15 Dec 2026,
+phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds none until a host closes a room. **Step 4's rule is
+built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)), its two figures kept by the owner's
+card ("As built"); its settling at opening comes with step 3. What step 3 must do about the map beneath an open room and who counts
+as aboard is [read and written down](#read-before-step-3-15-dec-2026), with the owner's answer: **no map beneath, with guards**.
+**Goods reach a room four ways** (RL12 to RL15, the owner's choice of all four, 15 Dec 2026), the hatch first.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today
 (with `scripts/query-code.py`, the game's 1.7 build, the `full` corpus), **[I]** the agent's inference.
@@ -51,6 +53,10 @@ else notices.
 | RL9 | **The ledger in a save** (step 6) [A] | `python scripts/query-save.py checks` reads every ledger: the number held must match the number the ledger wrote when it closed, and a closed room must not also name an open map | **Lets** a lost thing be found from a save, without the game. **Noticed by** the Companion's Reports page | None |
 | RL10 | **A host gone with its mod** (the hub's "saves and removal") [A] | Ledgers are saved in the core's own game component, never on the host, so a save whose host mod has gone still loads them. At a game's start, a ledger whose host is not in the game is emptied onto the player's home: people and goods set down, buildings packed where they can be, the rest (walls of a fixed hull) named in a letter | **Lets** the host mod be removed without losing people. **Stops** a silent loss. **Noticed by** the player, by the letter | Low |
 | RL11 | **Another faction's room** (SB7, the vehicle rule) [A] | Only ever a ledger. The service needs no map to hold a room; a host of another faction never offers the order to open. Boarding one (SB59) is a later slice | **Lets** several hostile rooms cost almost nothing. **Stops** the player seeing inside a room their people have not entered | None |
+| RL12 | **Loading through the hatch** [O for all four ways in; A the rest] | The room's way in takes the game's own loading: an order to load, a list of goods picked as for a transport pod, and haulers carrying them to the hatch [C: `MapPortal.leftToLoad`, `AddToTheToLoadList`, the pit gate's and the game's pocket maps' way]. **Loaded into a closed room, goods go straight into its ledger** and are set down in its stores at opening [A], so no map is made for a delivery. First of the four [A]: the least code, and it carries any mod's goods | **Lets** fuel, food and parts reach a room by order. **Stops** nothing. **Changes** a supply run into a list. **Noticed by** haulers | None |
+| RL13 | **A stores trunk** [O; A the rest] | A pair of shelves, one on each side of the hatch, linked: haulers fill the near one as any stockpile, by its storage settings, and what is put in comes out on the far shelf. Each move is an ordinary lift and set-down, held by the ledger while the far side is closed and checked as RL7 checks closing | **Lets** a plant room stay fed without orders. **Noticed by** haulers, the storage settings | Low |
+| RL14 | **Pipes through the bulkhead** [O; A the rest] | A tie-in for each pipe mod installed (Vanilla Expanded's pipe system, Rimefeller and others, each read before its tie-in): a joint on each side of the wall joins the two networks while the room is open; **closed, the flow is counted by the plant's sums** (SB3) and settled at opening | **Lets** fuel flow as on a real boat, where nobody carries diesel. **Noticed by** the pipe networks | Low: each pipe mod's own rules |
+| RL15 | **Fed from the host's own tanks** [O; A the rest] | A feeder of ours in the room fills **any refuelable building beside it** (`CompRefuelable`, the game's and other mods') from the host's own cargo and fuel, loaded at port in the ordinary way [I: a feeder can call a building's refuel as a hauler does] | **Lets** a boat's generators run on what she carries. **Noticed by** the host's cargo, the generators | Low |
 
 ## Points the hand-off left open, settled here
 
@@ -100,7 +106,7 @@ settling up (step 4) is what makes food spoil by the hours closed, so a closed r
 | --- | --- | --- | --- |
 | 1 | The rules, game-free: the ledger's version and its checks, what is lifted, what makes closing wait, the plan key, the census by effect, the round trip's comparison | `src/PhobosFramework/Rules/RoomLedgerRule.cs`, `RoomCensusRule.cs`, `RoomRoundTripRule.cs`; tests beside them in `tests/PhobosFramework.Rules.Tests` | Built, Framework 0.706.0 |
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
-| 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/` | **Waits for the owner's recording (CB0)** |
+| 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/` | **Has the owner's go** (15 Dec 2026), the recording to follow |
 | 4 | Settling up: food spoils by the hours closed | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)) | **The rule built, Framework 0.711.0**; the settling at opening after step 3 |
 | 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` | After step 3; starting the game is asked first |
 | 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
@@ -137,9 +143,17 @@ who counts as aboard. **Nothing here is seen in play**: [C] is what the code say
 | The labyrinth, the undercave, the insect lair | Anomaly's and the game's own pocket maps | Nothing |
 | Ours: `DispatchTarget.cs:92`, `VehicleCabins.cs:389` | Fall back when there is none | Nothing |
 
-- **So step 3 gives a room's map a source always** [A, card `rooms-source-under-way`]: the vehicle's map when it stands on one,
-  else the player's home map; and it **points the source at home when the vehicle leaves a map**, not only when it lands, so no
-  site is kept loaded by a cabin and no save holds a reference to a removed map. The second half is a change to today's cabin too.
+- **The owner's answer, card `rooms-source-under-way` (15 Dec 2026): "No map, with guards"** [O], against the agent's lean of the
+  home map. So step 3 **clears a room's source when its vehicle leaves a map**, not only when it lands, and sets it to the map it
+  lands on. Nothing beneath is truer, and it keeps no site loaded and no save pointing at a removed map. The guards it needs [A]:
+  - **The storyteller's threat points**: a patch on `StorytellerUtility.DefaultThreatPointsNow` that, for a pocket map with no
+    source, reads the player's richest home in its place (the colony's wealth is what threat points are for), so a call from any mod
+    no longer throws. It is the one use of the source with no check.
+  - **Wealth** (`WealthWatcher.ForceRecount`): a room under way counts to no map, so its goods weigh on no home's raids while she
+    is away [I: the game's own check for none]. A stated effect, not a guard.
+  - **Our own reads** (`DispatchTarget`, `VehicleCabins`): already fall back when there is none.
+  - **Other mods' code** may read the source without a check: `scripts/query-patches.py` and the code index are read for every use
+    in the owner's list before step 3 ships, and each found is guarded or reported.
 
 ### Who counts as aboard
 

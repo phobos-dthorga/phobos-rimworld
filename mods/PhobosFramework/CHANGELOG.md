@@ -4,11 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.712.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing you see changes. There will be no reactor of ours: nuclear power is well covered by
+other mods, which the strategic submarine's plant room can hold (docs/development/walk-in-machines.md, the owner's answers of
+15 Dec 2026). Walk-in machines go ahead with a generator hall of ours instead.
+
+### For modders
+
+- **For modders: DecayHeatRule and XenonRule are taken out again**, a day after 0.711.0 added them. Nothing called them, and their
+  names were never promised.
+
 ## [0.711.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing you see changes. Groundwork for rooms that close (step 4's rule:
 docs/development/rooms-that-close.md) and for walk-in machines and our reactor (WR3 and WR4 of
-docs/development/walk-in-machines-reactor.md, a design waiting for the owner's go).
+docs/development/walk-in-machines.md, a design waiting for the owner's go).
 
 ### For modders
 

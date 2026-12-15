@@ -141,7 +141,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a large missile boat with rooms that close, her own mod; hub, SB1 to SB74. Design only.
 - [Rooms that close](rooms-that-close.md) (15 Dec 2026): rooms held as a ledger off any map, RL1 to RL11. Steps 1, 2 and 6 built; the cabin host waits for CB0.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
-- [Walk-in machines and our reactor](walk-in-machines-reactor.md) (15 Dec 2026): the submarine's second slice, on land; WR1 to WR14. Design; two rules built.
+- [Walk-in machines and a generator hall](walk-in-machines.md) (15 Dec 2026): the submarine's second slice, on land; no reactor of ours. Design; has the go.
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
 - [Air-defence tie-ins](air-defence-tie-ins.md) (13 Nov 2026): IRBM's and The Dead Man's Switch's radars against our aircraft. Partly built.
