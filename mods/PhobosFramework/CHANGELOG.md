@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.701.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The first half of slice 2 of factions that plan their attacks (FA10 to FA20 and FA82 to FA83 of
+docs/development/faction-attacks.md, with the owner's go of 15 Dec 2026: "The independent part now"): a raid from an enemy with a
+town says why it came. Nothing here aims, sizes, times, adds or cancels a raid.
+
+### For modders
+
+- **For modders: AttackReasonRule says which of a faction's reasons names its raid**: the reason most strongly felt now, then the one
+  nearest the raid's town, then the oldest, never by chance. A reason fades to half its strength by the end of its shelf life. The
+  names are not yet promised.
+
 ## [0.700.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing in play changes. Slice 1 of factions that plan their attacks (the knowledge kit, FA96 to FA104
