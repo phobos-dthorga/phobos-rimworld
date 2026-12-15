@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.714.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The rest of slice 3 of factions that plan their attacks (FA29, FA32, FA33, FA36, FA84 of
+docs/development/faction-attacks.md; the owner's go of 15 Dec 2026). What your colony sees of a plan comes from D'thorga Signals and
+Society's sensors (its 0.492.0). Losses at their town shrinking or slowing a plan wait for slice 4.
+
+### Added
+
+- **A gathering you knew of that breaks up is told**, once, in a quiet message: it is not coming. A plan you never learned of ends
+  unseen.
+- **Attacking the town that gathers spoils its plan**: when your people come to a hostile town, every attack it was gathering for is
+  dropped, and they count it a wrong done to them, which may be the cause of their next raid.
+- **Two new senders on the mailbox's Senders page**, enemy seen gathering and enemy gathering dispersed, so you choose how loud each is.
+
+### Save compatibility
+
+- Safe to update. What your colony learns of a plan is kept with the game, and leaves with the plan.
+
+### For modders
+
+- **For modders: PlanKnowledge is what the colony knows of a plan**, kept in the knowledge kit with the plan as its subject
+  (SubjectKind.Plan) and PlanTold for what each way could tell. Its DayLooked event lets a sensor look at each plan afoot once a day.
+  RaidAccounts.Of and Line give a faction's raids in words. The names are not yet promised.
+
 ## [0.713.1] - 2026-12-15 - Draft
 
 No setting is new or changed.

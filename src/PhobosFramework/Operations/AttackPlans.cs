@@ -111,7 +111,7 @@ public sealed class PhobosAttackPlan : IExposable
 /// <para><b>The storyteller keeps the clock</b>: a plan never makes a raid. When the storyteller sends a raid by that faction against that home,
 /// a ripe plan becomes it: its town is the raid's home, in place of the pick by the towns' people (<see cref="RaidHomes"/>). The raid's time,
 /// kind, size and arrival stay the storyteller's (src/AGENTS.md). With no ripe plan the raid is exactly as before.</para>
-/// <para>Nothing of a plan is shown yet: what the colony can learn of one is a later step (FA32, FA35).</para>
+/// <para>Nothing of a plan is shown but what the colony learns of it (<see cref="PlanKnowledge"/>, Framework 0.714.0: FA32, FA33, FA84).</para>
 /// <para>Cost: once a day, for each hostile faction without a plan, the raid-home pick and the reasons' look against each home; for each plan, a
 /// date compared. Once per raid's home asked, a walk along the few plans.</para>
 /// </summary>
@@ -141,7 +141,10 @@ public static class AttackPlans
         {
             if (!plan.Afoot) continue;
             MoveOn(plan, times, now);
-            if (plan.Afoot) afoot++;
+            if (!plan.Afoot) continue;
+            afoot++;
+            // Framework 0.714.0 (FA32): another mod's sensor looks at each plan afoot once a day.
+            PlanKnowledge.Looked(plan);
         }
         foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
         {
@@ -157,6 +160,7 @@ public static class AttackPlans
         if (next == plan.stage) return;
         if (next != PlanStage.StoodDown && !StillHolds(plan)) next = PlanStage.StoodDown;
         plan.Reach(next, now);
+        if (next == PlanStage.StoodDown) PlanKnowledge.Ended(plan);
         if (Seen.Wants("world.attack-plan-stage", null, next.ToString()))
             Seen.Note("world.attack-plan-stage", null, plan.faction?.Name + " from " + plan.townName + ": " + next, next.ToString());
     }
@@ -208,6 +212,7 @@ public static class AttackPlans
             if (!StillHolds(plan) || TownOf(plan.town) is not { } town)
             {
                 plan.Reach(PlanStage.StoodDown, now);
+                PlanKnowledge.Ended(plan);
                 continue;
             }
             plan.Reach(PlanStage.Struck, now);
@@ -217,6 +222,29 @@ public static class AttackPlans
             return town;
         }
         return null;
+    }
+
+    /// <summary>
+    /// The colony's people came to a hostile town (Framework 0.714.0; slice 3's fifth step, FA29 and FA36, until slice 4's motor pool lets means be
+    /// lost): every plan afoot from that town stands down, and is told if the colony knew of it. It is a wrong done to them (FA36: spoiling has a
+    /// price), kept in the ledger of the colony's wrongs, so it may be the cause of their next plan (FA12). A town razed already stood its plans down
+    /// (FA5). How much was really lost there (vehicles, fuel) shrinking or slowing a plan waits for slice 4.
+    /// <para>Cost: once each time a town's map is made, a walk along the few plans.</para>
+    /// </summary>
+    internal static void TownAttacked(Settlement town)
+    {
+        if (Current.ProgramState != ProgramState.Playing || Faction.OfPlayerSilentFail is not { } player || town.Faction is not { IsPlayer: false } faction
+            || !faction.HostileTo(player)) return;
+        int now = Find.TickManager.TicksGame;
+        GameComponent_PhobosWars.Current?.NoteColonyWrong(faction, PhobosColonyWrongKind.TownAttacked, town.Tile, now);
+        if (!On || GameComponent_PhobosOperations.Current is not { } store) return;
+        foreach (PhobosAttackPlan plan in store.Plans)
+        {
+            if (!plan.Afoot || plan.town != town.ID) continue;
+            plan.Reach(PlanStage.StoodDown, now);
+            PlanKnowledge.Ended(plan, spoiled: true);
+            if (Seen.Wants("world.attack-plan-spoiled", null)) Seen.Note("world.attack-plan-spoiled", null, faction.Name + " at " + town.LabelCap);
+        }
     }
 
     /// <summary>The plan a raid became, or null.</summary>

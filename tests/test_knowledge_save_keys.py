@@ -39,7 +39,7 @@ KIT = ROOT / 'src' / 'PhobosFramework' / 'Knowledge' / 'GameComponent_PhobosKnow
 RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'KnowledgeRule.cs'
 FACT_KEYS = {'PhobosKnowerKind', 'PhobosKnower', 'PhobosSubjectKind', 'PhobosSubject', 'PhobosWay', 'PhobosLearned', 'PhobosUntil', 'PhobosSure',
              'PhobosDetail'}
-KINDS = {'KnowerKind': ['Faction', 'Town', 'Site', 'Colony'], 'SubjectKind': ['Thing', 'WorldObject', 'Map', 'Tile', 'Kind']}
+KINDS = {'KnowerKind': ['Faction', 'Town', 'Site', 'Colony'], 'SubjectKind': ['Thing', 'WorldObject', 'Map', 'Tile', 'Kind', 'Plan']}
 
 
 def class_body(text, name):

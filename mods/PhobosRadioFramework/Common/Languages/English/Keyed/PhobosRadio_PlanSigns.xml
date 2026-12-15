@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Signs of an enemy's plan (Radio 0.492.0; docs/development/faction-attacks.md, slice 3, FA32 and FA33). Words are the agent's [A]: they say a
+       gathering was seen or heard, never that a raid will come. -->
+  <PhobosRadioPlan_PicturedLine>, gathering: vehicles and stores collecting</PhobosRadioPlan_PicturedLine>
+  <PhobosRadioPlan_PicturedNotice>A recon picture shows {FACTION} gathering at {TOWN}. What for is not known, and it may come to nothing.</PhobosRadioPlan_PicturedNotice>
+  <PhobosRadioPlan_HeardNotice>{LISTENER} hears {FACTION}'s net at {TOWN} far busier than usual: they are gathering for something. What for is not known, and it may come to nothing.</PhobosRadioPlan_HeardNotice>
+
+  <!-- Radio 0.492.0: the threats the colony knows of, and each faction's last raids, in Your colony's wars (cards fa-threats-list, fa-raid-accounts-window). -->
+  <PhobosRadioThreat_Head>Threats you know of</PhobosRadioThreat_Head>
+  <PhobosRadioThreat_Row>{STAGE} at {TOWN}, learned {AGO} ago</PhobosRadioThreat_Row>
+  <PhobosRadioThreat_Against>against {HOME}</PhobosRadioThreat_Against>
+  <PhobosRadioThreat_For>for {CAUSE}</PhobosRadioThreat_For>
+  <PhobosRadioThreat_How>{WAY}, {AGO} ago</PhobosRadioThreat_How>
+  <PhobosRadioThreat_Honest>Only what you have learned is shown. A gathering may still come to nothing.</PhobosRadioThreat_Honest>
+  <PhobosRadioThreat_Jump>Click to show their town on the world map.</PhobosRadioThreat_Jump>
+  <PhobosRadioThreat_LastRaids>Their last raids on you:\n{RAIDS}</PhobosRadioThreat_LastRaids>
+</LanguageData>

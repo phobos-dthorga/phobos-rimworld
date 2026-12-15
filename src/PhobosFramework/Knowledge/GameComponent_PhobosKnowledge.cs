@@ -169,6 +169,15 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
     /// <summary>Forgets what anyone knows of a subject by a way. The number forgotten.</summary>
     public int Forget(Subject subject, PhobosWayOfLearningDef way) => ForgetWhere(way, fact => fact.Subject == subject);
 
+    /// <summary>Forgets what anyone knows of a subject, by every way (Framework 0.714.0): for a subject that is gone for good, such as a plan dropped from
+    /// its ledger. The number forgotten.</summary>
+    public int ForgetAll(Subject subject)
+    {
+        int gone = facts.RemoveAll(fact => fact.Subject == subject);
+        if (gone > 0) bySubject = null;
+        return gone;
+    }
+
     /// <summary>Forgets every fact of a way that matches. The number forgotten.</summary>
     public int ForgetWhere(PhobosWayOfLearningDef way, Predicate<PhobosKnownFact> match)
     {

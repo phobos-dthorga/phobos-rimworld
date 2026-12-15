@@ -648,6 +648,21 @@
       "except": []
     },
     {
+      "id": "raid-aims",
+      "rule": "Where a raid's people go first is decided in one step with a stated order, so a new aim never becomes another patch ordered by Harmony priority (FA119 in docs/development/faction-attacks.md; slice 3, step 4).",
+      "use": "RaidAims.LetterLines and RaidAims.AfterRaid, adding the aim in its place in the order (src/PhobosRadio/Services/RaidAims.cs)",
+      "pattern": "HarmonyPatch\\(typeof\\(IncidentWorker_Raid\\),\\s*\"",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/RaidAims.cs",
+          "why": "the one aiming step itself"
+        }
+      ]
+    },
+    {
       "id": "knowledge-kit",
       "rule": "What a faction, a town or the colony knows of something, with its date and how it was learned, is kept by the knowledge kit, so every mod asks one store (FA102 in docs/development/faction-attacks.md; slice 1, with the owner's go of 15 Dec 2026).",
       "use": "GameComponent_PhobosKnowledge.Note, Known and Forget, with a PhobosWayOfLearningDef (src/PhobosFramework/Knowledge/GameComponent_PhobosKnowledge.cs)",

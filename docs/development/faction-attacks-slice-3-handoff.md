@@ -5,7 +5,9 @@ can go, without my input until I wakeup next". The session "faction attacks over
 first step, then stopped and wrote this hand-off for the session that takes slice 3 on.
 
 **Status (15 Dec 2026):** step 1 is built (D'thorga Framework 0.710.0; [as built](faction-attacks.md#slice-3-first-step-as-built-15-dec-2026)).
-Steps 2 to 5 below are not built. One card waits: `fa-threats-list` (where the threats the colony knows of are listed).
+Steps 2 to 5 are built too, as far as the owner's cards allow (D'thorga Framework 0.714.0, Signals and Society 0.492.0;
+[as built](faction-attacks.md#slice-3-steps-2-to-5-as-built-15-dec-2026)). **Left**: FA18's aim, waiting for card `fa-plan-aim`; step 5's means
+lost, waiting for slice 4; the listening post at a repeater mast (RC11); and the perf recording, waiting for the owner's word.
 
 ## Read this first (gotchas)
 

@@ -26,7 +26,7 @@ LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 # Framework 0.701.0. Never to change.
 LEDGER_KEY = 'PhobosWars_ColonyWrongs'
 COLONY_WRONG_KEYS = {'faction', 'kind', 'tick', 'tile'}
-COLONY_WRONG_KINDS = {'PartyAttacked', 'ShipBoarded', 'ShotDown'}
+COLONY_WRONG_KINDS = {'PartyAttacked', 'ShipBoarded', 'ShotDown', 'TownAttacked'}
 ACCOUNTS_KEY = 'PhobosOperations_Accounts'
 ACCOUNT_KEYS = {'faction', 'town', 'townName', 'reason', 'cause', 'begun', 'ended', 'end', 'map', 'lords', 'plan', 'stages', 'stageTicks',
                 'commander',

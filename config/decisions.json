@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "fa-raid-accounts-window",
-      "question": "Where should the short accounts of raids be shown, beyond the town's pane?",
-      "context": "Framework 0.701.0 keeps a short account of each raid from an enemy town: its town, the day, what it came for and how it ended, five kept for each faction. Today only the town's pane on the world map shows its last raid on you. Row FA82 of the record says 'the history tab', which names no window that exists.",
-      "options": [
-        {
-          "id": "pane-only",
-          "label": "The town's pane is enough",
-          "detail": "Nothing more is built; the accounts stay one line on each town"
-        },
-        {
-          "id": "wars-window",
-          "label": "In the colony's wars window",
-          "detail": "Each faction's row lists its last raids in its tooltip (Signals and Society); only factions the window shows"
-        },
-        {
-          "id": "own-window",
-          "label": "A window of its own",
-          "detail": "A list of every faction's kept raids, opened from the world map or the Ledger"
-        }
-      ],
-      "lean": "wars-window",
-      "why": "It already lists the factions that matter most and costs one tooltip; a window of its own can follow when slice 3 adds plans spoiled",
-      "from": "docs/development/faction-attacks.md",
-      "asked": "2026-12-15"
-    },
-    {
       "id": "ff-diplomatic-incident",
       "question": "When a friendly town fires at your aircraft by mistake, or your batteries fire at a friend's, what should follow?",
       "context": "With 'Air defences sometimes fire at friends by mistake' on, a mistaken shot today is only a message, hit or miss. Framework 0.704.0 stopped allies, client states and the town you took off from doing it, but neutral towns still can, and your own batteries can still fire at a friend's aircraft. Real incidents ended in apologies and compensation: the US paid for Iran Air 655 (1988), Iran apologised and paid for Ukraine International 752 (2020), and the US paid the families after the Black Hawk shootdown over Iraq (1994). The owner asked for this question on 15 Dec 2026.",
@@ -51,37 +25,6 @@
       "lean": "choice-letter",
       "why": "It gives a mistake real consequences without dice, works both ways, and uses the game's own goodwill and the offer letters we already have. The amounts would be authored, and labelled as such",
       "from": "docs/development/radar-and-air-defence.md",
-      "asked": "2026-12-15"
-    },
-    {
-      "id": "fa-threats-list",
-      "question": "Where should the colony's list of threats it knows of go (FA35: each enemy plan the colony has learned of, its stage and how it was learned)?",
-      "context": "Slice 3 of docs/development/faction-attacks.md: enemies now plan their raids (Framework 0.710.0), but nothing of a plan is shown until the colony learns of it (step 2). Step 3 lists what it has learned. The record says 'the world tab and the radio room'; no such list exists yet. The hand-off is docs/development/faction-attacks-slice-3-handoff.md.",
-      "options": [
-        {
-          "id": "world-tab",
-          "label": "A world-map tab",
-          "detail": "A tab beside the raid-reach tab on the world map: one row per known plan, the sending town selectable. Shown only once a plan is known."
-        },
-        {
-          "id": "wars-window",
-          "label": "The colony's wars window",
-          "detail": "A section of the window that already lists wars and causes, so threats sit with the reasons behind them. The same place card fa-raid-accounts-window leans to."
-        },
-        {
-          "id": "radio-room",
-          "label": "A radio room page",
-          "detail": "A page of Signals and Society's radio console, where the warnings already come from. Needs Signals and Society; a Framework-only player sees no list."
-        },
-        {
-          "id": "both",
-          "label": "World tab and radio room",
-          "detail": "As the record says: the world tab always, and the radio room's page with Signals and Society."
-        }
-      ],
-      "lean": "wars-window",
-      "why": "It already gathers who holds what against the colony, so a plan's cause and the plan sit together; one place keeps it findable, and it needs no second mod.",
-      "from": "docs/development/faction-attacks-slice-3-handoff.md",
       "asked": "2026-12-15"
     },
     {
@@ -499,6 +442,37 @@
       "lean": "report",
       "why": "Many code changes alter nothing a player reads, so a failing gate would mostly be noise; a to-do list in Companion keeps it in view without blocking work.",
       "from": "docs/development/in-game-guide.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "fa-plan-aim",
+      "question": "When a planned raid comes for a prize or from hunger, where should its raiders go first?",
+      "context": "Slice 3, step 4 of docs/development/faction-attacks.md (FA18, FA119). The raid's aims now go through one step, in a stated order (Signals and Society 0.494.0): a jammer they fixed first, then what their satellite pictured. A plan's own aim would be third. Today their raiders who got away carry home only how rich the home was, not where its stores are, so an aim also needs them to remember where they saw the stores, from the next raid on. Your storyteller still picks the raid, its size and its time.",
+      "options": [
+        {
+          "id": "stores-then-assault",
+          "label": "Go for the stores, then assault",
+          "detail": "Raiders make first for the stores their people saw (food and fuel from hunger; the richest for a prize), as raiders go for a fixed jammer today, then go on with their assault. Survivors remember the stores' places from now on."
+        },
+        {
+          "id": "steal-and-leave",
+          "label": "Take what they came for, and leave",
+          "detail": "Raiders go to those stores, carry off what they can and leave, fighting only those in the way: the game's own stealing raiders. Changes what the raid does more than the first."
+        },
+        {
+          "id": "letter-only",
+          "label": "Only the letter says it",
+          "detail": "No aim: the letter already names the cause. Raiders behave as they do today."
+        },
+        {
+          "id": "not-yet",
+          "label": "Not yet",
+          "detail": "Wait until slice 4's motor pool, or later."
+        }
+      ],
+      "lean": "stores-then-assault",
+      "why": "It is the aim the jammer hunt already uses, so it reuses the same raiders' orders and changes only where they go first, which stays inside the storyteller rule; hiding or moving the stores then really helps.",
+      "from": "docs/development/faction-attacks-slice-3-handoff.md",
       "asked": "2026-12-15"
     }
   ]

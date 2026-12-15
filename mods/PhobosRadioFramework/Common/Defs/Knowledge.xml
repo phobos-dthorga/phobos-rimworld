@@ -24,4 +24,28 @@
     <newer>Replace</newer>
     <colonyTold>true</colonyTold>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Radio 0.492.0 (FA32, slice 3 of docs/development/faction-attacks.md): what the colony learns of an enemy's plan. The colony is the knower and
+       the plan the subject; each way tells only what it could, and a newer sign by the same way takes the older one's place. Kept until the plan
+       leaves the ledger. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayGatherPictured</defName>
+    <label>seen gathering in a recon picture</label>
+    <description>A recon picture of their town, taken while they gathered: who gathers, and where.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayTownNetHeard</defName>
+    <label>their town's net heard busy</label>
+    <description>Their town's radio net was heard from home, far busier than usual: who gathers, and where.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayRaidNetOverheard</defName>
+    <label>their raiders' net overheard</label>
+    <description>Their raiders' radios were made out on the way in: who sent them, and which home they go for.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

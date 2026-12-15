@@ -62,6 +62,7 @@ public class AttackReasonWorker_Wrong : AttackReasonWorker
             {
                 PhobosColonyWrongKind.PartyAttacked => "PhobosAttackReason_WrongParty".Translate(),
                 PhobosColonyWrongKind.ShipBoarded => "PhobosAttackReason_WrongShip".Translate(),
+                PhobosColonyWrongKind.TownAttacked => "PhobosAttackReason_WrongTown".Translate(),
                 _ => "PhobosAttackReason_WrongShotDown".Translate(),
             }).Resolve();
             into.Add(new AttackMatter(wrong.tick, wrong.tile, words));

@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace Phobos.Framework.Rules;
 
 /// <summary>A plan's stage (Framework 0.710.0; FA1, FA4 in docs/development/faction-attacks.md). Saved by name: never rename one.</summary>
@@ -13,6 +16,23 @@ public enum PlanStage
     Struck,
     /// <summary>It ended without striking: the reason, the sender or the target was gone, or it waited too long.</summary>
     StoodDown,
+}
+
+/// <summary>
+/// What the colony has learned of a plan (Framework 0.714.0; FA32 in docs/development/faction-attacks.md): each sensor tells only what it could. A
+/// gather seen tells who gathers and where; a net overheard tells what they go for; a prisoner or a codebook (later) the cause. Kept in a fact's
+/// detail as a number: never renumber one.
+/// </summary>
+[Flags]
+public enum PlanTold
+{
+    None = 0,
+    /// <summary>Who plans it, and the town they gather at.</summary>
+    Sender = 1,
+    /// <summary>Which of the colony's places it is aimed at.</summary>
+    Target = 2,
+    /// <summary>Why they come.</summary>
+    Cause = 4,
 }
 
 /// <summary>How long each stage lasts, in ticks [A, authored: for the replay (FA123) to set]. Gathering takes longer the farther the target is.</summary>
@@ -50,6 +70,25 @@ public static class AttackPlanRule
             _ => stage,
         };
     }
+
+    /// <summary>
+    /// The stage a plan was in at <paramref name="tick"/>, from its stages reached (by name) and their ticks, the first first (Framework 0.714.0): a picture
+    /// taken then shows what stood then (FA23). Null before its first stage, or for a name no stage has.
+    /// </summary>
+    public static PlanStage? StageAt(IReadOnlyList<string> stages, IReadOnlyList<int> ticks, int tick)
+    {
+        PlanStage? at = null;
+        for (int i = 0; i < stages.Count && i < ticks.Count; i++)
+        {
+            if (ticks[i] > tick) break;
+            at = Enum.TryParse(stages[i], out PlanStage stage) ? stage : null;
+        }
+        return at;
+    }
+
+    /// <summary>Whether the colony may be told that a plan it knew of has ended without striking (FA84): it stood down, and the colony had learned of it
+    /// before then. A plan that struck is told by its raid's letter instead.</summary>
+    public static bool ToldEnded(PlanStage stage, int learnedFirst, int endedAt) => stage == PlanStage.StoodDown && learnedFirst >= 0 && learnedFirst <= endedAt;
 
     /// <summary>Whether a new plan may be made: none afoot by this faction (FA7: one at a time), and fewer than the world's cap afoot in all.</summary>
     public static bool MayMake(int afootByFaction, int afootInWorld, int worldCap) => afootByFaction == 0 && (worldCap <= 0 || afootInWorld < worldCap);

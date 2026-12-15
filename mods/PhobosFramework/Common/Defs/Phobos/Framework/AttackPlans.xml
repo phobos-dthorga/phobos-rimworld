@@ -14,4 +14,22 @@
     <worldCap>12</worldCap>
     <endedPerFaction>5</endedPerFaction>
   </Phobos.Framework.Operations.PhobosAttackPlansRulesDef>
+
+  <!-- Framework 0.714.0 (FA32, FA33, FA84): what the colony learns of a plan is told through the notice layer, quietly: a gathering seen is never a
+       raid letter, and the colony is never told a raid will come. Each is a sender on the mailbox's Senders page, so the player sets how loud. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosOperations_PlanLearned</defName>
+    <label>enemy seen gathering</label>
+    <description>The colony learned of something an enemy is gathering for: a picture of their town, their radio heard. It may still come to nothing.</description>
+    <groupLabel>enemy plans</groupLabel>
+    <telling>Message</telling>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosOperations_PlanEnded</defName>
+    <label>enemy gathering dispersed</label>
+    <description>An enemy's gathering the colony knew of has broken up without coming.</description>
+    <groupLabel>enemy plans</groupLabel>
+    <telling>Message</telling>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
 </Defs>

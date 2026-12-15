@@ -225,38 +225,6 @@ public static class JammerHunters
 }
 
 /// <summary>
-/// One line at the end of the enemy raid's letter when the raiders came for a jammer they found (Radio 0.327.0, slice 21). A postfix that adds a line
-/// and changes nothing about the raid; the letter has no extension point for it, as the Framework's raid-home line (LM1) found.
-/// </summary>
-[HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "GetLetterText")]
-internal static class Patch_IncidentWorker_RaidEnemy_GetLetterText_JammerHunters
-{
-    static void Postfix(IncidentParms parms, ref string __result)
-    {
-        if (__result == null || JammerHunters.LetterLine(parms) is not { } line) return;
-        __result += "\n\n" + line;
-    }
-}
-
-/// <summary>
-/// The raid made, its raiders make for a jammer they found (Radio 0.330.0): a postfix on the raid's execution, after its lords are made. It changes
-/// where they go first, never which raid came; the raid's own method has no extension point after its lords.
-/// <para><b>Before VehicleRaid Framework's own postfix</b> here (Harmony id "VRF.VehicleRaidFramework"; found by the session planning its town tie-in,
-/// 8 Dec 2026, read in its decompile, not seen in play): it gives a raid's vehicles a parent lord, and sends them home when that lord leaves the
-/// map. Running first, ours is the lord it finds, and it stays for the whole raid.</para>
-/// </summary>
-[HarmonyPatch(typeof(IncidentWorker_Raid), "TryExecuteWorker")]
-[HarmonyBefore("VRF.VehicleRaidFramework")]
-[HarmonyPriority(Priority.First)]
-internal static class Patch_IncidentWorker_Raid_TryExecuteWorker_JammerHunters
-{
-    static void Postfix(IncidentParms parms, bool __result)
-    {
-        if (__result) JammerHunters.AfterRaid(parms);
-    }
-}
-
-/// <summary>
 /// Raiders who came for a jammer they found by its signal (Radio 0.330.0; the owner's card jammer-found-raid), or since Radio 0.334.0 a radar or
 /// station of ours (RD17): they assault it, and once it is wrecked, or gone, they assault the colony as their raid was sent to. Built from the game's own toils (<see cref="LordToil_AssaultThings"/>, then the whole
 /// <see cref="LordJob_AssaultColony"/> graph, as the game's siege attaches it), so after the jammer they give up, kidnap and flee as any raid does.

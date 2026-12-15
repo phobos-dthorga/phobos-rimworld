@@ -13,5 +13,14 @@ public static class RadioKnowledgeDefOf
     /// <summary>An emitter's place, fixed by its signal (<see cref="Services.EmitterHunt"/>).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayFixedBySignal = null!;
 
+    /// <summary>A recon picture of a town gathering for an attack (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayGatherPictured = null!;
+
+    /// <summary>A town's net heard busy while it gathers (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayTownNetHeard = null!;
+
+    /// <summary>A raid's net overheard on its way in, naming the home it goes for (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayRaidNetOverheard = null!;
+
     static RadioKnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioKnowledgeDefOf));
 }

@@ -130,7 +130,12 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     /// <summary>Drops plans of factions gone, and ended plans beyond <paramref name="endedPerFaction"/> for each faction, the oldest first.</summary>
     internal void Prune(int endedPerFaction)
     {
-        plans.RemoveAll(static each => each.faction == null);
+        plans.RemoveAll(static each =>
+        {
+            if (each.faction != null) return false;
+            PlanKnowledge.Dropped(each);
+            return true;
+        });
         for (int i = plans.Count - 1; i >= 0; i--)
         {
             PhobosAttackPlan plan = plans[i];
@@ -138,7 +143,10 @@ public sealed class GameComponent_PhobosOperations : GameComponent
             int newer = 0;
             for (int j = i + 1; j < plans.Count; j++)
                 if (!plans[j].Afoot && plans[j].faction == plan.faction) newer++;
-            if (newer >= endedPerFaction) plans.RemoveAt(i);
+            if (newer < endedPerFaction) continue;
+            plans.RemoveAt(i);
+            // Framework 0.714.0: what the colony knew of it goes with it.
+            PlanKnowledge.Dropped(plan);
         }
     }
 
@@ -356,15 +364,29 @@ public static class RaidAccounts
     }
 
     /// <summary>The town's line on its pane: its last raid on the colony, when, why and how it ended (FA82). Empty with none.</summary>
-    public static string PaneLine(Settlement town)
+    public static string PaneLine(Settlement town) => LatestFrom(town) is { } account ? Line(account, town.Tile) : "";
+
+    /// <summary>The accounts of a faction's raids on the colony, the newest first (Framework 0.714.0, for the colony's wars window: card
+    /// fa-raid-accounts-window).</summary>
+    public static List<PhobosRaidAccount> Of(Faction faction)
     {
-        if (LatestFrom(town) is not { } account) return "";
-        string day = GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.begun), Find.WorldGrid.LongLatOf(town.Tile));
+        var found = new List<PhobosRaidAccount>();
+        if (GameComponent_PhobosOperations.Current is not { } store) return found;
+        for (int i = store.Accounts.Count - 1; i >= 0; i--)
+            if (store.Accounts[i].faction == faction) found.Add(store.Accounts[i]);
+        return found;
+    }
+
+    /// <summary>One raid's account in words: when, why and how it ended, since when it was planned, and what they knew. Dates are told at
+    /// <paramref name="tile"/>'s longitude.</summary>
+    public static string Line(PhobosRaidAccount account, PlanetTile tile)
+    {
+        string day = GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.begun), Find.WorldGrid.LongLatOf(tile));
         string line = account.cause.Length > 0
             ? "PhobosRaidAccount_Pane".Translate(day.Named("DATE"), account.cause.Named("CAUSE"), EndWords(account).Named("END")).Resolve()
             : "PhobosRaidAccount_PaneNoCause".Translate(day.Named("DATE"), EndWords(account).Named("END")).Resolve();
         if (account.stageTicks.Count > 0)
-            line += " " + "PhobosRaidAccount_Planned".Translate(GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.stageTicks[0]), Find.WorldGrid.LongLatOf(town.Tile)).Named("DATE")).Resolve();
+            line += " " + "PhobosRaidAccount_Planned".Translate(GenDate.DateFullStringAt(GenDate.TickGameToAbs(account.stageTicks[0]), Find.WorldGrid.LongLatOf(tile)).Named("DATE")).Resolve();
         string knewWords = KnewWords(account);
         return knewWords.Length > 0 ? line + " " + "PhobosRaidAccount_Knew".Translate(knewWords.Named("WHAT")).Resolve() : line;
     }
@@ -379,6 +401,12 @@ public class WorldObjectCompProperties_PhobosRaidAccounts : WorldObjectCompPrope
 public class WorldObjectComp_PhobosRaidAccounts : WorldObjectComp
 {
     public override string CompInspectStringExtra() => parent is Settlement { Faction.IsPlayer: false } town ? RaidAccounts.PaneLine(town) : "";
+
+    /// <summary>The town's map was made (Framework 0.714.0): the colony's people have come to it, which for a hostile town is an attack (FA29, FA36).</summary>
+    public override void PostMapGenerate()
+    {
+        if (parent is Settlement { Faction.IsPlayer: false } town) AttackPlans.TownAttacked(town);
+    }
 }
 
 /// <summary>Puts the accounts' line on every kind of town. Once, at start-up.</summary>

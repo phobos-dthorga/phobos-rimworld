@@ -29,6 +29,8 @@ public enum SubjectKind
     Tile,
     /// <summary>A kind of thing, by a number its way of learning gives meaning to.</summary>
     Kind,
+    /// <summary>A plan of attack, by its number in the operations' ledger (Framework 0.714.0; FA32).</summary>
+    Plan,
 }
 
 /// <summary>Who knows, as a kind and a number.</summary>

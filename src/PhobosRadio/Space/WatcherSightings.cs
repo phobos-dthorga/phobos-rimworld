@@ -149,30 +149,3 @@ public static class WatcherSightings
     }
 }
 
-/// <summary>One line at the end of the enemy raid's letter when the raiders' satellite pictured the colony lately (Radio 0.414.0, RS20); changes nothing about the raid.</summary>
-[HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "GetLetterText")]
-[HarmonyPriority(Priority.Low)]
-internal static class Patch_IncidentWorker_RaidEnemy_GetLetterText_Watchers
-{
-    static void Postfix(IncidentParms parms, ref string __result)
-    {
-        if (__result == null || WatcherSightings.LetterLine(parms) is not { } line) return;
-        __result += "\n\n" + line;
-    }
-}
-
-/// <summary>
-/// The raid made, its raiders go first for what the satellite saw (Radio 0.414.0, RS20): after the jammer hunt's postfix (which goes first, and
-/// whose raiders then are not sent to assault the colony, so this finds none), and before VehicleRaid Framework's, for the reason the jammer
-/// hunt's gives.
-/// </summary>
-[HarmonyPatch(typeof(IncidentWorker_Raid), "TryExecuteWorker")]
-[HarmonyBefore("VRF.VehicleRaidFramework")]
-[HarmonyPriority(Priority.VeryHigh)]
-internal static class Patch_IncidentWorker_Raid_TryExecuteWorker_Watchers
-{
-    static void Postfix(IncidentParms parms, bool __result)
-    {
-        if (__result) WatcherSightings.AfterRaid(parms);
-    }
-}

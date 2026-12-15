@@ -14,8 +14,12 @@ session where you work on the next several slices, as far as you can go, without
 [as built](#slice-2-second-half-as-built-15-dec-2026)): D'thorga Framework 0.709.0 and Signals and Society 0.489.0 (FA16, FA22's "carried home
 by a raid's survivors", FA82's "what the colony saw"). FA18's aim moves to slice 3's one aiming step (FA119). **Slice 3's first step is built** (the same go; [its hand-off](faction-attacks-slice-3-handoff.md) has the rest;
 [as built](#slice-3-first-step-as-built-15-dec-2026)): D'thorga Framework 0.710.0, plans that look, gather and ripen, and a ripe plan
-becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting **Enemies plan their raids**, on. The rest of slice 3 waits.
-Everything else waits for the owner's go.
+becoming the raid's home (FA1, FA2, FA3's home, FA5, FA7, FA8), with the setting **Enemies plan their raids**, on. **The rest of slice 3 is
+built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3"; [as built](#slice-3-steps-2-to-5-as-built-15-dec-2026)):
+D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning of a plan (FA32, FA33), the threats it knows of and each
+faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
+the gathering town spoiling its plan (FA29, FA36, until slice 4). One card waits: `fa-plan-aim` (where a plan's raiders go first). Everything
+else waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -723,6 +727,45 @@ attacks overnight slices" under the owner's go for the next several slices.
   plan that stood down (FA84) are later steps.
 - **Setting** [A, by the record's risk table]: **Enemies plan their raids** (working label "Factions plan their attacks"), on.
 - **Test rows** 2571 and 2572.
+
+## Slice 3, steps 2 to 5, as built (15 Dec 2026)
+
+**What was built**: D'thorga Framework 0.714.0 and Signals and Society 0.492.0, as one change (the steps share their files). Built by the session
+"faction attacks slice 3" under the owner's go of 15 Dec 2026.
+
+- **The colony learns of a plan** (step 2; FA32, FA33, FA26) [A]: a plan is a subject of the knowledge kit (`SubjectKind.Plan`, by its number,
+  appended to the saved enum), the colony its knower (`PlanKnowledge`). A fact's detail holds what it told (`PlanTold`: sender, target, cause) and
+  the stage seen. Three ways, Signals and Society's (`PlanSigns`): **a recon picture** of the town taken while it gathered (what stood then, by
+  `AttackPlanRule.StageAt` over the plan's stage history), **the town's net heard busy** (once a day while it gathers, through the one link
+  budget, with someone listening; only factions that keep radios), and **a raid's net overheard** on its way in (which names the home). The
+  first two tell who and where; the third adds the target. **The rough size** FA32 names for a gather is not told: a plan holds no means until
+  slice 4's motor pool, so there is nothing honest to say. A gathering seen is a quiet notice (`PhobosOperations_PlanLearned`, a sender on the
+  mailbox's Senders page), never a raid letter, and says it may come to nothing (FA33).
+- **FA84** [A]: a plan the colony knew of that stands down is told once (`PhobosOperations_PlanEnded`). The colony is told at once, a
+  simplification: it would really learn of it at its next look.
+- **Threats we know of** (step 3; FA35) [O, card `fa-threats-list`: "The colony's wars window"]: below the factions in Your colony's wars, one row
+  per plan the colony learned of: the faction, the stage it last saw (or that it came, or dispersed) and where, how long ago, the home it goes
+  for and the cause where told; the tooltip lists each way it learned. Clicking shows the town. **The raids' accounts** [O, card
+  `fa-raid-accounts-window`: "In the colony's wars window"]: each faction's tooltip there lists its last raids on the colony (`RaidAccounts.Of`,
+  `Line`, the same words as the town's pane). Limits [A]: the window lists only factions that could make peace (not those that live by
+  raiding), so their raids show on their towns' panes only; their plans do show under the threats. The window is greyed while the old treaties
+  keep the world's wars, and the list with it.
+- **One aiming step** (step 4; FA119) [A]: `RaidAims` in Signals and Society asks the jammer hunt, then the satellite's picture, in that order,
+  from one letter postfix and one postfix on the raid's execution, in place of four patches ordered by Harmony priority. Nothing changes in play.
+  The code guard `raid-aims` refuses a new patch of the raid's execution by name elsewhere. **FA18's aim waits for card `fa-plan-aim`**: today
+  raiders carry home how rich a home was, not where its stores are, and whether they go for the stores or take and leave changes the raid
+  enough to be the owner's.
+- **Spoiling a plan, until slice 4** (step 5; FA29, FA36) [A, the hand-off's interim]: when the colony's people come to a hostile town (its map
+  is made, `WorldObjectComp_PhobosRaidAccounts.PostMapGenerate`, no Harmony), every plan afoot from it stands down, told if known, and the attack
+  is a wrong in the ledger of the colony's wrongs (`TownAttacked`, appended), so it may be the cause of their next plan (FA12). Means lost
+  shrinking or slowing a plan waits for slice 4's motor pool.
+- **The listening post at a repeater mast** (RC11 of [rtg-carried.md](rtg-carried.md)) **is not built yet**: it is a reader of the same stages
+  (`PlanKnowledge.DayLooked`, the hook the town's net uses), but needs a fitting at the mast, its picture and its draw, a piece of work of its own.
+- **No setting** is new: all of it sits under **Enemies plan their raids**, except the wrong kept for a town attacked, which, as the other
+  wrongs, needs none.
+- **Cost**: nothing per tick. Once a day, for each plan gathering by a faction with radios, one link budget per station of the colony's; once per
+  picture read, a walk along the few plans; once per town's map made, the same; the window reads its rows when opened.
+- **Test rows** 2575 to 2580.
 
 ## The tools that go with the kits
 

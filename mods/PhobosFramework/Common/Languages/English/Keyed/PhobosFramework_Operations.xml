@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Enemies' plans as the colony knows them (Framework 0.714.0; docs/development/faction-attacks.md, slice 3). Words are the agent's [A]. -->
+  <PhobosAttackPlan_StoodDown>The gathering {FACTION} made at {TOWN} has dispersed. Whatever it was for, it is not coming.</PhobosAttackPlan_StoodDown>
+  <PhobosAttackPlan_Spoiled>Your attack on {TOWN} has broken up the gathering {FACTION} made there. They count it a wrong done to them.</PhobosAttackPlan_Spoiled>
+  <PhobosAttackReason_WrongTown>the town your people attacked</PhobosAttackReason_WrongTown>
+  <PhobosAttackPlan_StageLook>watching</PhobosAttackPlan_StageLook>
+  <PhobosAttackPlan_StageGather>gathering</PhobosAttackPlan_StageGather>
+  <PhobosAttackPlan_StageRipe>ready</PhobosAttackPlan_StageRipe>
+  <PhobosAttackPlan_StageStruck>came</PhobosAttackPlan_StageStruck>
+  <PhobosAttackPlan_StageStoodDown>dispersed</PhobosAttackPlan_StageStoodDown>
+</LanguageData>

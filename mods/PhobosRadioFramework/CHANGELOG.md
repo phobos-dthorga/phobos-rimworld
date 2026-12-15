@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.492.0] - 2026-12-15 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.714.0. The rest of slice 3 of factions that plan their attacks (FA32, FA33,
+FA35, FA82, FA84, FA119 of docs/development/faction-attacks.md; the owner's go of 15 Dec 2026, and the cards fa-threats-list and
+fa-raid-accounts-window, both "the colony's wars window"). Where a planned raid's people go first waits for the card fa-plan-aim.
+
+### Added
+
+- **Your sensors can catch an enemy gathering for an attack**: a recon picture of their town taken while they gather says so, and so
+  does their town's radio net, heard from home far busier than usual. Each tells you who gathers and where, in a quiet message that
+  says it may come to nothing. A raid's net overheard on its way in also tells you which home it goes for.
+- **Threats you know of, in Your colony's wars**: below the factions, every enemy gathering you have learned of, the stage you last saw,
+  and how you learned it. Click one to see their town. Only what you have learned is listed.
+- **Each faction's last raids on you** are listed in its tooltip in Your colony's wars, with what they came for and how each ended.
+
+### Changed
+
+- **Raids are aimed from one place**: raiders who found your jammer still go for it first, and those whose satellite pictured your home
+  still go for what it saw. Nothing changes in play.
+
+### Save compatibility
+
+- Safe to update. What you learn of an enemy's plans is kept in the save by D'thorga Framework.
+
 ## [0.491.0] - 2026-12-15 - Draft
 
 No setting is new or changed in behaviour; one setting's label changes. The owner's choice, 15 Dec 2026, on Hiddensoul's point that

@@ -157,6 +157,8 @@ public enum PhobosColonyWrongKind
     ShipBoarded,
     /// <summary>The colony's air defence shot down its people on their way in, before they could land.</summary>
     ShotDown,
+    /// <summary>Its town was attacked by the colony's people (Framework 0.714.0; FA36: spoiling a plan has a price).</summary>
+    TownAttacked,
 }
 
 /// <summary>

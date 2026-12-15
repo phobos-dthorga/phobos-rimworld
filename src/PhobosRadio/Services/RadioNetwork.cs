@@ -339,6 +339,8 @@ public static class RadioOverheardRaiders
         string text;
         if (madeOut)
         {
+            // Radio 0.492.0 (FA32): a raid that was a plan gives away who sent it and which home it goes for.
+            if (RaidHomes.For(fi.parms) != null) PlanSigns.Overheard(fi.parms);
             int count = Mathf.Max(1, Mathf.RoundToInt(fi.parms.points / Mathf.Max(1f, rules.radarPointsPerRaider)));
             int low = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
             int high = Mathf.Max(low, Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));

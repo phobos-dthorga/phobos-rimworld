@@ -421,7 +421,12 @@ public static class ReconPictures
             if (picture.sense != ReconSense.Signals && Shown(seen, picture, with) < needs) continue;
             first ??= seen.kind;
             lines.Add(Line(seen, sharp, picture.sense, needs));
-            if (seen.kind == ReconSeenKind.Town && seen.town is { Destroyed: false } town) LivingEconomy.SeenAt(town, picture.taken);
+            if (seen.kind == ReconSeenKind.Town && seen.town is { Destroyed: false } town)
+            {
+                LivingEconomy.SeenAt(town, picture.taken);
+                // Radio 0.492.0 (FA32): a town gathering for an attack when the picture was taken shows it.
+                if (PlanSigns.Pictured(town, picture.taken) is { } gathering) lines[lines.Count - 1] += gathering;
+            }
             // Radio 0.448.0: a thing on the move found is a sighting, by eye or by a computer, for track prediction.
             ReconTracks.Saw(seen, picture.taken);
         }

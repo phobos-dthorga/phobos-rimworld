@@ -51,4 +51,34 @@ public class AttackPlanRuleTests
         Assert.False(AttackPlanRule.MayMake(0, 12, 12));
         Assert.True(AttackPlanRule.MayMake(0, 50, 0));
     }
+
+    [Fact]
+    public void APictureShowsTheStageThatStoodWhenItWasTaken()
+    {
+        var stages = new[] { "Look", "Gather", "Ripe" };
+        var ticks = new[] { 100, 300, 600 };
+        Assert.Null(AttackPlanRule.StageAt(stages, ticks, 99));
+        Assert.Equal(PlanStage.Look, AttackPlanRule.StageAt(stages, ticks, 100));
+        Assert.Equal(PlanStage.Gather, AttackPlanRule.StageAt(stages, ticks, 599));
+        Assert.Equal(PlanStage.Ripe, AttackPlanRule.StageAt(stages, ticks, 5000));
+        Assert.Null(AttackPlanRule.StageAt(new[] { "Look", "Mustering" }, new[] { 0, 10 }, 20));
+    }
+
+    [Fact]
+    public void OnlyAPlanTheColonyKnewOfAndThatStoodDownIsTold()
+    {
+        Assert.True(AttackPlanRule.ToldEnded(PlanStage.StoodDown, 50, 100));
+        Assert.False(AttackPlanRule.ToldEnded(PlanStage.StoodDown, -1, 100));
+        Assert.False(AttackPlanRule.ToldEnded(PlanStage.StoodDown, 150, 100));
+        Assert.False(AttackPlanRule.ToldEnded(PlanStage.Struck, 50, 100));
+    }
+
+    [Fact]
+    public void WhatIsToldAddsUp()
+    {
+        PlanTold told = PlanTold.Sender | PlanTold.Target;
+        Assert.True(told.HasFlag(PlanTold.Sender));
+        Assert.False(told.HasFlag(PlanTold.Cause));
+        Assert.Equal(3, (int)told);
+    }
 }
