@@ -1,0 +1,54 @@
+[
+ {
+  "name": "generator-hall-inside",
+  "title": "Inside the generator hall: the engine's flank, the alternator's end, the switch panel (one cell each)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: these three pieces are close-ups of its own engine, generator and switch cabinet; match its camera, outline weight, shading, colours and materials; do not draw the whole hall"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_HallEngineFlank, PhobosFramework_HallAlternatorEnd and PhobosFramework_HallSwitchPanel, the work points inside a walk-in generator hall, one cell each, never built or moved (docs/development/walk-in-machines.md, step 3, WR16)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Inside",
+   "size": "one cell each, 64 px in game at normal zoom; each is near 500 px here",
+   "why": "they stand on the inside's map, so in the game world and the paid service (assets/AGENTS.md); the owner funded the run on 16 Dec 2026",
+   "note": "three on one sheet, to spend less; a script cuts them apart. The way out keeps the shared door, as every walk-in machine shares one (the agent's lean, stated to the owner)",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "EngineFlank",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Inside/EngineFlank.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "AlternatorEnd",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Inside/AlternatorEnd.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "SwitchPanel",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Inside/SwitchPanel.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "cut": "ai",
+   "cut_why": "the generator drew both tries on a dark background with a soft glow, not the white it was asked for, as it did the hall's parts sheet; they are cut through the background AI's masks"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of THREE SQUARE CLOSE-UP PIECES of one generator hall, each a single floor tile seen from straight above. Image 1 is our approved generator hall from the same game: these are close-ups of its own engine, generator and switch cabinet, so match its camera, outline weight, shading, colours and materials exactly; do not draw the whole hall.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 3 SEPARATE SQUARE OBJECTS in 3 equal columns in one row. Each object is a square, centred in its own column, fills about 80 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a section of the ENGINE seen from above: dark grey cast iron, TWO square cylinder head covers side by side with four bolts each, a thick black exhaust pipe running up from one of them, and a thin rail of worn grey steel along one edge. MIDDLE: the END OF THE GENERATOR seen from above: a round drum end painted muted industrial blue, ringed with cooling slots, a steel shaft hub in its centre, and a heavy coupling flange of grey steel at one edge. RIGHT: a SWITCH CABINET seen from above: a square grey steel cabinet with a flat top, a raised lip round its edge, two closed door edges along one side and a short black cable duct leaving it.\n\nMaterials: dark cast iron, worn grey steel, muted industrial blue paint, one small faded safety-yellow band.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo smoke, fire, glow, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps, loose cables or tools. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ }
+]
