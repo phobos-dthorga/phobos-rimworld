@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>PhobosDthorga.Submarines</packageId>
+  <name>D'thorga Submarines</name>
+  <author>Phobos A. D'thorga</author>
+  <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
+  <modVersion>0.1.0</modVersion>
+  <description>A great submarine of your own, in the making: a strategic missile boat inspired by the Typhoon, with two hulls side by side and her missile tubes ahead of the sail. She lies at a berth, modest outside and large inside, and her decks are yours to fit out.
+
+This first version holds no boat yet. It has a plain measuring hull, 9 by 45 cells, that players never build: it is there to measure what a hull of her size costs on a map before her pictures are made.
+
+Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society.
+
+Community-created content by House D'thorga (also spelt dthorga). Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>SmashPhil.VehicleFramework</packageId>
+      <displayName>Vehicle Framework</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3014915404</steamWorkshopUrl>
+      <downloadUrl>https://github.com/SmashPhil/Vehicle-Framework</downloadUrl>
+    </li>
+    <li>
+      <packageId>PhobosDthorga.Framework</packageId>
+      <displayName>D'thorga Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3852216537</steamWorkshopUrl>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+    <li>
+      <packageId>PhobosDthorga.Vehicles</packageId>
+      <displayName>D'thorga Vehicles</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3852218563</steamWorkshopUrl>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+    <li>
+      <packageId>PhobosDthorga.RadioFramework</packageId>
+      <displayName>D'thorga Signals and Society</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3852218405</steamWorkshopUrl>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>brrainz.harmony</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>SmashPhil.VehicleFramework</li>
+    <li>PhobosDthorga.Framework</li>
+    <li>PhobosDthorga.Vehicles</li>
+    <li>PhobosDthorga.RadioFramework</li>
+  </loadAfter>
+</ModMetaData>

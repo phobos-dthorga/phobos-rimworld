@@ -28,6 +28,8 @@
      "reason": "the bowsers' body on the shower trailer: kept, the owner's choice (17 Nov 2026)"},
     {"texture": "Phobos/Vehicles/SeabedCrawler/*", "owner": "*TestHull*",
      "reason": "the Crawler's body on the submarine test hull: kept, dev-only and cannot be built"},
+    {"texture": "Phobos/Vehicles/SeabedCrawler/*", "owner": "PhobosSubmarines_MeasuringHull*",
+     "reason": "the Crawler's body, stretched, on D'thorga Submarines' 9 by 45 measuring hull: dev-only, cannot be built, and kept only until her own picture is picked (docs/development/strategic-submarine-hull.md)"},
     {"texture": "UI/Gizmos/ExtractOxygen_Gizmo",
      "reason": "Vanilla Gravship Expanded's own canister button on the liquid oxygen store, used in place (allowed reuse)"},
     {"texture": "Phobos/Radio/World/RelayMast", "owner": "PhobosRadio_SettlementRadio*", "reason": "another faction's settlement radio is never drawn: it has a picture only because the game asks every thing for one (Radio 0.26.0); the spacer and Empire kits' sets (Radio 0.77.0) likewise"},

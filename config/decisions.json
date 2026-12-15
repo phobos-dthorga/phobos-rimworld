@@ -52,6 +52,162 @@
       "why": "Holding the air is honest only while fuel and charge hold too; once the plant's sums exist both should run out together, and a solar or geothermal place keeps its cold as it really would.",
       "from": "docs/development/places-that-sleep.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-outside-drawing",
+      "question": "The image service draws nothing longer than 3 to 1 or past 3,840 pixels, and her hull is 1 to 5. How should her outside be drawn?",
+      "context": "docs/development/strategic-submarine-hull.md, 'Pictures'. Drawn 10 by 46 cells, she is 1,280 by 5,888 pixels in game at Vehicle Framework's 128 a cell, and the art rule asks for a master 1.5 times that, so that a later change of size never scales a picture up. No single picture from the service can meet it.",
+      "options": [
+        {
+          "id": "whole-plus-overlays",
+          "label": "One whole hull at 3,840 by 1,280, detailed parts as overlays",
+          "detail": "One picture keeps one shape, with no seams: about 83 pixels a cell, under the rule's 192 but above the game's own 64. Her sail, tube hatches, planes and propellers, where the detail is, are drawn alone on white at full size and laid on by script, as every visible upgrade is anyway. About two tries of one large high-quality picture."
+        },
+        {
+          "id": "sections",
+          "label": "Three sections, bow, middle and stern, joined by script",
+          "detail": "Each section about 10 by 15 cells at 2,160 by 3,248 pixels meets the rule. The risk is the joins: three generated pictures rarely match in outline, shading and tile grid, and fixing a seam may cost more tries. About three times the cost."
+        },
+        {
+          "id": "whole-upscaled",
+          "label": "One whole hull, enlarged afterwards by a local upscaler",
+          "detail": "As the first, then enlarged on the graphics card to the rule's size. Cheapest, but an upscaler invents detail, and the rule was written so that art is never scaled up."
+        }
+      ],
+      "lean": "whole-plus-overlays",
+      "why": "A long plain casing loses least at the lower resolution, and the parts with detail are overlays drawn at full size anyway; sections risk seams on the one picture players see most.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-hull-size",
+      "question": "If the recording of the 9 by 45 measuring hull shows she costs too much on a map, what should she become?",
+      "context": "docs/development/strategic-submarine-hull.md, 'The measuring hull'. Moving is the cost that grows with a hull's cells: each cell she sails, the cells she held are let go and claimed again. Her inside (about 21 by 62) does not depend on her outside, since rooms that close make her larger inside.",
+      "options": [
+        {
+          "id": "keep-width-shorter",
+          "label": "9 by 37, keeping her width",
+          "detail": "About a fifth fewer cells; 9 wide still shares the large workboat's region set and takes every Large River. She looks stubbier: about 1 to 4."
+        },
+        {
+          "id": "narrower",
+          "label": "7 by 35",
+          "detail": "About two fifths fewer cells, and more of the sea open to her; the fallback size the workboat's record gave. The Typhoon's breadth, which sets her apart, is lost."
+        },
+        {
+          "id": "keep-and-warn",
+          "label": "Keep 9 by 45, and say on her page that she costs most while moving on a map",
+          "detail": "She spends her life on the world map, where her size costs nothing; on a map she is mostly moored. The player decides."
+        }
+      ],
+      "lean": "keep-width-shorter",
+      "why": "Width is what the sea and the rivers limit and what makes her look like herself; length is the cheaper figure to give up.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-berth",
+      "question": "No mooring post of ours is 45 cells long. How should she get a berth?",
+      "context": "docs/development/strategic-submarine-hull.md, 'Her berth and anchoring'. A boat is moored when she stops on a post's berth as long and as wide as she is (MooringRule, D'thorga Vehicles). The basin and the way out drawn by a post already take any size.",
+      "options": [
+        {
+          "id": "joined-posts",
+          "label": "Posts joined into one long berth, in D'thorga Vehicles",
+          "detail": "Posts placed in a line along one jetty join into one berth, so any long hull moors: hers, the large workboat's, another mod's ship. Shared code, built once."
+        },
+        {
+          "id": "own-pier",
+          "label": "A submarine pier of her own, 11 by 49, in D'thorga Submarines",
+          "detail": "One large building with her services built in, drawn as hers. Only she uses it."
+        },
+        {
+          "id": "anchor-until-dock",
+          "label": "Anchoring off only, until the dry dock is built",
+          "detail": "No berth at all for now: she lies offshore, and the dry dock (SB66) becomes her home berth when it is built."
+        }
+      ],
+      "lean": "joined-posts",
+      "why": "A long berth helps every long hull, ours and other authors', and the shared-code rule asks for it; her own look can come from the dry dock.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-over-budget",
+      "question": "When something the player builds aboard puts one of her five budgets short (weight and trim, power, cooling, air, quiet), what happens?",
+      "context": "docs/development/strategic-submarine-hull.md, 'The five budgets'. Each budget is worked out by the census from what is built, and shown where the player places a building before they pay.",
+      "options": [
+        {
+          "id": "sails-does-less",
+          "label": "She still sails and does less, with the figure and the reason",
+          "detail": "Nothing is refused for a budget. Over weight she dives slower, then not at all; short of air her stale air rises; short of quiet she is found sooner. The dive order says why when it is greyed."
+        },
+        {
+          "id": "refuse-placement",
+          "label": "The building is refused where it would break a budget",
+          "detail": "A boat can never be impossible, but the player cannot knowingly build a loud, comfortable boat for a quiet coast."
+        },
+        {
+          "id": "warn-only",
+          "label": "A warning only, and no effect",
+          "detail": "The budgets are advice. Easiest, and the budgets then mean nothing in play."
+        }
+      ],
+      "lean": "sails-does-less",
+      "why": "It keeps the owner's 'player's own whims' and makes each budget a real choice with a cost, never a wall.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-trim",
+      "question": "Which balance figures should her layout have: weight alone, weight and trim (fore and aft), or weight, trim and list (side to side)?",
+      "context": "docs/development/strategic-submarine-hull.md, 'The five budgets', SH19 and SH20. Real boats pump water fore and aft to keep level. With two hulls side by side, side to side is real for her too.",
+      "options": [
+        {
+          "id": "weight-only",
+          "label": "Weight alone",
+          "detail": "Where a thing stands never matters, only that it is aboard."
+        },
+        {
+          "id": "weight-trim",
+          "label": "Weight and trim",
+          "detail": "A heavy workshop in the bow tips her; the window says which end is heavy and by how much. Where things stand along her length matters."
+        },
+        {
+          "id": "weight-trim-list",
+          "label": "Weight, trim and list",
+          "detail": "Port must also balance starboard: her two hulls become a puzzle of their own. One more figure for the player to watch."
+        }
+      ],
+      "lean": "weight-trim",
+      "why": "Trim is what makes layout matter; list doubles the bookkeeping on a deck where the player already balances space, noise and air.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sh-free-floor",
+      "question": "May the player lay their own floors on her deck, or is her deck plating part of her structure?",
+      "context": "docs/development/strategic-submarine-hull.md, SH11. Her floor sits on her pressure hull; lifting and setting things down at closing carries floors either way, as the game's gravship does.",
+      "options": [
+        {
+          "id": "plating-stays",
+          "label": "Her deck plating stays; rugs and furniture on it",
+          "detail": "Her inside always looks like a submarine, and her floor is one of her own pictures."
+        },
+        {
+          "id": "any-floor",
+          "label": "Any floor over her plating",
+          "detail": "Carpet in the captain's cabin, tiles in the galley: the player's whims, at the cost of her look and of the floor's own weight in the budget."
+        },
+        {
+          "id": "own-floors-only",
+          "label": "Only floors of ours made for her",
+          "detail": "A few of her own (plating, rubber mat, wood deck for the comforts). More art."
+        }
+      ],
+      "lean": "plating-stays",
+      "why": "Her floor carries her look as her wall does, and the game's rugs already let the player soften a room.",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-16"
     }
   ]
 }

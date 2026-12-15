@@ -34,10 +34,11 @@
       "match": {
         "vehicles": [
           "Phobos_SeabedCrawler",
-          "Phobos_SubmarineTestHull"
+          "Phobos_SubmarineTestHull",
+          "PhobosSubmarines_MeasuringHull"
         ]
       },
-      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them."
+      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them. D'thorga Submarines' measuring hull is a plain hull for one recording, never built by players (docs/development/strategic-submarine-hull.md); the strategic submarine herself takes the standard's lines when her systems exist."
     },
     {
       "kind": "boat",

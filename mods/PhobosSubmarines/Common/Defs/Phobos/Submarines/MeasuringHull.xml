@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The measuring hull (docs/development/strategic-submarine-hull.md, "The measuring hull"): a plain hull of her planned size, 9 by 45
+    cells, for the hub's third measurement, "a plain 9 by 45 hull crossing a map" (docs/development/strategic-submarine.md, "Cost to
+    run"). NOT a vehicle players build and not her design: it has no place in the Architect (its blueprint's designationCategory is
+    emptied) and appears only through the dev action "Vehicle systems: spawn a submersible", which lists every hull with the
+    submersible comp. So it carries that comp, as the X-1 test hull does, and no upgrade tree, because it is not a design.
+
+    Its picture is borrowed, stretched, from D'thorga Vehicles' Seabed Crawler (a hard dependency, so the texture is always there):
+    no stand-in body is drawn for a vehicle (the owner, 9 Nov 2026), and her own picture waits for the paid request
+    assets/phobos-submarines/requests/hull-outside-paid.json. Every figure is authored [A] and is not hers: only the footprint is.
+    9 wide is odd, so the columns run x -4 to 4 and z -22 to 22. Parts are saved by position: append only.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
+    <defName>PhobosSubmarines_MeasuringHull</defName>
+    <label>measuring hull, 9 by 45</label>
+    <description>A plain hull the size of the strategic submarine, for measuring what so large a hull costs on a map. It is not a finished design.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/SeabedCrawler/SeabedCrawler</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>CutoutComplexPattern</shaderType>
+      <drawSize>(10, 46)</drawSize>
+      <color>(46, 50, 56)</color>
+      <colorTwo>(120, 40, 36)</colorTwo>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <nameable>false</nameable>
+    <buildDef>PhobosSubmarines_MeasuringHull_Blueprint</buildDef>
+    <size>(9, 45)</size>
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Sea</vehicleType>
+    <statBases>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.1</Flammability>
+      <MarketValue>20000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>4000</Mass>
+      <MoveSpeed>6</MoveSpeed>
+      <CargoCapacity>5000</CargoCapacity>
+      <RepairRate>0.5</RepairRate>
+      <AccelerationRate>0.01</AccelerationRate>
+      <Phobos_DiveEndurance>24</Phobos_DiveEndurance>
+      <Phobos_DiveControl>1</Phobos_DiveControl>
+    </vehicleStats>
+    <race>
+      <baseBodySize>30</baseBodySize>
+    </race>
+    <properties>
+      <worldSpeedMultiplier>1</worldSpeedMultiplier>
+      <winterSpeedMultiplier>1</winterSpeedMultiplier>
+      <riverCost>1</riverCost>
+      <visibilityWeight>20</visibilityWeight>
+      <roles>
+        <li>
+          <key>driver</key>
+          <label>helmsman</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(0, 2)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>crew</key>
+          <label>crew</label>
+          <slots>8</slots>
+          <hitbox>
+            <cells>
+              <li>(-1, 0)</li>
+              <li>(1, 0)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <li>
+        <key>Hull</key>
+        <label>outer hull</label>
+        <health>900</health>
+        <depth>External</depth>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <from>(-4, -22)</from>
+          <to>(4, 22)</to>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>Engine</key>
+        <label>motors</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <from>(-2, -18)</from>
+          <to>(2, -15)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>Propeller</key>
+        <label>propellers</label>
+        <health>120</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-3, -22)</from>
+          <to>(3, -21)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>FuelTank</key>
+        <label>fuel tanks</label>
+        <health>120</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -13)</from>
+          <to>(3, -11)</to>
+        </hitbox>
+      </li>
+      <li>
+        <key>BallastTanks</key>
+        <label>ballast tanks</label>
+        <health>220</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, 0)</li>
+            <li>(4, 0)</li>
+            <li>(-4, 10)</li>
+            <li>(4, 10)</li>
+            <li>(-4, -10)</li>
+            <li>(4, -10)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>PressureHull</key>
+        <label>pressure hulls</label>
+        <health>500</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -14)</from>
+          <to>(3, 18)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>BatteryBank</key>
+        <label>battery bank</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-2, -9)</from>
+          <to>(2, -7)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveEndurance</li>
+        </categories>
+      </li>
+    </components>
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>24</fuelConsumptionRate>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <!-- Large, so a recording of her crossing a map and back is never cut short by refuelling. -->
+        <fuelCapacity>2000</fuelCapacity>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosSubmersible">
+        <spottedSound>PhobosVehicles_SonarPing</spottedSound>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>PhobosSubmarines_MeasuringHull_Blueprint</defName>
+    <label>measuring hull, 9 by 45</label>
+    <description>A plain hull the size of the strategic submarine, for measuring what so large a hull costs on a map. It is not a finished design.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/SeabedCrawler/SeabedCrawler</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(10, 46)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>15000</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <size>(9, 45)</size>
+    <costList>
+      <Steel>400</Steel>
+    </costList>
+    <!-- Emptied so it is on no build menu: it appears only through the dev action (above). -->
+    <designationCategory Inherit="False" />
+    <thingToSpawn>PhobosSubmarines_MeasuringHull</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+</Defs>

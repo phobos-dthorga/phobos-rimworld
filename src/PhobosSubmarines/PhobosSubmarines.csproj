@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Submarines' assembly (docs/development/strategic-submarine.md, "Her own mod"; her hull:
+       docs/development/strategic-submarine-hull.md), RimWorld 1.7 only (net10.0). Shared options come from Directory.Build.props,
+       and Directory.Build.targets turns the target into the game version, the output folder and the game references.
+       It needs D'thorga Framework (referenced here, never copied). Harmony is a dependency in About.xml, as the hub's list of
+       needs says, but this assembly patches nothing yet, so it takes no Harmony reference until a feature needs a patch
+       (src/AGENTS.md, "Harmony, sparingly"). Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society are
+       dependencies in About.xml; their assemblies are referenced only when code here first needs them. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Submarines</RootNamespace>
+    <AssemblyName>PhobosSubmarines</AssemblyName>
+    <ModFolder>PhobosSubmarines</ModFolder>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+</Project>

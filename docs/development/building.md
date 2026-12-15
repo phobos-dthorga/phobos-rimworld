@@ -66,9 +66,10 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosRadio.Fortified` | `mods/PhobosRadioFramework/Mods/Fortified/` | `PhobosRadio`, `PhobosFramework` | `Fortified` | no | none |
 | `PhobosRadio.Irbm` | `mods/PhobosRadioFramework/Mods/IRBM/` | `PhobosRadio`, `PhobosFramework` | `IRBM` | yes | none |
 | `PhobosRadio.Vehicles` | `mods/PhobosRadioFramework/Mods/VehicleFramework/` | `PhobosRadio`, `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools` | no | none |
+| `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework` | none | no | none |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-38 projects (30 using Harmony) and 7 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+39 projects (30 using Harmony) and 7 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:

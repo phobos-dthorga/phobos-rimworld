@@ -19,6 +19,15 @@
     "commitRecords": true
   },
   "mods": {
+    "PhobosSubmarines": {
+      "itemId": null,
+      "requires": [
+        "PhobosFramework",
+        "PhobosVehicles",
+        "PhobosRadioFramework"
+      ],
+      "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull"
+    },
     "PhobosWeather": {
       "itemId": "3852218892",
       "requires": [
@@ -59,7 +68,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.8.0",
+      "uploadedVersion": "0.9.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -101,6 +110,11 @@
         {
           "version": "0.8.0",
           "date": "2026-12-14",
+          "visibility": "private"
+        },
+        {
+          "version": "0.9.0",
+          "date": "2026-12-16",
           "visibility": "private"
         }
       ]
@@ -207,7 +221,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.694.1",
+      "uploadedVersion": "0.723.3",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -399,6 +413,16 @@
           "version": "0.694.1",
           "date": "2026-12-15",
           "visibility": "private"
+        },
+        {
+          "version": "0.722.0",
+          "date": "2026-12-16",
+          "visibility": "private"
+        },
+        {
+          "version": "0.723.3",
+          "date": "2026-12-16",
+          "visibility": "private"
         }
       ]
     },
@@ -471,7 +495,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.481.0",
+      "uploadedVersion": "0.495.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -650,6 +674,11 @@
         {
           "version": "0.481.0",
           "date": "2026-12-15",
+          "visibility": "private"
+        },
+        {
+          "version": "0.495.0",
+          "date": "2026-12-16",
           "visibility": "private"
         }
       ]

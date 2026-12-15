@@ -12,8 +12,10 @@ recording (CB0) by the owner's word.
 Step 6 (the ledger in a save's checks) and step 4's spoilage rule are built too (kit 1.264.0, Framework 0.711.0). **There is no
 reactor of ours** (the owner, 15 Dec 2026: nuclear power is "already well accounted for" by other mods; "RTGs, not so much"): SB25
 is dropped, and her plant room holds whatever plant the player builds. **The second slice is [walk-in machines, and a generator hall
-of ours](walk-in-machines.md)**, with the owner's go. The boat herself (SB9 to SB73) is
-not begun: no Def, picture, setting or mod folder exists for her. The owner's
+of ours](walk-in-machines.md)**, with the owner's go. **Part B has its own record, [her hull and her rooms](strategic-submarine-hull.md)** (16 Dec 2026, SH1 to SH28,
+six `sh-` cards): **D'thorga Submarines 0.1.0 exists** (`mods/PhobosSubmarines`) with a plain 9 by 45 measuring hull on no build
+menu, and her outside and structure wait as a paid request for the owner. The boat herself (SB9 to SB73) is otherwise not begun:
+no Def of hers, picture or setting exists. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
 Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Since 16 Dec 2026 every later slice is open too. Other submarine building (the Seabed Crawler) stays set aside (20 Nov 2026).
 
@@ -177,6 +179,11 @@ gravship (`bringAlongOnGravship`) is refused on her floor with that reason [A].
 | Dirt, wear on her own machines, people's needs and skills | Anything the census does not know. The window lists these by name, so nothing is frozen in secret |
 
 ## Part B: the hull and her rooms (SB9 to SB20)
+
+**Its own record: [her hull and her rooms](strategic-submarine-hull.md)** (16 Dec 2026; the measuring hull built in D'thorga
+Submarines 0.1.0; SH1 to SH28, six `sh-` cards): her size and look outside, the measuring hull, one deck of two hulls and a middle,
+her plan as a Framework Def, her fixed pieces, her free floor, the five budgets with what each does when short, her berth, and her
+pictures. It found that **the image service cannot draw her whole at the size the art rule asks** (card `sh-outside-drawing`).
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
@@ -389,7 +396,7 @@ dependencies, and a weight of art and code that players of the other mods should
 | **What does not go into it** | **Anything another mod could use goes to D'thorga Framework's core**, by the rules in `src/AGENTS.md`: rooms that close, the ledger and census, walk-in machines, the bridges between rooms, finding a vessel. The submersible code stays where it is |
 | **The Seabed Crawler** | Stays in D'thorga Vehicles for now: saves hold it. Moving it is a later question |
 | **The land pieces** | The VLF station and the ELF line are the radio's. The silo is the launch kit's. **The generator hall** ([walk-in machines](walk-in-machines.md)) is in D'thorga Framework, beside our radioisotope generators ([there since 0.441.0](rtg.md)). No reactor of ours [O, 15 Dec 2026] |
-| **To make it, when the time comes** | Read `rules/builds.md`, `licences.md` and `brand.md` in the shared rules first; a project, an About file, the products list, the release constants, a Workshop page with its cards, a chapter in the player guide. **None of it exists now** |
+| **Made (16 Dec 2026, Submarines 0.1.0)** | By `rules/builds.md`, `licences.md` and `brand.md`: the project (`src/PhobosSubmarines`), the About file with the needs above, the products list, the release constants and a README opening with "dthorga". **Still to come**, with her first buildable thing: a Workshop page with its cards, and a chapter in the player guide |
 
 ## The order of slices
 
@@ -494,7 +501,8 @@ Stated first; **nothing here is measured.**
 | Nobody owns one, nobody is at sea | **Nothing at all** |
 
 **To be measured first, in this order, each asked for before anything attaches to the owner's game:** the Osprey's cabin with someone
-in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map. **CB0 was recorded on 16 Dec 2026**: the cabin open
+in it (CB0); the same on a 23 by 64 room; a plain 9 by 45 hull crossing a map (the measuring hull, D'thorga Submarines 0.1.0,
+[its record](strategic-submarine-hull.md#the-measuring-hull)). **CB0 was recorded on 16 Dec 2026**: the cabin open
 with one person in it, the game at 27 and 31 ticks a second with two maps, and nothing of the cabin's among the busiest work; but a
 recording cannot tell the cabin's share from the colony's, so **its cost is still not known** ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026);
 next, by the owner's card `cb0-next` of 16 Dec 2026: a recording with the cabin closed, then the game meter timing each map).
