@@ -1,0 +1,51 @@
+{
+  "file": "generator-hall-map-2.png",
+  "sha256": "ce73f647e6194e489d505727be7dbae372495bd6858b80b802978a7e9943473c",
+  "date": "2026-12-15T22:09:13",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a GENERATOR HALL: one large diesel engine driving an electric generator, standing in an open steel frame with no roof, seen from straight above. Image 1 is our approved machine from the same game: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the building filling about 92 percent of it, five wide by four high. A floor of pale concrete slabs with a thin dark steel frame of square posts at the four corners and along the long edges, joined by thin beams. On the floor, FIVE shapes: (1) CENTRE LEFT, the largest: a long ENGINE seen from above, lying left to right, a dark grey cast iron block with a row of SIX square cylinder head covers along its top and a thick black exhaust pipe running up from it. (2) CENTRE RIGHT, in line with the engine and joined to it: the GENERATOR, a fat round drum lying left to right, painted muted industrial blue, with cooling slots round its end. (3) LEFT EDGE: a tall RADIATOR, a flat rectangle of fine dark grey fins with a round fan guard in its middle, facing the engine. (4) TOP RIGHT CORNER: a square grey steel SWITCH CABINET with two closed doors. (5) BOTTOM LEFT CORNER: a small round EXHAUST STACK with a rain cap, beside a small rectangular fuel tank painted dull red.\n\nMaterials: worn grey steel, dark cast iron, muted industrial blue, pale concrete, one small faded safety-yellow band along the edge of the plinth under the engine.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo roof, smoke, fire, glow, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps, cables lying loose or tools. No grass, ground outside the slab, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/generator-hall-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1218,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 514
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2590
+  },
+  "cost_usd": 0.0494,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 45.8,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/WoodChipper.png",
+      "sha256": "661a83cefef896fe4d159d1671901178037c7d6d0ddafce9b873a007a10d88bb",
+      "role": "our approved machine on a concrete base, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
