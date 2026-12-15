@@ -637,8 +637,9 @@ say so. Either way **nothing of ours may break beside it**: WB40 leaves its ship
 
 ### Rooms that close (WB35)
 
-**15 Dec 2026:** [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74) takes these rooms further (design
-only): things lifted off as the game's gravship does instead of packed, a census that runs her while closed, and one service for any host.
+**15 Dec 2026:** [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74) takes these rooms further: things lifted off as the game's gravship does instead of packed, a census that runs her while closed, and
+one service for any host. That service is built in D'thorga Framework's core (0.706.0, [rooms that close](rooms-that-close.md)), with
+no host yet; this workboat's rooms take it once she is built, after the Osprey's cabin.
 
 **What we have.** The Osprey's walk-in cabin is a **pocket map**, one of the game's small maps that lie on no world tile. Ours is made when the first person
 walks in and removed soon after the last one leaves, laid out afresh from the Def each time, so **nothing about the room is kept**

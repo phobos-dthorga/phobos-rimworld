@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rooms that close (Framework 0.703.0; docs/development/rooms-that-close.md): why a room waits to close, what closing and opening
+       could not do, and a room emptied because its host is gone. -->
+  <PhobosRooms_WaitFire>A fire is burning in the room.</PhobosRooms_WaitFire>
+  <PhobosRooms_WaitFight>Someone hostile in the room can still fight.</PhobosRooms_WaitFight>
+  <PhobosRooms_WaitMentalBreak>Someone in the room is having a mental break.</PhobosRooms_WaitMentalBreak>
+  <PhobosRooms_WaitOperation>An operation is under way in the room.</PhobosRooms_WaitOperation>
+  <PhobosRooms_WaitBirth>Someone in the room is giving birth.</PhobosRooms_WaitBirth>
+  <PhobosRooms_WaitUnliftable>{THING} cannot be held while the room is closed. Move it out of the room first.</PhobosRooms_WaitUnliftable>
+  <PhobosRooms_CheckFailed>The room did not close: {COUNT} things could not be held, so everything was set back where it was.</PhobosRooms_CheckFailed>
+  <PhobosRooms_KeptHeld>{COUNT} things no longer fit in the room and are still held in it: {THINGS}.</PhobosRooms_KeptHeld>
+  <PhobosRooms_HostGone>the vehicle or building the room belonged to is no longer in the game</PhobosRooms_HostGone>
+  <PhobosRooms_SetAshoreLabel>Closed room emptied</PhobosRooms_SetAshoreLabel>
+  <PhobosRooms_SetAshoreText>Everyone and everything held in a closed room has been set down here, because {REASON}.{LEFT}</PhobosRooms_SetAshoreText>
+  <PhobosRooms_SetAshoreLeft> These could not be packed and were left behind: {THINGS}.</PhobosRooms_SetAshoreLeft>
+</LanguageData>

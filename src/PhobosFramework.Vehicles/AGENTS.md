@@ -53,7 +53,7 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   faction's boat, costs little per hull with several hostile ones on a map, and never shows the player what their own crew could not know.
   Submarines get no walkable gravship-style interior, because of its performance cost; our own interfaces and mechanics stand in for it.
   **One exception, in design only** (owner, 15 Dec 2026): the strategic submarine's rooms, which close and then cost nothing
-  (`docs/development/strategic-submarine.md`); nothing of it is built, and the rule stands for every other boat.
+  (`docs/development/strategic-submarine.md`); only its service is built, in the Framework core with no host yet (Framework 0.706.0, `docs/development/rooms-that-close.md`), and the rule stands for every other boat.
   `docs/development/submarine-framework.md` lists what already works for a hostile boat and what is missing.
 - **Vehicle parts are ours, and other mods' are substitutes** (owner, 9 Nov 2026, reversing "providers first"): our part items always
   exist in D'thorga Framework and set what a repair costs, whichever mods are installed; RimThunder's and Vanilla Vehicles Expanded's
@@ -68,4 +68,4 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   it ("visible for colonies with pre-existing data"). Nothing is removed: a boat already built keeps working, and a fix to something
   broken is still fine when the owner reports it. **The strategic submarine is open as a record only** (owner, 15 Dec 2026: "strictly a
   research and record purview"): `docs/development/strategic-submarine.md`. **Its first slice, rooms that close, has the owner's go** (15 Dec 2026: "continue with
-  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`); every later slice still waits for the owner's word.
+  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`): its rules and ledger service are built (Framework 0.706.0), and the Osprey's cabin as its first host waits for the owner's recording (CB0); every later slice still waits for the owner's word.

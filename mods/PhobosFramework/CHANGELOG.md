@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.706.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing a player sees changes yet. Steps 1 and 2 of rooms that close, the first slice of the
+strategic submarine (RL1 to RL11 of docs/development/rooms-that-close.md, with the owner's go of 15 Dec 2026: "continue with the start
+of the implementation"): a room's map can be closed into a saved list and opened again, for any vehicle or building. The Osprey's cabin
+becomes its first host in a later version, after the owner's recording of what an open cabin costs.
+
+### For modders
+
+- **For modders: a room's pocket map can be closed into a ledger and opened again**: RoomLedgers.TryClose lifts everything off the map
+  as the game's gravship does (things, people, floors, roofs, gases, room temperatures, zones, areas, storage groups, power switches,
+  designations and bills that store to the room), checks that every thing lifted is held and nothing is left, and only then removes the
+  map; RoomLedgers.Open sets it all down again. A host is anything that implements IPhobosRoomHost; GameComponent_PhobosRooms keeps
+  every ledger, so a host whose mod is removed leaves its people and goods to be set down at home with a letter. The names are not yet
+  promised.
+- **For modders: the rules of rooms that close are game-free**: RoomLedgerRule (what is lifted, why closing waits, the plan key, the
+  check that nothing is in neither place), RoomCensusRule (what a room holds by what each thing does: berths, benches, stores, watts,
+  weight) and RoomRoundTripRule (how a room's print after opening differs from its print before closing).
+
+### Save compatibility
+
+- **Safe to add**: nothing is saved until a room is closed, and no host closes one yet.
+
 ## [0.704.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Three fixes to how friendly air defences identify your aircraft (RD35 of

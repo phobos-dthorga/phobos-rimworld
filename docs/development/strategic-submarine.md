@@ -1,6 +1,9 @@
 # The strategic submarine: a hub record (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only, rows SB1 to SB74: no code, Def, picture, setting or mod folder exists for any of it. The owner's
+**Status (15 Dec 2026):** the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
+ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and no host uses them yet, so
+nothing a player sees has changed; the Osprey's cabin as the first host waits for the owner's recording (CB0). The boat herself (SB9 to SB73) is
+not begun: no Def, picture, setting or mod folder exists for her. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
 Decisions page ([the cards](#the-cards)); the last card (`sb-first-host`) answered the same day: the large workboat is not built, so rooms that close are proved first on the Osprey's cabin. **The owner gave the go for the first slice, rooms that close** (15 Dec 2026: "continue with the start of the implementation"), and is measuring the Osprey's cabin; [the hand-off](strategic-submarine-handoff.md) says where to begin. Every later slice still waits for the owner's go. Other submarine building stays set aside (20 Nov 2026); this record is open on the owner's word.
 
