@@ -46,8 +46,17 @@ public static class VehicleCabins
 
     static readonly List<Pawn> none = new();
 
-    /// <summary>Everyone in the vehicle's cabin now: aboard as much as anyone seated, for its weight and its oxygen.</summary>
-    public static IReadOnlyList<Pawn> Occupants(VehiclePawn? vehicle) => Of(vehicle)?.Cabin is { } cabin ? cabin.mapPawns.AllPawnsSpawned : none;
+    /// <summary>
+    /// Everyone in the vehicle's cabin now: aboard as much as anyone seated, for its weight, its oxygen and the seats' shared limit. While a
+    /// cabin that closes is closed, the people held in it (Framework 0.713.0; rooms that close, "who counts as aboard"): they still weigh,
+    /// still need the oxygen line and still take their places.
+    /// </summary>
+    public static IReadOnlyList<Pawn> Occupants(VehiclePawn? vehicle)
+    {
+        CompPhobosVehicleCabin? comp = Of(vehicle);
+        if (comp?.Cabin is { } cabin) return cabin.mapPawns.AllPawnsSpawned;
+        return comp != null && comp.Props.closes ? CabinRooms.HeldPeople(comp) : none;
+    }
 
     /// <summary>The vehicle's passenger seats (seats that neither drive nor man a weapon) and how many are taken.</summary>
     public static void PassengerSeats(VehiclePawn vehicle, out int seats, out int seated)
@@ -84,7 +93,19 @@ public static class VehicleCabins
         return null;
     }
 
-    /// <summary>The cabin's map, made now if it is not open.</summary>
+    /// <summary>Why a closed cabin cannot be opened now, or null: its vehicle must stand on a map (in the air is fine).</summary>
+    public static string? OpenRefusal(CompPhobosVehicleCabin comp)
+    {
+        VehiclePawn vehicle = comp.Vehicle;
+        if (!vehicle.Spawned) return "PhobosCabin_NotHere".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (!comp.Layout.Plan.Valid) return "PhobosCabinRoom_NoPlan".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        return null;
+    }
+
+    /// <summary>
+    /// The cabin's map, made now if it is not open. A closed cabin (Framework 0.713.0) is set down from its ledger: bare, then everything as it
+    /// was, when it opens under the plan it closed under; else laid out from the plan now, and its people and free things set down (RL6).
+    /// </summary>
     public static Map? Open(CompPhobosVehicleCabin comp)
     {
         if (comp.Cabin is { } open) return open;
@@ -92,8 +113,11 @@ public static class VehicleCabins
         if (!vehicle.Spawned) return null;
         CabinLayoutSpec layout = comp.Layout;
         if (!layout.Plan.Valid) return null;
+        Phobos.Framework.Rooms.PhobosRoomLedger? closed = CabinRooms.ClosedLedger(comp);
+        bool bare = closed != null && CabinRooms.OpensBare(comp, closed);
         CabinGeneration.Generating = comp;
         CabinGeneration.Plan = layout.Plan;
+        CabinGeneration.Bare = bare;
         try
         {
             // The plan with its wall round it (Framework 0.573.1): a closed room, and wide enough for the game's camera.
@@ -101,6 +125,7 @@ public static class VehicleCabins
                 Phobos.Framework.Vehicles.Rules.CabinLayoutRule.MapSide(layout.Plan.Length));
             Map map = PocketMapUtility.GeneratePocketMap(size, VehicleCabinDefOf.PhobosVehicleCabinMap, null, vehicle.Map);
             comp.SetCabin(map);
+            if (closed != null) CabinRooms.SetDown(comp, closed, map, bare);
             HoldAir(map);
             // A deck tent is noted apart, so its opening is never taken for a cabin's (Framework 0.217.0).
             if (comp.Props.deckTent)
@@ -115,6 +140,7 @@ public static class VehicleCabins
         {
             CabinGeneration.Generating = null;
             CabinGeneration.Plan = null;
+            CabinGeneration.Bare = false;
         }
     }
 
@@ -293,7 +319,10 @@ public static class VehicleCabins
         List<Pawn> inside = cabin.mapPawns.AllPawnsSpawned.ToList();
         if (inside.Count == 0)
         {
-            Close(comp, cabin);
+            // A cabin that closes keeps what was left in it (Framework 0.713.0), rather than setting it down beside the vehicle; one that
+            // must wait (a fire) stays open until the next look.
+            if (CabinRooms.Closes(comp)) CabinRooms.TryClose(comp, out string? _, "empty");
+            else Close(comp, cabin);
             return;
         }
         Building_PhobosCabinWayOut? wayOut = WayOut(cabin);
@@ -411,6 +440,7 @@ public static class VehicleCabins
     /// </summary>
     internal static void SweepOrphans()
     {
+        CabinRooms.SweepOrphans(Orphaned);
         foreach (PocketMapParent pocket in Find.World.pocketMaps.ToList())
         {
             if (pocket.Map is not { } map || WayOut(map) == null) continue;
@@ -441,7 +471,8 @@ public sealed class WorldComponent_PhobosCabinSweep : RimWorld.Planet.WorldCompo
     public override void WorldComponentTick()
     {
         base.WorldComponentTick();
-        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 0 || Find.World.pocketMaps.Count == 0) return;
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        if (Find.World.pocketMaps.Count == 0 && (Phobos.Framework.Rooms.GameComponent_PhobosRooms.Current?.Ledgers.Count ?? 0) == 0) return;
         VehicleCabins.SweepOrphans();
     }
 }

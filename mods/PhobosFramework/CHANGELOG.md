@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.713.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The Osprey's cabin is the first room that closes (step 3 of docs/development/rooms-that-close.md, the
+owner's go of 15 Dec 2026). Its two button icons were drawn by script, by the agent, for the owner to revise.
+
+### Added
+
+- **The Osprey's cabin can be closed with everyone in it**: select the Osprey and press Close cabin. Nothing in a closed cabin changes
+  and it costs the game nothing, and the people in it still count as aboard. Open cabin, or anyone going in, puts everyone and
+  everything back where they were. Close cabin waits, and says why, while there is a fire, a fight, a mental break, an operation or a
+  birth inside.
+- **Food in a closed cabin ages by the hours it was closed**, as it would have in the cabin's air, so a closed cabin is no freezer.
+
+### Changed
+
+- **An empty Osprey cabin now keeps what was left in it** when it closes by itself on the ground, rather than setting it down beside
+  the aircraft.
+- **An open cabin no longer keeps the place it left loaded**: while the Osprey is in the air between places, its cabin has no map
+  beneath it, so the site it took off from can close as it would without anyone in the cabin.
+
+### Save compatibility
+
+- Safe to update. A closed cabin is held by D'thorga Framework: open every closed cabin before removing the Framework.
+
+### For modders
+
+- **For modders: a walk-in cabin may be a room that closes**, by closes on its CompProperties_PhobosVehicleCabin (not on a deck
+  tent). A pocket map with no source map no longer throws in the storyteller's threat points: the player's richest home is read in
+  its place.
+
 ## [0.712.0] - 2026-12-15 - Draft
 
 No setting is new or changed, and nothing you see changes. There will be no reactor of ours: nuclear power is well covered by

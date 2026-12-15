@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Rooms;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -32,6 +33,11 @@ public class CompProperties_PhobosVehicleCabin : CompProperties
     /// built"), its air follows the outside, it does not share the passenger seats' limit, and danger outside wakes and empties it.
     /// </summary>
     public bool deckTent;
+    /// <summary>
+    /// The cabin is a room that closes (Framework 0.713.0, rooms that close step 3; docs/development/rooms-that-close.md): it may be closed by
+    /// order with people and goods in it, held off any map at no cost, and opened again as it was. Not for a deck tent.
+    /// </summary>
+    public bool closes;
 
     public CompProperties_PhobosVehicleCabin() => compClass = typeof(CompPhobosVehicleCabin);
 
@@ -39,6 +45,7 @@ public class CompProperties_PhobosVehicleCabin : CompProperties
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (layouts.Count == 0) yield return "a cabin with no layout";
+        if (closes && deckTent) yield return "a deck tent cannot be a room that closes";
         if (!deckTent && layouts.Count > 0 && layouts[layouts.Count - 1].whenFitted.Count > 0) yield return "the last cabin layout should name no fittings, as the cabin as built";
         for (int i = 0; i < layouts.Count; i++)
         {
@@ -49,11 +56,24 @@ public class CompProperties_PhobosVehicleCabin : CompProperties
 
 /// <summary>
 /// The cabin itself: a small pocket map made when the first person goes in and removed once nobody is inside and the vehicle stands on a map.
-/// Saves only the map it made. Everything it does is <see cref="VehicleCabins"/>'s.
+/// Saves only the map it made. Everything it does is <see cref="VehicleCabins"/>'s. A cabin that closes (<see cref="CompProperties_PhobosVehicleCabin.closes"/>)
+/// is a host of rooms that close: its one room's ledger lives in the core's game component, and is reached through this comp so the game
+/// counts the people held in it as the colony's (<see cref="CabinRooms"/>).
 /// </summary>
-public class CompPhobosVehicleCabin : ThingComp
+public class CompPhobosVehicleCabin : ThingComp, IPhobosRoomHost
 {
     Map? cabin;
+
+    static readonly IReadOnlyList<string> roomKeys = new[] { CabinRooms.RoomKey };
+
+    public Thing RoomHost => parent;
+    public IReadOnlyList<string> RoomKeys => roomKeys;
+    public ThingOwner GetDirectlyHeldThings() => null!;
+
+    public void GetChildHolders(List<IThingHolder> outChildren)
+    {
+        if (Props.closes) RoomHosts.AppendRooms(this, outChildren);
+    }
 
     public CompProperties_PhobosVehicleCabin Props => (CompProperties_PhobosVehicleCabin)props;
     public VehiclePawn Vehicle => (VehiclePawn)parent;
@@ -101,12 +121,31 @@ public class CompPhobosVehicleCabin : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         if (Cabin?.Parent is PocketMapParent pocket && parent.Map != null) pocket.sourceMap = parent.Map;
+        if (Props.closes) RoomHosts.Register(this);
+    }
+
+    /// <summary>
+    /// The vehicle has left its map (into the air between places, into a caravan): an open cabin has no map beneath it until the vehicle
+    /// lands (Framework 0.713.0; the owner's card rooms-source-under-way, "No map, with guards"). Before, it kept pointing at the map it left,
+    /// which kept a site the vehicle had left loaded while anyone was in the cabin, and a save made then named a map that was gone.
+    /// </summary>
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        if (mode == DestroyMode.Vanish && Cabin?.Parent is PocketMapParent pocket && pocket.sourceMap == map) pocket.sourceMap = null;
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
     {
         base.PostDestroy(mode, previousMap);
         VehicleCabins.Evacuate(this, previousMap, parent.Position);
+        if (Props.closes) CabinRooms.HostGone(this, previousMap, parent.Position);
+    }
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (CabinRooms.OrderGizmo(this) is { } order) yield return order;
     }
 
     public override void PostExposeData()
@@ -114,7 +153,9 @@ public class CompPhobosVehicleCabin : ThingComp
         base.PostExposeData();
         Scribe_References.Look(ref cabin, "PhobosVehicleCabin_Map");
         // An open deck tent is told to the temperature answer again after a load.
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) DeckTents.Note(this, Cabin, isOpen: true);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        DeckTents.Note(this, Cabin, isOpen: true);
+        if (Props.closes) RoomHosts.Register(this);
     }
 }
 

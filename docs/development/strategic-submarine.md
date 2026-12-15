@@ -1,8 +1,9 @@
 # The strategic submarine: a hub record (15 Dec 2026)
 
 **Status (15 Dec 2026):** the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
-ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and no host uses them yet, so
-nothing a player sees has changed; the Osprey's cabin as the first host has the owner's go without waiting for the recording (CB0).
+ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
+the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
+recording (CB0) by the owner's word.
 Step 6 (the ledger in a save's checks) and step 4's spoilage rule are built too (kit 1.264.0, Framework 0.711.0). **There is no
 reactor of ours** (the owner, 15 Dec 2026: nuclear power is "already well accounted for" by other mods; "RTGs, not so much"): SB25
 is dropped, and her plant room holds whatever plant the player builds. **The second slice is [walk-in machines, and a generator hall

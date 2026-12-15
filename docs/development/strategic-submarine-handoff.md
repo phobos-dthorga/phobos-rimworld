@@ -6,8 +6,8 @@ This session has already grown quite large. In the meantime, I'll measure the pe
 
 **Status (15 Dec 2026):** steps 1 and 2 built (D'thorga Framework 0.706.0): the game-free rules with their tests, and the ledger
 service in the core, with the part's own record, [rooms that close](rooms-that-close.md) (RL1 to RL11), which settles the points
-below. **No host uses it yet, so nothing a player sees has changed.** **Step 3 has the owner's go without the recording of the Osprey's cabin
-(CB0)** (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"; the recording still comes before a room is promised open for
+below. **No host uses it yet, so nothing a player sees has changed.** **Step 3 is built** (Framework 0.713.0: the Osprey's cabin closes and opens), with the owner's go without the recording
+(CB0) (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"; the recording still comes before a room is promised open for
 weeks). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
 who counts as aboard is done ([read before step 3](rooms-that-close.md#read-before-step-3-15-dec-2026)). Step 5 and step 4's settling
 come after step 3. The design is whole ([strategic-submarine.md](strategic-submarine.md), rows SB1 to

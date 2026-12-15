@@ -858,6 +858,9 @@
         with tanks and leaves 8 seats [S], as the real ferry fit does; both together leave 6 litters behind the tanks (authored).
       -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosVehicleCabin">
+        <!-- A room that closes (Framework 0.713.0; docs/development/rooms-that-close.md, step 3, the owner's card): Close cabin holds everyone
+             and everything in it off any map, and Open cabin sets it all back. -->
+        <closes>true</closes>
         <layouts>
           <li>
             <whenFitted>

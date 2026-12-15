@@ -233,6 +233,13 @@ The **Osprey's cabin** is a room you walk into (setting **Walk-in cabins**, on):
 is as warm or cold as its cab, so its heater and air conditioning matter, and **anyone hungry inside eats from the aircraft's cargo**,
 in flight too. Details are in [the Osprey's section](osprey-and-spartan.md#v-22-osprey). The deck tent, above, is the same kind of room.
 
+**The Osprey's cabin can be closed.** Select the Osprey and press **Close cabin**: everyone and everything in it is held, nothing in it
+changes, and it costs the game nothing. The people in it still count as aboard: they weigh, and they need the oxygen line in flight.
+**Open cabin**, or anyone going in, puts it all back where it was. **Food that can spoil has aged by the hours it was closed**, as it
+would have in the cabin's air: a closed cabin is no freezer. Close cabin waits, and says why, while there is a fire, a fight, a
+mental break, an operation or a birth inside. An empty cabin closes by itself once the Osprey is on the ground, keeping what was
+left in it. **Before removing D'thorga Framework, open every closed cabin**: what a closed cabin holds is kept by the Framework.
+
 ## The logbook and the Fleet board
 
 - **The vehicle's logbook** (its Log tab, or the Fleet board's pane) notes each camp made, each night driven through and who was at the

@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.712.0, built 15 December 2026 for House D'thorga.
+Version 0.713.0, built 15 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -34,7 +34,7 @@ Version 0.712.0, built 15 December 2026 for House D'thorga.
   with no gas.
 - **Before removing it** (after the mods that need it): if vehicles used the systems, load the colony, press **Remove the added
   parts from this colony's vehicles** in **D'thorga Vehicle Systems**' settings and save, or saved vehicles may fail to load.
-  **Empty parks, yards, garages, sling wrecks, convoys, depots, litters and extra fuel tanks first**: whatever is in them goes
+  **Empty parks, yards, garages, sling wrecks, convoys, depots, litters and extra fuel tanks first, and open every closed cabin**: whatever is in them goes
   with the mod. **Finish or let run out every open contract from a settlement** too: its quest would not load. The whole list is in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **Build a vehicle parts bench early** (research **Vehicle parts**; Architect > **D'thorga** > **Motor pool**): our parts, kits
   and booster packs are made only there. **Tick the Vehicle parts storage category in a stockpile**, or the bench overshoots "Do

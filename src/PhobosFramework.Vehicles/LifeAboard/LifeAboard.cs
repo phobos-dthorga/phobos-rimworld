@@ -74,7 +74,8 @@ public static class LifeAboard
         {
             foreach (Pawn pawn in VehicleCabins.Occupants(vehicle))
             {
-                if (pawn.Dead || pawn.Downed || !pawn.Awake() || pawn.needs == null) continue;
+                // Not on a map: held in a closed cabin, where nothing of them changes until it opens (Framework 0.713.0).
+                if (!pawn.Spawned || pawn.Dead || pawn.Downed || !pawn.Awake() || pawn.needs == null) continue;
                 if (Drink(vehicle, pawn) && Seen.Wants("vehicles.life-aboard-drink", vehicle)) Seen.Note("vehicles.life-aboard-drink", vehicle, pawn.LabelShort);
             }
         }

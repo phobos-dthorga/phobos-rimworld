@@ -742,6 +742,7 @@
     "2566": [{"key": "radio.mast-generator", "variant": "amplified"}],
     "2567": ["radio.mast-weather"],
     "2568": ["vehicles.camp-warmed"],
+    "2574": {"parts": {"closed by order": [{"key": "vehicles.cabin-room-closed", "variant": "order"}], "opened": [{"key": "vehicles.cabin-room-opened", "variant": "same-plan"}], "the empty cabin closes": [{"key": "vehicles.cabin-room-closed", "variant": "empty"}]}},
     "2573": {"parts": {"alone": [{"key": "radio.cavity-combiner", "variant": "alone"}], "with a generator": [{"key": "radio.cavity-combiner", "variant": "with generator"}]}},
     "2569": {"parts": {"carried home": [{"key": "world.raid-carried-home"}], "the letter names the prize": [{"key": "world.raid-cause-letter", "variant": "PhobosFramework_ReasonPrize"}]}},
     "2570": {"parts": {"carried home is named": [{"key": "world.raid-account-knew", "variant": "PhobosFramework_WayCarriedHome"}], "a fix is named": [{"key": "world.raid-account-knew", "variant": "PhobosRadio_WayFixedBySignal"}]}},

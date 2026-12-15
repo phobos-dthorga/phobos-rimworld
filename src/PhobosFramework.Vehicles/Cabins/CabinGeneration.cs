@@ -13,6 +13,9 @@ public static class CabinGeneration
 {
     public static CompPhobosVehicleCabin? Generating;
     public static CabinPlan? Plan;
+    /// <summary>A closed cabin opening under the plan it closed under (Framework 0.713.0): the map is left bare, and everything, its floor, wall
+    /// and fittings among it, is set down from the cabin's ledger.</summary>
+    public static bool Bare;
 }
 
 /// <summary>
@@ -29,7 +32,7 @@ public class GenStep_PhobosVehicleCabin : GenStep
     {
         CompPhobosVehicleCabin? comp = CabinGeneration.Generating;
         CabinPlan? plan = CabinGeneration.Plan;
-        if (comp == null || plan == null) return;
+        if (comp == null || plan == null || CabinGeneration.Bare) return;
         TerrainDef floor = DefDatabase<TerrainDef>.GetNamedSilentFail("MetalTile") ?? TerrainDefOf.Concrete;
         foreach (IntVec3 cell in map.AllCells)
         {

@@ -3,9 +3,10 @@
 **Status (15 Dec 2026):** steps 1 and 2 of [the hand-off](strategic-submarine-handoff.md#the-steps-a-the-agents-proposal-for-you-and-the-owner-to-revise)
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
-("continue with the start of the implementation"); see [as built](#as-built). **No host uses the service yet, so nothing a player sees
-has changed.** **Step 3 (the Osprey's cabin as the first host) has the owner's go without the recording** (card
-`rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"); the recording (row CB0 of [outstanding work](outstanding-work.md)) still
+("continue with the start of the implementation"); see [as built](#as-built).
+**Step 3 is built (Framework 0.713.0): the Osprey's cabin is the first host**, with **Close cabin** and **Open
+cabin** on the Osprey, built with the owner's go without the recording (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now";
+[as built](#as-built)), so **a player can now close a room**; the recording (row CB0 of [outstanding work](outstanding-work.md)) still
 comes before anything promises a room open for weeks (SB74). Steps 4 and 5 come after step 3. **Step 6 is built** (15 Dec 2026,
 phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds none until a host closes a room. **Step 4's rule is
 built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)), its two figures kept by the owner's
@@ -106,8 +107,8 @@ settling up (step 4) is what makes food spoil by the hours closed, so a closed r
 | --- | --- | --- | --- |
 | 1 | The rules, game-free: the ledger's version and its checks, what is lifted, what makes closing wait, the plan key, the census by effect, the round trip's comparison | `src/PhobosFramework/Rules/RoomLedgerRule.cs`, `RoomCensusRule.cs`, `RoomRoundTripRule.cs`; tests beside them in `tests/PhobosFramework.Rules.Tests` | Built, Framework 0.706.0 |
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
-| 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/` | **Has the owner's go** (15 Dec 2026), the recording to follow |
-| 4 | Settling up: food spoils by the hours closed | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)) | **The rule built, Framework 0.711.0**; the settling at opening after step 3 |
+| 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/CabinRooms.cs`, `CompPhobosVehicleCabin.cs` (`closes`), `VehicleCabins.cs`; the guard `src/PhobosFramework/Rooms/PocketSourceGuard.cs`; test row 2574 | **Built, Framework 0.713.0** (below) |
+| 4 | Settling up: food spoils by the hours closed | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)); the cabin's settling in `CabinRooms.SetDown` | **Food built** (rule 0.711.0, settling 0.713.0); fuel, charge and stores wait for her sums (SB3) |
 | 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` | After step 3; starting the game is asked first |
 | 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
 
@@ -118,8 +119,25 @@ says** it wrote when it closed (RL7), and **a closed room names no `PhobosRoom_O
 the same day, both found nothing, as they must: no host closes a room yet, so no save holds a ledger. **Their first real reading comes
 with step 3.**
 
-**The seen-in-play notes and the test row come with step 3** [A]: no player can close a room before a host offers the order, so a note
-in the service now would stand for a row nobody can run.
+**How step 3 was built** (15 Dec 2026, Framework 0.713.0) [A unless marked]:
+
+- **A cabin closes when its Def says `closes`** (the Osprey's does; a deck tent never). Its comp is the host: its one room's key is
+  `cabin`, and it lists the ledger among its child holders, so the game counts the people held as the colony's.
+- **Close cabin** and **Open cabin** are the Osprey's buttons, each with its own icon (drawn by script,
+  `scripts/art/draw_cabin_room_icons.py`). Close cabin is greyed with the first reason closing waits (RL5). **Going in opens a closed
+  cabin too**, so the map is only ever a view.
+- **An empty cabin on the ground closes into its ledger by itself**, keeping what was left in it, where before it set it down beside
+  the aircraft and removed the map.
+- **Who counts as aboard**: `VehicleCabins.Occupants` reads the held people while the cabin is closed, so weight, the oxygen line
+  and the seats' shared limit follow; the drinking look skips anyone not on a map, so held people stay unchanged.
+- **The map beneath** [O: "No map, with guards"]: a cabin's source is cleared when its vehicle leaves a map, and set again where it
+  lands. The guard on the storyteller's threat points is `PocketSourceGuard`. **Other mods' reads of the source are not yet read**:
+  `query-patches.py` and the code index over the owner's list, before the first release.
+- **Food at opening**: each rotting thing is aged by `RoomSpoilRule.RotTicks`, with no hours of power (a cabin has no cooler) and
+  the default drift from the cabin's air at closing to the air outside now.
+- **The vehicle gone, or no longer the player's**: a closed cabin is emptied where it was, or at home, with a letter (RL10's way),
+  from the vehicle's destruction or the cabins' hourly sweep.
+- **Seen in play**: `vehicles.cabin-room-closed` (by order, or empty) and `vehicles.cabin-room-opened`, against test row 2574.
 
 ## Read before step 3 (15 Dec 2026)
 

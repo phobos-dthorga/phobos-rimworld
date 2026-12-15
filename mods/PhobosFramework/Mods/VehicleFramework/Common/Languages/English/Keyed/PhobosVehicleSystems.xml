@@ -1260,4 +1260,16 @@ With nobody aboard, it goes quiet by itself when an enemy radar tracks it. Switc
   <PhobosVehicleSystems_DestinationNoOpenGround>{VEHICLE} cannot land on open ground. It can land where you have a map open, at a place on the map, or visit a friendly town.</PhobosVehicleSystems_DestinationNoOpenGround>
   <PhobosVehicleSystems_DestinationNothing>{VEHICLE} has nothing it can do at {PLACE}.</PhobosVehicleSystems_DestinationNothing>
   <PhobosEmissionControl_WentQuiet>An enemy radar is tracking {VEHICLE}. With nobody aboard, it has switched its own radar off the air so it cannot be heard.</PhobosEmissionControl_WentQuiet>
+  <!-- A walk-in cabin that closes (Framework 0.713.0; docs/development/rooms-that-close.md, step 3): the orders to close and open it. -->
+  <PhobosCabinRoom_Close>Close cabin</PhobosCabinRoom_Close>
+  <PhobosCabinRoom_CloseDesc>Close the {VEHICLE}'s cabin with everyone and everything in it. While it is closed, nothing in it changes and it costs the game nothing; the people in it still count as aboard. Opening it puts everything back where it was, and food that can spoil has spoiled by the hours it was closed.</PhobosCabinRoom_CloseDesc>
+  <PhobosCabinRoom_Closed>The {VEHICLE}'s cabin is closed.</PhobosCabinRoom_Closed>
+  <PhobosCabinRoom_Open>Open cabin</PhobosCabinRoom_Open>
+  <PhobosCabinRoom_OpenDesc>Open the {VEHICLE}'s closed cabin and look inside. It holds {PEOPLE} people and {THINGS} other things. Going in opens it too.</PhobosCabinRoom_OpenDesc>
+  <PhobosCabinRoom_Opened>The {VEHICLE}'s cabin is open.</PhobosCabinRoom_Opened>
+  <PhobosCabinRoom_CannotOpen>The {VEHICLE}'s cabin could not be opened.</PhobosCabinRoom_CannotOpen>
+  <PhobosCabinRoom_NotOpen>the {VEHICLE}'s cabin is not open.</PhobosCabinRoom_NotOpen>
+  <PhobosCabinRoom_NoPlan>the {VEHICLE}'s cabin has no layout to open into.</PhobosCabinRoom_NoPlan>
+  <PhobosCabinRoom_NoGame>there is no game to hold the cabin in.</PhobosCabinRoom_NoGame>
+  <PhobosCabinRoom_VehicleGone>the {VEHICLE} that held them is gone</PhobosCabinRoom_VehicleGone>
 </LanguageData>

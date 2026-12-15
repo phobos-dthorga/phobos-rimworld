@@ -112,7 +112,7 @@ public sealed class GameComponent_PhobosRooms : GameComponent
     }
 
     /// <summary>Forgets a room that holds nothing and is not open (a host gone for good, its rooms emptied).</summary>
-    internal void Forget(PhobosRoomLedger ledger)
+    public void Forget(PhobosRoomLedger ledger)
     {
         if (ledger.Held.Count == 0 && !ledger.IsOpen) ledgers.Remove(ledger);
     }
