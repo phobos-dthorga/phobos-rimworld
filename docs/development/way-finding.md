@@ -1,8 +1,8 @@
 # Way-finding: convoys and aircraft that know where they are (15 Dec 2026)
 
-**Status (15 Dec 2026):** slice 1 built (WF1 to WF6, WF12), in Framework 0.715.0 and Signals and Society 0.493.0 ([as built](#as-built-slice-1)):
-the loss, roads and rivers, known ground, and the pulsar clock folded in. Slice 2 (the beacon, WF8 to WF10) and slice 3 (aircraft, WF7, WF11)
-wait, in that order. Asked for by the owner's card `rc-beacon` ("Build way-finding first", [rtg-carried.md](rtg-carried.md), RC12). The
+**Status (15 Dec 2026):** slices 1 and 2 built. Slice 1 (WF1 to WF6, WF12), in Framework 0.715.0 and Signals and Society 0.493.0
+([as built](#as-built-slice-1)): the loss, roads and rivers, known ground, and the pulsar clock folded in. Slice 2 (the beacon, WF8 to WF10),
+in Signals and Society 0.495.0 ([as built](#as-built-slice-2-the-beacon)). Slice 3 (aircraft, WF7, WF11) is next, with the owner's go. Asked for by the owner's card `rc-beacon` ("Build way-finding first", [rtg-carried.md](rtg-carried.md), RC12). The
 owner answered all six cards the same day ([their answers](#the-owners-answers)).
 
 Labels: [O] the owner's choice, [A] an agent default for the owner to revise, [S] from a source named beside it, [C] read in our code.
@@ -137,6 +137,29 @@ Framework 0.715.0 and Signals and Society 0.493.0, 15 Dec 2026. What the built c
 - **Cost** [not measured]: each step, one sun-glow sum and a look along two tiles' roads and rivers; in full day nothing more. Every 250
   ticks, one write per player caravan and home. Measured once the owner records, by `scripts/perf.py`.
 - **Seen in play**: `world.lost-way`; `radio.pulsar-clock` (caravan) when the clock makes a caravan sure.
+
+## As built: slice 2, the beacon
+
+Signals and Society 0.495.0, 15 Dec 2026. Written by the relay-to-repeater session and finished by the rtg-carried session.
+
+- **The fitting** [C: `MastBeacons`, beside the weather station's `MastGenerators`]: **Fit a radio beacon** on a caravan at a repeater mast
+  of the colony's, taking **20 steel and 2 components** [A] from what it carries; not offered at a radar site, whose generators run the
+  radar. Saved on the mast (`PhobosRadio_RelayBeacon`); it counts as one more fitting at a service.
+- **Its power**: **25 W** [A] from the mast's generators. It runs only while they give enough for every extra fitted (the weather station's
+  5 W first, so a small generator keeps the weather station and lets the beacon fall silent). Its watts come out of what the amplifiers get,
+  as the weather station's do. The mast's pane says "A radio beacon sends its call sign" or "stands silent", with the watts.
+- **Its reach** [O: card `wf-beacon-reach`, "By our radio physics, to a radio aboard"]: the link budget from the mast's own radio and
+  antenna to each radio aboard (`RadioDuties.CaravanEnds`: what colonists carry, and a vehicle's own set through the vehicles tie-in), one
+  way, at the beacon's power instead of the radio's (`10·log10(25 W / the radio's power)` added to the margin), with ground, distance, noise
+  and jamming at the radio counted. Heard when the margin is above "no contact". Masts are looked at only within **60 tiles** [A], before
+  any budget is worked out. **Simplification** [A]: measured as the mast's speech at the beacon's power; a real beacon's narrow tone would
+  carry a little further.
+- **What it gives**: a sure source (`MastBeaconWay`) for the colony's caravans, foot and vehicle alike, asked once a game hour per caravan
+  and only while the step would be lost. Other factions' caravans are left out [A]: their radios are not followed hour by hour.
+- **Cost** [not measured]: once a game hour, one walk over the world's objects for the running beacons; then once a game hour per lost
+  caravan of the colony's, one link per beacon within 60 tiles per radio aboard, stopping at the first heard. Nothing each tick.
+- **Seen in play**: `radio.mast-beacon`, case `fitted` when one is fitted and `caravan` when it makes a caravan sure.
+- **No new setting**: it answers to **Travellers can lose their way in the dark**, as the rest of way-finding does.
 
 ## The owner's answers
 

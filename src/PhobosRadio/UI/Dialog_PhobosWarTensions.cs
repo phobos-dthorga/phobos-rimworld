@@ -36,15 +36,18 @@ public class Dialog_PhobosWarTensions : KitDialog
         WarFigures f = WarTensions.F;
         int tiles = Mathf.RoundToInt(WorldWarKeeper.F.frontTiles);
         string half = f.pastHalf.ToString("0.##"), line = WarTensions.Line.ToString("0.##");
-        intro = (pairs.Count == 0 ? "PhobosRadioWar_TensionsNone".Translate()
+        bool byLand = WarTensions.ByLand;
+        intro = (pairs.Count == 0 ? (byLand ? "PhobosRadioWar_TensionsNoneLand".Translate() : "PhobosRadioWar_TensionsNone".Translate())
+            : byLand ? "PhobosRadioWar_TensionsIntroLand".Translate(pairs.Count.Named("COUNT"), f.frontWildSteps.Named("STEPS"), half.Named("HALF"), line.Named("LINE"))
             : "PhobosRadioWar_TensionsIntro".Translate(pairs.Count.Named("COUNT"), tiles.Named("TILES"), half.Named("HALF"), line.Named("LINE"))).Resolve();
         standingHead = "PhobosRadioWar_TensionsStanding".Translate();
         standingTip = "PhobosRadioWar_TensionsStandingTip".Translate();
         columns = new[]
         {
             ("PhobosRadioWar_TensionsTotal".Translate().Resolve(), "PhobosRadioWar_TensionsTotalTip".Translate(half.Named("HALF")).Resolve()),
-            ("PhobosRadioWar_TensionsBorder".Translate().Resolve(), "PhobosRadioWar_TensionsBorderTip".Translate(tiles.Named("TILES"), f.borderFull.Named("FULL"),
-                Most(f.borderWeight).Named("MOST")).Resolve()),
+            ("PhobosRadioWar_TensionsBorder".Translate().Resolve(), (byLand
+                ? "PhobosRadioWar_TensionsBorderLandTip".Translate(f.frontWildSteps.Named("STEPS"), f.borderEdgesFull.Named("FULL"), Most(f.borderWeight).Named("MOST"))
+                : "PhobosRadioWar_TensionsBorderTip".Translate(tiles.Named("TILES"), f.borderFull.Named("FULL"), Most(f.borderWeight).Named("MOST"))).Resolve()),
             ("PhobosRadioWar_TensionsHunger".Translate().Resolve(), "PhobosRadioWar_TensionsHungerTip".Translate(Most(f.hungerWeight).Named("MOST")).Resolve()),
             ("PhobosRadioWar_TensionsLosses".Translate().Resolve(), "PhobosRadioWar_TensionsLossesTip".Translate((f.lossFadeDays / GenDate.DaysPerYear).Named("YEARS"),
                 f.lossFull.ToString("0.#").Named("FULL"), Most(f.lossWeight).Named("MOST")).Resolve()),

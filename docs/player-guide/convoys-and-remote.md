@@ -76,6 +76,7 @@ half that elsewhere. Its pane says so while it lasts, and its arrival time count
 
 - **Nothing is lost by day, along a road or river, or on ground your caravans crossed in the last year.**
 - **A caravan in touch with home by radio, with a telescope's pulsar clock running, never loses its way.**
+- **Nor does one whose radio hears a repeater mast's radio beacon** ([fit one](supply-network.md) with a generator left at the mast).
 - **Turn it off** with **Travellers can lose their way in the dark** in D'thorga Framework's settings.
 
 ## Supply runs

@@ -744,6 +744,8 @@
     "2568": ["vehicles.camp-warmed"],
     "2574": {"parts": {"closed by order": [{"key": "vehicles.cabin-room-closed", "variant": "order"}], "opened": [{"key": "vehicles.cabin-room-opened", "variant": "same-plan"}], "the empty cabin closes": [{"key": "vehicles.cabin-room-closed", "variant": "empty"}]}},
     "2581": ["world.lost-way"],
+    "2585": [{"key": "radio.mast-beacon", "variant": "fitted"}],
+    "2586": [{"key": "radio.mast-beacon", "variant": "caravan"}],
     "2583": {"parts": {"from hunger": [{"key": "radio.raid-for-stores", "variant": "food or fuel"}], "for a prize": [{"key": "radio.raid-for-stores", "variant": "riches"}]}},
     "2580": {"parts": {"the plan stands down": ["world.attack-plan-spoiled"], "a wrong is kept": [{"key": "framework.colony-wrong-noted", "variant": "TownAttacked"}]}},
     "2575": {"parts": {"the colony learns of it": [{"key": "world.attack-plan-learned", "variant": "PhobosRadio_WayGatherPictured"}]}},

@@ -1,7 +1,8 @@
 # The in-game guide: our player guide, opened from the thing in front of you (15 Dec 2026)
 
-**Status (15 Dec 2026):** design only; nothing is built. The owner answered all eight cards the same day (below); the build waits for
-the owner's go.
+**Status (15 Dec 2026):** slice 1 built (Framework 0.718.0, phobos-modkit 1.265.0): the covers lines on 15 pages (radio, radar,
+the vehicles, medical), the generator, the guide window, its F1 key and its marks. Slices 2 to 4 (the checks, more doors, "different
+from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below).
 
 ## Read this first
 
@@ -58,7 +59,7 @@ flowchart LR
 
 | Row | Part | What it does | Where |
 | --- | --- | --- | --- |
-| IG1 | **Covers line** | Each page names, in a comment near its top, the Defs it covers (names or patterns such as `PhobosRadar_*`), the heading each opens at, and the source folders it describes. It sits beside the words, so it is edited in the same commit (agent default). | `docs/player-guide/*.md` |
+| IG1 | **Covers line** | Each page names, in comments at its foot (`<!-- guide covers: NAMES at ANCHOR -->`), the Defs it covers (names or patterns such as `PhobosRadio_Radar*`) and the heading each opens at, else its "Read this first". It sits beside the words, so it is edited in the same commit (agent default). Built in slice 1: where two lines both match, an exact name beats a pattern, and the longer pattern beats the shorter (`GuideRule.PlaceFor`). The source folders a page describes join it with the stale-page report (slice 2). | `docs/player-guide/*.md` |
 | IG2 | **Generator** | Reads the pages and writes one `PhobosGuideDef` per page: its sections, paragraphs, lists, tables and pictures, with links between pages kept as links. Mermaid diagrams and HTML comments are left out; a link outside the guide becomes a button that opens the web page. | phobos-modkit `phobos_modkit.guide` (game-free), `games/rimworld/guide.py` (RimWorld's renderer) |
 | IG3 | **Shipped, never committed** | `deploy.py` and `workshop.py prepare` write `Defs/PhobosGuide.xml` into the installed copy and the upload, as they do the welcome kit's files; git ignores it. The pages' pictures go in as textures and are encoded with the rest. | `scripts/deploy.py` |
 | IG4 | **Translatable** | Guide Defs are translated with DefInjected, like any Def (agent default). A translator never touches Markdown. | the Def's fields |

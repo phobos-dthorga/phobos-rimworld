@@ -170,9 +170,9 @@ Signals and Society 0.488.0, 15 Dec 2026. What the built code does, and where it
 - **RC11, the listening post, waits for slice 3 of [factions that plan their attacks](faction-attacks.md)** [O: card `rc-listening-post`]: once raids have stages (scouting,
   gathering, setting off), a post in reach hears each and gives the player a chance to spoil it. It is then a small reader of those stages, not a warning system of its own.
   [The slice's hand-off](faction-attacks-slice-3-handoff.md) says so.
-- **RC12, the beacon, waits for way-finding** [O: card `rc-beacon`, "Build way-finding first"]: the game has no model of a convoy or an aircraft losing time to its way,
-  which a beacon could shorten, so way-finding is designed first, in [a record of its own](way-finding.md) (convoys in bad weather or at night travel slower without a known way), and the
-  beacon then takes that loss away within its reach.
+- **RC12, the beacon, is built for convoys** (Signals and Society 0.495.0) [O: card `rc-beacon`, "Build way-finding first"]: way-finding was designed first, in
+  [a record of its own](way-finding.md), and its slice 1 made caravans lose time in the dark; the beacon, fitted at a mast and run by its generators, takes that loss away for
+  a caravan of the colony's whose radio hears it ([as built](way-finding.md#as-built-slice-2-the-beacon)). Aircraft homing on it is way-finding's slice 3.
 - **Cost** [not measured]: nothing each tick. A mast's generators are summed when a call works out its route (at most two); a home's weather looks at the colony's masts once
   a game day, and asks the way to the best one upwind.
 - **Seen in play**: `radio.mast-generator` (amplified, one radio), `radio.mast-weather`, `radio.cavity-combiner` (with generator, alone).

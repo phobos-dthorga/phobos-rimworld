@@ -488,6 +488,14 @@
       <ComponentIndustrial>2</ComponentIndustrial>
     </mastWeatherStationCosts>
     <mastWeatherStationWatts>5</mastWeatherStationWatts>
+    <!-- A radio beacon at a repeater mast (Radio 0.495.0; docs/development/way-finding.md, WF9 and WF10). Authored: the record's kit and 25 W
+         from the mast's generators; looked for within 60 tiles, its reach then worked out by the link budget. -->
+    <mastBeaconCosts>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </mastBeaconCosts>
+    <mastBeaconWatts>25</mastBeaconWatts>
+    <mastBeaconSearchTiles>60</mastBeaconSearchTiles>
     <serviceFittingsPerComponent>2</serviceFittingsPerComponent>
     <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
          year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->

@@ -46,6 +46,12 @@ public static class Territory
     /// </summary>
     public static event Action<Faction, bool, WorldObject?>? Changed;
 
+    /// <summary>
+    /// How many steps of nobody's land two towns' land may face each other across (TE17, Framework 0.718.0), from a part that reads it (D'thorga
+    /// Signals and Society's wars: its <c>frontWildSteps</c>), or null where nothing reads it, so no facing is worked out.
+    /// </summary>
+    public static Func<int>? FacingSteps { get; set; }
+
     internal static void Tell(Faction faction, bool grew, WorldObject? town) => Changed?.Invoke(faction, grew, town);
 
     const string RimPactsComponent = "RimPacts.WorldComponent_RimPacts";
@@ -92,6 +98,19 @@ public static class Territory
 
     /// <summary>How many tile edges two factions' land shares.</summary>
     public static int Border(Faction a, Faction b) => Map?.Border(a.loadID, b.loadID) ?? 0;
+
+    /// <summary>Whether the last working-out also says which towns' land faces which (TE17): territory is on and a part asked for it.</summary>
+    public static bool FacingReady => Store?.Facing != null;
+
+    /// <summary>
+    /// Whether two towns' land faces (TE17): touching, or across the wild steps <see cref="FacingSteps"/> gave. False where either holds no land or
+    /// no facing is worked out; read <see cref="FacingReady"/> first to tell the two apart.
+    /// </summary>
+    public static bool Faces(WorldObject a, WorldObject b) => Store is { Facing: { } facing } store && store.SeedOfPlace(a) is var x and >= 0
+        && store.SeedOfPlace(b) is var y and >= 0 && facing.Faces(x, y);
+
+    /// <summary>The edges of border two factions share, touching and across the same wild steps (TE17), or 0 where no facing is worked out.</summary>
+    public static int SharedBorder(Faction a, Faction b) => Store?.Facing?.BorderOf(a.loadID, b.loadID) ?? 0;
 
     /// <summary>Asks for the land to be worked out again soon: after a setting changes, or by a part that knows a town changed.</summary>
     public static void MarkStale() => GameComponent_PhobosTerritory.Current?.MarkStale();
@@ -178,13 +197,15 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     static TerritoryGround[]? bakeGround;
 
     TerritoryMap? map;
+    TerritoryFacing? facing;
     WorldObject[] places = Array.Empty<WorldObject>();
+    readonly Dictionary<int, int> seedOfPlace = new();
     readonly Dictionary<int, Faction> factions = new();
     int version;
     int workedAt = -1;
     bool due = true;
     int lastPrint;
-    Task<TerritoryMap>? working;
+    Task<(TerritoryMap Map, TerritoryFacing? Facing)>? working;
     WorldObject[] workingPlaces = Array.Empty<WorldObject>();
     readonly List<TerritorySeed> seeds = new();
     readonly List<WorldObject> seedPlaces = new();
@@ -208,6 +229,10 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     }
 
     internal TerritoryMap? Map => map;
+    internal TerritoryFacing? Facing => facing;
+
+    /// <summary>The seed index of a town, home or outpost in the last working-out, or -1.</summary>
+    internal int SeedOfPlace(WorldObject place) => seedOfPlace.TryGetValue(place.ID, out int seed) ? seed : -1;
     internal int Version => version;
     internal int WorkedAt => workedAt;
 
@@ -243,7 +268,8 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
         if (!Bake(world) || !due) return;
         due = false;
         Territory.Seeds(seeds, seedPlaces);
-        int print = Print(seeds);
+        int steps = Math.Max(0, Territory.FacingSteps?.Invoke() ?? 0);
+        int print = Gen.HashCombineInt(Print(seeds), steps);
         if (print == lastPrint && map != null) return;
         lastPrint = print;
         workingPlaces = seedPlaces.ToArray();
@@ -251,8 +277,12 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
         TerritoryGraph ready = graph!;
         TerritorySeed[] copied = seeds.ToArray();
         TerritoryFigures figures = Territory.F;
-        // TE11: the search touches the arrays and the copied seeds only, never a game object.
-        working = Task.Run(() => TerritoryRule.Spread(ready, copied, figures));
+        // TE11: the search touches the arrays and the copied seeds only, never a game object. TE17's facing, where asked for, on the same thread.
+        working = Task.Run(() =>
+        {
+            TerritoryMap land = TerritoryRule.Spread(ready, copied, figures);
+            return (land, steps > 0 ? TerritoryRule.Facing(ready, land, steps) : null);
+        });
     }
 
     /// <summary>A fingerprint of the seeds: the land is worked out again only when it changes.</summary>
@@ -265,18 +295,21 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
 
     void Swap()
     {
-        Task<TerritoryMap> done = working!;
+        Task<(TerritoryMap Map, TerritoryFacing? Facing)> done = working!;
         working = null;
         if (done.IsFaulted || done.IsCanceled)
         {
             FrameworkMod.Logger.Warn("Territory could not be worked out, so the land is left as it was: " + (done.Exception?.InnerException?.Message ?? "cancelled"));
             return;
         }
-        TerritoryMap fresh = done.Result;
+        (TerritoryMap fresh, TerritoryFacing? freshFacing) = done.Result;
         TerritoryMap? before = map;
         WorldObject[] placesBefore = places;
         map = fresh;
+        facing = freshFacing;
         places = workingPlaces;
+        seedOfPlace.Clear();
+        for (int s = 0; s < places.Length; s++) seedOfPlace.TryAdd(places[s].ID, s);
         version++;
         workedAt = Find.TickManager.TicksGame;
         if (before != null) News(before, placesBefore, fresh, places);
@@ -321,6 +354,8 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     void Clear()
     {
         map = null;
+        facing = null;
+        seedOfPlace.Clear();
         places = Array.Empty<WorldObject>();
         version++;
         workedAt = -1;

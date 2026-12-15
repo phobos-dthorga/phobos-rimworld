@@ -126,11 +126,14 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_StandingOff>off</PhobosRadioWar_StandingOff>
   <PhobosRadioWar_StandingOffTip>Past the line, but wars may not begin among the world's factions: the setting is off.</PhobosRadioWar_StandingOffTip>
   <PhobosRadioWar_TensionsNone>No two factions have towns within reach of each other.</PhobosRadioWar_TensionsNone>
+  <PhobosRadioWar_TensionsNoneLand>No two factions' land meets, or faces each other across wild land.</PhobosRadioWar_TensionsNoneLand>
+  <PhobosRadioWar_TensionsIntroLand>{COUNT} pairs of factions have land that meets, or faces each other across up to {STEPS} tiles of wild land. Tension runs from 0 to 1, made of the five parts shown. Past {HALF}, the radio tells of their quarrel, and two other factions lose a little goodwill with each other each quadrum; your own goodwill never moves for it. Past {LINE}, the line chosen in the settings (How warlike the world is), the stronger of two other factions goes to war when it is a quarter stronger along their border. Pirates and others who never make peace are not counted, nor your client states with you.</PhobosRadioWar_TensionsIntroLand>
   <PhobosRadioWar_TensionsPair>Neighbours</PhobosRadioWar_TensionsPair>
   <PhobosRadioWar_TensionsTotal>Tension</PhobosRadioWar_TensionsTotal>
   <PhobosRadioWar_TensionsTotalTip>The five parts added, from 0 to 1. Past {HALF}, two other factions lose a little goodwill with each other each quadrum.</PhobosRadioWar_TensionsTotalTip>
   <PhobosRadioWar_TensionsBorder>Border</PhobosRadioWar_TensionsBorder>
   <PhobosRadioWar_TensionsBorderTip>How many of their towns face each other, within {TILES} tiles, both sides counted: full at {FULL} towns, worth up to {MOST}.</PhobosRadioWar_TensionsBorderTip>
+  <PhobosRadioWar_TensionsBorderLandTip>How long the border between their land is, where it meets or faces across up to {STEPS} tiles of wild land: full at {FULL} tile edges, worth up to {MOST}.</PhobosRadioWar_TensionsBorderLandTip>
   <PhobosRadioWar_TensionsHunger>Hunger</PhobosRadioWar_TensionsHunger>
   <PhobosRadioWar_TensionsHungerTip>One side's towns on the border in hard times beside the other's not, the hungrier way round: worth up to {MOST}.</PhobosRadioWar_TensionsHungerTip>
   <PhobosRadioWar_TensionsLosses>Losses</PhobosRadioWar_TensionsLosses>

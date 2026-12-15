@@ -75,6 +75,15 @@ public class WarTensionRuleTests
         Assert.Equal(1.0, WarTensionRule.Parts(F.borderFull, 1.0, 0.0, F.lossFull, true, true, -100, F).Total, 6);
 
     [Fact]
+    public void WithTheLandWorkedOutTheBorderIsItsLengthNotTheFacingTowns()
+    {
+        // TE17: many facing towns but a short shared border gives the border's share; no border edges at all, nothing.
+        Assert.Equal(F.borderWeight * 0.5, WarTensionRule.Parts(F.borderFull, 0, 0, 0, false, false, 0, F, borderEdges: F.borderEdgesFull / 2).Border, 6);
+        Assert.Equal(0.0, WarTensionRule.Parts(F.borderFull, 0, 0, 0, false, false, 0, F, borderEdges: 0).Border);
+        Assert.Equal(F.borderWeight, WarTensionRule.Parts(F.borderFull, 0, 0, 0, false, false, 0, F).Border, 6);
+    }
+
+    [Fact]
     public void TheCauseIsTheLargestPart()
     {
         Assert.Equal(TensionCause.Losses, new TensionParts(0.1, 0.0, 0.3, 0.1, 0.0).Cause);

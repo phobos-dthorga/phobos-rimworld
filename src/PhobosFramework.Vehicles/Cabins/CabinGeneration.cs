@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Insides;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -8,78 +9,62 @@ using Verse;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>Which cabin is being made, for its generation step: set around the game's pocket map generation, as the game's own portal does.</summary>
+/// <summary>
+/// Which cabin is being made, for its generation step: set around the game's pocket map generation, as the game's own portal does. Since
+/// Framework 0.721.0 the layout is the core's (<see cref="InsideGeneration"/>, docs/development/walk-in-machines.md, WR2): the plan and
+/// <see cref="Bare"/> are the core's own, and setting <see cref="Generating"/> tells the core which fittings this cabin has.
+/// </summary>
 public static class CabinGeneration
 {
-    public static CompPhobosVehicleCabin? Generating;
-    public static CabinPlan? Plan;
+    static CompPhobosVehicleCabin? generating;
+
+    public static CompPhobosVehicleCabin? Generating
+    {
+        get => generating;
+        set
+        {
+            generating = value;
+            InsideGeneration.Fittings = value == null ? null : cell => GenStep_PhobosVehicleCabin.FittingFor(value, cell);
+            InsideGeneration.Fitted = value == null ? null : (thing, _) =>
+            {
+                if (thing is Building_PhobosCabinWayOut wayOut) wayOut.Vehicle = value.Vehicle;
+            };
+        }
+    }
+
+    public static CabinPlan? Plan
+    {
+        get => InsideGeneration.Plan;
+        set => InsideGeneration.Plan = value;
+    }
+
     /// <summary>A closed cabin opening under the plan it closed under (Framework 0.713.0): the map is left bare, and everything, its floor, wall
     /// and fittings among it, is set down from the cabin's ledger.</summary>
-    public static bool Bare;
+    public static bool Bare
+    {
+        get => InsideGeneration.Bare;
+        set => InsideGeneration.Bare = value;
+    }
 }
 
 /// <summary>
-/// Lays out a walk-in cabin from its plan: a metal floor under a roof over every cell, and the seats, litters, tanks and way out where the
-/// plan puts them. Seats face the aisle; litters lie along the cabin. Since Framework 0.573.1 the plan stands inside the cabin's own wall
-/// (<see cref="CabinLayoutRule.MapSide"/>): with the map's edge as its wall, the game took the cabin for open ground, so its litters could
-/// never be for prisoners, and its 3-wide map was too narrow for the camera, which shook.
+/// A walk-in cabin's layout step. Since Framework 0.721.0 the layout itself is the core's <see cref="GenStep_PhobosInsideLayout"/>, and the
+/// cabin map's Defs are the core's, their names kept; this class keeps its name for any mod that names it, and says which of the cabin's
+/// fittings stands on each kind of cell: seats facing the aisle, litters, a deck tent's beds, tanks and the way out.
 /// </summary>
-public class GenStep_PhobosVehicleCabin : GenStep
+public class GenStep_PhobosVehicleCabin : GenStep_PhobosInsideLayout
 {
-    public override int SeedPart => 482_270_311;
-
-    public override void Generate(Map map, GenStepParams parms)
+    /// <summary>The cabin's fitting for a kind of cell, or null for none.</summary>
+    public static ThingDef? FittingFor(CompPhobosVehicleCabin comp, CabinCell cell) => cell switch
     {
-        CompPhobosVehicleCabin? comp = CabinGeneration.Generating;
-        CabinPlan? plan = CabinGeneration.Plan;
-        if (comp == null || plan == null || CabinGeneration.Bare) return;
-        TerrainDef floor = DefDatabase<TerrainDef>.GetNamedSilentFail("MetalTile") ?? TerrainDefOf.Concrete;
-        foreach (IntVec3 cell in map.AllCells)
-        {
-            map.terrainGrid.SetTerrain(cell, floor);
-            map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed);
-        }
-        int marginX = CabinLayoutRule.Margin(plan.Width), marginZ = CabinLayoutRule.Margin(plan.Length);
-        var inside = new CellRect(marginX, marginZ, plan.Width, plan.Length);
-        foreach (IntVec3 cell in map.AllCells)
-        {
-            if (!inside.Contains(cell)) Place(VehicleCabinDefOf.PhobosCabinWall, cell, map, Rot4.North);
-        }
-        for (int x = 0; x < plan.Width; x++)
-        {
-            for (int z = 0; z < plan.Length; z++)
-            {
-                var cell = new IntVec3(x + marginX, 0, z + marginZ);
-                switch (plan.Cells[x, z])
-                {
-                    case CabinCell.Seat:
-                        // A seat on the left half faces right, across the aisle, and the other way on the right half.
-                        Place(VehicleCabinDefOf.PhobosCabinSeat, cell, map, x < plan.Width / 2f - 0.5f ? Rot4.East : Rot4.West);
-                        break;
-                    case CabinCell.LitterFoot:
-                        Place(VehicleCabinDefOf.PhobosCabinLitter, cell, map, Rot4.North);
-                        break;
-                    case CabinCell.BedFoot:
-                        // The roomy deck tent's beds are its own, comfier ones (Framework 0.234.0; the owner's choice of 22 Nov 2026).
-                        Place(DeckTents.Roomy(comp.Vehicle) ? VehicleCabinDefOf.PhobosCabinBedRoomy : VehicleCabinDefOf.PhobosCabinBed, cell, map, Rot4.North);
-                        break;
-                    case CabinCell.Tank:
-                        Place(VehicleCabinDefOf.PhobosCabinTank, cell, map, Rot4.North);
-                        break;
-                    case CabinCell.WayOut:
-                        if (Place(VehicleCabinDefOf.PhobosCabinWayOut, cell, map, Rot4.North) is Building_PhobosCabinWayOut wayOut) wayOut.Vehicle = comp.Vehicle;
-                        break;
-                }
-            }
-        }
-    }
-
-    static Thing Place(ThingDef def, IntVec3 cell, Map map, Rot4 rot)
-    {
-        Thing thing = ThingMaker.MakeThing(def);
-        thing.SetFaction(Faction.OfPlayer);
-        return GenSpawn.Spawn(thing, cell, map, rot);
-    }
+        CabinCell.Seat => VehicleCabinDefOf.PhobosCabinSeat,
+        CabinCell.LitterFoot => VehicleCabinDefOf.PhobosCabinLitter,
+        // The roomy deck tent's beds are its own, comfier ones (Framework 0.234.0; the owner's choice of 22 Nov 2026).
+        CabinCell.BedFoot => DeckTents.Roomy(comp.Vehicle) ? VehicleCabinDefOf.PhobosCabinBedRoomy : VehicleCabinDefOf.PhobosCabinBed,
+        CabinCell.Tank => VehicleCabinDefOf.PhobosCabinTank,
+        CabinCell.WayOut => VehicleCabinDefOf.PhobosCabinWayOut,
+        _ => null,
+    };
 }
 
 /// <summary>

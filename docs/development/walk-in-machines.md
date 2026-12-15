@@ -1,6 +1,7 @@
 # Walk-in machines, and a generator hall of ours (15 Dec 2026)
 
-**Status (15 Dec 2026):** design, nothing built. **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
+**Status (15 Dec 2026):** step 1 built (Framework 0.721.0: the layout rule, the layout step and the inside's map Defs are the core's);
+the rest is design. **The owner's go of 15 Dec 2026**: the layout code moves first, then a machine
 gets the first inside, and that machine is **a new generator building of ours** (no large generator of ours exists: our power
 buildings are the radioisotope generators, and the Busbar generator set is a truck). **There is no reactor of ours** (the owner,
 15 Dec 2026: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though"): the
@@ -68,9 +69,25 @@ another faction's reactor). Their numbers are not reused.
 
 | Step | What | Needs |
 | --- | --- | --- |
-| 1 | Move the layout rule and the inside's Defs into the core (WR2), names and keys kept | Nothing a player sees; a hand-off reads the cabin's code first |
+| 1 | Move the layout rule and the inside's Defs into the core (WR2), names and keys kept | Nothing a player sees; a hand-off reads the cabin's code first. **Built, Framework 0.721.0** (below) |
 | 2 | The fuel model's shared part moved into the core; the generator hall in its two sizes as a machine of the shared model (WR15, WR17 to WR19), with its own pictures | The cards are answered; the art rules (a building in the game world: the paid route, two tries each) |
 | 3 | The walk-in machine comp (WR1), proved on the hall (WR16), with work at the hatch (WR9) and many hands (WR10) | The cabin's recording (CB0) for the cost of an open inside |
+
+## Step 1 as built (Framework 0.721.0)
+
+Nothing a player sees changes, and nothing is saved by it. Every Def name, class name and saved key is kept [C].
+
+| What | Now | Before |
+| --- | --- | --- |
+| `CabinCell`, `CabinPlan`, `CabinLayoutRule` (reading a layout) | The core's `src/PhobosFramework/Rules/CabinLayoutRule.cs`, its namespace `Phobos.Framework.Vehicles.Rules` kept so every mod that names them reads them as before | The tie-in's `Rules/CabinLayoutRule.cs` |
+| `CabinRoomRule` (a vehicle's seats and cabin share one limit) | Stays in the tie-in (`Rules/CabinRoomRule.cs`): it counts passenger seats, which only a vehicle has | Same file as the layout rule |
+| Laying a plan on a map: floor, roof, the wall round it, seats facing the aisle | The core's `GenStep_PhobosInsideLayout` and `InsideLayout.Lay` (`src/PhobosFramework/Insides/InsideLayout.cs`), told which Def stands on each kind of cell and what is done to each after (`InsideGeneration.Fittings`, `Fitted`) | `GenStep_PhobosVehicleCabin` |
+| Which fitting a cabin has on each kind of cell, and the way out learning its vehicle | `GenStep_PhobosVehicleCabin.FittingFor` and `CabinGeneration.Generating`, in the tie-in; the class keeps its name, now a subclass of the core's step | The same GenStep |
+| `PhobosVehicleCabinBiome`, `PhobosVehicleCabinMap`, `PhobosVehicleCabinLayout`, `PhobosCabinFixtureBase`, `PhobosCabinWall` | The core's `Common/Defs/Phobos/Framework/Insides.xml`; the layout step's Def now names the core's class | The tie-in's `Cabins.xml` |
+| The seat, litter, beds, tank and way out | Stay in the tie-in's `Cabins.xml`: their pictures and the way out's class are the vehicle's | Same |
+
+A closed cabin opening bare (rooms that close, RL6) still lays nothing: `InsideGeneration.Bare` is what `CabinGeneration.Bare` sets [C].
+A walk-in machine (step 3) will set the plan and its own fittings the same way, with no Vehicle Framework [A].
 
 ## The cards
 

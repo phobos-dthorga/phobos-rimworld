@@ -8,7 +8,7 @@ namespace Phobos.Radio.Services;
 /// <summary>
 /// What Signals and Society tells the Framework's territory, and what it hears back (Radio 0.482.0; docs/development/territories.md, TE3 and TE13), once
 /// at start-up: a town's people now from the living economy, a client state's town sized by its tier, and a faction's land grown or shrunk told in the
-/// gazette and the radio log.
+/// gazette and the radio log; and (Radio 0.496.0, TE17) how far across wild land the wars read two towns' land as facing.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class TerritoryLinks
@@ -23,6 +23,8 @@ public static class TerritoryLinks
     {
         Territory.PeopleNow = static town => LivingEconomy.PeopleOf(town);
         Territory.SizeOf = SizeOf;
+        // TE17 (Radio 0.496.0): the land works out which towns face which, across as much wild land as the wars' figures say.
+        Territory.FacingSteps = static () => WarTensions.F.frontWildSteps;
         Territory.Changed += Told;
     }
 

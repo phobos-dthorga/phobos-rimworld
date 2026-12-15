@@ -371,12 +371,14 @@ public static class Program
         var unfilled = Copy(territory);
         unfilled.closeSteps = 0;
         unfilled.gapMost = 0;
+        unfilled.joinSteps = 0;
         TerritoryMap bare = world.Land(holders, unfilled, new int[towns.Count]);
         int Land(TerritoryMap map) => Enumerable.Range(0, map.SeedOf.Length).Count(n => map.SeedOf[n] >= 0 && world.Graph.Ground[n] == TerritoryGround.Land);
         answer["land"] = new JsonObject
         {
             ["tiles"] = world.Graph.Ground.Count(static g => g == TerritoryGround.Land), ["held"] = Land(land), ["unfilled"] = Land(bare),
-            ["closeSteps"] = territory.closeSteps, ["gapMost"] = territory.gapMost,
+            ["closeSteps"] = territory.closeSteps, ["gapMost"] = territory.gapMost, ["joinSteps"] = territory.joinSteps,
+            ["pieces"] = Pieces(world.Graph, land), ["piecesUnfilled"] = Pieces(world.Graph, bare),
         };
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
@@ -389,6 +391,38 @@ public static class Program
         answer["places"] = new JsonArray();
         answer["groups"] = new JsonArray();
         answer["whole"] = new JsonObject { ["values"] = new JsonArray(), ["trends"] = new JsonArray(), ["states"] = new JsonArray() };
+    }
+
+    /// <summary>
+    /// How many separate pieces the land falls into (0.716.0): land tiles of one land group (a holder and an owner) joined through each other, so a
+    /// faction whose towns stand as separate blobs counts one piece for each.
+    /// </summary>
+    static int Pieces(TerritoryGraph graph, TerritoryMap map)
+    {
+        int count = graph.Count, pieces = 0;
+        var seen = new bool[count];
+        var stack = new Stack<int>();
+        (int, int) Group(int node) => (map.Seeds[map.SeedOf[node]].Holder, map.Seeds[map.SeedOf[node]].Owner);
+        for (int start = 0; start < count; start++)
+        {
+            if (seen[start] || map.SeedOf[start] < 0 || graph.Ground[start] != TerritoryGround.Land) continue;
+            pieces++;
+            (int, int) group = Group(start);
+            seen[start] = true;
+            stack.Push(start);
+            while (stack.Count > 0)
+            {
+                int at = stack.Pop();
+                for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+                {
+                    int next = graph.Neighbours[i];
+                    if (seen[next] || map.SeedOf[next] < 0 || graph.Ground[next] != TerritoryGround.Land || Group(next) != group) continue;
+                    seen[next] = true;
+                    stack.Push(next);
+                }
+            }
+        }
+        return pieces;
     }
 
     /// <summary>A copy of the territory figures, every field, so one run can work out the land a second way.</summary>

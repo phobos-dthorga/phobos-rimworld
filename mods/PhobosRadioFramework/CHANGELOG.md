@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Changed
+
+- **Joint research counts the generator halls as power work**, with the game's own power projects.
+
+## [0.495.0] - 2026-12-15 - Draft
+
+No setting is new or changed: the beacon answers to D'thorga Framework's Travellers can lose their way in the dark. Needs D'thorga
+Framework 0.715.0. The owner's cards rc-beacon and wf-beacon-reach of 15 Dec 2026 (docs/development/way-finding.md, WF8 to WF10;
+docs/development/rtg-carried.md, RC12).
+
+### Added
+
+- **A radio beacon at a repeater mast keeps your caravans on their way in the dark.** A caravan at a mast of yours can **Fit a radio
+  beacon** (20 steel, 2 components). Run by the mast's generators (25 W, after the weather station), it sends its call sign, and a caravan
+  of yours whose radio hears it never loses its way at night. How far it is heard is worked out as for a call: the ground, the distance,
+  the noise and the radio aboard. The mast's pane says whether it sends or stands silent for want of power.
+
 ## [0.494.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.716.0. The owner's card fa-plan-aim of 15 Dec 2026 ("Go for the stores,

@@ -59,6 +59,9 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   loses half as much in sharing the antenna, so calls reach further with no generator at all; with one there as well, it needs only about 41 W.
 - **A mast with a generator can run a weather station**: press **Fit a weather station** (15 steel, 2 components). Upwind of a home that reaches
   the mast by radio, its readings sharpen that home's forecast, as a friendly town's readings do.
+- **A mast with a generator can run a radio beacon**: press **Fit a radio beacon** (20 steel, 2 components; 25 W). A caravan of
+  yours whose radio hears it never loses its way in the dark nearby ([finding the way](convoys-and-remote.md#finding-the-way-in-the-dark)).
+  The weather station is fed first.
 - **Put the repeater on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Repeater masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the repeater

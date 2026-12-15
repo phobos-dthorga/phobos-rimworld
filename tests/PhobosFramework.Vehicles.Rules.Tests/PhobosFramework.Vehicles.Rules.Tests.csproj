@@ -27,6 +27,9 @@
          read; it reads the world's scale. -->
     <Compile Include="../../src/PhobosFramework/Rules/WorldFlightSpeedRule.cs" Link="Rules/WorldFlightSpeedRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/StoryRules.cs" Link="Rules/StoryRules.cs" />
+    <!-- Framework 0.721.0 (docs/development/walk-in-machines.md, WR2): the cabin layout rule moved into the core, so a building can have an
+         inside; its namespace is kept, and the cabin tests read it as before. -->
+    <Compile Include="../../src/PhobosFramework/Rules/CabinLayoutRule.cs" Link="Rules/CabinLayoutRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Phobos.Framework.Rules" />

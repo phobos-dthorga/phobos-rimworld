@@ -4,6 +4,43 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.721.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and players see no change. Step 1 of walk-in machines (docs/development/walk-in-machines.md, WR2), the
+first of the strategic submarine's second slice, on the owner's go of 15 Dec 2026.
+
+### For modders
+
+- **For modders: a building can have a walk-in inside without Vehicle Framework.** The cabin layout rule (CabinLayoutRule, CabinPlan,
+  CabinCell), the layout step (the new GenStep_PhobosInsideLayout, told each cell's fitting through InsideGeneration) and the inside's map,
+  biome, wall and fixture base Defs are now the Framework core's. Every Def name, class name and saved key is unchanged, so the Osprey's
+  cabin and rooms that close work as before; the cabin's own seats, litters, beds, tanks and way out stay with the vehicles.
+
+### Save compatibility
+
+- Safe mid-game: nothing new is saved, and an open cabin reads back as before.
+
+## [0.717.0] - 2026-12-15 - Draft
+
+No setting is new or changed. The owner's two cards of 15 Dec 2026, on a screenshot of a nation's land still in separate pieces:
+"Join near towns", and towns held until the peace "Keep them apart" (docs/development/territories.md, TE5's join).
+
+### Added
+
+- **A faction's near towns now share one stretch of land**: two of its towns within 20 tiles of each other, with no other faction's
+  land, open sea or impassable ground between them, take the wild land between them, so a nation reads as one shape rather than a
+  scatter of separate pieces. Where two factions' land would meet this way, the ground between stays nobody's, as their border. A town
+  held until the peace still stands apart from its holder's own land.
+
+### For modders
+
+- **For modders: TerritoryFigures gains joinSteps** (20; 0 turns the join off) and joinWiden (0.3, how wide the band between two towns
+  is), in PhobosFramework_TerritoryRules. The war replay's tension report now counts how many separate pieces the land falls into.
+
+### Save compatibility
+
+- Safe mid-game: territory is worked out again after a load and saves nothing.
+
 ## [0.716.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The last step of slice 3 of factions that plan their attacks: FA18's aim (the owner's card

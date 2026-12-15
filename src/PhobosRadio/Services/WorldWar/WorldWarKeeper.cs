@@ -149,8 +149,10 @@ public static partial class WorldWarKeeper
     {
         var towns = FrontTowns(war, shares);
         var fronts = towns.Select(static each => each.Front).ToList();
+        // TE17 (Radio 0.496.0): where the land is worked out, a town is on a front only where its land faces the other bloc's; else by distance.
+        bool byLand = WarTensions.ByLand;
         List<FrontFall> falls = WorldWarRule.Fronts(fronts, (a, b) => WorldPlaces.TilesApart(towns[a].Town.Tile, towns[b].Town.Tile),
-            t => WorldSeasons.WinterOnDay(towns[t].Town.Tile, 0), F, out int onFronts);
+            t => WorldSeasons.WinterOnDay(towns[t].Town.Tile, 0), F, out int onFronts, faces: byLand ? (a, b) => Territory.Faces(towns[a].Town, towns[b].Town) : null);
         var factions = Find.FactionManager.AllFactionsListForReading.ToDictionary(static f => f.loadID);
         foreach (FrontFall fall in falls)
         {
@@ -164,7 +166,8 @@ public static partial class WorldWarKeeper
         }
         if (Seen.Wants("radio.war-fronts"))
             Seen.Note("radio.war-fronts", null, onFronts + " towns on fronts, " + falls.Count + " fell", null,
-                new[] { new KeyValuePair<string, double>("fronts", onFronts), new KeyValuePair<string, double>("fell", falls.Count) });
+                new[] { new KeyValuePair<string, double>("fronts", onFronts), new KeyValuePair<string, double>("fell", falls.Count),
+                    new KeyValuePair<string, double>("byLand", byLand ? 1 : 0) });
         return falls.Count;
     }
 

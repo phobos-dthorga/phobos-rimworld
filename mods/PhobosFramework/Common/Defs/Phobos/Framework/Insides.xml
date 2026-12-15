@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Walk-in insides (Framework 0.721.0, docs/development/walk-in-machines.md, WR2): the map, biome and layout step of a walk-in inside, with
+    the fixtures' base and the inside's own wall. They were the Vehicle Framework tie-in's, for vehicle cabins (Framework, vehicle cabins;
+    owner, 22 Nov 2026; docs/development/vehicle-cabins.md), and moved here with every name kept, so a building without Vehicle Framework
+    can have an inside. An inside is a small pocket map, the game's own (in every copy, DLC or not). The temperature below, 21 degrees C,
+    is only the fallback: a vehicle's cabin takes its cab temperature where the vehicle's Cabin system works one out (DeckTentAir).
+    What stands on each cell is the owner's: a vehicle's fittings are in Mods/VehicleFramework (Cabins.xml).
+  -->
+  <BiomeDef>
+    <defName>PhobosVehicleCabinBiome</defName>
+    <label>vehicle cabin</label>
+    <description>The inside of a vehicle's cabin.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <baseWeatherCommonalities>
+      <Clear>1</Clear>
+    </baseWeatherCommonalities>
+    <diseaseMtbDays>0</diseaseMtbDays>
+  </BiomeDef>
+
+  <MapGeneratorDef>
+    <defName>PhobosVehicleCabinMap</defName>
+    <label>cabin</label>
+    <isUnderground>true</isUnderground>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>PhobosVehicleCabinBiome</biome>
+      <temperature>21</temperature>
+      <!-- Never destroyed with the map the vehicle left: it follows the vehicle, and is removed by the vehicle once empty. -->
+      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+    </pocketMapProperties>
+    <genSteps>
+      <li>PhobosVehicleCabinLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>PhobosVehicleCabinLayout</defName>
+    <order>10</order>
+    <genStep Class="Phobos.Framework.Insides.GenStep_PhobosInsideLayout" />
+  </GenStepDef>
+
+  <!-- The cabin's fixtures: part of the vehicle, never built, moved, sold or damaged. Each seat and litter has a small cabin light over it. -->
+  <ThingDef Name="PhobosCabinFixtureBase" ParentName="BuildingBase" Abstract="True">
+    <useHitPoints>false</useHitPoints>
+    <rotatable>true</rotatable>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isTargetable>false</isTargetable>
+    </building>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Beauty>0</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <!--
+    The cabin's own wall (Framework 0.573.1), one cell round the layout. With the map's edge as its wall the game took the cabin for open
+    ground: its litters could never be for prisoners, and its 3-wide map was too narrow for the camera, which shook. Drawn with the game's
+    own smooth wall picture, by path (nothing of the game's is shipped), in a steel grey.
+  -->
+  <ThingDef ParentName="PhobosCabinFixtureBase">
+    <defName>PhobosCabinWall</defName>
+    <label>cabin wall</label>
+    <description>The vehicle's hull around its cabin.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/Wall</texPath>
+      <graphicClass>Graphic_Appearances</graphicClass>
+      <linkType>CornerFiller</linkType>
+      <linkFlags>
+        <li>Wall</li>
+      </linkFlags>
+      <color>(112,118,124)</color>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <holdsRoof>true</holdsRoof>
+    <neverMultiSelect>true</neverMultiSelect>
+    <tickerType>Never</tickerType>
+    <building>
+      <isWall>true</isWall>
+    </building>
+  </ThingDef>
+</Defs>

@@ -26,6 +26,17 @@ public sealed class TerritoryFigures
     /// then shrunk back as many, so a gap up to about twice this wide between two pieces is filled, and open wild land is not. 0 turns it off.
     /// </summary>
     public int closeSteps = 3;
+    /// <summary>
+    /// Two towns of one faction this many steps apart or fewer, over land neither sea, impassable ground nor another's land, are joined (TE5's join,
+    /// the owner's card of 15 Dec 2026, "Join near towns"): the nobody's land between them is theirs. 0 turns it off. Towns held until the peace are
+    /// never joined.
+    /// </summary>
+    public int joinSteps = 20;
+    /// <summary>
+    /// How wide the join between two towns is: a node is in it when its steps from the two towns sum to no more than their distance and this share of
+    /// it again (at least two steps), a lens, widest halfway.
+    /// </summary>
+    public float joinWiden = 0.3f;
     /// <summary>A faction's land that grows or shrinks by this share in one working-out is world news (TE13).</summary>
     public float newsShare = 0.1f;
     /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
@@ -243,10 +254,118 @@ public static class TerritoryRule
             }
         }
 
+        JoinTowns(graph, seedOf, seedArray, f);
         CloseGaps(graph, seedOf, seedArray, f);
         FillGaps(graph, seedOf, seedArray, f);
         ClaimSea(graph, seedOf, seedArray, f);
         return Measure(graph, seedOf, seedArray);
+    }
+
+    /// <summary>
+    /// TE5's join (the owner's card of 15 Dec 2026, "Join near towns"; agent's figures): two seeds of one land group (a holder and an owner), neither
+    /// held until the peace, within <see cref="TerritoryFigures.joinSteps"/> steps of each other over land that is nobody's or the group's own, are
+    /// joined by a lens of nobody's land between them: each node whose steps from the two sum to no more than their distance and
+    /// <see cref="TerritoryFigures.joinWiden"/> of it again. Another's land, the sea and impassable ground are never crossed or filled. A node two
+    /// groups' lenses both reach stays nobody's, a border; within one group it goes to the nearer seed, the older on a tie. Two seeds whose land
+    /// already meets are not joined again. Nothing is rolled.
+    /// <para>Cost: for each seed that may join, one search of up to <see cref="TerritoryFigures.joinSteps"/> steps (about 1,300 tiles on a world of
+    /// six-sided tiles), and one more from each partner it finds; arrays made once and reused by a stamp.</para>
+    /// </summary>
+    static void JoinTowns(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        int most = f.joinSteps;
+        if (most <= 0 || seeds.Length < 2) return;
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out _);
+        var bySeedNode = new Dictionary<int, int>();
+        for (int s = 0; s < seeds.Length; s++)
+            if (!seeds[s].Occupied && seeds[s].Node >= 0 && seeds[s].Node < count && seedOf[seeds[s].Node] == s) bySeedNode[seeds[s].Node] = s;
+        if (bySeedNode.Count < 2) return;
+
+        var fromA = new int[count];
+        var fromB = new int[count];
+        var stampA = new int[count];
+        var stampB = new int[count];
+        var claimGroup = new int[count];
+        Array.Fill(claimGroup, NotGrown);
+        var claimSeed = new int[count];
+        var claimSteps = new int[count];
+        var claimed = new List<int>();
+        var reachedA = new List<int>();
+        var ownSteps = new int[count];
+        var stampOwn = new int[count];
+        var queue = new Queue<int>();
+        int stamp = 0, stampOfB = 0;
+        var order = new List<int>(bySeedNode.Values);
+        order.Sort((x, y) => seeds[x].Age != seeds[y].Age ? seeds[x].Age.CompareTo(seeds[y].Age) : x.CompareTo(y));
+        foreach (int a in order)
+        {
+            int group = groupOf[a];
+            stamp++;
+            Search(graph, seedOf, groupOf, group, seeds[a].Node, most, fromA, stampA, stamp, queue, reachedA);
+            // Towns whose land already meets need no join: it would only swell a joined piece out into the wild.
+            Search(graph, seedOf, groupOf, group, seeds[a].Node, int.MaxValue, ownSteps, stampOwn, stamp, queue, null, ownOnly: true);
+            foreach (int node in reachedA)
+            {
+                // Each pair once, from the older seed.
+                if (!bySeedNode.TryGetValue(node, out int b) || b == a || groupOf[b] != group) continue;
+                if (seeds[b].Age < seeds[a].Age || seeds[b].Age == seeds[a].Age && b < a || stampOwn[node] == stamp) continue;
+                int apart = fromA[node];
+                int limit = apart + Math.Max(2, (int)Math.Round(apart * f.joinWiden));
+                Search(graph, seedOf, groupOf, group, seeds[b].Node, limit, fromB, stampB, ++stampOfB, queue, null);
+                foreach (int at in reachedA)
+                {
+                    if (seedOf[at] >= 0 || stampB[at] != stampOfB || fromA[at] + fromB[at] > limit) continue;
+                    int nearer = fromA[at] <= fromB[at] ? a : b, steps = Math.Min(fromA[at], fromB[at]);
+                    if (claimGroup[at] == NotGrown)
+                    {
+                        claimGroup[at] = group;
+                        claimSeed[at] = nearer;
+                        claimSteps[at] = steps;
+                        claimed.Add(at);
+                    }
+                    else if (claimGroup[at] == group)
+                    {
+                        if (steps < claimSteps[at] || steps == claimSteps[at] && seeds[nearer].Age < seeds[claimSeed[at]].Age)
+                            (claimSeed[at], claimSteps[at]) = (nearer, steps);
+                    }
+                    else claimGroup[at] = Contested;
+                }
+            }
+        }
+        foreach (int node in claimed)
+            if (claimGroup[node] >= 0) seedOf[node] = claimSeed[node];
+    }
+
+    /// <summary>
+    /// The join's search: steps from one node over land that is nobody's or the group's own, up to <paramref name="most"/>, written into
+    /// <paramref name="steps"/> where <paramref name="stamps"/> holds <paramref name="stamp"/>; every node reached is listed where a list is given.
+    /// With <paramref name="ownOnly"/>, over the group's own land alone.
+    /// </summary>
+    static void Search(TerritoryGraph graph, int[] seedOf, int[] groupOf, int group, int from, int most, int[] steps, int[] stamps, int stamp,
+        Queue<int> queue, List<int>? reached, bool ownOnly = false)
+    {
+        reached?.Clear();
+        queue.Clear();
+        stamps[from] = stamp;
+        steps[from] = 0;
+        queue.Enqueue(from);
+        reached?.Add(from);
+        while (queue.TryDequeue(out int at))
+        {
+            if (steps[at] >= most) continue;
+            for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (stamps[next] == stamp || graph.Ground[next] != TerritoryGround.Land) continue;
+                int s = seedOf[next];
+                if (s >= 0 ? groupOf[s] != group : ownOnly) continue;
+                stamps[next] = stamp;
+                steps[next] = steps[at] + 1;
+                queue.Enqueue(next);
+                reached?.Add(next);
+            }
+        }
     }
 
     /// <summary>Whether a claim at this cost and age beats the node's present one (TE4): cheaper wins, and a tie goes to the older seed.</summary>

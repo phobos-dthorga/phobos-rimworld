@@ -602,6 +602,16 @@ public class RadioRulesDef : Def
     public List<ThingDefCountClass> mastWeatherStationCosts = new();
     /// <summary>The power it draws from the mast's generators, in watts [authored; small automatic stations draw a few watts, unverified].</summary>
     public float mastWeatherStationWatts = 5f;
+    // A radio beacon at a repeater mast (Radio 0.495.0; docs/development/way-finding.md, WF9 and WF10). Authored, for the owner to revise.
+    /// <summary>What a radio beacon at a mast takes, fitted by a caravan [authored: 20 steel, 2 components].</summary>
+    public List<ThingDefCountClass> mastBeaconCosts = new();
+    /// <summary>
+    /// What it sends with and draws from the mast's generators, in watts [authored: about a small non-directional beacon's power, unverified].
+    /// Its reach is worked out at this power through the mast's own antenna, by the link budget, one way: the mast sends, the radio aboard hears.
+    /// </summary>
+    public float mastBeaconWatts = 25f;
+    /// <summary>How far off a beacon is looked for at all, in tiles, before its link is worked out [authored: well past a mast's reach on the ground].</summary>
+    public float mastBeaconSearchTiles = 60f;
     /// <summary>How many of a mast's fittings add one component to a service, where masts wear [authored].</summary>
     public int serviceFittingsPerComponent = 2;
 

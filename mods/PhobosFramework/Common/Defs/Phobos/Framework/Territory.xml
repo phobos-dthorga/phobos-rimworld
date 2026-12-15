@@ -17,6 +17,10 @@
       <gapMost>30</gapMost>
       <!-- Nobody's land between pieces of one faction's land is theirs (0.699.0): grown this many steps, then shrunk back as many; 0 turns it off. -->
       <closeSteps>3</closeSteps>
+      <!-- Two towns of one faction this many steps apart or fewer, over land no one else holds, are joined by a lens of the land between them,
+           as wide as their distance and this share of it again (0.716.0; the owner's card of 15 Dec 2026, "Join near towns"); 0 turns it off. -->
+      <joinSteps>20</joinSteps>
+      <joinWiden>0.3</joinWiden>
       <newsShare>0.1</newsShare>
       <leastStep>1</leastStep>
     </figures>

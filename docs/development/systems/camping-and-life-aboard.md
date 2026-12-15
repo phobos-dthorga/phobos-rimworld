@@ -152,7 +152,8 @@ awning); the rear tent takes either. Sizes are in `Rules/CampLayoutRule.cs`.
 ### Walk-in cabins
 
 - **A walk-in cabin** is a pocket map built from rows in the vehicle's Def: `S` seat, `L`/`l` litter, `B`/`b` bed, `T` tank, `E`
-  way out, `.` floor (`Rules/CabinLayoutRule.cs`). The Osprey is the only vehicle with one; its layout changes with its ferry
+  way out, `.` floor (`CabinLayoutRule`, in the core's `src/PhobosFramework/Rules/` since Framework 0.721.0, with the layout
+  step `GenStep_PhobosInsideLayout` in `src/PhobosFramework/Insides/`; [walk-in machines](../walk-in-machines.md), WR2). The Osprey is the only vehicle with one; its layout changes with its ferry
   tank and litter fittings. Its own wall stands one cell round the layout, never under 4 cells a side (`CabinLayoutRule.MapSide`, Framework
   0.573.1): with the map's edge as its wall the game took it for open ground, so its litters could never be for prisoners, and the
   3-wide map was too narrow for the camera, which keeps 2 cells from each edge and shook.
@@ -292,7 +293,8 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Service/CampAccessories.cs`, `Service/CabClimate.cs` | The outlet and fridge; the cab's held temperature |
 | `Service/CaravanWater.cs`, `Service/ThoughtWorker_PhobosCab.cs` | Water sources for a caravan; the cab mood |
 | `Systems/CompPhobosVehicleSystems.cs` | The house battery, outlet, fridge and camp-load plumbing in the hub |
-| `Rules/` | `AccessoryRules`, `CampRule`, `CampLayoutRule`, `CabinLayoutRule`, `CaravanCookRule`, `LifeAboardRule`, `NightDriveRule` |
+| `Rules/` | `AccessoryRules`, `CampRule`, `CampLayoutRule`, `CabinRoomRule`, `CaravanCookRule`, `LifeAboardRule`, `NightDriveRule` |
+| `src/PhobosFramework/Rules/CabinLayoutRule.cs`, `src/PhobosFramework/Insides/InsideLayout.cs` | Reading a layout, and laying it out on a map (the core's since Framework 0.721.0) |
 | `src/PhobosFramework/Rules/ShelterComfort.cs` | The cab mood's stages |
 | `src/PhobosFramework/Rules/StartReserveRule.cs` | The line a camp load keeps clear of on the starting battery, and when it is held |
 | `src/PhobosFramework.Vehicles.Hygiene/CompPhobosCrewWater.cs` | The crew water tank (Dubs Bad Hygiene) |
@@ -325,7 +327,8 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 
 The Defs are in D'thorga Framework's `Mods/VehicleFramework/.../VehicleSystems/`: `Accessories_Camp.xml`,
 `Accessories_Berths.xml`, `Accessories_CrewMachines.xml`, `Accessories_LifeAboard.xml`, `Accessories_PowerBudget.xml`,
-`Cabins.xml`, `Systems_HouseBattery.xml`, `Systems_Cabin.xml`, `Thoughts_Cab.xml`. The player's words
+`Cabins.xml` (the fittings; the cabin's map, biome, layout step and wall are in the core's `Common/Defs/Phobos/Framework/Insides.xml`
+since Framework 0.721.0), `Systems_HouseBattery.xml`, `Systems_Cabin.xml`, `Thoughts_Cab.xml`. The player's words
 are in `PhobosCamp.xml` (Keyed).
 
 [r1]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.CompProperties_PhobosCamp.html

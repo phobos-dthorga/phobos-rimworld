@@ -3,62 +3,13 @@
   <!--
     Walk-in cabins (Framework, vehicle cabins; owner, 22 Nov 2026; docs/development/vehicle-cabins.md): a vehicle's cabin is a small pocket map,
     the game's own (in every copy, DLC or not), made when the first person goes in and removed once nobody is inside and the vehicle stands
-    on a map. Since Framework 0.573.1 its own wall stands one cell round the layout (PhobosCabinWall, below). The seat, litter and way out are our own pictures (the owner's picks of
-    25 Nov 2026, Framework 0.280.1), the bunks our swag and the tanks our ferry tank fitting's. The temperature below, 21 degrees C, is only the fallback: since Framework 0.230.0 a cabin
+    on a map. Since Framework 0.573.1 its own wall stands one cell round the layout (PhobosCabinWall, now in the core). The seat, litter and way out are our own pictures (the owner's picks of
+    25 Nov 2026, Framework 0.280.1), the bunks our swag and the tanks our ferry tank fitting's. The map's temperature, 21 degrees C, is only the fallback: since Framework 0.230.0 a cabin
     takes its vehicle's cab temperature where the vehicle's Cabin system works one out (DeckTentAir).
+    Since Framework 0.721.0 (docs/development/walk-in-machines.md, WR2) the cabin's map, its biome, its layout step, the fixtures' base
+    and the wall are the core's (Defs/Phobos/Framework/Insides.xml), their names kept, so a building can have an inside without Vehicle
+    Framework. The fittings below are the vehicle's own.
   -->
-  <BiomeDef>
-    <defName>PhobosVehicleCabinBiome</defName>
-    <label>vehicle cabin</label>
-    <description>The inside of a vehicle's cabin.</description>
-    <generatesNaturally>false</generatesNaturally>
-    <animalDensity>0</animalDensity>
-    <plantDensity>0</plantDensity>
-    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
-    <baseWeatherCommonalities>
-      <Clear>1</Clear>
-    </baseWeatherCommonalities>
-    <diseaseMtbDays>0</diseaseMtbDays>
-  </BiomeDef>
-
-  <MapGeneratorDef>
-    <defName>PhobosVehicleCabinMap</defName>
-    <label>cabin</label>
-    <isUnderground>true</isUnderground>
-    <disableCallAid>true</disableCallAid>
-    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
-    <pocketMapProperties>
-      <biome>PhobosVehicleCabinBiome</biome>
-      <temperature>21</temperature>
-      <!-- Never destroyed with the map the vehicle left: it follows the vehicle, and is removed by the vehicle once empty. -->
-      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
-    </pocketMapProperties>
-    <genSteps>
-      <li>PhobosVehicleCabinLayout</li>
-    </genSteps>
-  </MapGeneratorDef>
-
-  <GenStepDef>
-    <defName>PhobosVehicleCabinLayout</defName>
-    <order>10</order>
-    <genStep Class="Phobos.VehicleSystems.GenStep_PhobosVehicleCabin" />
-  </GenStepDef>
-
-  <!-- The cabin's fixtures: part of the vehicle, never built, moved, sold or damaged. Each seat and litter has a small cabin light over it. -->
-  <ThingDef Name="PhobosCabinFixtureBase" ParentName="BuildingBase" Abstract="True">
-    <useHitPoints>false</useHitPoints>
-    <rotatable>true</rotatable>
-    <building>
-      <isInert>true</isInert>
-      <claimable>false</claimable>
-      <deconstructible>false</deconstructible>
-      <isTargetable>false</isTargetable>
-    </building>
-    <statBases>
-      <MarketValue>0</MarketValue>
-      <Beauty>0</Beauty>
-    </statBases>
-  </ThingDef>
 
   <ThingDef ParentName="PhobosCabinFixtureBase">
     <defName>PhobosCabinSeat</defName>
@@ -214,42 +165,6 @@
         <glowColor>(240,225,200,0)</glowColor>
       </li>
     </comps>
-  </ThingDef>
-
-  <!--
-    The cabin's own wall (Framework 0.573.1), one cell round the layout. With the map's edge as its wall the game took the cabin for open
-    ground: its litters could never be for prisoners, and its 3-wide map was too narrow for the camera, which shook. Drawn with the game's
-    own smooth wall picture, by path (nothing of the game's is shipped), in a steel grey.
-  -->
-  <ThingDef ParentName="PhobosCabinFixtureBase">
-    <defName>PhobosCabinWall</defName>
-    <label>cabin wall</label>
-    <description>The vehicle's hull around its cabin.</description>
-    <graphicData>
-      <texPath>Things/Building/Linked/Wall</texPath>
-      <graphicClass>Graphic_Appearances</graphicClass>
-      <linkType>CornerFiller</linkType>
-      <linkFlags>
-        <li>Wall</li>
-      </linkFlags>
-      <color>(112,118,124)</color>
-    </graphicData>
-    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
-    <altitudeLayer>Building</altitudeLayer>
-    <rotatable>false</rotatable>
-    <passability>Impassable</passability>
-    <fillPercent>1</fillPercent>
-    <coversFloor>true</coversFloor>
-    <blockWind>true</blockWind>
-    <blockLight>true</blockLight>
-    <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>1.0</staticSunShadowHeight>
-    <holdsRoof>true</holdsRoof>
-    <neverMultiSelect>true</neverMultiSelect>
-    <tickerType>Never</tickerType>
-    <building>
-      <isWall>true</isWall>
-    </building>
   </ThingDef>
 
   <JobDef>

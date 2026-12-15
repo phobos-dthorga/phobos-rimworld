@@ -110,6 +110,7 @@ public static class WarFronts
         Dictionary<int, Faction> factions = Find.FactionManager.AllFactionsListForReading.ToDictionary(static f => f.loadID);
         var runs = new Dictionary<int, int>();
         int fell = 0, onFronts = 0, besieged = 0, weighed = 0;
+        bool byLand = WarTensions.ByLand;
         foreach (PhobosWar war in wars)
         {
             Faction a = war.a!, b = war.b!;
@@ -128,8 +129,10 @@ public static class WarFronts
             if (!fronts.Any(static each => each.Side == 1) || !fronts.Any(static each => each.Side == 2)) continue;
             weighed++;
             var held = new List<FrontFall>();
+            // TE17 (Radio 0.496.0): where the land is worked out, a town is on a front only where its land faces the foe's; else by distance.
+            System.Func<int, int, bool>? faces = byLand ? (x, y) => Territory.Faces(sided[x].Town, sided[y].Town) : null;
             List<FrontFall> falls = WorldWarRule.Fronts(fronts, (x, y) => WorldPlaces.TilesApart(sided[x].Town.Tile, sided[y].Town.Tile),
-                t => WorldSeasons.WinterOnDay(sided[t].Town.Tile, 0), Reach, out int here, held);
+                t => WorldSeasons.WinterOnDay(sided[t].Town.Tile, 0), Reach, out int here, held, faces);
             onFronts += here;
             foreach (FrontFall fall in falls)
             {
@@ -169,6 +172,7 @@ public static class WarFronts
             {
                 new KeyValuePair<string, double>("wars", weighed), new KeyValuePair<string, double>("fronts", onFronts), new KeyValuePair<string, double>("fell", fell),
                 new KeyValuePair<string, double>("besieged", besieged), new KeyValuePair<string, double>("mostWars", shares.MostWars),
+                new KeyValuePair<string, double>("byLand", byLand ? 1 : 0),
             });
         return fell;
     }

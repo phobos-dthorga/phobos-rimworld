@@ -115,9 +115,9 @@ Her sums while closed (SB3) and her window (SB8) come after this slice, with the
 | --- | --- |
 | Opening and removing a pocket map, the orphan sweep, keeping the world view when a map goes | `src/PhobosFramework.Vehicles/Cabins/VehicleCabins.cs`: `Open`, `Close`, `CloseMap`, `Evacuate`, `SweepOrphans` |
 | The cabin's comp; it saves only its map | `CompPhobosVehicleCabin.cs` (saved key `PhobosVehicleCabin_Map`) |
-| Laying a room out from a plan in XML | `CabinGeneration.cs` (`GenStep_PhobosVehicleCabin`), `CabinLayoutRule` in `src/PhobosFramework.Vehicles/Rules/` |
+| Laying a room out from a plan in XML | The core's `src/PhobosFramework/Insides/InsideLayout.cs` (`GenStep_PhobosInsideLayout`) and `src/PhobosFramework/Rules/CabinLayoutRule.cs` since Framework 0.721.0; the cabin's fittings in `CabinGeneration.cs` (`GenStep_PhobosVehicleCabin.FittingFor`) |
 | Walking in and out, carrying a patient in | `CabinJobs.cs`, `VehicleCabins.Move` |
-| The room's map and biome Defs, its fixtures | `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Cabins.xml` |
+| The room's map and biome Defs, its fixtures | The map, biome, layout step and wall in the core's `mods/PhobosFramework/Common/Defs/Phobos/Framework/Insides.xml` since Framework 0.721.0; the fittings in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Cabins.xml` |
 | The Osprey's layouts | `mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/Vehicle_Osprey.xml` (`CompProperties_PhobosVehicleCabin`) |
 | Meals, water, bunks and watches without a map | [Camping and life aboard](systems/camping-and-life-aboard.md) |
 | Seen-in-play notes the cabin makes today | `vehicles.cabin-opened`, `vehicles.cabin-closed`, `vehicles.cabin-ate`, `vehicles.cabin-left-idle` |

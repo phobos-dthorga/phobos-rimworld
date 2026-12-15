@@ -349,7 +349,10 @@ def tension_text(answer, top=30):
     if land:
         filled = land['held'] - land['unfilled']
         lines += ['', f"Land held: {land['held']:,} of {land['tiles']:,} land tiles; {filled:,} of them filled between a faction's own pieces "
-                  f"(closeSteps {land['closeSteps']}, pockets up to {land['gapMost']} tiles), {land['unfilled']:,} without."]
+                  f"(towns joined within {land.get('joinSteps', 0):g} steps, closeSteps {land['closeSteps']}, pockets up to {land['gapMost']} tiles), "
+                  f"{land['unfilled']:,} without."]
+        if 'pieces' in land:
+            lines.append(f"Separate pieces of land: {land['pieces']:,}, against {land['piecesUnfilled']:,} with no filling.")
     return '\n'.join(lines)
 
 

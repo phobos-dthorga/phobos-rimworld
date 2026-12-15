@@ -261,10 +261,13 @@ public static class WarTensionRule
     /// <summary>Goodwill's share, before its weight: -1 fully allied to 1 fully hostile, from the game's goodwill of -100 to 100.</summary>
     public static double Goodwill(int goodwill) => Math.Clamp(-goodwill / 100.0, -1.0, 1.0);
 
-    /// <summary>A pair's tension by its parts (WA1), each share weighed.</summary>
+    /// <summary>
+    /// A pair's tension by its parts (WA1), each share weighed. Where <paramref name="borderEdges"/> is given (TE17, Framework 0.719.0: territory
+    /// worked out), the border part is the length of the border they share, by <see cref="BorderByLand"/>; else the facing towns, by <see cref="Border"/>.
+    /// </summary>
     public static TensionParts Parts(int facing, double hardShareA, double hardShareB, double fadedLosses, bool differentFaiths, bool eitherConquers,
-        int goodwill, WarFigures f, bool pactWithEnemy = false) => new(
-        f.borderWeight * Border(facing, f),
+        int goodwill, WarFigures f, bool pactWithEnemy = false, int borderEdges = -1) => new(
+        f.borderWeight * (borderEdges >= 0 ? BorderByLand(borderEdges, f) : Border(facing, f)),
         f.hungerWeight * Hunger(hardShareA, hardShareB),
         f.lossWeight * Losses(fadedLosses, f),
         f.faithWeight * Faith(differentFaiths, eitherConquers),

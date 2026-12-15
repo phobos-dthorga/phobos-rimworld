@@ -136,7 +136,7 @@ public static class WorldWarDebugActions
         int ticks = Find.TickManager.TicksGame;
         foreach (WarTension pair in pairs)
             Log.Message("[D'thorga Radio] Tension " + pair.Tension.ToString("0.000") + ": " + pair.a.Name + " / " + pair.b.Name
-                + (pair.Colony ? " (the colony)" : "") + "; border " + pair.parts.Border.ToString("0.000") + " (" + (pair.facingA + pair.facingB) + " facing)"
+                + (pair.Colony ? " (the colony)" : "") + "; border " + pair.parts.Border.ToString("0.000") + " (" + (pair.facingA + pair.facingB) + " facing" + (pair.edges >= 0 ? ", " + pair.edges + " edges of border" : "") + ")"
                 + ", hunger " + pair.parts.Hunger.ToString("0.000") + " (" + pair.hardA.ToString("0.00") + " beside " + pair.hardB.ToString("0.00") + ")"
                 + ", losses " + pair.parts.Losses.ToString("0.000") + " (" + pair.lostByA.ToString("0.0") + " and " + pair.lostByB.ToString("0.0") + " lost)"
                 + ", faith " + pair.parts.Faith.ToString("0.000") + ", goodwill " + pair.parts.Goodwill.ToString("0.000") + " (" + pair.goodwill + ")"

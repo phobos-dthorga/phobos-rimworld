@@ -469,13 +469,20 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public bool WeatherStation => weatherStation;
     public void FitWeatherStation() => weatherStation = true;
     /// <summary>What its fitted extras draw from its generators, in watts.</summary>
-    public float ExtrasWatts => weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f;
+    public float ExtrasWatts => (weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f) + (beacon ? RadioRulesDef.Current.mastBeaconWatts : 0f);
     /// <summary>Whether its generators run its weather station now.</summary>
     public bool WeatherStationRuns => weatherStation && Works && Generators.Count > 0 && GeneratorWatts >= RadioRulesDef.Current.mastWeatherStationWatts;
 
+    // Radio 0.495.0 (docs/development/way-finding.md, WF9): a radio beacon, run by the mast's generators after the weather station (MastBeacons).
+    bool beacon;
+    public bool Beacon => beacon;
+    public void FitBeacon() => beacon = true;
+    /// <summary>Whether its generators run its beacon now: enough for every extra it has, so a weather station fitted too is fed first.</summary>
+    public bool BeaconRuns => beacon && Works && Generators.Count > 0 && GeneratorWatts >= ExtrasWatts;
+
     /// <summary>How many things are fitted to it, each a little more to see to at a service (Radio 0.250.0).</summary>
     protected int Fittings => (CarriesData ? 1 : 0) + (mailbox ? 1 : 0) + (groundRadio ? 1 : 0) + (sky is { Count: > 0 } ? 1 : 0) + (secondRadio ? 1 : 0)
-        + (dishes?.Count ?? 0) + (weatherStation ? 1 : 0);
+        + (dishes?.Count ?? 0) + (weatherStation ? 1 : 0) + (beacon ? 1 : 0);
 
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
@@ -656,6 +663,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in SecondRelayRadios.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in MastGenerators.ForMast(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in MastGenerators.WeatherButton(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in MastBeacons.Button(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in RadioPulse.ForCaravan(caravan, this)) yield return gizmo;
@@ -726,6 +734,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (SecondRelayRadios.Line(this) is { } second) line += "\n" + second;
         if (MastGenerators.Line(this) is { } amplifier) line += "\n" + amplifier;
         if (MastGenerators.WeatherLine(this) is { } weather) line += "\n" + weather;
+        if (MastBeacons.Line(this) is { } beaconLine) line += "\n" + beaconLine;
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RadioPulse.RelayLine(this) is { } pulse) line += "\n" + pulse;
@@ -759,6 +768,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Values.Look(ref cavityCombiner, "PhobosRadio_RelayCavityCombiner");
         Scribe_Deep.Look(ref generators, GeneratorsSaveName, this);
         Scribe_Values.Look(ref weatherStation, "PhobosRadio_RelayWeatherStation");
+        Scribe_Values.Look(ref beacon, "PhobosRadio_RelayBeacon");
     }
 }
 

@@ -48,6 +48,8 @@ public sealed class WarTension
     public Faction a = null!, b = null!;
     public TensionParts parts;
     public int facingA, facingB;
+    /// <summary>The edges of border their land shares, touching and across wild land (TE17, Radio 0.496.0), or -1 where the land is not worked out.</summary>
+    public int edges = -1;
     public double hardA, hardB;
     /// <summary>Towns each lost to the other, faded by age: <see cref="lostByA"/> are towns <see cref="a"/> lost.</summary>
     public double lostByA, lostByB;
@@ -89,6 +91,9 @@ public sealed class WarTension
 public static class WarTensions
 {
     internal static WarFigures F => RadioRulesDef.Current.wars;
+
+    /// <summary>Whether pairs, fronts and borders are read from the land (TE17, Radio 0.496.0): the territory is worked out; else by distance.</summary>
+    public static bool ByLand => Territory.FacingReady;
 
     static List<WarTension>? measured;
     static int measuredQuadrum = -1;
@@ -149,13 +154,15 @@ public static class WarTensions
         // Which of each holder's towns face the other's, and the nearest of the other's to each.
         var met = new Dictionary<long, (Faction A, Faction B, Facing Facing)>();
         var pairable = new Dictionary<long, bool>();
+        // TE17 (Radio 0.496.0): where the land is worked out, two towns face when their land does; else within a front's reach.
+        bool byLand = ByLand;
         for (int i = 0; i < towns.Count; i++)
         for (int j = i + 1; j < towns.Count; j++)
         {
             Faction x = towns[i].Holder, y = towns[j].Holder;
             if (x == y) continue;
             float apart = WorldPlaces.TilesApart(towns[i].Town.Tile, towns[j].Town.Tile);
-            if (apart >= reach.frontTiles) continue;
+            if (byLand ? !Territory.Faces(towns[i].Town, towns[j].Town) : apart >= reach.frontTiles) continue;
             long key = WorldWarRule.PairKey(x.loadID, y.loadID);
             if (!pairable.TryGetValue(key, out bool ok)) pairable[key] = ok = Pairable(x, y);
             if (!ok) continue;
@@ -169,7 +176,7 @@ public static class WarTensions
         Dictionary<Faction, double>? ordinaryLost = met.Count > 0 ? WarPeace.LostShares() : null;
         foreach ((Faction a, Faction b, Facing facing) in met.Values)
         {
-            var pair = new WarTension { a = a, b = b, facingA = facing.nearA.Count, facingB = facing.nearB.Count };
+            var pair = new WarTension { a = a, b = b, facingA = facing.nearA.Count, facingB = facing.nearB.Count, edges = byLand ? Territory.SharedBorder(a, b) : -1 };
             pair.atWar = FactionWars.AtWar(a, b);
             pair.truce = store.InTruce(a, b, now);
             pair.allied = worldWar is { Fought: true } && worldWar.SideOf(a) != 0 && worldWar.SideOf(a) == worldWar.SideOf(b);
@@ -192,7 +199,7 @@ public static class WarTensions
             // DS13 (Radio 0.480.0): a pair with the colony gains the pact part where the colony has a defence treaty or an alliance with the other's enemy.
             bool pact = (a.IsPlayer || b.IsPlayer) && Treaties.PactWithEnemyOf(a.IsPlayer ? b : a);
             pair.parts = WarTensionRule.Parts(pair.facingA + pair.facingB, pair.hardA, pair.hardB, pair.lostByA + pair.lostByB, pair.differentFaiths, pair.conquest,
-                pair.goodwill, F, pact);
+                pair.goodwill, F, pact, pair.edges);
             pairs.Add(pair);
         }
         pairs.Sort(static (x, y) => y.Tension.CompareTo(x.Tension));
