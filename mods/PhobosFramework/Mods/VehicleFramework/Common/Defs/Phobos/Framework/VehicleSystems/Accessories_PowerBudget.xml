@@ -300,10 +300,10 @@
          so the generator keeps its age and its capsule and stays cargo, with its weight). Its heat then reaches the engine (Systems_Cooling.xml),
          the batteries (Input_BatteryTemperature) and the cab (Systems_Cabin.xml), and its shielding stops the dose a loose one gives the crew.
          Under the body between the chassis rails, as a spare wheel carrier is, so nothing of it shows from above, the way the game draws a
-         vehicle (an agent's choice, waiting on the owner's card rc-cradle-picture). Steel shield and fins: 45 kg, costs and work authored. The
-         icon is the small generator's own until a cradle icon of its own is drawn. -->
+         vehicle (an agent's choice, waiting on the owner's card rc-cradle-picture). Steel shield and fins: 45 kg, costs and work authored. Its
+         icon is its own from Framework 0.713.1 (the owner's pick of night 33's tries, 15 Dec 2026). -->
     <defName>PhobosFitting_RadioisotopeCradle</defName>
-    <iconPath>Phobos/Framework/Radioisotope/Watts150</iconPath>
+    <iconPath>Phobos/Framework/Radioisotope/Cradle</iconPath>
     <label>radioisotope generator cradle</label>
     <description>A shielded, finned steel cradle under the body, with a duct to the cab, for one small radioisotope generator carried in the cargo. The strongest one that fits is strapped in: its trickle of power charges the batteries day and night, and its heat keeps the parked engine and the batteries warm and warms the cab. The shielding keeps its rays off the crew. In hot country the cab grows hot with it. A generator loose in the cargo still charges the batteries without a cradle, but only warms the cargo.</description>
     <roles><li>RadioisotopeCradle</li></roles>

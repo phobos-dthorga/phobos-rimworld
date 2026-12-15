@@ -138,8 +138,8 @@ Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs f
   generator where Vehicle Framework dropped it, which is round the wreck. **Why dice** [A]: the game holds nothing of a capsule's own flaws to decide it by; the owner chose the grades on 4 Dec 2026.
   Limit [A]: a blast is told by the hits our systems watch (a part bound to a system), so a blast that strikes only an unwatched part counts as a plain wreck.
 - **The cradle fitting** [A]: 60 steel and 2 components, 45 kg, 3,000 work, Fabrication, Crafting 5; a new part, the radioisotope cradle mount, on road vehicles (vehicle standard VS21; the
-  diesel shunter and the generator set are excused). **It is under the body, so nothing is drawn** [O: card `rc-cradle-picture`, "Under the body, no picture"]. Its icon borrows the 150 W
-  generator's picture until one of its own is made.
+  diesel shunter and the generator set are excused). **It is under the body, so nothing is drawn** [O: card `rc-cradle-picture`, "Under the body, no picture"]. Its icon is its own from
+  Framework 0.713.1 [O: the owner's pick of night 33's tries, 15 Dec 2026].
 - **Cost** [not measured]: one cached sum per vehicle a tick, and a cargo read only when cargo changes. Measured once the owner records, by `scripts/perf.py`.
 - **Seen in play**: `vehicles.carried-charging` (cradle, loose), `vehicles.carried-dose`, `vehicles.carried-cracked` (blast, wreck).
 

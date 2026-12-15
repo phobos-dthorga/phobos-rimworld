@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.713.1] - 2026-12-15 - Draft
+
+No setting is new or changed.
+
+### Changed
+
+- **The radioisotope generator cradle has an icon of its own**: a shielded, finned steel cradle holding one small generator, the
+  owner's pick of four tries. It showed the 150 W generator's picture before.
+
 ## [0.713.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The Osprey's cabin is the first room that closes (step 3 of docs/development/rooms-that-close.md, the
