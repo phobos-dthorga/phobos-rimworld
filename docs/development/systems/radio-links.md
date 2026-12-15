@@ -152,7 +152,10 @@ upgrade figure on a station; a carried `VlfReceiverExtension` thing in a caravan
 tile), 2.5 dB per 1,000 km, against the sky's noise by ITU-R P.372's formula with an authored Fa of 150 dB; field strengths, so the
 receiving aerial cancels. **Depth below the sea** is `Physics/SignalDepthRule.cs`: free to the crossover, then sea water's loss a metre.
 Modes VLF Morse (18 words a minute), FSK and MSK (modems, held to the station's aerial width, under the one data-speed setting). Each
-station's reach a mode is worked once a world and kept. Built.
+station's reach a mode is worked once a world and kept, by the figures it sends with. **The great station** (Radio 0.497.0,
+[as built](../submarine-signals.md#slice-3-as-built-radio-04970), VL8, VL11, VL12) has two arrays, each radiating half: the Framework's
+`IcingRule` ices them from the map's weather, one is heated clear at a time, and with one out of use the station sends at half power and
+its reach is worked again. A station's filler choice changes only its draw. VLF stays on the air in the game's flare. Built.
 
 ### Radios
 

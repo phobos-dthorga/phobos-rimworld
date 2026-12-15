@@ -25,6 +25,31 @@
     "prompt": "STEEP OVERHEAD VIEW, AS A TOP-DOWN GAME DRAWS TALL TREES: the camera looks almost straight down, and a tall structure is drawn standing up the canvas from its foot at the bottom to its top near the top edge, exactly as in Image 1.\n\nCreate an ORIGINAL game building sprite of a very-low-frequency radio station. At the bottom of the canvas: a long, low red-brick transmitter hall with a pale grey pitched roof, three tall arched windows along its front and a short brick chimney, and beside it a small square brick hut with a round copper-coloured vent on its roof (the coil house), joined to the hall by a thick black cable on short posts. Standing up from behind the hall: a tall, slender, square steel lattice mast, its top near the top edge of the canvas, with a short horizontal steel cross-arm at its very top. From both ends of the cross-arm, four long thin dark wires run level and outwards to the left and right edges of the canvas, ending at small white ceramic insulators, like a flat roof of wires. Thin guy wires leave the mast at a third and two thirds of its height and run down to small concrete anchor blocks near the bottom corners. A small red aircraft warning lamp on the mast's top.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, brick red and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees or ground. No shadow outside the object."
   },
   {
+    "name": "vlf-great-station",
+    "title": "Great VLF station, a ring of masts round a taller one with a web of wire (PhobosRadio_VlfGreatStation)",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 2048,
+    "seeds": [
+      1
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+        "role": "our approved coast station from the same mod, drawn steeply from above as the game draws tall things: match its viewpoint, outline weight, steel palette, lattice and wire drawing only; draw a far larger station with many masts"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_VlfGreatStation: the great VLF station (Signals and Society 0.497.0; docs/development/submarine-signals.md, VL8), a building 4 by 4 cells (Graphic_Single, no rotation), after North West Cape and Cutler: a tall central mast, a ring of shorter masts round it, a web of wire slung between them in two arrays, a transmitter hall and copper ground wires",
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfGreatStation.png",
+      "size": "drawSize (12, 24) over a 4 by 4 footprint, drawOffset (0.54, 0, 8.8), the hall and the masts' feet in the picture's bottom sixth; requested at 1024 by 2048, the size the coast station was made at (about 85 pixels a cell), exported with --all-white for the white the lattice and wires enclose",
+      "why": "in the game world, so the paid route (assets/AGENTS.md); one try (the owner, 5 Dec 2026); it replaces the stand-in, the coast station's picture drawn larger."
+    },
+    "prompt": "STEEP OVERHEAD VIEW, AS A TOP-DOWN GAME DRAWS TALL TREES: the camera looks almost straight down, and tall structures are drawn standing up the canvas from their feet at the bottom towards the top, exactly as in Image 1.\n\nCreate an ORIGINAL game building sprite of a giant very-low-frequency radio station. At the bottom centre: a long, low concrete transmitter hall with a flat grey roof, rows of small square vents and a row of dark windows, with a thick bundle of black cables leaving its roof. Standing up from behind the hall: one very tall, slender, square steel lattice mast in the centre, its top near the top edge of the canvas, and around it a ring of six shorter lattice masts, their tops at about two thirds of the canvas height. From the top of the tall mast, many thin dark wires spread down and outwards to the tops of the ring masts, like the spokes of a wheel, joined by thin wires running round between the ring masts' tops, forming a great web of wire in two halves, left and right. Thin guy wires run from each mast down to small concrete anchor blocks near the bottom and sides of the canvas. On the ground around the hall, a faint pattern of thin copper-coloured lines radiating outwards. Small red aircraft warning lamps on every mast's top.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, concrete grey and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees or ground other than the copper lines. No shadow outside the object."
+  },
+  {
     "name": "item-vlf-receiver",
     "title": "VLF receiver in its case (PhobosRadio_VlfReceiverCase)",
     "engine": "openai",

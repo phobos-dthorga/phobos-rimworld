@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.730.0] - 2026-12-16 - Draft
+
+No setting is new. A rule for ice on outdoor wires, first for D'thorga Signals and Society's great VLF station (docs/development/
+submarine-signals.md, VL8). Its figures are authored, for the owner to tune.
+
+### Added
+
+- **For modders: ice on outdoor wires and structures** (IcingRule), hour by hour from a place's own temperature, rain and snow:
+  freezing rain builds the most, wet snow sticks near freezing, a thaw melts it and heating sheds it, with the point at which it puts
+  a thing out of use.
+
 ## [0.729.0] - 2026-12-16 - Draft
 
 Part F of the strategic submarine the owner opened for building on 16 Dec 2026 (docs/development/submarine-finding-and-depth.md): depth

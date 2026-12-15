@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.497.0] - 2026-12-16 - Draft
+
+No setting is new or changed: sending filler is a button on each VLF station, on at first (the owner's card). The great VLF station,
+its ice and its filler, and VLF through a solar flare (docs/development/submarine-signals.md, VL8, VL11 and VL12). It needs D'thorga
+Framework 0.730.0, for its ice. The great station's picture is a stand-in until its paid picture is picked.
+
+### Added
+
+- **A great VLF station is heard across the whole of most worlds.** After great VLF station research, a ring of masts (4 by 4, 30,000 W)
+  sends fast keyed data on 19.8 kHz, deeper into the sea than the first station. Its two arrays ice up in freezing rain or wet snow, from
+  your map's own weather: an iced array is heated clear, drawing a great deal more power, while the other sends at half power.
+- **Send filler, or stand by.** Every VLF station keeps sending filler between messages, so nobody listening can count its traffic, at
+  its full power. Turn Send filler off and it stands by at a tenth of its power, waking when something waits on the timetable.
+- **VLF carries on through a solar flare.** A VLF station stays on the air while the flare cuts the grid and the shortwave sky, and the
+  radio log notes the long-wave signal stepping in strength, once a flare.
+
+### Fixed
+
+- **A VLF station no longer goes off the air in a solar flare**: it was counted as without power when the flare cut the grid, though the
+  radio's other stations carry on through it.
+
 ## [0.496.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The VLF band and the first VLF station, for the strategic submarine's signals but useful with no boat

@@ -88,7 +88,7 @@ public class Dialog_VlfSend : KitDialog
         CompProperties_VlfStation props = station.Props;
         foreach (ModeDef mode in props.modes)
         {
-            if (to != null && LinkBudgetService.Vlf(props, station.parent.Map.Tile, to.Tile, mode) is { } heard)
+            if (to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard)
             {
                 string time = VlfTimetable.AirTimeText(Physics.VlfRule.AirSeconds(System.Math.Max(bytes, 1), heard.BitsPerSecond));
                 // The Plain display never shows a decibel.

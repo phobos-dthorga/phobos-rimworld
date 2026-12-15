@@ -142,7 +142,7 @@ public sealed class VlfTimetable : GameComponent
                     new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
             foreach (VlfListener listener in listeners)
                 if (For(item, listener) && listener.Listening && listener.Map != station.parent.Map && !item.heardBy.Contains(listener.Id)
-                    && LinkBudgetService.Vlf(station.Props, station.parent.Map.Tile, listener.Tile, mode) is { Heard: true } heard)
+                    && LinkBudgetService.Vlf(station, listener.Tile, mode) is { Heard: true } heard)
                     Heard(item, listener, heard);
             if (item.sendsLeft <= 0) items.Remove(item);
         }
@@ -163,8 +163,8 @@ public sealed class VlfTimetable : GameComponent
         {
             foreach (ModeDef mode in station.Props.modes)
             {
-                double margin = to != null && LinkBudgetService.Vlf(station.Props, station.parent.Map.Tile, to.Tile, mode) is { } heard ? heard.MarginDb
-                    : to == null ? LinkBudgetService.VlfReachKm(station.Props, mode) : double.NegativeInfinity;
+                double margin = to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard ? heard.MarginDb
+                    : to == null ? LinkBudgetService.VlfReachKm(station, mode) : double.NegativeInfinity;
                 double bps = LinkBudgetService.VlfBitsPerSecond(station.Props, mode, to != null ? System.Math.Max(0.0, margin) : 0.0);
                 double seconds = Physics.VlfRule.AirSeconds(item.Bytes, bps);
                 if (seconds > airLeft[station]) continue;

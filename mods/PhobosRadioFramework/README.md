@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.496.0, built 16 December 2026 for House D'thorga.
+Version 0.497.0, built 16 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -143,6 +143,7 @@ figures in their chapters.
 | Long wire | Architect → D'thorga → Radio, 30 steel + 3 components, after HF radio | 15 × 1, an automatic tuner on a post to a 10 m pole, every HF band at −3 dBi; its own tuner matches it, for 0.5 dB |
 | Heavy linear amplifier | Architect → D'thorga → Radio, 80 steel + 4 components + 1 advanced component | The same, up to 400 W; 40 W on standby, four times the draw and heat while sending |
 | VLF station | Architect → D'thorga → Radio, 600 steel + 12 components, after VLF radio | 2 × 2, 6,000 W. Morse and teleprinter text on 17.2 kHz, one way, across much of the world and a few tens of metres into the sea; Send by VLF puts a broadcast or a letter on its timetable, sent three times, eight hours apart. Nothing answers |
+| Great VLF station | Architect → D'thorga → Radio, 2,400 steel + 40 components, after great VLF station (needs computers) | 4 × 4, 30,000 W, and 32,000 W more while it heats an iced array. Fast keyed data on 19.8 kHz, heard across the whole of most worlds; two arrays, so one iced still leaves half power. Send filler (on at first) keeps it at full power; off, it stands by at a tenth between messages |
 | VLF receiver | Machining table, 15 steel + 2 components, after VLF radio | An item: in a caravan's goods, the caravan hears your VLF stations while it has stopped. As an upgrade (10 steel + 2 components) a radio station at another home hears them, with no aerial to fit |
 
 **What decides a link**, with its figures:

@@ -14,6 +14,7 @@
   <PhobosVlf_OffBroken>it has broken down.</PhobosVlf_OffBroken>
   <PhobosVlf_OffSwitched>it is switched off.</PhobosVlf_OffSwitched>
   <PhobosVlf_OffPower>it has no power.</PhobosVlf_OffPower>
+  <PhobosVlf_OffIce>ice has put every one of its arrays out of use; it is heating them clear.</PhobosVlf_OffIce>
 
   <!-- The button and the window. -->
   <PhobosVlf_SendLabel>Send by VLF</PhobosVlf_SendLabel>
@@ -46,4 +47,17 @@
   <!-- What happened. -->
   <PhobosVlf_Posted>"{SUBJECT}" is on the VLF timetable, to go out {COUNT} times, {HOURS} hours apart.</PhobosVlf_Posted>
   <PhobosVlf_LogSent>{STATION} sent "{SUBJECT}" to {TO} by {MODE}, {NUMBER} of {COUNT}. No answer can come.</PhobosVlf_LogSent>
+  <!-- Radio 0.497.0: the great station's arrays, their ice, fill traffic and the flare (VL8, VL11, VL12). -->
+  <PhobosVlf_Arrays>Arrays in use: {USE} of {COUNT}.</PhobosVlf_Arrays>
+  <PhobosVlf_IceOn>Ice on its wires: {MM} mm at the worst.</PhobosVlf_IceOn>
+  <PhobosVlf_Heating>Heating array {NUMBER} clear: about {HOURS} hours more in this cold.</PhobosVlf_Heating>
+  <PhobosVlf_HeatingStarts>{STATION}: ice has put array {NUMBER} out of use, and it is being heated clear, which draws a great deal of power. {LEFT} of {COUNT} arrays still send meanwhile; about {HOURS} hours in this cold.</PhobosVlf_HeatingStarts>
+  <PhobosVlf_Cleared>{STATION}: array {NUMBER} is clear of ice and sending again.</PhobosVlf_Cleared>
+  <PhobosVlf_FillOn>Sends filler between messages, so nobody listening can count its traffic.</PhobosVlf_FillOn>
+  <PhobosVlf_FillOff>Stands by between messages, at a fraction of its power; anyone listening can count when it sends.</PhobosVlf_FillOff>
+  <PhobosVlf_FillLabel>Send filler</PhobosVlf_FillLabel>
+  <PhobosVlf_FillDesc>While on, the station keeps sending filler with nothing to say, so anyone listening hears it at every hour and cannot tell when real messages go. It draws its full power all the time.
+
+While off, it stands by between messages at {SHARE} of its power, and sends at full power only while something waits on the timetable.</PhobosVlf_FillDesc>
+  <PhobosVlf_LogFlare>{STATION}: a solar flare has thickened the sky's lowest layer. The long-wave signal stepped in strength and carries on, while the shortwave sky is lost on the sunlit side.</PhobosVlf_LogFlare>
 </LanguageData>

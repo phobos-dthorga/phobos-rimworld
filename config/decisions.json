@@ -396,6 +396,131 @@
       ],
       "lean": "after-coasters",
       "why": "Until the coasters join, there are almost no vessels to sum, so a recording would show nothing."
+    },
+    {
+      "id": "vl-elf-when",
+      "question": "Build the ELF line (VL14 to VL16) now, though only a boat can hear it, or with the boat?",
+      "context": "docs/development/submarine-signals.md, Part three. The line rings a bell, sends code groups and slow letters, and only reaches a boat deep at sea: no caravan, outpost or radio station hears ELF. D'thorga Submarines 0.1.0 is a measuring hull with no receivers yet. Your cards of 16 Dec 2026 set its power (a hut or fuel), its depth (about 300 m over granite) and its traffic (code groups and slow letters).",
+      "options": [
+        {
+          "id": "with-the-boat",
+          "label": "With the boat's first receiver",
+          "detail": "Built as one slice with her trailed wire and hull loop (VL17), so the first line laid is heard by something. Nothing laid in a colony does nothing."
+        },
+        {
+          "id": "now-on-the-world",
+          "label": "Now: the line, its power and its siting",
+          "detail": "The world object, the hut or fuel store, the rock's depth budget and town objections now; it sends into a sea with nobody listening until the boat is built. More to save and remove early."
+        },
+        {
+          "id": "now-with-a-land-use",
+          "label": "Now, with a land use invented for it",
+          "detail": "Something on land hears it (a deep mine, a buried listening post). Not in the record, and no real ELF line served land."
+        }
+      ],
+      "lean": "with-the-boat",
+      "why": "Its only listener is the boat, so built now it would be a costly world object that does nothing in play, and a load-breaker on removal (a world object) for no gain. Built with her receivers, its first test is real.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "vl-numbers-ties",
+      "question": "VL11's ties to the numbers stations (NS1 to NS10) wait for those to be built: tie them in as each is built, or build a VLF-only part now?",
+      "context": "docs/development/submarine-signals.md, VL11. Built in Signals and Society 0.497.0: Send filler on every VLF station, on at first, costing full power. Nothing counts traffic yet (NS4, traffic analysis, is not built), so filler buys nothing in play today. The rest of VL11 (a faction's boats on VLF, a captured pad reading its broadcast, the colony sending NS6's orders and NS7's false traffic) leans on NS1 to NS10.",
+      "options": [
+        {
+          "id": "with-each-ns",
+          "label": "Tie each in as its numbers-station row is built",
+          "detail": "NS4 counts a station that stands by; NS5's pad reads VLF too; NS6 and NS7 may send by VLF. Each numbers-station slice carries its VLF line."
+        },
+        {
+          "id": "vlf-part-now",
+          "label": "Build a small VLF part now",
+          "detail": "Factions with ports run their own VLF broadcasts, logged as heard, before the numbers stations exist. A second system to fold in later."
+        },
+        {
+          "id": "filler-only",
+          "label": "Keep only the filler button",
+          "detail": "Drop the ties; VLF stays the colony's own."
+        }
+      ],
+      "lean": "with-each-ns",
+      "why": "The ties are each numbers-station row's own behaviour, so they belong in its slice; built first they would be a parallel system of traffic.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "vl-whistlers",
+      "question": "Should a VLF receiver hear lightning's whistlers (VL12's natural radio), and how?",
+      "context": "docs/development/submarine-signals.md, VL12. Built: VLF carries on through a solar flare, and the radio log notes the step once a flare. Not built: whistlers, which the record marks flavour only. Real VLF receivers do hear them, best at night after thunderstorms anywhere on the planet.",
+      "options": [
+        {
+          "id": "log-line",
+          "label": "A line in the radio log",
+          "detail": "During a thunderstorm on a map with a VLF receiver, at night, once a storm: 'whistlers on the long-wave receiver'. Words only; cheap."
+        },
+        {
+          "id": "sound",
+          "label": "A sound at the receiver",
+          "detail": "A real whistler recording (public domain ones exist, NASA's among them) played softly at a station with a VLF receiver. A sound to pick and ship."
+        },
+        {
+          "id": "leave-out",
+          "label": "Leave it out",
+          "detail": "Flavour with no play in it."
+        }
+      ],
+      "lean": "sound",
+      "why": "A whistler is one of the loveliest sounds in radio, and its whole value is in hearing it; a log line says it without the wonder. A log line beside it reaches players who play without sound.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "vl-deep-mines",
+      "question": "Build VL13, a VLF receiver underground hearing the station above, with Deep And Deeper (which you play)?",
+      "context": "docs/development/submarine-signals.md, VL13. The radio's first design named VLF 'through rock and earth'. At 20 kHz, rock of 0.001 S/m lets VLF through some 100 m a skin depth (arithmetic), so a deep level hears what a few tens of metres of sea would stop. It would be an optional tie: a receiver on a Deep And Deeper level hears broadcasts and letters, and its miners get the word from home.",
+      "options": [
+        {
+          "id": "build-tie",
+          "label": "Build the tie now",
+          "detail": "Read Deep And Deeper's maps by name, optional as every tie is; a level counts as a listener with a receiver there. One more test row."
+        },
+        {
+          "id": "later",
+          "label": "Later, with the radio's other underground work",
+          "detail": "Wait until something else of ours goes underground."
+        },
+        {
+          "id": "drop",
+          "label": "Drop it",
+          "detail": "A deep level is minutes' walk from the surface in the game, so word from above matters little."
+        }
+      ],
+      "lean": "drop",
+      "why": "A Deep And Deeper level is a short walk from its home, which already hears; the word from home is for people far away, so the tie would add a test row and a dependency for almost nothing in play.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "vl-boat-rows",
+      "question": "VL17 to VL20 (her masts, a repeater in the air, her fix, other factions' stations) need the boat: build them with her, or build their land halves now?",
+      "context": "docs/development/submarine-signals.md, Part four. D'thorga Submarines 0.1.0 is a measuring hull. Land halves that could come first: other factions running VLF stations as world places (VL20, also a target), and the three-station navigation chain's stations (VL19, your card: three stations) without a boat to fix by them.",
+      "options": [
+        {
+          "id": "with-her",
+          "label": "With her, slice by slice",
+          "detail": "Each row when the part of her that uses it exists: masts and the trailed wire with her fittings, the fix with her navigation."
+        },
+        {
+          "id": "land-halves-now",
+          "label": "Their land halves now",
+          "detail": "Factions' VLF stations on the world map, and the navigation chain's stations, before the boat. Seen, and raidable, but heard by nothing of ours."
+        }
+      ],
+      "lean": "with-her",
+      "why": "Each row is about what she does with a signal; built first, the land halves would be scenery with nothing to test.",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-16"
     }
   ]
 }

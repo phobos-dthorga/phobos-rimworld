@@ -50,6 +50,21 @@ public class CompProperties_VlfStation : CompProperties
     public List<ModeDef> modes = new();
     /// <summary>The band it sends on.</summary>
     public BandDef? band;
+    /// <summary>
+    /// Its aerial arrays (Radio 0.497.0, VL8) [S: Cutler has two]: each radiates its share of <see cref="radiatedWatts"/>, so with one of two out of use
+    /// it sends at half the power (3 dB less) rather than not at all.
+    /// </summary>
+    public int arrays = 1;
+    /// <summary>
+    /// What heating one array draws, in the game's watts, on top of sending (Radio 0.497.0, VL8) [A: more than sending, as at Cutler; S for that]. 0 for a
+    /// station without heaters, whose ice is not modelled [A: the record sets icing for the great station only].
+    /// </summary>
+    public float deIceWatts;
+    /// <summary>The share of its draw it takes standing by, with fill traffic off and nothing waiting (Radio 0.497.0, VL11) [A].</summary>
+    public float standbyShare = 0.1f;
+
+    /// <summary>Whether ice on its arrays is modelled: only where it has heaters to shed it.</summary>
+    public bool Ices => deIceWatts > 0f;
 
     public CompProperties_VlfStation() => compClass = typeof(CompVlfStation);
 
@@ -65,6 +80,9 @@ public class CompProperties_VlfStation : CompProperties
         }
         if (radiatedWatts <= 0 || frequencyKHz <= 0) yield return $"{parentDef.defName}: radiatedWatts and frequencyKHz must be positive";
         if (parentDef.GetCompProperties<CompProperties_Power>() == null) yield return $"{parentDef.defName}: a VLF station needs a power comp";
+        if (arrays < 1) yield return $"{parentDef.defName}: a VLF station needs at least one array";
+        if (deIceWatts < 0f || standbyShare is < 0f or > 1f) yield return $"{parentDef.defName}: deIceWatts must not be negative, standbyShare between 0 and 1";
+        if (parentDef.tickerType == TickerType.Never) yield return $"{parentDef.defName}: a VLF station needs a rare ticker to set its draw and watch its arrays";
     }
 }
 

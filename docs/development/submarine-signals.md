@@ -1,8 +1,11 @@
 # Signals and knowing where she is: the VLF band, the ELF line and her fix (15 Dec 2026)
 
-**Status (16 Dec 2026):** **slices 1 and 2 are built** (Signals and Society 0.496.0, [as built](#slice-1-and-2-as-built-radio-04960)): the
-VLF band, its sums, the depth rule, the receivers, the first station, the broadcast and one-way letters (VL1 to VL7, VL9, VL10). The rest is
-being built in the order below, the submarine having been opened for building toward feature-complete (owner, 16 Dec 2026). It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
+**Status (16 Dec 2026):** **every row is built or waits on a card.** **Slices 1 to 3 are built**: the VLF band, its sums, the depth rule,
+the receivers, the first station, the broadcast and one-way letters (VL1 to VL7, VL9, VL10; Signals and Society 0.496.0,
+[as built](#slice-1-and-2-as-built-radio-04960)), and the great station with its ice, filler and the flare (VL8, VL11 in part, VL12 in
+part; 0.497.0 with Framework 0.730.0, [as built](#slice-3-as-built-radio-04970)). **The rest waits on six open cards**
+([open cards](#open-cards-16-dec-2026)): the ELF line (VL14 to VL16) and the boat's rows (VL17 to VL20) with the boat, by the agent's lean;
+VL11's numbers-station ties, VL12's whistlers, VL13's deep mines and the first station's Morse key. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
 slow letters, fill traffic as the player's choice, and a navigation chain.
@@ -269,6 +272,35 @@ revise:
   listeners and a few logarithms for each station, mode and listener. A station's reach is worked once a world.
 - **Tests**: rows 2610 to 2612 in the [test pass](in-game-test-pass.md); the physics in `tests/PhobosRadio.Physics.Tests/VlfRuleTests.cs`.
 
+## Slice 3 as built (Radio 0.497.0)
+
+Built 16 Dec 2026, under the same go as slices 1 and 2. What differs from the rows, and what the build chose [A], for the owner to revise:
+
+- **VL8, the great station** [A unless marked]: 4 by 4, **30,000 W** [O, by card], 2,400 steel and 40 components, after **great VLF
+  station** research (VLF radio and computers: "MSK from a computer"). **200 kW radiated on 19.8 kHz** (North West Cape's frequency [S]),
+  an aerial 200 Hz wide, so **MSK and FSK**; on an Earth-sized world MSK is heard everywhere (arithmetic). Its picture is **a stand-in**,
+  the coast station's drawn larger, with a paid request beside the others in `vlf-stations-paid.json`.
+- **Two arrays, built in, not an upgrade** [A]: so no upgrade needs a picture of its own (the shared rule that the two agree). Each array
+  radiates half; with one out of use the station sends at half power, 3 dB less, and its reach is worked again at that power (the link
+  budget's reach is now kept by the figures a station sends with, not by its Def).
+- **Ice from the map's own weather** [S for the reason; A for the figures]: the Framework's new game-free **`IcingRule`** (0.730.0), one
+  hour at a time from the map's outdoor temperature, rain and snow. Freezing rain builds 4 mm an hour from +1 down to -12 °C; wet snow 2 mm
+  an hour down to -3 °C; dry snow in deeper cold none; a thaw melts 1 mm an hour a degree. At **6 mm an array is out of use**. **One array
+  at a time is heated**, shedding 6 mm an hour and drawing **32,000 W more** (more than sending, as at Cutler [S]); the other sends
+  meanwhile, and a message says so. Ice never breaks the wires, as the row has it. **The first station's ice is not modelled** [A]: the
+  row sets icing for the great station, and the first has no heaters (`deIceWatts` 0; a modder can give one).
+- **VL11, fill traffic** [O: the player's choice, on at first]: a **Send filler** button on every VLF station. On, full power always; off,
+  **a tenth** of its power standing by, and full power while anything waits on the timetable. Nothing counts traffic yet (NS4 is not
+  built), so the ties wait on the card `vl-numbers-ties`.
+- **VL12, the flare**: a VLF station now **stays on the air in the game's flare**, as the radio's other stations do (it had counted the
+  flare's cut as no power: fixed). Once a flare, the radio log notes the signal stepping and carrying on. **The step is words only** [A]: the
+  margin is not changed in the flare. Whistlers wait on the card `vl-whistlers`.
+- **Cost** (stated, not measured): at each station's rare tick, one power figure set; once a game hour, for a station with heaters, three
+  readings of the map's weather and one sum an array, and one look at the flare. Nothing for a colony without a VLF station.
+- **Saved**: each station's ice on each array, the array being heated, and its filler choice (`PhobosVlf_IceMm`, `PhobosVlf_Heating`,
+  `PhobosVlf_Fill`). Safe to add to a running colony, as before.
+- **Tests**: rows 2613 to 2616 in the [test pass](in-game-test-pass.md); the ice in `tests/PhobosFramework.Rules.Tests/IcingRuleTests.cs`.
+
 ## The four questions, for the whole record
 
 | | |
@@ -351,6 +383,19 @@ owner chose; the cards are removed from `config/decisions.json`.
 | **What ELF sends** (VL16) | Code groups from a short book; code groups and slow letters; the one bell | Code groups | **"Code groups, and slow letters"**: against the lean, so the ELF line carries the slowest mail there is |
 | **Fill traffic** (VL11) | The player's choice, on at first; always; never | The player's choice | **"Your choice, on at first"** |
 | **A navigation chain** (VL19) | Yes, from three stations; no, fixes at the surface only; later, in generation 3 | Yes | **"Yes, from three stations"** |
+
+### Open cards (16 Dec 2026)
+
+In `config/decisions.json`, for the owner's Decisions page; each records its options and the agent's lean.
+
+| Card | Rows | The agent's lean [A] |
+| --- | --- | --- |
+| `vl-morse-key` | VL7 | A colonist at the key when one is free, tape otherwise |
+| `vl-elf-when` | VL14 to VL16 | With the boat's first receiver: only a boat hears ELF |
+| `vl-boat-rows` | VL17 to VL20 | With her, slice by slice |
+| `vl-numbers-ties` | VL11 | Tie each in as its numbers-station row is built |
+| `vl-whistlers` | VL12 | A sound at the receiver |
+| `vl-deep-mines` | VL13 | Drop it: a deep level is a short walk from its home |
 
 ## Who chose what
 

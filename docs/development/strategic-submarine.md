@@ -256,8 +256,9 @@ depths as they are, the ladder first, flooding on (and in the setup wizard), and
 
 ## Part G: signals and knowing where she is (SB43 to SB46, and SB73)
 
-**Its own record: [signals and knowing where she is](submarine-signals.md)** (15 Dec 2026, design only, VL1 to VL20; its eight
-cards answered by the owner on 16 Dec 2026): the VLF band as part of the radio's link-budget kit, with a first station that sends Morse and a great station after North West
+**Its own record: [signals and knowing where she is](submarine-signals.md)** (15 Dec 2026, VL1 to VL20; its eight cards answered by
+the owner on 16 Dec 2026; **slices 1 to 3 built 16 Dec 2026**, Signals and Society 0.496.0 and 0.497.0: the band, both stations, the
+receivers, the broadcast and letters, ice and filler; the ELF line and the boat's rows wait on cards): the VLF band as part of the radio's link-budget kit, with a first station that sends Morse and a great station after North West
 Cape (30,000 W [O]), one-way broadcasts and mail, and ties to numbers stations; the ELF line, whose bell reaches **hundreds of metres
 down, not any depth** [O], about 300 m over the best rock [O, by card], and which carries code groups and slow letters, the slowest mail
 there is [O, by card]; and her masts, a repeater in the air and her fix. One rule gives both bands their

@@ -109,6 +109,7 @@
     <canOverlapZones>false</canOverlapZones>
     <rotatable>true</rotatable>
     <size>(2,2)</size>
+    <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>700</MaxHitPoints>
       <WorkToBuild>22000</WorkToBuild>
@@ -144,6 +145,91 @@
           <li>PhobosRadio_VlfMorse</li>
           <li>PhobosRadio_VlfFsk</li>
         </modes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- VL8: the great station (Radio 0.497.0), after North West Cape (NWC, 19.8 kHz, Exmouth [S]) and Cutler (NAA [S]): a ring of masts round a
+       taller one, a web of wire between, copper buried beneath, MSK from a computer. Power on our scale, not the real megawatt: 30,000 W of the
+       game's power [O, by card, against the agent's lean of 12,000 W]. Radiated 200 kW [A: a fifth of a megawatt-class transmitter, the first
+       station's share]. Its aerial is 200 Hz wide [A: wider than the source's 50 to 100 Hz, so MSK at 200 bit/s fits]. Two arrays built in [A:
+       the record had the second as an upgrade; built in, so no upgrade needs a picture of its own]: with one out of use it sends at half power.
+       Heating an iced array draws 32,000 W more [A: more than sending, as at Cutler, S]; the ice is the Framework's IcingRule, from the map's own
+       temperature, rain and snow. **A stand-in** picture until the paid one is picked: the coast station's, drawn larger
+       (assets/phobos-radio/requests/vlf-stations-paid.json). -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_VlfGreat</defName>
+    <label>great VLF station</label>
+    <description>A ring of tall masts round a taller one, a web of wire between them and copper buried beneath, fed by a computer sending fast keyed data. Heard over the whole of most worlds, and deeper into the sea than the first stations. Its arrays ice up in freezing rain and must be heated clear, at a great cost in power. Build a great VLF station.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_VlfRadio</li>
+      <li>PhobosRadio_Computers</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>5.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_VlfGreatStation</defName>
+    <label>great VLF station</label>
+    <description>A ring of tall steel masts round a taller one, a web of wire slung between them and a field of copper buried beneath, with a transmitter hall run by a computer. It sends fast keyed data on 19.8 kHz, one way, to every VLF receiver of yours in reach, which on most worlds is all of it, and deeper into the sea than the first stations. It has two arrays: in freezing rain or wet snow they ice up and are heated clear one at a time, sending at half power on the other meanwhile, and the heating draws more power than sending does. It can keep sending filler with nothing to say, so nobody listening can count its traffic, or stand by between messages to save power.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/CoastStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12,24)</drawSize>
+      <drawOffset>(0.54,0,8.8)</drawOffset>
+      <shadowData>
+        <volume>(3.6,0.8,3.6)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <size>(4,4)</size>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <WorkToBuild>90000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>2400</Steel>
+      <ComponentIndustrial>40</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2116</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosRadio_VlfGreat</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>30000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_VlfStation">
+        <band>PhobosRadio_Vlf</band>
+        <radiatedWatts>200000</radiatedWatts>
+        <frequencyKHz>19.8</frequencyKHz>
+        <antennaBandwidthHz>200</antennaBandwidthHz>
+        <modes>
+          <li>PhobosRadio_VlfMsk</li>
+          <li>PhobosRadio_VlfFsk</li>
+        </modes>
+        <arrays>2</arrays>
+        <deIceWatts>32000</deIceWatts>
       </li>
     </comps>
   </ThingDef>
