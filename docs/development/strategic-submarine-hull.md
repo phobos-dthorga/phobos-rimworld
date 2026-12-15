@@ -3,9 +3,10 @@
 **Status (16 Dec 2026):** D'thorga Submarines 0.1.0 is built as the mod's frame (`mods/PhobosSubmarines`, `src/PhobosSubmarines`)
 with **the measuring hull** only: a plain 9 by 45 hull on no build menu, for the hub's third measurement ([below](#the-measuring-hull)).
 Her own hull, her plan, her fixed pieces and the five budgets are designed here and not built. **Her outside and her structure have a
-paid art request waiting** for the owner ([pictures](#pictures)), and six questions are cards (`sh-`) on the Decisions page
-([the cards](#the-cards)). This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
-the owner on 16 Dec 2026; rows SH1 to SH30.
+paid art request waiting** for the owner ([pictures](#pictures)). **The owner answered all six `sh-` cards on 16 Dec 2026**
+([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
+of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
+the owner on 16 Dec 2026; rows SH1 to SH29.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
 `scripts/query-code.py`, the game's 1.7 build and Vehicle Framework's), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
@@ -19,18 +20,20 @@ inference.
 - **The image service cannot draw her in one picture at the size our rule asks.** A hull of 9 by 45 cells drawn 10 by 46 is 1,280 by
   5,888 pixels in game at Vehicle Framework's 128 a cell, and our rule asks for a master 1.5 times that. The OpenAI image service
   draws nothing longer than 3 to 1, nor past 3,840 pixels [C: `scripts/art/openai_images.py`, from its API reference]. So her picture is
-  either one whole hull at about 83 pixels a cell, or sections joined. **That is card `sh-outside-drawing`**, and it comes before her
-  request is run.
+  either one whole hull at about 83 pixels a cell, or sections joined. **The owner chose the whole hull, with the detailed parts drawn
+  alone as overlays** (card `sh-outside-drawing`, 16 Dec 2026).
 - **Nothing about her cost is measured.** The measuring hull exists so the owner can record it crossing a map (asked for first, as
-  every recording is). Until then 9 by 45 is the agent's figure [A], and **the art request waits for that recording too**: a hull made
-  shorter afterwards would waste its picture.
+  every recording is). Until then 9 by 45 is the agent's figure [A]. **If it costs too much, the owner will decide then** (card `sh-hull-size`: "We'll
+  decide when and if it happens"). Recording before running her outside's picture is the agent's advice, since a shorter hull would
+  waste it, never a rule.
 - **Her inside is one deck, so nobody needs a ladder** (SB12): RimWorld's path finder has no step that jumps within a map [I]. Two
   hulls side by side make one wide floor, as the real boat's did.
 - **Her fixed pieces are never moved by the player**: the pressure hull's wall, the bulkheads and watertight doors, the tubes, the
   control room's stations, the switchboard and the hatches. A building is kept from being taken down by its own Def
   (`building.deconstructible`, false) [C: `BuildingProperties.IsDeconstructible`], so no patch is needed for that.
-- **Everything else is the player's**, and **five budgets** say what it costs her: weight and trim, power, cooling, air and quiet
-  (SB15). Over a budget she still sails; she does less, and says why ([the budgets](#the-five-budgets-sb15)).
+- **Everything else is the player's**, and **five budgets** say what it costs her: weight and balance, power, cooling, air and quiet
+  (SB15). Her balance is **trim and list both** [O]: bow against stern, and port against starboard. **Over a budget she still sails;
+  she does less, and says why** [O] ([the budgets](#the-five-budgets-sb15)).
 - **Other factions' boats are ledgers and sums, never maps** (SB7): every part here works for a hull nobody opens.
 
 ## The four questions
@@ -108,7 +111,7 @@ one measuring hull spawned on the sea, a recording while she lies still, and ano
 | --- | --- |
 | Her moving is small beside the map's own work | 9 by 45 stands; the art request is run |
 | It is large only while she moves | 9 by 45 stands; she crosses a map rarely, and a note tells the player |
-| It is large even still | Card `sh-hull-size`'s answer applies: a shorter hull, before any picture is paid for |
+| It is large even still | The owner decides then [O, card `sh-hull-size`]: the card's options were 9 by 37, 7 by 35, or 9 by 45 with a note |
 
 ## Her inside (SB12)
 
@@ -139,7 +142,7 @@ like.
 | **SH8 Cross passages** | At least four, each 2 wide, joining the hulls through watertight doors | So a hauler's walk is short and no part of her is a dead end; a door shut in a fight seals a compartment (SB42) |
 | **SH9 Compartments** | Bulkheads cut each hull into four or five compartments, each with its door. A compartment is the unit of damage, flooding and the census's place | SB42; Part F's compartments |
 | **SH10 The curve** | Her wall follows the hull's curve: the outer cells of each hull are her wall, narrowing to the bow and stern. The floor plan is a Def, so the curve is data | Her look inside, and a reason narrow furniture of ours is worth building |
-| **SH11 Her floor** | Deck plating, a floor of ours that cannot be removed or replaced, under every free cell [A] | Her floor is her structure; the player lays rugs and furniture on it, not a new floor. A card asks it (`sh-free-floor`) |
+| **SH11 Her floor** | **Only floors of ours made for her** [O, card `sh-free-floor`]: her deck plating under every free cell, and two more of hers the player may lay over it, a rubber mat and a wood deck for the comforts [A]. The game's and other mods' floors are refused on her deck, with the reason. How the game is told so (a terrain affordance only her floors need, or a check at the designator) is read in code when it is built [I] | Her floor carries her look as her wall does, and each of her floors is one of her own pictures |
 | **SH12 Light** | No sky: every room is roofed [C: a pocket map's roof is the game's]. Lamps are the player's to build | SB34's months without daylight |
 
 ### Her plan, as data (SB13, SB72)
@@ -189,17 +192,19 @@ hub's rule that anything another mod could use goes to the Framework.
 | --- | --- | --- | --- | --- |
 | **SH19** | **Weight** | Her ballast tanks' lift, set by her hull and its upgrades | The mass of everything aboard: buildings, stores, people, water in a flooded compartment (SB42) | She dives slower; past her limit she cannot dive at all, and her dive order says by how much she is over |
 | **SH20** | **Trim** | Her trim tanks' reach, fore and aft | Each mass times its distance from her middle along her length: a heavy workshop in the bow tips her | She dives slower and less quietly; past her trim limit she cannot dive level, and the window shows which end is heavy and by how much |
+| **SH29** | **List** [O, card `sh-trim`] | Her trim tanks' reach side to side, between her two hulls [A] | Each mass times its distance from her centre line: a galley and a store room both in the port hull heel her to port | As trim: slower and louder, then no level dive, and the window shows which side is heavy and by how much |
 | **SH21** | **Power** | Watts from the plant room (SB22), and her batteries' charge (SB23) | Every running machine on her decks, by its own power comp | Shedding by the machine model, comforts first, as the shared rule on stored charge says; slower when her motors get less |
 | **SH22** | **Cooling** | What her sea-water exchangers can take away, by her hull and upgrades; less in warm seas [A] | The heat of her plant and of every machine, from their power drawn | Her plant is held back to what can be cooled, and says so |
 | **SH23** | **Air** | Air made and cleaned, in people: the electrolyser, scrubbers, burners (SB28); candles and canisters for a bad day (SB29) | Each person and animal aboard who breathes; a fire (SB24) | Below, her stale air rises; the window says how many people her air serves and how many are aboard |
 | **SH24** | **Quiet** | Her hull's own quiet, by her upgrades (rafted machinery, tiles) | Each running machine's noise (SB16); her speed; a pump or a loose fitting | She is found sooner (SB40): never a refusal |
 
-**Why weight and trim are two [A].** Weight decides whether she can dive; trim decides how the player lays her out. The real boats
-pump water fore and aft to keep level [S: trim tanks are standard in submarines]; giving trim its own figure is what makes where a
-thing stands matter, not only whether it is built. **Side to side** (her list) is a third, offered on the card `sh-trim`: with two hulls
-side by side it is real, and it would make the player balance port against starboard.
+**Weight, trim and list are one budget with three figures** [O, card `sh-trim`: "Weight, trim and list"; against the agent's lean of
+weight and trim]. Weight decides whether she can dive; trim and list decide how the player lays her out. The real boats pump water fore
+and aft to keep level [S: trim tanks are standard in submarines]; with two hulls side by side, port against starboard is real for her
+too, and it makes the player balance her two hulls as well as her two ends. **Her window shows the three together as one balance
+picture** [A], a cross with her centre and where the weight sits, so the extra figure costs the player one look, not three bars.
 
-**Over a budget she still sails [A, card `sh-over-budget`].** Nothing the player builds is refused for a budget, only for being a fixed
+**Over a budget she still sails [O, card `sh-over-budget`, as the agent leaned].** Nothing the player builds is refused for a budget, only for being a fixed
 piece's cell or a thing a gravship will not carry. What she can then do is less, with the figure and the reason. This keeps "the
 player's own whims" [O] and lets a player knowingly build a loud, comfortable boat for a quiet coast.
 
@@ -227,8 +232,9 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 ## Her berth and anchoring (SB10, SB11)
 
 - **She moors at the harbour's posts** ([mooring, as built](working-boats.md#mooring-as-built-wb16-and-wb46)): a boat is moored when she
-  stops on a berth as long and as wide as she is [C: `MooringRule`]. **No post of ours is 45 cells long.** How she gets one is card
-  `sh-berth`: a long berth of her own, posts joined into one berth, or anchoring off only until the dry dock (SB66).
+  stops on a berth as long and as wide as she is [C: `MooringRule`]. **No post of ours is 45 cells long.** **The owner chose posts joined into one long berth, in D'thorga Vehicles** [O, card
+  `sh-berth`, as the agent leaned]: posts placed in a line along one jetty make one berth, so any long hull moors, hers, the large
+  workboat's or another mod's ship. Built with her berth's slice, in D'thorga Vehicles, which never needs her.
 - **The basin** shown by a post's placement (the blue square and the white way out, `WaterwayRule`) already takes any hull's size [C],
   so a 47-cell basin and a 9-wide way out are drawn for her with no new code.
 - **Shore power, water and fuel** reach her at a steel post as they reach any moored boat (`VehiclePipes.Ground`) [C].
@@ -271,36 +277,40 @@ to run.
 
 | Picture | Request | Its size [A] | Card first |
 | --- | --- | --- | --- |
-| **Her bare hull, from above** | `hull-outside` | 3,840 by 1,280, lying across: the whole hull at about 83 pixels a cell, the lean of `sh-outside-drawing` | `sh-outside-drawing`, and the recording |
-| **Her structure inside**, one sheet: her wall straight and curved, a bulkhead with its watertight door shut, a deck plate, a hatch | `hull-structure` | 1,536 by 1,024, four pieces cut apart by script | None |
+| **Her bare hull, from above** | `hull-outside` | 3,840 by 1,280, lying across: the whole hull at about 83 pixels a cell [O, card `sh-outside-drawing`] | None; the agent advises the recording first |
+| **Her structure inside**, one sheet: her wall straight and curved, a bulkhead, a watertight door shut, her deck plating, a hatch | `hull-structure` | 1,536 by 1,024, six pieces cut apart by script | None |
+| **Her two other floors**, one sheet: a rubber mat and a wood deck, each a tile that joins its neighbours | `hull-floors` | 1,536 by 1,024, two pieces | None (`sh-free-floor` answered) |
 
-**The cost, from the dry run of 16 Dec 2026: at most about US$3.62 for the four tries** (the outside's two up to US$1.345 each at
-medium quality, the structure's two up to US$0.463 each at high, as the generator hall's pieces were made); a run keeps a `--max-usd`
-cap of US$4. **The recording comes before the outside's run**, so a shorter hull wastes no picture; the structure's pieces are one cell each and do not
+**The cost, from the dry run of 16 Dec 2026: at most about US$4.54 for the six tries** (the outside's two up to US$1.345 each at
+medium quality, the structure's two and the floors' two up to US$0.463 each at high, as the generator hall's pieces were made); a run
+keeps a `--max-usd` cap of US$5. **The agent advises recording before the outside's run**, so a shorter hull wastes no picture; the structure's pieces are one cell each and do not
 depend on her length.
 
 ## The cards
 
-Six questions, on the Decisions page with every option offered and the agent's lean:
+**All six answered by the owner on the Decisions page, 16 Dec 2026.** Every option offered is kept here.
 
-| Card | Question | The agent's lean [A] |
-| --- | --- | --- |
-| `sh-outside-drawing` | How her outside is drawn, when one picture cannot be long or large enough | One whole hull at 3,840 by 1,280, with the detailed parts drawn alone as overlays |
-| `sh-hull-size` | If the recording shows 9 by 45 costs too much on a map | 9 by 37, keeping her width |
-| `sh-berth` | How she gets a berth 45 cells long | Posts joined into one berth, in D'thorga Vehicles, for the large workboat too |
-| `sh-over-budget` | What happens when a budget is short | She still sails and does less, with the reason |
-| `sh-trim` | Which balance figures she has | Weight and trim |
-| `sh-free-floor` | Whether the player may lay their own floors on her deck | Her deck plating stays; rugs and furniture on it |
+| Card | Options offered | The agent's lean [A] | The owner chose [O] |
+| --- | --- | --- | --- |
+| `sh-outside-drawing` | One whole hull at 3,840 by 1,280 with detailed parts as overlays; three sections joined by script; one whole hull enlarged by a local upscaler | The whole hull with overlays | **The whole hull with overlays** |
+| `sh-hull-size` | 9 by 37, keeping her width; 7 by 35; keep 9 by 45 and say on her page that she costs most while moving | 9 by 37 | **"We'll decide when and if it happens."** |
+| `sh-berth` | Posts joined into one long berth in D'thorga Vehicles; a submarine pier of her own; anchoring off only until the dry dock | Posts joined | **Posts joined into one long berth, in D'thorga Vehicles** |
+| `sh-over-budget` | She still sails and does less, with the figure and the reason; the building refused; a warning only | She still sails | **She still sails and does less, with the figure and the reason** |
+| `sh-trim` | Weight alone; weight and trim; weight, trim and list | Weight and trim | **Weight, trim and list**: against the lean |
+| `sh-free-floor` | Her deck plating stays, rugs and furniture on it; any floor over her plating; only floors of ours made for her | Plating stays | **Only floors of ours made for her**: against the lean |
 
 ## Who chose what
 
 - **The owner (15 and 16 Dec 2026):** a scaled hull at a berth, larger inside; a fixed hull with free decks; our own design,
   Typhoon-inspired, two hulls side by side, tubes ahead of the sail; her own mod, named D'thorga Submarines, needing Harmony, D'thorga
   Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society; a list of rooms; open at any time; her opening for
-  building toward feature-complete.
+  building toward feature-complete. **By card on 16 Dec 2026:** her outside as one whole hull with overlays; her size decided only if
+  the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
+  trim and list; only floors of ours on her deck.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
   the measuring hull and its stretched borrowed picture; the plan as a Framework Def; the list of fixed pieces; her floor as structure;
-  the six budget rows and their consequences; the placement readout; the six cards' leans.
+  the budget rows' figures and wording; the placement readout; her balance shown as one picture; the rubber mat and wood deck as her
+  two other floors.
 
 ## Limits and unknowns
 

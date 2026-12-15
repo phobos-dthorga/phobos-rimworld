@@ -92,5 +92,49 @@
    ]
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate SIX ORIGINAL square game tiles for the inside of a large steel submarine, seen from straight above, arranged in a grid of THREE across and TWO down, each tile the same size and separated from the others by a wide band of plain pure white. Image 1 is our approved machine building from the same game: match its camera, outline weight, shading and steel only; draw completely different things.\n\nTop row, left to right: (1) WALL, STRAIGHT: a thick band of the hull's wall running top to bottom down the middle of the square, dark grey-green painted steel with a row of heavy ribs across it and small round rivet heads, its top surface seen from above. (2) WALL, CURVED: the same wall bending through a quarter of a circle, from the bottom edge round to the right edge, the same ribs and rivets. (3) BULKHEAD: a straight thinner steel wall across the square from left to right, pale grey-green, with a raised flat stiffening bar along it.\n\nBottom row, left to right: (4) WATERTIGHT DOOR, SHUT: in the same thin wall from left to right, an oval steel door set into a thick oval frame, with a large round hand wheel at its centre and four short heavy clamp levers round its edge, painted pale grey-green, the hand wheel dark steel. (5) DECK PLATE: a square of dark grey steel floor plate filling the whole tile edge to edge, with a fine raised diamond tread pattern and one thin seam across it, so that tiles laid side by side join without a visible edge. (6) HATCH: a round heavy steel hatch cover lying flat in a square deck plate, with a thick hinge on one side and a small hand wheel in its middle, a thin faded yellow ring painted round it.\n\nMaterials: painted grey-green steel, dark bare steel, one faded safety-yellow ring.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape except where the deck plate meets the tile's edge, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, water, rust streaks, dirt, damage, pipes, cables, gauges, dials, lamps, screens, text, letters, numbers, signs, logos or shadows outside each tile. No perspective or tilt."
+ },
+ {
+  "name": "hull-floors",
+  "title": "The strategic submarine's two other floors: a rubber mat and a wood deck (one cell each, tiling)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved machine building, the owner's pick of 16 Dec 2026, seen from straight above: match its camera, outline weight and shading only; do not copy its shape or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "her two floors besides her deck plating, laid by the player over it (docs/development/strategic-submarine-hull.md, SH11; the owner's card sh-free-floor, 16 Dec 2026: only floors of ours made for her)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
+   "size": "one cell each, 64 px in game at normal zoom; each is about 600 px here",
+   "why": "floors are in the game world, so the paid route (assets/AGENTS.md)",
+   "note": "two on one sheet; a script cuts them apart. Each must tile edge to edge with no outline at its edges: checked on the review cards before the owner sees them",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "RubberMat",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/RubberMat.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WoodDeck",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WoodDeck.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at a FLAT FLOOR. No perspective, no tilt.\n\nCreate TWO ORIGINAL square floor tiles for the inside of a large steel submarine, side by side, LEFT and RIGHT, each the same size, separated by a wide band of plain pure white. Image 1 is our approved building from the same game: match its camera, outline weight and shading only; draw completely different things.\n\n(1) LEFT, RUBBER MAT: a square of dark charcoal grey ribbed rubber matting filling the tile edge to edge, its ribs running straight from top to bottom in close even lines, a soft matt surface, so that tiles laid side by side join without a visible edge. (2) RIGHT, WOOD DECK: a square of warm honey-brown wooden deck planks filling the tile edge to edge, the planks running straight from left to right, each plank a narrow board with thin dark seams between them and a faint wood grain, so that tiles laid side by side join without a visible edge.\n\nStyle: tiles for the game RimWorld: soft flat cel shading with two or three tones per material, clean, no texture noise, no outline at the tiles' outer edges. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, furniture, objects, rugs, dirt, stains, damage, text, letters, numbers, logos, borders, frames or shadows. No perspective or tilt."
  }
 ]

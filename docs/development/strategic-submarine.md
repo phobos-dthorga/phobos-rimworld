@@ -12,8 +12,8 @@ recording (CB0) by the owner's word.
 Step 6 (the ledger in a save's checks) and step 4's spoilage rule are built too (kit 1.264.0, Framework 0.711.0). **There is no
 reactor of ours** (the owner, 15 Dec 2026: nuclear power is "already well accounted for" by other mods; "RTGs, not so much"): SB25
 is dropped, and her plant room holds whatever plant the player builds. **The second slice is [walk-in machines, and a generator hall
-of ours](walk-in-machines.md)**, with the owner's go. **Part B has its own record, [her hull and her rooms](strategic-submarine-hull.md)** (16 Dec 2026, SH1 to SH28,
-six `sh-` cards): **D'thorga Submarines 0.1.0 exists** (`mods/PhobosSubmarines`) with a plain 9 by 45 measuring hull on no build
+of ours](walk-in-machines.md)**, with the owner's go. **Part B has its own record, [her hull and her rooms](strategic-submarine-hull.md)** (16 Dec 2026, SH1 to SH29,
+its six `sh-` cards answered): **D'thorga Submarines 0.1.0 exists** (`mods/PhobosSubmarines`) with a plain 9 by 45 measuring hull on no build
 menu, and her outside and structure wait as a paid request for the owner. The boat herself (SB9 to SB73) is otherwise not begun:
 no Def of hers, picture or setting exists. The owner's
 four card answers and four directions of 15 Dec 2026 are recorded [below](#the-owners-choices-15-dec-2026), and so are the nine answers from the
@@ -181,7 +181,7 @@ gravship (`bringAlongOnGravship`) is refused on her floor with that reason [A].
 ## Part B: the hull and her rooms (SB9 to SB20)
 
 **Its own record: [her hull and her rooms](strategic-submarine-hull.md)** (16 Dec 2026; the measuring hull built in D'thorga
-Submarines 0.1.0; SH1 to SH28, six `sh-` cards): her size and look outside, the measuring hull, one deck of two hulls and a middle,
+Submarines 0.1.0; SH1 to SH29, its six `sh-` cards answered the same day): her size and look outside, the measuring hull, one deck of two hulls and a middle,
 her plan as a Framework Def, her fixed pieces, her free floor, the five budgets with what each does when short, her berth, and her
 pictures. It found that **the image service cannot draw her whole at the size the art rule asks** (card `sh-outside-drawing`).
 
