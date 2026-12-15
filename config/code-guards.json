@@ -666,7 +666,7 @@
         },
         {
           "path": "src/PhobosRadio/Space/WatcherSightings.cs",
-          "why": "WatcherSighting, satellite pictures: moves onto the kit in slice 1's next step, then kept by name so an older save loads"
+          "why": "WatcherSighting, satellite pictures before the kit: kept by name so an older save loads, and handed to the kit once; also the picture made whole when a raid asks"
         },
         {
           "path": "src/PhobosRadio/Recon/ReconTracks.cs",

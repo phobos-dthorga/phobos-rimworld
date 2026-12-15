@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Signals and Society's ways of learning, for D'thorga Framework's knowledge kit (Radio 0.485.0; FA22 and FA113 in
+       docs/development/faction-attacks.md). Each keeps its own figures where they always were, so they live in one place. -->
+
+  <!-- Another faction's recon satellite pictured a home of the colony's in daylight: the generators, batteries and turrets under the open sky,
+       as they stood then. A newer picture by the same faction of the same home takes its place. A raid uses it for freshDays of
+       PhobosReconWatchersDef (5 days). -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayPictured</defName>
+    <label>pictured from orbit</label>
+    <description>Their satellite pictured the home in daylight: what stood under the open sky then.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- A hostile faction's direction finders fixed one of the colony's jammers, radars or stations by its signal: they know where it is until the
+       fix ends (jammerFoundKnownDays of the radio rules, 5 days), or a raid spends it. The hunt forgets it itself, as it also starts its trail
+       again then, so the kit never drops it. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayFixedBySignal</defName>
+    <label>fixed by its signal</label>
+    <description>Their direction finders followed its signal until they knew where it stands.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+</Defs>

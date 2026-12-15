@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.485.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing in play changes. Needs D'thorga Framework 0.700.0. Slice 1 of factions that plan their attacks
+(FA113 of docs/development/faction-attacks.md, with the owner's go of 15 Dec 2026): satellite pictures, then found emitters, move onto
+the Framework's knowledge kit.
+
+### Save compatibility
+
+- **What enemy satellites pictured of your homes is now kept with the rest of what factions know**: a save from before carries its
+  pictures over once, and a raid aimed by one still goes for what stood then and still stands. Going back to an older version
+  afterwards forgets them, so the next raid is aimed as if no picture had been taken, until the next pass.
+
 ## [0.484.0] - 2026-12-15 - Draft
 
 One new setting, under Air defence: Enemies may bluff your air defence (on). Needs D'thorga Framework 0.697.0.

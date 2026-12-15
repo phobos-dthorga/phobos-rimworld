@@ -10,7 +10,9 @@ using Verse.AI.Group;
 
 namespace Phobos.Radio.Recon;
 
-/// <summary>What a watcher pictured at a home of the player's (Radio 0.414.0, RS20): when, which map, and the things it saw under the open sky. Saved.</summary>
+/// <summary>What a watcher pictured at a home of the player's (Radio 0.414.0, RS20): when, which map, and the things it saw under the open sky.
+/// Kept by D'thorga Framework's knowledge kit since Radio 0.485.0, and made from it when asked; saved by this class only in saves before, so it keeps
+/// its name and keys for them.</summary>
 public class WatcherSighting : IExposable
 {
     public Faction? faction;
@@ -103,8 +105,9 @@ public static class WatcherSightings
     {
         if (!RadioMod.Settings.betterAimedRaids || GameComponent_PhobosWatchers.Current is not { } watch || PhobosReconWatchersDef.Only is not { } rules) return null;
         int since = Find.TickManager.TicksGame - (int)(rules.freshDays * GenDate.TicksPerDay);
-        WatcherSighting? newest = watch.Sightings.Where(one => one.faction == faction && one.map == map && one.taken >= since).OrderByDescending(static one => one.taken).FirstOrDefault();
-        return newest != null && newest.things.Any(static thing => thing is { Spawned: true }) ? newest : null;
+        // One picture a faction a home: a newer takes the older's place (GameComponent_PhobosWatchers.Saw).
+        WatcherSighting? newest = watch.PictureOf(faction, map);
+        return newest != null && newest.taken >= since && newest.things.Any(static thing => thing is { Spawned: true }) ? newest : null;
     }
 
     static (IncidentParms Parms, WatcherSighting Sighting)? pending;

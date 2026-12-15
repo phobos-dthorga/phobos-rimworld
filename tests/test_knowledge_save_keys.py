@@ -138,6 +138,13 @@ class KnowledgeSaveKeys(unittest.TestCase):
         self.assertRegex(skies, r'public bool HeardLately\(Faction faction, Thing thing\)')
         self.assertRegex(skies, r'HandOverHeard\(kit\);[^}]*KnowledgeDefOf\.PhobosFramework_WayRadarHeard')
         self.assertRegex(skies, r'heard\.Clear\(\);')
+        # Step 5 (Radio 0.485.0): satellite pictures.
+        watchers = class_body(self.watchers, 'GameComponent_PhobosWatchers')
+        self.assertRegex(watchers, r'public IReadOnlyList<WatcherSighting> Sightings\b')
+        self.assertRegex(watchers, r'internal void Saw\(WatcherSighting sighting\)')
+        self.assertRegex(watchers, r'void HandOver\(GameComponent_PhobosKnowledge kit\)[\s\S]{0,400}RadioKnowledgeDefOf\.PhobosRadio_WayPictured')
+        self.assertRegex(watchers, r'sightings\.Clear\(\);')
+        self.assertRegex(class_body(self.sightings, 'WatcherSightings'), r'internal static WatcherSighting\? Fresh\(Faction faction, Map map\)')
 
     def test_the_check_sees_a_renamed_key(self):
         renamed = (COMPS / 'CompRadar.cs').read_text(encoding='utf-8').replace('"PhobosRadarHunter"', '"PhobosRadarHuntHunter"')

@@ -1,3 +1,5 @@
+using Phobos.Framework.Knowledge;
+using Phobos.Framework.Rules;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -128,6 +130,8 @@ public class WatcherSavings : IExposable
 public class GameComponent_PhobosWatchers : GameComponent
 {
     Dictionary<int, WatcherSavings> factions = new();
+    /// <summary>Pictures as saves before Radio 0.485.0 held them. Still read from an older save, and handed to the knowledge kit once
+    /// (<see cref="HandOver"/>); empty after.</summary>
     List<WatcherSighting> sightings = new();
     /// <summary>Missiles on their way up at others' satellites (Radio 0.421.0, RS23's missile).</summary>
     List<SatelliteMissileShot> shots = new();
@@ -158,14 +162,80 @@ public class GameComponent_PhobosWatchers : GameComponent
         }
     }
 
-    /// <summary>The pictures others' satellites took of the colony's homes (Radio 0.414.0, RS20): the newest of each faction's of each home.</summary>
-    public IReadOnlyList<WatcherSighting> Sightings => sightings;
+    /// <summary>The pictures others' satellites took of the colony's homes (Radio 0.414.0, RS20): the newest of each faction's of each home, made
+    /// from the knowledge kit on each ask (Radio 0.485.0), each with what it pictured that still stands.</summary>
+    public IReadOnlyList<WatcherSighting> Sightings
+    {
+        get
+        {
+            var all = new List<WatcherSighting>();
+            if (Kit() is not { } kit) return all;
+            foreach (PhobosKnownFact fact in kit.Facts)
+                if (fact.way == RadioKnowledgeDefOf.PhobosRadio_WayPictured.defName && Picture(fact) is { } picture) all.Add(picture);
+            return all;
+        }
+    }
 
-    /// <summary>Keeps a picture in place of the same faction's older one of the same home.</summary>
+    /// <summary>Keeps a picture in place of the same faction's older one of the same home (in the knowledge kit since Radio 0.485.0: the things it
+    /// held as their ID numbers, so what is gone since simply drops out). Pictures of homes no longer loaded are forgotten.</summary>
     internal void Saw(WatcherSighting sighting)
     {
-        sightings.RemoveAll(one => one.faction == sighting.faction && one.map == sighting.map || one.map is not { } map || Find.Maps.IndexOf(map) < 0);
-        sightings.Add(sighting);
+        if (Kit() is not { } kit || sighting.faction is not { } faction || sighting.map is not { } map) return;
+        kit.ForgetWhere(RadioKnowledgeDefOf.PhobosRadio_WayPictured, static fact => fact.subjectKind == SubjectKind.Map && Known.MapOf(fact.subject) == null);
+        kit.Note(Known.Of(faction), Known.Of(map), RadioKnowledgeDefOf.PhobosRadio_WayPictured, sighting.taken, KnowledgeRule.Never,
+            sighting.things.Where(static thing => thing != null).Select(static thing => thing.thingIDNumber));
+    }
+
+    /// <summary>The newest picture a faction took of a map, ended or not; null when it took none.</summary>
+    internal WatcherSighting? PictureOf(Faction faction, Map map) =>
+        Kit() is { } kit && kit.Fact(Known.Of(faction), Known.Of(map), RadioKnowledgeDefOf.PhobosRadio_WayPictured) is { } fact ? Picture(fact, faction, map) : null;
+
+    /// <summary>A picture as the kit holds it, made whole again: its faction and map while they are in the game, and the things it held that still
+    /// stand on a map, in the order it pictured them. Null when its faction or its map is gone.</summary>
+    static WatcherSighting? Picture(PhobosKnownFact fact, Faction? faction = null, Map? map = null)
+    {
+        faction ??= Known.FactionOf(fact);
+        map ??= Known.MapOf(fact.subject);
+        if (faction == null || map == null) return null;
+        return new WatcherSighting { faction = faction, map = map, taken = fact.learned, things = Standing(fact.detail) };
+    }
+
+    /// <summary>The things of these ID numbers that stand on a map now, in the order given: a picture holds only buildings, so the game's list of
+    /// built things on each map is all that is looked through.</summary>
+    static List<Thing> Standing(List<int> ids)
+    {
+        var found = new List<Thing>();
+        if (ids.Count == 0) return found;
+        var wanted = new HashSet<int>(ids);
+        var byId = new Dictionary<int, Thing>();
+        foreach (Map map in Find.Maps)
+            foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+                if (wanted.Contains(thing.thingIDNumber)) byId[thing.thingIDNumber] = thing;
+        foreach (int id in ids)
+            if (byId.TryGetValue(id, out Thing? thing)) found.Add(thing);
+        return found;
+    }
+
+    /// <summary>The knowledge kit, once what an older save held of pictures is handed to it.</summary>
+    GameComponent_PhobosKnowledge? Kit()
+    {
+        GameComponent_PhobosKnowledge? kit = GameComponent_PhobosKnowledge.Current;
+        if (kit != null) HandOver(kit);
+        return kit;
+    }
+
+    /// <summary>
+    /// Hands what an older save held of pictures to the knowledge kit, once: each by its faction, its map and when it was taken, with the things
+    /// it held as their ID numbers. Run twice, it moves nothing more.
+    /// </summary>
+    void HandOver(GameComponent_PhobosKnowledge kit)
+    {
+        if (sightings.Count == 0) return;
+        foreach (WatcherSighting old in sightings)
+            if (old.faction is { } faction && old.map is { } map)
+                kit.Note(Known.Of(faction), Known.Of(map), RadioKnowledgeDefOf.PhobosRadio_WayPictured, old.taken, KnowledgeRule.Never,
+                    old.things.Where(static thing => thing != null).Select(static thing => thing.thingIDNumber));
+        sightings.Clear();
     }
 
     public GameComponent_PhobosWatchers(Game game) { }
