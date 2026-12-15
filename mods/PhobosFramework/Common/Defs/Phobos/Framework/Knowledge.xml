@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The knowledge kit's ways of learning (Framework 0.700.0; FA22 and FA98 in docs/development/faction-attacks.md). A modder adds a way, such as a
+       spy or a scout, as one more of these. -->
+
+  <!-- A faction's site heard one of the player's radars send (a carried radar, or a crewless link): its missile sites are warned of that vehicle.
+       Heard again, the warning lasts on. The six hours are the radar's own figure (CarriedRadarHearing.HeardHours in D'thorga Signals and Society's
+       vehicles part), given with each hearing, so they live in one place. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayRadarHeard</defName>
+    <label>heard by its radar</label>
+    <description>A site of theirs heard the radar send, and warned the faction's missile sites of it.</description>
+    <newer>Extend</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+</Defs>

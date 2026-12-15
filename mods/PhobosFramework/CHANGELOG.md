@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.700.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing in play changes. Slice 1 of factions that plan their attacks (the knowledge kit, FA96 to FA104
+of docs/development/faction-attacks.md, with the owner's go of 15 Dec 2026): one store of what other factions know of the colony, which
+the stores that already keep it move onto, one at a time.
+
+### For modders
+
+- **For modders: a knowledge kit keeps who knows what, since when and how they learned it**: GameComponent_PhobosKnowledge holds facts
+  (a knower, a subject, a way of learning, when learned, when it ends, how sure, and a detail of plain numbers), asked by Known,
+  AnyOf, About and KnownBy, written by Note and Forget. A way of learning is a PhobosWayOfLearningDef in XML, so a spy or a scout is one
+  Def; KnowledgeRule is its game-free rule. The names are not yet promised.
+
 ## [0.699.0] - 2026-12-15 - Draft
 
 No setting is new or changed.

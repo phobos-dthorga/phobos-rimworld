@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Framework.Knowledge;
+
+/// <summary>A fact of the knowledge kit as a save holds it (<see cref="KnownFact"/>): plain numbers and words, under keys that never change.</summary>
+public sealed class PhobosKnownFact : KnownFact, IExposable
+{
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref knowerKind, "PhobosKnowerKind");
+        Scribe_Values.Look(ref knower, "PhobosKnower");
+        Scribe_Values.Look(ref subjectKind, "PhobosSubjectKind");
+        Scribe_Values.Look(ref subject, "PhobosSubject");
+        string? named = way;
+        Scribe_Values.Look(ref named, "PhobosWay");
+        way = named ?? "";
+        Scribe_Values.Look(ref learned, "PhobosLearned");
+        Scribe_Values.Look(ref until, "PhobosUntil", KnowledgeRule.Never);
+        Scribe_Values.Look(ref sure, "PhobosSure", 1f);
+        Scribe_Collections.Look(ref detail, "PhobosDetail", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+
+            detail ??= new List<int>();
+        }
+    }
+}
+
+/// <summary>The numbers the kit names knowers and subjects by, from the game's own.</summary>
+public static class Known
+{
+    public static Knower Of(Faction faction) => new(KnowerKind.Faction, faction.loadID);
+
+    public static Subject Of(Thing thing) => new(SubjectKind.Thing, thing.thingIDNumber);
+
+    /// <summary>A map by its unique ID: the number the game's own reference to a map is made of ("Map_" and it), so as lasting as that reference.</summary>
+    public static Subject Of(Map map) => new(SubjectKind.Map, map.uniqueID);
+
+    public static Subject Of(WorldObject place) => new(SubjectKind.WorldObject, place.ID);
+
+    /// <summary>The faction a fact's knower is, while it is in the game; null for any other knower.</summary>
+    public static Faction? FactionOf(KnownFact fact)
+    {
+        if (fact.knowerKind != KnowerKind.Faction) return null;
+        foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
+            if (faction.loadID == fact.knower) return faction;
+        return null;
+    }
+
+    /// <summary>The map of this unique ID while it is loaded; null otherwise.</summary>
+    public static Map? MapOf(int uniqueID)
+    {
+        foreach (Map map in Find.Maps)
+            if (map.uniqueID == uniqueID) return map;
+        return null;
+    }
+}
+
+/// <summary>
+/// The knowledge kit (Framework 0.700.0; FA21, FA96 to FA104 in docs/development/faction-attacks.md): one store of who knows what, since when and
+/// how they learned it, for any mod. A store writes a fact when something is learned (a radar heard, a picture from orbit, an emitter fixed) and
+/// asks when it needs to know; the sensing that leads to a fact stays with the store (FA100). Facts are plain numbers, so a thing, a map or a
+/// faction that is gone leaves nothing to resolve: a number that finds nothing is simply not there.
+/// <para>In the core, which always loads, so a save never names a class that can vanish (as <c>GameComponent_PhobosPartStore</c>). Its names are
+/// not promised to modders yet.</para>
+/// <para>Cost: nothing ticks. A note walks the facts once; an ask by subject looks up an index worked out again after each change.</para>
+/// </summary>
+public sealed class GameComponent_PhobosKnowledge : GameComponent
+{
+    List<PhobosKnownFact> facts = new();
+
+    /// <summary>The facts by subject; a cache, worked out again on the first ask after a change, never saved.</summary>
+    Dictionary<Subject, List<PhobosKnownFact>>? bySubject;
+
+    /// <summary>The game's component, kept once found: a cache, not saved.</summary>
+    static GameComponent_PhobosKnowledge? kept;
+    static Game? keptFor;
+
+    public GameComponent_PhobosKnowledge(Game game) { }
+
+    /// <summary>The kit of the game in play; null before a game exists.</summary>
+    public static GameComponent_PhobosKnowledge? Current
+    {
+        get
+        {
+            Game? game = Verse.Current.Game;
+            if (game == null) return null;
+            if (game != keptFor || kept == null)
+            {
+                kept = game.GetComponent<GameComponent_PhobosKnowledge>();
+                keptFor = game;
+            }
+            return kept;
+        }
+    }
+
+    /// <summary>Every fact held, ended or not.</summary>
+    public IReadOnlyList<PhobosKnownFact> Facts => facts;
+
+    /// <summary>
+    /// Notes what a knower learned of a subject, by a way. <paramref name="until"/> is the tick it ends at, <see cref="KnowledgeRule.Never"/> for
+    /// none, or null for the way's own lasting. True when this is news: the knower did not know it by this way already.
+    /// </summary>
+    public bool Note(Knower knower, Subject subject, PhobosWayOfLearningDef way, int learned, int? until = null, IEnumerable<int>? detail = null, float sure = 1f)
+    {
+        int now = Find.TickManager.TicksGame;
+        var fresh = new PhobosKnownFact
+        {
+            knowerKind = knower.Kind, knower = knower.Id, subjectKind = subject.Kind, subject = subject.Id, way = way.defName, learned = learned, sure = sure,
+            until = until ?? (way.LastingTicks == KnowledgeRule.Never ? KnowledgeRule.Never : learned + way.LastingTicks),
+        };
+        if (detail != null) fresh.detail.AddRange(detail);
+        KnowledgeRule.Note(facts, fresh, way.newer, way.forgetWhenEnded, now, out bool news);
+        if (way.capPerKnower > 0)
+            foreach (PhobosKnownFact over in KnowledgeRule.OverCap(facts.FindAll(one => one.way == way.defName && one.Knower == knower), way.capPerKnower, now))
+                facts.Remove(over);
+        bySubject = null;
+        return news;
+    }
+
+    /// <summary>The fact a knower holds of a subject by a way, ended or not; null when there is none.</summary>
+    public PhobosKnownFact? Fact(Knower knower, Subject subject, PhobosWayOfLearningDef way)
+    {
+        if (facts.Count == 0 || !Index().TryGetValue(subject, out List<PhobosKnownFact>? of)) return null;
+        foreach (PhobosKnownFact fact in of)
+            if (fact.way == way.defName && fact.Knower == knower) return fact;
+        return null;
+    }
+
+    /// <summary>The fact a knower holds of a subject by a way, while it holds; null otherwise.</summary>
+    public PhobosKnownFact? Known(Knower knower, Subject subject, PhobosWayOfLearningDef way) =>
+        Fact(knower, subject, way) is { } fact && KnowledgeRule.Holds(fact, Find.TickManager.TicksGame) ? fact : null;
+
+    /// <summary>Whether a knower knows of a subject by a way now.</summary>
+    public bool Knows(Knower knower, Subject subject, PhobosWayOfLearningDef way) => Known(knower, subject, way) != null;
+
+    /// <summary>The first fact of a subject by a way, whoever holds it, ended or not; null when there is none. For a way only one knower holds a
+    /// subject by at a time (an emitter's fix).</summary>
+    public PhobosKnownFact? AnyOf(Subject subject, PhobosWayOfLearningDef way)
+    {
+        if (facts.Count == 0 || !Index().TryGetValue(subject, out List<PhobosKnownFact>? of)) return null;
+        foreach (PhobosKnownFact fact in of)
+            if (fact.way == way.defName) return fact;
+        return null;
+    }
+
+    /// <summary>Who knows of a subject now, by any way.</summary>
+    public IEnumerable<PhobosKnownFact> About(Subject subject)
+    {
+        if (facts.Count == 0 || !Index().TryGetValue(subject, out List<PhobosKnownFact>? of)) yield break;
+        int now = Find.TickManager.TicksGame;
+        foreach (PhobosKnownFact fact in of)
+            if (KnowledgeRule.Holds(fact, now)) yield return fact;
+    }
+
+    /// <summary>What a knower knows now, by one way or (null) by any.</summary>
+    public IEnumerable<PhobosKnownFact> KnownBy(Knower knower, PhobosWayOfLearningDef? way = null)
+    {
+        int now = Find.TickManager.TicksGame;
+        foreach (PhobosKnownFact fact in facts)
+            if (fact.Knower == knower && (way == null || fact.way == way.defName) && KnowledgeRule.Holds(fact, now)) yield return fact;
+    }
+
+    /// <summary>Forgets what anyone knows of a subject by a way. The number forgotten.</summary>
+    public int Forget(Subject subject, PhobosWayOfLearningDef way) => ForgetWhere(way, fact => fact.Subject == subject);
+
+    /// <summary>Forgets every fact of a way that matches. The number forgotten.</summary>
+    public int ForgetWhere(PhobosWayOfLearningDef way, Predicate<PhobosKnownFact> match)
+    {
+        int gone = facts.RemoveAll(fact => fact.way == way.defName && match(fact));
+        if (gone > 0) bySubject = null;
+        return gone;
+    }
+
+    Dictionary<Subject, List<PhobosKnownFact>> Index()
+    {
+        if (bySubject != null) return bySubject;
+        bySubject = new Dictionary<Subject, List<PhobosKnownFact>>();
+        foreach (PhobosKnownFact fact in facts)
+        {
+            if (!bySubject.TryGetValue(fact.Subject, out List<PhobosKnownFact>? of)) bySubject[fact.Subject] = of = new List<PhobosKnownFact>();
+            of.Add(fact);
+        }
+        return bySubject;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref facts, "PhobosKnowledge_Facts", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        facts ??= new List<PhobosKnownFact>();
+        facts.RemoveAll(static fact => fact == null);
+        bySubject = null;
+    }
+}
