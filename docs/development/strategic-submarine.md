@@ -112,7 +112,7 @@ need to look a few generations ahead".
 | What a strike does: blast, dose, fallout with a plume, the pulse and the radio blackout | [Strike effects](nuclear-strike-effects.md), [radiation bursts](radiation-bursts.md), [ground fallout](ground-fallout.md), [the pulse](nuclear-pulse-and-radio.md) | Mostly built |
 | Wars, treaties, the trust ledger, client states | [Client states, wars and diplomacy](client-states-wars-diplomacy.md) | Built to diplomacy step 1 |
 | Land, with 2 tiles of coastal water | [Territories](territories.md) | Designed |
-| Radar with one picture of contacts; SAMs; recon satellites with dated marks on the world map | [Radar and air defence](radar-and-air-defence.md), [recon satellites](recon-satellites.md) | Built in part. No VLF band, no navigation satellite |
+| Radar with one picture of contacts; SAMs; recon satellites with dated marks on the world map | [Radar and air defence](radar-and-air-defence.md), [recon satellites](recon-satellites.md) | Built in part. No VLF band ([designed](submarine-signals.md)), no navigation satellite |
 | The sea at any tile and hour; harbours; a sinking of our own | [Working boats](working-boats.md) | Part built |
 | The Seabed Crawler, a research submarine | [Its record](vehicle-seabed-crawler.md) | Built; off the build menu since 20 Nov 2026 |
 
@@ -243,6 +243,12 @@ metres** [C], which bears on generation 2's deep-diving hull (card `sf-sea-depth
 
 ## Part G: signals and knowing where she is (SB43 to SB46, and SB73)
 
+**Its own record: [signals and knowing where she is](submarine-signals.md)** (15 Dec 2026, design only, VL1 to VL20, eight `sg-`
+cards): the VLF band as part of the radio's link-budget kit, with a first station that sends Morse and a great station after North West
+Cape, one-way broadcasts, the slowest mail and ties to numbers stations; the ELF line, whose bell reaches **hundreds of metres down, not
+any depth** [O], about 300 m over the best rock [A]; and her masts, a repeater in the air and her fix. One rule gives both bands their
+depths: under water the sky's noise sinks with the signal, until it falls to the receiver's own.
+
 All of it through D'thorga Signals and Society, on its own performance rules. Every figure will be labelled source, approximation or
 authored, as the radio's rules ask.
 
@@ -251,7 +257,7 @@ authored, as the radio's rules ask.
 | SB43 | **The VLF station** [O for the split; the rest A; S] | A new band, the very low frequencies. A land building of the radio's: a ring of tall masts round a taller one, over a mat of copper buried beneath, taking about a megawatt [S: Australia's own at North West Cape has 13 towers, the tallest 387 metres, and 386 km of buried copper]. A boat with a wire or a buoy trailed behind her hears it down to about 30 metres, as slow text (about 300 bits a second), and cannot answer [S]. The colony's orders, the news and the mail reach her so. Useful with no boat at all, for its reach [A] | **Lets** a boat on patrol be commanded. **Stops** a conversation with her. **Changes** how orders are written: short, and trusted to be carried out. **Noticed by** [signal delay](signal-delay.md), the mail, and anyone who strikes the station | None |
 | SB73 | **The ELF line** [O for the split; the rest A; S] | **Not a building: a place on the world map.** A line many kilometres long, earthed at both ends, so the ground between is part of the antenna [S]. It works only over rock that conducts badly [S]; here, a tile whose rock is a hard kind such as granite [A: an authored stand-in; C: the game gives each tile two or three kinds of rock, fixed by the tile, `World.NaturalRockTypesIn`]. It takes megawatts and radiates a few watts [S: the real one took 2.6 megawatts and radiated about 8 watts]. **It carries a bell, never a message**: one short code group, slow to send [S: reportedly 15 minutes for three letters; our time authored], heard at every rung of her ladder and under ice [A: a simplification; the real waves reach hundreds of metres into the sea, a missile boat's working depth, S; a boat built to go far deeper would be beyond even the bell]. The code means "come up and listen"; the text then comes by SB43. Its pictures: a mark on the world map and a hut at each end [A]. Built after the station, as a later slice | **Lets** a deep boat stay deep without being deaf. **Stops** nothing: with no line, a boat comes up to listen by her own timetable. **Changes** where a faction that wants one must hold land ([territories](territories.md)). **Noticed by** the towns whose land it crosses, who may object, from honest data (whose land, and their trust): the first real design, over two-fifths of an American state, was stopped by the people who would have lived on it [S]. Also by the power budget, by a recon satellite (a line that long is seen), and by anyone who cuts it | None to the player's things |
 | SB44 | **Masts at periscope depth** [A] | HF, VHF and the satellite dome work with a mast up, as on any vehicle of ours. Each minute of mast is exposure (SB40), and each transmission can be given a bearing | **Lets** her answer. **Stops** answering for nothing. **Noticed by** direction finders, radar | None |
-| SB45 | **A relay in the air** [A; S] | One of our aircraft with a long trailed wire can stand in for the shore station when it is gone or out of reach, as real ones do [S] | **Lets** command survive the loss of the station. **Noticed by** air defences | None |
+| SB45 | **A repeater in the air** [A; S; players read "repeater", the radio's naming rule] | One of our aircraft with a long trailed wire can stand in for the shore station when it is gone or out of reach, as real ones do [S] | **Lets** command survive the loss of the station. **Noticed by** air defences | None |
 | SB46 | **Where she thinks she is** [A; S] | Her navigation drifts with the hours and the distance since her last fix [S]. A fix needs a mast and a satellite, or a star sight on the surface. How far a missile lands from its mark follows from that drift along the track she really sailed: no roll [A: our own reasoning; the real link is unverified] | **Lets** care before a launch be rewarded. **Stops** firing well after a month deep without a fix. **Noticed by** the strike's place on the target map | None |
 
 ## Part H: her tubes (SB47 to SB51)
@@ -393,6 +399,7 @@ flowchart TD
     R2["Walk-in machines, and a generator hall of ours"]
     R3["The bridges between rooms: watch bill, trunk, bus"]
     V1["The VLF band and shore station"]
+    E1["The ELF line"]
     T1["Our missile in a land silo; a missile defence of ours"]
     W1["Finding a vessel by sums; one picture of contacts"]
     H1["The large hull, measured plain"]
@@ -404,7 +411,7 @@ flowchart TD
     R1 --> R2 --> B
     H1 --> B
     D1 --> B
-    V1 --> B
+    V1 --> E1 --> B
     T1 --> B
     W1 --> P
     B --> P --> E

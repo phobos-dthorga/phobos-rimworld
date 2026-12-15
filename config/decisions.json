@@ -167,6 +167,214 @@
       "why": "Three clear choices with their noise and draw shown read best, and suit your preference for buttons and round values.",
       "from": "docs/development/submarine-finding-and-depth.md",
       "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-vlf-tiers",
+      "question": "The submarine's signals (Part G): which VLF stations should the radio offer?",
+      "context": "VL7 and VL8 of docs/development/submarine-signals.md. Real VLF went from Grimeton's 200 kW alternator sending Morse (Sweden, 1924, still on air on Alexanderson Day) to North West Cape's 1 MW and Cutler's 1.8 MW computer broadcasts. The antenna's width sets the speed: Morse about 18 words a minute, the great station's MSK about 200 bit/s.",
+      "options": [
+        {
+          "id": "two",
+          "label": "Two: an alternator with Morse, then the great station",
+          "detail": "An early station after Grimeton, keyed by a colonist or from tape; later the great station after North West Cape and Cutler"
+        },
+        {
+          "id": "great-only",
+          "label": "The great station only",
+          "detail": "One building, MSK at 200 bit/s, later in research"
+        },
+        {
+          "id": "three",
+          "label": "Three, with one between",
+          "detail": "Adds a middle station with FSK at 50 bit/s"
+        }
+      ],
+      "lean": "two",
+      "why": "It gives a colony VLF early, with radio's first decades in it (Morse at the key), and a real ladder to the great station; a third adds a building with little new to do",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-station-power",
+      "question": "How much of the game's power should the great VLF station draw?",
+      "context": "VL8 of docs/development/submarine-signals.md. Real ones take a megawatt or more, which cannot be on the game's scale: our largest load today is the radar at 6,000 W, and the heavy barrage jammer 5,000 W. Cutler's de-icing takes 3 MW or more, more than its transmitter, so in frost the bill rises.",
+      "options": [
+        {
+          "id": "12000",
+          "label": "12,000 W",
+          "detail": "Twice the radar: the largest load in the radio, a real decision for a colony's grid"
+        },
+        {
+          "id": "6000",
+          "label": "6,000 W, as our radar",
+          "detail": "Large, but no larger than what exists"
+        },
+        {
+          "id": "30000",
+          "label": "30,000 W",
+          "detail": "About a whole mid-game colony's output: closest in feel to the real thing"
+        }
+      ],
+      "lean": "12000",
+      "why": "It should be the largest thing the radio runs, as real stations are, without needing a power plant of its own; de-icing in frost adds to it",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-wire-depth",
+      "question": "How deep may the submarine be with her trailed wire out, to hear the VLF station?",
+      "context": "VL6 and VL17 of docs/development/submarine-signals.md. Her hull's own loop hears VLF to about 16 to 25 m (sea water eats VLF at about 4.9 dB a metre). A wire floating near the surface lets her be deeper; no real figure was found, so it is authored. Part F's ladder: periscope 18 m, launch 50 m, deep 200 m.",
+      "options": [
+        {
+          "id": "60",
+          "label": "60 m, at a third of her speed",
+          "detail": "Heard at launch depth; at her deep rung only the ELF bell reaches her"
+        },
+        {
+          "id": "120",
+          "label": "120 m",
+          "detail": "Between launch depth and deep"
+        },
+        {
+          "id": "200",
+          "label": "200 m",
+          "detail": "At her deep rung too, so the ELF line is seldom needed"
+        }
+      ],
+      "lean": "60",
+      "why": "It matches why the real ELF line was built: without it, boats are 'limited to operations at much slower speeds and at significantly shallower depths' (the US Navy's summary)",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-elf-depth",
+      "question": "How deep should an ELF line over the best rock ring its bell?",
+      "context": "VL15 of docs/development/submarine-signals.md. You said the ELF line reaches hundreds of metres down, not any depth. At 76 Hz sea water costs 0.30 dB a metre, so 300 m needs a budget of 90 dB, and 1,000 m would need 300 dB. Poorer rock gives less. Part F's ladder: deep 200 m, her hull's limit 400 m, the later deep-diving hull 1,000 m, or the sea floor (the game's sea is never deeper than 500 m; Part F's card sf-sea-depth).",
+      "options": [
+        {
+          "id": "300",
+          "label": "About 300 m",
+          "detail": "Every rung to deep (200 m); not at her hull's limit; never the deep-diving hull"
+        },
+        {
+          "id": "200",
+          "label": "About 200 m",
+          "detail": "Just to her deep rung: a line on poorer rock falls short of it"
+        },
+        {
+          "id": "450",
+          "label": "About 450 m",
+          "detail": "Her whole range, her limit included; still not the deep-diving hull"
+        }
+      ],
+      "lean": "300",
+      "why": "It keeps room below her working depth for poorer rock, and makes going beyond 200 m a choice to be deaf",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-elf-power",
+      "question": "Where should the ELF line, a place on the world map, take its power?",
+      "context": "VL14 of docs/development/submarine-signals.md. A world site has no power net of its own. The real line took 2.6 MW to radiate about 8 W.",
+      "options": [
+        {
+          "id": "home-hut",
+          "label": "From a hut on a home map",
+          "detail": "The transmitter hut stands on one of your maps and draws power there; the line runs from that tile to an earthing hut at the far end"
+        },
+        {
+          "id": "fuel",
+          "label": "Its own fuel, brought by caravan",
+          "detail": "A world site with a store of fuel that runs down"
+        },
+        {
+          "id": "silver",
+          "label": "Silver upkeep",
+          "detail": "Paid each season, with no power at all"
+        }
+      ],
+      "lean": "home-hut",
+      "why": "It puts the huge load where the player can see and plan it, and gives the line a hut at each end as the hub describes",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-elf-letters",
+      "question": "What should the ELF line be able to send?",
+      "context": "VL16 of docs/development/submarine-signals.md. The real one reportedly took 15 minutes for one three-letter group. The hub says 'a bell, never a message'.",
+      "options": [
+        {
+          "id": "book",
+          "label": "Code groups from a short book",
+          "detail": "Come up and listen; come up now; stay deep; go home. Its steady ringing is also a heartbeat"
+        },
+        {
+          "id": "letters",
+          "label": "Code groups, and slow letters",
+          "detail": "Also free letters at about 12 an hour: a two-word note takes an hour or two"
+        },
+        {
+          "id": "bell",
+          "label": "The one bell only",
+          "detail": "Come up and listen, and nothing else"
+        }
+      ],
+      "lean": "book",
+      "why": "A few standing meanings make it useful without making it a mail service; the heartbeat lets a boat know home still stands",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-vlf-fill",
+      "question": "Should a VLF station send fill traffic, so others cannot count its messages?",
+      "context": "VL11 of docs/development/submarine-signals.md. Cutler's broadcast is 'continuously encrypted'. A faction logging your station (numbers stations, NS4) learns of trouble from how much you send, unless you always send.",
+      "options": [
+        {
+          "id": "choice",
+          "label": "Your choice, on at first",
+          "detail": "A button: on, it always draws its power and gives nothing to count; off, it costs less and is counted"
+        },
+        {
+          "id": "always",
+          "label": "Always",
+          "detail": "As real broadcasts: always on, always drawing power"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "It sends only when it has traffic"
+        }
+      ],
+      "lean": "choice",
+      "why": "It is a real trade between power and secrecy, worked from honest data on both sides",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
+    },
+    {
+      "id": "sg-vlf-nav",
+      "question": "Should three VLF stations give a submarine a fix at depth, as Omega did?",
+      "context": "VL19 of docs/development/submarine-signals.md. Omega's eight stations (one near Woodside, Victoria) gave a fix to about 4 nautical miles (7.4 km) from three. Otherwise a fix needs the surface: a star sight, or a mast and a navigation satellite (none exists yet). Her error grows about 1 km a day (authored).",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, from three stations",
+          "detail": "The colony's or friends' stations, heard with her wire; about a quarter of a tile"
+        },
+        {
+          "id": "no",
+          "label": "No, fixes at the surface only",
+          "detail": "Star sights and satellites"
+        },
+        {
+          "id": "later",
+          "label": "Later, in generation 3",
+          "detail": "With forward berths and client towns as a theatre"
+        }
+      ],
+      "lean": "yes",
+      "why": "It gives allies' and client towns' stations a real use, and rewards building more than one",
+      "from": "docs/development/submarine-signals.md",
+      "asked": "2026-12-15"
     }
   ]
 }

@@ -249,6 +249,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by the submarine's signals** ([VL18](submarine-signals.md#part-four-the-other-side-and-the-boat-sb44-to-sb46), design only,
+15 Dec 2026): a repeater in the air re-sends a VLF station's broadcast from a circling aircraft with a trailed wire, built on the flying
+repeater. It needs one new thing of them: a VLF fitting with its own mode.
+
 **Leaned on by mail and data from anywhere** ([RMD16 and RMD20](remote-mail-and-data.md#relays), design only, 14 Dec 2026): a pocket device's
 way home may be a relay chain, weighed by one way-finder beside its other ways; where a device has no way, its page names the relay that
 would give it one. It needs nothing new of them. The patient's chart sent ahead of radio advice is that record's X2.
