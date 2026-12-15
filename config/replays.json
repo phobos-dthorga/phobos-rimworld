@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first, python scripts/sea-replay.py the second. figures are offered as sliders by D'thorga Companion's what-if plugin: their steps are round values [A], and their least and most are the range swept over the owner's save (docs/development/living-economy-next.md, WI). own keeps the owner's chosen figures as a patch laid over the installed Radio (scripts/deploy.py, own/).",
+  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first, python scripts/sea-replay.py the second, python scripts/war-replay.py the third. figures are offered as sliders by D'thorga Companion's what-if plugin: their steps are round values [A], and their least and most are the range swept over the owner's save (docs/development/living-economy-next.md, WI). own keeps the owner's chosen figures as a patch laid over the installed Radio (scripts/deploy.py, own/).",
   "replays": [
     {
       "name": "living-economy",
@@ -48,6 +48,23 @@
         {"name": "radarTiles", "label": "Weather radar's reach", "about": "How far the coast station's weather radar sees, in tiles; 0 is none fitted. A ship at sea and outward within it is warned of rough sea on her lane ahead, and looks again at once.", "steps": [0, 6, 9, 12]},
         {"name": "radarAtPort", "label": "Radar stands at", "about": "0 at the colony's homes, as in the game; 1 at each lane's own home port, as if a colony stood beside every port.", "steps": [0, 1]},
         {"name": "warningHours", "label": "Warning reads ahead", "about": "How many hours ahead a radar warning reads the sea on a ship's lane within its reach: the radar shows the weather now, the station's forecast the hours after.", "steps": [2, 6, 12, 24]}
+      ]
+    },
+    {
+      "name": "world-war",
+      "title": "a save's World War fought again from its start",
+      "inputs": ["{python}", "scripts/war-replay.py", "inputs"],
+      "build": ["dotnet", "build", "tools/WarReplay/WarReplay.csproj", "--nologo", "-v", "q"],
+      "runner": ["dotnet", "tools/WarReplay/bin/net10.0/WarReplay.dll"],
+      "place": "town",
+      "period": "quadrum",
+      "group": "faction",
+      "whole": "war",
+      "figures": [
+        {"name": "byLand", "label": "Fronts by land", "about": "1: two towns face each other only where their land touches, or across a few steps of nobody's land (TE17); 0: by distance alone, as the game does now.", "steps": [0, 1]},
+        {"name": "frontWildSteps", "label": "Wild land between fronts", "about": "How many steps of nobody's land two towns' land may face each other across.", "steps": [0, 3, 6, 9, 12]},
+        {"name": "frontTiles", "label": "A front's reach", "about": "How far a town's strength reaches a front, in tiles; by distance alone, also how near two towns must be to face each other.", "steps": [20, 30, 40, 60]},
+        {"name": "fallRatio", "label": "Strength to take a town", "about": "How many times stronger the side against a town must be for it to fall.", "steps": [1.25, 1.5, 2]}
       ]
     }
   ]

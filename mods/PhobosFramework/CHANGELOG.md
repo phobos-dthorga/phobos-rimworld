@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.698.0] - 2026-12-15 - Draft
+
+No setting is new or changed, and nothing in play changes yet. The rules for fronts and tension on land (TE17 of the territories record)
+come first, so the war replay could try them on the owner's World War; the wars read them in a later version.
+
+### For modders
+
+- **For modders: TerritoryRule.Facing says whose land faces whose**: touching, and across a number of steps of nobody's land, for each
+  pair of towns and each pair of factions. WorldWarRule.Fronts takes a faces test, so a front can be set by land; WarTensionRule gains
+  BorderByLand, with the figures frontWildSteps (20) and borderEdgesFull (60) on WarFigures. WorldTileGroundRule says what a world tile is
+  as ground and what a step onto it costs. The names are not yet promised.
+
 ## [0.697.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Signals and Society 0.484.0 lets enemies bluff your air defence with it.

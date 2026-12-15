@@ -151,20 +151,6 @@ public static class Territory
             }
         }
     }
-
-    // ---- The world's graph, baked once a world (TE11) ----
-
-    /// <summary>
-    /// How much a tile's hills add to its movement difficulty: the game's own figures (WorldPathGrid's, which it keeps private), so land is costed as a
-    /// caravan would find it, without the season.
-    /// </summary>
-    internal static float HillCost(Hilliness hills) => hills switch
-    {
-        Hilliness.SmallHills => 0.5f,
-        Hilliness.LargeHills => 1.5f,
-        Hilliness.Mountainous => 3f,
-        _ => 0f,
-    };
 }
 
 /// <summary>
@@ -365,10 +351,8 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
             Tile tile = surface[id];
             bakeOffsets[id] = bakeNeighbours!.Count;
             BiomeDef? biome = tile.PrimaryBiome;
-            if (tile.WaterCovered) bakeGround![id] = TerritoryGround.Water;
-            else if (biome == null || biome.impassable || tile.hilliness == Hilliness.Impassable) bakeGround![id] = TerritoryGround.Impassable;
-            else bakeGround![id] = TerritoryGround.Land;
-            bakeCost![id] = (biome?.movementDifficulty ?? 1f) + Territory.HillCost(tile.hilliness);
+            bakeGround![id] = WorldTileGroundRule.Ground(tile.WaterCovered, biome == null || biome.impassable, (int)tile.hilliness);
+            bakeCost![id] = WorldTileGroundRule.Cost(biome?.movementDifficulty, (int)tile.hilliness);
             surface.GetTileNeighbors(new PlanetTile(id, surface), beside);
             for (int i = 0; i < beside.Count; i++) bakeNeighbours.Add(beside[i].tileId);
         }

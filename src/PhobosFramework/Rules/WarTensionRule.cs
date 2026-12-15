@@ -30,6 +30,15 @@ public sealed class WarFigures
     /// long border at most 0.09 of 0.3, so a count it is.
     /// </summary>
     public int borderFull = 12;
+    /// <summary>
+    /// Fronts and tension on land (Framework 0.698.0; docs/development/territories.md, TE17): two towns of a war's sides face each other when their
+    /// land touches, or across this many steps or fewer of nobody's land, so wars still find each other across wild land. Tried on the owner's World
+    /// War (PG1, 15 Dec 2026, python scripts/war-replay.py): at the record's first 6, 27 towns faced an enemy as the war began against 121 by distance,
+    /// and border tension summed to a third of today's; at 20, 57 faced, the war took 22 towns against 23 by distance, and tension summed about the same.
+    /// </summary>
+    public int frontWildSteps = 20;
+    /// <summary>TE17: edges of border two factions share (touching, and across <see cref="frontWildSteps"/> of wild land) at which the border part is full.</summary>
+    public int borderEdgesFull = 60;
     /// <summary>Old losses, faded, at which the loss part is full.</summary>
     public float lossFull = 4f;
     /// <summary>Days over which a town lost fades from memory: three years.</summary>
@@ -215,6 +224,13 @@ public static class WarTensionRule
 {
     /// <summary>The border's share, before its weight: facing towns of both sides, full at <see cref="WarFigures.borderFull"/>.</summary>
     public static double Border(int facing, WarFigures f) => f.borderFull <= 0 ? 0.0 : Math.Min(1.0, Math.Max(0, facing) / (double)f.borderFull);
+
+    /// <summary>
+    /// The border's share by land (TE17), before its weight: the edges of border the two factions share, touching and across wild land, full at
+    /// <see cref="WarFigures.borderEdgesFull"/>.
+    /// </summary>
+    public static double BorderByLand(int edges, WarFigures f) =>
+        f.borderEdgesFull <= 0 ? 0.0 : Math.Min(1.0, Math.Max(0, edges) / (double)f.borderEdgesFull);
 
     /// <summary>
     /// Hunger beside plenty's share, before its weight: one side's facing towns in hard times beside the other's not, the hungrier way round. Each

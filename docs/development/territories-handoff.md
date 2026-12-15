@@ -6,7 +6,7 @@ that builds them.
 
 **Status (15 Dec 2026):** territories are designed in full (TE1 to TE17, the owner's seven answers T1 to T7, in
 [territories.md](territories.md)). **Commit (a) is built** (Framework 0.695.0, Signals and Society 0.482.0; the record's "As built" says
-how); **commit (b), fronts and tension on land, is not**, and waits for its replay. **The owner gave the go** (15 Dec 2026: "Create a handoff for another session to get
+how); **commit (b), fronts and tension on land, is not**; its replay is built (Framework 0.698.0, `scripts/war-replay.py`), and its results are in the record's "The war replay". **The owner gave the go** (15 Dec 2026: "Create a handoff for another session to get
 going with building territories, please"): build it, in the two commits below. **Check first** for another session already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`),
 `git log --oneline -20`, and the record's status line.
 

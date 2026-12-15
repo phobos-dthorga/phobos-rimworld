@@ -1,0 +1,408 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text.Json.Nodes;
+using Phobos.Framework.Rules;
+
+namespace Phobos.Tools.WarReplay;
+
+/// <summary>
+/// The war replay (docs/development/territories.md, TE17): a save's World War fought again from its start by the game's own rules
+/// (<see cref="TerritoryRule"/>, <see cref="WorldWarRule"/>, <see cref="WarTensionRule"/>, <see cref="TownKindRule"/>, compiled from src/), for
+/// phobos-modkit's <c>replay</c> command (its docs/replay.md gives the JSON in and out). Standard input: <c>{"figures": {name: value}, "inputs":
+/// history}</c>, the history from <c>python scripts/war-replay.py inputs</c>. Standard output: each town's quadrums, by where it stood in the war.
+/// <para><b>What is the game's and what is ours here.</b> The land, the fronts, the falls, the town kinds and the war's end are the rules' own.
+/// <b>How a quadrum runs</b> mirrors <c>WorldWarKeeper.Turn</c> and <c>Territory.Seeds</c> (src/PhobosRadio/Services/WorldWar/WorldWarKeeper.cs,
+/// src/PhobosFramework/WorldMap/Territory.cs), which are bound to the game and cannot be compiled here: the land is worked out from every town's
+/// holder as the quadrum begins, the fronts weighed on it, the falls made, then each bloc's weariness judged. With <c>mode: "tension"</c> it
+/// answers instead each pair of factions' border part now, by facing towns and by shared edges.</para>
+/// </summary>
+public static class Program
+{
+    static readonly string[] States = { "BehindTheLines", "OnAFront", "Fell", "HeldByTheEnemy" };
+
+    sealed class Town
+    {
+        public int Id, Tile, Owner, Tech, People, Size, Usual;
+        public string Key = "";
+        public double X, Y, Z;
+        public bool Kinded;
+    }
+
+    sealed class Faction
+    {
+        public int Id, Tech;
+        public string Name = "";
+        public bool PermanentEnemy, Humanlike, Player;
+    }
+
+    public static int Main()
+    {
+        JsonNode? root;
+        try
+        {
+            root = JsonNode.Parse(Console.In.ReadToEnd());
+        }
+        catch (System.Text.Json.JsonException error)
+        {
+            Console.Error.WriteLine("The replay's input is not JSON: " + error.Message);
+            return 1;
+        }
+        JsonNode? inputs = root?["inputs"];
+        var territory = new TerritoryFigures();
+        var world = new WorldWarFigures();
+        var wars = new WarFigures();
+        // The territory figures as our Def writes them (PhobosTerritoryRulesDef), over the code's own; the war figures have no Def of their own.
+        foreach (KeyValuePair<string, JsonNode?> set in inputs?["territoryFigures"]?.AsObject() ?? new JsonObject()) Set(territory, set.Key, set.Value!.GetValue<double>());
+        var defaults = Figures(territory, world, wars);
+        defaults["byLand"] = 1;
+        var f = new Dictionary<string, double>(defaults);
+        foreach (KeyValuePair<string, JsonNode?> set in root?["figures"]?.AsObject() ?? new JsonObject())
+        {
+            if (!f.ContainsKey(set.Key))
+            {
+                Console.Error.WriteLine("No figure is named " + set.Key + ". The figures: " + string.Join(", ", defaults.Keys) + ".");
+                return 1;
+            }
+            f[set.Key] = set.Value!.GetValue<double>();
+            foreach (object figures in new object[] { territory, world, wars }) Set(figures, set.Key, f[set.Key]);
+        }
+        var answer = new JsonObject
+        {
+            ["states"] = new JsonArray(States.Select(static s => (JsonNode)s).ToArray()),
+            ["figures"] = Numbers(f),
+            ["defaults"] = Numbers(defaults),
+        };
+        int periods = inputs?["periods"]?.AsArray().Count ?? 0;
+        if (inputs == null || inputs["tiles"] == null)
+        {
+            answer["places"] = new JsonArray();
+            answer["groups"] = new JsonArray();
+            answer["whole"] = new JsonObject { ["values"] = new JsonArray(), ["trends"] = new JsonArray(), ["states"] = new JsonArray() };
+            Console.Out.WriteLine(answer.ToJsonString());
+            return 0;
+        }
+        var world2 = new World(inputs, territory);
+        if ((string?)inputs["mode"] == "tension") Tension(world2, territory, world, wars, answer);
+        else Fight(world2, inputs, periods, f["byLand"] > 0.5, territory, world, wars, answer);
+        Console.Out.WriteLine(answer.ToJsonString());
+        return 0;
+    }
+
+    // ---- The world as the save holds it ----
+
+    sealed class World
+    {
+        public readonly TerritoryGraph Graph;
+        public readonly double TileSize;
+        public readonly List<Town> Towns = new();
+        public readonly List<Town> Homes = new();
+        public readonly Dictionary<int, Faction> Factions = new();
+        public readonly Dictionary<string, int> FactionByRef = new();
+
+        public World(JsonNode inputs, TerritoryFigures territory)
+        {
+            JsonNode tiles = inputs["tiles"]!;
+            int count = tiles["count"]!.GetValue<int>();
+            int[] offsets = Ints(tiles["offsets"]!), neighbours = Ints(tiles["neighbours"]!);
+            byte[] water = Convert.FromBase64String((string)tiles["water"]!), hills = Convert.FromBase64String((string)tiles["hills"]!);
+            byte[] biomeBytes = Convert.FromBase64String((string)tiles["biome"]!);
+            var biomes = inputs["biomes"]!.AsArray().Select(static b => (Difficulty: (float)b!["difficulty"]!.GetValue<double>(), Impassable: b!["impassable"]!.GetValue<bool>())).ToList();
+            var ground = new TerritoryGround[count];
+            var cost = new float[count];
+            for (int t = 0; t < count; t++)
+            {
+                var biome = biomes[BitConverter.ToUInt16(biomeBytes, t * 2)];
+                ground[t] = WorldTileGroundRule.Ground(water[t] != 0, biome.Impassable, hills[t]);
+                cost[t] = WorldTileGroundRule.Cost(biome.Difficulty, hills[t]);
+            }
+            Graph = new TerritoryGraph(offsets, neighbours, cost, ground);
+            TileSize = inputs["tileSize"]!.GetValue<double>();
+            foreach (KeyValuePair<string, JsonNode?> each in inputs["factions"]!.AsObject())
+            {
+                var faction = new Faction
+                {
+                    Id = each.Value!["id"]!.GetValue<int>(), Name = (string)each.Value["name"]!, Tech = each.Value["tech"]!.GetValue<int>(),
+                    PermanentEnemy = each.Value["permanentEnemy"]!.GetValue<bool>(), Humanlike = each.Value["humanlike"]!.GetValue<bool>(),
+                    Player = each.Value["player"]!.GetValue<bool>(),
+                };
+                Factions[faction.Id] = faction;
+                FactionByRef[each.Key] = faction.Id;
+            }
+            int worldSeed = inputs["worldSeed"]!.GetValue<int>();
+            var kinds = inputs["kinds"]!.AsArray().Select(static k => (Choice: new TownKindChoice(k!["minTech"]!.GetValue<int>(), k["maxTech"]!.GetValue<int>(),
+                k["commonality"]!.GetValue<double>(), Array.Empty<string>(), k["size"]!.GetValue<int>()), People: k["people"]!.GetValue<int>())).ToList();
+            var choices = kinds.Select(static k => k.Choice).ToList();
+            foreach (JsonNode? node in inputs["towns"]!.AsArray()) Towns.Add(Place(node!, kinds, choices, worldSeed, true));
+            foreach (JsonNode? node in inputs["homes"]!.AsArray()) Homes.Add(Place(node!, kinds, choices, worldSeed, false));
+        }
+
+        Town Place(JsonNode node, List<(TownKindChoice Choice, int People)> kinds, List<TownKindChoice> choices, int worldSeed, bool drawn)
+        {
+            var c = node["centre"]!.AsArray();
+            var town = new Town
+            {
+                Id = node["id"]!.GetValue<int>(), Key = node["id"]!.GetValue<int>().ToString(System.Globalization.CultureInfo.InvariantCulture),
+                Tile = node["tile"]!.GetValue<int>(), Owner = FactionByRef[(string)node["owner"]!],
+                X = c[0]!.GetValue<double>(), Y = c[1]!.GetValue<double>(), Z = c[2]!.GetValue<double>(),
+            };
+            Faction owner = Factions[town.Owner];
+            town.Tech = owner.Tech;
+            if (!drawn || owner.Player || !owner.Humanlike) return town;
+            // TownKinds.WorkOut, with no plan and no lean of the land: the town's own number among the kinds of its faction's level.
+            int seed = HashCombineInt(town.Id, worldSeed);
+            int at = TownKindRule.Pick(seed, owner.Tech, null, choices, null);
+            if (at < 0) return town;
+            town.Kinded = true;
+            town.Size = kinds[at].Choice.Size;
+            town.Usual = kinds[at].People;
+            town.People = TownKindRule.People(seed, kinds[at].People, null);
+            return town;
+        }
+
+        /// <summary>The game's Gen.HashCombineInt (RimWorld 1.7).</summary>
+        static int HashCombineInt(int seed, int value) => (int)(seed ^ (value + 2654435769u + (seed << 6) + (seed >> 2)));
+
+        static int[] Ints(JsonNode packed)
+        {
+            byte[] bytes = Convert.FromBase64String((string)packed!);
+            var values = new int[bytes.Length / 4];
+            Buffer.BlockCopy(bytes, 0, values, 0, bytes.Length);
+            return values;
+        }
+
+        /// <summary>The game's ApproxDistanceInTiles: the angle between two tile centres over the mean tile size.</summary>
+        public float Apart(Town a, Town b)
+        {
+            double la = Math.Sqrt(a.X * a.X + a.Y * a.Y + a.Z * a.Z), lb = Math.Sqrt(b.X * b.X + b.Y * b.Y + b.Z * b.Z);
+            return (float)(Math.Acos(Math.Clamp((a.X * b.X + a.Y * b.Y + a.Z * b.Z) / (la * lb), -1, 1)) / TileSize);
+        }
+
+        /// <summary>
+        /// The land now (Territory.Seeds): every town with a kind, held by its holder, and the colony's homes and outposts at a home's reach. The seed
+        /// index of each town, or -1 for one that holds no land.
+        /// </summary>
+        public TerritoryMap Land(int[] holders, TerritoryFigures f, int[] seedOfTown)
+        {
+            var seeds = new List<TerritorySeed>();
+            for (int i = 0; i < Towns.Count; i++)
+            {
+                Town town = Towns[i];
+                seedOfTown[i] = -1;
+                if (!town.Kinded) continue;
+                seedOfTown[i] = seeds.Count;
+                seeds.Add(new TerritorySeed(town.Tile, holders[i], town.Owner, town.Id, TerritoryRule.Reach(town.Size, town.People, town.Usual, f)));
+            }
+            foreach (Town home in Homes) seeds.Add(new TerritorySeed(home.Tile, home.Owner, home.Owner, home.Id, f.homeReach));
+            return TerritoryRule.Spread(Graph, seeds, f);
+        }
+    }
+
+    // ---- The war fought again ----
+
+    static void Fight(World world, JsonNode inputs, int periods, bool byLand, TerritoryFigures territory, WorldWarFigures w, WarFigures wars, JsonObject answer)
+    {
+        JsonNode war = inputs["war"]!;
+        var side = new Dictionary<int, int>();
+        foreach (JsonNode? member in war["first"]!["members"]!.AsArray()) side[world.FactionByRef[(string)member!]] = 1;
+        foreach (JsonNode? member in war["second"]!["members"]!.AsArray()) side[world.FactionByRef[(string)member!]] = 2;
+        var starting1 = war["first"]!["startingTowns"]!.AsArray().Select(static t => t!.GetValue<int>()).ToHashSet();
+        var starting2 = war["second"]!["startingTowns"]!.AsArray().Select(static t => t!.GetValue<int>()).ToHashSet();
+        int SideOf(int faction) => side.TryGetValue(faction, out int s) ? s : 0;
+        List<Town> towns = world.Towns;
+        var index = new Dictionary<int, int>();
+        for (int i = 0; i < towns.Count; i++) index[towns[i].Id] = i;
+        // Both runs start where the war began: every town held by its owner.
+        var holders = towns.Select(static t => t.Owner).ToArray();
+        var seedOfTown = new int[towns.Count];
+        var placeStates = towns.Select(_ => new JsonNode?[periods]).ToArray();
+        var placeValues = towns.Select(_ => new JsonNode?[periods]).ToArray();
+        var placeTrends = towns.Select(_ => new JsonNode?[periods]).ToArray();
+        var wholeValues = new JsonNode?[periods];
+        var wholeTrends = new JsonNode?[periods];
+        var wholeStates = new JsonNode?[periods];
+        var series = new Dictionary<string, JsonNode?[]>();
+        foreach (string name in new[] { "towns on fronts", "falls", "held by the enemy", "pairs facing" }) series[name] = new JsonNode?[periods];
+        int realOccupied = war["realOccupied"]?.GetValue<int>() ?? 0;
+        int lastMoved = 0;
+        string ended = "goes on";
+        int? endedAt = null;
+        for (int q = 0; q < periods; q++)
+        {
+            TerritoryMap land = world.Land(holders, territory, seedOfTown);
+            TerritoryFacing? facing = byLand ? TerritoryRule.Facing(world.Graph, land, wars.frontWildSteps) : null;
+            var sided = new List<int>();
+            var fronts = new List<FrontTown>();
+            for (int i = 0; i < towns.Count; i++)
+            {
+                int s = SideOf(holders[i]);
+                if (s == 0) continue;
+                sided.Add(i);
+                fronts.Add(new FrontTown(s, holders[i], WorldWarRule.TownStrength(towns[i].People, world.Factions[holders[i]].Tech, 0, w), false));
+            }
+            var held = new List<FrontFall>();
+            List<FrontFall> falls = WorldWarRule.Fronts(fronts, (a, b) => world.Apart(towns[sided[a]], towns[sided[b]]), static _ => 0f, w, out int onFronts, held,
+                facing == null ? null : (a, b) => seedOfTown[sided[a]] >= 0 && seedOfTown[sided[b]] >= 0 && facing.Faces(seedOfTown[sided[a]], seedOfTown[sided[b]]));
+            var fell = new HashSet<int>();
+            foreach (FrontFall fall in falls)
+            {
+                int i = sided[fall.Town];
+                // Taken back by its owner's own side, it is its owner's again; taken by the other, the taker holds it (WorldWarKeeper.Fronts).
+                holders[i] = SideOf(towns[i].Owner) == SideOf(fall.Taker) ? towns[i].Owner : fall.Taker;
+                fell.Add(i);
+            }
+            foreach (FrontFall each in falls.Concat(held))
+            {
+                int i = sided[each.Town];
+                placeValues[i][q] = Math.Round(each.Attack, 1);
+                placeTrends[i][q] = Math.Round(each.Defence, 1);
+            }
+            var onFront = new HashSet<int>(falls.Concat(held).Select(each => sided[each.Town]));
+            int enemyHeld = 0;
+            for (int i = 0; i < towns.Count; i++)
+            {
+                bool byEnemy = holders[i] != towns[i].Owner && SideOf(holders[i]) != SideOf(towns[i].Owner);
+                if (byEnemy) enemyHeld++;
+                placeStates[i][q] = fell.Contains(i) ? 2 : byEnemy ? 3 : onFront.Contains(i) ? 1 : 0;
+            }
+            if (falls.Count > 0) lastMoved = q;
+            series["towns on fronts"][q] = onFronts;
+            series["falls"][q] = falls.Count;
+            series["held by the enemy"][q] = enemyHeld;
+            series["pairs facing"][q] = facing?.Seeds.Count ?? 0;
+            wholeValues[q] = enemyHeld;
+            wholeTrends[q] = realOccupied;
+            wholeStates[q] = falls.Count > 0 ? 2 : onFronts > 0 ? 1 : 0;
+            // The war's end (WorldWarKeeper.Measure): each bloc's starting towns lost, a starting town gone from the map counted lost.
+            BlocWeariness first = Weariness(starting1, starting2, 1, 2), second = Weariness(starting2, starting1, 2, 1);
+            WorldWarEnd end = WorldWarRule.End(first, second, q - lastMoved, w);
+            if (end != WorldWarEnd.None)
+            {
+                ended = end switch { WorldWarEnd.FirstWins => "the first bloc won", WorldWarEnd.SecondWins => "the second bloc won", _ => "a ceasefire" };
+                endedAt = q;
+                break;
+            }
+        }
+        answer["outcome"] = new JsonObject { ["words"] = endedAt is int at ? ended + " after " + (at + 1) + " quadrums" : ended, ["quadrum"] = endedAt };
+
+        BlocWeariness Weariness(HashSet<int> own, HashSet<int> other, int ownSide, int otherSide)
+        {
+            int lost = own.Count(id => !index.TryGetValue(id, out int i) || SideOf(holders[i]) == otherSide);
+            int taken = other.Count(id => index.TryGetValue(id, out int i) && SideOf(holders[i]) == ownSide);
+            return new BlocWeariness(WorldWarRule.Share(lost, own.Count), 0, WorldWarRule.Share(taken, other.Count));
+        }
+
+        var places = new JsonArray();
+        var groups = new Dictionary<int, (int[] Held, int[] Front, int[] Fell, int[] All)>();
+        for (int i = 0; i < towns.Count; i++)
+        {
+            if (SideOf(towns[i].Owner) == 0) continue;
+            places.Add(new JsonObject
+            {
+                ["key"] = towns[i].Key, ["values"] = new JsonArray(placeValues[i]), ["trends"] = new JsonArray(placeTrends[i]),
+                ["states"] = new JsonArray(placeStates[i]),
+            });
+            if (!groups.TryGetValue(towns[i].Owner, out var g)) groups[towns[i].Owner] = g = (new int[periods], new int[periods], new int[periods], new int[periods]);
+            for (int q = 0; q < periods; q++)
+            {
+                if (placeStates[i][q] is not JsonNode state) continue;
+                int value = state.GetValue<int>();
+                g.All[q]++;
+                if (value == 3) g.Held[q]++;
+                else if (value == 2) g.Fell[q]++;
+                else if (value == 1) g.Front[q]++;
+            }
+        }
+        answer["places"] = places;
+        answer["groups"] = new JsonArray(groups.OrderBy(static g => g.Key).Select(g => (JsonNode)new JsonObject
+        {
+            ["key"] = g.Key.ToString(System.Globalization.CultureInfo.InvariantCulture), ["name"] = world.Factions[g.Key].Name,
+            ["values"] = new JsonArray(Enumerable.Range(0, periods).Select(q => q > (endedAt ?? periods) ? null : (JsonNode)g.Value.Held[q]).ToArray()),
+            ["trends"] = new JsonArray(Enumerable.Range(0, periods).Select(q => q > (endedAt ?? periods) ? null : (JsonNode)g.Value.Front[q]).ToArray()),
+            ["states"] = new JsonArray(Enumerable.Range(0, periods).Select(q => q > (endedAt ?? periods) ? null
+                : (JsonNode)(g.Value.Fell[q] > 0 ? 2 : g.Value.Held[q] > 0 ? 3 : g.Value.Front[q] > 0 ? 1 : 0)).ToArray()),
+        }).ToArray());
+        var seriesObject = new JsonObject();
+        foreach (KeyValuePair<string, JsonNode?[]> each in series) seriesObject[each.Key] = new JsonArray(each.Value);
+        answer["whole"] = new JsonObject
+        {
+            ["values"] = new JsonArray(wholeValues), ["trends"] = new JsonArray(wholeTrends), ["states"] = new JsonArray(wholeStates), ["series"] = seriesObject,
+        };
+    }
+
+    // ---- Tension's border part now ----
+
+    /// <summary>
+    /// Each pair of factions' border part now, both ways (WarTensions.Measure's border, and TE17's): the towns of either within a front's reach of the
+    /// other's, full at borderFull; and the edges of border they share, touching and across wild land, full at borderEdgesFull. Pairs are those
+    /// WarTensions may weigh, as near as the save says: two factions of people, neither a permanent enemy nor the colony's client with it.
+    /// </summary>
+    static void Tension(World world, TerritoryFigures territory, WorldWarFigures w, WarFigures wars, JsonObject answer)
+    {
+        List<Town> towns = world.Towns;
+        var holders = towns.Select(static t => t.Owner).ToArray();
+        var seedOfTown = new int[towns.Count];
+        TerritoryMap land = world.Land(holders, territory, seedOfTown);
+        TerritoryFacing facing = TerritoryRule.Facing(world.Graph, land, wars.frontWildSteps);
+        bool May(int faction) => world.Factions[faction] is { Humanlike: true, PermanentEnemy: false };
+        var near = new Dictionary<(int, int), (HashSet<int> A, HashSet<int> B)>();
+        for (int i = 0; i < towns.Count; i++)
+        for (int j = i + 1; j < towns.Count; j++)
+        {
+            int x = towns[i].Owner, y = towns[j].Owner;
+            if (x == y || !May(x) || !May(y) || world.Apart(towns[i], towns[j]) >= w.frontTiles) continue;
+            var key = x < y ? (x, y) : (y, x);
+            if (!near.TryGetValue(key, out var pair)) near[key] = pair = (new HashSet<int>(), new HashSet<int>());
+            (x < y ? pair.A : pair.B).Add(i);
+            (x < y ? pair.B : pair.A).Add(j);
+        }
+        var keys = new HashSet<(int, int)>(near.Keys);
+        foreach ((int a, int b) in facing.Holders.Keys)
+            if (world.Factions.ContainsKey(a) && world.Factions.ContainsKey(b) && May(a) && May(b)) keys.Add((a, b));
+        var pairs = keys.Select(key =>
+        {
+            int count = near.TryGetValue(key, out var pair) ? pair.A.Count + pair.B.Count : 0;
+            int edges = facing.BorderOf(key.Item1, key.Item2);
+            return (Key: key, Facing: count, Edges: edges, Old: wars.borderWeight * WarTensionRule.Border(count, wars), New: wars.borderWeight * WarTensionRule.BorderByLand(edges, wars));
+        }).OrderByDescending(static p => Math.Max(p.Old, p.New)).ThenBy(static p => p.Key).ToList();
+        answer["borderWeight"] = wars.borderWeight;
+        answer["borderFull"] = wars.borderFull;
+        answer["borderEdgesFull"] = wars.borderEdgesFull;
+        answer["pairs"] = new JsonArray(pairs.Select(p => (JsonNode)new JsonObject
+        {
+            ["a"] = world.Factions[p.Key.Item1].Name, ["b"] = world.Factions[p.Key.Item2].Name, ["facing"] = p.Facing, ["edges"] = p.Edges,
+            ["old"] = Math.Round(p.Old, 4), ["new"] = Math.Round(p.New, 4),
+        }).ToArray());
+        answer["places"] = new JsonArray();
+        answer["groups"] = new JsonArray();
+        answer["whole"] = new JsonObject { ["values"] = new JsonArray(), ["trends"] = new JsonArray(), ["states"] = new JsonArray() };
+    }
+
+    // ---- Figures by name ----
+
+    /// <summary>Every number field of the three figure sets, by its name, the first set's where two share one.</summary>
+    static Dictionary<string, double> Figures(params object[] sets)
+    {
+        var all = new Dictionary<string, double>(StringComparer.Ordinal);
+        foreach (object set in sets)
+            foreach (FieldInfo field in set.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+                if ((field.FieldType == typeof(float) || field.FieldType == typeof(int)) && !all.ContainsKey(field.Name))
+                    all[field.Name] = Convert.ToDouble(field.GetValue(set), System.Globalization.CultureInfo.InvariantCulture);
+        return all;
+    }
+
+    static void Set(object set, string name, double value)
+    {
+        FieldInfo? field = set.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance);
+        if (field?.FieldType == typeof(float)) field.SetValue(set, (float)value);
+        else if (field?.FieldType == typeof(int)) field.SetValue(set, (int)Math.Round(value));
+    }
+
+    static JsonObject Numbers(Dictionary<string, double> figures)
+    {
+        var o = new JsonObject();
+        foreach (KeyValuePair<string, double> pair in figures) o[pair.Key] = pair.Value;
+        return o;
+    }
+}

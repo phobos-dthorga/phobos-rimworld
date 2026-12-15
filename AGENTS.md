@@ -112,6 +112,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | How long the game takes to start | `python scripts/startup-impact.py` |
 | What the living economy's figures would have made of a save's whole past, and what a changed figure would | `python scripts/economy-replay.py` (`--set`, `--sweep`) |
 | What the sea would have done to coasters near home over a save's past (held in port, turned back, caught out), and what a changed look or limit would | `python scripts/sea-replay.py` (`totals --set`, `--sweep`, `--region`) |
+| What a save's World War would do fought again from its start, fronts by distance or by land, and each pair's border tension both ways | `python scripts/war-replay.py` (`totals`, `tension`, `--set`, `--sweep`) |
 | Which mods are ready for a game version | `python scripts/version-readiness.py` |
 | The settings the owner plays with | `python scripts/mod-settings.py` |
 | The modders' reference site; types with no summary | `python scripts/reference-site.py` |

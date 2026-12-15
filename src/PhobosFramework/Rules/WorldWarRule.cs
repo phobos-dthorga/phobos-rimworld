@@ -151,8 +151,12 @@ public static class WorldWarRule
     /// Where given, filled with every town on a front that held this quadrum, with the attack and defence that decided it and no taker (-1): what a
     /// siege is measured from (WA4, Framework 0.668.0).
     /// </param>
+    /// <param name="faces">
+    /// Where given (TE17, Framework 0.698.0), whether two towns of the list face each other by their land: a town is on a front only where it faces a
+    /// town of the other bloc, at any distance, and strength still reaches it by distance as before. Null keeps the front by distance alone.
+    /// </param>
     public static List<FrontFall> Fronts(IReadOnlyList<FrontTown> towns, Func<int, int, float> tilesApart, Func<int, float> winter, WorldWarFigures f, out int fronts,
-        List<FrontFall>? held = null)
+        List<FrontFall>? held = null, Func<int, int, bool>? faces = null)
     {
         var falls = new List<FrontFall>();
         var brought = new Dictionary<int, double>();
@@ -167,13 +171,15 @@ public static class WorldWarRule
             for (int u = 0; u < towns.Count; u++)
             {
                 if (u == t || towns[u].Side == 0) continue;
+                bool enemy = towns[u].Side != town.Side;
+                bool facing = enemy && faces != null && faces(t, u);
                 float apart = tilesApart(t, u);
-                if (apart >= f.frontTiles) continue;
+                if (apart >= f.frontTiles && !facing) continue;
                 double help = towns[u].Strength * Reach(apart, f);
-                if (towns[u].Side == town.Side) defence += help;
+                if (!enemy) defence += help;
                 else
                 {
-                    front = true;
+                    if (faces == null || facing) front = true;
                     attack += help;
                     brought[towns[u].Holder] = (brought.TryGetValue(towns[u].Holder, out double had) ? had : 0) + help;
                 }

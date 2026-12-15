@@ -2,7 +2,8 @@
 
 **Status (15 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
 button, the inspect line, the news and the service, [as built](#as-built-framework-06950). Part (b), fronts and tension on land (TE17), is not
-built yet: it waits for the replay of the owner's past wars. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
+built yet: [the war replay](#the-war-replay-15-dec-2026) that was to come first is built (Framework 0.698.0, with TE17's rules, which nothing
+in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
 it afterwards.
 
@@ -71,7 +72,7 @@ Read in the decompiled copy kept in `.local/` (RimPacts 1.7, 13 Dec 2026), and d
 | TE14 | **What reads it in this slice** [O, card T5]: the picture, the inspect line, the news and the service, and **fronts and tension too** (TE17). Passage keeps waiting for its own step. | [O] |
 | TE15 | **RimPacts.** With RimPacts active, nothing is worked out and the button is not shown; its own overlay is the player's. Moving off RimPacts carries nothing (territory is worked out, TE10), and ours starts at the next load. | [A] |
 | TE16 | **For other games** [the shared rule "build for every game from the start"]. The rule is a graph's: nodes, neighbours, a cost per node and seeds with a budget. A next game supplies its own graph (a region map, a sector grid) and seeds; only the draw layer and the hooks of TE10 are RimWorld's. | [A] |
-| TE17 | **Fronts and tension on land** [O, card T5; the figures A]. **Fronts:** two towns of a war's two sides face each other when their land touches, **or across 6 steps or fewer of nobody's land**, so wars still find each other across wild land (with bounded reach, land touches only where towns stand within about 8 to 16 steps, far fewer than today's 40 tiles). A town's strength still reaches its side's fronts by distance, as now. **Tension's Border part** counts the length of the two factions' shared border (touching edges, and edges across the same 6 steps of wild land) in place of facing towns, full at 60 edges, still worth up to 0.3. Every figure is in `WarFigures`, for tuning in play; `sea-replay.py`-style replays of a save's past wars are the way to see what the change does before it ships. | [O]; the figures [A] |
+| TE17 | **Fronts and tension on land** [O, card T5; the figures A]. **Fronts:** two towns of a war's two sides face each other when their land touches, **or across 20 steps or fewer of nobody's land** (6 in the first design; [the war replay](#the-war-replay-15-dec-2026) moved it), so wars still find each other across wild land (with bounded reach, land touches only where towns stand within about 8 to 16 steps, far fewer than today's 40 tiles). A town's strength still reaches its side's fronts by distance, as now. **Tension's Border part** counts the length of the two factions' shared border (touching edges, and edges across the same 6 steps of wild land) in place of facing towns, full at 60 edges, still worth up to 0.3. Every figure is in `WarFigures`, for tuning in play; `sea-replay.py`-style replays of a save's past wars are the way to see what the change does before it ships. | [O]; the figures [A] |
 
 ## Cost [A]
 
@@ -168,6 +169,65 @@ Part (a), 15 Dec 2026. What differs from the rows above, and the choices the bui
 **Still owed:** the count of held tiles on the owner's world (the record's estimate is 40,000 to 60,000; the seen note `world.territory-worked-out`
 gives it in play), and the recording before and after with `perf.py`, on the owner's word.
 
+## The war replay (15 Dec 2026)
+
+`python scripts/war-replay.py` (tools/WarReplay, phobos-modkit's `replay`) fights the owner's World War again from its start, through the
+real rules: each quadrum the land is worked out (`TerritoryRule.Spread`), the fronts weighed (`WorldWarRule.Fronts`, by distance or by land
+through `TerritoryRule.Facing`), the falls made, and the war's end judged, as `WorldWarKeeper.Turn` does. `tension` gives each pair's border
+part now, both ways. Built in Framework 0.698.0 with TE17's rules, which the game does not read yet. **A replay shows what a rule does with a
+history, never that it works in play.**
+
+**Read this first.**
+
+- **It fights the war again; it does not retell it.** The save (PG1) keeps each bloc's starting towns, the tick the war began (Jugust 5513)
+  and who holds what now (156 towns held by the enemy), but not the 27 quadrums between: RimPacts fought nearly all of them, and the losses
+  it carried over all bear one tick. So both runs start from every town held by its owner and fight 27 quadrums, and the war as it stands
+  is only a rough guide.
+- **Left out**: towns founded or razed since the war began, booms and hard times (every town is neither), winter, client states' own head
+  counts, other mods' town plans and the land's lean on sizes (each town's kind is drawn by `TownKindRule` from its own number), and the
+  colony, whose homes hold land but are never fronts. In the tension report, a pair is any two factions of people that are not permanent
+  enemies, each counted by its owner's towns, not its holder's; the game also leaves out a client with its patron.
+- **Both runs settle after three quadrums and never move again**: with nothing changing between quadrums, a front that holds once holds for
+  good. In the game the economy's verdicts (a boom at 1.15, hard times at 0.8) and winter are what move a still front.
+
+**The fronts** (469 towns of the two blocs; the figure swept is `frontWildSteps`):
+
+| Fronts | Towns on a front, first quadrum | Once settled | Towns changing hands in 27 quadrums | Pairs of towns facing |
+| --- | --- | --- | --- | --- |
+| By distance, 40 tiles (now) | 121 | 80 | 23 | |
+| By land, touching only | 5 | 0 | 3 | 115 |
+| By land, across 3 steps of wild land | 15 | 2 | 7 | 168 |
+| By land, across 6 (the first design) | 27 | 6 | 12 | 240 |
+| By land, across 9 | 33 | 7 | 17 | 320 |
+| By land, across 12 | 34 | 7 | 17 | 406 |
+| **By land, across 20 (chosen)** | **57** | **26** | **22** | 725 |
+| By land, across 30 | 99 | 63 | 22 | 1,182 |
+
+**The border part of tension** (28 pairs meet either way; out of 0.3):
+
+| Border by | Pairs meeting | Border parts summed |
+| --- | --- | --- |
+| Facing towns, full at 12 (now) | 27 | 5.75 |
+| Shared edges across 6 steps, full at 60 (the first design) | 12 | 1.97 |
+| Shared edges across 12 steps, full at 30 | 17 | 4.57 |
+| **Shared edges across 20 steps, full at 60 (chosen)** | **23** | **6.13** |
+| Shared edges across 20 steps, full at 30 | 23 | 6.58 |
+
+**What it says** [A]:
+
+- **The first design's 6 steps nearly stops the wars.** With bounded reach a town's land ends 4 to 8 steps out, and the median town stands
+  83 tiles from the nearest enemy town (13 Dec 2026), so at 6 steps a quarter of today's towns face an enemy at the start and the war
+  takes half as many towns; border tension falls to a third, and 15 pairs that quarrel over their border today would not.
+- **20 steps keeps the wars' pace and border tension**: 22 towns taken against 23 by distance, from half as many towns on a front, and
+  border tension summed about as now (6.13 against 5.75), still full at 60 edges. So **`frontWildSteps` is 20** and `borderEdgesFull` stays
+  60 (agent's choice, owner to revise). What changes is where fronts are: along land, not across open sea or impassable mountains, which
+  distance alone crossed.
+- **Neither rule comes near the war as it stands** (156 held by the enemy, against 22 and 23): RimPacts' war moved far faster than ours
+  ever did, as the World War record already found (half its pace at 40 tiles, 13 Dec 2026).
+- **Cost of the facing at 20 steps**: each seed searches the nobody's land within 20 steps of its edge, a few thousand tiles each, so
+  about one to two million steps a working-out on the owner's world, on the worker thread with the rest. To be measured in the recording
+  this record already waits for.
+
 ## What comes next
 
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
@@ -175,5 +235,6 @@ gives it in play), and the recording before and after with `perf.py`, on the own
 2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
 3. **Passage** (slice 7, DS9's last treaty), on this land: what passing through land with and without the treaty does, under the
    storyteller rule, designed with its own cards.
-4. **A replay of past wars on land** before (b) ships: what the owner's save's wars would have done with fronts by land, as
-   `economy-replay.py` does for the economy, so TE17's figures start sensible.
+4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
+   reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
+   and counts tension's Border part by `WarTensionRule.BorderByLand`.

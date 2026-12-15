@@ -127,6 +127,33 @@ public sealed class TerritoryMap
 }
 
 /// <summary>
+/// Which towns' land faces which (Framework 0.698.0; docs/development/territories.md, TE17): for each pair of seeds, the edges where their land
+/// touches, and the edges reached across a few steps of nobody's land. Read-only once made.
+/// </summary>
+public sealed class TerritoryFacing
+{
+    /// <summary>Edges of facing for each pair of seeds by their index, lower first: touching, and the more of the two ways across wild land.</summary>
+    public readonly Dictionary<(int, int), int> Seeds;
+    /// <summary>The same summed by holder, lower holder first, for two different holders only: the border two factions share.</summary>
+    public readonly Dictionary<(int, int), int> Holders;
+
+    public TerritoryFacing(Dictionary<(int, int), int> seeds, Dictionary<(int, int), int> holders)
+    {
+        Seeds = seeds;
+        Holders = holders;
+    }
+
+    /// <summary>The edges of facing between two seeds.</summary>
+    public int Between(int seedA, int seedB) => Seeds.TryGetValue(seedA < seedB ? (seedA, seedB) : (seedB, seedA), out int edges) ? edges : 0;
+
+    /// <summary>Whether two seeds' land faces: touching, or across the wild steps it was worked out for.</summary>
+    public bool Faces(int seedA, int seedB) => seedA != seedB && Between(seedA, seedB) > 0;
+
+    /// <summary>The border two holders share, touching and across wild land.</summary>
+    public int BorderOf(int holderA, int holderB) => Holders.TryGetValue(holderA < holderB ? (holderA, holderB) : (holderB, holderA), out int edges) ? edges : 0;
+}
+
+/// <summary>
 /// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
 /// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
 /// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); small pockets of nobody's land inside one holder's are filled
@@ -308,6 +335,99 @@ public static class TerritoryRule
                 frontier.Add(each.Key);
             }
         }
+    }
+
+    /// <summary>
+    /// Which seeds' land faces which (TE17): every edge between two seeds' land counts, and so does every edge a seed's land reaches across
+    /// <paramref name="wildSteps"/> or fewer nodes of nobody's land (open sea and impassable ground carry nothing). Across wild land each way is
+    /// counted on its own and the pair keeps the more of the two, so a pair's figure does not depend on which was searched first.
+    /// <para>Cost: one pass over the held nodes, then for each seed a search of the nobody's land within <paramref name="wildSteps"/> of its edge,
+    /// marked in one shared array, so nothing is made per seed but its list of nodes. Plain arrays only, so it may run on a worker thread.</para>
+    /// </summary>
+    public static TerritoryFacing Facing(TerritoryGraph graph, TerritoryMap map, int wildSteps)
+    {
+        int count = graph.Count;
+        int[] seedOf = map.SeedOf;
+        var touching = new Dictionary<(int, int), int>();
+        var nodesOf = new List<int>[map.Seeds.Length];
+        for (int s = 0; s < nodesOf.Length; s++) nodesOf[s] = new List<int>();
+        for (int node = 0; node < count; node++)
+        {
+            int s = seedOf[node];
+            if (s < 0) continue;
+            nodesOf[s].Add(node);
+            for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                int t = next < count ? seedOf[next] : -1;
+                // Each edge once, from its lower node.
+                if (next <= node || t < 0 || t == s) continue;
+                var pair = s < t ? (s, t) : (t, s);
+                touching[pair] = touching.TryGetValue(pair, out int had) ? had + 1 : 1;
+            }
+        }
+        var across = new Dictionary<(int From, int To), int>();
+        if (wildSteps > 0)
+        {
+            var mark = new int[count];
+            Array.Fill(mark, -1);
+            var depth = new int[count];
+            var queue = new Queue<int>();
+            for (int s = 0; s < nodesOf.Length; s++)
+            {
+                queue.Clear();
+                foreach (int node in nodesOf[s])
+                    for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+                    {
+                        int wild = graph.Neighbours[i];
+                        if (seedOf[wild] >= 0 || graph.Ground[wild] != TerritoryGround.Land || mark[wild] == s) continue;
+                        mark[wild] = s;
+                        depth[wild] = 1;
+                        queue.Enqueue(wild);
+                    }
+                while (queue.Count > 0)
+                {
+                    int wild = queue.Dequeue();
+                    for (int i = graph.Offsets[wild], end = graph.Offsets[wild + 1]; i < end; i++)
+                    {
+                        int next = graph.Neighbours[i];
+                        int t = seedOf[next];
+                        if (t >= 0)
+                        {
+                            if (t != s) across[(s, t)] = across.TryGetValue((s, t), out int had) ? had + 1 : 1;
+                            continue;
+                        }
+                        if (depth[wild] >= wildSteps || graph.Ground[next] != TerritoryGround.Land || mark[next] == s) continue;
+                        mark[next] = s;
+                        depth[next] = depth[wild] + 1;
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+        }
+        var seeds = new Dictionary<(int, int), int>(touching);
+        foreach (KeyValuePair<(int From, int To), int> each in across)
+        {
+            (int s, int t) = each.Key;
+            if (s > t) continue;
+            int back = across.TryGetValue((t, s), out int other) ? other : 0;
+            seeds[(s, t)] = (seeds.TryGetValue((s, t), out int had) ? had : 0) + Math.Max(each.Value, back);
+        }
+        foreach (KeyValuePair<(int From, int To), int> each in across)
+        {
+            (int s, int t) = each.Key;
+            // A way found only from the higher seed.
+            if (s > t && !across.ContainsKey((t, s))) seeds[(t, s)] = (seeds.TryGetValue((t, s), out int had) ? had : 0) + each.Value;
+        }
+        var holders = new Dictionary<(int, int), int>();
+        foreach (KeyValuePair<(int, int), int> each in seeds)
+        {
+            int a = map.Seeds[each.Key.Item1].Holder, b = map.Seeds[each.Key.Item2].Holder;
+            if (a == b) continue;
+            var pair = a < b ? (a, b) : (b, a);
+            holders[pair] = (holders.TryGetValue(pair, out int had) ? had : 0) + each.Value;
+        }
+        return new TerritoryFacing(seeds, holders);
     }
 
     static TerritoryMap Measure(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds)
