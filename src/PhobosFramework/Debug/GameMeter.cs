@@ -19,7 +19,9 @@ namespace Phobos.Framework.Debug;
 /// <item><c>rimworld.frames</c>: frames drawn while a game is loaded (frames per second, likewise);</item>
 /// <item><c>rimworld.frame.worst</c>: the longest frame since the last reading, in milliseconds;</item>
 /// <item><c>rimworld.speed</c>: the game speed (0 paused, 1 normal, 2 fast, 3 superfast, 4 ultrafast);</item>
-/// <item><c>rimworld.pawns</c> and <c>rimworld.maps</c>: spawned pawns on every map, and maps, counted every 60 frames.</item>
+/// <item><c>rimworld.pawns</c> and <c>rimworld.maps</c>: spawned pawns on every map, and maps, counted every 60 frames;</item>
+/// <item><c>rimworld.map.ms</c>: each map's own milliseconds, by map and by work (Framework 0.725.0, <see cref="GameMeterMaps"/>), timed only
+/// while a tool listens.</item>
 /// </list>
 ///
 /// Cost: one timestamp and a few field writes a frame, from the framework's per-frame update; nothing else runs unless a tool listens,
@@ -48,6 +50,7 @@ public static class GameMeter
             meter.CreateObservableGauge("rimworld.speed", () => Volatile.Read(ref speed), "{speed}", "The game speed, 0 when paused");
             meter.CreateObservableGauge("rimworld.pawns", () => Volatile.Read(ref pawns), "{pawn}", "Spawned pawns on every map");
             meter.CreateObservableGauge("rimworld.maps", () => Volatile.Read(ref maps), "{map}", "Maps");
+            GameMeterMaps.AddTo(meter);
         }
         catch (Exception error)
         {
@@ -63,6 +66,7 @@ public static class GameMeter
         lastFrame = 0;
         lastTick = -1;
         sinceCount = CountEvery;
+        GameMeterMaps.NewGame();
     }
 
     /// <summary>Once a frame while a game is loaded, from the framework's per-frame update.</summary>
@@ -93,6 +97,7 @@ public static class GameMeter
         for (int i = 0; i < all.Count; i++) spawned += all[i].mapPawns.AllPawnsSpawnedCount;
         Volatile.Write(ref pawns, spawned);
         Volatile.Write(ref maps, all.Count);
+        GameMeterMaps.Look();
     }
 
     static void KeepWorst(long took)

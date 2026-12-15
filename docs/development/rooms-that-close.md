@@ -116,6 +116,7 @@ Framework's game meter counts maps without timing each (`GameMeter`: `rimworld.m
 "small beside an ordinary map in the same recording", has no answer yet, and **CB0 stays open**. **Next, by the owner's answer to card `cb0-next` (16 Dec 2026): "Both: the closed recording now, the meter after"**:
 **first a second recording with the cabin closed**, made minutes after on the same save, which `perf.py compare` sets beside these;
 **then the game meter times each map's tick**, which the larger rooms of SB-B and [places that sleep](places-that-sleep.md) need too.
+**The meter's half is built** (Framework 0.725.0): `rimworld.map.ms` gives each map's own milliseconds while a recording listens.
 The closed recording is the owner's to make, saved first.
 
 ## Saves and removal

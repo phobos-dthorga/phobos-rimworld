@@ -20,4 +20,25 @@ public class GameMeterRuleTests
         Assert.Equal(16.5, GameMeterRule.Milliseconds(165_000, 10_000_000), 6);
         Assert.Equal(0.0, GameMeterRule.Milliseconds(5, 0));
     }
+
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(1, false)]
+    [InlineData(GameMeterRule.ThingSampleEvery, true)]
+    [InlineData(GameMeterRule.ThingSampleEvery * 7 + 3, false)]
+    public void ThingsAreTimedOnOneTickInSome(int tick, bool timed) => Assert.Equal(timed, GameMeterRule.IsThingSampleTick(tick));
+
+    [Fact]
+    public void ASampledSumStandsForTheWhole()
+    {
+        Assert.Equal(12.0, GameMeterRule.Scaled(3.0, 4), 6);
+        Assert.Equal(0.0, GameMeterRule.Scaled(3.0, 0));
+    }
+
+    [Theory]
+    [InlineData(3, "Ashfall", "map 3: Ashfall")]
+    [InlineData(3, "  Ashfall ", "map 3: Ashfall")]
+    [InlineData(7, null, "map 7")]
+    [InlineData(7, " ", "map 7")]
+    public void AMapIsNamedByItsIdThenItsPlace(int id, string? place, string tag) => Assert.Equal(tag, GameMeterRule.MapTag(id, place));
 }

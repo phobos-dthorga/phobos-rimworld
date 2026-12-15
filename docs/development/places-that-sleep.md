@@ -1,7 +1,7 @@
 # Places that sleep (16 Dec 2026)
 
-**Status (16 Dec 2026):** design and research only; nothing is built, and nothing is to be built before the owner's go. **The owner
-answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+**Status (16 Dec 2026):** the per-map timer (M1) is built (Framework 0.725.0); the first slice, rest in place, has the owner's go (16 Dec
+2026: "M1 + M4, then build") and is under way; nothing else is built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
 never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
 [below](#what-is-still-to-measure)).
 
@@ -190,7 +190,7 @@ question]; nothing of it is read yet.
 
 | # | Measurement | Needs |
 | --- | --- | --- |
-| M1 | **Each map's own ticking time**, so a recording shows the second map's share | The game meter timing each map, as card `cb0-next` proposes for CB0: one change serves both records |
+| M1 | **Each map's own ticking time**, so a recording shows the second map's share | **Built** (Framework 0.725.0): the game meter's `rimworld.map.ms`, each map's things, two map ticks and frame update, timed only while a recording listens. The kit's `perf.py report` does not show it yet; each recording's index holds it by map |
 | M2 | **A recording on the owner's save with a second map open and nobody there, and one minutes after it has gone**, compared with `perf.py compare` | **The owner's yes before anything attaches to the running game**, and a save first |
 | M3 | How long resting and waking take on the owner's encounter map and on a home-sized map | A debug action of the first slice, on a copy of the owner's save through `game-runs.py` |
 | M4 | Each mod of PS12's list, read | `query-code.py` and each mod's public source, before the build |

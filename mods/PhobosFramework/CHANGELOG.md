@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.725.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Measurement M1 of docs/development/places-that-sleep.md, and the second half of the owner's answer to the
+card cb0-next ("Both: the closed recording now, the meter after"): until now a recording with two maps open could not say what the second
+one cost.
+
+### Added
+
+- **A performance recording now shows what each map costs on its own**: its things' ticks, its two map ticks and its frame update, each
+  in milliseconds a second. Nothing changes in play: the timing goes in only while a recording listens to the game's figures, and comes
+  out when it stops.
+
+### For modders
+
+- For modders: the D'thorga game meter (DThorga.RimWorld) gains the counter rimworld.map.ms, tagged map ("map ID: place") and
+  work (things, pre-tick, post-tick, update); things' ticks are timed on one tick in four and scaled up. New
+  Phobos.Framework.Debug.GameMeterMaps, and in the game-free GameMeterRule: ThingSampleEvery, IsThingSampleTick, Scaled and MapTag.
+  While a tool listens it patches Thing.DoTick, Map.MapPreTick, Map.MapPostTick and Map.MapUpdate with timing only.
+
+### Save compatibility
+
+- Nothing is saved.
+
 ## [0.724.0] - 2026-12-16 - Draft
 
 No setting is new or changed; each hall has a new switch of its own. The owner's answer of 16 Dec 2026 to the card wi-inside-while-running

@@ -1,0 +1,182 @@
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
+using System.Threading;
+using HarmonyLib;
+using Phobos.Framework.Patching;
+using Phobos.Framework.Rules;
+using Verse;
+
+namespace Phobos.Framework.Debug;
+
+/// <summary>
+/// Each map's own time, for tools outside the game (Framework 0.725.0; M1 of docs/development/places-that-sleep.md, and the second half of the
+/// owner's card <c>cb0-next</c>, "the meter after"). Every recording until now held two maps or more and could not say what the second one cost.
+/// One counter, <c>rimworld.map.ms</c>, gives milliseconds spent on each map, tagged <c>map</c> (<see cref="GameMeterRule.MapTag"/>) and
+/// <c>work</c>:
+///
+/// <list type="bullet">
+/// <item><c>things</c>: its things' own ticks (<c>Thing.DoTick</c> on things of that map, held contents included once), timed on one game tick
+/// in <see cref="GameMeterRule.ThingSampleEvery"/> and scaled up to stand for every tick;</item>
+/// <item><c>pre-tick</c> and <c>post-tick</c>: <c>Map.MapPreTick</c> and <c>Map.MapPostTick</c>, the second holding every mod's map
+/// components;</item>
+/// <item><c>update</c>: <c>Map.MapUpdate</c>, once a frame, the drawing of the map in view included.</item>
+/// </list>
+///
+/// A tool shows a counter per second, so each figure reads as milliseconds of that work a second.
+///
+/// <para>Cost: <b>nothing while no tool listens</b>. The patches go in only while a tool reads the counter (looked at every 60 frames, with
+/// <see cref="SwitchedPatch"/>), and come out when it stops: the four methods are left exactly as the game wrote them otherwise. While a
+/// tool listens, every thing's tick pays a prefix and a postfix, and two timestamps on a timed tick; that cost falls inside the recording,
+/// and is the same for every map, so it does not change which map costs more. Nothing is saved.</para>
+/// </summary>
+public static class GameMeterMaps
+{
+    public const string CounterName = "rimworld.map.ms";
+
+    /// <summary>One map's sums, in stopwatch ticks. Written on the main thread only; read by the runtime's own thread.</summary>
+    sealed class Slot
+    {
+        public Map map = null!;
+        public string tag = "";
+        public long things, pre, post, update;
+    }
+
+    static readonly Harmony harmony = new(FrameworkMod.PackageId + ".GameMeterMaps");
+    static readonly SwitchedPatch thingTicks = new(harmony, () => AccessTools.Method("Verse.Thing:DoTick"),
+        prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(ThingStart)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(ThingEnd)));
+    static readonly SwitchedPatch preTicks = new(harmony, () => AccessTools.Method("Verse.Map:MapPreTick"),
+        prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(PreStart)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(PreEnd)));
+    static readonly SwitchedPatch postTicks = new(harmony, () => AccessTools.Method("Verse.Map:MapPostTick"),
+        prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(Start)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(PostEnd)));
+    static readonly SwitchedPatch updates = new(harmony, () => AccessTools.Method("Verse.Map:MapUpdate"),
+        prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(Start)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(UpdateEnd)));
+
+    static ObservableCounter<double>? counter;
+    /// <summary>The slots the runtime's thread reads: replaced whole, never changed in place.</summary>
+    static volatile Slot[] slots = System.Array.Empty<Slot>();
+    /// <summary>Whether this game tick times things' ticks; set at each tick's first map pre-tick.</summary>
+    static bool timingThings;
+    /// <summary>The thing whose tick is being timed now, so a held thing's tick inside it is not counted twice.</summary>
+    static Thing? timing;
+    static int lastTimedTick = -1;
+
+    /// <summary>Adds the counter to the meter, once, as the meter opens.</summary>
+    internal static void AddTo(Meter meter) =>
+        counter = meter.CreateObservableCounter(CounterName, Read, "ms", "Milliseconds of each map's own work: its things, its two map ticks, its frame update");
+
+    /// <summary>Every 60 frames: the patches in while a tool listens, out when none does; the slots kept to the maps there are.</summary>
+    internal static void Look()
+    {
+        bool listening = counter is { Enabled: true };
+        thingTicks.Set(listening);
+        preTicks.Set(listening);
+        postTicks.Set(listening);
+        updates.Set(listening);
+        if (!listening)
+        {
+            if (slots.Length > 0) slots = System.Array.Empty<Slot>();
+            return;
+        }
+        List<Map> maps = Find.Maps;
+        Slot[] now = slots;
+        bool same = now.Length == maps.Count;
+        for (int i = 0; same && i < maps.Count; i++) same = now[i].map == maps[i];
+        if (same) return;
+        var fresh = new Slot[maps.Count];
+        for (int i = 0; i < maps.Count; i++)
+        {
+            Slot? kept = null;
+            foreach (Slot slot in now) if (slot.map == maps[i]) kept = slot;
+            fresh[i] = kept ?? new Slot { map = maps[i], tag = GameMeterRule.MapTag(maps[i].uniqueID, maps[i].Parent?.LabelCap) };
+        }
+        slots = fresh;
+    }
+
+    /// <summary>A new game, or a load: the old maps' sums go with them.</summary>
+    internal static void NewGame()
+    {
+        slots = System.Array.Empty<Slot>();
+        timing = null;
+        lastTimedTick = -1;
+    }
+
+    static Slot? SlotOf(Map? map)
+    {
+        if (map == null) return null;
+        Slot[] now = slots;
+        for (int i = 0; i < now.Length; i++) if (now[i].map == map) return now[i];
+        return null;
+    }
+
+    static IEnumerable<Measurement<double>> Read()
+    {
+        Slot[] now = slots;
+        long frequency = Stopwatch.Frequency;
+        foreach (Slot slot in now)
+        {
+            var map = new KeyValuePair<string, object?>("map", slot.tag);
+            yield return Measure(GameMeterRule.Scaled(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.things), frequency), GameMeterRule.ThingSampleEvery), map, "things");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.pre), frequency), map, "pre-tick");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.post), frequency), map, "post-tick");
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.update), frequency), map, "update");
+        }
+    }
+
+    static Measurement<double> Measure(double ms, KeyValuePair<string, object?> map, string work) =>
+        new(ms, map, new KeyValuePair<string, object?>("work", work));
+
+    // ---- The patches: timing only, never changing what the game does ----
+
+    [HarmonyPriority(Priority.First)]
+    static void Start(out long __state) => __state = Stopwatch.GetTimestamp();
+
+    /// <summary>A map's pre-tick: also decides, once a game tick, whether things' ticks are timed on it.</summary>
+    [HarmonyPriority(Priority.First)]
+    static void PreStart(out long __state)
+    {
+        int tick = Find.TickManager.TicksGame;
+        if (tick != lastTimedTick)
+        {
+            lastTimedTick = tick;
+            timingThings = GameMeterRule.IsThingSampleTick(tick);
+            timing = null;   // a tick that threw last time leaves nothing half-timed
+        }
+        __state = Stopwatch.GetTimestamp();
+    }
+
+    [HarmonyPriority(Priority.Last)]
+    static void PreEnd(Map __instance, long __state) => Add(ref SlotOrNone(__instance).pre, __state);
+    [HarmonyPriority(Priority.Last)]
+    static void PostEnd(Map __instance, long __state) => Add(ref SlotOrNone(__instance).post, __state);
+    [HarmonyPriority(Priority.Last)]
+    static void UpdateEnd(Map __instance, long __state) => Add(ref SlotOrNone(__instance).update, __state);
+
+    [HarmonyPriority(Priority.First)]
+    static void ThingStart(Thing __instance, out long __state)
+    {
+        if (!timingThings || timing != null)
+        {
+            __state = 0;
+            return;
+        }
+        timing = __instance;
+        __state = Stopwatch.GetTimestamp();
+    }
+
+    [HarmonyPriority(Priority.Last)]
+    static void ThingEnd(Thing __instance, long __state)
+    {
+        if (__state == 0 || timing != __instance) return;
+        timing = null;
+        Slot? slot = SlotOf(__instance.Map);
+        if (slot != null) Add(ref slot.things, __state);
+    }
+
+    /// <summary>A map no slot has yet (made since the last look) is timed into a slot nobody reads.</summary>
+    static readonly Slot nowhere = new();
+
+    static Slot SlotOrNone(Map map) => SlotOf(map) ?? nowhere;
+
+    static void Add(ref long sum, long started) => Volatile.Write(ref sum, sum + (Stopwatch.GetTimestamp() - started));
+}
