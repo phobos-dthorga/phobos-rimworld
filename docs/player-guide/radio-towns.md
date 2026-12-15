@@ -66,8 +66,8 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 
 **A large nuclear blast silences towns near it** (within about a quarter of the area its sky darkens): every radio they send on goes
 quiet for one to four days, then comes back, mended as any other. A town you share research or mail with is silent three days at most.
-Towns further off remember seeing the flash. Your relay masts and relay posts nearby are knocked out for a day, or until a caravan
-there uses **Reset the relay**.
+Towns further off remember seeing the flash. Your repeater masts and repeater sites nearby are knocked out for a day, or until a caravan
+there uses **Reset the repeater**.
 
 ### How a town gets a new radio
 
@@ -309,7 +309,7 @@ Settings: **Traders call ahead by radio**, on; **Traders ask for help on the roa
 
 ## Where the radio cannot reach
 
-**Neighbours with no radio, or out of reach, still help, more slowly and in person.** A relay that brings them into reach is quicker and surer.
+**Neighbours with no radio, or out of reach, still help, more slowly and in person.** A repeater that brings them into reach is quicker and surer.
 
 - **Raids**: about one time in three, visitors, or a town within 8 tiles, saw the raiders coming and warn you. Setting: **Travellers and neighbours warn of raids in person** (on).
 - **News**: traders, visitors and travellers tell it, and warn of a hostile town close by. It goes in the Log.

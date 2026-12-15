@@ -285,7 +285,7 @@ plan and a working two-way radio to fly into one.
 - **Its picture comes home** by the fastest there is: microwave, data radio, a power line, or the **HF set it has by itself** (home then needs an HF station with the HF modem). With no way home, the scope keeps the last for 12 hours.
 - **A raid seen far out** comes with a letter that says whether this radar will follow it in, or lose it and when.
 - **It runs by itself.** People on the receiver's tile identify contacts twice as fast.
-- **With Relay masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and raiders may take its generators, dishes and masts.
+- **With Repeater masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and raiders may take its generators, dishes and masts.
 - **With Vanilla Outposts Expanded: Power Grid**, such an outpost that feeds no home can power it.
 
 ### Its job: the air, or the HF bands
@@ -392,7 +392,7 @@ Settings: **Allies resent our jamming**, on; **Other factions find our jammers**
 - **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.
 - **What still gets through**: a radio close to its station, or nearer it than the jammer is, and a strong one.
 - **Jamming has no edge.** It falls off with distance, and walls do not shield from it.
-- **Calls between places fail too**, from a map with a jammer on, or under an aircraft with its pod on. A relay outside it is the way round.
+- **Calls between places fail too**, from a map with a jammer on, or under an aircraft with its pod on. A repeater outside it is the way round.
 - **How to tell**: the radio's reason reads **jamming drowns the signal**.
 - **With The Dead Man's Switch**, jam the call: at its bases an uplink cannot call reinforcements or mortar fire while a Busbar's mast is on radios. **The call goes out once jamming stops**, so destroy the uplink or keep on.
 

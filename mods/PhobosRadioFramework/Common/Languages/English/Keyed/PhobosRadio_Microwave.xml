@@ -21,7 +21,7 @@
   <PhobosRadioMw_ReasonRain>Rain is in the way. It comes back by itself when the rain stops.</PhobosRadioMw_ReasonRain>
   <PhobosRadioMw_ReasonWeak>Too far for dishes of this size.</PhobosRadioMw_ReasonWeak>
   <PhobosRadioMw_ReasonNoSet>Both dishes need a troposcatter set to work past the horizon.</PhobosRadioMw_ReasonNoSet>
-  <PhobosRadioMw_ReasonNoSetPower>A relay mast has not the power for a troposcatter set. Use a relay post or a home.</PhobosRadioMw_ReasonNoSetPower>
+  <PhobosRadioMw_ReasonNoSetPower>A repeater mast has not the power for a troposcatter set. Use a repeater site or a home.</PhobosRadioMw_ReasonNoSetPower>
   <PhobosRadioMw_ReasonNone>Nothing is wrong.</PhobosRadioMw_ReasonNone>
   <PhobosRadioMw_Left>Ready in {TIME}.</PhobosRadioMw_Left>
   <PhobosRadioMw_LinkLost>The microwave link from {PLACE} is gone: the dish at {OTHER} no longer stands.</PhobosRadioMw_LinkLost>
@@ -57,7 +57,7 @@
   <PhobosRadioMw_Fit>Fit a microwave dish</PhobosRadioMw_Fit>
   <PhobosRadioMw_FitDesc>Fit one of the caravan's packed dishes to {PLACE}. A place needs one dish for each place it is joined to, so two to pass calls and data on.</PhobosRadioMw_FitDesc>
   <PhobosRadioMw_FitNone>This caravan carries no packed microwave dish. Uninstall one at home and bring it.</PhobosRadioMw_FitNone>
-  <PhobosRadioMw_FitFull>There is no room for another dish. A relay mast holds {COUNT}; a relay post holds twice that.</PhobosRadioMw_FitFull>
+  <PhobosRadioMw_FitFull>There is no room for another dish. A repeater mast holds {COUNT}; a repeater site holds twice that.</PhobosRadioMw_FitFull>
   <PhobosRadioMw_Fitted>{DISH} fitted at {PLACE}. Aim it from its Microwave links window.</PhobosRadioMw_Fitted>
   <PhobosRadioMw_TakeDown>Take down a dish</PhobosRadioMw_TakeDown>
   <PhobosRadioMw_TakeDownDesc>Take a microwave dish off {PLACE}, packed, into the caravan. A link it is aimed along ends.</PhobosRadioMw_TakeDownDesc>
@@ -70,7 +70,7 @@
   <!-- The window -->
   <PhobosRadioMw_Title>Microwave links: {PLACE}</PhobosRadioMw_Title>
   <PhobosRadioMw_SectionDishes>Dishes here</PhobosRadioMw_SectionDishes>
-  <PhobosRadioMw_NoDishesHome>No dish stands here. Build a microwave dish under open sky, give it power, and aim it at a dish at another home, on a relay mast or at a relay post.</PhobosRadioMw_NoDishesHome>
+  <PhobosRadioMw_NoDishesHome>No dish stands here. Build a microwave dish under open sky, give it power, and aim it at a dish at another home, on a repeater mast or at a repeater site.</PhobosRadioMw_NoDishesHome>
   <PhobosRadioMw_NoDishesAway>No dish is fitted here. Build dishes at home, uninstall them, and send them here with a caravan: one for each place to join, so two to pass calls and data on.</PhobosRadioMw_NoDishesAway>
   <PhobosRadioMw_FreeDish>{DISH} ({METRES} m), not aimed yet</PhobosRadioMw_FreeDish>
   <PhobosRadioMw_Aim>Aim it at...</PhobosRadioMw_Aim>

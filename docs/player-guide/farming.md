@@ -183,7 +183,7 @@ into the field instead. Only straw is chopped: a second product people can eat i
 **Selling the paper, and what towns learn from it** (Signals and Society; the colony gazette)
 
 1. **Read it on the evening air**: when a broadcast evening ends, the newest issue was read on it. The colonist on its front page gets their
-   pride, and every friendly town your stations reach by voice (relays included) learns the issue.
+   pride, and every friendly town your stations reach by voice (repeaters included) learns the issue.
 2. **Subscribers**: a town that heard it may write asking for the paper. Say yes, and each evening an issue is read on the air while your
    radio reaches it, it pays **5 to 15 silver** by its size: to your caravan there, into your account with its people, or owed until one
    of those exists. Each six issues it pays for, its goodwill rises by 1. The Ledger's Gazette page lists them, and stops one.

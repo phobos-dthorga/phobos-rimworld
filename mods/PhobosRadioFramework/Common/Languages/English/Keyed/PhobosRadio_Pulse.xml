@@ -29,10 +29,10 @@
   <PhobosRadioPulse_InspectUnplugged>Off the air: its antennas are unplugged.</PhobosRadioPulse_InspectUnplugged>
 
   <!-- Relays on the world map (PU17). -->
-  <PhobosRadioPulse_RelaysOut>A nuclear blast's pulse knocked out the relay radios at {RELAYS}. Each comes back by itself within a day, or at once when a caravan there resets it.</PhobosRadioPulse_RelaysOut>
-  <PhobosRadioPulse_ResetRelay>Reset the relay</PhobosRadioPulse_ResetRelay>
-  <PhobosRadioPulse_ResetRelayDesc>The relay radio at {RELAY} was knocked out by a nuclear blast's pulse. Switch it off and on again, and check its fuses, to bring it back on the air at once.</PhobosRadioPulse_ResetRelayDesc>
-  <PhobosRadioPulse_RelayReset>The relay at {RELAY} is reset and back on the air.</PhobosRadioPulse_RelayReset>
+  <PhobosRadioPulse_RelaysOut>A nuclear blast's pulse knocked out the repeater radios at {RELAYS}. Each comes back by itself within a day, or at once when a caravan there resets it.</PhobosRadioPulse_RelaysOut>
+  <PhobosRadioPulse_ResetRelay>Reset the repeater</PhobosRadioPulse_ResetRelay>
+  <PhobosRadioPulse_ResetRelayDesc>The repeater radio at {RELAY} was knocked out by a nuclear blast's pulse. Switch it off and on again, and check its fuses, to bring it back on the air at once.</PhobosRadioPulse_ResetRelayDesc>
+  <PhobosRadioPulse_RelayReset>The repeater at {RELAY} is reset and back on the air.</PhobosRadioPulse_RelayReset>
   <PhobosRadioPulse_RelayInspect>Knocked out by a nuclear blast's pulse: back by itself in {TIME}, or at once when a caravan here resets it.</PhobosRadioPulse_RelayInspect>
 
   <!-- Aircraft in flight (UA33, Radio 0.366.0; docs/development/autonomous-aircraft.md). -->

@@ -7,8 +7,8 @@
 
   <WorldObjectDef>
     <defName>PhobosRadio_RelayMast</defName>
-    <label>relay mast</label>
-    <description>A small solar mast with a relay radio, put up by a convoy to pass radio calls on toward home. It stands until it is taken down.</description>
+    <label>repeater mast</label>
+    <description>A small solar mast with a repeater radio, put up by a convoy to pass radio calls on toward home. It stands until it is taken down.</description>
     <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosRelayMast</worldObjectClass>
     <texture>World/WorldObjects/Ambush</texture>
     <expandingIcon>true</expandingIcon>
@@ -23,8 +23,8 @@
 
   <ThingDef>
     <defName>PhobosRadio_RelayUnit</defName>
-    <label>relay radio</label>
-    <description>The relay radio inside a relay mast. It never stands on a map.</description>
+    <label>repeater radio</label>
+    <description>The repeater radio inside a repeater mast. It never stands on a map.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <graphicData>
@@ -57,8 +57,8 @@
        data modem; a test keeps its other figures the same. Fitting it takes the station's data modem's cost and research (Upgrades.xml). -->
   <ThingDef>
     <defName>PhobosRadio_DataRelayUnit</defName>
-    <label>data relay radio</label>
-    <description>The relay radio inside a relay mast, with a data modem. It never stands on a map.</description>
+    <label>data repeater radio</label>
+    <description>The repeater radio inside a repeater mast, with a data modem. It never stands on a map.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <graphicData>

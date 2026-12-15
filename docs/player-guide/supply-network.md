@@ -12,13 +12,13 @@ the radio parts also need **D'thorga Signals and Society**.
 1. **A truck runs supplies only with the route kit fitted** (vehicle workshop). **With nobody aboard, it drives only while its route kit
    works and, with Signals and Society, while home's radio reaches it** (or reached it to set off, if you choose that in the settings).
 2. **Radio between places reaches about 20 world tiles** from a vehicle radio to a station's mast on level ground. **Hills reach further;
-   relays stretch it.** Select a convoy, a relay mast or a relay post on the world map to see its reach as a ring and the convoy's chain home.
-3. **A relay has only two channels**: five convoys talking by turns, or two vehicles driven by radio. **Orders push talk aside.**
+   repeaters stretch it.** Select a convoy, a repeater mast or a repeater site on the world map to see its reach as a ring and the convoy's chain home.
+3. **A repeater has only two channels**: five convoys talking by turns, or two vehicles driven by radio. **Orders push talk aside.**
 4. **A helicopter lifts a cargo net with everything in it**, but only up to what its hook takes today: **on a hot day, or with a heavy
    net, a round waits and says why** rather than strain the hook.
 5. **Two settings to decide**: **Crewless supply runs need radio reach** (all the way, or only to set off and at stops) and **A crewless
    supply truck out of reach** (holds, carries on, or turns back): both in D'thorga Vehicle Systems settings, Remote section. With the
-   Signals and Society, **Relay masts and radar sites wear and can be raided** starts **off**.
+   Signals and Society, **Repeater masts and radar sites wear and can be raided** starts **off**.
 
 ## The example
 
@@ -43,25 +43,25 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 
 ### 3. Radio reach for a crewless truck
 
-- **35 tiles is past one hop**, so the truck needs a relay half way. Any of these passes calls on:
-  - **a relay mast**: a stopped convoy with a radio, 60 steel and 4 components, **Put up a relay mast**;
+- **35 tiles is past one hop**, so the truck needs a repeater half way. Any of these passes calls on:
+  - **a repeater mast**: a stopped convoy with a radio, 60 steel and 4 components, **Put up a repeater mast**;
   - **a truck left standing** at a depot with the **repeater kit** fitted (vehicle workshop);
-  - **a radio relay post**: an outpost from **Create outpost** (120 steel, 8 components, one colonist); a 20 m mast and four channels;
+  - **a radio repeater site**: an outpost from **Create outpost** (120 steel, 8 components, one colonist); a 20 m mast and four channels;
   - **another colony's station** with the **repeater** upgrade, for a call meant for one colony.
-- **The same relays can send books and lessons between your homes**: with a convoy at the mast or post, press **Fit data relay** (15 steel,
+- **The same repeaters can send books and lessons between your homes**: with a convoy at the mast or site, press **Fit data repeater** (15 steel,
   2 components). [How it works](radio-mail.md#between-your-own-homes).
-- **A busy mast can take a second relay radio**: with a convoy there, press **Fit a second relay radio**. It passes calls on twice the
+- **A busy mast can take a second repeater radio**: with a convoy there, press **Fit a second repeater radio**. It passes calls on twice the
   channels, but both radios share the antenna through a combiner, so calls through it reach a little less far.
 - **A radioisotope generator left at a mast makes that up**: with a convoy there carrying a packed one, press **Set up a generator**. Its power drives
   the two radios' amplifiers harder, so calls reach as far as with one radio; they need about 100 W, so a small 150 W generator is enough.
   **Take a generator** brings it back. Raiders who knock a mast down carry its generators off.
-- **Or fit a cavity combiner, which needs no power**: with two relay radios, press **Fit a cavity combiner** (30 steel, 4 components). Each radio
+- **Or fit a cavity combiner, which needs no power**: with two repeater radios, press **Fit a cavity combiner** (30 steel, 4 components). Each radio
   loses half as much in sharing the antenna, so calls reach further with no generator at all; with one there as well, it needs only about 41 W.
 - **A mast with a generator can run a weather station**: press **Fit a weather station** (15 steel, 2 components). Upwind of a home that reaches
   the mast by radio, its readings sharpen that home's forecast, as a friendly town's readings do.
-- **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
+- **Put the repeater on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
-- **With Relay masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay
+- **With Repeater masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the repeater
   mast** (one component), and raiders near their lands may knock it down.
 - **A colonist at the outpost with a hand-held** reaches home through a truck there with the **dual-band radio**, and gets the "in touch"
   mood. **A doctor at home can talk them through tending.**
@@ -81,9 +81,9 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 
 | What you see | Why, and what to do |
 | --- | --- |
-| A truck "waits: with nobody aboard, it sets off only in radio reach of home" | Add a relay, or set **Crewless supply runs need radio reach** to stops only |
+| A truck "waits: with nobody aboard, it sets off only in radio reach of home" | Add a repeater, or set **Crewless supply runs need radio reach** to stops only |
 | A truck waits because "its battery is flat" | Its radio is dead too, so it cannot hear you. It needs a jump-start: from another vehicle, a booster pack, or [a friendly town](journeys.md#help-from-a-friendly-town) it stands at |
-| A convoy's line says a relay "would pass the call on, but every channel there is in use" | Too many convoys on one relay: add another, or a relay post (four channels) |
-| A relay mast's pane says it is worn out | A convoy on its tile: **Service the relay mast** with a component |
+| A convoy's line says a repeater "would pass the call on, but every channel there is in use" | Too many convoys on one repeater: add another, or a repeater site (four channels) |
+| A repeater mast's pane says it is worn out | A convoy on its tile: **Service the repeater mast** with a component |
 | A round waits at a stop with a heavy net | The hook lifts less on a hot day: wait for the cool of the morning, or take some out of the net |
 | The truck leaves with part of its loading list | The colony ran short, or the wait was too short: raise its wait at that stop |

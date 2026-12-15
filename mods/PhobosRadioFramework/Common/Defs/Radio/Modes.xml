@@ -199,7 +199,7 @@
   <Phobos.Radio.ModeDef>
     <defName>PhobosRadio_RadarPicture</defName>
     <label>radar picture</label>
-    <description>A radar's picture sent as tones through any voice line, relays and repeaters included. The clearer the line, the sooner each whole picture is across.</description>
+    <description>A radar's picture sent as tones through any voice line, repeaters included. The clearer the line, the sooner each whole picture is across.</description>
     <bandwidthHz>2400</bandwidthHz>
     <requiredSnrDb>10</requiredSnrDb>
     <dutyCycle>1</dutyCycle>

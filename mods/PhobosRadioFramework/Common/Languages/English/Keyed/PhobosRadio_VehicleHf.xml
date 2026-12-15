@@ -15,7 +15,7 @@
 
   <!-- Calls to other factions from the road (Radio 0.92.0; slice 2) and the air (Radio 0.139.0). -->
   <PhobosRadioConvoyCall_Label>Call a faction</PhobosRadioConvoyCall_Label>
-  <PhobosRadioConvoyCall_Desc>Call a settlement the radios here reach now: an ordinary radio through any relay, or an HF set. The best talker here makes the call. A trader or help is sent to your nearest colony. A first call earns a QSL card, worked from where you are.</PhobosRadioConvoyCall_Desc>
+  <PhobosRadioConvoyCall_Desc>Call a settlement the radios here reach now: an ordinary radio through any repeater, or an HF set. The best talker here makes the call. A trader or help is sent to your nearest colony. A first call earns a QSL card, worked from where you are.</PhobosRadioConvoyCall_Desc>
   <PhobosRadioConvoyCall_NobodyAble>Nobody here can make a call: it needs someone who is up, can talk and can do social work.</PhobosRadioConvoyCall_NobodyAble>
   <PhobosRadioConvoyCall_NoRadio>No radio here works now.</PhobosRadioConvoyCall_NoRadio>
   <!-- A vehicle standing on a map as a small station (Radio 0.139.0, RV6). -->

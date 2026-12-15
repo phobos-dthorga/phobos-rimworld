@@ -19,11 +19,11 @@
 
 | Way | You need | Reaches | Good for |
 | --- | --- | --- | --- |
-| [**Data radio**](#how-fast-data-runs) | A **data modem** on your station | Towns and homes in VHF or UHF reach, through two data relays | Near towns. A book in about an hour |
+| [**Data radio**](#how-fast-data-runs) | A **data modem** on your station | Towns and homes in VHF or UHF reach, through two data repeaters | Near towns. A book in about an hour |
 | [**Satellite**](#by-satellite) | A mail or geostationary satellite, and an antenna for the sky | Towns the satellite also passes over | Far towns, and big things |
 | [**HF**](#by-hf-across-the-planet) | Research **HF data**, and an **HF modem** | Anywhere, when a band is open | Letters. **Nothing over 120 kB** |
 | [**Microwave**](radio-convoys.md#microwave-links) | Dishes at both ends | Your own places | Everything, at once |
-| [**Power line**](power-lines.md) | Only the line | Its ends, and relays on its way | Letters in seconds, books slowly. Nobody overhears it |
+| [**Power line**](power-lines.md) | Only the line | Its ends, and repeaters on its way | Letters in seconds, books slowly. Nobody overhears it |
 | [**By hand**](#mailbags) | A caravan | Anywhere | What is too big for HF |
 
 **Tribes and medieval towns have no radio**, so no mail reaches them.
@@ -249,7 +249,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Market circular** | 6 kB | The best prices among the towns it trades with (itself and up to 4 friendly towns with a trader within 12 tiles): where your goods fetch most, and where things are cheapest, 8 lines each. Every town in it has its prices kept for **Compare prices** | Nothing | Daily; **best every 7 days by itself** |
 | **News** | 2 kB | The weather, their trader, the towns near them (what kind, how far and which way), whom they are at war with | Nothing | Daily |
 | **HF openings** | 3 kB | The next seven days of HF. Both of you need an HF set | Nothing | Daily |
-| **A signal report** | 2 kB | How your best HF station came in there through a day, every 3 hours: strong, readable, weak or not heard, and on which band. When you were best, when you were gone, and what would help: a lower band after dark, a taller mast (under 15 m), more power (under 400 W), quieter machines near your aerial, or the relay that carried you best. Both of you need an HF set | Nothing | Every 7 days |
+| **A signal report** | 2 kB | How your best HF station came in there through a day, every 3 hours: strong, readable, weak or not heard, and on which band. When you were best, when you were gone, and what would help: a lower band after dark, a taller mast (under 15 m), more power (under 400 W), quieter machines near your aerial, or the repeater that carried you best. Both of you need an HF set | Nothing | Every 7 days |
 | **A lead** | 30 kB | Somewhere near you worth a journey, with a sketch map. It becomes a quest | **8 goodwill**, back if they know of nowhere | Every 10 days |
 | **Scanned book** | **24 MB** | A novel, textbook or schematic, printed beside the station | **12 goodwill** | Every 15 days |
 
@@ -293,7 +293,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | The same, **overdue** by 12 hours, or silent a day on the move or three at a halt | When and where last heard | Immediate |
 | A convoy or caravan at a halt | A report each day: road, wounds, fuel, food | Routine; Priority with trouble; Immediate if they cannot go on |
 | Another home | A report each week: people, food, what runs low | Routine; Priority with trouble |
-| A relay with data gear, and a depot or outpost beside it | Only when something is wrong, or after two and a half days of silence | Priority |
+| A repeater with data gear, and a depot or outpost beside it | Only when something is wrong, or after two and a half days of silence | Priority |
 
 - **Overdue does not mean lost.** Their radio may be out of reach or without power.
 - **Set how often** under **Who writes**: trouble only, daily or weekly. Trouble is always written.
@@ -321,8 +321,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Wide data modem** (after it) | Up to 400 kbit/s on a strong signal. Best on the terminal, with four channels side by side | Desk, terminal |
 
 - **Both ends need the same kind.** Industrial towns have the first, spacer towns and the Empire both.
-- **Relays need a data relay**: with a caravan on a relay mast's or post's tile, press **Fit data relay** (15 steel, 2 components). Up to two on the way. A mast with a **second relay radio** takes a modem for each. A station of yours needs the **repeater** and a **data modem**.
-- **The whole way runs at its slowest hop.** Put a relay on a hill half way.
+- **Repeaters need a data repeater**: with a caravan on a repeater mast's or site's tile, press **Fit data repeater** (15 steel, 2 components). Up to two on the way. A mast with a **second repeater radio** takes a modem for each. A station of yours needs the **repeater** and a **data modem**.
+- **The whole way runs at its slowest hop.** Put a repeater on a hill half way.
 - **If the radio falls out of touch**, what has crossed stays across.
 - **At the top speed** a book takes about an hour of game time and a lesson about 3. A weak link can take days.
 
@@ -348,7 +348,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 ### A far ground station
 
-**Make a relay mast or post a second place where satellites pick up and bring down your mail, and pass on calls.** It has passes of its own, and none of your noise.
+**Make a repeater mast or site a second place where satellites pick up and bring down your mail, and pass on calls.** It has passes of its own, and none of your noise.
 
 1. Join it to a home by [microwave links](radio-convoys.md#microwave-links).
 2. At home, uninstall a **sky antenna**, **tracking beam** or **satellite dish**.
@@ -356,11 +356,11 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 - **Where**: far from home along the satellite's path. For a geostationary one, where it stands higher in the sky.
 - **Home still needs a powered station**, and every link on the way must be up.
-- **A call takes two of that relay's channels**, and a mast has only two. Mail takes none.
+- **A call takes two of that repeater's channels**, and a mast has only two. Mail takes none.
 
 ## By HF, across the planet
 
-**Letters cross the world with no satellite and no relays.** They wait for a band to open, then go in seconds.
+**Letters cross the world with no satellite and no repeaters.** They wait for a band to open, then go in seconds.
 
 1. Research **HF data** (after HF radio).
 2. Fit the **HF modem** (15 steel, 3 components) on an **HF station** or **terminal**, or on a **desk** after its all-mode transceiver. It needs an HF antenna.
@@ -378,14 +378,14 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | --- | --- |
 | A friendly town | 20 goodwill, and an HF set |
 | Another home of yours | A powered station |
-| A **relay mast** or **post** | A **mailbox**: a caravan on its tile presses **Fit mailbox** (25 steel, 3 components). It has no HF |
+| A **repeater mast** or **site** | A **mailbox**: a caravan on its tile presses **Fit mailbox** (25 steel, 3 components). It has no HF |
 
 - **The 24 boxes beside each are the hours HF reaches there. Pick one that is open when the others are not.**
 - **A caravan far beyond its radio can stop there** to fetch and leave letters.
 
 ### Along a power line
 
-**A [power line](power-lines.md) is a slow data link too**, 1,200 bits a second at any length, for a home with a transformer, a radar site, a relay on its way and a town that takes your power.
+**A [power line](power-lines.md) is a slow data link too**, 1,200 bits a second at any length, for a home with a transformer, a radar site, a repeater on its way and a town that takes your power.
 
 **An old line hums on HF** where it ends or passes: 3 dB more each year nobody has seen to it, 12 at most. A caravan's **Go over this line** silences it. It never hums with **Power lines wear, and storms bring them down** off.
 

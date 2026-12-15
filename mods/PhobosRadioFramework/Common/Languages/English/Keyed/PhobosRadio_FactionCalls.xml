@@ -7,7 +7,7 @@
   <PhobosRadioCall_MainStation>{SETTLEMENT}, their main station</PhobosRadioCall_MainStation>
   <!-- How the call goes: by {BAND} "HF (20 m)" and {ANTENNA} "Yagi beam". -->
   <PhobosRadioCall_How>on {BAND} with the {ANTENNA}</PhobosRadioCall_How>
-  <PhobosRadioCall_HowRelayed>on {BAND} through relays ({RELAYS})</PhobosRadioCall_HowRelayed>
+  <PhobosRadioCall_HowRelayed>on {BAND} through repeaters ({RELAYS})</PhobosRadioCall_HowRelayed>
   <PhobosRadioCall_HowSatellite>on {BAND} through {SATELLITES}</PhobosRadioCall_HowSatellite>
   <PhobosRadioCall_HowGroundStation>by microwave to {PLACE}, then on {BAND} through {SATELLITES}</PhobosRadioCall_HowGroundStation>
   <PhobosRadioCall_HowSatellitePlain>on {BAND} by satellite</PhobosRadioCall_HowSatellitePlain>

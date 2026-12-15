@@ -145,7 +145,7 @@ the same way; each mod's README lists its own.
 | [Drops and rescue from the air](air-drops-and-rescue.md) | D'thorga Framework, with VF | Parachute drops, allies' supply drops, water drops, the air ambulance |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts, fuel or a mechanic for a gravship, vehicle or convoy that cannot go on |
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
-| [Setting up a supply network](supply-network.md) | D'thorga Framework and Signals and Society, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
+| [Setting up a supply network](supply-network.md) | D'thorga Framework and Signals and Society, with VF | A worked example: depots, supply runs, repeaters and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
 | [Buying from traders](trading.md) | D'thorga Framework, with any of our mods | What the world's traders sell of ours, who sells what, and what is never for sale |
 | [Identity](identity.md) | D'thorga Framework; Signals and Society for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
@@ -174,7 +174,7 @@ the same way; each mod's README lists its own.
 | [Radio](radio.md) | D'thorga Signals and Society | The first station: what to build, noise, antennas and reach |
 | [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
-| [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; relays, microwave links, road cameras |
+| [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Radar, missiles and jamming](radar.md) | D'thorga Signals and Society | Early warning, missile batteries, the over-the-horizon radar, jammers |
 | [Satellites and orbit](radio-satellites.md) | D'thorga Signals and Society | Satellites, antennas for the sky, ships overhead, bouncing off orbit |

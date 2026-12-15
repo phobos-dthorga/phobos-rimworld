@@ -24,8 +24,8 @@
   <PhobosRadioLog_FriendClosest>as close as radio friends get</PhobosRadioLog_FriendClosest>
   <!-- Settlements in reach and the S-meter. -->
   <PhobosRadioLog_BandMode>{BAND} {MODE}</PhobosRadioLog_BandMode>
-  <PhobosRadioLog_ViaOne>via one relay</PhobosRadioLog_ViaOne>
-  <PhobosRadioLog_ViaMany>via {COUNT} relays</PhobosRadioLog_ViaMany>
+  <PhobosRadioLog_ViaOne>via one repeater</PhobosRadioLog_ViaOne>
+  <PhobosRadioLog_ViaMany>via {COUNT} repeaters</PhobosRadioLog_ViaMany>
   <PhobosRadioLog_SentAt>sent at {WATTS} W</PhobosRadioLog_SentAt>
   <PhobosRadioLog_SUnits>S{UNITS}</PhobosRadioLog_SUnits>
   <PhobosRadioLog_SOver>S9+{OVER}</PhobosRadioLog_SOver>

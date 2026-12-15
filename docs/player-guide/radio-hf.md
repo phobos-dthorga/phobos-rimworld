@@ -164,7 +164,7 @@ dev menu's **Nuclear sky blackout over this home** darkens the sky without strik
 **Morse reaches three to four times as far as speech.**
 
 - **Fit the Morse key** to the desk, terminal or HF station, and the **Morse key** fitting to a convoy's vehicle. An **HF manpack** has its own.
-- **It goes straight, not through relays.**
+- **It goes straight, not through repeaters.**
 - **A convoy in touch only by Morse** keeps the mood, and advice closes a quarter of the gap. No lessons or chats.
 - **It carries a whole call to another faction** where speech is too weak. The caller needs a [callsign](radio-people.md#getting-good-at-it) (12 hours on the air), and keys for about half an hour first.
 - **Who listens matters**: whoever has most hours on the air copies the weakest signals.

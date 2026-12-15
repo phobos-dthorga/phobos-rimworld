@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.491.0] - 2026-12-15 - Draft
+
+No setting is new or changed in behaviour; one setting's label changes. The owner's choice, 15 Dec 2026, on Hiddensoul's point that
+"repeater" fits the amateur radio feel better than "relay"; the cards are in docs/development/radio-framework-design.md, "Repeater,
+not relay".
+
+### Changed
+
+- **Relays are now called repeaters, as radio amateurs call them.** A convoy's relay mast is a repeater mast, a relay post is a
+  repeater site, and a data relay is a data repeater, in every label, message, button and the player guide. The setting once called
+  "Relay masts and radar sites wear and can be raided" is now "Repeater masts and radar sites wear and can be raided", and keeps its
+  value.
+
+### Save compatibility
+
+- Safe: only the words change. Masts, sites and everything fitted to them stay as they were in a save.
+
 ## [0.490.0] - 2026-12-15 - Draft
 
 No setting is new or changed. The owner's card on a cavity combiner, 15 Dec 2026 ("Offer a cavity combiner too"; docs/development/rtg-carried.md):

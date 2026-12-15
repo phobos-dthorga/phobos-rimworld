@@ -4,7 +4,7 @@
 
   <!-- Settings -->
   <PhobosRadio_SettingPrisonerCalls>Prisoners can call their people</PhobosRadio_SettingPrisonerCalls>
-  <PhobosRadio_SettingPrisonerCallsDesc>A prisoner from a hostile faction who gets hold of a hand-held (still wearing one from their capture, or one left lying in their room) may call their people for rescue. Only if their radio reaches one of your stations with the repeater upgrade, and that repeater, through your relays, reaches a settlement of theirs. Their people then come for them, sooner than any raid would. If someone is listening on the radio when it happens, you are warned. Off by default: it can bring a raid you never saw coming.</PhobosRadio_SettingPrisonerCallsDesc>
+  <PhobosRadio_SettingPrisonerCallsDesc>A prisoner from a hostile faction who gets hold of a hand-held (still wearing one from their capture, or one left lying in their room) may call their people for rescue. Only if their radio reaches one of your stations with the repeater upgrade, and from there, through your repeaters, reaches a settlement of theirs. Their people then come for them, sooner than any raid would. If someone is listening on the radio when it happens, you are warned. Off by default: it can bring a raid you never saw coming.</PhobosRadio_SettingPrisonerCallsDesc>
 
   <!-- Guests -->
   <PhobosRadioGuest_Going>{GUEST}, a guest from {FACTION}, is going to the radio to call home to {SETTLEMENT}.</PhobosRadioGuest_Going>

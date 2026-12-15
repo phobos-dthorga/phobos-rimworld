@@ -146,7 +146,7 @@
   <ResearchProjectDef>
     <defName>PhobosRadio_HfData</defName>
     <label>HF data</label>
-    <description>Build a modem for HF's narrow channels, so that letters cross the world with no satellite, and small mailboxes for relay masts and posts that hold mail until it can go on.</description>
+    <description>Build a modem for HF's narrow channels, so that letters cross the world with no satellite, and small mailboxes for repeater masts and sites that hold mail until it can go on.</description>
     <baseCost>1200</baseCost>
     <techLevel>Industrial</techLevel>
     <prerequisites>

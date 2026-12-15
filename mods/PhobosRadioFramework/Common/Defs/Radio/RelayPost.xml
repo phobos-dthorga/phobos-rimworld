@@ -10,8 +10,8 @@
 
   <WorldObjectDef ParentName="OutpostBase">
     <defName>PhobosRadio_RelayPost</defName>
-    <label>radio relay post</label>
-    <description>A small staffed post with a tall radio mast, two repeaters and a solar set. While someone keeps it, it passes your convoys' radio calls on toward home: up to four vehicles driven by radio at once, or ten convoys talking by turns. A post on a hill or a mountain reaches much further. It produces nothing.</description>
+    <label>radio repeater site</label>
+    <description>A small staffed site with a tall radio mast, two repeater radios and a solar set. While someone keeps it, it passes your convoys' radio calls on toward home: up to four vehicles driven by radio at once, or ten convoys talking by turns. A site on a hill or a mountain reaches much further. It produces nothing.</description>
     <worldObjectClass>Phobos.Radio.Services.Outpost_PhobosRelayPost</worldObjectClass>
     <expandingIconTexture>Phobos/Radio/World/RelayMast</expandingIconTexture>
     <modExtensions>
@@ -35,8 +35,8 @@
 
   <ThingDef>
     <defName>PhobosRadio_RelayPostUnit</defName>
-    <label>relay post radio</label>
-    <description>The relay radio inside a relay post. It never stands on a map.</description>
+    <label>repeater site radio</label>
+    <description>The repeater radio inside a repeater site. It never stands on a map.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <graphicData>
@@ -69,8 +69,8 @@
   <!-- Radio 0.174.0: the post's radio once a data relay is fitted, as a mast's (Relays.xml). -->
   <ThingDef>
     <defName>PhobosRadio_DataRelayPostUnit</defName>
-    <label>data relay post radio</label>
-    <description>The relay radio inside a relay post, with a data modem. It never stands on a map.</description>
+    <label>data repeater site radio</label>
+    <description>The repeater radio inside a repeater site, with a data modem. It never stands on a map.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <graphicData>

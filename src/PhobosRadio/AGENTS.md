@@ -62,10 +62,15 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
   portability, power draw and siting. Don't hand out kit that physics says is impossible.
 - **Cross-link repeaters and relays as we go** (owner, 28 Nov 2026: "We should be adding the appropriate 'cross-links' between
   repeaters and relays as we go", and "Maybe make it an AGENTS rule too for this mod"). A design record, row or feature that leans on
-  repeaters or relays (reach, channels on a relay, a call reaching a listener) links to the section of
+  repeaters (reach, channels on a repeater, a call reaching a listener) links to the section of
   `docs/development/radio-advice-and-relays.md` that records them and says what it needs from them; in the same change, that record's
-  "Relays" section gains a line linking back. Where a problem is one of reach, **the right repeater, relay or upgrade is the first
+  "Relays" section gains a line linking back. Where a problem is one of reach, **the right repeater or upgrade is the first
   answer, before a setting** (the owner's answer of the same day, on calls nobody hears).
+- **Players read "repeater", never "relay"** (owner, 15 Dec 2026, on Hiddensoul's point that "repeater" is much more fitting of the
+  amateur radio feel). The convoy's mast is a **repeater mast**, the staffed outpost a **repeater site**, the modem fitted there a
+  **data repeater**, and a station's own upgrade stays the **repeater**. **Names a save or a setting holds keep "Relay"**: defNames,
+  C# types, language keys, `radio.relayMastLosses`, texture paths, and dated records such as `radio-advice-and-relays.md`. "Relay"
+  stays right as a verb for a person passing a message on (traffic, as in the Radio Relay League), never for a machine.
 
 - **A feature that needs someone at a radio desk calls the best colonist to one** (owner, 9 Dec 2026: "if a pawn is required to be present
   at a radio station for a particular feature to work, then a request is to be made for the most appropriate pawn as determined by our

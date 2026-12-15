@@ -65,7 +65,7 @@ guide](README.md).
 - **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees from where it is: a sector ahead for the radar,
   close round for the weather radar, all round and far for the early-warning dome. Click a blip or a row to go there.
 - **What it sees is marked on the world map**, as a home's radar contacts are: click one to see which aircraft sees it.
-- **Home sees it too, over the radio.** While the aircraft's radio reaches a home's station, directly or through relays, that home's
+- **Home sees it too, over the radio.** While the aircraft's radio reaches a home's station, directly or through repeaters, that home's
   scope shows what its radar sees. Out of reach, home loses it.
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
@@ -177,7 +177,7 @@ still empties everything at once, people and goods too.
 **Hold station over...** on an aircraft in flight: it flies to a place and circles until its fuel allows only the way home, then
 turns for the nearest colony of yours and says so. **End hold** sends it home at once.
 
-- **Why**: with the **repeater kit** and a radio it is a **flying relay** for your convoys ([radio](radio-convoys.md#how-far-it-reaches)).
+- **Why**: with the **repeater kit** and a radio it is a **flying repeater** for your convoys ([radio](radio-convoys.md#how-far-it-reaches)).
 - It burns as in cruise (a simplification), and the order is refused without the fuel to get there, hold a little and get home.
 
 **Scout round...** is a hold for searching: it circles a **wide ring two tiles out** and, on turning home, says how many enemy

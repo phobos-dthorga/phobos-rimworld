@@ -17,7 +17,7 @@
 
 - **The front panel**: callsign, the time in UTC, grid square, date, and **TX**, the watts into the antenna after the strongest amplifier.
 - **Radio friends**: each colonist's friend, with a bar towards the next stage.
-- **Settlements in reach**, with the band, relays and an **S-meter** (S1 to S9 and beyond, 6 dB each, as IARU Region 1 recommends). Plain mode says a word instead. **Click one** to find it on the world map.
+- **Settlements in reach**, with the band, repeaters and an **S-meter** (S1 to S9 and beyond, 6 dB each, as IARU Region 1 recommends). Plain mode says a word instead. **Click one** to find it on the world map.
 - **Under each, its last 15 days**: [how well you heard them](#how-well-you-heard-them).
 - **The log**: **By day**, coloured by kind (red urgent, amber radio watch, gold cards), or as a **Logbook** in a station log's columns: date, UTC, call, band, mode, report, power, remarks.
 - **The strip above the log** is a picture of time, a row for each kind. **Click a stroke to go to its line.**
@@ -35,7 +35,7 @@
 
 - **The front** is a picture of the station's home, painted from its place: the sky at that hour, its hills, trees and sea.
 - **It carries** its callsign (its prefix from the nearest named place of your world; the digit for how far north), yours, the time in UTC, its real **Maidenhead grid square**, a signal report off its S-meter, and the distance.
-- **Click a card to turn it over**: the band, the mode and the relays.
+- **Click a card to turn it over**: the band, the mode and the repeaters.
 - **Listener cards** come from places that hear you but that you cannot reach.
 
 **A card you hold** is read for recreation and kept on a shelf: a little mood, more from far away.

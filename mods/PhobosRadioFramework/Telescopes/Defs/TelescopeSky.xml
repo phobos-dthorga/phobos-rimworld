@@ -233,7 +233,7 @@
   -->
   <Phobos.Radio.SkySenderDef>
     <defName>PhobosRadio_SenderSubmarineRelay</defName>
-    <label>hidden relay</label>
+    <label>hidden repeater</label>
     <worldObjects>
       <li>IRBM_HeisenbergRelay</li>
     </worldObjects>

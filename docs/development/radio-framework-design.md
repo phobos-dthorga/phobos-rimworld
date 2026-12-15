@@ -353,3 +353,25 @@ The cards as put, the chosen option first:
 4. **"and" or "&"**. **Chosen: "and"** (agent's lean: plainer to search and safe in XML). Also offered: "&".
 5. **How far the rename reaches**. **Chosen: player-facing text** (About, README, settings, in-game text, Workshop page, player guide).
    Also offered: also the living docs; everything that says it, dated records included.
+
+## Repeater, not relay (15 Dec 2026, added after the snapshot)
+
+**The owner's choice: players read "repeater", never "relay"**, on Hiddensoul's point that "repeater" is much more fitting of the
+amateur radio feel the mod aims for. From Signals and Society 0.491.0 the convoy's mast is a **repeater mast**, the staffed outpost a
+**repeater site**, the modem fitted at either a **data repeater**, and a home station's own upgrade is still the **repeater**. As with
+the public name, display text only: defNames, C# types, language keys, the setting `radio.relayMastLosses`, texture paths and dated
+records keep "Relay", so no save or setting changes. The rule is in `src/PhobosRadio/AGENTS.md`.
+
+The cards as put, the chosen option first:
+
+1. **The relay post**. **Chosen: repeater site** (agent's lean: what hams call a staffed or hilltop repeater's home). Also offered:
+   repeater post, repeater station.
+2. **The data relay**. The owner asked for **data repeater in Operator mode and digipeater in Engineer mode**, unless that would
+   confuse. **Agent's lean, which the owner then kept (15 Dec 2026: "Data repeater everywhere is fine, keep it"): data repeater in
+   every mode**, with the fitting's description naming it a digipeater once. The display mode decides how much of the maths is shown and nowhere else changes a name: a name that changes with
+   a setting would differ between the guide, screenshots and two players' bug reports, and a Def's label cannot change with it at
+   all. Also offered: digipeater everywhere.
+3. **"Relay" as a verb for a person passing a message on**. **Chosen: kept** (agent's lean: passing traffic on is real ham usage, as
+   in the Radio Relay League); a machine never relays.
+4. **How far it reaches**. **Chosen: player-facing text and the living docs** (the radio rules and `systems/radio-links.md`); dated
+   records and old changelog entries keep their words. Also offered: players only; everything, code comments included.

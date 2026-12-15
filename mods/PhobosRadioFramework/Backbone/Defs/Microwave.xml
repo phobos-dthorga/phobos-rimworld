@@ -19,7 +19,7 @@
   <ResearchProjectDef>
     <defName>PhobosRadio_Microwave</defName>
     <label>microwave links</label>
-    <description>Two dishes that see each other pass a narrow beam between them, hundreds of times faster than any radio people talk on. A chain of them joins homes, relay masts and relay posts far past the horizon, for calls and for data. Unlocks the microwave dishes.</description>
+    <description>Two dishes that see each other pass a narrow beam between them, hundreds of times faster than any radio people talk on. A chain of them joins homes, repeater masts and repeater sites far past the horizon, for calls and for data. Unlocks the microwave dishes.</description>
     <baseCost>1800</baseCost>
     <techLevel>Industrial</techLevel>
     <prerequisites>
@@ -279,7 +279,7 @@
       <li>DThorga_Antennas</li>
     </tradeTags>
     <label>microwave dish</label>
-    <description>A 60 cm dish on a turning mount, aimed at one other dish: at another of your homes, on a relay mast or at a relay post. Every call and all data between the two places crosses the beam, and a chain of dishes joins places far apart. Needs power and open sky. Pack it up and a caravan can carry it out to a mast or a post, where it needs no power of yours.</description>
+    <description>A 60 cm dish on a turning mount, aimed at one other dish: at another of your homes, on a repeater mast or at a repeater site. Every call and all data between the two places crosses the beam, and a chain of dishes joins places far apart. Needs power and open sky. Pack it up and a caravan can carry it out to a mast or a site, where it needs no power of yours.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Microwave/DishBase</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -343,7 +343,7 @@
       <li>DThorga_Antennas</li>
     </tradeTags>
     <label>large microwave dish</label>
-    <description>A 1.2 m dish on a turning mount. It sends and hears four times as strongly as the 60 cm one, which is what keeps a long link or a 24 GHz one up in the rain. Needs power and open sky. Packed up it is heavy, but a caravan can carry it out to a relay mast or a relay post.</description>
+    <description>A 1.2 m dish on a turning mount. It sends and hears four times as strongly as the 60 cm one, which is what keeps a long link or a 24 GHz one up in the rain. Needs power and open sky. Packed up it is heavy, but a caravan can carry it out to a repeater mast or a repeater site.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Microwave/DishBaseLarge</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -411,7 +411,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeDishTower</defName>
     <label>dish tower</label>
-    <description>A lattice tower under the dish, which then stands twenty metres up and sees farther over the curve of the planet and over hills. It counts only where the dish stands here: on a relay mast or at a relay post, the height is that place's own.</description>
+    <description>A lattice tower under the dish, which then stands twenty metres up and sees farther over the curve of the planet and over hills. It counts only where the dish stands here: on a repeater mast or at a repeater site, the height is that place's own.</description>
     <buildings>
       <li>PhobosRadio_MicrowaveDish</li>
       <li>PhobosRadio_MicrowaveDishLarge</li>
@@ -432,7 +432,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeDishRadio</defName>
     <label>one-watt dish radio</label>
-    <description>A radio ten times as strong behind the dish, on every band it works. It stands up to rain better, runs faster on a long link, and reaches farther where nothing is in the way. It helps what this dish sends: fit one at both ends for both ways. It goes with the dish to a relay mast or a relay post.</description>
+    <description>A radio ten times as strong behind the dish, on every band it works. It stands up to rain better, runs faster on a long link, and reaches farther where nothing is in the way. It helps what this dish sends: fit one at both ends for both ways. It goes with the dish to a repeater mast or a repeater site.</description>
     <buildings>
       <li>PhobosRadio_MicrowaveDish</li>
       <li>PhobosRadio_MicrowaveDishLarge</li>
@@ -453,7 +453,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeTroposcatter</defName>
     <label>troposcatter set</label>
-    <description>A cabinet beside the dish with a strong amplifier and a quiet receiver. The dish can then be aimed just over the horizon at another with a set of its own, and the air high between them turns a little of the beam down: several times farther than by sight, with hills in the way or not, at a few megabits a second. Aimed that way it draws a thousand watts more. It works from a home or a relay post; a relay mast has not the power.</description>
+    <description>A cabinet beside the dish with a strong amplifier and a quiet receiver. The dish can then be aimed just over the horizon at another with a set of its own, and the air high between them turns a little of the beam down: several times farther than by sight, with hills in the way or not, at a few megabits a second. Aimed that way it draws a thousand watts more. It works from a home or a repeater site; a repeater mast has not the power.</description>
     <buildings>
       <li>PhobosRadio_MicrowaveDishLarge</li>
     </buildings>
@@ -474,7 +474,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeDishLaser</defName>
     <label>laser head</label>
-    <description>A laser and its telescope on the dish's head, beside its radio. With one at both ends of a link, the link runs on light while the two see each other through clear air: ten gigabits a second, some thirty times the fastest microwave band. Rain, snow, fog, blown sand and smoke stop light, and the link goes back to its radio by itself until they clear. It draws 60 W, and goes with the dish to a relay mast or a relay post.</description>
+    <description>A laser and its telescope on the dish's head, beside its radio. With one at both ends of a link, the link runs on light while the two see each other through clear air: ten gigabits a second, some thirty times the fastest microwave band. Rain, snow, fog, blown sand and smoke stop light, and the link goes back to its radio by itself until they clear. It draws 60 W, and goes with the dish to a repeater mast or a repeater site.</description>
     <buildings>
       <li>PhobosRadio_MicrowaveDish</li>
       <li>PhobosRadio_MicrowaveDishLarge</li>

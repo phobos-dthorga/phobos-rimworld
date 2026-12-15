@@ -1,11 +1,11 @@
 # Radio links
 
 **Status (8 Dec 2026):** living; written from the code at D'thorga Radio Framework 0.326.0 and D'thorga Framework 0.538.0. Built:
-link budgets in dBm, the noise floor, modes, data speeds, the channel ledger, bands, radios, relays, satellites and jamming on
+link budgets in dBm, the noise floor, modes, data speeds, the channel ledger, bands, radios, repeaters, satellites and jamming on
 links. Planned rows are marked Planned in each table, with their record and row. Passed in game rows: see the test list.
 
 This page says how a radio link is weighed now, so that a session working on anything that talks by radio (vehicles, aircraft,
-mail, relays, jammers) reads one page instead of the forty-odd radio records. **Change this page in the same commit as any change to
+mail, repeaters, jammers) reads one page instead of the forty-odd radio records. **Change this page in the same commit as any change to
 the physics it describes.** Why it is this way is in the [decision log](../decisions/radio-links.md). Radar, direction finding and
 the other sensors are on [radar and sensors](radar-and-sensors.md).
 
@@ -112,14 +112,14 @@ too. `DataRoom` / `DataRoomRule`: data gets only the channels calls leave free, 
 `Physics/PictureRule.cs`: `Served` gives the whole picture at picture margin ≥ 0; where speeds follow the signal it goes coarse down to
 `pictureLeastShare` 0.4; `Aim` worsens a gun's aim to `pictureWorstAim` 0.5 at the least share; `pictureShortfallDb` 6. Worked
 (arithmetic): the picture disappears below a control margin of about 7.5 dB and is whole from about 15 dB. `ServedNarrow` gives at
-most half a picture through a relay short of channels; `PictureWayRule.Best` finds a picture's way home.
+most half a picture through a repeater short of channels; `PictureWayRule.Best` finds a picture's way home.
 
 ### The channel ledger
 
 `src/PhobosRadio/Physics/Channels.cs`: channels per use = ⌈mode width ÷ channel width⌉; radios per use = ⌊1 ÷ duty⌋. `Allocate`
 serves lower order first; a kind that pre-empts puts off the weakest radio of the last-served kind. Channels are 25 kHz on VHF/UHF
 (`channelWidthHz`) and 3 kHz on HF. `vehiclesPerOperator` 2; one operator a station. Station channels: base station 1, radio terminal
-4, relay post 4; a second relay radio at a mast goes through a 3 dB combiner.
+4, repeater site 4; a second repeater radio at a mast goes through a 3 dB combiner.
 
 | Kind (`ChannelKinds.xml`) | Mode | Order | Pre-empts | Channels a use | Radios a use | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -154,20 +154,20 @@ the HF forecast. The ground-wave tables reach 2,000 km for both. Built.
 | Marine | Marine | FM | 25 W | | | Built |
 | HF rack, mobile, compact | HF | SSB | 100 W | 12, 10, 8 dB | | Built |
 | Base station; terminal | | | 25 W; 10 W | 6; 2 dB | | Built |
-| Relay mast; relay post | | | 25 W at 10 m; 50 W at 20 m | | | Built |
+| Repeater mast; repeater site | | | 25 W at 10 m; 50 W at 20 m | | | Built |
 | Hand-held | | | 5 W | | | Built |
 | Crewless aircraft control link | Military UHF (aviation radio), VHF (dual-band) | as the voice way home | | | | Built, first slice (UA4, Radio 0.333.0): `FlightRadio.Of`'s way home; asks no ledger channel yet |
 
 Fittings: `mods/PhobosRadioFramework/Common/Defs/Radio/Fittings.xml` and the Vehicle Framework folder's Defs. The repeater kit adds
-a duplexer and relays only while its vehicle stands still on the world map.
+a duplexer and repeaters only while its vehicle stands still on the world map.
 
-### Relays and the flying relay
+### Repeaters and the flying repeater
 
 `RelayNodes.BestChain` (`src/PhobosRadio/Services/RelayNodes.cs`) and `Physics/RelayRule.cs`: a chain is as good as its worst hop; at
-most three hops; ties broken by relay class within `relayClassTieDb` 3; a place is leased for `relayLeaseTicks` 2,500. The flying
-relay (`src/PhobosRadio.Vehicles/AircraftRelay.cs`, `AircraftRelaySource`, EW7): a player's aircraft in flight with the repeater kit
-relays through its dual-band radio, else its aviation radio, from cruise height (`FlightRadio.PlaceOf`). Built. More on relays:
-[radio advice and relays](../radio-advice-and-relays.md#relays).
+most three hops; ties broken by repeater class within `relayClassTieDb` 3; a place is leased for `relayLeaseTicks` 2,500. The flying
+repeater (`src/PhobosRadio.Vehicles/AircraftRelay.cs`, `AircraftRelaySource`, EW7): a player's aircraft in flight with the repeater kit
+repeaters through its dual-band radio, else its aviation radio, from cruise height (`FlightRadio.PlaceOf`). Built. More on repeaters:
+[radio advice and repeaters](../radio-advice-and-relays.md#relays).
 
 ### Satellites
 
@@ -189,7 +189,7 @@ relays through its dual-band radio, else its aviation radio, from cruise height 
 | Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../radio-from-orbit.md) | Planned |
 | Recon satellites: pictures as files, a live view | RS1 to RS24 | [recon satellites](../recon-satellites.md) | Planned |
 | The orbit core as a Framework kit for modders | SK1 to SK14 | [the satellite kit](../satellite-kit.md) | Planned |
-| Delay over a satellite | about 0.24 s one way through a geostationary relay (up and down, 35,786 km at least each way), about 0.5 s there and back (arithmetic) | none | Planned: UA24 |
+| Delay over a satellite | about 0.24 s one way through a geostationary repeater (up and down, 35,786 km at least each way), about 0.5 s there and back (arithmetic) | none | Planned: UA24 |
 
 ### Jamming on links
 
@@ -220,7 +220,7 @@ jamming**, because both see the same density and the picture needs more.
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
 | `src/PhobosFramework/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
-| `src/PhobosRadio/Services/RelayNodes.cs` | Relay chains |
+| `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |
 | `src/PhobosRadio.Vehicles/FlightRadio.cs`, `AircraftRelay.cs`, `VehicleRadios.cs`, `SatelliteDome.cs` | Radios on vehicles and aircraft |
 
@@ -237,7 +237,7 @@ list is in the settings reference (`python scripts/mod-settings.py`).
 
 ## Saved data and removal
 
-The sums are worked out when asked and never saved. Satellite passes for a day are kept in `SkyTrack`; relay leases expire.
+The sums are worked out when asked and never saved. Satellite passes for a day are kept in `SkyTrack`; repeater leases expire.
 
 ## Tie-ins
 
@@ -247,7 +247,7 @@ and fields on aircraft (`src/PhobosFramework.Vehicles`).
 ## Performance
 
 The radio's rule is performance first (`src/PhobosRadio/AGENTS.md`): nothing runs every tick for a whole map; a sum runs when asked
-or on its own cadence (jamming fields and emitters every 60 ticks a map; flying relays and carried radios on the 250-tick world hook).
+or on its own cadence (jamming fields and emitters every 60 ticks a map; flying repeaters and carried radios on the 250-tick world hook).
 Most rows still owe a `perf.py` recording.
 
 ## Limits and known gaps

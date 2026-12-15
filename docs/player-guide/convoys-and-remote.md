@@ -77,7 +77,7 @@ the depot's goods** or **only wait**, and how long; a town stop **trades by radi
 run** and it goes round and round.
 
 - **With a driver aboard, the driver drives. With nobody aboard, its route kit does.**
-- **With D'thorga Signals and Society, a crewless run needs radio reach**: **all the way** (the default; relays stretch it) or only **to set
+- **With D'thorga Signals and Society, a crewless run needs radio reach**: **all the way** (the default; repeaters stretch it) or only **to set
   off and at stops**. Out of reach it **holds**, **carries on** or **turns back**.
 - **At a colony, give a stop a loading list** (**Its stops**, the stop, **Loading list**): your people carry those things to it. It leaves
   once all is loaded, or with part when its wait is up, and says which. **Where it parks here** picks its spot.

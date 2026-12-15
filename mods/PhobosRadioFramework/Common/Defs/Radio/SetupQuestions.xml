@@ -22,7 +22,7 @@
       <li>
         <key>gentler</key>
         <label>Gentler</label>
-        <description>Nobody ambushes a trader you call for, jammers leave radios alone, and relay masts never wear out or get knocked down.</description>
+        <description>Nobody ambushes a trader you call for, jammers leave radios alone, and repeater masts never wear out or get knocked down.</description>
         <styles><li>gentle</li></styles>
         <sets>
           <li><setting>radio.listenersAmbushTraders</setting><value>false</value></li>
@@ -33,7 +33,7 @@
       <li>
         <key>standard</key>
         <label>Standard</label>
-        <description>A hostile settlement that hears you call a trader may ambush it, and a jammer's noise drowns radios near it, yours too. Relay masts left on the world map stay standing.</description>
+        <description>A hostile settlement that hears you call a trader may ambush it, and a jammer's noise drowns radios near it, yours too. Repeater masts left on the world map stay standing.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
         <sets>
@@ -45,7 +45,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As Standard, and relay masts left on the world map wear out and can be knocked down by raiders.</description>
+        <description>As Standard, and repeater masts left on the world map wear out and can be knocked down by raiders.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>radio.listenersAmbushTraders</setting><value>true</value></li>
@@ -402,7 +402,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioConsoleReach</defName>
     <label>Should the comms console reach only factions your radios reach?</label>
-    <description>On, the comms console lists only the factions your stations reach, through relays and, with HF, by the sky when a band is open to them. Off, it calls every faction as usual. Passing ships are not affected.</description>
+    <description>On, the comms console lists only the factions your stations reach, through repeaters and, with HF, by the sky when a band is open to them. Off, it calls every faction as usual. Passing ships are not affected.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>111</order>
     <setting>radio.consoleNeedsReach</setting>

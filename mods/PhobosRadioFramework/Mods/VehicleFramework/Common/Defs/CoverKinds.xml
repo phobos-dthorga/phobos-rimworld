@@ -32,8 +32,8 @@
 
   <Phobos.Radio.RadioCoverKindDef>
     <defName>PhobosRadioCover_RelayMast</defName>
-    <label>relay mast</label>
-    <description>A relay mast put up on the tile.</description>
+    <label>repeater mast</label>
+    <description>A repeater mast put up on the tile.</description>
     <radioThing>PhobosRadio_RelayUnit</radioThing>
     <caller>false</caller>
     <order>30</order>

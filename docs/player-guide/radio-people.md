@@ -22,7 +22,7 @@ where they stand.
   **Point at a line** for the band, the antenna and the station that carries the call. Those you cannot reach are under **Out of reach**,
   each with the reason.
 - **They may take up to two hours to answer**: a beam antenna turns, or a weak line needs things said again. Then the call's window opens.
-- **A poor line costs more and may be misheard** ([words that get through](radio.md#words-that-get-through)). Raise a mast or use a relay first.
+- **A poor line costs more and may be misheard** ([words that get through](radio.md#words-that-get-through)). Raise a mast or use a repeater first.
 - **On the world map**, select your colony: a line runs to each town your radio reaches, in the colour of how good it is.
 
 | On the call you can | What to know |
@@ -146,7 +146,7 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 - **What does not fit the vehicle waits in a depot at the town.** People and animals are not traded this way.
 - **One colonist speaks for every convoy of yours there**, for up to a day. **End the call** lets them go.
 - They can also ask the townsfolk for [help with your vehicles](journeys.md#help-from-a-friendly-town).
-- **Nobody reaches it?** The vehicle goes on after its wait and says why. A relay is the first answer.
+- **Nobody reaches it?** The vehicle goes on after its wait and says why. A repeater is the first answer.
 - **Sending a crewless truck on its way works the same**: right-click a place for it ([more](convoys-and-remote.md#sending-a-truck-with-nobody-aboard)).
 
 Setting: **Colonists trade for and send crewless vehicles by radio**, on.

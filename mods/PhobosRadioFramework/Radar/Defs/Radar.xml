@@ -391,7 +391,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeRadarDataLink</defName>
     <label>radar data link</label>
-    <description>Sends the radar's picture over the colony's radio network, through relays and repeaters, so a colony elsewhere sees what this radar sees and is warned by it. It needs a radio base station at both colonies that reach each other.</description>
+    <description>Sends the radar's picture over the colony's radio network, through repeaters, so a colony elsewhere sees what this radar sees and is warned by it. It needs a radio base station at both colonies that reach each other.</description>
     <buildings>
       <li>PhobosRadio_RadarGapFiller</li>
       <li>PhobosRadio_RadarAirSearch</li>

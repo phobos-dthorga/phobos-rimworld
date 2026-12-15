@@ -77,7 +77,7 @@ Ship chunks, pods and other mods' falling things are seen too, with the time and
 | Panels | 1,000 steel, 300 plasteel |
 | The receiver | 200 steel, 200 plasteel, 80 gold, 30 components, 14 advanced |
 
-- **Its tapes come home over a [data link](radio-mail.md#how-fast-data-runs)**, as a relay post's data does. Without one, a caravan presses **Take tapes** and walks home.
+- **Its tapes come home over a [data link](radio-mail.md#how-fast-data-runs)**, as a repeater site's data does. Without one, a caravan presses **Take tapes** and walks home.
 - **With a link home it also [bounces calls](radio-satellites.md#bouncing-off-objects-in-orbit)**, far better than any station of yours.
 - **If everybody leaves, what is built stays.** Found one again there and go on.
 
@@ -114,7 +114,7 @@ Friendly factions may ask for 12 hours on your telescope, for 8 goodwill. Coloni
 
 | With | You get |
 | --- | --- |
-| **InterRim Ballistic Missile** | A ring on the world map round each hidden relay of its submarine quest. A bigger telescope draws a smaller ring |
+| **InterRim Ballistic Missile** | A ring on the world map round each hidden repeater of its submarine quest. A bigger telescope draws a smaller ring |
 | **Vanilla Gravship Expanded - Chapter 2** | **Careful**: while a telescope's radar watches, your gravship is found sooner. There is a setting |
 | **Vanilla Gravship Expanded - Chapter 1** | The pulsar clock gives a black box about 12 gravdata a day. Navigators can study the stars at the dish and the bowl |
 | **Vanilla Trading Expanded** | **The price of gold falls when a seen meteorite of gold lands. Sell before that.** So with any ore, for about 15 days |

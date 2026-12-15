@@ -157,7 +157,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeSolarPanel</defName>
     <label>station solar panel</label>
-    <description>A two-hundred-watt solar panel on the roof, wired to the station's battery through a charge controller. By day it charges the battery with no grid at all, so a remote station or a relay hut can stand on its own. It needs a station battery to charge.</description>
+    <description>A two-hundred-watt solar panel on the roof, wired to the station's battery through a charge controller. By day it charges the battery with no grid at all, so a remote station or a repeater hut can stand on its own. It needs a station battery to charge.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>

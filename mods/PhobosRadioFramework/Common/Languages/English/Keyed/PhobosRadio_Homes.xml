@@ -21,7 +21,7 @@
   <!-- Why nothing can be sent. -->
   <PhobosRadioHomes_NoStationThere>No radio station at {HOME} has power.</PhobosRadioHomes_NoStationThere>
   <PhobosRadioHomes_TooSoon>{HOME} had one from you lately. Try again in {TIME}.</PhobosRadioHomes_TooSoon>
-  <PhobosRadioHomes_NoWay>Nothing joins the two homes: no microwave links between this home and {HOME}, no radio way for data, and no mail satellite with enough memory that can talk to both. For data by radio, each home needs a station with a data modem, and so does every relay between them: a caravan can fit a data relay at a relay mast or a relay post.</PhobosRadioHomes_NoWay>
+  <PhobosRadioHomes_NoWay>Nothing joins the two homes: no microwave links between this home and {HOME}, no radio way for data, and no mail satellite with enough memory that can talk to both. For data by radio, each home needs a station with a data modem, and so does every repeater between them: a caravan can fit a data repeater at a repeater mast or a repeater site.</PhobosRadioHomes_NoWay>
   <PhobosRadioHomes_NoBook>There is no book here that can be copied. Copies cannot be copied again.</PhobosRadioHomes_NoBook>
   <PhobosRadioHomes_NoLesson>There is no recorded lesson here. Right-click a station with a colonist who knows a skill well, to record one.</PhobosRadioHomes_NoLesson>
   <PhobosRadioHomes_NoDrawings>There are no worked drawings here. Right-click a station with a skilled crafter or builder, to draw a masterwork up.</PhobosRadioHomes_NoDrawings>

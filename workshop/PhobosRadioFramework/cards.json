@@ -56,13 +56,13 @@
           "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Dipole40Flat_south.png"
         },
         {
-          "label": "Relays",
+          "label": "Repeaters",
           "line": "Extend a caravan’s reach",
           "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/World/RelayMast.png"
         },
         {
           "label": "Microwave",
-          "line": "Link homes and relay masts",
+          "line": "Link homes and repeater masts",
           "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishIcon.png"
         },
         {

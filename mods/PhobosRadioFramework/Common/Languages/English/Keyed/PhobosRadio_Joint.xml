@@ -98,7 +98,7 @@
   <PhobosRadioJoint_NobodyThere>Nobody of yours is staying at {TOWN} to read for them.</PhobosRadioJoint_NobodyThere>
   <PhobosRadioJoint_NobodyTalks>Nobody in the caravan there is able to talk.</PhobosRadioJoint_NobodyTalks>
   <PhobosRadioJoint_CaravanNoRadio>The caravan there has no radio that works.</PhobosRadioJoint_CaravanNoRadio>
-  <PhobosRadioJoint_CaravanNoReach>The caravan's radio there does not reach home. A relay between the two would help.</PhobosRadioJoint_CaravanNoReach>
+  <PhobosRadioJoint_CaravanNoReach>The caravan's radio there does not reach home. A repeater between the two would help.</PhobosRadioJoint_CaravanNoReach>
   <PhobosRadioJoint_CaravanReaches>The caravan's radio there reaches home.</PhobosRadioJoint_CaravanReaches>
   <PhobosRadioJoint_NoRadioThere>{TOWN} keeps no radio, so no mail reaches it.</PhobosRadioJoint_NoRadioThere>
   <PhobosRadioJoint_Together>Research together</PhobosRadioJoint_Together>

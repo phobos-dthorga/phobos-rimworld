@@ -78,7 +78,7 @@
     <defName>PhobosRadio_SatelliteLinear</defName>
     <techLevel>Spacer</techLevel>
     <label>linear-transponder satellite</label>
-    <description>A small communications satellite on its transport cradle, with a linear transponder: instead of repeating one channel it relays a whole slice of the band, so several calls can pass through it at once. Load it into a launch silo to put it in orbit.</description>
+    <description>A small communications satellite on its transport cradle, with a linear transponder: instead of repeating one channel it passes on a whole slice of the band, so several calls can pass through it at once. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Satellites/SatelliteLinear</texPath>
       <graphicClass>Graphic_Single</graphicClass>

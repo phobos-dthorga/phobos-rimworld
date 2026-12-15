@@ -27,7 +27,7 @@
   <PhobosRadioRollCall_AllyCheckedIn>Roll call: {REPLY}</PhobosRadioRollCall_AllyCheckedIn>
   <PhobosRadioRollCall_MissedCheckIn>{FACTION} called to check in, and nobody answered ({GOODWILL} goodwill lost).</PhobosRadioRollCall_MissedCheckIn>
   <PhobosRadioRollCall_AlertLabel>Not heard from</PhobosRadioRollCall_AlertLabel>
-  <PhobosRadioRollCall_AlertText>These people did not answer the last roll call on the radio:\n\n{LINES}\n\nThey may be out of reach, their radio may be lost, or something may have happened to them. A relay or a repeater on the way can bring them back in reach.</PhobosRadioRollCall_AlertText>
+  <PhobosRadioRollCall_AlertText>These people did not answer the last roll call on the radio:\n\n{LINES}\n\nThey may be out of reach, their radio may be lost, or something may have happened to them. A repeater on the way can bring them back in reach.</PhobosRadioRollCall_AlertText>
   <PhobosRadioRollCall_AlertNever>{NAME}: never heard at a roll call.</PhobosRadioRollCall_AlertNever>
   <PhobosRadioRollCall_AlertLast>{NAME}, last heard {AGO} ago: {REPORT}</PhobosRadioRollCall_AlertLast>
 

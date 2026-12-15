@@ -367,7 +367,7 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioSignal_AdviceMast>Your aerial is only {METRES} m up. A mast of {TALL} m or more would do more than power: doubling power gives only {DB} dB.</PhobosRadioSignal_AdviceMast>
   <PhobosRadioSignal_AdvicePower>Your mast is fine. More power would help: you send {WATTS} W, and each doubling gives {DB} dB.</PhobosRadioSignal_AdvicePower>
   <PhobosRadioSignal_AdviceQuieter>We hear you better than you hear us: something near your aerial is noisy. Quieter machines near it would help more than anything else.</PhobosRadioSignal_AdviceQuieter>
-  <PhobosRadioSignal_ByRelay>You came in best through your relay at {RELAY}: use it for us.</PhobosRadioSignal_ByRelay>
+  <PhobosRadioSignal_ByRelay>You came in best through your repeater at {RELAY}: use it for us.</PhobosRadioSignal_ByRelay>
   <PhobosRadioSignal_AdviceNothing>Nothing to change: you came in well whenever we listened.</PhobosRadioSignal_AdviceNothing>
   <PhobosRadioSignal_NoHf>Nobody at {HOME} has an HF station to be heard by.</PhobosRadioSignal_NoHf>
   <PhobosRadioSignal_TownNoHf>{TOWN} has no HF set to listen with.</PhobosRadioSignal_TownNoHf>

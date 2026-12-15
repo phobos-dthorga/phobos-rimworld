@@ -14,7 +14,7 @@ noise decide who hears whom, as with real radios. From that first mast you can g
 | --- | --- |
 | Call for help, trade, get advice, keep a watch, and have colonists chat | [Talking on the radio](radio-people.md) |
 | Know your neighbours: which radios they have, what they ask, what they owe you | [Towns and neighbours](radio-towns.md) |
-| Reach caravans, convoys, aircraft and boats; put up relays and microwave links | [Radio on the road](radio-convoys.md) |
+| Reach caravans, convoys, aircraft and boats; put up repeaters and microwave links | [Radio on the road](radio-convoys.md) |
 | Talk across the planet | [HF radio](radio-hf.md) |
 | See raids coming, shoot them down, or jam | [Radar, missiles and jamming](radar.md) |
 | Launch satellites, talk to ships, bounce off asteroids | [Satellites and orbit](radio-satellites.md) |
@@ -93,7 +93,7 @@ window behind a Radio button can switch between the three.
 
 **The round trip** is how long a signal takes to get there and back. On one map it is under a millisecond, shown in Operator and Engineer
 only. A call between tiles says it above its hops, naming the one that adds most: about **0.48 s through a geostationary satellite**,
-a few milliseconds through a low pass or a ground relay. Plain says it only past 0.2 s. It changes nothing yet; a later version will make
+a few milliseconds through a low pass or a ground repeater. Plain says it only past 0.2 s. It changes nothing yet; a later version will make
 aiming by hand through long links feel it.
 
 ### Words that get through
@@ -107,7 +107,7 @@ aiming by hand through long links feel it.
 | 6 dB, a fair line | 95 | 45% | 11 | 1 in 60 | 3 minutes longer |
 | 14 dB and over, a clear line | 99 | 50% | 10 | never | no longer |
 
-- **What helps**: height, a better antenna, less noise near the radio, a relay half way.
+- **What helps**: height, a better antenna, less noise near the radio, a repeater half way.
 - **Orders to a vehicle with nobody aboard want 6 dB**: an order is heard whole or not at all.
 - **A faint call for help can lose its detail**: you hear who called, but not what is wrong, and nobody is sent by themselves.
 - **Morse loses no words.** It is slower, and the better choice on a weak line.
@@ -167,7 +167,7 @@ aiming by hand through long links feel it.
 | **Whips** | A taller pole; the **antenna preamplifier**, which helps most on a long cable. The **full-size ground-plane** is a slightly better whip |
 | **Mast** | An extension, a longer collinear, the antenna preamplifier, the link beam and the adaptive array |
 
-**The mast's link beam** (20 steel, 1 component) is for one far place: a relay, another home, a town you talk to often.
+**The mast's link beam** (20 steel, 1 component) is for one far place: a repeater, another home, a town you talk to often.
 
 1. Fit it, then press **Aim the link beam** and pick a place. **It does nothing until you aim it.** Aim it again whenever you like.
 2. That way, the mast sends and hears several times as strongly (7.5 dB; 4.5 with the longer collinear). Every other way stays as it was.
