@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T08:12:18Z",
+ "checked": "2026-12-15T12:39:48Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -167,6 +167,16 @@
    "commit": "ce880d2d",
    "date": "2026-12-01",
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
+   "member": "VehicleCaravan_PathFollower.CostToMove",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosFramework.Vehicles/Camp/WayFindingConvoys.cs:23",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
+  },
+  {
+   "commit": "ce880d2d",
+   "date": "2026-12-01",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
    "member": "VehicleCaravanTicksPerMoveUtility.GetTicksPerMove",
    "mod": "Vehicle Framework",
    "ours": "src/PhobosFramework.Vehicles/Service/Patches.cs:404",
@@ -239,7 +249,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/aaa6bd8c",
    "member": "CompUpgradeTree.upgrades",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1823",
+   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1834",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-412: Add upgrade research prerequisite check.  Require research prerequisites to all be"
   },
