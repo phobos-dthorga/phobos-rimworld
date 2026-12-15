@@ -88,6 +88,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Working boats, rest of slice 2a hand-off](working-boats-2a-rest-handoff.md) (10 Dec 2026): WB51, WB4, WB5, WB9, WB12, WB24, WB52; not started.
 - [Buildings that cannot turn hand-off](buildings-turn-handoff.md) (13 Dec 2026): the owner's "Make all fifteen turn"; done but the harbour board's sides.
 - [Signal delay hand-off](signal-delay-handoff.md) (14 Dec 2026): LT1 and LT2, working out the delay and showing it, changing no outcome; not started.
+- [Air zones hand-off](air-zones-handoff.md) (15 Dec 2026): after zones and enemy bluffs; codebooks and numbers stations wait for the owner's go.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
 - [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
 
@@ -138,6 +139,7 @@ research or design with nothing built; **living** means kept current by every ch
 
 - [The submersibles framework](submarine-framework.md) (9 Nov 2026): diving, the reserve, and what still reaches a hull. Built.
 - [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a large missile boat with rooms that close, her own mod; hub, SB1 to SB74. Design only.
+- [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): for the session that starts rooms that close; not started, one card waits.
 - [The Seabed Crawler](vehicle-seabed-crawler.md) (10 Nov 2026): Fathom, the research submarine: upgrades, sonar, labs and its picture. Built.
 - [Striking another map](cross-map-strikes.md) (11 Nov 2026): DMS Expedition's lost shells and rules for our cross-map weapons. Record only.
 - [Air-defence tie-ins](air-defence-tie-ins.md) (13 Nov 2026): IRBM's and The Dead Man's Switch's radars against our aircraft. Partly built.
@@ -311,6 +313,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, TE1 to TE17. Part (a) built (Framework 0.695.0); TE17 not yet.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
+- [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason, stages you can spoil, two kits; FA1 to FA124. Design only.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

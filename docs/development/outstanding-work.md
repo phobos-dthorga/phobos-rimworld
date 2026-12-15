@@ -297,8 +297,8 @@ and nothing starts without the owner's word**; other submarine building stays se
 
 | # | Item | Mod | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
-| SB-A | **The owner's go for the first slice**: rooms that close, on the large workboat's quarters (WB35), the owner's choice of first slice. The nine cards were answered on 15 Dec 2026 and are in the record | Framework | Owner, 15 Dec 2026: "Rooms that close, on the workboat" | Open, the owner's go, after SB-B |
-| SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open, after CB0 |
+| SB-A | **The owner's go for the first slice**: rooms that close, on the large workboat's quarters (WB35), the owner's choice of first slice. The nine cards were answered on 15 Dec 2026 and are in the record | Framework | Owner, 15 Dec 2026: "Rooms that close, on the workboat"; the go the same day: "continue with the start of the implementation" | Open, not started: [the hand-off](strategic-submarine-handoff.md). The workboat is not built, so the first host is card `sb-first-host` |
+| SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open: the owner is measuring CB0 themself (15 Dec 2026); the two larger measurements come after it |
 | SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Open, not a card |
 
 ## Garage and fleet tools (from 8 Nov 2026)

@@ -67,4 +67,5 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   Seabed Crawler is off the build menu and its parts off the bench, and its research tab is out of view in a colony that never started
   it ("visible for colonies with pre-existing data"). Nothing is removed: a boat already built keeps working, and a fix to something
   broken is still fine when the owner reports it. **The strategic submarine is open as a record only** (owner, 15 Dec 2026: "strictly a
-  research and record purview"): `docs/development/strategic-submarine.md`; building any of it still waits for the owner's word.
+  research and record purview"): `docs/development/strategic-submarine.md`. **Its first slice, rooms that close, has the owner's go** (15 Dec 2026: "continue with
+  the start of the implementation"; `docs/development/strategic-submarine-handoff.md`); every later slice still waits for the owner's word.
