@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.737.0] - 2026-12-17 - Draft
+
+The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice", with D'thorga Vehicles 0.160.0. The C-130 mod's own flare
+dispenser was read from a decompile of its 16 Dec 2026 build.
+
+### Added
+
+- **The C-295 flies between places at its real cruising speed**, 480 km/h, as the C-130 already did.
+
+### Fixed
+
+- **The C-130 and C-295 no longer carry two stocks of flares** when Supplemental Framework for VTOL Vehicle's flare takeover is off:
+  their own dispenser is read as well as that framework's.
+
 ## [0.736.1] - 2026-12-17 - Draft
 
 Potemkin Villager's updates of 9 Dec 2026 gave the Harrier and the A-10 and Su-25 his own flare dispensers, which our countermeasures

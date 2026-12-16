@@ -40,6 +40,7 @@ internal static class AuthorGivers
         "TransportHelicopters.CompFlareDispenser",
         "AV8BHarrier.CompFlareDispenser",
         "A10Warthog.CompFlareDispenser",
+        "C130Hercules.CompFlareDispenser",
     };
 
     static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Aircraft rearming");

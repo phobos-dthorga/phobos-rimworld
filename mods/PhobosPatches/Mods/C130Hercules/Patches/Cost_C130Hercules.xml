@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The C-130's and the C-295's blueprint costs cut to their shells (Patches 0.63.0); their parts bills (Defs/Bill_C130Hercules.xml) add the
+    engines, generators, hydraulics, actuators, landing gear, tanks, electrics and avionics at start-up. Their author's costs differ with and
+    without Vanilla Vehicles Expanded (his NoVVE folder: 1,800 steel, 270 plasteel, 75 components and 6 advanced components for the C-130;
+    1,250, 190, 52 and 4 for the C-295); this replaces either, since D'thorga Patches loads after his mod. The shell keeps the airframe's
+    steel and plasteel and the components no part carries; all authored. Steel stays first: Vehicle Framework reads a vehicle's first cost
+    for its destruction sound.
+  -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Hercules_Transport_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>1500</Steel>
+        <Plasteel>220</Plasteel>
+        <ComponentIndustrial>30</ComponentIndustrial>
+        <ComponentSpacer>4</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="C295_Transport_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>1050</Steel>
+        <Plasteel>150</Plasteel>
+        <ComponentIndustrial>20</ComponentIndustrial>
+        <ComponentSpacer>2</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

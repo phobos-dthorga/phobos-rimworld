@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.160.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice" (docs/development/new-mods-review-2026-12-07.md),
+with D'thorga Framework 0.737.0 and D'thorga Patches 0.63.0. The engines are modelled as turboshafts driving propellers, as on our C-27J;
+every figure in Loadouts_C130Hercules.xml says whether it is published or authored, and the avionics fit is the agent's inference.
+
+### Added
+
+- **The C-130 Hercules and the C-295 fly with our aircraft systems**: engines, fuel, hydraulics, avionics, radar, warning receiver,
+  chaff and flares, oxygen, cabin climate and the fridge, water tank and outlet bays, with a galley in the C-130. Their engines wear, fail
+  and are repaired like the rest of the fleet's, an engine out pulls the aircraft sideways, a holed wing tank can cross-feed, and a laden
+  aircraft climbs and cruises by the air at its height. Once their own flare upgrade is fitted, its flares are their only stock.
+- **Both get a hydraulics part and its lines in the forward fuselage**, so a hit there can take away their flight controls.
+
 ## [0.159.1] - 2026-12-16 - Draft
 
 No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md, C1; card fr-1216-fixes), with

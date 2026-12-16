@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.63.0] - 2026-12-17 - Draft
+
+The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice", with D'thorga Vehicles 0.160.0. Part counts and the shells'
+materials are authored.
+
+### Changed
+
+- **The C-130 Hercules and the C-295 are built from parts**: their blueprints keep the airframe's steel, plasteel and components, and
+  their engines, generators, hydraulics, actuators, landing gear, tanks, electrics and avionics come as parts, from Vanilla Vehicles
+  Expanded where it is installed and ours otherwise. One already built keeps working; only new builds pay the new cost.
+- **The log warns if another mod takes over the C-130 mod's flare dispenser**, as it does for the other aircraft.
+
 ## [0.62.1] - 2026-12-17 - Draft
 
 With D'thorga Framework 0.736.1: the Harrier's and the A-10's flare dispensers, new in Potemkin Villager's updates of 9 Dec 2026, join

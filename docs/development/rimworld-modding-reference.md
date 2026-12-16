@@ -28,7 +28,7 @@ Generated from the game installed on the PC that last wrote it (its version and 
 
 | Game | Version | Its own content |
 | --- | --- | --- |
-| RimWorld | 1.7.5028 rev893 | Anomaly, Biotech, Core, Ideology, Odyssey, Royalty |
+| RimWorld | 1.7.5041 rev1065 | Anomaly, Biotech, Core, Ideology, Odyssey, Royalty |
 <!-- end generated -->
 
 | Fact | Source |

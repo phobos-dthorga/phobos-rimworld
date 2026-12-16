@@ -26,6 +26,7 @@
     <li IfModActive="z3nt3.uh60blackhawk">Mods/UH60Blackhawk</li>
     <li IfModActive="potemkinvillager.transporthelicopters">Mods/TransportHelicopters</li>
     <li IfModActive="z3nt3.c17globemaster">Mods/C17Globemaster</li>
+    <li IfModActive="potemkinvillager.c130hercules">Mods/C130Hercules</li>
     <li IfModActive="RimThunder.Core">Mods/RimThunder</li>
     <!-- Fires a vehicle cannot put out; remove when the framework handles them (docs/development/vehicle-framework-fires.md). -->
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework</li>

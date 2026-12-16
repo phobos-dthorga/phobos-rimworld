@@ -14,6 +14,7 @@
       <!-- Transports -->
       <li><vehicle>C17_Globemaster</vehicle><cruiseKmh>830</cruiseKmh></li>          <!-- [S, unverified] "Boeing C-17 Globemaster III": 450 kn -->
       <li><vehicle>Hercules_Transport</vehicle><cruiseKmh>540</cruiseKmh></li>       <!-- [S, unverified] "Lockheed C-130 Hercules", C-130H: 292 kn -->
+      <li><vehicle>C295_Transport</vehicle><cruiseKmh>480</cruiseKmh></li>           <!-- [P] Airbus C295 dataposter: 260 kn maximum cruise -->
       <!-- Jets -->
       <li><vehicle>Harrier_Jet</vehicle><cruiseKmh>850</cruiseKmh></li>              <!-- [A] AV-8B, about 0.8 of its 1,083 km/h top speed -->
       <li><vehicle>Warthog_Jet</vehicle><cruiseKmh>560</cruiseKmh></li>              <!-- [S, unverified] "Fairchild Republic A-10 Thunderbolt II": 300 kn -->

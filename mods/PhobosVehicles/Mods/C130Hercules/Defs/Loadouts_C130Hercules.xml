@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Transport Aircraft: C-130 Hercules & C-295 Tactical Transport (potemkinvillager.c130hercules, Workshop 3852203901), taken into the fold
+    at the owner's card c130-c295-systems of 17 Dec 2026 ("Both, in one slice"; docs/development/new-mods-review-2026-12-07.md). Both fly on
+    Supplemental Framework for VTOL Vehicle's fixed-wing flight (VTOLSupplemental.FixedWing.VtolVehiclePawn), whose FlightState, IsTaxiing
+    and FlightProps.fuelConsumptionPerTick carry the same names as the fork the jet profile reads (read 17 Dec 2026 from a decompile kept in
+    .local/decompiled/), so both take PhobosFlightProfile_FixedWingJet. Their author's features are left alone: the hold, airdrops, gunship,
+    sprayer, search-and-rescue racks, searchlight and his flares (his flares become the one stock once fitted, through AuthorFlares).
+
+    Neither has a part for its hydraulics: a hydraulics part and its lines are added in the forward fuselage, at the cockpit's cells, so the
+    flight hydraulics have a pump to read and a hit there tells. Our engine model has no turboprop kind: as on our C-27J, they are
+    turboshafts driving propellers (a simplification); they carry no gearbox part, so no rotor drive system is fitted.
+
+    Sources: the US Air Force's C-130H fact sheets (Dover AFB, 120th Airlift Wing) [P], for the engines; Airbus's C295 dataposter [P], for
+    its fuel and cruise; Wikipedia's "Lockheed C-130 Hercules" [S, unverified], for the C-130H's empty weight, fuel and ceiling; Migflug's
+    C295 page [S], for the PW127G's rating. Everything else is authored [A] and says so.
+  -->
+
+  <!--
+    Four Allison T56-A-15 turboprops, 4,591 shaft horsepower each, 3,424 kW [P: the Air Force's C-130H fact sheets]; ratedKilowatts is the
+    whole aircraft's, 13,696, and the count of working engines is read from its Engine1 to Engine4 parts. Rated speed 13,820 rpm [S,
+    unverified]; temperature limit and idle share the turboshaft class's (authored, as the C-27J's). Empty 34,382 kg, 75,800 lb [S,
+    unverified]; full internal fuel 20,400 kg, 6,700 US gallons at 6.7 lb a gallon [S, unverified].
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_T56</defName>
+    <label>four T56 turboprops</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>13820</ratedRpm>
+      <ratedKilowatts>13696</ratedKilowatts>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>800</temperatureLimit></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>34382</emptyKilograms>
+      <fuelKilogramsFull>20400</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <!--
+    Two Pratt & Whitney Canada PW127G turboprops [P: Airbus], 1,972 kW, 2,645 shp, each [S: Migflug]: 3,944 kW in all. Rated speed,
+    temperature limit and idle share the turboshaft class's (authored). Usable fuel 7,500 litres [P: Airbus], 6,000 kg at 0.8 kg a litre.
+    No empty weight from Airbus was found and the secondary figures disagree (7,800 and 9,250 kg, both low for its payload): 11,000 kg is
+    authored, under its 23,200 kg maximum take-off weight less its 9,000 kg payload [P: Airbus] and some fuel.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_PW127</defName>
+    <label>twin PW127 turboprops</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>15000</ratedRpm>
+      <ratedKilowatts>3944</ratedKilowatts>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>800</temperatureLimit></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>11000</emptyKilograms>
+      <fuelKilogramsFull>6000</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_C130Hercules</defName>
+    <label>tactical airlifter (four turboprops)</label>
+    <priority>Vehicle</priority>
+    <!-- Four engines by wing, as the C-17's: an outboard engine out pulls more than an inboard one. 0.2, authored, as the C-17's and C-27J's. -->
+    <engineOutYaw>0.2</engineOutYaw>
+    <!-- Built for rough, short strips, its engines high on a high wing, but its propellers throw grit as they bite: 0.4, authored, as the C-27J's.
+         A tank in each wing feeds the engines under it, with a cross-feed (authored layout). -->
+    <intakeDebris>0.4</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <selector>
+      <vehicleDefs>
+        <li>Hercules_Transport</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+      <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_T56</def>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_FixedWingJet</flightProfile>
+    <!-- Ceiling 33,000 ft, 10,060 m, empty [S, unverified]; 23,000 ft with its full payload [S: Air and Space Forces Magazine]. A design cruise
+         of 20,000 ft, 6,100 m, authored, as the C-27J's. Pressurised; lift as a propeller aircraft. -->
+    <cruise>
+      <designMetres>6100</designMetres>
+      <ceilingMetres>10060</ceilingMetres>
+      <lift>Propeller</lift>
+      <pressurised>true</pressurised>
+    </cruise>
+    <avionics>
+      <!-- The C-130H as upgraded in service: inertial and satellite navigation and an autopilot (agent's inference; the fact sheets give no
+           avionics). Its weather and navigation radar given the D'thorga weather radar fitting's figures [authored, from the fitting, to
+           revise]. No gun sight: its gunship is its author's. -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <radar>true</radar>
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <!-- A missile warning receiver and chaff and flare dispensers, as many C-130Hs carry (agent's inference). 120 cartridges, authored, the
+           C-17's. Once its author's flare upgrade is fitted, his flares are its one stock and ours empty back into the cargo. -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasureCartridges>120</countermeasureCartridges>
+      <oxygen>true</oxygen>
+      <cruisesHigh>true</cruisesHigh>
+      <!-- To another mod's air defence (DMS Expedition's scales, authored): its 292-knot cruise as the A-10's 12, its 40.4 m span between the
+           C-27J's 28.7 m (2.4) and the C-17's 51.75 m (4.0). -->
+      <airTrack>
+        <speed>12</speed>
+        <cruiseMetres>6100</cruiseMetres>
+        <lowCruiseMetres>3000</lowCruiseMetres>
+        <size>3.2</size>
+      </airTrack>
+    </avionics>
+    <!-- The aircraft loadout's generator, battery, starter, avionics bay and cabin fittings would sit on the first engine's cells, out on the
+         port wing: they go in the forward fuselage, at the cockpit's, as on the C-27J [A]. -->
+    <cellsOfRemap>
+      <li>
+        <from>Engine</from>
+        <to>Cabin</to>
+      </li>
+    </cellsOfRemap>
+    <partRoles>
+      <li>
+        <!-- Its four engines, numbered left to right as the C-17's. -->
+        <role>Engine1</role>
+        <find>
+          <li><key>EngineOuterPort</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li><key>EngineInnerPort</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine3</role>
+        <find>
+          <li><key>EngineInnerStarboard</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine4</role>
+        <find>
+          <li><key>EngineOuterStarboard</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Cabin</role>
+        <find>
+          <li><key>Cockpit</key></li>
+        </find>
+      </li>
+      <li>
+        <!-- One part stands for its hydraulic systems (a simplification), carrying flight control; health and armour authored, the Prowler's. -->
+        <role>HydraulicPump</role>
+        <add>
+          <key>PhobosHydraulics</key>
+          <label>hydraulics</label>
+          <health>60</health>
+          <depth>Internal</depth>
+          <hitWeight>0.2</hitWeight>
+          <cellsOf>Cabin</cellsOf>
+          <categories>
+            <li>FlightControl</li>
+          </categories>
+        </add>
+      </li>
+      <li>
+        <role>HydraulicLines</role>
+        <add>
+          <key>PhobosHydraulicLines</key>
+          <label>hydraulic lines</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.2</hitWeight>
+          <cellsOf>HydraulicPump</cellsOf>
+        </add>
+      </li>
+      <li>
+        <!-- VS10 (docs/development/vehicle-standard.md): the bays every vehicle has, appended last. -->
+        <role>FridgeBay</role>
+        <add>
+          <key>PhobosFridgeBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fridge bay</label>
+          <health>20</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>WaterTankBay</role>
+        <add>
+          <key>PhobosWaterTankBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>water tank bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>OutletPanel</role>
+        <add>
+          <key>PhobosOutletPanel</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>outlet panel</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.08</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- VS10: the C-130 carries a crew galley in reality (agent's inference), so it leaves the factory with one, as the C-17 does. -->
+        <role>GalleyBay</role>
+        <add>
+          <key>PhobosGalleyBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>galley</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+    </partRoles>
+    <factoryFittings>
+      <li>PhobosFitting_Galley</li>
+    </factoryFittings>
+    <cabin>
+      <climateControl>true</climateControl>
+    </cabin>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_C295</defName>
+    <label>tactical transport (twin turboprops)</label>
+    <priority>Vehicle</priority>
+    <!-- As our C-27J, its nearest of our own: 0.2 lopsided thrust with one engine out, 0.4 grit on rough strips, a tank each side with a
+         cross-feed (all authored). -->
+    <engineOutYaw>0.2</engineOutYaw>
+    <intakeDebris>0.4</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <selector>
+      <vehicleDefs>
+        <li>C295_Transport</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+      <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_PW127</def>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_FixedWingJet</flightProfile>
+    <!-- Cruises up to 30,000 ft, 9,144 m [P: Airbus]; other sources give a 25,000 ft service ceiling, so the higher is its ceiling here. A
+         design cruise of 20,000 ft, 6,100 m, authored, as the C-27J's. Pressurised. -->
+    <cruise>
+      <designMetres>6100</designMetres>
+      <ceilingMetres>9144</ceilingMetres>
+      <lift>Propeller</lift>
+      <pressurised>true</pressurised>
+    </cruise>
+    <avionics>
+      <!-- A glass cockpit with full navigation and an autopilot (agent's inference for a type first flown in 1997), weather radar on the
+           fitting's figures [authored, to revise], and the same defensive fit as the C-130: 60 cartridges, authored, the C-27J's. -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <radar>true</radar>
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasureCartridges>60</countermeasureCartridges>
+      <oxygen>true</oxygen>
+      <cruisesHigh>true</cruisesHigh>
+      <!-- Its 260-knot cruise [P: Airbus] a little slower than the A-10's 12; its 25.8 m span [S, unverified] a little under the C-27J's. -->
+      <airTrack>
+        <speed>11.5</speed>
+        <cruiseMetres>6100</cruiseMetres>
+        <lowCruiseMetres>3000</lowCruiseMetres>
+        <size>2.1</size>
+      </airTrack>
+    </avionics>
+    <cellsOfRemap>
+      <li>
+        <from>Engine</from>
+        <to>Cabin</to>
+      </li>
+    </cellsOfRemap>
+    <partRoles>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li><key>EnginePort</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li><key>EngineStarboard</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Cabin</role>
+        <find>
+          <li><key>Cockpit</key></li>
+        </find>
+      </li>
+      <li>
+        <role>HydraulicPump</role>
+        <add>
+          <key>PhobosHydraulics</key>
+          <label>hydraulics</label>
+          <health>45</health>
+          <depth>Internal</depth>
+          <hitWeight>0.2</hitWeight>
+          <cellsOf>Cabin</cellsOf>
+          <categories>
+            <li>FlightControl</li>
+          </categories>
+        </add>
+      </li>
+      <li>
+        <role>HydraulicLines</role>
+        <add>
+          <key>PhobosHydraulicLines</key>
+          <label>hydraulic lines</label>
+          <health>20</health>
+          <depth>Internal</depth>
+          <hitWeight>0.2</hitWeight>
+          <cellsOf>HydraulicPump</cellsOf>
+        </add>
+      </li>
+      <li>
+        <!-- VS10: bays only, no galley (the owner's card of 28 Nov 2026, "Bays only, unless some have a kitchenette"; none assumed here). -->
+        <role>FridgeBay</role>
+        <add>
+          <key>PhobosFridgeBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fridge bay</label>
+          <health>20</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>WaterTankBay</role>
+        <add>
+          <key>PhobosWaterTankBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>water tank bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>OutletPanel</role>
+        <add>
+          <key>PhobosOutletPanel</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>outlet panel</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.08</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+    </partRoles>
+    <cabin>
+      <climateControl>true</climateControl>
+    </cabin>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

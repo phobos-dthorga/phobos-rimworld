@@ -61,6 +61,11 @@ public static class AuthorFlares
         Add(found, AccessTools.TypeByName("A10Warthog.CompFlareDispenser"), AccessTools.Field("A10Warthog.CompFlareDispenser:flares"),
             AccessTools.PropertyGetter("A10Warthog.CompFlareDispenser:Installed"),
             AccessTools.Field("A10Warthog.CompProperties_FlareDispenser:flaresPerSalvo"));
+        // The C-130 and C-295 carry the C-130 mod's own (Framework 0.737.0; read 17 Dec 2026 from a decompile of its 16 Dec build, the same
+        // shape), which Supplemental Framework swaps for its own only while its flare takeover is on.
+        Add(found, AccessTools.TypeByName("C130Hercules.CompFlareDispenser"), AccessTools.Field("C130Hercules.CompFlareDispenser:flares"),
+            AccessTools.PropertyGetter("C130Hercules.CompFlareDispenser:Installed"),
+            AccessTools.Field("C130Hercules.CompProperties_FlareDispenser:flaresPerSalvo"));
         // Supplemental Framework for VTOL Vehicle swaps the four mods' dispensers (and the C-130's) for its own copy at start, while its
         // flare takeover is on (NF1 in docs/development/new-mods-review-2026-12-07.md); the same shape, read 7 Dec 2026.
         Add(found, AccessTools.TypeByName("VTOLSupplemental.Transport.CompFlareDispenser"), AccessTools.Field("VTOLSupplemental.Transport.CompFlareDispenser:flares"),

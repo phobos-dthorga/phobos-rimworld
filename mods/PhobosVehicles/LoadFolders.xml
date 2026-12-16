@@ -23,6 +23,7 @@
     <li IfModActive="z3nt3.uh60blackhawk">Mods/UH60Blackhawk</li>
     <li IfModActive="potemkinvillager.transporthelicopters">Mods/TransportHelicopters</li>
     <li IfModActive="z3nt3.c17globemaster">Mods/C17Globemaster</li>
+    <li IfModActive="potemkinvillager.c130hercules">Mods/C130Hercules</li>
     <li IfModActive="rimarrow.srt">Mods/RimArrowSearchRescue</li>
     <li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">Mods/VehicleOutposts</li>
     <li IfModActive="vanillaexpanded.vchemfuele">Mods/VanillaChemfuelExpanded</li>

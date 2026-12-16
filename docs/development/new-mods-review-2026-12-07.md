@@ -1,6 +1,6 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
-**Status (17 Dec 2026):** Potemkin Villager's updates of 9 and 16 Dec read ([below](#potemkin-villagers-updates-of-9-and-16-dec-read-17-dec-2026)): the Harrier's and A-10's new flares fixed (Framework 0.736.1), two cards asked. **Earlier (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built; VehicleRaid Framework studied (NM15, [below](#vehicleraid-framework-studied-nm15-8-dec-2026)). Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
+**Status (17 Dec 2026):** Potemkin Villager's updates of 9 and 16 Dec read ([below](#potemkin-villagers-updates-of-9-and-16-dec-read-17-dec-2026)): the Harrier's and A-10's new flares fixed (Framework 0.736.1), card c130-c295-systems answered "Both, in one slice" and built (Vehicles 0.160.0, Framework 0.737.0, Patches 0.63.0; radio sky traffic, raid presets and airdrops not yet), card vsf-startup-report-dec17 waits. **Earlier (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built; VehicleRaid Framework studied (NM15, [below](#vehicleraid-framework-studied-nm15-8-dec-2026)). Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
 are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. All five of the owner's cards are
 answered (8 Dec 2026, [below](#questions-for-the-owner)): the aircraft faults (NF1 to NF3) go first, then NF4, and the Companion and kit
 session builds the review tool. A handoff for the sessions that build them is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
@@ -245,13 +245,13 @@ found, none lost), his shipped source, and a decompile of Supplemental Framework
 | Mongoose | 9 Dec | His own crash landing (`HeliCrash`), air-to-air targets, a reworked flare trigger (`IncomingShot`). Nothing we name changed | Nothing yet; our crash and relight design ([airmanship](airmanship.md), design only) must read his `CrashLandingExtension` first |
 | Hind, Transport Helicopters | 9 and 8 Dec | Combat Extended overpenetration floors and flare decoys | Nothing needed |
 | Prowler | 2 Dec | `Evasion.ChanceFor` one line; ours patches the Harrier's, not this one | Nothing needed |
-| Supplemental Framework | 9 Dec | One line (a nozzle flame); start-up cost **grew**: 97 to 195 s a launch, 14 to 16 Dec, in `Takeover.Run` (88 s on 7 Dec) | Card vsf-startup-report |
-| C-130 and **C-295** | 16 Dec | **A new aircraft, the C-295** (a lighter transport with search-and-rescue flares and a searchlight); the C-130 still has only our cruise figure (NM1 never built) | Card c130-c295-systems |
+| Supplemental Framework | 9 Dec | One line (a nozzle flame); start-up cost **grew**: 97 to 195 s a launch, 14 to 16 Dec, in `Takeover.Run` (88 s on 7 Dec) | Card vsf-startup-report-dec17 |
+| C-130 and **C-295** | 16 Dec | **A new aircraft, the C-295** (a lighter transport with search-and-rescue flares and a searchlight); the C-130 still has only our cruise figure (NM1 never built) | **Built** on the owner's card c130-c295-systems ("Both, in one slice"): Vehicles 0.160.0 (loadouts), Framework 0.737.0 (the C-295's cruise, the C-130 mod's own flares read), Patches 0.63.0 (parts bills) |
 | VTOL Raids | 26 Nov | Nothing since the last review | Nothing needed |
 
 ## Questions for the owner
 
-**Asked 17 Dec 2026** (cards on the Companion's Decisions page): c130-c295-systems and vsf-startup-report, from the section above.
+**Asked 17 Dec 2026** (cards on the Companion's Decisions page): c130-c295-systems, answered the same day "Both, in one slice" and built; vsf-startup-report-dec17 waits.
 
 **Answered by the owner, 8 Dec 2026** (cards on the Companion's Decisions page):
 
