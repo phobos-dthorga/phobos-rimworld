@@ -114,7 +114,7 @@ A role is a name a system reads (`Engine`, `Alternator`, `Battery`, `Starter`, `
 `Wheels`, `Brakes`, `Compressor`, `HydraulicPump`, `HydraulicLines`; `Engine1` and `Engine2` for twin engines, which the
 drivetrain counts instead of `Engine` when they are bound). The first `find` rule that matches any of the vehicle's own parts binds
 the role. A finder may ask for a `key`, a `keyContains` hint, `keyContainsAny` (several hints, any of which will do: one role
-made of several kinds of part), `categories` (stats the part feeds), a `depth`, `priority` (`Yes` or
+made of several kinds of part), `keyNotContainsAny` (hints that rule a part out whatever else matches, so `FrontEngine` is found without `FrontEngineCover`), `categories` (stats the part feeds), a `depth`, `priority` (`Yes` or
 `No`) and a `tag`, all of which must hold. If nothing matches and the role has an `add`, the service appends that part:
 
 | `add` field | Meaning |

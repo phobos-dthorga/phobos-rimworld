@@ -118,6 +118,11 @@
               <li>FrontEngine</li>
               <li>RearEngine</li>
             </keyContainsAny>
+            <!-- D'thorga Vehicles 0.161.0 (the bindings audit of 17 Dec 2026): its "Front engine cover" and "Rear engine cover" matched the
+                 hints above and were read as gearing; covers are left to the hull. -->
+            <keyNotContainsAny>
+              <li>Cover</li>
+            </keyNotContainsAny>
           </li>
         </find>
       </li>

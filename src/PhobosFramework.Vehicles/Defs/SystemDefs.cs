@@ -251,6 +251,9 @@ public class PartFinder
     /// <summary>Hints by name, any of which will do: a role made of several kinds of part (a helicopter's transmissions and rotor
     /// masts, bound together with "all").</summary>
     public List<string>? keyContainsAny;
+    /// <summary>Hints by name that rule a part out, whatever else matches (Framework 0.739.0): "FrontEngine" without "FrontEngineCover",
+    /// for a mod that names a cover after the part beneath it (Vanilla Vehicles Expanded's Cherokee).</summary>
+    public List<string>? keyNotContainsAny;
     public List<VehicleStatDef>? categories;
     public VehicleComponent.VehiclePartDepth depth = VehicleComponent.VehiclePartDepth.Undefined;
     public Match priority = Match.Any;
@@ -261,6 +264,7 @@ public class PartFinder
         if (key != null && part.key != key) return false;
         if (keyContains != null && (part.key == null || part.key.IndexOf(keyContains, System.StringComparison.OrdinalIgnoreCase) < 0)) return false;
         if (keyContainsAny != null && (part.key == null || !keyContainsAny.Any(hint => part.key.IndexOf(hint, System.StringComparison.OrdinalIgnoreCase) >= 0))) return false;
+        if (keyNotContainsAny != null && part.key != null && keyNotContainsAny.Any(hint => part.key.IndexOf(hint, System.StringComparison.OrdinalIgnoreCase) >= 0)) return false;
         if (depth != VehicleComponent.VehiclePartDepth.Undefined && part.depth != depth) return false;
         if (priority != Match.Any && part.priorityStatEfficiency != (priority == Match.Yes)) return false;
         if (tag != null && (part.tags == null || !part.tags.Contains(tag))) return false;

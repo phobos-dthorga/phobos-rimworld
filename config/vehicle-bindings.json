@@ -10,22 +10,32 @@
   "partlyBound": [
     {
       "role": "Radiator",
-      "kinds": ["fixed-wing", "rotor"],
+      "kinds": [
+        "fixed-wing",
+        "rotor"
+      ],
       "why": "The shared service system names a radiator and a drive belt for piston engines; a turbine aircraft has neither."
     },
     {
       "role": "Belt",
-      "kinds": ["fixed-wing", "rotor"],
+      "kinds": [
+        "fixed-wing",
+        "rotor"
+      ],
       "why": "As the radiator: no accessory drive belt on a turbine."
     },
     {
       "role": "Radiator",
-      "kinds": ["boat"],
+      "kinds": [
+        "boat"
+      ],
       "why": "A boat's engine is cooled by the sea through its raw-water pump, not a radiator (the owner's answer of 28 Nov 2026, 'Pump on both, clutch on the Trawler')."
     },
     {
       "role": "Clutch",
-      "vehicles": ["VVE_Dinghy"],
+      "vehicles": [
+        "VVE_Dinghy"
+      ],
       "why": "The Dinghy's outboard has no clutch part of ours (the same answer: a clutch on the Trawler only)."
     },
     {
@@ -34,7 +44,9 @@
     },
     {
       "role": "*",
-      "kinds": ["submarine"],
+      "kinds": [
+        "submarine"
+      ],
       "why": "Submarine work is on the owner's back burner (20 Nov 2026): no reviews until it is picked up again."
     },
     {
@@ -56,6 +68,13 @@
       "role": "Radiator",
       "system": "PhobosVehicleSystem_ElectricService",
       "why": "The electric loadout writes no radiator part: an electric drive's cooling is not modelled by a part of its own (agent's reading, the owner to revise)."
+    },
+    {
+      "role": "Belt",
+      "vehicles": [
+        "VVE_Dinghy"
+      ],
+      "why": "An outboard motor charges from coils under its flywheel and has no accessory drive belt (general knowledge, unverified); the Trawler's inboard diesel has one (17 Dec 2026)."
     }
   ],
   "unwatched": [
@@ -74,6 +93,13 @@
     {
       "partContains": "Intake",
       "why": "Intakes (a fuel intake, the Harrier's intakes and compressor) are read through their stat; no system of ours models them."
+    },
+    {
+      "partContains": "Gearbox",
+      "vehicles": [
+        "VVE_Lightning"
+      ],
+      "why": "An electric car's single-speed reduction gear: our transmission system carries clutch wear, which an electric drive has no clutch for, so no system of ours fits it; Vehicle Framework still slows it when the gearbox is damaged (17 Dec 2026)."
     }
   ]
 }

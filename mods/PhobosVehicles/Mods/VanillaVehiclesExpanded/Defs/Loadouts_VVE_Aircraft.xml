@@ -275,6 +275,10 @@
       </vehicleDefs>
     </selector>
     <systems>
+      <!-- D'thorga Vehicles 0.161.0 (the bindings audit of 17 Dec 2026): its "Transmission" is the propeller's reduction gearbox, which slows
+           it when damaged but no system of ours spoke for. The rotor drive stands in for a propeller gearbox, as on our C-27J (a
+           simplification): a worn gearbox caps the engines' output. -->
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
       <li><def>PhobosVehicleSystem_Hydraulics</def></li>
       <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
     </systems>
@@ -305,6 +309,15 @@
           </li>
         </find>
       </li>
+          <li>
+        <!-- D'thorga Vehicles 0.161.0: the propeller's reduction gearbox, for the rotor drive above. -->
+        <role>RotorDrive</role>
+        <find>
+          <li>
+            <key>Transmission</key>
+          </li>
+        </find>
+      </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 
@@ -318,6 +331,8 @@
       </vehicleDefs>
     </selector>
     <systems>
+      <!-- D'thorga Vehicles 0.161.0: its propeller reduction gearbox, as the Smuggler's. -->
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
       <li><def>PhobosVehicleSystem_Hydraulics</def></li>
       <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
     </systems>
@@ -356,6 +371,15 @@
         <find>
           <li>
             <key>Servos</key>
+          </li>
+        </find>
+      </li>
+          <li>
+        <!-- D'thorga Vehicles 0.161.0: the propeller's reduction gearbox, for the rotor drive above. -->
+        <role>RotorDrive</role>
+        <find>
+          <li>
+            <key>Transmission</key>
           </li>
         </find>
       </li>

@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.161.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's picks of 17 Dec 2026, from the review of which vehicles fall behind the rest
+(docs/development/new-mods-review-2026-12-07.md), with D'thorga Framework 0.739.0.
+
+### Added
+
+- **The Trawler has a drive belt**, as every other boat with an inboard engine has: it wears with the engine and a hit near the engine
+  can snap it. The Dinghy's outboard has none, as before.
+- **The Smuggler and the Warbird have a propeller gearbox**: their engines turn the propeller through it, as on the C-27J, and a hit
+  that wrecks it stops the propeller even with the engine running.
+
+### Fixed
+
+- **The Cherokee's engine covers no longer count as its rotor gearing**: damage to a cover no longer stops the rotor, and the gearing
+  is the transmission and engines themselves, as the bindings report expects.
+
 ## [0.160.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice" (docs/development/new-mods-review-2026-12-07.md),

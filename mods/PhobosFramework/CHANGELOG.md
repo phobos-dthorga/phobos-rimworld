@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.739.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Vehicles 0.161.0 (the Cherokee, Trawler, Smuggler and Warbird fixes of 17 Dec 2026).
+
+### Added
+
+- For modders: a part finder in a vehicle loadout can name keyNotContainsAny, hints that rule a part out whatever else matches, so
+  "Engine" can find FrontEngine without FrontEngineCover.
+
 ## [0.738.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's report of 17 Dec 2026: a C-17 landed at Vanilla Factions Expanded - Medieval 2's Merchant's

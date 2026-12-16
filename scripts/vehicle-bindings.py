@@ -60,8 +60,11 @@ def _partly_expected(rules: dict, system: str, role: str, kind: str, vehicle: st
     return False
 
 
-def _unwatched_expected(rules: dict, key: str, categories: list) -> bool:
+def _unwatched_expected(rules: dict, key: str, categories: list, vehicle: str = '') -> bool:
     for rule in rules.get('unwatched', []):
+        # A rule may name the vehicles it holds for (17 Dec 2026: the Lightning's reduction gear), as a partlyBound rule may.
+        if 'vehicles' in rule and vehicle not in rule['vehicles']:
+            continue
         if 'partContains' in rule and rule['partContains'].lower() in key.lower():
             return True
         if 'categoryPrefix' in rule and categories and all(c.startswith(rule['categoryPrefix']) for c in categories):
@@ -183,7 +186,7 @@ def audit(data: dict, rules: dict | None = None, std: dict | None = None) -> dic
                 if COVER_WORDS.search(key) or COVER_WORDS.search(part.get('label', '')):
                     cover.append({**where, 'role': role, 'part': key, 'partLabel': part.get('label', '')})
         for key, part in parts.items():
-            if key not in bound and part.get('depth') == 'Internal' and part.get('categories')                     and not _unwatched_expected(rules, key, part['categories']):
+            if key not in bound and part.get('depth') == 'Internal' and part.get('categories')                     and not _unwatched_expected(rules, key, part['categories'], vehicle['def']):
                 unwatched.append({**where, 'part': key, 'partLabel': part.get('label', ''), 'categories': part['categories']})
     return {'written': data.get('written', ''), 'vehicles': len(data.get('vehicles', [])),
             'unboundSystems': unbound, 'partlyBoundSystems': partly, 'coverLikeParts': cover, 'unwatchedParts': unwatched}

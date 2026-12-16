@@ -98,6 +98,22 @@
           <last>true</last>
         </add>
       </li>
+      <!-- D'thorga Vehicles 0.161.0 (the bindings audit of 17 Dec 2026): the drive belt the service system names, on the trawler's marine diesel
+           as on a land diesel (one belt turning the alternator and the raw-water pump; general knowledge of marine diesels, unverified).
+           After the clutch, so a saved trawler keeps every part where it was; health and hit weights the land base's. The Dinghy's outboard
+           has none (config/vehicle-bindings.json). -->
+      <li>
+        <role>Belt</role>
+        <add>
+          <key>PhobosDriveBelt</key>
+          <label>drive belt</label>
+          <health>10</health>
+          <hitWeight>0.3</hitWeight>
+          <hitWeightCE>4</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
     </partRoles>
     <factoryFittings>
       <li>PhobosFitting_Galley</li>
