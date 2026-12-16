@@ -2,7 +2,9 @@
 
 Real faults from the D'thorga mods (also spelt dthorga), written up so your mod can skip them. Each one says what you see, why it
 happens and how to fix it. The game's behaviour described here was read from the code of RimWorld 1.7, by Ludeon Studios; the faults and fixes are ours.
-Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hunt-2026-12-14.md)).
+Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hunt-2026-12-14.md)), and a fault-read of the code on 16 Dec 2026
+([its record](../development/fault-read-2026-12-16.md)). The fault-read's cases were found by reading the code, not seen in play, and were
+still waiting to be fixed when written up here.
 
 ## At a glance
 
@@ -20,6 +22,30 @@ Most came from one bug hunt, on 14 Dec 2026 ([its record](../development/bug-hun
 | A vehicle sent off the map waits for ever, or vanishes where it stands | It was sent to a cell on the very edge, which a vehicle's body can't reach | Keep the cell a vehicle's padding inside the edge, and try other ways out |
 | Shapes from the far side of the world show through the sea | Triangles drawn to face both ways | Wind each triangle one way, as the game's own tiles are |
 | A friendly town shoots at an aircraft just after it takes off from that town | "Close" was a distance, with no direction | Count as coming in only what gets nearer, and let a place know what just left it |
+| "System.String is not a Def" at start-up, and Defs that are null in play | `[DefOf]` sits on the wrong class | Put the attribute on the class of Defs, with nothing between |
+| "Key binding conflict" in the log | Your default key is one the game's own tabs use | Check `MainButtonDef` hot keys as well as the key bindings |
+| A spread-out job costs its whole time budget every tick | Its cache is thrown away by any change anywhere | Throw away only what the change touches; cap the budget per second |
+| An old game's data, or its whole world, after loading another save | A `static` cache never reset per game | Reset it when the game changes, or keep a weak reference |
+| A steady cost that grows with the world or the colony | A lookup done again on every call of a hot path | Test the cheap thing first, and keep what you looked up |
+| A cost every frame while a letter stands or a window is open | Work in a letter's "still open" test, or in drawing | Keep those tests cheap; build text once |
+| A raid named for the wrong town, or a plan used up by a raid that never came | A look ahead at a raid left something behind | Change saved state only once the raid really runs |
+| Sapper or breach raids fight as plain assaults | A raid's lord rebuilt with the job's default arguments | Copy the old lord's settings, or leave it alone |
+| An error when putting designations back, then a room that never opens | Thing designations saved as cell designations | Save and restore only cell designations as cells |
+| Game over while colonists are safe in your own room or vault | The game counts only the places it knows | Postfix the game-over check |
+| People or things stuck after a setting is turned off | The way out sits behind the same switch as the way in | Always offer the way out |
+| A stopped generator still heats its room | The game's powered heat pusher asks only whether power is on | A heat pusher that also asks your output |
+| The power button shows the wrong state, and the player's choice is ignored | Only half of `CompFlickable`'s switch was set | Set both halves |
+| Death a few minutes after "stops short of death" | A hediff capped just below lethal, with the need left empty | Cap with real time to spare |
+| Animals starve beside the food they eat | Food sorted without each eater's diet | Match the food's type to the eater's |
+| Eggs that should never rot do | Rot written directly, skipping the game's checks | Ask `CompRottable.Active`, and use the thing's own temperature |
+| The real step has your effect, the estimate doesn't | One overload patched; the game calls another | Find every overload's callers first |
+| A record written only if someone was looking | Saved state written from inspect text or a button | Write it from the simulation step |
+| A thing made for a trader never gets its starting state | State set only in `PostSpawnSetup` | Set it in `PostPostMake` too |
+| A world-map feature that can never happen | Vehicle Framework never routes onto that ground | Check the pather's costs as patched |
+| A "within X km" check that never passes | The limit is finer than the distance between world tiles | Measure from a tile's edge, or allow a tile's width |
+| A message "sent" but never heard | Choosing and delivering use different rules | One rule for both |
+| Pawns walk through towers; walls go up under them | Art bigger than the footprint | Give the drawn parts real cells |
+| Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
 
 ## Red errors when another mod is missing
 
@@ -80,6 +106,11 @@ Be wary of a comment that says a field doesn't need saving. Check it against eve
 **Ours:** a letter with choices still to make was marked to be kept when a computer's store filled up. The mark wasn't saved, so
 after a load the store could throw the letter out.
 
+**Watch out for side tables.** A `ConditionalWeakTable` or dictionary keyed by an object, such as a raid's `IncidentParms`, is never saved,
+and after a load the game makes new objects, so every link is gone. A raid queued or held across a save comes back as new parms. Save an ID
+beside whatever holds the raid, and put the link back when it is released. Ours: a planned raid held for a radar warning lost its plan
+after a load (found by reading on 16 Dec 2026).
+
 ## "Collection was modified"
 
 **What you see.** An error: "Collection was modified; enumeration operation may not execute".
@@ -130,6 +161,11 @@ give it back. The game only drops real things.
 position on `previousMap`, then clear the list so nothing is given back twice.
 
 **Ours:** a machine gave back the parts it had fitted, but not the ones brought and waiting to be fitted.
+
+**The same fault when emptying a space, not destroying a building.** Code that moves things out of a room of its own (a walk-in machine's
+inside, a vehicle's cabin) loses whatever it does not expect: it moved items only, so a shelf built inside was lost, and it took a thing off
+the map before checking it could be put down, then ignored the failure. A move that can fail halfway should keep a list of what it took and
+put back from that list, never from where it meant to put them. Found in D'thorga Framework's walk-ins and closing cabins on 16 Dec 2026.
 
 ## Something at the very end never ends
 
@@ -227,6 +263,295 @@ started, and let that place, and anyone who should already know (allies, a clien
 
 **Ours:** D'thorga Framework's air defences judged "coming in close" by distance alone, and a client town fired at the owner's Osprey
 as it left. Since 0.704.0 coming in close means getting nearer, and the town an aircraft left, its allies and client states all know it.
+
+## "System.String is not a Def"
+
+**What you see.** Red errors at start-up, "System.String is not a Def", one for each constant of a class, twice over. Then, in play, things
+that name a Def through a `DefOf` class fail with null errors.
+
+**Why.** The game binds every class marked `[DefOf]`: it fills each public static field with the Def of that name, and complains of any
+field that is not a Def. An attribute belongs to the next class written after it. Put a new class between `[DefOf]` and the class it was
+meant for, and the attribute moves to the new class. The class of Defs is then never filled: its fields stay null. Calling
+`DefOfHelper.EnsureInitializedInCtor` in its static constructor only checks; it fills nothing.
+
+**The fix.** Keep `[DefOf]` directly above its class, and a class of constants somewhere else. A test that every `[DefOf]` class holds only
+Def fields catches it before a player does.
+
+**Ours:** Signals and Society's newspaper (16 Dec 2026, from the owner's log): a class of story keys was added between the attribute and the
+newspaper's Defs.
+
+## A default key the game already uses
+
+**What you see.** "Key binding conflict: MainTab_Work and YourKey are both bound to F1" in the log. One of the two no longer answers the key.
+
+**Why.** The game's own key-bindings file is not the whole list. Each main tab's key comes from its `MainButtonDef`'s `defaultHotKey`, and
+the game makes a binding from it. The Work tab has F1.
+
+**The fix.** Before choosing a default key, check the `MainButtonDef`s (the game's and your list's) as well as the key-binding Defs, and look
+for the warning in the log after a start.
+
+**Ours:** the D'thorga Guide's key was F1 (16 Dec 2026), chosen as "a key the game leaves free".
+
+## A time budget that becomes a fixed cost
+
+**What you see.** A job that spreads its work over ticks, "at most 0.5 ms a tick", shows in a profile at about 0.5 ms on every tick.
+
+**Why.** A budget caps each tick, not the work asked for. If the work is thrown away and queued again faster than the budget clears it, the
+queue never empties, and the budget is spent every tick. A cache keyed with one counter for the whole map (any wall, frame or roof
+anywhere) is thrown away by every change, and a colonist's cell in the key changes as they walk. A queue rebuilt in the same order each
+round, and served from its head, also never reaches its tail.
+
+**The fix.** Throw away only what a change touches: the links whose path it crosses, or the region it is in. Let small moves pass. Serve the
+oldest first. Make the budget a cap per second, across all maps, and count what is left in the queue so a recording shows the demand.
+
+**Ours:** Signals and Society's radio net (16 Dec 2026): 0.52 ms on every tick in the owner's colony.
+
+## A static cache that outlives the game
+
+**What you see.** After loading another save, or starting a new game, old data turns up (last game's ice, bearings, a held raid), memory
+stays high, or a "nothing to do" shortcut stays switched off.
+
+**Why.** A `static` field lives as long as the program, not the game. Quitting to the main menu and loading another save leave it as it was.
+A static reference to `World`, `Game` or a `Map` keeps the whole old world in memory until something replaces it.
+
+**The fix.** Reset static caches when the game changes: in a `GameComponent`'s constructor, or by noting which `Current.Game` a cache was
+filled for. Key a cache by a stamp or a `WeakReference`, never by holding the world itself.
+
+**Ours:** five cases in D'thorga Framework and Signals and Society on 16 Dec 2026: sea finding, hidden submarines, territory, a raid's
+aim and resting places.
+
+## Looking things up again on a hot path
+
+**What you see.** A steady cost that grows with the size of the world or the number of vehicles, even for a feature nobody uses.
+
+**Why.** Some lookups are searches. `Game.GetComponent<T>()` goes through every game component in turn. `GetComp<T>()` and Vehicle
+Framework's `GetCachedComp<T>()` go through a thing's comps, and a miss goes through them all. `ListerThings.GetThingsOfType<T>()` goes
+through every thing on the map. In a patch on something that runs for every settlement, every vehicle step or every work scan, each call
+adds up.
+
+**The fix.** Test the cheap fields first (has this town a map at all?). Keep a component you found against the game it belongs to. Keep a
+set of the Defs that carry a rare comp, and ask it before searching the comps. Scan the map once, by `ThingsOfDef` over Defs gathered at
+start-up, never inside a loop.
+
+**Ours:** a client-state patch on every settlement's tick, a submarine lookup on every vehicle, a book scan four times over (16 Dec 2026).
+
+## Work every frame in a letter or a window
+
+**What you see.** A cost every frame for as long as a letter sits in the stack, or while a window is open.
+
+**Why.** The letter stack asks every letter `CanShowInLetterStack` every frame. Windows draw every frame, so text built in `DoWindowContents`,
+or a tooltip given as a finished string to `TooltipHandler.TipRegion`, is built every frame.
+
+**The fix.** Keep a letter's "still open" test to a field check, or keep its answer for the tick. Build a window's lists when something
+changes, and give tooltips as a `TipSignal` built only when the mouse is over them.
+
+**Ours:** a peace letter that walked every settlement each frame, and two windows (16 Dec 2026).
+
+## A look ahead that leaves something behind
+
+**What you see.** A raid said to come from a town of another faction than the one attacking; a plan used up by a raid that never came.
+
+**Why.** To warn of a raid early, code may ask the game to choose the raid's faction before the raid runs, then put the choice back. If
+anything it called on the way changed saved state (marked a plan used, linked a town to the raid), putting back the faction does not undo
+that. The game then chooses again, perhaps differently.
+
+**The fix.** Treat everything a look ahead learns as tentative until the raid really runs (`IncidentWorker_Raid.TryExecuteWorker` returns
+true). When the look ahead puts its choice back, clear everything keyed by that raid, and check the faction when using it later.
+
+**Ours:** D'thorga Framework's attack plans and the radio's warnings (16 Dec 2026).
+
+## A raid's lord rebuilt with default arguments
+
+**What you see.** Sapper, breach and smart raids fight as plain assaults after your code gives them a new task, and may flee or kidnap
+where they could not before.
+
+**Why.** Each raid strategy makes its `LordJob_AssaultColony` with its own arguments: sappers, breachers, the smart avoid grid, whether it
+may flee, kidnap or steal. A new `LordJob_AssaultColony(faction)` built inside your own lord job takes the defaults, so the raid's kind
+changes.
+
+**The fix.** Read the old lord's settings and pass them on, or leave lords of those strategies alone.
+
+**Ours:** Signals and Society's raids that make for the colony's stores (16 Dec 2026).
+
+## Designations put back as cells
+
+**What you see.** Putting a room's designations back throws, with "Designations of type X are indexed by Thing only" in the log, and
+whatever came after in your code never runs.
+
+**Why.** `DesignationManager.AllDesignationsAt(cell)` returns the designations on the cell and those on things standing in it (haul,
+deconstruct, uninstall, flick). A thing's designation re-made as `new Designation(cell, def)` makes the game index it under no thing,
+which throws.
+
+**The fix.** Save and restore as cells only designations whose `def.targetType` is `TargetType.Cell`; save a thing's designations with
+the thing. Catch a failure in a restore, and leave things as they were.
+
+**Ours:** D'thorga Framework's closing cabins (16 Dec 2026).
+
+## Game over with colonists safe inside
+
+**What you see.** "Game over" while colonists are held safely in a room, vault or cabin of your mod, with nobody else left on a map.
+
+**Why.** `GameEnder.CheckOrUpdateGameOver` looks for free colonists only where the game knows to: spawned on a map, in eject-able pods and
+caskets, in caravans and transporters. Vehicle Framework adds its seats. Pawns in your own `ThingOwner` count as gone. The check runs
+whenever a pawn spawns.
+
+**The fix.** A postfix on `CheckOrUpdateGameOver` that cancels the ending while your holder has a living free colonist, as Vehicle Framework
+does for seats.
+
+**Ours:** D'thorga Framework's closing cabins (16 Dec 2026).
+
+## A way out hidden behind the switch that turns a feature on
+
+**What you see.** After a setting is turned off, or after the thing that allowed a mode is lost, people are stuck inside, or the mode can't
+be turned off.
+
+**Why.** The button that lets them out, or turns the mode off, is behind the same test as the button that lets them in or turns it on.
+
+**The fix.** Always offer the way out. Test the setting, or the precondition, only for going in or turning on.
+
+**Ours:** closed cabins with their setting off, and an air zone whose station lost its guard band (16 Dec 2026).
+
+## A generator that heats while it gives nothing
+
+**What you see.** A stopped, broken or lightly loaded generator heats its room at full.
+
+**Why.** The game's `CompHeatPusherPowered` pushes heat while its power comp says `PowerOn`, it has fuel, it is not broken down and its
+switch is on. A `CompPowerPlant` stays `PowerOn` at zero output.
+
+**The fix.** A heat pusher of your own that also asks whether the machine is producing, and scales its heat by how much.
+
+**Ours:** D'thorga Framework's generator halls (16 Dec 2026).
+
+## Half of a power switch
+
+**What you see.** The power button shows On while the thing is off, and a player's later choice is overridden.
+
+**Why.** `CompFlickable` has two halves: `SwitchIsOn`, which the thing obeys, and `wantSwitchOn`, which the button shows and the player's
+click changes. Setting the first alone leaves them disagreeing.
+
+**The fix.** Set both together. Before switching something back on yourself, check whether the player has since asked for off.
+
+**Ours:** D'thorga Framework's walk-in lock-out (16 Dec 2026).
+
+## "Stops short of death", then death
+
+**What you see.** Pawns die minutes after code promised a hediff would stop short of killing them.
+
+**Why.** The cap was just below the lethal severity, and the need behind it was left empty. The game's own tick carries on from there.
+Malnutrition rises about 0.001 every 150 ticks while the food need is empty, so 0.99 is about half an in-game hour from death.
+
+**The fix.** Cap with real time to spare at the pawn's own rate (a day, say), and leave the need a little above empty.
+
+**Ours:** D'thorga Framework's settling of a resting place (16 Dec 2026).
+
+## Food sorted without the eater's diet
+
+**What you see.** Animals go hungry beside kibble or meat; people "eat" kibble; trees are counted as pasture.
+
+**Why.** Kibble and raw meat are edible by people, so a test of "humans can eat it and it is better than desperate" counts them as people's
+food. What an animal can eat is its `RaceProps.foodType`, matched against the food's `ingestible.foodType`. `Plant.IngestibleNow` is true for
+every tree, though grazers cannot eat trees.
+
+**The fix.** Feed each eater only from food whose type its diet allows, and look at the plant's food type before counting it as grazing.
+
+**Ours:** D'thorga Framework's food sums for a resting place (16 Dec 2026).
+
+## Rot written directly
+
+**What you see.** Things that should never rot do (fertilised eggs that can still hatch), and another mod's fridge makes no difference.
+
+**Why.** The game rots a thing only while `CompRottable.Active` is true (a hatchable egg is not), at the thing's own `AmbientTemperature`,
+which other mods may change. Adding to `RotProgress` yourself skips both.
+
+**The fix.** Ask `Active` first, and read the thing's own temperature.
+
+**Ours:** D'thorga Framework's spoiling over a rest (16 Dec 2026).
+
+## One overload patched; the game calls another
+
+**What you see.** Your effect changes the real thing (a caravan's step) but not the game's estimate of it (the arrival time).
+
+**Why.** A method often has several overloads, and different callers use different ones. The arrival-time estimate calls
+`Caravan_PathFollower.CostToMove`'s overload that takes ticks per move, not the one that takes the caravan.
+
+**The fix.** Before patching, look up every caller of every overload, and patch the one they all reach, or each of them.
+
+**Ours:** D'thorga Framework's night-time way-finding (16 Dec 2026).
+
+## Saved state written from the screen
+
+**What you see.** A record that exists only if someone happened to be looking, dated when they looked.
+
+**Why.** Code reached from `GetInspectString`, a gizmo or a window wrote to saved state. That code runs only when drawn.
+
+**The fix.** Write from the simulation: the tick or step where the thing happens. Screen code only reads.
+
+**Ours:** a convoy's logbook and a place's "last visited" hour in D'thorga Framework (16 Dec 2026).
+
+## State set only at spawn
+
+**What you see.** A thing made for a trader's stock, a reward or a packed load never gets its starting state (here, an RTG that never ages).
+
+**Why.** `PostSpawnSetup` runs when a thing is put on a map. A thing made by `ThingMaker` and held in a stock, a caravan or a vehicle's cargo
+is never spawned.
+
+**The fix.** Set starting state in `PostPostMake`, and keep a fallback in `PostSpawnSetup` for things from older saves.
+
+**Ours:** D'thorga Framework's radioisotope generators (16 Dec 2026).
+
+## A world-map feature on ground the pather never enters
+
+**What you see.** A feature on the world map that can never happen: a submarine never under the pack ice.
+
+**Why.** Vehicle Framework plans a vehicle's world route from its biome costs, as the player's mods have patched them. A biome with no
+cost is impassable: its sea ice is allowed only beside an ocean tile.
+
+**The fix.** Read the vehicle's costs as patched in a real game before building on a biome, and give your vehicles a cost there.
+
+**Ours:** D'thorga Framework's submarines (16 Dec 2026).
+
+## A distance limit finer than the world's tiles
+
+**What you see.** A "seen within X km" test that never passes between two different tiles.
+
+**Why.** World distances step by whole tiles. If the limit is under a tile's width, only the same tile can pass, and a ship at sea is never
+on a land tile.
+
+**The fix.** Measure from a tile's edge, or allow for a tile's width in the limit.
+
+**Ours:** spotting ships from the coast, in D'thorga Framework and Signals and Society (16 Dec 2026).
+
+## Choosing and delivering by different rules
+
+**What you see.** A message "sent" that is never heard, or a "has room" test that is always true.
+
+**Why.** The code that chose a sender left out a case the delivering code refuses, so it chose the same refused sender every time.
+Separately, a test read a cache in the same pass that had just emptied it.
+
+**The fix.** One rule for who may send, used by both. Decide after the cache is filled, or read the last round's copy.
+
+**Ours:** Signals and Society's VLF timetable and its networked desks (16 Dec 2026).
+
+## Art bigger than the footprint
+
+**What you see.** Pawns walk through towers, walls go up under them, and the art covers other buildings.
+
+**Why.** `drawSize` only draws. The cells a building takes are its `size`.
+
+**The fix.** Give the drawn parts real cells, or a set area the building's comp checks is open and unbuilt. Don't make it `rotatable` until it
+has a turned picture.
+
+**Ours:** Signals and Society's VLF stations (16 Dec 2026).
+
+## A tie-in that reads "not found" as "not that mod's"
+
+**What you see.** After another mod renames a type, your code starts acting on that mod's things, maps or pawns.
+
+**Why.** A guard asked "is this the other mod's map?" by finding the other mod's type. When the type is not found, it answered no.
+
+**The fix.** When the other mod is active but its type is missing, take the safe side: leave its things alone, and warn once.
+
+**Ours:** D'thorga Framework's resting places and Custom Base Framework's dungeon levels (16 Dec 2026).
 
 ## Catching these before players do
 

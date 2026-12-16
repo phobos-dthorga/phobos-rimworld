@@ -287,6 +287,32 @@
       "why": "Real boats carry them as stores; buying keeps a colony without Chemistry able to dive, and making them is honest chemistry.",
       "from": "docs/development/strategic-submarine-plant.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "fr-1216-fixes",
+      "asked": "2026-12-16",
+      "from": "docs/development/fault-read-2026-12-16.md",
+      "question": "Which fixes from the fault-read of 16 Dec (95 faults, read from the code and the log) should be made now?",
+      "context": "docs/development/fault-read-2026-12-16.md, 'Read this first'. The serious ones: the newspaper's Defs never bound since 13 Dec (L1); the radio net spending 0.52 ms every tick (F1); reopening a cabin failing part-way (A1); game over with the crew in a closed cabin (A2); two breaches of the storyteller rule (E2 raid kinds, D1 look-ahead); hunger killing after the 'stops short of death' (B1); no submarine under the pack ice (C1); VLF letters never heard at a home with its own station (F4); air zones that can't be lifted (F5); cabins trapped by their setting (A3); stopped halls heating (A4); the guide's F1 against the Work tab (L2). Area A sits beside the room-bridges session's work and area C beside the submarine plant session's, so those wait for their commits. F1 is radio work: by the radio's rule it is measured before and after (today's recording is the before; the after needs a recording, asked first). Design questions the fixes raise (A13, B13 to B15, E7, E8, G5, G8) become cards of their own.",
+      "options": [
+        {
+          "id": "all-now",
+          "label": "All now, the serious ones first",
+          "detail": "Every fault fixed, the 'Read this first' list first, area by area as the sessions working there commit; design questions as cards."
+        },
+        {
+          "id": "serious-first",
+          "label": "Only the serious ones now",
+          "detail": "The thirteen in 'Read this first' now; the other 82 wait for another go."
+        },
+        {
+          "id": "costs-and-saves",
+          "label": "Costs and saves first",
+          "detail": "The measured costs (F1 to F3, E1, C2, G1, G13, A7) and the save and memory faults (A1, A6, D4, C5, C6, D5, E11, B11) now; the rest later."
+        }
+      ],
+      "lean": "all-now",
+      "why": "Most fixes are small and close to where the fault is read, so doing them together costs little more than the serious ones alone, and gives one test list instead of several. The serious ones break a promise players read or the storyteller rule, so they go first either way."
     }
   ]
 }
