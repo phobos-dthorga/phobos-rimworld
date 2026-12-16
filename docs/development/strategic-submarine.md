@@ -9,7 +9,7 @@ census by effect (food, feed and animals added to RL4's), the hourly sums' frame
 SP1 to SP20): a net's sums over hours across rooms, her air plant (electrolyser, scrubber, burner, still, candles, lithium hydroxide) and
 days left by whatever runs out first, with Part F's reserve from real batteries, shedding and rig for quiet; her machines stand on no
 build menu until her deck, and SB27 (what a plant can do to her) is not built. **SB20's trunk and hatch are built** (Framework 0.733.0,
-[rooms that close](rooms-that-close.md) as built); the watch bill and the bus wait on cards `br-watch-bill` and `br-bus`. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
+[rooms that close](rooms-that-close.md) as built); the watch bill waits for her posts (SB32) and the bus is her plant's sums (the owner's answers to `br-watch-bill` and `br-bus`, 16 Dec 2026). On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
 the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
 recording (CB0) by the owner's word.

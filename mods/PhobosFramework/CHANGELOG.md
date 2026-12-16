@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.735.0] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarine plant's cards (docs/development/strategic-submarine-plant.md,
+SP11 and SP21; sp-water-limits "Read the tanks now"), and the fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md;
+card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.501.1 and D'thorga Submarines 0.3.0.
+
+### Added
+
+- **A sealed place's air plant counts the water in your tanks**: with Dubs Bad Hygiene, the water in its towers and its bottled water
+  make up what the stills do not, keep the electrolysers working, and count towards the days left until the fresh water runs out.
+  Contaminated towers are left out.
+
+### Fixed
+
+- **The D'thorga Guide opens with Backslash**, not F1, which the game's own Work tab already uses: the two clashed and the log said so
+  at every start-up. You can change the key in the game's controls, as before.
+
 ## [0.734.2] - 2026-12-16 - Draft
 
 No setting is new or changed; the description of Aircraft kept off the ground may attack and land now says it covers this too. The

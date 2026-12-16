@@ -3,12 +3,14 @@
   <!--
     The D'thorga Guide (Framework 0.718.0; docs/development/in-game-guide.md, IG6). Its pages are PhobosGuideDefs that phobos-modkit writes
     into each mod's install from the player guide (Defs/PhobosGuide.xml, never committed). The key opens the page of the thing selected.
-    F1, which the game itself leaves free; rebound or cleared in the game's controls like any other.
+    Backslash (Framework 0.735.0): F1 was taken by the game's own Work tab, and F2 to F12 are all the game's or other mods' keys
+    (checked against every MainButtonDef's defaultHotKey and every KeyBindingDef in the game and the owner's 404 mods, 16 Dec 2026).
+    Rebound or cleared in the game's controls like any other.
   -->
   <KeyBindingDef>
     <defName>PhobosGuide_Open</defName>
     <label>open the D'thorga Guide at what is selected</label>
     <category>Game</category>
-    <defaultKeyCodeA>F1</defaultKeyCodeA>
+    <defaultKeyCodeA>Backslash</defaultKeyCodeA>
   </KeyBindingDef>
 </Defs>

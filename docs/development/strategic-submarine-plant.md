@@ -52,11 +52,11 @@ touched. SB27 is not built: it waits for a source on chlorine (the hub says why)
 | --- | --- | --- | --- |
 | SP5 | **The electrolyser** (SB28) | 0.84 kg of oxygen a person-day [S: NASA]; 7 kWh a kg [I: 4.97 kWh thermoneutral, at about 70%], so **245 W a person**; 36/32 kg of water a kg of oxygen. Hers serves 12 people at 2,940 W [A] | Submarines 0.2.0 |
 | SP6 | **The scrubber** (SB28) | 1.0 kg of carbon dioxide a person-day [S: NASA]; an amine bed at 1.1 kWh a kg [I], so **about 46 W a person**. Hers serves 12 at 550 W [A] | Submarines 0.2.0 |
-| SP7 | **The burner** (SB28) | Takes out hydrogen, carbon monoxide and the rest. Without one, the plant serves **a fifth fewer** people [A: card `sp-burner`]. 100 W [A] | Submarines 0.2.0 |
+| SP7 | **The burner** (SB28) | Takes out hydrogen, carbon monoxide and the rest. Without one, the plant serves **a fifth fewer** people [A; the owner kept it, 16 Dec 2026: card `sp-burner`]. 100 W [A] | Submarines 0.2.0 |
 | SP8 | **Chlorate candles** (SB29) | **6.5 person-hours of oxygen a kg** [S: Wikipedia, a secondary source; pure sodium chlorate would give 12.9 by stoichiometry, so a real candle's iron fuel and casing are counted]. Burnt only when the plant is short. A candle that meets oil is a fire [S: HMS Tireless, 2007]: written down for SB27, not built | Submarines 0.2.0 |
 | SP9 | **Lithium hydroxide** (SB29) | 44/47.9 kg of carbon dioxide a kg in theory, **0.8 of that in use** [A], so **about 17.6 person-hours a kg**; a canister holds 2 kg [A] | Submarines 0.2.0 |
 | SP10 | **The still** (SB30) | **15 Wh a litre** [I: vapour compression]; hers makes 400 litres a day at 250 W [A]. People drink and wash first, **25 litres a person-day** [A]; the electrolyser takes what is left | Submarines 0.2.0 |
-| SP11 | **Water without a still** | Taken as fed from outside, so it never runs out on land. Dubs Bad Hygiene and Water Tap tanks are not read yet (card `sp-water-limits`) | Framework 0.734.0 |
+| SP11 | **Water from the tanks** | **Dubs Bad Hygiene's water towers and its bottled water (which D'thorga Water Tap fills) are read** (the owner's answer to `sp-water-limits`, 16 Dec 2026: "Read the tanks now"): their litres make up what the stills do not, the electrolysers run in full while they hold water, and the days left count down to the fresh water running out. Contaminated towers are left out [A]. Read only: drawing them down waits for her deck to breathe. With no still and no tank, the place is taken as fed from outside, as before | Framework 0.734.0; tanks 0.735.0 |
 | SP12 | **Days left, and what ends a patrol** (SB31) | `SealedAir.Read(map)` gives food, oxygen, carbon dioxide, fuel, charge and water in days, and the monitor names the one that ends first. Food comes from the census [C: `Census`] | Framework 0.734.0 |
 
 **Breathing sealed** (`SealedAir.Breathe(map, hours)`): each hour the plant serves who it can, candles and canisters cover the rest,
@@ -81,7 +81,27 @@ made [A].
 | SP19 | `settle-indoor-air`: "Air holds now; fuel and charge settle once her sums can say how long a machine ran" [O] | A new settling line, **fuel and charge**: a resting place's nets run through SP1 for the hours it slept, fuel is taken from the tanks, charge shared back among the batteries, and rooms held by climate machines drift once their power failed. A room no machine holds keeps its air, as before. A message says when power ran out |
 | SP20 | `settle-hunger-kills`: "Count foraging too" [O] | When the stores are gone, people gather wild plants (not trees, not blighted, not in growing zones, ready now) and those with a gun hunt wild animals, a third of their working hours [A] and one hunt a day each [A]. Yields have no dice. Hunger then still stops short of death [A, kept]. A message says what the land gave |
 
-## What is built
+## Candles and canisters from traders and D'thorga Chemistry (SP21, 16 Dec 2026)
+
+**The owner's answer to `sp-candle-source`: "Traders and D'thorga Chemistry".** **The traders half is built** (Submarines 0.3.0): both
+goods carry D'thorga Framework's lab chemicals trade tag, so the game's bulk goods and outlander traders, the orbital bulk goods ships
+and our medical and parts merchants can stock them (`config/trade-stock.json`), as real boats buy them as stores.
+
+**The Chemistry half needs one more choice** (card `sp-candle-chemistry`), because the game has neither salt nor lithium:
+
+- **A chlorate candle** is about 80 to 85% sodium chlorate with a few percent iron powder as fuel [S: NASA and Molecular Products'
+  descriptions of oxygen candles; checked only in outline]. Sodium chlorate is made by electrolysing hot brine in an undivided cell,
+  NaCl + 3 H2O to NaClO3 + 3 H2, about 5 to 6 kWh a kg [S: the chlor-alkali literature, in outline]. Burning gives 2 NaClO3 to
+  2 NaCl + 3 O2.
+- **Lithium hydroxide** is made by causticising lithium carbonate with slaked lime, Li2CO3 + Ca(OH)2 to 2 LiOH + CaCO3 [S, textbook],
+  and D'thorga Chemistry's lime kiln already makes the quicklime.
+
+| Option | What it means | Agent's view |
+| --- | --- | --- |
+| **Recipes at the game's drug lab, from goods that exist** (lean) | A candle from steel (the iron) and a bought chemical, sodium chlorate, sold by the same traders; a canister from Chemistry's quicklime and bought lithium carbonate. Two small new goods to sell, two recipes, no new buildings | Honest about what the colony can and cannot make; the cheapest; no art beyond two goods' icons |
+| Two small plants of Chemistry's own model | A chlorate cell (brine from bought salt, or sea water on a coastal map) on the hydrogen cell's pattern, and a causticiser fed by the lime kiln | The truest chemistry; paid art for two buildings and their sums; much more work |
+| Recipes from the game's materials only | Steel and chemfuel for a candle, quicklime and neutroamine for a canister | Simplest, but neither recipe is chemistry |
+
 
 | Piece | Where |
 | --- | --- |
@@ -117,21 +137,23 @@ wakes. Machines check the quiet order where they already check their batteries.
 
 ## Limits
 
-- Water is one figure; tanks of other mods are not read (card `sp-water-limits`).
+- Tanks are read, never drawn down, until her deck breathes (SP11).
 - A game generator burns at its rating whatever the load, as on land.
-- Crops in growing zones are not foraged (card `sp-forage-crops`).
+- Crops in growing zones are never foraged (the owner's answer to `sp-forage-crops`, 16 Dec 2026: "Never").
 - Pictures are borrowed until her own are drawn: `assets/phobos-submarines/requests/air-plant-paid.json`, left for the owner to run.
 
 ## The cards
 
-New cards in `config/decisions.json`, each with the agent's lean:
+Asked in `config/decisions.json` with the agent's lean, every option kept here; **the owner answered all six on 16 Dec 2026**:
 
-- `sp-on-land`: her air plant on the build menu now, or only with her deck. **Lean: with her deck.**
-- `sp-burner`: no burner costs a fifth of the people served, a warning only, or nothing. **Lean: a fifth.**
-- `sp-water-limits`: read Dubs Bad Hygiene and Water Tap tanks, or keep one figure. **Lean: one figure until her rooms close.**
-- `sp-quiet-where`: the quiet order on the hull and the helm, or also a switchboard. **Lean: the hull and the helm.**
-- `sp-forage-crops`: foraging takes crops from growing zones too, or never. **Lean: never.**
-- `sp-candle-source`: candles and canisters from traders, from D'thorga Chemistry, or both. **Lean: both.**
+| Card | Options | Lean | The owner's answer |
+| --- | --- | --- | --- |
+| `sp-on-land` | Only with her deck (as built); on the menu now | With her deck | **Only with her deck (as built)** |
+| `sp-burner` | A fifth fewer people served (as built); a warning only; nothing | A fifth | **A fifth fewer (as built)** |
+| `sp-water-limits` | One figure until her rooms close (as built); read the tanks now | One figure | **Read the tanks now**: see SP11 |
+| `sp-quiet-where` | On the hull and the helm (as built); also on her switchboard | The hull and the helm | **On the hull and the helm (as built)** |
+| `sp-forage-crops` | Never (as built); ripe crops too | Never | **Never (as built)** |
+| `sp-candle-source` | Traders and D'thorga Chemistry; traders only; D'thorga Chemistry only | Both | **Traders and D'thorga Chemistry** |
 
 ## Sources
 

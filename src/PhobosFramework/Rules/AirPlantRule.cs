@@ -80,8 +80,10 @@ public static class AirPlantRule
     /// The water a place needs in a day: its people's, and what its electrolysers split. With less made, the electrolysers get what is
     /// left after the people [A: people drink first], and make oxygen for that share: the one tie between water and air.
     /// </summary>
-    public static double ElectrolyserWaterShare(double stillLitresPerDay, double people, double electrolyserLitresPerDay)
+    public static double ElectrolyserWaterShare(double stillLitresPerDay, double people, double electrolyserLitresPerDay, double tankLitres = 0.0)
     {
+        // While the tanks hold water, the shortfall is drawn from them (SP11), so the electrolysers work in full until they run dry.
+        if (Clean(tankLitres) > 0.0) return 1.0;
         double left = Clean(stillLitresPerDay) - Clean(people) * WaterLitresPerPersonDay;
         if (Clean(electrolyserLitresPerDay) <= 0.0) return 1.0;
         return Math.Max(0.0, Math.Min(1.0, left / electrolyserLitresPerDay));

@@ -2627,10 +2627,28 @@
       "nobody": "built at home against a hatch, and packed up only to move it: a part of the room behind the hatch, not a good of its own (agent's choice, 16 Dec 2026, Framework 0.733.0, for the owner to revise)"
     },
     "PhobosSubmarines_ChlorateCandle": {
-      "nobody": "her bad-day oxygen, made for her air plant before anyone sells it: who stocks it waits on the card sp-candle-source (agent's choice, 16 Dec 2026, Submarines 0.2.0, for the owner to revise)"
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag DThorga_LabChemicals, as a boat's stores (the owner's answer to card sp-candle-source, 16 Dec 2026: \"Traders and D'thorga Chemistry\"; Submarines 0.3.0); our merchants by the same tag"
     },
     "PhobosSubmarines_LithiumHydroxideCanister": {
-      "nobody": "her bad-day carbon dioxide absorbent, made for her air plant before anyone sells it: who stocks it waits on the card sp-candle-source (agent's choice, 16 Dec 2026, Submarines 0.2.0, for the owner to revise)"
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag DThorga_LabChemicals, as a boat's stores (the owner's answer to card sp-candle-source, 16 Dec 2026: \"Traders and D'thorga Chemistry\"; Submarines 0.3.0); our merchants by the same tag"
     }
   }
 }

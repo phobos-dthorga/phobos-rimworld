@@ -12,6 +12,7 @@
 
   <PhobosAirPlant_MonitorAir>Air for {SERVED} people; {BREATHING} breathing here.</PhobosAirPlant_MonitorAir>
   <PhobosAirPlant_MonitorWater>Fresh water: {MADE} litres a day made, {USED} used.</PhobosAirPlant_MonitorWater>
+  <PhobosAirPlant_MonitorTanks>In the water towers and bottles: {LITRES} litres.</PhobosAirPlant_MonitorTanks>
   <PhobosAirPlant_MonitorBadDay>For a bad day: oxygen for {OXYGEN} person-hours, carbon dioxide taken up for {CO2}.</PhobosAirPlant_MonitorBadDay>
   <PhobosAirPlant_MonitorPower>Power: {SUPPLY} W made, {DRAW} W drawn, {STORED} Wd in the batteries.</PhobosAirPlant_MonitorPower>
   <PhobosAirPlant_MonitorNoLimit>Nothing here runs out at this rate.</PhobosAirPlant_MonitorNoLimit>

@@ -16,8 +16,9 @@ as aboard is [read and written down](#read-before-step-3-15-dec-2026), with the 
 **Goods reach a room four ways** (RL12 to RL15, the owner's choice of all four, 15 Dec 2026), the hatch first. **Three are built
 (Framework 0.733.0, 16 Dec 2026), proved on the generator hall's walk-in inside** ([as built: the bridges](#as-built-the-bridges)):
 loading through the hatch (RL12, into a closed room's ledger too), a stores trunk (RL13) and a fuel feeder (RL15). **RL14, pipes
-through the bulkhead, is read and waits on card `br-pipe-joint`**: no room has pipe networks of its own yet. With them, the hub's
-SB20 trunk is built, and its watch bill and bus wait on cards `br-watch-bill` and `br-bus`.
+through the bulkhead, is read and waits for the first room that has pipe networks of its own** (the owner's answer to `br-pipe-joint`,
+16 Dec 2026). With them, the hub's SB20 trunk is built; **its watch bill waits for her posts and watches (SB32)** and **its bus is her
+plant's sums** (the owner's answers to `br-watch-bill` and `br-bus`, the same day; [what waits](#what-waits)).
 **The census at closing (RL4) and settling up are one shared service since Framework 0.728.0** (`src/PhobosFramework/Settling/`, with
 [places that sleep](places-that-sleep.md#what-slice-2-built)): the ledger's census now counts food, feed and animals by effect too, and
 the cabin's food spoils through it. A closed room settles its food's spoiling only (`SettleLines.Room`): its held people still wait,
@@ -198,7 +199,7 @@ unless marked; none is seen in play yet (test rows 2625 to 2627).
   stowage, or it is put back where it was. A thing the room refuses stays in the hauler's hands (the game hands it back) or on the
   trunk's shelf.
 - **Shutting stows the rack's goods; opening sets them down again** (`RoomBridges.Stow`, `Unstow`). Anything else left on the inside's
-  floor still comes out beside the machine, as before (card `br-walkin-stows`). If the machine is taken down or destroyed, what is stowed
+  floor still comes out beside the machine, as before (the owner kept this as built, 16 Dec 2026: card `br-walkin-stows`, "The rack's goods stay"). If the machine is taken down or destroyed, what is stowed
   is set down where it stood (`Spill`).
 - **A closed room's ledger has its own stowage** (`PhobosRoom_Stowed`), apart from what closing lifted, so the held count the save check
   reads (RL9) stays what closing wrote. Opening sets those goods down in the room's best store, else its middle. Setting a room ashore
@@ -223,7 +224,7 @@ and the hall's tank fills from what is stowed inside with no hauler carrying fue
 of the game's is shipped. Their own pictures are a paid request for the owner (`assets/phobos-framework/requests/bridges-paid.json`, in
 `config/art.json`'s waiting list). The buttons use the game's own load and cancel pictures, as its transport pods do.
 
-**Research and trade** [A]: both buildings need the generator hall's research (card `br-hall-research`). Nobody sells them (their rows in
+**Research and trade** [A]: both buildings need the generator hall's research (the owner kept this as built, 16 Dec 2026: card `br-hall-research`; to be asked again when a second host comes by other research). Nobody sells them (their rows in
 `config/trade-stock.json`), and the trunk is filed with miscellaneous buildings, not furniture, so furniture traders do not stock it.
 
 **Settings**: none added.
@@ -243,15 +244,15 @@ Read with `scripts/query-code.py` [C]:
   nothing of ours**, as our depot bay does not (`PipeNetLink`'s note).
 - **Rimefeller** keeps one network per map too (`PipelineNet`), with `PullFuel(double)` and `PushFuel(float)`.
 - So the joint is buildable, one small tie-in assembly for each pipe mod, but **no room has pipe networks of its own yet**: the hall's
-  inside holds none. Card `br-pipe-joint` asks whether to build it with the first room that has them (her plant room), which is the lean.
+  inside holds none. **The owner's answer (16 Dec 2026, card `br-pipe-joint`): with the first room that has pipes** (her plant room, the lean).
 
 ### What waits
 
 | What | Waits on |
 | --- | --- |
-| RL14, the pipe joint and one tie-in per pipe mod | Card `br-pipe-joint` |
-| SB20, the watch bill | Card `br-watch-bill` (lean: with her posts, SB32) |
-| SB20, the bus | Card `br-bus` (lean: with her plant, which owns her switchboard) |
+| RL14, the pipe joint and one tie-in per pipe mod | The first room with pipe networks of its own (owner, 16 Dec 2026: "With the first room that has pipes") |
+| SB20, the watch bill | Her posts and watches, SB32 (owner, 16 Dec 2026: "With her posts (SB32)") |
+| SB20, the bus | **Decided with her plant** (owner, 16 Dec 2026: "Decide with her plant"): the plant joins every net a place has into one figure by its sums ([SP2](strategic-submarine-plant.md), Framework 0.734.0), so the bus between rooms is those sums. A cable of linked pairs waits until inside play asks for power cut room by room |
 | A hatch on a room that closes | Its first building host: the ledger's stowage is built, and a host's comp offers `IPhobosFarSide` for it |
 | A shut room's stores read by the census (RL4) | Her sums (SB3): today the census counts what closing lifted, not what was sent in since |
 

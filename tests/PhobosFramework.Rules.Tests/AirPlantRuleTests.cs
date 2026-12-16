@@ -60,6 +60,18 @@ public class AirPlantRuleTests
     }
 
     [Fact]
+    public void TanksMakeUpTheShortfallUntilTheyRunDry()
+    {
+        // The same short still, with 200 litres in the towers: the electrolyser runs in full, and the tanks last 200 / (70 - 10) days.
+        Assert.Equal(1.0, AirPlantRule.ElectrolyserWaterShare(10, 2, 20, tankLitres: 200), 6);
+        Assert.Equal(200.0 / 60.0, AirPlantRule.WaterDays(200, 10, 70)!.Value, 6);
+        // Dry tanks change nothing.
+        Assert.Equal(0.0, AirPlantRule.ElectrolyserWaterShare(10, 2, 20, tankLitres: 0), 6);
+        // No still at all: the tanks alone, over everything used.
+        Assert.Equal(4.0, AirPlantRule.WaterDays(200, 0, 50)!.Value, 6);
+    }
+
+    [Fact]
     public void StaleAirGrowsByTheShareShort()
     {
         Assert.Equal(0.15, AirPlantRule.StaleAirPerHour(4, 2, 0.3), 6);

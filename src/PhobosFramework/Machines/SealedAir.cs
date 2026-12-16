@@ -24,8 +24,13 @@ public sealed record AirBudget(
     double WaterLitresPerDay,
     PlantNet Plant,
     double? FoodDays,
-    double ElectrolyserShare)
+    double ElectrolyserShare,
+    double TankLitres = 0.0)
 {
+    /// <summary>Days of fresh water from the tanks (SP11): null while the stills keep up, or with no still and no tank (fed from outside).</summary>
+    public double? WaterDays => StillLitresPerDay <= 0.0 && TankLitres <= 0.0 ? null
+        : AirPlantRule.WaterDays(TankLitres, StillLitresPerDay, WaterLitresPerDay);
+
     /// <summary>What the plant's sources give now, in watts.</summary>
     public double SupplyWatts => Plant.Sources.Sum(static source => source.Watts + source.SunWatts);
 
@@ -40,6 +45,7 @@ public sealed record AirBudget(
             return PlantSumsRule.DaysLeft(new (PatrolLimit, double?)[]
             {
                 (PatrolLimit.Food, FoodDays),
+                (PatrolLimit.Water, WaterDays),
                 (PatrolLimit.Oxygen, candles),
                 (PatrolLimit.CarbonDioxide, canisters),
                 (PatrolLimit.Charge, double.IsInfinity(charge) ? null : charge / 24.0),
@@ -76,7 +82,7 @@ public static class SealedAir
         double? food = each.All(static b => b.FoodDays == null) ? null : each.Sum(static b => b.FoodDays ?? 0.0);
         return new AirBudget(each.Sum(static b => b.Breathing), new AirMade(oxygen, co2), each.Sum(static b => b.CandleKg), each.Sum(static b => b.CanisterKg),
             each.Sum(static b => b.StillLitresPerDay), each.Sum(static b => b.WaterLitresPerDay), PlantSumsRule.Join(each.Select(static b => b.Plant)), food,
-            each.Count == 0 ? 1.0 : each.Min(static b => b.ElectrolyserShare));
+            each.Count == 0 ? 1.0 : each.Min(static b => b.ElectrolyserShare), each.Sum(static b => b.TankLitres));
     }
 
     static AirBudget Count(Map map)
@@ -105,9 +111,11 @@ public static class SealedAir
                 case AirPlantKind.Still: still += props.litresPerDay; break;
             }
         }
-        // Water goes to people first; the electrolysers make oxygen for the share of their water left (SP10). With no still at all, the
-        // place is taken as fed water from outside, as a land building is [A].
-        double share = still <= 0.0 ? 1.0 : AirPlantRule.ElectrolyserWaterShare(still, breathing, split);
+        // Water goes to people first; the electrolysers make oxygen for the share of their water left (SP10), and draw on the tanks while
+        // they hold any (SP11, the owner's "Read the tanks now"). With no still and no tank, the place is taken as fed water from outside,
+        // as a land building is [A].
+        double tanks = StoredWater.On(map);
+        double share = still <= 0.0 && tanks <= 0.0 ? 1.0 : AirPlantRule.ElectrolyserWaterShare(still, breathing, split, tanks);
         oxygen *= share;
         if (!burner && (oxygen > 0 || co2 > 0))
         {
@@ -115,7 +123,7 @@ public static class SealedAir
             co2 *= WithoutBurnerShare;
         }
         return new AirBudget(breathing, new AirMade(oxygen, co2), candles, canisters, still, breathing * AirPlantRule.WaterLitresPerPersonDay + split,
-            PlantOf(map), Census.Recent(map).DaysOfFood, share);
+            PlantOf(map), Census.Recent(map).DaysOfFood, share, tanks);
     }
 
     /// <summary>The map's power, every net joined: the census is the cable (SB22). Read from the power-net ledger, never a pass of its own.</summary>
@@ -175,8 +183,10 @@ public static class SealedAir
     public static void Lines(AirBudget budget, StringBuilder text)
     {
         text.AppendLine("PhobosAirPlant_MonitorAir".Translate(budget.Made.Served.ToString("0.#").Named("SERVED"), budget.Breathing.Named("BREATHING")).Resolve());
-        if (budget.StillLitresPerDay > 0.0)
+        if (budget.StillLitresPerDay > 0.0 || budget.TankLitres > 0.0)
             text.AppendLine("PhobosAirPlant_MonitorWater".Translate(budget.StillLitresPerDay.ToString("0").Named("MADE"), budget.WaterLitresPerDay.ToString("0").Named("USED")).Resolve());
+        if (budget.TankLitres > 0.0)
+            text.AppendLine("PhobosAirPlant_MonitorTanks".Translate(budget.TankLitres.ToString("0").Named("LITRES")).Resolve());
         if (budget.CandleKg > 0.0 || budget.CanisterKg > 0.0)
             text.AppendLine("PhobosAirPlant_MonitorBadDay".Translate((budget.CandleKg * AirPlantRule.CandlePersonHoursPerKg).ToString("0").Named("OXYGEN"),
                 (budget.CanisterKg * AirPlantRule.CanisterPersonHoursPerKg).ToString("0").Named("CO2")).Resolve());

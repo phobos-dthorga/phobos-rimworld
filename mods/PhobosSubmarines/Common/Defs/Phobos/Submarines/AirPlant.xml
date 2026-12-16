@@ -242,7 +242,9 @@
     </comps>
   </ThingDef>
 
-  <!-- For a bad day (SB29): goods carried in lockers. Both could come from D'thorga Chemistry in time; none is made or sold yet. -->
+  <!-- For a bad day (SB29): goods carried in lockers. Traders carry both, by D'thorga Framework's lab chemicals tag (the owner's answer to
+       card sp-candle-source, 16 Dec 2026: "Traders and D'thorga Chemistry"; Submarines 0.3.0). D'thorga Chemistry's way of making them is
+       designed in docs/development/strategic-submarine-plant.md, SP19, and waits on card sp-candle-chemistry. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosSubmarines_ChlorateCandle</defName>
     <label>chlorate candle</label>
@@ -264,6 +266,9 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
   </ThingDef>
 
   <ThingDef ParentName="ResourceBase">
@@ -287,5 +292,8 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
   </ThingDef>
 </Defs>

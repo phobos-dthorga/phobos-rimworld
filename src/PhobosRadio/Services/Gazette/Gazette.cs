@@ -481,7 +481,6 @@ public class GazetteTaleExtension : DefModExtension
     public GazetteKind kind = GazetteKind.Deed;
 }
 
-[DefOf]
 /// <summary>The stages of a World War the gazette prints (WW11), kept as a story's key: never shown as they are.</summary>
 public static class WarStage
 {
@@ -504,6 +503,9 @@ public static class WarStage
     public const string LandShrank = "landShrank";
 }
 
+/// <summary>The newspaper's Defs, filled by the game at start-up. The attribute must sit on this class: on another, the game fills that
+/// one instead and leaves these null (Radio 0.458.0 to 0.501.0; tests/test_defof_classes.py).</summary>
+[DefOf]
 public static class GazetteDefOf
 {
     public static ThoughtDef PhobosRadio_InThePaper = null!;

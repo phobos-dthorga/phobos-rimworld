@@ -2,293 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sf-measure",
-      "asked": "2026-12-16",
-      "from": "docs/development/submarine-finding-and-depth.md",
-      "question": "Measure the finding service's hour on your world with a recording (asked first, after a save)?",
-      "context": "docs/development/submarine-finding-and-depth.md, SF23. The service sums each listener against each vessel within its reach once a game hour; the estimate is under a hundred sums an hour, unmeasured. Today its vessels are only vehicle caravans at sea; the coasters join with sf-radio-rows.",
-      "options": [
-        {
-          "id": "after-coasters",
-          "label": "Once the coasters are vessels",
-          "detail": "Recorded when the region's coasters are part of it, the case that matters."
-        },
-        {
-          "id": "now",
-          "label": "Now",
-          "detail": "Recorded now, with what is at sea today."
-        },
-        {
-          "id": "not-needed",
-          "label": "Not needed",
-          "detail": "Left unmeasured: the work is small and hourly."
-        }
-      ],
-      "lean": "after-coasters",
-      "why": "Until the coasters join, there are almost no vessels to sum, so a recording would show nothing."
-    },
-    {
-      "id": "br-pipe-joint",
-      "question": "Pipes through a bulkhead (RL14): build the joint now, or with the first room that has pipe networks of its own?",
-      "context": "docs/development/rooms-that-close.md, RL14 and 'As built: the bridges' (Framework 0.733.0). Read with query-code: Vanilla Expanded's pipe system keeps one network per map and draws and stores by amount (PipeNet.DrawAmongStorage, DistributeAmongStorage); Rimefeller keeps one per map too (PipelineNet.PullFuel, PushFuel). So a pair of joints, one each side of a wall, can move an amount from one map's network to the other's while both are open, one small tie-in assembly for each pipe mod. But no room has pipe networks yet: the generator hall's inside holds none, and a hall on land fed by a Vanilla Expanded fuel line already fills from it with nothing of ours (AutoLinkRefuelables). The closed half, flow counted by sums, waits for her sums (SB3).",
-      "options": [
-        {
-          "id": "with-first-piped-room",
-          "label": "With the first room that has pipes",
-          "detail": "Build the joint pair and its tie-ins when a room with its own networks exists (her plant room or decks), proved there. Nothing built for pipes now."
-        },
-        {
-          "id": "now-vef-first",
-          "label": "Now, Vanilla Expanded's pipes first",
-          "detail": "Build the joint pair and the Vanilla Expanded tie-in now, proved between the home map and a room laid with pipes by a test plan. Rimefeller and others follow, each read first."
-        },
-        {
-          "id": "feeder-only",
-          "label": "Only as a feeder's source",
-          "detail": "No joint across the wall: a feeder may draw from a pipe network beside it as well as from stores. Simpler, and covers fuel; no water or gas between rooms."
-        }
-      ],
-      "lean": "with-first-piped-room",
-      "why": "A joint with a network on one side only proves nothing, and the plant session is building her plant room now; the reading is written down so that build is small. The hall on land already takes a fuel line by Vanilla Expanded's own code.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "br-watch-bill",
-      "question": "The watch bill (SB20): build it now on the generator hall, or with her posts and watches (SB32)?",
-      "context": "docs/development/strategic-submarine.md, SB20 and SB32; rooms-that-close.md, 'As built: the bridges' (Framework 0.733.0). The watch bill is a job of ours that takes a person to their post in another room and home again, by shifts. The hall's inside has no post worth standing a watch at: people go in only for large repairs, which already have their own job. A watch bill needs posts, shifts and a schedule tab, which her posts (SB32: helm, planes, sonar, plant, signals) are designed to give.",
-      "options": [
-        {
-          "id": "with-posts",
-          "label": "With her posts (SB32)",
-          "detail": "Build the watch bill when her posts exist, generic in the core, so any host's room can have posts and a watch."
-        },
-        {
-          "id": "now-on-hall",
-          "label": "Now, a watchkeeper in the hall",
-          "detail": "A post at the hall's switch panel, kept by a shift while it runs, as the first watch: generic code, a small gameplay gain (an engine watched is caught sooner)."
-        },
-        {
-          "id": "drop",
-          "label": "No watch bill",
-          "detail": "People go between rooms only by the jobs that need them (repairs, hauling); posts are worked by sums."
-        }
-      ],
-      "lean": "with-posts",
-      "why": "A watch with no post to keep is code with nothing to prove it; her posts are the first real ones, and building it there keeps it generic without inventing a post for the hall.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "br-bus",
-      "question": "The bus (SB20), power between rooms: how is it built?",
-      "context": "docs/development/strategic-submarine.md, SB20, SB21 and SB22; rooms-that-close.md (Framework 0.733.0). The game keeps one power net per map, so a room's map has a net of its own. A walk-in hall needs no bus: the hall is on its own map's net, and its inside has no power. A boat's rooms do: her plant room makes the watts and the decks use them.",
-      "options": [
-        {
-          "id": "linked-pair",
-          "label": "A linked pair, open rooms only",
-          "detail": "A switchboard piece on each side whose power comps balance: what one net has spare the other may draw, while both are open. Closed rooms by her sums (SB3)."
-        },
-        {
-          "id": "sums-only",
-          "label": "By sums only",
-          "detail": "Power between rooms is always counted by the census and her sums, never by the game's nets across maps; an open room's machines run from a battery of ours refilled by the sums."
-        },
-        {
-          "id": "with-plant",
-          "label": "Decide with her plant",
-          "detail": "Left to the session building her plant (Parts C and D), which owns her switchboard."
-        }
-      ],
-      "lean": "with-plant",
-      "why": "Her switchboard is part of her plant, being built now by another session, and the bus is its cable between rooms; deciding it there keeps one model of her power.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "br-hall-research",
-      "question": "Behind which research do the stores trunk and the fuel feeder stand?",
-      "context": "docs/development/rooms-that-close.md, 'As built: the bridges' (Framework 0.733.0). As built, both need the generator hall's own research, since the hall is the only thing with a hatch today. A later host (a boat, a far camp) may come by other research.",
-      "options": [
-        {
-          "id": "hall",
-          "label": "The generator hall's research (as built)",
-          "detail": "They arrive with the first thing they work with."
-        },
-        {
-          "id": "none",
-          "label": "No research",
-          "detail": "Always buildable, as a shelf is; they simply say there is nothing to work with until a host stands beside them."
-        },
-        {
-          "id": "own",
-          "label": "A small research of their own",
-          "detail": "One cheap project after electricity, so any later host's players reach them the same way."
-        }
-      ],
-      "lean": "hall",
-      "why": "Nothing else has a hatch yet, so they mean nothing before it; when a second host arrives by other research, the card can be asked again.",
-      "from": "docs/development/rooms-that-close.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "br-walkin-stows",
-      "question": "When the last person leaves a walk-in inside, should what lies on its stores rack stay inside?",
-      "context": "docs/development/walk-in-machines.md, WR1, and rooms-that-close.md, RL12 and RL13 (Framework 0.733.0). Before, everything left inside was set down beside the machine when the last one left. As built now, what lies on the inside's stores rack is stowed in the machine and is there again next time; anything else left on the floor still comes out beside it, as before.",
-      "options": [
-        {
-          "id": "rack-stays",
-          "label": "The rack's goods stay (as built)",
-          "detail": "Spares and fuel loaded through the hatch or the trunk stay with the machine. Taking the machine down or losing it sets them down where it stood."
-        },
-        {
-          "id": "all-out",
-          "label": "Everything comes out, as before",
-          "detail": "Nothing is kept inside; goods loaded while nobody is inside wait in the machine only until the next time someone goes in and leaves."
-        }
-      ],
-      "lean": "rack-stays",
-      "why": "Loading a machine with spares and fuel means nothing if they are thrown out at the first visit, and the feeder draws on them; loose leftovers still come out, so nobody loses a dropped thing inside.",
-      "from": "docs/development/walk-in-machines.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-on-land",
-      "question": "Should her air plant's machines be on the build menu now, or only once her deck is built?",
-      "context": "SP5 to SP10 (D'thorga Submarines 0.2.0). Her electrolyser, scrubber, burner, still, candle furnace, canister bed and air monitor are built and counted, but stand on no build menu: nothing on land is sealed, so on land they would only draw power.",
-      "options": [
-        {
-          "id": "with-deck",
-          "label": "Only with her deck (as built)",
-          "detail": "They come onto the menu with her rooms; until then the dev spawner places them."
-        },
-        {
-          "id": "now",
-          "label": "On the menu now",
-          "detail": "Players may build them at home, where the monitor still reads days of food, fuel and charge."
-        }
-      ],
-      "lean": "with-deck",
-      "why": "On land they cost power and do nothing a player can feel; the monitor's days are the only gain, and they wear borrowed pictures.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-burner",
-      "question": "What should a sealed place lose without an air burner?",
-      "context": "SP7. Real plants burn off hydrogen, carbon monoxide and other traces; ours counts that as a share of the people served.",
-      "options": [
-        {
-          "id": "fifth",
-          "label": "A fifth fewer people served (as built)",
-          "detail": "An electrolyser and scrubber without a burner serve 80% of their rating [A]."
-        },
-        {
-          "id": "warning",
-          "label": "A warning only",
-          "detail": "The monitor says a burner is missing; nobody is served less."
-        },
-        {
-          "id": "nothing",
-          "label": "Nothing",
-          "detail": "The burner is dropped."
-        }
-      ],
-      "lean": "fifth",
-      "why": "It makes the burner a real part of the plant without a gas model of its own, and the figure is easy to read.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-water-limits",
-      "question": "Should her water come from Dubs Bad Hygiene or Water Tap tanks, or stay one figure?",
-      "context": "SP10, SP11. The still makes a figure of litres a day; people drink and wash 25 litres a day each [A] before the electrolyser takes the rest. Without a still, water counts as fed from outside.",
-      "options": [
-        {
-          "id": "one-figure",
-          "label": "One figure until her rooms close (as built)",
-          "detail": "Tanks are read once her plant room is a closed room."
-        },
-        {
-          "id": "tanks-now",
-          "label": "Read the tanks now",
-          "detail": "Where those mods are active, the still fills their tanks and the sums read them."
-        }
-      ],
-      "lean": "one-figure",
-      "why": "Reading two mods' tanks is real work that only matters in a sealed hull, which waits for her deck.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-quiet-where",
-      "question": "Where should the rig-for-quiet order be given?",
-      "context": "SP17. Built as a button on any hull with a depth ladder, and a dev action on a map.",
-      "options": [
-        {
-          "id": "hull-helm",
-          "label": "On the hull and the helm (as built)",
-          "detail": "The hull's button rigs her rooms too, through their host."
-        },
-        {
-          "id": "switchboard",
-          "label": "Also on her switchboard",
-          "detail": "A button on the main switchboard inside rigs her rooms from within."
-        }
-      ],
-      "lean": "hull-helm",
-      "why": "One order in one place is easier to read; the switchboard can follow if inside play wants it.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-forage-crops",
-      "question": "Should people in a resting place take crops from growing zones when the stores run out?",
-      "context": "SP20, the answer to settle-hunger-kills. They gather wild plants and hunt; growing zones are left to grow.",
-      "options": [
-        {
-          "id": "never",
-          "label": "Never (as built)",
-          "detail": "Fields carry on growing as rows 2604 say, and are harvested as usual."
-        },
-        {
-          "id": "ripe-crops",
-          "label": "Ripe crops too",
-          "detail": "Ripe crops in growing zones are eaten before wild food."
-        }
-      ],
-      "lean": "never",
-      "why": "Fields already carry on while a place rests; eating them unripe would undo that and surprise a player.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sp-candle-source",
-      "question": "Who should make or sell chlorate candles and lithium hydroxide canisters?",
-      "context": "SP8, SP9. Both items exist and are burnt by her air plant; nobody sells or makes them yet (config/trade-stock.json says nobody, waiting on this card).",
-      "options": [
-        {
-          "id": "both",
-          "label": "Traders and D'thorga Chemistry",
-          "detail": "Our merchants stock them by a trade tag, and Chemistry gives recipes when it is active."
-        },
-        {
-          "id": "traders",
-          "label": "Traders only",
-          "detail": "Bought, never made."
-        },
-        {
-          "id": "chemistry",
-          "label": "D'thorga Chemistry only",
-          "detail": "Made, never bought; without Chemistry, a recipe of ours at a bench."
-        }
-      ],
-      "lean": "both",
-      "why": "Real boats carry them as stores; buying keeps a colony without Chemistry able to dive, and making them is honest chemistry.",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "fr-1216-fixes",
       "asked": "2026-12-16",
       "from": "docs/development/fault-read-2026-12-16.md",
@@ -313,6 +26,32 @@
       ],
       "lean": "all-now",
       "why": "Most fixes are small and close to where the fault is read, so doing them together costs little more than the serious ones alone, and gives one test list instead of several. The serious ones break a promise players read or the storyteller rule, so they go first either way."
+    },
+    {
+      "id": "sp-candle-chemistry",
+      "question": "How should D'thorga Chemistry make chlorate candles and lithium hydroxide canisters, when the game has no salt or lithium?",
+      "context": "SP21. Your answer to sp-candle-source was Traders and D'thorga Chemistry: the traders half is built (Submarines 0.3.0). A candle is mostly sodium chlorate (made by electrolysing brine); lithium hydroxide is made from lithium carbonate and slaked lime, and Chemistry's lime kiln already makes the quicklime.",
+      "options": [
+        {
+          "id": "drug-lab",
+          "label": "Drug lab recipes from bought chemicals",
+          "detail": "Candles from steel and bought sodium chlorate; canisters from Chemistry's quicklime and bought lithium carbonate. Two new goods to sell, two recipes, no new buildings."
+        },
+        {
+          "id": "plants",
+          "label": "Two small plants of Chemistry's own",
+          "detail": "A chlorate cell (bought salt, or sea water on a coast) and a causticiser fed by the lime kiln. Truest chemistry; paid art and much more work."
+        },
+        {
+          "id": "vanilla",
+          "label": "Recipes from the game's materials only",
+          "detail": "Steel and chemfuel for a candle, quicklime and neutroamine for a canister. Simplest, but not chemistry."
+        }
+      ],
+      "lean": "drug-lab",
+      "why": "It is honest about what a colony can make, costs two recipes and two small goods, and keeps the chemistry real where the game has the materials (the iron, the lime).",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
     }
   ]
 }

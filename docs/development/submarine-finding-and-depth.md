@@ -5,7 +5,7 @@ service (SF8, SF11, SF12, SF17), with the layer (SF4), the crew's own-noise esti
 hunter's ping (SF9, SF10); SF22 is counted. **Built in Framework 0.731.0:** what a crew is told on a map (SF14's map side), speed by a slider on the map and the world map (SF5's slider), under the ice and loud moments (SF15, SF16, with SF21's ice setting), and the coasters as vessels and one picture of contacts (SF11's coasters, SF13, SF17's coasters; with Signals and Society 0.499.0). **Built in Framework 0.734.0, with her plant** ([its record](strategic-submarine-plant.md), SP13 to SP18): the reserve from real batteries
 as a hook a host registers, shedding, rising to charge and rig for quiet (SF5 to SF7), and the vehicle standard's line VS22 (SF24); until
 her rooms' host registers, a hull keeps its endurance stat. **Not built:** being hit and its settings (SF18 to SF21:
-with her rooms, by the owner's answer); the measurement (SF23) has the one card left, `sf-measure`, answered "once the coasters are vessels", which they now are: the recording waits on the owner's save and go. [What is built](#what-is-built) says what each row became. The owner
+with her rooms, by the owner's answer); the measurement (SF23) was answered "once the coasters are vessels" (card `sf-measure`, 16 Dec 2026), which they are since Framework 0.731.0: **the recording is due, and was asked of the owner on 16 Dec 2026**, after a save. [What is built](#what-is-built) says what each row became. The owner
 opened the strategic submarine for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod
 as feature-complete as soon as possible"). It is Part F (SB38 to SB42) of [the strategic submarine](strategic-submarine.md) and two of
 its slices: **"Depth as a ladder; the reserve from real batteries"** and **"Finding a vessel by sums; one picture of contacts"**. Rows
@@ -265,7 +265,7 @@ Rows not built are each a card in `config/decisions.json` (16 Dec 2026), with ev
 
 | Card | Rows | Question | Options | The agent's lean |
 | --- | --- | --- | --- | --- |
-| `sf-measure` | SF23 | Measure the finding service's hour on your world with a recording (asked first, after a save)? | Once the coasters are vessels; now; not needed (under a hundred sums an hour) | **Once the coasters are vessels**: until then there are almost no vessels to sum |
+| `sf-measure` | SF23 | Measure the finding service's hour on your world with a recording (asked first, after a save)? | Once the coasters are vessels; now; not needed (under a hundred sums an hour) | **Once the coasters are vessels**: until then there are almost no vessels to sum. **The owner's answer, 16 Dec 2026: the same**; the coasters are vessels since Framework 0.731.0, so the recording is asked now |
 
 
 ## The cards

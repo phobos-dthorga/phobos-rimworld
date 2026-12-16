@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.501.1] - 2026-12-16 - Draft
+
+No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md; card fr-1216-fixes, "All now,
+the serious ones first"), with D'thorga Framework 0.735.0.
+
+### Fixed
+
+- **The colony newspaper works again**: since 13 Dec its own things were never found when the game started, so printing a copy or a
+  stencil, filing old copies, the "in the paper" moods and the sound of pages turning could all fail, and 26 red errors filled the log
+  at every start-up.
+
 ## [0.501.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page: night 29's and night 35's icons, and the

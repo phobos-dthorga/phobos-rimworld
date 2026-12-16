@@ -1,7 +1,7 @@
 # The in-game guide: our player guide, opened from the thing in front of you (15 Dec 2026)
 
 **Status (15 Dec 2026):** slice 1 built (Framework 0.718.0, phobos-modkit 1.265.0): the covers lines on 15 pages (radio, radar,
-the vehicles, medical), the generator, the guide window, its F1 key and its marks. Slices 2 to 4 (the checks, more doors, "different
+the vehicles, medical), the generator, the guide window, its key (Backslash since Framework 0.735.0; F1 clashed with the game's Work tab) and its marks. Slices 2 to 4 (the checks, more doors, "different
 from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below).
 
 ## Read this first

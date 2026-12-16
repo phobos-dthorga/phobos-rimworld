@@ -4,6 +4,16 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's answer to card sp-candle-source, "Traders and D'thorga Chemistry" (docs/development/strategic-submarine-plant.md,
+SP21): the traders half; how D'thorga Chemistry makes them waits on card sp-candle-chemistry. With D'thorga Framework 0.735.0.
+
+### Added
+
+- **Traders sell chlorate candles and lithium hydroxide canisters**: bulk goods traders, outlander towns, orbital bulk goods ships and
+  the medical and parts merchants may carry them, as a boat's stores for a bad day.
+
 ## [0.2.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Her air plant, Part D of the strategic submarine (docs/development/strategic-submarine-plant.md, SP5 to

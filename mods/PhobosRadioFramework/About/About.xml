@@ -4,7 +4,7 @@
   <name>D'thorga Signals and Society</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.501.0</modVersion>
+  <modVersion>0.501.1</modVersion>
   <description>Radio that works like radio. Every contact is decided by a real link budget: transmitter power, antennas, feedline, distance, walls, mountain rock and your own colony's electrical noise. Doubling the distance costs 6 dB.
 
 From a hand-held and a first mast it grows to towns, convoys, the far side of the planet, satellites, radar and radio telescopes, and with them the life of the wider world that radio carries: mail and newspapers, pen pals, savings and loans, joint research, help from other factions, client states and wars. Three display modes let you see as much of the maths as you like: Plain, Operator or Engineer.
