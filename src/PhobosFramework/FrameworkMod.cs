@@ -100,6 +100,10 @@ public class FrameworkSettings : ModSettings
     /// docs/development/faction-attacks.md, slice 3, Framework 0.710.0). On by default: graded low by the record, as no raid is added, moved or
     /// resized. Off, no plan is made or moved on, and raids are as before; plans already saved wait.</summary>
     public bool factionsPlanAttacks = true;
+    /// <summary>Our merchants are introduced once in a game: a letter names them, who sends them and the towns that keep a shop of ours, and the
+    /// first of each to come is that merchant (Trade/Merchants.cs; Framework 0.736.0, the owner's cards of 16 Dec 2026, "Add a switch, on"). On by
+    /// default: it puts nothing of the player's at risk. Off, no letter comes and every caravan and ship is drawn as the game draws it.</summary>
+    public bool merchantIntroductions = true;
     /// <summary>Good land grows bigger towns and poor land smaller, in worlds made with it on (WorldMap/LandQuality; location-matters-lessons.md, LM7). On
     /// by default: graded low, as in a new world nothing changes under the player. The owner's answer of 6 Dec 2026: new worlds only.</summary>
     public bool landShapesTowns = true;
@@ -302,6 +306,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref showNews, "PhobosFramework_ShowNews", true);
         Scribe_Values.Look(ref offerColonySetup, "PhobosFramework_OfferColonySetup", true);
         Scribe_Values.Look(ref firstStepsLetter, "PhobosFramework_FirstStepsLetter", true);
+        Scribe_Values.Look(ref merchantIntroductions, "PhobosFramework_MerchantIntroductions", true);
         Scribe_Collections.Look(ref newsSeen, "PhobosFramework_NewsSeen", LookMode.Value, LookMode.Value);
         newsSeen ??= new Dictionary<string, int>();
         Scribe_Collections.Look(ref guideRead, "PhobosFramework_GuideRead", LookMode.Value, LookMode.Value);
@@ -338,7 +343,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.735.0";
+    public const string ModVersion = "0.736.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -654,6 +659,8 @@ public class FrameworkMod : SettingsBookMod
                 ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
         list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
             "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
+        list.Check("PhobosFramework_SettingMerchantIntroductions".Translate(), ref s.merchantIntroductions, Defaults.merchantIntroductions,
+            "PhobosFramework_SettingMerchantIntroductionsDesc".Translate());
         list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
         if (s.landShapesTowns)
         {

@@ -11,6 +11,9 @@ town trucks reaching a town's shop.
 **The shops by radio are built (15 Dec 2026)**: radio trade, goods orders and town trucks reach a town's shop (Framework 0.690.0,
 Signals and Society 0.477.0); see "What the shops-by-radio slice built".
 
+**The introductions are built (16 Dec 2026)**: a once-in-a-game letter, the first visit of each merchant, asking a faction at peace for
+one by radio, and every industrial outlander faction sending them (Framework 0.736.0, Signals and Society 0.503.0); see "Introductions".
+
 ## Read this first
 
 - **What it is**: the owner's ask of 14 Dec 2026, "make many of our unique items found throughout our mods available at
@@ -93,8 +96,8 @@ Every answer was the agent's lean but one.
 
 | Merchant | Kind | Arrives as | Carries |
 | --- | --- | --- | --- |
-| Radio dealer | `PhobosTrader_RadioDealerCaravan` | Outlander caravan (OutlanderCivil, OutlanderRough, Biotech's OutlanderRoughPig) | RadioGoods 4~7 kinds, Antennas 4~7, Computing 4~6, CampGear 1~3; components |
-| Radio dealer | `PhobosTrader_RadioDealerShop` | A town's second shop, one outlander town in three | As above, with more silver |
+| Radio dealer | `PhobosTrader_RadioDealerCaravan` | Outlander caravan (every faction like the game's outlanders, at Industrial or above, from Framework 0.736.0; see "Introductions") | RadioGoods 4~7 kinds, Antennas 4~7, Computing 4~6, CampGear 1~3; components |
+| Radio dealer | `PhobosTrader_RadioDealerShop` | A town's second shop, one outlander town in three (the same factions as the caravan, from Framework 0.736.0) | As above, with more silver |
 | Medical supplier | `PhobosTrader_MedicalSupplierShip` | Trade ship (Traders' Guild with Odyssey) | Medical 5~9 kinds, LabChemicals by value; the game's medicine and neutroamine; glitterworld medicine |
 | Medical supplier | `PhobosTrader_MedicalSupplierCaravan` | Imperial caravan (Royalty; the empire's trade permit, as its own trader) | As the ship |
 | Parts trader | `PhobosTrader_PartsTraderCaravan` | Outlander caravan (as the radio dealer) | VehicleParts 6~10 kinds, LabChemicals by value, CampGear 2~4; steel, components, chemfuel |
@@ -187,6 +190,74 @@ started on the owner's word ("Start the slice for radio trade and trucks reachin
   first).
 - **A caravan bringing an order is still one of the faction's caravans**, chosen by commonality; only a truck takes the shop's kind,
   as it took the town's before.
+
+## Introductions (16 Dec 2026)
+
+The owner asked, a day after slice 5, why none of our merchants had come, and whether players who add the mods mid-game need a way to
+kickstart them. Read from their save (PG2) and the installed Defs, not from code alone: every patch had landed and nothing was broken.
+Only two of the world's factions sent our caravans, the game's civil outlanders (**at war with the colony**, goodwill -100) and the pig
+outlanders (neutral, 52); the world's other industrial outlanders came from other mods, which card `ts-other-mods` had kept out. About
+1 trade ship in 8 is one of ours, by chance. Nothing in play said the merchants or the shops existed. **Adding the mods mid-game was not
+itself the cause**: caravans and ships are drawn when each comes, and a town's shop is picked from its ID, so an old save has the same
+odds as a new colony with the same factions.
+
+### The owner's cards of 16 Dec 2026
+
+| Question | Answer |
+| --- | --- |
+| Which pieces | All three: the letter, the first visit, and asking by radio |
+| Which factions | **Industrial outlanders**: any faction like the game's outlanders, at Industrial or above, another mod's included (replaces `ts-other-mods` for our merchants) |
+| A setting | **A switch, on**: Introduce new merchants, in the Framework's settings, Other factions |
+
+### What was built
+
+- **Who sends a merchant is data on the merchant** (`PhobosMerchantExtension`, `sentBy`): factions by name (the empire, for the
+  medical supplier's caravan) or `like`: every faction whose caravans include the game's outlander bulk goods caravan, at
+  `minTechLevel` Industrial or above. The Framework joins the kind to those factions' caravan kinds once, at start-up, so the game's
+  arrivals, its comms console, and our radio calls and road parties all meet it. The faction patches of slice 5 are gone. A town's
+  radio dealer's shop reads the same rule (`factionsLike`). In the owner's world this adds Hinistia (Alpha Genes' civil union) and the
+  Mil'Tannek Coalition (the Saurids); medieval, classical, tribal and pirate factions send other caravans and stay out.
+- **The letter**, once in a game, new or old: each merchant, how it comes (caravans from the factions at peace, saying where all its
+  senders are at war, or trade ships), the four nearest towns at peace that keep a shop of ours, and, with Signals and Society, that a
+  faction at peace can be asked by radio. Saved: the merchants introduced (`PhobosMerchants_Introduced`).
+- **The first visit**: the first caravan to a home from a faction that sends one of our merchants still waiting is that merchant, once
+  per merchant; the first trade ship likewise. The storyteller still chose that a caravan or a ship comes, when, and which faction sends
+  it: only the kind of that first one is ours, a trader and never a threat, so the rule on the storyteller's choices is not touched. A
+  merchant that came by itself counts as visited, however it came (`PhobosMerchants_Came`). A merchant nobody at home could trade with
+  (the empire's permit) is not forced.
+- **Asking by radio**: on a call, a faction at peace (not only an ally) may be asked for a merchant that sets `neutralMayAsk`: the radio
+  dealer and the parts trader. The game's own kinds still need an ally, greyed with the game's reason. The goodwill is the ally's price.
+
+### The risk, and the cost
+
+- **Risk: none** (agent grade, for the owner to confirm): nothing of the player's is put at risk. The setting exists on the owner's card,
+  not because the rule asks for one; it starts on.
+- **Cost**: one pass over factions and trader kinds at start-up. In play, one look every long tick (2000 ticks) until the letter is sent;
+  a list look per trader caravan and per trade ship; nothing while no caravan or ship comes.
+
+### Agent choices, for the owner to revise
+
+- **The letter waits a day in a new colony, and an hour after a load**, so it lands after the game's own opening letters and the
+  first steps.
+- **Four towns are named**, nearest first, among those at peace with the colony.
+- **The first visit is noted when its kind is chosen**, not when it arrives, so two caravans on their way are never both the first; a
+  caravan chosen and then lost on the way does not come again.
+- **Asking at peace costs the same goodwill as asking an ally.**
+- **The medical supplier's caravan is not offered at peace**: the empire's own rules for its traders stand.
+
+### The four questions, for the introductions
+
+- **What it lets the player do**: learn that our merchants exist, who sends them and where the shops are, in a save of any age; meet each
+  once soon; ask a faction that is merely at peace for one.
+- **What it stops them doing**: nothing. Off, everything is drawn as before.
+- **How it changes the way they do things**: a faction worth courting for its caravans is named; a far town with a shop is worth a trip.
+- **What outside the thing notices**: the factions (their goodwill, paid for a request), the game's letters and its trade-ship and
+  caravan arrivals.
+
+### A next game, for the introductions
+
+The letter and the first visit are RimWorld's arrivals; a next game needs its own arrival hooks. Who sends a merchant is data a next
+game's adapter would read: a faction list, or a likeness by what a faction already sells.
 
 ## The four questions
 

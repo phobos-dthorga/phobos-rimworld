@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.736.0] - 2026-12-16 - Draft
+
+One setting is new: Introduce new merchants, in Other factions, on by default. The owner's cards of 16 Dec 2026, after their colony had met
+none of our merchants a day after they came (docs/development/trade-stock.md, "Introductions"): the letter, the first visit and asking by
+radio (Signals and Society 0.503.0), every industrial outlander faction (replacing card ts-other-mods' answer), and a switch that starts on.
+The letter's wait (a day in a new colony, an hour after a load) and its four nearest towns are agent defaults. With Signals and Society
+0.503.0.
+
+### Added
+
+- **New merchants introduce themselves**: once in a game, new or old, a letter names the radio dealer, the parts trader and the medical
+  supplier, which factions send them, whether you are at war with any of those, and the nearest towns at peace with you that keep a radio
+  dealer's shop. The first caravan of each from a faction that sends it, and the first trade ship of each, is that merchant. Your
+  storyteller still decides when caravans and ships come and who sends them. Turn it off with Introduce new merchants, in the Framework's
+  settings, Other factions.
+
+### Changed
+
+- **Radio dealers and parts traders now come from every industrial outlander faction**, another mod's included, not only the game's
+  own: any faction that sends the game's outlander caravans, at Industrial or above. Their towns may keep a radio dealer's shop too.
+  Medieval, classical, tribal and pirate factions still send none.
+
+### For modders
+
+- For modders: a merchant kind says who sends it with the PhobosMerchantExtension on its TraderKindDef (sentBy: factions by name, or
+  like: factions that send the caravan kinds named, at minTechLevel or above), and is joined to those factions' caravan kinds at
+  start-up; no faction patch is needed. introduce puts it in the letter and its first visit; neutralMayAsk lets a faction at peace be
+  asked for one. PhobosTownShopDef gains factionsLike and minTechLevel, read the same way. MerchantIntroductions.ExtraLines lets
+  another mod add a line to the letter.
+
 ## [0.735.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarine plant's cards

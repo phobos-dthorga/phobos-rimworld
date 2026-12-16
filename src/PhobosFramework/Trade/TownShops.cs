@@ -19,21 +19,32 @@ public sealed class PhobosTownShopDef : Def
 {
     /// <summary>What the shop stocks and buys: a trader kind that is in no faction's lists and never orbital.</summary>
     public TraderKindDef? traderKind;
-    /// <summary>The factions whose towns may keep one.</summary>
+    /// <summary>The factions whose towns may keep one, by name.</summary>
     public List<FactionDef> factions = new();
+    /// <summary>
+    /// And any faction like the ones that send these caravan kinds, at <see cref="minTechLevel"/> or above (Framework 0.736.0, the owner's card of
+    /// 16 Dec 2026, "Industrial outlanders"): another mod's outlanders are found without being named. See <see cref="FactionChoice"/>.
+    /// </summary>
+    public List<TraderKindDef> factionsLike = new();
+    /// <summary>The least tech level a faction found by <see cref="factionsLike"/> has [A].</summary>
+    public TechLevel minTechLevel = TechLevel.Industrial;
+
+    FactionChoice? choice;
+
+    FactionChoice Choice => choice ??= new FactionChoice { factions = factions, like = factionsLike, minTechLevel = minTechLevel };
     /// <summary>One town in so many keeps it [A], picked by <see cref="TownShopRule"/>; 1 for every town.</summary>
     public int oneTownIn = 3;
 
     /// <summary>Whether this town keeps the shop now: a faction of its list, not the player's, and picked by the rule.</summary>
     public bool KeptAt(Settlement town) =>
-        traderKind != null && town.Faction is { IsPlayer: false } faction && factions.Contains(faction.def) && TownShopRule.Keeps(town.ID, defName, oneTownIn);
+        traderKind != null && town.Faction is { IsPlayer: false } faction && Choice.Takes(faction.def) && TownShopRule.Keeps(town.ID, defName, oneTownIn);
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (traderKind == null) yield return "has no traderKind";
         else if (traderKind.orbital) yield return $"traderKind {traderKind.defName} is orbital: a town's shop needs a trader kind of the ground";
-        if (factions.Count == 0) yield return "names no factions";
+        if (factions.Count == 0 && factionsLike.Count == 0) yield return "names no factions";
         if (oneTownIn < 1) yield return "oneTownIn is below 1";
     }
 }
@@ -171,6 +182,9 @@ public static class TownShops
     static List<PhobosTownShopDef>? defs;
 
     static List<PhobosTownShopDef> Defs => defs ??= DefDatabase<PhobosTownShopDef>.AllDefsListForReading.Where(static def => def.traderKind != null).ToList();
+
+    /// <summary>Every kind of shop a town may keep.</summary>
+    public static IReadOnlyList<PhobosTownShopDef> ShopDefs => Defs;
 
     /// <summary>The shops this town keeps now, made on first asking; a shop the town no longer keeps (its faction changed) is closed.</summary>
     public static IReadOnlyList<TownShop> At(Settlement town)

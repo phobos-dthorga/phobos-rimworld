@@ -142,13 +142,24 @@ public static class RadioDiplomacy
     // ---- What may be asked ----
 
     /// <summary>Why a trader caravan cannot be asked for now, in the player's words, or null: the game's own conditions.</summary>
-    public static string? TraderRefusal(Map map, Faction faction)
+    public static string? TraderRefusal(Map map, Faction faction) => TraderRefusal(map, faction, null);
+
+    /// <summary>
+    /// The same for one kind of caravan (Radio 0.503.0): a merchant of ours that says a faction at peace may be asked for one
+    /// (<see cref="PhobosMerchantExtension.neutralMayAsk"/>; the owner's card of 16 Dec 2026, "Request by radio") may be asked of a faction
+    /// that is not at war with the colony, not only of an ally. Null asks for any kind, an ally's.
+    /// </summary>
+    public static string? TraderRefusal(Map map, Faction faction, TraderKindDef? kind)
     {
-        if (faction.PlayerRelationKind != FactionRelationKind.Ally) return "MustBeAlly".Translate();
+        if (faction.PlayerRelationKind != FactionRelationKind.Ally && !(faction.PlayerRelationKind == FactionRelationKind.Neutral && AskedAtPeace(kind)))
+            return "MustBeAlly".Translate();
         if (!faction.def.allowedArrivalTemperatureRange.ExpandedBy(-4f).Includes(map.mapTemperature.SeasonalTemp)) return "BadTemperature".Translate();
         int wait = faction.lastTraderRequestTick + TraderRequestWaitTicks - Find.TickManager.TicksGame;
         return wait > 0 ? "WaitTime".Translate(wait.ToStringTicksToPeriod()) : null;
     }
+
+    /// <summary>Whether this kind of caravan may be asked of a faction at peace, not only of an ally (Radio 0.503.0).</summary>
+    public static bool AskedAtPeace(TraderKindDef? kind) => kind is { requestable: true } && PhobosMerchantExtension.Of(kind)?.neutralMayAsk == true;
 
     /// <summary>Why military aid cannot be asked for now, or null: the game's own conditions.</summary>
     public static string? AidRefusal(Map map, Faction faction)
@@ -184,6 +195,8 @@ public static class RadioDiplomacy
         if (!favour)
             Faction.OfPlayer.TryAffectGoodwillWith(faction, -TraderGoodwill(link), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedTrader);
         Called(negotiator, faction, link, "trader");
+        if (faction.PlayerRelationKind != FactionRelationKind.Ally && Seen.Wants("radio.merchant-asked-at-peace"))
+            Seen.Note("radio.merchant-asked-at-peace", negotiator, kind.defName + " of " + faction.Name);
         if (Misheard(link)) return favour ? "PhobosRadioFavour_Misheard".Translate(faction.Name.Named("FACTION")).Resolve() : MisheardReply(faction);
         if (favour) RadioFavours.Spend(faction);
         faction.lastTraderRequestTick = Find.TickManager.TicksGame;

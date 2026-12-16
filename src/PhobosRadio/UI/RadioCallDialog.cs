@@ -155,17 +155,21 @@ public static class RadioCallDialog
         int owed = RadioFavours.Owed(faction);
         var option = new DiaOption((owed > 0 ? "PhobosRadioFavour_Trader".Translate(owed.Named("OWED"), time.Named("TIME"))
             : "PhobosRadioCall_Trader".Translate(cost.Named("GOODWILL"), time.Named("TIME"))).Resolve());
-        if (RadioDiplomacy.TraderRefusal(map, faction) is { } refused)
+        // Radio 0.503.0: a faction at peace may be asked for a merchant of ours that allows it, so the list opens if any kind may be asked.
+        List<TraderKindDef> requestable = faction.def.caravanTraderKinds.Where(k => k.requestable).ToList();
+        if (!requestable.Any(k => RadioDiplomacy.TraderRefusal(map, faction, k) == null) && RadioDiplomacy.TraderRefusal(map, faction) is { } refused)
         {
             option.Disable(refused);
             return option;
         }
         var kinds = new DiaNode("ChooseTraderKind".Translate(faction.leader));
-        foreach (TraderKindDef kind in faction.def.caravanTraderKinds.Where(k => k.requestable))
+        foreach (TraderKindDef kind in requestable)
         {
             TraderKindDef chosen = kind;
             var pick = new DiaOption(kind.LabelCap);
-            if (kind.TitleRequiredToTrade != null && (negotiator.royalty == null || kind.TitleRequiredToTrade.seniority > negotiator.GetCurrentTitleSeniorityIn(faction)))
+            if (RadioDiplomacy.TraderRefusal(map, faction, kind) is { } kindRefused)
+                pick.Disable(kindRefused);
+            else if (kind.TitleRequiredToTrade != null && (negotiator.royalty == null || kind.TitleRequiredToTrade.seniority > negotiator.GetCurrentTitleSeniorityIn(faction)))
                 pick.Disable("PhobosRadioCall_TitleNeeded".Translate(kind.TitleRequiredToTrade.GetLabelCapFor(negotiator).Named("TITLE")).Resolve());
             else pick.linkLateBind = () => Reply(RadioDiplomacy.RequestTrader(negotiator, map, faction, chosen, link, asFavour: true));
             kinds.options.Add(pick);

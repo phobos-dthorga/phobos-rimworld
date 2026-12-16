@@ -46,6 +46,7 @@
   <PhobosRadioCall_ByMorse>You are talking by Morse, a letter at a time: slow, but everything gets through.</PhobosRadioCall_ByMorse>
   <PhobosRadioCall_CleanLine>It is a clean line: requests cost a little less than over the comms console.</PhobosRadioCall_CleanLine>
   <PhobosRadioCall_Trader>Request a trader caravan from here (cost: {GOODWILL} goodwill; about {TIME} on the way)</PhobosRadioCall_Trader>
+  <PhobosRadioMerchants_AskByRadio>A faction at peace with you, even one that is not your ally, can be asked by radio to send a radio dealer's or a parts trader's caravan, for the goodwill any request costs.</PhobosRadioMerchants_AskByRadio>
   <PhobosRadioCall_TitleNeeded>needs the title {TITLE}</PhobosRadioCall_TitleNeeded>
   <PhobosRadioCall_AidTooFar>{FACTION} cannot get anyone to you in time</PhobosRadioCall_AidTooFar>
   <PhobosRadioCall_CheckIn>Check in and pass the time of day (+{GOODWILL} goodwill)</PhobosRadioCall_CheckIn>

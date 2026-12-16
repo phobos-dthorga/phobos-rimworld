@@ -132,7 +132,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 55 | 9 | 1 | 0 |
+| `PhobosFramework` | 59 | 9 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 135 | 21 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -160,7 +160,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-303 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+307 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -211,7 +211,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 55 patched methods, 9 by name</summary>
+<details><summary><code>PhobosFramework</code>: 59 patched methods, 9 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -236,8 +236,11 @@ Every HarmonyPatch attribute was read.
 | `GameComponent_PawnDuplicator.Duplicate` | postfix | `Identity/IdentityPatches.cs` |
 | `GameEnder.CheckOrUpdateGameOver` | postfix | `Rooms/RoomGameOver.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
+| `IncidentWorker_NeutralGroup.TryResolveParmsGeneral` | postfix | `Trade/Merchants.cs` |
+| `IncidentWorker_OrbitalTraderArrival.TryExecuteWorker` | prefix | `Trade/Merchants.cs` |
 | `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `WorldMap/TownLossPatches.cs` |
 | `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `WorldMap/RaidHomePatches.cs` |
+| `IncidentWorker_TraderCaravanArrival.TryExecuteWorker` | postfix | `Trade/Merchants.cs` |
 | `JobDriver_DoBill.MakeNewToils` | postfix | `Identity/IdentityPatches.cs` |
 | `Lord.Notify_PawnLost` | postfix | `WorldMap/TownLossPatches.cs` |
 | `LordMaker.MakeNewLord` | postfix | `WorldMap/ColonyHarms.cs` |
@@ -247,6 +250,7 @@ Every HarmonyPatch attribute was read.
 | `Messages.Message` | prefix | `UI/HeldAfterLoad.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `OptionListingUtility.DrawOptionListing` | prefix | `News/MainMenuNews.cs` |
+| `PassingShipManager.AddShip` | postfix | `Trade/Merchants.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
 | `Pawn_DuplicateTracker.Notify_PawnKilled` | prefix | `Identity/IdentityPatches.cs` |
 | `Pawn_JobTracker.StartJob` | postfix | `Work/LoopWatch.cs` |

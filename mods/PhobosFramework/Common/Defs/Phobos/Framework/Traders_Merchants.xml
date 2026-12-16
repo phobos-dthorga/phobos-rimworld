@@ -6,8 +6,9 @@
        good joins them by carrying its tag. Each merchant's stock lines live once, in its abstract parent; a child says only how it
        arrives and how much silver it brings.
        How they arrive: a ship is drawn from every orbital trader kind by its commonality, with no other patch; a caravan from its faction's
-       caravanTraderKinds (Patches/Phobos/Framework/Traders_Merchants.xml); a town's radio dealer is a second shop beside the town's own
-       trader (PhobosTownShopDef below).
+       caravanTraderKinds, which each kind's PhobosMerchantExtension joins at start-up (its sentBy; Framework 0.736.0); a town's radio dealer
+       is a second shop beside the town's own trader (PhobosTownShopDef below). The extension also introduces each merchant once in a game:
+       a letter, and the first of its kind to come is it (Trade/Merchants.cs).
        Every count, price range and commonality here is authored [A], a gameplay choice. Commonality 0.5 [A], half the game's own 1, so ours
        never crowd out the game's traders: about 1 outlander caravan in 10 is each of ours, about 1 imperial caravan in 3 the medical
        supplier, and about 1 trade ship in 10 each of ours. A count range below zero is a chance, as the game's own: -2~1 is one time in four. -->
@@ -53,10 +54,22 @@
     </stockGenerators>
   </TraderKindDef>
 
-  <!-- An outlander caravan (OutlanderCivil, OutlanderRough and Biotech's OutlanderRoughPig). -->
+  <!-- An outlander caravan: from every faction like the game's outlanders (it sends their bulk goods caravans), at Industrial or above, another
+       mod's included (Framework 0.736.0, the owner's card of 16 Dec 2026, "Industrial outlanders"). A faction at peace may be asked for one. -->
   <TraderKindDef ParentName="PhobosTraderRadioDealerBase">
     <defName>PhobosTrader_RadioDealerCaravan</defName>
     <commonality>0.5</commonality>
+    <modExtensions>
+      <li Class="Phobos.Framework.Trade.PhobosMerchantExtension">
+        <sentBy>
+          <like>
+            <li>Caravan_Outlander_BulkGoods</li>
+          </like>
+          <minTechLevel>Industrial</minTechLevel>
+        </sentBy>
+        <neutralMayAsk>true</neutralMayAsk>
+      </li>
+    </modExtensions>
     <stockGenerators>
       <li Class="StockGenerator_SingleDef">
         <thingDef>Silver</thingDef>
@@ -83,11 +96,11 @@
     <label>radio dealer</label>
     <traderKind>PhobosTrader_RadioDealerShop</traderKind>
     <oneTownIn>3</oneTownIn>
-    <factions>
-      <li>OutlanderCivil</li>
-      <li>OutlanderRough</li>
-      <li MayRequire="Ludeon.RimWorld.Biotech">OutlanderRoughPig</li>
-    </factions>
+    <!-- Towns of every faction like the game's outlanders, at Industrial or above (Framework 0.736.0), as the radio dealer's caravans. -->
+    <factionsLike>
+      <li>Caravan_Outlander_BulkGoods</li>
+    </factionsLike>
+    <minTechLevel>Industrial</minTechLevel>
   </Phobos.Framework.Trade.PhobosTownShopDef>
 
   <!-- ===== Medical supplier: clinical supplies and drugs, the game's medicine, and lab chemicals ===== -->
@@ -129,6 +142,9 @@
   <TraderKindDef ParentName="PhobosTraderMedicalSupplierBase">
     <defName>PhobosTrader_MedicalSupplierShip</defName>
     <orbital>true</orbital>
+    <modExtensions>
+      <li Class="Phobos.Framework.Trade.PhobosMerchantExtension" />
+    </modExtensions>
     <commonality>0.5</commonality>
     <faction MayRequire="Ludeon.RimWorld.Odyssey">TradersGuild</faction>
     <stockGenerators>
@@ -150,6 +166,15 @@
     <commonality>0.5</commonality>
     <faction MayRequire="Ludeon.RimWorld.Royalty">Empire</faction>
     <permitRequiredForTrading MayRequire="Ludeon.RimWorld.Royalty">TradeCaravan</permitRequiredForTrading>
+    <modExtensions>
+      <li Class="Phobos.Framework.Trade.PhobosMerchantExtension">
+        <sentBy>
+          <factions>
+            <li MayRequire="Ludeon.RimWorld.Royalty">Empire</li>
+          </factions>
+        </sentBy>
+      </li>
+    </modExtensions>
     <stockGenerators>
       <li Class="StockGenerator_SingleDef">
         <thingDef>Silver</thingDef>
@@ -201,10 +226,21 @@
     </stockGenerators>
   </TraderKindDef>
 
-  <!-- An outlander caravan (OutlanderCivil, OutlanderRough and Biotech's OutlanderRoughPig). -->
+  <!-- An outlander caravan, as the radio dealer's. -->
   <TraderKindDef ParentName="PhobosTraderPartsTraderBase">
     <defName>PhobosTrader_PartsTraderCaravan</defName>
     <commonality>0.5</commonality>
+    <modExtensions>
+      <li Class="Phobos.Framework.Trade.PhobosMerchantExtension">
+        <sentBy>
+          <like>
+            <li>Caravan_Outlander_BulkGoods</li>
+          </like>
+          <minTechLevel>Industrial</minTechLevel>
+        </sentBy>
+        <neutralMayAsk>true</neutralMayAsk>
+      </li>
+    </modExtensions>
     <stockGenerators>
       <li Class="StockGenerator_SingleDef">
         <thingDef>Silver</thingDef>
@@ -218,6 +254,9 @@
   <TraderKindDef ParentName="PhobosTraderPartsTraderBase">
     <defName>PhobosTrader_PartsTraderShip</defName>
     <orbital>true</orbital>
+    <modExtensions>
+      <li Class="Phobos.Framework.Trade.PhobosMerchantExtension" />
+    </modExtensions>
     <commonality>0.5</commonality>
     <faction MayRequire="Ludeon.RimWorld.Odyssey">TradersGuild</faction>
     <stockGenerators>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The letter that introduces our merchants, once in a game (Framework 0.736.0; Trade/Merchants.cs). -->
+  <PhobosMerchants_LetterLabel>New merchants</PhobosMerchants_LetterLabel>
+  <PhobosMerchants_LetterIntro>Word has reached the colony of merchants who deal in radios, computers, vehicle parts and medical supplies, and how to meet them.</PhobosMerchants_LetterIntro>
+  <PhobosMerchants_Line>{MERCHANT}: {WAYS}.</PhobosMerchants_Line>
+  <PhobosMerchants_ByShip>trade ships passing in orbit, met from a comms console</PhobosMerchants_ByShip>
+  <PhobosMerchants_ByCaravan>caravans from {FACTIONS}</PhobosMerchants_ByCaravan>
+  <PhobosMerchants_ByCaravanAtWar>caravans from {FACTIONS}, who send none while you are at war with them</PhobosMerchants_ByCaravanAtWar>
+  <PhobosMerchants_ByCaravanNone>caravans, though no faction in this world sends them</PhobosMerchants_ByCaravanNone>
+  <PhobosMerchants_ShopTowns>{COUNT} towns at peace with you keep a shop of theirs beside the town's own trader. Visit one with a caravan to trade there. The nearest:</PhobosMerchants_ShopTowns>
+  <PhobosMerchants_ShopTown>{TOWN} ({FACTION}): a {SHOP}, {TILES} tiles away</PhobosMerchants_ShopTown>
+  <PhobosMerchants_FirstVisit>The first caravan to come from a faction that sends one of these merchants, and the first trade ship that can reach you, is one of them.</PhobosMerchants_FirstVisit>
+
+  <!-- Its setting, in the Framework's settings, Other factions. -->
+  <PhobosFramework_SettingMerchantIntroductions>Introduce new merchants</PhobosFramework_SettingMerchantIntroductions>
+  <PhobosFramework_SettingMerchantIntroductionsDesc>On (the default): once in a game, a letter names the merchants these mods add (the radio dealer, the parts trader and the medical supplier), which factions send them and the nearest towns that keep their shops. The first caravan of each from a faction that sends it, and the first trade ship of each, is that merchant, once. Your storyteller still decides when caravans and ships come and which faction sends them. Off: no letter comes, and every caravan and ship is drawn as the game draws it.</PhobosFramework_SettingMerchantIntroductionsDesc>
+</LanguageData>

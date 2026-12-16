@@ -15,6 +15,11 @@ make the goods.
 - **Three traders of our own carry far more of our goods**: a **radio dealer**, a **medical supplier** and a **parts trader**. They
   come as caravans and trade ships, and one outlander town in three keeps a radio dealer's shop beside its own trader: a caravan
   there has a second button, **Trade with the radio dealer**.
+- **Outlanders means any industrial outlander faction**, another mod's included: any faction that sends the game's outlander
+  caravans. Medieval, classical, tribal and pirate factions send none of ours. **A faction at war with you sends no caravans at all.**
+- **Once in every game, new or old, a letter introduces them**: who sends them in your world and the nearest towns with a shop. The
+  first caravan of each from a faction that sends it, and the first trade ship of each, is that merchant. Turn this off with
+  **Introduce new merchants** (D'thorga Framework's settings, Other factions).
 - **Satellites come only from the parts trader's trade ship**, about one visit in four.
 - **Heavy machines are rare**: a radioisotope generator turns up now and then at an exotic goods trader, and a jammer or heavy
   amplifier at a combat supplier.
@@ -28,7 +33,8 @@ make the goods.
 | **Parts trader** | Outlander caravans; trade ships | Vehicle parts and fittings, materials, camp gear, steel, components, chemfuel; satellites from the ship only |
 
 About one outlander caravan in ten is each of the two outlander ones, and about one trade ship in ten each of the two ships. When you ask
-outlanders for a caravan, you can ask for the radio dealer or the parts trader.
+outlanders for a caravan, you can ask for the radio dealer or the parts trader. **By radio, a faction at peace with you can be asked for
+those two even when it is not your ally** (D'thorga Signals and Society); the game's own caravans still need an ally.
 
 A town's radio dealer can be reached by radio too: trading by radio asks whether you want the town's trader or the dealer, and the
 goods order window has a button for each. A truck sent with the dealer's goods trades as the dealer.
