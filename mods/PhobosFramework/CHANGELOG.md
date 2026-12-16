@@ -14,7 +14,9 @@ Signals and Society 0.503.0. With it, the owner's answers of 16 Dec 2026 to the 
 onto thick ice surfaced") and sub-inland-floor ("A coast map takes its deepest neighbouring sea"),
 docs/development/submarine-finding-and-depth.md; the description of Boats can be trapped under ice now says a surfaced boat stops at
 thick ice. A boat rising counts as surfaced, every faction's caravan is stopped but only yours is told, and it is not routed round the
-ice (agent choices).
+ice (agent choices). With it, the owner's answer to places-pocket-rest, "Only those on a list we read and confirm"
+(docs/development/places-that-sleep.md, "Pocket maps that rest by themselves"): four kinds read and listed, the rest read and left off
+with the reason; MetalHell is left off on judgement (an agent choice).
 
 ### Added
 
@@ -34,6 +36,9 @@ ice (agent choices).
   can be trapped under ice" off, it sails on.
 - **A coast's sea is as deep as its deepest neighbour**: a map beside the sea now dives in the deepest sea tile next to it, not the
   shallowest, so deep-diving boats can go under off most coasts. Inland, with no sea beside it, nothing changes.
+- **Some underground places now rest on their own when left empty**: the undercave, ancient stockpiles, insect lairs and the vacuum
+  sealed room pause after a day with none of your people there and nothing hostile, and wake as soon as anyone arrives. Other
+  underground places and the insides of vehicles and machines rest only when you order it.
 
 ### For modders
 
@@ -42,6 +47,8 @@ ice (agent choices).
   start-up; no faction patch is needed. introduce puts it in the letter and its first visit; neutralMayAsk lets a faction at peace be
   asked for one. PhobosTownShopDef gains factionsLike and minTechLevel, read the same way. MerchantIntroductions.ExtraLines lets
   another mod add a line to the letter.
+- **Your pocket maps can rest by themselves too**: list your map generator in a PhobosPocketRestDef (docs/framework-modding.md, "Pocket
+  maps that rest by themselves").
 
 ## [0.735.0] - 2026-12-16 - Draft
 

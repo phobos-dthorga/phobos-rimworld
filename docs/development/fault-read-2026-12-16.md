@@ -15,8 +15,8 @@ worktrees on K: (the D: checkout's paths were too long for them), each folded in
 
 **Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and A13
 and G8 wait on their cards; C8 is written into the record and waits on its card. **Fixed with a card for the rest:** C1 (a surfaced boat over
-the pack), E7 (the passage treaty's words), G5 (the study work trains rightly; where it sits waits), B15 (pocket maps rest by none until
-answered) and F8 (the aerial field; a real footprint waits). Every card is listed under [Cards the fixes raised](#cards-the-fixes-raised).
+the pack), E7 (the passage treaty's words), G5 (the study work trains rightly; where it sits waits), B15 (pocket maps rested by none until
+answered; now those on a list read and confirmed) and F8 (the aerial field; a real footprint waits). Every card is listed under [Cards the fixes raised](#cards-the-fixes-raised).
 
 **What this is.** A read of the gameplay code built from 14 to 16 Dec 2026, in the manner of [the fault-read of 25 Nov](fault-read-2026-11-25.md).
 The owner asked for it (16 Dec 2026). It covers 175 commits, from base `49f2e3470` (13 Dec) to `763ad9f51`. In that time D'thorga Framework went from
@@ -126,7 +126,7 @@ settle-indoor-air: "Air holds now"). B1 bears on the first.
 | B12 | Selecting a place writes its "last visited" hour | The button's refusal reads `TicksUnvisited`, which stores a value: screen code changing the record | `PhobosFramework/Places/GameComponent_PhobosPlaces.cs:80-89`; `PlaceButtons.cs:58` | Make it read-only; note first sight in the hourly look | checked |
 | B13 | Aircraft on their way do not stop a place resting, against the record's "no transport, pods or vehicle on their way" | Only transporters and moving caravans are counted | `PhobosFramework/Places/PlaceRest.cs:87-95` | Count Vehicle Framework's flights by name, or change the record's words | likely |
 | B14 | PS7 says sleep is settled from the hours passed; nothing settles it (the changelog does not claim it) | No rest line in the sums | `PhobosFramework/Rules/SettleUpRule.cs:11-38`; `docs/development/places-that-sleep.md` PS7 | Add the line, or list sleep as waiting | checked |
-| B15 | An empty vehicle cabin's pocket map may rest by itself while its vehicle carries on outside | The hourly look rests any map without the player's people; only Custom Base Framework levels are left out | `PhobosFramework/Places/GameComponent_PhobosPlaces.cs:115-126` | Let each pocket map's host say whether it may rest | possible |
+| B15 | An empty vehicle cabin's pocket map may rest by itself while its vehicle carries on outside | The hourly look rests any map without the player's people; only Custom Base Framework levels are left out | `PhobosFramework/Places/GameComponent_PhobosPlaces.cs:115-126` | Let each pocket map's host say whether it may rest; then, on the owner's answer to `places-pocket-rest`, only the kinds on a list read and confirmed (`PocketRest.xml`; [places that sleep](places-that-sleep.md#pocket-maps-that-rest-by-themselves)) | possible |
 
 ## C. The submarine and finding vessels at sea
 
@@ -236,7 +236,7 @@ marked, for the owner to revise.
 | `territory-land-cause` | D2 | "A home of yours on their land" never happens: how should it be decided? | **A second spread on the worker thread without the colony's homes** (lean: about twice the territory work, off the main thread, only when the land changes); count a home beside their land and reword; drop the cause |
 | `vlf-aerial-footprint` | F8 | Should the VLF towers become a real footprint with their paid picture? | **Keep the open aerial field** (lean, now; forbidding building in it later); a real footprint (stations in saves may overlap); keep the field and forbid building in it |
 | `rtg-dose-cabin` | A13 | Should people in a vehicle's walk-in cabin get the carried generators' dose too? | **Seats and cabin alike** (lean: they count as aboard everywhere else); seats only, the cabin shielded and the guide saying so; the cabin at an authored share, such as half |
-| `places-pocket-rest` | B15 | Which pocket maps may rest by themselves after a day unvisited? | **Only those on a list we read and confirm** (lean); none, as now (the default until answered); every pocket map but our vehicle cabins |
+| `places-pocket-rest` | B15 | Which pocket maps may rest by themselves after a day unvisited? | **Only those on a list we read and confirm** (lean); none, as now (the default until answered); every pocket map but our vehicle cabins. **Answered 16 Dec 2026: "Only those on a list we read and confirm"**; built, four kinds listed ([places that sleep](places-that-sleep.md#pocket-maps-that-rest-by-themselves)) |
 | `passage-treaty` | E7 | Should the passage treaty be built on the territories now? | **Keep it greyed until land has a crossing cost** (lean: TE14 gives it its own step); build it now with a toll or slower going that the treaty lifts; drop it |
 | `study-giver-place` | G5 | Where should the study work sit in each work type? | **At the bottom of each type** (lean); at the top but ending a sitting when the reader's own work waits (costly); at the top but never in urgent types |
 | `friendly-fire-no-radio` | G8 | What should "Fire at friends by mistake" do without Signals and Society? | **Hold fire when no radio is installed** (lean); keep it and say so in the setting; grey the setting out with a reason |

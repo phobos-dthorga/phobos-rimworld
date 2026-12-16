@@ -299,5 +299,171 @@
       "mods": "Giddy-Up 2 - Continued (transpiler), Simple sidearms (prefix/postfix), Use Bedrolls - Continued (prefix), VehicleRaid Framework (prefix: pending vehicle budget)",
       "matters": "None may skip. The caravan's pawns are spawned inside Enter, so our RegisterThing net wakes the map anyway; a Priority.First prefix of ours that wakes the map first is cleaner, so the others' patches and the arriving pawns meet an awake map."
     }
-  ]
+  ],
+  "pocketMaps": {
+    "about": "Fault-read B15 and the owner's answer to card places-pocket-rest (16 Dec 2026): 'Only those on a list we read and confirm'. A pocket map rests by itself after a day unvisited only when its kind, the MapGeneratorDef that made it (Map.generatorDef), is listed with verdict 'rests'; every other pocket map rests only by the player's order. A kind is listed only once its host was read and found to carry on with nothing outside that needs the map awake: no ticking job, quest, vehicle or map tick of its own that must run while nobody is there. Verdicts: rests (shipped in mods/PhobosFramework/Common/Defs/Phobos/Framework/PocketRest.xml; tests/test_place_rest_table.py holds the two together), never (read and left off, with the reason), unread (found in the owner's mods, not read yet, so left off), not-a-pocket-map (the game makes it a map on a world tile, which rests as any such map). Every reason to wait still applies to a listed kind: a living hostile there, a fire, the player's people and the rest. Read again when one of these mods updates, or when a new mod adds a pocket map (python scripts/query-defs.py list --type MapGeneratorDef, and the ThingDefs whose portal names a pocketMapGenerator).",
+    "checked": "2026-12-16",
+    "kinds": [
+      {
+        "generator": "Undercave",
+        "mod": "Anomaly",
+        "packageId": "Ludeon.RimWorld.Anomaly",
+        "host": "RimWorld.PitGate (a MapPortal on the surface)",
+        "verdict": "rests",
+        "read": "2026-12-16",
+        "source": "the game's Assembly-CSharp, sha256 2c7329071431f108 (the build installed 16 Dec 2026), decompiled",
+        "why": "The pit gate on the surface drives everything: its own Tick counts down the collapse and, at the end, kills whoever is below and destroys the pocket map (PitGate.cs:116-175, 232-273); its emergence incidents spawn on the surface. The undercave's own component acts only while the map is in view (UndercaveMapComponent.cs:113-152: sounds and effects). While it rests, the fleshmass a collapse clears in stages (FleshmassMapComponent.cs:16-44) waits, but the gate destroys the map at the collapse whether it rests or not. The dreadmeld and fleshbeasts are hostile and keep it awake while any lives, and the collapse (25,000 to 27,500 ticks, under a day) usually ends the map before a day unvisited, so it rests seldom: kept for an undercave left between visits with its fleshbeasts dead."
+      },
+      {
+        "generator": "AncientStockpile",
+        "mod": "Odyssey",
+        "packageId": "Ludeon.RimWorld.Odyssey",
+        "host": "RimWorld.AncientHatch (a MapPortal, locked until hacked); also Dead Man's Switch - Expedition's staircases (plain MapPortal, DMSE_Gen_Portals.xml)",
+        "verdict": "rests",
+        "read": "2026-12-16",
+        "source": "the game's Assembly-CSharp, sha256 2c7329071431f108 (the build installed 16 Dec 2026), decompiled; DMSE.dll sha256 92ffd1d186b7b08c, decompiled, and its 1.7 Defs",
+        "why": "The hatch adds the stockpile's layout when the map is made and otherwise only says whether it is open (AncientHatch.cs); the map generator has no map component (AncientStockpileMapGenerator.xml); the gravcore quests that place hatches end when the site's map is made (QuestNode_Root_Gravcore_AncientStockpile.cs:37-38), not on anything below. No mod patches the generator, its layout or the hatch (query-defs patches, query-patches who, 16 Dec 2026). Loot and ancient defences stand still while it rests; defenders that are pawns are hostile and keep it awake."
+      },
+      {
+        "generator": "InsectLair",
+        "mod": "Odyssey",
+        "packageId": "Ludeon.RimWorld.Odyssey",
+        "host": "RimWorld.InsectLairEntrance (a MapPortal)",
+        "verdict": "rests",
+        "read": "2026-12-16",
+        "source": "the game's Assembly-CSharp, sha256 2c7329071431f108 (the build installed 16 Dec 2026), decompiled",
+        "why": "The entrance only sends a letter the first time someone goes in (InsectLairEntrance.cs: OnEntered) and plays a sound when sealed; the generator has no map component; the gravcore quest ends when the site's map is made (QuestNode_Root_Gravcore_InsectLair.cs). Insects keep it awake while any lives (hostile). While it rests, hives left with no insects make none, as on any resting map [A, the places' rule]."
+      },
+      {
+        "generator": "DMSE_VacuumRoom",
+        "mod": "The Dead Man's Switch - Expedition",
+        "packageId": "aoba.deadmanswitch.expedition",
+        "host": "a plain MapPortal, DMSE_VacuumRoom_Entrance, that the player builds (DMSE_Vacuum.xml)",
+        "verdict": "rests",
+        "read": "2026-12-16",
+        "source": "DMSE.dll sha256 92ffd1d186b7b08c (the build installed 16 Dec 2026), decompiled, and its 1.7 Defs",
+        "why": "A sealed workroom laid from a prefab (DMSE.GenStep_Prefab); DMSE's code touches a pocket map only to destroy it when the entrance is filled in (JobDriver_LandFill.cs:41-44), from outside, which works on a resting map as on any other. Nothing ticks there for the surface. Its pumps, candles and machines stand still while it rests, as on any of the player's resting maps."
+      },
+      {
+        "generator": "Labyrinth",
+        "mod": "Anomaly",
+        "packageId": "Ludeon.RimWorld.Anomaly",
+        "host": "the abductor obelisk (CompObelisk_Abductor)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "the game's Assembly-CSharp, sha256 2c7329071431f108 (the build installed 16 Dec 2026), decompiled",
+        "why": "It closes itself from its own map tick: once the abductor obelisk is gone and no colonist is there it destroys the map, and while closing it sends everyone and everything back (LabyrinthMapComponent.cs:33-97). Resting would keep a finished labyrinth open, and its things unreturned, until woken."
+      },
+      {
+        "generator": "MetalHell",
+        "mod": "Anomaly",
+        "packageId": "Ludeon.RimWorld.Anomaly",
+        "host": "the void awakening quest (QuestPart_MetalHell)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "the game's Assembly-CSharp, sha256 2c7329071431f108 (the build installed 16 Dec 2026), decompiled",
+        "why": "The ending's map: a quest makes it and sends the chosen pawn in (QuestPart_MetalHell.cs:47-104), and only the pawn's choice at the void node closes it (VoidAwakeningUtility.cs:89-103). Nothing to gain from resting it, and a quest's last map is not ours to freeze [A]."
+      },
+      {
+        "generator": "Shashlichnik* (ShashlichnikUnderground, ShashlichnikUndergroundLvl2 to Lvl4, ShashlichnikScenarioUnderground and Lvl2 to Lvl10)",
+        "mod": "Deep And Deeper",
+        "packageId": "shashlichnik.deepanddeeper",
+        "host": "Shashlichnik.CaveEntrance",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "DeepAndDeeper.dll sha256 18d37c27d01bda19 (the build installed 16 Dec 2026), decompiled",
+        "why": "Each cave's own map component wears its stability down with time, queues landslides, begins the collapse and finishes it, and finishes it at once when nobody of the colony is left (CaveMapComponent.cs:238-300). All of that runs in the cave's map tick, so a resting cave would never collapse."
+      },
+      {
+        "generator": "DMS_MilitaryVault, DMS_DataArchive, DMS_CommandComplex, DMS_UndergroundHall",
+        "mod": "The Dead Man's Switch",
+        "packageId": "aoba.deadmanswitch.core",
+        "host": "DMS.Building_VaultElevator and the lift shafts (Fortified.FacilityEntrance)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "Fortified.dll sha256 369cfa5441bad412 (Fortified Features Framework, the build installed 16 Dec 2026), decompiled; DMS 1.7 Defs",
+        "why": "These underground maps carry a lockdown controller (DMS_ExplorationBuildings_Alert.xml, 'underground pocket maps only'), run by Fortified's MapComponent_FacilityLockdown in the pocket map's own tick: its countdown, and, while locked or sealed, the check every 250 ticks for the surface entrance being hacked from outside, which lifts it (MapComponent_FacilityLockdown.cs: MapComponentTick). While locked the entrance is barred, so a hack outside would go unseen on a resting map and nobody could get in to wake it. The surface entrance also sends attackers down when the fight is below (FacilityEntrance.cs: Tick)."
+      },
+      {
+        "generator": "DMSAC_UndergroundFacility",
+        "mod": "The Dead Man's Switch - AncientCorps",
+        "packageId": "aoba.deadmanswitch.ancientcorps",
+        "host": "Fortified.FacilityEntrance (DMSAC_Building_LiftShaft)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "Fortified.dll sha256 369cfa5441bad412, decompiled; DMSAC 1.7 Defs",
+        "why": "The same Fortified facility entrance and lockdown as the Dead Man's Switch's underground maps."
+      },
+      {
+        "generator": "PhobosVehicleCabinMap",
+        "mod": "D'thorga Framework (Vehicles)",
+        "packageId": "phobosdthorga.framework",
+        "host": "a vehicle of ours (CompPhobosVehicleCabin)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "our own code",
+        "why": "The vehicle carries on outside with its cabin (fault-read B15 itself): it drives, flies and is shot at while the cabin's people, air and power belong to it."
+      },
+      {
+        "generator": "PhobosWalkInMap",
+        "mod": "D'thorga Framework",
+        "packageId": "phobosdthorga.framework",
+        "host": "a walk-in machine of ours (CompProperties_PhobosWalkIn)",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "our own code (src/PhobosFramework/Insides/WalkIn.cs)",
+        "why": "A walk-in's inside is removed once the last one is out, and its machine works outside (a generator hall's power): nothing to rest."
+      },
+      {
+        "generator": "UH60_InteriorMap",
+        "mod": "UH-60M Black Hawk (Vehicle Framework)",
+        "packageId": "z3nt3.uh60blackhawk",
+        "host": "a Vehicle Framework helicopter",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "its Defs (Defs/Interior/UH60_InteriorDefs.xml)",
+        "why": "A vehicle's inside, as our cabins: the helicopter flies on outside it."
+      },
+      {
+        "generator": "AG_PocketPlane, AG_NereidPocketPlane",
+        "mod": "Alpha Genes",
+        "packageId": "sarg.alphagenes",
+        "host": "a gene's pocket dimension, made in code",
+        "verdict": "unread",
+        "read": "2026-12-16",
+        "source": "its Defs only",
+        "why": "Its assembly is not read yet; left off until it is."
+      },
+      {
+        "generator": "FFF_ShipVoid",
+        "mod": "Fortified Features Framework",
+        "packageId": "aoba.framework",
+        "host": "a transfer ship (ShipSeparationUtility)",
+        "verdict": "unread",
+        "read": "2026-12-16",
+        "source": "its Defs only",
+        "why": "Made for a ship in flight; its code is not read yet; left off until it is."
+      },
+      {
+        "generator": "KCSG_Underground",
+        "mod": "Vanilla Expanded Framework",
+        "packageId": "oskarpotocki.vanillafactionsexpanded.core",
+        "host": "KCSG.UndergroundRoom.UndergroundManager",
+        "verdict": "not-a-pocket-map",
+        "read": "2026-12-16",
+        "source": "its public source at afb6a8f4 (Source/KCSG/UndergroundRoom/UndergroundManager.cs)",
+        "why": "Made with MapGenerator.GenerateMap on a world object of its own, not as a pocket map: it rests as any map on the world does."
+      },
+      {
+        "generator": "CBF_Base_Faction and Custom Base Framework's other level generators",
+        "mod": "Custom Base Framework",
+        "packageId": "EvilEyeGuy.CustomBaseFramework",
+        "host": "CustomBaseFramework.Ebenenruhe",
+        "verdict": "never",
+        "read": "2026-12-16",
+        "source": "see customBaseFramework above",
+        "why": "It rests its own levels: left to it (OtherModsRest)."
+      }
+    ]
+  }
 }

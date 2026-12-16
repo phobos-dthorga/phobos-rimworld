@@ -80,32 +80,6 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "places-pocket-rest",
-      "question": "Which pocket maps may rest by themselves after a day unvisited?",
-      "context": "B15 of the fault-read of 16 Dec. Before the fix every pocket map could rest, though the vehicle or mod holding it may still be at work outside; now none rests until its host says it may, and no host says so yet.",
-      "options": [
-        {
-          "id": "listed",
-          "label": "Only those on a list we read and confirm",
-          "detail": "A list kept like the tie-ins', of the pocket maps whose hosts we have read carry on with nothing outside."
-        },
-        {
-          "id": "none",
-          "label": "None, as now",
-          "detail": "Safest; the saving from resting other mods' pocket maps (Anomaly's, Vanilla Expanded's) is lost."
-        },
-        {
-          "id": "all-but-cabins",
-          "label": "Every pocket map but our vehicle cabins",
-          "detail": "Our vehicles say no for their cabins, and every other pocket map may rest."
-        }
-      ],
-      "lean": "listed",
-      "why": "It keeps the saving where we have read that the host carries on without it, and leaves the rest safe. None is the default until you answer.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "passage-treaty",
       "question": "Should the passage treaty be built on the territories now?",
       "context": "E7 of the fault-read of 16 Dec. Crossing another faction's land costs nothing yet, so a passage treaty would grant nothing; it is greyed with words saying so. The territories record (TE14) already says passage waits for its own step.",

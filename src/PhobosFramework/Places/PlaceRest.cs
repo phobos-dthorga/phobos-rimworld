@@ -179,18 +179,45 @@ public static class PlaceRest
     static readonly List<Func<Map, bool>> pocketHosts = new();
 
     /// <summary>
-    /// A pocket map's host lets its maps rest by themselves after a day unvisited (fault-read B15). Without one, a pocket map rests only by the
-    /// player's order: its host (a vehicle carrying its cabin, another mod's dimension) may carry on outside it [A].
+    /// A pocket map's host lets its maps rest by themselves after a day unvisited (fault-read B15), for a host whose kinds a Def cannot name.
+    /// Without one, and off the listed kinds (<see cref="PhobosPocketRestDef"/>), a pocket map rests only by the player's order: its host (a
+    /// vehicle carrying its cabin, another mod's dimension) may carry on outside it [A].
     /// </summary>
     public static void LetPocketMapsRest(Func<Map, bool> host) => pocketHosts.Add(host);
 
-    /// <summary>Whether this map may rest by itself, as its host says: every map on the world may; a pocket map only when its host says so.</summary>
+    /// <summary>
+    /// Whether this map may rest by itself: every map on the world may; a pocket map only when its kind is on the list of kinds read and
+    /// confirmed (<see cref="PhobosPocketRestDef"/>, the owner's answer to card places-pocket-rest) or its host says so.
+    /// </summary>
     public static bool MayRestByItself(Map map)
     {
         if (!map.IsPocketMap) return true;
+        if (map.generatorDef != null && ListedKinds.Contains(map.generatorDef)) return true;
         foreach (Func<Map, bool> host in pocketHosts)
             if (host(map)) return true;
         return false;
+    }
+
+    static HashSet<MapGeneratorDef>? listedKinds;
+
+    /// <summary>The listed kinds of pocket map, looked up once: Defs do not change once the game has loaded.</summary>
+    static HashSet<MapGeneratorDef> ListedKinds => listedKinds ??= LookUpListedKinds();
+
+    static HashSet<MapGeneratorDef> LookUpListedKinds()
+    {
+        var kinds = new HashSet<MapGeneratorDef>();
+        foreach (PhobosPocketRestDef list in DefDatabase<PhobosPocketRestDef>.AllDefsListForReading)
+            foreach (PocketRestKind kind in list.maps)
+            {
+                if (kind.mod.Length > 0 && !OptionalMods.IsActive(kind.mod)) continue;
+                if (DefDatabase<MapGeneratorDef>.GetNamedSilentFail(kind.generator) is { } generator)
+                    kinds.Add(generator);
+                else
+                    // Its mod is active but the kind is gone: an update renamed it, so what was read may no longer hold. Its maps rest by none.
+                    Logger.Warn($"{list.defName} lets the pocket map kind {kind.generator} rest by itself, but {kind.mod} has no such kind now; "
+                        + "those pocket maps rest only by order.");
+            }
+        return kinds;
     }
 
     /// <summary>Why this map may not rest now, in the player's words, or null. <paramref name="byOrder"/>: the player asked.</summary>

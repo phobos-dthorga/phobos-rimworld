@@ -1347,6 +1347,28 @@ mod with no code at all. Its names are promised from 0.611.0 ([stability](moddin
 | A set-up moving part's `extras` | Pictures on the moving part's own canvas, shown while their node is fitted and posed with the part (the survey truck's geophone array and resistivity reel on its boom) |
 | `Input_Moving`'s `stoppedBonusStat` | A vehicle stat added to the input's stopped value, never past its moving value. The cooling system's radiator names `Phobos_StoppedAirflow` (default 0), which a parked engine's fan raises: the generator set's heavy-duty fan gives 0.3 |
 
+## Pocket maps that rest by themselves
+
+A map nobody of the player's has visited for a day rests by itself (the setting "Quiet places rest by themselves"): its things come off
+the tick lists until something wakes it. **A pocket map rests by itself only when its kind is listed**, since its host may carry on
+outside it; otherwise only the player's order rests it. If your mod makes pocket maps and nothing outside them needs them awake (no
+countdown, quest or vehicle that the map's own tick must serve while nobody is there), list your map generator:
+
+```xml
+<Phobos.Framework.Places.PhobosPocketRestDef>
+  <defName>YourMod_PocketRest</defName>
+  <maps>
+    <li>
+      <generator>YourMod_Vault</generator>   <!-- the MapGeneratorDef that makes the map -->
+      <mod>your.package.id</mod>           <!-- the mod that defines it: the entry stands down without it -->
+    </li>
+  </maps>
+</Phobos.Framework.Places.PhobosPocketRestDef>
+```
+
+Hostiles, fires and the other reasons to wait still keep a listed map awake. A host that cannot be named by its generator can say yes in
+code with `PlaceRest.LetPocketMapsRest(map => ...)`.
+
 ## Shared helpers
 
 | Helper | What it does |

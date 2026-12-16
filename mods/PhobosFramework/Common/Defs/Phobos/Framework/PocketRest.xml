@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Pocket maps that may rest by themselves after a day unvisited (fault-read B15; the owner's answer to card places-pocket-rest, 16 Dec 2026:
+    "Only those on a list we read and confirm"). Any other pocket map rests only by the player's order. A kind is named by the map generator that
+    made it, with the mod that defines it; each one listed here was read, and its host found to carry on with nothing outside that needs the map
+    awake. Why each is safe, the date it was read, and the kinds read and left off are in config/place-rest.json ("pocketMaps") and
+    docs/development/places-that-sleep.md; tests/test_place_rest_table.py holds this list and that table together. Another mod may add its own
+    kinds with a PhobosPocketRestDef of its own.
+  -->
+  <Phobos.Framework.Places.PhobosPocketRestDef>
+    <defName>PhobosPocketRest_ReadAndConfirmed</defName>
+    <maps>
+      <li>
+        <generator>Undercave</generator>
+        <mod>Ludeon.RimWorld.Anomaly</mod>
+      </li>
+      <li>
+        <generator>AncientStockpile</generator>
+        <mod>Ludeon.RimWorld.Odyssey</mod>
+      </li>
+      <li>
+        <generator>InsectLair</generator>
+        <mod>Ludeon.RimWorld.Odyssey</mod>
+      </li>
+      <li>
+        <generator>DMSE_VacuumRoom</generator>
+        <mod>aoba.deadmanswitch.expedition</mod>
+      </li>
+    </maps>
+  </Phobos.Framework.Places.PhobosPocketRestDef>
+</Defs>

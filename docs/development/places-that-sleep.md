@@ -7,7 +7,9 @@ PS14's days of food and tab; [what slice 2 built](#what-slice-2-built)), through
 rooms that close and the strategic submarine (RL4, SB2 to SB4). **Framework 0.734.0 acts on two answered cards** ([her plant's
 record](strategic-submarine-plant.md), SP19 and SP20): people forage and hunt once the stores are gone (`settle-hunger-kills`, "Count
 foraging too"), and a place's power runs for the hours it slept, so fuel burns, charge drains and a cold room drifts once its power
-failed (`settle-indoor-air`). Sleep (PS10) is not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+failed (`settle-indoor-air`). **Pocket maps rest by themselves only when their kind is on a list read and confirmed** (the owner's
+answer to `places-pocket-rest`, after the fault-read's B15; [pocket maps that rest](#pocket-maps-that-rest-by-themselves)): four kinds
+so far. Sleep (PS10) is not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
 never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
 [below](#what-is-still-to-measure)).
 
@@ -134,7 +136,7 @@ else notices.
 | --- | --- | --- | --- | --- |
 | PS1 | **A place** [A] | Anything the player can leave: a map (a home, a camp, a site, a gravship's old base) or a room of ours. A game-free record: its key, its kind, its depth (awake, resting, asleep), when it went to rest, and its census at that moment (RL4's census, counted by effect) | **Lets** one service treat every map and room alike. **Stops** nothing. **Noticed by** saves, `query-save.py` (PS15) | None |
 | PS2 | **Rest in place** [A, after Custom Base Framework's way] | Every thing on the map taken off the three tick lists (and anything queued to join them), `Map.MapPreTick` and `Map.MapPostTick` skipped for it, and `Map.MapUpdate` reduced to what drawing it needs. Done once; undone once on waking | **Lets** a far place cost almost nothing of ticking. **Stops** nothing the player could see. **Changes** how many places a player can keep. **Noticed by** every mod's map components, which wait | Low: a mod that counts on its map ticking is found by PS11 and PS12 |
-| PS3 | **When a place may rest** [A, card `ps-when`] | Not the map in view; none of the player's people drafted, in a fight, a caravan forming or a lord's job there; none of RL5's reasons to wait (a fire, a fight, a mental break, an operation, a birth); no transport, pods or vehicle on their way to it (Vehicle Framework's vehicle caravans and aircraft are read by name since the fault-read of 16 Dec 2026, B13). **With nobody of the player's there, after a day unvisited**, as Custom Base Framework does [A]; a pocket map only when its host lets it (B15: a vehicle's cabin may carry on with its vehicle) [A]; **with the player's people there, only by the player's order** [A] | **Lets** the player choose. **Stops** a place resting with something under way. **Noticed by** the order's button, greyed with its reason | None |
+| PS3 | **When a place may rest** [A, card `ps-when`] | Not the map in view; none of the player's people drafted, in a fight, a caravan forming or a lord's job there; none of RL5's reasons to wait (a fire, a fight, a mental break, an operation, a birth); no transport, pods or vehicle on their way to it (Vehicle Framework's vehicle caravans and aircraft are read by name since the fault-read of 16 Dec 2026, B13). **With nobody of the player's there, after a day unvisited**, as Custom Base Framework does [A]; a pocket map only when its kind is on the list read and confirmed, or its host lets it (B15: a vehicle's cabin may carry on with its vehicle; [O, card `places-pocket-rest`], [pocket maps that rest](#pocket-maps-that-rest-by-themselves)); **with the player's people there, only by the player's order** [A] | **Lets** the player choose. **Stops** a place resting with something under way. **Noticed by** the order's button, greyed with its reason | None |
 | PS4 | **What wakes a place** [A] | The player looking at it; a caravan, pods, a shuttle, a vehicle or a gravship arriving; **any incident aimed at it**, which wakes it before it runs [I: a prefix on the incident's execution]; and, as a net under everything, **any thing put on its tick lists by anyone's code** (it wakes rather than tick alone) | **Lets** nothing reach a resting map unseen. **Stops** a raid landing on frozen defenders. **Noticed by** the storyteller, which chooses as before | Low |
 | PS5 | **Raids and the storyteller** [A; the rule of never overriding the storyteller] | A resting map stays in `Find.Maps`, so it stays a target, its wealth still counts and its threat points are what they were [C]. A sleeping place is not a target, so **only a place the game would remove anyway may sleep** (a camp whose last person left): that changes nothing the storyteller had | **Lets** a second home rest and still be raided. **Stops** sleep being a way out of raids. **Noticed by** the storyteller and every faction | None |
 | PS6 | **Caravans** [A] | A caravan arriving at a resting place wakes it first; one arriving at a sleeping place opens its ledger, then enters. Forming a caravan needs the place awake. Visitors and traders come by incident (PS4) | **Lets** the player go back to a place as before. **Noticed by** caravans, traders | None |
@@ -256,6 +258,39 @@ themselves** (Framework 0.726.0), and the second, **People live on in resting pl
 | People live by sums in a resting place (PS7) | Hunger, if its stores were short; the rest order says how many days of food it holds | Moderate | On |
 | A camp sleeps instead of being removed (PS10) | Nothing the game would have kept; a fault could lose what was left, found by PS11 | Low | On, once PS11 has run |
 
+## Pocket maps that rest by themselves
+
+The fault-read of 16 Dec 2026 found any empty pocket map could rest by itself while its host carried on outside (B15: a vehicle's cabin
+while the vehicle drives on), and made none rest by itself. **The owner's answer to card `places-pocket-rest`, 16 Dec 2026: "Only those
+on a list we read and confirm"** [O]. Every other pocket map still rests by the player's order, and every reason to wait (PS3) still
+holds for a listed kind: a living hostile there, a fire, the player's people.
+
+- **The list ships as a Def**: `PhobosPocketRestDef` (`src/PhobosFramework/Places/PhobosPocketRestDef.cs`), the Framework's own in
+  `mods/PhobosFramework/Common/Defs/Phobos/Framework/PocketRest.xml`. A kind is the map generator that made the map (`Map.generatorDef`),
+  with the mod that defines it; an entry whose mod is not active stands down, and one whose generator is missing while its mod is
+  active (renamed by an update) is said once in the log and rests by none. Another mod adds kinds with a Def of its own.
+- **Cost**: the list is looked up once, into a set, the first time a pocket map is asked about; each hourly look is then a set lookup.
+- **What was read** is `config/place-rest.json`'s `pocketMaps`, each kind with its host, what was read, the date and why;
+  `tests/test_place_rest_table.py` holds the shipped list to the kinds that table says rest.
+
+| Kind (map generator) | Mod | Verdict | Why [C, read 16 Dec 2026 from the builds installed then] |
+| --- | --- | --- | --- |
+| `Undercave` | Anomaly | **Rests** | The pit gate on the surface counts down the collapse and destroys the map itself; the undercave's own component acts only in view. Its fleshbeasts keep it awake while any lives, and the collapse usually ends it within the day, so it rests seldom |
+| `AncientStockpile` | Odyssey (also Dead Man's Switch - Expedition's staircases) | **Rests** | The hatch only adds the layout and says whether it is open; no map component; the gravcore quest ends when the site's map is made |
+| `InsectLair` | Odyssey | **Rests** | The entrance only sends a letter on first entry; no map component; insects keep it awake while any lives. Hives left there make no insects while it rests, as on any resting map [A] |
+| `DMSE_VacuumRoom` | Dead Man's Switch - Expedition | **Rests** | A player's sealed workroom behind a plain portal; the mod touches it only to destroy it when the entrance is filled in, from outside |
+| `Labyrinth` | Anomaly | Never | It closes itself from its own map tick once the abductor obelisk is gone, sending everything back |
+| `MetalHell` | Anomaly | Never | The ending quest's map, closed only by the pawn's choice; nothing to gain [A] |
+| Deep And Deeper's caves | Deep And Deeper | Never | Each cave's own map tick wears its stability down and collapses it, at once when the colony has left |
+| The Dead Man's Switch's underground maps, AncientCorps' facility | DMS, DMSAC (Fortified Features Framework's facility code) | Never | The lockdown runs in the pocket map's tick and watches the surface entrance for a hack; locked, the entrance is barred, so a resting map would never see the hack or be entered |
+| Our vehicle cabins and walk-ins; the UH-60's inside | ours; UH-60M Black Hawk | Never | The vehicle or machine carries on outside; a walk-in's inside goes once empty |
+| Alpha Genes' pocket planes, Fortified's ship void | Alpha Genes; Fortified Features Framework | Not read | Their code is not read yet, so left off |
+| Vanilla Expanded Framework's underground rooms | VEF | Not a pocket map | Made as a map on a world object of its own: it rests as any map on the world |
+| Custom Base Framework's levels | Custom Base Framework | Never | It rests its own (PS13) |
+
+**For the next game** [A]: the rule is "a pocket map's host must be read before its kind may rest by itself"; the list is data, and a
+game with sub-maps of its own needs only its own way of naming a kind.
+
 ## Saves and removal
 
 - **Safe to add**: nothing rests until a place qualifies or the player orders it.
@@ -291,5 +326,9 @@ recording (M2), asked first; then the first slice, rest in place, after the owne
 - **The Vanilla Expanded team**, Vanilla Outposts Expanded (Workshop 2688941031) and Vanilla Expanded Framework: the outposts' 1.7 code
   from our decompiled copy, and the framework's public source.
 - **arkymn**, Performance - Slower Pawn Tick Rate: its patches' targets only, from `query-patches.py`.
+- **For the pocket maps' list** (16 Dec 2026, the builds installed that day, each summarised in our words): the game's own code (Anomaly's
+  pit gate, undercave and labyrinth, the void's quest; Odyssey's hatch, insect lair and their quests); **aoba**'s Fortified Features
+  Framework (its facility entrance and lockdown, decompiled), The Dead Man's Switch and its AncientCorps (their Defs) and Expedition
+  (decompiled, and its Defs); **shashlichnik**'s Deep And Deeper (MIT; decompiled); Vanilla Expanded Framework's public source.
 - The patch lists are `query-patches.py` over the owner's 402 active mods on 16 Dec 2026; the measurements are the owner's recordings and
   saves of 15 Dec 2026.
