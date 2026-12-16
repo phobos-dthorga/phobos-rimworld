@@ -4,7 +4,7 @@
        settled when a resting place wakes or a closed room opens, what waits, and the days of food its stores hold. -->
   <PhobosSettle_LineSpoil>Food spoils by the hours away, at the weather's temperatures outdoors and each room's own air indoors</PhobosSettle_LineSpoil>
   <PhobosSettle_LinePeopleEat>People eat from the food in storage, what spoils soonest first; when it runs out they gather wild food and hunt, by their skills, and go hungry only when the land gives too little</PhobosSettle_LinePeopleEat>
-  <PhobosSettle_LineAnimalsEat>Your animals graze the open pasture, then eat hay and kibble from storage</PhobosSettle_LineAnimalsEat>
+  <PhobosSettle_LineAnimalsEat>Your animals graze the open pasture, then eat from storage what each kind can eat: hay and kibble first, then raw food</PhobosSettle_LineAnimalsEat>
   <PhobosSettle_LineHealing>Wounds heal slowly, while their owners had food</PhobosSettle_LineHealing>
   <PhobosSettle_LineAgeing>People and animals grow older</PhobosSettle_LineAgeing>
   <PhobosSettle_LineGatherables>Milk, wool and eggs fill</PhobosSettle_LineGatherables>
@@ -19,6 +19,7 @@
   <PhobosSettle_WaitOtherMachines>Machines with workings of their own</PhobosSettle_WaitOtherMachines>
   <PhobosSettle_WaitMindAndSickness>Moods and sicknesses</PhobosSettle_WaitMindAndSickness>
   <PhobosSettle_WaitPlantsIndoors>Plants under a roof, which live by lamps</PhobosSettle_WaitPlantsIndoors>
+  <PhobosSettle_WaitSleep>Sleep: people wake as rested or as tired as they were</PhobosSettle_WaitSleep>
 
   <PhobosSettle_DaysOfFood>Food in storage for {DAYS} days for {PEOPLE} people.</PhobosSettle_DaysOfFood>
   <PhobosSettle_NoFood>No food in storage for the {PEOPLE} people here: they will live off the land while it rests, and go hungry if it gives too little.</PhobosSettle_NoFood>

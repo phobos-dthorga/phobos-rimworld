@@ -14,18 +14,24 @@ namespace Phobos.Framework.Places;
 /// </summary>
 public static class OtherModsRest
 {
+    /// <summary>Custom Base Framework's package ID, to tell "not loaded" from "loaded, but its rest is not where we read it".</summary>
+    const string CbfPackageId = "EvilEyeGuy.CustomBaseFramework";
+
     /// <summary>Custom Base Framework's flag, on its per-map rest component, for a map that is one of its levels.</summary>
     const string CbfIsLevel = "IstEbene";
 
     static Type? cbfType;
     static Func<object, bool>? cbfIsLevel;
     static bool looked;
+    /// <summary>Custom Base Framework is loaded but its rest type is gone or renamed: every pocket map is left to it (fault-read B6).</summary>
+    static bool cbfUnread;
 
     /// <summary>Whether another mod rests or owns this map's rest, so ours leaves it alone.</summary>
     public static bool Owns(Map map)
     {
         if (!map.IsPocketMap) return false;   // Custom Base Framework rests only pocket maps of its own
         if (!looked) Look();
+        if (cbfUnread) return true;
         if (cbfType == null || cbfIsLevel == null) return false;
         List<MapComponent> components = map.components;
         for (int i = 0; i < components.Count; i++)
@@ -37,7 +43,14 @@ public static class OtherModsRest
     {
         looked = true;
         cbfType = OptionalMods.TypeNamed("CustomBaseFramework.Ebenenruhe");
-        if (cbfType == null) return;
+        if (cbfType == null)
+        {
+            // Not loaded: nothing to leave alone. Loaded with its type missing: we cannot tell its levels, so leave every pocket map to it.
+            if (!OptionalMods.IsActive(CbfPackageId)) return;
+            cbfUnread = true;
+            FrameworkMod.Logger.Warn("Custom Base Framework is loaded but its level rest was not found; every pocket map is left out of resting places.");
+            return;
+        }
         MethodInfo? getter = AccessTools.PropertyGetter(cbfType, CbfIsLevel);
         if (getter == null || getter.ReturnType != typeof(bool))
         {

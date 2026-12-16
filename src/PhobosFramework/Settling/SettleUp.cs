@@ -68,19 +68,59 @@ public static class SettleUp
 
     // ---- Rooms (step 4 of rooms that close) ----
 
-    /// <summary>Ages every rotting thing among these by some ticks of full-speed rot: a room's food at opening. The number aged.</summary>
+    /// <summary>
+    /// Ages every rotting thing among these, and everything they hold, by some ticks of full-speed rot: a room's food at opening, people's packs
+    /// and containers included (fault-read A11). A thing whose rot the game holds still (a fertilised egg that can hatch) is left. The number aged.
+    /// </summary>
     public static int Spoil(IEnumerable<Thing> things, int rotTicks)
     {
         if (rotTicks <= 0) return 0;
         int spoiled = 0;
-        foreach (Thing thing in things)
+        foreach (Thing thing in WithContents(things))
         {
-            if (thing is Pawn || thing.TryGetComp<CompRottable>() is not { } rot) continue;
+            if (Rotting(thing) is not { } rot) continue;
             rot.RotProgress += rotTicks;
             spoiled++;
         }
         return spoiled;
     }
+
+    /// <summary>
+    /// The ticks of full-speed rot a closed room's things took while closed, from its ledger: its air at closing drifting to
+    /// <paramref name="outside"/>, with no hours of power, as the ledger keeps none of its machines' power (step 4's rule). For a room set
+    /// down again and a room set ashore alike (fault-read A11).
+    /// </summary>
+    public static int ClosedRotTicks(Rooms.PhobosRoomLedger ledger, float outside)
+    {
+        // The room's air at closing: the first room the ledger wrote (packed cell, then hundredths of a degree), else the air outside now.
+        float closedAt = ledger.temperatures.Count >= 2 ? ledger.temperatures[1] / 100f : outside;
+        var spell = new ClosedSpell(RoomSpoilRule.HoursClosed(ledger.closedAt, GameNow.Ticks()), 0.0, closedAt, outside, RoomSpoilRule.DefaultDriftHours);
+        return RoomSpoilRule.RotTicks(spell);
+    }
+
+    /// <summary>A thing's rot, when the game would rot it now: not a pawn, and its rot active [C: <c>CompRottable.Active</c>, off for an egg that can hatch].</summary>
+    static CompRottable? Rotting(Thing thing) => thing is Pawn || thing.TryGetComp<CompRottable>() is not { Active: true } rot ? null : rot;
+
+    /// <summary>
+    /// Every thing given, and everything each holds however deep (a pawn's pack, gear and clothes, a container's goods), but never what the game
+    /// holds still: a cryptosleep casket's, or a holder whose contents do not tick [C: <c>ThingOwnerUtility.ContentsSuspended</c>,
+    /// <c>ThingOwner.dontTickContents</c>].
+    /// </summary>
+    static List<Thing> WithContents(IEnumerable<Thing> things)
+    {
+        var all = new List<Thing>();
+        var inner = new List<Thing>();
+        foreach (Thing thing in things)
+        {
+            all.Add(thing);
+            if (thing is not IThingHolder holder) continue;
+            ThingOwnerUtility.GetAllThingsRecursively(holder, inner, allowUnreal: true, passCheck: Ticks);
+            all.AddRange(inner);
+        }
+        return all;
+    }
+
+    static bool Ticks(IThingHolder holder) => !ThingOwnerUtility.ContentsSuspended(holder) && holder.GetDirectlyHeldThings() is not { dontTickContents: true };
 
     // ---- Places (PS7 to PS9) ----
 
@@ -173,7 +213,9 @@ public static class SettleUp
                 if (plant.Destroyed) continue;
             }
             if ((lines & SettleLines.PlantsGrow) == 0) continue;
-            plant.Age += ticks;
+            // A sown plant ages by the whole spell; a wild one never past its lifespan, while wild plants spreading waits (fault-read B9).
+            plant.Age = plant.sown ? plant.Age + ticks
+                : SettleUpRule.WildPlantAge(plant.Age, ticks, plant.def.plant.LifespanTicks, plant.def.plant.LimitedLifespan);
             if (plant.LifeStage != PlantLifeStage.Growing || plant.Blighted) continue;
             PlantGrowthFigures figures = Figures(plant.def);
             if (!byKind.TryGetValue(plant.def, out double growing)) byKind[plant.def] = growing = SettleUpRule.GrowingHours(figures, hours);
@@ -197,9 +239,19 @@ public static class SettleUp
 
     /// <summary>The food in a place's storage for one kind of eater, in the order it is eaten: what rots soonest first, then the best.</summary>
     static List<Thing> Stores(Map map, Census.Kind kind) => map.listerThings.AllThings
-        .Where(thing => thing.Spawned && !thing.IsForbidden(Faction.OfPlayer) && thing.IsInAnyStorage() && Census.FoodKind(thing) == kind)
+        .Where(thing => Census.InStores(thing) && Census.FoodKind(thing) == kind)
         .OrderBy(static thing => thing.TryGetComp<CompRottable>() is { } rot ? rot.TicksUntilRotAtCurrentTemp : int.MaxValue)
         .ThenByDescending(static thing => thing.def.ingestible.preferability)
+        .ToList();
+
+    /// <summary>
+    /// The food in a place's storage that one kind of animal eats (fault-read B2), in the order it is eaten: feed first (hay, kibble), then raw
+    /// food the people left; within each, what rots soonest first.
+    /// </summary>
+    static List<Thing> Feed(Map map, RaceProperties race) => map.listerThings.AllThings
+        .Where(thing => Census.InStores(thing) && Census.AnimalMayEat(thing, race))
+        .OrderBy(static thing => Census.FoodKind(thing) == Census.Kind.Animals ? 0 : 1)
+        .ThenBy(static thing => thing.TryGetComp<CompRottable>() is { } rot ? rot.TicksUntilRotAtCurrentTemp : int.MaxValue)
         .ToList();
 
     /// <summary>Takes the nutrition from the stores, whole units in order. The nutrition taken.</summary>
@@ -229,14 +281,20 @@ public static class SettleUp
     }
 
     /// <summary>
-    /// Malnutrition stops short of what kills [A, kept when the owner answered card settle-hunger-kills "Count foraging too": the answer added
-    /// foraging and did not choose death]. Foraging comes first (<see cref="Forage"/>); only what the land could not give is hunger.
+    /// Malnutrition stops well short of what kills (<see cref="SettleUpRule.MalnutritionCap"/>, fault-read B1): before the stage where they cannot
+    /// walk to food, and a day at their own rate short of death. Foraging comes first (<see cref="Forage"/>); only what the land could not give
+    /// is hunger.
     /// </summary>
-    static double MalnutritionCap => HediffDefOf.Malnutrition.lethalSeverity > 0f ? HediffDefOf.Malnutrition.lethalSeverity - 0.01 : 0.99;
+    static double MalnutritionCap(Eater eater)
+    {
+        HediffDef malnutrition = HediffDefOf.Malnutrition;
+        double lastStage = malnutrition.stages is { Count: > 1 } stages ? stages[stages.Count - 1].minSeverity : 0.0;
+        return SettleUpRule.MalnutritionCap(malnutrition.lethalSeverity, lastStage, eater.MalnutritionPerHour);
+    }
 
     static void Fed(Pawn pawn, Eater eater, double hoursFed, double hoursShort, SettleReport report, Dictionary<Pawn, double> fedHours)
     {
-        Ate ate = SettleUpRule.Settle(eater, hoursFed, hoursShort, MalnutritionCap);
+        Ate ate = SettleUpRule.Settle(eater, hoursFed, hoursShort, MalnutritionCap(eater));
         pawn.needs.food.CurLevel = (float)ate.FoodLevel;
         float change = (float)(ate.Malnutrition - eater.Malnutrition);
         if (Math.Abs(change) > 1e-6f) HealthUtility.AdjustSeverity(pawn, HediffDefOf.Malnutrition, change);
@@ -338,45 +396,65 @@ public static class SettleUp
     }
 
     /// <summary>
-    /// The player's animals eat together: grazers from the place's open pasture first (wild plants outside growing zones, under open sky), then
-    /// everyone from the feed in storage [A]. A grazed plant gives up the same share of its growth as the pasture gave of its food.
+    /// The player's animals eat by their kind (fault-read B2): grazers from the place's open pasture first (<see cref="Graze"/>), the same share
+    /// of each grazer's want, then each kind from the food in storage its diet takes, feed first, then raw food the people left [A]. A grazed
+    /// plant gives up the same share of its growth as the pasture gave of its food.
     /// </summary>
     static void AnimalsEat(Map map, List<Pawn> animals, SettleReport report, Dictionary<Pawn, double> fedHours)
     {
         if (animals.Count == 0) return;
         var eaters = animals.Select(EaterOf).ToList();
-        double perHour = SettleUpRule.NutritionPerHour(eaters);
         double grazersPerHour = 0.0;
         for (int i = 0; i < animals.Count; i++)
             if (animals[i].RaceProps.Eats(FoodTypeFlags.Plant)) grazersPerHour += eaters[i].NutritionPerDay / 24.0;
 
-        double grazedAll = 0.0;
-        if (grazersPerHour > 0.0)
-        {
-            List<Plant> pasture = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant).OfType<Plant>()
-                .Where(plant => plant.Spawned && plant.def.ingestible != null && plant.IngestibleNow && !map.roofGrid.Roofed(plant.Position)
-                    && map.zoneManager.ZoneAt(plant.Position) is not Zone_Growing)
-                .ToList();
-            double pool = pasture.Sum(static plant => (double)plant.GetStatValue(StatDefOf.Nutrition));
-            StockDraw graze = SettleUpRule.DrawDown(pool, grazersPerHour, report.hours);
-            grazedAll = graze.Drawn;
-            if (pool > 0.0 && grazedAll > 0.0)
-            {
-                float keep = (float)(1.0 - grazedAll / pool);
-                foreach (Plant plant in pasture) plant.Growth = Mathf.Max(0.05f, plant.Growth * keep);
-            }
-        }
+        double grazedAll = grazersPerHour > 0.0 ? Graze(map, grazersPerHour, report.hours) : 0.0;
         report.grazed = (float)grazedAll;
+        double grazedShare = grazersPerHour <= 0.0 ? 0.0 : Math.Min(1.0, grazedAll / (grazersPerHour * report.hours));
 
-        // What grazing did not cover comes from the feed, at the same rate across the spell.
-        double fromFeed = Math.Max(0.0, perHour * report.hours - grazedAll);
-        List<Thing> stores = Stores(map, Census.Kind.Animals);
-        double feedPool = stores.Sum(static thing => (double)Census.Nutrition(thing));
-        StockDraw feed = SettleUpRule.DrawDown(feedPool, fromFeed / report.hours, report.hours);
-        report.feedEaten = TakeFrom(stores, feed.Drawn);
-        // Together they were fed as long as the grazing and the feed lasted: the hours the feed met, the grazing being the first of it.
-        double met = fromFeed <= 0.0 ? report.hours : feed.HoursMet;
-        for (int i = 0; i < animals.Count; i++) Fed(animals[i], eaters[i], met, report.hours - met, report, fedHours);
+        // What grazing did not cover comes from storage, kind by kind, at the same rate across the spell; each kind was fed as long as its
+        // food lasted, the grazing being the first of it.
+        foreach (IGrouping<ThingDef, int> kind in Enumerable.Range(0, animals.Count).GroupBy(i => animals[i].def))
+        {
+            RaceProperties race = animals[kind.First()].RaceProps;
+            double perHour = kind.Sum(i => eaters[i].NutritionPerDay / 24.0);
+            double fromFeed = perHour * report.hours * (race.Eats(FoodTypeFlags.Plant) ? 1.0 - grazedShare : 1.0);
+            double met = report.hours;
+            if (fromFeed > 1e-9)
+            {
+                List<Thing> stores = Feed(map, race);
+                double feedPool = stores.Sum(static thing => (double)Census.Nutrition(thing));
+                StockDraw feed = SettleUpRule.DrawDown(feedPool, fromFeed / report.hours, report.hours);
+                report.feedEaten += TakeFrom(stores, feed.Drawn);
+                met = feed.HoursMet;
+            }
+            foreach (int i in kind) Fed(animals[i], eaters[i], met, report.hours - met, report, fedHours);
+        }
+    }
+
+    /// <summary>
+    /// Grazers eat the place's open pasture (fault-read B4): plants of the grazers' own food type, so no tree, under open sky, outside growing
+    /// zones and planters [C: <c>FoodTypeFlags.Plant</c>, which trees are not]. Each gives up the share eaten, never below a twentieth grown, and
+    /// is redrawn when its look changes. The nutrition grazed.
+    /// </summary>
+    static double Graze(Map map, double grazersPerHour, double hours)
+    {
+        List<Plant> pasture = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant).OfType<Plant>()
+            .Where(plant => plant.Spawned && plant.def.ingestible is { } food && (food.foodType & FoodTypeFlags.Plant) != 0 && plant.IngestibleNow
+                && !map.roofGrid.Roofed(plant.Position) && map.zoneManager.ZoneAt(plant.Position) is not Zone_Growing
+                && plant.Position.GetEdifice(map) is not Building_PlantGrower)
+            .ToList();
+        double pool = pasture.Sum(static plant => (double)plant.GetStatValue(StatDefOf.Nutrition));
+        double grazed = SettleUpRule.DrawDown(pool, grazersPerHour, hours).Drawn;
+        if (pool <= 0.0 || grazed <= 0.0) return grazed;
+        float keep = (float)(1.0 - grazed / pool);
+        foreach (Plant plant in pasture)
+        {
+            float before = plant.Growth;
+            plant.Growth = Mathf.Max(0.05f, before * keep);
+            if ((int)(before * 10f) != (int)(plant.Growth * 10f)) map.mapDrawer.MapMeshDirty(plant.Position, MapMeshFlagDefOf.Things);
+        }
+        return grazed;
     }
 
     // ---- Healing (PS7) ----
@@ -469,11 +547,17 @@ public static class SettleUp
                 report.roomsDrifted++;
             }
         int spoiled = 0;
-        foreach (Thing thing in map.listerThings.AllThings.ToList())
+        // What lies on the map and what it holds: people's and animals' packs, containers' goods (fault-read A11).
+        foreach (Thing thing in WithContents(map.listerThings.AllThings.Where(static thing => thing.Spawned).ToList()))
         {
-            if (thing is Pawn || !thing.Spawned || thing.TryGetComp<CompRottable>() is not { } rot) continue;
-            Room? room = thing.GetRoom();
-            int ticks = room == null || room.UsesOutdoorTemperature
+            if (Rotting(thing) is not { } rot) continue;
+            Room? room = thing.PositionHeld.GetRoom(map);
+            float air = room?.Temperature ?? map.mapTemperature.OutdoorTemp;
+            float own = thing.AmbientTemperature;
+            // A thing kept at air of its own (another mod's fridge or warmer) keeps that air through the spell (fault-read B3) [A].
+            int ticks = Math.Abs(own - air) > OwnAirDifference
+                ? (int)Math.Round(total * RoomSpoilRule.RotRate(own) * ElapsedRule.TicksPerHour)
+                : room == null || room.UsesOutdoorTemperature
                 ? outdoors
                 : byRoom.TryGetValue(room, out int heldTicks) ? heldTicks
                 : (int)Math.Round(total * RoomSpoilRule.RotRate(room.Temperature) * ElapsedRule.TicksPerHour);
@@ -483,6 +567,9 @@ public static class SettleUp
         }
         return spoiled;
     }
+
+    /// <summary>How far, in °C, a thing's own air must differ from its room's before it counts as kept at its own [A].</summary>
+    const float OwnAirDifference = 1f;
 
     /// <summary>A short line for the log.</summary>
     public static string Describe(SettleReport report) =>

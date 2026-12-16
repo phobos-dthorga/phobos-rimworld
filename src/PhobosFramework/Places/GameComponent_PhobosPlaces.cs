@@ -76,17 +76,12 @@ public sealed class GameComponent_PhobosPlaces : GameComponent
         return null;
     }
 
-    /// <summary>The ticks since the player's people were last on this map or the player last looked; a map never seen counts from now.</summary>
-    public int TicksUnvisited(Map map)
-    {
-        int now = Find.TickManager.TicksGame;
-        if (!lastVisited.TryGetValue(map.uniqueID, out int last))
-        {
-            lastVisited[map.uniqueID] = now;
-            return 0;
-        }
-        return PlaceRestRule.TicksUnvisited(last, now);
-    }
+    /// <summary>
+    /// The ticks since the player's people were last on this map or the player last looked; a map not yet seen by the hourly look counts as
+    /// just visited. Read-only (fault-read B12): the order's button asks it every frame, and the hourly look notes a map's first sight.
+    /// </summary>
+    public int TicksUnvisited(Map map) =>
+        lastVisited.TryGetValue(map.uniqueID, out int last) ? PlaceRestRule.TicksUnvisited(last, Find.TickManager.TicksGame) : 0;
 
     internal void Rested(Map map, RestHow how)
     {
@@ -116,12 +111,14 @@ public sealed class GameComponent_PhobosPlaces : GameComponent
         {
             there.Add(map.uniqueID);
             if (PlaceRest.IsResting(map)) continue;
-            if (PlaceRest.InView(map) || map.mapPawns.SpawnedPawnsInFaction(RimWorld.Faction.OfPlayer).Count > 0 || map.mapPawns.PrisonersOfColonySpawnedCount > 0)
+            if (!lastVisited.ContainsKey(map.uniqueID) || PlaceRest.InView(map) || map.mapPawns.SpawnedPawnsInFaction(RimWorld.Faction.OfPlayer).Count > 0
+                || map.mapPawns.PrisonersOfColonySpawnedCount > 0)
             {
+                // First seen now, or visited: its day unvisited starts again.
                 lastVisited[map.uniqueID] = now;
                 continue;
             }
-            if (!FrameworkMod.Settings.placesRestByThemselves) continue;
+            if (!FrameworkMod.Settings.placesRestByThemselves || !PlaceRest.MayRestByItself(map)) continue;
             PlaceRest.TryRest(map, RestHow.ByItself, out _);
         }
         // Forget the clocks and records of maps the game has removed.
@@ -133,6 +130,7 @@ public sealed class GameComponent_PhobosPlaces : GameComponent
 
     public override void GameComponentUpdate()
     {
+        PlaceRest.SettleWoken();
         PlaceRestPatches.Settle();
         if (PlaceRest.Count > 0) PlaceRest.ForgetGoneMaps();
     }

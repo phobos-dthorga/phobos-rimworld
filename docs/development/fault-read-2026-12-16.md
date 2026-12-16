@@ -221,6 +221,7 @@ marked, for the owner to revise.
 | `territory-land-cause` | D2 | "A home of yours on their land" never happens: how should it be decided? | **A second spread on the worker thread without the colony's homes** (lean: about twice the territory work, off the main thread, only when the land changes); count a home beside their land and reword; drop the cause |
 | `vlf-aerial-footprint` | F8 | Should the VLF towers become a real footprint with their paid picture? | **Keep the open aerial field** (lean, now; forbidding building in it later); a real footprint (stations in saves may overlap); keep the field and forbid building in it |
 | `rtg-dose-cabin` | A13 | Should people in a vehicle's walk-in cabin get the carried generators' dose too? | **Seats and cabin alike** (lean: they count as aboard everywhere else); seats only, the cabin shielded and the guide saying so; the cabin at an authored share, such as half |
+| `places-pocket-rest` | B15 | Which pocket maps may rest by themselves after a day unvisited? | **Only those on a list we read and confirm** (lean); none, as now (the default until answered); every pocket map but our vehicle cabins |
 
 ## Read and found sound
 

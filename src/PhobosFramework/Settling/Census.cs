@@ -32,10 +32,16 @@ public static class Census
                 if (Lives(pawn)) parts.Add(Part(pawn, inStores: false));
                 continue;
             }
-            if (thing.def.category is ThingCategory.Item or ThingCategory.Building) parts.Add(Part(thing, inStores: thing.IsInAnyStorage()));
+            if (thing.def.category is ThingCategory.Item or ThingCategory.Building) parts.Add(Part(thing, inStores: InStores(thing)));
         }
         return RoomCensusRule.Sum(parts);
     }
+
+    /// <summary>
+    /// Whether a thing of a place is in its stores, for the census and the sums alike (fault-read B8): spawned, in storage and not forbidden,
+    /// as nobody would fetch a forbidden thing while the place rests [A].
+    /// </summary>
+    public static bool InStores(Thing thing) => thing.Spawned && thing.IsInAnyStorage() && !thing.IsForbidden(Faction.OfPlayer);
 
     /// <summary>Each map's census as last counted for a button's text, by the map's unique id: a cache of the running game, never saved.</summary>
     static readonly Persistence.TickCache<int, RoomCensus> recent = new(ElapsedRule.TicksPerHour, maxCount: 32);
@@ -80,7 +86,8 @@ public static class Census
 
     /// <summary>
     /// Whom a thing feeds, by what the game says of it: fresh, nutritious, not a drug and not a body. People eat what they may eat outside
-    /// desperation; the rest (hay, kibble) is animals' feed [A, from the game's food preferability].
+    /// desperation; kibble is animals' feed first, though people could eat it (fault-read B2), and so are hay and the rest [A, from the game's
+    /// food types and preferability]. Raw food counts as the people's; the animals that eat it take what the people leave (<see cref="AnimalMayEat"/>).
     /// </summary>
     public static Kind FoodKind(Thing thing)
     {
@@ -88,7 +95,19 @@ public static class Census
         if (thing is Corpse or Pawn || !def.IsNutritionGivingIngestible || def.IsDrug) return Kind.None;
         if (thing.TryGetComp<CompRottable>() is { Stage: not RotStage.Fresh }) return Kind.None;
         IngestibleProperties food = def.ingestible;
+        if ((food.foodType & FoodTypeFlags.Kibble) != 0) return Kind.Animals;
         return food.HumanEdible && food.preferability > FoodPreferability.DesperateOnly ? Kind.People : Kind.Animals;
+    }
+
+    /// <summary>
+    /// Whether an animal of this race eats this food from a place's stores while it rests (fault-read B2): its diet takes the food's type [C:
+    /// <c>RaceProperties.CanEverEat</c>], and the food is feed or raw, never a meal cooked for people [A: a pen animal's ordinary allowance].
+    /// </summary>
+    public static bool AnimalMayEat(Thing thing, RaceProperties race)
+    {
+        Kind kind = FoodKind(thing);
+        if (kind == Kind.None || !race.CanEverEat(thing.def)) return false;
+        return kind == Kind.Animals || thing.def.ingestible.preferability <= FoodPreferability.RawTasty;
     }
 
     /// <summary>A stack's nutrition: each unit's, by the stack.</summary>

@@ -57,6 +57,8 @@ public enum WaitingLine
     MindAndSickness,
     /// <summary>Plants under a roof: they live by lamps, whose power waits.</summary>
     PlantsIndoors,
+    /// <summary>Sleep: people wake as rested or as tired as they were when the place went to rest (fault-read B14; PS7 names it, nothing settles it yet).</summary>
+    Sleep,
 }
 
 /// <summary>One line of the settled and waiting list.</summary>
@@ -232,8 +234,32 @@ public static class SettleUpRule
         double after = hoursShort <= 0.0 ? level : Math.Max(0.0, level - fallPerHour * hoursShort);
         double rate = Clean(eater.MalnutritionPerHour);
         double malnutrition = Math.Max(0.0, Clean(eater.Malnutrition) - rate * notStarving) + rate * starving;
-        if (malnutrition > malnutritionCap) malnutrition = Math.Max(malnutritionCap, Math.Min(Clean(eater.Malnutrition), malnutrition));
+        if (malnutrition > malnutritionCap)
+        {
+            malnutrition = Math.Max(malnutritionCap, Math.Min(Clean(eater.Malnutrition), malnutrition));
+            // The sums stopped their hunger short of death, so they come out hungry rather than starving: a little food is left in the need,
+            // or the game's own starving would carry them on to death before they could reach food [A].
+            after = Math.Max(after, fallPerHour * FoodLeftHoursAtCap);
+        }
         return new Ate(after, malnutrition, hoursFed, starving);
+    }
+
+    /// <summary>The hours of eating left in someone's food need when the sums stop their hunger short of death [A, authored: two hours].</summary>
+    public const double FoodLeftHoursAtCap = 2.0;
+
+    /// <summary>
+    /// How far the sums let someone's hunger go (fault-read B1, 16 Dec 2026): never past the start of the game's last stage of malnutrition,
+    /// where they can no longer walk to food, and never closer to death than a day at their own rate, so they wake with time to eat [A, kept
+    /// when the owner answered card settle-hunger-kills "Count foraging too": the answer added foraging and did not choose death].
+    /// <paramref name="lethalSeverity"/> and <paramref name="lastStageStart"/> are the hediff's own [C: Malnutrition's <c>lethalSeverity</c>, 1,
+    /// and its "extreme" stage's <c>minSeverity</c>, 0.8]; nought for a figure the Def does not have.
+    /// </summary>
+    public static double MalnutritionCap(double lethalSeverity, double lastStageStart, double perHour)
+    {
+        double lethal = lethalSeverity > 0.0 ? lethalSeverity : 1.0;
+        double stage = lastStageStart > 0.0 && lastStageStart < lethal ? lastStageStart : lethal;
+        double dayShort = lethal - Clean(perHour) * 24.0;
+        return Math.Max(0.0, Math.Min(stage, dayShort));
     }
 
     /// <summary>The malnutrition rate an hour for someone whose spread the game gives as <paramref name="spread"/> (0.8 to 1.2) [C].</summary>
@@ -401,6 +427,19 @@ public static class SettleUpRule
         if (plant.GrowDays <= 0.0) return Math.Min(1.0, Clean(growth));
         double grown = Clean(growth) + Clean(growingHours) * Clean(cellFactor) / (24.0 * plant.GrowDays);
         return grown > 1.0 ? 1.0 : grown;
+    }
+
+    /// <summary>
+    /// A wild plant's age after a spell (fault-read B9): it ages by the spell, unless that would carry it past its lifespan; then it stands at
+    /// the age it had. Wild plants spreading still waits, so without this a long rest would bring a whole meadow to its end together, with
+    /// nothing to replace it; standing still keeps the meadow's spread of ages as it was [A]. A plant with no lifespan simply ages.
+    /// </summary>
+    public static int WildPlantAge(int age, int ticks, int lifespanTicks, bool limitedLifespan)
+    {
+        if (ticks <= 0) return age;
+        long aged = (long)age + ticks;
+        if (!limitedLifespan || lifespanTicks <= 0) return aged > int.MaxValue ? int.MaxValue : (int)aged;
+        return aged >= lifespanTicks ? age : (int)aged;
     }
 
     /// <summary>The coldest hour of a spell, or null for none.</summary>

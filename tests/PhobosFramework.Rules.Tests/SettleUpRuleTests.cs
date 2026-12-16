@@ -137,6 +137,40 @@ public class SettleUpRuleTests
     }
 
     [Fact]
+    public void HungerStopsADayShortOfDeathAtTheirOwnRate()
+    {
+        // The game's own: lethal at 1, its extreme stage from 0.8; 0.453 a day at the middle of the spread.
+        double perHour = SettleUpRule.MalnutritionPerHour(1.0);
+        Assert.Equal(1.0 - perHour * 24.0, SettleUpRule.MalnutritionCap(1.0, 0.8, perHour), 9);
+        // A slow rate stops at the start of the extreme stage, where they could no longer walk to food.
+        Assert.Equal(0.8, SettleUpRule.MalnutritionCap(1.0, 0.8, 0.001), 9);
+        // A Def with no figures still stops a day short of 1.
+        Assert.Equal(1.0 - 0.24, SettleUpRule.MalnutritionCap(0.0, 0.0, 0.01), 9);
+    }
+
+    [Fact]
+    public void StoppedShortOfDeathTheyWakeHungryNotStarving()
+    {
+        double cap = SettleUpRule.MalnutritionCap(1.0, 0.8, 0.02);
+        Ate ate = SettleUpRule.Settle(new Eater(0, 1.6, 0, 0.02), hoursFed: 0, hoursShort: 24 * 60, malnutritionCap: cap);
+        Assert.Equal(cap, ate.Malnutrition, 6);
+        Assert.Equal(1.6 / 24.0 * SettleUpRule.FoodLeftHoursAtCap, ate.FoodLevel, 6);
+        Assert.True(ate.WentHungry);
+        // Short of the cap, the stomach is left empty, as it truly was.
+        Ate brief = SettleUpRule.Settle(new Eater(0, 1.6, 0, 0.02), hoursFed: 0, hoursShort: 5, malnutritionCap: cap);
+        Assert.Equal(0.0, brief.FoodLevel, 6);
+    }
+
+    [Fact]
+    public void AWildPlantNeverAgesPastItsLifespan()
+    {
+        Assert.Equal(300, SettleUpRule.WildPlantAge(100, 200, 1000, limitedLifespan: true));
+        // A spell that would end its life leaves it at the age it had, so a meadow does not die off together.
+        Assert.Equal(900, SettleUpRule.WildPlantAge(900, 200, 1000, limitedLifespan: true));
+        Assert.Equal(1100, SettleUpRule.WildPlantAge(900, 200, 1000, limitedLifespan: false));
+    }
+
+    [Fact]
     public void TheMalnutritionRateIsTheGamesOwn() =>
         // 0.0011325 every 150 ticks: about 0.0189 an hour at the middle of its spread.
         Assert.Equal(0.0011325 * 2500 / 150, SettleUpRule.MalnutritionPerHour(1.0), 9);

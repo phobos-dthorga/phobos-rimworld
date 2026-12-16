@@ -575,6 +575,8 @@ public static class RoomLedgers
     public static void SetAshore(PhobosRoomLedger ledger, Map map, IntVec3 near, string reason)
     {
         var left = new List<string>();
+        // Its food aged while it was closed, as at an opening (fault-read A11): packs and containers too.
+        Settling.SettleUp.Spoil(ledger.Held.ToList(), Settling.SettleUp.ClosedRotTicks(ledger, map.mapTemperature.OutdoorTemp));
         foreach (Thing thing in ledger.Held.ToList())
         {
             ledger.Held.Remove(thing);

@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
@@ -46,6 +48,12 @@ public static class PlaceRest
     /// <summary>How many maps rest now. The patches stay out while it is nought.</summary>
     public static int Count => resting.Count;
 
+    /// <summary>Goes up each time a map rests, wakes or is forgotten: lets a cache of awake maps know it is stale. Never saved.</summary>
+    public static int Version { get; private set; }
+
+    /// <summary>Maps woken whose hours wait to be settled at the next frame (fault-read B5), with the ticks their rest began and ended.</summary>
+    static readonly List<(Map map, int since, int woke)> toSettle = new();
+
     /// <summary>Whether this map is resting now.</summary>
     public static bool IsResting(Map? map) => map != null && resting.Count > 0 && resting.ContainsKey(map);
 
@@ -83,15 +91,106 @@ public static class PlaceRest
     /// <summary>Whether the player is looking at this map now: it is the current map and the world is not drawn over it.</summary>
     public static bool InView(Map map) => map == Find.CurrentMap && !WorldRendererUtility.WorldRendered;
 
-    /// <summary>Caravans of the player's walking to the map's tile, and transport pods or shuttles flying to it.</summary>
+    /// <summary>
+    /// Caravans of the player's walking or driving to the map's tile, transport pods or shuttles flying to it, and Vehicle Framework's aircraft
+    /// whose flight ends there (fault-read B13).
+    /// </summary>
     static int OnTheirWay(Map map)
     {
         int coming = 0;
         foreach (TravellingTransporters flying in Find.WorldObjects.TravellingTransporters)
             if (flying.destinationTile == map.Tile) coming++;
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
-            if (caravan.IsPlayerControlled && caravan.pather is { Moving: true } pather && pather.Destination == map.Tile) coming++;
+            if (caravan.IsPlayerControlled && (caravan.pather is { Moving: true } pather && pather.Destination == map.Tile || DrivingTo(caravan, map.Tile)))
+                coming++;
+        return coming + AircraftComing(map.Tile);
+    }
+
+    // ---- Vehicle Framework's caravans and aircraft, read by name: no reference to its assembly ----
+
+    static bool vehiclesLooked;
+    static Type? aircraftType;
+    static FieldInfo? flightPathField, vehiclePatherField;
+    static PropertyInfo? pathProperty, nodeTileProperty, patherMoving, patherDestination;
+
+    /// <summary>
+    /// Whether one of Vehicle Framework's vehicle caravans is driving to this tile: it moves by a path follower of its own, not the game's [C:
+    /// <c>Vehicles.World.VehicleCaravan.vehiclePather</c>, a <c>VehicleCaravan_PathFollower</c> with <c>Moving</c> and <c>Destination</c>; read
+    /// 16 Dec 2026].
+    /// </summary>
+    static bool DrivingTo(Caravan caravan, PlanetTile tile)
+    {
+        if (!vehiclesLooked) LookForVehicles();
+        if (vehiclePatherField == null || patherMoving == null || patherDestination == null || !vehiclePatherField.DeclaringType!.IsInstanceOfType(caravan))
+            return false;
+        object? pather = vehiclePatherField.GetValue(caravan);
+        return pather != null && patherMoving.GetValue(pather) is true && patherDestination.GetValue(pather) is PlanetTile to && to == tile;
+    }
+
+    /// <summary>
+    /// How many of Vehicle Framework's aircraft in flight, anyone's, end their flight path at this tile [C: its
+    /// <c>Vehicles.World.AerialVehicleInFlight.flightPath</c>, a <c>FlightPath</c> whose <c>Path</c> is a list of <c>FlightNode</c>s, each with
+    /// its <c>Tile</c>; read 16 Dec 2026]. Nought without Vehicle Framework, or if a later build renamed any of these (said once in the log).
+    /// </summary>
+    static int AircraftComing(PlanetTile tile)
+    {
+        if (!vehiclesLooked) LookForVehicles();
+        if (aircraftType == null || flightPathField == null || pathProperty == null || nodeTileProperty == null) return 0;
+        int coming = 0;
+        List<WorldObject> objects = Find.WorldObjects.AllWorldObjects;
+        for (int i = 0; i < objects.Count; i++)
+        {
+            WorldObject flight = objects[i];
+            if (!aircraftType.IsInstanceOfType(flight)) continue;
+            if (flightPathField.GetValue(flight) is not { } path || pathProperty.GetValue(path) is not IList { Count: > 0 } nodes) continue;
+            if (nodes[nodes.Count - 1] is { } last && nodeTileProperty.GetValue(last) is PlanetTile end && end == tile) coming++;
+        }
         return coming;
+    }
+
+    static void LookForVehicles()
+    {
+        vehiclesLooked = true;
+        if (OptionalMods.TypeNamed("Vehicles.World.VehicleCaravan") is { } caravanType)
+        {
+            vehiclePatherField = AccessTools.Field(caravanType, "vehiclePather");
+            patherMoving = vehiclePatherField == null ? null : AccessTools.Property(vehiclePatherField.FieldType, "Moving");
+            patherDestination = vehiclePatherField == null ? null : AccessTools.Property(vehiclePatherField.FieldType, "Destination");
+            if (patherMoving?.PropertyType != typeof(bool) || patherDestination?.PropertyType != typeof(PlanetTile))
+            {
+                vehiclePatherField = null;
+                Logger.Warn("Vehicle Framework's vehicle caravans have changed; one driving to a place no longer keeps it awake.");
+            }
+        }
+        aircraftType = OptionalMods.TypeNamed("Vehicles.World.AerialVehicleInFlight");
+        if (aircraftType == null) return;
+        flightPathField = AccessTools.Field(aircraftType, "flightPath");
+        pathProperty = flightPathField == null ? null : AccessTools.Property(flightPathField.FieldType, "Path");
+        Type? nodeType = pathProperty?.PropertyType is { IsGenericType: true } list ? list.GetGenericArguments()[0] : null;
+        nodeTileProperty = nodeType == null ? null : AccessTools.Property(nodeType, "Tile");
+        if (nodeTileProperty?.PropertyType != typeof(PlanetTile)) nodeTileProperty = null;
+        if (flightPathField == null || pathProperty == null || nodeTileProperty == null)
+            Logger.Warn("Vehicle Framework's aircraft in flight have changed; an aircraft on its way no longer keeps a place awake.");
+    }
+
+    // ---- Pocket maps (fault-read B15) ----
+
+    /// <summary>Hosts that let their pocket maps rest by themselves: each says yes for its own maps.</summary>
+    static readonly List<Func<Map, bool>> pocketHosts = new();
+
+    /// <summary>
+    /// A pocket map's host lets its maps rest by themselves after a day unvisited (fault-read B15). Without one, a pocket map rests only by the
+    /// player's order: its host (a vehicle carrying its cabin, another mod's dimension) may carry on outside it [A].
+    /// </summary>
+    public static void LetPocketMapsRest(Func<Map, bool> host) => pocketHosts.Add(host);
+
+    /// <summary>Whether this map may rest by itself, as its host says: every map on the world may; a pocket map only when its host says so.</summary>
+    public static bool MayRestByItself(Map map)
+    {
+        if (!map.IsPocketMap) return true;
+        foreach (Func<Map, bool> host in pocketHosts)
+            if (host(map)) return true;
+        return false;
     }
 
     /// <summary>Why this map may not rest now, in the player's words, or null. <paramref name="byOrder"/>: the player asked.</summary>
@@ -158,6 +257,7 @@ public static class PlaceRest
         TakeOff(RareList(manager), map, held.things);
         TakeOff(LongList(manager), map, held.things);
         resting[map] = held;
+        Version++;
         PlaceRestPatches.Apply();
         return held.things.Count;
     }
@@ -198,6 +298,7 @@ public static class PlaceRest
         int since = GameComponent_PhobosPlaces.Current?.Of(map)?.since ?? -1;
         // Forgotten first, so the things put back do not wake it again through the tick lists' watch.
         resting.Remove(map);
+        Version++;
         TickManager manager = Find.TickManager;
         int back = 0;
         foreach (Thing thing in held.things)
@@ -208,7 +309,9 @@ public static class PlaceRest
         }
         GameComponent_PhobosPlaces.Current?.Woke(map);
         PlaceRestPatches.Apply();
-        Settle(map, since);
+        // Settled at the next frame, not here (fault-read B5): a wake can come from inside the game's own work, a thing half spawned on a
+        // tick list or an incident about to start, and settling destroys food and sends letters.
+        if (since >= 0) toSettle.Add((map, since, Find.TickManager.TicksGame));
         if (Logger.DebugEnabled) Logger.Debug($"{PlaceName(map)} wakes ({cause}): {back} of {held.things.Count} things back on the tick lists");
         if (Seen.Wants("places.woke", null, cause.ToString()))
             Seen.Note("places.woke", null, PlaceName(map) + ": " + back + " things back", cause.ToString(), new[] { new KeyValuePair<string, double>("back", back) });
@@ -222,13 +325,22 @@ public static class PlaceRest
         if (text != null) Messages.Message(text, map.Parent, MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
+    /// <summary>Once a frame: settles the places woken since the last (fault-read B5). Nothing to do but a count while none woke.</summary>
+    internal static void SettleWoken()
+    {
+        if (toSettle.Count == 0) return;
+        var woken = new List<(Map map, int since, int woke)>(toSettle);
+        toSettle.Clear();
+        foreach ((Map map, int since, int woke) in woken)
+            if (Find.Maps.Contains(map)) Settle(map, since, woke);
+    }
+
     /// <summary>
     /// Settles up the hours a place rested (PS7 to PS9), once its things are back on their lists; a letter names anyone who went hungry. A
     /// fault here is logged and leaves the place awake as it stood: settling up never keeps a place from waking.
     /// </summary>
-    static void Settle(Map map, int since)
+    static void Settle(Map map, int since, int now)
     {
-        int now = Find.TickManager.TicksGame;
         if (since < 0 || now <= since) return;
         Settling.SettleReport report;
         try
@@ -277,12 +389,6 @@ public static class PlaceRest
             LetterDefOf.NegativeEvent, new LookTargets(report.hungry));
     }
 
-    /// <summary>Wakes every resting map, telling nobody: the game is ending, or our code stands down.</summary>
-    public static void WakeAll(WakeCause cause)
-    {
-        foreach (Map map in new List<Map>(resting.Keys)) Wake(map, cause);
-    }
-
     /// <summary>Forgets maps the game has removed, and anything held on them (their things went with them).</summary>
     internal static void ForgetGoneMaps()
     {
@@ -293,13 +399,16 @@ public static class PlaceRest
             if (!maps.Contains(map)) (gone ??= new List<Map>()).Add(map);
         if (gone == null) return;
         foreach (Map map in gone) resting.Remove(map);
+        Version++;
         PlaceRestPatches.Apply();
     }
 
-    /// <summary>A new game or a load: nothing rests until the game component rests its places again.</summary>
+    /// <summary>A new game, a load or the game's end: nothing rests until the game component rests its places again.</summary>
     internal static void Clear()
     {
         resting.Clear();
+        toSettle.Clear();
+        Version++;
         PlaceRestPatches.Apply();
     }
 

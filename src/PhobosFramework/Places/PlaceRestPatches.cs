@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using Phobos.Framework.Patching;
 using Phobos.Framework.Rules;
@@ -31,6 +32,9 @@ public static class PlaceRestPatches
     static readonly SwitchedPatch arrivals = new(harmony, () => AccessTools.Method("Verse.TickList:RegisterThing"),
         postfix: AccessTools.Method(typeof(PlaceRestPatches), nameof(Registered)));
     static readonly SwitchedPatch incidents = Prefix(() => AccessTools.Method("RimWorld.IncidentWorker:TryExecute"), nameof(Incident));
+    static readonly SwitchedPatch conditions = new(harmony, () => AccessTools.Method("RimWorld.GameCondition:get_AffectedMaps"),
+        postfix: AccessTools.Method(typeof(PlaceRestPatches), nameof(AffectedMaps)));
+    static readonly SwitchedPatch gameEnds = Prefix(() => AccessTools.Method("Verse.Profile.MemoryUtility:ClearAllMapsAndWorld"), nameof(GameEnds));
 
     // Other mods' per-map work that skipping the map ticks does not reach (config/place-rest.json, "tie-in"). A mod that is not loaded leaves
     // its patch out, with nothing said: its type is looked for quietly.
@@ -43,7 +47,10 @@ public static class PlaceRestPatches
     static readonly SwitchedPatch vehicleRaidNudger = Prefix(() => OptionalMods.TypeNamed("VehicleRaidFramework.VehicleNPCJobNudger") is { } type
         ? AccessTools.Method(type, "Tick") : null, nameof(OtherModsTick));
 
-    static readonly SwitchedPatch[] all = { preTick, postTick, update, arrivals, incidents, vefTerrain, wavesSwimming, riversDrift, vehicleRaidNudger };
+    static readonly SwitchedPatch[] all =
+    {
+        preTick, postTick, update, arrivals, incidents, conditions, gameEnds, vefTerrain, wavesSwimming, riversDrift, vehicleRaidNudger,
+    };
 
     static bool waitingToComeOut;
 
@@ -65,6 +72,7 @@ public static class PlaceRestPatches
         waitingToComeOut = false;
         if (PlaceRest.Count > 0) return;
         foreach (SwitchedPatch patch in all) patch.Set(false);
+        awakeMaps.Clear();
     }
 
     /// <summary>Whether the patch that skips the game's map ticks is in, and why not when it should be: for the load line and the debug action.</summary>
@@ -107,6 +115,49 @@ public static class PlaceRestPatches
     {
         if (PlaceRest.Count > 0 && parms?.target is Map map && PlaceRest.IsResting(map)) PlaceRest.Wake(map, WakeCause.Incident);
         return true;
+    }
+
+    /// <summary>The awake maps of each condition's own list, by that list, worked out again when places rest or wake or the maps change.</summary>
+    sealed class AwakeMaps
+    {
+        public int version = -1;
+        public readonly List<Map> source = new(), awake = new();
+    }
+
+    static readonly Dictionary<List<Map>, AwakeMaps> awakeMaps = new();
+
+    /// <summary>
+    /// A world-wide condition (a scenario's toxic fallout, a volcanic winter) acts on every map through this list; a resting map is left out of
+    /// it (fault-read B7), as its people's own ticks are frozen and toxins would build up on them unseen. It stands as it was, as everything on a
+    /// resting map does, and the condition reaches it again the moment it wakes. No list is made a tick: each condition's awake list is kept
+    /// and made again only when a place rests or wakes or the maps change.
+    /// </summary>
+    static void AffectedMaps(ref List<Map> __result)
+    {
+        if (PlaceRest.Count == 0 || __result == null || __result.Count == 0) return;
+        if (!awakeMaps.TryGetValue(__result, out AwakeMaps? kept)) awakeMaps[__result] = kept = new AwakeMaps();
+        if (kept.version != PlaceRest.Version || !GenCollection.ListsEqual(kept.source, __result))
+        {
+            kept.version = PlaceRest.Version;
+            kept.source.Clear();
+            kept.source.AddRange(__result);
+            kept.awake.Clear();
+            foreach (Map map in __result)
+                if (!PlaceRest.IsResting(map)) kept.awake.Add(map);
+        }
+        __result = kept.awake;
+    }
+
+    /// <summary>
+    /// The game is ending, to the main menu or a load (fault-read B11): the resting maps are forgotten, so they are not kept in memory, and every
+    /// patch but this one comes out now; this one comes out at the next game's first frame (never from inside the method it patches).
+    /// </summary>
+    static void GameEnds()
+    {
+        PlaceRest.Clear();
+        awakeMaps.Clear();
+        foreach (SwitchedPatch patch in all)
+            if (patch != gameEnds) patch.Set(false);
     }
 
     /// <summary>Vanilla Expanded Framework's active terrain (heating, cleaning, healing floors, hot springs) waits on a resting map.</summary>

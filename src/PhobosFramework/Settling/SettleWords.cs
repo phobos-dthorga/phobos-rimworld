@@ -29,6 +29,7 @@ public static class SettleWords
         WaitingLine.OtherMachines => "PhobosSettle_WaitOtherMachines".Translate().Resolve(),
         WaitingLine.MindAndSickness => "PhobosSettle_WaitMindAndSickness".Translate().Resolve(),
         WaitingLine.PlantsIndoors => "PhobosSettle_WaitPlantsIndoors".Translate().Resolve(),
+        WaitingLine.Sleep => "PhobosSettle_WaitSleep".Translate().Resolve(),
         _ => line.ToString(),
     };
 

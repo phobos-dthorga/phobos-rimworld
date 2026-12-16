@@ -112,11 +112,8 @@ public static class CabinRooms
     {
         VehiclePawn vehicle = comp.Vehicle;
         float outside = vehicle.Spawned ? vehicle.Map.mapTemperature.OutdoorTemp : cabin.mapTemperature.OutdoorTemp;
-        // The cabin's air at closing: the first room it held (a cabin is one room inside its wall), else the air outside now.
-        float closedAt = ledger.temperatures.Count >= 2 ? ledger.temperatures[1] / 100f : outside;
         // A cabin has no cooler of its own, so its hours with power are none: it drifts from its closing air to the air outside (authored).
-        var spell = new ClosedSpell(RoomSpoilRule.HoursClosed(ledger.closedAt, GameNow.Ticks()), 0.0, closedAt, outside, RoomSpoilRule.DefaultDriftHours);
-        int rotTicks = RoomSpoilRule.RotTicks(spell);
+        int rotTicks = Phobos.Framework.Settling.SettleUp.ClosedRotTicks(ledger, outside);
         int kept = RoomLedgers.Open(ledger, cabin, bare);
         int spoiled = Phobos.Framework.Settling.SettleUp.Spoil(cabin.listerThings.AllThings.ToList(), rotTicks);
         if (Seen.Wants("vehicles.cabin-room-opened", vehicle, bare ? "same-plan" : "new-plan"))

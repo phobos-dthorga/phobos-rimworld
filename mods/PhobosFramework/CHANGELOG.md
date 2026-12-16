@@ -10,13 +10,21 @@ No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarin
 (docs/development/strategic-submarine-plant.md, SP11 and SP21; sp-water-limits "Read the tanks now"), and the fault-read of 16 Dec 2026
 (docs/development/fault-read-2026-12-16.md; card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.502.0
 and D'thorga Submarines 0.3.0. The generator halls' new heat source scales a hall's heat by its burn share, what it burns against full
-load from three tenths idle up to the whole (an agent choice, a gameplay simplification; card fr-1216-fixes, A4).
+load from three tenths idle up to the whole (an agent choice, a gameplay simplification; card fr-1216-fixes, A4). The places that rest
+take five agent choices for the owner to revise: hunger stopped by its cap leaves two hours of eating in the food need; a thing 1 C off
+its room's air keeps its own; animals never eat meals from the stores; an aircraft of any faction keeps a place awake; and a wild plant
+that would pass its lifespan keeps the age it had.
 
 ### Added
 
 - **A sealed place's air plant counts the water in your tanks**: with Dubs Bad Hygiene, the water in its towers and its bottled water
   make up what the stills do not, keep the electrolysers working, and count towards the days left until the fresh water runs out.
   Contaminated towers are left out.
+
+### Changed
+
+- **A vehicle's empty cabin and other pocket maps no longer rest by themselves**: the vehicle or mod that holds them may still be at
+  work outside. Which may rest waits on your answer.
 
 ### Fixed
 
@@ -60,6 +68,27 @@ load from three tenths idle up to the whole (an agent choice, a gameplay simplif
   outside, an item with no room outside goes into the machine's stores or the vehicle's cargo, and you are told of anything that truly
   had nowhere to go.
 - **Counting the colony's people costs less on maps with cabins, and builders inside a hall cost less each tick.**
+- **People in a resting place no longer wake only to die of hunger**: when food and foraging run out, their hunger now stops a day
+  short of death and before they become too weak to walk, and they wake hungry rather than starving.
+- **Animals in a resting place eat what they can really eat**: kibble feeds animals first, carnivores eat raw meat the people leave,
+  and every kind eats only food its diet allows.
+- **Grazing no longer counts trees or planters as pasture**: grazers eat only grass and other plants they can graze, and grazed plants
+  now look grazed.
+- **Fertilised eggs no longer rot while a place rests, and food in another mod's fridge keeps that fridge's cold**: spoiling follows
+  the game's own rules for each thing.
+- **Food in packs and containers spoils with everything else**: in a resting place, a closed cabin that opens, and a closed room set
+  down when its vehicle is lost.
+- **The rest order's days of food leave out forbidden food**, so it counts exactly the food people will eat.
+- **Wild plants no longer die off all together after a long rest**: a wild plant ages only as far as its natural lifespan while the
+  place rests.
+- **A world-wide condition no longer poisons people at a resting place unseen**: toxic fallout and the like leave a resting place alone
+  and reach it again the moment it wakes.
+- **An aircraft or a vehicle caravan on its way keeps a place awake**, as walking caravans, transport pods and shuttles already did.
+- **Waking a place no longer settles its hours in the middle of something arriving**: the hours are made up a moment later, which
+  avoids odd faults when a caravan or raid lands.
+- **A changed tie-in no longer shows a red error at every rest**: it warns once and stays off until the game restarts.
+- **Going to the main menu lets go of resting places**, instead of keeping them in memory until the next game.
+- **The Resting tab lists sleep as waiting**: people wake as rested or as tired as they were.
 
 ### Save compatibility
 
