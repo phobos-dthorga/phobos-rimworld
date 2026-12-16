@@ -14,8 +14,7 @@ worktrees on K: (the D: checkout's paths were too long for them), each folded in
 | E1 to E15, G1 to G7, G9 to G15 | Signals and Society 0.502.0, Framework 0.735.0 | `b18478252` |
 
 **Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and E7
-(the land beneath a home, and the passage treaty) are built too, with card `passage-toll` left on whether a toll comes on top; F8's real footprint waits on the paid pictures and card
-`vlf-footprint-request`. **The owner answered every card on 16 Dec 2026**: C1, C8, B15, A13, G5, G8, D2 and E7 are built (Framework 0.736.0, Signals and Society 0.503.0). Every
+(the land beneath a home, and the passage treaty) are built too, with no toll on top (card `passage-toll`); F8's real footprint waits on the paid pictures, whose request is rewritten for it. **The owner answered every card on 16 Dec 2026**: C1, C8, B15, A13, G5, G8, D2 and E7 are built (Framework 0.736.0, Signals and Society 0.503.0). Every
 card is listed under [Cards the fixes raised](#cards-the-fixes-raised), and the answers under [The owner's answers](#the-owners-answers-16-dec-2026).
 
 **What this is.** A read of the gameplay code built from 14 to 16 Dec 2026, in the manner of [the fault-read of 25 Nov](fault-read-2026-11-25.md).
@@ -247,6 +246,8 @@ marked, for the owner to revise.
 
 | Card | Row | The answer | What was done |
 | --- | --- | --- | --- |
+| `vlf-footprint-request` | F8 | **"Rewrite it now for 2 by 14 and 6 by 20"** (17 Dec 2026) | The paid request draws both new footprints, the first station the pilot ([the VLF record](submarine-signals.md), "The aerial's ground"); it waits for the owner to run it |
+| `passage-toll` | E7 | **"No toll; the slower going is enough"** (17 Dec 2026) | As built: crossing takes only time ([territories](territories.md), PA11) |
 | `territory-land-cause` | D2 | **"Work out who would hold each home's tile without it"** | `TerritoryRule.Beneath`, a second spread on the worker without the colony's seeds; the cause asks `Territory.HolderBesideColony` (Framework 0.736.0; about 140 ms more worker time when the land changes, on the owner's world) |
 | `passage-treaty` | E7 | **"Build it now"** | Crossing others' land without passage or an alliance takes each step a fifth longer and 2 hours at each border ([territories](territories.md), "Passage", PA1 to PA12; Framework 0.736.0, Signals and Society 0.503.0); new card `passage-toll` |
 | `sub-surfaced-over-ice` | C1 | **"Refuse to sail onto thick ice surfaced"** | A caravan with a surfaced boat stops before a sea-ice tile thicker than she can break, and says why (`SubmersibleStopsAtIce`; Framework 0.736.0, `e6e2b69e6`) |

@@ -332,7 +332,7 @@ honestly mean "unharmed on their roads"). Now crossing land without it costs tim
 Øresund, from 1429 until their redemption in 1857, charged every ship passing; and the **freedom of transit** of the League of Nations' Barcelona
 Convention (1921) and of **GATT 1947, Article V** ([WTO legal text](https://www.wto.org/english/docs_e/legal_e/gatt47_01_e.htm)) binds a state to let
 goods through without unnecessary delays or restrictions and free of customs duties on goods in transit. So what a treaty of passage lifts is, above
-all, **the wait at the border and the slower going** of travellers without leave; our reading [A], with the toll left to its own card (PA11).
+all, **the wait at the border and the slower going** of travellers without leave; our reading [A]; no toll comes on top (PA11, the owner's answer).
 
 | Row | What | Label |
 | --- | --- | --- |
@@ -346,7 +346,7 @@ all, **the wait at the border and the slower going** of travellers without leave
 | PA8 | **Cost to run.** Each step: one array read for the tile's holder; on another's land, one dictionary read for whether it grants passage, worked out again only when a treaty is signed or ends, or once a game hour (a client founded or lost), held by a weak reference to the game's war store (D5's lesson). No allocation. Off the main thread (none is known to call it there) it asks the treaties directly | [A] |
 | PA9 | **The setting, and its risk.** **Crossing others' land is slower** (on), in D'thorga Framework's settings under Territory, beneath **Factions hold land**. Risk **low**: only hours are lost, the arrival time shows them before setting out, and nothing is taken or hurt. Off, crossing costs nothing and the treaty grants nothing more | [A]; the grade is the agent's proposal |
 | PA10 | **What the player sees.** A moving caravan's or convoy's pane: "On the land of (faction) with no passage treaty: 20% slower", and on the step that enters, "Entering the land of (faction) with no passage treaty: 2 hours at the border, then 20% slower". The treaty's button on the Diplomacy page is no longer greyed; its words say what it grants | [A] |
-| PA11 | **Not built: a toll.** A duty on the goods carried (the Sound Dues' way), or goodwill lost for crossing without leave, would add a cost the treaty also lifts. It takes silver or standing from the player, so it would be riskier and its own setting; **a card** | card `passage-toll` |
+| PA11 | **No toll: the slower going is enough** (the owner's answer to `passage-toll`, 17 Dec 2026) [O]. A duty on the goods carried (the Sound Dues' way), or goodwill lost for crossing without leave, was offered as a cost the treaty would also lift; neither is built, so crossing takes only time from the player | card `passage-toll`, answered |
 | PA12 | **For other games** (the shared rule). `CrossingRule` is game-free: a step's ticks, whether its land is charged, whether the step crosses a border. A next game supplies its holders (its own territory) and its step hook; the figures live on the territory's rules Def | [A] |
 
 ## What comes next
@@ -354,8 +354,8 @@ all, **the wait at the border and the slower going** of travellers without leave
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
    the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war.
 2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
-3. **Passage** (slice 7, DS9's last treaty), on this land: built, [PA1 to PA12](#passage-16-dec-2026). A toll on top of the slower going
-   waits on its card (PA11).
+3. **Passage** (slice 7, DS9's last treaty), on this land: built, [PA1 to PA12](#passage-16-dec-2026). No toll comes on top of the
+   slower going (PA11, the owner's answer of 17 Dec 2026).
 4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
    reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
    and counts tension's Border part by `WarTensionRule.BorderByLand`.

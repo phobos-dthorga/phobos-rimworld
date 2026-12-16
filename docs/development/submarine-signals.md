@@ -327,8 +327,13 @@ in some saves, with no warning.** That is not done.
 1. **Before the paid run, the request is redrawn for the footprint.** Today its `size` lines say a 2 by 2 and a 4 by 4 footprint, with one
    mast standing up the canvas from the hut. A real footprint wants the towers drawn on their own ground: the first station's hut at the
    south end of **2 by 14** cells with its line of towers along the rest (Grimeton's six towers in a line), and the great station's hall in
-   **6 by 20** cells with its ring of masts round the central one. The run is one try (the owner, 5 Dec 2026), so it must be redrawn first;
-   card `vlf-footprint-request` asks.
+   **6 by 20** cells with its ring of masts round the central one. The run is one try (the owner, 5 Dec 2026), so it must be redrawn first.
+   **Done** (the owner's answer to `vlf-footprint-request`, 17 Dec 2026: "Rewrite it now for 2 by 14 and 6 by 20"): both entries of the
+   request now draw the new footprints, centred on the canvas (drawSize 8 by 16 and 12 by 24, drawOffset none), seen almost straight
+   down so a line of tall towers does not stand up the canvas over itself [A: the coast station's steep view suits one mast, not six];
+   the great station takes Cutler's layout, two arrays of a centre mast in a hexagon of six, which fits six cells' width. The first
+   station is the pilot: the great one runs only once its picture is looked at native size. Still waiting on `config/art.json`, for the
+   owner to run.
 2. **New Defs for the new footprint, the old ones kept** for stations already built. The two built Defs keep their 2 by 2 and 4 by 4 and
    their field check, leave the build menu, and work on as they are until deconstructed; their inspect text may say a rebuilt station takes
    the towers' ground. The new Defs take the footprint the picture shows, so the field check and its place worker are retired for them: the
