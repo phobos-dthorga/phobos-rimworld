@@ -310,6 +310,8 @@
     <uiOrder>90</uiOrder>
     <comps>
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_FuelTank</plant></li>
+      <!-- Holed below half its hit points it leaks fuel, which can catch; destroyed holding fuel it bursts into flame (TF4; the figures are its plant's). -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
     </comps>
   </ThingDef>
 
@@ -335,6 +337,8 @@
     <uiOrder>100</uiOrder>
     <comps>
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_ColdSphere</plant></li>
+      <!-- Holed below half its hit points it vents its oxygen, and fires near it burn fiercer; it never burns by itself (TF4). -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
     </comps>
   </ThingDef>
 </Defs>

@@ -479,6 +479,48 @@ public sealed class PlantRun
         return lost;
     }
 
+    /// <summary>
+    /// How fast a holed store leaks now, kilograms an hour (Framework 0.742.0, <see cref="StoreBreachRule"/>), at this share of the building's hit points: none
+    /// for a vessel that is no store or has no breach figures.
+    /// </summary>
+    public double LeakRate(int vessel, double hitPointShare)
+    {
+        VesselSpec spec = Spec.vessels[vessel];
+        if (!spec.store || spec.breach is not { } breach) return 0;
+        double holed = StoreBreachRule.Holed(hitPointShare, breach.below);
+        if (holed <= 0) return 0;
+        ProcessVessel store = Plant.Vessels[vessel];
+        double full = double.IsInfinity(store.Room) || store.Room <= 0 ? 0 : store.AllMoles() / store.Room;
+        return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour);
+    }
+
+    /// <summary>The kilograms of everything a vessel holds.</summary>
+    public double Held(int vessel)
+    {
+        ProcessVessel store = Plant.Vessels[vessel];
+        double kilograms = 0;
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0) kilograms += Plant.Substances[i].Kilograms(store.Moles[i]);
+        }
+        return kilograms;
+    }
+
+    /// <summary>Lets this many kilograms out of a vessel, a like share of all it holds (Framework 0.742.0): a holed tank's leak. Returns the kilograms that went.</summary>
+    public double Drain(int vessel, double kilograms)
+    {
+        double held = Held(vessel);
+        if (held <= 0 || kilograms <= 0) return 0;
+        double share = Math.Min(1, kilograms / held);
+        ProcessVessel store = Plant.Vessels[vessel];
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0) store.Take(i, store.Moles[i] * share);
+        }
+        Touch();
+        return held * share;
+    }
+
     public void Advance(double hours, double airKelvin, bool hasPower)
     {
         if (hours <= 0) return;

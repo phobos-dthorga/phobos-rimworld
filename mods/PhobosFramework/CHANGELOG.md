@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.742.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Chemistry 0.11.0 (the tank farm's TF4: leaks, fire and bursting). The rule's figures
+are agent-authored.
+
+### Added
+
+- **Holed tanks leak**: a store below its share of hit points loses what it holds, faster the fuller it is (as water runs faster
+  from a hole under more of it) and the worse it is holed. A leak of fuel lies on the ground as fuel puddles, which can catch.
+- **A warning first**: a leaking tank says how fast in its inspect text, and the Tank leaking alert names every one.
+- **A fuel tank destroyed bursts into flame** as far as what it held, and a store of oxygen makes fires near it fiercer.
+- For modders: a store vessel takes breach (kind Spills or Vents, below, fullPerHour, the spill and puddle size, the burst or fire
+  figures), and the building takes CompProperties_PhobosPlantBreaches beside its plant; StoreBreachRule holds the sums.
+
+### Save compatibility
+
+- Safe both ways: a part-made puddle is saved on the tank and forgotten if the mod is removed.
+
 ## [0.741.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Chemistry 0.10.0 (the fuel tank and the cold sphere, the tank farm's TF2). The steps of

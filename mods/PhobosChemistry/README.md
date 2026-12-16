@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.10.0, built 17 December 2026 for House D'thorga.
+Version 0.11.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -33,8 +33,11 @@ Version 0.10.0, built 17 December 2026 for House D'thorga.
   **cold sphere** it loses 0.2 % a day.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
   in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
-- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **Tanks do not leak or burn
-  yet**, and nothing pipes into them yet.
+- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. Nothing pipes into them yet.
+- **Tanks leak and burn, always; there is no setting.** Below half its hit points a tank leaks until it is repaired: a fuel tank
+  spills fuel puddles that can catch, a cold sphere vents oxygen that makes fires near it fiercer. Its inspect text says how fast,
+  and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
+  full: keep the tank farm in the home area, away from the colony, and spaced apart.
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
   back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
 - **The column's gas is flared when no gas pipe takes it**, and the column goes on working.

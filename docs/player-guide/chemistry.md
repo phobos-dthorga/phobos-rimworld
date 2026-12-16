@@ -108,7 +108,25 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **It starts at fill to the top, keep nothing and leave out 25**, so a new tank pulls its goods off the floor at once. Switch **Keep by
   levels** off to have haulers leave it alone.
 - **The gauge in its picture** shows how full it is, in the colour of what it holds.
-- **Tanks do not leak or burn yet**, and no pipe fills them yet.
+- No pipe fills them yet.
+
+### Leaks, fire and bursting
+
+Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burns; there is no setting.
+
+- **Below half its hit points a tank leaks** until it is repaired (colonists repair damaged buildings in the home area). The fuller it
+  is and the worse it is holed, the faster it goes: a full fuel tank at a quarter of its hit points loses about 40 kg of fuel an hour.
+- **A fuel tank's leak lies beside it as fuel puddles**, which can catch fire.
+- **A cold sphere vents fast**, about 1,000 kg of oxygen an hour full and at a quarter of its hit points, and **fires near it burn
+  fiercer** while it does. It never burns by itself.
+- **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
+- **A fuel tank destroyed with fuel in it bursts into flame**, wider the more it held: about 9 cells round full, 4.5 at 1,000 kg. A
+  cold sphere destroyed lets all its oxygen go at once, and any fire near it flares up.
+- **Build the tank farm in the home area, apart from the colony and spaced out**, so one burst does not reach the next tank.
+
+All of these figures are gameplay figures, worked out from what the tank holds. A leak follows how high the liquid stands over the
+hole, as water runs faster from a full barrel than a nearly empty one; a real tank's leak also depends on where it is holed, which is
+not counted.
 
 ### The crude column (with Rimefeller)
 

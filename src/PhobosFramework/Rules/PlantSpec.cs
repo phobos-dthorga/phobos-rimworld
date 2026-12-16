@@ -108,6 +108,8 @@ public class VesselSpec
     public double room;
     /// <summary>For a store, the share of what it holds lost each day by itself (Framework 0.741.0): a cold sphere's boil-off, vented to the open air.</summary>
     public double lossPerDay;
+    /// <summary>For a store, what it does once holed (Framework 0.742.0, <see cref="StoreBreachRule"/>): leaks, or vents; none, and it loses nothing to blows.</summary>
+    public BreachSpec? breach;
     /// <summary>For a gas store, the bar it reads when full.</summary>
     public double fullBar = 1;
     public double catalystKg;

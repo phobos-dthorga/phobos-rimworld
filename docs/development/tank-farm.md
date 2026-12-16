@@ -2,7 +2,8 @@
 
 **Status (17 Dec 2026):** the pictures (TF1) are done: the owner picked try 1 of each on the Picks page, and they ship in
 D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. **TF2 is built** (Framework
-0.741.0, Chemistry 0.10.0): the fuel tank and the cold sphere, with the hatch both ways ([below](#tf2-as-built)). TF3 to TF6 wait.
+0.741.0, Chemistry 0.10.0): the fuel tank and the cold sphere, with the hatch both ways ([below](#tf2-as-built)). **TF4 is built**
+(Framework 0.742.0, Chemistry 0.11.0): leaks, fire and bursting for those two ([below](#tf4-as-built)). TF3, TF5 and TF6 wait.
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
@@ -123,7 +124,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF1 | **The four pictures**, paid, two tries each (US$2.50 cap). **Done** 17 Dec 2026 | The owner's run in Companion |
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways. **Built** 17 Dec 2026 | TF1 |
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant | TF2 |
-| TF4 | **Leaks, fire and bursting** | TF2 |
+| TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
 
@@ -148,8 +149,47 @@ Every figure here is the agent's [A], for the owner to revise, unless marked.
   open air and not to any room: a simplification). 450 steel, 4 components, 500 hit points, 14,000 work, construction 7.
 - **Neither takes power**, and neither is heard: they have nothing at work. Each has one reading, what it holds, and its window.
 - **Not yet**: the heavy cut and liquid nitrogen are known to the stores for TF3's pipes, but no flask of either exists, so no hatch
-  takes them. Leaks, fire and bursting are TF4: a tank today burns as any steel building does, and loses nothing when it is destroyed.
+  takes them. Leaks, fire and bursting came with TF4 ([below](#tf4-as-built)).
 - **Test rows** 2640 and 2641 in `docs/development/in-game-test-pass.md`.
+
+## TF4 as built
+
+The owner's card of 17 Dec 2026 [O]: tanks always leak and burn, with no setting (the exception beside the rule in `AGENTS.md`);
+below about half its hit points a fuel tank spills a little each hour as `Filth_Fuel`, which can catch; destroyed while holding fuel
+it bursts into flame, its radius by what it holds; the cold sphere vents fast when holed, makes nearby fire fiercer and never burns
+itself; a warning first, in its inspect line and an alert; figures from what it holds, never dice; the rule game-free in the plant
+model. Every figure below is the agent's [A], for the owner to revise.
+
+- **The rule** [code, `Rules/StoreBreachRule.cs`, tested in `TankFarmTests`]: a store vessel may carry a `breach`. How holed it is runs
+  from 0 at its `below` share of hit points (0.5 for both tanks) to 1 at none. It loses `fullPerHour` of a full store an hour times how
+  holed, times the square root of how full: a hole lets out what stands above it as fast as the square root of its height (Torricelli's
+  law [C]). A simplification: the hole is taken to be low on the wall, and the tank's shape is not counted.
+- **Fuel tank** (`Spills`): 1 % of a full tank an hour at no hit points, so about 40 kg an hour full at a quarter of its hit points,
+  20 kg an hour a quarter full. Each 10 kg spilt makes one `Filth_Fuel` puddle, laid round the tank's foot one cell after the next, so a
+  long leak spreads along its side; what is under 10 kg is carried to the next (saved on the tank).
+- **Its burst**: destroyed (killed, not taken down) with fuel in it, a flame explosion at its middle of 9 cells when full, as the cube
+  root of what it held (4.5 cells at 1,000 kg), at most 9, with a fuel puddle laid on every cell it reaches (the game's own
+  `preExplosionSpawnThingDef`, at a chance of 1, so no dice). Kilogram for kilogram that is far less than a stack of flasks bursts (25
+  kg to 2.35 cells): a tank that splits burns as a pool, not as a cloud of vapour [A, C].
+- **Cold sphere** (`Vents`): 25 % of a full sphere an hour at no hit points, so about 1,000 kg an hour full at a quarter of its hit
+  points. Nothing is laid on the ground. Every fire within 4 cells at a tonne an hour (as the cube root of the rate, 8 at most) grows
+  by half a fire size an hour for each tonne an hour, to the game's biggest fire (1.75). Destroyed, it lets all it held go as one hour's
+  venting: 8,000 kg reaches 8 cells and grows every fire there to its biggest. It starts no fire of its own [O]. **A simplification**:
+  the air is not made richer in oxygen as a gas of its own; the fires near it are fed directly.
+- **The warning** [code]: the tank's inspect text says "Leaking about 40 kg of rocket kerosene an hour until it is repaired" (the sphere:
+  "Venting ..."), and the **Tank leaking** alert, high priority, names each tank with that line. Both read the rate the last look found.
+- **How it runs** [code]: a comp beside the plant, `CompPhobosPlantBreaches` on each tank's ThingDef, looked at with the plants every
+  250 ticks; while the tank is above half its hit points a look is one comparison. Repair is the game's own, by colonists in the home
+  area.
+- **Risk** [A]: high by the shared rule's grade (a whole tank and what stands near it can go at once), and on by the owner's exception,
+  with no setting. The player can see it coming: a tank leaks, says so and is named in an alert before it is destroyed.
+- **The four questions**: it **lets** a player see and stop a loss before it becomes a fire; it **stops** a tank farm being safe to
+  leave unguarded or crowded; it **changes** where tanks are built (apart, in the home area, away from the colony) and makes repairing
+  them urgent in a raid; it is **noticed by** raiders' fire and explosives, the colony's fire-fighters and repairers, the map's fires,
+  and the player through the alert and the messages.
+- **Not done**: a tank in a fire is not heated by it beyond the hit points fire takes from any building (Flammability 0.2); the asphalt
+  tank and the silo come with TF5; a tank taken down loses what it holds without a spill, as before.
+- **Test rows** 2642 and 2643 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

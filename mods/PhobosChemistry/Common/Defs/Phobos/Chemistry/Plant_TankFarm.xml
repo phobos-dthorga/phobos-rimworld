@@ -2,7 +2,7 @@
 <Defs>
   <!-- The tank farm's first two tanks (Chemistry 0.10.0; docs/development/tank-farm.md, TF2). Each is one store and a hatch both ways, and holds one good at a
        time, as the gas holder holds one gas: the first that comes, until it is empty (Framework 0.741.0). Every size is authored, a gameplay figure (the owner's
-       card of 17 Dec 2026, "Bigger from the start"): a real refinery tank holds thousands of tonnes. Leaks, fire and bursting wait for TF4, pipes for TF3. -->
+       card of 17 Dec 2026, "Bigger from the start"): a real refinery tank holds thousands of tonnes. Leaks, fire and bursting are TF4's, on each store's breach; pipes are TF3's. -->
 
   <!-- 47,000 mol of dodecane is 8,005 kg of rocket kerosene (10,700 L at 0.75 kg/L). The same room holds about 6,970 kg of chemfuel, whose light cut is
        lighter molecules: room is counted in moles. The heavy cut is known to the store so that a pipe may bring it later (TF3); no flask of it exists, so the
@@ -18,7 +18,14 @@
         <li>PhobosMatter_GasOil</li>
       </substances>
       <vessels>
-        <li><key>fuel</key><label>tank</label><litres>10700</litres><store>true</store><room>47000</room></li>
+        <li>
+          <key>fuel</key><label>tank</label><litres>10700</litres><store>true</store><room>47000</room>
+          <!-- Leaks, fire and bursting (TF4; Framework 0.742.0), always on (the owner's card of 17 Dec 2026). All authored: below half its hit points it
+               leaks, up to 1 % of a full tank an hour with none left, by the square root of how full it is; 10 kg makes a fuel puddle, which can catch.
+               Destroyed holding fuel, it bursts into flame as the cube root of what it held: 9 cells full, 4.5 at 1,000 kg. Kilogram for kilogram that is
+               far less than a stack of flasks bursts (25 to 2.35 cells), as a tank that splits burns as a pool, not as a cloud. -->
+          <breach><kind>Spills</kind><below>0.5</below><fullPerHour>0.01</fullPerHour><spill>Filth_Fuel</spill><kilogramsPerPuddle>10</kilogramsPerPuddle><bursts>true</bursts><burstKilograms>8000</burstKilograms><burstRadius>9</burstRadius><burstMost>9</burstMost></breach>
+        </li>
       </vessels>
       <readings>
         <li><key>held</key><label>fuel held</label><kind>Kilograms</kind><vessel>fuel</vessel><least>0</least><most>8000</most></li>
@@ -64,7 +71,13 @@
         <li>PhobosMatter_LiquidNitrogen</li>
       </substances>
       <vessels>
-        <li><key>cold</key><label>sphere</label><litres>7011</litres><store>true</store><room>250000</room><lossPerDay>0.002</lossPerDay></li>
+        <li>
+          <key>cold</key><label>sphere</label><litres>7011</litres><store>true</store><room>250000</room><lossPerDay>0.002</lossPerDay>
+          <!-- Holed (TF4; Framework 0.742.0), it vents fast and never burns by itself. All authored: below half its hit points, up to 25 % of a full sphere an
+               hour with none left (a quarter of its hit points, full: about 1,000 kg an hour). Air rich in oxygen makes fire fiercer [C]: fires within 4 cells
+               at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><fireKilograms>1000</fireKilograms><fireRadius>4</fireRadius><fireMost>8</fireMost><fireGrowthPerTonne>0.5</fireGrowthPerTonne></breach>
+        </li>
       </vessels>
       <readings>
         <li><key>held</key><label>liquid held</label><kind>Kilograms</kind><vessel>cold</vessel><least>0</least><most>8000</most></li>

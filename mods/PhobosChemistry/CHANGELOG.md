@@ -4,6 +4,24 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-17 - Draft
+
+No setting is new or changed: leaking and burning are always on, as a chemfuel stockpile burns. Needs D'thorga Framework 0.742.0.
+Every leak rate, burst size and fire figure is agent-authored, worked out from what the tank holds and how badly it is holed.
+
+### Added
+
+- **A holed fuel tank leaks and can catch fire**: below half its hit points it spills fuel puddles beside it, faster the more it
+  holds and the worse it is holed, until it is repaired. Destroyed with fuel in it, it bursts into flame, wider the more it held:
+  about 9 cells round when full.
+- **A holed cold sphere vents its oxygen fast**, and fires near it burn fiercer while it does. It never burns by itself; destroyed,
+  all its oxygen goes at once.
+- A tank that leaks says how fast in its inspect text, and the Tank leaking alert names it.
+
+### Save compatibility
+
+- Safe to add: tanks in a save start leaking only once they are holed.
+
 ## [0.10.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.741.0, whose hatches both take and give. The tanks' sizes, costs and the

@@ -75,6 +75,86 @@ public class TankFarmTests
     }
 
     [Fact]
+    public void A_store_leaks_only_below_its_share_of_hit_points_and_more_the_more_it_is_holed()
+    {
+        Assert.Equal(0, StoreBreachRule.Holed(1, 0.5));
+        Assert.Equal(0, StoreBreachRule.Holed(0.5, 0.5));
+        Assert.Equal(0.5, StoreBreachRule.Holed(0.25, 0.5), 9);
+        Assert.Equal(1, StoreBreachRule.Holed(0, 0.5));
+        Assert.Equal(0, StoreBreachRule.Holed(0.1, 0));
+    }
+
+    [Fact]
+    public void A_leak_follows_the_square_root_of_how_full_the_store_is()
+    {
+        // 8,000 kg full, 1 % an hour at no hit points: half holed and full, 40 kg an hour.
+        Assert.Equal(40, StoreBreachRule.KilogramsPerHour(8000, 1, 0.5, 0.01), 9);
+        // A quarter full (2,000 kg) loses half as fast as full, not a quarter: the head over the hole is what drives it.
+        Assert.Equal(20, StoreBreachRule.KilogramsPerHour(2000, 0.25, 0.5, 0.01), 9);
+        Assert.Equal(0, StoreBreachRule.KilogramsPerHour(0, 0, 0.5, 0.01));
+        Assert.Equal(0, StoreBreachRule.KilogramsPerHour(8000, 1, 0, 0.01));
+    }
+
+    [Fact]
+    public void A_spill_makes_whole_puddles_and_carries_the_rest()
+    {
+        Assert.Equal(2, StoreBreachRule.Puddles(25, 10, out double over));
+        Assert.Equal(5, over, 9);
+        Assert.Equal(0, StoreBreachRule.Puddles(9.9, 10, out over));
+        Assert.Equal(9.9, over, 9);
+        Assert.Equal(1, StoreBreachRule.Puddles(10, 10, out over));
+    }
+
+    [Fact]
+    public void A_burst_grows_with_the_cube_root_of_what_was_held_and_a_vent_never_bursts()
+    {
+        var fuel = new BreachSpec { kind = BreachKind.Spills, bursts = true, burstKilograms = 8000, burstRadius = 9, burstMost = 9 };
+        Assert.Equal(9, StoreBreachRule.BurstRadius(8000, fuel), 4);
+        Assert.Equal(4.5, StoreBreachRule.BurstRadius(1000, fuel), 4);
+        Assert.Equal(0, StoreBreachRule.BurstRadius(0, fuel));
+        var cold = new BreachSpec { kind = BreachKind.Vents, fireKilograms = 1000, fireRadius = 4, fireMost = 8, fireGrowthPerTonne = 0.5 };
+        Assert.Equal(0, StoreBreachRule.BurstRadius(8000, cold));
+        Assert.Equal(8, StoreBreachRule.FireRadius(8000, cold), 4);
+        Assert.Equal(0.05, StoreBreachRule.FireGrowth(1000, 0.1, cold), 9);
+        Assert.Equal(0, StoreBreachRule.FireRadius(1000, fuel));
+        Assert.Equal(0, StoreBreachRule.FireGrowth(1000, 0.1, fuel));
+    }
+
+    [Fact]
+    public void Breach_figures_that_cannot_work_are_problems()
+    {
+        Assert.Null(StoreBreachRule.Problem(new VesselSpec { store = true }));
+        Assert.NotNull(StoreBreachRule.Problem(new VesselSpec { store = false, breach = new BreachSpec { fullPerHour = 0.01, spill = "Filth_Fuel" } }));
+        Assert.NotNull(StoreBreachRule.Problem(new VesselSpec { store = true, breach = new BreachSpec { fullPerHour = 0, spill = "Filth_Fuel" } }));
+        Assert.NotNull(StoreBreachRule.Problem(new VesselSpec { store = true, breach = new BreachSpec { fullPerHour = 0.01 } }));
+        Assert.NotNull(StoreBreachRule.Problem(new VesselSpec { store = true, breach = new BreachSpec { kind = BreachKind.Vents, fullPerHour = 0.2, bursts = true } }));
+    }
+
+    [Fact]
+    public void The_shipped_fuel_tank_leaks_kerosene_below_half_and_the_cold_sphere_vents_far_faster()
+    {
+        PlantRun tank = ShippedPlants.Make("PhobosPlant_FuelTank");
+        int kerosene = tank.SubstanceOf("PhobosMatter_Kerosene");
+        double full = tank.Put(0, kerosene, 9000);
+        Assert.Equal(0, tank.LeakRate(0, 0.5));
+        double rate = tank.LeakRate(0, 0.25);
+        // Half holed, about full: 1 % of a full tank an hour, halved.
+        Assert.InRange(rate, 35, 45);
+        Assert.Equal(rate, tank.Drain(0, rate), 6);
+        Assert.Equal(full - rate, tank.Held(0), 6);
+        Assert.True(tank.Spec.vessels[0].breach!.bursts);
+
+        PlantRun sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        sphere.Put(0, sphere.SubstanceOf("PhobosMatter_LiquidOxygen"), 9000);
+        double vent = sphere.LeakRate(0, 0.25);
+        Assert.True(vent > rate * 10, "the sphere vents " + vent + " kg an hour, the tank leaks " + rate);
+        Assert.Equal(BreachKind.Vents, sphere.Spec.vessels[0].breach!.kind);
+        Assert.False(sphere.Spec.vessels[0].breach!.bursts);
+        Assert.Empty(PlantCheck.Problems(tank.Spec, name => ShippedPlants.Substances.GetValueOrDefault(name), name => ShippedPlants.Reactions.GetValueOrDefault(name)));
+        Assert.Empty(PlantCheck.Problems(sphere.Spec, name => ShippedPlants.Substances.GetValueOrDefault(name), name => ShippedPlants.Reactions.GetValueOrDefault(name)));
+    }
+
+    [Fact]
     public void The_shipped_cold_sphere_loses_a_fifth_of_a_percent_a_day_and_the_fuel_tank_nothing()
     {
         PlantRun sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");

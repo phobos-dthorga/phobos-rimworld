@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A holed tank's leak, fire and burst (Framework 0.742.0; docs/development/tank-farm.md, TF4). -->
+  <PhobosPlant_Leaking>Leaking about {KG} kg of {GOOD} an hour until it is repaired. The spill can catch fire.</PhobosPlant_Leaking>
+  <PhobosPlant_Venting>Venting about {KG} kg of {GOOD} an hour until it is repaired. Fires near it burn fiercer.</PhobosPlant_Venting>
+  <PhobosPlant_AlertLeaking>Tank leaking</PhobosPlant_AlertLeaking>
+  <PhobosPlant_AlertLeakingDesc>These tanks are holed and losing what they hold until they are repaired. A fuel tank's spill can catch fire, and a fuel tank destroyed with fuel in it bursts into flame. A cold sphere's oxygen makes fires near it burn fiercer.</PhobosPlant_AlertLeakingDesc>
+  <PhobosPlant_TankBurst>The {BUILDING} burst into flame with the {GOOD} it held.</PhobosPlant_TankBurst>
+  <PhobosPlant_SphereSplit>The {BUILDING} split, and its {GOOD} boiled away at once. Fires near it burn fiercer.</PhobosPlant_SphereSplit>
+</LanguageData>

@@ -1586,6 +1586,14 @@
       "boil-off": [{"key": "framework.store-loss", "variant": "PhobosChemistry_ColdSphere"}],
       "the window": [{"key": "framework.plant-window", "variant": "PhobosChemistry_ColdSphere"}]
     }},
+    "2642": {"parts": {
+      "fuel leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_FuelTank"}],
+      "oxygen vents": [{"key": "framework.tank-leak", "variant": "vents", "detail": "PhobosChemistry_ColdSphere"}]
+    }},
+    "2643": {"parts": {
+      "burst": [{"key": "framework.tank-burst", "detail": "PhobosChemistry_FuelTank"}],
+      "split": [{"key": "framework.tank-split", "detail": "PhobosChemistry_ColdSphere"}]
+    }},
     "1249": [{"key": "hygiene.plant-water"}],
     "1251": [{"key": "farming.soil-tested"}],
     "1252": {"parts": {
