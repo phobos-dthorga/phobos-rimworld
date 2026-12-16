@@ -1,0 +1,111 @@
+# The tank farm: bulk storage for D'thorga Chemistry's fuels, cold liquids, asphalt and dry goods (16 Dec 2026)
+
+**Status (16 Dec 2026):** designed only. The pictures (TF1) wait for the owner's run in D'thorga Companion
+(`assets/phobos-chemistry/requests/tank-farm-paid.json`, in `config/art.json`'s waiting list); three questions wait as cards in
+`config/decisions.json` (`tf-liquid-pipe`, `tf-sizes`, `tf-silo-goods`). Nothing is built.
+
+**Where it came from:** the owner, 16 Dec 2026: "we require silos for the storage of our various petrochemicals ^ ^", knowing it
+needs paid art.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
+general knowledge, unsourced; **[code]** read in our code or Defs.
+
+## Read this first
+
+- **Four buildings** [O, card of 16 Dec 2026: "Full tank farm"]: a **fuel tank**, a **cold sphere**, a **heated asphalt tank** and a
+  **dry bulk silo**. A true silo holds dry bulk; liquids stand in tanks and very cold liquids in insulated spheres [C], so the names
+  say which is which.
+- **Each holds one thing at a time**, as the gas holder does [code]: it takes the first substance that comes, and is then for that one
+  until it is empty.
+- **Flasks and pipes both** [O, card: "Flasks and pipes"]: haulers empty flasks (or blocks, or sacks) in at its hatch and fill them
+  from it, and the plants can pipe straight in, so the kerosene still, the crude column and the air plant fill a tank without hauling.
+- **Tanks leak and burn, always** [O, card: "Leak and burn, no need for a setting ^ ^ This is a given in the game", and "things leaking
+  and burning are an exception in the game"]. **This differs from the shared rule** that a high-risk behaviour has its own setting,
+  off by default (`external/phobos-modkit/rules/designs.md`): in RimWorld, fuel that leaks and burns is part of the game, as a
+  chemfuel stockpile burns today. The exception is written beside the rule in this repository's `AGENTS.md`.
+- **The art cap is US$2.50** [O, card], two tries each, one pick each on the Picks page.
+
+## What we have today [code]
+
+| Good | How it comes out | Where it is kept |
+| --- | --- | --- |
+| Rocket kerosene | 1 kg flasks from the kerosene still and the crude column | Stockpiles, 25 to a stack |
+| Liquid oxygen | 1 kg flasks from the cryogenic air plant, losing 1.5 % a day | Stockpiles |
+| Asphalt | 1 kg blocks from the crude column (Rimefeller only) | Stockpiles |
+| Bottled gas | Piped from the crude column | The gas holder (3 by 3, 1,500 mol) |
+| Chemfuel and crude | Rimefeller's pipes | Rimefeller's own tanks |
+| Quicklime, urea | From the lime kiln and the urea works | Stockpiles |
+
+## The four buildings [A unless marked]
+
+| Building | Size | Holds | Takes | Keeps | Research |
+| --- | --- | --- | --- | --- | --- |
+| **Fuel tank** | 3 by 3, bunded | about 2,000 kg | rocket kerosene, chemfuel, the heavy cut | warm liquids; no loss | Rocket propellants |
+| **Cold sphere** | 3 by 3, on legs | about 1,100 kg of liquid oxygen (1,000 L) | liquid oxygen, liquid nitrogen | boils off 0.2 % a day, far less than a flask's 1.5 %: a big sphere has little surface for its volume [C] | Rocket propellants |
+| **Heated asphalt tank** | 3 by 3, bunded | about 2,000 kg | asphalt | kept hot by a heater of about 1 kW; without power it cools, and below about 100 °C it will not run, so nothing can be drawn off until it is warmed again [C, figure A] | The crude column's, with Rimefeller only |
+| **Dry bulk silo** | 2 by 2, tall | about 3,000 kg | quicklime, urea (the card `tf-silo-goods` asks what else) | dry; no loss | Lime kiln's |
+
+- **Sizes are gameplay figures** (the card `tf-sizes`): 2,000 kg of kerosene is 80 stacks of flasks off the floor, about a month of the
+  crude column at full firing. A real refinery tank holds thousands of tonnes [C].
+- **Every tank shows how full it is**, in the colour of what it holds, through a gauge window in its roof, as the gas holder does [code].
+- **Its window** shows the store, its contents and its temperature, with the plant window every machine already has [code].
+
+## How they fill
+
+- **Hatch both ways**: one hatch takes goods in (a hauler brings flasks) and gives them out (a hauler takes flasks away), with a
+  "keep at least" and "fill to" level, so a launch silo or a generator hall can be fed by haulers from it [A]. The Framework's hatches
+  take or give today, not both [code]; this is the Framework change TF2 needs.
+- **Pipes**: the plants' product drums pipe into a tank. Gas goes along the gas pipe today [code]; whether liquids get a pipe of their
+  own is the card `tf-liquid-pipe`.
+- **With Rimefeller**, the fuel tank may join Rimefeller's chemfuel network through the plant links the crude column already uses
+  (`Rimefeller:chemfuel`) [code], so either mod's tanks serve the other [A].
+
+## Leaks, fire and bursting [O: always on]
+
+Every figure here is the agent's proposal [A], from what the tank holds, never from dice:
+
+- **A holed tank leaks.** Each hit takes a share of the hit points; below about half, it spills a little of what it holds each hour as
+  fuel puddles (the game's own `Filth_Fuel`), which can catch.
+- **A tank in a fire heats**, and a fuel tank that is destroyed while holding fuel bursts into flame, its radius set by how much it holds,
+  as a stack of flasks' blast grows with its count today [code].
+- **The cold sphere vents** when holed: its liquid boils away fast, and oxygen-rich air makes fires near it fiercer [C]. It never burns
+  by itself.
+- **The asphalt tank leaks slowly** and its spill sets hard; it burns only in a fire already going.
+- **The silo** spills dust when holed; quicklime spilt is a hazard to skin [C] (a later tie-in with D'thorga Medical, not this design).
+- **A warning comes first**: the tank's line says it is leaking and how fast, and an alert names it, so the player can see a loss coming
+  and mend it, as every plant is mended today [code].
+
+## The four questions
+
+- **Lets** a colony keep its fuels and cold liquids in bulk, off the stockpile floor, pipe them straight from the plants, and keep liquid
+  oxygen for weeks rather than days.
+- **Stops** nothing a player has today: flasks and stockpiles still work.
+- **Changes** how a colony plans its works: a tank farm is a place to guard, a bund and spacing matter, and a fire there is a disaster.
+- **Noticed by** raiders' fire and explosives, the colony's fire-fighters, the launch silo and the generator halls (fed from it by
+  haulers, or later by pipe), and Rimefeller's chemfuel network where both are active.
+
+## Trade
+
+The four buildings are built in place and never packed up, so they need no row in `config/trade-stock.json` (the shared trade rule
+covers items and machines that pack up). Nothing new is sold [A].
+
+## Cost to run [A]
+
+A tank that nothing fills or empties is idle: the plant model works it out with the other plants, once a few hundred ticks [code]. The
+asphalt tank's heater is the only steady sum; leaks are worked out only while a tank is damaged.
+
+## An order of slices (agent's default)
+
+| # | Slice | Needs first |
+| --- | --- | --- |
+| TF1 | **The four pictures**, paid, two tries each (US$2.50 cap) | The owner's run in Companion |
+| TF2 | **The fuel tank and the cold sphere**, with the hatch both ways | TF1 |
+| TF3 | **Pipes into the tanks** from the kerosene still, the column and the air plant | TF2, the card `tf-liquid-pipe` |
+| TF4 | **Leaks, fire and bursting** | TF2 |
+| TF5 | **The heated asphalt tank and the bulk silo** | TF1, the card `tf-silo-goods` |
+| TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
+
+## A next game
+
+The tanks are plant blueprints of the Framework's kind, with one store each [code]. A next game's mod would need only its own
+blueprints and pictures; the hatch both ways and the leak rule are written game-free in the plant model.

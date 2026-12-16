@@ -163,6 +163,10 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 
 ## RimWorld engineering
 
+- **Leaking and burning need no setting of their own here** (owner, 16 Dec 2026, of the tank farm: "Leak and burn, no need for a
+  setting ^ ^ This is a given in the game", and "things leaking and burning are an exception in the game"). This differs from the
+  shared rule that a high-risk behaviour has its own setting, off by default (`external/phobos-modkit/rules/designs.md`): in
+  RimWorld, fuel that leaks and burns is part of the game, as a chemfuel stockpile burns. Other risks still follow the shared rule.
 - **Another author's bug is theirs to fix** (owner, 8 Nov 2026). Patch an active project only when its errors are rather extreme in
   nature (a storm that kills the log, lost colony data); otherwise leave it to the author and, where possible, draft a report for the
   owner to post. **How a report is handled is a shared rule**, `external/phobos-modkit/rules/reports.md` (owner, 22 Nov 2026), read
