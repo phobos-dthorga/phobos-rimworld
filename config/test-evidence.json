@@ -2428,6 +2428,7 @@
       "attack": [{"key": "aircraft.destination-added", "variant": "attack"}],
       "land": [{"key": "aircraft.destination-added", "variant": "land"}]
     }},
+    "2633": [{"key": "aircraft.destination-added", "variant": "beside"}],
     "2202": [{"key": "aircraft.destination-refused-why"}],
     "2203": [{"key": "radio.almanac-book"}],
     "2204": [{"key": "radio.almanac-on-air"}],

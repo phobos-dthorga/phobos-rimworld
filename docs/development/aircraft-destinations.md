@@ -35,6 +35,17 @@ across the world as a caravan) and over only a better refusal.
   at Relay mast"): a relay mast, a caravan or a traveller is not a map's place, and Vehicle Framework lands on its tile as on an open one
   ("Form caravan here", only where its grid is open). So this rule offers the same landing there. A mark in space still gets nothing, as
   in Vehicle Framework.
+- **Land beside a place with no way in, for every aircraft** (Framework 0.734.2; the owner's report of 16 Dec 2026: the C-17 "has nothing
+  it can do at Merchant's guild"). The guild is Vanilla Factions Expanded - Medieval 2's travelling caravan (`VFEMedieval.MerchantGuild`, a
+  Vanilla Expanded Framework `MovingBase`, which is a `MapParent` and no `Settlement`). Vehicle Framework offers a map's place with no map
+  only a town's choices, or a landing where `AerialVehicleCompatibility.CanLandIn` says yes (quest sites, the escape ship, places in
+  space, and types registered with it); anything else gets no choice, and a `MapParent` never gets "Form caravan here" either, so this is
+  empty for **every** aircraft, whatever its ground rule. Such a place is `DestinationKind.PlaceNoWayIn`, and the rule adds the same
+  landing to a caravan on its tile, under the same setting. The guild trades only with a caravan standing still on its tile, and its
+  attack is a caravan button too, so the landed aircraft gets both from the guild itself. Read from Medieval 2's assembly as installed
+  (decompiled for this; no public source found) and Vehicle Framework's source of 17 Nov 2026. Limit: the landing aims at the tile, so a
+  caravan that moves on during the flight is not followed (Vanilla Expanded Framework's own caravan-following is for caravans on foot).
+  Other places of this shape (a destroyed town, other mods' moving bases) get the same landing.
 - **Never a silent refusal**: where an aircraft of the player's has no choice at a target, the targeter fails with a reason beside the
   mouse (`AircraftDestinationRule.Refusal`): the ground is mountains or water; the place was left too lately; it cannot land on open
   ground; or it has nothing it can do at the place. This holds for every aircraft, whatever made the list empty.

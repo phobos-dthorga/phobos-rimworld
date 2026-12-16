@@ -14,6 +14,13 @@ public enum DestinationKind
     /// as on an open one, so this rule does too.
     /// </summary>
     MarkOnTile,
+    /// <summary>
+    /// A place whose map is not made yet, that is no town and that Vehicle Framework neither lands in nor beside (Framework 0.735.0; the
+    /// owner's report of 16 Dec 2026: the C-17 "has nothing it can do at Merchant's guild", Vanilla Factions Expanded - Medieval 2's
+    /// travelling caravan). Vehicle Framework offers no choice there for any aircraft, whatever its ground rule, so this rule lands beside
+    /// it, where a caravan gets the place's own buttons (trade, attack).
+    /// </summary>
+    PlaceNoWayIn,
 }
 
 /// <summary>The destination this rule adds where Vehicle Framework offered none for the aircraft's own ground rule.</summary>
@@ -24,6 +31,8 @@ public enum DestinationAdd
     AttackTown,
     /// <summary>Land on the open tile; the aircraft waits there as a caravan until it takes off again.</summary>
     LandHere,
+    /// <summary>Land on the place's tile, beside it, as on an open tile; the caravan then gets the place's own buttons.</summary>
+    LandBeside,
 }
 
 /// <summary>Why an aircraft has nothing it can do where it is aimed.</summary>
@@ -52,13 +61,16 @@ public static class AircraftDestinationRule
 {
     /// <summary>
     /// What to add at a destination. Nothing where the setting is off; where a map is open (Vehicle Framework lands there itself); where the
-    /// aircraft's own ground rule lets it on (Vehicle Framework already offered both); where the world's ground is closed (mountains, water,
-    /// orbit); or at a town that cannot be attacked or was left too lately.
+    /// world's ground is closed (mountains, water, orbit); where the aircraft's own ground rule lets it on (Vehicle Framework already offered
+    /// both), except at a place it offers no way into, which it leaves empty for every aircraft; or at a town that cannot be attacked or was
+    /// left too lately. Landing beside a place enters no map, so a place left lately still takes it.
     /// </summary>
     public static DestinationAdd Add(bool settingOn, DestinationKind kind, bool hasMap, bool aircraftGroundOpen, bool worldGroundOpen,
         bool attackable, bool tooSoon)
     {
-        if (!settingOn || hasMap || aircraftGroundOpen || !worldGroundOpen) return DestinationAdd.None;
+        if (!settingOn || hasMap || !worldGroundOpen) return DestinationAdd.None;
+        if (kind == DestinationKind.PlaceNoWayIn) return DestinationAdd.LandBeside;
+        if (aircraftGroundOpen) return DestinationAdd.None;
         return kind switch
         {
             DestinationKind.Town => attackable && !tooSoon ? DestinationAdd.AttackTown : DestinationAdd.None,

@@ -165,6 +165,9 @@ town and no landing on open ground. **D'thorga gives both back**:
 - **At another faction's town**: attack it, landing at its **edge**, in its **centre**, or **where you choose**.
 - **On open ground**: **Land here and wait**. It stands there as a caravan that cannot drive; take off again to move on, or make camp.
 - Quest sites, camps, your colony and friendly towns worked already and are unchanged. Not over mountains or water.
+- **Any aircraft, at a place it has no other way into** (a travelling merchants' caravan from Vanilla Factions Expanded - Medieval 2):
+  **Land beside it and wait**. Once down, the landed caravan has that place's own buttons, such as **Trade** and **Attack**. A
+  travelling caravan may move on while the aircraft is in the air: it then lands where the caravan was.
 - **Aircraft kept off the ground may attack and land** (aircraft settings, on) turns it off.
 
 **The C-17 carries vehicles in a hold of its own**: loaded with its own **Load inside**, they are not in the Cargo tab, and nothing

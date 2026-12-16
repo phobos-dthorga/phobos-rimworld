@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.734.2] - 2026-12-16 - Draft
+
+No setting is new or changed; the description of Aircraft kept off the ground may attack and land now says it covers this too. The
+owner's report of 16 Dec 2026: the C-17 "has nothing it can do at Merchant's guild" (Vanilla Factions Expanded - Medieval 2's travelling
+caravan). Vehicle Framework offers no choice at all at a place like it, whose map is not made yet and which it will not land in, for any
+aircraft (docs/development/aircraft-destinations.md).
+
+### Fixed
+
+- **Aircraft can land beside a travelling merchants' caravan**, and at any other place they had nothing to do at: **Land beside it and
+  wait** sets the aircraft down on that tile as a caravan, which then has the place's own buttons, such as Trade and Attack. This holds
+  for every aircraft, helicopters too, and is part of Aircraft kept off the ground may attack and land (aircraft settings, on).
+
 ## [0.734.1] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page (nights 27 and 35), with D'thorga Signals

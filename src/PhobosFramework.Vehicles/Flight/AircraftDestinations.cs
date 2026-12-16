@@ -6,6 +6,7 @@ using RimWorld;
 using RimWorld.Planet;
 using SmashTools.Targeting;
 using Vehicles;
+using Vehicles.Compatibility;
 using Vehicles.World;
 using Verse;
 
@@ -22,14 +23,16 @@ public static class AircraftDestinations
     /// <summary>
     /// What the target is: a tile with nothing on it, a town, a place with a map, or a mark with none (the owner's report of 14 Dec 2026: the
     /// C-17 could not land at a relay mast). As Vehicle Framework sorts them: what is not a map's place is landed on as its tile, unless it is
-    /// in space, where Vehicle Framework offers nothing.
+    /// in space, where Vehicle Framework offers nothing; a map's place with no map yet that Vehicle Framework will not land in (the owner's
+    /// report of 16 Dec 2026: Medieval 2's travelling merchant's guild) is a place with no way in.
     /// </summary>
     public static DestinationKind Kind(GlobalTargetInfo target) => target.WorldObject switch
     {
         null => DestinationKind.OpenTile,
         Settlement => DestinationKind.Town,
-        MapParent => DestinationKind.OtherPlace,
         { } mark when mark.def.GetModExtension<SpaceObjectDefModExtension>() != null => DestinationKind.OtherPlace,
+        MapParent { HasMap: false } place when !AerialVehicleCompatibility.CanLandIn(place) => DestinationKind.PlaceNoWayIn,
+        MapParent => DestinationKind.OtherPlace,
         _ => DestinationKind.MarkOnTile,
     };
 
@@ -67,6 +70,11 @@ public static class AircraftDestinations
                 yield return new ArrivalOption("PhobosVehicleSystems_DestinationAttackCentre".Translate(place),
                     new ArrivalAction_AttackSettlement(vehicle, AerialVehicleArrivalModeDefOf.CenterDrop));
                 Seen.Note("aircraft.destination-added", vehicle, variant: "attack");
+                break;
+            case DestinationAdd.LandBeside:
+                yield return new ArrivalOption("PhobosVehicleSystems_DestinationLandBeside".Translate(target.WorldObject!.LabelCap.Named("PLACE")),
+                    new ArrivalAction_LandToCaravan(vehicle));
+                Seen.Note("aircraft.destination-added", vehicle, variant: "beside");
                 break;
             case DestinationAdd.LandHere:
                 yield return new ArrivalOption("PhobosVehicleSystems_DestinationLandHere".Translate(), new ArrivalAction_LandToCaravan(vehicle));

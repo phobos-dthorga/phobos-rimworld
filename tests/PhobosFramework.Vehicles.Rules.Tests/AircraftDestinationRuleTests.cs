@@ -30,6 +30,22 @@ public class AircraftDestinationRuleTests
     }
 
     [Fact]
+    public void APlaceWithNoWayInIsLandedBesideByEveryAircraft()
+    {
+        // The owner's report of 16 Dec 2026: the C-17 had nothing it could do at Medieval 2's travelling merchant's guild. Vehicle
+        // Framework offers nothing there whatever the aircraft's own ground rule, so an aircraft whose ground is open gets it too.
+        Assert.Equal(DestinationAdd.LandBeside, ClosedByItsOwnRule(DestinationKind.PlaceNoWayIn));
+        Assert.Equal(DestinationAdd.LandBeside, AircraftDestinationRule.Add(true, DestinationKind.PlaceNoWayIn, false, true, true, false, false));
+        // Landing beside enters no map, so a place left lately still takes it.
+        Assert.Equal(DestinationAdd.LandBeside, ClosedByItsOwnRule(DestinationKind.PlaceNoWayIn, tooSoon: true));
+        // Not with its map open, over water or mountains, or with the setting off.
+        Assert.Equal(DestinationAdd.None, ClosedByItsOwnRule(DestinationKind.PlaceNoWayIn, hasMap: true));
+        Assert.Equal(DestinationAdd.None, AircraftDestinationRule.Add(true, DestinationKind.PlaceNoWayIn, false, true, false, false, false));
+        Assert.Equal(DestinationAdd.None, AircraftDestinationRule.Add(false, DestinationKind.PlaceNoWayIn, false, true, true, false, false));
+        Assert.Equal(DestinationRefusal.NothingAtPlace, AircraftDestinationRule.Refusal(DestinationKind.PlaceNoWayIn, true, false));
+    }
+
+    [Fact]
     public void ATownThatCannotBeAttackedOrWasLeftLatelyGetsNothing()
     {
         Assert.Equal(DestinationAdd.None, ClosedByItsOwnRule(DestinationKind.Town, attackable: false));
