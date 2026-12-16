@@ -863,9 +863,25 @@ public class RadioRulesDef : Def
     /// <summary>
     /// The longest the net spends a tick working out kept links again whose ends have moved or changed, in milliseconds (Radio 0.481.0, N2;
     /// authored: about what the whole net cost a tick on the owner's colony of 15 Dec 2026, so a busy colony is never worse off). A link to a radio
-    /// the net has never worked out is always done at once, outside this.
+    /// the net has never worked out is always done at once, outside this. Since the fault-read of 16 Dec 2026 (F1) it is the most in any one tick, for
+    /// every map together, and <see cref="netBudgetMsPerSecond"/> the most in a second.
     /// </summary>
     public float netBudgetMsPerTick = 0.5f;
+
+    /// <summary>
+    /// The most the nets of every map spend together on those links in a game second, in milliseconds (fault-read 16 Dec 2026, F1; an agent default:
+    /// a sixth of what the net cost on the owner's colony that day). <see cref="netBudgetMsPerTick"/> is then the most in any one tick. A queue that
+    /// outgrows it waits longer, oldest first, and shows in a recording as <c>radio.net.waiting</c>.
+    /// </summary>
+    public float netBudgetMsPerSecond = 5f;
+
+    /// <summary>How far a moving radio may go before its link is worked out again, as a share of the link's length (fault-read 16 Dec 2026, F1;
+    /// authored): a fifth, which changes the path loss by under 2 dB (<see cref="Physics.KeptLinkRule"/>).</summary>
+    public float netWalkerSlackShare = 0.2f;
+
+    /// <summary>How far, beyond what a move could change, a moving radio's margin must sit from a threshold for its link to be kept, in dB
+    /// (fault-read 16 Dec 2026, F1; authored).</summary>
+    public float netEdgeDb = 1f;
 
     /// <summary>How many rounds a kept link may stand before it is worked out again whatever happens (Radio 0.481.0, N1; authored): what catches a door
     /// swinging open, HF opening by day, or anything else the link's fingerprint does not hold.</summary>

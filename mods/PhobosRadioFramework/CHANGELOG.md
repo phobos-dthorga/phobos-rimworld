@@ -5,10 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
-## [0.501.1] - 2026-12-16 - Draft
+## [0.502.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md; card fr-1216-fixes, "All now,
-the serious ones first"), with D'thorga Framework 0.735.0.
+the serious ones first"; rows F1 to F14, L1 and C9), with D'thorga Framework 0.735.0. New radio rules figures, Defs rather than settings:
+netBudgetMsPerSecond 5, one pool for every map together (an agent default); netWalkerSlackShare 0.2 and netEdgeDb 1 (authored);
+netBudgetMsPerTick keeps 0.5, now the most in any one tick. The VLF stations' aerialField: 2 by 12 for the first, 6 by 16 for the great
+station, north of the hut (authored, from the drawn size); whether it becomes a real footprint waits on card vlf-aerial-footprint. The
+radio net's queue is counted for recordings: radio.net.rounds, waiting, worked and us.
+
+### Changed
+
+- **VLF stations need open ground for their towers**: a station whose aerial field behind the hut is built on or roofed over goes off
+  the air and says why, and the field is shown while placing it and when it is selected. The first station no longer offers a rotate
+  button that did nothing.
+- **An air defence zone lapses by itself, with a message, once no radio station at that home works a guard band**, so the batteries
+  stop firing at flights nobody could hear.
 
 ### Fixed
 
@@ -16,6 +28,25 @@ the serious ones first"), with D'thorga Framework 0.735.0.
   stencil, filing old copies, the "in the paper" moods and the sound of pages turning could all fail, and 26 red errors filled the log
   at every start-up.
 - **Sonar bearing lines stop at the edge of the round scope**, instead of running on across the window.
+- **The radio net costs far less in a busy colony**: building, roofing or a machine changing its hum now re-checks only the radio links
+  that pass that spot, and a colonist's link is re-checked only once they have walked far enough to matter.
+- **Radios no longer wait for ever to update while the colony is busy**: links waiting to be re-checked are served oldest first, so
+  every one is reached in turn.
+- **A VLF letter to a home with its own VLF station is now heard**: the timetable sends it from another of your stations instead of
+  trying the home's own.
+- **An air defence zone can always be lifted**, even once its station has lost its guard band.
+- **A desktop on the network finds a station with a free channel**, instead of always picking the first station and showing "busy".
+- **A Morse message keyed by hand no longer goes out twice**: only one colonist is called to a station's key at a time, so nobody is
+  called away for nothing.
+- **The VLF send window tells the truth**: it warns when no station is on the air, and shows which station and mode would really send
+  the message.
+- **A beacon's state is right at once after generators are left or taken at its mast**, and when a weather station is fitted there.
+- **The air defence zone window, and the radar with a zone declared, cost less to draw.**
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved. A VLF station already built with walls or a roof over its aerial field goes off the air until
+  the field is cleared, and a zone with no guard-band station left lapses at the next hour.
 
 ## [0.501.0] - 2026-12-16 - Draft
 

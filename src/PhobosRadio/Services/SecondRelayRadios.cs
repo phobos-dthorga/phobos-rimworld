@@ -37,7 +37,7 @@ public static class SecondRelayRadios
 
     static string Text(IEnumerable<(ThingDef What, int Count)> lines) => lines.Select(static line => new ThingDefCountClass(line.What, line.Count).Summary).ToCommaList(useAnd: true);
 
-    static string Text(List<ThingDefCountClass> lines) => lines.Select(static line => line.Summary).ToCommaList(useAnd: true);
+    static string Text(List<ThingDefCountClass> lines) => MastFittings.CostText(lines);
 
     static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
 
@@ -80,16 +80,10 @@ public static class SecondRelayRadios
         if (Refusal(caravan, mast) is { } why) fit.Disable(why);
         yield return fit;
         if (!mast.SecondRadio) yield break;
-        var cavity = new Command_Action
-        {
-            defaultLabel = "PhobosRadio_CavityCombinerFit".Translate(),
-            defaultDesc = "PhobosRadio_CavityCombinerFitDesc".Translate(mast.LabelCap.Named("PLACE"), Rules.combinerLossDb.ToString("0.#").Named("PLAIN"),
-                Rules.cavityCombinerLossDb.ToString("0.#").Named("CAVITY"), Text(Rules.cavityCombinerCosts).Named("COST")),
-            icon = Phobos.Framework.Kit.KitIcons.Get("Phobos/Radio/World/RelayMast"),
-            action = () => FitCavity(caravan, mast),
-        };
-        if (CavityRefusal(caravan, mast) is { } cavityWhy) cavity.Disable(cavityWhy);
-        yield return cavity;
+        yield return MastFittings.Button("PhobosRadio_CavityCombinerFit".Translate(),
+            "PhobosRadio_CavityCombinerFitDesc".Translate(mast.LabelCap.Named("PLACE"), Rules.combinerLossDb.ToString("0.#").Named("PLAIN"),
+                Rules.cavityCombinerLossDb.ToString("0.#").Named("CAVITY"), MastFittings.CostText(Rules.cavityCombinerCosts).Named("COST")),
+            () => FitCavity(caravan, mast), CavityRefusal(caravan, mast));
     }
 
     // ---- A tuned cavity combiner (Radio 0.490.0; docs/development/rtg-carried.md, the owner's card rc-cavity-combiner of 15 Dec 2026) ----
@@ -97,21 +91,12 @@ public static class SecondRelayRadios
     // combiner it replaces is left in the cabinet, not given back [authored]. It sits in the cabinet as the plain one did, so nothing shows.
 
     /// <summary>Why a caravan cannot fit a cavity combiner here now, or null.</summary>
-    public static string? CavityRefusal(Caravan caravan, WorldObject_PhobosRelayMast mast)
-    {
-        if (mast.CavityCombiner) return "PhobosRadio_CavityCombinerFittedAlready".Translate().Resolve();
-        return Rules.cavityCombinerCosts.Any(line => Stacks.Count(Carried(caravan, line.thingDef)) < line.count)
-            ? "PhobosRadio_DataRelayShort".Translate(Text(Rules.cavityCombinerCosts).Named("COST")).Resolve() : null;
-    }
+    public static string? CavityRefusal(Caravan caravan, WorldObject_PhobosRelayMast mast) =>
+        MastFittings.Refusal(caravan, mast.CavityCombiner, "PhobosRadio_CavityCombinerFittedAlready", Rules.cavityCombinerCosts);
 
     static void FitCavity(Caravan caravan, WorldObject_PhobosRelayMast mast)
     {
-        if (CavityRefusal(caravan, mast) is { } why)
-        {
-            Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        foreach (ThingDefCountClass line in Rules.cavityCombinerCosts) Stacks.Spend(Carried(caravan, line.thingDef), line.count);
+        if (!MastFittings.Pay(caravan, CavityRefusal(caravan, mast), Rules.cavityCombinerCosts)) return;
         mast.FitCavityCombiner();
         DataWays.Forget();
         Messages.Message("PhobosRadio_CavityCombinerFitted".Translate(mast.LabelCap.Named("PLACE"), mast.CombinerLossDb.ToString("0.#").Named("LOSS")), mast,

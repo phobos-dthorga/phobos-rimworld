@@ -30,8 +30,7 @@ public class Dialog_VlfSend : KitDialog
     public Dialog_VlfSend(CompVlfStation station)
     {
         this.station = station;
-        Map? home = station.parent.Map;
-        listeners = VlfListeners.All().Where(listener => listener.Map == null || listener.Map != home).ToList();
+        listeners = VlfListeners.All().Where(listener => VlfTimetable.Reaches(station, listener)).ToList();
     }
 
     protected override void DrawBody(Rect inRect, Rect whole)
@@ -62,12 +61,17 @@ public class Dialog_VlfSend : KitDialog
         words = Widgets.TextArea(new Rect(inRect.x, y, inRect.width, 150f), words);
         y += 156f;
         // Its size, its time on the air, and whether it reaches.
+        string reach = Reach(out bool noneOnAir);
         using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 60f), Reach());
+            Widgets.Label(new Rect(inRect.x, y, inRect.width, 60f), reach);
         y += 62f;
         string? refused = VlfTimetable.Refusal(station, subject, words, to);
-        using (new TextBlock(GameFont.Small, refused == null ? KitColours.Good : KitColours.Caution))
-            Widgets.Label(new Rect(inRect.x, y, inRect.width - 230f, 40f), refused ?? "PhobosVlf_Ready".Translate().Resolve());
+        // F9 (fault-read 16 Dec 2026): it said "Ready" with every station off the air; now it says the message waits, and why this station is off.
+        string status = refused ?? (noneOnAir
+            ? "PhobosVlf_NoneOnAir".Translate((station.OffAirReason() ?? "").Named("WHY")).Resolve()
+            : "PhobosVlf_Ready".Translate().Resolve());
+        using (new TextBlock(GameFont.Small, refused == null && !noneOnAir ? KitColours.Good : KitColours.Caution))
+            Widgets.Label(new Rect(inRect.x, y, inRect.width - 230f, 60f), status);
         var button = new Rect(inRect.xMax - 220f, inRect.yMax - 36f, 220f, 34f);
         bool pressed;
         using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
@@ -80,15 +84,43 @@ public class Dialog_VlfSend : KitDialog
         else Close();
     }
 
-    /// <summary>The message's size and, for each of the station's modes, its time on the air and whether the place it is for hears it.</summary>
-    string Reach()
+    /// <summary>The lines below, kept for a few frames while the message and its place stay the same: the timetable's choice weighs every station.</summary>
+    string? reachText;
+    bool reachNoneOnAir;
+    (int Bytes, VlfListener? To, int Frame) reachFor = (-1, null, -1000);
+
+    /// <summary>How often the lines are worked out again while nothing typed changes them, in frames (an agent default).</summary>
+    const int ReachFrames = 30;
+
+    /// <summary>
+    /// The message's size and, for each mode of the station the timetable would send it from, its time on the air and whether the place it is for
+    /// hears it (F9: until 16 Dec 2026 always this station's, though another may send it). <paramref name="noneOnAir"/> says no station is on the air.
+    /// </summary>
+    string Reach(out bool noneOnAir)
     {
-        int bytes = VlfTimetable.BytesOf(subject, words), most = RadioRulesDef.Current.vlf.mostBytes;
+        int bytes = VlfTimetable.BytesOf(subject, words), frame = Time.frameCount;
+        if (reachText == null || reachFor.Bytes != bytes || reachFor.To != to || frame - reachFor.Frame >= ReachFrames || frame < reachFor.Frame)
+        {
+            reachFor = (bytes, to, frame);
+            reachText = ReachNow(bytes, out reachNoneOnAir);
+        }
+        noneOnAir = reachNoneOnAir;
+        return reachText;
+    }
+
+    string ReachNow(int bytes, out bool noneOnAir)
+    {
+        int most = RadioRulesDef.Current.vlf.mostBytes;
         var lines = new List<string> { "PhobosVlf_Size".Translate(bytes.Named("BYTES"), most.Named("MOST")).Resolve() };
-        CompProperties_VlfStation props = station.Props;
+        var choice = VlfTimetable.WouldSend(System.Math.Max(bytes, 1), to);
+        noneOnAir = choice == null;
+        CompVlfStation from = choice?.Station ?? station;
+        if (choice is { } chosen && chosen.Station != station)
+            lines.Add("PhobosVlf_GoesFrom".Translate(chosen.Station.parent.LabelCap.Named("STATION"), chosen.Mode.LabelCap.Named("MODE")).Resolve());
+        CompProperties_VlfStation props = from.Props;
         foreach (ModeDef mode in props.modes)
         {
-            if (to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard)
+            if (to != null && LinkBudgetService.Vlf(from, to.Tile, mode) is { } heard)
             {
                 string time = VlfTimetable.AirTimeText(Physics.VlfRule.AirSeconds(System.Math.Max(bytes, 1), heard.BitsPerSecond));
                 // The Plain display never shows a decibel.

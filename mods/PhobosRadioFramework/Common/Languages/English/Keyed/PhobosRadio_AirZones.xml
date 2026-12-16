@@ -44,6 +44,7 @@
   <!-- Messages and the radio log. -->
   <PhobosAirZone_DeclaredMessage>{HOME} has declared an air defence zone. Aircraft crossing it are asked to call on guard.</PhobosAirZone_DeclaredMessage>
   <PhobosAirZone_LiftedMessage>{HOME} has lifted its air defence zone.</PhobosAirZone_LiftedMessage>
+  <PhobosAirZone_LapsedMessage>{HOME}'s air defence zone has lapsed: no radio station there works a guard band any more, so no flight's call could be heard.</PhobosAirZone_LapsedMessage>
   <PhobosAirZone_CallHeard>{HOME} took a call on guard: {FLIGHT}.</PhobosAirZone_CallHeard>
   <PhobosAirZone_ShotDown>The batteries of {HOME} fired at an aircraft that would not say who it was, and shot it down: {FLIGHT}.</PhobosAirZone_ShotDown>
   <PhobosAirZone_Missed>The batteries of {HOME} fired at an aircraft that would not say who it was, and missed: {FLIGHT}.</PhobosAirZone_Missed>

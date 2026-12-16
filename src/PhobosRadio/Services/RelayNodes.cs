@@ -436,7 +436,12 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     }
 
     /// <summary>Its generators came or went: the data ways through it are worked out again (calls read the mast afresh each time).</summary>
-    protected virtual void GeneratorsChanged() => DataWays.Forget();
+    protected virtual void GeneratorsChanged()
+    {
+        DataWays.Forget();
+        // F13 (fault-read 16 Dec 2026): what runs its beacon has changed too.
+        MastBeacons.Forget();
+    }
 
     /// <summary>What its generators give now, in watts; a radar site says what it has in all.</summary>
     public virtual float GeneratorWatts => Generators.Sum(MastGenerators.WattsOf);

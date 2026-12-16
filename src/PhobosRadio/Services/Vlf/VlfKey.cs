@@ -28,12 +28,17 @@ public static class VlfKey
     public static bool Call(CompVlfStation station, VlfItem item)
     {
         if (station.parent.Map is not { } map) return false;
+        // F7 (fault-read 16 Dec 2026): a station has one key. While someone is at it or on the way, another item goes by tape.
+        foreach (Pawn other in map.mapPawns.FreeColonistsSpawned)
+            if (other.CurJobDef == VlfKeyDefOf.PhobosRadio_VlfKey && other.CurJob.targetA.Thing == station.parent) return false;
         Pawn? best = null;
         int bestLevel = -1;
         float bestApart = float.MaxValue;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             if (pawn.Downed || pawn.InMentalState || !RadioUsers.FreeForCall(pawn, toDesk: true)) continue;
+            // F7 (fault-read 16 Dec 2026): one already on the way to a key is not taken off it for another.
+            if (pawn.CurJobDef == VlfKeyDefOf.PhobosRadio_VlfKey) continue;
             if (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) != true || pawn.WorkTagIsDisabled(WorkTags.Intellectual)) continue;
             if (!pawn.CanReach(station.parent, PathEndMode.Touch, Danger.Some)) continue;
             int level = pawn.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;

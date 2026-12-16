@@ -130,6 +130,32 @@
       "why": "It is the honest model of a home planted on another's land, and the cost is off the main thread, hourly at most.",
       "from": "docs/development/fault-read-2026-12-16.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "vlf-aerial-footprint",
+      "question": "Should the VLF stations' aerial towers become a real footprint once their paid picture lands?",
+      "context": "F8 of the fault-read of 16 Dec. The towers were drawn far bigger than the station's footprint. Now the station checks an open aerial field behind the hut (2 by 12 for the first, 6 by 16 for the great station) and goes off the air while anything is built or roofed there.",
+      "options": [
+        {
+          "id": "field",
+          "label": "Keep the open aerial field",
+          "detail": "As built now. Safe for saves, but colonists still walk through the towers."
+        },
+        {
+          "id": "footprint",
+          "label": "Make the towers a real footprint",
+          "detail": "Honest about the cells, with the paid picture; stations already built in a save may then overlap other things."
+        },
+        {
+          "id": "field-forbid",
+          "label": "Keep the field, and forbid building in it",
+          "detail": "Blueprints are refused inside the field, so nothing can be put there by mistake."
+        }
+      ],
+      "lean": "field",
+      "why": "Keep the field now and forbid building in it later: a real footprint risks overlapping buildings in saves that already have a station.",
+      "from": "docs/development/fault-read-2026-12-16.md",
+      "asked": "2026-12-16"
     }
   ]
 }

@@ -120,6 +120,12 @@ public sealed class WorldComponent_PhobosAirZones : WorldComponent
         Version++;
     }
 
+    /// <summary>Whether a flight was met already, without marking it (F10).</summary>
+    internal bool IsHandled(int flight) => Handled.Contains(flight);
+
+    /// <summary>The homes with a zone, by map id: read only. Kept clean of homes gone once an hour.</summary>
+    internal List<int> DeclaredList => declared;
+
     internal bool Handle(int flight)
     {
         if (!Handled.Add(flight)) return false;
@@ -154,6 +160,7 @@ public sealed class WorldComponent_PhobosAirZones : WorldComponent
         int now = Find.TickManager.TicksGame;
         if (now % GenDate.TicksPerHour != 0 || declared.Count == 0) return;
         declared.RemoveAll(id => !Find.Maps.Any(map => map.uniqueID == id && map.IsPlayerHome));
+        AirZones.LapseWithoutGuard(this);
         plans.RemoveAll(plan => plan.faction == null || plan.until <= now);
         AirZones.FilePlans(this, now);
         if (GameComponent_PhobosSky.Current is { } sky && handled.Count > 0)
@@ -222,7 +229,7 @@ public static class AirZones
     public static string? WhyNot(CompRadio station) =>
         station.Bands.Any(static band => band.guardMHz > 0f) ? null : "PhobosAirZone_NoGuard".Translate().Resolve();
 
-    /// <summary>Declares or lifts a home's zone, from its station (AZ1).</summary>
+    /// <summary>Declares or lifts a home's zone, from its station (AZ1). Only declaring needs a guard band (F5): lifting never does.</summary>
     public static void SetDeclared(CompRadio station, bool on)
     {
         if (WorldComponent_PhobosAirZones.Current is not { } zones || station.parent.Map is not { } map || on && WhyNot(station) != null) return;
@@ -231,6 +238,32 @@ public static class AirZones
         Messages.Message(text, station.parent, MessageTypeDefOf.NeutralEvent, historical: false);
         RadioLog.Add(RadioLogKind.World, text);
         if (Seen.Wants("radio.air-zone-declared", station.parent, on ? "on" : "off")) Seen.Note("radio.air-zone-declared", station.parent, map.Parent.LabelCap, on ? "on" : "off");
+    }
+
+    /// <summary>Whether a home has a station of the colony's that works a guard band, powered or not: what a zone stands on.</summary>
+    static bool HasGuardBand(Map map)
+    {
+        foreach (CompRadio station in CompRadio.StationsOn(map))
+            if (station.parent.Faction == Faction.OfPlayer && WhyNot(station) == null) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Once an hour (F5, fault-read 16 Dec 2026): a zone whose home no longer has any station that works a guard band lapses, with a message. With
+    /// nobody able to hear a call on guard, every friend flying in would be judged as one that said nothing, and the batteries would fire on them.
+    /// A station only without power keeps its zone: the watch already says it is not kept.
+    /// </summary>
+    internal static void LapseWithoutGuard(WorldComponent_PhobosAirZones zones)
+    {
+        foreach (Map map in Find.Maps)
+        {
+            if (!zones.Declared(map) || HasGuardBand(map)) continue;
+            zones.SetDeclared(map, false);
+            string text = "PhobosAirZone_LapsedMessage".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
+            Messages.Message(text, map.Parent, MessageTypeDefOf.NegativeEvent, historical: false);
+            RadioLog.Add(RadioLogKind.World, text);
+            if (Seen.Wants("radio.air-zone-declared", null, "lapsed")) Seen.Note("radio.air-zone-declared", null, map.Parent.LabelCap, "lapsed");
+        }
     }
 
     /// <summary>Whether the colony or a client state of its holds this tile's land (AZ2).</summary>
@@ -244,24 +277,32 @@ public static class AirZones
     static double NearestTiles(PlanetTile tile, List<int> declared)
     {
         double nearest = double.PositiveInfinity;
+        foreach (PlanetTile centre in Centres(declared)) nearest = Math.Min(nearest, WorldPlaces.TilesApart(centre, tile));
+        return nearest;
+    }
+
+    // F10 (fault-read 16 Dec 2026): the zone's centres, the declared homes and the client towns, gathered once a tick, as one radar look weighs
+    // every flight it plots against them; until then every flight walked the maps and the world's settlements again.
+    static readonly List<PlanetTile> centres = new();
+    static int centresTick = -1;
+    static int centresCount = -1;
+
+    static List<PlanetTile> Centres(List<int> declared)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now == centresTick && declared.Count == centresCount) return centres;
+        (centresTick, centresCount) = (now, declared.Count);
+        centres.Clear();
         foreach (Map map in Find.Maps)
-            if (declared.Contains(map.uniqueID)) nearest = Math.Min(nearest, WorldPlaces.TilesApart(map.Tile, tile));
+            if (declared.Contains(map.uniqueID)) centres.Add(map.Tile);
         if (GameComponent_PhobosClients.Current is { Clients.Count: > 0 } clients)
             foreach (Settlement town in Find.WorldObjects.Settlements)
-                if (clients.Of(town.Faction) != null) nearest = Math.Min(nearest, WorldPlaces.TilesApart(town.Tile, tile));
-        return nearest;
+                if (clients.Of(town.Faction) != null) centres.Add(town.Tile);
+        return centres;
     }
 
     /// <summary>Whether a tile is inside the zone (AZ2): the radar sees it already, as the caller's contact says.</summary>
     public static bool Inside(PlanetTile tile, List<int> declared) => tile.Valid && AirZoneRule.Inside(HeldByUs(tile), NearestTiles(tile, declared));
-
-    internal static List<int> DeclaredIds()
-    {
-        var ids = new List<int>();
-        foreach (Map map in Find.Maps)
-            if (Declared(map)) ids.Add(map.uniqueID);
-        return ids;
-    }
 
     /// <summary>
     /// A home's radar plots a flight of the living sky (from <see cref="RadarTracks"/>' look): the first time it is inside the zone, it calls or says nothing, and the batteries fire if
@@ -270,8 +311,9 @@ public static class AirZones
     internal static void Saw(Map map, SkyFlight flight, RadarContact contact)
     {
         if (contact.Ais || contact.AgeTicks > 0 || !flight.def.Flown || !flight.Aloft || flight.faction == null || flight.faction.IsPlayer) return;
-        if (WorldComponent_PhobosAirZones.Current is not { } zones || !zones.Declared(map)) return;
-        List<int> declared = DeclaredIds();
+        // F10 (fault-read 16 Dec 2026): a flight already met is let go before the zone's tests, and the homes' list is the zones' own, not a new one.
+        if (WorldComponent_PhobosAirZones.Current is not { } zones || !zones.Declared(map) || zones.IsHandled(flight.id)) return;
+        List<int> declared = zones.DeclaredList;
         if (!Inside(contact.Tile, declared) || !zones.Handle(flight.id)) return;
         int now = Find.TickManager.TicksGame;
         bool enemy = flight.faction.HostileTo(Faction.OfPlayer);

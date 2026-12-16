@@ -13,7 +13,7 @@ namespace Phobos.Radio.Services;
 /// <para>Which relays rebuild the signal [A, the record's "Relays" section]: a satellite repeats as it hears (a bent pipe), and so do a vehicle's
 /// or an aircraft's repeater kit and a relay that passes speech alone; a relay mast, relay post or home station that sends data on does so through
 /// its modem, which takes a whole frame in before it sends it, so it adds a frame's time. The same split the road camera's search makes.</para>
-/// <para>Cost: worked out only while a link sheet is open, from the hops it already holds: at most four sums a frame. Nothing runs in the background.</para>
+/// <para>Cost: worked out only while a link sheet is open, from the hops it already holds: at most <see cref="LinkDelay.MostHops"/> sums a frame. Nothing runs in the background.</para>
 /// </summary>
 public static class RoundTrips
 {
@@ -31,7 +31,7 @@ public static class RoundTrips
     /// <summary>A chain between world tiles, hop by hop, or null where a hop has no line.</summary>
     public static ChainDelay? Of(IReadOnlyList<WorldLinkPath> hops, RadioRulesDef rules)
     {
-        if (hops.Count == 0 || hops.Count > 8) return null;
+        if (hops.Count == 0 || hops.Count > LinkDelay.MostHops) return null;
         Span<double> metres = stackalloc double[hops.Count];
         Span<bool> rebuilds = stackalloc bool[hops.Count];
         for (int i = 0; i < hops.Count; i++)

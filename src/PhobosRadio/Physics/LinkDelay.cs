@@ -7,10 +7,14 @@ namespace Phobos.Radio.Physics;
 /// at <see cref="EmeRule.SpeedOfLight"/>; a relay that rebuilds the signal digitally takes a whole frame in before sending it on, so it adds a frame's
 /// time, and a relay that repeats as it hears (a satellite's transponder, a speech repeater) adds light time only. The sender's and the receiver's
 /// own frame time is left out: it is the same on every link, a map's included, and is no part of what the chain adds [A].
-/// <para>Cost: one sum a hop, at most four hops; asked only where the delay is shown (the link sheets), never in the background.</para>
+/// <para>Cost: one sum a hop, at most <see cref="MostHops"/> hops; asked only where the delay is shown (the link sheets), never in the background.</para>
 /// </summary>
 public static class LinkDelay
 {
+    /// <summary>The most hops a chain's delay is worked out for (fault-read 16 Dec 2026, F14: the comments said four while the code allowed eight;
+    /// eight stands, the code's figure).</summary>
+    public const int MostHops = 8;
+
     /// <summary>The time light takes over <paramref name="metres"/>, in seconds; none over no distance, and infinite where no line stands.</summary>
     public static double LightSeconds(double metres) => metres > 0 ? metres / EmeRule.SpeedOfLight : 0.0;
 

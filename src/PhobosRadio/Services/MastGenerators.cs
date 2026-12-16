@@ -90,26 +90,16 @@ public static class MastGenerators
 
     static RadioRulesDef Rules => RadioRulesDef.Current;
 
-    static string CostText() => Rules.mastWeatherStationCosts.Select(static line => line.Summary).ToCommaList(useAnd: true);
-
     /// <summary>Why a caravan cannot fit a weather station to this mast now, or null.</summary>
-    public static string? WeatherRefusal(Caravan caravan, WorldObject_PhobosRelayMast mast)
-    {
-        if (mast.WeatherStation) return "PhobosRadio_MastWeatherFittedAlready".Translate().Resolve();
-        return Rules.mastWeatherStationCosts.Any(line => Stacks.Count(CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == line.thingDef)) < line.count)
-            ? "PhobosRadio_DataRelayShort".Translate(CostText().Named("COST")).Resolve() : null;
-    }
+    public static string? WeatherRefusal(Caravan caravan, WorldObject_PhobosRelayMast mast) =>
+        MastFittings.Refusal(caravan, mast.WeatherStation, "PhobosRadio_MastWeatherFittedAlready", Rules.mastWeatherStationCosts);
 
     static void FitWeather(Caravan caravan, WorldObject_PhobosRelayMast mast)
     {
-        if (WeatherRefusal(caravan, mast) is { } why)
-        {
-            Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        foreach (ThingDefCountClass line in Rules.mastWeatherStationCosts)
-            Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == line.thingDef), line.count);
+        if (!MastFittings.Pay(caravan, WeatherRefusal(caravan, mast), Rules.mastWeatherStationCosts)) return;
         mast.FitWeatherStation();
+        // F13: the station is fed before a beacon, so a beacon there may stop.
+        MastBeacons.Forget();
         Messages.Message("PhobosRadio_MastWeatherFitted".Translate(mast.LabelCap.Named("MAST")), mast, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
@@ -117,15 +107,9 @@ public static class MastGenerators
     public static IEnumerable<Gizmo> WeatherButton(Caravan caravan, WorldObject_PhobosRelayMast mast)
     {
         if (!caravan.IsPlayerControlled || mast is WorldObject_PhobosRadarSite) yield break;
-        var fit = new Command_Action
-        {
-            defaultLabel = "PhobosRadio_MastWeatherFit".Translate(),
-            defaultDesc = "PhobosRadio_MastWeatherFitDesc".Translate(mast.LabelCap.Named("MAST"), CostText().Named("COST"), Rules.mastWeatherStationWatts.ToString("0").Named("WATTS")),
-            icon = Phobos.Framework.Kit.KitIcons.Get("Phobos/Radio/World/RelayMast"),
-            action = () => FitWeather(caravan, mast),
-        };
-        if (WeatherRefusal(caravan, mast) is { } why) fit.Disable(why);
-        yield return fit;
+        yield return MastFittings.Button("PhobosRadio_MastWeatherFit".Translate(),
+            "PhobosRadio_MastWeatherFitDesc".Translate(mast.LabelCap.Named("MAST"), MastFittings.CostText(Rules.mastWeatherStationCosts).Named("COST"),
+                Rules.mastWeatherStationWatts.ToString("0").Named("WATTS")), () => FitWeather(caravan, mast), WeatherRefusal(caravan, mast));
     }
 
     /// <summary>The mast's line about its weather station once it has one.</summary>

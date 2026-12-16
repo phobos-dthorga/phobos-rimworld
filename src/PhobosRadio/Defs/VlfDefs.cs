@@ -65,6 +65,12 @@ public class CompProperties_VlfStation : CompProperties
     /// <summary>The share of its draw it takes standing by, with fill traffic off and nothing waiting (Radio 0.497.0, VL11) [A].</summary>
     public float standbyShare = 0.1f;
 
+    /// <summary>
+    /// The ground its towers and wire stand on behind the hut, in cells across and back (fault-read 16 Dec 2026, F8): it must lie open, unbuilt and
+    /// unroofed, or the station is off the air. Drawn north of the hut, as its picture is. (0,0) for an aerial on the hut itself.
+    /// </summary>
+    public IntVec2 aerialField = IntVec2.Zero;
+
     /// <summary>Whether ice on its arrays is modelled: only where it has heaters to shed it.</summary>
     public bool Ices => deIceWatts > 0f;
 
@@ -85,6 +91,17 @@ public class CompProperties_VlfStation : CompProperties
         if (arrays < 1) yield return $"{parentDef.defName}: a VLF station needs at least one array";
         if (deIceWatts < 0f || standbyShare is < 0f or > 1f) yield return $"{parentDef.defName}: deIceWatts must not be negative, standbyShare between 0 and 1";
         if (parentDef.tickerType == TickerType.Never) yield return $"{parentDef.defName}: a VLF station needs a rare ticker to set its draw and watch its arrays";
+        if (aerialField.x < 0 || aerialField.z < 0) yield return $"{parentDef.defName}: aerialField must not be negative";
+    }
+
+    /// <summary>The cells of the aerial field behind a hut on these cells: centred across it, starting just past its far (north) edge.</summary>
+    public List<IntVec3> AerialCells(CellRect hut)
+    {
+        var cells = new List<IntVec3>(aerialField.x * aerialField.z);
+        int minX = hut.minX + (hut.Width - aerialField.x) / 2;
+        for (int z = hut.maxZ + 1; z <= hut.maxZ + aerialField.z; z++)
+            for (int x = minX; x < minX + aerialField.x; x++) cells.Add(new IntVec3(x, 0, z));
+        return cells;
     }
 }
 

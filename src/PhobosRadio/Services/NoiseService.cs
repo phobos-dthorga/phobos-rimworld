@@ -152,6 +152,12 @@ public sealed class NoiseService
     public int Signature { get; private set; }
 
     /// <summary>
+    /// The same for the jammers alone (fault-read 16 Dec 2026, F1): the radio net reads the machines' noise at each link's own ends
+    /// (<see cref="Physics.LocalNoise.Print"/>), and the jammers for the whole map, as few maps have one.
+    /// </summary>
+    public int JamSignature { get; private set; }
+
+    /// <summary>
     /// The colony's machines as noise (Radio 0.115.0; docs/development/radio-machine-noise.md, rows MN2, MN6 and MN8): every machine on a
     /// power net, and the few tagged types noisy without power, each by the owner's four layers and the depth the player chose, then
     /// merged by block and kind. Cost: one pass over the map's power nets (never every building, never GetComp), a dictionary lookup per
@@ -190,8 +196,9 @@ public sealed class NoiseService
                                   + MachineNoise.Step(level, machines.signatureStepDb) * 7 + (int)point.Kind);
         }
         counted.Clear();
-        signature = SnapshotJammers(map, signature);
-        Signature = unchecked(signature * 31 + sources.Count * 7 + jams.Count);
+        int jamSignature = SnapshotJammers(map, 17);
+        JamSignature = unchecked(jamSignature * 31 + jams.Count);
+        Signature = unchecked((signature * 31 + jamSignature) * 31 + sources.Count * 7 + jams.Count);
     }
 
     /// <summary>One machine into the snapshot, when its layer counts and it is making noise now.</summary>

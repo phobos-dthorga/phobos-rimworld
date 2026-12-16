@@ -177,6 +177,24 @@ public readonly struct LocalNoise
         _ => new(HashMw + milliwatts, ClicksMw, WhistlesMw, Math.Max(LoudestHashMw, milliwatts), LoudestClicksMw, LoudestWhistlesMw),
     };
 
+    /// <summary>
+    /// What it is as one number, each figure rounded to <paramref name="stepDb"/> (fault-read 16 Dec 2026, F1): equal for the same noise, and for
+    /// noise that swung by less than a step, so the radio net keeps a link while the machines near its ends hum on as they were.
+    /// </summary>
+    public int Print(double stepDb)
+    {
+        unchecked
+        {
+            int hash = 17;
+            hash = hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(HashMw), stepDb);
+            hash = hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(ClicksMw), stepDb);
+            hash = hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(WhistlesMw), stepDb);
+            hash = hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(LoudestHashMw), stepDb);
+            hash = hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(LoudestClicksMw), stepDb);
+            return hash * 31 + MachineNoise.Step(Decibels.MilliwattsToDbm(LoudestWhistlesMw), stepDb);
+        }
+    }
+
     /// <summary>All of it at the reference frequency, in dBm; −∞ for none.</summary>
     public double TotalDbm => Decibels.MilliwattsToDbm(HashMw + ClicksMw + WhistlesMw);
 

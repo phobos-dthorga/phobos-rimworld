@@ -13,6 +13,9 @@ public sealed class RadioEndpoint
     private static readonly List<FeedSegment> NoFeedline = new();
 
     public Thing Thing { get; }
+    /// <summary>The antenna building on its coax it is heard through, or null for its own built-in antenna (fault-read 16 Dec 2026, F2: the radio net
+    /// keeps its links by it).</summary>
+    public Thing? Antenna { get; init; }
     /// <summary>The radio behind it (Radio 0.142.0: its modems): the vehicle's own, or one of its sets'.</summary>
     public CompRadio Radio { get; }
     public IntVec3 Cell { get; }
@@ -136,13 +139,14 @@ public sealed class RadioEndpoint
     /// <summary>
     /// What this end brings to a link on the map, as one number (Radio 0.481.0; docs/development/performance-savings.md, N1): its cell and the
     /// figures of its gear that a link budget reads. The radio net keeps a link while both ends' fingerprints stay the same; a figure left out
-    /// here is still caught within the net's most kept rounds, as every kept link is worked out again by then.
+    /// here is still caught within the net's most kept rounds, as every kept link is worked out again by then. Without <paramref name="withCell"/>
+    /// (a radio that walks; fault-read 16 Dec 2026, F1) the cell is left out, and the net weighs how far it moved itself.
     /// </summary>
-    public int Fingerprint()
+    public int Fingerprint(bool withCell = true)
     {
         var hash = new System.HashCode();
         hash.Add(Thing);
-        hash.Add(Cell);
+        if (withCell) hash.Add(Cell);
         hash.Add(TransmitPowerWatts);
         hash.Add(AntennaGainDbi);
         hash.Add(AntennaHeightMetres);
@@ -154,7 +158,8 @@ public sealed class RadioEndpoint
         hash.Add(Mode);
         hash.Add(Kind);
         hash.Add(Bands.Count);
-        foreach (BandDef band in Bands) hash.Add(band);
+        // By index (fault-read 16 Dec 2026, F3): a foreach over the read-only list boxed its enumerator, once for every end of every link.
+        for (int i = 0; i < Bands.Count; i++) hash.Add(Bands[i]);
         hash.Add(Feedline.Count);
         hash.Add(Horizontal);
         hash.Add(OverheadDb);
@@ -416,6 +421,7 @@ public sealed class RadioEndpoint
             figures.HeightMetres, figures.GainDbi, feedline, antenna.parent.LabelCap,
             path.Amplifiers)
         {
+            Antenna = antenna.parent,
             Horizontal = figures.Horizontal, GainByBand = GainsByBand(figures, bands), OverheadDb = figures.OverheadDb,
             MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline, figures.TunerAtAntenna), AntennaNoiseExtraDb = figures.NoiseExtraDb,
             LinkBeam = antenna.parent.TryGetComp<CompLinkBeam>() is { Works: true } aimed ? aimed : null,

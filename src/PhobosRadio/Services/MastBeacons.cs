@@ -61,27 +61,22 @@ public static class MastBeacons
 
     // ---- Fitting it ----
 
-    static string CostText() => Rules.mastBeaconCosts.Select(static line => line.Summary).ToCommaList(useAnd: true);
+    /// <summary>
+    /// The beacons that run are found again at the next ask (F13, fault-read 16 Dec 2026): a beacon fitted, a weather station fitted before it, or
+    /// generators left or taken back. Until then only fitting a beacon did this, so for up to an hour a caravan could be lost, or sure of its way,
+    /// against the beacon's real state.
+    /// </summary>
+    public static void Forget() => running.Empty();
 
     /// <summary>Why a caravan cannot fit a beacon to this mast now, or null.</summary>
-    public static string? Refusal(Caravan caravan, WorldObject_PhobosRelayMast mast)
-    {
-        if (mast.Beacon) return "PhobosRadio_MastBeaconFittedAlready".Translate().Resolve();
-        return Rules.mastBeaconCosts.Any(line => Stacks.Count(CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == line.thingDef)) < line.count)
-            ? "PhobosRadio_DataRelayShort".Translate(CostText().Named("COST")).Resolve() : null;
-    }
+    public static string? Refusal(Caravan caravan, WorldObject_PhobosRelayMast mast) =>
+        MastFittings.Refusal(caravan, mast.Beacon, "PhobosRadio_MastBeaconFittedAlready", Rules.mastBeaconCosts);
 
     static void Fit(Caravan caravan, WorldObject_PhobosRelayMast mast)
     {
-        if (Refusal(caravan, mast) is { } why)
-        {
-            Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        foreach (ThingDefCountClass line in Rules.mastBeaconCosts)
-            Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == line.thingDef), line.count);
+        if (!MastFittings.Pay(caravan, Refusal(caravan, mast), Rules.mastBeaconCosts)) return;
         mast.FitBeacon();
-        running.Empty();
+        Forget();
         Messages.Message("PhobosRadio_MastBeaconFitted".Translate(mast.LabelCap.Named("MAST")), mast, MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mast-beacon", null, "fitted")) Seen.Note("radio.mast-beacon", null, mast.LabelCap, "fitted");
     }
@@ -91,15 +86,9 @@ public static class MastBeacons
     {
         // Hidden at a radar site: its generators run the radar, and it offers no beacon (a state the thing is not in, as the weather station).
         if (!caravan.IsPlayerControlled || mast is WorldObject_PhobosRadarSite) yield break;
-        var fit = new Command_Action
-        {
-            defaultLabel = "PhobosRadio_MastBeaconFit".Translate(),
-            defaultDesc = "PhobosRadio_MastBeaconFitDesc".Translate(mast.LabelCap.Named("MAST"), CostText().Named("COST"), Rules.mastBeaconWatts.ToString("0").Named("WATTS")),
-            icon = Phobos.Framework.Kit.KitIcons.Get("Phobos/Radio/World/RelayMast"),
-            action = () => Fit(caravan, mast),
-        };
-        if (Refusal(caravan, mast) is { } why) fit.Disable(why);
-        yield return fit;
+        yield return MastFittings.Button("PhobosRadio_MastBeaconFit".Translate(),
+            "PhobosRadio_MastBeaconFitDesc".Translate(mast.LabelCap.Named("MAST"), MastFittings.CostText(Rules.mastBeaconCosts).Named("COST"),
+                Rules.mastBeaconWatts.ToString("0").Named("WATTS")), () => Fit(caravan, mast), Refusal(caravan, mast));
     }
 
     /// <summary>The mast's line about its beacon once it has one.</summary>

@@ -118,7 +118,11 @@ public sealed class RadioNet : MapComponent
     private readonly RadioNetSounds sounds = new();
     /// <summary>Each served radio's station, its kind (its index in the ledger) and its place among that station's radios of the kind.</summary>
     private readonly Dictionary<Thing, (Thing station, int kind, int place)> placeOf = new();
-    private readonly Dictionary<Thing, StationChannels> channelsOf = new();
+    private Dictionary<Thing, StationChannels> channelsOf = new();
+    /// <summary>The ledger the round before (F6), read while a round gathers its radios; never saved.</summary>
+    private Dictionary<Thing, StationChannels> lastChannels = new();
+    /// <summary>Whether a round is gathering its radios now, with this round's ledger still empty (F6).</summary>
+    private bool collecting;
     private int nextRecomputeTick = -1;
     private bool dirty = true;
     private bool unpoweredStation;
@@ -126,26 +130,41 @@ public sealed class RadioNet : MapComponent
     /// <summary>
     /// One link kept between rounds (Radio 0.481.0; docs/development/performance-savings.md, N1 and N2): what it was worked out from, as one
     /// number, and the round it was worked out in. When its ends have moved or changed it is kept as it was and queued, with the ends as they
-    /// are now, to be worked out again within the net's budget a tick.
+    /// are now, to be worked out again within the net's budget.
+    /// <para>Since the fault-read of 16 Dec 2026 (F1) it also keeps where its ends were, the machines' noise there, and the map's change stamp it
+    /// has seen: a wall, a roof or a machine elsewhere on the map leaves it be, and only a change on its own line or at its own ends queues it.</para>
     /// </summary>
     private sealed class KeptLink
     {
         public LinkEvaluation? Link;
         public int Print;
         public int Round;
+        /// <summary>The round it was last met in: one not met in a round has lost a radio or an antenna, and leaves the queue.</summary>
+        public int Met;
+        /// <summary>The last wall, door, rock or roof change on the map it has seen (<see cref="RadioCoverage.Stamp()"/>).</summary>
+        public int Stamp;
+        public IntVec3 CellA, CellB;
+        public int NoiseA, NoiseB;
         public bool Queued;
         public RadioEndpoint? NextA, NextB;
         public int NextPrint;
     }
 
-    /// <summary>The links kept, by the radio, the station and which of its antennas; those met this round, which take their place at its end.</summary>
-    private Dictionary<(Thing Radio, Thing Station, int End), KeptLink> kept = new(), keptNow = new();
-    /// <summary>The kept links waiting to be worked out again, oldest first; emptied at each round, which queues again what is still waiting.</summary>
+    /// <summary>The links kept, by the radio, the station and the antenna it is heard through (the station for its own; F2: an index into its
+    /// antennas could name another antenna once one was built or taken down); those met this round, which take their place at its end.</summary>
+    private Dictionary<(Thing Radio, Thing Station, Thing End), KeptLink> kept = new(), keptNow = new();
+    /// <summary>
+    /// The kept links waiting to be worked out again, oldest first. Since the fault-read of 16 Dec 2026 (F2) it is kept from round to round, so a link
+    /// queued long ago is served before one queued now; until then it was rebuilt each round in the same order and served from its head, so with
+    /// more waiting than the budget allowed, the links at its tail were never reached.
+    /// </summary>
     private readonly List<KeptLink> toRefresh = new();
     private int refreshAt;
     private int round;
-    /// <summary>What every link on the map was worked out against this round: the map's walls, roofs, coax and upgrades, the noise, the scale.</summary>
+    /// <summary>What every link on the map was worked out against this round: the radio gear's changes, the jammers, the scale and the rules
+    /// (F1: no longer every wall, roof and machine on the map, which each link now weighs on its own line and at its own ends).</summary>
     private int mapPrint;
+    private RadioCoverage? coverage;
     private readonly System.Diagnostics.Stopwatch budgetWatch = new();
 
     public RadioNet(Map map) : base(map) { }
@@ -205,40 +224,63 @@ public sealed class RadioNet : MapComponent
     private void Refresh()
     {
         var rules = RadioRulesDef.Current;
+        // Fault-read of 16 Dec 2026 (F1): from one pool for every map, so the net spends at most its figure a second, not its figure every tick.
+        double allowed = RadioNetBudget.Allowance(rules);
+        if (allowed <= 0) return;
         var metresPerCell = RadioMod.Settings.metresPerCell;
+        int worked = 0;
         budgetWatch.Restart();
-        while (refreshAt < toRefresh.Count && budgetWatch.Elapsed.TotalMilliseconds < rules.netBudgetMsPerTick)
+        while (refreshAt < toRefresh.Count && budgetWatch.Elapsed.TotalMilliseconds < allowed)
         {
             var link = toRefresh[refreshAt++];
             link.Queued = false;
             if (link.NextA is not { } a || link.NextB is not { } b || a.Thing.Destroyed || b.Thing.Destroyed) continue;
-            link.Link = LinkBudgetService.Evaluate(map, a, b, noise, rules, metresPerCell);
-            (link.Print, link.Round, link.NextA, link.NextB) = (link.NextPrint, round, null, null);
+            Work(link, a, b, link.NextPrint, rules, metresPerCell);
+            worked++;
         }
+        RadioNetBudget.Spent(budgetWatch.Elapsed.TotalMilliseconds, worked, rules);
     }
 
-    /// <summary>
-    /// The link between a radio and one antenna of a station this round (Radio 0.481.0, N1 to N3): kept while both ends and the map are as they
-    /// were and it is younger than the rules' most kept rounds; else worked out now while the round's budget lasts, or kept as it was and queued.
-    /// A link never worked out (a radio or a station new to the net) is worked out now, whatever the budget.
-    /// </summary>
-    private LinkEvaluation? LinkOf(RadioEndpoint radio, CompRadio station, int end, RadioEndpoint stationEnd, RadioRulesDef rules, float metresPerCell)
+    /// <summary>Works a kept link out now, from these ends, and notes what it was worked out from.</summary>
+    private void Work(KeptLink link, RadioEndpoint a, RadioEndpoint b, int print, RadioRulesDef rules, float metresPerCell)
     {
-        var key = (radio.Thing, station.parent, end);
-        int print = System.HashCode.Combine(radio.Fingerprint(), stationEnd.Fingerprint(), mapPrint);
+        link.Link = LinkBudgetService.Evaluate(map, a, b, noise, rules, metresPerCell);
+        (link.Print, link.Round, link.Stamp, link.CellA, link.CellB) = (print, round, Coverage.Stamp(), a.Cell, b.Cell);
+        (link.NoiseA, link.NoiseB) = (NoisePrint(a.Cell, metresPerCell), NoisePrint(b.Cell, metresPerCell));
+        (link.NextA, link.NextB) = (null, null);
+    }
+
+    private RadioCoverage Coverage => coverage ??= RadioCoverage.For(map);
+
+    /// <summary>The machines' noise at a cell from this round's snapshot, as one number rounded to the noise rules' step (F1).</summary>
+    private int NoisePrint(IntVec3 cell, float metresPerCell) =>
+        noise.LocalNoiseAtAntenna(cell, metresPerCell).Print(RadioMachineNoiseDef.Current.signatureStepDb);
+
+    /// <summary>
+    /// The link between a radio and one antenna of a station this round (Radio 0.481.0, N1 to N3): kept while it is still good (<see cref="StillGood"/>);
+    /// else kept as it was and queued, oldest first, to be worked out within the net's budget (F2: until 16 Dec 2026 a round worked out what it met
+    /// first while its budget lasted, so the same links always went first). A link never worked out (a radio or a station new to the net) is worked
+    /// out now, whatever the budget. <paramref name="radioPrint"/> and <paramref name="endPrint"/> are the ends' fingerprints, worked out once a round
+    /// for each end (F3), and <paramref name="walker"/> says whether the radio moves about with someone.
+    /// </summary>
+    private LinkEvaluation? LinkOf(RadioEndpoint radio, int radioPrint, Pawn? walker, CompRadio station, RadioEndpoint stationEnd, int endPrint,
+        RadioRulesDef rules, float metresPerCell)
+    {
+        var key = (radio.Thing, station.parent, stationEnd.Antenna ?? station.parent);
+        int print = System.HashCode.Combine(radioPrint, endPrint, mapPrint);
         if (!kept.TryGetValue(key, out var link))
         {
-            link = new KeptLink { Link = LinkBudgetService.Evaluate(map, radio, stationEnd, noise, rules, metresPerCell), Print = print, Round = round };
+            link = new KeptLink();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            Work(link, radio, stationEnd, print, rules, metresPerCell);
+            RadioNetBudget.Spent(clock.Elapsed.TotalMilliseconds, 0, rules);
             keptNow[key] = link;
+            link.Met = round;
             return link.Link;
         }
         keptNow[key] = link;
-        if (link.Print == print && round - link.Round < rules.netMostKeptRounds) return link.Link;
-        if (budgetWatch.Elapsed.TotalMilliseconds < rules.netBudgetMsPerTick)
-        {
-            (link.Link, link.Print, link.Round) = (LinkBudgetService.Evaluate(map, radio, stationEnd, noise, rules, metresPerCell), print, round);
-            return link.Link;
-        }
+        link.Met = round;
+        if (StillGood(link, radio, stationEnd, print, walker, rules, metresPerCell)) return link.Link;
         (link.NextA, link.NextB, link.NextPrint) = (radio, stationEnd, print);
         if (!link.Queued)
         {
@@ -246,6 +288,28 @@ public sealed class RadioNet : MapComponent
             toRefresh.Add(link);
         }
         return link.Link;
+    }
+
+    /// <summary>
+    /// Whether a kept link stands this round (F1): its ends' gear and the map's radio gear are as they were, it is younger than the rules' most kept
+    /// rounds, no wall, door, rock or roof changed on its own line, the machines' noise at its ends is as it was, and its radio has not moved; or, for
+    /// a radio someone carries, has moved too little to change what the link buys (<see cref="KeptLinkRule"/>) and is not under another roof. A
+    /// radio the player has selected is worked out as it moves, so its drawn line follows it.
+    /// </summary>
+    private bool StillGood(KeptLink link, RadioEndpoint radio, RadioEndpoint stationEnd, int print, Pawn? walker, RadioRulesDef rules, float metresPerCell)
+    {
+        if (link.Print != print || round - link.Round >= rules.netMostKeptRounds || link.NextA != null) return false;
+        if (stationEnd.Cell != link.CellB) return false;
+        if (Coverage.ChangedOnLine(link.CellA, link.CellB, link.Stamp)) return false;
+        // Nothing on its line changed: it has seen every change so far, and the next round need walk its line only after a new one.
+        link.Stamp = Coverage.Stamp();
+        if (NoisePrint(link.CellA, metresPerCell) != link.NoiseA || NoisePrint(link.CellB, metresPerCell) != link.NoiseB) return false;
+        if (radio.Cell == link.CellA) return true;
+        if (walker == null || Find.Selector.IsSelected(walker)) return false;
+        if (!radio.Cell.InBounds(map) || map.roofGrid.RoofAt(radio.Cell) != map.roofGrid.RoofAt(link.CellA)) return false;
+        if (link.Link is not { } known) return true;
+        return KeptLinkRule.Keeps(radio.Cell.DistanceToSquared(link.CellA), link.CellA.DistanceTo(link.CellB), known.MarginDb, rules.MarginBands,
+            rules.netWalkerSlackShare, rules.netEdgeDb);
     }
 
     public override void MapRemoved()
@@ -414,7 +478,27 @@ public sealed class RadioNet : MapComponent
     {
         // Radio 0.467.0: a desktop's call takes a channel of the station it goes out through.
         if (NetworkDesks.IsDesktop(desk)) desk = NetworkDesks.StationFor(desk);
-        return !channelsOf.ContainsKey(desk) || ChannelsOf(desk).Of(ChannelKindDef.LocalVoice).Room > 0;
+        // F6: while a round gathers its radios its own ledger is still empty, so the round before's is read.
+        if (!collecting) EnsureFresh();
+        var ledger = collecting ? lastChannels : channelsOf;
+        return !ledger.TryGetValue(desk, out var channels) || channels.Of(ChannelKindDef.LocalVoice).Room > 0;
+    }
+
+    /// <summary>
+    /// The station a call at a desk goes out through this round (F6): the desk itself for a station; for a desktop, the station that served this
+    /// caller's call the round before while it is still one of its ways out, so a call keeps its channel; else the first with room by the last
+    /// ledger (<see cref="NetworkDesks.StationFor"/>).
+    /// </summary>
+    private Thing DeskStation(Thing desk, Pawn caller)
+    {
+        if (!NetworkDesks.IsDesktop(desk)) return desk;
+        if (held.TryGetValue(caller.thingIDNumber, out int heldAt))
+        {
+            IReadOnlyList<Thing> ways = NetworkDesks.WaysOut(desk);
+            for (int i = 0; i < ways.Count; i++)
+                if (ways[i].thingIDNumber == heldAt) return ways[i];
+        }
+        return NetworkDesks.StationFor(desk);
     }
 
     public StationChannels ChannelsOf(Thing station)
@@ -604,69 +688,103 @@ public sealed class RadioNet : MapComponent
         dirty = false;
         version++;
         nextRecomputeTick = Find.TickManager.TicksGame + rules.recomputeIntervalTicks;
+        // Fault-read of 16 Dec 2026 (F6): last round's ledger is kept while the radios are gathered, so a desktop's call chooses among its stations
+        // by the channels they really had, not by a ledger just emptied, where every station seemed to have room.
+        (lastChannels, channelsOf) = (channelsOf, lastChannels);
         Clear();
         noise.Snapshot(map, rules);
-        // Radio 0.481.0: what the queue did not reach is queued again below, with its ends as they are now.
-        foreach (var waiting in toRefresh) waiting.Queued = false;
-        toRefresh.Clear();
+        // F1: what the queue left as the round closes, for a recording; F2: what it did not reach stays at its head, oldest first, and is served
+        // before anything queued from now on.
+        RadioNetBudget.RoundClosed(toRefresh.Count - refreshAt);
+        toRefresh.RemoveRange(0, refreshAt);
         refreshAt = 0;
         round++;
-        budgetWatch.Restart();
         CollectStations();
         // Before the check below, so a vehicle's radio still shows "no station" (Radio 0.10.0).
-        CollectMobileRadios();
+        collecting = true;
+        try
+        {
+            CollectMobileRadios();
+        }
+        finally
+        {
+            collecting = false;
+        }
         CollectTurretRadios();
         if (stations.Count == 0)
         {
+            foreach (var waiting in toRefresh) waiting.Queued = false;
+            toRefresh.Clear();
             sounds.Heard(this, map, servedOn);
             return;
         }
 
         var metresPerCell = RadioMod.Settings.metresPerCell;
-        mapPrint = System.HashCode.Combine(RadioCoverage.For(map).ChangeCount, noise.Signature, metresPerCell, rules);
-        // Radio 0.189.1: each radio's own end is worked out once and weighed against every station, not once for each of them.
-        var mobileEnds = new List<(RadioEndpoint end, Pawn wearer)>(mobileRadios.Count);
-        foreach (var (handheld, wearer) in mobileRadios) mobileEnds.Add((RadioEndpoint.BuiltIn(handheld.parent, wearer.Position, handheld), wearer));
-        var fixedEnds = new List<RadioEndpoint>(fixedRadios.Count);
-        foreach (var fixedRadio in fixedRadios) fixedEnds.Add(RadioEndpoint.BuiltIn(fixedRadio.parent, fixedRadio.parent.Position, fixedRadio));
+        // F1: no longer the map's whole change count and noise, which changed with any wall, frame, roof or machine anywhere: those are weighed
+        // link by link (StillGood). What is left is what every link reads alike.
+        mapPrint = System.HashCode.Combine(Coverage.GearChanges, noise.JamSignature, metresPerCell, rules);
+        // Radio 0.189.1: each radio's own end is worked out once and weighed against every station, not once for each of them. F3: so is its
+        // fingerprint, and each station end's below: until 16 Dec 2026 both were worked out again for every pair.
+        var mobileEnds = new List<(RadioEndpoint end, Pawn wearer, int print)>(mobileRadios.Count);
+        foreach (var (handheld, wearer) in mobileRadios)
+        {
+            var end = RadioEndpoint.BuiltIn(handheld.parent, wearer.Position, handheld);
+            mobileEnds.Add((end, wearer, end.Fingerprint(withCell: false)));
+        }
+        var fixedEnds = new List<(RadioEndpoint end, int print)>(fixedRadios.Count);
+        foreach (var fixedRadio in fixedRadios)
+        {
+            var end = RadioEndpoint.BuiltIn(fixedRadio.parent, fixedRadio.parent.Position, fixedRadio);
+            fixedEnds.Add((end, end.Fingerprint()));
+        }
+        var endPrints = new List<int>();
         foreach (var station in stations)
         {
             var stationEnds = StationEndpoints(station, metresPerCell);
-            foreach (var (handheldEnd, wearer) in mobileEnds)
+            endPrints.Clear();
+            for (int end = 0; end < stationEnds.Count; end++) endPrints.Add(stationEnds[end].Fingerprint());
+            foreach (var (handheldEnd, wearer, print) in mobileEnds)
             {
-                LinkEvaluation? link = null;
-                for (int end = 0; end < stationEnds.Count; end++)
-                {
-                    var candidate = LinkOf(handheldEnd, station, end, stationEnds[end], rules, metresPerCell);
-                    if (candidate != null && (link == null || candidate.MarginDb > link.MarginDb)) link = candidate;
-                }
-                if (link == null) continue;
+                if (BestOf(handheldEnd, print, wearer, station, stationEnds, endPrints, rules, metresPerCell) is not { } link) continue;
                 pairs.Add(link);
                 if (!bestByPawn.TryGetValue(wearer, out var best) || link.MarginDb > best.MarginDb) bestByPawn[wearer] = link;
             }
             // Base turrets' own radios (Radio 0.20.0): fixed, so each is one more link per station, worked out as a hand-held's.
-            foreach (var fixedEnd in fixedEnds)
-            {
-                LinkEvaluation? link = null;
-                for (int end = 0; end < stationEnds.Count; end++)
-                {
-                    var candidate = LinkOf(fixedEnd, station, end, stationEnds[end], rules, metresPerCell);
-                    if (candidate != null && (link == null || candidate.MarginDb > link.MarginDb)) link = candidate;
-                }
-                if (link == null) continue;
-                pairs.Add(link);
-            }
+            foreach (var (fixedEnd, print) in fixedEnds)
+                if (BestOf(fixedEnd, print, null, station, stationEnds, endPrints, rules, metresPerCell) is { } link) pairs.Add(link);
             // Radio 0.137.0: every antenna on its coax, not only the one its best link here uses: a call afar may use another.
             antennasByStation[station.parent] = AntennasOf(stationEnds);
         }
-        // Only the links met this round are kept: a radio or an antenna gone takes its links with it.
+        // Only the links met this round are kept: a radio or an antenna gone takes its links with it, and leaves the queue (F2).
         (kept, keptNow) = (keptNow, kept);
         keptNow.Clear();
+        int at = 0;
+        for (int i = 0; i < toRefresh.Count; i++)
+        {
+            var waiting = toRefresh[i];
+            if (waiting.Met == round) toRefresh[at++] = waiting;
+            else waiting.Queued = false;
+        }
+        toRefresh.RemoveRange(at, toRefresh.Count - at);
         if (noise.JammerCount > 0) NoteJammedLinks();
         ServeFromChannels(rules);
         ServeTurrets(rules);
         // Radio 0.30.0: the squelch of each radio newly in touch, and a station's knob as it moves a radio, from this recompute's changes.
         sounds.Heard(this, map, servedOn);
+    }
+
+    /// <summary>A radio's best link with a station, over every antenna it can use: the one with the most to spare, or null where none shares a band.
+    /// The one loop the hand-helds, the vehicles and the turrets share (F12).</summary>
+    private LinkEvaluation? BestOf(RadioEndpoint radio, int radioPrint, Pawn? walker, CompRadio station, List<RadioEndpoint> stationEnds, List<int> endPrints,
+        RadioRulesDef rules, float metresPerCell)
+    {
+        LinkEvaluation? link = null;
+        for (int end = 0; end < stationEnds.Count; end++)
+        {
+            var candidate = LinkOf(radio, radioPrint, walker, station, stationEnds[end], endPrints[end], rules, metresPerCell);
+            if (candidate != null && (link == null || candidate.MarginDb > link.MarginDb)) link = candidate;
+        }
+        return link;
     }
 
     /// <summary>
@@ -1018,7 +1136,7 @@ public sealed class RadioNet : MapComponent
             // Radio 0.467.0: one at a desktop asks the station its network goes out through.
             if (pawn.jobs?.curDriver is IRadioDeskCall { CallingFrom: { } desk })
             {
-                Thing through = NetworkDesks.StationFor(desk);
+                Thing through = DeskStation(desk, pawn);
                 if (through != desk) NetworkDesks.NoteUse(desk, through, "call");
                 deskCalls.Add((pawn, through));
             }

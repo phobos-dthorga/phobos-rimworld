@@ -773,6 +773,7 @@
     "2615": ["radio.vlf-flare"],
     "2617": [{"key": "radio.vlf-keyed", "expect": {"wpm": ">= 15"}}],
     "2618": [{"key": "radio.vlf-whistlers", "variant": "home"}],
+    "2619": ["radio.vlf-aerial"],
     "2616": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMsk", "detail": "broadcast", "expect": {"seconds": "> 0"}}],
     "2625": {"parts": {"loaded while shut": [{"key": "bridges.sent", "variant": "Shut"}], "the list is done": ["bridges.hatch-loaded"], "set down on opening": [{"key": "bridges.unstowed", "expect": {"stacks": "> 0"}}]}},
     "2626": ["bridges.trunk-sent"],

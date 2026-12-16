@@ -14,6 +14,8 @@
   <PhobosVlf_OffBroken>it has broken down.</PhobosVlf_OffBroken>
   <PhobosVlf_OffSwitched>it is switched off.</PhobosVlf_OffSwitched>
   <PhobosVlf_OffPower>it has no power.</PhobosVlf_OffPower>
+  <PhobosVlf_OffAerial>its aerial field behind it is not clear: {COUNT} of its {TOTAL} cells are built on or roofed over. The towers and wire need open ground.</PhobosVlf_OffAerial>
+  <PhobosVlf_AerialOffMap>Its aerial field behind it would run off the map.</PhobosVlf_AerialOffMap>
   <PhobosVlf_OffIce>ice has put every one of its arrays out of use; it is heating them clear.</PhobosVlf_OffIce>
 
   <!-- The button and the window. -->
@@ -31,6 +33,8 @@
   <PhobosVlf_Spare> ({DB} dB)</PhobosVlf_Spare>
   <PhobosVlf_TimeOnAir>{MODE}: {TIME} on the air.</PhobosVlf_TimeOnAir>
   <PhobosVlf_Ready>Ready to go on the timetable.</PhobosVlf_Ready>
+  <PhobosVlf_NoneOnAir>None of your VLF stations is on the air now, so it will wait on the timetable until one is. This one: {WHY}</PhobosVlf_NoneOnAir>
+  <PhobosVlf_GoesFrom>It would go out from {STATION}, by {MODE}.</PhobosVlf_GoesFrom>
   <PhobosVlf_SendButton>Put it on the timetable</PhobosVlf_SendButton>
   <PhobosVlf_Seconds>{COUNT} seconds</PhobosVlf_Seconds>
   <PhobosVlf_Minutes>{COUNT} minutes</PhobosVlf_Minutes>

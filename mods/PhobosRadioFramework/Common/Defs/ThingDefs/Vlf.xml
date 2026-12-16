@@ -107,8 +107,12 @@
     <blockWind>true</blockWind>
     <fillPercent>0.75</fillPercent>
     <canOverlapZones>false</canOverlapZones>
-    <rotatable>true</rotatable>
+    <!-- Fault-read of 16 Dec 2026 (F8): its picture has no turned form, so the rotate button changed nothing; it is not rotatable until one exists. -->
+    <rotatable>false</rotatable>
     <size>(2,2)</size>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_VlfAerial</li>
+    </placeWorkers>
     <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>700</MaxHitPoints>
@@ -147,6 +151,9 @@
         </modes>
         <!-- Radio 0.498.0, the owner's card vl-morse-key: a colonist at the key when one is free, tape otherwise. -->
         <keyed>true</keyed>
+        <!-- Fault-read of 16 Dec 2026 (F8): the line of towers behind the hut, where the picture draws them, 2 cells across and 12 back [A: from the
+             picture's drawn size; the real Grimeton line is far longer]. It must lie open, unbuilt and unroofed, or the station is off the air. -->
+        <aerialField>(2,12)</aerialField>
       </li>
     </comps>
   </ThingDef>
@@ -202,6 +209,9 @@
     <canOverlapZones>false</canOverlapZones>
     <rotatable>false</rotatable>
     <size>(4,4)</size>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_VlfAerial</li>
+    </placeWorkers>
     <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>2000</MaxHitPoints>
@@ -240,6 +250,9 @@
         </modes>
         <arrays>2</arrays>
         <deIceWatts>32000</deIceWatts>
+        <!-- Fault-read of 16 Dec 2026 (F8): its masts and wire behind the hall, where the picture draws them, 6 cells across and 16 back [A: from the
+             stand-in picture's drawn size; the real Cutler field is kilometres wide]. It must lie open, or the station is off the air. -->
+        <aerialField>(6,16)</aerialField>
       </li>
     </comps>
   </ThingDef>

@@ -176,6 +176,12 @@
          link worked out again at least every so many rounds. -->
     <netBudgetMsPerTick>0.5</netBudgetMsPerTick>
     <netMostKeptRounds>10</netMostKeptRounds>
+    <!-- Fault-read of 16 Dec 2026, F1 (authored): the nets of every map together spend at most this many milliseconds a game second on those links
+         (netBudgetMsPerTick is then the most in one tick); a moving radio's link is kept while it has moved less than this share of the link's
+         length, and its margin sits this many dB beyond what the move could change from a threshold. -->
+    <netBudgetMsPerSecond>5</netBudgetMsPerSecond>
+    <netWalkerSlackShare>0.2</netWalkerSlackShare>
+    <netEdgeDb>1</netEdgeDb>
     <!-- Advice by radio (Radio 0.23.0). The shares of the skill gap closed are the owner's card of 26 Nov 2026 ("Half": a half on a workable
          or clean link, a quarter on a marginal one); the work speed while talked through and the intervals are agent defaults, authored. -->
     <adviceShareSolid>0.5</adviceShareSolid>

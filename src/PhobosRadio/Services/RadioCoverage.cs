@@ -184,17 +184,102 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
     private void OnBuilding(Building building)
     {
         var def = building.def;
-        if (def.IsEdifice() || def.HasModExtension<RadioCoaxExtension>() || def.HasComp(typeof(CompFeedlinePort))) changes++;
+        bool edifice = def.IsEdifice();
+        bool gear = def.HasModExtension<RadioCoaxExtension>() || def.HasComp(typeof(CompFeedlinePort));
+        if (!edifice && !gear) return;
+        changes++;
+        if (gear) gearChanges++;
+        if (edifice) Stamp(building.OccupiedRect());
     }
 
-    private void OnRoof(IntVec3 cell) => changes++;
+    private void OnRoof(IntVec3 cell)
+    {
+        changes++;
+        Stamp(CellRect.SingleCell(cell));
+    }
 
     /// <summary>Cells revealed from fog are painted at the next pass (fault-read 25 Nov 2026, F4); counted apart, as the cover map does not
     /// care what the player can see.</summary>
     private void OnFog(IntVec3 cell, bool fogged) => fogChanges++;
 
     /// <summary>Something the picture is drawn from changed with no map event: an upgrade fitted or taken off (Radio 0.4.0).</summary>
-    public void NotifyChanged() => changes++;
+    public void NotifyChanged()
+    {
+        changes++;
+        gearChanges++;
+    }
+
+    // ---- Where on the map things changed (fault-read 16 Dec 2026, F1) ----
+    // The radio net used to work every link out again after any wall, frame or roof anywhere on the map. It now asks only whether something
+    // changed on a link's own line, by blocks of the map: each block keeps the stamp of the last change in it.
+
+    /// <summary>The side of a block of the map whose changes are counted together, in cells (an agent default: small enough that a wall built
+    /// across the colony touches few links, large enough that a long link's line crosses few blocks).</summary>
+    public const int BlockCells = 8;
+
+    private int[]? blockStamps;
+    private int blocksWide;
+    private int stamp;
+    private int gearChanges;
+
+    /// <summary>
+    /// How many times the radio gear on this map has changed with no wall or roof to place it: coax or an antenna port built or gone, an upgrade
+    /// fitted or taken off. Every link reads it, as a station's figures follow from its whole feedline; asking starts the counting.
+    /// </summary>
+    public int GearChanges
+    {
+        get
+        {
+            Listen();
+            return gearChanges;
+        }
+    }
+
+    /// <summary>The stamp of the last wall, door, rock or roof change anywhere on this map: a link that saw this stamp has seen every change.</summary>
+    public int Stamp()
+    {
+        Listen();
+        return stamp;
+    }
+
+    private void Stamp(CellRect rect)
+    {
+        stamp++;
+        int[] stamps = BlockStamps();
+        rect = rect.ClipInsideMap(map);
+        for (int z = rect.minZ / BlockCells; z <= rect.maxZ / BlockCells; z++)
+            for (int x = rect.minX / BlockCells; x <= rect.maxX / BlockCells; x++)
+                stamps[z * blocksWide + x] = stamp;
+    }
+
+    private int[] BlockStamps()
+    {
+        if (blockStamps != null) return blockStamps;
+        blocksWide = (map.Size.x + BlockCells - 1) / BlockCells;
+        int blocksHigh = (map.Size.z + BlockCells - 1) / BlockCells;
+        return blockStamps = new int[blocksWide * blocksHigh];
+    }
+
+    /// <summary>
+    /// Whether a wall, door, rock or roof changed after <paramref name="since"/> anywhere along the game's straight line between two cells, the cells
+    /// themselves included (their roofs): the line <see cref="ObstructionService.Walk"/> takes, by its blocks.
+    /// <para>Cost: nothing when nothing changed anywhere since; otherwise one look a cell of the line, the shared list the game keeps reused.</para>
+    /// </summary>
+    public bool ChangedOnLine(IntVec3 a, IntVec3 b, int since)
+    {
+        if (Stamp() <= since) return false;
+        int[] stamps = BlockStamps();
+        int last = -1;
+        foreach (IntVec3 cell in GenSight.BresenhamCellsBetween(a, b))
+        {
+            if (!cell.InBounds(map)) continue;
+            int block = cell.z / BlockCells * blocksWide + cell.x / BlockCells;
+            if (block == last) continue;
+            last = block;
+            if (stamps[block] > since) return true;
+        }
+        return false;
+    }
 
     /// <summary>
     /// How many times something a contact can see has changed on this map: a wall, a door, rock, coax or an antenna port built or gone, a

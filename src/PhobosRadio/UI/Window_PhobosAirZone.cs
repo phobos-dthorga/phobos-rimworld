@@ -57,7 +57,8 @@ public sealed class Window_PhobosAirZone : KitPanel
                 if (Seen.Wants("radio.air-zone-window", station.parent)) Seen.Note("radio.air-zone-window", station.parent);
             },
         };
-        if (AirZones.WhyNot(station) is { } why) button.Disable(why);
+        // F5 (fault-read 16 Dec 2026): only declaring needs a guard band. A home whose zone stands must always be able to open the window and lift it.
+        if (station.parent.Map is { } map && !AirZones.Declared(map) && AirZones.WhyNot(station) is { } why) button.Disable(why);
         return button;
     }
 
@@ -70,7 +71,7 @@ public sealed class Window_PhobosAirZone : KitPanel
         }
         bool declared = zones.Declared(map);
         var switchRect = new Rect(body.x, body.y, SwitchWidth, SwitchHeight);
-        if (AirZones.WhyNot(station) is { } why) KitRows.Unusable(switchRect, "PhobosAirZone_Declare".Translate(), why);
+        if (!declared && AirZones.WhyNot(station) is { } why) KitRows.Unusable(switchRect, "PhobosAirZone_Declare".Translate(), why);
         else if (KitRows.Switch(switchRect, (declared ? "PhobosAirZone_Declared" : "PhobosAirZone_Declare").Translate(), declared, "PhobosAirZone_DeclareTip".Translate()))
             AirZones.SetDeclared(station, !declared);
         string watch = (GuardWatch.Keeps(map) ? "PhobosAirZone_WatchKept" : "PhobosAirZone_WatchNone").Translate().Resolve();
@@ -80,9 +81,44 @@ public sealed class Window_PhobosAirZone : KitPanel
         float top = body.y + SwitchHeight + Gap;
         float side = Mathf.Min(body.height - SwitchHeight - Gap, body.width * 0.45f);
         int now = Find.TickManager.TicksGame;
-        List<AirZoneEntry> recent = zones.Log.Where(entry => entry.map == map.uniqueID && now - entry.tick <= ScopeTicks).ToList();
+        Gather(zones, map, now);
         DrawScope(new Rect(body.x, top, side, side), recent, declared, now);
-        DrawSide(new Rect(body.x + side + Gap, top, body.width - side - Gap, body.yMax - top), zones, map, recent);
+        DrawSide(new Rect(body.x + side + Gap, top, body.width - side - Gap, body.yMax - top), zones, map);
+    }
+
+    // F11 (fault-read 16 Dec 2026): what the window lists, gathered again only when the zones change, the home changes, or a few seconds have
+    // passed (for the day's window on the scope); until then every list and every tile's words were made again every frame.
+    readonly List<AirZoneEntry> recent = new(), log = new();
+    readonly List<AirZonePlan> plans = new();
+    List<KitTile> tiles = new();
+    int gatheredVersion = -1, gatheredMap = -1, gatheredAt = int.MinValue;
+
+    /// <summary>How long the lists stand while nothing changes, in ticks (an agent default: the day's window moves on slowly).</summary>
+    const int GatherTicks = 250;
+
+    void Gather(WorldComponent_PhobosAirZones zones, Map map, int now)
+    {
+        if (zones.Version == gatheredVersion && map.uniqueID == gatheredMap && now >= gatheredAt && now - gatheredAt < GatherTicks) return;
+        (gatheredVersion, gatheredMap, gatheredAt) = (zones.Version, map.uniqueID, now);
+        recent.Clear();
+        log.Clear();
+        foreach (AirZoneEntry entry in zones.Log)
+        {
+            if (entry.map != map.uniqueID) continue;
+            log.Add(entry);
+            if (now - entry.tick <= ScopeTicks) recent.Add(entry);
+        }
+        log.Reverse();
+        plans.Clear();
+        foreach (AirZonePlan plan in zones.Plans)
+            if (plan.map == map.uniqueID) plans.Add(plan);
+        tiles = new List<KitTile>
+        {
+            new("PhobosAirZone_TileFlights".Translate(), recent.Count.ToString(), Color.white, "PhobosAirZone_TileFlightsTip".Translate()),
+            new("PhobosAirZone_TileCalls".Translate(), recent.Count(static e => e.entry == ZoneEntry.Called).ToString(), KitColours.Good, "PhobosAirZone_TileCallsTip".Translate()),
+            new("PhobosAirZone_TileSilent".Translate(), recent.Count(static e => e.entry is ZoneEntry.Silent or ZoneEntry.Unheard).ToString(), KitColours.Caution, "PhobosAirZone_TileSilentTip".Translate()),
+            new("PhobosAirZone_TileShot".Translate(), recent.Count(static e => e.fired).ToString(), KitColours.Bad, "PhobosAirZone_TileShotTip".Translate()),
+        };
     }
 
     void DrawScope(Rect rect, List<AirZoneEntry> recent, bool declared, int now)
@@ -122,21 +158,13 @@ public sealed class Window_PhobosAirZone : KitPanel
             "PhobosAirZone_ScopeKey".Translate(AirZoneRule.BandTiles.ToString("0").Named("BAND"), reach.ToString("0").Named("REACH")).Resolve(), GameFont.Tiny);
     }
 
-    void DrawSide(Rect rect, WorldComponent_PhobosAirZones zones, Map map, List<AirZoneEntry> recent)
+    void DrawSide(Rect rect, WorldComponent_PhobosAirZones zones, Map map)
     {
         Widgets.BeginGroup(rect);
         try
         {
-            var tiles = new List<KitTile>
-            {
-                new("PhobosAirZone_TileFlights".Translate(), recent.Count.ToString(), Color.white, "PhobosAirZone_TileFlightsTip".Translate()),
-                new("PhobosAirZone_TileCalls".Translate(), recent.Count(static e => e.entry == ZoneEntry.Called).ToString(), KitColours.Good, "PhobosAirZone_TileCallsTip".Translate()),
-                new("PhobosAirZone_TileSilent".Translate(), recent.Count(static e => e.entry is ZoneEntry.Silent or ZoneEntry.Unheard).ToString(), KitColours.Caution, "PhobosAirZone_TileSilentTip".Translate()),
-                new("PhobosAirZone_TileShot".Translate(), recent.Count(static e => e.fired).ToString(), KitColours.Bad, "PhobosAirZone_TileShotTip".Translate()),
-            };
             float y = KitTiles.Grid(new Rect(0f, 0f, rect.width, KitTiles.Height), tiles, 4) + Gap;
 
-            List<AirZonePlan> plans = zones.Plans.Where(plan => plan.map == map.uniqueID).ToList();
             y = KitRows.SectionBar(y, rect.width, null, "PhobosAirZone_Plans".Translate(), plans.Count.ToString());
             if (plans.Count == 0) y += KitText.Quiet(new Rect(6f, y, rect.width - 12f, RowHeight), "PhobosAirZone_NoPlans".Translate().Resolve(), GameFont.Tiny);
             int now = Find.TickManager.TicksGame;
@@ -151,7 +179,6 @@ public sealed class Window_PhobosAirZone : KitPanel
             }
             y += Gap;
 
-            List<AirZoneEntry> log = zones.Log.Where(entry => entry.map == map.uniqueID).Reverse().ToList();
             y = KitRows.SectionBar(y, rect.width, null, "PhobosAirZone_LogTitle".Translate(), log.Count.ToString());
             var outRect = new Rect(0f, y, rect.width, rect.height - y);
             if (log.Count == 0)
@@ -171,7 +198,8 @@ public sealed class Window_PhobosAirZone : KitPanel
                     KitRows.Edge(row, AirZones.ColourOf(entry));
                     KitText.Spread(new Rect(8f, ly + 3f, view.width - 12f, RowHeight - 3f), "PhobosAirZone_LogWho".Translate(entry.label.CapitalizeFirst().Named("CRAFT"),
                         entry.faction.Named("FACTION")).Resolve(), AirZones.Said(entry), (now - entry.tick).ToStringTicksToPeriod(), KitColours.Quiet);
-                    TooltipHandler.TipRegion(row, Card(entry));
+                    // F11: the card's words are made only when the tip shows.
+                    TooltipHandler.TipRegion(row, new TipSignal(() => Card(entry), entry.flight));
                 }
                 ly += RowHeight;
             }

@@ -60,7 +60,7 @@ public class CompVlfStation : ThingComp
     /// Whether it can send now: it works (powered, or cut only by the game's flare, which never stops VLF), switched on, not broken down, not tripped by a
     /// pulse, and with an array in use.
     /// </summary>
-    public bool OnAir => parent.Spawned && parent.Faction is { IsPlayer: true } && RadioFlare.Works(parent) && ArraysInUse > 0;
+    public bool OnAir => parent.Spawned && parent.Faction is { IsPlayer: true } && RadioFlare.Works(parent) && ArraysInUse > 0 && AerialBlocked == 0;
 
     /// <summary>Why it cannot send now, in words; null when it can.</summary>
     public string? OffAirReason()
@@ -68,8 +68,44 @@ public class CompVlfStation : ThingComp
         if (OnAir) return null;
         if (parent.TryGetComp<CompBreakdownable>() is { BrokenDown: true }) return "PhobosVlf_OffBroken".Translate();
         if (parent.TryGetComp<CompFlickable>() is { SwitchIsOn: false }) return "PhobosVlf_OffSwitched".Translate();
+        if (RadioFlare.Works(parent) && AerialBlocked > 0)
+            return "PhobosVlf_OffAerial".Translate(AerialBlocked.Named("COUNT"), aerialCells.Count.Named("TOTAL"));
         if (RadioFlare.Works(parent) && ArraysInUse == 0) return "PhobosVlf_OffIce".Translate();
         return "PhobosVlf_OffPower".Translate();
+    }
+
+    // ---- Its aerial field (fault-read 16 Dec 2026, F8) ----
+    // Until then only the hut took cells: colonists walked through the towers, walls went up under them, and a station built indoors radiated in full.
+    // The field stays where the picture draws it, behind the hut, and is not a footprint, so a save keeps its stations as they stood; it must lie open.
+
+    /// <summary>The field's cells, found again at spawn: not saved.</summary>
+    List<IntVec3> aerialCells = new();
+    int aerialBlocked, aerialLookedAt = int.MinValue;
+
+    /// <summary>How long a look at the field stands, in ticks: a rare tick, as walls and roofs go up no faster.</summary>
+    const int AerialLookTicks = 250;
+
+    /// <summary>How many of the field's cells are built on (any building standing in the cell) or roofed over now; 0 when the field is open.</summary>
+    public int AerialBlocked
+    {
+        get
+        {
+            if (aerialCells.Count == 0 || parent.Map is not { } map) return 0;
+            int now = Find.TickManager.TicksGame;
+            if (now >= aerialLookedAt && now - aerialLookedAt < AerialLookTicks) return aerialBlocked;
+            aerialLookedAt = now;
+            int blocked = 0;
+            foreach (IntVec3 cell in aerialCells)
+                if (!cell.InBounds(map) || cell.Roofed(map) || cell.GetEdifice(map) != null) blocked++;
+            if (blocked > 0 && Seen.Wants("radio.vlf-aerial", parent)) Seen.Note("radio.vlf-aerial", parent, blocked + " of " + aerialCells.Count + " cells");
+            return aerialBlocked = blocked;
+        }
+    }
+
+    public override void PostDrawExtraSelectionOverlays()
+    {
+        base.PostDrawExtraSelectionOverlays();
+        if (aerialCells.Count > 0 && parent.Map is { } map) GenDraw.DrawFieldEdges(aerialCells.FindAll(cell => cell.InBounds(map)));
     }
 
     /// <summary>Sets whether it sends filler between messages (the station's button).</summary>
@@ -85,6 +121,8 @@ public class CompVlfStation : ThingComp
         power = parent.GetComp<CompPowerTrader>();
         while (iceMm.Count < Props.arrays) iceMm.Add(0f);
         if (heating >= Props.arrays) heating = -1;
+        aerialCells = Props.AerialCells(parent.OccupiedRect());
+        aerialLookedAt = int.MinValue;
         VlfStations.Add(this);
     }
 

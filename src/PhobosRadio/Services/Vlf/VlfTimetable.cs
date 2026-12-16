@@ -93,7 +93,7 @@ public sealed class VlfTimetable : GameComponent
         if (Full) return "PhobosVlf_TimetableFull".Translate(MostWaiting.Named("COUNT"));
         if (subject.Trim().Length == 0) return "PhobosVlf_NeedSubject".Translate();
         if (BytesOf(subject, words) > F.mostBytes) return "PhobosVlf_TooLong".Translate(F.mostBytes.Named("BYTES"));
-        if (to != null && to.Map != null && to.Map == from.parent.Map) return "PhobosVlf_ToSelf".Translate();
+        if (to != null && !Reaches(from, to)) return "PhobosVlf_ToSelf".Translate();
         return null;
     }
 
@@ -125,6 +125,8 @@ public sealed class VlfTimetable : GameComponent
 
     /// <summary>What each station has left of its hour on the air, in seconds: a scratch list for one hour's sending, not saved.</summary>
     readonly Dictionary<CompVlfStation, double> airLeft = new();
+    /// <summary>The stations a colonist was called to key at this hour (F7): a scratch set, not saved.</summary>
+    readonly HashSet<CompVlfStation> keyersCalled = new();
 
     void Send(long now)
     {
@@ -134,6 +136,9 @@ public sealed class VlfTimetable : GameComponent
         // A game hour is 3,600 seconds of air for each station.
         foreach (CompVlfStation station in stations) airLeft[station] = SecondsAnHour;
         List<VlfListener>? listeners = null;
+        // F7 (fault-read 16 Dec 2026): one keyer called to a station an hour. A second call there took the same colonist off the first, so one
+        // keyer's call came to nothing though its message had said they were going; a second Morse item due at that station goes by tape.
+        keyersCalled.Clear();
         // Flash first; then the oldest.
         foreach (VlfItem item in items.Where(item => item.nextAt <= now).OrderByDescending(static item => item.grade).ThenBy(static item => item.postedAt).ToList())
         {
@@ -141,8 +146,9 @@ public sealed class VlfTimetable : GameComponent
             if (Choose(item, stations, listeners) is not var (station, mode, seconds)) continue;
             airLeft[station] -= seconds;
             // Radio 0.498.0 (the owner's card vl-morse-key): Morse at a station with a key waits up to an hour for a colonist to key it; tape otherwise.
-            if (VlfKey.Wants(station, mode, item) && VlfKey.Call(station, item))
+            if (VlfKey.Wants(station, mode, item) && !keyersCalled.Contains(station) && VlfKey.Call(station, item))
             {
+                keyersCalled.Add(station);
                 item.keyCalledFor = item.sendsLeft;
                 item.nextAt = now + GenDate.TicksPerHour;
                 continue;
@@ -155,6 +161,9 @@ public sealed class VlfTimetable : GameComponent
     public static bool Keyed(int itemId, CompVlfStation station, Pawn pawn, double wordsPerMinute)
     {
         if (Current is not { } timetable || timetable.items.FirstOrDefault(item => item.id == itemId) is not { } item || !station.OnAir) return false;
+        // F7: only while the call is current. A keyer who comes late, after the hour's wait ran out and the tape sent it, sends nothing; until 16 Dec
+        // 2026 they sent it a second time within the hour.
+        if (item.keyCalledFor != item.sendsLeft) return false;
         if (station.Props.modes.FirstOrDefault(VlfKey.IsMorse) is not { } mode) return false;
         double seconds = Physics.VlfRule.AirSeconds(item.Bytes, Physics.VlfRule.MorseBitsPerSecond(wordsPerMinute));
         timetable.Deliver(item, station, mode, seconds, VlfListeners.All(), pawn, Find.TickManager.TicksAbs);
@@ -180,7 +189,7 @@ public sealed class VlfTimetable : GameComponent
             Seen.Note("radio.vlf-sent", station.parent, item.Broadcast ? "broadcast" : "letter", mode.defName,
                 new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
         foreach (VlfListener listener in listeners)
-            if (For(item, listener) && listener.Listening && listener.Map != station.parent.Map && !item.heardBy.Contains(listener.Id)
+            if (For(item, listener) && listener.Listening && Reaches(station, listener) && !item.heardBy.Contains(listener.Id)
                 && LinkBudgetService.Vlf(station, listener.Tile, mode) is { Heard: true } heard)
                 Heard(item, listener, heard);
         if (item.sendsLeft <= 0) items.Remove(item);
@@ -189,23 +198,44 @@ public sealed class VlfTimetable : GameComponent
     static bool For(VlfItem item, VlfListener listener) => item.Broadcast || item.toId == listener.Id;
 
     /// <summary>
+    /// Whether a station's sending can be heard by a listener at all: never at the station's own home, where nobody needs it sent (fault-read 16 Dec
+    /// 2026, F4). The one test the choice of station and the delivery share: until then the choice took the listener's own station for a letter, as
+    /// it is no distance away and has the most to spare, and the delivery then refused it, so every sending went out and none was heard.
+    /// </summary>
+    public static bool Reaches(CompVlfStation station, VlfListener listener) => listener.Map == null || listener.Map != station.parent.Map;
+
+    /// <summary>
     /// The station and mode an item goes out by this hour, and its seconds on the air: for a letter, the fastest that reaches its place (or, where none does,
     /// the one with the most to spare, sent blind); for a broadcast, the farthest-reaching, as it is for everyone. Null where no station has the air time left.
     /// </summary>
     (CompVlfStation, ModeDef, double)? Choose(VlfItem item, List<CompVlfStation> stations, List<VlfListener> listeners)
     {
         VlfListener? to = item.Broadcast ? null : listeners.FirstOrDefault(listener => listener.Id == item.toId);
+        return Pick(item.Bytes, to, stations, station => airLeft[station]);
+    }
+
+    /// <summary>
+    /// The station and mode a message would go out by now if nothing else waited (fault-read 16 Dec 2026, F9: the send window shows it, as the
+    /// timetable chooses among every station on the air, not only the one whose window is open); null with none on the air.
+    /// </summary>
+    public static (CompVlfStation Station, ModeDef Mode)? WouldSend(int bytes, VlfListener? to) =>
+        Pick(bytes, to, VlfStations.OnAir.ToList(), static _ => SecondsAnHour) is var (station, mode, _) ? (station, mode) : null;
+
+    /// <summary>The choice itself, for a message of <paramref name="bytes"/>, among stations with <paramref name="airLeft"/> seconds of their hour left.</summary>
+    static (CompVlfStation, ModeDef, double)? Pick(int bytes, VlfListener? to, List<CompVlfStation> stations, System.Func<CompVlfStation, double> airLeft)
+    {
         (CompVlfStation, ModeDef, double)? best = null;
         double bestScore = double.NegativeInfinity;
         foreach (CompVlfStation station in stations)
         {
+            if (to != null && !Reaches(station, to)) continue;
             foreach (ModeDef mode in station.Props.modes)
             {
                 double margin = to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard ? heard.MarginDb
                     : to == null ? LinkBudgetService.VlfReachKm(station, mode) : double.NegativeInfinity;
                 double bps = LinkBudgetService.VlfBitsPerSecond(station.Props, mode, to != null ? System.Math.Max(0.0, margin) : 0.0);
-                double seconds = Physics.VlfRule.AirSeconds(item.Bytes, bps);
-                if (seconds > airLeft[station]) continue;
+                double seconds = Physics.VlfRule.AirSeconds(bytes, bps);
+                if (seconds > airLeft(station)) continue;
                 // A letter: reaching first, then speed; a broadcast: the reach.
                 double score = to != null ? (margin >= 0 ? 1e6 + bps : margin) : margin;
                 if (score > bestScore)

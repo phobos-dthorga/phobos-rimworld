@@ -8,7 +8,7 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarine plant's cards (docs/development/strategic-submarine-plant.md,
 SP11 and SP21; sp-water-limits "Read the tanks now"), and the fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md;
-card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.501.1 and D'thorga Submarines 0.3.0.
+card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.502.0 and D'thorga Submarines 0.3.0.
 
 ### Added
 
