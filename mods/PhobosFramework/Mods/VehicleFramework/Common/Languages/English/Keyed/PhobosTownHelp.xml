@@ -3,25 +3,25 @@
      what its people do for the convoy. Agent-authored, held for the owner's review. -->
 <LanguageData>
   <PhobosTownCall_Call>Call {PLACE}</PhobosTownCall_Call>
-  <PhobosTownCall_CallDesc>Call a colonist to the radio to speak with {PLACE} for this convoy. The best negotiator whose radio reaches the town or the convoy is called, from any of your colonies or caravans. Once they are on the line they can trade with the town for the convoy, whether or not anyone is aboard.\n\nThey hold the line for {WAIT}, and let it go {IDLE} after the last thing done over it.</PhobosTownCall_CallDesc>
+  <PhobosTownCall_CallDesc>Call a colonist to the radio to speak with {PLACE} for this convoy. The best negotiator whose radio reaches {PLACE} or the convoy is called, from any of your colonies or caravans. Once they are on the line they can trade with {PLACE} for the convoy, whether or not anyone is aboard.\n\nThey hold the line for {WAIT}, and let it go {IDLE} after the last thing done over it.</PhobosTownCall_CallDesc>
   <PhobosTownCall_NobodyYet>Nobody can take the radio yet: {REASON} Someone is called as soon as they can.</PhobosTownCall_NobodyYet>
   <PhobosTownCall_Trade>Trade by radio</PhobosTownCall_Trade>
-  <PhobosTownCall_TradeDesc>Trade with {PLACE} through the colonist on the radio. What you sell comes out of this convoy; what you buy goes into it, and anything that does not fit is left in a depot at the town.</PhobosTownCall_TradeDesc>
+  <PhobosTownCall_TradeDesc>Trade with {PLACE} through the colonist on the radio. What you sell comes out of this convoy; what you buy goes into it, and anything that does not fit is left in a depot here.</PhobosTownCall_TradeDesc>
   <PhobosTownCall_End>End the call</PhobosTownCall_End>
   <PhobosTownCall_EndDesc>End the radio call to {PLACE}, so the colonist can go back to their own work. You can call again.</PhobosTownCall_EndDesc>
   <PhobosTownCall_Ended>The radio call for {CARAVAN} is over.</PhobosTownCall_Ended>
   <PhobosTownCall_LeftOver>{COUNT} things bought by radio did not fit in {CARAVAN} and wait in a depot at {PLACE}.</PhobosTownCall_LeftOver>
 
   <!-- What the town's people do for the vehicles there. -->
-  <PhobosTownHelp_Ask>Ask the townsfolk</PhobosTownHelp_Ask>
+  <PhobosTownHelp_Ask>Ask the people here</PhobosTownHelp_Ask>
   <PhobosTownHelp_AskDesc>Ask the people of {PLACE} to work on your vehicles standing there: they move cargo between any of them, from one convoy to another too, start a low battery, refuel from what you have there, pump from one tanker to another, and do repairs with the parts aboard. It costs nothing but time, and the vehicles must stay until it is done.\n\nSomeone aboard who can talk asks at the gate. With nobody aboard, a colonist asks over the radio.</PhobosTownHelp_AskDesc>
-  <PhobosTownHelp_CallFirst>Nobody here can talk to the townsfolk. Call {PLACE} by radio first.</PhobosTownHelp_CallFirst>
+  <PhobosTownHelp_CallFirst>Nobody here can talk to the people of {PLACE}. Call {PLACE} by radio first.</PhobosTownHelp_CallFirst>
   <PhobosTownHelp_NobodyAsks>Nobody aboard can talk to the people of {PLACE}.</PhobosTownHelp_NobodyAsks>
   <PhobosTownHelp_Busy>{VEHICLE} is busy: {WORK}</PhobosTownHelp_Busy>
-  <PhobosTownHelp_NotThere>The vehicles are no longer at a friendly town.</PhobosTownHelp_NotThere>
+  <PhobosTownHelp_NotThere>The vehicles are no longer at a friendly place to trade.</PhobosTownHelp_NotThere>
   <PhobosTownHelp_Started>The people of {PLACE} start {WORK}. It takes {TIME}; the vehicles must stay until then.</PhobosTownHelp_Started>
   <PhobosTownHelp_Inspect>The people of {PLACE} are {WORK}: {SHARE} done.</PhobosTownHelp_Inspect>
-  <PhobosTownHelp_Left>The people of {PLACE} stop {WORK}: a vehicle has left, or the town is no longer friendly. Nothing was done.</PhobosTownHelp_Left>
+  <PhobosTownHelp_Left>The people of {PLACE} stop {WORK}: a vehicle has left, or {PLACE} is no longer friendly. Nothing was done.</PhobosTownHelp_Left>
   <PhobosTownHelp_RunWaits>the people of {PLACE} are still {WORK}.</PhobosTownHelp_RunWaits>
   <PhobosTownHelp_Stop>Stop {WORK}</PhobosTownHelp_Stop>
   <PhobosTownHelp_Stopped>The people of {PLACE} stop {WORK}. Nothing was done.</PhobosTownHelp_Stopped>
@@ -36,7 +36,7 @@
   <PhobosTownHelp_NothingChosen>Choose what to move.</PhobosTownHelp_NothingChosen>
   <PhobosTownHelp_Overloads>{VEHICLE} cannot carry that much.</PhobosTownHelp_Overloads>
   <PhobosTownHelp_CargoTitle>Move cargo at {PLACE}</PhobosTownHelp_CargoTitle>
-  <PhobosTownHelp_CargoHint>Pick two vehicles with the buttons, then how much goes each way. The townsfolk do both ways in one go.</PhobosTownHelp_CargoHint>
+  <PhobosTownHelp_CargoHint>Pick two vehicles with the buttons, then how much goes each way. They do both ways in one go.</PhobosTownHelp_CargoHint>
   <PhobosTownHelp_PickVehicle>{VEHICLE} ({CARAVAN})</PhobosTownHelp_PickVehicle>
   <PhobosTownHelp_Depot>Your depot here</PhobosTownHelp_Depot>
   <PhobosTownHelp_CargoWay>From {FROM} to {TO}</PhobosTownHelp_CargoWay>
@@ -78,7 +78,7 @@
   <PhobosTownHelp_MenuRepairNone>Repair a vehicle</PhobosTownHelp_MenuRepairNone>
   <PhobosTownHelp_WhyRepairNone>no vehicle of this convoy waits for a repair.</PhobosTownHelp_WhyRepairNone>
   <PhobosTownHelp_WhyRig>{WORK} needs a tuning rig, at home.</PhobosTownHelp_WhyRig>
-  <PhobosTownHelp_WhySkill>{WORK} is beyond the town's mechanic.</PhobosTownHelp_WhySkill>
+  <PhobosTownHelp_WhySkill>{WORK} is beyond their mechanic.</PhobosTownHelp_WhySkill>
   <PhobosTownHelp_Mechanic>a mechanic of {PLACE}</PhobosTownHelp_Mechanic>
   <PhobosTownHelp_DoingRepair>repairing {VEHICLE} ({WORK})</PhobosTownHelp_DoingRepair>
   <PhobosTownHelp_RepairNone>The people of {PLACE} could not finish {VEHICLE}'s repair ({WORK}): its parts are no longer aboard, or it is no longer wanted.</PhobosTownHelp_RepairNone>

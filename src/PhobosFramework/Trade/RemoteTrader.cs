@@ -10,15 +10,15 @@ namespace Phobos.Framework.Trade;
 
 /// <summary>
 /// A trade wanted at a town with nobody beside the goods (Framework 0.400.0; docs/development/autonomous-vehicles.md, step 11, the owner's
-/// cards of 1 Dec 2026): the town, the caravan whose goods are traded, the thing the player is told about, until when it waits, and where
+/// cards of 1 Dec 2026): the town (since Framework 0.738.0 any trading place, <see cref="TradePlaces"/>), the caravan whose goods are traded, the thing the player is told about, until when it waits, and where
 /// bought goods go (<see cref="Stow"/>, else <see cref="Overflow"/>). Whoever posts it withdraws it as it leaves; whoever serves it (the
 /// Radio Framework's duty list) says why nobody has traded yet. Not saved: the poster asks again after a load.
 /// </summary>
 public sealed class RemoteTradeAsk
 {
-    public RemoteTradeAsk(Settlement town, Caravan goods, Thing shown, int untilTick, Func<Thing, Thing?> stow, Action<Thing> overflow)
+    public RemoteTradeAsk(MapParent place, Caravan goods, Thing shown, int untilTick, Func<Thing, Thing?> stow, Action<Thing> overflow)
     {
-        Town = town;
+        Place = place;
         Goods = goods;
         Shown = shown;
         UntilTick = untilTick;
@@ -63,7 +63,11 @@ public sealed class RemoteTradeAsk
     /// <summary>Whether something was done over the line and nothing has been since, for longer than it is held.</summary>
     public bool Idle => lastUsedTick >= 0 && Find.TickManager.TicksGame - lastUsedTick >= IdleTicks;
 
-    public Settlement Town { get; }
+    /// <summary>Where the trade is: a town, or a trader place such as a travelling guild (Framework 0.738.0).</summary>
+    public MapParent Place { get; }
+
+    /// <summary>The town the trade is at, or null at a trader place that is no town.</summary>
+    public Settlement? Town => Place as Settlement;
 
     /// <summary>The caravan whose goods are sold and which takes what is bought.</summary>
     public Caravan Goods { get; }
@@ -92,21 +96,21 @@ public sealed class RemoteTradeAsk
     /// <summary>Why nobody is on the line for it now, in the player's words, as the server last found; null while someone is.</summary>
     public string? Why { get; set; }
 
-    /// <summary>Whether someone may still be on the line for it: not withdrawn, in time, the town still there and not hostile, the goods beside it.</summary>
-    public bool Open => !Withdrawn && Find.TickManager.TicksGame < UntilTick && TownOpen && Goods is { Spawned: true } && Goods.Tile == Town.Tile;
+    /// <summary>Whether someone may still be on the line for it: not withdrawn, in time, the place still there and not hostile, the goods beside it.</summary>
+    public bool Open => !Withdrawn && Find.TickManager.TicksGame < UntilTick && TownOpen && Goods is { Spawned: true } && Goods.Tile == Place.Tile;
 
     /// <summary>Whether a trade may be made now: open, and someone at the town has something to trade (its own trader or a shop: Framework 0.690.0).</summary>
     public bool CanTrade => Open && AnySellerTrades;
 
-    bool TownOpen => Town is { Spawned: true, Faction: { } faction } && !faction.HostileTo(Faction.OfPlayer) && (ByHand || AnySellerTrades);
+    bool TownOpen => Place is { Spawned: true, Faction: { } faction } && !faction.HostileTo(Faction.OfPlayer) && (ByHand || AnySellerTrades);
 
-    bool AnySellerTrades => Town.CanTradeNow || TownSellers.At(Town).Any(static seller => seller.CanTradeNow);
+    bool AnySellerTrades => Town is { } town ? town.CanTradeNow || TownSellers.At(town).Any(static seller => seller.CanTradeNow) : TradePlaces.Trader(Place)?.CanTradeNow == true;
 
     /// <summary>
     /// The trader the game's own window opens on for this ask: with the seller chosen (the town's own trader, or one of its shops; Framework
-    /// 0.690.0, the owner's card of 15 Dec 2026), else the town's own trader.
+    /// 0.690.0, the owner's card of 15 Dec 2026), else the town's own trader; at a trader place, the place itself (Framework 0.738.0).
     /// </summary>
-    public RemoteTrader Trader(Settlement_TraderTracker? seller = null) => new(this, seller ?? Town.trader);
+    public RemoteTrader Trader(Settlement_TraderTracker? seller = null) => new(this, seller ?? Town?.trader);
 }
 
 /// <summary>
@@ -118,44 +122,47 @@ public sealed class RemoteTradeAsk
 public sealed class RemoteTrader : ITrader
 {
     readonly RemoteTradeAsk ask;
-    readonly Settlement_TraderTracker seller;
+    readonly Settlement_TraderTracker? seller;
+    /// <summary>At a trader place that is no town (Framework 0.738.0), the place itself sells; null at a town.</summary>
+    readonly ITrader? place;
 
-    public RemoteTrader(RemoteTradeAsk ask, Settlement_TraderTracker seller)
+    public RemoteTrader(RemoteTradeAsk ask, Settlement_TraderTracker? seller)
     {
         this.ask = ask;
         this.seller = seller;
+        place = seller == null ? TradePlaces.Trader(ask.Place) : null;
     }
 
     public RemoteTradeAsk Ask => ask;
 
-    /// <summary>Who sells: the town's own trader, or one of its shops.</summary>
-    public Settlement_TraderTracker Seller => seller;
+    /// <summary>Who sells at a town: its own trader, or one of its shops; null at a trader place, which sells itself.</summary>
+    public Settlement_TraderTracker? Seller => seller;
 
-    Settlement Town => ask.Town;
+    public TraderKindDef TraderKind => seller?.TraderKind ?? place!.TraderKind;
 
-    public TraderKindDef TraderKind => seller.TraderKind;
+    public IEnumerable<Thing> Goods => (seller?.StockListForReading ?? place?.Goods ?? Enumerable.Empty<Thing>()).Where(thing => thing is not Pawn);
 
-    public IEnumerable<Thing> Goods => seller.StockListForReading.Where(thing => thing is not Pawn);
+    public int RandomPriceFactorSeed => seller != null ? TownSellers.PriceSeed(seller) : place!.RandomPriceFactorSeed;
 
-    public int RandomPriceFactorSeed => TownSellers.PriceSeed(seller);
+    public string TraderName => seller?.TraderName ?? place!.TraderName;
 
-    public string TraderName => seller.TraderName;
+    public bool CanTradeNow => ask.Open && (seller?.CanTradeNow ?? place?.CanTradeNow ?? false);
 
-    public bool CanTradeNow => ask.Open && seller.CanTradeNow;
+    public float TradePriceImprovementOffsetForPlayer => seller?.TradePriceImprovementOffsetForPlayer ?? place!.TradePriceImprovementOffsetForPlayer;
 
-    public float TradePriceImprovementOffsetForPlayer => seller.TradePriceImprovementOffsetForPlayer;
+    public Faction Faction => ask.Place.Faction;
 
-    public Faction Faction => Town.Faction;
-
-    public TradeCurrency TradeCurrency => Town.TradeCurrency;
+    public TradeCurrency TradeCurrency => TradePlaces.Trader(ask.Place)?.TradeCurrency ?? TradeCurrency.Silver;
 
     public IEnumerable<Thing> ColonyThingsWillingToBuy(Pawn playerNegotiator) =>
         CaravanInventoryUtility.AllInventoryItems(ask.Goods).Where(thing => thing is not Pawn).ToList();
 
-    /// <summary>The seller's own way in: for a thing (never a person here) it only adds it to the stock.</summary>
+    /// <summary>The seller's own way in: for a thing (never a person here) it only adds it to the stock. A trader place's own looks for the
+    /// negotiator's caravan only for a person (Medieval 2's guild, as installed), so a negotiator at home is no matter.</summary>
     public void GiveSoldThingToTrader(Thing toGive, int countToGive, Pawn playerNegotiator)
     {
-        seller.GiveSoldThingToTrader(toGive, countToGive, playerNegotiator);
+        if (seller != null) seller.GiveSoldThingToTrader(toGive, countToGive, playerNegotiator);
+        else place!.GiveSoldThingToTrader(toGive, countToGive, playerNegotiator);
         ask.NoteTraded();
         ask.Goods.RecacheInventory();
     }
@@ -164,7 +171,7 @@ public sealed class RemoteTrader : ITrader
     public void GiveSoldThingToPlayer(Thing toGive, int countToGive, Pawn playerNegotiator)
     {
         Thing thing = toGive.SplitOff(countToGive);
-        thing.PreTraded(TradeAction.PlayerBuys, playerNegotiator, Town);
+        thing.PreTraded(TradeAction.PlayerBuys, playerNegotiator, TradePlaces.Trader(ask.Place) ?? this);
         if (ask.Stow(thing) is { } rest)
         {
             ask.LeftOver += rest.stackCount;

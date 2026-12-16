@@ -148,7 +148,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     static IReadOnlyList<RelayNode> TradeEnds(Phobos.Framework.Trade.RemoteTradeAsk ask)
     {
         var ends = new List<RelayNode>();
-        if (SettlementRadios.EndOf(ask.Town) is { } town) ends.Add(town);
+        // A trader place that is no town (a travelling guild; Radio 0.504.0) has no station of its own: the convoy's radio is the far end.
+        if (ask.Town is { } there && SettlementRadios.EndOf(there) is { } town) ends.Add(town);
         ends.AddRange(ConvoyEnds(ask.Goods));
         return ends;
     }

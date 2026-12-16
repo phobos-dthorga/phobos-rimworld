@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Trade;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -47,29 +48,33 @@ public sealed class BulkOffer
 /// </summary>
 public static class BulkOrders
 {
-    public static Settlement? VisitedSettlement(VehiclePawn vehicle) =>
-        vehicle.GetVehicleCaravan() is { } caravan ? CaravanVisitUtility.SettlementVisitedNow(caravan) : null;
+    /// <summary>The town, or since Framework 0.738.0 any trader place (a travelling guild), the tanker's caravan stands at to trade now.</summary>
+    public static MapParent? VisitedSettlement(VehiclePawn vehicle) =>
+        vehicle.GetVehicleCaravan() is { } caravan && !VehicleMotion.Moving(caravan) ? TradePlaces.VisitedNow(caravan) : null;
+
+    /// <summary>Who sells there: the town or the trader place itself.</summary>
+    static ITrader? Seller(MapParent settlement) => TradePlaces.Trader(settlement);
 
     static GameComponent_PhobosBulkOrders? Ledger => Current.Game?.GetComponent<GameComponent_PhobosBulkOrders>();
 
-    static string LedgerKey(Settlement settlement, PhobosTankContentsDef fluid) => settlement.ID + "/" + fluid.defName;
+    static string LedgerKey(MapParent settlement, PhobosTankContentsDef fluid) => settlement.ID + "/" + fluid.defName;
 
     /// <summary>
     /// Who talks the order through: the best negotiator in the caravan, or (Framework 0.400.2, the owner's report of 2 Dec 2026) with nobody
     /// aboard, the colonist on the radio line for this vehicle's trade at this town.
     /// </summary>
-    static Pawn? Negotiator(VehiclePawn vehicle, Settlement settlement) =>
-        (vehicle.GetVehicleCaravan() is { } caravan ? BestCaravanPawnUtility.FindBestNegotiator(caravan, settlement.Faction, settlement.TraderKind) : null)
+    static Pawn? Negotiator(VehiclePawn vehicle, MapParent settlement) =>
+        (vehicle.GetVehicleCaravan() is { } caravan ? BestCaravanPawnUtility.FindBestNegotiator(caravan, settlement.Faction, Seller(settlement)?.TraderKind) : null)
         ?? ByRadio(vehicle, settlement)?.OnTheLine;
 
     /// <summary>The open call to this town for this vehicle's convoy, whichever of its vehicles it was asked for (Framework 0.404.0), or null.</summary>
-    static Phobos.Framework.Trade.RemoteTradeAsk? ByRadio(VehiclePawn vehicle, Settlement settlement) =>
+    static Phobos.Framework.Trade.RemoteTradeAsk? ByRadio(VehiclePawn vehicle, MapParent settlement) =>
         vehicle.GetVehicleCaravan() is { } caravan ? TownCalls.OpenAt(caravan, settlement) : null;
 
     /// <summary>Why this settlement will not take a bulk order at all, in-world, or null.</summary>
-    public static string? SettlementRefusal(VehiclePawn vehicle, Settlement settlement)
+    public static string? SettlementRefusal(VehiclePawn vehicle, MapParent settlement)
     {
-        if (!settlement.CanTradeNow || settlement.TraderKind == null) return "PhobosVehicleSystems_TankBulkNotTrading".Translate(settlement.LabelCap.Named("SETTLEMENT")).Resolve();
+        if (Seller(settlement) is not { CanTradeNow: true, TraderKind: not null }) return "PhobosVehicleSystems_TankBulkNotTrading".Translate(settlement.LabelCap.Named("SETTLEMENT")).Resolve();
         if (Negotiator(vehicle, settlement) == null)
             return ByRadio(vehicle, settlement) is { } ask
                 ? ask.Why ?? "PhobosVehicleSystems_TankBulkWaitRadio".Translate().Resolve()
@@ -78,11 +83,11 @@ public static class BulkOrders
     }
 
     /// <summary>What this settlement deals in that this tank can hold, by the game's own rule for what its trader handles.</summary>
-    public static List<BulkOffer> Offers(CompPhobosTank tank, Settlement settlement)
+    public static List<BulkOffer> Offers(CompPhobosTank tank, MapParent settlement)
     {
         var offers = new List<BulkOffer>();
         Pawn? negotiator = Negotiator(tank.Vehicle, settlement);
-        TraderKindDef? kind = settlement.TraderKind;
+        TraderKindDef? kind = Seller(settlement)?.TraderKind;
         if (negotiator == null || kind == null) return offers;
         foreach (PhobosTankContentsDef fluid in tank.ContentsChoices())
         {
@@ -90,14 +95,14 @@ public static class BulkOrders
             if (port == null || !kind.WillTrade(port.thing!)) continue;
             Thing sample = ThingMaker.MakeThing(port.thing, GenStuff.DefaultStuffFor(port.thing));
             float priceType = kind.PriceTypeFor(port.thing, TradeAction.PlayerBuys).PriceMultiplier();
-            float price = TradeUtility.GetPricePlayerBuy(sample, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), settlement.TradePriceImprovementOffsetForPlayer);
+            float price = TradeUtility.GetPricePlayerBuy(sample, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), Seller(settlement)!.TradePriceImprovementOffsetForPlayer);
             offers.Add(new BulkOffer { Fluid = fluid, Port = port, PricePerItem = price, Sample = sample });
         }
         return offers;
     }
 
     /// <summary>Why this fluid cannot be ordered into the selected compartment now, in-world, or null.</summary>
-    public static string? OfferRefusal(CompPhobosTank tank, Settlement settlement, BulkOffer offer)
+    public static string? OfferRefusal(CompPhobosTank tank, MapParent settlement, BulkOffer offer)
     {
         int days = BulkOrderRule.DaysUntilRestock(Ledger?.NextSale(LedgerKey(settlement, offer.Fluid)) ?? 0, Find.TickManager.TicksGame, GenDate.TicksPerDay);
         if (days > 0) return "PhobosVehicleSystems_TankBulkSoldOut".Translate(days.Named("DAYS")).Resolve();
@@ -121,7 +126,7 @@ public static class BulkOrders
     }
 
     /// <summary>Takes the silver and fills the selected compartment; false (with the reason said) if anything has changed since the menu opened.</summary>
-    public static bool Buy(CompPhobosTank tank, Settlement settlement, BulkOffer offer, float units)
+    public static bool Buy(CompPhobosTank tank, MapParent settlement, BulkOffer offer, float units)
     {
         VehiclePawn vehicle = tank.Vehicle;
         string? refused = SettlementRefusal(vehicle, settlement) ?? OfferRefusal(tank, settlement, offer);
@@ -135,6 +140,7 @@ public static class BulkOrders
         }
         Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver), cost);
         tank.ReceiveBulk(offer.Fluid, units);
+        if (TradePlaces.IsTraderPlace(settlement) && Seen.Wants("vehicles.trader-place", vehicle, "bulk")) Seen.Note("vehicles.trader-place", vehicle, settlement.LabelCap, "bulk");
         // Framework 0.400.2: bought over the radio, the trade stop counts it as traded.
         if (ByRadio(vehicle, settlement) is { } byRadio)
         {
@@ -153,29 +159,28 @@ public static class BulkOrders
     /// skill ("The game's sell price"), less for a poorer load ("Cheaper by quality"); null when the compartment is empty, its fluid has no item
     /// form, or the town's trader would not buy those items.
     /// </summary>
-    public static BulkOffer? SaleOffer(CompPhobosTank tank, Settlement settlement)
+    public static BulkOffer? SaleOffer(CompPhobosTank tank, MapParent settlement)
     {
-        if (tank.Contents is not { } fluid || tank.Amount <= 0f || settlement.TraderKind is not { } kind) return null;
+        if (tank.Contents is not { } fluid || tank.Amount <= 0f || Seller(settlement)?.TraderKind is not { } kind) return null;
         if (Negotiator(tank.Vehicle, settlement) is not { } negotiator) return null;
         Port_Items? port = fluid.ports.OfType<Port_Items>().FirstOrDefault(p => p.thing != null);
         if (port == null || !kind.WillTrade(port.thing!)) return null;
         Thing sample = ThingMaker.MakeThing(port.thing, GenStuff.DefaultStuffFor(port.thing));
         float priceType = kind.PriceTypeFor(port.thing, TradeAction.PlayerSells).PriceMultiplier();
         float price = TradeUtility.GetPricePlayerSell(sample, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement),
-            settlement.TradePriceImprovementOffsetForPlayer, 0f, 0f) * BulkOrderRule.SaleQualityFactor(tank.Quality);
+            Seller(settlement)!.TradePriceImprovementOffsetForPlayer, 0f, 0f) * BulkOrderRule.SaleQualityFactor(tank.Quality);
         return new BulkOffer { Fluid = fluid, Port = port, PricePerItem = price, Sample = sample };
     }
 
     /// <summary>The silver in the town's own trade stock: all it can pay ("What its silver pays").</summary>
-    public static int TownSilver(Settlement settlement) =>
-        settlement.trader?.StockListForReading.Where(t => t.def == ThingDefOf.Silver).Sum(t => t.stackCount) ?? 0;
+    public static int TownSilver(MapParent settlement) => TradePlaces.Silver(settlement);
 
     /// <summary>The most whole items of this offer the town takes now.</summary>
-    public static int MaxSaleItems(CompPhobosTank tank, Settlement settlement, BulkOffer offer) =>
+    public static int MaxSaleItems(CompPhobosTank tank, MapParent settlement, BulkOffer offer) =>
         BulkOrderRule.MaxSaleItems(tank.Amount, offer.Port.unitsPerItem, TownSilver(settlement), offer.PricePerItem);
 
     /// <summary>Why the selected compartment cannot be sold to this town now, in-world, or null.</summary>
-    public static string? SaleRefusal(CompPhobosTank tank, Settlement settlement)
+    public static string? SaleRefusal(CompPhobosTank tank, MapParent settlement)
     {
         if (SettlementRefusal(tank.Vehicle, settlement) is { } refused) return refused;
         if (tank.Contents == null || tank.Amount <= 0f) return "PhobosVehicleSystems_TankBulkSaleEmpty".Translate().Resolve();
@@ -193,7 +198,7 @@ public static class BulkOrders
     /// tanker; the game is told of the trade, as the trade window tells it. False (with the reason said) if anything changed since the window
     /// opened.
     /// </summary>
-    public static bool Sell(CompPhobosTank tank, Settlement settlement, int items)
+    public static bool Sell(CompPhobosTank tank, MapParent settlement, int items)
     {
         VehiclePawn vehicle = tank.Vehicle;
         string? refused = SaleRefusal(tank, settlement);
@@ -209,23 +214,18 @@ public static class BulkOrders
         float units = items * offer.Port.unitsPerItem;
         int pay = BulkOrderRule.Payment(offer.PricePerItem, items);
         // The town's silver into the tanker.
-        int owed = pay;
-        foreach (Thing stack in settlement.trader.StockListForReading.Where(t => t.def == ThingDefOf.Silver).ToList())
-        {
-            if (owed <= 0) break;
-            Thing paid = stack.SplitOff(System.Math.Min(owed, stack.stackCount));
-            owed -= paid.stackCount;
+        foreach (Thing paid in TradePlaces.TakeSilver(settlement, pay))
             if (!vehicle.inventory.innerContainer.TryAdd(paid, canMergeWithExistingStacks: true)) CaravanInventoryUtility.GiveThing(caravan, paid);
-        }
         // The fluid into the town's stock, as the items it is sold as.
         tank.SendBulk(units);
+        if (TradePlaces.IsTraderPlace(settlement) && Seen.Wants("vehicles.trader-place", vehicle, "bulk")) Seen.Note("vehicles.trader-place", vehicle, settlement.LabelCap, "bulk");
         int left = items;
         while (left > 0)
         {
             Thing goods = ThingMaker.MakeThing(offer.Port.thing, GenStuff.DefaultStuffFor(offer.Port.thing));
             goods.stackCount = System.Math.Min(left, goods.def.stackLimit);
             left -= goods.stackCount;
-            settlement.trader.GiveSoldThingToTrader(goods, goods.stackCount, negotiator);
+            Seller(settlement)!.GiveSoldThingToTrader(goods, goods.stackCount, negotiator);
         }
         settlement.Faction?.Notify_PlayerTraded(pay, negotiator);
         caravan.RecacheInventory();

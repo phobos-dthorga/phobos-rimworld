@@ -19,8 +19,8 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class TownTrade
 {
-    /// <summary>Whether a town of another faction may be a stop: not hostile now.</summary>
-    public static bool Friendly(Settlement? town) => town is { Faction: { } faction } && faction != Faction.OfPlayer && !faction.HostileTo(Faction.OfPlayer);
+    /// <summary>Whether a town of another faction, or since Framework 0.738.0 any trading place of one, may be a stop: not hostile now.</summary>
+    public static bool Friendly(MapParent? town) => TradePlaces.Friendly(town);
 
     /// <summary>
     /// Gives everything aboard that is not a person (and not the sling set, which the next stop's lift needs) to the town as the game's own
@@ -57,7 +57,8 @@ public static class TownTrade
     /// </summary>
     /// <remarks>Framework 0.404.0: <paramref name="byHand"/>, the player's own call (<see cref="TownCalls"/>); and the line is let go a while after
     /// the last thing done over it, so a colonist is not kept at a desk for a day.</remarks>
-    public static RemoteTradeAsk? Ask(VehiclePawn vehicle, VehicleCaravan convoy, Settlement town, int untilTick, out string? why, bool byHand = false)
+    /// <remarks>Framework 0.738.0: at any trading place (<see cref="TradePlaces"/>), a travelling guild as well as a town.</remarks>
+    public static RemoteTradeAsk? Ask(VehiclePawn vehicle, VehicleCaravan convoy, MapParent town, int untilTick, out string? why, bool byHand = false)
     {
         var ask = new RemoteTradeAsk(town, convoy, vehicle, untilTick, thing => Stow(vehicle, convoy, thing), thing => LeaveAt(town.Tile, thing))
         {
@@ -81,14 +82,14 @@ public static class TownTrade
         if (ask is { Traded: true })
         {
             Messages.Message(ask.LeftOver > 0
-                    ? "PhobosTownTrade_TradedLeft".Translate(vehicle.LabelShort.Named("VEHICLE"), ask.Town.LabelCap.Named("PLACE"), ask.LeftOver.Named("COUNT"))
-                    : "PhobosTownTrade_Traded".Translate(vehicle.LabelShort.Named("VEHICLE"), ask.Town.LabelCap.Named("PLACE")),
+                    ? "PhobosTownTrade_TradedLeft".Translate(vehicle.LabelShort.Named("VEHICLE"), ask.Place.LabelCap.Named("PLACE"), ask.LeftOver.Named("COUNT"))
+                    : "PhobosTownTrade_Traded".Translate(vehicle.LabelShort.Named("VEHICLE"), ask.Place.LabelCap.Named("PLACE")),
                 at, MessageTypeDefOf.TaskCompletion, false);
-            if (Seen.Wants("vehicles.radio-trade", vehicle, "traded")) Seen.Note("vehicles.radio-trade", vehicle, ask.Town.LabelCap, "traded");
+            if (Seen.Wants("vehicles.radio-trade", vehicle, "traded")) Seen.Note("vehicles.radio-trade", vehicle, ask.Place.LabelCap, "traded");
             return;
         }
         string why = whyNotAsked ?? ask?.Why ?? "PhobosTownTrade_WhyNotOpened".Translate().Resolve();
-        string place = ask?.Town.LabelCap ?? "";
+        string place = ask?.Place.LabelCap ?? "";
         Messages.Message("PhobosTownTrade_NotTraded".Translate(vehicle.LabelShort.Named("VEHICLE"), place.Named("PLACE"), why.Named("REASON")),
             at, MessageTypeDefOf.NeutralEvent, false);
     }

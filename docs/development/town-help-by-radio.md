@@ -1,8 +1,8 @@
 # The radio at a friendly town: trade, cargo and help (3 Dec 2026)
 
-**Status (3 Dec 2026):** TH1 (the supply run's faults), TH2 (the radio button), TH3 (moving cargo) and TH4 (the other help) are all built
-(Framework 0.404.0, Radio 0.140.0; test rows 1009 to 1018).
-Nothing is tested in game.
+**Status (17 Dec 2026):** TH1 (the supply run's faults), TH2 (the radio button), TH3 (moving cargo) and TH4 (the other help) are all built
+(Framework 0.404.0, Radio 0.140.0; test rows 1009 to 1018). Since Framework 0.738.0 and Radio 0.504.0 they work at any trading place, a
+travelling merchants' guild as well as a town (test row 2638; `aircraft-destinations.md`).
 
 The owner, 3 Dec 2026:
 

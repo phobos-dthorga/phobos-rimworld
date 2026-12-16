@@ -22,7 +22,7 @@ public class Dialog_PhobosTownCargo : KitDialog
     const float PickHeight = 32f;
     const float LineHeight = 24f;
 
-    readonly Settlement town;
+    readonly MapParent town;
     VehiclePawn first;
     VehiclePawn? second;
     readonly List<TransferableOneWay> there = new();
@@ -34,7 +34,7 @@ public class Dialog_PhobosTownCargo : KitDialog
 
     protected override string Title => "PhobosTownHelp_CargoTitle".Translate(town.LabelCap.Named("PLACE"));
 
-    public Dialog_PhobosTownCargo(VehicleCaravan convoy, Settlement town)
+    public Dialog_PhobosTownCargo(VehicleCaravan convoy, MapParent town)
     {
         this.town = town;
         first = convoy.VehiclesListForReading.First();

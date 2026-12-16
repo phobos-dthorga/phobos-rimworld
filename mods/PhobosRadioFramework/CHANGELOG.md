@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.504.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's report of 17 Dec 2026, a C-17 landed at a Merchant's Guild with buttons missing, and their pick
+the same day. Needs D'thorga Framework 0.738.0.
+
+### Added
+
+- **Trade by radio with a travelling merchants' guild**: a convoy standing at a Merchant's Guild (Vanilla Factions Expanded - Medieval 2)
+  can call it, and your colonist on the line trades with the guild's own goods. The guild has no radio of its own, so the call goes
+  through the convoy's radio.
+
 ## [0.503.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's card of 16 Dec 2026, "Request by radio" (docs/development/trade-stock.md, "Introductions");

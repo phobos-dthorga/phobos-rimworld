@@ -73,7 +73,7 @@ public static class RadioDuties
                 // Radio 0.140.0: a new ask for the same vehicle at the same town (its run begins while the player's own call is open) keeps the
                 // colonist already called, who would not sit down again for it.
                 before.Ask.Withdrawn = true;
-                if (before.Ask.Town == after.Ask.Town && before.Called != null)
+                if (before.Ask.Place == after.Ask.Place && before.Called != null)
                 {
                     HandOver(before, after);
                     after.Lettered = before.Lettered;
@@ -159,7 +159,7 @@ public static class RadioDuties
     /// <summary>Why the trade window cannot open for this vehicle now, in the player's words, or null.</summary>
     public static string? WhyNoTrade(Thing? vehicle) =>
         WhyNoLine(vehicle) ?? (For(vehicle) is { Ask.CanTrade: false } duty
-            ? "PhobosRadioTrade_TownHasNothing".Translate(duty.Ask.Town.LabelCap.Named("PLACE")).Resolve() : null);
+            ? "PhobosRadioTrade_TownHasNothing".Translate(duty.Ask.Place.LabelCap.Named("PLACE")).Resolve() : null);
 
     /// <summary>Why nobody is on the line for this vehicle now, in the player's words, or null with someone on it (Radio 0.140.0).</summary>
     public static string? WhyNoLine(Thing? vehicle)
@@ -184,7 +184,8 @@ public static class RadioDuties
             return;
         }
         TradeDuty duty = For(vehicle)!;
-        List<Settlement_TraderTracker> sellers = TownSellers.At(duty.Ask.Town);
+        // A trader place that is no town (a travelling guild; Radio 0.504.0) sells by itself, with no shops beside it.
+        List<Settlement_TraderTracker> sellers = duty.Ask.Town is { } town ? TownSellers.At(town) : new List<Settlement_TraderTracker>();
         if (sellers.Count <= 1)
         {
             OpenTradeWith(duty, null);
@@ -213,9 +214,9 @@ public static class RadioDuties
             return;
         }
         Find.WindowStack.Add(new Dialog_Trade(duty.Called!, duty.Ask.Trader(seller)));
-        if (Seen.Wants("radio.trade-window", duty.Called)) Seen.Note("radio.trade-window", duty.Called, duty.Ask.Town.LabelCap);
+        if (Seen.Wants("radio.trade-window", duty.Called)) Seen.Note("radio.trade-window", duty.Called, duty.Ask.Place.LabelCap);
         if (TownSellers.ShopOf(seller) is { } shop && Seen.Wants("radio.trade-window-shop", duty.Called, shop.defName))
-            Seen.Note("radio.trade-window-shop", duty.Called, duty.Ask.Town.LabelCap, shop.defName);
+            Seen.Note("radio.trade-window-shop", duty.Called, duty.Ask.Place.LabelCap, shop.defName);
     }
 
     // ---- Choosing and keeping the colonist ----
@@ -464,7 +465,7 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter_PhobosOffer
 {
     private Thing? vehicle;
 
-    public void Set(Thing forVehicle, Settlement town, Pawn negotiator, string from, int until, bool byHand)
+    public void Set(Thing forVehicle, WorldObject town, Pawn negotiator, string from, int until, bool byHand)
     {
         vehicle = forVehicle;
         EndsAt(until);

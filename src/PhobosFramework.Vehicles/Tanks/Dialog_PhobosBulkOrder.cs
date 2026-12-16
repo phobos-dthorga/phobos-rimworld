@@ -53,11 +53,11 @@ public sealed class Dialog_PhobosBulkOrder : KitDialog
     const float CountWidth = 240f;
 
     readonly CompPhobosTank tank;
-    readonly Settlement settlement;
+    readonly MapParent settlement;
     readonly BulkOffer offer;
     readonly BulkOrderCount count;
 
-    public Dialog_PhobosBulkOrder(CompPhobosTank tank, Settlement settlement, BulkOffer offer)
+    public Dialog_PhobosBulkOrder(CompPhobosTank tank, MapParent settlement, BulkOffer offer)
     {
         this.tank = tank;
         this.settlement = settlement;
@@ -110,11 +110,11 @@ public sealed class Dialog_PhobosBulkSale : KitDialog
     const float CountWidth = 240f;
 
     readonly CompPhobosTank tank;
-    readonly Settlement settlement;
+    readonly MapParent settlement;
     readonly BulkOffer offer;
     readonly BulkOrderCount count;
 
-    public Dialog_PhobosBulkSale(CompPhobosTank tank, Settlement settlement, BulkOffer offer)
+    public Dialog_PhobosBulkSale(CompPhobosTank tank, MapParent settlement, BulkOffer offer)
     {
         this.tank = tank;
         this.settlement = settlement;

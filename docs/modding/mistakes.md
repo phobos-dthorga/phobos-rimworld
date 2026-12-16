@@ -46,6 +46,7 @@ still waiting to be fixed when written up here.
 | A message "sent" but never heard | Choosing and delivering use different rules | One rule for both |
 | Pawns walk through towers; walls go up under them | Art bigger than the footprint | Give the drawn parts real cells |
 | Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
+| A caravan at another mod's trader gets the trader's own buttons and none of yours | Your buttons ask "is a town here?" | Ask "is a trader of another faction here?" |
 
 ## Red errors when another mod is missing
 
@@ -552,6 +553,20 @@ has a turned picture.
 **The fix.** When the other mod is active but its type is missing, take the safe side: leave its things alone, and warn once.
 
 **Ours:** D'thorga Framework's resting places and Custom Base Framework's dungeon levels (16 Dec 2026).
+
+## A trader that is not a town
+
+**What you see.** A caravan stands at another mod's trader on the world map, such as a travelling merchants' guild. It gets that
+trader's own buttons, but none of the town buttons your mod adds.
+
+**Why.** Your buttons look for a town with `SettlementAt` or `is Settlement`. The trader is a `MapParent` that is also an `ITrader`, and
+not a town, so every one of those checks says no. The game's own gift button takes only a town as well.
+
+**The fix.** Ask for a place of another faction's that trades, a town or not (a `MapParent` that is an `ITrader`), and trade through
+`ITrader`, which every trader has, rather than through a town's own trader. For gifts, open the game's trade window in its gift mode on
+the trader.
+
+**Ours:** D'thorga Framework's convoy buttons at Vanilla Factions Expanded - Medieval 2's Merchant's Guild (17 Dec 2026).
 
 ## Catching these before players do
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Gifts at a trader that travels the world map rather than living in a town, such as a merchants' guild (Framework 0.738.0). -->
+  <PhobosTraderGifts_Offer>Offer gifts</PhobosTraderGifts_Offer>
+  <PhobosTraderGifts_OfferDesc>Give things from this caravan to {PLACE} as a gift. {FACTION} will think better of you for it, by how much the gift is worth to them.</PhobosTraderGifts_OfferDesc>
+  <PhobosTraderGifts_NoNegotiator>Nobody in this caravan can talk to them.</PhobosTraderGifts_NoNegotiator>
+</LanguageData>

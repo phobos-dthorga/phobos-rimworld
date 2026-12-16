@@ -18,7 +18,7 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public abstract class RoadTownHelp : RoadHaltJob
 {
-    public Settlement? town;
+    public MapParent? town;
     /// <summary>The other vehicle it takes in, or null.</summary>
     public VehiclePawn? other;
     /// <summary>Hours it takes, and hours done.</summary>
@@ -143,19 +143,19 @@ public static class TownHelp
     // ---- Who and what is there ----
 
     /// <summary>The player's vehicle convoys standing at this town.</summary>
-    public static IEnumerable<VehicleCaravan> ConvoysAt(Settlement town)
+    public static IEnumerable<VehicleCaravan> ConvoysAt(MapParent town)
     {
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
             if (caravan is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer && convoy.Tile == town.Tile && !VehicleMotion.Moving(convoy)) yield return convoy;
     }
 
     /// <summary>Every vehicle of the player's there, towed ones with them.</summary>
-    public static IEnumerable<VehiclePawn> VehiclesAt(Settlement town) => ConvoysAt(town).SelectMany(convoy => Hitches.AllVehicles(convoy));
+    public static IEnumerable<VehiclePawn> VehiclesAt(MapParent town) => ConvoysAt(town).SelectMany(convoy => Hitches.AllVehicles(convoy));
 
     /// <summary>The convoy at this town that has the vehicle, driven or in tow, or null.</summary>
-    public static VehicleCaravan? ConvoyOf(VehiclePawn vehicle, Settlement town) => ConvoysAt(town).FirstOrDefault(convoy => Hitches.AllVehicles(convoy).Contains(vehicle));
+    public static VehicleCaravan? ConvoyOf(VehiclePawn vehicle, MapParent town) => ConvoysAt(town).FirstOrDefault(convoy => Hitches.AllVehicles(convoy).Contains(vehicle));
 
-    public static void Recache(Settlement town)
+    public static void Recache(MapParent town)
     {
         foreach (VehicleCaravan convoy in ConvoysAt(town)) convoy.RecacheVehicles();
     }
@@ -179,9 +179,9 @@ public static class TownHelp
     /// Why nobody can ask this town's people now, or null: someone aboard any convoy there who can talk asks at the gate, else the colonist on the
     /// radio to the town does (the agent's choice, TH4).
     /// </summary>
-    public static string? AskRefusal(Settlement town) => Asker(town, out string? why) ? null : why;
+    public static string? AskRefusal(MapParent town) => Asker(town, out string? why) ? null : why;
 
-    static bool Asker(Settlement town, out string? why)
+    static bool Asker(MapParent town, out string? why)
     {
         why = null;
         foreach (VehicleCaravan convoy in ConvoysAt(town))
@@ -221,6 +221,7 @@ public static class TownHelp
         RoadWork.Start(job, "PhobosTownHelp_Started".Translate(town.LabelCap.Named("PLACE"), job.Doing().Named("WORK"), HoursText(job.needed).Named("TIME")).Resolve());
         foreach (VehicleCaravan convoy in ConvoysAt(town))
             if (TownCalls.OpenAt(convoy, town) is { } ask) ask.NoteUsed();
+        if (TradePlaces.IsTraderPlace(town) && Seen.Wants("vehicles.trader-place", job.vehicle, "help")) Seen.Note("vehicles.trader-place", job.vehicle, town.LabelCap, "help");
     }
 
     public static string HoursText(float hours) => RoundRule.WaitTicks(hours).ToStringTicksToPeriod();
@@ -243,13 +244,13 @@ public static class TownHelp
     }
 
     /// <summary>Why these moves cannot be ordered now, or null: the cargo window's own question.</summary>
-    public static string? CargoOrderRefusal(Settlement town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) =>
+    public static string? CargoOrderRefusal(MapParent town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) =>
         OrderRefusal(MakeCargo(town, first, second, depot, moves));
 
-    public static void OrderCargo(Settlement town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) =>
+    public static void OrderCargo(MapParent town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) =>
         Order(MakeCargo(town, first, second, depot, moves));
 
-    static RoadTownCargo MakeCargo(Settlement town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) => new()
+    static RoadTownCargo MakeCargo(MapParent town, VehiclePawn first, VehiclePawn? second, PhobosSlingWreck? depot, List<TownCargoMove> moves) => new()
     {
         town = town,
         vehicle = first,
@@ -313,7 +314,7 @@ public static class TownHelp
         return ask;
     }
 
-    static List<FloatMenuOption> Menu(VehicleCaravan convoy, Settlement town)
+    static List<FloatMenuOption> Menu(VehicleCaravan convoy, MapParent town)
     {
         var options = new List<FloatMenuOption>();
         foreach (RoadTownHelp job in On(convoy))
@@ -328,6 +329,6 @@ public static class TownHelp
         return options;
     }
 
-    static string? CargoMenuRefusal(Settlement town) =>
+    static string? CargoMenuRefusal(MapParent town) =>
         VehiclesAt(town).Count() + (Depots.At(town.Tile) != null ? 1 : 0) < 2 ? "PhobosTownHelp_OneVehicle".Translate().Resolve() : null;
 }

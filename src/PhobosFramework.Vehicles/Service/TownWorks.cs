@@ -117,7 +117,7 @@ public static class TownWorks
     internal readonly record struct Offer(string Label, RoadTownHelp? Job, string? Refusal);
 
     /// <summary>Everything that can be asked for this convoy, with each kind of help that has nothing to do saying so.</summary>
-    internal static IEnumerable<Offer> For(VehicleCaravan convoy, Settlement town)
+    internal static IEnumerable<Offer> For(VehicleCaravan convoy, MapParent town)
     {
         List<VehiclePawn> ours = Hitches.AllVehicles(convoy).ToList();
         return OrNone(JumpStarts(ours, town), "PhobosTownHelp_MenuJumpNone", "PhobosTownHelp_WhyJumpNone")
@@ -133,7 +133,7 @@ public static class TownWorks
         return list;
     }
 
-    static IEnumerable<Offer> JumpStarts(List<VehiclePawn> vehicles, Settlement town)
+    static IEnumerable<Offer> JumpStarts(List<VehiclePawn> vehicles, MapParent town)
     {
         foreach (VehiclePawn vehicle in vehicles)
         {
@@ -146,9 +146,9 @@ public static class TownWorks
     // ---- Refuelling ----
 
     /// <summary>The fuel of this vehicle's kind in the cargo of the player's vehicles at the town.</summary>
-    static IEnumerable<Thing> FuelCargo(Settlement town, ThingDef fuelType) => TownHelp.VehiclesAt(town).SelectMany(TownHelp.CargoOf).Where(t => t.def == fuelType);
+    static IEnumerable<Thing> FuelCargo(MapParent town, ThingDef fuelType) => TownHelp.VehiclesAt(town).SelectMany(TownHelp.CargoOf).Where(t => t.def == fuelType);
 
-    static IEnumerable<Offer> Refuels(List<VehiclePawn> vehicles, Settlement town)
+    static IEnumerable<Offer> Refuels(List<VehiclePawn> vehicles, MapParent town)
     {
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
         foreach (VehiclePawn vehicle in vehicles)
@@ -171,7 +171,7 @@ public static class TownWorks
     }
 
     /// <summary>Pours up to this much into a vehicle, cargo first, then tanks; returns what went in.</summary>
-    internal static int Refuel(Settlement town, VehiclePawn vehicle, int most)
+    internal static int Refuel(MapParent town, VehiclePawn vehicle, int most)
     {
         if (!CargoRefuel.Burns(vehicle)) return 0;
         CompFueledTravel fuel = vehicle.CompFueledTravel;
@@ -184,7 +184,7 @@ public static class TownWorks
 
     // ---- Pumping ----
 
-    static IEnumerable<Offer> Pumps(List<VehiclePawn> vehicles, Settlement town)
+    static IEnumerable<Offer> Pumps(List<VehiclePawn> vehicles, MapParent town)
     {
         List<CompPhobosTank> tanks = TownHelp.VehiclesAt(town).Select(v => v.GetComp<CompPhobosTank>()).Where(t => t?.Fitted != null).ToList()!;
         foreach (CompPhobosTank from in tanks)
@@ -212,7 +212,7 @@ public static class TownWorks
 
     // ---- Repairs ----
 
-    static IEnumerable<Offer> Repairs(List<VehiclePawn> vehicles, Settlement town)
+    static IEnumerable<Offer> Repairs(List<VehiclePawn> vehicles, MapParent town)
     {
         foreach (VehiclePawn vehicle in vehicles)
         {

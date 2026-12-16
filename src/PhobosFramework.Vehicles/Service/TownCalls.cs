@@ -19,15 +19,18 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class TownCalls
 {
-    /// <summary>The friendly town this convoy stands at, or null while it moves or stands elsewhere.</summary>
-    public static Settlement? TownAt(VehicleCaravan convoy) =>
-        convoy is { Spawned: true } && !VehicleMotion.Moving(convoy) && Find.WorldObjects.SettlementAt(convoy.Tile) is { } town && TownTrade.Friendly(town) ? town : null;
+    /// <summary>
+    /// The friendly town this convoy stands at, or since Framework 0.738.0 any friendly trading place (a travelling guild: the owner's report
+    /// of 17 Dec 2026), or null while it moves or stands elsewhere.
+    /// </summary>
+    public static MapParent? TownAt(VehicleCaravan convoy) =>
+        convoy is { Spawned: true } && !VehicleMotion.Moving(convoy) && TradePlaces.At(convoy.Tile) is { } town && TownTrade.Friendly(town) ? town : null;
 
     /// <summary>The open call to this town for any vehicle of the convoy, a run's or the player's own, or null.</summary>
-    public static RemoteTradeAsk? OpenAt(VehicleCaravan convoy, Settlement town)
+    public static RemoteTradeAsk? OpenAt(VehicleCaravan convoy, MapParent town)
     {
         foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
-            if (RemoteTradeAsk.OpenFor(vehicle) is { } ask && ask.Town == town) return ask;
+            if (RemoteTradeAsk.OpenFor(vehicle) is { } ask && ask.Place == town) return ask;
         return null;
     }
 
@@ -41,7 +44,7 @@ public static class TownCalls
         if (holder.Call is { Why: { } why }) Messages.Message("PhobosTownCall_NobodyYet".Translate(why.Named("REASON")), convoy, MessageTypeDefOf.CautionInput, false);
     }
 
-    static void Ask(VehicleCaravan convoy, WorldObjectComp_PhobosVehicleCaravan holder, Settlement town, int until)
+    static void Ask(VehicleCaravan convoy, WorldObjectComp_PhobosVehicleCaravan holder, MapParent town, int until)
     {
         Forget(holder);
         // The vehicle with the most room is the one named, and takes what is bought first.
@@ -51,6 +54,7 @@ public static class TownCalls
         {
             holder.CallUntil = until;
             if (Seen.Wants("vehicles.town-call", vehicle, "asked")) Seen.Note("vehicles.town-call", vehicle, town.LabelCap, "asked");
+            if (TradePlaces.IsTraderPlace(town) && Seen.Wants("vehicles.trader-place", vehicle, "call")) Seen.Note("vehicles.trader-place", vehicle, town.LabelCap, "call");
         }
         else if (refused != null) Messages.Message(refused.CapitalizeFirst(), convoy, MessageTypeDefOf.RejectInput, false);
     }
@@ -77,7 +81,7 @@ public static class TownCalls
     {
         if (holder.Call is not { } call || call.LeftOver <= holder.CallLeftTold) return;
         Messages.Message("PhobosTownCall_LeftOver".Translate((call.LeftOver - holder.CallLeftTold).Named("COUNT"), convoy.LabelCap.Named("CARAVAN"),
-            call.Town.LabelCap.Named("PLACE")), new LookTargets((WorldObject?)Depots.At(call.Town.Tile) ?? convoy), MessageTypeDefOf.CautionInput, false);
+            call.Place.LabelCap.Named("PLACE")), new LookTargets((WorldObject?)Depots.At(call.Place.Tile) ?? convoy), MessageTypeDefOf.CautionInput, false);
         holder.CallLeftTold = call.LeftOver;
     }
 
@@ -87,7 +91,7 @@ public static class TownCalls
         TellLeft(convoy, holder);
         if (holder.Call != null)
         {
-            if (!holder.Call.Open || TownAt(convoy) != holder.Call.Town) Forget(holder);
+            if (!holder.Call.Open || TownAt(convoy) != holder.Call.Place) Forget(holder);
         }
         else if (Find.TickManager.TicksGame < holder.CallUntil && TownAt(convoy) is { } town && OpenAt(convoy, town) == null) Ask(convoy, holder, town, holder.CallUntil);
         else Forget(holder);

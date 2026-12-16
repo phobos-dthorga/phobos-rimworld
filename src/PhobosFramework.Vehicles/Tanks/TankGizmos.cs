@@ -26,7 +26,7 @@ public static class TankGizmos
     /// <summary>In a caravan: the compartment button, and at a settlement the bulk order.</summary>
     public static IEnumerable<Gizmo> ForCaravan(CompPhobosTank tank)
     {
-        Settlement? settlement = BulkOrders.VisitedSettlement(tank.Vehicle);
+        MapParent? settlement = BulkOrders.VisitedSettlement(tank.Vehicle);
         if (settlement == null) yield break;
         if (tank.Compartments.Count > 1) yield return OneTanker(CompartmentButton(tank), tank);
         yield return OneTanker(BulkOrderButton(tank, settlement), tank);
@@ -37,7 +37,7 @@ public static class TankGizmos
     static Texture2D SaleIcon => SystemIcons.For(Icons + "BulkSale");
 
     /// <summary>Framework 0.401.0: selling the selected compartment's fluid to the town.</summary>
-    static Gizmo BulkSaleButton(CompPhobosTank tank, Settlement settlement)
+    static Gizmo BulkSaleButton(CompPhobosTank tank, MapParent settlement)
     {
         var command = new Command_Action
         {
@@ -65,7 +65,7 @@ public static class TankGizmos
         return gizmo;
     }
 
-    static Gizmo BulkOrderButton(CompPhobosTank tank, Settlement settlement)
+    static Gizmo BulkOrderButton(CompPhobosTank tank, MapParent settlement)
     {
         var command = new Command_Action
         {
@@ -79,7 +79,7 @@ public static class TankGizmos
         return command;
     }
 
-    static List<FloatMenuOption> OfferOptions(CompPhobosTank tank, Settlement settlement)
+    static List<FloatMenuOption> OfferOptions(CompPhobosTank tank, MapParent settlement)
     {
         var options = new List<FloatMenuOption>();
         foreach (BulkOffer offer in BulkOrders.Offers(tank, settlement))

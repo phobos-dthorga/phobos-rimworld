@@ -46,6 +46,12 @@ across the world as a caravan) and over only a better refusal.
   (decompiled for this; no public source found) and Vehicle Framework's source of 17 Nov 2026. Limit: the landing aims at the tile, so a
   caravan that moves on during the flight is not followed (Vanilla Expanded Framework's own caravan-following is for caravans on foot).
   Other places of this shape (a destroyed town, other mods' moving bases) get the same landing.
+- **Our own town buttons there too** (Framework 0.738.0, Signals and Society 0.504.0; the owner's report of 17 Dec 2026, "missing a few gizmos",
+  and their pick the same day): the guild gave the landed caravan only its **Barter** and **Attack**, since every convoy button of ours asked
+  for a town. They now ask for a trading place (`TradePlaces`: a town, or another faction's `MapParent` that is an `ITrader`), so the radio
+  call and trade by radio, the people's help (cargo, jump-start, refuel, pump, repairs) and a tanker's bulk orders work at the guild,
+  and an **Offer gifts** button opens the game's own gift window on it. Our town shops and the post stay with towns (the owner's choice).
+  The guild has no radio of its own, so the call reaches it through the convoy's radio only.
 - **Never a silent refusal**: where an aircraft of the player's has no choice at a target, the targeter fails with a reason beside the
   mouse (`AircraftDestinationRule.Refusal`): the ground is mountains or water; the place was left too lately; it cannot land on open
   ground; or it has nothing it can do at the place. This holds for every aircraft, whatever made the list empty.

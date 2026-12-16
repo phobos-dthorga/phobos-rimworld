@@ -179,14 +179,14 @@ public sealed class TradeDuty : RadioDuty
     protected internal override string? CalledText(Pawn pawn) =>
         Way == DutyWay.Handheld
             ? "PhobosRadioTrade_CalledHandheld".Translate(pawn.LabelShort.Named("PAWN"), (Station?.LabelShort ?? "?").Named("STATION"), Vehicle.LabelShort.Named("VEHICLE"),
-                Ask.Town.LabelCap.Named("PLACE")).Resolve()
+                Ask.Place.LabelCap.Named("PLACE")).Resolve()
             : "PhobosRadioTrade_Called".Translate(pawn.LabelShort.Named("PAWN"), From.Named("STATION"), Vehicle.LabelShort.Named("VEHICLE"),
-                Ask.Town.LabelCap.Named("PLACE")).Resolve();
+                Ask.Place.LabelCap.Named("PLACE")).Resolve();
 
     protected internal override string JoinedText(Pawn pawn)
     {
-        if (Seen.Wants("radio.trade-call", pawn, "shared")) Seen.Note("radio.trade-call", pawn, Ask.Town.LabelCap, "shared");
-        return "PhobosRadioTrade_Joined".Translate(pawn.LabelShort.Named("PAWN"), Vehicle.LabelShort.Named("VEHICLE"), Ask.Town.LabelCap.Named("PLACE")).Resolve();
+        if (Seen.Wants("radio.trade-call", pawn, "shared")) Seen.Note("radio.trade-call", pawn, Ask.Place.LabelCap, "shared");
+        return "PhobosRadioTrade_Joined".Translate(pawn.LabelShort.Named("PAWN"), Vehicle.LabelShort.Named("VEHICLE"), Ask.Place.LabelCap.Named("PLACE")).Resolve();
     }
 
     /// <summary>Who may talk trade for the colony: a free colonist (not a slave or a lodger) whose Social is not disabled, as the game's own
@@ -199,10 +199,10 @@ public sealed class TradeDuty : RadioDuty
         pawn.GetStatValue(StatDefOf.TradePriceImprovement) + (way == DutyWay.Handheld ? HandheldEdge : 0f);
 
     protected internal override Pawn? BestIn(Caravan caravan) =>
-        caravan == Ask.Goods ? null : BestCaravanPawnUtility.FindBestNegotiator(caravan, Ask.Town.Faction, Ask.Town.TraderKind);
+        caravan == Ask.Goods ? null : BestCaravanPawnUtility.FindBestNegotiator(caravan, Ask.Place.Faction, TradePlaces.Trader(Ask.Place)?.TraderKind);
 
     /// <summary>One call to a town serves every vehicle standing at it.</summary>
-    protected internal override bool MayJoin(RadioDuty lead) => lead is TradeDuty trade && trade.Ask.Town == Ask.Town;
+    protected internal override bool MayJoin(RadioDuty lead) => lead is TradeDuty trade && trade.Ask.Place == Ask.Place;
 
     protected internal override void Speak(Pawn pawn)
     {
@@ -210,11 +210,11 @@ public sealed class TradeDuty : RadioDuty
         if (Lettered) return;
         Lettered = true;
         var letter = (ChoiceLetter_PhobosRadioTrade)LetterMaker.MakeLetter(RadioDutiesDefOf.PhobosRadio_TradeByRadio);
-        letter.Set(Vehicle, Ask.Town, pawn, From, Ask.UntilTick, Ask.ByHand);
+        letter.Set(Vehicle, Ask.Place, pawn, From, Ask.UntilTick, Ask.ByHand);
         Find.LetterStack.ReceiveLetter(letter);
-        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_TradeCall".Translate(pawn.LabelShort.Named("PAWN"), Ask.Town.LabelCap.Named("PLACE"),
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_TradeCall".Translate(pawn.LabelShort.Named("PAWN"), Ask.Place.LabelCap.Named("PLACE"),
             Vehicle.LabelShort.Named("VEHICLE")).Resolve());
-        if (Seen.Wants("radio.trade-call", pawn, WayKind)) Seen.Note("radio.trade-call", pawn, Ask.Town.LabelCap, WayKind);
+        if (Seen.Wants("radio.trade-call", pawn, WayKind)) Seen.Note("radio.trade-call", pawn, Ask.Place.LabelCap, WayKind);
     }
 
     protected internal override void Quiet() => Ask.OnTheLine = null;
@@ -230,7 +230,7 @@ public sealed class TradeDuty : RadioDuty
     {
         if (!Ask.Idle || !Ask.Open || Called is not { } pawn) return;
         Ask.Withdrawn = true;
-        Messages.Message("PhobosRadioTrade_LetGo".Translate(pawn.LabelShort.Named("PAWN"), Ask.Town.LabelCap.Named("PLACE"),
+        Messages.Message("PhobosRadioTrade_LetGo".Translate(pawn.LabelShort.Named("PAWN"), Ask.Place.LabelCap.Named("PLACE"),
             Vehicle.LabelShort.Named("VEHICLE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.SilentInput, false);
     }
 }

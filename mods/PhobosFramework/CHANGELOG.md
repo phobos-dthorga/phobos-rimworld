@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.738.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's report of 17 Dec 2026: a C-17 landed at Vanilla Factions Expanded - Medieval 2's Merchant's
+Guild had only the guild's own Barter and Attack. Their pick the same day: the radio barter, the help, fuel and bulk orders, and gifts
+there; our town shops and the post stay with towns. With D'thorga Signals and Society 0.504.0.
+
+### Added
+
+- **Convoys get our town buttons at a travelling merchants' guild**: call it by radio and trade, ask its people for help (cargo,
+  jump-starts, refuelling, pumping, repairs), and buy or sell a tanker's load by the guild's own prices and silver.
+- **Offer gifts at a travelling merchants' guild**, through the game's own gift window, for goodwill with its faction.
+- For modders: any trader of another faction's on the world map that is a MapParent and an ITrader, and not a town, gets these too;
+  TradePlaces in the Framework's trade code says what counts as a place to trade.
+
+### Changed
+
+- **"Ask the townsfolk" is now "Ask the people here"**, and the help's texts no longer say "town", since they work at a guild too.
+
 ## [0.737.0] - 2026-12-17 - Draft
 
 The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice", with D'thorga Vehicles 0.160.0. The C-130 mod's own flare
