@@ -8,7 +8,7 @@
         <key>WellDrillingKit</key>
         <label>Oil well kit</label>
         <displayLabel>true</displayLabel>
-        <description>A casing rack and a cellar frame. Set up over oil with steel in its cargo, the rig sinks a well as a derrick would, and leaves the well head behind for a derrick to pump.</description>
+        <description>A rack of well casing, clamped on the deck. Set up over oil with steel in its cargo, the rig sinks a well as a derrick would, and leaves the well head behind for a derrick to pump.</description>
         <icon>Phobos/Vehicles/DrillRig/Upgrades/WellDrillingKit</icon>
         <work>2500</work>
         <gridCoordinate>(2, 12)</gridCoordinate>
@@ -30,8 +30,8 @@
           <Steel>100</Steel>
           <ComponentIndustrial>4</ComponentIndustrial>
         </ingredients>
-        <!-- The pipe rack and cellar frame on the deck beside the mast slot: the owner's pick of 25 Nov 2026 (paid, try 1), laid on by
-             assets/phobos-vehicles/export_paid25_parts.py (Vehicles 0.117.3). Placement is the agent's, to revise once seen in game. -->
+        <!-- The pipe rack on the deck beside the mast slot: the owner's pick of 17 Dec 2026 (local, try 14; it replaced the paid try 1
+             of 25 Nov), laid on by assets/phobos-vehicles/export_paid25_parts.py (Vehicles 0.159.1). Placement is the agent's, to revise once seen in game. -->
         <graphicOverlays>
           <li>
             <graphicData>

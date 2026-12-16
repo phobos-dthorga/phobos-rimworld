@@ -29,7 +29,9 @@ TEXTURES = ROOT / 'mods' / 'PhobosVehicles' / 'Textures' / 'Phobos' / 'Vehicles'
 # part: (request name, vehicle folder, overlay name, box in the body's in-game pixels, north facing)
 PARTS = {
     # The rack lies lengthwise on the deck's right-hand strip, between the mast slot and the deck edge, behind the power unit.
-    'rack': ('paid25-well-pipe-rack', 'DrillRig', 'DrillRig_WellRack', (280, 600, 392, 1080)),
+    'rack-paid': ('paid25-well-pipe-rack', 'DrillRig', 'DrillRig_WellRack', (280, 600, 392, 1080)),
+    # The owner's new pick of 17 Dec 2026: the local try (klein-base, drill-rig-pipe-rack-local.json), laid in the same box.
+    'rack': ('drill-rig-well-pipe-rack-local', 'DrillRig', 'DrillRig_WellRack', (280, 600, 392, 1080)),
     # The folded mast lies across the rear deck, between the generator housing and the rear locker.
     'mast': ('paid25-jammer-mast', 'GeneratorSet', 'GeneratorSet_JammerMast', (160, 842, 356, 900)),
 }
@@ -51,12 +53,12 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('stage', help="every try laid on its vehicle in the art working folder, for the owner's cards")
     ship = sub.add_parser('ship', help='the picks, into mods/PhobosVehicles')
-    ship.add_argument('--rack', type=int, help='the picked try of the pipe rack')
+    ship.add_argument('--rack', type=int, help='the picked try of the pipe rack of the local request (the paid one of 25 Nov is part rack-paid)')
     ship.add_argument('--mast', type=int, help='the picked try of the jammer mast')
     args = parser.parse_args()
     if args.command == 'stage':
         for part in PARTS:
-            for seed in (1, 2):
+            for seed in (1, 2, 11, 12, 13, 14):
                 if base.pick(PARTS[part][0], seed).is_file():
                     _, north = lay(part, seed, art_paths.work('paid25-parts', part, str(seed)))
                     print(part, seed, north)

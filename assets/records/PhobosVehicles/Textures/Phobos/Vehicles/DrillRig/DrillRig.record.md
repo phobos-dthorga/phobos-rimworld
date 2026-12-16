@@ -112,11 +112,20 @@ with it instead of keeping the master's olive, and `repaint_vehicles.py`'s `mend
 - `DrillRig_RemoteKit_east.png`: SHA-256 `6c62caec477437023fba8090f2e53631f3f54c356b83c7de3a69a9dd1d10700c`
 - `DrillRig_RemoteKit_south.png`: SHA-256 `4f78a869a1b16718a57f53202127ad89f47d43454e57ca8187a510932f63ad88`
 
-## Oil well kit's pipe rack (D'thorga Vehicles 0.117.3)
+## Oil well kit's pipe rack (D'thorga Vehicles 0.159.1)
 
-**AI-generated through fal** (Google's Nano Banana 2 edit model, fal-ai/nano-banana-2/edit), drawn alone on white, picked by the owner on 25 November 2026 (try 1 of 2, on the Picks page; the request is `assets/phobos-vehicles/requests/paid-2026-11-25-parts.json`), and fitted on this body's transform by `assets/phobos-vehicles/export_paid25_parts.py`, so it registers with the body in every facing. OpenAI's image API had refused the part twice (12 Nov 2026, reading the casing as ammunition), so it went through fal. Its only reference was this body's own picked master, for style. The background AI looked at the original first. Placement is the agent's, to revise once seen in game.
+**AI-generated locally** (ComfyUI 0.41.0, FLUX.2 Klein 4B base fp8, Black Forest Labs, Apache 2.0, with our own LoRA
+`phobos-private-vanilla` at strength 1.0; seed 14, 50 steps, cfg 4.0, 768 x 1536), drawn alone on white, picked by the owner on
+17 December 2026 (try 14 of 11-14, on the Picks page; the request is `assets/phobos-vehicles/requests/drill-rig-pipe-rack-local.json`).
+Its only reference was this body's own picked master, `drill-rig-body-north-2` (SHA-256
+`4b5dfe5d15f9527e0a4b3d6da2f058fae1a1806e4390fb3c8ed946ec438e9459`), for style. The background AI looked at the original first; it is
+fitted on this body's transform by `assets/phobos-vehicles/export_paid25_parts.py ship --rack 14`, in the same box on the deck as the
+paid rack it replaced, so it registers with the body in every facing. Placement is the agent's, to revise once seen in game.
 
-- Master: `paid25-well-pipe-rack-1`, SHA-256 `2bb148a8393715fd2b0c7c2c70eae1416ee247efe1afcf740ac66b61390cdf5c`
-- `DrillRig_WellRack_north.png`: SHA-256 `fcd6231a2127a74f81ef258f48bef89ed91f3f3874cd0eadda250acdb3e32432`
-- `DrillRig_WellRack_east.png`: SHA-256 `72c317017a5960d699d81a93f94f15066862f2453817bdf899f01b3f365bc634`
-- `DrillRig_WellRack_south.png`: SHA-256 `eb07e336d37f622db5399b2b12f86b0342faecd2793681965273f915d5f03da4`
+It replaced the paid rack of 25 November 2026 (fal, Nano Banana 2 edit, try 1 of `paid25-well-pipe-rack`, SHA-256
+`2bb148a8393715fd2b0c7c2c70eae1416ee247efe1afcf740ac66b61390cdf5c`, D'thorga Vehicles 0.117.3), which also showed a cellar frame.
+
+- Master: `drill-rig-well-pipe-rack-local-14`, SHA-256 `0080726a34fc936ba097bfa0b7e05727fffd8bbb07633d1439b78319b23b4817`
+- `DrillRig_WellRack_north.png`: SHA-256 `a9b919acb6797eaf266d3458ec2ca2ce55a8307d1b0c047f792a99f0db40a868`
+- `DrillRig_WellRack_east.png`: SHA-256 `3ecac311ad6e699a5f7ece152d456e4216c5cafe987a3b02a6caa3a9b56921ac`
+- `DrillRig_WellRack_south.png`: SHA-256 `cb898789554942583844460d77076b4fd88d8d81245d89e3b80cc6837dcaf367`

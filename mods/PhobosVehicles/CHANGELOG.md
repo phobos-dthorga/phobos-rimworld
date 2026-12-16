@@ -6,8 +6,14 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.159.1] - 2026-12-16 - Draft
 
-No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md, C1; card fr-1216-fixes),
-with D'thorga Framework 0.735.0.
+No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md, C1; card fr-1216-fixes), with
+D'thorga Framework 0.735.0. The drill rig's well pipe rack takes the owner's pick of 17 Dec 2026.
+
+### Changed
+
+- **The drill rig's well pipe rack has a new picture**, the owner's pick of 17 Dec 2026: eleven pale casing pipes under two clamp bars, in the
+  same place on the deck beside the mast slot. The Oil well kit's description now reads "A rack of well casing, clamped on the deck",
+  as the square cellar frame of the old picture is gone.
 
 ### Fixed
 

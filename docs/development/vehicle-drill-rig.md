@@ -261,7 +261,7 @@ Vehicle Framework nodes (`UpgradeNode`: `work`, `ingredients`, `researchPrerequi
 | `RcHammer` | `Phobos_DrillRate` 0.9 on ore, 1.5 on the bedrock chunk pass | 60 steel, 2 components | Deep drilling | Exclusive with `DiamondBit` | A fat hammer bit and a bigger air hose |
 | `TallMast` | Reach from radius about 2.6 to about 3.6; `Phobos_RigStability` minus 0.15 (the StatUpgrade's offset against a MinValue stat is verified at build) | 120 steel, 4 components | Deep drilling | None | A taller mast section; the raised overlay is longer |
 | `ElectricPowerPack` | Drill on shore power at 0 fuel; rate by the net's state | 80 steel, 6 components | Electricity | None | A cable reel and a switchbox on the deck |
-| `WellDrillingKit` (Rimefeller folder) | Enables the well job; the kit holds 100 steel as its supply | 100 steel, 4 components | The derrick's research | None | A casing rack and a cellar frame at the rear |
+| `WellDrillingKit` (Rimefeller folder) | Enables the well job; the kit holds 100 steel as its supply | 100 steel, 4 components | The derrick's research | None | A casing rack, clamped on the deck beside the mast slot (no cellar frame since the owner's pick of 17 Dec 2026) |
 | `DeepchemHead` (Vanilla Chemfuel Expanded folder) | Enables deepchem drilling; adds the 300-unit buffer (`Phobos_TankCapacity`) and the counterpart ports | 90 steel, 4 components | Biofuel refining | None | A small tank and a hose coupling behind the cab |
 | `WorkLights` | Night rate from 0.8 to 1.0; an alternator load | 40 steel, 1 component | Electricity | None | Lamp masts on the cab and the rear |
 
@@ -307,7 +307,7 @@ engine at 0% stops everything. The deploy and drilling states are motes and over
 The pilot is the bare body, north, on the tanker's 3 x 10 canvas at drawSize (4, 11): a heavy 6 x 4 truck, bonnet forward, a flat deck
 with a folded mast and a rod rack along it, outriggers stowed, nothing raised, no cargo, crew, text or damage. Overlays, each its own north,
 east and south on the body's canvas: the mast raised over the rear (a longer variant for the tall mast), the outriggers down, the bit (coring
-or hammer, at the mast foot), the power pack (cable reel and switchbox), the well kit (casing rack and cellar frame), the deepchem head (small
+or hammer, at the mast foot), the power pack (cable reel and switchbox), the well kit (casing rack), the deepchem head (small
 tank and coupling behind the cab), the lamp masts lit, and damage states (a bent mast, a missing outrigger) through `ComponentRequirement`.
 Icon: the rig side-on, mast raised. Generation under `paid-image-generation-rules.md`, dry run first.
 - **Size it first** (owner's rule, 9 Nov 2026): before the first picture, measure the planned footprint against RimThunder's 3 x 10 PLS, the biggest truck on the owner's list, and generate at 1.5 times the drawn size ([the rules](paid-image-generation-rules.md)); the tanker had to grow from 2 x 6 to 3 x 10 after its first look.
