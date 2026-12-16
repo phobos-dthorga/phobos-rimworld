@@ -1,8 +1,17 @@
 # The tank farm: bulk storage for D'thorga Chemistry's fuels, cold liquids, asphalt and dry goods (16 Dec 2026)
 
-**Status (17 Dec 2026):** designed only. The pictures (TF1) wait for the owner's run in D'thorga Companion
-(`assets/phobos-chemistry/requests/tank-farm-paid.json`, in `config/art.json`'s waiting list). The owner's three cards are answered
-([below](#the-owners-cards-of-17-dec-2026)). Nothing is built.
+**Status (17 Dec 2026):** the pictures (TF1) are done: the owner picked try 1 of each on the Picks page, and they ship in
+D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. No building uses them yet: TF2
+is next. The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
+
+Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
+
+| Picture | Gauge window |
+| --- | --- |
+| `FuelTank.png` | 0.2979, 0.6504, 0.4033, 0.0342 |
+| `ColdSphere.png` | 0.2998, 0.6465, 0.3848, 0.0312 |
+| `AsphaltTank.png` | 0.3027, 0.6416, 0.3887, 0.0332 |
+| `BulkSilo.png` | 0.3564, 0.6631, 0.2783, 0.0254 |
 
 **Where it came from:** the owner, 16 Dec 2026: "we require silos for the storage of our various petrochemicals ^ ^", knowing it
 needs paid art.
@@ -110,7 +119,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 
 | # | Slice | Needs first |
 | --- | --- | --- |
-| TF1 | **The four pictures**, paid, two tries each (US$2.50 cap) | The owner's run in Companion |
+| TF1 | **The four pictures**, paid, two tries each (US$2.50 cap). **Done** 17 Dec 2026 | The owner's run in Companion |
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways | TF1 |
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant | TF2 |
 | TF4 | **Leaks, fire and bursting** | TF2 |

@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/FuelTank.png",
+  "source": "assets/phobos-chemistry/generated/fuel-tank-map/fuel-tank-map-1.png",
+  "source_sha256": "9221d7afba5cb125b46af6d6edf3bdef3783bbf93768809d7179c776a4ee27df",
+  "target_sha256": "bb8df8e7760ea187c225bdef4a2e2ac039d7a70b47e6b279f42eccf45ed74922",
+  "size": [
+    512,
+    512
+  ],
+  "spaces": [
+    [
+      0.2979,
+      0.6504,
+      0.4033,
+      0.0342
+    ]
+  ],
+  "date": "2026-12-17T08:47:20",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

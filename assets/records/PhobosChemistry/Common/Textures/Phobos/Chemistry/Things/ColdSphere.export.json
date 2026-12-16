@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/ColdSphere.png",
+  "source": "assets/phobos-chemistry/generated/cold-sphere-map/cold-sphere-map-1.png",
+  "source_sha256": "1675cf233233cd1c09f19fb29110e36700ed9b8573f6b023a3c8ac8ae435fef6",
+  "target_sha256": "8b05c3cded5ff3bf64cb6c31ffca4ef7b247e25eac78a6b6f94085ea0829c841",
+  "size": [
+    512,
+    512
+  ],
+  "spaces": [
+    [
+      0.2998,
+      0.6465,
+      0.3848,
+      0.0312
+    ]
+  ],
+  "date": "2026-12-17T08:47:21",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}
