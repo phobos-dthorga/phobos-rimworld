@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.731.1] - 2026-12-16 - Draft
+
+### Changed
+
+- **The territory button has its own icon** (the owner's pick of night 34, try 463): the world map's territory toggle no longer
+  borrows the game's world features picture. Drawn locally on the owner's graphics card; its record is beside it.
+
 ## [0.731.0] - 2026-12-16 - Draft
 
 Part F of the strategic submarine, on the owner's answers to its cards (16 Dec 2026; docs/development/submarine-finding-and-depth.md).

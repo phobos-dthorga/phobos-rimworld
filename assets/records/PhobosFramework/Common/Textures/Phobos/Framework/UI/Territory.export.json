@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Territory.png",
+  "source": "assets/phobos-framework/generated/territory-toggle/territory-toggle-463.png",
+  "source_sha256": "5e4eadcb71080138cc131d5949507921075cd1e3f047562f8cea754a65b69e0b",
+  "target_sha256": "ad0c19fd7ea0b37e8c9c5c56cf38a72db2e915465497847a2378e189f5cb4f3b",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5e4eadcb71080138cc131d5949507921075cd1e3f047562f8cea754a65b69e0b",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0079,
+      "flat": 0.92,
+      "at": [
+        676,
+        607
+      ]
+    }
+  ],
+  "date": "2026-12-16T12:06:35",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
