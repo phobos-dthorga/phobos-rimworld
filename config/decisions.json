@@ -1,4 +1,57 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "c130-c295-systems",
+      "question": "Should the C-130 Hercules and the new C-295 get our aircraft systems (avionics, radio set, parts bill, wear and faults, radar figure), as the C-17 did?",
+      "context": "Potemkin Villager's update of 16 Dec 2026 added the C-295, a lighter transport with search-and-rescue flares and a searchlight. Nothing of ours touches it. The C-130 has only our cruise-height figure: bringing it in (NM1) was proposed on 7 Dec and never built. Their rearming, aim and flares already work with ours. The record is docs/development/new-mods-review-2026-12-07.md, \"Potemkin Villager's updates of 9 and 16 Dec\".",
+      "options": [
+        {
+          "id": "both",
+          "label": "Both, in one slice",
+          "detail": "Each gets its loadout, systems, parts and Health tab to the vehicle standard. They share a mod and most of their shape, so one slice does both."
+        },
+        {
+          "id": "c130-first",
+          "label": "The C-130 now, the C-295 later",
+          "detail": "Build NM1 as proposed, and come back to the C-295 once its author has settled it."
+        },
+        {
+          "id": "wait",
+          "label": "Wait",
+          "detail": "Leave them as they are; they fly with their author's own systems and our cruise, rearm and flare fixes."
+        }
+      ],
+      "lean": "both",
+      "why": "They share a mod and a frame, so a second loadout costs little once the first exists, and every aircraft should meet the vehicle standard.",
+      "from": "docs/development/new-mods-review-2026-12-07.md",
+      "asked": "2026-12-17"
+    },
+    {
+      "id": "vsf-startup-report",
+      "question": "Supplemental Framework for VTOL Vehicle now adds 97 to 195 seconds to every RimWorld start (88 s on 7 Dec). Should I draft a report for you to post to its author?",
+      "context": "On 8 Dec you chose to wait a week before any report, to see if an update helped. It got worse: ten launches from 14 to 16 Dec cost 97 to 195 s each, nearly all in one step, its Takeover.Run, where it takes over the parts of his other mods at start. Measured by python scripts/startup-impact.py. The author is active (updates on 9 and 16 Dec).",
+      "options": [
+        {
+          "id": "draft",
+          "label": "Draft the report",
+          "detail": "Facts and figures only, checked against his newest build, for you to post on his Workshop page."
+        },
+        {
+          "id": "wait-more",
+          "label": "Wait another week",
+          "detail": "Look again after his next update."
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "Accept the start-up time and say no more about it."
+        }
+      ],
+      "lean": "draft",
+      "why": "Up to three minutes a start is heavy on any machine, the author is active and responsive, and the cost sits in one step he can see.",
+      "from": "docs/development/new-mods-review-2026-12-07.md",
+      "asked": "2026-12-17"
+    }
+  ]
 }

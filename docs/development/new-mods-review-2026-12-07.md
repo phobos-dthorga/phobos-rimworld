@@ -1,6 +1,6 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
-**Status (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built; VehicleRaid Framework studied (NM15, [below](#vehicleraid-framework-studied-nm15-8-dec-2026)). Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
+**Status (17 Dec 2026):** Potemkin Villager's updates of 9 and 16 Dec read ([below](#potemkin-villagers-updates-of-9-and-16-dec-read-17-dec-2026)): the Harrier's and A-10's new flares fixed (Framework 0.736.1), two cards asked. **Earlier (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built; VehicleRaid Framework studied (NM15, [below](#vehicleraid-framework-studied-nm15-8-dec-2026)). Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
 are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. All five of the owner's cards are
 answered (8 Dec 2026, [below](#questions-for-the-owner)): the aircraft faults (NF1 to NF3) go first, then NF4, and the Companion and kit
 session builds the review tool. A handoff for the sessions that build them is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
@@ -232,7 +232,26 @@ build, `.local/decompiled/VehicleRaidFramework-1.7-2026-11-28/` [code].
 **Gotchas if switched on:** a raid may arrive in one of our vehicles; its NPC vehicles' upgrade buttons are hidden (by design);
 an over-weight trader refuses a trade with its own message.
 
+## Potemkin Villager's updates of 9 and 16 Dec, read 17 Dec 2026
+
+The owner asked (17 Dec 2026) where his recent updates had caught us out and which new vehicles need bringing in. Read with
+`workshop-research.py details`, `assembly-archive.py snapshot` and `compare`, `upstream.py updates`, `check-targets.py` (1,437 lookups
+found, none lost), his shipped source, and a decompile of Supplemental Framework's `TypeSwap.cs` kept in `.local/decompiled/`.
+
+| Mod | Updated | What changed that touches us | Done |
+| --- | --- | --- | --- |
+| Harrier | 9 Dec | His own flare dispenser, missile warning and gun runs. Its flares stacked on our salvo's dodge, and our magazine sat beside his; Supplemental Framework does not take it over | **Fixed**, Framework 0.736.1: `AuthorFlares` reads it |
+| Close Air Support (A-10, Su-25) | 9 Dec | The same dispenser; Supplemental Framework takes it over while its flare takeover is on, but not with it off | **Fixed** with the Harrier |
+| Mongoose | 9 Dec | His own crash landing (`HeliCrash`), air-to-air targets, a reworked flare trigger (`IncomingShot`). Nothing we name changed | Nothing yet; our crash and relight design ([airmanship](airmanship.md), design only) must read his `CrashLandingExtension` first |
+| Hind, Transport Helicopters | 9 and 8 Dec | Combat Extended overpenetration floors and flare decoys | Nothing needed |
+| Prowler | 2 Dec | `Evasion.ChanceFor` one line; ours patches the Harrier's, not this one | Nothing needed |
+| Supplemental Framework | 9 Dec | One line (a nozzle flame); start-up cost **grew**: 97 to 195 s a launch, 14 to 16 Dec, in `Takeover.Run` (88 s on 7 Dec) | Card vsf-startup-report |
+| C-130 and **C-295** | 16 Dec | **A new aircraft, the C-295** (a lighter transport with search-and-rescue flares and a searchlight); the C-130 still has only our cruise figure (NM1 never built) | Card c130-c295-systems |
+| VTOL Raids | 26 Nov | Nothing since the last review | Nothing needed |
+
 ## Questions for the owner
+
+**Asked 17 Dec 2026** (cards on the Companion's Decisions page): c130-c295-systems and vsf-startup-report, from the section above.
 
 **Answered by the owner, 8 Dec 2026** (cards on the Companion's Decisions page):
 
@@ -244,7 +263,7 @@ an over-weight trader refuses a trade with its own message.
 - **Who builds: the aircraft faults first, the tool by the Companion session** (the agent's lean). NF1 to NF3 together, the NF6 way,
   then NF4; the Companion and kit session builds the review tool from `mod-review-tool.md`.
 
-No question from this review is open.
+The 8 Dec cards are all answered; the two of 17 Dec wait.
 
 ## Who chose what
 
