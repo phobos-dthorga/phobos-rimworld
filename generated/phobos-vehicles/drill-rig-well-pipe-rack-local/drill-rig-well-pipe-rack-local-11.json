@@ -1,0 +1,29 @@
+{
+  "file": "drill-rig-well-pipe-rack-local-11.png",
+  "sha256": "d8eb0b887f5efe521e3f254b968230965448d204b2e2128ccbab1bfff60bb990",
+  "date": "2026-12-16T08:52:12",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosvanilla, A rack of water-well liner pipes, part of a drill rig truck, drawn alone: five long straight pale grey plumbing pipes lying side by side, their long axes from top to bottom, each with a threaded coupling collar at its top end, held by two dark steel clamp straps across them on a low steel rack; the bundle fills most of the canvas height, centred. Draw it in exactly the art style of the reference image: a top-down game sprite seen from directly above, a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, pale panels, rounded corners. Do not redraw the truck. One part only, on a plain pure white background. No truck, no cab, no wheels, no floor, no shadow, no text, no people.",
+  "negative_prompt": "",
+  "seed": 11,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-vehicles/requests/drill-rig-pipe-rack-local.json",
+  "size": [
+    768,
+    1536
+  ],
+  "seconds": 95.8,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/drill-rig-body-north/drill-rig-body-north-2.png",
+      "sha256": "4b5dfe5d15f9527e0a4b3d6da2f058fae1a1806e4390fb3c8ed946ec438e9459"
+    }
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "lora_strength": 1.0
+}
