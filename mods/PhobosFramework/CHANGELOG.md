@@ -16,7 +16,11 @@ docs/development/submarine-finding-and-depth.md; the description of Boats can be
 thick ice. A boat rising counts as surfaced, every faction's caravan is stopped but only yours is told, and it is not routed round the
 ice (agent choices). With it, the owner's answer to places-pocket-rest, "Only those on a list we read and confirm"
 (docs/development/places-that-sleep.md, "Pocket maps that rest by themselves"): four kinds read and listed, the rest read and left off
-with the reason; MetalHell is left off on judgement (an agent choice).
+with the reason; MetalHell is left off on judgement (an agent choice). With it, the owner's answers rtg-dose-cabin ("Seats and cabin
+alike"), study-giver-place ("At the bottom of each type") and friendly-fire-no-radio ("Hold fire when no radio is installed"; the
+description of Air defences sometimes fire at friends by mistake now says so); vlf-aerial-footprint ("Make the towers a real
+footprint") waits on the paid pictures and card vlf-footprint-request. Dispatches keep their share of mistakes without the radio (an
+agent choice).
 
 ### Added
 
@@ -39,6 +43,12 @@ with the reason; MetalHell is left off on judgement (an agent choice).
 - **Some underground places now rest on their own when left empty**: the undercave, ancient stockpiles, insect lairs and the vacuum
   sealed room pause after a day with none of your people there and nothing hostile, and wake as soon as anyone arrives. Other
   underground places and the insides of vehicles and machines rest only when you order it.
+- **Radioisotope generators carried loose now dose the people in a vehicle's walk-in cabin too**, not only those in its seats, a closed
+  cabin's people included.
+- **Reading up on lessons as work comes after a work type's own work**: a doctor tends patients and a warden sees to prisoners before
+  sitting down to study.
+- **Without D'thorga Signals and Society, friendly air defences never fire at your aircraft by mistake**: nobody can call them on guard,
+  so there is no mistake to make. The setting's description says so.
 
 ### For modders
 

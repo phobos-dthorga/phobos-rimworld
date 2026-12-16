@@ -716,6 +716,12 @@ which the shared rule "Honest data, not dice" asks for when the code is next tou
   there can be judged from data. That is the strong reason for keeping the dice, and it is the one place they stay.
 - **No dice for the player's aircraft**: the 5% `mistakeShare` no longer decides anything for them. It still weighs other factions'
   helpers in the dispatches' forecast, for the same reason as above.
+- **Without D'thorga Signals and Society, no friend fires at the player's aircraft at all** (the owner's card of 16 Dec 2026,
+  `friendly-fire-no-radio`: "Hold fire when no radio is installed"; fault-read G8) [O]. With no guard source registered nobody can call,
+  so every aircraft went unnamed and a friend's town fired at one coming in to land at every reload, two hours apart: a fault, not the
+  mistake the setting models. `EnemySkies.MistakesPossible` is the setting and a registered source together; the setting's description
+  says so. Enemies' sites are unchanged, and the dispatches' forecast keeps its `mistakeShare` (agent's default: they take no call
+  either way).
 
 **The four questions.** *What it lets the player do*: keep friends from firing by flying with a crew, a working aviation radio, someone
 on watch at home or a subpersona; slip an unarmed, quiet aircraft past an enemy. *What it stops*: jamming near friends, or flying crewless

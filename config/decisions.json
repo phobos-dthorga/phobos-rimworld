@@ -28,58 +28,6 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "vlf-aerial-footprint",
-      "question": "Should the VLF stations' aerial towers become a real footprint once their paid picture lands?",
-      "context": "F8 of the fault-read of 16 Dec. The towers were drawn far bigger than the station's footprint. Now the station checks an open aerial field behind the hut (2 by 12 for the first, 6 by 16 for the great station) and goes off the air while anything is built or roofed there.",
-      "options": [
-        {
-          "id": "field",
-          "label": "Keep the open aerial field",
-          "detail": "As built now. Safe for saves, but colonists still walk through the towers."
-        },
-        {
-          "id": "footprint",
-          "label": "Make the towers a real footprint",
-          "detail": "Honest about the cells, with the paid picture; stations already built in a save may then overlap other things."
-        },
-        {
-          "id": "field-forbid",
-          "label": "Keep the field, and forbid building in it",
-          "detail": "Blueprints are refused inside the field, so nothing can be put there by mistake."
-        }
-      ],
-      "lean": "field",
-      "why": "Keep the field now and forbid building in it later: a real footprint risks overlapping buildings in saves that already have a station.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "rtg-dose-cabin",
-      "question": "Loose radioisotope generators carried in a vehicle give a small dose to the people aboard. Should people in the vehicle's walk-in cabin get it too?",
-      "context": "A13 of the fault-read of 16 Dec. Today only the people in the vehicle's seats are dosed; the cabin's people already count as aboard for weight, air and the shared seats.",
-      "options": [
-        {
-          "id": "seats-and-cabin",
-          "label": "Seats and cabin alike",
-          "detail": "Everyone aboard is dosed, a closed cabin's held people included."
-        },
-        {
-          "id": "seats-only",
-          "label": "Seats only, as now",
-          "detail": "The cabin counts as shielded, and the guide says so."
-        },
-        {
-          "id": "cabin-share",
-          "label": "The cabin at a share",
-          "detail": "The cabin's people get an authored part of the dose, such as half, for the distance and the bulkhead."
-        }
-      ],
-      "lean": "seats-and-cabin",
-      "why": "Everywhere else the cabin's people count as aboard, so leaving them out of the dose is the odd one out. It is a two-line change.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "passage-treaty",
       "question": "Should the passage treaty be built on the territories now?",
       "context": "E7 of the fault-read of 16 Dec. Crossing another faction's land costs nothing yet, so a passage treaty would grant nothing; it is greyed with words saying so. The territories record (TE14) already says passage waits for its own step.",
@@ -106,55 +54,29 @@
       "asked": "2026-12-16"
     },
     {
-      "id": "study-giver-place",
-      "question": "Where should the \"read up on\" study work sit in each work type?",
-      "context": "G5 of the fault-read of 16 Dec. It sits at the top of its type today, Doctor and Warden included, and a sitting of 4000 ticks is not cut short when a patient needs a doctor.",
+      "id": "vlf-footprint-request",
+      "question": "The paid request for the VLF stations' pictures was written for a small footprint with one mast. Should it be rewritten for the towers' real footprint before you run it?",
+      "context": "Your answer to vlf-aerial-footprint was \"Make the towers a real footprint\". The request (assets/phobos-radio/requests/vlf-stations-paid.json) still waits, and gets one try; it is drawn for 2 by 2 and 4 by 4 with one mast. The plan is in docs/development/submarine-signals.md, \"The aerial's ground\": new Defs with the real footprint, old stations kept as they are until rebuilt, so nothing in a save is destroyed.",
       "options": [
         {
-          "id": "bottom",
-          "label": "At the bottom of each type",
-          "detail": "Below the type's own work, so study fills idle time; Research keeps its own as it is."
+          "id": "rewrite",
+          "label": "Rewrite it now for 2 by 14 and 6 by 20",
+          "detail": "The hut and its towers drawn on their own ground, so the footprint matches the picture."
         },
         {
-          "id": "top-end-early",
-          "label": "At the top, but end a sitting when the reader's own work waits",
-          "detail": "Needs a look through that work during the sitting, which costs time."
+          "id": "as-written",
+          "label": "Run it as written, and fit the footprint to what it draws",
+          "detail": "No change to the request; the footprint follows the picture afterwards."
         },
         {
-          "id": "top-not-urgent",
-          "label": "At the top, but never in Doctor, Warden and other urgent types",
-          "detail": "Urgent work types get no study at all."
+          "id": "keep-field",
+          "label": "Keep the open field, and drop the footprint",
+          "detail": "As built today: the station checks an open aerial field behind the hut."
         }
       ],
-      "lean": "bottom",
-      "why": "It is simple, uses the game's own work order, and never takes time from urgent work.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "friendly-fire-no-radio",
-      "question": "Without Signals and Society nobody can make a guard call, so a neutral town fires at an aircraft coming in to land every two hours. What should \"Fire at friends by mistake\" do then?",
-      "context": "G8 of the fault-read of 16 Dec. The setting models a mistake made when a call goes unheard; without the radio there is no call at all.",
-      "options": [
-        {
-          "id": "hold-fire",
-          "label": "Hold fire when no radio is installed",
-          "detail": "Nobody can call, so nobody is fired on by mistake."
-        },
-        {
-          "id": "say-so",
-          "label": "Keep it, and say in the setting that it needs Signals and Society",
-          "detail": "Fire continues; the setting's description warns of it."
-        },
-        {
-          "id": "grey-out",
-          "label": "Grey the setting out with a reason",
-          "detail": "Without Signals and Society the setting cannot be turned on."
-        }
-      ],
-      "lean": "hold-fire",
-      "why": "Without a radio the mistake the setting models cannot happen, so the firing is a fault, not a mistake.",
-      "from": "docs/development/fault-read-2026-12-16.md",
+      "lean": "rewrite",
+      "why": "It is one try, and a real footprint must match the picture it draws.",
+      "from": "docs/development/submarine-signals.md",
       "asked": "2026-12-16"
     }
   ]

@@ -9,7 +9,8 @@ built (0.498.0; the sound waits for the owner's pick); **the ELF line (VL14 to V
 boat**; VL11's ties come with each numbers-station row; VL13 is dropped. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
-slow letters, fill traffic as the player's choice, and a navigation chain.
+slow letters, fill traffic as the player's choice, and a navigation chain. **The towers' real footprint** (the owner's card of 16 Dec 2026) **waits on the paid pictures**:
+[the aerial's ground](#the-aerials-ground-a-real-footprint-waiting-on-the-paid-pictures-f8).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our code or the
 game's today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference from physics or from a source. A figure marked
@@ -301,6 +302,45 @@ Built 16 Dec 2026, under the same go as slices 1 and 2. What differs from the ro
 - **Saved**: each station's ice on each array, the array being heated, and its filler choice (`PhobosVlf_IceMm`, `PhobosVlf_Heating`,
   `PhobosVlf_Fill`). Safe to add to a running colony, as before.
 - **Tests**: rows 2613 to 2616 in the [test pass](in-game-test-pass.md); the ice in `tests/PhobosFramework.Rules.Tests/IcingRuleTests.cs`.
+
+## The aerial's ground: a real footprint, waiting on the paid pictures (F8)
+
+**The owner's answer** (card `vlf-aerial-footprint`, 16 Dec 2026): **"Make the towers a real footprint"**, once their paid picture lands
+[O]. **It waits on the paid pictures, and nothing in code has changed for it.** Both stations still draw the coast station's picture as a
+stand-in, and their paid request (`assets/phobos-radio/requests/vlf-stations-paid.json`) is still on `config/art.json`'s waiting list, not
+run. A footprint must match where the picture puts the towers, so it cannot be set before the picture exists.
+
+**What stands now** (Signals and Society 0.502.0, fault-read F8): the footprint is the hut only, 2 by 2 and 4 by 4. North of it lies an
+**open aerial field**, 2 by 12 for the first station and 6 by 16 for the great one, centred on the hut (`CompProperties_VlfStation.aerialField`,
+`AerialCells`). The station is off the air, with the reason on its inspect text, while any cell of the field holds a building or a roof, and
+placing is refused where the field would run off the map (`PlaceWorker_VlfAerial`). Neither station turns: there is no turned picture.
+
+**What the game does to a saved building whose size has changed** (read in the game's code, `Map.FinalizeLoading` and
+`GenSpawn.SpawnBuildingAsPossible`, RimWorld 1.7) [C]. On load it sets down every saved building, smallest first, at its saved position. One
+whose footprint now runs off the map, or covers any building or item it would wipe, or a pawn while it is impassable, is **refunded**:
+destroyed where it stands, its materials in part left beside it (a station is not minifiable). Plants under it are cleared. The footprint
+also grows round the saved position, south of the hut as well as north. **So changing `size` on the two Defs would destroy built stations
+in some saves, with no warning.** That is not done.
+
+**The plan, for when the picture lands** [A unless marked; for the owner to revise]:
+
+1. **Before the paid run, the request is redrawn for the footprint.** Today its `size` lines say a 2 by 2 and a 4 by 4 footprint, with one
+   mast standing up the canvas from the hut. A real footprint wants the towers drawn on their own ground: the first station's hut at the
+   south end of **2 by 14** cells with its line of towers along the rest (Grimeton's six towers in a line), and the great station's hall in
+   **6 by 20** cells with its ring of masts round the central one. The run is one try (the owner, 5 Dec 2026), so it must be redrawn first;
+   card `vlf-footprint-request` asks.
+2. **New Defs for the new footprint, the old ones kept** for stations already built. The two built Defs keep their 2 by 2 and 4 by 4 and
+   their field check, leave the build menu, and work on as they are until deconstructed; their inspect text may say a rebuilt station takes
+   the towers' ground. The new Defs take the footprint the picture shows, so the field check and its place worker are retired for them: the
+   game itself refuses a footprint off the map or over another building. Saves that hold an old station keep it; nothing is moved or
+   destroyed.
+3. **A roof over the towers still puts the station off the air.** The game lets a roof be built over a building, so the roof half of the
+   field check stays, over the footprint's tower cells, at the same 250-tick look.
+4. **Whether colonists walk between the towers** is a choice for then: towers block, the wire overhead does not. One Def has one
+   passability, so either the whole ground blocks (as the hut does now) or it is `PassThroughOnly`, slow to cross.
+5. **Still not rotatable** until a turned picture exists.
+
+What a next game would need: nothing shared; this is one RimWorld building's ground.
 
 ## The four questions, for the whole record
 

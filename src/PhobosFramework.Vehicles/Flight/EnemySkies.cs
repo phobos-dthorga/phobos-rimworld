@@ -64,6 +64,14 @@ public static class EnemySkies
 
     public static bool On => FrameworkMod.Settings.aircraftShotAt;
 
+    /// <summary>
+    /// Whether a site that is no enemy may fire at the aircraft by mistake: the setting is on, and somebody can call on guard, so the mistake it models (a call that
+    /// goes unheard or unanswered) can happen. With no guard source registered (D'thorga Signals and Society not installed) nobody can call, every aircraft would go
+    /// unnamed and a friend's town would fire at one coming in to land every reload; so it holds its fire (the owner's card of 16 Dec 2026, friendly-fire-no-radio:
+    /// "Hold fire when no radio is installed"; fault-read G8).
+    /// </summary>
+    public static bool MistakesPossible => FrameworkMod.Settings.friendlyFire && GuardChallenge.Offered;
+
     /// <summary>What the aircraft is to a radar where it flies now.</summary>
     public static SkyTraveller Traveller(VehiclePawn vehicle)
     {
@@ -88,7 +96,7 @@ public static class EnemySkies
         {
             if (site.Def.missileTiles <= 0f || site.Faction.IsPlayer) continue;
             bool enemy = site.Faction.HostileTo(Faction.OfPlayer);
-            if (!enemy && !FrameworkMod.Settings.friendlyFire) continue;
+            if (!enemy && !MistakesPossible) continue;
             double tiles = stretch.TilesFrom(site.Tile, out double share);
             // Slice 34 of the 6 Dec 2026 round (FDP14): a transponder answering everyone tells a site that is no enemy whose it is.
             // Framework 0.704.0: so do its own flight lists, for a side whose town the aircraft left, or an ally or client state of the colony's.

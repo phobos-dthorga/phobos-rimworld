@@ -347,8 +347,11 @@ public class JobDriver_PhobosStudyBook : JobDriver
 /// The work givers for reading books as work in every work type that uses a skill (Framework 0.685.0; the owner's card of 14 Dec 2026, "Recorded lessons too"): made
 /// while the game makes its implied Defs, so every work type, the game's, a DLC's or another mod's, gets one, sorted with the type's own work before references are
 /// resolved. Made only when some Def's books say which work they are read as (<see cref="PhobosStudiedAtWorkExtension.byBook"/>), and never where a giver of
-/// <see cref="WorkGiver_PhobosStudyBooks"/> is already written in XML (Research's, at the bench). Each is read on a seat, at the top of its type (the owner's card, "First, one sitting a day"): a long lesson
-/// is read a sitting a day (<see cref="StudyAtWork.RestTicks"/>), so the rest of the work is done between.
+/// <see cref="WorkGiver_PhobosStudyBooks"/> is already written in XML (Research's, at the bench). Each is read on a seat, a sitting a day (the owner's card of 14 Dec 2026,
+/// "First, one sitting a day"; <see cref="StudyAtWork.RestTicks"/>), and sits at the bottom of its type, below all the type's own work (the owner's card of 16 Dec 2026,
+/// study-giver-place: "At the bottom of each type"; fault-read G5), so a doctor tends a patient and a warden feeds a prisoner before reading up. The game sorts a type's
+/// givers by <c>priorityInType</c>, highest first, so the bottom is one below the lowest given to that type when the Defs are made; a giver another mod makes later still,
+/// lower than that, would sit below ours. Research's own XML giver keeps its place.
 /// </summary>
 public static class StudyGivers
 {
@@ -364,7 +367,7 @@ public static class StudyGivers
         foreach (WorkTypeDef work in DefDatabase<WorkTypeDef>.AllDefsListForReading.ToList())
         {
             if (work.relevantSkills.NullOrEmpty() || written.Contains(work)) continue;
-            int top = DefDatabase<WorkGiverDef>.AllDefsListForReading.Where(giver => giver.workType == work).Select(giver => giver.priorityInType).DefaultIfEmpty(0).Max() + 1;
+            int bottom = BottomOf(work);
             var giver = new WorkGiverDef
             {
                 defName = "Phobos_StudyBooks" + work.defName + "Work",
@@ -373,7 +376,7 @@ public static class StudyGivers
                 gerund = "PhobosStudy_GiverGerund".Translate().Resolve(),
                 giverClass = typeof(WorkGiver_PhobosStudyBooks),
                 workType = work,
-                priorityInType = top,
+                priorityInType = bottom,
                 requiredCapacities = new List<PawnCapacityDef>(needs),
                 canBeDoneByMechs = false,
                 modContentPack = ours,
@@ -384,6 +387,10 @@ public static class StudyGivers
         }
         if (Logger.DebugEnabled) Logger.Debug("Made " + made + " work givers for reading books as work.");
     }
+
+    /// <summary>The bottom of the work type's order now (<see cref="Rules.WorkGiverOrderRule.Bottom"/>), so a giver given it is tried last in the type.</summary>
+    static int BottomOf(WorkTypeDef work) =>
+        Rules.WorkGiverOrderRule.Bottom(DefDatabase<WorkGiverDef>.AllDefsListForReading.Where(giver => giver.workType == work).Select(giver => giver.priorityInType));
 }
 
 /// <summary>

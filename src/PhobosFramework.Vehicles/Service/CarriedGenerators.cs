@@ -78,6 +78,9 @@ public sealed class CarriedGenerators
     /// <summary>
     /// The small dose loose generators give the people aboard over <paramref name="hours"/> (RC7; the owner's card of 15 Dec 2026, "Small, and the
     /// cradle stops it"), through the Framework's one door to a radiation model, so nothing without D'thorga Medical's. Nothing loose: nothing read.
+    /// <para>Aboard means the seats and the walk-in cabin alike (the owner's card of 16 Dec 2026, rtg-dose-cabin: "Seats and cabin alike"; fault-read
+    /// A13), a closed cabin's held people included, as they count aboard for weight, air and the shared seats (<see cref="VehicleCabins.Occupants"/>).
+    /// The two lists never share a person: the cabin's people sit on its own map or in its ledger, never in a seat.</para>
     /// </summary>
     public void DoseAboard(double hours)
     {
@@ -85,12 +88,16 @@ public sealed class CarriedGenerators
         double grays = CarriedRadioisotopeRule.LooseDose(Supply.LooseWatts, hours);
         if (grays <= 0) return;
         VehiclePawn vehicle = comp.Vehicle;
-        foreach (Pawn pawn in vehicle.AllPawnsAboard)
-        {
-            if (pawn.Dead || pawn.RaceProps is not { IsFlesh: true }) continue;
-            if (RadiationDoses.Give(pawn, (float)grays, "radioisotope generator") && Seen.Wants("vehicles.carried-dose", vehicle))
-                Seen.Note("vehicles.carried-dose", vehicle, (grays * 1000).ToString("0.000") + " mGy to " + pawn.LabelShort);
-        }
+        foreach (Pawn pawn in vehicle.AllPawnsAboard) Dose(vehicle, pawn, grays, "seat");
+        IReadOnlyList<Pawn> cabin = VehicleCabins.Occupants(vehicle);
+        for (int i = 0; i < cabin.Count; i++) Dose(vehicle, cabin[i], grays, "cabin");
+    }
+
+    static void Dose(VehiclePawn vehicle, Pawn pawn, double grays, string where)
+    {
+        if (pawn.Dead || pawn.RaceProps is not { IsFlesh: true }) return;
+        if (RadiationDoses.Give(pawn, (float)grays, "radioisotope generator") && Seen.Wants("vehicles.carried-dose", vehicle, where))
+            Seen.Note("vehicles.carried-dose", vehicle, (grays * 1000).ToString("0.000") + " mGy to " + pawn.LabelShort, where);
     }
 
     /// <summary>How far from the wreck a dropped generator may lie and still count as thrown from it, in cells: Vehicle Framework drops the cargo round it.</summary>

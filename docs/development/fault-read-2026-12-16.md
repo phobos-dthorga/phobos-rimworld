@@ -1,6 +1,6 @@
 # Fault-read of the work since 14 Dec (16 Dec 2026)
 
-**Status (16 Dec 2026): fixed, all but four rows.** 93 faults and smaller points found by reading the code, in seven areas, and 2 more found
+**Status (16 Dec 2026): fixed, all but two rows.** 93 faults and smaller points found by reading the code, in seven areas, and 2 more found
 in the owner's `Player.log`. The owner's card `fr-1216-fixes` answered "All now, the serious ones first", and five agents fixed the areas in
 worktrees on K: (the D: checkout's paths were too long for them), each folded into the D: checkout and committed on its own:
 
@@ -13,10 +13,10 @@ worktrees on K: (the D: checkout's paths were too long for them), each folded in
 | B1 to B15, A11 | Framework 0.735.0 | `1cbef3e31` |
 | E1 to E15, G1 to G7, G9 to G15 | Signals and Society 0.502.0, Framework 0.735.0 | `b18478252` |
 
-**Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and A13
-and G8 wait on their cards; C8 is written into the record and waits on its card. **Fixed with a card for the rest:** C1 (a surfaced boat over
-the pack), E7 (the passage treaty's words), G5 (the study work trains rightly; where it sits waits), B15 (pocket maps rested by none until
-answered; now those on a list read and confirmed) and F8 (the aerial field; a real footprint waits). Every card is listed under [Cards the fixes raised](#cards-the-fixes-raised).
+**Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and E7
+(the land beneath a home, and the passage treaty) are built in their own commit; F8's real footprint waits on the paid pictures and card
+`vlf-footprint-request`. **The owner answered every card on 16 Dec 2026**: C1, C8, B15, A13, G5 and G8 are built (Framework 0.736.0). Every
+card is listed under [Cards the fixes raised](#cards-the-fixes-raised), and the answers under [The owner's answers](#the-owners-answers-16-dec-2026).
 
 **What this is.** A read of the gameplay code built from 14 to 16 Dec 2026, in the manner of [the fault-read of 25 Nov](fault-read-2026-11-25.md).
 The owner asked for it (16 Dec 2026). It covers 175 commits, from base `49f2e3470` (13 Dec) to `763ad9f51`. In that time D'thorga Framework went from
@@ -240,6 +240,19 @@ marked, for the owner to revise.
 | `passage-treaty` | E7 | Should the passage treaty be built on the territories now? | **Keep it greyed until land has a crossing cost** (lean: TE14 gives it its own step); build it now with a toll or slower going that the treaty lifts; drop it |
 | `study-giver-place` | G5 | Where should the study work sit in each work type? | **At the bottom of each type** (lean); at the top but ending a sitting when the reader's own work waits (costly); at the top but never in urgent types |
 | `friendly-fire-no-radio` | G8 | What should "Fire at friends by mistake" do without Signals and Society? | **Hold fire when no radio is installed** (lean); keep it and say so in the setting; grey the setting out with a reason |
+| `vlf-footprint-request` | F8 (answer) | Rewrite the paid VLF request for the towers' real footprint before it runs? | **Rewrite it now for 2 by 14 and 6 by 20** (lean: one try); run it as written and fit the footprint after; keep the open field |
+
+### The owner's answers (16 Dec 2026)
+
+| Card | Row | The answer | What was done |
+| --- | --- | --- | --- |
+| `sub-surfaced-over-ice` | C1 | **"Refuse to sail onto thick ice surfaced"** | A caravan with a surfaced boat stops before a sea-ice tile thicker than she can break, and says why (`SubmersibleStopsAtIce`; Framework 0.736.0, `e6e2b69e6`) |
+| `sub-inland-floor` | C8 | **"A coast map takes its deepest neighbouring sea"** | `DepthLadderRule.CoastFloor`, read by `SeaFloor.AtTile`; inland stays 30 m (Framework 0.736.0, `e6e2b69e6`) |
+| `places-pocket-rest` | B15 | **"Only those on a list we read and confirm"** | Four kinds listed in `PocketRest.xml`, every kind read recorded in `config/place-rest.json` ([places that sleep](places-that-sleep.md); Framework 0.736.0, `4a50f05f5`) |
+| `rtg-dose-cabin` | A13 | **"Seats and cabin alike"** | `DoseAboard` doses the walk-in cabin's people too, a closed cabin's held people included (`VehicleCabins.Occupants`); [RC7](rtg-carried.md) says so |
+| `study-giver-place` | G5 | **"At the bottom of each type"** | The made "read up on" givers take one below the lowest `priorityInType` in their type (`WorkGiverOrderRule.Bottom`, tested); Research's XML giver is unchanged |
+| `friendly-fire-no-radio` | G8 | **"Hold fire when no radio is installed"** | A site that is no enemy fires by mistake only while a guard source is registered (`EnemySkies.MistakesPossible`); the setting's description says so ([RD35](radar-and-air-defence.md)) |
+| `vlf-aerial-footprint` | F8 | **"Make the towers a real footprint"** (with the paid picture) | **Waits on the paid pictures**: nothing in code changed. The plan, and how the game treats a saved building whose size changed, are in [the VLF record](submarine-signals.md#the-aerials-ground-a-real-footprint-waiting-on-the-paid-pictures-f8) |
 
 ## Read and found sound
 

@@ -132,7 +132,8 @@ Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs f
   but taking it out.
 - **The cargo** (RC6) [A]: loose, each unit of heat warms the cargo air 1 degree, and the 12-volt fridge and the cargo's own temperature both read that warmed air.
 - **The dose** (RC7) [A; unverified]: loose ones only, 0.0002 grays an hour for each 150 W, to everyone flesh aboard, through `RadiationDoses`; none with a cradle, none without D'thorga
-  Medical. A figure made up to be small, not read from a source.
+  Medical. A figure made up to be small, not read from a source. **Aboard means the seats and the walk-in cabin alike** (owner's card `rtg-dose-cabin`, 16 Dec 2026, "Seats and cabin alike"; fault-read A13): the cabin's people, a closed cabin's held people included,
+  take the same dose as the seated, as they count aboard for weight, air and the shared seats. No share for the distance or the bulkhead [owner's choice].
 - **The wreck** (RC8) [C]: a vehicle killed (its kill, not a deconstruction) gives each generator it carried one chance to crack, by `RadioisotopeRule.CrackChance` and the capsule setting.
   It counts as a blast when the blow that killed it was one, this tick or the one before. **Realistic: one time in ten for a blast, none otherwise; Harsh: every wreck**. The dust lies round the
   generator where Vehicle Framework dropped it, which is round the wreck. **Why dice** [A]: the game holds nothing of a capsule's own flaws to decide it by; the owner chose the grades on 4 Dec 2026.
