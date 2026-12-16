@@ -3154,7 +3154,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     {
         VehiclePawn vehicle = Vehicle;
         if (vehicle == null || !vehicle.Spawned) return 0f;
-        if (Submersibles.CompOf(vehicle)?.Hidden == true) return 0f;
+        // The hidden set, not the comp (C2): every vehicle reads its fire share, and most carry no submersible comp to find.
+        if (Submersibles.IsHidden(vehicle)) return 0f;
         List<AttachableThing>? attachments = vehicle.GetComp<CompAttachBase>()?.attachments;
         if (attachments == null) return 0f;
         float biggest = 0f;

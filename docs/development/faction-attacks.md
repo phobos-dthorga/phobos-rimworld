@@ -721,7 +721,11 @@ attacks overnight slices" under the owner's go for the next several slices.
 - **The plan becomes the raid** (FA3, its home only): `RaidHomes.For` asks `AttackPlans.CallOn` first. A ripe plan of the raid's faction against
   the raid's map becomes it: its town is the raid's home, and the raid's account keeps the plan's number and stages, so the town's pane says "They
   had planned it since" its first day. **Means deciding the way in** (FA3's second half) waits for slice 4's motor pool; **aiming** (FA119, with
-  FA18's aim) waits for its own step.
+  FA18's aim) waits for its own step. **Since the fault-read of 16 Dec 2026 (D1, D4)**: asking only links the plan to the raid; the plan is
+  struck when the raid really comes (`TryGenerateRaidInfo`, through `RaidHomes.Landed`), so a look ahead that asks for a raid's home and then puts
+  the raid back as it came (`RaidChoices.PutBack`) leaves the plan ripe and forgets the link. A link is used only for a raid of the plan's own
+  faction and home. A held raid's record saves the plan's number and links it again when it is let go, so a save and load keeps it; while a held
+  raid names a plan, no other raid takes it and it does not stand down.
 - **The day's pass** [A]: `GameComponent_PhobosOperations.GameComponentTick` compares the tick once each tick and runs the pass once a day. It is the
   first thing in this record that ticks at all; a cheap comparison, to be measured with the slice's recording.
 - **Nothing is shown of a plan yet**: what the colony can learn of one (FA32), the list of threats (FA35), spoiling it (FA29) and the telling of a

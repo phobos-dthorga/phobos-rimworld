@@ -29,23 +29,35 @@ public static class Submersibles
     static Game? owner;
     static int lastLandingRefusalTick = -1;
 
-    public static bool AnyHidden => hidden.Count > 0;
+    /// <summary>Whether any hull of the game in play is under. The set outlives a game, so one left from the last is let go here too, not only when a
+    /// hull of this one goes under (the fault-read of 16 Dec 2026, C6): a game with no submarine never calls SetHidden. One empty check while none is.</summary>
+    public static bool AnyHidden => hidden.Count > 0 && ForThisGame();
 
-    public static bool IsHidden(VehiclePawn vehicle) => hidden.Contains(vehicle);
+    public static bool IsHidden(VehiclePawn vehicle) => AnyHidden && hidden.Contains(vehicle);
 
     internal static void SetHidden(VehiclePawn vehicle, bool on)
     {
-        // The set outlives a game; hulls of the last one must not linger in it.
-        if (!ReferenceEquals(owner, Current.Game))
-        {
-            hidden.Clear();
-            owner = Current.Game;
-        }
+        ForThisGame();
         if (on) hidden.Add(vehicle);
         else hidden.Remove(vehicle);
     }
 
-    public static CompPhobosSubmersible? CompOf(VehiclePawn vehicle) => vehicle.GetCachedComp<CompPhobosSubmersible>();
+    /// <summary>True when the set is this game's; else empties it for this game, and false.</summary>
+    static bool ForThisGame()
+    {
+        if (ReferenceEquals(owner, Current.Game)) return true;
+        hidden.Clear();
+        owner = Current.Game;
+        return false;
+    }
+
+    /// <summary>The Defs that carry the comp, read once: every vehicle in every game asks for the comp, some on every step, and Vehicle Framework's
+    /// cached lookup walks the vehicle's whole list of comps when it has none (the fault-read of 16 Dec 2026, C2). Not saved.</summary>
+    static HashSet<ThingDef>? diveDefs;
+    static HashSet<ThingDef> DiveDefs => diveDefs ??= new HashSet<ThingDef>(DefDatabase<VehicleDef>.AllDefsListForReading
+        .Where(static def => def.GetCompProperties<CompProperties_PhobosSubmersible>() != null));
+
+    public static CompPhobosSubmersible? CompOf(VehiclePawn vehicle) => DiveDefs.Contains(vehicle.def) ? vehicle.GetCachedComp<CompPhobosSubmersible>() : null;
 
     /// <summary>A hull that is under keeps what cannot reach it from reaching it; true if the hit is wholly stopped.</summary>
     public static bool AbsorbHit(VehiclePawn vehicle, ref DamageInfo dinfo) => CompOf(vehicle)?.AbsorbBelow(ref dinfo) ?? false;
@@ -75,8 +87,14 @@ public static class Submersibles
     /// <summary>A caravan is out of reach only when all of it is under.</summary>
     public static bool CaravanHidden(VehicleCaravan caravan)
     {
-        List<CompPhobosSubmersible> boats = DivingBoats(caravan);
-        return boats.Count > 0 && boats.All(b => b.Hidden);
+        // As DivingBoats, with nothing made (C2): the storyteller asks this of every vehicle caravan whenever it picks a target.
+        List<VehiclePawn> vehicles = caravan.VehiclesListForReading;
+        if (vehicles.Count == 0) return false;
+        foreach (VehiclePawn vehicle in vehicles)
+            if (CompOf(vehicle) is not { Hidden: true }) return false;
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+            if (pawn is not VehiclePawn) return false;
+        return true;
     }
 
     /// <summary>The whole caravan goes down or comes up: the first refusal stops all of it, and says why.</summary>
@@ -186,13 +204,15 @@ public static class Submersibles
         CompPhobosSubmersible first = boats[0];
         int now = Mathf.RoundToInt(first.SpeedShare * PercentSteps);
         int slowest = Mathf.CeilToInt(first.SlowestSpeedShare * PercentSteps);
+        // Each value's words kept while the slider is open (C10): the figure walks every vessel in the world, and the slider asks each frame.
+        var words = new Dictionary<int, string>();
         return new Command_Action
         {
             defaultLabel = "PhobosSubmersible_GizmoSpeed".Translate(first.SpeedShare.ToStringPercent().Named("SHARE")).Resolve(),
             defaultDesc = "PhobosSubmersible_GizmoSpeedDesc".Translate().Resolve(),
             icon = SystemIcons.For(SpeedIcon),
             action = () => Find.WindowStack.Add(new Dialog_Slider(
-                percent => "PhobosSubmersible_SpeedSlider".Translate(((float)percent / PercentSteps).ToStringPercent().Named("SHARE"),
+                percent => words.TryGetValue(percent, out string? kept) ? kept : words[percent] = "PhobosSubmersible_SpeedSlider".Translate(((float)percent / PercentSteps).ToStringPercent().Named("SHARE"),
                     first.HeardWithinKmAt((float)percent / PercentSteps).ToString("0.0").Named("KM")).Resolve(),
                 slowest, PercentSteps, percent =>
                 {

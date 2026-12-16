@@ -47,6 +47,13 @@
       <worldSpeedMultiplier>1</worldSpeedMultiplier>
       <winterSpeedMultiplier>1</winterSpeedMultiplier>
       <riverCost>1</riverCost>
+      <!-- A diving hull may sail on into the pack (fault-read of 16 Dec 2026, C1): as the measuring hull's, twice open sea's cost [A]. -->
+      <customBiomeCosts>
+        <li>
+          <key>SeaIce</key>
+          <value>2</value>
+        </li>
+      </customBiomeCosts>
       <visibilityWeight>6</visibilityWeight>
       <roles>
         <li>

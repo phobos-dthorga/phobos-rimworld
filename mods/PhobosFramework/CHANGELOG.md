@@ -20,6 +20,29 @@ card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society
 
 - **The D'thorga Guide opens with Backslash**, not F1, which the game's own Work tab already uses: the two clashed and the log said so
   at every start-up. You can change the key in the game's controls, as before.
+- **A submarine can sail on into the pack ice**: the world map turned every diving hull back at the ice edge, so being trapped under
+  the ice could only happen on its first row. A hull that carries a cost for the sea ice now sails under it.
+- **A hull with a two-step depth ladder has its Dive button**: it used to show only once a speed order was offered.
+- **Turning off "Boats can be trapped under ice" also stops the "broke through the ice" moment**, which still came on its own.
+- **A boat whose crew is overcome while trapped under the ice gets a letter of its own**, saying she is held under the ice, instead
+  of the "lost with all hands" letter before she surfaces again with the thaw.
+- **A lookout on your coast can see a coaster on the next sea tile**: its sight is now measured from the coast's edge, not the middle
+  of the land tile, which put every passing ship just beyond the horizon.
+- **Loading another save no longer keeps the last game's sonar bearings, fixes and sea ice in memory.**
+- **Less work for every vehicle in every game**: whether a vehicle can dive is known from its kind at once, instead of searching its
+  parts each time, and a large dived hull and its speed slider work out their figures less often.
+- **A planned raid counts as carried out only once it really arrives**: one that the radio looks ahead to, or that never comes, no
+  longer uses up the plan, and a raid now always says the home it really came from, never another faction's town.
+- **A planned raid held back by a warning stays the plan's raid across a save and load**, instead of coming as an ordinary raid.
+- **A pirate raid for a prize now says how it ended**, on the town's pane and in the wars window, instead of always "not known".
+- **A won war whose held town was destroyed is forgotten**, instead of being kept for ever.
+- **What the colony knew of plans whose faction is gone is forgotten** at the first day's pass after loading.
+- **Less memory and a little less work on the world map**: the territory map no longer keeps the last world in memory after you
+  load another save, and a selected town looks up its raids less often.
+
+### Save compatibility
+
+- Safe both ways: a raid held back by a warning now saves which plan it belongs to; older saves load with none, as before.
 
 ## [0.734.2] - 2026-12-16 - Draft
 

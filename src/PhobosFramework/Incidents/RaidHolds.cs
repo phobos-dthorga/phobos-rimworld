@@ -82,6 +82,9 @@ public sealed class PhobosHeldRaid : IExposable
     public float points;
     public int fireTick;
     public Settlement? home;
+    /// <summary>The plan of attack the raid became, by its number, or -1 (the fault-read of 16 Dec 2026, D4): the link is kept by the raid's own
+    /// choices, which a save and load makes anew, so the record carries it across and the release puts it back.</summary>
+    public int plan = -1;
 
     public PhobosHeldRaid() { }
 
@@ -93,6 +96,7 @@ public sealed class PhobosHeldRaid : IExposable
         points = fi.parms.points;
         this.fireTick = fireTick;
         home = RaidHomes.Known(fi.parms);
+        plan = Operations.AttackPlans.Of(fi.parms)?.id ?? -1;
     }
 
     public bool Matches(FiringIncident fi) =>
@@ -109,6 +113,7 @@ public sealed class PhobosHeldRaid : IExposable
         Scribe_Values.Look(ref points, "points");
         Scribe_Values.Look(ref fireTick, "fireTick");
         Scribe_References.Look(ref home, "PhobosHome");
+        Scribe_Values.Look(ref plan, "PhobosPlan", -1);
     }
 }
 
@@ -141,6 +146,15 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
 
     internal void Remove(PhobosHeldRaid raid) => held.Remove(raid);
 
+    /// <summary>Whether a raid held now became the plan of this number (D1, D4): a walk along the few held.</summary>
+    internal bool Names(int planId)
+    {
+        if (planId < 0) return false;
+        foreach (PhobosHeldRaid raid in held)
+            if (raid.plan == planId) return true;
+        return false;
+    }
+
     void Prune()
     {
         int now = Verse.Find.TickManager.TicksGame;
@@ -172,6 +186,7 @@ internal static class Patch_Storyteller_TryFire_RaidHolds
         if (!queued || fi?.def == null || GameComponent_PhobosRaidHolds.Current?.Find(fi) is not { } raid) return;
         __state = raid;
         RaidHomes.Keep(fi.parms, raid.home);
+        Operations.AttackPlans.Relink(fi.parms, raid.plan);
         RaidHolds.BeginRelease();
     }
 

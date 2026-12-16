@@ -83,7 +83,14 @@ public static class SeaFinding
     public static IReadOnlyList<SeaFix> Fixes => fixes;
 
     /// <summary>Whether eyes see a mast at sea between these tiles (sf-coasters: the same sums for every vessel, replacing "within a tile").</summary>
-    public static bool Sees(PlanetTile eyes, PlanetTile mast, double eyeMetres) => MetresApart(eyes, mast) <= FindingRule.HorizonMetres(eyeMetres, MastMetres);
+    public static bool Sees(PlanetTile eyes, PlanetTile mast, double eyeMetres)
+    {
+        double apart = MetresApart(eyes, mast);
+        // Eyes on land look out from its coast, the tile's edge, half a tile nearer the sea than its middle (the fault-read of 16 Dec 2026, C3):
+        // measured from the middle, a coast's lookout, whose horizon is about 25 km, never saw a ship on the next tile, 30 km off.
+        if (eyes.Valid && !Find.WorldGrid[eyes].WaterCovered) apart -= SameTileMetres;
+        return apart <= FindingRule.HorizonMetres(eyeMetres, MastMetres);
+    }
 
     /// <summary>Whether a side heard this vessel at sea within the hours a hearing lasts.</summary>
     public static bool HeardBy(Faction faction, Subject vessel) =>
@@ -121,6 +128,16 @@ public static class SeaFinding
 
     /// <summary>Ice by tile for today. A cache, not saved: worked out again on first use.</summary>
     static readonly Dictionary<int, (int day, double metres)> iceCache = new();
+
+    /// <summary>Lets go of the last game's bearings, fixes and ice (the fault-read of 16 Dec 2026, C5): they are static and outlive a game, and a
+    /// tile number or a day of another world means nothing in this one. Called as each game is made or loaded.</summary>
+    internal static void ForNewGame()
+    {
+        bearings.Clear();
+        fixes.Clear();
+        taken.Clear();
+        iceCache.Clear();
+    }
 
     /// <summary>The layer at a tile now, in metres, or NaN where its floor is too shallow for one (SF4).</summary>
     public static double LayerAt(PlanetTile tile) => FindingRule.LayerDepth(WavesAt(tile), ColdSeason(tile), SeaFloor.AtTile(tile), Figures);
@@ -272,10 +289,10 @@ public static class SeaFindingShips
     }
 }
 
-/// <summary>Runs <see cref="SeaFinding.Look"/> once a game hour. Saves nothing.</summary>
+/// <summary>Runs <see cref="SeaFinding.Look"/> once a game hour, and starts each game with none of the last one's bearings. Saves nothing.</summary>
 public sealed class GameComponent_PhobosSeaFinding : GameComponent
 {
-    public GameComponent_PhobosSeaFinding(Game game) { }
+    public GameComponent_PhobosSeaFinding(Game game) => SeaFinding.ForNewGame();
 
     public override void GameComponentTick()
     {

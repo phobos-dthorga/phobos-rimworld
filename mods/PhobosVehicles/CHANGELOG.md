@@ -4,6 +4,16 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.159.1] - 2026-12-16 - Draft
+
+No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md, C1; card fr-1216-fixes),
+with D'thorga Framework 0.735.0.
+
+### Fixed
+
+- **The submarine test hull can sail on into the pack ice**: the world map used to turn every diving hull back at the ice edge, so
+  "trapped under ice" could never happen at all. Under the ice it costs twice the open sea's time.
+
 ## [0.159.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

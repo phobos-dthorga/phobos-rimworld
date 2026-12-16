@@ -14,6 +14,10 @@ SP21): the traders half; how D'thorga Chemistry makes them waits on card sp-cand
 - **Traders sell chlorate candles and lithium hydroxide canisters**: bulk goods traders, outlander towns, orbital bulk goods ships and
   the medical and parts merchants may carry them, as a boat's stores for a bad day.
 
+### Fixed
+
+- **The measuring hull can sail on into the pack ice**, at twice the open sea's time, instead of being turned back at its edge.
+
 ## [0.2.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Her air plant, Part D of the strategic submarine (docs/development/strategic-submarine-plant.md, SP5 to

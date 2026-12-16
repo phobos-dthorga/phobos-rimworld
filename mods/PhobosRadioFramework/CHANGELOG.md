@@ -15,6 +15,7 @@ the serious ones first"), with D'thorga Framework 0.735.0.
 - **The colony newspaper works again**: since 13 Dec its own things were never found when the game started, so printing a copy or a
   stencil, filing old copies, the "in the paper" moods and the sound of pages turning could all fail, and 26 red errors filled the log
   at every start-up.
+- **Sonar bearing lines stop at the edge of the round scope**, instead of running on across the window.
 
 ## [0.501.0] - 2026-12-16 - Draft
 

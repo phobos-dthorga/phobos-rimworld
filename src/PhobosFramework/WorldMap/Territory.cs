@@ -187,8 +187,9 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     static GameComponent_PhobosTerritory? instance;
     readonly Game game;
 
-    // The baked world, kept between games while the world is the same one (it never changes in play).
-    static World? bakedFor;
+    // The baked world, kept between games while the world is the same one (it never changes in play). Held weakly (the fault-read of 16 Dec
+    // 2026, D5): a strong reference kept the whole of the last world in memory through the next load.
+    static readonly System.WeakReference<World?> bakedFor = new(null);
     static TerritoryGraph? graph;
     static int baking = -1;
     static int[]? bakeOffsets;
@@ -366,12 +367,13 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     /// <summary>Bakes the world's surface into plain arrays, a share each frame (TE11). True once the graph is ready.</summary>
     static bool Bake(World world)
     {
-        if (bakedFor == world && graph != null) return true;
+        bool same = bakedFor.TryGetTarget(out World? baked) && baked == world;
+        if (same && graph != null) return true;
         PlanetLayer surface = Find.WorldGrid.Surface;
         int count = surface.TilesCount;
-        if (bakedFor != world || bakeOffsets == null || bakeOffsets.Length != count + 1)
+        if (!same || bakeOffsets == null || bakeOffsets.Length != count + 1)
         {
-            bakedFor = world;
+            bakedFor.SetTarget(world);
             graph = null;
             baking = 0;
             bakeOffsets = new int[count + 1];

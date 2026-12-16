@@ -618,9 +618,31 @@ public sealed partial class GameComponent_PhobosWars : GameComponent
         else wars.Add(new PhobosWar(a, b, now, "truce") { ended = now, truceEnds = now + truceTicks });
     }
 
-    /// <summary>Ended wars whose truce is over are forgotten; they decide nothing more. One still holding towns that wait on the colony's word stays.</summary>
-    void Prune(int now) => wars.RemoveAll(each => each.a == null || each.b == null
-        || !each.Fought && !WorldWarRule.TruceHolds(now, each.truceEnds) && each.occupiers.Count == 0);
+    /// <summary>Ended wars whose truce is over are forgotten; they decide nothing more. One still holding towns that wait on the colony's word stays,
+    /// but a town no longer in the world waits on nothing: it is let go first (the fault-read of 16 Dec 2026, D6), or a won war whose town was
+    /// destroyed would never be forgotten.</summary>
+    void Prune(int now)
+    {
+        HashSet<int>? standing = null;
+        foreach (PhobosWar war in wars)
+        {
+            if (war.Fought || war.occupiers.Count == 0) continue;
+            standing ??= new HashSet<int>(Find.WorldObjects.Settlements.Where(static town => !town.Destroyed).Select(static town => town.ID));
+            foreach (int town in war.occupiers.Keys.Where(id => !standing.Contains(id)).ToList()) war.occupiers.Remove(town);
+        }
+        wars.RemoveAll(each => each.a == null || each.b == null
+            || !each.Fought && !WorldWarRule.TruceHolds(now, each.truceEnds) && each.occupiers.Count == 0);
+    }
+
+    /// <summary>The tick within each day the wars are pruned at, off the hour and off the plans' pass [A].</summary>
+    const int PruneOffset = 2333;
+
+    /// <summary>Once a day, the ended wars are pruned (D6): before, only a war beginning or ending pruned them. A date compared on every other tick.</summary>
+    public override void GameComponentTick()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now % GenDate.TicksPerDay == PruneOffset && wars.Count > 0) Prune(now);
+    }
 
     // ---- Wrongs done to the colony (WA7) ----
 

@@ -30,10 +30,13 @@ public static class ColonyHarms
     /// <summary>A group was made on a map: one sent to attack the colony's people is noted on the ledger of wrongs.</summary>
     internal static void Made(Lord? lord, Map? map)
     {
-        if (lord == null || map == null || !Attacks(lord.LordJob) || !Wrongs(lord.faction) || Current.ProgramState != ProgramState.Playing) return;
+        if (lord == null || map == null || !Attacks(lord.LordJob) || Current.ProgramState != ProgramState.Playing) return;
         bool home = map.IsPlayerHome;
-        // Framework 0.701.0 (FA82): a raid's group joins the short account its letter opened.
+        // Framework 0.701.0 (FA82): a raid's group joins the short account its letter opened. Before the wrongs' test, since a faction with no
+        // goodwill (pirates come for a prize) opens accounts too and would never see how its raid ended (the fault-read of 16 Dec 2026, D3);
+        // LordMade joins only an account opened this tick by the group's own faction.
         if (home) Operations.RaidAccounts.LordMade(lord, map);
+        if (!Wrongs(lord.faction)) return;
         if (!home && map.mapPawns.FreeColonistsSpawnedCount == 0) return;
         GameComponent_PhobosWars.Current?.NoteWrong(lord.faction, home ? PhobosWrongKind.Raid : PhobosWrongKind.Caravan, Find.TickManager.TicksGame);
     }

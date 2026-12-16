@@ -200,9 +200,8 @@ public class CompPhobosSubmersible : VehicleComp
         int shallowCap = System.Math.Clamp(ladder.chestDeepRungs - 1, 0, LastRung);
         if (Vehicle.Spawned)
         {
-            Map map = Vehicle.Map;
-            bool chestDeep = Vehicle.OccupiedRect().Cells.Any(cell => cell.InBounds(map) && cell.GetTerrain(map).passability != Traversability.Impassable);
-            return (SeaFloor.AtTile(map.Tile), chestDeep ? shallowCap : LastRung);
+            ReadWaterUnder();
+            return (SeaFloor.AtTile(Vehicle.Map.Tile), waterAnyWadeable ? shallowCap : LastRung);
         }
         if (Caravan is not { } caravan) return (DepthLadderRule.NoFloor, LastRung);
         return Find.WorldGrid[caravan.Tile].WaterCovered ? (SeaFloor.AtTile(caravan.Tile), LastRung) : (DepthLadderRule.NoFloor, shallowCap);
@@ -306,9 +305,38 @@ public class CompPhobosSubmersible : VehicleComp
     {
         get
         {
-            Map map = Vehicle.Map;
-            return Vehicle.OccupiedRect().Cells.All(cell => cell.InBounds(map) && DeepEnough(cell.GetTerrain(map)));
+            ReadWaterUnder();
+            return waterAllDeep;
         }
+    }
+
+    // What the water under its footprint allows, kept until it moves or a rare tick passes (the fault-read of 16 Dec 2026, C10): a 9 by 45 hull
+    // reads 405 cells, and its pane, its buttons and its rare tick each ask. A cache, not saved: worked out again on first use.
+    int waterTick = NeverRun;
+    CellRect waterRect;
+    Map? waterMap;
+    bool waterAllDeep;
+    bool waterAnyWadeable;
+
+    void ReadWaterUnder()
+    {
+        Map map = Vehicle.Map;
+        CellRect rect = Vehicle.OccupiedRect();
+        int now = Find.TickManager.TicksGame;
+        if (waterTick != NeverRun && now >= waterTick && now - waterTick < GenTicks.TickRareInterval && waterMap == map && waterRect == rect) return;
+        bool allDeep = true, anyWadeable = false;
+        foreach (IntVec3 cell in rect)
+        {
+            if (!cell.InBounds(map))
+            {
+                allDeep = false;
+                continue;
+            }
+            TerrainDef terrain = cell.GetTerrain(map);
+            if (allDeep && !DeepEnough(terrain)) allDeep = false;
+            if (terrain.passability != Traversability.Impassable) anyWadeable = true;
+        }
+        (waterTick, waterRect, waterMap, waterAllDeep, waterAnyWadeable) = (now, rect, map, allDeep, anyWadeable);
     }
 
     /// <summary>Open water hides a caravan, and so does a river for a design small enough to use one.</summary>
@@ -602,7 +630,11 @@ public class CompPhobosSubmersible : VehicleComp
         lostTold = true;
         if (Vehicle.Faction != Faction.OfPlayer) return;
         LookTargets where = Caravan is { } caravan ? new LookTargets(caravan) : new LookTargets(Vehicle);
-        Find.LetterStack.ReceiveLetter("PhobosSubmersible_LostLabel".Translate(Vehicle.LabelShort.Named("VEHICLE")), "PhobosSubmersible_LostText".Translate(Vehicle.LabelShort.Named("VEHICLE")), LetterDefOf.NegativeEvent, where);
+        // Held down by the ice and not by its orders, it comes up by itself once the ice is thin enough (the fault-read of 16 Dec 2026, C11), so
+        // its letter says that instead of "lost".
+        bool byIce = !stayDown;
+        Find.LetterStack.ReceiveLetter((byIce ? "PhobosSubmersible_LostUnderIceLabel" : "PhobosSubmersible_LostLabel").Translate(Vehicle.LabelShort.Named("VEHICLE")),
+            (byIce ? "PhobosSubmersible_LostUnderIceText" : "PhobosSubmersible_LostText").Translate(Vehicle.LabelShort.Named("VEHICLE")), LetterDefOf.NegativeEvent, where);
     }
 
     /// <summary>Brings it up. It is in sight from the moment the tanks start to blow.</summary>
@@ -658,7 +690,8 @@ public class CompPhobosSubmersible : VehicleComp
     void Arrive()
     {
         bool wasHidden = Hidden;
-        bool throughIce = Caravan is { } caravan && SeaFinding.IceThicknessAt(caravan.Tile) > 0 && ComesUpThroughIce(targetRung) && !ComesUpThroughIce(rung);
+        // Through the setting, as IceOverhead is: with "Boats can be trapped under ice" off there is no ice to break (C7).
+        bool throughIce = IceAbove > 0 && ComesUpThroughIce(targetRung) && !ComesUpThroughIce(rung);
         rung = targetRung;
         phase = PhaseNow;
         phaseStartTick = Find.TickManager.TicksGame;
@@ -837,7 +870,10 @@ public class CompPhobosSubmersible : VehicleComp
     }
 
     /// <summary>The ice over it now, in metres: on sea ice on the world map, with the setting on, while it is under; else none (SF15).</summary>
-    public double IceOverhead => VehicleSystemsMod.Settings.trappedUnderIce && Caravan is { } caravan && Down ? SeaFinding.IceThicknessAt(caravan.Tile) : 0;
+    public double IceOverhead => Down ? IceAbove : 0;
+
+    /// <summary>The ice over its tile on the world map, in metres, with the setting on, whatever its depth; else none.</summary>
+    double IceAbove => VehicleSystemsMod.Settings.trappedUnderIce && Caravan is { } caravan ? SeaFinding.IceThicknessAt(caravan.Tile) : 0;
 
     /// <summary>Whether going to this rung means coming up through the ice: the surface, or a rung that raises masts or launches (SF15).</summary>
     bool ComesUpThroughIce(int index) => index <= 0 || (Ladder != null && RungAt(index) is { } r && (r.Masts || r.Launch));
@@ -912,13 +948,15 @@ public class CompPhobosSubmersible : VehicleComp
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
         bool down = Down;
+        // Each button under its own test (C4): a ladder of three or more rungs has its depth list, any other hull the dive button, and a hull with a
+        // ladder its speed order besides.
         if (Ladder != null && Rungs.Count > 2) yield return Submersibles.RungGizmo(this);
-        if (HasSpeedOrder) yield return Submersibles.SpeedGizmo(new[] { this });
         else yield return Submersibles.ToggleGizmo(down, down ? SurfaceOrderRefusal() : DiveRefusal(), Props, () =>
         {
             if (Down) TrySurface();
             else TryDive();
         });
+        if (HasSpeedOrder) yield return Submersibles.SpeedGizmo(new[] { this });
         yield return Submersibles.StayDownGizmo(stayDown, SurfaceRefusal(), () => SetStayDown(!stayDown));
         yield return Submersibles.QuietGizmo(riggedQuiet, SurfaceRefusal(), () => SetRiggedQuiet(!riggedQuiet));
         if (HasBottomingGear && Vehicle.Spawned) yield return Submersibles.SettleGizmo(settled, settled ? null : SettleRefusal(), ToggleSettled);

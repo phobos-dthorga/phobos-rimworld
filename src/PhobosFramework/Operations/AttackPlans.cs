@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Phobos.Framework.Defs;
+using Phobos.Framework.Incidents;
 using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -158,6 +159,8 @@ public static class AttackPlans
     {
         PlanStage next = AttackPlanRule.Next(plan.stage, plan.since, now, times, plan.tiles);
         if (next == plan.stage) return;
+        // A ripe plan whose raid is held back on its way in waits for it, past its days: it is struck when the raid comes (D1).
+        if (next == PlanStage.StoodDown && plan.stage == PlanStage.Ripe && HeldFor(plan)) return;
         if (next != PlanStage.StoodDown && !StillHolds(plan)) next = PlanStage.StoodDown;
         plan.Reach(next, now);
         if (next == PlanStage.StoodDown) PlanKnowledge.Ended(plan);
@@ -204,24 +207,73 @@ public static class AttackPlans
     internal static Settlement? CallOn(IncidentParms parms, Faction faction, Map map)
     {
         if (!On || GameComponent_PhobosOperations.Current is not { } store) return null;
-        if (calledOn.TryGetValue(parms, out PhobosAttackPlan? already)) return TownOf(already.town);
+        if (calledOn.TryGetValue(parms, out PhobosAttackPlan? already))
+        {
+            // A link made while the raid was another faction's (a look ahead chose that faction, then put the raid back) is no link for this
+            // one: the fault-read of 16 Dec 2026, D1.
+            if (Fits(already, faction, map) && TownOf(already.town) is { } linked) return linked;
+            calledOn.Remove(parms);
+        }
         int now = Find.TickManager.TicksGame;
         foreach (PhobosAttackPlan plan in store.Plans)
         {
-            if (plan.stage != PlanStage.Ripe || plan.faction != faction || plan.targetKind != SubjectKind.Map || plan.target != map.uniqueID) continue;
+            if (plan.stage != PlanStage.Ripe || !Fits(plan, faction, map) || HeldFor(plan)) continue;
             if (!StillHolds(plan) || TownOf(plan.town) is not { } town)
             {
                 plan.Reach(PlanStage.StoodDown, now);
                 PlanKnowledge.Ended(plan);
                 continue;
             }
-            plan.Reach(PlanStage.Struck, now);
+            // Only linked here: the plan is struck when the raid really comes (Struck). A look ahead asks for a raid's home and may then put the
+            // raid back as it came, and a look ahead puts back what it chose (D1).
             calledOn.AddOrUpdate(parms, plan);
-            if (Seen.Wants("world.attack-plan-struck", null))
-                Seen.Note("world.attack-plan-struck", null, faction.Name + " from " + town.LabelCap + ", planned since day " + (plan.stageTicks[0] / GenDate.TicksPerDay));
             return town;
         }
         return null;
+    }
+
+    static bool Fits(PhobosAttackPlan plan, Faction faction, Map map) => plan.faction == faction && plan.targetKind == SubjectKind.Map && plan.target == map.uniqueID;
+
+    /// <summary>Whether a raid one of our mods holds back became this plan: it is on its way, so no other raid takes the plan meanwhile.</summary>
+    static bool HeldFor(PhobosAttackPlan plan) => GameComponent_PhobosRaidHolds.Current?.Names(plan.id) ?? false;
+
+    /// <summary>
+    /// The raid has come, its people made and landing (the fault-read of 16 Dec 2026, D1): the plan it became, if it is still that faction's and
+    /// still ripe, is struck now. Called through <see cref="RaidHomes.Landed"/>, which asks the raid's home first.
+    /// </summary>
+    internal static void Struck(IncidentParms parms)
+    {
+        if (!calledOn.TryGetValue(parms, out PhobosAttackPlan? plan)) return;
+        if (plan.faction != parms.faction)
+        {
+            calledOn.Remove(parms);
+            return;
+        }
+        if (plan.stage != PlanStage.Ripe) return;
+        plan.Reach(PlanStage.Struck, Find.TickManager.TicksGame);
+        if (Seen.Wants("world.attack-plan-struck", null))
+            Seen.Note("world.attack-plan-struck", null, plan.faction?.Name + " from " + plan.townName + ", planned since day " + (plan.stageTicks[0] / GenDate.TicksPerDay));
+    }
+
+    /// <summary>Forgets the plan a raid was linked to (its choices were put back, or it failed to come): the plan stays ripe for the raid that does.</summary>
+    internal static void Forget(IncidentParms? parms)
+    {
+        if (parms != null) calledOn.Remove(parms);
+    }
+
+    /// <summary>
+    /// A raid one of our mods held is let go (the fault-read of 16 Dec 2026, D4): it takes back the plan it became, which its saved record names,
+    /// as a save and load makes the raid's choices anew and the link was kept by them. Nothing when the plan is gone, ended or another faction's.
+    /// </summary>
+    internal static void Relink(IncidentParms? parms, int planId)
+    {
+        if (parms == null || planId < 0 || GameComponent_PhobosOperations.Current is not { } store || calledOn.TryGetValue(parms, out _)) return;
+        foreach (PhobosAttackPlan plan in store.Plans)
+        {
+            if (plan.id != planId) continue;
+            if (plan.stage == PlanStage.Ripe && plan.faction == parms.faction) calledOn.AddOrUpdate(parms, plan);
+            return;
+        }
     }
 
     /// <summary>

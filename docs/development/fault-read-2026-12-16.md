@@ -209,6 +209,17 @@ settle-indoor-air: "Air holds now"). B1 bears on the first.
 | L1 | 26 red "System.String is not a Def" errors at every start-up. Most likely, every newspaper action that names one of its Defs fails: printing a copy or a stencil, filing old copies, the "in the paper" thoughts, the page-turn sound | `[DefOf]` sits on `WarStage`, a class of 13 text constants put in on 13 Dec between the attribute and `GazetteDefOf`. The game binds the class the attribute sits on: 13 constants, two binding passes, 26 errors. `GazetteDefOf` has no attribute, so its nine fields are never bound. Its own `EnsureInitializedInCtor` only checks; it binds nothing | `PhobosRadio/Services/Gazette/Gazette.cs:484-519`; uses at `Gazette.cs:390, 396, 413, 466, 469`, `PhobosRadio/Things/GazetteCopy.cs:34, 118, 205`, `GazetteDesk.cs:60`, `GazetteFile.cs:52`, `GazettePrinting.cs:37, 130-144, 233, 238` | Move `[DefOf]` to `GazetteDefOf` (and off `WarStage`); a gate test that every `[DefOf]` class holds only Def fields | checked [confirmed] (the error count matches; the null fields are what the game's binding does) |
 | L2 | "Key binding conflict: MainTab_Work and PhobosGuide_Open are both bound to F1" in the log; F1 opens one of the two | The Def's comment says "F1, which the game itself leaves free". It does not: the Work tab's `MainButtonDef` has `defaultHotKey` F1, and the game makes main-tab keys from those, not from its key-bindings file | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Guide.xml:3-13` | A free key, checked against every `MainButtonDef`'s hot key and the game's own bindings; correct the comment | checked [confirmed] (which of the two F1 then opens was not read) |
 
+## Cards the fixes raised
+
+Questions the fixes left for the owner, each a card in `config/decisions.json`. Every option offered is kept here; the agent's lean is
+marked, for the owner to revise.
+
+| Card | From | The question | Options (agent's lean first) |
+| --- | --- | --- | --- |
+| `sub-surfaced-over-ice` | C1 | A surfaced boat can be routed across the pack too: what should it do on thick ice? | **Refuse to sail onto ice thicker than she can break, surfaced** (lean: honest, the player's choice, one check a step); make her dive or hold her at the edge, with a message; leave it |
+| `sub-inland-floor` | C8 | A ladder hull can never dive inland, perhaps not off a shallow coast: change the floor? | **A coast map takes its deepest neighbouring sea, inland stays 30 m** (lean); allow the rungs the water reaches, with a floor per map; keep the rule |
+| `territory-land-cause` | D2 | "A home of yours on their land" never happens: how should it be decided? | **A second spread on the worker thread without the colony's homes** (lean: about twice the territory work, off the main thread, only when the land changes); count a home beside their land and reword; drop the cause |
+
 ## Read and found sound
 
 Each reader also listed what it read and found sound. In short:

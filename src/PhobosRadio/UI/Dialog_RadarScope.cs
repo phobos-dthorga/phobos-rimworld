@@ -245,8 +245,12 @@ public class Dialog_RadarScope : KitPanel
             SeaBearing bearing = bearings[i];
             if (bearing.Faction != Faction.OfPlayer) continue;
             Vector2 from = OnSky(bearing.From, centre, radius, maxKm);
-            foreach (double side in new[] { -bearing.ErrorDegrees, bearing.ErrorDegrees })
-                Widgets.DrawLine(from, from + RadarPlanDisplay.Direction((float)(bearing.Heading + side)) * (radius * 2f), faint, 1f);
+            // Each edge of the wedge ends at the scope's rim, not past it onto the window (the fault-read of 16 Dec 2026, C9).
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 way = RadarPlanDisplay.Direction((float)(bearing.Heading + side * bearing.ErrorDegrees));
+                Widgets.DrawLine(from, from + way * ToRim(from - centre, way, radius), faint, 1f);
+            }
         }
         for (int i = 0; i < fixes.Count; i++)
         {
@@ -259,6 +263,15 @@ public class Dialog_RadarScope : KitPanel
             Widgets.DrawLine(at + new Vector2(0f, half), at + new Vector2(-half, 0f), colour, 1.5f);
             Widgets.DrawLine(at + new Vector2(-half, 0f), at + new Vector2(0f, -half), colour, 1.5f);
         }
+    }
+
+    /// <summary>How far a line from a point on or inside the scope runs along a unit direction before it meets the rim, in pixels: where
+    /// |offset + t·way| = radius, the larger root, never below 0.</summary>
+    private static float ToRim(Vector2 offset, Vector2 way, float radius)
+    {
+        float along = Vector2.Dot(offset, way);
+        float inside = radius * radius - offset.sqrMagnitude;
+        return Mathf.Max(0f, -along + Mathf.Sqrt(Mathf.Max(0f, along * along + inside)));
     }
 
     /// <summary>A world tile's place on the sky's scale: its bearing and distance from the colony, held to the rim.</summary>

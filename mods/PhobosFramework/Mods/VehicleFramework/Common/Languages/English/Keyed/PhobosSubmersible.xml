@@ -59,6 +59,8 @@
   <!-- Lost with all hands -->
   <PhobosSubmersible_LostLabel>Boat lost: {VEHICLE}</PhobosSubmersible_LostLabel>
   <PhobosSubmersible_LostText>Nobody aboard {VEHICLE} can work it any more, and its orders were to stay down. It will not come up by itself.</PhobosSubmersible_LostText>
+  <PhobosSubmersible_LostUnderIceLabel>Crew overcome under the ice: {VEHICLE}</PhobosSubmersible_LostUnderIceLabel>
+  <PhobosSubmersible_LostUnderIceText>Nobody aboard {VEHICLE} can work it any more, and the ice above holds it down. Once the ice is thin enough, its tanks will blow and it will come up by itself.</PhobosSubmersible_LostUnderIceText>
 
   <!-- Why it had to come up -->
   <PhobosSubmersible_UpEmpty>{VEHICLE} ran out of air and charge and had to surface.</PhobosSubmersible_UpEmpty>

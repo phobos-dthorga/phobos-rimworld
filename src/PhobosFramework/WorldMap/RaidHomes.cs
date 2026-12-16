@@ -55,10 +55,29 @@ public static class RaidHomes
         homes.AddOrUpdate(parms, home);
     }
 
-    /// <summary>Takes a raid's home away again: its faction was put back, so the home it was given may not be its town any more.</summary>
+    /// <summary>Takes a raid's home away again: its faction was put back, so the home it was given may not be its town any more. The plan it
+    /// was linked to goes with it (the fault-read of 16 Dec 2026, D1: a look ahead puts back what it chose).</summary>
     public static void Forget(IncidentParms? parms)
     {
-        if (parms != null) homes.Remove(parms);
+        if (parms == null) return;
+        homes.Remove(parms);
+        Operations.AttackPlans.Forget(parms);
+    }
+
+    /// <summary>
+    /// The raid really comes, its people made (the fault-read of 16 Dec 2026, D1): its home is asked now if nothing asked before, and a ripe plan
+    /// it became is struck. A raid that failed to come lets its plan go, still ripe. Never the game's own test run.
+    /// </summary>
+    internal static void Landed(IncidentParms? parms, bool came)
+    {
+        if (parms == null) return;
+        if (!came)
+        {
+            Operations.AttackPlans.Forget(parms);
+            return;
+        }
+        For(parms);
+        Operations.AttackPlans.Struck(parms);
     }
 
     /// <summary>One of the faction's towns on the colony's layer of the world, by its people and how near it is; null when it has none there.</summary>

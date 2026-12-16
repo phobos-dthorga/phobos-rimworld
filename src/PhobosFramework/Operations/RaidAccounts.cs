@@ -107,8 +107,19 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     /// <summary>The plans of attack (Framework 0.710.0, FA2), afoot and lately ended, and the number the next plan takes.</summary>
     List<PhobosAttackPlan> plans = new();
     int nextPlan = 1;
+    /// <summary>Plans dropped as the save loaded, their faction gone, whose facts the next day's pass forgets (D7). Not saved: filled by the load.</summary>
+    readonly List<PhobosAttackPlan> droppedAtLoad = new();
 
-    public GameComponent_PhobosOperations(Game game) { }
+    // The component of the game in play, kept so a pane drawn each frame does not look it up on every call (the fault-read of 16 Dec 2026,
+    // D9), as GameComponent_PhobosWars.Current does. Not saved: the constructor sets it for each game.
+    static GameComponent_PhobosOperations? instance;
+    readonly Game? game;
+
+    public GameComponent_PhobosOperations(Game game)
+    {
+        this.game = game;
+        instance = this;
+    }
 
     /// <summary>The plans kept, the oldest first.</summary>
     public IReadOnlyList<PhobosAttackPlan> Plans => plans;
@@ -130,6 +141,8 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     /// <summary>Drops plans of factions gone, and ended plans beyond <paramref name="endedPerFaction"/> for each faction, the oldest first.</summary>
     internal void Prune(int endedPerFaction)
     {
+        foreach (PhobosAttackPlan gone in droppedAtLoad) PlanKnowledge.Dropped(gone);
+        droppedAtLoad.Clear();
         plans.RemoveAll(static each =>
         {
             if (each.faction != null) return false;
@@ -156,7 +169,16 @@ public sealed class GameComponent_PhobosOperations : GameComponent
         if (Find.TickManager.TicksGame % GenDate.TicksPerDay == AttackPlans.PassOffset) AttackPlans.Pass(this);
     }
 
-    public static GameComponent_PhobosOperations? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosOperations>();
+    public static GameComponent_PhobosOperations? Current
+    {
+        get
+        {
+            Game? now = Verse.Current.Game;
+            if (now == null) return null;
+            if (instance?.game != now) instance = now.GetComponent<GameComponent_PhobosOperations>();
+            return instance;
+        }
+    }
 
     /// <summary>The accounts kept, the oldest first.</summary>
     public IReadOnlyList<PhobosRaidAccount> Accounts => accounts;
@@ -185,7 +207,15 @@ public sealed class GameComponent_PhobosOperations : GameComponent
             accounts ??= new List<PhobosRaidAccount>();
             accounts.RemoveAll(static each => each?.faction == null);
             plans ??= new List<PhobosAttackPlan>();
-            plans.RemoveAll(static each => each?.faction == null);
+            // A plan whose faction is gone is dropped; what the colony knew of it is forgotten at the first day's pass, once the knowledge kit
+            // has loaded too (the fault-read of 16 Dec 2026, D7).
+            plans.RemoveAll(each =>
+            {
+                if (each == null) return true;
+                if (each.faction != null) return false;
+                droppedAtLoad.Add(each);
+                return true;
+            });
         }
     }
 }

@@ -54,6 +54,19 @@
       <worldSpeedMultiplier>1</worldSpeedMultiplier>
       <winterSpeedMultiplier>1</winterSpeedMultiplier>
       <riverCost>1</riverCost>
+      <!--
+        A diving hull may sail on into the pack: under it, the sea is open water. Vehicle Framework's sea vehicles treat every biome but
+        Ocean and Lake (BaseSeaVehicle's two, which this list adds to) as impassable, and let a sea vehicle onto sea ice only on a tile
+        beside the ocean, so without this a boat could only ever be trapped under the first row of ice (fault-read of 16 Dec 2026, C1).
+        Twice open sea's cost [A], so a route keeps to open water where that costs little more, as a captain who may need to come up
+        would. Vehicle Framework plans the route by Def and does not know whether the boat is dived (submarine-finding-and-depth.md, SF15).
+      -->
+      <customBiomeCosts>
+        <li>
+          <key>SeaIce</key>
+          <value>2</value>
+        </li>
+      </customBiomeCosts>
       <visibilityWeight>20</visibilityWeight>
       <roles>
         <li>

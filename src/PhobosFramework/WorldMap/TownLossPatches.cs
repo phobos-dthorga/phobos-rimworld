@@ -9,14 +9,17 @@ namespace Phobos.Framework.WorldMap;
 
 /// <summary>
 /// A raid's people are noted against its home town once they have arrived (Framework 0.477.0, LM3). A postfix on the one method every raid makes and
-/// lands its people through, read only when it succeeded and was not the game's own test run. Changes nothing about the raid.
+/// lands its people through, read only when it was not the game's own test run. Changes nothing about the raid. Since the fault-read of 16 Dec 2026
+/// (D1) it is also where a planned raid's plan is struck, or let go when the raid failed to come.
 /// </summary>
 [HarmonyPatch(typeof(IncidentWorker_Raid), nameof(IncidentWorker_Raid.TryGenerateRaidInfo))]
 internal static class Patch_IncidentWorker_Raid_TryGenerateRaidInfo_TownLosses
 {
     static void Postfix(bool __result, IncidentParms parms, ref List<Pawn> pawns, bool debugTest)
     {
-        if (__result && !debugTest) TownLosses.Arrived(parms, pawns);
+        if (debugTest) return;
+        RaidHomes.Landed(parms, __result);
+        if (__result) TownLosses.Arrived(parms, pawns);
     }
 }
 
