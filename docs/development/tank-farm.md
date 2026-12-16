@@ -1,8 +1,8 @@
 # The tank farm: bulk storage for D'thorga Chemistry's fuels, cold liquids, asphalt and dry goods (16 Dec 2026)
 
-**Status (16 Dec 2026):** designed only. The pictures (TF1) wait for the owner's run in D'thorga Companion
-(`assets/phobos-chemistry/requests/tank-farm-paid.json`, in `config/art.json`'s waiting list); three questions wait as cards in
-`config/decisions.json` (`tf-liquid-pipe`, `tf-sizes`, `tf-silo-goods`). Nothing is built.
+**Status (17 Dec 2026):** designed only. The pictures (TF1) wait for the owner's run in D'thorga Companion
+(`assets/phobos-chemistry/requests/tank-farm-paid.json`, in `config/art.json`'s waiting list). The owner's three cards are answered
+([below](#the-owners-cards-of-17-dec-2026)). Nothing is built.
 
 **Where it came from:** the owner, 16 Dec 2026: "we require silos for the storage of our various petrochemicals ^ ^", knowing it
 needs paid art.
@@ -40,13 +40,14 @@ general knowledge, unsourced; **[code]** read in our code or Defs.
 
 | Building | Size | Holds | Takes | Keeps | Research |
 | --- | --- | --- | --- | --- | --- |
-| **Fuel tank** | 3 by 3, bunded | about 2,000 kg | rocket kerosene, chemfuel, the heavy cut | warm liquids; no loss | Rocket propellants |
-| **Cold sphere** | 3 by 3, on legs | about 1,100 kg of liquid oxygen (1,000 L) | liquid oxygen, liquid nitrogen | boils off 0.2 % a day, far less than a flask's 1.5 %: a big sphere has little surface for its volume [C] | Rocket propellants |
-| **Heated asphalt tank** | 3 by 3, bunded | about 2,000 kg | asphalt | kept hot by a heater of about 1 kW; without power it cools, and below about 100 °C it will not run, so nothing can be drawn off until it is warmed again [C, figure A] | The crude column's, with Rimefeller only |
-| **Dry bulk silo** | 2 by 2, tall | about 3,000 kg | quicklime, urea (the card `tf-silo-goods` asks what else) | dry; no loss | Lime kiln's |
+| **Fuel tank** | 4 by 4, bunded | about 8,000 kg | rocket kerosene, chemfuel, the heavy cut | warm liquids; no loss | Rocket propellants |
+| **Cold sphere** | 4 by 4, on legs | about 8,000 kg of liquid oxygen (7,000 L) | liquid oxygen, liquid nitrogen | boils off 0.2 % a day, far less than a flask's 1.5 %: a big sphere has little surface for its volume [C] | Rocket propellants |
+| **Heated asphalt tank** | 4 by 4, bunded | about 8,000 kg | asphalt | kept hot by a heater of about 2 kW; without power it cools, and below about 100 °C it will not run, so nothing can be drawn off until it is warmed again [C, figure A] | The crude column's, with Rimefeller only |
+| **Dry bulk silo** | 3 by 3, tall | about 8,000 kg | quicklime, urea, and the kiln's feed: limestone and marble, as blocks or chunks [O] | dry; no loss | Lime kiln's |
 
-- **Sizes are gameplay figures** (the card `tf-sizes`): 2,000 kg of kerosene is 80 stacks of flasks off the floor, about a month of the
-  crude column at full firing. A real refinery tank holds thousands of tonnes [C].
+- **Sizes are gameplay figures** [O, card of 17 Dec 2026: "Bigger from the start"; the figures A]: 8,000 kg of kerosene is 320 stacks
+  of flasks off the floor, about eighty days of the crude column at triple firing. The silo was not named on the card; it grows from
+  2 by 2 to 3 by 3 with the tanks (agent's choice). A real refinery tank holds thousands of tonnes [C].
 - **Every tank shows how full it is**, in the colour of what it holds, through a gauge window in its roof, as the gas holder does [code].
 - **Its window** shows the store, its contents and its temperature, with the plant window every machine already has [code].
 
@@ -56,7 +57,10 @@ general knowledge, unsourced; **[code]** read in our code or Defs.
   "keep at least" and "fill to" level, so a launch silo or a generator hall can be fed by haulers from it [A]. The Framework's hatches
   take or give today, not both [code]; this is the Framework change TF2 needs.
 - **Pipes**: the plants' product drums pipe into a tank. Gas goes along the gas pipe today [code]; whether liquids get a pipe of their
-  own is the card `tf-liquid-pipe`.
+  own [O, card of 17 Dec 2026: "A liquid pipe of its own"]: a **liquid pipe**, drawn thicker and darker than the gas pipe, for kerosene,
+  chemfuel, the heavy cut and liquid oxygen. The two never join, so a gas network and a liquid network can cross. Its tiles are drawn
+  by script, as the gas pipe's are (`scripts/art/draw_gas_pipe.py`, no AI), so it costs nothing of the art cap [A]. Asphalt is not piped:
+  the crude column's residue goes to the asphalt tank by hatch [A], as a hot heavy line needs its own heating.
 - **With Rimefeller**, the fuel tank may join Rimefeller's chemfuel network through the plant links the crude column already uses
   (`Rimefeller:chemfuel`) [code], so either mod's tanks serve the other [A].
 
@@ -74,6 +78,14 @@ Every figure here is the agent's proposal [A], from what the tank holds, never f
 - **The silo** spills dust when holed; quicklime spilt is a hazard to skin [C] (a later tie-in with D'thorga Medical, not this design).
 - **A warning comes first**: the tank's line says it is leaking and how fast, and an alert names it, so the player can see a loss coming
   and mend it, as every plant is mended today [code].
+
+## The owner's cards of 17 Dec 2026
+
+| Asked | The owner's answer |
+| --- | --- |
+| How liquids reach the tanks by pipe | **A liquid pipe of its own** |
+| How big the tanks are | **Bigger from the start**: 4 by 4, about 8,000 kg each; the pictures were rewritten for it before running |
+| What the silo takes | **Ours, plus the kiln's feed**: quicklime, urea, and limestone and marble blocks and chunks |
 
 ## The four questions
 
@@ -100,9 +112,9 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | --- | --- | --- |
 | TF1 | **The four pictures**, paid, two tries each (US$2.50 cap) | The owner's run in Companion |
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways | TF1 |
-| TF3 | **Pipes into the tanks** from the kerosene still, the column and the air plant | TF2, the card `tf-liquid-pipe` |
+| TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant | TF2 |
 | TF4 | **Leaks, fire and bursting** | TF2 |
-| TF5 | **The heated asphalt tank and the bulk silo** | TF1, the card `tf-silo-goods` |
+| TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
 
 ## A next game
