@@ -41,13 +41,16 @@ public sealed class Window_PhobosAirZone : KitPanel
 
     protected override string? Title => "PhobosAirZone_WindowTitle".Translate((station.parent.Map?.Parent.LabelCap ?? "").Named("HOME")).Resolve();
 
+    /// <summary>The button's picture: the owner's pick of night 35 (try 3525); the radar scope if it is ever missing.</summary>
+    static readonly Texture2D AirZoneIcon = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/AirDefenceZone", false) ?? RadarSymbols.ScopeIcon;
+
     public static Command_Action Button(CompRadio station)
     {
         var button = new Command_Action
         {
             defaultLabel = "PhobosAirZone_Button".Translate(),
             defaultDesc = "PhobosAirZone_ButtonDesc".Translate(),
-            icon = RadarSymbols.ScopeIcon,
+            icon = AirZoneIcon,
             action = () =>
             {
                 Open(new Window_PhobosAirZone(station));

@@ -1,0 +1,146 @@
+[
+ {
+  "name": "n35-guard-bluff",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pair of black radio headphones with a small curved microphone arm, lying beside a plain white theatre face mask with two empty eye holes. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a pair of black radio headphones with a small curved microphone arm, lying beside a plain white theatre face mask with two empty eye holes",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Hold.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3501,
+   3502,
+   3503,
+   3504
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Bluff.png",
+   "why": "IC1, the aircraft's \"Bluff when enemies call\" switch (docs/development/air-zones-and-identification.md), which borrows the systems switch's picture. An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-medevac",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A green canvas stretcher with a bold red cross on it, under a small grey helicopter seen from the side, with a curved white arrow from the stretcher up to the helicopter. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a green canvas stretcher with a bold red cross on it, under a small grey helicopter seen from the side, with a curved white arrow from the stretcher up to the helicopter",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Litter/Collect.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3505,
+   3506,
+   3507,
+   3508
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Litter/Medevac.png",
+   "why": "the medevac button (docs/development/radio-friends-school-medevac.md, Framework 0.345.0), which borrows the litter's \"take casualties aboard\" picture. An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-fly-mission",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey aircraft seen from above, flying along a bold dashed yellow line that leaves a small round home marker, goes out to a red cross-shaped target mark and loops back. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey aircraft seen from above, flying along a bold dashed yellow line that leaves a small round home marker, goes out to a red cross-shaped target mark and loops back",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Hold.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3509,
+   3510,
+   3511,
+   3512
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/FlyMission.png",
+   "why": "AO1 \"Fly a mission\" (docs/development/aircraft-orders.md, Pictures; designed, not built). An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-taxi-start",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey aircraft seen from above on a dark grey strip of runway, a bold white painted line across the runway just in front of its nose, and a short green arrow pointing to the line. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey aircraft seen from above on a dark grey strip of runway, a bold white painted line across the runway just in front of its nose, and a short green arrow pointing to the line",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Hold.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3513,
+   3514,
+   3515,
+   3516
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Taxi.png",
+   "why": "AO2 \"Taxi to the start\" (docs/development/aircraft-orders.md, Pictures; designed, not built). An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-come-home-dry",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, An empty open grey ammunition box with no shells inside, and a bold curved green arrow beside it bending back round towards a small round home marker. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "an empty open grey ammunition box with no shells inside, and a bold curved green arrow beside it bending back round towards a small round home marker",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Hold.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3517,
+   3518,
+   3519,
+   3520
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/ComeHomeDry.png",
+   "why": "AO3 \"Come home dry\" (docs/development/aircraft-orders.md, Pictures; designed, not built). An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-turn-spot",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey aircraft seen from directly above, with one bold curved yellow arrow sweeping round its nose in a half circle, turning on the spot. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey aircraft seen from directly above, with one bold curved yellow arrow sweeping round its nose in a half circle, turning on the spot",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TakeOff.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Hold.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3521,
+   3522,
+   3523,
+   3524
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/TurnOnSpot.png",
+   "why": "AO4 \"Turn on the spot\", left and right as one picture mirrored (docs/development/aircraft-orders.md, Pictures; designed, not built). An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

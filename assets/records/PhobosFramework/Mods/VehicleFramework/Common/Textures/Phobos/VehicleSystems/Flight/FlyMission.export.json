@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/FlyMission.png",
+  "source": "assets/vehicle-systems/generated/n35-fly-mission/n35-fly-mission-3511.png",
+  "source_sha256": "7be7c4e9af5d31b237fcc3a575724192dcd3166f0147e3b1b943ed12604fb932",
+  "target_sha256": "8db51d6d434abe9f6d4c086a29fc7dd19565b2878e5e0e63d6337b6482b17774",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "7be7c4e9af5d31b237fcc3a575724192dcd3166f0147e3b1b943ed12604fb932",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-16T13:31:26",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

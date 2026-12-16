@@ -36,8 +36,8 @@ static class ClientIcons
     public static readonly Texture2D Treaties = KitIcons.Get("Phobos/Radio/UI/TreatyRecord", "UI/Letters/LetterUnopened");
     /// <summary>Keeping or ending a World War in the move (MV5): two flags crossed over the world, the owner's pick of 13 Dec 2026.</summary>
     public static readonly Texture2D WorldWarSides = KitIcons.Get("Phobos/Radio/UI/WorldWarSides", "UI/Commands/FulfillTradeRequest");
-    /// <summary>Tensions between neighbours (WA1): the game's own icon for attacking a town, until one of ours is picked.</summary>
-    public static readonly Texture2D Tensions = KitIcons.Get("UI/Commands/AttackSettlement");
+    /// <summary>Tensions between neighbours (WA1): the owner's pick of night 35 (try 3531).</summary>
+    public static readonly Texture2D Tensions = KitIcons.Get("Phobos/Radio/UI/WarTensions");
 }
 
 /// <summary>

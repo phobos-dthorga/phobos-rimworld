@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/ComeHomeDry.png",
+  "source": "assets/vehicle-systems/generated/n35-come-home-dry/n35-come-home-dry-3518.png",
+  "source_sha256": "8de83c4dd0564c56490fc01d0ceb75a4e0f8d6c6042163b6ce157e064cad0b1c",
+  "target_sha256": "eb42460e2e8f97912ae73b0e9398badb38f132e1611082a274cbe5cbeae304e3",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "8de83c4dd0564c56490fc01d0ceb75a4e0f8d6c6042163b6ce157e064cad0b1c",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-16T13:31:30",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

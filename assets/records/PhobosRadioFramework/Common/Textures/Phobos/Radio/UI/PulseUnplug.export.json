@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/PulseUnplug.png",
+  "source": "assets/phobos-radio/generated/pulse-unplug/pulse-unplug-2903.png",
+  "source_sha256": "598098a1bc5d92a2d34015671d0766f3a9647e1fe1b636947356fcbe4bf901ea",
+  "target_sha256": "f6bae00281a6fbab4b9b7af8af8f1501411adabe8c2a7cd92e5a0ff99970a18d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "598098a1bc5d92a2d34015671d0766f3a9647e1fe1b636947356fcbe4bf901ea",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-16T13:31:43",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

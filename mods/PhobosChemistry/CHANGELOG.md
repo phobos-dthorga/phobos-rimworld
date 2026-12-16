@@ -4,6 +4,15 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page for the refinery's sounds.
+
+### Changed
+
+- **The cryogenic air plant and the crude column sound as picked**: each machine's running sound is now the one chosen by ear from its
+  three tries. The kerosene still keeps its sound.
+
 ## [0.9.0] - 2026-12-15 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.722.0, whose generator halls burn fuel by its energy. The figure is agent-authored:

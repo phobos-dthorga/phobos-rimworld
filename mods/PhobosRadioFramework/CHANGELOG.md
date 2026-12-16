@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.501.0] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page: night 29's and night 35's icons, and the
+whistlers' recording (docs/development/submarine-signals.md, VL12), with D'thorga Framework 0.734.1.
+
+### Added
+
+- **You can hear lightning's whistlers**: on a stormy night, a home that listens on VLF now plays them at its receiver as well as writing
+  the line in the radio log. The sound is a real recording of a nose whistler, taped in Alberta in 1996 by Stephen P. McGreevy and
+  given to the public domain.
+
+### Changed
+
+- **The Ledger has its own button picture** on the bottom bar, coins on an open book, in place of the game's silver.
+- **The nuclear pulse's buttons have their own pictures**: Unplug antennas, Unplug every antenna and Reset the relay.
+- **The air defence zone's button and Tensions between neighbours have their own pictures**, in place of the radar scope and the game's
+  attack icon.
+
 ## [0.500.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Rig for quiet (docs/development/strategic-submarine-plant.md, SP17), with D'thorga Framework 0.734.0.

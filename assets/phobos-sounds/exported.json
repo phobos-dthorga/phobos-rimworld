@@ -9538,10 +9538,10 @@
   "KeroseneStill": {
     "name": "KeroseneStill",
     "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KeroseneStill.ogg",
-    "sha256": "fab51f3f565f9e975bec77d5bdb11c5527e1bb55f7116f0980bf39ff928210d0",
+    "sha256": "161a22361d15d93c4fa572d9f3c64e31f271de5540d3267a0f75ceb1eb0b9cab",
     "master_sha256": "ecb83814ddd83bd09f92c54992c97b63d9ffcf1fa84b6abe6007c1ae51eea4bc",
-    "fingerprint": "5880f866927f5c6a156fcec3e4e35a468f0553bcbf718c44b7dec799be1019dd",
-    "date": "2026-12-13",
+    "fingerprint": "47c0117f2fc81bc42969b977ee1049e4e23607a5e39424db7c66ff8a7bfab245",
+    "date": "2026-12-16",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "loop_span_s": [
@@ -9591,22 +9591,22 @@
   "CryogenicAirPlant": {
     "name": "CryogenicAirPlant",
     "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CryogenicAirPlant.ogg",
-    "sha256": "e39f1857c29dac24a015e84990cb40191da378f48d077a148b049e0747cc3064",
-    "master_sha256": "622f2980f3dce80a4fc551c8382afe94a2c9688a12d741d44fbacd88e730c1c2",
-    "fingerprint": "1150ebc6831bdfc3ecd253ca5424c3d600bc8b86417367311c229449a02f022e",
-    "date": "2026-12-13",
+    "sha256": "0836cd2370d43624d948f884288f2e8d1e1bbb6abafa255cde27fbcb6e44e296",
+    "master_sha256": "42ce64cb06a6a8556576d729ee8f3b363a06f425730bd1512d8e2b9fae6e9dcc",
+    "fingerprint": "aa44ff8a1d35637fdf6e8a40f3ca5b0c231d0b2623dea36a44b3bb1bf81e02db",
+    "date": "2026-12-16",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "loop_span_s": [
-        0.2,
-        9.4804
+        0.3,
+        9.4636
       ],
-      "loop_match": 0.649,
-      "loop_crossfade_s": 0.25,
-      "loop_curve": "equal power",
-      "loop_seam_dip_db": 0.07,
+      "loop_match": 0.465,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal gain",
+      "loop_seam_dip_db": 1.29,
       "levelled_by": "loudness, to -21.78 LUFS",
-      "gain_db": -2.48
+      "gain_db": -1.68
     },
     "reference": {
       "defName": "ChemfuelFiredGenerator_Ambience",
@@ -9623,17 +9623,17 @@
     },
     "result": {
       "lufs": -21.8,
-      "true_peak": -6.1,
-      "seconds": 9.03,
+      "true_peak": -7.3,
+      "seconds": 8.66,
       "flags": [],
-      "seam_dip_db": 0.04,
+      "seam_dip_db": 1.39,
       "loop_gap_s": 0.0
     },
     "source": {
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 283,
+      "seed": 281,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "A small cryogenic air plant at work: a deep, smooth centrifugal air compressor drone, a soft steady rush of very cold gas through insulated pipes, and a faint low hum of a small expansion turbine underneath, heard from a few metres away. Low pitched, steady and unbroken, no high whine, no beeps. Not loud, not alarming. Length: 10 seconds"
@@ -9642,22 +9642,22 @@
   "CrudeColumn": {
     "name": "CrudeColumn",
     "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CrudeColumn.ogg",
-    "sha256": "6e2ae3fc6a376761257491af43c0f64909656932c0113887b8c138744a307935",
-    "master_sha256": "99f96e98152e45c3b6de250d3a1269b66cadec492c7b637547d4411152e9047f",
-    "fingerprint": "cf157d165cce2a81311fda5d65ecf8f3db54b61a744097fd205bf42aa1e6b2b1",
-    "date": "2026-12-14",
+    "sha256": "f679ff1cd7dac14acd26714c285ad781a083388c792adf40ab00376e9f0abecd",
+    "master_sha256": "f55af6783a6736d46aaf8ee407b10e8c032ad90316bf807be29b8367e5b4e7b9",
+    "fingerprint": "7fd2d3f155f5a6286ea14013d7ce2865d6a6e65b19df1ef8061aa31b6837e197",
+    "date": "2026-12-16",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "loop_span_s": [
         0.2,
-        9.4226
+        9.4684
       ],
-      "loop_match": 0.284,
-      "loop_crossfade_s": 0.25,
+      "loop_match": 0.161,
+      "loop_crossfade_s": 0.5,
       "loop_curve": "equal power",
-      "loop_seam_dip_db": 1.06,
+      "loop_seam_dip_db": 0.0,
       "levelled_by": "loudness, to -21.78 LUFS",
-      "gain_db": -2.88
+      "gain_db": -3.08
     },
     "reference": {
       "defName": "ChemfuelFiredGenerator_Ambience",
@@ -9674,20 +9674,64 @@
     },
     "result": {
       "lufs": -21.8,
-      "true_peak": -6.5,
-      "seconds": 8.97,
+      "true_peak": -4.1,
+      "seconds": 8.77,
       "flags": [],
-      "seam_dip_db": 0.96,
+      "seam_dip_db": 0.0,
       "loop_gap_s": 0.0
     },
     "source": {
       "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
       "model": "stable_audio_3_small_sfx.safetensors",
       "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
-      "seed": 292,
+      "seed": 293,
       "steps": 8,
       "cfg": 1.0,
       "prompt": "A small oil refinery column at work: the deep, steady roar of a furnace burner muffled inside a steel firebox, a low rolling boil of heavy oil, and a faint even rush of vapour rising through a tall steel column, heard from a few metres away. Low pitched, even and unbroken, no high whine, no hiss bursts, no clanks. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "VlfWhistlers": {
+    "name": "VlfWhistlers",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/VlfWhistlers.ogg",
+    "sha256": "53727f73ac8ef05d02420491a9c45cf8d113d863e734115b625c6e3f619f27cb",
+    "master_sha256": "bab8b0ba112b38fc2abda25f77f8adca0584c9a96da26f54078313c48e183b62",
+    "fingerprint": "3e19cd38383df234899309041f1542e5c2d3beea960313ea6b91d8c7d0065dd8",
+    "date": "2026-12-16",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -24.78 LUFS",
+      "gain_db": 5.22
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -25.0,
+      "true_peak": -5.3,
+      "seconds": 10.0,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://archive.org/details/auroral_chorus_2_cd",
+      "source_title": "Alberta nose whistler, June 1996 (mono)",
+      "credit": "Stephen P. McGreevy",
+      "licence": "Public domain, per the Internet Archive page (Creative Commons public domain mark); credit Stephen P. McGreevy",
+      "source_sha256": "3cb8e534678846ba5f7cf203a7ddef7d45f3145cc8f0cd9544be6ae40b7e2bd1",
+      "start": 279,
+      "seconds": 10
     }
   }
 }

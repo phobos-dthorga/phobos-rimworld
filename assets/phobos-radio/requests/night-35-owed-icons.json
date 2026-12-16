@@ -1,0 +1,50 @@
+[
+ {
+  "name": "n35-air-defence-zone",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey house with a peaked roof at the centre of a bold dashed red ring drawn round it on flat ground, and one small bright green dot sitting on the ring. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey house with a peaked roof at the centre of a bold dashed red ring drawn round it on flat ground, and one small bright green dot sitting on the ring",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3525,
+   3526,
+   3527,
+   3528
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/AirDefenceZone.png",
+   "why": "IC2, the air defence zone window's button (docs/development/air-zones-and-identification.md), which borrows the radar scope's drawn icon. An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n35-war-tensions",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two small flags on short poles, one red and one blue, leaning towards each other across a thin jagged black crack in the ground, a small orange spark between their tips. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two small flags on short poles, one red and one blue, leaning towards each other across a thin jagged black crack in the ground, a small orange spark between their tips",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3529,
+   3530,
+   3531,
+   3532
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "why": "the Ledger's \"Tensions between neighbours\" button (docs/development/client-states-wars-diplomacy.md, WA1), which borrows the game's icon for attacking a town. An icon, made locally (assets/AGENTS.md), for night 35. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

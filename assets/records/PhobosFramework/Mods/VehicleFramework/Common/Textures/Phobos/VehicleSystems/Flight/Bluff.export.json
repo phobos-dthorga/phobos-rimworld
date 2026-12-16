@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Bluff.png",
+  "source": "assets/vehicle-systems/generated/n35-guard-bluff/n35-guard-bluff-3502.png",
+  "source_sha256": "e41f4ff09e4a6acafd5c0e692518d348337609d4a030f3a2e09a9d3e433effed",
+  "target_sha256": "1256b528d3bba9af9dae5a6ef668d1766876484824a35e0f1e1d1b7b6f780600",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "e41f4ff09e4a6acafd5c0e692518d348337609d4a030f3a2e09a9d3e433effed",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0526,
+      "flat": 0.96,
+      "at": [
+        532,
+        197
+      ]
+    }
+  ],
+  "date": "2026-12-16T13:31:21",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

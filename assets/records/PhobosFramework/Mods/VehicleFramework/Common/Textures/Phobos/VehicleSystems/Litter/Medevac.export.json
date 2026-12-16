@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Litter/Medevac.png",
+  "source": "assets/vehicle-systems/generated/n35-medevac/n35-medevac-3506.png",
+  "source_sha256": "ae8684e7ba964dad14ca6f79aeaaea7f76cddc9b2e5a1f675cb3e74d1184637a",
+  "target_sha256": "f876a69f2e259d966e1e1a11b15d9f1aba2e05f03cb45cbf440812885fc389f1",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ae8684e7ba964dad14ca6f79aeaaea7f76cddc9b2e5a1f675cb3e74d1184637a",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-16T13:31:23",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

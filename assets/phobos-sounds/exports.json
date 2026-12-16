@@ -2579,38 +2579,51 @@
     {
       "name": "KeroseneStill",
       "use": "S257: a kerosene still boiling chemfuel into its cuts",
-      "picked": "2026-12-13",
+      "picked": "2026-12-16",
       "candidate": "rf-kerosene-still/rf-kerosene-still-281.flac",
       "kind": "loop",
       "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KeroseneStill.ogg",
       "reference": "ChemfuelFiredGenerator_Ambience",
       "offset_db": -6,
       "volume": 13,
-      "why": "The agent's stand-in, picked overnight by its measurements while the owner slept (13 Dec 2026): try 281 of three, the only one with no gap or sharp attack at its loop (its level changes 3.2 dB there). A small still behind lagging: 6 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
+      "why": "The owner's pick on the Companion's Picks page (16 Dec 2026), try 281 of three, the same try the agent's stand-in of 13 Dec 2026 was (the only one with no gap or sharp attack at its loop; its level changes 3.2 dB there). A small still behind lagging: 6 dB under the game's chemfuel generator (agent's choice)."
     },
     {
       "name": "CryogenicAirPlant",
       "use": "S258: a cryogenic air plant's compressor and expansion turbine running",
-      "picked": "2026-12-13",
-      "candidate": "rf-cryogenic-air-plant/rf-cryogenic-air-plant-283.flac",
+      "picked": "2026-12-16",
+      "candidate": "rf-cryogenic-air-plant/rf-cryogenic-air-plant-281.flac",
       "kind": "loop",
       "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CryogenicAirPlant.ogg",
       "reference": "ChemfuelFiredGenerator_Ambience",
       "offset_db": -3,
       "volume": 13,
-      "why": "The agent's stand-in, picked overnight by its measurements while the owner slept (13 Dec 2026): try 283 of three, no flags and the closest loop. A compressor and a turbine: 3 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
+      "why": "The owner's pick on the Companion's Picks page (16 Dec 2026), try 281 of three, in place of the agent's stand-in 283. A compressor and a turbine: 3 dB under the game's chemfuel generator (agent's choice)."
     },
     {
       "name": "CrudeColumn",
       "use": "S259: a crude column's furnace and boiling column",
-      "picked": "2026-12-14",
-      "candidate": "rf-crude-column/rf-crude-column-292.flac",
+      "picked": "2026-12-16",
+      "candidate": "rf-crude-column/rf-crude-column-293.flac",
       "kind": "loop",
       "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/CrudeColumn.ogg",
       "reference": "ChemfuelFiredGenerator_Ambience",
       "offset_db": -3,
       "volume": 13,
-      "why": "The agent's stand-in while the owner's pick waits (14 Dec 2026): try 292 of three, no flags and the closest loop (its level changes 1.3 dB there; try 293 was flagged for a 5.4 dB bump). A furnace and a boiling column, bigger than the kerosene still: 3 dB under the game's chemfuel generator (agent's choice). Offered on the Picks page for the owner's own pick."
+      "why": "The owner's pick on the Companion's Picks page (16 Dec 2026), try 293 of three, in place of the agent's stand-in 292 (293 was flagged for a 5.4 dB bump at its loop; the owner's ear chose it). A furnace and a boiling column, bigger than the kerosene still: 3 dB under the game's chemfuel generator (agent's choice)."
+    },
+    {
+      "name": "VlfWhistlers",
+      "use": "VL12: lightning's whistlers heard on a VLF receiver, once a storm at night",
+      "picked": "2026-12-16",
+      "recording": "whistlers",
+      "candidate": "vlf-whistlers/vlf-whistlers-track02-02790.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/VlfWhistlers.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -6,
+      "volume": 13,
+      "why": "The owner's pick on the Companion's Picks page (16 Dec 2026), try 02790 of ten: Stephen P. McGreevy's Alberta nose whistler of June 1996 (Auroral Chorus II, marked public domain on the Internet Archive; assets/phobos-sounds/recordings/whistlers.json). Reference and offset are agent choices: a receiver's speaker on a quiet night watch, 6 dB under the game's parked generator, never alarming."
     }
   ]
 }

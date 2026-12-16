@@ -117,7 +117,11 @@ aircraft keeps its stand empty until assigned. Costs one look per aircraft on th
 
 Four button icons (Fly a mission, Taxi to the start, Come home dry, Turn on the spot left and right as one picture mirrored) and the
 stand's floor marking (a painted outline and a facing arrow, tinted, so one texture fits every size). The art rules in
-`assets/AGENTS.md` apply; the request goes into the night queue when the run is planned.
+`assets/AGENTS.md` apply.
+
+**The four icons are picked and shipped** (the owner's picks of night 35, 16 Dec 2026, Framework 0.734.1), waiting for their orders:
+`Phobos/VehicleSystems/Flight/FlyMission` (try 3511), `Flight/Taxi` (3515), `Flight/ComeHomeDry` (3518) and `Flight/TurnOnSpot` (3524),
+in D'thorga Framework's Vehicle Framework part. The stand's floor marking is still to be asked.
 
 ## Order of building [A]
 

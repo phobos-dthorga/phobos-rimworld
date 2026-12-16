@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -24,17 +23,6 @@ public class MainButtonWorker_PhobosLedger : MainButtonWorker_ToggleTab
 static class InsureIcon
 {
     public static readonly Texture2D? Icon = DefDatabase<ThingDef>.GetNamedSilentFail("RawRice")?.uiIcon ?? ThingDefOf.Silver.uiIcon;
-}
-
-/// <summary>The button's picture: the game's own silver, which always exists, until art of our own is picked.</summary>
-[StaticConstructorOnStartup]
-static class LedgerButtonIcon
-{
-    static LedgerButtonIcon()
-    {
-        if (DefDatabase<MainButtonDef>.GetNamedSilentFail("PhobosLedger") is { } def && ThingDefOf.Silver.uiIcon is { } icon)
-            AccessTools.Field(typeof(MainButtonDef), "icon")?.SetValue(def, icon);
-    }
 }
 
 /// <summary>

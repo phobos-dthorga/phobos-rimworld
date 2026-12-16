@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/Transponder.png",
+  "source": "assets/phobos-framework/generated/n27-transponder/n27-transponder-2704.png",
+  "source_sha256": "1a8b0c567f15495138dbe070e51d23e6a8a9964c00bdcb1b08651d2500fb656c",
+  "target_sha256": "bd6b7e098acd81220bacf86ba117d93af1921babb4ea7cd0f9887b16b998137d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "1a8b0c567f15495138dbe070e51d23e6a8a9964c00bdcb1b08651d2500fb656c",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-16T13:31:38",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

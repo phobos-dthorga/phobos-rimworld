@@ -410,8 +410,9 @@ kept here.
 - **The whistlers** (`VlfWhistlers`): while any map the game keeps has lightning weather, each place that listens on VLF hears them once a
   storm, at night where it is (20:00 to 05:00) [S that they are heard best at night; A for the hours]: a line in the radio log, and at a
   home the sound at its receiver. **The sound is real recordings** by Stephen P. McGreevy (Auroral Chorus II on the Internet Archive,
-  marked public domain; credited), ten cuts on the owner's Picks page (`assets/phobos-sounds/recordings/whistlers.json`). Until one is
-  picked and shipped as `PhobosRadio_VlfWhistlers` through `export_sound.py`, the line alone plays. Cost: one look at each map's weather
+  marked public domain; credited), ten cuts on the owner's Picks page (`assets/phobos-sounds/recordings/whistlers.json`). **The owner picked
+  try 02790 on 16 Dec 2026** (an Alberta nose whistler, June 1996), shipped as `PhobosRadio_VlfWhistlers` through `export_sound.py` in
+  Radio 0.501.0, 6 dB under the game's parked generator (agent's choice). Cost: one look at each map's weather
   a game hour; the listeners only during a storm.
 - **Tests**: rows 2617 and 2618 in the [test pass](in-game-test-pass.md).
 

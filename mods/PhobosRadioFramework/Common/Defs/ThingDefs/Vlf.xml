@@ -313,4 +313,27 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- VL12 the whistlers (Radio 0.498.0): lightning's whistlers, heard once a storm at night at a VLF receiver. A real recording, the owner's
+       pick of 16 Dec 2026 (try 02790): Stephen P. McGreevy's Alberta nose whistler of June 1996, public domain (Auroral Chorus II, the
+       Internet Archive). Played by VlfWhistlers.cs. -->
+  <SoundDef>
+    <defName>PhobosRadio_VlfWhistlers</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/VlfWhistlers</clipPath>
+          </li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>6~30</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
 </Defs>

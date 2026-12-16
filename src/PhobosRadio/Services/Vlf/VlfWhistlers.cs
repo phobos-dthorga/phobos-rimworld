@@ -11,8 +11,8 @@ namespace Phobos.Radio.Services;
 /// radio log"; docs/development/submarine-signals.md, VL12). A lightning stroke's VLF burst runs out along the Earth's magnetic field and back, its
 /// high notes first, so a receiver hears a falling whistle [S]. They are heard best at night [S]. Here: while a thunderstorm is on any map the game
 /// keeps (honest data: the weather it has; the real ones come from storms anywhere), each home or caravan of the colony's that listens on VLF, at night
-/// where it is, hears them once a storm: a line in the radio log, and at a home the sound at its receiver, once the sound is picked and shipped
-/// (<c>PhobosRadio_VlfWhistlers</c>; until then the line alone).
+/// where it is, hears them once a storm: a line in the radio log, and at a home the sound at its receiver
+/// (<c>PhobosRadio_VlfWhistlers</c>, the owner's pick of 16 Dec 2026, try 02790; Radio 0.501.0).
 /// <para>Cost: once a game hour, one look at each map's weather; only during a storm, one look at the listeners.</para>
 /// </summary>
 public static class VlfWhistlers
@@ -50,7 +50,7 @@ public static class VlfWhistlers
 
     static Thing? ReceiverAt(Map map) => RadioNet.For(map).Stations.FirstOrDefault(VlfListeners.Hears)?.parent;
 
-    /// <summary>The whistlers' sound, once it is shipped; null until then.</summary>
+    /// <summary>The whistlers' sound; null only if its Def is ever missing.</summary>
     static SoundDef? Sound()
     {
         if (!looked)

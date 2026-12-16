@@ -132,7 +132,7 @@ public static class Medevac
         {
             defaultLabel = "PhobosMedevac_Gizmo".Translate(),
             defaultDesc = "PhobosMedevac_GizmoDesc".Translate(),
-            icon = SystemIcons.For("Phobos/VehicleSystems/Litter/Collect"),
+            icon = SystemIcons.For("Phobos/VehicleSystems/Litter/Medevac"), // the owner's pick of night 35, try 3506
             action = () => Call(convoy),
         };
         if (Answering(convoy, out string? why) == null) call.Disable(why);

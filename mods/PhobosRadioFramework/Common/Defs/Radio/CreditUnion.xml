@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- MD18 the town credit union (Radio 0.342.0): the Ledger's button on the bottom bar. Its picture is the game's own silver, set at start-up
-       (MainTabWindow_PhobosLedger.cs), until art of our own is picked. -->
+  <!-- MD18 the town credit union (Radio 0.342.0): the Ledger's button on the bottom bar. Its picture is the owner's pick of night 29
+       (try 2904, coins on a book). -->
   <MainButtonDef>
     <defName>PhobosLedger</defName>
     <label>ledger</label>
@@ -9,6 +9,7 @@
     <tabWindowClass>Phobos.Radio.UI.MainTabWindow_PhobosLedger</tabWindowClass>
     <workerClass>Phobos.Radio.UI.MainButtonWorker_PhobosLedger</workerClass>
     <order>67</order>
+    <iconPath>Phobos/Radio/UI/Ledger</iconPath>
     <validWithoutMap>true</validWithoutMap>
     <hotKey>PhobosMainTab_Ledger</hotKey>
   </MainButtonDef>

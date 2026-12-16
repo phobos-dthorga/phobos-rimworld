@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.734.1] - 2026-12-16 - Draft
+
+No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page (nights 27 and 35), with D'thorga Signals
+and Society 0.501.0. Four more of night 35's pictures are shipped for aircraft orders still to be built (docs/development/aircraft-orders.md).
+
+### Changed
+
+- **The transponder, bluff and medevac buttons have their own pictures**, in place of the radar station, the systems switch and the
+  litter's pictures they borrowed.
+
 ## [0.734.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The strategic submarine's plant, air, water and food (docs/development/strategic-submarine-plant.md, Parts
