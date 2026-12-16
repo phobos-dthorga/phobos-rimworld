@@ -1,0 +1,34 @@
+{
+  "file": "bulk-silo-map-2.png",
+  "sha256": "0884b4472f3a094d09d99a40836540c8383648a1a743721296290219b3ce1095",
+  "date": "2026-12-17T08:19:53",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate an ORIGINAL game building sprite of a colony's DRY BULK SILO, a tall wide steel silo that holds powder or grit such as lime or crushed stone. Image 1 is our approved gas holder of the same works: match its camera, outline weight, shading, steel, concrete and the frame of its gauge window only; draw a completely different thing.\n\nSquare canvas, plain pure white background, the silo filling about 94 percent of it. A low square base of pale concrete slabs. On it ONE dominant shape: the round roof of a tall upright silo, a PERFECT CIRCLE most of the base's width, of pale grey corrugated steel drawn as fine evenly spaced rings round the roof, with a small square steel FILTER BOX with a hinged lid on the roof just above its middle, and a thin steel FILL PIPE that runs from the filter box down over the rim to the left edge, ending in a capped coupling. A narrow steel ladder with a hooped cage runs up the right-hand side of the silo to a small railed platform on the roof's rim. Across the lower part of the roof lies ONE short straight narrow GAUGE WINDOW, left to right, a third as wide as the roof, with a thick dark steel frame and rounded ends. The inside of the gauge window is EMPTY and FILLED WITH ONE FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, glass or marks; magenta appears nowhere else. On the lower edge, peeping out from under the silo, the square mouth of a steel DISCHARGE CHUTE with a slide gate, where sacks are filled.\n\nMaterials: pale grey corrugated steel, grey steel, steel grating, pale concrete, a faint pale dusting of white powder round the discharge chute and the filter box, one small faded safety-orange band on the fill pipe.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, sacks, text, letters, numbers, labels, logos, hazard signs, dials, gauges, screens or lamps. No ground, grass, frame, grid lines or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/tank-farm-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasHolder.png",
+      "sha256": "efaafbf1b153320ba3f249e827562be82a77b6d704b883df005c4b4cc59df47a",
+      "role": "our approved gas holder of the same works, seen from above, as it ships (its gauge window already cleared): match its camera, outline weight, shading, steel, concrete and the frame of its gauge window only; do not copy its shape"
+    }
+  ]
+}
